@@ -428,6 +428,10 @@
   }
   .site-menu .nav a:not(.button) { display: block; }
 }
+@media (max-width: 400px) {
+  .site-menu { flex-shrink: 0; }
+  .site-menu > summary { padding: 12px 6px; }
+}
 
 /* ---------- First-phone questions and plan (KW-A2). Phone first: built for 375px wide. ---------- */
 .fp-hero {
