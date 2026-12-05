@@ -1,0 +1,32 @@
+{
+  "id": "SRC-01-NSPCC-CONTROLS",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "settings-scope",
+    "home-filter-scope"
+  ],
+  "url": "https://www.nspcc.org.uk/keeping-children-safe/online-safety/parental-controls/",
+  "supportingSection": "What are parental controls? (L36–44), Setting up parental controls on → Home broadband and WiFi (L45–51), and The limits of parental controls (L107–117) in the consulted rendered text. The network example concerns the provider's home broadband filter only.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Only the sections and claims listed in this record are used."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "c7b6871e87ae0db5143712944fc6d94fb590c6f6f595b8206e926da44c814381",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original lesson text. No source lesson, media or extended quotation reproduced."
+}

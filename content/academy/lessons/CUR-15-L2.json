@@ -1,0 +1,133 @@
+{
+  "content": {
+    "id": "CUR-15-L2",
+    "track": 15,
+    "version": 1,
+    "title": "Distinguish a sample restore result from complete backup assurance",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "interpret-sample-restore-scope"
+    ],
+    "behaviours": [
+      "Name exactly which sample, comparison and time a restore receipt covers, and identify what remains untested."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You practised the decision on a fictional example and can explain one next step and one limit.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Household digital resilience. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "restore-test-scope",
+        "sources": [
+          {
+            "id": "SRC-15-NCSC-BACKUP",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "restore-destination",
+        "sources": [
+          {
+            "id": "SRC-15-APPLE-RESTORE",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "interpret-sample-restore-scope",
+        "caseId": "scope-of-one-sample",
+        "rationale": "A byte match and the provenance of the selected file are separate observations.",
+        "acceptedAlternatives": [
+          "Keep the route marked unknown",
+          "Practise with a mock receipt and leave the backup untested"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-15-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "help-15-apple-restore",
+        "url": "https://support.apple.com/guide/mac-help/restore-files-mh11422/mac",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Use Apple’s instructions for the Mac version. Continue only for the generated sample and where no existing file will be replaced.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "A backup is a copy you can try to restore. A sample drill uses generated text that contains no household information.",
+    "In the local drill, the comparison checks the selected copy against the reference for the generated sample. A match covers the sample at the time shown. The backup route is reported by the adult.",
+    "A missing, different or wrong-version sample leaves a different question to investigate. The rest of the backup, the device’s recovery, and any other file or date need their own evidence."
+  ],
+  "do": [
+    "Read the mock receipt and circle the result, date and backup location marked as adult-reported.",
+    "Explain how comparing the original could produce a match without testing the restore path.",
+    "Choose one harmless next check, such as checking the sample and reference belong to the same run."
+  ],
+  "output": "A sample-level interpretation that separates content match, reported route and what remains unknown.",
+  "examples": [
+    {
+      "objectiveId": "interpret-sample-restore-scope",
+      "example": "The mock receipt says “Match”, “one generated sample”, “adult-reported: external drive”. Another file and the route used to find the sample were outside the comparison.",
+      "feedback": "You can say the selected sample matched the reference. The reported drive is a separate statement, and the rest of the backup stays outside the result."
+    }
+  ],
+  "activity": "Compare two reports: first, a matching sample from an unspecified source. Second, a different sample from a reported backup. For each, say what was observed and what you would check next.",
+  "feedback": "In the first, the source stays open even though the bytes matched. In the second, check the reference, version and chosen file while preserving every copy. You can stop if the next step risks replacing a real file.",
+  "actionId": "backup-restore-drill",
+  "missionId": "MIS-15-B",
+  "transcript": "Distinguish a sample restore result from complete backup assurance\n\nStart with this example. The mock receipt says “Match”, “one generated sample”, “adult-reported: external drive”. Another file and the route used to find the sample were outside the comparison.\n\nA backup is a copy you can try to restore. A sample drill uses generated text that contains no household information.\n\nIn the local drill, the comparison checks the selected copy against the reference for the generated sample. A match covers the sample at the time shown. The backup route is reported by the adult.\n\nA missing, different or wrong-version sample leaves a different question to investigate. The rest of the backup, the device’s recovery, and any other file or date need their own evidence.\n\nTry it. Compare two reports: first, a matching sample from an unspecified source. Second, a different sample from a reported backup. For each, say what was observed and what you would check next.\n\nRead the mock receipt and circle the result, date and backup location marked as adult-reported. Explain how comparing the original could produce a match without testing the restore path. Choose one harmless next check, such as checking the sample and reference belong to the same run.\n\nCompare your decision. In the first, the source stays open even though the bytes matched. In the second, check the reference, version and chosen file while preserving every copy. You can stop if the next step risks replacing a real file.\n\nOn the example. You can say the selected sample matched the reference. The reported drive is a separate statement, and the rest of the backup stays outside the result.\n\nTake away. A sample-level interpretation that separates content match, reported route and what remains unknown.\n\nYou can make choices aloud, on paper or quietly to yourself. You can skip any question.",
+  "print": "Distinguish a sample restore result from complete backup assurance\nThe mock receipt says “Match”, “one generated sample”, “adult-reported: external drive”. Another file and the route used to find the sample were outside the comparison.\nA backup is a copy you can try to restore. A sample drill uses generated text that contains no household information.\nIn the local drill, the comparison checks the selected copy against the reference for the generated sample. A match covers the sample at the time shown. The backup route is reported by the adult.\nA missing, different or wrong-version sample leaves a different question to investigate. The rest of the backup, the device’s recovery, and any other file or date need their own evidence.\nCompare two reports: first, a matching sample from an unspecified source. Second, a different sample from a reported backup. For each, say what was observed and what you would check next.\nRead the mock receipt and circle the result, date and backup location marked as adult-reported.\nExplain how comparing the original could produce a match without testing the restore path.\nChoose one harmless next check, such as checking the sample and reference belong to the same run.\nIn the first, the source stays open even though the bytes matched. In the second, check the reference, version and chosen file while preserving every copy. You can stop if the next step risks replacing a real file.\nYou can say the selected sample matched the reference. The reported drive is a separate statement, and the rest of the backup stays outside the result.\nA sample-level interpretation that separates content match, reported route and what remains unknown."
+}

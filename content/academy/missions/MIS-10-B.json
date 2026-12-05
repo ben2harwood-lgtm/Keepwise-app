@@ -1,0 +1,131 @@
+{
+  "content": {
+    "id": "MIS-10-B",
+    "version": 1,
+    "track": 10,
+    "title": "Rehearse a supportive conversation",
+    "locale": "en-GB",
+    "variant": "pre-teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "practise-listening-and-backup"
+    ],
+    "behaviours": [
+      "One listening line and an optional backup role rehearsed without collecting an answer."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-10-L2",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "11-12",
+      "13-14"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Parent-led examples for ages 11–13. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "mis-10-b-pre-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-10-NSPCC-LISTENING",
+            "version": 1
+          },
+          {
+            "id": "SRC-10-UKCIS-BULLYING",
+            "version": 1
+          },
+          {
+            "id": "SRC-10-CHILDLINE-BULLYING",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "practise-listening-and-backup",
+        "caseId": "mis-10-b-practice",
+        "rationale": "One listening line and an optional backup role rehearsed without collecting an answer.",
+        "acceptedAlternatives": [
+          "For a lighter exercise, use ‘I missed the rules for our card game. Could you sit with me while I ask?’",
+          "Read the line silently, sign it, or point to it.",
+          "Choose only the first line and stop, or point to a backup role without naming anyone."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "mis-10-b-rehearse",
+  "steps": [
+    {
+      "id": "read-card",
+      "instruction": "Read the fictional line: ‘The quiz group’s jokes about me hurt. Could you sit with me?’",
+      "alternative": "For a lighter exercise, use ‘I missed the rules for our card game. Could you sit with me while I ask?’"
+    },
+    {
+      "id": "listen",
+      "instruction": "Practise ‘I’m glad you asked. I can sit with you.’ Leave a pause before you say anything else.",
+      "alternative": "Read the line silently, sign it, or point to it."
+    },
+    {
+      "id": "choose",
+      "instruction": "Try ‘Would you like me to listen or come with you to ask a trusted adult?’ Name a second adult role in the fiction if the first is busy.",
+      "alternative": "Choose only the first line and stop, or point to a backup role without naming anyone."
+    }
+  ],
+  "expectedOutput": "One listening line and an optional backup role rehearsed without collecting an answer.",
+  "safeStop": "Either person can pass, go back to the card-game example or stop. The activity asks for nothing about real life.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Use only the fictional example. Speak or point to a ready-made choice. Keep no stories, names, school details, messages, images or answers in the activity."
+}

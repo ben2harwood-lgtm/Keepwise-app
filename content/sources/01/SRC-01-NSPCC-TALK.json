@@ -1,0 +1,33 @@
+{
+  "id": "SRC-01-NSPCC-TALK",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "positive-start",
+    "routine-conversation",
+    "listen-first"
+  ],
+  "url": "https://www.nspcc.org.uk/keeping-children-safe/online-safety/talking-child-online-safety/",
+  "supportingSection": "Top tips for talking to children about staying safe online → Start with the positives, Find the right time and place, Make it part of everyday life (L39–57), and My child is very young (L60–63) in the consulted rendered text.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Only the sections and claims listed in this record are used."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "0af8a885895de8f461f7adb87ad5e2bda38a2c23e7c103b22b80fa0cdcf74e90",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original lesson text. No source lesson, media or extended quotation reproduced."
+}

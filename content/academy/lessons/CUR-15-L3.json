@@ -1,0 +1,110 @@
+{
+  "content": {
+    "id": "CUR-15-L3",
+    "track": 15,
+    "version": 1,
+    "title": "Prepare a secret-free substitute task",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "rehearse-bounded-stand-in"
+    ],
+    "behaviours": [
+      "Prepare one task another consenting adult can do during a temporary absence and decide where missing authority stops the handover."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You practised the decision on a fictional example and can explain one next step and one limit.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Household digital resilience. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "keep-sign-in-secrets-private",
+        "sources": [
+          {
+            "id": "SRC-15-NCSC-ACCESS",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "rehearse-bounded-stand-in",
+        "caseId": "game-card-stand-in",
+        "rationale": "The stand-in is authorised for the printed task during a temporary absence. The prompt asks for a different decision.",
+        "acceptedAlternatives": [
+          "Complete the offline task and defer the access decision",
+          "Stop when the offline handover no longer fits"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Agree one small task, who can do it, when it ends and who may answer questions. Prefer an activity that uses material already available to the substitute.",
+    "The person who usually organises a task can leave a short note for a temporary absence. A handover for one task gives no basis to assume the right to change an account or act in a different situation.",
+    "Incapacity and death raise separate authority and provider questions. Keep these outside a temporary handover and seek the relevant official provider or qualified advice when authority is uncertain. Leave passwords and access codes out."
+  ],
+  "do": [
+    "Choose the harmless task on the example card. Write what the substitute may do and the time the instruction ends.",
+    "Agree an equally useful offline alternative if a permission question comes up.",
+    "Name the question that must be left for the account owner or an appropriately authorised person."
+  ],
+  "output": "A short secret-free handover note with task, end, fallback and an unresolved-authority stop.",
+  "examples": [
+    {
+      "objectiveId": "rehearse-bounded-stand-in",
+      "example": "An organiser leaves a printed game card and asks a stand-in adult to set it out for one afternoon. The stand-in notices an account prompt offering to extend guest access.",
+      "feedback": "The printed task can go ahead. The account prompt is beyond the handover, so leave it to the person authorised to decide."
+    }
+  ],
+  "activity": "Finish the card aloud: “You can set out the printed card this afternoon. This ends when the activity ends. If the account asks for a sign-in or an access change, we will use paper and ask the owner later.”",
+  "feedback": "A bounded note names the useful action without requiring a credential. A longer absence or a different decision needs separate authority. If nobody can establish it, leave that part unresolved.",
+  "actionId": "continuity-stand-in-rehearsal",
+  "missionId": null,
+  "transcript": "Prepare a secret-free substitute task\n\nStart with this example. An organiser leaves a printed game card and asks a stand-in adult to set it out for one afternoon. The stand-in notices an account prompt offering to extend guest access.\n\nAgree one small task, who can do it, when it ends and who may answer questions. Prefer an activity that uses material already available to the substitute.\n\nThe person who usually organises a task can leave a short note for a temporary absence. A handover for one task gives no basis to assume the right to change an account or act in a different situation.\n\nIncapacity and death raise separate authority and provider questions. Keep these outside a temporary handover and seek the relevant official provider or qualified advice when authority is uncertain. Leave passwords and access codes out.\n\nTry it. Finish the card aloud: “You can set out the printed card this afternoon. This ends when the activity ends. If the account asks for a sign-in or an access change, we will use paper and ask the owner later.”\n\nChoose the harmless task on the example card. Write what the substitute may do and the time the instruction ends. Agree an equally useful offline alternative if a permission question comes up. Name the question that must be left for the account owner or an appropriately authorised person.\n\nCompare your decision. A bounded note names the useful action without requiring a credential. A longer absence or a different decision needs separate authority. If nobody can establish it, leave that part unresolved.\n\nOn the example. The printed task can go ahead. The account prompt is beyond the handover, so leave it to the person authorised to decide.\n\nTake away. A short secret-free handover note with task, end, fallback and an unresolved-authority stop.\n\nYou can make choices aloud, on paper or quietly to yourself. You can skip any question.",
+  "print": "Prepare a secret-free substitute task\nAn organiser leaves a printed game card and asks a stand-in adult to set it out for one afternoon. The stand-in notices an account prompt offering to extend guest access.\nAgree one small task, who can do it, when it ends and who may answer questions. Prefer an activity that uses material already available to the substitute.\nThe person who usually organises a task can leave a short note for a temporary absence. A handover for one task gives no basis to assume the right to change an account or act in a different situation.\nIncapacity and death raise separate authority and provider questions. Keep these outside a temporary handover and seek the relevant official provider or qualified advice when authority is uncertain. Leave passwords and access codes out.\nFinish the card aloud: “You can set out the printed card this afternoon. This ends when the activity ends. If the account asks for a sign-in or an access change, we will use paper and ask the owner later.”\nChoose the harmless task on the example card. Write what the substitute may do and the time the instruction ends.\nAgree an equally useful offline alternative if a permission question comes up.\nName the question that must be left for the account owner or an appropriately authorised person.\nA bounded note names the useful action without requiring a credential. A longer absence or a different decision needs separate authority. If nobody can establish it, leave that part unresolved.\nThe printed task can go ahead. The account prompt is beyond the handover, so leave it to the person authorised to decide.\nA short secret-free handover note with task, end, fallback and an unresolved-authority stop."
+}

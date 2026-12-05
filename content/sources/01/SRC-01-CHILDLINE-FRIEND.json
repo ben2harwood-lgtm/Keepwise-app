@@ -1,0 +1,31 @@
+{
+  "id": "SRC-01-CHILDLINE-FRIEND",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "peer-listen-and-help"
+  ],
+  "url": "https://www.childline.org.uk/info-advice/friends-relationships-sex/friends/helping-friend/",
+  "supportingSection": "Tips for listening to a friend (L40–57), Giving practical support (L58–69), Should I keep it secret? (L71–78), and Getting support for yourself (L79–84) in consulted rendered text. Only general listening, limits and asking for help are adapted.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Only the sections and claims listed in this record are used."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "2972fbae86c6e03b55a0cb109460df04d2a1adceb548ea4aa1e9289fa17b3609",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original lesson text. No source lesson, media or extended quotation reproduced."
+}

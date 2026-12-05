@@ -1,0 +1,35 @@
+/**
+ * Local test stack settings. DEVELOPMENT ONLY: every script in this folder imports this file first,
+ * and it exits at once under NODE_ENV=production. The keys below are made up, grant nothing outside
+ * this Mac and are not secrets.
+ */
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+if (process.env.NODE_ENV === "production") {
+  console.error("scripts/local-stack is for development only and does not run with NODE_ENV=production.");
+  process.exit(1);
+}
+
+export const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+export const STACK_DIR = path.join(ROOT, ".local-stack");
+export const PG_PORT = Number(process.env.LOCAL_STACK_PG_PORT ?? 54329);
+export const API_PORT = Number(process.env.LOCAL_STACK_API_PORT ?? 54321);
+/** The stand-in listens on this Mac only. The made-up events are sent here and nowhere else. */
+export const API_URL = `http://127.0.0.1:${API_PORT}`;
+export const KEYS = {
+  anon: "local-stack-anon-key",
+  service: "local-stack-service-role-key",
+  jwtSecret: "local-stack-made-up-signing-secret",
+};
+/** The database is built from these, in this order. The hosted service needs the same list. */
+export const SQL_FILES = [
+  "supabase/schema.sql",
+  "supabase/migrations/kw002_core_contracts.sql",
+  "supabase/migrations/kw005_billing_events.sql",
+  "supabase/migrations/kwa8_intent_amount.sql",
+  "supabase/migrations/kwa8b_billing_mode.sql",
+  "supabase/migrations/kwa8d_membership_renewal.sql",
+  "supabase/migrations/kwa8e_account_data_api_grants.sql",
+  "supabase/migrations/kwe_account_erasure.sql",
+];

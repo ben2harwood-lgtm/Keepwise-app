@@ -1,0 +1,28 @@
+{
+  "id": "SRC-19-HANSARD-NOV19",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "kw136-hansard-nov19"
+  ],
+  "url": "https://hansard.parliament.uk/lords/2026-11-19/debates/2ae2b843-42a7-442d-910e-58f0e6b51d98/LordsChamber",
+  "supportingSection": "19 November 2026 Lords debate, ministerial response on online safety and platform protection, rendered lines 911–917. Author's evidence summary: The minister described laying the first regulations by year-end and an expected spring 2027 start. This is evidence of the stated timetable only.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "cf0ba5654be6dba967ee52e9d97e46c3c4ca4d06d3bf2234f40bc1eff64b1f33",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Source consulted for factual support. Practice copy is original. No source text or media reproduced."
+}

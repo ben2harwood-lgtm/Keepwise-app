@@ -1,0 +1,32 @@
+{
+  "id": "src-09-iphone-focus",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-09-l3-iphone-focus-people-and-apps",
+    "sim-09-b-focus-notification-exceptions"
+  ],
+  "url": "https://support.apple.com/en-us/105112",
+  "supportingSection": "Change your Do Not Disturb settings. Focus can use a schedule and selected people or app notifications. Use only those standard controls.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-06-23",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "An adult's iPhone with the documented Privacy & Security or Focus controls present. Screen labels and capabilities may vary with device or iOS release."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "0b15ffacef57e890446a05fc746eab08e3da0fcb362556c1d5882c6f7e46ff55",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

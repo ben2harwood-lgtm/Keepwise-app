@@ -1,0 +1,28 @@
+{
+  "id": "h17-payment-change",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "fictional-changed-payment-route"
+  ],
+  "url": "https://www.takefive-stopfraud.org.uk/protect-yourself/invoice-and-mandate/",
+  "supportingSection": "Invoice and mandate scams; How to protect yourself",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "72860edacfd3524bdc03f200d861a9554ebde9a28f33c52d91579de1ce7b2c24",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary factual reference. No copied passage."
+}

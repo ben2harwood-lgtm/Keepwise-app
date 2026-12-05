@@ -1,0 +1,253 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { NextRequest } from "next/server";
+import { GET as callback } from "../app/auth/callback/route";
+import { POST as enterCode } from "../app/auth/code/route";
+import { POST as requestLink } from "../app/auth/request/route";
+import { POST as signOut } from "../app/auth/sign-out/route";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import {
+  ensureAdultIdentity, getAuthClient, resolveAdultSession, verifyProviderIdentity,
+  type IdentityStore, type SessionIo,
+} from "../lib/auth/session";
+import { appOrigin, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, safeReturnPath, SESSION_COOKIE, tokenExpiry } from "../lib/auth/policy";
+
+const NOW = Date.parse("2026-10-31T09:00:00Z");
+const adult = { id: "app-adult", auth_subject: "provider-adult", email: "adult@example.test", is_admin: false };
+const token = (exp = NOW / 1000 + 3600, extra = {}) =>
+  `header.${Buffer.from(JSON.stringify({ exp, ...extra })).toString("base64url")}.untrusted-signature`;
+function io(): SessionIo {
+  return {
+    verify: vi.fn().mockResolvedValue({ id: adult.auth_subject, email: adult.email }),
+    findAdult: vi.fn().mockResolvedValue(adult),
+    accessRows: vi.fn().mockResolvedValue({ purchases: [], subscriptions: [] }),
+  };
+}
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.useRealTimers(); });
+
+describe("Supabase auth network deadline", () => {
+  const origin = "https://keepwise.example";
+  const provider = "https://supabase.example";
+  const nonce = "a".repeat(64);
+  const waitingCookies = `${FLOW_COOKIE}=${nonce}; ${EMAIL_COOKIE}=adult%40example.test`;
+  const post = (path: string, body: string) => new NextRequest(`${origin}${path}`, { method: "POST", headers: {
+    origin, cookie: waitingCookies, "content-type": "application/x-www-form-urlencoded",
+  }, body });
+  const cases = [
+    ["email request", "/auth/v1/otp", () => requestLink(post("/auth/request", "email=adult%40example.test&adult=yes"))],
+    ["email link", "/auth/v1/verify", () => callback(new NextRequest(
+      `${origin}/auth/callback?state=${nonce}&token_hash=${"b".repeat(64)}&type=email`,
+      { headers: { cookie: waitingCookies } },
+    ))],
+    ["email code", "/auth/v1/verify", () => enterCode(post("/auth/code", "code=123456"))],
+    ["session identity", "/auth/v1/user", () => verifyProviderIdentity(getAuthClient()!, token())],
+  ] as const;
+
+  it.each(cases)("returns promptly when %s stalls", async (_path, endpoint, start) => {
+    vi.useFakeTimers();
+    vi.stubEnv("APP_URL", origin);
+    vi.stubEnv("SUPABASE_URL", provider);
+    vi.stubEnv("SUPABASE_ANON_KEY", "sb_publishable_synthetic_only");
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "sb_secret_synthetic_only");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(AbortSignal, "timeout").mockImplementation((milliseconds) => {
+      const controller = new AbortController();
+      setTimeout(() => controller.abort(), milliseconds);
+      return controller.signal;
+    });
+    const fetchProvider = vi.fn((_input: RequestInfo | URL, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
+      releaseProvider = () => reject(new DOMException("Synthetic network abort", "AbortError"));
+      init?.signal?.addEventListener("abort", releaseProvider, { once: true });
+    }));
+    let releaseProvider = () => {};
+    vi.stubGlobal("fetch", fetchProvider);
+    let completed = false;
+    const resultPromise = start().then(
+      (response) => { completed = true; return response; },
+      (error: Error) => { completed = true; return error; },
+    );
+    try {
+      await vi.advanceTimersByTimeAsync(9000);
+      expect(completed).toBe(true);
+      expect(fetchProvider).toHaveBeenCalledTimes(1);
+      const [input, init] = fetchProvider.mock.calls[0];
+      expect(new URL(String(input)).pathname).toBe(endpoint);
+      expect(init?.signal?.aborted).toBe(true);
+      const result = await resultPromise;
+      if (result instanceof Response) {
+        expect(result.status).toBe(303);
+        const destination = new URL(result.headers.get("location")!);
+        expect(destination.searchParams.get("reason")).toBe("unavailable");
+        expect(destination.searchParams.has("sent")).toBe(false);
+        expect(result.headers.get("set-cookie")).toBeNull();
+      } else {
+        expect(result).toEqual(new Error("auth_unavailable"));
+      }
+    } finally {
+      releaseProvider();
+      await resultPromise;
+    }
+  });
+});
+
+describe("scoped provider logout", () => {
+  it("aborts a hung Supabase logout and clears this browser's cookies", async () => {
+    vi.useFakeTimers();
+    const origin = "https://keepwise.example";
+    const provider = "https://supabase.example";
+    const key = "sb_secret_synthetic_only";
+    const browserToken = token();
+    vi.stubEnv("APP_URL", origin);
+    vi.stubEnv("SUPABASE_URL", provider);
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", key);
+    let releaseProvider = () => {};
+    const fetchProvider = vi.fn((_input: RequestInfo | URL, init?: RequestInit) => new Promise<Response>((resolve) => {
+      releaseProvider = () => resolve(new Response(null, { status: 204 }));
+      init?.signal?.addEventListener("abort", releaseProvider, { once: true });
+    }));
+    vi.stubGlobal("fetch", fetchProvider);
+    let completed = false;
+    const responsePromise = signOut(new NextRequest(`${origin}/auth/sign-out`, { method: "POST", headers: {
+      origin, cookie: `${SESSION_COOKIE}=${browserToken}`,
+    } })).then((response) => { completed = true; return response; });
+    try {
+      await vi.advanceTimersByTimeAsync(2000);
+      expect(completed).toBe(true);
+      expect(fetchProvider).toHaveBeenCalledTimes(1);
+      const [url, options] = fetchProvider.mock.calls[0];
+      expect(String(url)).toBe(`${provider}/auth/v1/logout?scope=local`);
+      expect(new Headers(options?.headers).get("apikey")).toBe(key);
+      expect(new Headers(options?.headers).get("authorization")).toBe(`Bearer ${browserToken}`);
+      expect(options?.signal?.aborted).toBe(true);
+      const response = await responsePromise;
+      expect(response.status).toBe(303);
+      for (const name of [SESSION_COOKIE, FLOW_COOKIE, EMAIL_COOKIE]) expect(response.cookies.get(name)?.maxAge).toBe(0);
+    } finally {
+      releaseProvider();
+      await responsePromise;
+    }
+  });
+});
+
+describe("verified adult session", () => {
+  it("distinguishes absent, expired and malformed sessions without a provider call", async () => {
+    const deps = io();
+    expect((await resolveAdultSession(null, deps, NOW)).status).toBe("absent");
+    expect((await resolveAdultSession(token(NOW / 1000), deps, NOW)).status).toBe("expired");
+    expect((await resolveAdultSession("made-up-cookie", deps, NOW)).status).toBe("invalid");
+    expect(deps.verify).not.toHaveBeenCalled();
+  });
+  it("never trusts forged future-expiry or admin claims in a cookie", async () => {
+    const deps = io();
+    vi.mocked(deps.verify).mockResolvedValue(null);
+    const jwt = token(undefined, { sub: adult.auth_subject, is_admin: true });
+    expect(await resolveAdultSession(jwt, deps, NOW)).toEqual({ status: "invalid", user: null });
+    expect(deps.verify).toHaveBeenCalledWith(jwt);
+    expect(deps.findAdult).not.toHaveBeenCalled();
+  });
+  it("binds app identity to the verified subject, never the supplied email", async () => {
+    const deps = io();
+    vi.mocked(deps.findAdult).mockResolvedValue({ ...adult, auth_subject: "someone-else" });
+    expect((await resolveAdultSession(token(), deps, NOW)).status).toBe("invalid");
+    expect(deps.findAdult).toHaveBeenCalledWith(adult.auth_subject);
+    expect(deps.accessRows).not.toHaveBeenCalled();
+  });
+  it("reports an unlinked identity without granting access", async () => {
+    const deps = io();
+    vi.mocked(deps.findAdult).mockResolvedValue(null);
+    expect(await resolveAdultSession(token(), deps, NOW)).toEqual({ status: "unlinked", user: null });
+  });
+  it("authenticates an unpaid adult without granting paid/current access or metadata admin", async () => {
+    const result = await resolveAdultSession(token(undefined, { is_admin: true }), io(), NOW);
+    expect(result.status).toBe("authenticated");
+    expect(result.user).toEqual({ id: adult.id, email: adult.email, isAdmin: false, hasPaidPurchase: false, isCurrent: false });
+  });
+  it("reads paid/current state only from matching System rows", async () => {
+    const deps = io();
+    vi.mocked(deps.accessRows).mockResolvedValue({ purchases: [
+      { user_id: "other", tier: "system", status: "paid", updates_until: "2027-10-31" },
+      { user_id: adult.id, tier: "concierge", status: "paid", updates_until: "2027-10-31" },
+      { user_id: adult.id, tier: "system", status: "refunded", updates_until: "2027-10-31" },
+    ], subscriptions: [] });
+    expect((await resolveAdultSession(token(), deps, NOW)).user?.hasPaidPurchase).toBe(false);
+    vi.mocked(deps.accessRows).mockResolvedValue({ purchases: [
+      { user_id: adult.id, tier: "system", status: "paid", updates_until: "2026-10-31" },
+    ], subscriptions: [] });
+    expect((await resolveAdultSession(token(), deps, NOW)).user).toMatchObject({ hasPaidPurchase: true, isCurrent: true });
+  });
+  it("keeps paid access when updates lapse, and requires a current active renewal", async () => {
+    const deps = io();
+    const purchases = [{ user_id: adult.id, tier: "system", status: "paid", updates_until: "2025-10-31" }];
+    vi.mocked(deps.accessRows).mockResolvedValue({ purchases, subscriptions: [] });
+    expect((await resolveAdultSession(token(), deps, NOW)).user).toMatchObject({ hasPaidPurchase: true, isCurrent: false });
+    vi.mocked(deps.accessRows).mockResolvedValue({ purchases, subscriptions: [
+      { user_id: adult.id, status: "active", current_period_end: "2027-10-31T00:00:00Z" },
+    ] });
+    expect((await resolveAdultSession(token(), deps, NOW)).user?.isCurrent).toBe(true);
+  });
+  it("fails closed on provider or database outages", async () => {
+    const deps = io();
+    vi.mocked(deps.verify).mockRejectedValue(new Error("private provider message"));
+    expect(await resolveAdultSession(token(), deps, NOW)).toEqual({ status: "unavailable", user: null });
+    const other = io();
+    vi.mocked(other.accessRows).mockRejectedValue(new Error("private DB details"));
+    expect(await resolveAdultSession(token(), other, NOW)).toEqual({ status: "unavailable", user: null });
+  });
+  it("requires provider-confirmed email and ignores user-supplied verification metadata", async () => {
+    const getUser = vi.fn().mockResolvedValue({ data: { user: {
+      id: adult.auth_subject, email: adult.email, email_confirmed_at: null,
+      user_metadata: { email_verified: true, is_admin: true },
+    } }, error: null });
+    const client = { auth: { getUser } } as unknown as SupabaseClient;
+    expect(await verifyProviderIdentity(client, token())).toBeNull();
+    getUser.mockResolvedValue({ data: { user: {
+      id: adult.auth_subject, email: adult.email, email_confirmed_at: "2026-10-31T08:00:00Z",
+      user_metadata: { is_admin: true },
+    } }, error: null });
+    expect(await verifyProviderIdentity(client, token())).toEqual({ id: adult.auth_subject, email: adult.email });
+    expect(getUser).toHaveBeenCalledWith(token());
+  });
+});
+
+describe("verified-subject account provisioning", () => {
+  const identity = { id: adult.auth_subject, email: adult.email };
+  it("does not take over an existing email-only record after an insert collision", async () => {
+    const store: IdentityStore = { find: vi.fn().mockResolvedValue(null), insert: vi.fn().mockResolvedValue(null) };
+    expect(await ensureAdultIdentity(identity, store)).toBeNull();
+    expect(vi.mocked(store.find).mock.calls).toEqual([[identity.id], [identity.id]]);
+    expect(store.insert).toHaveBeenCalledWith(identity);
+  });
+  it("reuses an existing subject and tolerates only same-subject creation races", async () => {
+    const store: IdentityStore = {
+      find: vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce(adult),
+      insert: vi.fn().mockResolvedValue(null),
+    };
+    expect(await ensureAdultIdentity(identity, store)).toEqual(adult);
+    vi.mocked(store.find).mockResolvedValue(adult);
+    vi.mocked(store.insert).mockClear();
+    expect(await ensureAdultIdentity(identity, store)).toEqual(adult);
+    expect(store.insert).not.toHaveBeenCalled();
+  });
+});
+
+describe("auth request policy", () => {
+  it.each(["https://evil.test", "//evil.test", "/\\evil.test", "/%2f%2fevil.test", "/admin/blocks", "/auth/callback?token_hash=x",
+    "/checkout/stay-current", "/plan/other", "/planning"])(
+    "rejects unsafe or unsupported return paths: %s", (path) => expect(safeReturnPath(path)).toBe("/library"),
+  );
+  it("keeps supported paths but strips all query and fragment values", () => {
+    expect(safeReturnPath("/library/first-phone?answers=private#token")).toBe("/library/first-phone");
+    expect(safeReturnPath("/checkout/system")).toBe("/checkout/system");
+    expect(safeReturnPath("/plan?answers=private")).toBe("/plan");
+  });
+  it("requires an explicit HTTPS application origin in production", () => {
+    vi.stubEnv("NODE_ENV", "production"); vi.stubEnv("APP_URL", "http://localhost:3000");
+    expect(appOrigin()).toBeNull();
+    vi.stubEnv("APP_URL", "https://keepwise.example");
+    expect(appOrigin()).toBe("https://keepwise.example");
+    expect(cookieOptions(60)).toEqual({ httpOnly: true, sameSite: "lax", secure: true, path: "/", maxAge: 60 });
+  });
+  it("does not mistake decoding expiry for identity verification", () => {
+    expect(tokenExpiry(token())).toBe(NOW / 1000 + 3600);
+    expect(tokenExpiry("not-a-token")).toBeNull();
+  });
+});

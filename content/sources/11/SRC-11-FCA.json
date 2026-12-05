@@ -1,0 +1,31 @@
+{
+  "id": "SRC-11-FCA",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "firm-identity-and-permission"
+  ],
+  "url": "https://www.fca.org.uk/consumers/how-check-firm-individual-authorised",
+  "supportingSection": "How to check a firm and firm information and contact details",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-09-22",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "UK adult practice. See the cited section and the source's geographic conditions."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "344aaccd6d6f78f76965fb42cca528b0f618f2bd3658ee674823a873453cfcbc",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "FCA copyright. Reference only"
+}

@@ -1,0 +1,196 @@
+{
+  "content": {
+    "id": "SIM-13-A",
+    "track": 13,
+    "version": 1,
+    "title": "A fictional creator receives a sponsorship request",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "separate-sponsor-offer-from-action"
+    ],
+    "behaviours": [
+      "Separate the promised project from the requested disclosure and find an independent contact route."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You chose a next step for a fictional situation and saw the reason and what remains open.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Creating and earning online. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "minimise-exposure",
+        "sources": [
+          {
+            "id": "SRC-13-ICO",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "check-opportunity-independently",
+        "sources": [
+          {
+            "id": "SRC-13-MONEYHELPER",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "separate-sponsor-offer-from-action",
+        "caseId": "sponsorship-address-request",
+        "rationale": "An address is unnecessary while authority and terms are unknown.",
+        "acceptedAlternatives": [
+          "Check the independent contact",
+          "Decline without replying",
+          "Wait without disclosing"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "prompt": "A message offers to sponsor a paper-folding video. It gives a company name and asks for a reply with a home delivery address before sending any written terms. Choose the first step.",
+      "choices": [
+        {
+          "id": "accept",
+          "text": "Accept the offer as written",
+          "feedback": "The proposed work sounds plausible, but accepting now leaves the sender and terms open. You can pause and choose a separate check.",
+          "nextNodeId": "next",
+          "rationale": "A plausible offer and the sender’s authority are different questions.",
+          "kind": "repair"
+        },
+        {
+          "id": "terms",
+          "text": "Inspect what the terms would need to say",
+          "feedback": "Useful points are the exact deliverable, who pays whom and where the video can be used. There are no written terms yet.",
+          "nextNodeId": "next",
+          "rationale": "Identifying missing terms is useful before choosing what to do.",
+          "kind": "alternative"
+        },
+        {
+          "id": "independent",
+          "text": "Find the company’s contact details separately",
+          "feedback": "You can look for an official contact outside the message and ask whether the sender and offer are known.",
+          "nextNodeId": "next",
+          "rationale": "Independent contact can check authority without disclosure.",
+          "kind": "preferred"
+        },
+        {
+          "id": "address",
+          "text": "Send the home address first",
+          "feedback": "The address adds exposure before you know who is asking. Keep it out of your reply and pause before continuing.",
+          "nextNodeId": "next",
+          "rationale": "Disclosure is a separate choice from interest in the project.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "next",
+      "prompt": "The company’s public page exists. It lists a general contact but gives no information about this offer. What can you conclude?",
+      "choices": [
+        {
+          "id": "check",
+          "text": "Keep details private and check through that public contact",
+          "feedback": "Ask whether the specific person and terms are theirs. You can consider the offer after that answer and written terms.",
+          "nextNodeId": "checked-next-step",
+          "rationale": "A contact route independently obtained is a better way to check who made the offer.",
+          "kind": "preferred"
+        },
+        {
+          "id": "decline",
+          "text": "Decline and keep my details private",
+          "feedback": "You can leave an opportunity without sharing information or giving a reason.",
+          "nextNodeId": "checked-next-step",
+          "rationale": "Declining preserves control and is reasonable even if the opportunity later proves real.",
+          "kind": "alternative"
+        },
+        {
+          "id": "open",
+          "text": "Leave it pending because I still cannot confirm the sender",
+          "feedback": "That is a useful conclusion. Keep the offer pending and the address private while the question is open.",
+          "nextNodeId": "unclear",
+          "rationale": "An existing public page alone leaves the message unconfirmed.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "checked-next-step",
+      "prompt": "Practice complete",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You chose a next step or decline that leaves private details out. The offer would still need separate consideration.",
+      "assetIds": []
+    },
+    {
+      "id": "unclear",
+      "prompt": "Question still open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You identified the information gap. No details were shared and the practice did not determine whether the offer was genuine.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "checked-next-step",
+    "unclear"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time."
+}

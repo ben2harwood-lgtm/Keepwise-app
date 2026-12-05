@@ -1,0 +1,31 @@
+{
+  "id": "src-chrome-guest-history-scope",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "chrome-guest-history-scope"
+  ],
+  "url": "https://support.google.com/chrome/answer/6130773?hl=en-GB",
+  "supportingSection": "Browse Chrome as a guest on a computer; guest session limits",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "chrome-desktop",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Desktop Chrome where Guest profiles are available. Tablet and operating system behaviour may differ."
+      ]
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "3006a3e73bac8bb596cdedc4c485164dd193dd58145c9ff3e96ccce50a7dd79b",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}

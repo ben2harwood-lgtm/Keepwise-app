@@ -1,0 +1,179 @@
+/** Server-only auth integration. No shared mutable auth client or session cache. */
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { cookies } from "next/headers";
+import { unstable_noStore as noStore } from "next/cache";
+import { getDb } from "../db";
+import type { AccessUser } from "../access";
+import type { AdultIdentity } from "../household/contracts";
+import { appOrigin, SESSION_COOKIE, tokenExpiry } from "./policy";
+import { accessOpen, membershipAccessDays, membershipEndsAt } from "../membership";
+
+export interface VerifiedIdentity { id: string; email: string }
+export interface PurchaseAccessRow { user_id: string; tier: string; status: string; updates_until: string | null; purchased_at?: string | null }
+/** KW-A8D: a renewal payment (billing_intents, tier stay-current). Read only while MEMBERSHIP_ACCESS_DAYS is set. */
+export interface RenewalAccessRow { user_id: string; paid_at: string | null; refunded: boolean }
+export interface SubscriptionAccessRow { user_id: string; status: string; current_period_end: string | null }
+export type AdultSession =
+  | { status: "authenticated"; user: AccessUser; expiresAt: number }
+  | { status: "absent" | "expired" | "invalid" | "unlinked" | "unavailable"; user: null };
+export interface SessionIo {
+  verify(token: string): Promise<VerifiedIdentity | null>;
+  findAdult(subject: string): Promise<AdultIdentity | null>;
+  accessRows(userId: string): Promise<{ purchases: PurchaseAccessRow[]; subscriptions: SubscriptionAccessRow[]; renewals?: RenewalAccessRow[] }>;
+}
+export interface IdentityStore {
+  find(subject: string): Promise<AdultIdentity | null>;
+  insert(identity: VerifiedIdentity): Promise<AdultIdentity | null>;
+}
+
+function authConfig(): { url: string; key: string } | null {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key || !process.env.SUPABASE_SERVICE_ROLE_KEY || !appOrigin()) return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:" && !(process.env.NODE_ENV !== "production" &&
+        parsed.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname))) return null;
+    if (parsed.username || parsed.password || parsed.search || parsed.hash) return null;
+  } catch { return null; }
+  return { url, key };
+}
+export function authConfigured(): boolean { return authConfig() !== null; }
+
+/** Fresh anon-key client: verification must not mutate the cached service DB. */
+export function getAuthClient(): SupabaseClient | null {
+  const config = authConfig();
+  return config ? createAuthClient(config.url, config.key) : null;
+}
+
+const AUTH_REQUEST_TIMEOUT_MS = 8000;
+
+function createAuthClient(url: string, key: string, signal?: AbortSignal): SupabaseClient {
+  return createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    global: { fetch: (input, init) => {
+      const deadline = signal ?? AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS);
+      const requestSignal = init?.signal ? AbortSignal.any([deadline, init.signal]) : deadline;
+      return fetch(input, { ...init, cache: "no-store", signal: requestSignal });
+    } },
+  });
+}
+
+export async function verifyProviderIdentity(client: SupabaseClient, token: string): Promise<VerifiedIdentity | null> {
+  const { data, error } = await client.auth.getUser(token);
+  if (error) {
+    if (error.status && error.status < 500 && error.status !== 429) return null;
+    throw new Error("auth_unavailable");
+  }
+  const user = data.user;
+  if (!user?.id || !user.email || !user.email_confirmed_at || user.is_anonymous) return null;
+  return { id: user.id, email: user.email };
+}
+
+/** Never claim a legacy app row by matching email, including on insert conflict. */
+export async function ensureAdultIdentity(identity: VerifiedIdentity, store: IdentityStore): Promise<AdultIdentity | null> {
+  const existing = await store.find(identity.id);
+  if (existing) return existing.auth_subject === identity.id ? existing : null;
+  const created = await store.insert(identity);
+  if (created) return created.auth_subject === identity.id ? created : null;
+  // Handles only a concurrent creation of THIS subject, not an email collision.
+  const concurrent = await store.find(identity.id);
+  return concurrent?.auth_subject === identity.id ? concurrent : null;
+}
+
+export function identityStore(db: SupabaseClient): IdentityStore {
+  return {
+    async find(subject) {
+      const result = await db.from("users").select("id,auth_subject,email,is_admin").eq("auth_subject", subject).maybeSingle();
+      if (result.error) throw new Error("identity_unavailable");
+      return result.data as AdultIdentity | null;
+    },
+    async insert(identity) {
+      const result = await db.from("users").insert({
+        auth_subject: identity.id, email: identity.email, is_admin: false, marketing_consent: false,
+      }).select("id,auth_subject,email,is_admin").single();
+      if (result.error) {
+        if (result.error.code === "23505") return null;
+        throw new Error("identity_unavailable");
+      }
+      return result.data as AdultIdentity;
+    },
+  };
+}
+
+function currentDay(value: string | null, today: string): boolean {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value && value >= today;
+}
+
+/** Testable boundary used by actual request reads, with no cookie/JWT authority. */
+export async function resolveAdultSession(token: string | null | undefined, io: SessionIo, now = Date.now()): Promise<AdultSession> {
+  if (!token) return { status: "absent", user: null };
+  const expiry = tokenExpiry(token);
+  if (expiry === null) return { status: "invalid", user: null };
+  if (expiry * 1000 <= now) return { status: "expired", user: null };
+  try {
+    const verified = await io.verify(token);
+    if (!verified) return { status: "invalid", user: null };
+    const adult = await io.findAdult(verified.id);
+    if (!adult) return { status: "unlinked", user: null };
+    if (adult.auth_subject !== verified.id) return { status: "invalid", user: null };
+    const rows = await io.accessRows(adult.id);
+    const purchases = rows.purchases.filter((p) => p.user_id === adult.id && p.tier === "system" && p.status === "paid");
+    const hasPaidPurchase = purchases.length > 0;
+    const today = new Date(now).toISOString().slice(0, 10);
+    // KW-A8D: with MEMBERSHIP_ACCESS_DAYS unset there is no end and nothing below changes.
+    const days = membershipAccessDays();
+    const accessEndsAt = hasPaidPurchase && days !== null ? membershipEndsAt([
+      ...purchases.map((p) => p.purchased_at),
+      ...(rows.renewals ?? []).filter((r) => r.user_id === adult.id && !r.refunded && r.paid_at).map((r) => r.paid_at),
+    ], days) : null;
+    const isCurrent = hasPaidPurchase && accessOpen(accessEndsAt, now) && (purchases.some((p) => currentDay(p.updates_until, today)) ||
+      rows.subscriptions.some((s) => s.user_id === adult.id && s.status === "active" &&
+        s.current_period_end !== null && Date.parse(s.current_period_end) > now));
+    return { status: "authenticated", expiresAt: expiry, user: {
+      id: adult.id, email: verified.email, isAdmin: adult.is_admin === true, hasPaidPurchase, isCurrent,
+      ...(days !== null ? { accessEndsAt } : {}),
+    } };
+  } catch { return { status: "unavailable", user: null }; }
+}
+
+export async function getAdultSession(): Promise<AdultSession> {
+  if (!authConfigured()) return { status: "unavailable", user: null };
+  try {
+    noStore();
+    const token = (await cookies()).get(SESSION_COOKIE)?.value;
+    const client = getAuthClient();
+    const db = getDb();
+    if (!client || !db) return { status: "unavailable", user: null };
+    const store = identityStore(db);
+    return await resolveAdultSession(token, {
+      verify: (jwt) => verifyProviderIdentity(client, jwt),
+      findAdult: store.find,
+      async accessRows(userId) {
+        const ends = membershipAccessDays() !== null;
+        const [purchases, subscriptions, renewals] = await Promise.all([
+          db.from("purchases").select(ends ? "user_id,tier,status,updates_until,purchased_at" : "user_id,tier,status,updates_until").eq("user_id", userId).eq("tier", "system").eq("status", "paid"),
+          db.from("subscriptions").select("user_id,status,current_period_end").eq("user_id", userId),
+          ends ? db.from("billing_intents").select("user_id,paid_at,refunded").eq("user_id", userId).eq("tier", "stay-current") : null,
+        ]);
+        if (purchases.error || subscriptions.error || renewals?.error) throw new Error("access_unavailable");
+        return { purchases: (purchases.data ?? []) as unknown as PurchaseAccessRow[], subscriptions: subscriptions.data ?? [],
+          ...(renewals ? { renewals: (renewals.data ?? []) as RenewalAccessRow[] } : {}) };
+      },
+    });
+  } catch { return { status: "unavailable", user: null }; }
+}
+
+/** Clears browser access separately; provider revocation is best-effort. */
+export async function revokeProviderSession(token: string | undefined): Promise<void> {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!token || !url || !key) return;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 1500);
+  try { await createAuthClient(url, key, controller.signal).auth.admin.signOut(token, "local"); }
+  catch { /* local logout still completes */ }
+  finally { clearTimeout(timeout); }
+}

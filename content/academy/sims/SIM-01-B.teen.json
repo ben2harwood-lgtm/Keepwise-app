@@ -1,0 +1,227 @@
+{
+  "content": {
+    "id": "SIM-01-B",
+    "track": 1,
+    "version": 1,
+    "title": "Real but unfamiliar message",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "check-unfamiliar-update-proportionately"
+    ],
+    "behaviours": [
+      "Choose a check that can resolve the practical room question and keep the source of the inbound message open."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You practised checking an unfamiliar claim or leaving it open. This exercise covers a fictional event only.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "For ages 14–17, self-directed or adult-facilitated at the learner’s choice. Age guides the examples only.",
+          "Use the fictional practice material. Pause, skip or leave at any point.",
+          "Low-stakes logistics. All channels in the story are fictional and inert."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "claim-needs-evidence",
+        "sources": [
+          {
+            "id": "SRC-01-DFE",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "independent-channel",
+        "sources": [
+          {
+            "id": "SRC-01-NCSC",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "check-unfamiliar-update-proportionately",
+        "caseId": "check",
+        "rationale": "A known organiser notice confirms only the matched session. A same-thread reply remains dependent on the inbound source.",
+        "acceptedAlternatives": [
+          "Ask the known organiser independently.",
+          "Wait when the trusted source is unavailable."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Reopen when official guidance, supported scope or the activity changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "notice",
+  "nodes": [
+    {
+      "id": "notice",
+      "prompt": "An unfamiliar note says, “The drawing club is in the side room today.” It leaves out which session. You were expecting the event. The sender looks unfamiliar. What do you choose?",
+      "choices": [
+        {
+          "id": "discard-all",
+          "text": "Delete all unfamiliar notices.",
+          "feedback": "Pausing makes sense. You might miss a genuine change if you discard every unfamiliar note.",
+          "nextNodeId": "reconsider",
+          "rationale": "Learner can repair blanket distrust without being expected to trust the thread.",
+          "kind": "repair"
+        },
+        {
+          "id": "reply-here",
+          "text": "Ask for more information in the same thread.",
+          "feedback": "A reply here would come through the same channel. Try a source you already know.",
+          "nextNodeId": "reconsider",
+          "rationale": "The same thread cannot independently confirm its own claim.",
+          "kind": "repair"
+        },
+        {
+          "id": "known-route",
+          "text": "Look in the club organiser’s usual notice board.",
+          "feedback": "This route is known from before the note. See what it says about this session.",
+          "nextNodeId": "check",
+          "rationale": "Check a source with responsibility for the event.",
+          "kind": "preferred"
+        },
+        {
+          "id": "wait",
+          "text": "Leave the change open for now.",
+          "feedback": "Waiting is reasonable if you have time to check before travelling.",
+          "nextNodeId": "open",
+          "rationale": "A low-stakes question can stay open without treating either message as a scam.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "reconsider",
+      "prompt": "You still want to know where to go. The original message remains uncertain.",
+      "choices": [
+        {
+          "id": "try-known-route",
+          "text": "Look in the club organiser’s usual notice board.",
+          "feedback": "The familiar source gives you something you can compare with the note.",
+          "nextNodeId": "check",
+          "rationale": "An independent route can answer the venue question without a reply.",
+          "kind": "repair"
+        },
+        {
+          "id": "try-later",
+          "text": "Wait and ask the established organiser separately later.",
+          "feedback": "You have a plan for checking. For now the room is still unknown.",
+          "nextNodeId": "open",
+          "rationale": "Delaying without claiming certainty is proportionate.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "check",
+      "prompt": "The exercise shows this fictional information from the club organiser’s usual notice board. The notice for today’s drawing club names your session and the side room.",
+      "choices": [
+        {
+          "id": "scope",
+          "text": "Use it for this session and leave the sender’s identity open.",
+          "feedback": "You checked the event details through an appropriate source. The original sender can remain unknown.",
+          "nextNodeId": "completed",
+          "rationale": "A current independent notice for the same session resolves the practical question.",
+          "kind": "preferred"
+        },
+        {
+          "id": "everything-confirmed",
+          "text": "Assume all future notes from this sender can be trusted.",
+          "feedback": "One independently supported change gives you information about this session. A future note will have its own context.",
+          "nextNodeId": "open",
+          "rationale": "This choice overstates what the check supports.",
+          "kind": "repair"
+        },
+        {
+          "id": "another-check",
+          "text": "Leave it open and ask the known organiser directly.",
+          "feedback": "Asking separately is reasonable if you still need context. For now you are waiting for your next check.",
+          "nextNodeId": "open",
+          "rationale": "A learner can seek extra confidence without treating the unfamiliar sender as malicious.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "completed",
+      "prompt": "Room change supported",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "The normal organiser route supports the change for this session. This finding says nothing about other messages.",
+      "assetIds": []
+    },
+    {
+      "id": "open",
+      "prompt": "Decision left open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "The practice ends with more checking still possible. Use your established organiser route if the detail matters.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "completed",
+    "open"
+  ],
+  "maxDepth": 3,
+  "replay": "allowed",
+  "notice": "Made-up messages. Read or listen, pick an option or leave. No reply or contact is sent."
+}

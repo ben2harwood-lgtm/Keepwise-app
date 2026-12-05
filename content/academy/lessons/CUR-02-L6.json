@@ -1,0 +1,143 @@
+{
+  "content": {
+    "id": "CUR-02-L6",
+    "version": 1,
+    "track": 2,
+    "title": "Agree schoolwork and family use",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-02-L6-OBJ"
+    ],
+    "behaviours": [
+      "Find the current rule for the assignment and describe permitted AI help honestly."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-02-L5",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The adult has practised the named skill with the supplied example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice.",
+          "School or assessment-centre rules govern the actual task."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "AI-SCHOOL-TASK-PERMISSION",
+        "sources": [
+          {
+            "id": "SRC-02-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-JCQ",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "AI-SCHOOL-ACKNOWLEDGEMENT",
+        "sources": [
+          {
+            "id": "SRC-02-JCQ",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "AI-USE-MINIMISE-IDENTIFIERS",
+        "sources": [
+          {
+            "id": "SRC-02-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-02-L6-OBJ",
+        "caseId": "CUR-02-L6-TRANSFER",
+        "rationale": "Say what the tool contributed to planning and how you used it. Follow the actual format and evidence requirements for the task. Acknowledging use cannot make prohibited help permissible.",
+        "acceptedAlternatives": [
+          "Describe the headings and how they were used.",
+          "Ask the teacher about the format if instructions are unclear."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "CUR-02-L5-OBJ"
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication",
+      "privacy"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-02-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Use the current instructions for the particular task. Homework, a practice exercise and qualification coursework can have different rules. If the rule is unclear, start independently and ask the teacher or centre before using AI.",
+    "Where help is allowed, keep your own thinking in the work and follow the stated acknowledgement and evidence rules. Keep any required school records within the school’s process."
+  ],
+  "do": [
+    "Pick an independent first step and say how you would ask the teacher about the exact assignment.",
+    "Write a fictional acknowledgement only for help the sample task allows."
+  ],
+  "output": "A practice decision showing the task rule, first step and acknowledgement when required.",
+  "examples": [
+    {
+      "objectiveId": "CUR-02-L6-OBJ",
+      "example": "An invented class task permits one revision question but bars AI-generated text in the response. It asks the learner to state what help they used.",
+      "feedback": "Try the question independently. A plain acknowledgement could say ‘I used the permitted tool to generate one revision question. I answered it and wrote the response myself.’ Use the actual format the teacher specifies."
+    }
+  ],
+  "activity": "A fictional brief lets you use a hint in ordinary practice. A new assessed task says nothing about hints. Choose whether to reuse the old permission or ask first.",
+  "feedback": "Check the assessed task’s rule. While you wait, outline a first idea yourself or use a method already permitted for that task.",
+  "actionId": null,
+  "missionId": "MIS-02-A",
+  "transcript": "Use the current instructions for the particular task. Homework, a practice exercise and qualification coursework can have different rules. If the rule is unclear, start independently and ask the teacher or centre before using AI.\n\nWhere help is allowed, keep your own thinking in the work and follow the stated acknowledgement and evidence rules. Keep any required school records within the school’s process.\n\nFirst example. An invented class task permits one revision question but bars AI-generated text in the response. It asks the learner to state what help they used.\n\nTry the question independently. A plain acknowledgement could say ‘I used the permitted tool to generate one revision question. I answered it and wrote the response myself.’ Use the actual format the teacher specifies.\n\nYour turn. A fictional brief lets you use a hint in ordinary practice. A new assessed task says nothing about hints. Choose whether to reuse the old permission or ask first.\n\nPause to decide. Check the assessed task’s rule. While you wait, outline a first idea yourself or use a method already permitted for that task.\n\nTake one action. Pick an independent first step and say how you would ask the teacher about the exact assignment. Write a fictional acknowledgement only for help the sample task allows.",
+  "print": "Agree schoolwork and family use\n\nUse the current instructions for the particular task. Homework, a practice exercise and qualification coursework can have different rules. If the rule is unclear, start independently and ask the teacher or centre before using AI.\n\nWhere help is allowed, keep your own thinking in the work and follow the stated acknowledgement and evidence rules. Keep any required school records within the school’s process.\n\nFirst example. An invented class task permits one revision question but bars AI-generated text in the response. It asks the learner to state what help they used.\n\nTry the question independently. A plain acknowledgement could say ‘I used the permitted tool to generate one revision question. I answered it and wrote the response myself.’ Use the actual format the teacher specifies.\n\nYour turn. A fictional brief lets you use a hint in ordinary practice. A new assessed task says nothing about hints. Choose whether to reuse the old permission or ask first.\n\nAfter you decide. Check the assessed task’s rule. While you wait, outline a first idea yourself or use a method already permitted for that task.\n\nPractical action. Pick an independent first step and say how you would ask the teacher about the exact assignment. Write a fictional acknowledgement only for help the sample task allows.\n\nTakeaway. A practice decision showing the task rule, first step and acknowledgement when required.\n\nTry a fresh example another day. A fictional teacher allows a tool for planning and asks learners to state how it helped. The learner used three suggested headings and wrote their own paragraphs. What should they disclose?\n\nCheck your reasoning after you decide. Say what the tool contributed to planning and how you used it. Follow the actual format and evidence requirements for the task. Acknowledging use cannot make prohibited help permissible."
+}

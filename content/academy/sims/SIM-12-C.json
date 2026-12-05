@@ -1,0 +1,214 @@
+{
+  "content": {
+    "id": "SIM-12-C",
+    "version": 1,
+    "track": 12,
+    "title": "The usual helper is unavailable",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "SIM-12-C.use-a-limited-fallback"
+    ],
+    "behaviours": [
+      "Choose a feasible fallback while leaving access and secrets with the adult."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed a fictional decision path and saw its written feedback.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "official-account-recovery",
+        "sources": [
+          {
+            "id": "SRC-12-RECOVER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "codes-stay-private",
+        "sources": [
+          {
+            "id": "SRC-12-CODES",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "choice-and-privacy",
+        "sources": [
+          {
+            "id": "SRC-12-CONSENT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "SIM-12-C.use-a-limited-fallback",
+        "caseId": "SIM-12-C.lost-phone-on-trip",
+        "rationale": "The fallback should be reachable without the original phone or helper and without sharing credentials.",
+        "acceptedAlternatives": [
+          "Go to official account support from another trusted device.",
+          "Ask the agreed backup contact to help locate instructions while the adult handles sign-in."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck official links and jurisdiction routing monthly and after a provider or reporting change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "account-recovery",
+        "url": "https://www.ncsc.gov.uk/section/respond-recover/hacked-accounts",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For unusual activity or lost access, go directly to the provider's official recovery process.",
+        "free": true
+      }
+    ]
+  },
+  "startNodeId": "trip",
+  "nodes": [
+    {
+      "id": "trip",
+      "prompt": "On a fictional trip, an adult misplaces a phone and cannot reach their usual helper. They have a preparedness card and another trusted device. Choose a next step.",
+      "choices": [
+        {
+          "id": "wait",
+          "text": "Wait for the usual helper without checking the card",
+          "feedback": "Waiting can be reasonable for a routine task. The card offers a route if account access is needed before the helper returns.",
+          "nextNodeId": "options",
+          "rationale": "The only route chosen so far is currently unavailable.",
+          "kind": "uncertain"
+        },
+        {
+          "id": "passwords",
+          "text": "Share passwords with the family group",
+          "feedback": "The account owner can use official recovery. The family can help find the route while credentials stay private.",
+          "nextNodeId": "options",
+          "rationale": "Sending credentials gives more access than locating guidance requires.",
+          "kind": "repair"
+        },
+        {
+          "id": "backup",
+          "text": "Use the agreed backup and official provider route",
+          "feedback": "This uses the plan the adult chose. Decide what each person needs to know.",
+          "nextNodeId": "options",
+          "rationale": "The option is available without the lost device or the usual helper.",
+          "kind": "preferred"
+        },
+        {
+          "id": "open-access",
+          "text": "Offer open access to anyone who can help",
+          "feedback": "Ask for one specific kind of help, such as finding the official support page.",
+          "nextNodeId": "options",
+          "rationale": "Open access exceeds the goal of finding the next step.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "options",
+      "prompt": "The backup contact can talk the adult through finding the provider's support page. The adult can also do it alone.",
+      "choices": [
+        {
+          "id": "together",
+          "text": "Ask the backup contact to talk through the public steps",
+          "feedback": "The adult still decides what to do and keeps passwords and codes private.",
+          "nextNodeId": "complete",
+          "rationale": "The help is limited to navigation.",
+          "kind": "preferred"
+        },
+        {
+          "id": "self",
+          "text": "Use the provider's official support route directly",
+          "feedback": "Use the official help page from a trusted device and follow its instructions for the actual service.",
+          "nextNodeId": "complete",
+          "rationale": "A helper is optional when the adult can reach the provider.",
+          "kind": "alternative"
+        },
+        {
+          "id": "unavailable",
+          "text": "Pause because I cannot establish the official route",
+          "feedback": "Keep the account information private. Use the NCSC guidance to find the type of help you need.",
+          "nextNodeId": "help",
+          "rationale": "When the source is uncertain, stopping avoids disclosure to an unknown contact.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "complete",
+      "prompt": "A usable backup path",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You chose a route the adult can use without the usual helper. The exercise did not access any account.",
+      "assetIds": []
+    },
+    {
+      "id": "help",
+      "prompt": "Pause and use official guidance",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "If this resembles a real account-access problem, open the NCSC resource or the affected provider's official help.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "complete",
+    "help"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional text-only practice. You can skip or stop. If the topic feels close to a real situation, use the official route instead of entering details."
+}

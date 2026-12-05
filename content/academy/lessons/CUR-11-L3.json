@@ -1,0 +1,120 @@
+{
+  "content": {
+    "id": "CUR-11-L3",
+    "version": 1,
+    "track": 11,
+    "title": "Check job and rental opportunities",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-11-L3.check-conditions"
+    ],
+    "behaviours": [
+      "Choose an appropriate independent route before sharing a document or paying an upfront fee."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed the fictional practice and explained one next step.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "job-process",
+        "sources": [
+          {
+            "id": "SRC-11-JOBS",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "rental-viewing",
+        "sources": [
+          {
+            "id": "SRC-11-RENTAL",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-11-L3.check-conditions",
+        "caseId": "CUR-11-L3.application-or-viewing",
+        "rationale": "The employer's independently found recruitment team can check the vacancy and the process. A separate listing search and in-person viewing address the rental. Both stay paused while an upfront demand or document route is unexplained.",
+        "acceptedAlternatives": [
+          "Use an independently reached recruitment portal or leave the application paused.",
+          "Ask a trusted person to attend the viewing or seek housing guidance through the university or employer."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck after a relevant source or service change and before publication.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Start with the goal of the application. A public profile could show sample artwork without listing regular activities or private contact information. A public portfolio and a request to submit identity documents are separate decisions.",
+    "For the job, find the organisation through a route you establish independently. Ask its recruitment team whether the vacancy, sender and check are part of its process. An upfront request can be a reason to pause. A check can be genuine, so ask who runs it and where the official instructions are before sending documents or money.",
+    "For the rental, check the listing outside the original message and arrange an in-person viewing before signing or paying. Someone you trust can view it on your behalf. If that is difficult, for example when moving from abroad, seek the institution's housing guidance and keep the decision on hold."
+  ],
+  "do": [
+    "Say one thing a fictional applicant could put in a public portfolio and one thing to leave private.",
+    "For each offer, name the evidence you would look for, the independent route you would use and what could make you stop."
+  ],
+  "output": "A recruitment check and a rental check, each with one reason to pause.",
+  "examples": [
+    {
+      "objectiveId": "CUR-11-L3.check-conditions",
+      "example": "A recruiter asks for an ID image and a processing fee by the end of the day. A separate rental listing asks for a holding payment before anyone can view it.",
+      "feedback": "The employer's independently found recruitment team can check the vacancy and the process. A separate listing search and in-person viewing address the rental. Both stay paused while an upfront demand or document route is unexplained."
+    }
+  ],
+  "activity": "Say or write two next steps. Start one with ‘For the job, I would check…’ and one with ‘For the rental, I would check…’. Make one of the answers ‘I would wait’ if you lack an independent route.",
+  "feedback": "The employer's independently found recruitment team can check the vacancy and the process. A separate listing search and in-person viewing address the rental. Both stay paused while an upfront demand or document route is unexplained.",
+  "actionId": "academy.purchase-verification-worksheet",
+  "missionId": "MIS-11-A",
+  "transcript": "Check job and rental opportunities\n\nStart with the goal of the application. A public profile could show sample artwork without listing regular activities or private contact information. A public portfolio and a request to submit identity documents are separate decisions.\n\nFor the job, find the organisation through a route you establish independently. Ask its recruitment team whether the vacancy, sender and check are part of its process. An upfront request can be a reason to pause. A check can be genuine, so ask who runs it and where the official instructions are before sending documents or money.\n\nFor the rental, check the listing outside the original message and arrange an in-person viewing before signing or paying. Someone you trust can view it on your behalf. If that is difficult, for example when moving from abroad, seek the institution's housing guidance and keep the decision on hold.\n\nExample. A recruiter asks for an ID image and a processing fee by the end of the day. A separate rental listing asks for a holding payment before anyone can view it.\n\nPractice. Say or write two next steps. Start one with ‘For the job, I would check…’ and one with ‘For the rental, I would check…’. Make one of the answers ‘I would wait’ if you lack an independent route.\n\nFeedback. The employer's independently found recruitment team can check the vacancy and the process. A separate listing search and in-person viewing address the rental. Both stay paused while an upfront demand or document route is unexplained.\n\nTry it. Say one thing a fictional applicant could put in a public portfolio and one thing to leave private. For each offer, name the evidence you would look for, the independent route you would use and what could make you stop.\n\nOutput. A recruitment check and a rental check, each with one reason to pause.",
+  "print": "Check job and rental opportunities\n\nIdea. Start with the goal of the application. A public profile could show sample artwork without listing regular activities or private contact information. A public portfolio and a request to submit identity documents are separate decisions. For the job, find the organisation through a route you establish independently. Ask its recruitment team whether the vacancy, sender and check are part of its process. An upfront request can be a reason to pause. A check can be genuine, so ask who runs it and where the official instructions are before sending documents or money. For the rental, check the listing outside the original message and arrange an in-person viewing before signing or paying. Someone you trust can view it on your behalf. If that is difficult, for example when moving from abroad, seek the institution's housing guidance and keep the decision on hold.\n\nExample. A recruiter asks for an ID image and a processing fee by the end of the day. A separate rental listing asks for a holding payment before anyone can view it.\n\nPractice. Say or write two next steps. Start one with ‘For the job, I would check…’ and one with ‘For the rental, I would check…’. Make one of the answers ‘I would wait’ if you lack an independent route.\n\n1. Say one thing a fictional applicant could put in a public portfolio and one thing to leave private.\n\n2. For each offer, name the evidence you would look for, the independent route you would use and what could make you stop.\n\nCheck your answer. The employer's independently found recruitment team can check the vacancy and the process. A separate listing search and in-person viewing address the rental. Both stay paused while an upfront demand or document route is unexplained.\n\nOutput. A recruitment check and a rental check, each with one reason to pause."
+}

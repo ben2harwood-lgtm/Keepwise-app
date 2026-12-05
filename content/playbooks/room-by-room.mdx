@@ -1,0 +1,103 @@
+---
+title: "Room-by-room setup — the home layer"
+type: module
+slug: room-by-room
+summary: "The shared devices that quietly go online — router, tablet, console, smart TV, speaker — set deliberately rather than left on out-of-the-box defaults."
+ageBands: []
+platforms: []
+topics: ["home","device","network","setup"]
+group: ""
+order: 33
+updatedAt: "2026-06-21"
+sources: ["Ofcom","gov.uk"]
+---
+
+The app-by-app guides cover the phone in a pocket. This one covers everything else — the kit that sits in your rooms and connects throughout the day: the router, the shared tablet, the console, the smart TV, the speaker on the counter. None of these has a "parent" their setup tells you to add, so they tend to get missed. This is a calm walk through the house so the shared layer is set the way you'd choose rather than the way it shipped.
+
+One note that runs through the whole library: menus move. Makes and models vary, and settings get renamed and relocated. Where a path below doesn't match your screen, search the setting name in the device's app or use its official help. None of this is a guarantee — it reduces the obvious gaps and works best alongside the conversations, not instead of them.
+
+Do this in roughly this order, most leverage first: the router governs the whole house, so start there, then the shared tablet, then console, smart TV and speaker in any order.
+
+## The router — your home broadband
+
+The router is the one device every other device talks to, which makes it the natural backstop when an individual app's controls are bypassed. Two layers live here.
+
+- **Provider filters.** All the major UK providers offer free, account-level parental controls and family filters — Sky Broadband Shield, BT, TalkTalk HomeSafe, Virgin Media Web Safe and similar. These are set at the account level under the broadband filtering commitments. They are presented by default but can be switched off, so it's worth confirming yours is on.
+- **Router controls.** Many routers and mesh systems have their own app with per-device pause, schedules and category filters. Look for a section named *Family*, *Parental controls*, *Profiles* or *Devices*.
+
+Worth setting:
+
+- **SafeSearch network-wide**, so explicit results are filtered in search regardless of device. Some routers and providers do this for you; some use a family-filtering DNS. Locking it at the network level means it holds on the shared tablet and TV browser too.
+- **An overnight schedule** that pauses internet to chosen devices, catching the late-night pattern without nightly policing.
+- **A device profile per child**, if supported, so phone, tablet and console pause together.
+- **The admin password.** Change it from the sticker default, and don't reuse the Wi-Fi password — otherwise the controls can simply be logged in and switched off.
+
+The honest limit: network filtering only applies on your home Wi-Fi, not on mobile data or a friend's network, and a VPN can route around it. The device layer matters too — see [Broadband and router](/library/platforms/broadband-router). Ofcom frames network filters as one layer among several.
+
+## The shared tablet
+
+The device most likely to be picked up by a five-year-old and a fifteen-year-old on the same afternoon. The most useful idea is to stop treating it as one device for everyone and give it separate profiles or a child mode.
+
+- **iPad** has no full multi-user profiles, so use a child's Apple Account in Family Sharing with **Screen Time** locked by a passcode, **Guided Access** for a young child on one app, and **Content & Privacy Restrictions** for web level and install approval.
+- **Android tablets** handle this more directly: a supervised Google Account with [Google Family Link](/library/platforms/google-family-link), or a restricted profile or *Kids Space* with its own approved apps.
+- **Amazon Fire tablets** have **Amazon Kids** built in — per-child profiles, age filters and time limits from the *Parent Dashboard*.
+
+On any shared tablet: set the browser's SafeSearch as a second layer, require approval for installs and in-app purchases, and decide where the tablet sleeps.
+
+## The games console
+
+Modern consoles all have a proper family system, usually managed from a phone app rather than the console. As with the tablet, the goal is a child account with its own limits.
+
+- **PlayStation** — set up a family with you as manager, then manage play-time, age levels, communication and a spending limit from the app.
+- **Xbox** — the Family Settings app covers screen time, content filters, who they communicate with, and spending approval.
+- **Nintendo Switch** — the Parental Controls app sets play-time limits, software age restrictions and social controls.
+
+Worth setting on any console:
+
+- **Age level for games.** This filters by PEGI rating — the UK's statutory games age-rating system, administered by the Games Rating Authority (GRA), formerly the Video Standards Council — so titles above your child's age don't launch on their account.
+- **Communication** — decide whether they chat with everyone, friends only or no one. Open chat with strangers is the part most worth a deliberate choice.
+- **Spending controls** and a **play-time schedule**, set from the app.
+- **In-game platforms have their own controls.** Roblox sits inside its own account. In 2026 Roblox introduced age-based account types — Roblox Kids (5–8) and Roblox Select (9–15) — with age estimation and expanded parental controls through age 15, so set Roblox's own age and controls as well. See [Game consoles](/library/platforms/game-consoles).
+
+The console controls govern the console account, not a child on an adult profile — keep the adult password to yourself and lean on the router schedule overnight.
+
+## The smart TV and streaming sticks
+
+A smart TV and the sticks plugged into it are several things at once: streaming apps, an app store and often a browser. Each layer has its own controls and they don't talk to each other — a PIN on the TV doesn't set one inside Netflix.
+
+On the device itself, look in *Settings* for *Parental controls*, *Restrictions* or a *PIN* to lock the app store, restrict by content rating, and set up a kids profile where offered.
+
+Inside each streaming app — the bit most often missed — Netflix, Disney+, Prime Video and the UK broadcasters each have their own profiles, maturity levels and PINs, set in that app rather than on the TV. Create a kids profile in each service, set the maturity rating per profile, lock adult profiles with a PIN, and check autoplay. For YouTube on the TV, the realistic controls are **YouTube Kids** for under-13s or a supervised account — see [YouTube](/library/platforms/youtube).
+
+## The smart speaker
+
+An Alexa, Google or Apple speaker is a microphone, music player, shopping channel and answers machine anyone can use by speaking. The two things worth setting are what it plays or answers for a child and whether it can spend money.
+
+- **Alexa / Echo** — in the Alexa app, set the explicit-language filter, a child profile or **Amazon Kids**, and turn off or confirm voice purchasing.
+- **Google / Nest** — managed through Family Link and Google Home: a child voice profile, content filters for music, video and news, and purchase confirmation.
+- **Apple HomePod** — Siri follows the device's Screen Time and Content & Privacy Restrictions; there's no separate panel.
+
+On any speaker: turn off or lock voice purchasing, set the explicit-content filter, and know where the physical mute button is.
+
+## The ten-minute walk-round
+
+1. **Router** — provider filter confirmed on; SafeSearch network-wide; overnight schedule; admin password changed.
+2. **Shared tablet** — child profile or kids mode; installs and purchases need approval; SafeSearch on.
+3. **Console** — child account; PEGI age level; chat and spending decided; play-time schedule.
+4. **Smart TV** — PIN on the app store and adult profiles; kids profile and maturity level in each app.
+5. **Smart speaker** — voice purchasing off or locked; explicit-content filter on.
+
+Then leave it for a term. Firmware updates and new features move things, so a short re-check each school term keeps it current. The two things that quietly undo a home setup are an unchanged admin password and a device that migrates into a bedroom overnight.
+
+## If something has already gone wrong
+
+This walkthrough isn't the place for an acute situation. In immediate danger, call **999**. Report online child sexual abuse or grooming to **CEOP** at [ceop.police.uk/ceop-reporting](https://www.ceop.police.uk/ceop-reporting/). To get a nude image of an under-18 removed, use **Report Remove** at [childline.org.uk](https://www.childline.org.uk). For advice, the **NSPCC helpline** is **0808 800 5000** (Mon–Fri 10–4), and **Childline** is free on **0800 1111**.
+
+For acute situations, see the [emergency signpost](/emergency).
+
+## Related guides
+
+- [Broadband and router](/library/platforms/broadband-router)
+- [Game consoles](/library/platforms/game-consoles)
+- [Google Family Link](/library/platforms/google-family-link)
+- [YouTube](/library/platforms/youtube)

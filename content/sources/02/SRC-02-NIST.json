@@ -1,0 +1,33 @@
+{
+  "id": "SRC-02-NIST",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "AI-OUTPUT-CAN-BE-WRONG",
+    "AI-SOURCES-NEED-CHECKING",
+    "AI-USE-MINIMISE-IDENTIFIERS",
+    "AI-USE-ACCOUNTABLE-EXPERTISE"
+  ],
+  "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+  "supportingSection": "NIST AI 600-1. Sections 2.2 Confabulation, 2.4 Data Privacy, and 2.7 Human-AI Configuration.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2024-07-26",
+  "applicability": [
+    {
+      "platform": "browser",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "General model behaviour and limits. Coverage varies by tool and task."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "NIST report linked as a reference. No source assets reproduced."
+}

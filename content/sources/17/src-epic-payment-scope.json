@@ -1,0 +1,31 @@
+{
+  "id": "src-epic-payment-scope",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "epic-payment-scope"
+  ],
+  "url": "https://safety.epicgames.com/parental-controls",
+  "supportingSection": "Purchasing restrictions: Require a PIN for Epic Games Payments",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "epic-games",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Scope of the Epic payment PIN. This source does not supply prices or rules for other stores."
+      ]
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "43c647778af0a86d681ca335e80eaf543d725bb11f01a16438933e8620cd2c00",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}

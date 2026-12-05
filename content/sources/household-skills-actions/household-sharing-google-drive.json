@@ -1,0 +1,27 @@
+{
+  "id": "household-sharing-google-drive",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "kw131-link-and-named-access"
+  ],
+  "url": "https://support.google.com/drive/answer/7166529?hl=en-GB",
+  "supportingSection": "Share and manage access. The official guide distinguishes explicit recipients from access for any person who has the link, and explains folder permission inheritance.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "d807b6bbfe550256f4e495b7e37fcd8ff6e2484a68aa4a1f609a4ee87a3c2761",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary source linked with an original summary."
+}

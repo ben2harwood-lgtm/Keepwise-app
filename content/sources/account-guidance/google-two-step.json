@@ -1,0 +1,28 @@
+{
+  "id": "google-two-step",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/accounts/answer/185839?hl=en-GB",
+  "supportingSection": "Turn on 2-Step Verification",
+  "claims": [
+    "google-two-step-setup"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "22293e14a011913d33d11d39248c770c90c9bdfaf2e652d97ed828f90d336828",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

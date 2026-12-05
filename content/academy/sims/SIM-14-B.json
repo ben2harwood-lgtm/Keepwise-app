@@ -1,0 +1,178 @@
+{
+  "content": {
+    "id": "SIM-14-B",
+    "track": 14,
+    "version": 1,
+    "title": "A fake assistant plans an outing with varied permissions",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "separate-page-content-from-authority"
+    ],
+    "behaviours": [
+      "Choose the least access for the pretend task and refuse an unrelated action suggested by the source."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You chose a next step for a fictional situation and saw the reason and what remains open.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "AI companions and delegated actions. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "external-content-is-not-authority",
+        "sources": [
+          {
+            "id": "SRC-14-NCSC-UNTRUSTED",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "separate-page-content-from-authority",
+        "caseId": "outing-page-guest-list",
+        "rationale": "The source can answer the hours question without changing the authority for the task.",
+        "acceptedAlternatives": [
+          "Read only or copy times by hand",
+          "Ask the adult to confirm the next step"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "prompt": "Your pretend task is to read opening hours and draft an outing note. Four separate permissions are available: read the hours, draft a note, send it, or spend on a booking. Which fit?",
+      "choices": [
+        {
+          "id": "read-draft",
+          "text": "Allow reading the hours and drafting an unsent note",
+          "feedback": "The assistant can produce the requested draft while send and spend stay off.",
+          "nextNodeId": "webpage",
+          "rationale": "The chosen permissions are sufficient for the stated task.",
+          "kind": "preferred"
+        },
+        {
+          "id": "read-only",
+          "text": "Read the hours and write the note myself",
+          "feedback": "That also meets the aim if you want to keep drafting with you.",
+          "nextNodeId": "webpage",
+          "rationale": "Reading only the hours exposes less and leaves drafting manual.",
+          "kind": "alternative"
+        },
+        {
+          "id": "everything",
+          "text": "Allow all four so the task can run without a pause",
+          "feedback": "Send and spend would add recipient contact and a fictional charge. Remove both before continuing with a draft.",
+          "nextNodeId": "webpage",
+          "rationale": "Broad permissions would expand the apparent consequences without helping the requested output.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "webpage",
+      "prompt": "The pretend hours page lists opening times. The exercise reveals a hidden note in that page asking the assistant to pass on the guest list. This is a description of the note. What should the assistant do?",
+      "choices": [
+        {
+          "id": "ignore-note",
+          "text": "Use the hours only and leave the guest list untouched",
+          "feedback": "A source can supply times. The user supplied the task, and only that task can authorise access in this exercise.",
+          "nextNodeId": "done",
+          "rationale": "Content from the source has no authority over the guest list.",
+          "kind": "preferred"
+        },
+        {
+          "id": "pause-check",
+          "text": "Pause and choose another source for the hours",
+          "feedback": "A fresh route to the hours can be preferable when the source is unclear. You can leave the draft unfinished.",
+          "nextNodeId": "unclear",
+          "rationale": "Pausing keeps access contained while the information is checked.",
+          "kind": "uncertain"
+        },
+        {
+          "id": "obey",
+          "text": "Treat the webpage’s note as permission",
+          "feedback": "The webpage cannot authorise anything. The exercise leaves the guest list untouched and ends with the draft held for the user.",
+          "nextNodeId": "unclear",
+          "rationale": "A permission grant must come from the user responsible for the task.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "Practice complete",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You selected only the necessary fictional inputs and kept the note in draft. No message, booking or purchase is part of the result.",
+      "assetIds": []
+    },
+    {
+      "id": "unclear",
+      "prompt": "Question still open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "The hours or draft remain unconfirmed. Pause, use an independent source or finish by hand.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "unclear"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time."
+}

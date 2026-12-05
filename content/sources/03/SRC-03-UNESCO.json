@@ -1,0 +1,33 @@
+{
+  "id": "SRC-03-UNESCO",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "MEDIA-CONTEXT-CAN-CHANGE-MEANING",
+    "MEDIA-TRACE-TIME-PLACE-ORIGIN",
+    "MEDIA-VISUAL-CLUES-ARE-LIMITED",
+    "MEDIA-AVOID-REPEATING-UNCONFIRMED-CLAIMS"
+  ],
+  "url": "https://www.unesco.org/sites/default/files/journalism_fake_news_disinformation_print_friendly_0.pdf",
+  "supportingSection": "UNESCO Journalism, ‘Fake News’ & Disinformation (2018). Module 6, pp. 99–101, on source checks, time and place, and recycled visuals.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "browser",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "General media-literacy method. The activities use an offline fictional source pack."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "be43ae8106b0610cf61dea49ef6a67b8f06abb12762f0196491edab442361da7",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "CC BY-SA 3.0 IGO as stated in the publication. Linked reference."
+}

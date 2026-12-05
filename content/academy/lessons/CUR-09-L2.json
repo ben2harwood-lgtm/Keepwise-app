@@ -1,0 +1,113 @@
+{
+  "content": {
+    "id": "CUR-09-L2",
+    "version": 1,
+    "track": 9,
+    "title": "Choose what helps you",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-09-l2-distinguish-use-and-friction"
+    ],
+    "behaviours": [
+      "Separate useful technology use from one unwanted pattern and choose a concrete goal for a family routine."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "5-10",
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-09-l2-individual-routine-goals",
+        "sources": [
+          {
+            "id": "src-09-family-media",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-09-l2-distinguish-use-and-friction",
+        "caseId": "cur-09-l2-practice",
+        "rationale": "Keeping the project and trying one change to the banners addresses the stated friction. A planned comparison such as 'Did we finish the planned section before opening banners?' gives something to discuss. The learner may also leave things unchanged if the benefit is unclear.",
+        "acceptedAlternatives": [
+          "Keep the existing routine where it meets the family’s purpose."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "The same device can help a person make music, join in with friends, take care of school work or pass the time. Start by asking what they want to keep doing and which part of the day would work better with a small change.",
+    "Focus on the situation you can describe. An alert interrupting the last ten minutes of a project is a useful example. A label about a person tells you little about which step to change.",
+    "Choose a small sign that would help you tell if a change is useful. Examples include finishing the chosen activity before checking alerts, or still receiving the transport message you rely on."
+  ],
+  "do": [
+    "Read the fictional family’s plan. Name the activity they value and the specific interruption they want to change.",
+    "Choose one observable sign of improvement and one thing worth keeping.",
+    "Keep the response off the Academy and use the fictional example if you prefer."
+  ],
+  "output": "A small goal, one thing to keep and a practical way to check it.",
+  "examples": [
+    {
+      "objectiveId": "cur-09-l2-distinguish-use-and-friction",
+      "example": "A player wants online practice with friends. Store reminders interrupt them during practice.",
+      "feedback": "Keep the shared practice. Try quieting store reminders, then see whether practice ran with fewer interruptions and useful messages still got through."
+    }
+  ],
+  "activity": "A learner uses a tablet for a music project and keeps opening unrelated banners. Choose between removing all tablet use, reducing the unrelated interruptions while keeping the project, or leaving things as they are. Say how you would know if your choice helped.",
+  "feedback": "Keeping the project and trying one change to the banners addresses the stated friction. A planned comparison such as 'Did we finish the planned section before opening banners?' gives something to discuss. The learner may also leave things unchanged if the benefit is unclear.",
+  "actionId": null,
+  "missionId": "MIS-09-A",
+  "transcript": "Choose what helps you\n\nThe same device can help a person make music, join in with friends, take care of school work or pass the time. Start by asking what they want to keep doing and which part of the day would work better with a small change.\n\nFocus on the situation you can describe. An alert interrupting the last ten minutes of a project is a useful example. A label about a person tells you little about which step to change.\n\nChoose a small sign that would help you tell if a change is useful. Examples include finishing the chosen activity before checking alerts, or still receiving the transport message you rely on.\n\nA player wants online practice with friends. Store reminders interrupt them during practice.\nKeep the shared practice. Try quieting store reminders, then see whether practice ran with fewer interruptions and useful messages still got through.\n\nA learner uses a tablet for a music project and keeps opening unrelated banners. Choose between removing all tablet use, reducing the unrelated interruptions while keeping the project, or leaving things as they are. Say how you would know if your choice helped.\n\nKeeping the project and trying one change to the banners addresses the stated friction. A planned comparison such as 'Did we finish the planned section before opening banners?' gives something to discuss. The learner may also leave things unchanged if the benefit is unclear.\n\nTry it this way.\n\nRead the fictional family’s plan. Name the activity they value and the specific interruption they want to change.\n\nChoose one observable sign of improvement and one thing worth keeping.\n\nKeep the response off the Academy and use the fictional example if you prefer.\n\nA small goal, one thing to keep and a practical way to check it.",
+  "print": "Choose what helps you\n\nThe same device can help a person make music, join in with friends, take care of school work or pass the time. Start by asking what they want to keep doing and which part of the day would work better with a small change.\n\nFocus on the situation you can describe. An alert interrupting the last ten minutes of a project is a useful example. A label about a person tells you little about which step to change.\n\nChoose a small sign that would help you tell if a change is useful. Examples include finishing the chosen activity before checking alerts, or still receiving the transport message you rely on.\n\nPractice example\n\nA player wants online practice with friends. Store reminders interrupt them during practice.\nKeep the shared practice. Try quieting store reminders, then see whether practice ran with fewer interruptions and useful messages still got through.\n\nA learner uses a tablet for a music project and keeps opening unrelated banners. Choose between removing all tablet use, reducing the unrelated interruptions while keeping the project, or leaving things as they are. Say how you would know if your choice helped.\n\nCompare your choice\n\nKeeping the project and trying one change to the banners addresses the stated friction. A planned comparison such as 'Did we finish the planned section before opening banners?' gives something to discuss. The learner may also leave things unchanged if the benefit is unclear.\n\n1. Read the fictional family’s plan. Name the activity they value and the specific interruption they want to change.\n2. Choose one observable sign of improvement and one thing worth keeping.\n3. Keep the response off the Academy and use the fictional example if you prefer.\n\nA small goal, one thing to keep and a practical way to check it."
+}

@@ -1,0 +1,45 @@
+.panel {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(0.9rem, 4vw, 1.35rem);
+  margin-block: 1rem;
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.panel fieldset { min-inline-size: 0; padding: 0.75rem; }
+.panel select, .panel button, .panel summary {
+  color: inherit;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+}
+.panel select { display: block; inline-size: 100%; margin-block-start: 0.3rem; }
+.panel button { justify-self: start; }
+.panel summary { cursor: pointer; padding-block: 0.55rem; }
+.panel ol { padding-inline-start: 1.4rem; }
+.panel li + li { margin-block-start: 0.4rem; }
+.panel a { text-decoration: underline; }
+.panel :is(select, button, input, summary, a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.source { padding-block: 0.55rem; border-block-end: 1px solid var(--kw-color-border-strong); }
+.check { display: flex; gap: 0.6rem; align-items: baseline; min-block-size: 44px; padding-block: 0.4rem; }
+.check input { flex: none; }
+.posters { display: flex; align-items: start; flex-wrap: wrap; gap: 0.8rem; }
+.poster { margin: 0 0 0.6rem; max-inline-size: 13rem; }
+.art {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  padding: 0.8rem;
+  background: var(--kw-art-night);
+  color: var(--kw-art-cream);
+  text-align: center;
+}
+.lantern {
+  display: block;
+  inline-size: 1.8rem;
+  block-size: 2.2rem;
+  background: var(--kw-art-lamp);
+  border: 3px solid var(--kw-art-cream);
+  border-radius: 40%;
+}

@@ -1,0 +1,132 @@
+{
+  "content": {
+    "id": "CUR-06-L2",
+    "version": 1,
+    "track": 6,
+    "title": "Set contact and privacy choices",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-06-l2-scope-epic-voice"
+    ],
+    "behaviours": [
+      "Use the dated Epic guide to find a voice choice and describe which contact it covers."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "epic-games-account-portal",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult-authorised Epic account with existing Parental Controls PIN. Epic controls have separate scopes from consoles and external apps. Use the dated provider guidance."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-06-l2-voice-menu-and-scope",
+        "sources": [
+          {
+            "id": "src-06-epic-controls",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-06-l2-scope-epic-voice",
+        "caseId": "cur-06-l2-practice",
+        "rationale": "Friends Only is the closer match when available. Separately check text, Epic friend requests and any console party service the family uses. If the label or scope differs, pause and use the current provider guidance.",
+        "acceptedAlternatives": [
+          "Choose no Epic voice if voice is unnecessary and the available option fits."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "epic-controls",
+        "url": "https://safety.epicgames.com/parental-controls",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Read the adult-controlled Epic voice settings and scope.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "Decide who the family wants a player to hear and speak with before opening settings. Preserve the contact the player needs for the activity. A label that includes teammates can reach people who are new to the player.",
+    "This example uses the Epic Games web account portal and an eligible account with Parental Controls already configured. In Parental Controls, find Social Permissions and read the Epic voice options available for that account. Guide checked 27 November 2026. An adult with authority handles the account and PIN.",
+    "A visible Epic voice choice describes that service’s voice scope. Read Epic text and friend-request permissions separately. Check console party chat and other apps in their own documentation."
+  ],
+  "do": [
+    "On the fictional screen, choose a stated contact goal: no voice, or voice with eligible Epic and platform friends.",
+    "Point to the corresponding option in the Epic guide, if offered. Explain one thing it leaves to another setting.",
+    "If the account is unfamiliar, the PIN is unavailable or the labels differ, stop at the example. The adult setup mission takes you through a matching account."
+  ],
+  "output": "One contact preference, the source date and the scope of the setting.",
+  "examples": [
+    {
+      "objectiveId": "cur-06-l2-scope-epic-voice",
+      "example": "The example goal is no Epic voice, while a separate console party remains available in a different menu.",
+      "feedback": "Choose Nobody for Epic voice if the account offers it. The console party setting needs a separate check."
+    }
+  ],
+  "activity": "A player wants to hear eligible friends but avoid open team voice. One option includes friends, team members and connections. Another says Friends Only. Which fits better, and what would you check separately?",
+  "feedback": "Friends Only is the closer match when available. Separately check text, Epic friend requests and any console party service the family uses. If the label or scope differs, pause and use the current provider guidance.",
+  "actionId": null,
+  "missionId": "MIS-06-A",
+  "transcript": "Set contact and privacy choices\n\nDecide who the family wants a player to hear and speak with before opening settings. Preserve the contact the player needs for the activity. A label that includes teammates can reach people who are new to the player.\n\nThis example uses the Epic Games web account portal and an eligible account with Parental Controls already configured. In Parental Controls, find Social Permissions and read the Epic voice options available for that account. Guide checked 27 November 2026. An adult with authority handles the account and PIN.\n\nA visible Epic voice choice describes that service’s voice scope. Read Epic text and friend-request permissions separately. Check console party chat and other apps in their own documentation.\n\nThe example goal is no Epic voice, while a separate console party remains available in a different menu.\nChoose Nobody for Epic voice if the account offers it. The console party setting needs a separate check.\n\nA player wants to hear eligible friends but avoid open team voice. One option includes friends, team members and connections. Another says Friends Only. Which fits better, and what would you check separately?\n\nFriends Only is the closer match when available. Separately check text, Epic friend requests and any console party service the family uses. If the label or scope differs, pause and use the current provider guidance.\n\nTry it this way.\n\nOn the fictional screen, choose a stated contact goal: no voice, or voice with eligible Epic and platform friends.\n\nPoint to the corresponding option in the Epic guide, if offered. Explain one thing it leaves to another setting.\n\nIf the account is unfamiliar, the PIN is unavailable or the labels differ, stop at the example. The adult setup mission takes you through a matching account.\n\nOne contact preference, the source date and the scope of the setting.",
+  "print": "Set contact and privacy choices\n\nDecide who the family wants a player to hear and speak with before opening settings. Preserve the contact the player needs for the activity. A label that includes teammates can reach people who are new to the player.\n\nThis example uses the Epic Games web account portal and an eligible account with Parental Controls already configured. In Parental Controls, find Social Permissions and read the Epic voice options available for that account. Guide checked 27 November 2026. An adult with authority handles the account and PIN.\n\nA visible Epic voice choice describes that service’s voice scope. Read Epic text and friend-request permissions separately. Check console party chat and other apps in their own documentation.\n\nPractice example\n\nThe example goal is no Epic voice, while a separate console party remains available in a different menu.\nChoose Nobody for Epic voice if the account offers it. The console party setting needs a separate check.\n\nA player wants to hear eligible friends but avoid open team voice. One option includes friends, team members and connections. Another says Friends Only. Which fits better, and what would you check separately?\n\nCompare your choice\n\nFriends Only is the closer match when available. Separately check text, Epic friend requests and any console party service the family uses. If the label or scope differs, pause and use the current provider guidance.\n\n1. On the fictional screen, choose a stated contact goal: no voice, or voice with eligible Epic and platform friends.\n2. Point to the corresponding option in the Epic guide, if offered. Explain one thing it leaves to another setting.\n3. If the account is unfamiliar, the PIN is unavailable or the labels differ, stop at the example. The adult setup mission takes you through a matching account.\n\nOne contact preference, the source date and the scope of the setting."
+}

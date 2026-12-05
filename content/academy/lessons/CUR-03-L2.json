@@ -1,0 +1,128 @@
+{
+  "content": {
+    "id": "CUR-03-L2",
+    "version": 1,
+    "track": 3,
+    "title": "Recognise limits of visual clues",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-03-L2-OBJ"
+    ],
+    "behaviours": [
+      "Explain why appearance or the absence of an obvious flaw leaves authenticity unresolved."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-03-L1",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The adult has practised the named skill with the supplied example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "MEDIA-VISUAL-CLUES-ARE-LIMITED",
+        "sources": [
+          {
+            "id": "SRC-03-NIST",
+            "version": 1
+          },
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "MEDIA-TRACE-TIME-PLACE-ORIGIN",
+        "sources": [
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-03-L2-OBJ",
+        "caseId": "CUR-03-L2-TRANSFER",
+        "rationale": "The fuzzy letters warrant a closer look. Check the organisation’s normal notice channel. The letters alone do not establish what produced the notice.",
+        "acceptedAlternatives": [
+          "Keep the method of production unknown.",
+          "Check the details against the issuing organisation’s notice even if the image remains unexplained."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "CUR-03-L1-OBJ"
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-03-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A visual oddity can be a reason to look closer. Blur, cropping and compression can change the way genuine material appears. A realistic image can also be generated or edited.",
+    "Treat visual impressions as observations. Look for the relevant original record and supporting context before deciding what you can rely on."
+  ],
+  "do": [
+    "Say one visible detail, then name the question it leaves unanswered.",
+    "Pick a dated record or independent source relevant to that question."
+  ],
+  "output": "An observation, a limit and a next evidence check.",
+  "examples": [
+    {
+      "objectiveId": "CUR-03-L2-OBJ",
+      "example": "One synthetic practice card describes a grainy photograph with a distorted sign. Another describes a sharp image with even lighting and clear text.",
+      "feedback": "Grain and sharpness describe appearance. Neither card gives enough information to establish how the image was made or whether the claim attached to it is accurate."
+    }
+  ],
+  "activity": "A fictional image looks entirely ordinary. Someone says that proves the caption is true. What can you say from appearance alone?",
+  "feedback": "You can describe what appears in the image. Appearance leaves open how the image was made, when it was taken and whether the caption applies.",
+  "actionId": null,
+  "missionId": "MIS-03-B",
+  "transcript": "A visual oddity can be a reason to look closer. Blur, cropping and compression can change the way genuine material appears. A realistic image can also be generated or edited.\n\nTreat visual impressions as observations. Look for the relevant original record and supporting context before deciding what you can rely on.\n\nFirst example. One synthetic practice card describes a grainy photograph with a distorted sign. Another describes a sharp image with even lighting and clear text.\n\nGrain and sharpness describe appearance. Neither card gives enough information to establish how the image was made or whether the claim attached to it is accurate.\n\nYour turn. A fictional image looks entirely ordinary. Someone says that proves the caption is true. What can you say from appearance alone?\n\nPause to decide. You can describe what appears in the image. Appearance leaves open how the image was made, when it was taken and whether the caption applies.\n\nTake one action. Say one visible detail, then name the question it leaves unanswered. Pick a dated record or independent source relevant to that question.",
+  "print": "Recognise limits of visual clues\n\nA visual oddity can be a reason to look closer. Blur, cropping and compression can change the way genuine material appears. A realistic image can also be generated or edited.\n\nTreat visual impressions as observations. Look for the relevant original record and supporting context before deciding what you can rely on.\n\nFirst example. One synthetic practice card describes a grainy photograph with a distorted sign. Another describes a sharp image with even lighting and clear text.\n\nGrain and sharpness describe appearance. Neither card gives enough information to establish how the image was made or whether the claim attached to it is accurate.\n\nYour turn. A fictional image looks entirely ordinary. Someone says that proves the caption is true. What can you say from appearance alone?\n\nAfter you decide. You can describe what appears in the image. Appearance leaves open how the image was made, when it was taken and whether the caption applies.\n\nPractical action. Say one visible detail, then name the question it leaves unanswered. Pick a dated record or independent source relevant to that question.\n\nTakeaway. An observation, a limit and a next evidence check.\n\nTry a fresh example another day. A fictional notice has fuzzy letters after several reshares. Someone calls it AI-generated. What conclusion fits?\n\nCheck your reasoning after you decide. The fuzzy letters warrant a closer look. Check the organisation’s normal notice channel. The letters alone do not establish what produced the notice."
+}

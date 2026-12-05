@@ -1,0 +1,112 @@
+{
+  "content": {
+    "id": "MIS-16-A",
+    "version": 1,
+    "track": 16,
+    "title": "A locally transformed sharing copy from synthetic material",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "mis-16-a-objective"
+    ],
+    "behaviours": [
+      "Create an independent sharing copy from an invented sample, preserving the original and documenting the limited checks."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Marked complete by you means you finished the stated rehearsal and recorded its limits.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Synthetic PNG rehearsal only, using an offline image editor that can create and reopen PNG. Other formats are outside the exercise."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "photo-location-visibility",
+        "sources": [
+          {
+            "id": "src-photo-location-visibility",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "mis-16-a-objective",
+        "caseId": "practice-mis-16-a",
+        "rationale": "Recreating content on a blank canvas avoids reusing the source layers. Reopening the new copy tests the visible result only. Metadata remains unknown if it cannot be inspected.",
+        "acceptedAlternatives": [
+          "Use the text-only comparison when a local PNG editor or inspector is unavailable and mark image work as not attempted."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "privacy",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if the linked sharing controls, format scope or specialist route changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "KW113",
+  "steps": [
+    {
+      "id": "make-sample",
+      "instruction": "In an offline image editor, make a white canvas with a circle on the left and the fictional label ‘Practice Room, 6 pm’ on the right. Save it locally as ‘practice-original.png’.",
+      "alternative": "Use the written sample as a description if you cannot use an image editor. Record that you are rehearsing the edits in text."
+    },
+    {
+      "id": "make-copy",
+      "instruction": "Start with a new blank canvas. Redraw only the circle and save as ‘practice-copy.png’. Keep the first file untouched. This exercise needs no import of the original or copy of its layers.",
+      "alternative": null
+    },
+    {
+      "id": "reopen",
+      "instruction": "Close and reopen the copy. Check that it displays the circle and that the sample label is absent. Open the original separately and check that the label is still visible.",
+      "alternative": "For the text-only comparison, read the original description and your new description aloud. Say which content changed."
+    },
+    {
+      "id": "record-scope",
+      "instruction": "Record whether you reopened both files and what you saw. If an offline inspector can show the exact copy’s location field, note the field you inspected and its result. Otherwise write ‘Location metadata not examined’. Do not treat the exercise as a check of all metadata or file contents.",
+      "alternative": null
+    }
+  ],
+  "expectedOutput": "A local PNG copy plus a note of the visible checks and the status of the location metadata field. A text-only rehearsal produces a draft description and an explicit record that no files were tested.",
+  "safeStop": "Stop the image task if PNG creation or reopening is unavailable, either file cannot be read, or you are unsure which file is the copy. Use the written rehearsal and keep any unexamined fields unknown.",
+  "evidence": "adult-confirmed",
+  "checkId": null,
+  "privacyBoundary": "Work on the invented drawing only. Keep both files local. No photos of people, incident material, real locations, uploads or sharing links are needed."
+}

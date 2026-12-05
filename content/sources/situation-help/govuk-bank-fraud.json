@@ -1,0 +1,28 @@
+{
+  "id": "govuk-bank-fraud",
+  "version": 1,
+  "status": "draft",
+  "url": "https://stopthinkfraud.campaign.gov.uk/reporting-fraud/",
+  "supportingSection": "Reporting fraud; contact your bank or payment service provider when money or bank access may be affected",
+  "claims": [
+    "uk-fraud-bank"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "46e5a3c724da65f125255a5cdb03ae6ddce383ad0214644946d2a681d605bdc6",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

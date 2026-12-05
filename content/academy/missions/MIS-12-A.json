@@ -1,0 +1,123 @@
+{
+  "content": {
+    "id": "MIS-12-A",
+    "version": 1,
+    "track": 12,
+    "title": "Rehearse a limited helper role",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "MIS-12-A.inspect-and-end-a-sample-grant"
+    ],
+    "behaviours": [
+      "Use a paper fixture to preview a narrow helper role and show the expected result of a new access attempt after revocation."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Finished the written or spoken fictional exercise and compared it with the suggested feedback.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise.",
+          "Use the supplied paper example. Real accounts, messages, passwords and codes stay outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "choice-and-privacy",
+        "sources": [
+          {
+            "id": "SRC-12-CONSENT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "MIS-12-A.inspect-and-end-a-sample-grant",
+        "caseId": "MIS-12-A.paper-helper-roles",
+        "rationale": "The fixture makes the person, task, duration and before-and-after results explicit. It records expected behaviour for later synthetic-account testing.",
+        "acceptedAlternatives": [
+          "Read the same role cards and results aloud if working solo.",
+          "If any preview detail is unclear, stop before agreeing the role and repeat with a narrower description."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "W22 holds real adult sharing. Before publication as a feature walkthrough, establish exact privacy, identity, expiry and revocation behaviour with reviewed synthetic-account evidence."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Review after the W22 privacy design and synthetic grant tests are available.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "academy.limited-helper-rehearsal",
+  "steps": [
+    {
+      "id": "choose-fixture",
+      "instruction": "Use these paper identities: Adult Owner, Invited Helper, Other Adult. Use one pretend task: read a device preparation checklist. State an end point of the practice session.",
+      "alternative": "Read all three roles aloud and point to the named helper."
+    },
+    {
+      "id": "invite-and-preview",
+      "instruction": "The Adult Owner writes or says a sample invitation naming Invited Helper, the checklist and the end point. Read back the preview and leave messages, account controls and payment details out.",
+      "alternative": "If the owner pauses, rewrite the scope as a one-line checklist only."
+    },
+    {
+      "id": "try-before",
+      "instruction": "Read the fixture outcomes aloud: Invited Helper can see the checklist during the session. The Other Adult receives a forwarded invitation and the fixture says access is unavailable.",
+      "alternative": "Use two columns labelled Invited Helper and Other Adult."
+    },
+    {
+      "id": "end-and-retry",
+      "instruction": "The Adult Owner ends the paper role early. Repeat the same fictional access request as Invited Helper and write or say the fixture's new result, ‘Access ended’. Check only the expected result for a fresh request.",
+      "alternative": "Read the before and after lines aloud. Think separately about material already seen."
+    },
+    {
+      "id": "state-boundary",
+      "instruction": "Read your observation back as ‘We rehearsed the paper example’. Actual synthetic-account invitation and revocation testing needs the reviewed sharing mechanism.",
+      "alternative": "End once you can explain what you would need to observe before making a service claim."
+    }
+  ],
+  "expectedOutput": "A paper-only record of recipient, scope, end point, before-state and expected denied after-state.",
+  "safeStop": "Pause if the adult wants to stop, the role exceeds the task or anyone reaches for an actual invitation or account. Leave the exercise on paper.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Only the printed fictional role labels. No real account, invite link, contact, screen capture, credentials or transmission."
+}

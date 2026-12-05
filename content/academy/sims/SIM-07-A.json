@@ -1,0 +1,290 @@
+{
+  "content": {
+    "id": "SIM-07-A",
+    "version": 1,
+    "track": 7,
+    "title": "An unexpected sign-in request",
+    "locale": "en-GB",
+    "variant": "pre-teen",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "T07-unexpected-approval"
+    ],
+    "behaviours": [
+      "Leave an unrequested approval or code unanswered.",
+      "Choose a service route independently of the request.",
+      "Ask for support if activity is unfamiliar or you cannot check it."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "The learner practised a bounded response. No login, report, message or account change occurred.",
+    "ageBands": [
+      "11-12",
+      "13-14"
+    ],
+    "applicability": [
+      {
+        "platform": "account-services",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Pre-teen editorial range roughly 11–13 with adult facilitation. Apple Support is the named real provider example. No real account used."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "unexpected-request-independent-channel",
+        "sources": [
+          {
+            "id": "SRC-07-APPLE-REQUEST",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "keep-account-secrets-private",
+        "sources": [
+          {
+            "id": "SRC-07-APPLE-REQUEST",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "unexpected-code-warning",
+        "sources": [
+          {
+            "id": "SRC-07-APPLE-ACCOUNT-ACTIVITY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "unrecognised-activity-support",
+        "sources": [
+          {
+            "id": "SRC-07-APPLE-ACCOUNT-ACTIVITY",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "track-07-manual-choice",
+        "version": 1
+      },
+      "inputs": [
+        "learner-role",
+        "discussion-format"
+      ],
+      "rationale": "Adult-facilitated pre-teen practice choosing an independently known route after an unexpected request.",
+      "fallback": "Ask an adult to read the first card. Choose ‘leave it unanswered and get help’, skip to the summary or leave."
+    },
+    "assessments": [
+      {
+        "objectiveId": "T07-unexpected-approval",
+        "caseId": "T07-approval-context",
+        "rationale": "A coincident message cannot establish who requested access. Confirm through the known service without sharing secrets.",
+        "acceptedAlternatives": [
+          "Leave it unanswered and check the familiar app or official site.",
+          "Ask an adult owner to check privately.",
+          "Pause and get official help if the origin remains unclear."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "Keep out of customer delivery until required subject, education, privacy, accessibility and publication reviews and release decisions are recorded."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck after a source, provider option, audience or support route change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear this learning session to discard choices. Keep separate any copy you explicitly export. Delete exported files on the device where you saved them.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "apple-account-help",
+        "url": "https://support.apple.com/en-gb/102568",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For a real unexpected Apple Account request, use the article's official support channel found independently. Keep account secrets and messages out of learning.",
+        "free": true
+      },
+      {
+        "id": "apple-activity-help",
+        "url": "https://support.apple.com/en-us/102560",
+        "locale": "en-US",
+        "checkedDate": "2026-11-27",
+        "conditions": "For a real unexpected Apple code or account activity, use Apple's official account guidance independently. This public guide is free to read.",
+        "free": true
+      }
+    ]
+  },
+  "startNodeId": "request",
+  "nodes": [
+    {
+      "id": "request",
+      "prompt": "Fictional card. A device asks the owner to approve a sign-in. The owner was reading a saved story and did not start signing in. A pretend service message also asks for approval or a code. What should happen first?",
+      "choices": [
+        {
+          "id": "approve",
+          "text": "Approve because the request looks familiar.",
+          "feedback": "A familiar appearance does not tell you who made the request. Try a next step that leaves the request unanswered.",
+          "nextNodeId": "repair",
+          "rationale": "A request could look usual while its origin is still unknown.",
+          "kind": "repair"
+        },
+        {
+          "id": "known-service",
+          "text": "Leave it unanswered and open the service in the usual way.",
+          "feedback": "Good pause. A separately opened service can give more context without handing the requester a secret.",
+          "nextNodeId": "context",
+          "rationale": "Independently opening the genuine service is an appropriate checking route.",
+          "kind": "preferred"
+        },
+        {
+          "id": "ask-sender",
+          "text": "Ask the sender whether it really came from the service.",
+          "feedback": "A response from the same source still leaves the origin uncertain. Try a different way to check.",
+          "nextNodeId": "repair",
+          "rationale": "The channel giving the claim cannot independently confirm itself.",
+          "kind": "repair"
+        },
+        {
+          "id": "report-all",
+          "text": "Report every sign-in, including ones the owner started.",
+          "feedback": "A report works best when it describes unfamiliar activity. First establish which activity the owner recognises.",
+          "nextNodeId": "repair",
+          "rationale": "Blanket reporting misses the distinction between expected and unexplained activity.",
+          "kind": "repair"
+        },
+        {
+          "id": "adult-owner",
+          "text": "Leave it unanswered and ask the adult account owner to check.",
+          "feedback": "That keeps the decision with the owner. They can check through the service they normally use.",
+          "nextNodeId": "context",
+          "rationale": "A trusted adult owner can help without seeing or receiving a login code in this activity.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "repair",
+      "prompt": "Nothing has happened outside this practice. The request remains unexplained. Pick a way to recover from your first choice.",
+      "choices": [
+        {
+          "id": "start-new-route",
+          "text": "Keep the code private and use the known service or official help.",
+          "feedback": "That gives you an independent route. Leave the incoming request alone while you check.",
+          "nextNodeId": "context",
+          "rationale": "A repair can prevent sharing after an initial misleading cue.",
+          "kind": "repair"
+        },
+        {
+          "id": "ask-for-help",
+          "text": "Stop and ask the adult owner or official provider for help.",
+          "feedback": "Stopping is appropriate if the origin is unclear. Use help you reached independently.",
+          "nextNodeId": "help",
+          "rationale": "An owner or provider can take action through their own trusted channel.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "context",
+      "prompt": "The usual account view does not explain the unexpected request. You still cannot tell who sent the prompt. What next?",
+      "choices": [
+        {
+          "id": "hold",
+          "text": "Keep it unanswered, and leave the origin uncertain.",
+          "feedback": "That preserves the evidence you have. An unanswered request needs no invented explanation.",
+          "nextNodeId": "unclear",
+          "rationale": "An empty or unclear account view does not establish who sent the request.",
+          "kind": "uncertain"
+        },
+        {
+          "id": "independent-help",
+          "text": "Ask the owner to use official account help if concerned.",
+          "feedback": "That is a reasonable route for an unexplained prompt or unfamiliar activity.",
+          "nextNodeId": "help",
+          "rationale": "Provider support should be found independently of the request.",
+          "kind": "alternative"
+        },
+        {
+          "id": "name-habit",
+          "text": "Say the habit you would repeat with a new alert.",
+          "feedback": "Say “I’ll leave it unanswered and check the service in the usual way.”",
+          "nextNodeId": "habit",
+          "rationale": "A repeatable response does not depend on the request's looks.",
+          "kind": "preferred"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "habit",
+      "prompt": "Practice complete.",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You chose a response you can repeat and kept the code private. The sender's identity remains open.",
+      "assetIds": []
+    },
+    {
+      "id": "unclear",
+      "prompt": "The origin is still unclear.",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You can leave it unanswered. If you need support, ask the account owner or open the provider's official help separately.",
+      "assetIds": []
+    },
+    {
+      "id": "help",
+      "prompt": "Stop and get help.",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "For a real request, involve the account owner or contact the provider through its independently found help. Leave the request and any code out of this lesson.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "habit",
+    "unclear",
+    "help"
+  ],
+  "maxDepth": 3,
+  "replay": "allowed",
+  "notice": "Fictional sign-in request. Read or listen at your own pace. You can skip to this takeaway. Leave an unexpected request unanswered and ask the owner to check using the usual service. Keep any code private."
+}

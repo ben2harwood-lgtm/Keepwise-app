@@ -1,0 +1,133 @@
+{
+  "content": {
+    "id": "CUR-13-L1",
+    "track": 13,
+    "version": 1,
+    "title": "Choose a creator audience and remove avoidable exposure",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "choose-audience-minimise-exposure"
+    ],
+    "behaviours": [
+      "Choose the audience that serves the project and explain how an edit removes an unnecessary clue."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You practised the decision on a fictional example and can explain one next step and one limit.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Creating and earning online. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "minimise-exposure",
+        "sources": [
+          {
+            "id": "SRC-13-ICO",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "youtube-audience",
+        "sources": [
+          {
+            "id": "SRC-13-YOUTUBE-AUDIENCE",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "choose-audience-minimise-exposure",
+        "caseId": "fold-workshop-preview",
+        "rationale": "The fold is the finished outcome. The personal label and timetable add no instructional value.",
+        "acceptedAlternatives": [
+          "Use an offline showing",
+          "Use named access with only the intended viewers"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-13-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "help-13-youtube-audience",
+        "url": "https://support.google.com/youtube/answer/157177?hl=en-GB",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Use the provider’s current visibility guidance for the adult-owned YouTube channel.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "Start with something the audience should see or learn. A one-minute paper-folding demonstration is finished when a viewer can repeat the fold.",
+    "Inspect the picture, sound, caption, profile and file details as a viewer would. Remove clues unrelated to the aim, such as a name on a label or a timetable in the background.",
+    "Choose a sharing option that fits. On YouTube an unlisted link can be passed on. An offline preview or a private video for specific invitees can suit a small audience."
+  ],
+  "do": [
+    "Say who needs to see the draft and what they should learn.",
+    "Describe an exposure-reducing edit and preview the edited copy in words.",
+    "If a visible detail belongs to another person, leave it out unless they agree and it serves the project."
+  ],
+  "output": "A one-line audience choice, a finished outcome and one concrete edit for the fictional release card.",
+  "examples": [
+    {
+      "objectiveId": "choose-audience-minimise-exposure",
+      "example": "A fold demonstration includes a name on a paper label and a timetable on the table. The intended viewers are two workshop partners.",
+      "feedback": "A plain background preserves the fold and removes both clues. A private viewing for the partners fits better than a link they could pass around."
+    }
+  ],
+  "activity": "Choose offline, private invitees, unlisted link or public for the demonstration. Choose one thing to keep, one to remove and one check to make before sharing.",
+  "feedback": "A useful edit keeps the fold visible. If you cannot tell whether a viewer could read the label, frame a new shot or leave the draft offline. For a public tutorial, public can match the aim once the exposure review is complete.",
+  "actionId": "creator-release-card",
+  "missionId": "MIS-13-A",
+  "transcript": "Choose a creator audience and remove avoidable exposure\n\nStart with this example. A fold demonstration includes a name on a paper label and a timetable on the table. The intended viewers are two workshop partners.\n\nStart with something the audience should see or learn. A one-minute paper-folding demonstration is finished when a viewer can repeat the fold.\n\nInspect the picture, sound, caption, profile and file details as a viewer would. Remove clues unrelated to the aim, such as a name on a label or a timetable in the background.\n\nChoose a sharing option that fits. On YouTube an unlisted link can be passed on. An offline preview or a private video for specific invitees can suit a small audience.\n\nTry it. Choose offline, private invitees, unlisted link or public for the demonstration. Choose one thing to keep, one to remove and one check to make before sharing.\n\nSay who needs to see the draft and what they should learn. Describe an exposure-reducing edit and preview the edited copy in words. If a visible detail belongs to another person, leave it out unless they agree and it serves the project.\n\nCompare your decision. A useful edit keeps the fold visible. If you cannot tell whether a viewer could read the label, frame a new shot or leave the draft offline. For a public tutorial, public can match the aim once the exposure review is complete.\n\nOn the example. A plain background preserves the fold and removes both clues. A private viewing for the partners fits better than a link they could pass around.\n\nTake away. A one-line audience choice, a finished outcome and one concrete edit for the fictional release card.\n\nYou can make choices aloud, on paper or quietly to yourself. You can skip any question.",
+  "print": "Choose a creator audience and remove avoidable exposure\nA fold demonstration includes a name on a paper label and a timetable on the table. The intended viewers are two workshop partners.\nStart with something the audience should see or learn. A one-minute paper-folding demonstration is finished when a viewer can repeat the fold.\nInspect the picture, sound, caption, profile and file details as a viewer would. Remove clues unrelated to the aim, such as a name on a label or a timetable in the background.\nChoose a sharing option that fits. On YouTube an unlisted link can be passed on. An offline preview or a private video for specific invitees can suit a small audience.\nChoose offline, private invitees, unlisted link or public for the demonstration. Choose one thing to keep, one to remove and one check to make before sharing.\nSay who needs to see the draft and what they should learn.\nDescribe an exposure-reducing edit and preview the edited copy in words.\nIf a visible detail belongs to another person, leave it out unless they agree and it serves the project.\nA useful edit keeps the fold visible. If you cannot tell whether a viewer could read the label, frame a new shot or leave the draft offline. For a public tutorial, public can match the aim once the exposure review is complete.\nA plain background preserves the fold and removes both clues. A private viewing for the partners fits better than a link they could pass around.\nA one-line audience choice, a finished outcome and one concrete edit for the fictional release card."
+}

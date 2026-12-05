@@ -1,0 +1,32 @@
+{
+  "id": "SRC-07-NCSC-EMAIL",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "email-reset-dependency",
+    "email-separate-password"
+  ],
+  "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/use-a-strong-and-separate-password-for-email",
+  "supportingSection": "Use a strong and separate password for your email, opening paragraphs and consequences list (lines 50–60). Email can be the recovery route for other accounts. Use a strong password unique to email if it still uses a password.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "account-services",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Provider support and recovery vary by service, account type and device."
+      ]
+    }
+  ],
+  "reviewBy": "2027-11-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance consulted for factual reference. Original paraphrase only. No provider text or media licensed for reuse by this record.",
+  "contentHash": "e06ae1669b697f17b2a86bd2a4f98ce391025971657b9e945be287f8468feaa2"
+}

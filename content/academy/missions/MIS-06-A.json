@@ -1,0 +1,132 @@
+{
+  "content": {
+    "id": "MIS-06-A",
+    "version": 1,
+    "track": 6,
+    "title": "Supported platform setup",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "mis-06-a-reopen-epic-setting"
+    ],
+    "behaviours": [
+      "Choose one available Epic voice setting and reopen the same account control to confirm the displayed choice."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Adult-confirmed action. A completion mark records the adult’s report of their own step.",
+    "ageBands": [
+      "5-10",
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "epic-games-account-portal",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult-authorised Epic account with existing Parental Controls PIN. Epic controls have separate scopes from consoles and external apps. Use the dated provider guidance."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "mis-06-a-adult-voice-setup-scope",
+        "sources": [
+          {
+            "id": "src-06-epic-controls",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "mis-06-a-reopen-epic-setting",
+        "caseId": "mis-06-a-practice",
+        "rationale": "An adult can confirm the choice they saw after reopening the setting. This does not measure how any real chat was handled.",
+        "acceptedAlternatives": [
+          "Keep the step open if setup cannot be matched.",
+          "Use the lesson’s paper rehearsal as practice."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Use session-only rehearsal. Clear any optional paper or offline copy when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "epic-controls",
+        "url": "https://safety.epicgames.com/parental-controls",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official scope and controls for an adult-managed Epic account.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "action.device-setup.all",
+  "steps": [
+    {
+      "id": "scope",
+      "instruction": "Adult only. Use the official Epic Account Portal in a browser for an account you are authorised to manage and whose Epic Parental Controls PIN is already configured. Start with a voice goal: no Epic voice, or voice with eligible friends.",
+      "alternative": "Use the fictional choices in CUR-06-L2 if no eligible account or PIN is available."
+    },
+    {
+      "id": "read",
+      "instruction": "Open Parental Controls, enter the PIN only into Epic’s own account screen, then locate the Epic voice options in Social Permissions. Read the dated Epic source before changing anything.",
+      "alternative": "If screens differ, return to Epic’s current guide and leave the step open."
+    },
+    {
+      "id": "choose",
+      "instruction": "Select the option offered for the account that fits the agreed goal. Use the screen’s own save control if shown. Leave text, friend requests and other settings alone.",
+      "alternative": "If the goal is already selected, keep it and mark the step as checked by you rather than changed."
+    },
+    {
+      "id": "reopen",
+      "instruction": "Leave and reopen the same page for the same account. Compare the displayed voice option with your choice. If it differs or is unavailable, leave the step open.",
+      "alternative": "With no account, say what you would look for on the fictional screen. That remains a rehearsal."
+    },
+    {
+      "id": "record",
+      "instruction": "In the existing setup checklist or your paper plan, keep only Epic voice, documentation date, and adult-confirmed or open. Pick an account, device or service change as the trigger to check again.",
+      "alternative": null
+    }
+  ],
+  "expectedOutput": "One dated setup checklist entry with the scoped choice and an adult-confirmed or open mark.",
+  "safeStop": "Stop if account authority, PIN, relevant menu or intended choice is unclear. No chat test with strangers, no test purchase and no change to age or account permissions to make the guide fit.",
+  "evidence": "adult-confirmed",
+  "checkId": null,
+  "privacyBoundary": "Keep the category, date and status only. Keep passwords, PINs, identifiers, screenshots and conversation content out of the Academy."
+}

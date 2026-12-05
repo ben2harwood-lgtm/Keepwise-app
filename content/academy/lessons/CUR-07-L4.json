@@ -1,0 +1,195 @@
+{
+  "content": {
+    "id": "CUR-07-L4",
+    "version": 1,
+    "track": 7,
+    "title": "Check updates, backups and the way back in",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "T07-update-backup-recovery"
+    ],
+    "behaviours": [
+      "Find the last known completed backup and compatible update guidance.",
+      "Identify a recovery option that can be reached without the usual phone.",
+      "Leave unfinished or unconfirmed items open."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "The learner can state a backup, update and recovery next step. No installation, restore or successful account recovery is claimed.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "macos",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Personally owned, unmanaged Mac. Follow current Apple guidance for the installed macOS."
+        ]
+      },
+      {
+        "platform": "apple-account",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Personal accounts only. Use the provider's instructions for the device and recovery options actually available."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "update-compatible-and-backup-first",
+        "sources": [
+          {
+            "id": "SRC-07-APPLE-UPDATE",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "time-machine-backup-date",
+        "sources": [
+          {
+            "id": "SRC-07-APPLE-BACKUP",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "apple-recovery-options",
+        "sources": [
+          {
+            "id": "SRC-07-APPLE-RECOVERY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "apple-recovery-delay",
+        "sources": [
+          {
+            "id": "SRC-07-APPLE-RECOVERY",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "track-07-manual-choice",
+        "version": 1
+      },
+      "inputs": [
+        "learner-role",
+        "adult-ownership",
+        "platform"
+      ],
+      "rationale": "Adult preparation for an owned Mac and a personal account. Read-only checklist first.",
+      "fallback": "Read the fictional checklist if the device is managed, settings differ, or you prefer to leave them alone. Use the provider's guidance for your own platform."
+    },
+    "assessments": [
+      {
+        "objectiveId": "T07-update-backup-recovery",
+        "caseId": "T07-update-before-backup",
+        "rationale": "Back up before installing, then use the maker's compatible update route. Recovery arrangements need a separate check.",
+        "acceptedAlternatives": [
+          "Check backup status first.",
+          "Defer the update and follow the official backup guide if no completed backup appears.",
+          "Check provider support if a recovery option is unclear."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "Keep out of customer delivery until required subject, education, privacy, accessibility and publication reviews and release decisions are recorded."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck after a source, provider option, audience or support route change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear this learning session to discard choices. Keep separate any copy you explicitly export. Delete exported files on the device where you saved them.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "apple-update-help",
+        "url": "https://support.apple.com/en-gb/108382",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Use Apple Support for compatible macOS updates or a menu that differs. The guidance is free to read.",
+        "free": true
+      },
+      {
+        "id": "apple-backup-help",
+        "url": "https://support.apple.com/en-us/104984",
+        "locale": "en-US",
+        "checkedDate": "2026-11-27",
+        "conditions": "Read Apple's Time Machine instructions for an adult-owned Mac. The guide is free to read. A storage device may be needed.",
+        "free": true
+      },
+      {
+        "id": "apple-recovery-help",
+        "url": "https://support.apple.com/en-gb/102656",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Apple Account only. Open the official recovery guidance separately if recovery factors are unavailable. The guidance is free to read.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "Think of this as three checks you can do separately. Can you find the backup date? Does your Mac offer a compatible update? How would you regain account access without the usual phone?",
+    "Apple recommends making a backup before installing new macOS software. The Time Machine menu can show the latest completed backup or a backup in progress. A date is evidence of what the menu reports. A restore needs its own separate test.",
+    "On an owned Mac, Apple's Software Update guide shows how to find the compatible update route in System Settings. Use the exercise to check status and plan a next step. Schedule installation after a completed backup, with time to let the installation finish.",
+    "Read the account provider's recovery instructions while you still have access. For an Apple Account, another trusted device or an accessible recovery factor can matter. If those options are missing, Apple describes an account recovery process that can take several days or more."
+  ],
+  "do": [
+    "Privately find the last completed backup if one is configured. Leave the item open if a backup is still running or the date is missing.",
+    "Privately check the compatible update status through Apple Support and plan a time after backing up. For a different device use its maker's instructions. Leave the managed device to its administrator.",
+    "Read the account provider's recovery instructions and choose a category you could still access without the main phone. Use the Recovery readiness review to mark one preparation as complete or pending."
+  ],
+  "output": "A dated preparation choice and one open item, if any. Leave account details, backup contents and credentials out.",
+  "examples": [
+    {
+      "objectiveId": "T07-update-backup-recovery",
+      "example": "A fictional Mac lists an update and its backup menu only says a backup is running. What would you do first?",
+      "feedback": "Wait until you can see a completed backup, or check Apple's backup guidance if the status stays unclear. Keep the update pending until you have prepared."
+    },
+    {
+      "objectiveId": "T07-update-backup-recovery",
+      "example": "A fictional account owner's only known approval route is on the phone in the bag they might lose. What stays open?",
+      "feedback": "The independent recovery route stays open. Read the official options before changing settings, removing a trusted device, or practising a reset."
+    }
+  ],
+  "activity": "Read the two examples. Say which preparation you could mark complete, which stays open, and where you would check next. Use words like ‘not seen yet’ when evidence is missing. You can use the paper version and skip any real device.",
+  "feedback": "A checklist helps you find the next task. Marked complete by you means you did the small task described. A completed backup entry, an update check and a successful restore describe different observations.",
+  "actionId": null,
+  "missionId": "MIS-07-B",
+  "transcript": "Check updates, backups and the way back in.\n\nThink of this as three checks you can do separately. Can you find the backup date? Does your Mac offer a compatible update? How would you regain account access without the usual phone?\n\nApple recommends making a backup before installing new macOS software. The Time Machine menu can show the latest completed backup or a backup in progress. A date is evidence of what the menu reports. A restore needs its own separate test.\n\nOn an owned Mac, Apple's Software Update guide shows how to find the compatible update route in System Settings. Use the exercise to check status and plan a next step. Schedule installation after a completed backup, with time to let the installation finish.\n\nRead the account provider's recovery instructions while you still have access. For an Apple Account, another trusted device or an accessible recovery factor can matter. If those options are missing, Apple describes an account recovery process that can take several days or more.\n\nDecide.\n\nA fictional Mac lists an update and its backup menu only says a backup is running. What would you do first?\n\nA fictional account owner's only known approval route is on the phone in the bag they might lose. What stays open?\n\nRead the two examples. Say which preparation you could mark complete, which stays open, and where you would check next. Use words like ‘not seen yet’ when evidence is missing. You can use the paper version and skip any real device.\n\nFeedback.\n\nWait until you can see a completed backup, or check Apple's backup guidance if the status stays unclear. Keep the update pending until you have prepared.\n\nThe independent recovery route stays open. Read the official options before changing settings, removing a trusted device, or practising a reset.\n\nA checklist helps you find the next task. Marked complete by you means you did the small task described. A completed backup entry, an update check and a successful restore describe different observations.\n\nTry one practical step.\n\nPrivately find the last completed backup if one is configured. Leave the item open if a backup is still running or the date is missing.\n\nPrivately check the compatible update status through Apple Support and plan a time after backing up. For a different device use its maker's instructions. Leave the managed device to its administrator.\n\nRead the account provider's recovery instructions and choose a category you could still access without the main phone. Use the Recovery readiness review to mark one preparation as complete or pending.\n\nYour output. A dated preparation choice and one open item, if any. Leave account details, backup contents and credentials out.",
+  "print": "Check updates, backups and the way back in · CUR-07-L4 v1 · Draft dated 27 November 2026\n\n1. Privately check whether the backup menu shows a completed backup.\n2. Use the maker's update guidance to plan a compatible update after a backup.\n3. Read the provider's recovery guidance and pick one route you could use without the usual phone.\n\nPractice. A backup is running but no completed backup is visible. Keep the backup and installation pending. If all known recovery depends on one phone, leave that preparation open too.\n\nRecord only the preparation category and status. Use the current academy version for provider guidance."
+}

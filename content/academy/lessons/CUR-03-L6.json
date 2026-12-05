@@ -1,0 +1,124 @@
+{
+  "content": {
+    "id": "CUR-03-L6",
+    "version": 1,
+    "track": 3,
+    "title": "Share uncertainty responsibly",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-03-L6-OBJ"
+    ],
+    "behaviours": [
+      "Choose whether to forward and describe what is unresolved without repeating the original claim."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-03-L3",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The adult has practised the named skill with the supplied example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "MEDIA-AVOID-REPEATING-UNCONFIRMED-CLAIMS",
+        "sources": [
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "MEDIA-TRACE-TIME-PLACE-ORIGIN",
+        "sources": [
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-03-L6-OBJ",
+        "caseId": "CUR-03-L6-TRANSFER",
+        "rationale": "Explain that the timetable covers weekdays and Sunday is unresolved. Send the neighbour to the shop’s own Sunday notice or wait for confirmation.",
+        "acceptedAlternatives": [
+          "Choose not to forward the original.",
+          "Share only the authoritative notice with an explanation of its scope."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "CUR-03-L3-OBJ"
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-03-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Decide whether anyone needs the information now and what evidence you have. Forwarding an uncertain post can give it a new audience even when you add a question.",
+    "If an update is needed, say what you checked and what is still open. You can direct people to the usual source without forwarding the questionable material."
+  ],
+  "do": [
+    "Say or write one short update that includes the known source and the outstanding question.",
+    "List the next point when you would check again."
+  ],
+  "output": "A restrained update and a decision about whether to share.",
+  "examples": [
+    {
+      "objectiveId": "CUR-03-L6-OBJ",
+      "example": "A fictional group chat repost says tomorrow’s session moved. The current notice shows the old venue, and the organiser has yet to reply.",
+      "feedback": "The notice is the information you have. The current location still needs confirmation. An update can send people to the usual source and explain that you are waiting."
+    }
+  ],
+  "activity": "Choose between forwarding the screenshot with ‘just in case’ and posting a short message about checking the organiser’s update.",
+  "feedback": "A short message can say ‘I’m waiting for the organiser to confirm. Please use the usual notices for the latest update.’ Leave out the screenshot and guesses about who made it.",
+  "actionId": null,
+  "missionId": "MIS-03-A",
+  "transcript": "Decide whether anyone needs the information now and what evidence you have. Forwarding an uncertain post can give it a new audience even when you add a question.\n\nIf an update is needed, say what you checked and what is still open. You can direct people to the usual source without forwarding the questionable material.\n\nFirst example. A fictional group chat repost says tomorrow’s session moved. The current notice shows the old venue, and the organiser has yet to reply.\n\nThe notice is the information you have. The current location still needs confirmation. An update can send people to the usual source and explain that you are waiting.\n\nYour turn. Choose between forwarding the screenshot with ‘just in case’ and posting a short message about checking the organiser’s update.\n\nPause to decide. A short message can say ‘I’m waiting for the organiser to confirm. Please use the usual notices for the latest update.’ Leave out the screenshot and guesses about who made it.\n\nTake one action. Say or write one short update that includes the known source and the outstanding question. List the next point when you would check again.",
+  "print": "Share uncertainty responsibly\n\nDecide whether anyone needs the information now and what evidence you have. Forwarding an uncertain post can give it a new audience even when you add a question.\n\nIf an update is needed, say what you checked and what is still open. You can direct people to the usual source without forwarding the questionable material.\n\nFirst example. A fictional group chat repost says tomorrow’s session moved. The current notice shows the old venue, and the organiser has yet to reply.\n\nThe notice is the information you have. The current location still needs confirmation. An update can send people to the usual source and explain that you are waiting.\n\nYour turn. Choose between forwarding the screenshot with ‘just in case’ and posting a short message about checking the organiser’s update.\n\nAfter you decide. A short message can say ‘I’m waiting for the organiser to confirm. Please use the usual notices for the latest update.’ Leave out the screenshot and guesses about who made it.\n\nPractical action. Say or write one short update that includes the known source and the outstanding question. List the next point when you would check again.\n\nTakeaway. A restrained update and a decision about whether to share.\n\nTry a fresh example another day. A fictional repost claims a shop will open an hour early. The shop’s latest timetable covers weekdays, but the repost refers to Sunday. A neighbour asks whether to leave early.\n\nCheck your reasoning after you decide. Explain that the timetable covers weekdays and Sunday is unresolved. Send the neighbour to the shop’s own Sunday notice or wait for confirmation."
+}

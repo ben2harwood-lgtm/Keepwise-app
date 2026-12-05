@@ -1,0 +1,203 @@
+{
+  "content": {
+    "id": "CUR-04-L2",
+    "version": 1,
+    "track": 4,
+    "title": "Links and domains",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "c04-identify-displayed-host",
+      "c04-name-what-is-unknown",
+      "c04-choose-independent-route"
+    ],
+    "behaviours": [
+      "Identify the displayed host in a simple written example.",
+      "Distinguish the expected domain from an unrelated suffix or a lookalike.",
+      "Say what a displayed address leaves unknown."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-04-L1",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The learner compared hosts in written examples and chose an independent alternative.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
+          "Simple written web hosts only. Shortened previews, redirects and unfamiliar naming structures stay unresolved here.",
+          "Reporting routes apply only in the stated UK jurisdictions."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c04-web-host-labels",
+        "sources": [
+          {
+            "id": "SRC-04-URI",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-training-reserved-suffix",
+        "sources": [
+          {
+            "id": "SRC-04-INVALID",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-lookalikes",
+        "sources": [
+          {
+            "id": "SRC-04-SELLERS",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-QR-PREVIEW",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-independent-contact",
+        "sources": [
+          {
+            "id": "SRC-04-SMISHING",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-GMAIL",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "CUR-04-L2",
+        "version": 1
+      },
+      "inputs": [
+        "adult-role",
+        "requested-activity",
+        "en-gb"
+      ],
+      "rationale": "Use this record’s authored adult version when the learner chooses links and domains. Selection uses the activity and declared locale.",
+      "fallback": "Offer the read-aloud or text-only practice. For a different audience or locale, pause and use applicable resources with an adult or facilitator."
+    },
+    "assessments": [
+      {
+        "objectiveId": "c04-identify-displayed-host",
+        "caseId": "c04-l2-hosts",
+        "rationale": "The full host in each row is the part before ‘slash’. In these examples labels before the expected complete name are subdomains.",
+        "acceptedAlternatives": [
+          "Read the host labels aloud.",
+          "Point to the printed host strings."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-name-what-is-unknown",
+        "caseId": "c04-l2-short-view",
+        "rationale": "A cut-off display cannot show a complete destination, and even a complete preview only shows a proposed address.",
+        "acceptedAlternatives": [
+          "Say ‘the full host is missing’.",
+          "Leave the destination unresolved."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-choose-independent-route",
+        "caseId": "c04-l2-hosts",
+        "rationale": "An existing order or known provider route is independent of the displayed address.",
+        "acceptedAlternatives": [
+          "Use an existing bookmark or app.",
+          "Ask a trusted person to help reach the official service."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck mapped sections and routes on source or provider change and by the review date. Reassess all exercises and derivatives when their source record changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "CUR-04-L3",
+        "version": 1
+      },
+      {
+        "id": "MIS-04-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Treat choices as session-only. Clear them on exit or reset. Keep any optional paper output with the adult.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A label like “Order details” tells you what the link calls itself. The displayed address is a separate piece of information. In the simple web addresses here, the host is the address portion before the next slash and the text after it is a path.",
+    "Domain names are divided by dots. In the first example, orders is a subdomain of the expected domain. In the second, the familiar labels sit under a different domain. In the third, a zero replaces a letter.",
+    "Use only these written examples. The word invalid stands for a reserved ending used here for practice. Real addresses can be cut short or hard to read. A visible host leaves questions about the sender and the final page. If you cannot confidently read the full address, leave it alone and choose your known route."
+  ],
+  "do": [
+    "Read each row from the first word up to “slash”. Say where the expected domain ends.",
+    "Try the same comparison aloud. In “marigold”, say letter O. In “marig0ld”, say digit zero.",
+    "Keep the next step practical: picture opening a bookmark you already use for the order instead of testing the preview."
+  ],
+  "output": "A three-row comparison card: expected suffix, different suffix, lookalike spelling.",
+  "examples": [
+    {
+      "objectiveId": "c04-identify-displayed-host",
+      "example": "The label says “Marigold orders”. Preview text: “orders dot marigold dot invalid slash status”. What is the host?",
+      "feedback": "The host is “orders dot marigold dot invalid”. The path is “status”. The made-up expected domain is “marigold dot invalid”."
+    },
+    {
+      "objectiveId": "c04-name-what-is-unknown",
+      "example": "A preview ends after “orders dot marig…” with the rest cut off. What can you decide?",
+      "feedback": "The displayed part is incomplete. Leave the address unresolved and use your known route."
+    }
+  ],
+  "activity": "Compare with the expected domain “marigold dot invalid”. A. “orders dot marigold dot invalid slash status”. B. “marigold dot counter dot invalid slash status”. C. “orders dot marig0ld dot invalid slash status” (zero). Which is the expected domain with a subdomain? Which contains the familiar word under another domain? Which changes the spelling?",
+  "feedback": "A has the expected domain with an extra label, orders. B sits under the different domain counter dot invalid. C has a changed spelling. A match in the exercise answers the comparison question. It leaves any real sender and request unconfirmed.",
+  "actionId": null,
+  "missionId": "MIS-04-B",
+  "transcript": "Links and domains\n\nFictional practice. Read or listen at your pace. You can pause, skip or retry. Choose or say an option. Use the examples supplied.\n\nA label like “Order details” tells you what the link calls itself. The displayed address is a separate piece of information. In the simple web addresses here, the host is the address portion before the next slash and the text after it is a path.\n\nDomain names are divided by dots. In the first example, orders is a subdomain of the expected domain. In the second, the familiar labels sit under a different domain. In the third, a zero replaces a letter.\n\nUse only these written examples. The word invalid stands for a reserved ending used here for practice. Real addresses can be cut short or hard to read. A visible host leaves questions about the sender and the final page. If you cannot confidently read the full address, leave it alone and choose your known route.\n\nTry it. Compare with the expected domain “marigold dot invalid”. A. “orders dot marigold dot invalid slash status”. B. “marigold dot counter dot invalid slash status”. C. “orders dot marig0ld dot invalid slash status” (zero). Which is the expected domain with a subdomain? Which contains the familiar word under another domain? Which changes the spelling?\n\nPause here to choose.\n\nFeedback. A has the expected domain with an extra label, orders. B sits under the different domain counter dot invalid. C has a changed spelling. A match in the exercise answers the comparison question. It leaves any real sender and request unconfirmed.\n\nAnother example. The label says “Marigold orders”. Preview text: “orders dot marigold dot invalid slash status”. What is the host? Pause here. The host is “orders dot marigold dot invalid”. The path is “status”. The made-up expected domain is “marigold dot invalid”.\n\nAnother example. A preview ends after “orders dot marig…” with the rest cut off. What can you decide? Pause here. The displayed part is incomplete. Leave the address unresolved and use your known route.\n\nRead each row from the first word up to “slash”. Say where the expected domain ends.\n\nTry the same comparison aloud. In “marigold”, say letter O. In “marig0ld”, say digit zero.\n\nKeep the next step practical: picture opening a bookmark you already use for the order instead of testing the preview.\n\nTake away. A three-row comparison card: expected suffix, different suffix, lookalike spelling.\n\nShort read. Read the whole address before the path. Check each label and spelling. If the address is unclear, use a route you already know.",
+  "print": "Links and domains\n\nCUR-04-L2 · v1 · 27 November 2026\n\nFictional practice. Cover the feedback until you have chosen.\n\nShort read. Read the whole address before the path. Check each label and spelling. If the address is unclear, use a route you already know.\n\nA label like “Order details” tells you what the link calls itself. The displayed address is a separate piece of information. In the simple web addresses here, the host is the address portion before the next slash and the text after it is a path.\n\nDomain names are divided by dots. In the first example, orders is a subdomain of the expected domain. In the second, the familiar labels sit under a different domain. In the third, a zero replaces a letter.\n\nUse only these written examples. The word invalid stands for a reserved ending used here for practice. Real addresses can be cut short or hard to read. A visible host leaves questions about the sender and the final page. If you cannot confidently read the full address, leave it alone and choose your known route.\n\nActivity. Compare with the expected domain “marigold dot invalid”. A. “orders dot marigold dot invalid slash status”. B. “marigold dot counter dot invalid slash status”. C. “orders dot marig0ld dot invalid slash status” (zero). Which is the expected domain with a subdomain? Which contains the familiar word under another domain? Which changes the spelling?\n\nRead each row from the first word up to “slash”. Say where the expected domain ends.\n\nTry the same comparison aloud. In “marigold”, say letter O. In “marig0ld”, say digit zero.\n\nKeep the next step practical: picture opening a bookmark you already use for the order instead of testing the preview.\n\nAnother example. The label says “Marigold orders”. Preview text: “orders dot marigold dot invalid slash status”. What is the host?\n\nAnother example. A preview ends after “orders dot marig…” with the rest cut off. What can you decide?\n\nFeedback. A has the expected domain with an extra label, orders. B sits under the different domain counter dot invalid. C has a changed spelling. A match in the exercise answers the comparison question. It leaves any real sender and request unconfirmed.\n\nThe host is “orders dot marigold dot invalid”. The path is “status”. The made-up expected domain is “marigold dot invalid”.\n\nThe displayed part is incomplete. Leave the address unresolved and use your known route.\n\nTake away. A three-row comparison card: expected suffix, different suffix, lookalike spelling.\n\nNext practice. Trusted routes preparation.\n\nFor corrections, use the current version of this activity."
+}

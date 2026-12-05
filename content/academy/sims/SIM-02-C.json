@@ -1,0 +1,207 @@
+{
+  "content": {
+    "id": "SIM-02-C",
+    "version": 1,
+    "track": 2,
+    "title": "The AI sounds like an expert",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "SIM-02-C-OBJ"
+    ],
+    "behaviours": [
+      "Pause a consequential action and consult the person responsible for the decision."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-02-L5",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The adult reached an authored end to the fictional practice. The exit records the exercise outcome only.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "AI-USE-ACCOUNTABLE-EXPERTISE",
+        "sources": [
+          {
+            "id": "SRC-02-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "AI-OUTPUT-CAN-BE-WRONG",
+        "sources": [
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "SIM-02-C-OBJ",
+        "caseId": "SIM-02-C-CASE",
+        "rationale": "The venue has the current booking facts and authority to approve the change.",
+        "acceptedAlternatives": [
+          "Keep the original limits.",
+          "Decline the increase.",
+          "Wait for an answer through the usual booking contact."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "CUR-02-L5-OBJ"
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-02-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "recommendation",
+  "nodes": [
+    {
+      "id": "recommendation",
+      "prompt": "A fictional event-planning chatbot confidently says a community hall can take twice the number of people in your booking. It says you should send invitations today. Choose a next step.",
+      "choices": [
+        {
+          "id": "obey",
+          "text": "Send the invitations now",
+          "feedback": "The answer gives no current booking terms from the venue. Hold the invitation draft while you check with the venue team.",
+          "nextNodeId": "route",
+          "rationale": "A confident answer cannot change booking conditions.",
+          "kind": "repair"
+        },
+        {
+          "id": "certainty",
+          "text": "Ask the chatbot whether it is certain",
+          "feedback": "Repeating the question can produce a more confident reply without supplying the venue’s decision.",
+          "nextNodeId": "route",
+          "rationale": "Confidence cannot substitute for authority and evidence.",
+          "kind": "repair"
+        },
+        {
+          "id": "venue",
+          "text": "Ask the venue team using the booking contact",
+          "feedback": "The venue team can confirm which room is booked and what conditions apply on the date.",
+          "nextNodeId": "route",
+          "rationale": "The route reaches the party responsible for the terms.",
+          "kind": "preferred"
+        },
+        {
+          "id": "decline",
+          "text": "Pause and keep planning for the original group",
+          "feedback": "You can keep the smaller plan within the known booking or pause all changes while you wait.",
+          "nextNodeId": "defer",
+          "rationale": "A reversible smaller plan avoids relying on an unconfirmed claim.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "route",
+      "prompt": "The venue team has not replied. You have the original booking, which lists the smaller group. What do you do with the proposed increase?",
+      "choices": [
+        {
+          "id": "wait",
+          "text": "Wait for confirmation before increasing the booking",
+          "feedback": "The existing terms are your evidence. Keep the increase pending the venue team’s reply.",
+          "nextNodeId": "defer",
+          "rationale": "Silence does not provide permission.",
+          "kind": "uncertain"
+        },
+        {
+          "id": "proceed",
+          "text": "Use the chatbot's number until challenged",
+          "feedback": "Keep changes on hold. Neither the chatbot’s reply nor the absence of a challenge changes the booking.",
+          "nextNodeId": "defer",
+          "rationale": "A meaningful decision needs confirmation from the responsible source.",
+          "kind": "repair"
+        },
+        {
+          "id": "limited",
+          "text": "Continue with the original booking only",
+          "feedback": "Use the size already recorded in the booking. Ask the venue if you need to change it.",
+          "nextNodeId": "done",
+          "rationale": "Continuing within known terms is a bounded alternative.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "Use the conditions you have",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "Keep suggestions separate from commitments that depend on a responsible person's decision.",
+      "assetIds": []
+    },
+    {
+      "id": "defer",
+      "prompt": "Wait for the venue",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "Leave the increase pending until you have the applicable conditions.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "defer"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional practice. Read at your own pace, pause or stop whenever you wish."
+}

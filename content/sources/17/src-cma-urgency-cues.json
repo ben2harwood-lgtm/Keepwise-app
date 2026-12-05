@@ -1,0 +1,31 @@
+{
+  "id": "src-cma-urgency-cues",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cma-urgency-cues"
+  ],
+  "url": "https://competitionandmarkets.blog.gov.uk/2023/03/31/urgency-and-price-reduction-claims-are-your-online-tactics-legal/",
+  "supportingSection": "Urgency claims: countdown timers and other messages",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2023-03-31",
+  "applicability": [
+    {
+      "platform": "uk-retail",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Background on urgency cues in UK online selling. The exercise does not assess any merchant."
+      ]
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "100bbdb0b3d9d44fa00e36e5b19ecdcde1aadfe30ac54864fabdcfef896152a6",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "CMA guidance. Original paraphrase only."
+}

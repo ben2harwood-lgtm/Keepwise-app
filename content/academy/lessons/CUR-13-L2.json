@@ -1,0 +1,142 @@
+{
+  "content": {
+    "id": "CUR-13-L2",
+    "track": 13,
+    "version": 1,
+    "title": "Examine a sponsorship or job proposal",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "check-opportunity-and-decline-account-use"
+    ],
+    "behaviours": [
+      "Identify what changed, choose an independently found source and decline use of a personal account to move money."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You practised the decision on a fictional example and can explain one next step and one limit.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Creating and earning online. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "check-opportunity-independently",
+        "sources": [
+          {
+            "id": "SRC-13-MONEYHELPER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "upfront-fee-risk",
+        "sources": [
+          {
+            "id": "SRC-13-REPORT-FRAUD",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "decline-payment-forwarding",
+        "sources": [
+          {
+            "id": "SRC-13-NCA",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "check-opportunity-and-decline-account-use",
+        "caseId": "illustration-and-forwarding",
+        "rationale": "The offers ask for different actions. Work details call for checks. Personal-account forwarding is a reason to decline.",
+        "acceptedAlternatives": [
+          "Ask a trusted person before contact",
+          "Decline either offer outright if you prefer"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-13-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "help-13-report-fraud",
+        "url": "https://www.reportfraud.police.uk/recruitment-scams/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official UK police recruitment-fraud guidance. If money has already moved, contact the bank promptly through an independently known number.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "Separate the proposed work from the requested next action. Compare who would pay whom, what would be delivered and when the terms changed.",
+    "Look up an organisation and its published contact independently of the sender. Ask whether it knows this person and made this offer. A real organisation name does not confirm the message or the terms.",
+    "Pause at an unexpected fee. Decline letting someone use your account or asking you to receive and pass on their payments. If money has already moved, contact your bank promptly through a number you already know or obtain independently."
+  ],
+  "do": [
+    "Read the two fictional proposals and point to the specific request in each.",
+    "For the offer still open, name the official channel you would find separately and one question to ask.",
+    "Write a short decline for the payment request, or decline without replying. Ask a trusted person if you want a second view."
+  ],
+  "output": "A first-opportunity plan with the independent check, one open question and one stop condition.",
+  "examples": [
+    {
+      "objectiveId": "check-opportunity-and-decline-account-use",
+      "example": "One proposal asks for an illustration and lists an agreed delivery date, with no fee. A follow-up to another asks you to receive customer payments and pass them on.",
+      "feedback": "The illustration is a plausible task whose sender and terms still need checking. The instruction to move another party’s money is a reason to decline that action."
+    }
+  ],
+  "activity": "Say which offer can remain open while you check. Name the channel you would use, one fact that would remain unknown even if the company exists, and your response to the forwarding request.",
+  "feedback": "The organisation’s public contact can check whether it sent the offer. Written terms can clarify the work. A registered company, a logo or a response from the sender alone leaves the sender’s authority unresolved.",
+  "actionId": "first-opportunity-plan",
+  "missionId": "MIS-13-B",
+  "transcript": "Examine a sponsorship or job proposal\n\nStart with this example. One proposal asks for an illustration and lists an agreed delivery date, with no fee. A follow-up to another asks you to receive customer payments and pass them on.\n\nSeparate the proposed work from the requested next action. Compare who would pay whom, what would be delivered and when the terms changed.\n\nLook up an organisation and its published contact independently of the sender. Ask whether it knows this person and made this offer. A real organisation name does not confirm the message or the terms.\n\nPause at an unexpected fee. Decline letting someone use your account or asking you to receive and pass on their payments. If money has already moved, contact your bank promptly through a number you already know or obtain independently.\n\nTry it. Say which offer can remain open while you check. Name the channel you would use, one fact that would remain unknown even if the company exists, and your response to the forwarding request.\n\nRead the two fictional proposals and point to the specific request in each. For the offer still open, name the official channel you would find separately and one question to ask. Write a short decline for the payment request, or decline without replying. Ask a trusted person if you want a second view.\n\nCompare your decision. The organisation’s public contact can check whether it sent the offer. Written terms can clarify the work. A registered company, a logo or a response from the sender alone leaves the sender’s authority unresolved.\n\nOn the example. The illustration is a plausible task whose sender and terms still need checking. The instruction to move another party’s money is a reason to decline that action.\n\nTake away. A first-opportunity plan with the independent check, one open question and one stop condition.\n\nYou can make choices aloud, on paper or quietly to yourself. You can skip any question.",
+  "print": "Examine a sponsorship or job proposal\nOne proposal asks for an illustration and lists an agreed delivery date, with no fee. A follow-up to another asks you to receive customer payments and pass them on.\nSeparate the proposed work from the requested next action. Compare who would pay whom, what would be delivered and when the terms changed.\nLook up an organisation and its published contact independently of the sender. Ask whether it knows this person and made this offer. A real organisation name does not confirm the message or the terms.\nPause at an unexpected fee. Decline letting someone use your account or asking you to receive and pass on their payments. If money has already moved, contact your bank promptly through a number you already know or obtain independently.\nSay which offer can remain open while you check. Name the channel you would use, one fact that would remain unknown even if the company exists, and your response to the forwarding request.\nRead the two fictional proposals and point to the specific request in each.\nFor the offer still open, name the official channel you would find separately and one question to ask.\nWrite a short decline for the payment request, or decline without replying. Ask a trusted person if you want a second view.\nThe organisation’s public contact can check whether it sent the offer. Written terms can clarify the work. A registered company, a logo or a response from the sender alone leaves the sender’s authority unresolved.\nThe illustration is a plausible task whose sender and terms still need checking. The instruction to move another party’s money is a reason to decline that action.\nA first-opportunity plan with the independent check, one open question and one stop condition."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "SRC-12-CODES",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "independent-provider-route",
+    "codes-stay-private"
+  ],
+  "url": "https://stopthinkfraud.campaign.gov.uk/mobile-provider-impersonation-fraud/",
+  "supportingSection": "First actions if you suspect mobile provider impersonation",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "UK adult practice. See the cited section and the source's geographic conditions."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "c0f15189ea7e36fe68dde87d4f79becd4313852b6d04901236766a145493ec24",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Open Government Licence v3.0 except where stated"
+}

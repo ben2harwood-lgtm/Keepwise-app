@@ -1,0 +1,78 @@
+{
+  "id": "breach-to-repair",
+  "capabilityId": "KW032",
+  "version": 1,
+  "title": "Read a breach notice",
+  "status": "held",
+  "sources": [
+    {
+      "id": "ncsc-breach",
+      "version": 1
+    }
+  ],
+  "firstStepId": "start",
+  "scope": "Fictional adult-owned personal account. Complete any real action with the provider yourself.",
+  "steps": [
+    {
+      "id": "start",
+      "prompt": "Read a breach notice",
+      "choices": [
+        {
+          "id": "password",
+          "label": "A password I still use was exposed",
+          "nextStepId": "password"
+        },
+        {
+          "id": "contact",
+          "label": "The notice lists only contact details",
+          "nextStepId": "contact"
+        },
+        {
+          "id": "unknown",
+          "label": "The source or details are unclear",
+          "nextStepId": "unknown"
+        },
+        {
+          "id": "activity",
+          "label": "There was unfamiliar activity in the account",
+          "nextStepId": "activity"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "password",
+      "prompt": "A password I still use was exposed",
+      "choices": [],
+      "guidance": "Use the provider’s own site to change the affected password. If it was reused, replace it on each affected account with a different password.",
+      "completion": "continue-independently",
+      "actionId": null
+    },
+    {
+      "id": "contact",
+      "prompt": "The notice lists only contact details",
+      "choices": [],
+      "guidance": "Be alert to unexpected messages using the exposed details. Confirm any request through an independently obtained route.",
+      "completion": "continue-independently",
+      "actionId": null
+    },
+    {
+      "id": "unknown",
+      "prompt": "The source or details are unclear",
+      "choices": [],
+      "guidance": "Open the provider’s site independently to check the notice and what it says was exposed.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "activity",
+      "prompt": "There was unfamiliar activity in the account",
+      "choices": [],
+      "guidance": "Open the official account recovery and security guidance. A breach notice on its own does not establish access to the account.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    }
+  ]
+}

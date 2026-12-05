@@ -1,0 +1,32 @@
+{
+  "id": "SRC-07-APPLE-REQUEST",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "unexpected-request-independent-channel",
+    "keep-account-secrets-private"
+  ],
+  "url": "https://support.apple.com/en-gb/102568",
+  "supportingSection": "Opening advice on unexpected requests. How to protect your Apple account and devices. More information about social engineering attacks, phishing and other scams (lines 46–65 and 79–93). Use independently found support and keep credentials or codes out of responses.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-06-22",
+  "applicability": [
+    {
+      "platform": "apple-account",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Personal accounts only. Use the provider's instructions for the device and recovery options actually available."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance consulted for factual reference. Original paraphrase only. No provider text or media licensed for reuse by this record.",
+  "contentHash": "ad06978a93a5979cf76cf71c877e1231966a32a4e4ce9ba897780d5b8a25ec91"
+}

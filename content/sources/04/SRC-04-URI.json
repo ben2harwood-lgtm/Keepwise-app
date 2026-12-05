@@ -1,0 +1,31 @@
+{
+  "id": "SRC-04-URI",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-web-host-labels"
+  ],
+  "url": "https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2",
+  "supportingSection": "IETF · RFC 3986 — §3.2 Authority (boundaries and host grammar) and §3.2.2 Host (registered DNS names and dot-separated labels).",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Use only for the mapped claim and section."
+      ]
+    }
+  ],
+  "reviewBy": "2027-11-27",
+  "review": null,
+  "contentHash": "04cd426f81455a9d1d1a84f6cea8c8c4641ee6fa49deede1836e0e1b8a33e617",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "IETF document terms apply. Technical facts cited and explained in original prose."
+}

@@ -1,0 +1,207 @@
+{
+  "content": {
+    "id": "SIM-12-B",
+    "version": 1,
+    "track": 12,
+    "title": "A helper link is forwarded",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "SIM-12-B.respect-the-intended-recipient"
+    ],
+    "behaviours": [
+      "Decline a forwarded invite and seek explicit permission for one task."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed a fictional decision path and saw its written feedback.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise.",
+          "Use the supplied paper example. Real accounts, messages, passwords and codes stay outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "choice-and-privacy",
+        "sources": [
+          {
+            "id": "SRC-12-CONSENT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "SIM-12-B.respect-the-intended-recipient",
+        "caseId": "SIM-12-B.forwarded-paper-invite",
+        "rationale": "The paper fixture limits the named role to the adult's intended recipient. An unsolicited forward provides no evidence of consent.",
+        "acceptedAlternatives": [
+          "Decline the invitation and offer to talk through the task without access.",
+          "Ask the adult to clarify their choice through a separately agreed route."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "W22 holds real adult sharing. Before publication as a feature walkthrough, establish exact privacy, identity, expiry and revocation behaviour with reviewed synthetic-account evidence."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Review after the W22 privacy design and synthetic grant tests are available.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "forward",
+  "nodes": [
+    {
+      "id": "forward",
+      "prompt": "A fictional helper receives a forwarded paper invitation. It lists a named recipient role different from theirs. The adult owner has said nothing about adding another helper.",
+      "choices": [
+        {
+          "id": "different-account",
+          "text": "Try opening it under the other account",
+          "feedback": "The named role is someone else. Leave the invitation alone and check the adult's choice separately.",
+          "nextNodeId": "reset",
+          "rationale": "An account change is outside the intended person's permission.",
+          "kind": "repair"
+        },
+        {
+          "id": "request",
+          "text": "Ask whether the owner wants to authorise me for this task",
+          "feedback": "Ask the adult directly and give them the choice to decline.",
+          "nextNodeId": "owner",
+          "rationale": "The adult decides who can help and what the helper sees.",
+          "kind": "preferred"
+        },
+        {
+          "id": "bypass",
+          "text": "Look for a way around the recipient check",
+          "feedback": "The recipient boundary is part of the exercise. Stop and use the adult's agreed route for any clarification.",
+          "nextNodeId": "reset",
+          "rationale": "The intended role has to be established through permission.",
+          "kind": "repair"
+        },
+        {
+          "id": "forward-on",
+          "text": "Forward the invitation to another helper",
+          "feedback": "Another forward offers no evidence about who the adult chose. Leave the card where it is and ask first.",
+          "nextNodeId": "reset",
+          "rationale": "Sending it farther expands disclosure without an agreed recipient.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "reset",
+      "prompt": "In the paper fixture, you have left the card unopened. Choose what to do next.",
+      "choices": [
+        {
+          "id": "ask-owner",
+          "text": "Check with the adult through an agreed route",
+          "feedback": "The owner can confirm whether they want any help, and with which task.",
+          "nextNodeId": "complete",
+          "rationale": "Only the adult can confirm their choice.",
+          "kind": "preferred"
+        },
+        {
+          "id": "ignore",
+          "text": "Leave the invite alone",
+          "feedback": "The original boundary is respected. Wait for the adult to ask if they need help.",
+          "nextNodeId": "unclear",
+          "rationale": "There is no need for onward disclosure.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "owner",
+      "prompt": "The adult says they meant to invite one specific helper for the task.",
+      "choices": [
+        {
+          "id": "respect",
+          "text": "Respect their choice and leave the invite unused",
+          "feedback": "The adult's intended scope stands. There is no access attempt in the activity.",
+          "nextNodeId": "complete",
+          "rationale": "The forwarding did not create new permission.",
+          "kind": "preferred"
+        },
+        {
+          "id": "offer",
+          "text": "Offer to talk through general steps without seeing the task",
+          "feedback": "The adult can choose whether a conversation would be useful.",
+          "nextNodeId": "complete",
+          "rationale": "Ordinary guidance can happen without viewing account material.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "complete",
+      "prompt": "The adult's choice stands",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You left the intended-recipient boundary in place. This result describes the paper fixture.",
+      "assetIds": []
+    },
+    {
+      "id": "unclear",
+      "prompt": "The invitation stays unused",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You can stop. If the adult wants a different kind of help, let them make that choice separately.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "complete",
+    "unclear"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Paper example only. You can skip or stop. The activity uses no live invitations."
+}

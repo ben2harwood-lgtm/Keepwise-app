@@ -1,0 +1,182 @@
+{
+  "content": {
+    "id": "MIS-07-B",
+    "version": 1,
+    "track": 7,
+    "title": "Recovery readiness review",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "T07-recovery-readiness"
+    ],
+    "behaviours": [
+      "Find an official recovery route reachable without the usual device.",
+      "Mark a preparation done or leave it pending with a dated follow-up.",
+      "Keep the factor and its private location out of the academy."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "An adult reports completing a defined preparation step or leaves it pending. Successful recovery would require its own evidence.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "account-services",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Provider support and recovery vary by service, account type and device."
+        ]
+      },
+      {
+        "platform": "apple-account",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Personal accounts only. Use the provider's instructions for the device and recovery options actually available."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "email-reset-dependency",
+        "sources": [
+          {
+            "id": "SRC-07-NCSC-EMAIL",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "manager-recovery-route",
+        "sources": [
+          {
+            "id": "SRC-07-NCSC-MANAGER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "apple-recovery-options",
+        "sources": [
+          {
+            "id": "SRC-07-APPLE-RECOVERY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "apple-recovery-delay",
+        "sources": [
+          {
+            "id": "SRC-07-APPLE-RECOVERY",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "track-07-manual-choice",
+        "version": 1
+      },
+      "inputs": [
+        "learner-role",
+        "adult-ownership",
+        "checklist-format"
+      ],
+      "rationale": "Adult-owned private readiness check and dated local follow-up, using category and status only.",
+      "fallback": "Work from a fictional account category on paper, keep only a generic next step, or skip."
+    },
+    "assessments": [
+      {
+        "objectiveId": "T07-recovery-readiness",
+        "caseId": "T07-readiness-storage",
+        "rationale": "The output is evidence of an adult action. A generic storage category is sufficient. Access depends on reachability when the main device is gone.",
+        "acceptedAlternatives": [
+          "Mark only a completed step.",
+          "Leave the item pending where the recovery route is inaccessible or unknown.",
+          "Use fiction and keep any real account action for the owner."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "Keep out of customer delivery until required subject, education, privacy, accessibility and publication reviews and release decisions are recorded."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck after a source, provider option, audience or support route change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear this learning session to discard choices. Keep separate any copy you explicitly export. Delete exported files on the device where you saved them.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "apple-recovery-help",
+        "url": "https://support.apple.com/en-gb/102656",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Apple Account only. Open the official recovery guidance separately if recovery factors are unavailable. The guidance is free to read.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "recovery-readiness",
+  "steps": [
+    {
+      "id": "pick-category",
+      "instruction": "As the owner, choose one account category with an important dependency, such as the email inbox that receives resets. Mark the category only.",
+      "alternative": "Choose a fictional email account and work through these questions without keeping any real status."
+    },
+    {
+      "id": "official-route",
+      "instruction": "Open the provider's official help independently and find its current account recovery section. Privately identify an option you already have, such as another trusted device or a provider-documented recovery factor.",
+      "alternative": "If the account is managed or the option is unclear, leave the step pending and use independently found provider support or the administrator."
+    },
+    {
+      "id": "test-the-dependency",
+      "instruction": "Think through losing access to the usual phone. Ask whether you could still reach that option. Do this as a tabletop walkthrough. Leave trusted devices, credentials and sign-in settings as they are during the mission.",
+      "alternative": "Ask someone you trust to read the fictional missing-phone case aloud. Make a choice from the printed options."
+    },
+    {
+      "id": "private-storage",
+      "instruction": "Privately check where the recovery information is kept. If you retain a reminder, limit it to a broad category such as ‘separate locked storage’ or ‘other trusted device’. Keep the exact location and the information itself out of this mission.",
+      "alternative": "Retain no reminder if the category would reveal more than you want. Keep the status pending if reachability remains uncertain."
+    },
+    {
+      "id": "mark-one-step",
+      "instruction": "Use ‘Marked complete by you’ only for a step you did, such as reading official instructions or locating a reachable recovery option. Leave anything else pending. Record a date to revisit after a phone, number, password manager or account changes.",
+      "alternative": "Keep only the next category to revisit. You can do the review aloud and clear it without saving."
+    }
+  ],
+  "expectedOutput": "A private, adult-confirmed status for one preparation, a generic storage category if useful, and a dated review point or pending next step.",
+  "safeStop": "If this is an actual lockout or you cannot determine which recovery option is yours, pause the rehearsal and use the provider's official recovery route. Ask the account owner or administrator to handle managed accounts. Keep devices enrolled and secrets private during practice.",
+  "evidence": "adult-confirmed",
+  "checkId": null,
+  "privacyBoundary": "Keep only category, status, optional generic storage category and review date on the adult's device. Leave names, identifiers, exact locations, numbers, recovery links, passwords, passkeys, codes, screenshots and messages out of this record and any practice session."
+}

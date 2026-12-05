@@ -1,0 +1,32 @@
+{
+  "id": "SRC-04-SMISHING",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-request-cues",
+    "c04-independent-contact"
+  ],
+  "url": "https://www.reportfraud.police.uk/smishing/",
+  "supportingSection": "Report Fraud · Smishing — Phishing text message checklist: what to look for. What to do if you suspect fraud.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Use only for the mapped claim and section."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "59ad92de07cafd4e6af27130df0c17fa7e5a208c93333af118686ac47fc79621",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

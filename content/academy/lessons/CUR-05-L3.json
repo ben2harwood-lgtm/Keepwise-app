@@ -1,0 +1,121 @@
+{
+  "content": {
+    "id": "CUR-05-L3",
+    "version": 1,
+    "track": 5,
+    "title": "Boundaries and consent",
+    "locale": "en-GB",
+    "variant": "pre-teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "practise-a-boundary"
+    ],
+    "behaviours": [
+      "Use one phrase to ask and one phrase to respect the answer."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "11-12",
+      "13-14"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Parent-led examples for ages 11–13. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-05-l3-pre-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-05-UKCIS-RELATIONSHIPS",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "practise-a-boundary",
+        "caseId": "cur-05-l3-practice",
+        "rationale": "Use one phrase to ask and one phrase to respect the answer.",
+        "acceptedAlternatives": [
+          "Ask about the new audience and wait.",
+          "Keep the picture in the original fictional activity."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-05-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A boundary is a limit you choose for yourself. Permission is for a particular action. Agreeing to one thing leaves you free to decide about another.",
+    "Hesitation leaves the choice open. A clear refusal can end the request without a reason or a debate."
+  ],
+  "do": [
+    "Try ‘Can I show it in the other group?’",
+    "If the friend says no or is unsure, try ‘Okay, I’ll leave it there.’"
+  ],
+  "output": "Use one phrase to ask and one phrase to respect the answer.",
+  "examples": [
+    {
+      "objectiveId": "practise-a-boundary",
+      "example": "A friend said you could save a picture of their paper robot for the activity. Later another friend asks you to post it in a different group.",
+      "feedback": "The new group changes who can see the picture. ‘No’ is a complete answer. Waiting when the answer is unclear respects the same boundary."
+    }
+  ],
+  "activity": "Practise asking before the new share and accepting a no. You can point to the ready-made words.",
+  "feedback": "The new group changes who can see the picture. ‘No’ is a complete answer. Waiting when the answer is unclear respects the same boundary.",
+  "actionId": null,
+  "missionId": "MIS-05-A",
+  "transcript": "Boundaries and consent\n\nUse the made-up example. You can pause or pass.\n\nA boundary is a limit you choose for yourself. Permission is for a particular action. Agreeing to one thing leaves you free to decide about another.\n\nHesitation leaves the choice open. A clear refusal can end the request without a reason or a debate.\n\nA friend said you could save a picture of their paper robot for the activity. Later another friend asks you to post it in a different group.\n\nPractise asking before the new share and accepting a no. You can point to the ready-made words.\n\nTry ‘Can I show it in the other group?’\n\nIf the friend says no or is unsure, try ‘Okay, I’ll leave it there.’\n\nThe new group changes who can see the picture. ‘No’ is a complete answer. Waiting when the answer is unclear respects the same boundary.\n\nUse one phrase to ask and one phrase to respect the answer.",
+  "print": "Boundaries and consent\n\nUse the made-up example. You can pause or pass.\n\nA boundary is a limit you choose for yourself. Permission is for a particular action. Agreeing to one thing leaves you free to decide about another.\n\nHesitation leaves the choice open. A clear refusal can end the request without a reason or a debate.\n\nA friend said you could save a picture of their paper robot for the activity. Later another friend asks you to post it in a different group.\n\nPractise asking before the new share and accepting a no. You can point to the ready-made words.\n\nTry ‘Can I show it in the other group?’\n\nIf the friend says no or is unsure, try ‘Okay, I’ll leave it there.’\n\nThe new group changes who can see the picture. ‘No’ is a complete answer. Waiting when the answer is unclear respects the same boundary.\n\nUse one phrase to ask and one phrase to respect the answer."
+}

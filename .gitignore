@@ -1,0 +1,31 @@
+.DS_Store
+.~lock.*#
+.claude/settings.local.json
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# Local test stack (scripts/local-stack): made-up database, outbox and logs
+.local-stack/
+
+# Env
+.env
+.env.local
+.env*.local
+
+# Test / coverage
+coverage/
+.vitest/
+
+# Build artifacts / packs (the unzipped sources are tracked instead)
+*.zip
+.preview_*.html
+
+# Cloudflare (OpenNext) build output and local Worker secrets
+.open-next/
+.wrangler/
+.dev.vars

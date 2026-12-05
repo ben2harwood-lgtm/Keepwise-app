@@ -1,0 +1,220 @@
+{
+  "content": {
+    "id": "CUR-14-L3",
+    "track": 14,
+    "version": 1,
+    "title": "Review distinct AI data surfaces and plan a bounded exit or cleanup",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "map-ai-data-surfaces"
+    ],
+    "behaviours": [
+      "Name the relevant ChatGPT data surfaces and choose a separate check for each of two surfaces."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You practised the decision on a fictional example and can explain one next step and one limit.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "AI companions and delegated actions. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      },
+      {
+        "platform": "chatgpt",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Example covers a personal adult ChatGPT account. Check plan, region and available controls before acting. Managed accounts use their own guidance."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "training-is-separate",
+        "sources": [
+          {
+            "id": "SRC-14-OPENAI-DATA",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "memory-is-separate",
+        "sources": [
+          {
+            "id": "SRC-14-OPENAI-MEMORY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "chat-and-file-scope",
+        "sources": [
+          {
+            "id": "SRC-14-OPENAI-RETENTION",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "custom-instructions-scope",
+        "sources": [
+          {
+            "id": "SRC-14-OPENAI-INSTRUCTIONS",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "onward-copies",
+        "sources": [
+          {
+            "id": "SRC-14-OPENAI-SHARING",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "disconnect-has-limits",
+        "sources": [
+          {
+            "id": "SRC-14-OPENAI-APPS",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "map-ai-data-surfaces",
+        "caseId": "archived-chat-app-link",
+        "rationale": "Connection, conversation, memory and sharing are distinct. A check of one row leaves the others open.",
+        "acceptedAlternatives": [
+          "Review sharing first if that is the current concern",
+          "Document the rows and stop when the account type is unclear"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-14-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "help-14-openai-data",
+        "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "free": true
+      },
+      {
+        "id": "help-14-openai-memory",
+        "url": "https://help.openai.com/en/articles/8590148-memory-in-chatgpt",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "free": true
+      },
+      {
+        "id": "help-14-openai-retention",
+        "url": "https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "free": true
+      },
+      {
+        "id": "help-14-openai-instructions",
+        "url": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "free": true
+      },
+      {
+        "id": "help-14-openai-sharing",
+        "url": "https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "free": true
+      },
+      {
+        "id": "help-14-openai-apps",
+        "url": "https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "For the fictional personal ChatGPT account, make separate rows for chat history, saved memory, custom instructions, saved or connected files and services, shared links, and model-improvement settings.",
+    "Removing or disconnecting one item can leave other copies or controls in place. A saved file can remain in Library or Space after a chat is removed. A copy someone else saved has its own lifecycle.",
+    "Use the provider’s current instructions for the selected adult account when planning a real action later. Managed work or school accounts may have different controls and retention. Record what the account owner sees, what they asked for and what remains unknown."
+  ],
+  "do": [
+    "Mark each fictional row present, absent in the example, unavailable or unknown.",
+    "Pick two rows and name which official provider page you would use for each.",
+    "Choose a single planned action, name the other rows it leaves open and stop before any irreversible choice."
+  ],
+  "output": "A selected-service checklist with distinct rows, one planned action, an official source and an explicit uncertainty or follow-up.",
+  "examples": [
+    {
+      "objectiveId": "map-ai-data-surfaces",
+      "example": "The fictional user has an archived chat, a remembered preference, an ongoing app connection and a shared conversation link. They plan to disconnect the app.",
+      "feedback": "Disconnecting affects future access through that app account. Review the archived chat, saved preference and shared link separately. A recipient may also have their own copy."
+    }
+  ],
+  "activity": "Classify the four items in the fictional example. Choose one follow-up that matches your aim. For fewer future disclosures, which row comes first? For earlier material, which separate rows are still open?",
+  "feedback": "Disconnecting may match a future-access goal. For earlier material, consider the history, saved memory and links separately. Keep the scope at the surface you can inspect and mark anything outside your view unknown.",
+  "actionId": "ai-data-surface-checklist",
+  "missionId": "MIS-14-B",
+  "transcript": "Review distinct AI data surfaces and plan a bounded exit or cleanup\n\nStart with this example. The fictional user has an archived chat, a remembered preference, an ongoing app connection and a shared conversation link. They plan to disconnect the app.\n\nFor the fictional personal ChatGPT account, make separate rows for chat history, saved memory, custom instructions, saved or connected files and services, shared links, and model-improvement settings.\n\nRemoving or disconnecting one item can leave other copies or controls in place. A saved file can remain in Library or Space after a chat is removed. A copy someone else saved has its own lifecycle.\n\nUse the provider’s current instructions for the selected adult account when planning a real action later. Managed work or school accounts may have different controls and retention. Record what the account owner sees, what they asked for and what remains unknown.\n\nTry it. Classify the four items in the fictional example. Choose one follow-up that matches your aim. For fewer future disclosures, which row comes first? For earlier material, which separate rows are still open?\n\nMark each fictional row present, absent in the example, unavailable or unknown. Pick two rows and name which official provider page you would use for each. Choose a single planned action, name the other rows it leaves open and stop before any irreversible choice.\n\nCompare your decision. Disconnecting may match a future-access goal. For earlier material, consider the history, saved memory and links separately. Keep the scope at the surface you can inspect and mark anything outside your view unknown.\n\nOn the example. Disconnecting affects future access through that app account. Review the archived chat, saved preference and shared link separately. A recipient may also have their own copy.\n\nTake away. A selected-service checklist with distinct rows, one planned action, an official source and an explicit uncertainty or follow-up.\n\nYou can make choices aloud, on paper or quietly to yourself. You can skip any question.",
+  "print": "Review distinct AI data surfaces and plan a bounded exit or cleanup\nThe fictional user has an archived chat, a remembered preference, an ongoing app connection and a shared conversation link. They plan to disconnect the app.\nFor the fictional personal ChatGPT account, make separate rows for chat history, saved memory, custom instructions, saved or connected files and services, shared links, and model-improvement settings.\nRemoving or disconnecting one item can leave other copies or controls in place. A saved file can remain in Library or Space after a chat is removed. A copy someone else saved has its own lifecycle.\nUse the provider’s current instructions for the selected adult account when planning a real action later. Managed work or school accounts may have different controls and retention. Record what the account owner sees, what they asked for and what remains unknown.\nClassify the four items in the fictional example. Choose one follow-up that matches your aim. For fewer future disclosures, which row comes first? For earlier material, which separate rows are still open?\nMark each fictional row present, absent in the example, unavailable or unknown.\nPick two rows and name which official provider page you would use for each.\nChoose a single planned action, name the other rows it leaves open and stop before any irreversible choice.\nDisconnecting may match a future-access goal. For earlier material, consider the history, saved memory and links separately. Keep the scope at the surface you can inspect and mark anything outside your view unknown.\nDisconnecting affects future access through that app account. Review the archived chat, saved preference and shared link separately. A recipient may also have their own copy.\nA selected-service checklist with distinct rows, one planned action, an official source and an explicit uncertainty or follow-up."
+}

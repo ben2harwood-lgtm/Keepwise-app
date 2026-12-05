@@ -1,0 +1,54 @@
+{
+  "name": "keepwise-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Keepwise household digital-safety system - app shell, design skins, and top-of-funnel prototype.",
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "node scripts/content-lint.mjs && node scripts/design-lint.mjs --ratchet",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "content-lint": "node scripts/content-lint.mjs",
+    "design-lint": "node scripts/design-lint.mjs",
+    "build:skins-static": "node scripts/build-static-skins-site.mjs",
+    "pretest": "node --input-type=module -e \"import('./features/_shell/generate-index.mjs').then((m) => m.generateCapabilityIndex())\"",
+    "test": "vitest run",
+    "rehearse:hosted": "node scripts/hosted-rehearsal/rehearse.mjs",
+    "test:db": "vitest run --config vitest.db.config.ts",
+    "build:cloudflare": "opennextjs-cloudflare build",
+    "preview:cloudflare": "wrangler dev --local"
+  },
+  "dependencies": {
+    "@contentauth/c2pa-web": "0.17.1",
+    "@supabase/supabase-js": "^2.45.4",
+    "gray-matter": "^4.0.3",
+    "next": "16.4.5",
+    "next-mdx-remote": "^5.0.0",
+    "qr": "0.7.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remark-gfm": "^4.0.1"
+  },
+  "overrides": {
+    "postcss": "$postcss"
+  },
+  "devDependencies": {
+    "@mdx-js/mdx": "^3.1.1",
+    "@opennextjs/cloudflare": "1.20.12",
+    "@types/node": "^20.14.12",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.19",
+    "embedded-postgres": "^18.6.0-beta.19",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "15.5.29",
+    "playwright-core": "1.64.1",
+    "postcss": "^8.5.10",
+    "tailwindcss": "^3.4.7",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5",
+    "wrangler": "4.151.1"
+  }
+}

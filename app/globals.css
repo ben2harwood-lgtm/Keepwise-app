@@ -1,0 +1,802 @@
+/*
+ * Global stylesheet.
+ * 1) tokens.css holds every colour, type, space, radius, shadow and motion value
+ *    (Liquid Glass, docs/design/DESIGN-SYSTEM.md). It must be imported FIRST.
+ *    brand.css is the shared component layer built on those tokens.
+ * 2) Tailwind layers follow; preflight is disabled in tailwind.config.ts so they
+ *    do not clobber the brand design. Utilities remain available to new components.
+ */
+@import "./tokens.css";
+@import "./brand.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Library content (rendered MDX) ---------- */
+.doc {
+  max-width: 760px;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.75;
+}
+.doc h2 {
+  margin: 48px 0 14px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.doc h3 {
+  margin: 32px 0 10px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+}
+.doc h2:first-child,
+.doc h3:first-child {
+  margin-top: 0;
+}
+.doc p {
+  margin: 0 0 18px;
+}
+.doc ul,
+.doc ol {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+.doc li {
+  margin: 0 0 8px;
+}
+.doc a {
+  color: var(--cedar);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.doc a:hover {
+  color: var(--ink);
+}
+.doc strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.doc blockquote {
+  margin: 24px 0;
+  padding: 4px 0 4px 24px;
+  border-left: 1px solid var(--taupe);
+  color: var(--muted);
+  font-style: italic;
+}
+.doc table {
+  width: 100%;
+  margin: 0 0 24px;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 15px;
+}
+.doc th,
+.doc td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.doc th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.doc hr {
+  margin: 32px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.doc code {
+  padding: 2px 6px;
+  background: var(--paper-deep);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+/* ---------- Family-agreement builder ---------- */
+.agreement-sheet ol li::marker {
+  color: var(--taupe-deep);
+}
+
+/* ---------- First-phone customer walkthrough ---------- */
+.first-phone-section {
+  padding-top: 64px;
+}
+
+.first-phone-summary,
+.first-phone-stage-heading,
+.first-phone-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.first-phone-device {
+  display: grid;
+  width: min(100%, 260px);
+  gap: 8px;
+}
+
+.first-phone-device select {
+  min-height: 48px;
+}
+
+.first-phone-total {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.first-phone-total strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.first-phone-progress {
+  height: 7px;
+  margin: 20px 0 30px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.first-phone-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--source-blue);
+  transition: width 180ms ease;
+}
+
+.first-phone-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.first-phone-tabs button {
+  display: grid;
+  gap: 5px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  padding: 18px;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.first-phone-tabs button:first-child {
+  border-left: 0;
+}
+
+.first-phone-tabs button:hover,
+.first-phone-tabs button.is-selected {
+  background: var(--source-blue-soft);
+  color: var(--ink);
+}
+
+.first-phone-tabs button span {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.first-phone-tabs button small {
+  color: inherit;
+  font-size: 12px;
+}
+
+.first-phone-stage {
+  margin-top: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  padding: 36px;
+  box-shadow: var(--shadow-soft);
+}
+
+.first-phone-stage-heading {
+  align-items: flex-start;
+}
+
+.first-phone-stage-heading .eyebrow {
+  margin-bottom: 8px;
+}
+
+.first-phone-stage-heading h2,
+.first-phone-record h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 760;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.first-phone-intro {
+  max-width: 660px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.first-phone-tasks {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.first-phone-task {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+}
+
+.first-phone-task input {
+  width: 20px;
+  height: 20px;
+  margin: 3px 0 0;
+  padding: 0;
+  accent-color: var(--source-blue);
+}
+
+.first-phone-task label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.first-phone-task label span {
+  display: grid;
+  flex: 0 0 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper-deep);
+  color: var(--quiet);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.first-phone-task p {
+  margin: 7px 0 0 34px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.first-phone-task a {
+  display: inline-block;
+  margin: 8px 0 0 34px;
+  color: var(--source-blue);
+  font-size: 14px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.first-phone-task.is-complete label {
+  color: var(--muted);
+}
+
+.first-phone-task.is-complete label span {
+  background: var(--lichen);
+  color: var(--cedar-dark);
+}
+
+.first-phone-actions {
+  margin-top: 30px;
+}
+
+.first-phone-record {
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cedar);
+  border-radius: var(--radius-card);
+  background: var(--lichen);
+  padding: 30px;
+}
+
+.first-phone-record h2 {
+  font-size: 30px;
+}
+
+.first-phone-record p {
+  margin: 12px 0 0;
+  color: var(--text);
+}
+
+.first-phone-notes {
+  display: grid;
+  gap: 8px;
+  margin-top: 28px;
+  color: var(--quiet);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.first-phone-notes p {
+  margin: 0;
+}
+
+.first-phone-notes a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .first-phone-section {
+    padding-top: 44px;
+  }
+
+  .first-phone-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .first-phone-tabs button,
+  .first-phone-tabs button:first-child {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .first-phone-tabs button:first-child {
+    border-top: 0;
+  }
+
+  .first-phone-stage {
+    padding: 26px 22px;
+  }
+
+  .first-phone-actions {
+    align-items: stretch;
+  }
+
+  .first-phone-actions .button {
+    width: 100%;
+  }
+}
+
+/* Print: only the agreement sheet, clean on white (browser print-to-PDF). */
+@media print {
+  .site-header,
+  .footer,
+  .emergency-band,
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .section {
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  .two-col {
+    display: block !important;
+  }
+  .agreement-sheet {
+    max-width: 100% !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+}
+
+/* Shared links render in desktop navigation and a native phone disclosure. */
+.site-menu { display: none; }
+@media (max-width: 720px) {
+  .site-header__inner { position: relative; flex-direction: row; align-items: center; }
+  .site-nav--desktop { display: none; }
+  .site-menu { display: block; }
+  .site-menu > summary { display: list-item; cursor: pointer; padding: 12px; }
+  .site-menu > .nav { display: none; }
+  .site-menu[open] > .nav {
+    display: flex; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 16px;
+    padding: 20px; background: var(--paper); border: 1px solid var(--line);
+  }
+  .site-menu .nav a:not(.button) { display: block; }
+}
+
+/* ---------- First-phone questions and plan (KW-A2). Phone first: built for 375px wide. ---------- */
+.fp-hero {
+  padding: 36px 0 24px;
+}
+.fp-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(30px, 6vw, 44px);
+  font-weight: 780;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+}
+.fp-lede {
+  max-width: 640px;
+  margin: 14px 0 0;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.45;
+}
+.fp-section {
+  border-top: 0;
+  padding: 12px 0 64px;
+}
+.fp-questions,
+.fp-plan {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fp-progress {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+.fp-question {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.fp-question:focus {
+  outline: none;
+}
+.fp-hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.fp-options {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+.fp-options--apps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.fp-options--apps .fp-option:last-child {
+  grid-column: 1 / -1;
+}
+.fp-option {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 60px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  padding: 12px 16px;
+  color: var(--ink);
+  font: 600 17px/1.3 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.fp-option:hover,
+.fp-option.is-selected {
+  border-color: var(--source-blue);
+  background: var(--source-blue-soft);
+}
+.fp-option.is-selected {
+  box-shadow: inset 0 0 0 1px var(--source-blue);
+}
+.fp-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.fp-problem {
+  margin: 12px 0;
+  border-left: 3px solid var(--copper);
+  background: var(--copper-soft);
+  padding: 10px 14px;
+  color: var(--ink);
+  font-size: 15px;
+}
+.fp-summary {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.fp-box {
+  margin: 22px 0 0;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--copper);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  padding: 20px;
+}
+.fp-box h2,
+.fp-heading {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 760;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.fp-heading {
+  margin-top: 40px;
+}
+.fp-box h3,
+.fp-step h3,
+.fp-later h3 {
+  margin: 18px 0 6px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.fp-step h3 {
+  margin-top: 0;
+}
+.fp-list {
+  margin: 0;
+  padding-left: 20px;
+}
+.fp-list li {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+.fp-note {
+  margin: 12px 0 0;
+  border-left: 3px solid var(--copper);
+  padding-left: 12px;
+  color: var(--text);
+}
+.fp-steps,
+.fp-apps {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fp-steps {
+  counter-reset: fp-step;
+}
+.fp-step {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  padding: 16px 18px;
+}
+.fp-steps .fp-step {
+  counter-increment: fp-step;
+}
+.fp-steps .fp-step h3::before {
+  content: counter(fp-step) ". ";
+}
+.fp-step p {
+  margin: 0 0 6px;
+  line-height: 1.5;
+}
+.fp-time {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+.fp-member {
+  margin: 28px 0 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--source-blue-soft);
+  padding: 20px;
+}
+.fp-member > p {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.fp-member .hero-actions {
+  margin-top: 0;
+}
+.fp-member .button {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  padding-block: 10px;
+}
+.fp-small-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.fp-small-actions .button {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: center;
+}
+.fp-more {
+  margin-top: 12px;
+}
+.fp-more summary {
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--source-blue);
+  font-weight: 600;
+  cursor: pointer;
+}
+.fp-sources li {
+  margin: 10px 0;
+}
+
+/* ---------- First-phone set-up steps (KW-A3) and printable pack (KW-A4). Phone first: 375px wide. ---------- */
+.first-phone-task p a {
+  margin: 0;
+}
+.first-phone-task p.first-phone-label {
+  margin-top: 14px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.first-phone-list {
+  margin: 4px 0 0 34px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.first-phone-list li + li {
+  margin-top: 4px;
+}
+.first-phone-task p.first-phone-ticked {
+  color: var(--cedar-dark);
+  font-weight: 650;
+}
+.first-phone-tool,
+.pack {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.pack-section h3 {
+  margin: 20px 0 6px;
+  color: var(--ink);
+  font-size: 17px;
+}
+.pack-checklist,
+.pack-agreement {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pack-checklist li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.pack-checklist p {
+  margin: 4px 0 0;
+}
+.pack-box {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 1.5px solid var(--ink);
+  font-size: 14px;
+  line-height: 1;
+}
+.pack-agreement li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 6px 0;
+}
+.pack-agreement input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+}
+.pack-agreement label {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.pack-signatures p {
+  margin: 22px 0 0;
+}
+.pack-signpost {
+  margin-top: 12px;
+  border-left: 3px solid var(--emergency);
+  padding-left: 14px;
+}
+.pack-signpost ul {
+  padding-left: 18px;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  .pack-actions,
+  .pack button,
+  .pack .button {
+    display: none !important;
+  }
+  body,
+  .pack,
+  .pack * {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+  }
+  .pack a {
+    text-decoration: none;
+  }
+  .pack .fp-box,
+  .pack-signpost,
+  .pack-box {
+    border-color: #000 !important;
+  }
+  .pack-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-top: 18px;
+  }
+  .pack-checklist li,
+  .pack .fp-box {
+    break-inside: avoid;
+  }
+  .pack-agreement input {
+    accent-color: #000;
+  }
+}

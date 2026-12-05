@@ -1,0 +1,31 @@
+{
+  "id": "SRC-13-REPORT-FRAUD",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "upfront-fee-risk"
+  ],
+  "url": "https://www.reportfraud.police.uk/recruitment-scams/",
+  "supportingSection": "Recruitment scams: upfront fee requests, ceasing contact and contacting the bank if money has already been sent. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for web. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "d4400a53fb05aade2f748a46719156c4384de9c634047ef710638507d2df80d5",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

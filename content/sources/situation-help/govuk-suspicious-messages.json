@@ -1,0 +1,28 @@
+{
+  "id": "govuk-suspicious-messages",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing/report-internet-scams-and-phishing",
+  "supportingSection": "Report internet scams and phishing",
+  "claims": [
+    "uk-suspicious-message"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "8e5235d7225411434b3565fc2fab9805cd15ffdce64171843443a0043b526189",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

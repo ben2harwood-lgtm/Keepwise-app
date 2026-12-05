@@ -1,0 +1,110 @@
+{
+  "content": {
+    "id": "CUR-12-L2",
+    "version": 1,
+    "track": 12,
+    "title": "Share only the chosen concern",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-12-L2.preview-minimal-share"
+    ],
+    "behaviours": [
+      "Prepare the smallest useful example and preview exactly what a named, agreed recipient would see."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed the fictional practice and explained one next step.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "choice-and-privacy",
+        "sources": [
+          {
+            "id": "SRC-12-CONSENT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-12-L2.preview-minimal-share",
+        "caseId": "CUR-12-L2.one-line-preview",
+        "rationale": "A line such as ‘A delivery message asks me to update an address through a link’ is enough to start. The adult can keep the whole conversation private and ask for a checklist if they prefer.",
+        "acceptedAlternatives": [
+          "Talk through the request in person without making a copy.",
+          "Use a generic example without the details of the received message."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck after a relevant source or service change and before publication.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Ask what question needs a second pair of eyes. Pick the smallest part that lets someone answer it. For many questions, a plain description of what a message asks is enough.",
+    "Make a fresh copy in words and remove names, addresses, account references, codes, links and unrelated material. If taking those details out makes the question unclear, describe the request in your own words.",
+    "Before sending anything, the adult reads the recipient and the exact contents back and decides whether to share. Try the same review aloud if reading the preview is inconvenient."
+  ],
+  "do": [
+    "In the fictional example, say which sentence is enough to explain the concern.",
+    "Read the pretend recipient and the shortened message aloud. Say whether the adult would send it, shorten it or keep it private. End the rehearsal before sending."
+  ],
+  "output": "A pretend recipient and a one-line preview for an adult to approve or discard.",
+  "examples": [
+    {
+      "objectiveId": "CUR-12-L2.preview-minimal-share",
+      "example": "A fictional message asks the adult to update a delivery address and contains a link. The conversation also contains a reference number and unrelated appointment details.",
+      "feedback": "A line such as ‘A delivery message asks me to update an address through a link’ is enough to start. The adult can keep the whole conversation private and ask for a checklist if they prefer."
+    }
+  ],
+  "activity": "Choose one useful line to show a helper. Try a version that leaves out the link and identifying details. Then have the adult decide whether to show the line or ask for a general checklist instead.",
+  "feedback": "A line such as ‘A delivery message asks me to update an address through a link’ is enough to start. The adult can keep the whole conversation private and ask for a checklist if they prefer.",
+  "actionId": "academy.family-preparedness-card",
+  "missionId": "MIS-12-B",
+  "transcript": "Share only the chosen concern\n\nAsk what question needs a second pair of eyes. Pick the smallest part that lets someone answer it. For many questions, a plain description of what a message asks is enough.\n\nMake a fresh copy in words and remove names, addresses, account references, codes, links and unrelated material. If taking those details out makes the question unclear, describe the request in your own words.\n\nBefore sending anything, the adult reads the recipient and the exact contents back and decides whether to share. Try the same review aloud if reading the preview is inconvenient.\n\nExample. A fictional message asks the adult to update a delivery address and contains a link. The conversation also contains a reference number and unrelated appointment details.\n\nPractice. Choose one useful line to show a helper. Try a version that leaves out the link and identifying details. Then have the adult decide whether to show the line or ask for a general checklist instead.\n\nFeedback. A line such as ‘A delivery message asks me to update an address through a link’ is enough to start. The adult can keep the whole conversation private and ask for a checklist if they prefer.\n\nTry it. In the fictional example, say which sentence is enough to explain the concern. Read the pretend recipient and the shortened message aloud. Say whether the adult would send it, shorten it or keep it private. End the rehearsal before sending.\n\nOutput. A pretend recipient and a one-line preview for an adult to approve or discard.",
+  "print": "Share only the chosen concern\n\nIdea. Ask what question needs a second pair of eyes. Pick the smallest part that lets someone answer it. For many questions, a plain description of what a message asks is enough. Make a fresh copy in words and remove names, addresses, account references, codes, links and unrelated material. If taking those details out makes the question unclear, describe the request in your own words. Before sending anything, the adult reads the recipient and the exact contents back and decides whether to share. Try the same review aloud if reading the preview is inconvenient.\n\nExample. A fictional message asks the adult to update a delivery address and contains a link. The conversation also contains a reference number and unrelated appointment details.\n\nPractice. Choose one useful line to show a helper. Try a version that leaves out the link and identifying details. Then have the adult decide whether to show the line or ask for a general checklist instead.\n\n1. In the fictional example, say which sentence is enough to explain the concern.\n\n2. Read the pretend recipient and the shortened message aloud. Say whether the adult would send it, shorten it or keep it private. End the rehearsal before sending.\n\nCheck your answer. A line such as ‘A delivery message asks me to update an address through a link’ is enough to start. The adult can keep the whole conversation private and ask for a checklist if they prefer.\n\nOutput. A pretend recipient and a one-line preview for an adult to approve or discard."
+}

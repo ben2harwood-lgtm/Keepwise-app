@@ -1,0 +1,29 @@
+{
+  "id": "t7-google-image-search",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "t7-visual-search-results",
+    "t7-search-provider-data"
+  ],
+  "url": "https://support.google.com/websearch/answer/1325808?hl=en-GB",
+  "supportingSection": "Image search results can include similar images and other websites with the same or a similar image. Google says it may store URLs used in image searches.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "87d867717567c5e9ed3adec265b4e929d370009bded3b659fb0ce8abbacdef07",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No source material bundled."
+}

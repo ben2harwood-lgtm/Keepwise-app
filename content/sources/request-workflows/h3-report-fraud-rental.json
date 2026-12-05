@@ -1,0 +1,29 @@
+{
+  "id": "h3-report-fraud-rental",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "offer-rental-viewing",
+    "offer-rental-other-listings"
+  ],
+  "url": "https://www.reportfraud.police.uk/rental-fraud/",
+  "supportingSection": "How to protect yourself from rental fraud",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "14505633488a1b262a474c46c958fb79cc41553b05492ef2deb6079105ca19f2",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No copied passage."
+}

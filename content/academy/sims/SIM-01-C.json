@@ -1,0 +1,270 @@
+{
+  "content": {
+    "id": "SIM-01-C",
+    "track": 1,
+    "version": 1,
+    "title": "A friend needs help",
+    "locale": "en-GB",
+    "variant": "pre-teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "respond-and-find-support"
+    ],
+    "behaviours": [
+      "Offer a listening response and choose an appropriate route to further support.",
+      "Avoid blame, a promise of total secrecy or taking sole responsibility."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You practised a supportive next step for a made-up situation. No real concern or response was recorded.",
+    "ageBands": [
+      "11-12",
+      "13-14"
+    ],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "For ages 11–13 with an adult nearby or a facilitator present. Age guides the examples only.",
+          "Use the fictional practice material. Pause, skip or leave at any point.",
+          "The fictional scene describes an ordinary mix-up and gives no personal details. The paper rehearsal is the lower-intensity option."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "peer-listen-and-help",
+        "sources": [
+          {
+            "id": "SRC-01-CHILDLINE-FRIEND",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "trusted-role",
+        "sources": [
+          {
+            "id": "SRC-01-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-01-CHILDLINE-ASK",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "childline-uk",
+        "sources": [
+          {
+            "id": "SRC-01-CHILDLINE-ABOUT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "childline-contact",
+        "sources": [
+          {
+            "id": "SRC-01-CHILDLINE-CONTACT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "respond-and-find-support",
+        "caseId": "support",
+        "rationale": "The learner can listen, offer company and choose a trusted role without asking for particulars.",
+        "acceptedAlternatives": [
+          "Offer to go along while a friend asks for help.",
+          "Ask a trusted adult for guidance if unsure.",
+          "Skip and try the neutral alternative."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending.",
+      "Editorial hold pending a named safeguarding specialist check of peer-help and secrecy wording before any release."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2026-12-27",
+    "reviewTrigger": "Reopen when official help eligibility, trusted-role guidance or source wording changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "childline-uk",
+        "url": "https://www.childline.org.uk/get-support/contacting-childline/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Free support from Childline for people under 19 in the UK. Open separately if you want support with a real concern.",
+        "free": true
+      }
+    ]
+  },
+  "startNodeId": "notice",
+  "nodes": [
+    {
+      "id": "notice",
+      "prompt": "In a fictional shared drawing activity, a friend says to the group, “My drawing vanished. I’m upset.” The example ends there. What could you say?",
+      "choices": [
+        {
+          "id": "blame",
+          "text": "You must have done something wrong.",
+          "feedback": "You can try again. A calm opener leaves room for your friend to choose what they want.",
+          "nextNodeId": "repair",
+          "rationale": "Shifting to a listening statement practises repair after blame.",
+          "kind": "repair"
+        },
+        {
+          "id": "absolute-secrecy",
+          "text": "I promise I’ll never tell anyone, whatever happens.",
+          "feedback": "You can offer to listen and make room for help if it is needed. Try a promise you can keep.",
+          "nextNodeId": "repair",
+          "rationale": "The learner should avoid an absolute promise about secrecy.",
+          "kind": "repair"
+        },
+        {
+          "id": "listen",
+          "text": "I’m here. Would you like me to sit with you or get someone?",
+          "feedback": "That lets your friend choose company or help.",
+          "nextNodeId": "support",
+          "rationale": "Start by listening and offering a choice.",
+          "kind": "preferred"
+        },
+        {
+          "id": "pause",
+          "text": "Leave this practice and try the paper rehearsal.",
+          "feedback": "You can practise with the neutral notice example. If you have a real concern, close the practice and choose official help.",
+          "nextNodeId": "help",
+          "rationale": "Stopping or taking a lighter route is always available.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "repair",
+      "prompt": "Choose a different way to respond. Your friend can choose whether to talk.",
+      "choices": [
+        {
+          "id": "repair-response",
+          "text": "I can stay with you while we work out who could help.",
+          "feedback": "That is a clear offer. It leaves you both the choice to ask for help.",
+          "nextNodeId": "support",
+          "rationale": "The repair replaces blame or an unbounded promise with practical support.",
+          "kind": "repair"
+        },
+        {
+          "id": "end-repair",
+          "text": "Stop here and use the quieter practice.",
+          "feedback": "The paper rehearsal uses a neutral notice. You can also finish here.",
+          "nextNodeId": "help",
+          "rationale": "A learner can leave without continuing the sensitive scene.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "support",
+      "prompt": "A trusted adult is leading the activity. You can stay with your friend for a little while. What helps next?",
+      "choices": [
+        {
+          "id": "offer-together",
+          "text": "Offer to go with your friend to the adult leading the activity.",
+          "feedback": "You offered support you can give and a person who can help further.",
+          "nextNodeId": "completed",
+          "rationale": "A named role offers practical support without asking for a private account.",
+          "kind": "preferred"
+        },
+        {
+          "id": "own-support",
+          "text": "If you are unsure what to do, ask a trusted adult for guidance.",
+          "feedback": "You can get help making a decision. Share only what the adult needs to help.",
+          "nextNodeId": "completed",
+          "rationale": "The learner can seek guidance when supporting the friend feels beyond their role.",
+          "kind": "alternative"
+        },
+        {
+          "id": "nothing-decided",
+          "text": "Let your friend choose whether they want company, and leave the next step open.",
+          "feedback": "It is fine to give your friend room. A trusted adult is available if you need advice about the next step.",
+          "nextNodeId": "open",
+          "rationale": "When no next action is agreed, keep the decision open.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "completed",
+      "prompt": "Support offered",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You demonstrated listening and a route to more help. You can be a friend and leave other decisions with an adult who can help.",
+      "assetIds": []
+    },
+    {
+      "id": "open",
+      "prompt": "Left open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You left the decision open. If you are unsure in real life, leave the practice and speak to a trusted adult.",
+      "assetIds": []
+    },
+    {
+      "id": "help",
+      "prompt": "Leave this scene",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "You can leave, try the neutral help-seeking rehearsal, or use the separate official support route for a real concern.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "completed",
+    "open",
+    "help"
+  ],
+  "maxDepth": 3,
+  "replay": "allowed",
+  "notice": "A made-up person feels upset after a small online mix-up. You can leave, or do the neutral paper rehearsal about a confusing notice instead. For a real concern, leave and choose the separate official help route."
+}

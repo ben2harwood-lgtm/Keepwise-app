@@ -1,0 +1,31 @@
+{
+  "id": "SRC-14-OPENAI-MEMORY",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "memory-is-separate"
+  ],
+  "url": "https://help.openai.com/en/articles/8590148-memory-in-chatgpt",
+  "supportingSection": "Memory in ChatGPT: personalisation and separate management of saved memory, chats and relevant retained sources; feature availability varies. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for chatgpt. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "cd9b8162e27b1086cf200e679cef6039fc22e39bdbf0a3e737f441af8b17c065",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

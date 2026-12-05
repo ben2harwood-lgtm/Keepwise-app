@@ -1,0 +1,90 @@
+{
+  "id": "help-by-situation",
+  "capabilityId": "KW072",
+  "version": 1,
+  "title": "Choose an official help route",
+  "status": "draft",
+  "sources": [
+    {
+      "id": "google-account-security",
+      "version": 1
+    },
+    {
+      "id": "apple-find-my",
+      "version": 1
+    },
+    {
+      "id": "android-find-hub",
+      "version": 1
+    },
+    {
+      "id": "uk-report-fraud",
+      "version": 1
+    }
+  ],
+  "firstStepId": "start",
+  "scope": "Fictional UK adult examples. Signposting only.",
+  "steps": [
+    {
+      "id": "start",
+      "prompt": "Choose an official help route",
+      "choices": [
+        {
+          "id": "account",
+          "label": "Concern about an account",
+          "nextStepId": "account"
+        },
+        {
+          "id": "device",
+          "label": "Lost device",
+          "nextStepId": "device"
+        },
+        {
+          "id": "scam",
+          "label": "Possible scam",
+          "nextStepId": "scam"
+        },
+        {
+          "id": "child-or-relationship",
+          "label": "Child safety, bullying or relationship concern",
+          "nextStepId": "child-or-relationship"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "account",
+      "prompt": "Concern about an account",
+      "choices": [],
+      "guidance": "Choose the official account provider guide that matches the kind of access you still have.",
+      "completion": "continue-independently",
+      "actionId": null
+    },
+    {
+      "id": "device",
+      "prompt": "Lost device",
+      "choices": [],
+      "guidance": "Choose the official device guide for iPhone, iPad or Android.",
+      "completion": "continue-independently",
+      "actionId": null
+    },
+    {
+      "id": "scam",
+      "prompt": "Possible scam",
+      "choices": [],
+      "guidance": "Use the official UK reporting guidance and the route for your situation.",
+      "completion": "continue-independently",
+      "actionId": null
+    },
+    {
+      "id": "child-or-relationship",
+      "prompt": "Child safety, bullying or relationship concern",
+      "choices": [],
+      "guidance": "Use the existing free emergency signpost for official routes.",
+      "completion": "pause",
+      "actionId": null
+    }
+  ]
+}

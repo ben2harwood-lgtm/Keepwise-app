@@ -1,0 +1,31 @@
+{
+  "id": "SRC-11-JOBS",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "job-process"
+  ],
+  "url": "https://www.gov.uk/government/news/top-tips-for-jobseekers-at-risk-of-fake-dbs-check-recruitment-scams",
+  "supportingSection": "Disclosure and Barring Service, verification process and cost considerations",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2024-12-02",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "DBS recruitment-check examples only. Follow the relevant official checking body for the role and jurisdiction."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "87277b87da74e709ccb2415d0e2554f0e9a52d1cd52c0edf42aa72ccfe730b29",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Crown copyright. Open Government Licence v3.0 except where stated"
+}

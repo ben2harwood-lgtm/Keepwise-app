@@ -1,0 +1,27 @@
+{
+  "id": "household-purchase-approvals-google-play",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "kw129-purchase-approval-step"
+  ],
+  "url": "https://support.google.com/googleplay/answer/15775086?co=GENIE.Platform%3DAndroid&hl=en-GB",
+  "supportingSection": "Change purchase approval settings and Approve or deny requests. The official guide describes adding an approval step for selected Google Play billing purchases within a family group.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "android",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "7765d5b621f0f4cb8cdfbc0df453a2173b222f60883c5289c53edf0d9fa73ddd",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary source linked with an original summary."
+}

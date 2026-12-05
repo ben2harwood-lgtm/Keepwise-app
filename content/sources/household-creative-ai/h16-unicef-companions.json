@@ -1,0 +1,28 @@
+{
+  "id": "h16-unicef-companions",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "simulated-warmth-boundaries"
+  ],
+  "url": "https://www.unicef.org/media/181131/file/UNICEF-When-AI-becomes-friend-policy-brief-2026.pdf",
+  "supportingSection": "Context, page 2; The way forward",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "d21bf14475e02e1803d73cb574dd8deb7288442c5b1ff76a7d81fd38a544e82f",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary factual reference. No copied passage."
+}

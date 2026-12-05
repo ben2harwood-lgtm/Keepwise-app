@@ -1,0 +1,29 @@
+{
+  "id": "t7-c2pa-explainer",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "t7-credential-history",
+    "t7-credential-limits"
+  ],
+  "url": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html",
+  "supportingSection": "Sections 4 and 7.2.1–7.2.3. A credential records assertions about asset history. Provenance can be incomplete or removed and does not determine factual accuracy.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "d4a3494f9ee09c95c9e5c6ce31a21f4c630146d394179f0a03591de750906c1c",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No source material bundled."
+}

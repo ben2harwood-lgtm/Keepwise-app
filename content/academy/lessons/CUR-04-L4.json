@@ -1,0 +1,246 @@
+{
+  "content": {
+    "id": "CUR-04-L4",
+    "version": 1,
+    "track": 4,
+    "title": "Impersonation and fake support",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "c04-read-exact-request",
+      "c04-choose-independent-route",
+      "c04-choose-when-to-seek-help"
+    ],
+    "behaviours": [
+      "Identify requests for a sign-in code or control of a device.",
+      "Choose a checking route that you start yourself.",
+      "Choose a known source of help if you cannot close or judge a fictional warning."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-04-L1",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The learner recognised an access request and chose how to pause and seek independent help.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
+          "General deflection and contact choices. Gmail reporting reference is computer-only. Microsoft help applies to Microsoft or Windows.",
+          "Reporting routes apply only in the stated UK jurisdictions."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c04-request-cues",
+        "sources": [
+          {
+            "id": "SRC-04-SMISHING",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-GMAIL",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-independent-contact",
+        "sources": [
+          {
+            "id": "SRC-04-SMISHING",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-GMAIL",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-codes",
+        "sources": [
+          {
+            "id": "SRC-04-CODE",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-unexpected-support",
+        "sources": [
+          {
+            "id": "SRC-04-SUPPORT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-gmail-phishing-report",
+        "sources": [
+          {
+            "id": "SRC-04-GMAIL",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-phishing-help",
+        "sources": [
+          {
+            "id": "SRC-04-AFTER",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "CUR-04-L4",
+        "version": 1
+      },
+      "inputs": [
+        "adult-role",
+        "requested-activity",
+        "en-gb"
+      ],
+      "rationale": "Use this record’s authored adult version when the learner chooses impersonation and fake support. Selection uses the activity and declared locale.",
+      "fallback": "Offer the read-aloud or text-only practice. For a different audience or locale, pause and use applicable resources with an adult or facilitator."
+    },
+    "assessments": [
+      {
+        "objectiveId": "c04-read-exact-request",
+        "caseId": "c04-l4-code",
+        "rationale": "The exact action is to hand a code to a caller claiming to be support.",
+        "acceptedAlternatives": [
+          "Say ‘read out the code’.",
+          "Point to ‘tell me the sign-in code’."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-choose-independent-route",
+        "caseId": "c04-l4-code",
+        "rationale": "Following up through your own known provider route breaks the link to the incoming contact.",
+        "acceptedAlternatives": [
+          "Open the app you use normally.",
+          "Contact the provider using its official help page."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-choose-when-to-seek-help",
+        "caseId": "c04-l4-popup",
+        "rationale": "Closing via ordinary controls or asking for help are both reasonable when a pop-up offers its own access route.",
+        "acceptedAlternatives": [
+          "Use the normal browser or window controls.",
+          "Ask a trusted person or official support if the window will not close."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2026-12-27",
+    "reviewTrigger": "Recheck mapped sections and routes on source or provider change and by the review date. Reassess all exercises and derivatives when their source record changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "SIM-04-B",
+        "version": 1
+      },
+      {
+        "id": "MIS-04-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Treat choices as session-only. Clear them on exit or reset. Keep any optional paper output with the adult.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "SRC-04-GMAIL",
+        "url": "https://support.google.com/mail/answer/8253?hl=en",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official Google help. Desktop Gmail instructions only. Read them separately from the lesson. Use the reporting control only for a real email you choose to report.",
+        "free": true
+      },
+      {
+        "id": "SRC-04-SUPPORT",
+        "url": "https://support.microsoft.com/en-us/support/protect-yourself-from-online-scams-and-attacks",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official Microsoft guidance for a real Windows or Microsoft warning. For another device choose the applicable official provider instead. The guidance page is free to read.",
+        "free": true
+      },
+      {
+        "id": "SRC-04-AFTER",
+        "url": "https://www.ncsc.gov.uk/section/respond-recover/phishing",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "UK guidance page for a real suspected phishing incident. Use outside the exercise and choose the advice matching what occurred.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "Start with the action. A call might ask you to read out a sign-in code. A warning on a screen might ask you to call a number, install something or let another person control the device.",
+    "A one-time sign-in code is for the sign-in you chose to start. Keep it private. If a caller asks for one, end the call and contact the service through a route you already use. Ask whether anything needs your attention.",
+    "A screen warning can be alarming. Leave its buttons and contact details alone. If you can, close the tab or browser using its ordinary controls. If that is difficult, ask a trusted person or start with official provider support.",
+    "For a real suspected phishing email in desktop Gmail, the provider’s help explains Report phishing and how to undo an incorrect report. The practice message below stays in the exercise."
+  ],
+  "do": [
+    "Read one case aloud, or use the short version. Point to the part that asks for a code or access.",
+    "Choose where you would go for help if there was no answer from the provider. If this topic feels close to something real, stop practice and use the official help options."
+  ],
+  "output": "A sentence ready to say: “I’ll stop here and contact support myself.”",
+  "examples": [
+    {
+      "objectiveId": "c04-choose-when-to-seek-help",
+      "example": "A silent training pop-up offers a button labelled “Let support see this device”. The window feels hard to close. What would you do?",
+      "feedback": "Leave the button alone. Try the ordinary browser controls or ask a trusted person or official provider for help."
+    },
+    {
+      "objectiveId": "c04-choose-independent-route",
+      "example": "You were expecting an appointment. The incoming caller’s voice sounds familiar, but the caller asks for a code. How could you check?",
+      "feedback": "Use the account or support contact you already trust. Knowing about the appointment does not settle why the caller wants the code."
+    }
+  ],
+  "activity": "A fictional caller says, “This is account support. Tell me the sign-in code.” Choose A. Read out the code because they sound professional. B. End the call and use the service’s usual help route. C. End the call and ask a trusted person to help find that route. What action was requested?",
+  "feedback": "B and C both pause the interaction and help you check separately. The requested action was giving the caller the sign-in code. The caller’s identity can stay unresolved while you get help.",
+  "actionId": null,
+  "missionId": "MIS-04-B",
+  "transcript": "Impersonation and fake support\n\nFictional practice. Read or listen at your pace. You can pause, skip or retry. Choose or say an option. Use the examples supplied.\n\nStart with the action. A call might ask you to read out a sign-in code. A warning on a screen might ask you to call a number, install something or let another person control the device.\n\nA one-time sign-in code is for the sign-in you chose to start. Keep it private. If a caller asks for one, end the call and contact the service through a route you already use. Ask whether anything needs your attention.\n\nA screen warning can be alarming. Leave its buttons and contact details alone. If you can, close the tab or browser using its ordinary controls. If that is difficult, ask a trusted person or start with official provider support.\n\nFor a real suspected phishing email in desktop Gmail, the provider’s help explains Report phishing and how to undo an incorrect report. The practice message below stays in the exercise.\n\nTry it. A fictional caller says, “This is account support. Tell me the sign-in code.” Choose A. Read out the code because they sound professional. B. End the call and use the service’s usual help route. C. End the call and ask a trusted person to help find that route. What action was requested?\n\nPause here to choose.\n\nFeedback. B and C both pause the interaction and help you check separately. The requested action was giving the caller the sign-in code. The caller’s identity can stay unresolved while you get help.\n\nAnother example. A silent training pop-up offers a button labelled “Let support see this device”. The window feels hard to close. What would you do? Pause here. Leave the button alone. Try the ordinary browser controls or ask a trusted person or official provider for help.\n\nAnother example. You were expecting an appointment. The incoming caller’s voice sounds familiar, but the caller asks for a code. How could you check? Pause here. Use the account or support contact you already trust. Knowing about the appointment does not settle why the caller wants the code.\n\nRead one case aloud, or use the short version. Point to the part that asks for a code or access.\n\nChoose where you would go for help if there was no answer from the provider. If this topic feels close to something real, stop practice and use the official help options.\n\nTake away. A sentence ready to say: “I’ll stop here and contact support myself.”\n\nShort read. Keep the code private. Close a warning through ordinary controls. For help, start with a route you already know.",
+  "print": "Impersonation and fake support\n\nCUR-04-L4 · v1 · 27 November 2026\n\nFictional practice. Cover the feedback until you have chosen.\n\nShort read. Keep the code private. Close a warning through ordinary controls. For help, start with a route you already know.\n\nStart with the action. A call might ask you to read out a sign-in code. A warning on a screen might ask you to call a number, install something or let another person control the device.\n\nA one-time sign-in code is for the sign-in you chose to start. Keep it private. If a caller asks for one, end the call and contact the service through a route you already use. Ask whether anything needs your attention.\n\nA screen warning can be alarming. Leave its buttons and contact details alone. If you can, close the tab or browser using its ordinary controls. If that is difficult, ask a trusted person or start with official provider support.\n\nFor a real suspected phishing email in desktop Gmail, the provider’s help explains Report phishing and how to undo an incorrect report. The practice message below stays in the exercise.\n\nActivity. A fictional caller says, “This is account support. Tell me the sign-in code.” Choose A. Read out the code because they sound professional. B. End the call and use the service’s usual help route. C. End the call and ask a trusted person to help find that route. What action was requested?\n\nRead one case aloud, or use the short version. Point to the part that asks for a code or access.\n\nChoose where you would go for help if there was no answer from the provider. If this topic feels close to something real, stop practice and use the official help options.\n\nAnother example. A silent training pop-up offers a button labelled “Let support see this device”. The window feels hard to close. What would you do?\n\nAnother example. You were expecting an appointment. The incoming caller’s voice sounds familiar, but the caller asks for a code. How could you check?\n\nFeedback. B and C both pause the interaction and help you check separately. The requested action was giving the caller the sign-in code. The caller’s identity can stay unresolved while you get help.\n\nLeave the button alone. Try the ordinary browser controls or ask a trusted person or official provider for help.\n\nUse the account or support contact you already trust. Knowing about the appointment does not settle why the caller wants the code.\n\nTake away. A sentence ready to say: “I’ll stop here and contact support myself.”\n\nNext practice. Trusted routes preparation.\n\nFor corrections, use the current version of this activity."
+}

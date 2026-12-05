@@ -1,0 +1,121 @@
+{
+  "content": {
+    "id": "CUR-01-L3",
+    "track": 1,
+    "version": 1,
+    "title": "Separate a claim from evidence",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "separate-claim-and-evidence"
+    ],
+    "behaviours": [
+      "Restate one claim and identify what independently supports it for the relevant event or date.",
+      "Leave the claim undecided when the available source fails to answer the question."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You separated a claim from evidence and described any remaining uncertainty.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult self-directed learning. Participation and spoken responses are optional.",
+          "Use the fictional practice material. Pause, skip or leave at any point."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "claim-needs-evidence",
+        "sources": [
+          {
+            "id": "SRC-01-DFE",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "independent-channel",
+        "sources": [
+          {
+            "id": "SRC-01-NCSC",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "separate-claim-and-evidence",
+        "caseId": "opening-date",
+        "rationale": "A dated notice from the venue for the right day can support the opening time. Repetition alone adds no independent support.",
+        "acceptedAlternatives": [
+          "Ask staff using separately obtained details.",
+          "Keep the opening time unconfirmed if the venue has no current notice."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Reopen when official guidance, supported scope or the activity changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A claim is something a source says is true. Evidence is information that bears on whether that claim is true. A claim can be repeated before anyone checks it.",
+    "Identify who can know the answer and whether their information covers the same place, event and date. If the evidence answers only part of the question, leave the rest open."
+  ],
+  "do": [
+    "Say the claim in one sentence.",
+    "Name a source that would know the answer.",
+    "In the starter map discussion, choose what you would wait to check before passing on a claim."
+  ],
+  "output": "One claim, one possible source and a plain statement of what is still unknown.",
+  "examples": [
+    {
+      "objectiveId": "separate-claim-and-evidence",
+      "example": "A weekday timetable sits alongside an unconfirmed claim about Saturday.",
+      "feedback": "The timetable tells you the weekday time. The Saturday time remains open. Two copies of the same notice share one origin."
+    }
+  ],
+  "activity": "A fictional community notice says a venue opens at ten this Saturday. Two people repost it. The venue’s own timetable lists ten on weekdays and has no Saturday entry. Name the claim. Pick A. Saturday is confirmed. B. Saturday is still unconfirmed. C. Saturday opening is disproved.",
+  "feedback": "B fits what you have. A current Saturday listing from the venue, or an answer from the venue through known details, could support the claim. If you chose C, try the question again with the same venue but the correct day.",
+  "actionId": null,
+  "missionId": "MIS-01-A",
+  "transcript": "Separate a claim from evidence\n\nWork through the example at your own pace. Answer aloud, point to an option, or think it through quietly. You can pause or skip.\n\nA claim is something a source says is true. Evidence is information that bears on whether that claim is true. A claim can be repeated before anyone checks it.\n\nIdentify who can know the answer and whether their information covers the same place, event and date. If the evidence answers only part of the question, leave the rest open.\n\nTry this\n\nA fictional community notice says a venue opens at ten this Saturday. Two people repost it. The venue’s own timetable lists ten on weekdays and has no Saturday entry. Name the claim. Pick A. Saturday is confirmed. B. Saturday is still unconfirmed. C. Saturday opening is disproved.\n\nPause to choose or pass.\n\nWhat the choices show\n\nB fits what you have. A current Saturday listing from the venue, or an answer from the venue through known details, could support the claim. If you chose C, try the question again with the same venue but the correct day.\n\nWorked example\n\nA weekday timetable sits alongside an unconfirmed claim about Saturday.\n\nThe timetable tells you the weekday time. The Saturday time remains open. Two copies of the same notice share one origin.\n\nTry one small action\n\nSay the claim in one sentence.\n\nName a source that would know the answer.\n\nIn the starter map discussion, choose what you would wait to check before passing on a claim.\n\nOne claim, one possible source and a plain statement of what is still unknown.\n\nAnother day\n\nTry a different fictional notice later. Check if the date, event and originating source match before sharing it.",
+  "print": "Separate a claim from evidence\n\nWork through the example at your own pace. Answer aloud, point to an option, or think it through quietly. You can pause or skip.\n\nA claim is something a source says is true. Evidence is information that bears on whether that claim is true. A claim can be repeated before anyone checks it.\n\nIdentify who can know the answer and whether their information covers the same place, event and date. If the evidence answers only part of the question, leave the rest open.\n\nTry this\n\nA fictional community notice says a venue opens at ten this Saturday. Two people repost it. The venue’s own timetable lists ten on weekdays and has no Saturday entry. Name the claim. Pick A. Saturday is confirmed. B. Saturday is still unconfirmed. C. Saturday opening is disproved.\n\nSay, point to or think of your choice. You can pass.\n\nWhat the choices show\n\nB fits what you have. A current Saturday listing from the venue, or an answer from the venue through known details, could support the claim. If you chose C, try the question again with the same venue but the correct day.\n\nWorked example\n\nA weekday timetable sits alongside an unconfirmed claim about Saturday.\n\nThe timetable tells you the weekday time. The Saturday time remains open. Two copies of the same notice share one origin.\n\nTry one small action\n\nSay the claim in one sentence.\n\nName a source that would know the answer.\n\nIn the starter map discussion, choose what you would wait to check before passing on a claim.\n\nOne claim, one possible source and a plain statement of what is still unknown.\n\nAnother day\n\nTry a different fictional notice later. Check if the date, event and originating source match before sharing it."
+}

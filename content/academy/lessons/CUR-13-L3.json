@@ -1,0 +1,168 @@
+{
+  "content": {
+    "id": "CUR-13-L3",
+    "track": 13,
+    "version": 1,
+    "title": "Plan publishing, comment boundaries and a response to impersonation",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "choose-publish-and-report-boundaries"
+    ],
+    "behaviours": [
+      "Choose a publishing state and comment plan, and identify the official response to a suspected copycat channel."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You practised the decision on a fictional example and can explain one next step and one limit.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Creating and earning online. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "minimise-exposure",
+        "sources": [
+          {
+            "id": "SRC-13-ICO",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "youtube-audience",
+        "sources": [
+          {
+            "id": "SRC-13-YOUTUBE-AUDIENCE",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "youtube-comment-moderation",
+        "sources": [
+          {
+            "id": "SRC-13-YOUTUBE-COMMENTS",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "youtube-impersonation-report",
+        "sources": [
+          {
+            "id": "SRC-13-YOUTUBE-IDENTITY",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "choose-publish-and-report-boundaries",
+        "caseId": "paper-tutorial-and-copycat",
+        "rationale": "The explicit claim to be an official backup gives a distinct reason to inspect policy. The moderation choice depends on capacity and settings.",
+        "acceptedAlternatives": [
+          "Hold comments for review",
+          "Turn comments off where available",
+          "Hold publishing while the setting is unclear"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-13-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "help-13-youtube-audience",
+        "url": "https://support.google.com/youtube/answer/157177?hl=en-GB",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Use the provider’s current visibility guidance for the adult-owned YouTube channel.",
+        "free": true
+      },
+      {
+        "id": "help-13-youtube-comments",
+        "url": "https://support.google.com/youtube/answer/9483359?hl=en-GB",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Check the controls that actually appear for the chosen audience and video.",
+        "free": true
+      },
+      {
+        "id": "help-13-youtube-identity",
+        "url": "https://support.google.com/youtube/answer/2801947?hl=en-GB",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Use YouTube’s official channel-report route for suspected misleading impersonation.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "Use the smallest audience that meets the goal. Plan a first read of the edited preview and a point when you would leave the post offline.",
+    "Decide whether you have the time and desire to review replies. YouTube options can include holding comments, pausing new ones or turning comments off. Availability depends on the video and audience settings.",
+    "A similar title can be coincidence. A channel claiming to be your official backup while copying your branding is a reason to inspect the provider’s impersonation policy and consider its official report route. Keep the response narrow and avoid directing viewers to confront the channel."
+  ],
+  "do": [
+    "Choose a fictional publish audience and a comment state.",
+    "Name who would handle replies and when. If nobody wants that job, choose a state without public replies where available.",
+    "Say what would make you use the official channel-report route and what would remain uncertain after using it."
+  ],
+  "output": "A release card with an audience, one moderation choice and a bounded response to a possible copycat channel.",
+  "examples": [
+    {
+      "objectiveId": "choose-publish-and-report-boundaries",
+      "example": "A public paper-folding tutorial invites questions, but the creator has only one time slot to look at comments. Another channel uses the same banner and calls itself the official backup.",
+      "feedback": "Holding comments until the review slot preserves a way to ask and keeps them out of public view pending approval. Turning them off is reasonable too. Report the suspected copycat through the provider. The provider determines the result."
+    }
+  ],
+  "activity": "Circle one outcome: offline draft, private invitees or public demonstration. Say what happens to new comments, how you will decide about the copycat and who decides its report.",
+  "feedback": "Match the audience to the purpose. If settings or identity are unclear, keep the draft offline or check the provider help. Filing a report gives the provider a question to decide.",
+  "actionId": "creator-release-card",
+  "missionId": "MIS-13-A",
+  "transcript": "Plan publishing, comment boundaries and a response to impersonation\n\nStart with this example. A public paper-folding tutorial invites questions, but the creator has only one time slot to look at comments. Another channel uses the same banner and calls itself the official backup.\n\nUse the smallest audience that meets the goal. Plan a first read of the edited preview and a point when you would leave the post offline.\n\nDecide whether you have the time and desire to review replies. YouTube options can include holding comments, pausing new ones or turning comments off. Availability depends on the video and audience settings.\n\nA similar title can be coincidence. A channel claiming to be your official backup while copying your branding is a reason to inspect the provider’s impersonation policy and consider its official report route. Keep the response narrow and avoid directing viewers to confront the channel.\n\nTry it. Circle one outcome: offline draft, private invitees or public demonstration. Say what happens to new comments, how you will decide about the copycat and who decides its report.\n\nChoose a fictional publish audience and a comment state. Name who would handle replies and when. If nobody wants that job, choose a state without public replies where available. Say what would make you use the official channel-report route and what would remain uncertain after using it.\n\nCompare your decision. Match the audience to the purpose. If settings or identity are unclear, keep the draft offline or check the provider help. Filing a report gives the provider a question to decide.\n\nOn the example. Holding comments until the review slot preserves a way to ask and keeps them out of public view pending approval. Turning them off is reasonable too. Report the suspected copycat through the provider. The provider determines the result.\n\nTake away. A release card with an audience, one moderation choice and a bounded response to a possible copycat channel.\n\nYou can make choices aloud, on paper or quietly to yourself. You can skip any question.",
+  "print": "Plan publishing, comment boundaries and a response to impersonation\nA public paper-folding tutorial invites questions, but the creator has only one time slot to look at comments. Another channel uses the same banner and calls itself the official backup.\nUse the smallest audience that meets the goal. Plan a first read of the edited preview and a point when you would leave the post offline.\nDecide whether you have the time and desire to review replies. YouTube options can include holding comments, pausing new ones or turning comments off. Availability depends on the video and audience settings.\nA similar title can be coincidence. A channel claiming to be your official backup while copying your branding is a reason to inspect the provider’s impersonation policy and consider its official report route. Keep the response narrow and avoid directing viewers to confront the channel.\nCircle one outcome: offline draft, private invitees or public demonstration. Say what happens to new comments, how you will decide about the copycat and who decides its report.\nChoose a fictional publish audience and a comment state.\nName who would handle replies and when. If nobody wants that job, choose a state without public replies where available.\nSay what would make you use the official channel-report route and what would remain uncertain after using it.\nMatch the audience to the purpose. If settings or identity are unclear, keep the draft offline or check the provider help. Filing a report gives the provider a question to decide.\nHolding comments until the review slot preserves a way to ask and keeps them out of public view pending approval. Turning them off is reasonable too. Report the suspected copycat through the provider. The provider determines the result.\nA release card with an audience, one moderation choice and a bounded response to a possible copycat channel."
+}

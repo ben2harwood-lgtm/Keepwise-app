@@ -1,0 +1,28 @@
+{
+  "id": "t12-chromeos-update-schedule",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "t12-check-device-schedule"
+  ],
+  "url": "https://support.google.com/chromebook/answer/9367166?hl=en-GB",
+  "supportingSection": "About ChromeOS > Additional details > Update schedule. The final-update notification marks the end of ChromeOS and browser updates.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "chromeos",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "bee236ff97831aa03358c787ec429eff81e3c5461f9fdf3fe999c0bdf7bc4faf",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No source material bundled."
+}

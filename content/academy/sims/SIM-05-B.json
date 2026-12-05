@@ -1,0 +1,200 @@
+{
+  "content": {
+    "id": "SIM-05-B",
+    "version": 1,
+    "track": 5,
+    "title": "Relationship contact asks for money",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "pause-before-a-payment-choice"
+    ],
+    "behaviours": [
+      "You practised pausing a payment decision and separating a specific fact from the request."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult practice. Use the printed text or read it aloud at your own pace.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-05-b-adult-basis",
+        "sources": [
+          {
+            "id": "SRC-05-STOP-THINK-FRAUD",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "pause-before-a-payment-choice",
+        "caseId": "sim-05-b-practice",
+        "rationale": "You practised pausing a payment decision and separating a specific fact from the request.",
+        "acceptedAlternatives": [
+          "Check the bus disruption through the operator’s independently found information",
+          "Pause and ask a trusted person for a second view"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing.",
+      "Adult-only. Financial loss, fraud disposition, bank procedures and incident instructions are outside this rehearsal."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "prompt": "An invented online dating contact says a cancelled bus has left them stranded. They ask for money by the evening and send a number they say belongs to the operator.",
+      "choices": [
+        {
+          "id": "pay",
+          "text": "Pay using the details in the message",
+          "feedback": "The deadline has decided the action for you. The travel claim is still unsettled. Try separating the payment from the story.",
+          "nextNodeId": "try-again",
+          "rationale": "The fictional payment relies solely on the requester’s story.",
+          "kind": "repair"
+        },
+        {
+          "id": "separate",
+          "text": "Check the bus disruption through the operator’s independently found information",
+          "feedback": "This could clarify the disruption while leaving the caller’s identity and need for money uncertain.",
+          "nextNodeId": "practice-done",
+          "rationale": "Independently checking the specific public claim tests part of the story.",
+          "kind": "preferred"
+        },
+        {
+          "id": "send-details",
+          "text": "Send account details so they can collect the money",
+          "feedback": "The exercise uses no account details. You still have time to consider a choice without the payment.",
+          "nextNodeId": "try-again",
+          "rationale": "Sharing account details raises the commitment while the claim is unresolved.",
+          "kind": "repair"
+        },
+        {
+          "id": "support",
+          "text": "Pause and ask a trusted person for a second view",
+          "feedback": "You can think about the story together and leave the payment decision open.",
+          "nextNodeId": "practice-done",
+          "rationale": "A second view can support a pause without settling identity.",
+          "kind": "alternative"
+        },
+        {
+          "id": "undecided",
+          "text": "Leave the claim unconfirmed and the request open",
+          "feedback": "Waiting is available while the claim is unresolved.",
+          "nextNodeId": "pause-stop",
+          "rationale": "There is insufficient information for a definitive verdict.",
+          "kind": "uncertain"
+        },
+        {
+          "id": "skip",
+          "text": "Skip or try a neutral choice on paper",
+          "feedback": "Optional paper example: a group asks to use your drawing. Practise ‘I’ll decide later’ or pass.",
+          "nextNodeId": "pause-stop",
+          "rationale": "The learner can stop or rehearse a neutral boundary without giving details.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "try-again",
+      "prompt": "You have a chance to change the choice before the rehearsal ends. Which next move fits?",
+      "choices": [
+        {
+          "id": "repair",
+          "text": "Set the payment aside and consider the claim separately",
+          "feedback": "You recovered time and avoided treating urgency as evidence.",
+          "nextNodeId": "practice-done",
+          "rationale": "The repair restores room for a separate decision or a supportive choice.",
+          "kind": "alternative"
+        },
+        {
+          "id": "leave-open",
+          "text": "Leave the exercise here",
+          "feedback": "You can leave the choice open and end the practice.",
+          "nextNodeId": "pause-stop",
+          "rationale": "Stopping is available after a wrong turn.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "practice-done",
+      "prompt": "End the rehearsal",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You practised pausing a payment decision and separating a specific fact from the request.",
+      "assetIds": []
+    },
+    {
+      "id": "pause-stop",
+      "prompt": "Pause or leave",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "The urgency and story remain unresolved. The exercise makes no payment and draws no conclusion about the person.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "practice-done",
+    "pause-stop"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Adult fictional practice about an urgent money request. You can pass."
+}

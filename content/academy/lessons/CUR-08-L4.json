@@ -1,0 +1,134 @@
+{
+  "content": {
+    "id": "CUR-08-L4",
+    "version": 1,
+    "track": 8,
+    "title": "Permissions and connected apps",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-08-l4-review-permission-scope"
+    ],
+    "behaviours": [
+      "Match an app’s permission request to its stated task and identify where one device permission could be reviewed."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "iphone",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "An adult's iPhone with the documented Privacy & Security or Focus controls present. Screen labels and capabilities may vary with device or iOS release."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-08-l4-ios-permission-category-scope",
+        "sources": [
+          {
+            "id": "src-08-apple-permission",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-08-l4-review-permission-scope",
+        "caseId": "cur-08-l4-practice",
+        "rationale": "Try the timer with optional Contacts access off. Use Settings, then Privacy & Security, then Contacts to review requests that appear there. If there is a separate account connection, find its own settings. The permission request alone cannot establish the app’s intent.",
+        "acceptedAlternatives": [
+          "Skip the utility until its access can be explained.",
+          "Choose a different timer with the needed function."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Use session-only rehearsal. Clear any optional paper or offline copy when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "apple-permission",
+        "url": "https://support.apple.com/en-euro/102515",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Apple guidance on iOS permission categories and future access.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "A device permission gives an app access to a category such as Contacts, Photos or Microphone. A connected account is a separate link between services. Changing an iPhone Contacts setting addresses future access through that permission. A service account link or information the service already received needs its own review.",
+    "Read the reason and decide whether access is useful for what you are trying to do. A proportionate first step is to leave an optional permission off and see whether the task can still work. An unexplained request gives you a question to ask rather than a verdict about the app.",
+    "Apple’s guide, checked 27 November 2026, puts the permission categories in Settings, then Privacy & Security. Select a category to see apps that asked for it. If a category or switch differs on your iPhone, leave it open and consult Apple’s current guide."
+  ],
+  "do": [
+    "Rehearse with the supplied utility. Name the task first, then match the access request to it.",
+    "On paper, point to Contacts in the fictional iPhone privacy menu. An adult may compare the labels on their own device without granting or changing access during this lesson.",
+    "If the grant was made through another account, use that provider’s current connected-app guidance or defer the review."
+  ],
+  "output": "A permission choice linked to one task and one place to revisit it.",
+  "examples": [
+    {
+      "objectiveId": "cur-08-l4-review-permission-scope",
+      "example": "A fictional timer asks for contacts to invite friends. The learner only wants a timer.",
+      "feedback": "Leave optional Contacts access off, or use another timer if it will not run. The invitation feature and the timing task have different needs."
+    }
+  ],
+  "activity": "A fictional utility can time model-paint drying. It asks for Contacts to suggest people. Choose the minimum permission and say which settings page you would use later to review it on an iPhone.",
+  "feedback": "Try the timer with optional Contacts access off. Use Settings, then Privacy & Security, then Contacts to review requests that appear there. If there is a separate account connection, find its own settings. The permission request alone cannot establish the app’s intent.",
+  "actionId": "action.private-accounts.all",
+  "missionId": null,
+  "transcript": "Permissions and connected apps\n\nA device permission gives an app access to a category such as Contacts, Photos or Microphone. A connected account is a separate link between services. Changing an iPhone Contacts setting addresses future access through that permission. A service account link or information the service already received needs its own review.\n\nRead the reason and decide whether access is useful for what you are trying to do. A proportionate first step is to leave an optional permission off and see whether the task can still work. An unexplained request gives you a question to ask rather than a verdict about the app.\n\nApple’s guide, checked 27 November 2026, puts the permission categories in Settings, then Privacy & Security. Select a category to see apps that asked for it. If a category or switch differs on your iPhone, leave it open and consult Apple’s current guide.\n\nA fictional timer asks for contacts to invite friends. The learner only wants a timer.\nLeave optional Contacts access off, or use another timer if it will not run. The invitation feature and the timing task have different needs.\n\nA fictional utility can time model-paint drying. It asks for Contacts to suggest people. Choose the minimum permission and say which settings page you would use later to review it on an iPhone.\n\nTry the timer with optional Contacts access off. Use Settings, then Privacy & Security, then Contacts to review requests that appear there. If there is a separate account connection, find its own settings. The permission request alone cannot establish the app’s intent.\n\nTry it this way.\n\nRehearse with the supplied utility. Name the task first, then match the access request to it.\n\nOn paper, point to Contacts in the fictional iPhone privacy menu. An adult may compare the labels on their own device without granting or changing access during this lesson.\n\nIf the grant was made through another account, use that provider’s current connected-app guidance or defer the review.\n\nA permission choice linked to one task and one place to revisit it.",
+  "print": "Permissions and connected apps\n\nA device permission gives an app access to a category such as Contacts, Photos or Microphone. A connected account is a separate link between services. Changing an iPhone Contacts setting addresses future access through that permission. A service account link or information the service already received needs its own review.\n\nRead the reason and decide whether access is useful for what you are trying to do. A proportionate first step is to leave an optional permission off and see whether the task can still work. An unexplained request gives you a question to ask rather than a verdict about the app.\n\nApple’s guide, checked 27 November 2026, puts the permission categories in Settings, then Privacy & Security. Select a category to see apps that asked for it. If a category or switch differs on your iPhone, leave it open and consult Apple’s current guide.\n\nPractice example\n\nA fictional timer asks for contacts to invite friends. The learner only wants a timer.\nLeave optional Contacts access off, or use another timer if it will not run. The invitation feature and the timing task have different needs.\n\nA fictional utility can time model-paint drying. It asks for Contacts to suggest people. Choose the minimum permission and say which settings page you would use later to review it on an iPhone.\n\nCompare your choice\n\nTry the timer with optional Contacts access off. Use Settings, then Privacy & Security, then Contacts to review requests that appear there. If there is a separate account connection, find its own settings. The permission request alone cannot establish the app’s intent.\n\n1. Rehearse with the supplied utility. Name the task first, then match the access request to it.\n2. On paper, point to Contacts in the fictional iPhone privacy menu. An adult may compare the labels on their own device without granting or changing access during this lesson.\n3. If the grant was made through another account, use that provider’s current connected-app guidance or defer the review.\n\nA permission choice linked to one task and one place to revisit it."
+}

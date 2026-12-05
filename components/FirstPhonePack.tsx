@@ -1,0 +1,218 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { PairingNote } from "./FirstPhonePlan";
+import {
+  CONVERSATION_STAGES,
+  NoAnswersYet,
+  isTicked,
+  makerOf,
+  readSavedPlan,
+  readSavedProgress,
+  tickLine,
+} from "./FirstPhoneWalkthrough";
+import { formatDay, type FactSet, type FirstPhonePlan as Plan } from "../lib/first-phone/assemble";
+import type { Step } from "../lib/first-phone/facts";
+import { taskKey, todayLocal, type Progress } from "../lib/first-phone/progress";
+
+/**
+ * The printable pack (KW-A4). Built in this browser from the saved answers and ticks. It reads them and
+ * writes nothing: the agreement boxes are for this printout only and are kept nowhere. Sends nothing.
+ */
+
+export const CHILD_LINES = [
+  "If something on my phone worries or upsets me, I will tell you.",
+  "We check new apps together before they go on.",
+  "Downloads, spending and payment links are ask-first.",
+  "If someone pressures me to keep a secret or move to a private chat, I will pause and tell you.",
+  "My phone charges outside my bedroom overnight.",
+];
+
+export function appAgreementLine(app: string): string {
+  return `${app}: we set it up together and look at its privacy settings together.`;
+}
+
+export function adultLines(recheckDay: string): string[] {
+  return [
+    "You will not be in trouble for telling us about a problem, even if a rule was broken.",
+    "We will explain every setting we turn on and why.",
+    "Our phones charge outside bedrooms overnight too.",
+    `We will look at this agreement again together on ${formatDay(recheckDay)}.`,
+  ];
+}
+
+export const RECHECK_LINE = "On this date, run each step's check again. Settings can change after a software update.";
+
+/** The locked signpost, shown as written: a heading line, its list, then the closing line. */
+export function SignpostBlock({ text }: { text: string }) {
+  const bold = (line: string) =>
+    line.split("**").map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part));
+  const lines = text.split("\n");
+  const first = lines.findIndex((line) => line.startsWith("- "));
+  const last = lines.length - 1 - [...lines].reverse().findIndex((line) => line.startsWith("- "));
+  return (
+    <div className="pack-signpost" data-signpost>
+      {lines.slice(0, first).map((line) => <p key={line}>{bold(line)}</p>)}
+      <ul>
+        {lines.slice(first, last + 1).map((line) => <li key={line}>{bold(line.slice(2))}</li>)}
+      </ul>
+      {lines.slice(last + 1).map((line) => <p key={line}>{bold(line)}</p>)}
+    </div>
+  );
+}
+
+function Box({ on }: { on: boolean }) {
+  return <span className={`pack-box${on ? " is-on" : ""}`} aria-hidden="true">{on ? "✓" : ""}</span>;
+}
+
+export function FirstPhonePackView({
+  plan,
+  progress,
+  signpost,
+  unticked = [],
+  onAgreementTick,
+  onPrint,
+}: {
+  plan: Plan<Step>;
+  progress: Progress;
+  signpost: string;
+  unticked?: string[];
+  onAgreementTick?: (line: string, checked: boolean) => void;
+  onPrint?: () => void;
+}) {
+  const recheck = plan.laterStages.find((stage) => stage.id === "recheck-30-day")?.date;
+  if (!recheck) throw new Error("The pack needs today's date for the re-check");
+  const childLines = [...CHILD_LINES, ...plan.apps.map((app) => appAgreementLine(app.name))];
+  const tickAgreement = onAgreementTick ?? (() => undefined);
+
+  const agreementList = (lines: string[], side: string) => (
+    <ul className="pack-agreement" data-agreement={side}>
+      {lines.map((line, i) => {
+        const id = `pack-${side}-${i}`;
+        return (
+          <li key={line}>
+            <input
+              id={id}
+              type="checkbox"
+              checked={!unticked.includes(line)}
+              onChange={(e) => tickAgreement(line, e.target.checked)}
+            />
+            <label htmlFor={id}>{line}</label>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  return (
+    <div className="pack" data-pack>
+      <div className="pack-actions no-print">
+        <button type="button" className="button button-primary" onClick={onPrint}>
+          Print or save as PDF
+        </button>
+        <Link className="button button-secondary" href="/library/first-phone">
+          Back to the set-up steps
+        </Link>
+        <p className="fine">
+          This page is made on this device. Unticking a line here changes this printout only; nothing on this page is
+          sent or kept.
+        </p>
+      </div>
+
+      <section className="pack-section" data-pack-section="checklist">
+        <h2 className="fp-heading">Your first-phone checklist</h2>
+        <p className="fp-summary">{plan.summary}</p>
+        <PairingNote pairing={plan.pairing} maker={makerOf(plan)} />
+        <ol className="pack-checklist">
+          {plan.steps.map((step) => {
+            const key = taskKey("today", step.id);
+            const ticked = isTicked(progress, key);
+            return (
+              <li key={step.id} data-pack-step={step.id}>
+                <Box on={ticked} />
+                <div>
+                  <strong>{step.title}</strong>
+                  <p>{ticked ? tickLine(progress.completed[key]) : ""}</p>
+                  <p className="fine">Check it worked: {step.check}</p>
+                  <p className="fine pack-url">Source: {step.source}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="fine">Sources last checked {formatDay(plan.lastChecked)}</p>
+      </section>
+
+      <section className="pack-section" data-pack-section="agreement">
+        <h2 className="fp-heading">Our family agreement</h2>
+        <h3>The child&apos;s side</h3>
+        {agreementList(childLines, "child")}
+        <h3>The adults&apos; side</h3>
+        {agreementList(adultLines(recheck), "adults")}
+        <div className="pack-signatures">
+          <p>Signed (child): ____________________</p>
+          <p>Signed (adult): ____________________</p>
+          <p>Signed (adult): ____________________</p>
+        </div>
+      </section>
+
+      <section className="pack-section" data-pack-section="openers">
+        <h2 className="fp-heading">Conversation openers</h2>
+        {CONVERSATION_STAGES.map((stage) => (
+          <div key={stage.id}>
+            <h3>{stage.tab}</h3>
+            <ul className="fp-list">
+              {stage.tasks.map((task) => <li key={task.id}>{task.title}</li>)}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section className="pack-section" data-pack-section="recheck">
+        <h2 className="fp-heading">30-day re-check</h2>
+        <p className="fp-summary">{formatDay(recheck)}</p>
+        <p>{RECHECK_LINE}</p>
+      </section>
+
+      <section className="pack-section" data-pack-section="signpost">
+        <h2 className="fp-heading">If something is happening now</h2>
+        <SignpostBlock text={signpost} />
+      </section>
+    </div>
+  );
+}
+
+export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; signpost: string }) {
+  const [plan, setPlan] = useState<Plan<Step> | null>(null);
+  const [progress, setProgress] = useState<Progress | null>(null);
+  const [unticked, setUnticked] = useState<string[]>([]);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    setPlan(readSavedPlan(facts, todayLocal()));
+    setProgress(readSavedProgress());
+    setReady(true);
+  }, [facts]);
+
+  if (!ready) {
+    return (
+      <p className="fp-summary" data-pack-waiting>
+        Your pack is made on this device from your saved answers and ticks.
+      </p>
+    );
+  }
+  if (!plan || !progress) return <NoAnswersYet />;
+
+  return (
+    <FirstPhonePackView
+      plan={plan}
+      progress={progress}
+      signpost={signpost}
+      unticked={unticked}
+      onAgreementTick={(line, checked) =>
+        setUnticked((current) => (checked ? current.filter((l) => l !== line) : [...current, line]))}
+      onPrint={() => window.print()}
+    />
+  );
+}

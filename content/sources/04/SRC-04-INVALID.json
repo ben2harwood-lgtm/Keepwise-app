@@ -1,0 +1,31 @@
+{
+  "id": "SRC-04-INVALID",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-training-reserved-suffix"
+  ],
+  "url": "https://www.rfc-editor.org/rfc/rfc6761.html#section-6.4",
+  "supportingSection": "IETF · RFC 6761 — §6.4 Domain Name Reservation Considerations for invalid. Opening paragraph and item 1.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Use only for the mapped claim and section."
+      ]
+    }
+  ],
+  "reviewBy": "2027-11-27",
+  "review": null,
+  "contentHash": "33986eb1670c1963b466259ad8f27117d957f71391b7ed2f5eb2ba6d2f8c0de3",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "IETF document terms apply. Technical facts cited and explained in original prose."
+}

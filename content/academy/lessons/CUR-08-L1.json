@@ -1,0 +1,110 @@
+{
+  "content": {
+    "id": "CUR-08-L1",
+    "version": 1,
+    "track": 8,
+    "title": "What information a post reveals",
+    "locale": "en-GB",
+    "variant": "younger-together",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-08-l1-identify-combined-clues"
+    ],
+    "behaviours": [
+      "Distinguish explicit details from contextual clues and explain what becomes easier to infer when two clues are combined."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "5-10"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-08-l1-audience-and-minimisation",
+        "sources": [
+          {
+            "id": "src-08-ico-sharing",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-08-l1-identify-combined-clues",
+        "caseId": "cur-08-l1-practice",
+        "rationale": "The sign suggests a venue, the caption gives a repeating time, and the combination suggests where the group might be on Saturdays. A tight view of the drawing or a private project update can meet the stated purpose with fewer details.",
+        "acceptedAlternatives": [
+          "Share a short description of the drawing to the agreed audience, or keep the example private."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Use session-only rehearsal. Clear any optional paper or offline copy when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "The caption says what somebody chose to write. The image can show extra details, such as a sign or timetable. Other posts may provide more context, even when each post seems ordinary alone.",
+    "Think about what a person outside the intended audience could learn. Look separately at the caption, the background, and what could be inferred from another post. A clue can suggest something while leaving the exact detail uncertain.",
+    "Make the post fit its purpose. If the aim is to share a finished project, a close view of the project or a short message can do that without showing the rest of the room."
+  ],
+  "do": [
+    "Read the two fictional cards without opening a real account or using a family photo.",
+    "Name one fact written out, one clue in the background, and one inference the two cards make easier.",
+    "Choose what to leave out or share with a smaller audience. Keep uncertain guesses labelled as guesses."
+  ],
+  "output": "A three-part checklist for caption, background and combined clues.",
+  "examples": [
+    {
+      "objectiveId": "cur-08-l1-identify-combined-clues",
+      "example": "Card A shows a model boat in front of a sign reading 'Fictional Hall'. Card B says 'our club meets there every Thursday'.",
+      "feedback": "The background suggests a place. The caption gives a repeating day. Together they suggest a meeting pattern, while the people and exact time remain unknown."
+    }
+  ],
+  "activity": "Card A shows a drawing next to a sign for a fictional workshop. Card B says 'we’re here each Saturday morning'. Say what each card reveals and what the two could suggest together. If the aim is to show the drawing, choose one way to do it.",
+  "feedback": "The sign suggests a venue, the caption gives a repeating time, and the combination suggests where the group might be on Saturdays. A tight view of the drawing or a private project update can meet the stated purpose with fewer details.",
+  "actionId": null,
+  "missionId": "MIS-08-A",
+  "transcript": "What information a post reveals\n\nThe caption says what somebody chose to write. The image can show extra details, such as a sign or timetable. Other posts may provide more context, even when each post seems ordinary alone.\n\nThink about what a person outside the intended audience could learn. Look separately at the caption, the background, and what could be inferred from another post. A clue can suggest something while leaving the exact detail uncertain.\n\nMake the post fit its purpose. If the aim is to share a finished project, a close view of the project or a short message can do that without showing the rest of the room.\n\nCard A shows a model boat in front of a sign reading 'Fictional Hall'. Card B says 'our club meets there every Thursday'.\nThe background suggests a place. The caption gives a repeating day. Together they suggest a meeting pattern, while the people and exact time remain unknown.\n\nCard A shows a drawing next to a sign for a fictional workshop. Card B says 'we’re here each Saturday morning'. Say what each card reveals and what the two could suggest together. If the aim is to show the drawing, choose one way to do it.\n\nThe sign suggests a venue, the caption gives a repeating time, and the combination suggests where the group might be on Saturdays. A tight view of the drawing or a private project update can meet the stated purpose with fewer details.\n\nTry it this way.\n\nRead the two fictional cards without opening a real account or using a family photo.\n\nName one fact written out, one clue in the background, and one inference the two cards make easier.\n\nChoose what to leave out or share with a smaller audience. Keep uncertain guesses labelled as guesses.\n\nA three-part checklist for caption, background and combined clues.",
+  "print": "What information a post reveals\n\nThe caption says what somebody chose to write. The image can show extra details, such as a sign or timetable. Other posts may provide more context, even when each post seems ordinary alone.\n\nThink about what a person outside the intended audience could learn. Look separately at the caption, the background, and what could be inferred from another post. A clue can suggest something while leaving the exact detail uncertain.\n\nMake the post fit its purpose. If the aim is to share a finished project, a close view of the project or a short message can do that without showing the rest of the room.\n\nPractice example\n\nCard A shows a model boat in front of a sign reading 'Fictional Hall'. Card B says 'our club meets there every Thursday'.\nThe background suggests a place. The caption gives a repeating day. Together they suggest a meeting pattern, while the people and exact time remain unknown.\n\nCard A shows a drawing next to a sign for a fictional workshop. Card B says 'we’re here each Saturday morning'. Say what each card reveals and what the two could suggest together. If the aim is to show the drawing, choose one way to do it.\n\nCompare your choice\n\nThe sign suggests a venue, the caption gives a repeating time, and the combination suggests where the group might be on Saturdays. A tight view of the drawing or a private project update can meet the stated purpose with fewer details.\n\n1. Read the two fictional cards without opening a real account or using a family photo.\n2. Name one fact written out, one clue in the background, and one inference the two cards make easier.\n3. Choose what to leave out or share with a smaller audience. Keep uncertain guesses labelled as guesses.\n\nA three-part checklist for caption, background and combined clues."
+}

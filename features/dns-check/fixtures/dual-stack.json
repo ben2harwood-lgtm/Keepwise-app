@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "adapterId": "cloudflare-families",
+  "adapterVersion": "0.1.0",
+  "method": "mac-system-resolver",
+  "addressFamily": "dual-stack",
+  "testId": "cloudflare-families-malware",
+  "osBuild": "00A0",
+  "startedAt": "2026-11-27T14:32:00.000Z",
+  "finishedAt": "2026-11-27T14:32:01.000Z",
+  "environment": "stable",
+  "cache": "current",
+  "cachePolicyVersion": "initial-unchanged-v0",
+  "controls": {
+    "dns": "resolved",
+    "https": "fresh"
+  },
+  "resolution": "blocking-signature",
+  "completion": "completed"
+}

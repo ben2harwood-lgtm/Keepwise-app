@@ -1,0 +1,497 @@
+import { createHash } from "node:crypto";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { checkoutConfig, prepareCheckout, databaseCheckoutIo, type CheckoutIo, type CheckoutIntent } from "../lib/checkout";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { offer, pricing } from "../lib/pricing";
+import { POST } from "../app/api/billing/checkout/route";
+vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
+import { getDb } from "../lib/db";
+import { nativeCheckoutSession, nativeTerminalUnpaid, checkoutContext, stripeConfig } from "../lib/billing/fulfilment";
+vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult" } })) }));
+import { getAdultSession } from "../lib/auth/session";
+// Seller details are read once at import; these route tests open the sale gate unless a test closes it.
+const sale = vi.hoisted(() => ({ open: true }));
+vi.mock("../lib/legal", async importOriginal => ({ ...(await importOriginal<typeof import("../lib/legal")>()), canSell: () => sale.open }));
+const adult = { id: "verified-adult", email: "ignored@example.test", hasPaidPurchase: false, isCurrent: false, isAdmin: false };
+function io(): CheckoutIo {
+  return { adult: vi.fn(async () => adult),
+    createIntent: vi.fn(async (userId, tier) => ({ id: "server-intent", tier, amountPence: checkoutConfig(tier).amountPence, currency: "GBP" as const, priceId: "price_system", sessionId: null, createdAt: new Date().toISOString() })),
+    createSession: vi.fn(async (intent) => ({ id: "cs_fixture", url: "https://checkout.stripe.com/c/pay/fixture", intentId: intent.id, tier: intent.tier, amountPence: intent.amountPence, currency: intent.currency })),
+    bindSession: vi.fn(async () => {}),
+  };
+}
+// KW-A9: a refusal a parent can reach is a 303 to the checkout page's plain-words view, not a bare 503 text page.
+function expectRefused(response: Response) {
+  expect(response.status).toBe(303); expect(response.headers.get("location")).toBe("/checkout/system?refused=1");
+}
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); sale.open = true; });
+describe("verified checkout handoff fixtures", () => {
+  it("KW-STAGE-END: an unexpected fault lands on the checkout page's calm words, not a bare error page", async () => {
+    vi.mocked(getAdultSession).mockRejectedValueOnce(Error("boom"));
+    nativeEnv(); vi.stubGlobal("fetch", vi.fn());
+    const response = await POST(nativePost());
+    expectRefused(response); expect(await response.text()).toBe(""); expect(fetch).not.toHaveBeenCalled();
+  });
+  it("uses one fixed offer and refuses Payment Link/env price overrides", () => {
+    vi.stubEnv("STRIPE_PAYMENT_LINK_SYSTEM", "https://evil.test");
+    vi.stubEnv("NEXT_PUBLIC_PRICE_SYSTEM", "1");
+    expect(checkoutConfig("system")).toMatchObject({ amountPence: 7900, available: false });
+    expect(checkoutConfig("stay-current").amountPence).toBe(7900);
+    expect(pricing.system).toBe(offer.systemPence / 100);
+    expect(offer.cancellationTerms).toBe("pending-review");
+  });
+  it("uses verified adult ID and binds durable session before returning a URL", async () => {
+    const store = io();
+    expect(await prepareCheckout("system", store)).toContain("https://checkout.stripe.com/");
+    expect(store.createIntent).toHaveBeenCalledWith(adult.id, "system");
+    expect(store.bindSession).toHaveBeenCalledWith("server-intent", "cs_fixture");
+  });
+  it("rejects unauthenticated, renewal without base and duplicate base before provider", async () => {
+    for (const user of [null, adult, { ...adult, hasPaidPurchase: true }]) {
+      const store = io(); store.adult = vi.fn(async () => user);
+      await expect(prepareCheckout(user?.hasPaidPurchase ? "system" : "stay-current", store)).rejects.toThrow();
+      expect(store.createSession).not.toHaveBeenCalled();
+    }
+  });
+  it("rejects mismatched package/price/currency and unsafe session destinations", async () => {
+    for (const patch of [{ tier: "stay-current" }, { amountPence: 1 }, { currency: "USD" }]) {
+      const store = io(); store.createIntent = vi.fn(async () => ({ id: "i", tier: "system", amountPence: 7900, currency: "GBP", priceId: "price_system", sessionId: null, createdAt: new Date().toISOString(), ...patch })) as CheckoutIo["createIntent"];
+      await expect(prepareCheckout("system", store)).rejects.toThrow();
+      expect(store.createSession).not.toHaveBeenCalled();
+    }
+    const store = io(); store.createSession = vi.fn(async (intent) => ({ id: "cs_f", url: "https://checkout.stripe.com.evil.test/", intentId: intent.id, tier: intent.tier, amountPence: intent.amountPence, currency: intent.currency }));
+    await expect(prepareCheckout("system", store)).rejects.toThrow();
+    expect(store.bindSession).not.toHaveBeenCalled();
+  });
+  it("rejects a provider session for another intent or amount", async () => {
+    for (const patch of [{ intentId: "victim" }, { amountPence: 1 }]) {
+      const store = io();
+      store.createSession = vi.fn(async intent => ({ id: "cs_fixture", url: "https://checkout.stripe.com/pay", intentId: intent.id, tier: intent.tier, amountPence: intent.amountPence, currency: intent.currency, ...patch }));
+      await expect(prepareCheckout("system", store)).rejects.toThrow();
+      expect(store.bindSession).not.toHaveBeenCalled();
+    }
+  });
+  it("never releases an unbound session on DB failure", async () => {
+    const store = io(); store.bindSession = vi.fn(async () => { throw Error("offline"); });
+    await expect(prepareCheckout("system", store)).rejects.toThrow();
+  });
+  it("database boundary uses linked auth subject and refuses identity confusion", async () => {
+    const single = vi.fn(async () => ({ data: { auth_subject: "verified-subject" }, error: null }));
+    const eq = vi.fn(() => ({ single }));
+    const rpc = vi.fn(async () => ({ data: { id: "intent", tier: "system", amount_pence: 7900, currency: "GBP", price_id: "price_system", user_id: adult.id, auth_subject: "verified-subject", session_id: null, created_at: new Date().toISOString(), refunded: false }, error: null }));
+    const db = { from: vi.fn(() => ({ select: vi.fn(() => ({ eq })) })), rpc } as unknown as SupabaseClient;
+    const store = databaseCheckoutIo(db, adult, io().createSession, "price_system");
+    await expect(store.createIntent("victim", "system")).rejects.toThrow();
+    expect(rpc).not.toHaveBeenCalled();
+    await store.createIntent(adult.id, "system");
+    expect(eq).toHaveBeenCalledWith("id", adult.id);
+    expect(rpc).toHaveBeenCalledWith("kw005_create_intent", { subject: "verified-subject", package: "system", provider_price: "price_system", amount: 7900 });
+    single.mockResolvedValueOnce({ data: null, error: null } as never);
+    await expect(store.createIntent(adult.id, "system")).rejects.toThrow();
+    expect(rpc).toHaveBeenCalledTimes(1);
+  });
+  it("public route fails closed even for authenticated requests; rejects origin and unsigned identity", async () => {
+    vi.stubEnv("APP_URL", "https://keepwise.test");
+    const req = (body: string, origin = "https://keepwise.test") => new Request("https://keepwise.test/api/billing/checkout", {
+      method: "POST", headers: { origin, "content-type": "application/x-www-form-urlencoded" }, body,
+    });
+    expectRefused(await POST(req("tier=system")));
+    expect((await POST(req("tier=system", "https://evil.test"))).status).toBe(403);
+    expect((await POST(req("tier=system&user_id=victim"))).status).toBe(400);
+    vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "absent", user: null });
+    expect((await POST(req("tier=system"))).headers.get("location")).toBe("/sign-in?next=%2Fcheckout%2Fsystem");
+  });
+});
+
+const INTENT_ID = "12345678-1234-4234-8234-123456789abc";
+function nativeFixture() {
+  const intent: CheckoutIntent = { id: INTENT_ID, tier: "system", amountPence: 7900, currency: "GBP",
+    priceId: "price_system", sessionId: null, createdAt: new Date().toISOString(), providerContext: checkoutContext(stripeConfig()!, "https://keepwise.test") };
+  const row = { id: intent.id, tier: intent.tier, amount_pence: 7900, currency: "GBP", price_id: intent.priceId,
+    session_id: null, created_at: intent.createdAt, provider_context: intent.providerContext, user_id: "adult", auth_subject: "subject", refunded: false };
+  const price = { id: intent.priceId, object: "price", livemode: false, active: true, type: "one_time", recurring: null,
+    unit_amount: 7900, currency: "gbp", billing_scheme: "per_unit", transform_quantity: null };
+  const session = { id: "cs_test_fixture", object: "checkout.session", livemode: false, mode: "payment", subscription: null,
+    payment_link: null, metadata: {}, client_reference_id: INTENT_ID, amount_total: 7900, amount_subtotal: 7900, currency: "gbp",
+    automatic_tax: { enabled: false }, total_details: { amount_tax: 0, amount_discount: 0, amount_shipping: 0 },
+    status: "open", payment_status: "unpaid", payment_intent: null, url: "https://checkout.stripe.com/c/pay/cs_test_fixture#fixture" };
+  const item = { quantity: 1, price, currency: "gbp", amount_subtotal: 7900, amount_total: 7900, amount_tax: 0, amount_discount: 0 };
+  const actions: string[] = [];
+  const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+    const url = String(input); actions.push(init?.method === "POST" ? "create-provider-session" : "retrieve-provider");
+    if (url.includes("/prices/")) return Response.json(price);
+    if (url.includes("/line_items")) return Response.json({ object: "list", has_more: false, data: [item] });
+    return Response.json(session);
+  });
+  const single = vi.fn(async () => ({ data: { auth_subject: "subject" }, error: null }));
+  const rpc = vi.fn(async (name: string) => { actions.push(name); return { data: row, error: null }; });
+  const db = { from: vi.fn(() => ({ select: vi.fn(() => ({ eq: vi.fn(() => ({ single })) })) })), rpc } as unknown as SupabaseClient;
+  return { intent, row, price, session, item, actions, fetcher, rpc, db };
+}
+function nativeEnv() {
+  vi.stubEnv("BILLING_MODE", "test");
+  vi.stubEnv("APP_URL", "https://keepwise.test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
+  vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_system"); vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40)); vi.stubEnv("NODE_ENV", "test");
+}
+function nativePost(tier = "system") {
+  return new Request("https://keepwise.test/api/billing/checkout", { method: "POST", body: `tier=${tier}`, headers: {
+    origin: "https://keepwise.test", "content-type": "application/x-www-form-urlencoded",
+  } });
+}
+describe("native test-mode checkout route and REST adapter (no network)", () => {
+  it.each(["c", "g"])("configured route binds the session before returning Stripe's /%s/pay redirect", async prefix => {
+    nativeEnv(); const f = nativeFixture();
+    f.session.url = `https://checkout.stripe.com/${prefix}/pay/${f.session.id}#fixture`;
+    vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
+    const response = await POST(nativePost());
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe(f.session.url);
+    expect(f.actions[f.actions.length - 1]).toBe("kw005_bind_session");
+    expect(f.rpc).toHaveBeenCalledWith("kwa8b_create_intent", { context_digest: f.intent.providerContext, subject: "subject", package: "system", provider_price: "price_system", amount: 7900 });
+    const create = f.fetcher.mock.calls.find(([, init]) => init?.method === "POST")!;
+    expect(new Headers(create[1]?.headers).get("Idempotency-Key")).toBe(INTENT_ID);
+    const body = new URLSearchParams(String(create[1]?.body));
+    expect(body.get("client_reference_id")).toBe(INTENT_ID);
+    expect(body.get("line_items[0][price]")).toBe("price_system");
+    expect(body.get("mode")).toBe("payment");
+    expect(body.get("success_url")).toBe("https://keepwise.test/library?checkout=returned");
+    expect(body.has("customer_email")).toBe(false); expect(String(create[1]?.body)).not.toContain("subject");
+  });
+  it("uses the payment-mode renewal package only for an adult with paid base", async () => {
+    nativeEnv(); const f = nativeFixture();
+    vi.stubEnv("STRIPE_PRICE_MEMBERSHIP", "price_renewal");
+    f.row.tier = "stay-current"; f.row.amount_pence = 7900; f.row.price_id = "price_renewal";
+    f.price.id = "price_renewal"; f.price.unit_amount = 7900;
+    f.session.amount_total = 7900; f.session.amount_subtotal = 7900;
+    f.item.amount_total = 7900; f.item.amount_subtotal = 7900;
+    vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "authenticated", expiresAt: Date.now() / 1000 + 600,
+      user: { ...adult, id: "adult", hasPaidPurchase: true } });
+    vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
+    expect((await POST(nativePost("stay-current"))).status).toBe(303);
+    expect(f.rpc).toHaveBeenCalledWith("kwa8b_create_intent", { context_digest: f.intent.providerContext, subject: "subject", package: "stay-current", provider_price: "price_renewal", amount: 7900 });
+    const body = new URLSearchParams(String(f.fetcher.mock.calls.find(([, init]) => init?.method === "POST")![1]?.body));
+    expect(body.get("line_items[0][price]")).toBe("price_renewal"); expect(body.get("mode")).toBe("payment");
+  });
+  it("retries create/bind failure with same provider idempotency key and never redirects before bind", async () => {
+    nativeEnv(); const f = nativeFixture(); vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
+    const original = f.rpc.getMockImplementation()!;
+    f.rpc.mockImplementationOnce(original).mockImplementationOnce(async () => ({ data: f.row, error: { message: "bind failed" } } as never));
+    expectRefused(await POST(nativePost()));
+    expect((await POST(nativePost())).status).toBe(303);
+    const creates = f.fetcher.mock.calls.filter(([, init]) => init?.method === "POST");
+    expect(creates).toHaveLength(2);
+    expect(creates.map(([, init]) => new Headers(init?.headers).get("Idempotency-Key"))).toEqual([INTENT_ID, INTENT_ID]);
+    expect(creates[0][1]?.body).toBe(creates[1][1]?.body);
+  });
+  it("reuses a bound session via GET, and holds stale unbound intents past provider idempotency retention", async () => {
+    nativeEnv(); const f = nativeFixture(); const config = stripeConfig()!;
+    await nativeCheckoutSession(config, "https://keepwise.test", f.fetcher)({ ...f.intent, sessionId: f.session.id });
+    expect(f.fetcher.mock.calls.every(([, init]) => init?.method === "GET")).toBe(true);
+    f.fetcher.mockClear();
+    await expect(nativeCheckoutSession(config, "https://keepwise.test", f.fetcher)({ ...f.intent,
+      createdAt: new Date(Date.now() - 24 * 3600000).toISOString() })).rejects.toThrow();
+    expect(f.fetcher).not.toHaveBeenCalled();
+  });
+  it("holds unbound intents from the previous Stripe request format and reads existing bound sessions", async () => {
+    nativeEnv();
+    const f = nativeFixture();
+    const config = stripeConfig()!;
+    const origin = "https://keepwise.test";
+    const providerContext = createHash("sha256")
+      .update(JSON.stringify(["kwa8b-return-marker-v1", config.mode, origin])).digest("hex");
+    const createSession = nativeCheckoutSession(config, origin, f.fetcher);
+
+    await expect(createSession({ ...f.intent, providerContext })).rejects.toThrow("stripe_recovery_required");
+    expect(f.fetcher).not.toHaveBeenCalled();
+
+    await expect(createSession({ ...f.intent, providerContext, sessionId: f.session.id })).resolves.toMatchObject({ id: f.session.id });
+    expect(f.fetcher).toHaveBeenCalledTimes(2);
+    expect(f.fetcher.mock.calls.every(([, init]) => init?.method === "GET")).toBe(true);
+  });
+  it.each([{ mode: "subscription" }, { livemode: true }, { client_reference_id: "victim" }, { id: "cs_live_bad" },
+    { currency: "usd" }, { amount_total: 1 }, { url: "https://evil.test/" },
+    { url: "https://checkout.stripe.com/c/pay/cs_test_other" },
+    { url: "https://checkout.stripe.com/g/pay/cs_test_other" },
+    { url: "https://checkout.stripe.com/x/pay/cs_test_fixture" }])("rejects native session mismatch %j", async patch => {
+    nativeEnv(); const f = nativeFixture(); Object.assign(f.session, patch);
+    await expect(nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher)(f.intent)).rejects.toThrow();
+  });
+  it("rejects recurring or wrong package price before checkout creation", async () => {
+    nativeEnv(); const f = nativeFixture(); f.price.recurring = { interval: "year" } as never;
+    await expect(nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher)(f.intent)).rejects.toThrow();
+    expect(f.fetcher.mock.calls.some(([, init]) => init?.method === "POST")).toBe(false);
+  });
+  it("refuses a mismatched key and permits explicit test mode in production", async () => {
+    nativeEnv(); const f = nativeFixture(); vi.stubGlobal("fetch", f.fetcher);
+    vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_fixture"); expectRefused(await POST(nativePost()));
+    vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture"); vi.stubEnv("NODE_ENV", "production");
+    vi.mocked(getDb).mockReturnValue(f.db);
+    expect((await POST(nativePost())).status).toBe(303);
+  });
+});
+
+describe("KW-A8B mode and price-transition fixtures", () => {
+  it.each(["", "off", "invalid"])("mode %s is off even with otherwise complete configuration", async mode => {
+    nativeEnv(); vi.stubEnv("BILLING_MODE", mode); const f = nativeFixtureForOff();
+    vi.stubGlobal("fetch", f);
+    expect(stripeConfig()).toBeNull();
+    expectRefused(await POST(nativePost()));
+    expect(f).not.toHaveBeenCalled();
+  });
+  it.each(["test", "live"] as const)("validates %s configuration and works in production with fixture fetch", async mode => {
+    nativeEnv(); const f = nativeFixture();
+    vi.stubEnv("NODE_ENV", "production"); vi.stubEnv("BILLING_MODE", mode);
+    vi.stubEnv("STRIPE_SECRET_KEY", `sk_${mode}_fixture`);
+    f.intent.providerContext = checkoutContext(stripeConfig()!, "https://keepwise.test");
+    f.session.id = `cs_${mode}_fixture`; f.session.url = `https://checkout.stripe.com/c/pay/${f.session.id}`;
+    f.session.livemode = f.price.livemode = mode === "live";
+    expect((await nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher)(f.intent)).id).toBe(f.session.id);
+    f.session.id = mode === "live" ? "cs_test_other" : "cs_live_other";
+    await expect(nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher)(f.intent)).rejects.toThrow();
+    f.session.id = `cs_${mode}_fixture`; f.price.livemode = mode !== "live";
+    await expect(nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher)(f.intent)).rejects.toThrow("stripe_mode");
+    f.price.livemode = mode === "live"; f.session.livemode = mode !== "live";
+    await expect(nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher)(f.intent)).rejects.toThrow("stripe_mode");
+    vi.stubEnv("STRIPE_SECRET_KEY", mode === "live" ? "sk_test_fixture" : "sk_live_fixture");
+    expect(stripeConfig()).toBeNull();
+  });
+  it("requires the webhook secret and base price; permits restricted live keys only in live mode", () => {
+    nativeEnv(); vi.stubEnv("BILLING_MODE", "live"); vi.stubEnv("STRIPE_SECRET_KEY", "rk_live_fixture");
+    expect(stripeConfig()?.mode).toBe("live");
+    vi.stubEnv("STRIPE_WEBHOOK_SECRET", ""); expect(stripeConfig()).toBeNull();
+    nativeEnv(); vi.stubEnv("STRIPE_PRICE_SYSTEM", ""); expect(stripeConfig()).toBeNull();
+    nativeEnv(); vi.stubEnv("STRIPE_SECRET_KEY", "rk_test_fixture"); expect(stripeConfig()).toBeNull();
+  });
+  it("only terminal unpaid state can retire an old-price session; late-paid and still-open sessions hold", async () => {
+    nativeEnv(); const f = nativeFixture();
+    f.intent.amountPence = f.price.unit_amount = f.session.amount_total = f.session.amount_subtotal = f.item.amount_total = f.item.amount_subtotal = 4900;
+    const terminal = nativeTerminalUnpaid(stripeConfig()!, "https://keepwise.test", f.fetcher);
+    await expect(terminal({ ...f.intent, sessionId: f.session.id })).rejects.toThrow("intent_recovery_required");
+    f.session.status = "complete"; f.session.payment_status = "paid";
+    await expect(terminal({ ...f.intent, sessionId: f.session.id })).rejects.toThrow("intent_recovery_required");
+    f.session.status = "expired"; f.session.payment_status = "unpaid";
+    expect(await terminal({ ...f.intent, sessionId: f.session.id })).toBe(f.session.id);
+    expect(f.fetcher.mock.calls.every(([, init]) => init?.method === "GET" && init.body === undefined)).toBe(true);
+    f.session.payment_intent = "pi_fixture" as never;
+    const payment = { object: "payment_intent", id: "pi_fixture", livemode: false, status: "requires_payment_method", amount_received: 0, amount: 4900, currency: "gbp" };
+    const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => String(input).includes("/payment_intents/") ? Response.json(payment) : f.fetcher(input, init));
+    const withPayment = nativeTerminalUnpaid(stripeConfig()!, "https://keepwise.test", fetcher);
+    await expect(withPayment({ ...f.intent, sessionId: f.session.id })).rejects.toThrow("intent_recovery_required");
+    payment.status = "canceled";
+    expect(await withPayment({ ...f.intent, sessionId: f.session.id })).toBe(f.session.id);
+    payment.amount_received = 4900;
+    await expect(withPayment({ ...f.intent, sessionId: f.session.id })).rejects.toThrow();
+    expect(fetcher.mock.calls.every(([, init]) => init?.method === "GET" && init.body === undefined)).toBe(true);
+  });
+  it("bound old-price retirement uses GET only and preserves its binding before allocating today's price", async () => {
+    nativeEnv(); const f = nativeFixture();
+    const old = { ...f.row, amount_pence: 4900, price_id: "price_old", session_id: f.session.id };
+    f.price.id = "price_old"; f.price.unit_amount = 4900;
+    f.session.amount_total = f.session.amount_subtotal = f.item.amount_total = f.item.amount_subtotal = 4900;
+    f.session.status = "expired";
+    const rpc = vi.fn(async (name: string) => {
+      f.actions.push(name);
+      return { data: name === "kwa8b_create_intent" && rpc.mock.calls.filter(([n]) => n === name).length === 1 ? old : f.row, error: null };
+    });
+    const db = { ...f.db, rpc } as unknown as SupabaseClient;
+    const store = databaseCheckoutIo(db, { ...adult, id: "adult" }, io().createSession, "price_system",
+      nativeTerminalUnpaid(stripeConfig()!, "https://keepwise.test", f.fetcher), f.intent.providerContext!);
+    expect((await store.createIntent("adult", "system")).amountPence).toBe(7900);
+    expect(rpc.mock.calls.map(([name]) => name)).toEqual(["kwa8b_create_intent", "kwa8b_retire_intent", "kwa8b_create_intent"]);
+    expect(rpc).toHaveBeenCalledWith("kwa8b_retire_intent", { intent: INTENT_ID, provider_session: f.session.id });
+    expect(f.fetcher.mock.calls).toHaveLength(2); // session and its line items
+    expect(f.fetcher.mock.calls.every(([, init]) => init?.method === "GET" && init.body === undefined)).toBe(true);
+  });
+  it("current-context unbound old-price intents cannot request a provider session, bind, retire or allocate again", async () => {
+    nativeEnv(); const f = nativeFixture();
+    const old = { ...f.row, amount_pence: 4900, price_id: "price_old" };
+    const terminal = vi.fn(nativeTerminalUnpaid(stripeConfig()!, "https://keepwise.test", f.fetcher));
+    // This context would allow ordinary same-price idempotent creation retry.
+    expect(f.intent.providerContext).toBe(checkoutContext(stripeConfig()!, "https://keepwise.test"));
+    await expect(terminal({ ...f.intent, amountPence: 4900, priceId: "price_old" })).rejects.toThrow("intent_recovery_required");
+    expect(f.fetcher).not.toHaveBeenCalled(); terminal.mockClear();
+    f.rpc.mockResolvedValue({ data: old, error: null });
+    const createSession = io().createSession;
+    const store = databaseCheckoutIo(f.db, { ...adult, id: "adult" }, createSession, "price_system", terminal, f.intent.providerContext!);
+    await expect(prepareCheckout("system", store)).rejects.toThrow("intent_recovery_required");
+    expect(terminal).not.toHaveBeenCalled(); expect(f.fetcher).not.toHaveBeenCalled();
+    expect(createSession).not.toHaveBeenCalled();
+    expect(f.rpc.mock.calls.map(([name]) => name)).toEqual(["kwa8b_create_intent"]); // reads original intent; no second allocation
+  });
+  it("refuses a terminal result different from the existing binding without re-binding, retiring or allocating again", async () => {
+    nativeEnv(); const f = nativeFixture();
+    const old = { ...f.row, amount_pence: 4900, price_id: "price_old", session_id: f.session.id };
+    const rpc = vi.fn(async (name: string) => ({ data: old, error: null }));
+    const db = { ...f.db, rpc } as unknown as SupabaseClient;
+    const terminal = vi.fn(async () => "cs_test_other");
+    const store = databaseCheckoutIo(db, { ...adult, id: "adult" }, io().createSession, "price_system", terminal, f.intent.providerContext!);
+    await expect(store.createIntent("adult", "system")).rejects.toThrow("intent_recovery_required");
+    expect(f.fetcher).not.toHaveBeenCalled();
+    expect(rpc.mock.calls.map(([name]) => name)).toEqual(["kwa8b_create_intent"]);
+  });
+  it("never requests a provider for any unbound terminal check, and holds failed bound retrieval", async () => {
+    nativeEnv(); const f = nativeFixture();
+    const terminal = nativeTerminalUnpaid(stripeConfig()!, "https://keepwise.test", f.fetcher);
+    for (const patch of [{}, { providerContext: null }, { providerContext: "f".repeat(64) },
+      { createdAt: new Date(Date.now() - 24 * 3600000).toISOString() }]) {
+      await expect(terminal({ ...f.intent, ...patch })).rejects.toThrow("intent_recovery_required");
+    }
+    await expect(nativeTerminalUnpaid(stripeConfig()!, "https://changed.test", f.fetcher)(f.intent)).rejects.toThrow("intent_recovery_required");
+    vi.stubEnv("BILLING_MODE", "live"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_fixture");
+    await expect(nativeTerminalUnpaid(stripeConfig()!, "https://keepwise.test", f.fetcher)(f.intent)).rejects.toThrow("intent_recovery_required");
+    expect(f.fetcher).not.toHaveBeenCalled();
+    nativeEnv(); f.fetcher.mockRejectedValueOnce(Error("ambiguous network outcome"));
+    await expect(terminal({ ...f.intent, sessionId: f.session.id })).rejects.toThrow("ambiguous network outcome");
+    expect(f.fetcher.mock.calls).toHaveLength(1);
+    expect(f.fetcher.mock.calls[0][1]?.method).toBe("GET");
+  });
+});
+describe("KW-A8C abandoned checkout at today's price", () => {
+  const FRESH_ID = "87654321-4321-4321-8321-cba987654321";
+  function abandoned() {
+    nativeEnv(); const f = nativeFixture();
+    const bound = { ...f.row, session_id: f.session.id };
+    const fresh = { ...f.row, id: FRESH_ID };
+    f.session.status = "expired";
+    const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+      if (init?.method === "POST") {
+        const body = new URLSearchParams(String(init.body));
+        expect(body.get("client_reference_id")).toBe(FRESH_ID);
+        Object.assign(f.session, { id: "cs_test_fresh", client_reference_id: FRESH_ID, status: "open",
+          url: "https://checkout.stripe.com/c/pay/cs_test_fresh" });
+      }
+      return f.fetcher(input, init);
+    });
+    let retired = false;
+    const rpc = vi.fn(async (name: string) => {
+      f.actions.push(name); if (name === "kwa8b_retire_intent") retired = true;
+      return { data: retired ? fresh : bound, error: null };
+    });
+    vi.mocked(getDb).mockReturnValue({ ...f.db, rpc } as unknown as SupabaseClient); vi.stubGlobal("fetch", fetcher);
+    return { f, fetcher, rpc, bound };
+  }
+  it("retires an expired unpaid same-price session after a GET-only check and starts a fresh purchase", async () => {
+    const { f, fetcher, rpc } = abandoned();
+    const response = await POST(nativePost());
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe("https://checkout.stripe.com/c/pay/cs_test_fresh");
+    expect(rpc.mock.calls.map(([name]) => name)).toEqual(["kwa8b_create_intent", "kwa8b_retire_intent", "kwa8b_create_intent", "kw005_bind_session"]);
+    expect(rpc).toHaveBeenCalledWith("kwa8b_retire_intent", { intent: INTENT_ID, provider_session: "cs_test_fixture" });
+    const retireAt = f.actions.indexOf("kwa8b_retire_intent");
+    expect(fetcher.mock.calls.slice(0, 2).every(([, init]) => init?.method === "GET")).toBe(true);
+    expect(retireAt).toBeGreaterThan(0);
+    expect(f.actions.slice(0, retireAt).every(a => a !== "create-provider-session")).toBe(true);
+  });
+  it("never retires a same-price session that is still open or already paid", async () => {
+    for (const state of [{ status: "open", payment_status: "unpaid" }, { status: "complete", payment_status: "paid" }]) {
+      const { f, rpc } = abandoned(); Object.assign(f.session, state);
+      const response = await POST(nativePost());
+      expect(rpc.mock.calls.map(([name]) => name)).not.toContain("kwa8b_retire_intent");
+      expect(f.fetcher.mock.calls.every(([, init]) => init?.method === "GET")).toBe(true);
+      if (state.status === "open") expect(response.headers.get("location")).toBe(f.session.url);
+      else expectRefused(response);
+      vi.unstubAllGlobals();
+    }
+  });
+});
+function nativeFixtureForOff() { return vi.fn(async () => { throw Error("unexpected network"); }); }
+
+describe("KW-A9 rehearsal repairs at the checkout route", () => {
+  it("B1: with seller details missing the server refuses before any provider call or database write", async () => {
+    nativeEnv(); const f = nativeFixture(); vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
+    sale.open = false;
+    const response = await POST(nativePost());
+    expect(response.headers.get("location") ?? "").not.toContain("checkout.stripe.com");
+    expect(f.fetcher).not.toHaveBeenCalled(); expect(f.rpc).not.toHaveBeenCalled();
+    sale.open = true;
+    expect((await POST(nativePost())).headers.get("location")).toBe(f.session.url);
+  });
+  it("B2: new checkout sessions take card payments only, so no delayed bank-style payment can start", async () => {
+    nativeEnv(); const f = nativeFixture(); vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
+    expect((await POST(nativePost())).status).toBe(303);
+    const create = f.fetcher.mock.calls.find(([, init]) => init?.method === "POST")!;
+    const body = new URLSearchParams(String(create[1]?.body));
+    expect(body.getAll("allowed_payment_method_types[0]")).toEqual(["card"]);
+    expect([...body.keys()].filter(key => /^(?:allowed_)?payment_method_types(?:\[|$)/.test(key))).toEqual(["allowed_payment_method_types[0]"]);
+  });
+  function delayed(paymentStatus: string, extra: Record<string, unknown> = {}) {
+    nativeEnv(); const f = nativeFixture();
+    Object.assign(f.session, { status: "complete", payment_status: "unpaid", payment_intent: "pi_fixture" });
+    const payment = { object: "payment_intent", id: "pi_fixture", livemode: false, status: paymentStatus, amount_received: 0,
+      amount: 7900, currency: "gbp", last_payment_error: paymentStatus === "requires_payment_method" ? { code: "payment_failed" } : null, ...extra };
+    const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+      if (init?.method && init.method !== "GET") throw new Error("unsupported_provider_mutation");
+      return String(input).includes("/payment_intents/") ? Response.json(payment) : f.fetcher(input, init);
+    });
+    return { f, payment, fetcher, terminal: nativeTerminalUnpaid(stripeConfig()!, "https://keepwise.test", fetcher) };
+  }
+  // Stripe refuses to cancel a PaymentIntent that a Checkout Session created, so the old "cancel, then retire" path
+  // failed against real Stripe and the parent could never start again. A failed payment is now held for recovery;
+  // only an already-cancelled payment is proof the checkout ended (same as the full-platform branch, f67eba8).
+  it("B2: a complete unpaid checkout with an already-canceled payment has read-only terminal proof", async () => {
+    const { f, fetcher, terminal } = delayed("canceled");
+    for (let retry = 0; retry < 2; retry++) {
+      expect(await terminal({ ...f.intent, sessionId: f.session.id })).toBe(f.session.id);
+    }
+    expect(fetcher.mock.calls.every(([, init]) => init?.method === "GET")).toBe(true);
+  });
+  it("B2: a failed nonterminal Checkout payment stays held without unsupported cancellation or expiration", async () => {
+    const { f, fetcher, terminal } = delayed("requires_payment_method");
+    await expect(terminal({ ...f.intent, sessionId: f.session.id })).rejects.toThrow("intent_recovery_required");
+    expect(fetcher.mock.calls.every(([, init]) => init?.method === "GET")).toBe(true);
+  });
+  it.each([
+    ["still processing", "processing", {}],
+    ["succeeded", "succeeded", {}],
+    ["money received", "requires_payment_method", { amount_received: 7900 }],
+    ["never attempted (no failure recorded)", "requires_payment_method", { last_payment_error: null }],
+    ["another amount", "requires_payment_method", { amount: 100 }],
+    ["mixed mode", "requires_payment_method", { livemode: true }],
+    ["canceled but money received", "canceled", { amount_received: 7900 }],
+    ["canceled but wrong payment", "canceled", { id: "pi_other" }],
+    ["canceled but wrong amount", "canceled", { amount: 100 }],
+    ["canceled but wrong currency", "canceled", { currency: "usd" }],
+    ["canceled but mixed mode", "canceled", { livemode: true }],
+  ])("B2: never retires a complete checkout whose payment is %s", async (_label, status, extra) => {
+    const { f, fetcher, terminal } = delayed(status, extra);
+    await expect(terminal({ ...f.intent, sessionId: f.session.id })).rejects.toThrow();
+    expect(fetcher.mock.calls.every(([, init]) => init?.method === "GET")).toBe(true); // nothing is cancelled
+  });
+  it("B2: never retires a complete paid checkout, nor a complete unpaid one with no payment", async () => {
+    let { f, terminal } = delayed("requires_payment_method");
+    f.session.payment_status = "paid";
+    await expect(terminal({ ...f.intent, sessionId: f.session.id })).rejects.toThrow("intent_recovery_required");
+    ({ f, terminal } = delayed("requires_payment_method"));
+    f.session.payment_intent = null;
+    await expect(terminal({ ...f.intent, sessionId: f.session.id })).rejects.toThrow("intent_recovery_required");
+  });
+  it.each(["requires_payment_method", "canceled", "succeeded"])("B2: complete unpaid payment %s only allocates again with proven cancellation", async status => {
+    nativeEnv(); const f = nativeFixture(); const FRESH = "87654321-4321-4321-8321-cba987654321";
+    Object.assign(f.session, { status: "complete", payment_status: "unpaid", payment_intent: "pi_fixture" });
+    const payment = { object: "payment_intent", id: "pi_fixture", livemode: false, status,
+      amount_received: status === "succeeded" ? 7900 : 0, amount: 7900, currency: "gbp", last_payment_error: { code: "payment_failed" } };
+    const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+      if (String(input).endsWith("/cancel") || String(input).endsWith("/expire")) throw new Error("unsupported_provider_mutation");
+      if (String(input).includes("/payment_intents/")) return Response.json(payment);
+      if (init?.method === "POST") Object.assign(f.session, { id: "cs_test_fresh", client_reference_id: FRESH, status: "open",
+        payment_status: "unpaid", payment_intent: null, url: "https://checkout.stripe.com/c/pay/cs_test_fresh" });
+      return f.fetcher(input, init);
+    });
+    let retired = false;
+    const rpc = vi.fn(async (name: string) => {
+      if (name === "kwa8b_retire_intent") retired = true;
+      return { data: retired ? { ...f.row, id: FRESH } : { ...f.row, session_id: "cs_test_fixture" }, error: null };
+    });
+    vi.mocked(getDb).mockReturnValue({ ...f.db, rpc } as unknown as SupabaseClient); vi.stubGlobal("fetch", fetcher);
+    const response = await POST(nativePost());
+    if (status === "canceled") {
+      expect(response.headers.get("location")).toBe("https://checkout.stripe.com/c/pay/cs_test_fresh");
+      expect(rpc).toHaveBeenCalledWith("kwa8b_retire_intent", { intent: INTENT_ID, provider_session: "cs_test_fixture" });
+    } else {
+      expect(response.headers.get("location")).toBe("/checkout/system?refused=1");
+      expect(retired).toBe(false);
+      expect(rpc.mock.calls.map(([name]) => name)).toEqual(["kwa8b_create_intent"]);
+      expect(fetcher.mock.calls.every(([, init]) => init?.method === "GET")).toBe(true);
+    }
+  });
+});

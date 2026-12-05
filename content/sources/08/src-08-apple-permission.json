@@ -1,0 +1,32 @@
+{
+  "id": "src-08-apple-permission",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-08-l4-ios-permission-category-scope",
+    "sim-08-c-device-permission-choice"
+  ],
+  "url": "https://support.apple.com/en-euro/102515",
+  "supportingSection": "Privacy settings. An iPhone user can choose a data category in Privacy & Security and grant or revoke future access for apps that requested it.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "An adult's iPhone with the documented Privacy & Security or Focus controls present. Screen labels and capabilities may vary with device or iOS release."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "4129a93054997148f48d36343a89c28a131f5df2ac8d0d73fe4dd677b1852bc3",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

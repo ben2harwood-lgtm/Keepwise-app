@@ -1,0 +1,75 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import { sliceReaders } from "../../_shell/generated-state";
+import { STORAGE_KEY, parseAnswersFile } from "../../../lib/first-phone/choices";
+import { EMPTY_PROGRESS, PROGRESS_KEY, parseProgress, todayLocal } from "../../../lib/first-phone/progress";
+import { useMember } from "../../../lib/member/browser";
+import type { MemberSchema } from "../../../lib/member/types";
+import { buildProgramme, type PhoneContext } from "../programme";
+import { downloadCalendarReminder } from "../../calendar-reminders/download";
+import { assignOwner, emptyHome, moveAction, readSlice, setConfirmedBy, setReview, toggleConfirmation, toggleSkipped, type HouseholdHomeState } from "../state";
+import { HouseholdHomeView } from "./home-view";
+
+const SLICE = "household-home";
+const emptyPhone = { choices: null, progress: EMPTY_PROGRESS };
+
+export function HouseholdHome({ baseSchema, facts, consultations }: Pick<PhoneContext, "facts" | "consultations"> & {
+  baseSchema: MemberSchema;
+}) {
+  const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
+  const { state, ready, message, update } = useMember(schema);
+  const [note, setNote] = useState("");
+  const home = state.version === 2 ? readSlice(state.slices[SLICE]) ?? emptyHome() : emptyHome();
+  const [phone, setPhone] = useState<Pick<PhoneContext, "choices" | "progress">>(emptyPhone);
+  const showPhone = home.event === "first-phone";
+
+  useEffect(() => {
+    if (!showPhone) return;
+    function load() {
+      try {
+        const storage = window.localStorage;
+        setPhone({
+          choices: parseAnswersFile(storage.getItem(STORAGE_KEY)),
+          progress: parseProgress(storage.getItem(PROGRESS_KEY)),
+        });
+      } catch {
+        setPhone(emptyPhone);
+      }
+    }
+    load();
+    window.addEventListener("storage", load);
+    return () => window.removeEventListener("storage", load);
+  }, [showPhone]);
+
+  function change(changeHome: (current: HouseholdHomeState) => HouseholdHomeState) {
+    setNote("");
+    update((member) => member.version === 2 ? {
+      ...member,
+      slices: { ...member.slices, [SLICE]: changeHome(readSlice(member.slices[SLICE]) ?? emptyHome()) },
+    } : member);
+  }
+
+  const programme = buildProgramme(home, { ...(showPhone ? phone : emptyPhone), facts, consultations }, todayLocal());
+  const visible = programme.actions.flatMap((item) => item.localId ? [item.localId] : []);
+  return <HouseholdHomeView
+    home={home} programme={programme}
+    ready={ready} message={note || message}
+    onEvent={(event) => change((current) => ({ ...current, event }))}
+    onFocus={(focus) => change((current) => ({ ...current, focus }))}
+    onToggle={(id) => change((current) => toggleConfirmation(current, id, todayLocal()))}
+    onSkip={(id) => change((current) => toggleSkipped(current, id))}
+    onMove={(id, by) => change((current) => moveAction(current, visible, id, by))}
+    onOwner={(id, owner) => change((current) => assignOwner(current, id, owner))}
+    onReview={(id, day) => change((current) => setReview(current, id, day))}
+    onConfirmedBy={(id, by) => change((current) => setConfirmedBy(current, id, by))}
+    onCalendar={(day) => {
+      try {
+        downloadCalendarReminder(day, "review");
+        setNote("Calendar file prepared. Nothing was sent anywhere.");
+      } catch {
+        setNote("Could not prepare a calendar file in this browser.");
+      }
+    }}
+  />;
+}

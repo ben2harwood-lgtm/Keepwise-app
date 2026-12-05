@@ -1,0 +1,31 @@
+{
+  "id": "src-09-recommendations",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-09-l4-recommendations-use-signals"
+  ],
+  "url": "https://support.google.com/youtube/answer/16533387?hl=en",
+  "supportingSection": "The algorithm follows the audience. YouTube describes using signals including watch history and previous engagement to personalise recommendations.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Applies to the specific YouTube behaviour discussed. No reporting or live feed use in the exercise."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "cce06043823021e9249fc9dd1f07ac31a23460deda174476ff766b7acfbd26c4",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

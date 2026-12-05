@@ -1,0 +1,33 @@
+{
+  "id": "src-ipad-lock-screen-previews",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "ipad-lock-screen-previews"
+  ],
+  "url": "https://support.apple.com/guide/ipad/change-notification-settings-ipad870e28f5/26/ipados/26",
+  "supportingSection": "Prevent notification previews from appearing on the Lock Screen",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "ipados",
+      "versions": [
+        "26"
+      ],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "iPadOS 26 notification previews. Availability can differ by app and version."
+      ]
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "ee14012b57eb590c7f4e83c9858c42a8e7a82178e85ddae0ff66e04e2d6b85cd",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}

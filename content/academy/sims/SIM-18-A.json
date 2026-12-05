@@ -1,0 +1,178 @@
+{
+  "content": {
+    "id": "SIM-18-A",
+    "version": 1,
+    "track": 18,
+    "title": "A shared tablet keeps a session and a notification preview",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-18-a-objective"
+    ],
+    "behaviours": [
+      "Recognise two distinct hand-back gaps and choose an action for each supported surface."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I reached written feedback in a fictional rehearsal.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Invented tablet behaviour with text-only screens and a sample alert."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "chrome-guest-history-scope",
+        "sources": [
+          {
+            "id": "src-chrome-guest-history-scope",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "ipad-lock-screen-previews",
+        "sources": [
+          {
+            "id": "src-ipad-lock-screen-previews",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-18-a-objective",
+        "caseId": "practice-sim-18-a",
+        "rationale": "Signing out of the first browser account addresses the session. Checking the separate lock-screen preview deals with the second observed gap.",
+        "acceptedAlternatives": [
+          "Use a supported separate session and rehearse the next-user view.",
+          "Pause and ask the owner about unavailable controls."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "privacy",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if device handover or notification guidance changes, or if task support needs differ.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "turn-ends",
+  "nodes": [
+    {
+      "id": "turn-ends",
+      "prompt": "Two people take turns on a family tablet in this rehearsal. The first person saves a drawing and closes the browser tab. The next-user card shows the first practice account signed in when the browser reopens, and the lock screen displays ‘Move the sample drawing’. What comes next?",
+      "choices": [
+        {
+          "id": "check-both",
+          "text": "Use the agreed sign-out or account switch and deal separately with the sample preview.",
+          "feedback": "You identified two surfaces. Do the pretend session switch and check preview behaviour from the next user's view.",
+          "nextNodeId": "recheck",
+          "rationale": "Browser state and a lock-screen preview have separate controls.",
+          "kind": "preferred"
+        },
+        {
+          "id": "close-again",
+          "text": "Close the browser and clear that one alert from the screen.",
+          "feedback": "That hides the current screen. The session can reopen and another sample alert can appear.",
+          "nextNodeId": "recheck",
+          "rationale": "A temporary disappearance does not settle future behaviour.",
+          "kind": "repair"
+        },
+        {
+          "id": "ask-owner",
+          "text": "Pause if I cannot find a supported control and ask the owner.",
+          "feedback": "That keeps the hand-back honest. Record the unresolved surfaces for the owner.",
+          "nextNodeId": "unknown",
+          "rationale": "Use the owner's official instructions when the rehearsal has no supported option.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "recheck",
+      "prompt": "After a simulated switch, the next user sees their own browser account. The lock screen was reopened, but the rehearsal produced no new sample alert. A sample download was never opened. What belongs in the note?",
+      "choices": [
+        {
+          "id": "record-exact",
+          "text": "Browser account observed. Preview and download still unknown.",
+          "feedback": "That states what the exercise showed. The lack of a new alert leaves its preview behaviour unknown.",
+          "nextNodeId": "done",
+          "rationale": "Evidence applies only to checked surfaces.",
+          "kind": "preferred"
+        },
+        {
+          "id": "mark-everything",
+          "text": "Everything is clear because the account changed.",
+          "feedback": "The browser result is only one surface. Keep the other two open.",
+          "nextNodeId": "unknown",
+          "rationale": "An account switch does not establish preview or file behaviour.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "Record the hand-back rehearsal",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "Record the browser result and the remaining questions separately. The rehearsal changed no real device.",
+      "assetIds": []
+    },
+    {
+      "id": "unknown",
+      "prompt": "Pause with surfaces still open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "Ask the owner about the unsupported or unobserved surfaces before relying on the hand-back routine.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "unknown"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional rehearsal using text. You can pause, stop or try another choice. No account, payment or device setting changes."
+}

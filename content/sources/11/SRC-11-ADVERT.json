@@ -1,0 +1,32 @@
+{
+  "id": "SRC-11-ADVERT",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "offer-context",
+    "endorsement-limit"
+  ],
+  "url": "https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/how-to-spot-a-fake-online-advert/",
+  "supportingSection": "Fake advert checklist and What to do if you suspect fraud",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "UK adult practice. See the cited section and the source's geographic conditions."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "6ae5787a73800aa55c48334ff8a6cb621377a58a2fa7a9672f5cde39af3d230c",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Open Government Licence v3.0 except where stated"
+}

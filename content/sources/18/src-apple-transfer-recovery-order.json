@@ -1,0 +1,31 @@
+{
+  "id": "src-apple-transfer-recovery-order",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "apple-transfer-recovery-order"
+  ],
+  "url": "https://support.apple.com/en-gb/109511",
+  "supportingSection": "Before you sell, give away or trade in your iPhone or iPad; Transfer information to your new device",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "iphone-ipad",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Apple donor-controlled transfer, including trusted number changes. It does not describe Android."
+      ]
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "3afb6ba4a0814776a6dff1fe5a3d160c5e874d42ebb3725696d8d62833a0c36c",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}

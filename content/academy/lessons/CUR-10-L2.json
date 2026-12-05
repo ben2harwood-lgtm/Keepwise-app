@@ -1,0 +1,125 @@
+{
+  "content": {
+    "id": "CUR-10-L2",
+    "version": 1,
+    "track": 10,
+    "title": "Support the person targeted",
+    "locale": "en-GB",
+    "variant": "pre-teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "listen-without-blame"
+    ],
+    "behaviours": [
+      "Offer a listening response and one choice about the kind of support to offer."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "11-12",
+      "13-14"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Parent-led examples for ages 11–13. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-10-l2-pre-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-10-UKCIS-BULLYING",
+            "version": 1
+          },
+          {
+            "id": "SRC-10-NSPCC-LISTENING",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "listen-without-blame",
+        "caseId": "cur-10-l2-practice",
+        "rationale": "Offer a listening response and one choice about the kind of support to offer.",
+        "acceptedAlternatives": [
+          "Thank the friend for asking and listen.",
+          "Offer to go with them to a trusted adult."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-10-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A helpful first line shows that the person was welcome to speak. Give them time. You can ask if they want company or help thinking of someone to talk to.",
+    "A joke can land differently for different people. When a friend says it hurt, start by listening to what they say."
+  ],
+  "do": [
+    "Read your chosen line or point to it.",
+    "Try ‘Would you like me to listen or come with you to talk to a trusted adult?’"
+  ],
+  "output": "Offer a listening response and one choice about the kind of support to offer.",
+  "examples": [
+    {
+      "objectiveId": "listen-without-blame",
+      "example": "A friend in the fictional quiz group says, ‘The jokes about me are getting to me.’ You have never seen the chat.",
+      "feedback": "The second line leaves room for the friend’s experience and choices. You can offer time and company without collecting a message or promising secrecy."
+    }
+  ],
+  "activity": "Choose a first reply: ‘It was probably just a joke’ or ‘I’m glad you told me. Would you like me to sit with you?’",
+  "feedback": "The second line leaves room for the friend’s experience and choices. You can offer time and company without collecting a message or promising secrecy.",
+  "actionId": null,
+  "missionId": "MIS-10-B",
+  "transcript": "Support the person targeted\n\nUse the made-up example. You can pause or pass.\n\nA helpful first line shows that the person was welcome to speak. Give them time. You can ask if they want company or help thinking of someone to talk to.\n\nA joke can land differently for different people. When a friend says it hurt, start by listening to what they say.\n\nA friend in the fictional quiz group says, ‘The jokes about me are getting to me.’ You have never seen the chat.\n\nChoose a first reply: ‘It was probably just a joke’ or ‘I’m glad you told me. Would you like me to sit with you?’\n\nRead your chosen line or point to it.\n\nTry ‘Would you like me to listen or come with you to talk to a trusted adult?’\n\nThe second line leaves room for the friend’s experience and choices. You can offer time and company without collecting a message or promising secrecy.\n\nOffer a listening response and one choice about the kind of support to offer.",
+  "print": "Support the person targeted\n\nUse the made-up example. You can pause or pass.\n\nA helpful first line shows that the person was welcome to speak. Give them time. You can ask if they want company or help thinking of someone to talk to.\n\nA joke can land differently for different people. When a friend says it hurt, start by listening to what they say.\n\nA friend in the fictional quiz group says, ‘The jokes about me are getting to me.’ You have never seen the chat.\n\nChoose a first reply: ‘It was probably just a joke’ or ‘I’m glad you told me. Would you like me to sit with you?’\n\nRead your chosen line or point to it.\n\nTry ‘Would you like me to listen or come with you to talk to a trusted adult?’\n\nThe second line leaves room for the friend’s experience and choices. You can offer time and company without collecting a message or promising secrecy.\n\nOffer a listening response and one choice about the kind of support to offer."
+}

@@ -1,0 +1,117 @@
+{
+  "content": {
+    "id": "CUR-17-L3",
+    "version": 1,
+    "track": 17,
+    "title": "Distinguish the cancellation route, request and confirmation",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-17-l3-objective"
+    ],
+    "behaviours": [
+      "Distinguish finding a cancellation route, requesting cancellation and seeing provider confirmation."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I worked through the fictional exercise and can explain what I would check next.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Fictional receipt and status text. Reference routes are for the relevant adult-controlled billing account."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "google-play-subscription-route",
+        "sources": [
+          {
+            "id": "src-google-play-subscription-route",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "apple-billing-subscription-route",
+        "sources": [
+          {
+            "id": "src-apple-billing-subscription-route",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-17-l3-objective",
+        "caseId": "practice-cur-17-l3",
+        "rationale": "The purchasing account and billing platform determine the official route. A request may be pending and access may continue until a reported end date.",
+        "acceptedAlternatives": [
+          "Leave the result uncertain and recheck the billing account’s official status.",
+          "Ask the billing company through its official help route when the purchase evidence is incomplete."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if billing routes, game purchase controls or the cited price guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "The service you sign in to may differ from the company that took payment. Find that company on the purchase receipt or in the official purchase history. Use its official guidance for the purchasing account.",
+    "‘Route found’ means you identified where to go. ‘Request made’ means you took the stated request step. ‘Confirmation seen’ means the billing provider shows an outcome for the correct subscription. Record ‘uncertain’ if the outcome cannot be read.",
+    "An app disappearing from the device, a blank list under a different account, or a support message saying the request was received leaves renewal status uncertain."
+  ],
+  "do": [
+    "Identify the billing provider from the fictional receipt, independent of which account opens the app.",
+    "Match each sample statement to the furthest stage it supports and note any effective date the provider states.",
+    "Use ‘uncertain’ when the outcome is missing or the account differs."
+  ],
+  "output": "A short record of the route, status and any stated end date.",
+  "examples": [
+    {
+      "objectiveId": "cur-17-l3-objective",
+      "example": "An invented music app opens with a service email. The receipt says Google Play. ‘Request received’ appears first. Later the correct billing account shows ‘Renewal cancelled. Access ends 12 December.’",
+      "feedback": "The official Google Play route fits the receipt. ‘Request received’ records a request only. The later status supports ‘confirmation seen’ and the stated access date. It gives no answer about a refund."
+    }
+  ],
+  "activity": "An invented store inbox shows an acknowledgement and a message saying review is pending. Which stage can you record?",
+  "feedback": "Record ‘request made’ if the request was sent. The result remains uncertain until the provider shows the outcome for that particular subscription.",
+  "actionId": null,
+  "missionId": "MIS-17-B",
+  "transcript": "Distinguish the cancellation route, request and confirmation\n\nThe service you sign in to may differ from the company that took payment. Find that company on the purchase receipt or in the official purchase history. Use its official guidance for the purchasing account.\n\n‘Route found’ means you identified where to go. ‘Request made’ means you took the stated request step. ‘Confirmation seen’ means the billing provider shows an outcome for the correct subscription. Record ‘uncertain’ if the outcome cannot be read.\n\nAn app disappearing from the device, a blank list under a different account, or a support message saying the request was received leaves renewal status uncertain.\n\nWorked example. An invented music app opens with a service email. The receipt says Google Play. ‘Request received’ appears first. Later the correct billing account shows ‘Renewal cancelled. Access ends 12 December.’\n\nThe official Google Play route fits the receipt. ‘Request received’ records a request only. The later status supports ‘confirmation seen’ and the stated access date. It gives no answer about a refund.\n\nTry it.\n\nIdentify the billing provider from the fictional receipt, independent of which account opens the app.\n\nMatch each sample statement to the furthest stage it supports and note any effective date the provider states.\n\nUse ‘uncertain’ when the outcome is missing or the account differs.\n\nAn invented store inbox shows an acknowledgement and a message saying review is pending. Which stage can you record?\n\nFeedback. Record ‘request made’ if the request was sent. The result remains uncertain until the provider shows the outcome for that particular subscription.\n\nA short record of the route, status and any stated end date.",
+  "print": "Distinguish the cancellation route, request and confirmation\n\nThe service you sign in to may differ from the company that took payment. Find that company on the purchase receipt or in the official purchase history. Use its official guidance for the purchasing account.\n\n‘Route found’ means you identified where to go. ‘Request made’ means you took the stated request step. ‘Confirmation seen’ means the billing provider shows an outcome for the correct subscription. Record ‘uncertain’ if the outcome cannot be read.\n\nAn app disappearing from the device, a blank list under a different account, or a support message saying the request was received leaves renewal status uncertain.\n\nWorked example. An invented music app opens with a service email. The receipt says Google Play. ‘Request received’ appears first. Later the correct billing account shows ‘Renewal cancelled. Access ends 12 December.’\n\nThe official Google Play route fits the receipt. ‘Request received’ records a request only. The later status supports ‘confirmation seen’ and the stated access date. It gives no answer about a refund.\n\nTry it.\n\n1. Identify the billing provider from the fictional receipt, independent of which account opens the app.\n\n2. Match each sample statement to the furthest stage it supports and note any effective date the provider states.\n\n3. Use ‘uncertain’ when the outcome is missing or the account differs.\n\nAn invented store inbox shows an acknowledgement and a message saying review is pending. Which stage can you record?\n\nFeedback. Record ‘request made’ if the request was sent. The result remains uncertain until the provider shows the outcome for that particular subscription.\n\nWhat you can keep. A short record of the route, status and any stated end date."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "src-08-ask-first",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-08-l6-ask-and-remove-ordinary-picture",
+    "sim-08-b-ordinary-photo-consent-and-copies"
+  ],
+  "url": "https://www.esafety.gov.au/kids/I-want-help-with/personal-information-online",
+  "supportingSection": "Tips for sharing photos and videos. Ask before sharing someone else's picture, respect their decision, and remove your post if they ask. Used for everyday consent guidance only.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "UK English offline exercise. No service or account required."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "c243c0ab5c3ff2d78c052da224944cd6666b4357f6b72ceb900b280a6c4fac1e",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

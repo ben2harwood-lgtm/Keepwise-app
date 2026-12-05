@@ -1,0 +1,213 @@
+import React from "react";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { brand } from "../../lib/brand";
+
+export const metadata: Metadata = {
+  title: "Emergency signpost — who to contact right now",
+  description:
+    "A calm list of the right place to go for each online-safety situation. Free, ungated routing to the UK services set up to help.",
+};
+
+/**
+ * /emergency — the emergency signpost (spec §2 + §7.7). HARD GUARDRAILS:
+ *  - UNGATED: reachable without login or purchase (this is a public route with no
+ *    auth check anywhere in its tree).
+ *  - NON-MONETISED: NO upsell, NO pricing/checkout/quiz CTA. It therefore uses a
+ *    minimal header/footer (Home + Privacy only), NOT the marketing SiteHeader.
+ *  - ROUTING ONLY: signposts to the proper authorities; no bespoke incident advice.
+ *  - Numbers/links match the current route-source log (checked 2026-06-27;
+ *    distress routes re-checked 2026-11-20; a closed crisis line was removed).
+ *
+ * Do not add tracking beyond the plain global pageview, and do not add any
+ * purchase prompt to this file — both are tested guardrails.
+ */
+export default function EmergencyPage() {
+  return (
+    <>
+      <header className="site-header">
+        <div className="container site-header__inner">
+          <Link className="brand-mark" href="/">
+            <strong>{brand.name}</strong>
+            <span>Emergency signpost</span>
+          </Link>
+          <nav className="nav">
+            <Link href="/">Home</Link>
+            <Link href="/privacy">Privacy</Link>
+          </nav>
+        </div>
+      </header>
+
+      <div className="emergency-band">
+        <div className="container">
+          If a child is in immediate danger, call 999 now.
+        </div>
+      </div>
+
+      <main>
+        <section className="page-hero">
+          <div className="container">
+            <p className="eyebrow" style={{ color: "var(--emergency)" }}>
+              Emergency signpost
+            </p>
+            <h1 className="page-title">
+              If something is happening right now, use the right route first.
+            </h1>
+            <p className="page-lede">
+              This page tells you who to contact. {brand.name} doesn&apos;t
+              handle emergencies or give bespoke incident advice — it points you
+              to the services set up to help. We don&apos;t monitor, investigate,
+              or intervene.
+            </p>
+          </div>
+        </section>
+
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="container two-card-grid">
+            <article className="emergency-card">
+              <h3>Sextortion or blackmail in progress</h3>
+              <p>
+                Someone threatening to share a nude or intimate image unless paid.
+              </p>
+              <p>
+                <strong>Stop all contact. Don&apos;t pay.</strong> Do not save,
+                screenshot, copy, download, forward, or ask a child to resend a
+                nude or sexual image of an under-18. Tell a trusted adult and
+                use the routes below.
+              </p>
+              <p>
+                Report to{" "}
+                <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a> ·
+                call 101, or 999 if at immediate risk. Paying tends to invite more
+                demands. It is not the child&apos;s fault.
+              </p>
+            </article>
+
+            <article className="emergency-card">
+              <h3>A nude or sexual image of an under-18 — shared or threatened</h3>
+              <p>Including fake or AI-generated &quot;nudify&quot; images.</p>
+              <p>
+                <a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">
+                  Report Remove
+                </a>{" "}
+                (Childline + Internet Watch Foundation) helps under-18s get an
+                image removed or pre-emptively blocked. You can also use{" "}
+                <a href="https://takeitdown.ncmec.org/">Take It Down</a>.
+              </p>
+            </article>
+
+            <article className="emergency-card">
+              <h3>Suspected grooming</h3>
+              <p>
+                An adult contacting a child sexually, or pressuring them to move
+                to a private or secret app.
+              </p>
+              <p>
+                Report to{" "}
+                <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>. Call
+                999/101 if the child is in immediate or urgent danger. CEOP is for
+                online child sexual abuse and grooming — for bullying, fake
+                accounts or hacking, use the platform and Report Harmful Content
+                (below).
+              </p>
+            </article>
+
+            <article className="emergency-card">
+              <h3>A scam, fraud, or money lost</h3>
+              <p>
+                <a href="https://www.reportfraud.police.uk/">
+                  Report Fraud (formerly Action Fraud)
+                </a>{" "}
+                · 0300 123 2040 (England, Wales, NI). In Scotland, report to
+                Police Scotland on 101.
+              </p>
+              <p>
+                If money moved through a bank account, contact the bank
+                immediately.
+              </p>
+            </article>
+
+            <article className="emergency-card">
+              <h3>Harmful content or abuse on a platform</h3>
+              <p>Bullying, fake accounts, hacking, or harmful material.</p>
+              <p>
+                Report it to the platform first. If that doesn&apos;t resolve it,
+                use{" "}
+                <a href="https://reportharmfulcontent.com/">
+                  Report Harmful Content
+                </a>{" "}
+                for platform-reporting guidance (currently operating on a
+                limited basis). It is not the route for sexual images of
+                under-18s; use the image route above for that.
+              </p>
+            </article>
+
+            <article className="emergency-card">
+              <h3>Your child is distressed, or at risk of self-harm</h3>
+              <p>
+                <a href="https://www.childline.org.uk/">Childline</a> (under-19s):
+                0800 1111
+              </p>
+              <p>
+                Shout (24/7 text): <strong>text SHOUT to 85258</strong>
+              </p>
+              <p>Samaritans (anyone, 24/7): 116 123</p>
+              <p>
+                <strong>Call 999 if their life is at risk.</strong>
+              </p>
+            </article>
+
+            <article className="emergency-card">
+              <h3>A concern connected to school</h3>
+              <p>Peer-on-peer abuse, image-sharing among classmates, bullying.</p>
+              <p>
+                Contact the school&apos;s Designated Safeguarding Lead (DSL)
+                first; escalate to your local authority children&apos;s services
+                if needed. Use CEOP for online sexual abuse/grooming, and 999/101
+                if it&apos;s criminal or urgent.
+              </p>
+            </article>
+
+            <article className="emergency-card">
+              <h3>Worried about a child in general</h3>
+              <p>
+                <a href="https://www.nspcc.org.uk/">NSPCC Helpline</a>: 0808 800
+                5000 (phone Mon–Fri 10am–4pm) · help@nspcc.org.uk (any time)
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section className="section section-soft">
+          <div className="container narrow">
+            <h2 className="section-title">There&apos;s nothing to sell you here.</h2>
+            <p className="page-lede" style={{ fontSize: 19 }}>
+              Everything here is free, and always will be. If something urgent is
+              happening, the routes above are the right ones — use them first.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-grid">
+          <p>
+            Last checked 3 July 2026 against the National Crime Agency / CEOP,
+            Internet Watch Foundation, NSPCC, Childline, Samaritans, Shout,
+            Report Fraud, GOV.UK police guidance, and the UK Safer Internet
+            Centre. Distress routes (Childline, Shout, Samaritans, NSPCC)
+            re-checked 20 November 2026. This is general signposting, not
+            professional, legal, clinical, or emergency advice. {brand.name} is
+            not an emergency service, safeguarding authority, legal adviser or
+            clinical service.
+          </p>
+          <p>
+            <Link href="/">Home</Link>
+            {" / "}
+            <Link href="/privacy">Privacy</Link>
+          </p>
+        </div>
+      </footer>
+    </>
+  );
+}

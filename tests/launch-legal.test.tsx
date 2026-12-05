@@ -1,0 +1,122 @@
+import React from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { readFileSync } from "node:fs";
+import { SiteHeader } from "../components/SiteHeader";
+
+vi.mock("react", async (original) => ({
+  ...await original<typeof import("react")>(),
+  useEffect: (effect: () => void) => effect(),
+}));
+
+const text = (html: string) => html.replace(/<[^>]*>/g, " ")
+  .replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const fixture = () => {
+  vi.stubEnv("NEXT_PUBLIC_LEGAL_NAME", "Fixture Seller Ltd");
+  vi.stubEnv("NEXT_PUBLIC_LEGAL_ADDRESS", "1 Example Street, Test Town");
+  vi.stubEnv("NEXT_PUBLIC_SUPPORT_EMAIL", "support@fixture.example");
+  vi.stubEnv("NEXT_PUBLIC_ICO_NUMBER", "FIXTURE-ICO");
+  vi.stubEnv("NEXT_PUBLIC_VAT_LINE", "Fixture VAT wording");
+  vi.stubEnv("NEXT_PUBLIC_BRAND_NAME", "Fixture Brand");
+};
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.resetModules(); });
+
+describe("launch legal settings and copy", () => {
+  it("fails closed for each missing seller detail and placeholder email", async () => {
+    for (const setting of ["NEXT_PUBLIC_LEGAL_NAME", "NEXT_PUBLIC_LEGAL_ADDRESS", "NEXT_PUBLIC_SUPPORT_EMAIL"]) {
+      fixture(); vi.stubEnv(setting, " "); vi.resetModules();
+      const { legalReady, canSell } = await import("../lib/legal");
+      expect(legalReady()).toBe(false); expect(canSell()).toBe(false);
+      for (const path of ["../app/terms/page", "../app/privacy/page"]) {
+        const Page = (await import(path)).default;
+        const html = renderToStaticMarkup(Page());
+        expect(html).toContain("Draft. These terms are not yet in force.");
+        expect(html).toContain("to be confirmed");
+      }
+    }
+    fixture(); vi.stubEnv("NEXT_PUBLIC_SUPPORT_EMAIL", "hello@example.com"); vi.resetModules();
+    expect((await import("../lib/legal")).canSell()).toBe(false);
+  });
+
+  it("renders the drafted sections with fixture settings and price substituted", async () => {
+    fixture();
+    vi.stubEnv("NEXT_PUBLIC_HOSTING_PROVIDER", "Fixture Hosting");
+    vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Fixture Data");
+    vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Fixture Mail");
+    const { legalReady, canSell } = await import("../lib/legal");
+    expect(legalReady()).toBe(true); expect(canSell()).toBe(true);
+    const { gbp, pricing } = await import("../lib/pricing");
+    const draft = readFileSync("docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md", "utf8");
+    for (const [path, start, end] of [
+      ["../app/terms/page", "## Terms, in plain English", "## Privacy notice"],
+      ["../app/privacy/page", "## Privacy notice, in plain English", "## Before this is published"],
+    ]) {
+      const Page = (await import(path)).default;
+      const html = renderToStaticMarkup(Page());
+      expect(html).not.toContain("Draft. These terms are not yet in force.");
+      let expected = draft.split(start)[1].split(end)[0]
+        .replace(/\[TO CONFIRM AT BUILD:.*?\]/s, "").replace(/ \[Confirm.*?\]/gs, "")
+        .replace("As above: 14 days, in full, for any reason.",
+          "14-day refund. You get access straight away. If it isn't for you, email [EMAIL] within 14 days of paying and we will refund you in full, whether or not you have used it. A refund closes the membership.")
+        .split("**").join("").replace(/^-/gm, "");
+      for (const [key, value] of Object.entries({
+        // The drafts name the product Keepwise since 14 Nov (7786e97); the page still reads brand.name.
+        "[NAME]": "Fixture Brand", "Keepwise": "Fixture Brand", "[LEGAL NAME]": "Fixture Seller Ltd", "[ADDRESS]": "1 Example Street, Test Town",
+        "[EMAIL]": "support@fixture.example", "[ICO NUMBER]": "FIXTURE-ICO", "[VAT LINE]": "Fixture VAT wording",
+        "[HOSTING PROVIDER]": "Fixture Hosting", "[DATABASE AND SIGN-IN PROVIDER]": "Fixture Data",
+        "[EMAIL SENDER]": "Fixture Mail", "£79": gbp(pricing.system),
+      })) expected = expected.split(key).join(value);
+      expect(text(html)).toContain(expected.replace(/\s+/g, " ").trim());
+    }
+  });
+
+  it("uses generic provider names and omits optional VAT without blocking readiness", async () => {
+    fixture();
+    for (const key of ["NEXT_PUBLIC_VAT_LINE", "NEXT_PUBLIC_HOSTING_PROVIDER", "NEXT_PUBLIC_DATA_PROVIDER", "NEXT_PUBLIC_EMAIL_SENDER"]) vi.stubEnv(key, "");
+    const { legal, canSell } = await import("../lib/legal");
+    expect(canSell()).toBe(true); expect(legal.vatLine).toBe("");
+    const Page = (await import("../app/privacy/page")).default;
+    const html = text(renderToStaticMarkup(Page()));
+    for (const name of ["our hosting provider", "our database and sign-in provider", "our email sender"]) expect(html).toContain(name);
+    expect(html).not.toMatch(/visits|counted|TO CONFIRM|\[Confirm/);
+  });
+
+  it("hides checkout's payment form even with test credentials when seller details are missing", async () => {
+    fixture(); vi.stubEnv("NEXT_PUBLIC_LEGAL_NAME", "");
+    vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
+    vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40));
+    vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_fixture");
+    const Page = (await import("../app/checkout/[tier]/page")).default;
+    expect(renderToStaticMarkup(await Page({ params: Promise.resolve({ tier: "system" }) }))).not.toContain("<form");
+  });
+});
+
+it("renders one native phone menu containing every shared launch link", () => {
+  const html = renderToStaticMarkup(<SiteHeader />);
+  const menu = html.match(/<details.*?<\/details>/s)?.[0] ?? "";
+  expect(menu).toContain("<summary>Menu</summary>");
+  for (const label of ["Home", "Pricing", "Library", "Free checklist", "Your account", "Emergency", "Start"]) expect(menu).toContain(`>${label}</a>`);
+  expect(html.match(/<nav /g)).toHaveLength(1);
+});
+
+it("analytics touches no storage, network or third-party script when the event route is off", async () => {
+  vi.stubEnv("NEXT_PUBLIC_PLAUSIBLE_DOMAIN", "fixture.example");
+  const storage = { getItem: vi.fn(), setItem: vi.fn() };
+  const fetch = vi.fn();
+  vi.stubGlobal("sessionStorage", storage); vi.stubGlobal("fetch", fetch);
+  const { isLaunchPath } = await import("../lib/launch");
+  expect(isLaunchPath("/api/events")).toBe(false);
+  const { Analytics } = await import("../components/Analytics");
+  expect(Analytics()).toBeNull();
+  expect(storage.getItem).not.toHaveBeenCalled(); expect(storage.setItem).not.toHaveBeenCalled();
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+
+it("discloses the local expiry/renewal and account-erasure limitations", async () => {
+  const Terms = (await import("../app/terms/page")).default;
+  const Privacy = (await import("../app/privacy/page")).default;
+  expect(text(renderToStaticMarkup(Terms()))).toContain("automatic expiry and renewal are not complete");
+  expect(text(renderToStaticMarkup(Privacy()))).toContain("Account deletion is not automated in this local candidate");
+});

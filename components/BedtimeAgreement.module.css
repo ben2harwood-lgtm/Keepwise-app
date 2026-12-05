@@ -1,0 +1,63 @@
+/* Scoped reflow for the agreement, including 188 CSS px / 200% phone zoom. */
+.screen,
+.builder,
+.layout {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.builder fieldset {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-width: 100%;
+  margin-inline: 0;
+  padding: 12px;
+}
+
+.builder legend,
+.builder label,
+.builder :global(.form-row) {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.builder input,
+.builder select,
+.builder textarea,
+.builder button {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.builder select {
+  width: 100%;
+  padding-inline: 6px;
+}
+
+.builder input[type="date"] {
+  display: block;
+  width: 100%;
+  padding-inline: 2px;
+  font-size: 14px;
+}
+
+.builder input[type="date"]::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: left;
+}
+
+.builder button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media print {
+  .screen,
+  .builder,
+  .layout {
+    max-width: none;
+  }
+}

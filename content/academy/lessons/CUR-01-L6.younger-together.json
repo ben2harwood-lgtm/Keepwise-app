@@ -1,0 +1,122 @@
+{
+  "content": {
+    "id": "CUR-01-L6",
+    "track": 1,
+    "version": 1,
+    "title": "Build a small family safety routine",
+    "locale": "en-GB",
+    "variant": "younger-together",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "choose-a-review-routine"
+    ],
+    "behaviours": [
+      "Choose a first activity and a question to talk about, then pick when to look again with an adult."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You chose one activity, one question and a time to look again with an adult.",
+    "ageBands": [
+      "5-10"
+    ],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "For ages 6–10 with an adult leading. The adult can read the options and the learner can point or pass.",
+          "Use the fictional practice material. Pause, skip or leave at any point."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "routine-conversation",
+        "sources": [
+          {
+            "id": "SRC-01-NSPCC-TALK",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "positive-start",
+        "sources": [
+          {
+            "id": "SRC-01-NSPCC-TALK",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "choose-a-review-routine",
+        "caseId": "draw-together",
+        "rationale": "The pretend drawing can be the first action. The conversation and review can follow the first time you draw.",
+        "acceptedAlternatives": [
+          "Check again at the next shared session.",
+          "Choose a different first activity together."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Reopen when official guidance, supported scope or the activity changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Pick one thing you want to do together. Start with a small step you can both remember.",
+    "Pick a question to ask each other after you try it. Decide when you will talk again. The grown-up can go first."
+  ],
+  "do": [
+    "Choose draw, read or make something together.",
+    "Pick a question such as “What was fun?”",
+    "Point to “after the first try” or “next time together”. Ask the adult to use the household starter map if you both want to."
+  ],
+  "output": "One thing to try, one question and a time to look again.",
+  "examples": [
+    {
+      "objectiveId": "choose-a-review-routine",
+      "example": "Two people plan to draw a made-up animal together.",
+      "feedback": "A first sketch gives them something to do. They can ask what was fun and talk again after they try it."
+    }
+  ],
+  "activity": "Imagine you want to draw a made-up animal on a shared tablet. Choose one first step. Pick one question about the drawing. Say when you’ll look at the plan again, such as after your first drawing.",
+  "feedback": "A little first step is enough. If you have not done it yet, you can leave the plan open. The grown-up can help you pick the next moment.",
+  "actionId": null,
+  "missionId": "MIS-01-A",
+  "transcript": "Build a small family safety routine\n\nRead the example together. The adult can read the choices. You can say an answer, point, listen or pass.\n\nPick one thing you want to do together. Start with a small step you can both remember.\n\nPick a question to ask each other after you try it. Decide when you will talk again. The grown-up can go first.\n\nTry this\n\nImagine you want to draw a made-up animal on a shared tablet. Choose one first step. Pick one question about the drawing. Say when you’ll look at the plan again, such as after your first drawing.\n\nPause to choose or pass.\n\nWhat the choices show\n\nA little first step is enough. If you have not done it yet, you can leave the plan open. The grown-up can help you pick the next moment.\n\nWorked example\n\nTwo people plan to draw a made-up animal together.\n\nA first sketch gives them something to do. They can ask what was fun and talk again after they try it.\n\nTry one small action\n\nChoose draw, read or make something together.\n\nPick a question such as “What was fun?”\n\nPoint to “after the first try” or “next time together”. Ask the adult to use the household starter map if you both want to.\n\nOne thing to try, one question and a time to look again.\n\nAnother day\n\nAfter you try it, tell each other one thing you would keep for next time.",
+  "print": "Build a small family safety routine\n\nRead the example together. The adult can read the choices. You can say an answer, point, listen or pass.\n\nPick one thing you want to do together. Start with a small step you can both remember.\n\nPick a question to ask each other after you try it. Decide when you will talk again. The grown-up can go first.\n\nTry this\n\nImagine you want to draw a made-up animal on a shared tablet. Choose one first step. Pick one question about the drawing. Say when you’ll look at the plan again, such as after your first drawing.\n\nSay, point to or think of your choice. You can pass.\n\nWhat the choices show\n\nA little first step is enough. If you have not done it yet, you can leave the plan open. The grown-up can help you pick the next moment.\n\nWorked example\n\nTwo people plan to draw a made-up animal together.\n\nA first sketch gives them something to do. They can ask what was fun and talk again after they try it.\n\nTry one small action\n\nChoose draw, read or make something together.\n\nPick a question such as “What was fun?”\n\nPoint to “after the first try” or “next time together”. Ask the adult to use the household starter map if you both want to.\n\nOne thing to try, one question and a time to look again.\n\nAnother day\n\nAfter you try it, tell each other one thing you would keep for next time."
+}

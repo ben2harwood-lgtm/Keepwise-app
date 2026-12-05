@@ -1,0 +1,31 @@
+{
+  "id": "src-cma-periodic-price",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cma-periodic-price"
+  ],
+  "url": "https://assets.publishing.service.gov.uk/media/6a3a92e333bc5beefd3c47b0/CMA209_Unfair_commercial_practices__price_transparency_13.2.26__2_.pdf",
+  "supportingSection": "CMA209 paragraphs 5.32–5.33; minimum-term contract examples",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "uk-retail",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Distinguishes a periodic amount from cumulative cost. The exercise covers arithmetic using fictional terms."
+      ]
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "9a8b058305f2786693ee9e393b9cd63510b58c07450f5b4decdb71cf15bacfdc",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "CMA guidance. Original paraphrase only."
+}

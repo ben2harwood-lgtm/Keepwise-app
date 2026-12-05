@@ -1,0 +1,30 @@
+{
+  "id": "SRC-05-STOP-THINK-FRAUD",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "cur-05-l4-adult-basis",
+    "sim-05-b-adult-basis",
+    "mis-05-b-adult-basis"
+  ],
+  "url": "https://stopthinkfraud.campaign.gov.uk/protect-yourself-from-romance-fraud/",
+  "supportingSection": "What to look out for and If something that doesn’t feel right, STOP! Author's evidence summary: The government campaign identifies secrecy and urgent requests for money or information and suggests stopping to ask for another perspective. Only the adult fictional exercise uses this source.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "fb1dd460a4d7c22a34bc289fe133eaa00b1dfdec1654ed817dc1f02e09335814",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Source consulted for factual support. Practice copy is original. No source text or media reproduced."
+}

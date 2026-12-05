@@ -1,0 +1,124 @@
+{
+  "content": {
+    "id": "CUR-08-L3",
+    "version": 1,
+    "track": 8,
+    "title": "Location and photo metadata",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-08-l3-separate-photo-clues"
+    ],
+    "behaviours": [
+      "Distinguish location information in a file or service from location clues visible in its image or caption."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "google-photos-web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Location display and edits in Google Photos for desktop. Outside exports and camera-added fields have separate limits."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-08-l3-camera-location-and-visible-landmarks",
+        "sources": [
+          {
+            "id": "src-08-photos-location",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-08-l3-separate-photo-clues",
+        "caseId": "cur-08-l3-practice",
+        "rationale": "The venue name is still visible. The gallery change leaves the exported file’s camera data unresolved. Inspect the actual file in a suitable tool or do not share it. Removing the sign or field alone covers only that one clue.",
+        "acceptedAlternatives": [
+          "Choose a paper redaction and explicitly leave file metadata outside what you checked."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Use session-only rehearsal. Clear any optional paper or offline copy when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Metadata is information stored alongside the picture, such as a location a camera may save. A landmark, painted sign or caption can reveal a place even when a location field is blank.",
+    "Editing a location in a gallery and changing the exported file are different tasks. Google Photos on the web says it can edit estimated or manually added locations, while its location editor cannot remove the original camera location. It also describes how a downloaded copy may carry the original data.",
+    "Check the item you would actually share. Inspect the visible image and caption, then check the intended copy’s available fields. If the viewer cannot show relevant fields, mark the file check incomplete or use an offline copy that contains only the selected information."
+  ],
+  "do": [
+    "Label each piece in the fictional card as visible content or file information.",
+    "Choose an edit and say exactly which detail it would remove. Check for the other kind of clue separately.",
+    "If practising on paper, use the sample card only. An unavailable check stays open."
+  ],
+  "output": "A two-column checklist for visible clues and file or service information.",
+  "examples": [
+    {
+      "objectiveId": "cur-08-l3-separate-photo-clues",
+      "example": "The fictional image reads 'Workshop C' on a sign. The file panel says 'Camera location field present'.",
+      "feedback": "Removing the field leaves the sign visible. Cropping the sign alone tells you nothing about the field. Check the intended copy after each edit."
+    }
+  ],
+  "activity": "A fictional gallery no longer displays the location for a project photo. A venue name still appears in the picture. What can you say about the image, and what remains uncertain about the downloaded file?",
+  "feedback": "The venue name is still visible. The gallery change leaves the exported file’s camera data unresolved. Inspect the actual file in a suitable tool or do not share it. Removing the sign or field alone covers only that one clue.",
+  "actionId": null,
+  "missionId": "MIS-08-A",
+  "transcript": "Location and photo metadata\n\nMetadata is information stored alongside the picture, such as a location a camera may save. A landmark, painted sign or caption can reveal a place even when a location field is blank.\n\nEditing a location in a gallery and changing the exported file are different tasks. Google Photos on the web says it can edit estimated or manually added locations, while its location editor cannot remove the original camera location. It also describes how a downloaded copy may carry the original data.\n\nCheck the item you would actually share. Inspect the visible image and caption, then check the intended copy’s available fields. If the viewer cannot show relevant fields, mark the file check incomplete or use an offline copy that contains only the selected information.\n\nThe fictional image reads 'Workshop C' on a sign. The file panel says 'Camera location field present'.\nRemoving the field leaves the sign visible. Cropping the sign alone tells you nothing about the field. Check the intended copy after each edit.\n\nA fictional gallery no longer displays the location for a project photo. A venue name still appears in the picture. What can you say about the image, and what remains uncertain about the downloaded file?\n\nThe venue name is still visible. The gallery change leaves the exported file’s camera data unresolved. Inspect the actual file in a suitable tool or do not share it. Removing the sign or field alone covers only that one clue.\n\nTry it this way.\n\nLabel each piece in the fictional card as visible content or file information.\n\nChoose an edit and say exactly which detail it would remove. Check for the other kind of clue separately.\n\nIf practising on paper, use the sample card only. An unavailable check stays open.\n\nA two-column checklist for visible clues and file or service information.",
+  "print": "Location and photo metadata\n\nMetadata is information stored alongside the picture, such as a location a camera may save. A landmark, painted sign or caption can reveal a place even when a location field is blank.\n\nEditing a location in a gallery and changing the exported file are different tasks. Google Photos on the web says it can edit estimated or manually added locations, while its location editor cannot remove the original camera location. It also describes how a downloaded copy may carry the original data.\n\nCheck the item you would actually share. Inspect the visible image and caption, then check the intended copy’s available fields. If the viewer cannot show relevant fields, mark the file check incomplete or use an offline copy that contains only the selected information.\n\nPractice example\n\nThe fictional image reads 'Workshop C' on a sign. The file panel says 'Camera location field present'.\nRemoving the field leaves the sign visible. Cropping the sign alone tells you nothing about the field. Check the intended copy after each edit.\n\nA fictional gallery no longer displays the location for a project photo. A venue name still appears in the picture. What can you say about the image, and what remains uncertain about the downloaded file?\n\nCompare your choice\n\nThe venue name is still visible. The gallery change leaves the exported file’s camera data unresolved. Inspect the actual file in a suitable tool or do not share it. Removing the sign or field alone covers only that one clue.\n\n1. Label each piece in the fictional card as visible content or file information.\n2. Choose an edit and say exactly which detail it would remove. Check for the other kind of clue separately.\n3. If practising on paper, use the sample card only. An unavailable check stays open.\n\nA two-column checklist for visible clues and file or service information."
+}

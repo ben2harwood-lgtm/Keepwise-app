@@ -1,0 +1,32 @@
+{
+  "id": "src-08-photos-sharing",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-08-l2-album-sharing-scope",
+    "mis-08-b-android-album-link-review"
+  ],
+  "url": "https://support.google.com/photos/answer/6131416?hl=en",
+  "supportingSection": "Share photos and videos in a Conversation, and Share in a shared album. Google distinguishes direct sharing from sharing through an album link that other link holders can use.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Google Photos for Android, adult-owned album with sharing options already present. Desktop, external copies and other apps are outside the exercise."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "d4c9e66260ae63992dee197eef848ff56fee99407702e18132d2b43825f33962",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

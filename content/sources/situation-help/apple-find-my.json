@@ -1,0 +1,28 @@
+{
+  "id": "apple-find-my",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.apple.com/en-us/101593",
+  "supportingSection": "Ways to find a device and mark it as lost; Find My prerequisite",
+  "claims": [
+    "apple-lost-device"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "6701e860596150903ebbb577a12af4951520b9f412eef101927f846101048e17",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

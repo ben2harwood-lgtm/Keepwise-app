@@ -1,0 +1,33 @@
+{
+  "id": "SRC-04-QR-PREVIEW",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-lookalikes",
+    "c04-qr-preview-actions",
+    "c04-qr-alternate-route"
+  ],
+  "url": "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information",
+  "supportingSection": "FTC · Scammers hide harmful links in QR codes to steal your information — So how can you protect yourself? First and second bullets on inspecting displayed addresses and contacting the organisation separately.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Preview and independent-check guidance only. US reporting guidance is excluded."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "71ccd27e852270e244ac35de3641e1e9d5ee915e37f2d2be1b4472541d1b868c",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

@@ -1,0 +1,133 @@
+{
+  "content": {
+    "id": "CUR-11-L4",
+    "version": 1,
+    "track": 11,
+    "title": "Check investment claims and endorsements",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-11-L4.check-firm-and-permission"
+    ],
+    "behaviours": [
+      "Name the regulator source and explain what a permission check leaves unresolved."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed the fictional practice and explained one next step.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "endorsement-limit",
+        "sources": [
+          {
+            "id": "SRC-11-ADVERT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "firm-identity-and-permission",
+        "sources": [
+          {
+            "id": "SRC-11-FCA",
+            "version": 1
+          },
+          {
+            "id": "SRC-11-CHECKER",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-11-L4.check-firm-and-permission",
+        "caseId": "CUR-11-L4.endorsed-offer",
+        "rationale": "Keep the enquiry paused. A real-looking reference number can be copied. The FCA's published route can help you check who is offering the service. The exercise cannot establish whether the investment would suit anyone.",
+        "acceptedAlternatives": [
+          "Contact the FCA independently if the firm or permission is unclear.",
+          "Walk away without making a judgement about the video."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck official links and jurisdiction routing monthly and after a provider or reporting change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "fca-firm-checker",
+        "url": "https://www.fca.org.uk/consumers/fca-firm-checker",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For UK financial services, check the firm and the exact service. If anything is unclear, follow the FCA's own contact information.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "Ask who made the claim, what the promoter wants you to do and who would receive any money. A promotional video is evidence that a claim is being made. It leaves the identity and permissions of the firm open.",
+    "For a UK financial service, start at the Financial Conduct Authority's own website and find the FCA Firm Checker. Check the firm, its permission for the specific service and the contact details. If the details differ or you are unsure, stop and use the FCA's official route to clarify.",
+    "A matching entry still leaves questions about whether the person contacting you represents that firm, what the offer involves and what would happen if things went wrong. The exercise ends at identifying those limits."
+  ],
+  "do": [
+    "In the fictional example, point to the promotional claim and name the independent source you would use first.",
+    "List three fields to compare: the firm identity, permission for the service and independently published contact details."
+  ],
+  "output": "A three-point regulator check and one explicit unknown.",
+  "examples": [
+    {
+      "objectiveId": "CUR-11-L4.check-firm-and-permission",
+      "example": "A short video with a familiar public figure promotes a fictional investment. The advert shows a firm reference number, and its contact details differ from the imagined regulator result.",
+      "feedback": "Keep the enquiry paused. A real-looking reference number can be copied. The FCA's published route can help you check who is offering the service. The exercise cannot establish whether the investment would suit anyone."
+    }
+  ],
+  "activity": "Before reading the answer, decide whether the video, reference number or contact mismatch can settle the decision. Say who you would contact and through which route.",
+  "feedback": "Keep the enquiry paused. A real-looking reference number can be copied. The FCA's published route can help you check who is offering the service. The exercise cannot establish whether the investment would suit anyone.",
+  "actionId": "academy.purchase-verification-worksheet",
+  "missionId": "MIS-11-A",
+  "transcript": "Check investment claims and endorsements\n\nAsk who made the claim, what the promoter wants you to do and who would receive any money. A promotional video is evidence that a claim is being made. It leaves the identity and permissions of the firm open.\n\nFor a UK financial service, start at the Financial Conduct Authority's own website and find the FCA Firm Checker. Check the firm, its permission for the specific service and the contact details. If the details differ or you are unsure, stop and use the FCA's official route to clarify.\n\nA matching entry still leaves questions about whether the person contacting you represents that firm, what the offer involves and what would happen if things went wrong. The exercise ends at identifying those limits.\n\nExample. A short video with a familiar public figure promotes a fictional investment. The advert shows a firm reference number, and its contact details differ from the imagined regulator result.\n\nPractice. Before reading the answer, decide whether the video, reference number or contact mismatch can settle the decision. Say who you would contact and through which route.\n\nFeedback. Keep the enquiry paused. A real-looking reference number can be copied. The FCA's published route can help you check who is offering the service. The exercise cannot establish whether the investment would suit anyone.\n\nTry it. In the fictional example, point to the promotional claim and name the independent source you would use first. List three fields to compare: the firm identity, permission for the service and independently published contact details.\n\nOutput. A three-point regulator check and one explicit unknown.",
+  "print": "Check investment claims and endorsements\n\nIdea. Ask who made the claim, what the promoter wants you to do and who would receive any money. A promotional video is evidence that a claim is being made. It leaves the identity and permissions of the firm open. For a UK financial service, start at the Financial Conduct Authority's own website and find the FCA Firm Checker. Check the firm, its permission for the specific service and the contact details. If the details differ or you are unsure, stop and use the FCA's official route to clarify. A matching entry still leaves questions about whether the person contacting you represents that firm, what the offer involves and what would happen if things went wrong. The exercise ends at identifying those limits.\n\nExample. A short video with a familiar public figure promotes a fictional investment. The advert shows a firm reference number, and its contact details differ from the imagined regulator result.\n\nPractice. Before reading the answer, decide whether the video, reference number or contact mismatch can settle the decision. Say who you would contact and through which route.\n\n1. In the fictional example, point to the promotional claim and name the independent source you would use first.\n\n2. List three fields to compare: the firm identity, permission for the service and independently published contact details.\n\nCheck your answer. Keep the enquiry paused. A real-looking reference number can be copied. The FCA's published route can help you check who is offering the service. The exercise cannot establish whether the investment would suit anyone.\n\nOutput. A three-point regulator check and one explicit unknown."
+}

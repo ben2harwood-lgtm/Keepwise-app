@@ -1,0 +1,182 @@
+{
+  "content": {
+    "id": "SIM-09-A",
+    "version": 1,
+    "track": 9,
+    "title": "One more round",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-09-a-pick-a-stopping-point"
+    ],
+    "behaviours": [
+      "Choose a practical way to pause or plan a gaming session when a new round is offered."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Practised a decision in a fictional story. The exercise makes no account changes.",
+    "ageBands": [
+      "5-10",
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-09-a-bounded-revisable-routine",
+        "sources": [
+          {
+            "id": "src-09-family-media",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-09-a-pick-a-stopping-point",
+        "caseId": "sim-09-a-practice",
+        "rationale": "A clear cue or a reversible prompt setting can give the player room to choose an end point.",
+        "acceptedAlternatives": [
+          "Plan a last-start time.",
+          "Pause until the household timing is clear."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "queue",
+  "nodes": [
+    {
+      "id": "queue",
+      "prompt": "The group finished a round. The fictional game shows 'Next match ready' and a friend wants another. The character plans to help with dinner soon. What could they do?",
+      "choices": [
+        {
+          "id": "continue",
+          "text": "Start the new round without looking at the timing.",
+          "feedback": "It is easy to join while everyone is ready. A round may run into dinner. Take a moment to choose again.",
+          "nextNodeId": "reset",
+          "rationale": "The next start commits time before the character checks it.",
+          "kind": "repair"
+        },
+        {
+          "id": "plan",
+          "text": "Say this was the last match, and agree the last-start time next session.",
+          "feedback": "That gives teammates a clear stopping point and keeps the next plan predictable.",
+          "nextNodeId": "chosen",
+          "rationale": "A time or event boundary fits the activity.",
+          "kind": "preferred"
+        },
+        {
+          "id": "shame",
+          "text": "Say the player has no self-control.",
+          "feedback": "That describes the person and leaves the next choice unclear. Try a specific stopping cue instead.",
+          "nextNodeId": "reset",
+          "rationale": "A practical next move is more useful than a label.",
+          "kind": "repair"
+        },
+        {
+          "id": "setting",
+          "text": "Turn off the next-match prompt in this fictional settings menu.",
+          "feedback": "That can remove one prompt. The player can still choose a clear end point for the session.",
+          "nextNodeId": "chosen",
+          "rationale": "One reversible setting can support a chosen boundary.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "reset",
+      "prompt": "The next start is still optional. Pick a next step.",
+      "choices": [
+        {
+          "id": "finish",
+          "text": "Skip the new match and agree a finishing point next time.",
+          "feedback": "You kept the plan and gave the group a clear answer.",
+          "nextNodeId": "chosen",
+          "rationale": "Stopping before the next start is practical here.",
+          "kind": "preferred"
+        },
+        {
+          "id": "pause",
+          "text": "Pause to ask how long dinner preparation will take before deciding.",
+          "feedback": "You can keep the next round unstarted while you check.",
+          "nextNodeId": "pending",
+          "rationale": "The timetable is uncertain.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "chosen",
+      "prompt": "Stopping cue chosen",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You found a way to keep the valued activity and make the stopping point clearer.",
+      "assetIds": []
+    },
+    {
+      "id": "pending",
+      "prompt": "Timing still open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You left the round unstarted while the timing was uncertain. No need to make a decision on the spot.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "chosen",
+    "pending"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": null
+}

@@ -1,0 +1,123 @@
+{
+  "content": {
+    "id": "CUR-06-L5",
+    "version": 1,
+    "track": 6,
+    "title": "Handle group pressure",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-06-l5-choose-group-boundary"
+    ],
+    "behaviours": [
+      "Practise a short decline, a way to step away and a way to ask for help in a fictional group."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-06-l5-uk-support-option",
+        "sources": [
+          {
+            "id": "src-06-childline",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-06-l5-choose-group-boundary",
+        "caseId": "cur-06-l5-practice",
+        "rationale": "Both plans can keep the picture from being spread. Muting and leaving serve different purposes. You can also leave quietly and reach out later. Nobody needs to explain a personal example.",
+        "acceptedAlternatives": [
+          "Skip the group scenario and practise declining a neutral game invitation."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "A7 / G-REVIEWER: held for a named, qualified safeguarding reviewer and publication approval."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "childline",
+        "url": "https://www.childline.org.uk/get-support/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "UK young people who want support about something real.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "A fast group can make any reply feel urgent. Give yourself room to choose. A short answer can be enough and you can also step away without replying.",
+    "Muting reduces interruptions in the example. Leaving ends the character’s participation. An adult they trust can help them think through what to do next. The exercise uses ordinary fictional peer requests and leaves out details of harmful material."
+  ],
+  "do": [
+    "Read the fictional example once, then choose a short decline or no reply.",
+    "Practise saying “I’m going to step away for now” or choosing mute or leave on a printed menu.",
+    "Name where the character could ask for support. End the exercise if you would rather do something else."
+  ],
+  "output": "A private rehearsal of a boundary and a support option.",
+  "examples": [
+    {
+      "objectiveId": "cur-06-l5-choose-group-boundary",
+      "example": "The group keeps asking a player to forward a picture from elsewhere. The player is unsure who agreed to share it.",
+      "feedback": "A short decline, muting or leaving can all create space without passing the picture on. A trusted adult can help if the player wants company or guidance."
+    }
+  ],
+  "activity": "Practise two routes on paper: a brief decline and mute, or leave and speak to a trusted adult. If you want to skip the group example, practise declining a fictional game invitation instead.",
+  "feedback": "Both plans can keep the picture from being spread. Muting and leaving serve different purposes. You can also leave quietly and reach out later. Nobody needs to explain a personal example.",
+  "actionId": "action.who-can-message.all",
+  "missionId": null,
+  "transcript": "Handle group pressure\n\nA fast group can make any reply feel urgent. Give yourself room to choose. A short answer can be enough and you can also step away without replying.\n\nMuting reduces interruptions in the example. Leaving ends the character’s participation. An adult they trust can help them think through what to do next. The exercise uses ordinary fictional peer requests and leaves out details of harmful material.\n\nThe group keeps asking a player to forward a picture from elsewhere. The player is unsure who agreed to share it.\nA short decline, muting or leaving can all create space without passing the picture on. A trusted adult can help if the player wants company or guidance.\n\nPractise two routes on paper: a brief decline and mute, or leave and speak to a trusted adult. If you want to skip the group example, practise declining a fictional game invitation instead.\n\nBoth plans can keep the picture from being spread. Muting and leaving serve different purposes. You can also leave quietly and reach out later. Nobody needs to explain a personal example.\n\nTry it this way.\n\nRead the fictional example once, then choose a short decline or no reply.\n\nPractise saying “I’m going to step away for now” or choosing mute or leave on a printed menu.\n\nName where the character could ask for support. End the exercise if you would rather do something else.\n\nA private rehearsal of a boundary and a support option.",
+  "print": "Handle group pressure\n\nA fast group can make any reply feel urgent. Give yourself room to choose. A short answer can be enough and you can also step away without replying.\n\nMuting reduces interruptions in the example. Leaving ends the character’s participation. An adult they trust can help them think through what to do next. The exercise uses ordinary fictional peer requests and leaves out details of harmful material.\n\nPractice example\n\nThe group keeps asking a player to forward a picture from elsewhere. The player is unsure who agreed to share it.\nA short decline, muting or leaving can all create space without passing the picture on. A trusted adult can help if the player wants company or guidance.\n\nPractise two routes on paper: a brief decline and mute, or leave and speak to a trusted adult. If you want to skip the group example, practise declining a fictional game invitation instead.\n\nCompare your choice\n\nBoth plans can keep the picture from being spread. Muting and leaving serve different purposes. You can also leave quietly and reach out later. Nobody needs to explain a personal example.\n\n1. Read the fictional example once, then choose a short decline or no reply.\n2. Practise saying “I’m going to step away for now” or choosing mute or leave on a printed menu.\n3. Name where the character could ask for support. End the exercise if you would rather do something else.\n\nA private rehearsal of a boundary and a support option."
+}

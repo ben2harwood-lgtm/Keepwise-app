@@ -1,0 +1,151 @@
+{
+  "content": {
+    "id": "MIS-12-B",
+    "version": 1,
+    "track": 12,
+    "title": "Make a family preparedness card",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "MIS-12-B.make-a-private-practice-card"
+    ],
+    "behaviours": [
+      "Create a printable card with a checking routine, a backup route and a chosen date to revisit it."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Marked complete by you after making and reading back the fictional paper output.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "choice-and-privacy",
+        "sources": [
+          {
+            "id": "SRC-12-CONSENT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "independent-provider-route",
+        "sources": [
+          {
+            "id": "SRC-12-PHONE",
+            "version": 1
+          },
+          {
+            "id": "SRC-12-CODES",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "official-account-recovery",
+        "sources": [
+          {
+            "id": "SRC-12-RECOVER",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "MIS-12-B.make-a-private-practice-card",
+        "caseId": "MIS-12-B.card-read-back",
+        "rationale": "A short card can guide a check without carrying secrets. Agree an adult commitment and rehearse the fallback before selecting a revisit date.",
+        "acceptedAlternatives": [
+          "Say the card aloud and keep it unwritten.",
+          "Use a large-print copy on paper with broad labels and a fictional revisit date."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck official links and jurisdiction routing monthly and after a provider or reporting change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "account-recovery",
+        "url": "https://www.ncsc.gov.uk/section/respond-recover/hacked-accounts",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For unusual activity or lost access, go directly to the provider's official recovery process.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "academy.family-preparedness-card",
+  "steps": [
+    {
+      "id": "copy-card",
+      "instruction": "Copy these headings to one side of paper: Pause, Check, If the usual helper is away, Revisit. Leave enough room for one short line under each heading.",
+      "alternative": "Read the four headings aloud in order."
+    },
+    {
+      "id": "agree-habit",
+      "instruction": "Under Pause, write ‘Stop before replying or paying’. Under Check, write ‘Find the provider separately’. Add one adult commitment, such as ‘I will ask before looking at your screen’.",
+      "alternative": "Say each line and invite the other adult to choose their preferred wording."
+    },
+    {
+      "id": "choose-fallback",
+      "instruction": "Under the fallback heading, write broad routes such as ‘agreed backup person’ and ‘provider's official help’. Imagine the usual phone is missing and say how you would still find one of them.",
+      "alternative": "Use the card as a spoken cue and point to the first fallback you would try."
+    },
+    {
+      "id": "keep-secrets-off",
+      "instruction": "Read the card back and leave out names, personal contact details, passwords, codes and the actual family phrase. Use ‘private phrase stays offline’ if you want a reminder.",
+      "alternative": "Keep the card entirely generic and talk through a fictional example."
+    },
+    {
+      "id": "revisit",
+      "instruction": "Choose a later date to read the card back together. On that date, the adult can change the wording, keep it or discard it.",
+      "alternative": "Skip the written date and agree a general occasion when the card might be useful again."
+    }
+  ],
+  "expectedOutput": "A one-page or spoken card with a checking habit, independent backup route, adult commitment and revisit cue.",
+  "safeStop": "Stop whenever either adult wants to. If the example resembles a real account access issue, use the relevant provider's official help.",
+  "evidence": "adult-confirmed",
+  "checkId": null,
+  "privacyBoundary": "The card stays on paper or in the spoken rehearsal. Put no account information, personal contact details or actual shared phrase on it."
+}

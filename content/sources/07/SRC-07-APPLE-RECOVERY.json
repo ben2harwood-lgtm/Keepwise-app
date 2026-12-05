@@ -1,0 +1,32 @@
+{
+  "id": "SRC-07-APPLE-RECOVERY",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "apple-recovery-options",
+    "apple-recovery-delay"
+  ],
+  "url": "https://support.apple.com/en-gb/102656",
+  "supportingSection": "Choose “Forgot Password?” and follow the onscreen instructions. Ways to reset your password and regain access to your Apple Account without a trusted device. If you can't reset your password, request account recovery (lines 37–85).",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-10-05",
+  "applicability": [
+    {
+      "platform": "apple-account",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Personal accounts only. Use the provider's instructions for the device and recovery options actually available."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance consulted for factual reference. Original paraphrase only. No provider text or media licensed for reuse by this record.",
+  "contentHash": "5181273c4b2a66bcb37f74cca98e7341574f9aaa8d6e1af19c945d699d9d9320"
+}

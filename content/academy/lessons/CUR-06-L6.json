@@ -1,0 +1,132 @@
+{
+  "content": {
+    "id": "CUR-06-L6",
+    "version": 1,
+    "track": 6,
+    "title": "Report and review",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-06-l6-choose-report-and-review"
+    ],
+    "behaviours": [
+      "Find Discord’s desktop message-report route and name one change that calls for a new settings review."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "discord-desktop",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Existing eligible Discord account. Contact and message reporting examples cover desktop. No real report in the exercise."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-06-l6-desktop-message-report",
+        "sources": [
+          {
+            "id": "src-06-discord-report",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-06-l6-choose-report-and-review",
+        "caseId": "cur-06-l6-practice",
+        "rationale": "Report Message sends a specific concern to the platform once a real user submits it. This exercise stops at locating the route. Check the actual console app and refreshed help before treating the desktop instructions as applicable.",
+        "acceptedAlternatives": [
+          "Pause and consult the official guide if the menu or category is unclear."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "discord-report",
+        "url": "https://discord.com/safety/360044103651-reporting-abusive-behavior-to-discord",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Provider documentation for a real Discord message, outside the rehearsal.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "A report asks a platform to assess something against its rules. Muting changes what you notice, blocking changes contact with an account, and checking settings tells you which contact paths are open. These actions answer different questions.",
+    "Discord’s reporting guide, checked 27 November 2026, describes opening the context menu on the original message and choosing Report Message, then choosing an accurate category. This is a paper rehearsal for an eligible desktop account.",
+    "Revisit settings after a device, account or group change, and when provider instructions change. Check the current account and client before relying on an older guide."
+  ],
+  "do": [
+    "Use the paper message card: right-click is represented by the words “open message menu”. Choose the report route on paper.",
+    "Say the difference between reporting one message and muting a busy group. If the menu is different, find provider help and leave the route unresolved.",
+    "Pick a settings review trigger: new console, changed account, different group or provider update. Stop before submitting anything."
+  ],
+  "output": "One named reporting route and one reason to revisit an existing setting.",
+  "examples": [
+    {
+      "objectiveId": "cur-06-l6-choose-report-and-review",
+      "example": "A fictional public server message offers prizes in exchange for a login. The learner wants Discord to review the message.",
+      "feedback": "Open the original message’s menu and locate Report Message in the rehearsal. Pick the category that fits the facts. A report outcome belongs to the provider."
+    }
+  ],
+  "activity": "The fictional message menu reads Reply, Mute and Report Message. Which serves the goal of asking Discord to review a rule violation? What would you check again if the household moved to a console app?",
+  "feedback": "Report Message sends a specific concern to the platform once a real user submits it. This exercise stops at locating the route. Check the actual console app and refreshed help before treating the desktop instructions as applicable.",
+  "actionId": null,
+  "missionId": "MIS-06-A",
+  "transcript": "Report and review\n\nA report asks a platform to assess something against its rules. Muting changes what you notice, blocking changes contact with an account, and checking settings tells you which contact paths are open. These actions answer different questions.\n\nDiscord’s reporting guide, checked 27 November 2026, describes opening the context menu on the original message and choosing Report Message, then choosing an accurate category. This is a paper rehearsal for an eligible desktop account.\n\nRevisit settings after a device, account or group change, and when provider instructions change. Check the current account and client before relying on an older guide.\n\nA fictional public server message offers prizes in exchange for a login. The learner wants Discord to review the message.\nOpen the original message’s menu and locate Report Message in the rehearsal. Pick the category that fits the facts. A report outcome belongs to the provider.\n\nThe fictional message menu reads Reply, Mute and Report Message. Which serves the goal of asking Discord to review a rule violation? What would you check again if the household moved to a console app?\n\nReport Message sends a specific concern to the platform once a real user submits it. This exercise stops at locating the route. Check the actual console app and refreshed help before treating the desktop instructions as applicable.\n\nTry it this way.\n\nUse the paper message card: right-click is represented by the words “open message menu”. Choose the report route on paper.\n\nSay the difference between reporting one message and muting a busy group. If the menu is different, find provider help and leave the route unresolved.\n\nPick a settings review trigger: new console, changed account, different group or provider update. Stop before submitting anything.\n\nOne named reporting route and one reason to revisit an existing setting.",
+  "print": "Report and review\n\nA report asks a platform to assess something against its rules. Muting changes what you notice, blocking changes contact with an account, and checking settings tells you which contact paths are open. These actions answer different questions.\n\nDiscord’s reporting guide, checked 27 November 2026, describes opening the context menu on the original message and choosing Report Message, then choosing an accurate category. This is a paper rehearsal for an eligible desktop account.\n\nRevisit settings after a device, account or group change, and when provider instructions change. Check the current account and client before relying on an older guide.\n\nPractice example\n\nA fictional public server message offers prizes in exchange for a login. The learner wants Discord to review the message.\nOpen the original message’s menu and locate Report Message in the rehearsal. Pick the category that fits the facts. A report outcome belongs to the provider.\n\nThe fictional message menu reads Reply, Mute and Report Message. Which serves the goal of asking Discord to review a rule violation? What would you check again if the household moved to a console app?\n\nCompare your choice\n\nReport Message sends a specific concern to the platform once a real user submits it. This exercise stops at locating the route. Check the actual console app and refreshed help before treating the desktop instructions as applicable.\n\n1. Use the paper message card: right-click is represented by the words “open message menu”. Choose the report route on paper.\n2. Say the difference between reporting one message and muting a busy group. If the menu is different, find provider help and leave the route unresolved.\n3. Pick a settings review trigger: new console, changed account, different group or provider update. Stop before submitting anything.\n\nOne named reporting route and one reason to revisit an existing setting."
+}

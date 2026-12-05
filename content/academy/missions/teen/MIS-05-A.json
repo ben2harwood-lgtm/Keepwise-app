@@ -1,0 +1,128 @@
+{
+  "content": {
+    "id": "MIS-05-A",
+    "version": 1,
+    "track": 5,
+    "title": "Rehearse boundary phrases",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "decline-a-condition"
+    ],
+    "behaviours": [
+      "One boundary phrase and one way to respect or support it in the fictional example."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-05-L2",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Examples for ages 14–17. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "mis-05-a-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-05-UKCIS-RELATIONSHIPS",
+            "version": 1
+          },
+          {
+            "id": "SRC-05-NSPCC-LISTENING",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "decline-a-condition",
+        "caseId": "mis-05-a-practice",
+        "rationale": "One boundary phrase and one way to respect or support it in the fictional example.",
+        "acceptedAlternatives": [
+          "Use the lower-intensity example: Someone wants you to move your art-club conversation to a different group.",
+          "Read the lines silently, or point to the one that leaves the decision open.",
+          "End the rehearsal after the boundary or use the neutral drawing exercise."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "mis-05-a-rehearse",
+  "steps": [
+    {
+      "id": "read",
+      "instruction": "Read the fictional card: A teammate wants you to move to a private chat and keep the choice from others.",
+      "alternative": "Use the lower-intensity example: Someone wants you to move your art-club conversation to a different group."
+    },
+    {
+      "id": "answer",
+      "instruction": "Try ‘I’m staying here’ or ‘I’ll decide later’. The other person can answer ‘Okay, we can leave it there.’",
+      "alternative": "Read the lines silently, or point to the one that leaves the decision open."
+    },
+    {
+      "id": "support",
+      "instruction": "If the fictional person keeps asking, choose a trusted adult role you could ask for company.",
+      "alternative": "End the rehearsal after the boundary or use the neutral drawing exercise."
+    }
+  ],
+  "expectedOutput": "One boundary phrase and one way to respect or support it in the fictional example.",
+  "safeStop": "Pass on the condition example or complete the whole rehearsal on paper. You can leave the choice open.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Use only the fictional example. Speak or point to a ready-made choice. Keep no stories, names, school details, messages, images or answers in the activity."
+}

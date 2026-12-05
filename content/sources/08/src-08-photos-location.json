@@ -1,0 +1,33 @@
+{
+  "id": "src-08-photos-location",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-08-l3-camera-location-and-visible-landmarks",
+    "sim-08-a-visible-versus-location-fields",
+    "mis-08-a-redaction-vs-file-metadata-scope"
+  ],
+  "url": "https://support.google.com/photos/answer/6153599?hl=en",
+  "supportingSection": "About your photos’ locations and Share a photo with a location. Landmark clues can remain visible. Google Photos cannot remove camera-added location in its own location editor and outside exports may retain original location.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Location display and edits in Google Photos for desktop. Outside exports and camera-added fields have separate limits."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "929bc5e03747fde63d4e85d8b0231c76815f43301f158315c98a073472e2a1f9",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

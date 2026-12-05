@@ -1,0 +1,124 @@
+{
+  "content": {
+    "id": "MIS-05-A",
+    "version": 1,
+    "track": 5,
+    "title": "Rehearse a boundary and the adult response",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "listen-and-honour-a-boundary"
+    ],
+    "behaviours": [
+      "A calm first response that honours a boundary and leaves space for another source of support."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-05-L6",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult practice. Use the printed text or read it aloud at your own pace.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "mis-05-a-adult-basis",
+        "sources": [
+          {
+            "id": "SRC-05-NSPCC-LISTENING",
+            "version": 1
+          },
+          {
+            "id": "SRC-05-UKCIS-RELATIONSHIPS",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "listen-and-honour-a-boundary",
+        "caseId": "mis-05-a-practice",
+        "rationale": "A calm first response that honours a boundary and leaves space for another source of support.",
+        "acceptedAlternatives": [
+          "Use the printed card silently or say only the words in the next step.",
+          "Point to the commitment to listen or read it at your own pace.",
+          "Finish with the first reply and leave the second choice open."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "mis-05-a-rehearse",
+  "steps": [
+    {
+      "id": "read",
+      "instruction": "Read the fictional card: A young person says they would rather stay in the art group than message separately.",
+      "alternative": "Use the printed card silently or say only the words in the next step."
+    },
+    {
+      "id": "answer",
+      "instruction": "Give a first reply: ‘I’ll listen. You can take your time and tell me how you’d like me to help.’",
+      "alternative": "Point to the commitment to listen or read it at your own pace."
+    },
+    {
+      "id": "support",
+      "instruction": "Try offering a choice: ‘I can sit with you, or we can think about who else could help.’",
+      "alternative": "Finish with the first reply and leave the second choice open."
+    }
+  ],
+  "expectedOutput": "A calm first response that honours a boundary and leaves space for another source of support.",
+  "safeStop": "Leave the details out and stop after the first reply. A paper card is enough.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Use only the fictional example. Speak or point to a ready-made choice. Keep no stories, names, school details, messages, images or answers in the activity."
+}

@@ -1,0 +1,221 @@
+{
+  "content": {
+    "id": "SIM-03-C",
+    "version": 1,
+    "track": 3,
+    "title": "Credentials present or missing",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "SIM-03-C-OBJ"
+    ],
+    "behaviours": [
+      "Interpret credential status independently from the truth of the pictured event."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-03-L4",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The adult reached an authored end to the fictional practice. The exit records the exercise outcome only.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "MEDIA-CREDENTIAL-STATUS-LIMITS",
+        "sources": [
+          {
+            "id": "SRC-03-C2PA",
+            "version": 1
+          },
+          {
+            "id": "SRC-03-C2PA-EXPLAINER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "MEDIA-CREDENTIALS-DO-NOT-ESTABLISH-TRUTH",
+        "sources": [
+          {
+            "id": "SRC-03-C2PA",
+            "version": 1
+          },
+          {
+            "id": "SRC-03-C2PA-EXPLAINER",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "SIM-03-C-OBJ",
+        "caseId": "SIM-03-C-CASE",
+        "rationale": "Use the check state only for the copy and procedure described. An independent record is needed to corroborate the caption.",
+        "acceptedAlternatives": [
+          "Use the terms ‘found none’ and ‘could not inspect’ where appropriate.",
+          "Pause and use a dated library notice for the event claim."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "CUR-03-L4-OBJ"
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "Provide and check local valid, absent and invalid sample files, an unavailable-format case and accessible descriptions before treating these authored result cards as file evidence."
+    ],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-03-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "card-a",
+  "nodes": [
+    {
+      "id": "card-a",
+      "prompt": "Fictional Card A depicts a library clock captioned ‘The library opened early.’ Its credential passed the checker’s signature and asset checks. The signed statement records an image export. What can you conclude?",
+      "choices": [
+        {
+          "id": "valid",
+          "text": "The credential is valid for this copy. The opening time needs evidence",
+          "feedback": "The export statement may tell you about this file. Use a dated opening notice for the time the library opened.",
+          "nextNodeId": "card-b",
+          "rationale": "The validated statement and caption describe different events.",
+          "kind": "preferred"
+        },
+        {
+          "id": "truth",
+          "text": "The opening time is confirmed by the credential",
+          "feedback": "The statement concerns an export. It does not record when the library opened. Keep the timing claim open.",
+          "nextNodeId": "card-b",
+          "rationale": "Validity does not extend the scope of the signed statement.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "card-b",
+      "prompt": "Fictional Card B is a copy in a supported format. The check completed and found no credential in this copy. How do you describe the result?",
+      "choices": [
+        {
+          "id": "absent",
+          "text": "Absent in the copy checked",
+          "feedback": "This check found no credential in this copy. Whether another copy has a credential remains open.",
+          "nextNodeId": "card-c",
+          "rationale": "The check completed and its absence result has limited scope.",
+          "kind": "preferred"
+        },
+        {
+          "id": "fake",
+          "text": "The picture must have been generated",
+          "feedback": "The check found no credential. It says nothing conclusive about how this picture was made.",
+          "nextNodeId": "card-c",
+          "rationale": "Credentials are optional and may be missing from copies.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "card-c",
+      "prompt": "Fictional Card C contains a credential but its binding to this file failed. The same checker says it cannot open an alternate file format. How should you label the two results?",
+      "choices": [
+        {
+          "id": "separate",
+          "text": "Invalid for this copy. Unavailable for the alternate file",
+          "feedback": "A check failed for this copy. The other format could not be inspected. Neither result establishes what happened at the library.",
+          "nextNodeId": "done",
+          "rationale": "A failed check and an unavailable check reflect different evidence.",
+          "kind": "preferred"
+        },
+        {
+          "id": "both",
+          "text": "Both files have invalid credentials",
+          "feedback": "Only the inspected copy has a failed binding check. The alternate could not be checked, so its credential status remains unavailable.",
+          "nextNodeId": "done",
+          "rationale": "An unavailable check provides no validation result.",
+          "kind": "repair"
+        },
+        {
+          "id": "unknown",
+          "text": "Leave the event claim open pending a dated library notice",
+          "feedback": "That is a useful next step. For your notes, distinguish the invalid binding in this copy from the unavailable check on the alternate.",
+          "nextNodeId": "pause",
+          "rationale": "It is reasonable to leave the factual question unresolved.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "Describe the credential and the claim separately",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "Valid, invalid, absent and unavailable each describe a different check state. The depicted event still needs evidence.",
+      "assetIds": []
+    },
+    {
+      "id": "pause",
+      "prompt": "Leave the opening time unknown",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "Use a dated announcement from the library if you need to check the claim.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "pause"
+  ],
+  "maxDepth": 3,
+  "replay": "allowed",
+  "notice": "Fictional text cards with illustrative results. These are descriptions of examples, and no file is inspected in this exercise."
+}

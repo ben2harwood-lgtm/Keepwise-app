@@ -1,0 +1,31 @@
+{
+  "id": "SRC-12-TEXT",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "suspicious-text-routing"
+  ],
+  "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message",
+  "supportingSection": "Report a text message you think is a scam",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "UK adult practice. See the cited section and the source's geographic conditions."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "b993386cd1b55ad741214407a5adddcbdfb900f929c53d5f6dd207faba3c683a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "NCSC reference only. Page identifies version 2.0 and a separate review date"
+}

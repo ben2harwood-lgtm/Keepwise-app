@@ -1,0 +1,28 @@
+{
+  "id": "h16-chat-instructions",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "custom-instructions-separate"
+  ],
+  "url": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions",
+  "supportingSection": "Disable custom instructions on Web and Desktop",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "dcd8b88fc7f5bb386c7c0b55323aca63178db1b68c279b3e78e6246274b7feea",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary factual reference. No copied passage."
+}

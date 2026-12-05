@@ -1,0 +1,27 @@
+{
+  "id": "household-prompt-privacy-ncsc",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "kw022-minimise-prompt-details"
+  ],
+  "url": "https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk",
+  "supportingSection": "Will LLMs reveal my information? The NCSC recommends leaving sensitive information out of prompts submitted to public language models.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "8a9dde5998cb19451f34ababd6f5c11981cb57c01b4bcabaad3cafdc56879ca3",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary source linked with an original summary."
+}

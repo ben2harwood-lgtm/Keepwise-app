@@ -1,0 +1,156 @@
+{
+  "content": {
+    "id": "MIS-08-B",
+    "version": 1,
+    "track": 8,
+    "title": "Audience and permission review",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "mis-08-b-review-album-audience-and-rule"
+    ],
+    "behaviours": [
+      "Review one supported Android album setting and agree an ask-first rule with an adult commitment."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Adult-confirmed action. A completion mark records the adult’s report of their own step.",
+    "ageBands": [
+      "5-10",
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "google-photos-android",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Google Photos for Android, adult-owned album with sharing options already present. Desktop, external copies and other apps are outside the exercise."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "mis-08-b-android-album-link-review",
+        "sources": [
+          {
+            "id": "src-08-photos-stop",
+            "version": 1
+          },
+          {
+            "id": "src-08-photos-sharing",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "mis-08-b-ask-first-family-rule",
+        "sources": [
+          {
+            "id": "src-08-ico-sharing",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "mis-08-b-review-album-audience-and-rule",
+        "caseId": "mis-08-b-practice",
+        "rationale": "A self-confirmed setting review and an agreed rule serve different purposes. The rule applies to adults and the intended audience is explicit.",
+        "acceptedAlternatives": [
+          "Keep all example pictures private and record the setting as open if the compatible album is unavailable."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Use session-only rehearsal. Clear any optional paper or offline copy when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "photos-stop",
+        "url": "https://support.google.com/photos/answer/6280921?co=GENIE.Platform%3DAndroid&hl=en",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official Google Photos album sharing options for the adult owner on Android.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "photo-privacy",
+  "steps": [
+    {
+      "id": "start",
+      "instruction": "Start with the household agreement’s sharing rule. Agree the purpose and intended audience for a fictional craft photo. Choose an adult promise, such as 'I ask before posting and check who can open the album.'",
+      "alternative": "Read the choice aloud or mark it on paper without writing anybody’s information."
+    },
+    {
+      "id": "scope",
+      "instruction": "Adult owner only. Use Google Photos on Android and an existing adult-controlled shared album with harmless adult-owned material. The mission never creates an album, adds people, uploads a sample or opens a child photo.",
+      "alternative": "If there is no suitable adult-owned album, rehearse the setting on paper and leave the actual review open."
+    },
+    {
+      "id": "review-setting",
+      "instruction": "Open the album, then More, then Sharing. Read whether Link sharing is on and check that the intended member scope makes sense. This is a read-only review. A current link may reach people outside the member list.",
+      "alternative": "If the menu differs, stop with 'open' and consult the current source."
+    },
+    {
+      "id": "agreement",
+      "instruction": "Agree an ask-first rule that covers the exact audience, choosing to keep the image private, and what an adult will do if someone asks for a change. Add a review date or a trigger such as a new app or change in audience.",
+      "alternative": null
+    },
+    {
+      "id": "mark",
+      "instruction": "Keep only the review category, adult-confirmed or open, and the agreed rule category and review date. Before marking, say why turning off an album link leaves earlier copies outside that change.",
+      "alternative": null
+    }
+  ],
+  "expectedOutput": "One adult-confirmed or open album-setting review and an ask-first rule with an adult promise and a review date.",
+  "safeStop": "Stop if album ownership, app scope or the audience is uncertain. Use the paper example and preserve the open mark. This mission does not need a live share.",
+  "evidence": "adult-confirmed",
+  "checkId": null,
+  "privacyBoundary": "Keep categories and a date locally or on paper. Keep member names, links, account identifiers and photos out of the Academy."
+}

@@ -1,0 +1,35 @@
+import React from "react";
+import Link from "next/link";
+import { concernLinks, offer } from "../lib/offer";
+
+/** The buy button(s), always with the boundary line directly beside them. With sales off (R0, lib/release.ts) there is no buy link. */
+export function BuyBox({ withFree = true, sales = true }: { withFree?: boolean; sales?: boolean }) {
+  return (
+    <div className="buy-box" data-buy-box>
+      {(sales || withFree) && <p className="hero-actions">
+        {sales && (
+          <Link className="button button-primary" href={offer.buyHref} data-buy>
+            {offer.buyButton}
+          </Link>
+        )}
+        {withFree && (
+          <Link className="button button-secondary" href={offer.freeHref}>
+            {offer.freeButton}
+          </Link>
+        )}
+      </p>}
+      <p className="fine" data-boundary>
+        {offer.boundary}. If you have a current concern, contact{" "}
+        {concernLinks.map((l, i) => (
+          <span key={l.href}>
+            {i > 0 && " or "}
+            <a href={l.href} rel="noopener noreferrer">
+              {l.label}
+            </a>
+          </span>
+        ))}
+        , or use the <Link href="/emergency">emergency signpost</Link>.
+      </p>
+    </div>
+  );
+}

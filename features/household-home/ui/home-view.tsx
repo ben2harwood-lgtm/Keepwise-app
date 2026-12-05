@@ -1,0 +1,158 @@
+"use client";
+
+import React from "react";
+import { formatDay } from "../../../lib/first-phone/assemble";
+import { memberButton, memberInput } from "../../../lib/member/ui";
+import { ACTIONS, EVENTS, FOCUSES, type ActionId, type Focus, type LifeEvent } from "../journeys";
+import type { buildProgramme } from "../programme";
+import { CONFIRMED_BY, OWNERS, type ConfirmedBy, type HouseholdHomeState, type Owner } from "../state";
+
+type PlanEdits = {
+  onSkip?: (id: ActionId) => void;
+  onMove?: (id: ActionId, by: -1 | 1) => void;
+  onOwner?: (id: ActionId, owner: Owner | null) => void;
+  onReview?: (id: ActionId, day: string | null) => void;
+  onCalendar?: (day: string) => void;
+  onConfirmedBy?: (id: ActionId, by: ConfirmedBy) => void;
+};
+
+export function HouseholdHomeView({
+  home, programme, ready, message, onEvent, onFocus, onToggle,
+  onSkip, onMove, onOwner, onReview, onCalendar, onConfirmedBy,
+}: {
+  home: HouseholdHomeState;
+  programme: ReturnType<typeof buildProgramme>;
+  ready: boolean;
+  message: string;
+  onEvent: (event: LifeEvent | null) => void;
+  onFocus: (focus: Focus | null) => void;
+  onToggle: (id: ActionId) => void;
+} & PlanEdits) {
+  const local = programme.actions.flatMap((item) => item.localId ? [item.localId] : []);
+  return <>
+    <fieldset disabled={!ready} style={{ minWidth: 0 }}>
+      <legend>Plan your next step</legend>
+      <p><label htmlFor="family-event">What is changing?</label><br />
+        <select id="family-event" value={home.event ?? ""} style={memberInput}
+          onChange={(event) => onEvent((event.target.value || null) as LifeEvent | null)}>
+          <option value="">Choose a situation</option>
+          {Object.entries(EVENTS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+        </select>
+      </p>
+      <p><label htmlFor="family-focus">What would you like to start with?</label><br />
+        <select id="family-focus" value={home.focus ?? ""} style={memberInput}
+          onChange={(event) => onFocus((event.target.value || null) as Focus | null)}>
+          <option value="">Use the suggested order</option>
+          {Object.entries(FOCUSES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+        </select>
+      </p>
+    </fieldset>
+    <p role="status">{message}</p>
+
+    {home.event && <section aria-labelledby="family-actions">
+      <h2 id="family-actions">Next action</h2>
+      {programme.next
+        ? <p><a href={programme.next.href}>{programme.next.title}</a> {programme.next.why}</p>
+        : <p>You have marked all the actions in this plan.</p>}
+      {programme.gap && <p>{programme.gap}</p>}
+      <h3>Your plan</h3>
+      <ol>
+        {programme.actions.map((item) => <li key={item.task.id}>
+          <p><a href={item.href}>{item.title}</a><br />{item.why}</p>
+          {item.task.state === "needs-recheck" && <p>Recheck this action{item.task.reviewDate ? <>: its review date was <time dateTime={item.task.reviewDate}>{formatDay(item.task.reviewDate)}</time></> : " using the current revision"}.</p>}
+          {item.localId && <button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
+            onClick={() => { if (item.localId) onToggle(item.localId); }}>
+            {item.task.state === "marked-complete" ? "Undo completion" : "Mark complete"}<span className="sr-only"> · {item.title}</span>
+          </button>}
+          {item.localId && <ActionEdits id={item.localId} title={item.title} owner={item.task.ownerRole as Owner}
+            review={item.task.reviewDate} position={local.indexOf(item.localId)} count={local.length} ready={ready}
+            edits={{ onSkip, onMove, onOwner, onReview, onCalendar }} />}
+        </li>)}
+      </ol>
+      {programme.setAside.length > 0 && <>
+        <h3>Set aside for now</h3>
+        <ul>
+          {programme.setAside.map((item) => <li key={item.task.id}>
+            {item.title}{" "}
+            {onSkip && item.localId && <button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
+              onClick={() => { if (item.localId) onSkip(item.localId); }}>
+              Put back in the plan<span className="sr-only"> · {item.title}</span>
+            </button>}
+          </li>)}
+        </ul>
+      </>}
+      {programme.consultation && <p>
+        <a href="/library/whats-changing">Source consultations for your choices</a><br />
+        {programme.consultation.title} · <time dateTime={programme.consultation.consultedOn}>
+          {formatDay(programme.consultation.consultedOn)}
+        </time>
+      </p>}
+      {programme.practiceHref && <p><a href={programme.practiceHref}>Try a fictional practice conversation</a></p>}
+    </section>}
+
+    <section aria-labelledby="family-action-record">
+      <h2 id="family-action-record">Action record</h2>
+      {programme.records.length === 0 ? <p>Actions you mark complete will appear here.</p> : <ul>
+        {programme.records.map((record) => <li key={record.id}>
+          <strong>{record.title}</strong><br />
+          {record.by === "another-adult" ? `Marked complete by ${CONFIRMED_BY["another-adult"]}, as you recorded it` : "Marked complete by you"}
+          {record.day ? <> on <time dateTime={record.day}>{formatDay(record.day)}</time>.</> : ". No date was saved."}
+          <br />{record.content}{record.current ? "" : " · Recheck this action using the current revision."}
+          {onConfirmedBy && record.id in ACTIONS && <p>
+            <label htmlFor={`by-${record.id}`}>Who did this?</label><br />
+            <select id={`by-${record.id}`} value={record.by ?? "you"} style={memberInput} disabled={!ready}
+              onChange={(event) => onConfirmedBy(record.id as ActionId, event.target.value as ConfirmedBy)}>
+              <option value="you">You</option>
+              <option value="another-adult">Another adult in your household</option>
+            </select>
+          </p>}
+        </li>)}
+      </ul>}
+      <details>
+        <summary>See a fictional observation</summary>
+        <p>Fictional test fixture · 27 November 2026. In this example, a restored sample matched the original sample.</p>
+        <p>The example covers one sample. Provider and device settings were outside the test.</p>
+      </details>
+    </section>
+    <nav aria-label="Open a household tool">
+      <a href="/library/tools">Open tools</a> · <a href="/library/courses">Learn and practise</a>
+    </nav>
+  </>;
+}
+
+function ActionEdits({ id, title, owner, review, position, count, ready, edits }: {
+  id: ActionId;
+  title: string;
+  owner: Owner;
+  review: string | null;
+  position: number;
+  count: number;
+  ready: boolean;
+  edits: Omit<PlanEdits, "onConfirmedBy">;
+}) {
+  const { onSkip, onMove, onOwner, onReview, onCalendar } = edits;
+  if (!onSkip && !onMove && !onOwner && !onReview) return null;
+  return <details>
+    <summary>Change this action<span className="sr-only"> · {title}</span></summary>
+    {onOwner && <p><label htmlFor={`owner-${id}`}>Who will do it?</label><br />
+      <select id={`owner-${id}`} value={owner in OWNERS ? owner : "adult"} style={memberInput} disabled={!ready}
+        onChange={(event) => onOwner(id, event.target.value as Owner)}>
+        {Object.entries(OWNERS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+      </select>
+    </p>}
+    {onReview && <p><label htmlFor={`review-${id}`}>Review date (optional)</label><br />
+      <input id={`review-${id}`} type="date" value={review ?? ""} style={memberInput} disabled={!ready}
+        onChange={(event) => onReview(id, event.target.value || null)} />
+      {review && onCalendar && <> <button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
+        onClick={() => onCalendar(review)}>Download review date<span className="sr-only"> · {title}</span></button></>}
+    </p>}
+    {onMove && <p>
+      <button type="button" className="button button-secondary" style={memberButton} disabled={!ready || position <= 0}
+        onClick={() => onMove(id, -1)}>Move up<span className="sr-only"> · {title}</span></button>{" "}
+      <button type="button" className="button button-secondary" style={memberButton} disabled={!ready || position < 0 || position >= count - 1}
+        onClick={() => onMove(id, 1)}>Move down<span className="sr-only"> · {title}</span></button>
+    </p>}
+    {onSkip && <p><button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
+      onClick={() => onSkip(id)}>Set aside for now<span className="sr-only"> · {title}</span></button></p>}
+  </details>;
+}

@@ -1,0 +1,28 @@
+{
+  "id": "google-sessions",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/accounts/answer/3067630?hl=en-GB",
+  "supportingSection": "See devices with account access; unfamiliar devices and multiple sessions",
+  "claims": [
+    "google-review-sessions"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "8a35486481962a59df7e2df2cc4c8039192222c399f5f9181289ec572bb2039b",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

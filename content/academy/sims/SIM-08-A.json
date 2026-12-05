@@ -1,0 +1,187 @@
+{
+  "content": {
+    "id": "SIM-08-A",
+    "version": 1,
+    "track": 8,
+    "title": "Photo with hidden clues",
+    "locale": "en-GB",
+    "variant": "pre-teen",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-08-a-check-image-and-file"
+    ],
+    "behaviours": [
+      "Select checks for both the visible image and the file information in a synthetic sample."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Practised a decision in a fictional story. The exercise makes no account changes.",
+    "ageBands": [
+      "11-12"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-08-a-visible-versus-location-fields",
+        "sources": [
+          {
+            "id": "src-08-photos-location",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-08-a-check-image-and-file",
+        "caseId": "sim-08-a-practice",
+        "rationale": "A useful result describes the specific clue examined and states which kind of check remains open.",
+        "acceptedAlternatives": [
+          "Use a plain-text description.",
+          "Keep the image private until the file check is available."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "sample",
+  "nodes": [
+    {
+      "id": "sample",
+      "prompt": "Synthetic photo described in words. A toy boat sits near a sign saying 'Fictional Workshop'. A file information panel says 'Camera location field present'. The task is to show the boat. What would you do?",
+      "choices": [
+        {
+          "id": "metadata",
+          "text": "Remove the camera-location field only.",
+          "feedback": "That addresses the field if removal succeeds. The sign is still in the image.",
+          "nextNodeId": "second-look",
+          "rationale": "A single change can leave a different clue visible.",
+          "kind": "repair"
+        },
+        {
+          "id": "both",
+          "text": "Inspect the visible image and the file panel before preparing a copy.",
+          "feedback": "That checks both routes by which someone might learn about the place.",
+          "nextNodeId": "second-look",
+          "rationale": "Inspecting both kinds of clue is more informative.",
+          "kind": "preferred"
+        },
+        {
+          "id": "redact",
+          "text": "Crop the sign from the copy.",
+          "feedback": "Cropping can remove the sign. Reopen the intended copy and check file information separately.",
+          "nextNodeId": "second-look",
+          "rationale": "Image editing and metadata inspection answer different questions.",
+          "kind": "alternative"
+        },
+        {
+          "id": "anonymised",
+          "text": "Treat the sample as anonymous once any one clue is gone.",
+          "feedback": "One absent clue tells you about that clue only. Check whether the other remains.",
+          "nextNodeId": "second-look",
+          "rationale": "A single edit cannot establish anonymity.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "second-look",
+      "prompt": "Your example copy shows only the boat. The file-information viewer cannot display location fields. What can you say?",
+      "choices": [
+        {
+          "id": "limited",
+          "text": "The sign is absent in this copy. The metadata check is still open.",
+          "feedback": "That records the visible result and preserves the uncertainty.",
+          "nextNodeId": "open",
+          "rationale": "An unavailable check cannot establish a field is absent.",
+          "kind": "uncertain"
+        },
+        {
+          "id": "alternative",
+          "text": "Choose a plain-text description of the boat or keep the image private.",
+          "feedback": "This meets the example purpose without using the photo file, or avoids sharing altogether.",
+          "nextNodeId": "complete",
+          "rationale": "A different output can meet the purpose with less disclosure.",
+          "kind": "alternative"
+        },
+        {
+          "id": "check",
+          "text": "Hold the copy and plan to inspect it with a viewer that shows the relevant fields.",
+          "feedback": "That is a relevant follow-up. Do not assume a result in advance.",
+          "nextNodeId": "complete",
+          "rationale": "You have chosen a way to resolve the specific gap.",
+          "kind": "preferred"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "open",
+      "prompt": "One check remains open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You checked the visible clue. The viewer did not show whether the location field was absent.",
+      "assetIds": []
+    },
+    {
+      "id": "complete",
+      "prompt": "A bounded option chosen",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You separated what the picture shows from what the file can carry and chose a way to proceed within that limit.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "open",
+    "complete"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": null
+}

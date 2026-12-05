@@ -1,0 +1,30 @@
+---
+id: platform.steam.13-18
+version: 1
+status: draft
+blockType: platform
+slot: platform-notes
+ageBands: ["13-14", "15-16", "17-18"]
+platforms: ["steam"]
+concerns: ["spending", "content", "contact"]
+domains: ["device-settings", "contact-platform"]
+triggers:
+  - key: gaming_platforms
+    op: includes
+    value: "PC/Steam"
+weight: 50
+pairsWith: []
+sourceFile: content/platforms/steam.mdx
+sources: ["Valve", "PEGI"]
+publishedBy: null
+checkedBy: null
+publishedAt: null
+reviewBy: "2027-01-06"
+---
+**{{platformName}} — give the child their own account and add it to Steam Families.** That beats sharing one login, and puts spending, playtime and which games can launch under a parent account. Set it up under Settings, then Family.
+
+- **Allowed games list** — choose which titles in the shared library the child can launch; this is the most reliable control, since it decides what actually runs regardless of the store.
+- **Purchase requests** — the child asks and you approve before money is spent; use Steam Wallet gift cards rather than storing a card.
+- **Profile privacy and requests** — set profile and friends list to Friends Only or Private, and review who your {{ageBands}} adds.
+
+Steam's controls only govern Steam, so set a Windows or Mac device account underneath. Official help: store.steampowered.com/parents. See the [full guide](/library/platforms/steam).

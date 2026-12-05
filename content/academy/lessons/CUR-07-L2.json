@@ -1,0 +1,191 @@
+{
+  "content": {
+    "id": "CUR-07-L2",
+    "version": 1,
+    "track": 7,
+    "title": "Choose a sign-in method you can recover",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "T07-auth-method"
+    ],
+    "behaviours": [
+      "Prefer a passkey when the service and device support it.",
+      "Choose strong unique password plus supported two-step verification as the fallback.",
+      "Check the official recovery route before changing sign-in."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "The learner explained a method choice and a feasible recovery check in fictional cases.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "account-services",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Teen editorial range roughly 14–17. Fictional choices only. Provider and account rules still apply."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "passkey-first",
+        "sources": [
+          {
+            "id": "SRC-07-NCSC-PASSKEY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "passkey-device-unlock",
+        "sources": [
+          {
+            "id": "SRC-07-NCSC-PASSKEY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "passkey-recovery-dependency",
+        "sources": [
+          {
+            "id": "SRC-07-NCSC-PASSKEY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "password-and-2sv-fallback",
+        "sources": [
+          {
+            "id": "SRC-07-NCSC-PASSKEY",
+            "version": 1
+          },
+          {
+            "id": "SRC-07-NCSC-2SV",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "2sv-provider-options",
+        "sources": [
+          {
+            "id": "SRC-07-NCSC-2SV",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "track-07-manual-choice",
+        "version": 1
+      },
+      "inputs": [
+        "learner-role",
+        "learning-format"
+      ],
+      "rationale": "Teen-led fictional comparisons with support on request. Adult-managed accounts stay with their owner.",
+      "fallback": "Read the two choices aloud or use a one-card comparison. If support is unknown, pause and check the provider's official guidance."
+    },
+    "assessments": [
+      {
+        "objectiveId": "T07-auth-method",
+        "caseId": "T07-auth-options",
+        "rationale": "Start from support, then consider who can still sign in without this device.",
+        "acceptedAlternatives": [
+          "Choose a supported passkey after checking recovery.",
+          "Where passkeys are unavailable, prefer a strong unique password with provider-supported 2SV.",
+          "If support is unclear, ask the owner to check official settings."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "Keep out of customer delivery until required subject, education, privacy, accessibility and publication reviews and release decisions are recorded."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck after a source, provider option, audience or support route change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear this learning session to discard choices. Keep separate any copy you explicitly export. Delete exported files on the device where you saved them.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "ncsc-passkey-help",
+        "url": "https://www.ncsc.gov.uk/passkeys",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Read the UK NCSC overview, then confirm the actual account and device options in the provider's official settings.",
+        "free": true
+      },
+      {
+        "id": "apple-recovery-help",
+        "url": "https://support.apple.com/en-gb/102656",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Apple Account only. Open the official recovery guidance separately if recovery factors are unavailable. The guidance is free to read.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "A passkey is a sign-in key managed on a device or by a credential manager. To use it, you normally confirm with the way you already unlock your device, such as a passcode or fingerprint.",
+    "The UK National Cyber Security Centre recommends using a passkey where the service offers one and you can use it on your setup. If passkeys are unavailable, use a strong password unique to that service and turn on two-step verification when offered. Two-step verification adds a separate check. Your service might offer a code from an authenticator app or a text message. Check which options it supports and what you can reach if your phone is missing. If the service offers neither passkeys nor a second step, keep a strong unique password and check the provider’s current options.",
+    "Ask what happens if the main phone goes missing. A passkey might be available on another trusted device through your manager. Some services offer a separate recovery route. Check the actual setup before making a change or removing an existing sign-in method.",
+    "Find the sign-in and recovery instructions independently in the service's own help or settings. You can pause the choice until you know how to recover access."
+  ],
+  "do": [
+    "Pick a route for each fictional card. Say what you would check before enabling anything.",
+    "For practice with a real account, hand off to the account owner. An adult owner can open the service's own help independently and take the Recovery readiness review before changing anything."
+  ],
+  "output": "Two fictional method choices, or an explicit ‘need to check’, plus one recovery question.",
+  "examples": [
+    {
+      "objectiveId": "T07-auth-method",
+      "example": "A fictional service offers a passkey on a personal device and the provider describes a recovery option. Which would you consider first?",
+      "feedback": "Consider the passkey. Check that the owner can use the documented recovery route without the main device."
+    },
+    {
+      "objectiveId": "T07-auth-method",
+      "example": "A second service has no passkeys. Its settings describe a password plus a second code. What fits now?",
+      "feedback": "Use a strong unique password plus the supported second step. If that code depends on one phone, check what official option is available if it goes missing."
+    }
+  ],
+  "activity": "For each example choose passkey, password plus a supported second step, or pause to check. Then add one recovery question aloud. Try “Which part would still work without the usual phone?” You can use the print page or pass.",
+  "feedback": "Start with what the service and your setup actually support. If you chose a sign-in change before looking at recovery, go back and find the provider's way back in first. Either documented route can be appropriate in its own case.",
+  "actionId": null,
+  "missionId": "MIS-07-B",
+  "transcript": "Choose a sign-in method you can recover.\n\nA passkey is a sign-in key managed on a device or by a credential manager. To use it, you normally confirm with the way you already unlock your device, such as a passcode or fingerprint.\n\nThe UK National Cyber Security Centre recommends using a passkey where the service offers one and you can use it on your setup. If passkeys are unavailable, use a strong password unique to that service and turn on two-step verification when offered. Two-step verification adds a separate check. Your service might offer a code from an authenticator app or a text message. Check which options it supports and what you can reach if your phone is missing. If the service offers neither passkeys nor a second step, keep a strong unique password and check the provider’s current options.\n\nAsk what happens if the main phone goes missing. A passkey might be available on another trusted device through your manager. Some services offer a separate recovery route. Check the actual setup before making a change or removing an existing sign-in method.\n\nFind the sign-in and recovery instructions independently in the service's own help or settings. You can pause the choice until you know how to recover access.\n\nDecide.\n\nA fictional service offers a passkey on a personal device and the provider describes a recovery option. Which would you consider first?\n\nA second service has no passkeys. Its settings describe a password plus a second code. What fits now?\n\nFor each example choose passkey, password plus a supported second step, or pause to check. Then add one recovery question aloud. Try “Which part would still work without the usual phone?” You can use the print page or pass.\n\nFeedback.\n\nConsider the passkey. Check that the owner can use the documented recovery route without the main device.\n\nUse a strong unique password plus the supported second step. If that code depends on one phone, check what official option is available if it goes missing.\n\nStart with what the service and your setup actually support. If you chose a sign-in change before looking at recovery, go back and find the provider's way back in first. Either documented route can be appropriate in its own case.\n\nTry one practical step.\n\nPick a route for each fictional card. Say what you would check before enabling anything.\n\nFor practice with a real account, hand off to the account owner. An adult owner can open the service's own help independently and take the Recovery readiness review before changing anything.\n\nYour output. Two fictional method choices, or an explicit ‘need to check’, plus one recovery question.",
+  "print": "Choose a sign-in method you can recover · CUR-07-L2 v1 · Draft dated 27 November 2026\n\nDecide. A fictional service offers a passkey on your personal device and describes a recovery option. A second service offers a password with a second code. Which method fits each, and where would you check recovery?\n\nFeedback. Consider the passkey on the first service. Use a strong unique password and the supported second step on the second. Pause where support or recovery is unclear.\n\nNext step. Find the provider's official instructions independently. Check what works without the usual phone. Keep passwords and codes out of this sheet. Find the current lesson version in the academy before reuse."
+}

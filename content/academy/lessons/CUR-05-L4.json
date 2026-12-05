@@ -1,0 +1,119 @@
+{
+  "content": {
+    "id": "CUR-05-L4",
+    "version": 1,
+    "track": 5,
+    "title": "Money, gifts and escalating requests",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "separate-urgency-from-evidence"
+    ],
+    "behaviours": [
+      "Identify the changed commitment and rehearse stopping before sending money or details in a fictional case."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult practice. Use the printed text or read it aloud at your own pace.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-05-l4-adult-basis",
+        "sources": [
+          {
+            "id": "SRC-05-STOP-THINK-FRAUD",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "separate-urgency-from-evidence",
+        "caseId": "cur-05-l4-practice",
+        "rationale": "Identify the changed commitment and rehearse stopping before sending money or details in a fictional case.",
+        "acceptedAlternatives": [
+          "Ask someone you trust to think it through.",
+          "Look for independent information about the specific story or wait."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing.",
+      "Adult-only. Payment recovery, fraud reports, account handling and advice for a real case are omitted."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-05-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "An online relationship can feel important. A request can still be considered on its own terms. Notice what someone is asking you to give, how the request has changed and how much time they give you.",
+    "A link, number or story supplied by the same requester leaves the source of the claim unchanged. A separate source can sometimes clarify a specific fact. It may leave the identity and the request open."
+  ],
+  "do": [
+    "Identify what changed between the first and second request.",
+    "Keep the imaginary payment unopened. Choose a separate source for the claimed fact, ask someone you trust for a second view, or leave it unresolved."
+  ],
+  "output": "Identify the changed commitment and rehearse stopping before sending money or details in a fictional case.",
+  "examples": [
+    {
+      "objectiveId": "separate-urgency-from-evidence",
+      "example": "A fictional online contact first asks for a digital gift. Later they ask for a transfer by the end of the evening and say a friend on a number they provided can explain.",
+      "feedback": "The larger commitment and deadline deserve a separate decision. A second opinion can support the decision without establishing the contact’s identity. You can leave the request open."
+    }
+  ],
+  "activity": "Name the requested action and your next choice before any imaginary transfer.",
+  "feedback": "The larger commitment and deadline deserve a separate decision. A second opinion can support the decision without establishing the contact’s identity. You can leave the request open.",
+  "actionId": null,
+  "missionId": "MIS-05-B",
+  "transcript": "Money, gifts and escalating requests\n\nUse the made-up example. You can pause or pass.\n\nAn online relationship can feel important. A request can still be considered on its own terms. Notice what someone is asking you to give, how the request has changed and how much time they give you.\n\nA link, number or story supplied by the same requester leaves the source of the claim unchanged. A separate source can sometimes clarify a specific fact. It may leave the identity and the request open.\n\nA fictional online contact first asks for a digital gift. Later they ask for a transfer by the end of the evening and say a friend on a number they provided can explain.\n\nName the requested action and your next choice before any imaginary transfer.\n\nIdentify what changed between the first and second request.\n\nKeep the imaginary payment unopened. Choose a separate source for the claimed fact, ask someone you trust for a second view, or leave it unresolved.\n\nThe larger commitment and deadline deserve a separate decision. A second opinion can support the decision without establishing the contact’s identity. You can leave the request open.\n\nIdentify the changed commitment and rehearse stopping before sending money or details in a fictional case.",
+  "print": "Money, gifts and escalating requests\n\nUse the made-up example. You can pause or pass.\n\nAn online relationship can feel important. A request can still be considered on its own terms. Notice what someone is asking you to give, how the request has changed and how much time they give you.\n\nA link, number or story supplied by the same requester leaves the source of the claim unchanged. A separate source can sometimes clarify a specific fact. It may leave the identity and the request open.\n\nA fictional online contact first asks for a digital gift. Later they ask for a transfer by the end of the evening and say a friend on a number they provided can explain.\n\nName the requested action and your next choice before any imaginary transfer.\n\nIdentify what changed between the first and second request.\n\nKeep the imaginary payment unopened. Choose a separate source for the claimed fact, ask someone you trust for a second view, or leave it unresolved.\n\nThe larger commitment and deadline deserve a separate decision. A second opinion can support the decision without establishing the contact’s identity. You can leave the request open.\n\nIdentify the changed commitment and rehearse stopping before sending money or details in a fictional case."
+}

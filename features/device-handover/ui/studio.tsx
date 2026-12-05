@@ -1,0 +1,204 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import { formatDay } from "../../../lib/first-phone/assemble";
+import { todayLocal } from "../../../lib/first-phone/progress";
+import { useMember } from "../../../lib/member/browser";
+import type { MemberSchema } from "../../../lib/member/types";
+import { memberButton, memberInput } from "../../../lib/member/ui";
+import { ResultCard, type ResultObservation } from "../../_kit/result";
+import { sliceReaders } from "../../_shell/generated-state";
+import type { RestoreReceipt } from "../../backup-restore-drill/logic";
+import { makerGuidance } from "../guidance";
+import {
+  boundaries, checkBoundary, compareHandoverExample, handoverDevices, handoverKinds, handoverRoles,
+  markObservations, stepsFor, stepText,
+  type BoundaryId, type HandoverDevice, type HandoverKind, type HandoverRole, type StepId,
+} from "../model";
+import { changeScenario, emptyHandover, readSlice, toggleStep, type HandoverState } from "../state";
+
+const sliceId = "device-handover";
+const unknownDevice = "The device, its settings, its accounts and the owner’s actual copy remain unknown.";
+
+function MakerHelp({ kind, device }: Pick<HandoverState, "kind" | "device">) {
+  const { ownerOnly, detail, links } = makerGuidance(kind, device);
+  const content = <>
+    <p>{detail}</p>
+    <ul>
+      {links.map(({ id, label, href, consultedOn }) => <li key={id}>
+        <a href={href} rel="noreferrer">{label}</a> · Source consulted <time dateTime={consultedOn}>{formatDay(consultedOn)}</time>
+      </li>)}
+      <li><a href="/library/platforms">Open the device and app catalogue</a></li>
+    </ul>
+  </>;
+  return ownerOnly
+    ? <details><summary>Owner only · Official account removal and erase guidance</summary>{content}</details>
+    : <section aria-label="Device guidance for a loan">{content}</section>;
+}
+
+function DonorRehearsal({ state }: { state: HandoverState }) {
+  const [receipt, setReceipt] = useState<RestoreReceipt | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  async function compare(kind: "matching" | "changed") {
+    setBusy(true);
+    setReceipt(null);
+    setMessage("");
+    try {
+      const result = await compareHandoverExample(kind);
+      setReceipt(result);
+      setMessage("Example comparison complete.");
+    } catch {
+      setMessage("This browser could not compare the generated sample.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  const observations = markObservations(state.marks.donor);
+  if (receipt) {
+    const status = receipt.outcome === "match"
+      ? "The generated example copy matched the generated reference."
+      : receipt.outcome === "different"
+        ? "The changed example copy differed from the generated reference."
+        : "The browser could not compare the generated example with its reference.";
+    observations.push({
+      id: "sample-file",
+      mode: "observed-test",
+      name: "the generated sample comparison",
+      text: `${status} Compared on ${formatDay(receipt.checkedAt.slice(0, 10))} (UTC).`,
+    });
+  }
+
+  return <>
+    <section aria-labelledby="handover-copy">
+      <h3 id="handover-copy">Practise checking a copy</h3>
+      <p>Compare a generated example here, or use the full backup drill to save a sample and bring it back later.</p>
+      <p><a href="/library/x/backup-restore-drill">Open the backup restore drill</a></p>
+      <p style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+        <button type="button" className="button button-secondary" style={memberButton} disabled={busy}
+          onClick={() => void compare("matching")}>Compare a matching example</button>
+        <button type="button" className="button button-secondary" style={memberButton} disabled={busy}
+          onClick={() => void compare("changed")}>Compare a changed example</button>
+      </p>
+      <p role="status">{message}</p>
+    </section>
+    <ResultCard headingLevel={3} title="Owner rehearsal record"
+      examined="Owner checklist marks and the generated sample, when compared."
+      observations={observations} unknown={unknownDevice}
+      next="Keep the owner’s copy and a working recovery route available. Pause if either is uncertain."
+      repeat="Run either generated sample again. Use the full drill for a separate downloadable receipt."
+    />
+    <p><a href="/library/first-phone/pack">Open the existing first-phone handover pack</a></p>
+    <MakerHelp kind={state.kind} device={state.device} />
+  </>;
+}
+
+function RecipientRehearsal({ state, ready, onBoundary }: {
+  state: HandoverState;
+  ready: boolean;
+  onBoundary: (example: BoundaryId) => void;
+}) {
+  const { boundary } = state;
+  const [choice, setChoice] = useState<BoundaryId>(boundary?.example ?? "owner-account");
+  const outcome = boundary ? checkBoundary(boundary.example) : null;
+  const observations: ResultObservation[] = markObservations(state.marks.recipient);
+  if (outcome && boundary) {
+    const day = formatDay(boundary.day);
+    observations.push(...outcome.checks.map(({ id, label, outcome }): ResultObservation => ({
+      id, mode: "observed-test", name: "the fictional boundary check",
+      text: `${label} · ${outcome}. Recorded ${day}.`,
+    })));
+  }
+  return <>
+    <fieldset disabled={!ready} style={{ minWidth: 0 }}>
+      <legend>Fictional recipient boundary check</legend>
+      <p><label htmlFor="handover-boundary">Choose a fictional example</label><br />
+      <select id="handover-boundary" style={memberInput} value={choice}
+        onChange={(event) => setChoice(event.target.value as BoundaryId)}>
+        {Object.entries(boundaries).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+      </select></p>
+      <button type="button" className="button button-secondary" style={memberButton}
+        onClick={() => onBoundary(choice)}>Run fictional boundary check</button>
+    </fieldset>
+    <ResultCard headingLevel={3} title="Recipient rehearsal record"
+      examined="Recipient checklist marks and the account, app session and sample item lists in the selected example."
+      observations={observations} unknown={unknownDevice}
+      next={outcome?.next ?? "Choose a fictional example to practise deciding when to pause."}
+      repeat="Choose another fictional example and run the check again."
+    />
+  </>;
+}
+
+export function HandoverView({
+  state, ready, message, onScenario, onRole, onToggle, onBoundary,
+}: {
+  state: HandoverState;
+  ready: boolean;
+  message: string;
+  onScenario: (kind: HandoverKind, device: HandoverDevice) => void;
+  onRole: (role: HandoverRole) => void;
+  onToggle: (step: StepId) => void;
+  onBoundary: (example: BoundaryId) => void;
+}) {
+  const { kind, device, role, marks } = state;
+  const heading = handoverRoles[role];
+  return <>
+    <fieldset disabled={!ready} style={{ minWidth: 0 }}>
+      <legend>Set up a fictional handover</legend>
+      <p>Choose a scenario. Changing the scenario or device starts a fresh rehearsal. This browser keeps the current checklist and example choice.</p>
+      <p><label htmlFor="handover-kind">Scenario</label><br />
+        <select id="handover-kind" style={memberInput} value={kind}
+          onChange={(event) => onScenario(event.target.value as HandoverKind, device)}>
+          {Object.entries(handoverKinds).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select>
+      </p>
+      <p><label htmlFor="handover-device">Example device</label><br />
+        <select id="handover-device" style={memberInput} value={device}
+          onChange={(event) => onScenario(kind, event.target.value as HandoverDevice)}>
+          {Object.entries(handoverDevices).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select>
+      </p>
+      <div role="group" aria-label="Checklist role" style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+        {(Object.keys(handoverRoles) as HandoverRole[]).map((item) => (
+          <button key={item} type="button" className="button button-secondary" style={memberButton}
+            aria-pressed={role === item} onClick={() => onRole(item)}>{handoverRoles[item]}</button>
+        ))}
+      </div>
+    </fieldset>
+    <p role="status">{message}</p>
+    <section aria-labelledby="handover-checklist">
+      <h2 id="handover-checklist">{heading} checklist</h2>
+      <ul>{stepsFor(kind, role).map((id) => (
+        <li key={id}><label>
+          <input type="checkbox" disabled={!ready} checked={marks[role].some(({ step }) => step === id)}
+            onChange={() => onToggle(id)} /> {stepText(id)}
+        </label></li>
+      ))}</ul>
+      {role === "donor"
+        ? <DonorRehearsal key={`${kind}/${device}`} state={state} />
+        : <RecipientRehearsal key={`${kind}/${device}`} state={state} ready={ready} onBoundary={onBoundary} />}
+    </section>
+  </>;
+}
+
+export default function DeviceHandover({ baseSchema }: { baseSchema: MemberSchema }) {
+  const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
+  const { state, ready, message, update } = useMember(schema);
+  const handover = state.version === 2 ? readSlice(state.slices[sliceId]) ?? emptyHandover() : emptyHandover();
+
+  function change(updater: (current: HandoverState) => HandoverState) {
+    update((member) => member.version === 2 ? {
+      ...member,
+      slices: { ...member.slices, [sliceId]: updater(readSlice(member.slices[sliceId]) ?? emptyHandover()) },
+    } : member);
+  }
+
+  return <HandoverView
+    state={handover} ready={ready} message={message}
+    onScenario={(kind, device) => change((current) => changeScenario(current, kind, device))}
+    onRole={(role) => change((current) => ({ ...current, role }))}
+    onToggle={(step) => change((current) => toggleStep(current, step, todayLocal()))}
+    onBoundary={(example) => change((current) => current.role === "recipient"
+      ? { ...current, boundary: { example, day: todayLocal() } } : current)}
+  />;
+}

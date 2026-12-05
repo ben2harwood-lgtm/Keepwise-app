@@ -1,0 +1,27 @@
+{
+  "id": "household-agent-permissions-ncsc",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "kw115-limit-agent-permissions"
+  ],
+  "url": "https://www.ncsc.gov.uk/sites/default/files/2026-06/Thinking-carefully-before-adopting-agentic-AI.pdf",
+  "supportingSection": "Agentic AI increases the risk. The NCSC discusses prompt injection and the consequences of delegated permissions, and argues for limiting access to sensitive systems and data.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "8a4a4275e00995f19e186bc4d49bb843ed684db918527b370fb3e28e94f0f46c",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary source linked with an original summary."
+}

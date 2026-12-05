@@ -1,0 +1,28 @@
+{
+  "id": "SRC-19-STATUTORY-POWER",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "kw136-statutory-power"
+  ],
+  "url": "https://www.legislation.gov.uk/ukpga/2026/21/section/70",
+  "supportingSection": "Children’s Wellbeing and Schools Act 2026, section 70, inserting Online Safety Act 2023 section 214A(1) and (4). Author's evidence summary: Records the power to make regulations about access and functions. The implementing instrument, scope and commencement must be established separately.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "ae02093c5ccd9b697bfef1192a0e5eeb1d525b6a7be0ce06ca8bfc3aa6363645",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Source consulted for factual support. Practice copy is original. No source text or media reproduced."
+}

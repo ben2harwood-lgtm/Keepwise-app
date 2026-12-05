@@ -1,0 +1,28 @@
+{
+  "id": "t12-cloudflare-resolver",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "t12-resolver-domains"
+  ],
+  "url": "https://developers.cloudflare.com/1.1.1.1/setup/#1111-for-families",
+  "supportingSection": "1.1.1.1 for Families documents a resolver option for DNS queries to domains categorised as adult content, distinct from per-profile site controls.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-05-06",
+  "applicability": [
+    {
+      "platform": "router",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "a9f43ae2dde77e2f8243fff94a9187b8bbdc9258fe6b95e3dac8b636c700275c",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No source material bundled."
+}

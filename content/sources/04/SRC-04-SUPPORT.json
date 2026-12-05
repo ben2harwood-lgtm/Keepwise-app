@@ -1,0 +1,31 @@
+{
+  "id": "SRC-04-SUPPORT",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-unexpected-support"
+  ],
+  "url": "https://support.microsoft.com/en-us/support/protect-yourself-from-online-scams-and-attacks",
+  "supportingSection": "Microsoft · Protect yourself from online scams and attacks — How to spot tech support scams. What should I do if I see a fake warning or receive a support call? What should I do if I’ve interacted with a scammer?",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Microsoft or Windows support. Provider-specific details are not generalised."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "8d563fe94b87c64d1c690908ce8632ef31afd444d1b2e2dafb1790b97a1b36e6",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

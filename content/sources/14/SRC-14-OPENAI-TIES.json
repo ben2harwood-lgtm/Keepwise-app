@@ -1,0 +1,31 @@
+{
+  "id": "SRC-14-OPENAI-TIES",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "keep-human-support"
+  ],
+  "url": "https://model-spec.openai.com/2025-10-27",
+  "supportingSection": "Respect real-world ties. A design principle for OpenAI assistants, used to ground the boundary exercise, with no claim about any service’s behaviour or impact. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2025-10-27",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for web. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "ac5d0cd149f96c768d2ab8dbc007c912b43b08c5f734a7a7f118b3639d7c67f6",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

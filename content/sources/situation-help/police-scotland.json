@@ -1,0 +1,28 @@
+{
+  "id": "police-scotland",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.scotland.police.uk/contact-us/how-to-report-a-crime/",
+  "supportingSection": "If it’s not an emergency; report by phone",
+  "claims": [
+    "scotland-fraud-route"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "6efabb1d6472702ad3c89b5495c0364da164e1dedcc58252304eaf1ea27ee969",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "SRC-01-CHILDLINE-ABOUT",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "childline-uk"
+  ],
+  "url": "https://www.childline.org.uk/about/about-childline/",
+  "supportingSection": "Who we are (L7–24 in consulted rendered text).",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Only the sections and claims listed in this record are used."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "fd70fc5dfc667d669e868ec532acc46c86d146bf6c42bf8b6f0959cbb1781c7e",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original lesson text. No source lesson, media or extended quotation reproduced."
+}

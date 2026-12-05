@@ -1,0 +1,31 @@
+{
+  "id": "SRC-14-OPENAI-SHARING",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "onward-copies"
+  ],
+  "url": "https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt",
+  "supportingSection": "Link management and Copies saved by recipients. Closing future access through a shared link does not retrieve separate copies. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for chatgpt. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "98879a20e75713ed37c3c3c57f25e2cc3245b3ac8d41129cfa7d5c80d0ac8fa7",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

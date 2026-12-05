@@ -1,0 +1,121 @@
+{
+  "content": {
+    "id": "CUR-01-L6",
+    "track": 1,
+    "version": 1,
+    "title": "Build a small family safety routine",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "choose-a-review-routine"
+    ],
+    "behaviours": [
+      "Choose one practical action, one discussion and a review trigger.",
+      "Keep an unfinished action open and make a small revision if circumstances change."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You agreed a routine you can repeat. A planned action remains open until done.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult self-directed learning. Participation and spoken responses are optional.",
+          "Use the fictional practice material. Pause, skip or leave at any point."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "routine-conversation",
+        "sources": [
+          {
+            "id": "SRC-01-NSPCC-TALK",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "positive-start",
+        "sources": [
+          {
+            "id": "SRC-01-NSPCC-TALK",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "choose-a-review-routine",
+        "caseId": "first-week-routine",
+        "rationale": "A useful plan connects one task, one conversation and a specific moment to revisit it.",
+        "acceptedAlternatives": [
+          "Use the first shared session or a change in device as the trigger.",
+          "Make the first action smaller and agree when to look again."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Reopen when official guidance, supported scope or the activity changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Start the first week with one useful activity and a small agreement that will help. Put it before the extras you might add later.",
+    "Agree how the adult will help. Choose one time to talk about how it went and one moment that tells you to revisit the plan. You can use a change in device or the end of the first week."
+  ],
+  "do": [
+    "Choose a useful device activity and one task to start it.",
+    "Choose a short question that the adult and the other person can both answer.",
+    "Say when you will review it. Use the household starter map for the agreed next action."
+  ],
+  "output": "One next action, one spoken conversation prompt and one spoken review trigger.",
+  "examples": [
+    {
+      "objectiveId": "choose-a-review-routine",
+      "example": "A household starts with a shared activity and reviews after the first use.",
+      "feedback": "One recipe is a practical action. A repeatable question gives everyone a turn. The first cooking session is a clear review trigger."
+    }
+  ],
+  "activity": "A fictional household wants to use a tablet for cooking together. Pick the first action, such as choosing one recipe. Pick a question, such as “What helped us find the instructions?” Pick a trigger, such as after the first cooking session. Say which part you would keep open if the first session is postponed.",
+  "feedback": "Any combination works when the action is doable, the conversation has a clear question and the trigger tells you when to check in. If the session is postponed, keep the action open and agree the next small step.",
+  "actionId": null,
+  "missionId": "MIS-01-A",
+  "transcript": "Build a small family safety routine\n\nWork through the example at your own pace. Answer aloud, point to an option, or think it through quietly. You can pause or skip.\n\nStart the first week with one useful activity and a small agreement that will help. Put it before the extras you might add later.\n\nAgree how the adult will help. Choose one time to talk about how it went and one moment that tells you to revisit the plan. You can use a change in device or the end of the first week.\n\nTry this\n\nA fictional household wants to use a tablet for cooking together. Pick the first action, such as choosing one recipe. Pick a question, such as “What helped us find the instructions?” Pick a trigger, such as after the first cooking session. Say which part you would keep open if the first session is postponed.\n\nPause to choose or pass.\n\nWhat the choices show\n\nAny combination works when the action is doable, the conversation has a clear question and the trigger tells you when to check in. If the session is postponed, keep the action open and agree the next small step.\n\nWorked example\n\nA household starts with a shared activity and reviews after the first use.\n\nOne recipe is a practical action. A repeatable question gives everyone a turn. The first cooking session is a clear review trigger.\n\nTry one small action\n\nChoose a useful device activity and one task to start it.\n\nChoose a short question that the adult and the other person can both answer.\n\nSay when you will review it. Use the household starter map for the agreed next action.\n\nOne next action, one spoken conversation prompt and one spoken review trigger.\n\nAnother day\n\nWhen the trigger occurs, ask if the first action happened and agree one change if needed.",
+  "print": "Build a small family safety routine\n\nWork through the example at your own pace. Answer aloud, point to an option, or think it through quietly. You can pause or skip.\n\nStart the first week with one useful activity and a small agreement that will help. Put it before the extras you might add later.\n\nAgree how the adult will help. Choose one time to talk about how it went and one moment that tells you to revisit the plan. You can use a change in device or the end of the first week.\n\nTry this\n\nA fictional household wants to use a tablet for cooking together. Pick the first action, such as choosing one recipe. Pick a question, such as “What helped us find the instructions?” Pick a trigger, such as after the first cooking session. Say which part you would keep open if the first session is postponed.\n\nSay, point to or think of your choice. You can pass.\n\nWhat the choices show\n\nAny combination works when the action is doable, the conversation has a clear question and the trigger tells you when to check in. If the session is postponed, keep the action open and agree the next small step.\n\nWorked example\n\nA household starts with a shared activity and reviews after the first use.\n\nOne recipe is a practical action. A repeatable question gives everyone a turn. The first cooking session is a clear review trigger.\n\nTry one small action\n\nChoose a useful device activity and one task to start it.\n\nChoose a short question that the adult and the other person can both answer.\n\nSay when you will review it. Use the household starter map for the agreed next action.\n\nOne next action, one spoken conversation prompt and one spoken review trigger.\n\nAnother day\n\nWhen the trigger occurs, ask if the first action happened and agree one change if needed."
+}

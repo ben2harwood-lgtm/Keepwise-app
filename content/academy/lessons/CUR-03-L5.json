@@ -1,0 +1,115 @@
+{
+  "content": {
+    "id": "CUR-03-L5",
+    "version": 1,
+    "track": 3,
+    "title": "Check a request from a familiar voice",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-03-L5-OBJ"
+    ],
+    "behaviours": [
+      "Choose a known independent contact route for an unexpected consequential request."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "The adult has practised the named skill with the supplied example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "MEDIA-CHECK-VOICE-REQUEST-INDEPENDENTLY",
+        "sources": [
+          {
+            "id": "SRC-03-POLICE-SCOTLAND",
+            "version": 1
+          },
+          {
+            "id": "SRC-03-THINK-FRAUD",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-03-L5-OBJ",
+        "caseId": "CUR-03-L5-TRANSFER",
+        "rationale": "Use the organisation’s prior contact or reach the person through the usual number and check the change independently. Leave the payment unchanged while you wait.",
+        "acceptedAlternatives": [
+          "Contact the known booking office.",
+          "Check independently with the person whose voice the message resembles."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication",
+      "privacy"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-03-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A familiar-sounding voice can appear in an unexpected request. Familiarity gives you a reason to recognise the claimed role. Identity and the requested action still need independent confirmation.",
+    "For an unexpected request to send money, pause. Call or message the person through a contact you already know. If you cannot reach them, use a separate trusted route and leave the payment pending."
+  ],
+  "do": [
+    "Practise saying ‘I’ll check using the usual number’ with the fictional example.",
+    "Choose a fallback role without recording any contact details."
+  ],
+  "output": "A separate contact route and a plan for what to do while the request is unresolved.",
+  "examples": [
+    {
+      "objectiveId": "CUR-03-L5-OBJ",
+      "example": "A fictional voice message sounds like a relative and asks you to pay a new transport charge.",
+      "feedback": "You can check with the person on their usual number. The voice and any contact details supplied in the message are part of the same request."
+    }
+  ],
+  "activity": "In the practice choices you have the usual number, a callback number in the message and a reply button. Which takes you outside the request?",
+  "feedback": "The usual number is independent of the message. If there is no answer, try a trusted relative who can contact them or wait. An unanswered call leaves the request unresolved.",
+  "actionId": null,
+  "missionId": "MIS-03-A",
+  "transcript": "A familiar-sounding voice can appear in an unexpected request. Familiarity gives you a reason to recognise the claimed role. Identity and the requested action still need independent confirmation.\n\nFor an unexpected request to send money, pause. Call or message the person through a contact you already know. If you cannot reach them, use a separate trusted route and leave the payment pending.\n\nFirst example. A fictional voice message sounds like a relative and asks you to pay a new transport charge.\n\nYou can check with the person on their usual number. The voice and any contact details supplied in the message are part of the same request.\n\nYour turn. In the practice choices you have the usual number, a callback number in the message and a reply button. Which takes you outside the request?\n\nPause to decide. The usual number is independent of the message. If there is no answer, try a trusted relative who can contact them or wait. An unanswered call leaves the request unresolved.\n\nTake one action. Practise saying ‘I’ll check using the usual number’ with the fictional example. Choose a fallback role without recording any contact details.",
+  "print": "Check a request from a familiar voice\n\nA familiar-sounding voice can appear in an unexpected request. Familiarity gives you a reason to recognise the claimed role. Identity and the requested action still need independent confirmation.\n\nFor an unexpected request to send money, pause. Call or message the person through a contact you already know. If you cannot reach them, use a separate trusted route and leave the payment pending.\n\nFirst example. A fictional voice message sounds like a relative and asks you to pay a new transport charge.\n\nYou can check with the person on their usual number. The voice and any contact details supplied in the message are part of the same request.\n\nYour turn. In the practice choices you have the usual number, a callback number in the message and a reply button. Which takes you outside the request?\n\nAfter you decide. The usual number is independent of the message. If there is no answer, try a trusted relative who can contact them or wait. An unanswered call leaves the request unresolved.\n\nPractical action. Practise saying ‘I’ll check using the usual number’ with the fictional example. Choose a fallback role without recording any contact details.\n\nTakeaway. A separate contact route and a plan for what to do while the request is unresolved.\n\nTry a fresh example another day. A familiar voice on a new number asks you to change the payment details for a fictional group booking. You have the original booking confirmation. What route fits?\n\nCheck your reasoning after you decide. Use the organisation’s prior contact or reach the person through the usual number and check the change independently. Leave the payment unchanged while you wait."
+}

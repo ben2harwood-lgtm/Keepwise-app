@@ -1,0 +1,121 @@
+{
+  "content": {
+    "id": "MIS-11-A",
+    "version": 1,
+    "track": 11,
+    "title": "Make a purchase verification worksheet",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "MIS-11-A.record-what-is-unknown"
+    ],
+    "behaviours": [
+      "Record the observed offer, at least one unknown and an independent next check."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Finished the written or spoken fictional exercise and compared it with the suggested feedback.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "offer-context",
+        "sources": [
+          {
+            "id": "SRC-11-ADVERT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "MIS-11-A.record-what-is-unknown",
+        "caseId": "MIS-11-A.second-hand-mixer",
+        "rationale": "What is visible in a listing and what you can find independently answer different questions. Leave the purchase on hold while the payment method or seller is unresolved.",
+        "acceptedAlternatives": [
+          "Use the established marketplace help page to check payment guidance.",
+          "Decline to proceed and record the unanswered question."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck after a relevant source or service change and before publication.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "academy.purchase-verification-worksheet",
+  "steps": [
+    {
+      "id": "read-example",
+      "instruction": "Fictional offer: a seller lists a second-hand mixer on a marketplace, shows a rating and asks for a separate bank transfer to hold it. Put the example in your own words.",
+      "alternative": "Have someone read the example aloud."
+    },
+    {
+      "id": "make-columns",
+      "instruction": "Write three headings on paper: Seen, Unknown and Next check. Under Seen write ‘rating and transfer request’. Under Unknown write one question about the seller, item or payment.",
+      "alternative": "Say the three headings and answers aloud instead of writing."
+    },
+    {
+      "id": "choose-source",
+      "instruction": "Under Next check write an independent route such as the marketplace opened directly from your usual app. Describe the guidance you would look for. No real checkout is needed.",
+      "alternative": "Point to the words ‘official marketplace help’ on the page and say what question you would bring to it."
+    },
+    {
+      "id": "compare",
+      "instruction": "Read the lines back. A rating is an observation. The seller's identity and the separate payment request remain open. Decide if you would leave the offer paused or walk away.",
+      "alternative": "Read back only the unknown and the next check."
+    },
+    {
+      "id": "revisit",
+      "instruction": "If useful, come back another day and try the three headings on a fictional ticket advert delivered by a different route.",
+      "alternative": "Skip the repeat and keep the three headings as a private reminder."
+    }
+  ],
+  "expectedOutput": "Three lines showing the facts available, a remaining unknown and a next check or a decision to stop.",
+  "safeStop": "Stop before contacting anyone, opening a payment page or adding real seller details. The mission can end with a question still open.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Use fictional seller facts and categories. Keep personal contacts, URLs from real offers, payment details, messages and files out of the worksheet."
+}

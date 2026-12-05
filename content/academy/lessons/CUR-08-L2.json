@@ -1,0 +1,146 @@
+{
+  "content": {
+    "id": "CUR-08-L2",
+    "version": 1,
+    "track": 8,
+    "title": "Audience and consent",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-08-l2-ask-for-specific-audience"
+    ],
+    "behaviours": [
+      "Ask before sharing another person’s information and choose a sharing option that matches the stated audience."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "google-photos-android",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Google Photos for Android, adult-owned album with sharing options already present. Desktop, external copies and other apps are outside the exercise."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-08-l2-ask-first",
+        "sources": [
+          {
+            "id": "src-08-ico-sharing",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "cur-08-l2-album-sharing-scope",
+        "sources": [
+          {
+            "id": "src-08-photos-sharing",
+            "version": 1
+          },
+          {
+            "id": "src-08-photos-stop",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-08-l2-ask-for-specific-audience",
+        "caseId": "cur-08-l2-practice",
+        "rationale": "Ask about the exact audience and purpose. Select the agreed relative only if membership and link sharing match the plan. If you cannot tell, leave the picture private. A link can reach people beyond the intended chat.",
+        "acceptedAlternatives": [
+          "Share no picture and send a short description to the agreed audience if permission covers it."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Use session-only rehearsal. Clear any optional paper or offline copy when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "photos-stop",
+        "url": "https://support.google.com/photos/answer/6280921?co=GENIE.Platform%3DAndroid&hl=en",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Album owner reviewing Google Photos sharing on Android.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "Ask before sharing. Give enough information for a real choice: what you plan to share, who would see it and where it would go. A yes for a family album gives no reason to assume a yes for a public post. If the person hesitates, wait.",
+    "Google Photos documents direct sharing to selected recipients and album link sharing. People who receive a forwarded album link may get access while link sharing remains enabled. In an owner’s Android app, review the album’s sharing menu and current members before depending on a narrow audience.",
+    "Invite adults to follow the same rule. A useful household promise covers photos, forwarding and what to say when someone changes their mind."
+  ],
+  "do": [
+    "Practise asking with the supplied fictional situation. Use 'the family album' or 'keep it private' instead of naming recipients.",
+    "Compare a selected-recipient album and an album link that could be forwarded. Decide which meets the stated permission.",
+    "Keep the example private if you cannot tell who would be able to open it. Use MIS-08-B for an adult-only setting review."
+  ],
+  "output": "One ask-first sentence and an audience choice that matches the permission.",
+  "examples": [
+    {
+      "objectiveId": "cur-08-l2-ask-for-specific-audience",
+      "example": "Someone agrees to show a picture of their craft to relatives, then a different person asks for a group link.",
+      "feedback": "Treat that group as a new audience and ask again. Keeping the picture in the agreed family audience or sharing nothing both respect the original choice."
+    }
+  ],
+  "activity": "A person agrees to share a picture with one relative. Someone suggests pasting a Google Photos album link into a wider chat. Say how you would ask and which option fits the stated audience.",
+  "feedback": "Ask about the exact audience and purpose. Select the agreed relative only if membership and link sharing match the plan. If you cannot tell, leave the picture private. A link can reach people beyond the intended chat.",
+  "actionId": "action.family-agreement.all",
+  "missionId": "MIS-08-B",
+  "transcript": "Audience and consent\n\nAsk before sharing. Give enough information for a real choice: what you plan to share, who would see it and where it would go. A yes for a family album gives no reason to assume a yes for a public post. If the person hesitates, wait.\n\nGoogle Photos documents direct sharing to selected recipients and album link sharing. People who receive a forwarded album link may get access while link sharing remains enabled. In an owner’s Android app, review the album’s sharing menu and current members before depending on a narrow audience.\n\nInvite adults to follow the same rule. A useful household promise covers photos, forwarding and what to say when someone changes their mind.\n\nSomeone agrees to show a picture of their craft to relatives, then a different person asks for a group link.\nTreat that group as a new audience and ask again. Keeping the picture in the agreed family audience or sharing nothing both respect the original choice.\n\nA person agrees to share a picture with one relative. Someone suggests pasting a Google Photos album link into a wider chat. Say how you would ask and which option fits the stated audience.\n\nAsk about the exact audience and purpose. Select the agreed relative only if membership and link sharing match the plan. If you cannot tell, leave the picture private. A link can reach people beyond the intended chat.\n\nTry it this way.\n\nPractise asking with the supplied fictional situation. Use 'the family album' or 'keep it private' instead of naming recipients.\n\nCompare a selected-recipient album and an album link that could be forwarded. Decide which meets the stated permission.\n\nKeep the example private if you cannot tell who would be able to open it. Use MIS-08-B for an adult-only setting review.\n\nOne ask-first sentence and an audience choice that matches the permission.",
+  "print": "Audience and consent\n\nAsk before sharing. Give enough information for a real choice: what you plan to share, who would see it and where it would go. A yes for a family album gives no reason to assume a yes for a public post. If the person hesitates, wait.\n\nGoogle Photos documents direct sharing to selected recipients and album link sharing. People who receive a forwarded album link may get access while link sharing remains enabled. In an owner’s Android app, review the album’s sharing menu and current members before depending on a narrow audience.\n\nInvite adults to follow the same rule. A useful household promise covers photos, forwarding and what to say when someone changes their mind.\n\nPractice example\n\nSomeone agrees to show a picture of their craft to relatives, then a different person asks for a group link.\nTreat that group as a new audience and ask again. Keeping the picture in the agreed family audience or sharing nothing both respect the original choice.\n\nA person agrees to share a picture with one relative. Someone suggests pasting a Google Photos album link into a wider chat. Say how you would ask and which option fits the stated audience.\n\nCompare your choice\n\nAsk about the exact audience and purpose. Select the agreed relative only if membership and link sharing match the plan. If you cannot tell, leave the picture private. A link can reach people beyond the intended chat.\n\n1. Practise asking with the supplied fictional situation. Use 'the family album' or 'keep it private' instead of naming recipients.\n2. Compare a selected-recipient album and an album link that could be forwarded. Decide which meets the stated permission.\n3. Keep the example private if you cannot tell who would be able to open it. Use MIS-08-B for an adult-only setting review.\n\nOne ask-first sentence and an audience choice that matches the permission."
+}

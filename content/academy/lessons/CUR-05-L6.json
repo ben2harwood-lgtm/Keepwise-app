@@ -1,0 +1,118 @@
+{
+  "content": {
+    "id": "CUR-05-L6",
+    "version": 1,
+    "track": 5,
+    "title": "Support without blame",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "rehearse-a-keepable-promise"
+    ],
+    "behaviours": [
+      "Say a non-blaming opener and a commitment about listening that an adult can keep."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult practice. Use the printed text or read it aloud at your own pace.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-05-l6-adult-basis",
+        "sources": [
+          {
+            "id": "SRC-05-NSPCC-LISTENING",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "rehearse-a-keepable-promise",
+        "caseId": "cur-05-l6-practice",
+        "rationale": "Say a non-blaming opener and a commitment about listening that an adult can keep.",
+        "acceptedAlternatives": [
+          "Thank the person for asking and offer time.",
+          "Offer company while they choose someone to help."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-05-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A first response can show that asking was welcome. Give the person time to finish. A promise about your own behaviour, such as listening before asking questions, is a commitment you can make.",
+    "Say plainly that you may need to involve someone who can help. Avoid asking for proof or deciding why another person behaved as they did."
+  ],
+  "do": [
+    "Read the second opener silently or say it aloud.",
+    "Try a follow-up: ‘Would you like me to listen, or would it help to think about who else can support you?’"
+  ],
+  "output": "Say a non-blaming opener and a commitment about listening that an adult can keep.",
+  "examples": [
+    {
+      "objectiveId": "rehearse-a-keepable-promise",
+      "example": "In make-believe practice a young person says a group rule was broken and they feel worried about asking for company.",
+      "feedback": "The second opener makes room for the person. Listening is a promise you can make. Saying that another person may need to help keeps that promise clear."
+    }
+  ],
+  "activity": "Compare these two responses: ‘Why did you join?’ and ‘I’m glad you asked. I can sit with you and listen.’",
+  "feedback": "The second opener makes room for the person. Listening is a promise you can make. Saying that another person may need to help keeps that promise clear.",
+  "actionId": null,
+  "missionId": "MIS-05-A",
+  "transcript": "Support without blame\n\nUse the made-up example. You can pause or pass.\n\nA first response can show that asking was welcome. Give the person time to finish. A promise about your own behaviour, such as listening before asking questions, is a commitment you can make.\n\nSay plainly that you may need to involve someone who can help. Avoid asking for proof or deciding why another person behaved as they did.\n\nIn make-believe practice a young person says a group rule was broken and they feel worried about asking for company.\n\nCompare these two responses: ‘Why did you join?’ and ‘I’m glad you asked. I can sit with you and listen.’\n\nRead the second opener silently or say it aloud.\n\nTry a follow-up: ‘Would you like me to listen, or would it help to think about who else can support you?’\n\nThe second opener makes room for the person. Listening is a promise you can make. Saying that another person may need to help keeps that promise clear.\n\nSay a non-blaming opener and a commitment about listening that an adult can keep.",
+  "print": "Support without blame\n\nUse the made-up example. You can pause or pass.\n\nA first response can show that asking was welcome. Give the person time to finish. A promise about your own behaviour, such as listening before asking questions, is a commitment you can make.\n\nSay plainly that you may need to involve someone who can help. Avoid asking for proof or deciding why another person behaved as they did.\n\nIn make-believe practice a young person says a group rule was broken and they feel worried about asking for company.\n\nCompare these two responses: ‘Why did you join?’ and ‘I’m glad you asked. I can sit with you and listen.’\n\nRead the second opener silently or say it aloud.\n\nTry a follow-up: ‘Would you like me to listen, or would it help to think about who else can support you?’\n\nThe second opener makes room for the person. Listening is a promise you can make. Saying that another person may need to help keeps that promise clear.\n\nSay a non-blaming opener and a commitment about listening that an adult can keep."
+}

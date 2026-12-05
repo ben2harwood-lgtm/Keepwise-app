@@ -1,0 +1,93 @@
+{
+  "id": "impersonation",
+  "capabilityId": "KW015",
+  "version": 1,
+  "title": "Check who is making a request",
+  "status": "held",
+  "sources": [
+    {
+      "id": "h3-take-five-impersonation",
+      "version": 1
+    },
+    {
+      "id": "h3-report-fraud-romance",
+      "version": 1
+    }
+  ],
+  "firstStepId": "request",
+  "scope": "For adults. Choose a broad request type. Keep profiles, names and private messages out of the guide.",
+  "steps": [
+    {
+      "id": "request",
+      "prompt": "What are they asking you to do?",
+      "choices": [
+        {
+          "id": "money",
+          "label": "Send money, a voucher or another payment",
+          "nextStepId": "relationship"
+        },
+        {
+          "id": "personal",
+          "label": "Move to a private channel or share personal information",
+          "nextStepId": "relationship"
+        },
+        {
+          "id": "unclear",
+          "label": "I’m still unsure what they are asking for",
+          "nextStepId": "pause"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "relationship",
+      "prompt": "How can you reach the person separately?",
+      "choices": [
+        {
+          "id": "existing",
+          "label": "I already know a separate way to reach them",
+          "nextStepId": "known-contact"
+        },
+        {
+          "id": "online-only",
+          "label": "I’ve only met them online",
+          "nextStepId": "online-only"
+        },
+        {
+          "id": "unsure",
+          "label": "I don’t know whether any route is independent",
+          "nextStepId": "pause"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "known-contact",
+      "prompt": "Use the separate contact you already had",
+      "choices": [],
+      "guidance": "Ask them directly whether they made the request. Pause if their answer differs or you cannot reach them. A profile, a display name or a familiar voice cannot settle who sent it.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "online-only",
+      "prompt": "Pause and talk it over",
+      "choices": [],
+      "guidance": "Keep payment and private information out of the exchange. If requests keep changing, intensify or come with pressure to keep them secret, talk through the pattern with someone you already trust. You can take that step without making an allegation or investigating the person.",
+      "completion": "pause",
+      "actionId": null
+    },
+    {
+      "id": "pause",
+      "prompt": "Keep the decision open",
+      "choices": [],
+      "guidance": "Give yourself more time. Ask a trusted person to help you think through what action is being requested. Keep identifying details and messages private.",
+      "completion": "pause",
+      "actionId": null
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "content": {
+    "id": "CUR-01-L4",
+    "track": 1,
+    "version": 1,
+    "title": "Choose who can help",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "choose-a-help-route"
+    ],
+    "behaviours": [
+      "Choose a suitable trusted role and a fallback, and rehearse a neutral opening line.",
+      "Leave names, contact information and private details out of the exercise."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You chose a support route and a fallback in practice.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult self-directed learning. Participation and spoken responses are optional.",
+          "Use the fictional practice material. Pause, skip or leave at any point."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "trusted-role",
+        "sources": [
+          {
+            "id": "SRC-01-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-01-CHILDLINE-ASK",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "ask-different-way",
+        "sources": [
+          {
+            "id": "SRC-01-CHILDLINE-ASK",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "listen-first",
+        "sources": [
+          {
+            "id": "SRC-01-NSPCC-TALK",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "childline-uk",
+        "sources": [
+          {
+            "id": "SRC-01-CHILDLINE-ABOUT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "childline-contact",
+        "sources": [
+          {
+            "id": "SRC-01-CHILDLINE-CONTACT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "choose-a-help-route",
+        "caseId": "support-office",
+        "rationale": "A known role with authority in the setting can help. If it is unavailable, use another trusted route.",
+        "acceptedAlternatives": [
+          "Ask a familiar organiser for the right person.",
+          "Use a separately known service support route for a service question."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2026-12-27",
+    "reviewTrigger": "Reopen when official help eligibility, trusted-role guidance or source wording changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "childline-uk",
+        "url": "https://www.childline.org.uk/get-support/contacting-childline/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Free support from Childline for people under 19 in the UK. Open separately if you want support with a real concern.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "Think about the kind of help you need. A trusted person can listen or sit with you. A person responsible for a service may be able to answer a question about it.",
+    "Choose a role and a back-up. In a real conversation you can ask for a moment to talk and check what can be kept private. The practice version uses only roles.",
+    "If a young person needs help with a real concern, Childline offers free support for people under 19 in the UK. Its contact page is separate from this lesson."
+  ],
+  "do": [
+    "Pick a generic support role and a back-up role for the practice.",
+    "Rehearse the opening on paper or aloud. If listening as the adult, thank the speaker and ask what kind of help they want."
+  ],
+  "output": "Two possible support roles and one line you can rehearse without recording any details.",
+  "examples": [
+    {
+      "objectiveId": "choose-a-help-route",
+      "example": "A fictional participant needs help when the usual contact is away.",
+      "feedback": "A known desk can answer about the event. A trusted person can help find the right route. Waiting is reasonable for a low-stakes question."
+    }
+  ],
+  "activity": "A fictional participant needs help understanding a confusing notice. The usual organiser is away. Choose A. Ask at the event’s established desk. B. Ask a trusted person to help find the right desk. C. Leave the question open until a known support route is available. Say how you would start the conversation.",
+  "feedback": "A and B both give you a useful next step. C leaves the question open if waiting is fine. Try “Could you help me work out who to ask?” If the first person is unavailable, try the back-up.",
+  "actionId": null,
+  "missionId": "MIS-01-B",
+  "transcript": "Choose who can help\n\nWork through the example at your own pace. Answer aloud, point to an option, or think it through quietly. You can pause or skip.\n\nThink about the kind of help you need. A trusted person can listen or sit with you. A person responsible for a service may be able to answer a question about it.\n\nChoose a role and a back-up. In a real conversation you can ask for a moment to talk and check what can be kept private. The practice version uses only roles.\n\nIf a young person needs help with a real concern, Childline offers free support for people under 19 in the UK. Its contact page is separate from this lesson.\n\nTry this\n\nA fictional participant needs help understanding a confusing notice. The usual organiser is away. Choose A. Ask at the event’s established desk. B. Ask a trusted person to help find the right desk. C. Leave the question open until a known support route is available. Say how you would start the conversation.\n\nPause to choose or pass.\n\nWhat the choices show\n\nA and B both give you a useful next step. C leaves the question open if waiting is fine. Try “Could you help me work out who to ask?” If the first person is unavailable, try the back-up.\n\nWorked example\n\nA fictional participant needs help when the usual contact is away.\n\nA known desk can answer about the event. A trusted person can help find the right route. Waiting is reasonable for a low-stakes question.\n\nTry one small action\n\nPick a generic support role and a back-up role for the practice.\n\nRehearse the opening on paper or aloud. If listening as the adult, thank the speaker and ask what kind of help they want.\n\nTwo possible support roles and one line you can rehearse without recording any details.\n\nAnother day\n\nAnother day, imagine the first person is unavailable. Use your opener with a different role.",
+  "print": "Choose who can help\n\nWork through the example at your own pace. Answer aloud, point to an option, or think it through quietly. You can pause or skip.\n\nThink about the kind of help you need. A trusted person can listen or sit with you. A person responsible for a service may be able to answer a question about it.\n\nChoose a role and a back-up. In a real conversation you can ask for a moment to talk and check what can be kept private. The practice version uses only roles.\n\nIf a young person needs help with a real concern, Childline offers free support for people under 19 in the UK. Its contact page is separate from this lesson.\n\nTry this\n\nA fictional participant needs help understanding a confusing notice. The usual organiser is away. Choose A. Ask at the event’s established desk. B. Ask a trusted person to help find the right desk. C. Leave the question open until a known support route is available. Say how you would start the conversation.\n\nSay, point to or think of your choice. You can pass.\n\nWhat the choices show\n\nA and B both give you a useful next step. C leaves the question open if waiting is fine. Try “Could you help me work out who to ask?” If the first person is unavailable, try the back-up.\n\nWorked example\n\nA fictional participant needs help when the usual contact is away.\n\nA known desk can answer about the event. A trusted person can help find the right route. Waiting is reasonable for a low-stakes question.\n\nTry one small action\n\nPick a generic support role and a back-up role for the practice.\n\nRehearse the opening on paper or aloud. If listening as the adult, thank the speaker and ask what kind of help they want.\n\nTwo possible support roles and one line you can rehearse without recording any details.\n\nAnother day\n\nAnother day, imagine the first person is unavailable. Use your opener with a different role."
+}

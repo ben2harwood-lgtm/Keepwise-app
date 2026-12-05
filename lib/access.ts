@@ -1,0 +1,63 @@
+/**
+ * Library access control — the single source of truth (spec §6:
+ * `hasLibraryAccess(user)`). DEFAULT-DENY.
+ *
+ * Access = the verified adult has a paid System `purchases` row. Missing auth
+ * configuration/session or failed verification returns null. LIBRARY_PREVIEW
+ * remains a viewing-only helper; it never creates an authenticated identity.
+ */
+
+import { getAdultSession } from "./auth/session";
+import { accessOpen } from "./membership";
+
+export interface AccessUser {
+  id: string;
+  email: string;
+  /** True when a paid, non-refunded purchase exists (spec §6). */
+  hasPaidPurchase: boolean;
+  /** Within 12 months of purchase OR an active subscription (spec §6). */
+  isCurrent: boolean;
+  isAdmin: boolean;
+  /**
+   * KW-A8D: when access ends (ISO time). null or absent: it never ends, which is always the case
+   * while MEMBERSHIP_ACCESS_DAYS is unset (lib/membership.ts).
+   */
+  accessEndsAt?: string | null;
+}
+
+/**
+ * LIBRARY_PREVIEW honoured only outside production (register F31): the flag is
+ * a local/preview convenience, and nothing else stops it silently unlocking the
+ * whole paid library if it ever leaks into prod env vars.
+ */
+function previewUnlocked(): boolean {
+  if (process.env.LIBRARY_PREVIEW !== "1") return false;
+  // Keepwise no longer deploys to Vercel, so no hosted build may honour it.
+  return process.env.NODE_ENV !== "production";
+}
+
+/** Gate for all /library/** content. Default-deny. */
+export function hasLibraryAccess(user: AccessUser | null | undefined): boolean {
+  if (previewUnlocked()) return true;
+  if (!user) return false;
+  return user.hasPaidPurchase && accessOpen(user.accessEndsAt);
+}
+
+/** "Current" entitlement: briefings/alerts/refreshed content (spec §6). */
+export function hasCurrentEntitlement(
+  user: AccessUser | null | undefined,
+): boolean {
+  if (previewUnlocked()) return true;
+  if (!user) return false;
+  return user.hasPaidPurchase && user.isCurrent && accessOpen(user.accessEndsAt);
+}
+
+/**
+ * Current verified server identity. The provider verifies the access token;
+ * app identity/admin/paid rows come from the existing server-side data model.
+ * Mutation endpoints must require this identity even during library preview.
+ */
+export async function getCurrentUser(): Promise<AccessUser | null> {
+  const session = await getAdultSession();
+  return session.status === "authenticated" ? session.user : null;
+}

@@ -1,0 +1,38 @@
+import { sameOriginPost, readAuthForm, AUTH_HEADERS, appOrigin } from "../../../../lib/auth/policy";
+import { getAdultSession } from "../../../../lib/auth/session";
+import { isCheckoutTier, prepareCheckout, databaseCheckoutIo } from "../../../../lib/checkout";
+import { getDb } from "../../../../lib/db";
+import { canSell } from "../../../../lib/legal";
+import { stripeConfig, stripePriceId, nativeCheckoutSession, nativeTerminalUnpaid, checkoutContext } from "../../../../lib/billing/fulfilment";
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+/** A refusal a parent can reach lands on the checkout page, which explains it in plain words (KW-A9). */
+const refused = (location: string) => new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: location } });
+export async function POST(request: Request): Promise<Response> {
+  if (!sameOriginPost(request)) return new Response("Forbidden", { status: 403, headers: AUTH_HEADERS });
+  let back = "/checkout/system?refused=1";
+  try {
+    const form = await readAuthForm(request);
+    const tier = form.get("tier") ?? "";
+    if (!isCheckoutTier(tier) || [...form.keys()].some(k => k !== "tier") || form.getAll("tier").length !== 1) {
+      return new Response("Invalid checkout", { status: 400, headers: AUTH_HEADERS });
+    }
+    back = `/checkout/${tier}?refused=1`;
+    // Server-side sale gate: no seller details, no sale, before any database or provider call.
+    if (!canSell()) return refused(back);
+    const session = await getAdultSession();
+    if (session.status !== "authenticated") return refused(`/sign-in?next=${encodeURIComponent(`/checkout/${tier}`)}`);
+    const config = stripeConfig(); const priceId = stripePriceId(tier); const origin = appOrigin();
+    const db = config?.webhookSecret && priceId && origin ? getDb() : null;
+    if (!config?.webhookSecret || !priceId || !origin || !db) return refused(back);
+    let destination: string;
+    try {
+      destination = await prepareCheckout(tier, databaseCheckoutIo(db, session.user,
+        nativeCheckoutSession(config, origin), priceId, nativeTerminalUnpaid(config, origin), checkoutContext(config, origin)));
+    } catch { return refused(back); }
+    return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: destination } });
+  } catch {
+    // An unexpected fault still lands on the checkout page's calm words, never a bare error page (KW-STAGE-END).
+    return refused(back);
+  }
+}

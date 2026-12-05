@@ -1,0 +1,29 @@
+{
+  "id": "google-recovery-options",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/accounts/answer/183723?hl=en-GB",
+  "supportingSection": "How recovery info helps you; add or change a recovery phone or email",
+  "claims": [
+    "google-recovery-readiness",
+    "google-review-recovery"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "ceffd13072903a863b23a54424a82f03a1772ffa664ff2dc7ca3bb2d6c4a1b49",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

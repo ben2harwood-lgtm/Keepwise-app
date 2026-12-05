@@ -1,0 +1,10 @@
+{
+  "$comment": "Allow-list for the negation-aware content lint (spec §10.3). Each entry exempts a specific legitimate phrase in a specific file. Used for (a) disclaimer lines a sentence-level negation check cannot reach, and (b) `coach` ONLY as the age-band parenting-posture term (co-use → co-pilot → coach → consult) in type:ageband MDX. `coaching` as membership/service framing is NEVER exempt. Keep this list tiny and justified; an empty list is the goal. On the current M1 page copy, no entries are needed — every banned substring is negated in-sentence.",
+  "allow": [
+    {
+      "file": "content/agebands/15-16.mdx",
+      "phrase": "coach",
+      "reason": "Age-band parenting-posture term only (co-use → co-set → coach → consult), per spec §10.3. Never service/membership framing."
+    }
+  ]
+}

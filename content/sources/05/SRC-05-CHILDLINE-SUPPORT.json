@@ -1,0 +1,29 @@
+{
+  "id": "SRC-05-CHILDLINE-SUPPORT",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "cur-05-l5-teen-basis",
+    "mis-05-b-teen-basis"
+  ],
+  "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/",
+  "supportingSection": "Tips to help; Dealing with bullying; Get support from someone you trust. Author's evidence summary: Childline distinguishes platform controls from person-to-person support for online bullying. Scope is bullying only. Used for browsing literacy and support-route comparison.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "5181f49a81082a7341784758d3e2efe400f365274409d47252113e15a2bf313b",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Source consulted for factual support. Practice copy is original. No source text or media reproduced."
+}

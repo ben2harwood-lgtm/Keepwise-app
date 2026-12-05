@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bearings AI Safety Pilot - Printable Pack</title>
+  <style>
+    :root {
+      --paper: #f8f5ee;
+      --surface: #ffffff;
+      --ink: #171b18;
+      --text: #343833;
+      --muted: #697069;
+      --line: #ded8ca;
+      --cedar: #23483f;
+      --copper: #9b553f;
+      --blue: #2b5b75;
+      --plum: #4b3f58;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--text);
+      font-family: "IBM Plex Sans", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    .pack {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .cover,
+    .sheet,
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin: 0 0 22px;
+      padding: 28px;
+      break-inside: avoid;
+    }
+
+    .cover {
+      min-height: 420px;
+      display: grid;
+      align-content: center;
+      border-top: 6px solid var(--cedar);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--cedar);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 720px;
+      font-size: clamp(40px, 7vw, 72px);
+      line-height: 0.98;
+    }
+
+    h2 {
+      font-size: 34px;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 21px;
+      margin: 22px 0 8px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul,
+    ol {
+      margin: 10px 0 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 0 0 8px;
+    }
+
+    .lede {
+      max-width: 720px;
+      margin-top: 18px;
+      font-size: 20px;
+      color: var(--text);
+    }
+
+    .fine {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 260px;
+      border-top: 5px solid var(--cedar);
+    }
+
+    .card.copper {
+      border-top-color: var(--copper);
+    }
+
+    .card.blue {
+      border-top-color: var(--blue);
+    }
+
+    .card.plum {
+      border-top-color: var(--plum);
+    }
+
+    .rule {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: start;
+      margin: 12px 0;
+    }
+
+    .num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--cedar);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .quote {
+      border-left: 4px solid var(--copper);
+      padding: 10px 0 10px 16px;
+      margin: 14px 0;
+      color: var(--ink);
+      font-size: 18px;
+    }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .line {
+      border-bottom: 1px solid var(--muted);
+      min-height: 42px;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .grid,
+      .signatures {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .pack {
+        width: 100%;
+        padding: 0;
+      }
+
+      .cover,
+      .sheet,
+      .card {
+        border-radius: 0;
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="pack">
+    <section class="cover">
+      <p class="eyebrow">Bearings founding pilot</p>
+      <h1>AI Safety Printable Pack</h1>
+      <p class="lede">Short parent-facing cards for setting household AI rules: privacy, tool boundaries, verification, schoolwork and a starter family agreement.</p>
+      <p class="footer-note">Parent education and household planning. Not legal advice, safeguarding advice, monitoring, crisis help, or an assessment of a child. If something is happening now, use the emergency signpost.</p>
+    </section>
+
+    <section class="sheet page-break">
+      <p class="eyebrow">Card 1</p>
+      <h2>Four AI Habits For Home</h2>
+      <div class="grid">
+        <div class="rule">
+          <div class="num">1</div>
+          <div><strong>Think before use.</strong><br>What are we using this tool for, and do we need it?</div>
+        </div>
+        <div class="rule">
+          <div class="num">2</div>
+          <div><strong>Tool, not person.</strong><br>AI can generate a response. It is not a private friend, therapist, judge, or secret-keeper.</div>
+        </div>
+        <div class="rule">
+          <div class="num">3</div>
+          <div><strong>Private stays private.</strong><br>Names, school, location, account details, private messages, images, voice, family conflict, health, schoolwork, and live-incident details do not belong in casual AI use.</div>
+        </div>
+        <div class="rule">
+          <div class="num">4</div>
+          <div><strong>Human check before trust or action.</strong><br>Before believing, sharing, buying, submitting, or acting, check source, evidence, date, and consequence.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet page-break">
+      <p class="eyebrow">Card 2</p>
+      <h2>Private Stays Private</h2>
+      <p>AI tools are not the place for private family or child information unless a parent/carer has checked the purpose, settings, terms, and need.</p>
+      <div class="grid">
+        <div class="card copper">
+          <h3>Never Enter</h3>
+          <ul>
+            <li>Child or family names.</li>
+            <li>School, class, teacher, or club details.</li>
+            <li>Home area, location, routines, or travel.</li>
+            <li>Account details, passwords, codes, or payment details.</li>
+            <li>Private messages or screenshots.</li>
+            <li>Private images, videos, or voice.</li>
+            <li>Health, family conflict, or emotional disclosures.</li>
+            <li>Schoolwork with personal details.</li>
+            <li>Anything about something already happening.</li>
+          </ul>
+        </div>
+        <div class="card blue">
+          <h3>Ask First</h3>
+          <ul>
+            <li>New AI tools or accounts.</li>
+            <li>Uploading any file or image.</li>
+            <li>Friendship problems.</li>
+            <li>Schoolwork.</li>
+            <li>Anything about another person's private information.</li>
+          </ul>
+          <p class="footer-note">Use made-up examples for practice. Real worries go to trusted people. Live concerns use the emergency signpost or qualified route.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet page-break">
+      <p class="eyebrow">Card 3</p>
+      <h2>Tool, Not Person</h2>
+      <div class="quote">AI can generate a response, but it is not a private friend, therapist, judge, or secret-keeper.</div>
+      <div class="grid">
+        <div class="card plum">
+          <h3>Parent Script</h3>
+          <p>I can see why an AI tool can feel easy to talk to. I am not angry about that. But an AI tool is not a private person and it is not responsible for you.</p>
+          <p>If something feels heavy, secret, upsetting, risky, or too big to carry alone, it comes to a trusted person.</p>
+        </div>
+        <div class="card">
+          <h3>Watchpoints For A Conversation</h3>
+          <ul>
+            <li>Secrecy.</li>
+            <li>Late-night use.</li>
+            <li>Distress when the tool is unavailable.</li>
+            <li>Using AI for emotional support.</li>
+            <li>A tool encouraging isolation, threats, harmful content, sexualised interaction, or secrecy.</li>
+          </ul>
+          <p class="footer-note">Watchpoints are conversation prompts, not a diagnosis.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet page-break">
+      <p class="eyebrow">Card 4</p>
+      <h2>Verify Before Trust</h2>
+      <p>Use this before believing, sharing, buying, submitting, or acting.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>The Four Checks</h3>
+          <ol>
+            <li><strong>Who says this?</strong> Is there a real source, person, organisation, or original post?</li>
+            <li><strong>What evidence is there?</strong> Can we open the source and check whether it says what the AI or message claims?</li>
+            <li><strong>How current is it?</strong> Is the information recent enough for this decision?</li>
+            <li><strong>What happens if it is wrong?</strong> Could it affect schoolwork, money, privacy, safety, reputation, or someone else?</li>
+          </ol>
+        </div>
+        <div class="card copper">
+          <h3>Use It For</h3>
+          <ul>
+            <li>AI homework answers.</li>
+            <li>Quotes, citations, links, or claims.</li>
+            <li>Urgent requests for money, codes, or logins.</li>
+            <li>Images, audio, screenshots, or videos being shared quickly.</li>
+          </ul>
+          <p class="footer-note">This sheet supports a pause. It does not decide whether something is safe.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet page-break">
+      <p class="eyebrow">Card 5</p>
+      <h2>Schoolwork Ask-First</h2>
+      <div class="grid">
+        <div class="card blue">
+          <h3>The Rule</h3>
+          <ol>
+            <li>Try first.</li>
+            <li>Ask before assessed work.</li>
+            <li>Check sources.</li>
+            <li>Do not submit hidden AI-authored work as your own.</li>
+            <li>School policy comes first.</li>
+          </ol>
+        </div>
+        <div class="card plum">
+          <h3>Ask School Or Teacher First</h3>
+          <ul>
+            <li>Coursework.</li>
+            <li>Assessed work.</li>
+            <li>Anything submitted for marks.</li>
+            <li>Rewriting final answers.</li>
+            <li>AI-generated citations, quotes, or sources.</li>
+            <li>Any unclear school rule.</li>
+          </ul>
+          <p class="footer-note">This course cannot decide what is allowed for a specific school, subject, exam, or assignment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet page-break">
+      <p class="eyebrow">Starter agreement</p>
+      <h2>Our Family AI Safety Agreement</h2>
+      <p>We use this as a conversation tool. It is not a contract, monitoring system, or assessment.</p>
+      <ol>
+        <li>We think before using AI.</li>
+        <li>Private information stays out of AI tools unless a parent/carer has checked the purpose, settings, and need.</li>
+        <li>AI is a tool, not a person.</li>
+        <li>Worries, secrets, threats, or upsetting content move to trusted people.</li>
+        <li>Before we believe, share, buy, submit, or act, we check source, evidence, date, and consequence.</li>
+        <li>School policy comes first.</li>
+        <li>Unknown person plus secrecy, pressure, gifts, platform switching, threats, or sexualised contact means stop and show a trusted adult.</li>
+        <li>If something is already happening, we stop the course/tool and use the route.</li>
+      </ol>
+      <p class="footer-note">Review this agreement after new tools, school-policy changes, or a Stay Current update.</p>
+      <div class="signatures">
+        <div>
+          <p class="fine">Young person</p>
+          <div class="line"></div>
+        </div>
+        <div>
+          <p class="fine">Parent/carer</p>
+          <div class="line"></div>
+        </div>
+        <div>
+          <p class="fine">Review date</p>
+          <div class="line"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet page-break">
+      <p class="eyebrow">Pilot boundary</p>
+      <h2>What This Course Does And Does Not Do</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>What It Does</h3>
+          <ul>
+            <li>Helps parents set household AI rules.</li>
+            <li>Helps families keep private information out of AI tools.</li>
+            <li>Helps parents teach verification habits.</li>
+            <li>Helps families decide when to stop and use qualified routes.</li>
+          </ul>
+        </div>
+        <div class="card copper">
+          <h3>What It Does Not Do</h3>
+          <ul>
+            <li>It does not assess a child.</li>
+            <li>It does not judge real messages, images, schoolwork, or incidents.</li>
+            <li>It does not monitor anyone.</li>
+            <li>It does not give legal, safeguarding, clinical, or crisis advice.</li>
+            <li>It does not process child content or live-incident details.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note">Please do not send names, school details, screenshots, messages, images, account handles, or incident details. If something is happening now, use the emergency signpost.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "id": "src-refuge-specialist-support",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "refuge-specialist-support"
+  ],
+  "url": "https://refuge.org.uk/i-need-help-now/how-we-can-help-you/national-domestic-abuse-helpline/",
+  "supportingSection": "National Domestic Abuse Helpline, freephone entry",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "refuge-helpline",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "UK-facing specialist signpost. Consult the provider for eligibility, contact options and availability."
+      ]
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "660b4071224e90504bfdb2b0ed5b667ecd863ab3a01064337cf8fcec47c83e79",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Service information. Original paraphrase only."
+}

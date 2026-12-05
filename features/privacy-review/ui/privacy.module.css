@@ -1,0 +1,64 @@
+.selection {
+  margin-block: 1rem;
+}
+
+.selection label,
+.task label {
+  font-weight: 650;
+}
+
+.selection select,
+.task select {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.guide {
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: 0.875rem;
+  margin-block: 1rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+
+.guide h2,
+.guide p {
+  margin-top: 0;
+}
+
+.task {
+  border-top: 1px solid var(--kw-color-border-strong);
+  margin-block: 1rem;
+  padding-top: 1rem;
+}
+
+.task p {
+  margin-block: 0.4rem 0;
+}
+
+.sources,
+.remaining {
+  padding-inline-start: 1.25rem;
+}
+
+.sources li,
+.remaining li {
+  margin-bottom: 0.5rem;
+}
+
+.remaining small {
+  display: block;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.selection select:focus-visible,
+.task select:focus-visible,
+.guide a:focus-visible {
+  outline: 3px solid var(--kw-color-focus);
+  outline-offset: 2px;
+}

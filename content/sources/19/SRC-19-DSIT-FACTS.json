@@ -1,0 +1,28 @@
+{
+  "id": "SRC-19-DSIT-FACTS",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "kw136-dsit-facts"
+  ],
+  "url": "https://www.gov.uk/government/publications/fact-sheet-new-rules-to-protect-children-online/fact-sheet-new-rules-to-protect-children-online",
+  "supportingSection": "DSIT fact sheet §§2–4 and 12–15. Author's evidence summary: The government describes intended treatment of messaging services, features such as contact and livestreaming in games, different defaults for ages 16–17, and planned measures for chatbots.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-09-18",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "5f3840ae49440284e29d28762812caddb5392620be43cf3fba7ffc97ece6791b",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Source consulted for factual support. Practice copy is original. No source text or media reproduced."
+}

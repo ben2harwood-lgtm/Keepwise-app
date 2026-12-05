@@ -1,0 +1,31 @@
+{
+  "id": "SRC-04-RECOVERY",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-second-approach"
+  ],
+  "url": "https://www.reportfraud.police.uk/fraud-recovery-fraud/",
+  "supportingSection": "Report Fraud · Recovery fraud — What to do if you have been a victim of recovery fraud (repeat contact and supposed recovery). How to report recovery fraud.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Use only for the mapped claim and section."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "06b843428ce86330081b8fcefeb91ee431a69af36881bf87eb9d58d67009dbc4",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

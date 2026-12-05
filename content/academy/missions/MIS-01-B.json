@@ -1,0 +1,172 @@
+{
+  "content": {
+    "id": "MIS-01-B",
+    "track": 1,
+    "version": 1,
+    "title": "Help-seeking rehearsal",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "practise-a-first-and-backup-help-route"
+    ],
+    "behaviours": [
+      "Practise a fixed opening line and choose an alternative role or support route if the first person is unavailable.",
+      "Use speech, signing, silent thought or pointing without writing identifying information or details."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You practised a first line and chose a second way to get support. The outcome is a reflection only.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult self-directed learning. Participation and spoken responses are optional.",
+          "Use the fictional practice material. Pause, skip or leave at any point.",
+          "Use a blank paper prompt or the text on screen. If a real concern comes up, exit the activity and use the official help route."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "trusted-role",
+        "sources": [
+          {
+            "id": "SRC-01-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-01-CHILDLINE-ASK",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "ask-different-way",
+        "sources": [
+          {
+            "id": "SRC-01-CHILDLINE-ASK",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "listen-first",
+        "sources": [
+          {
+            "id": "SRC-01-NSPCC-TALK",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "childline-uk",
+        "sources": [
+          {
+            "id": "SRC-01-CHILDLINE-ABOUT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "childline-contact",
+        "sources": [
+          {
+            "id": "SRC-01-CHILDLINE-CONTACT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "practise-a-first-and-backup-help-route",
+        "caseId": "try-backup",
+        "rationale": "A second trusted role gives the learner an alternative when the first adult cannot talk.",
+        "acceptedAlternatives": [
+          "Point to the prompt, read it silently, or have someone read it for you.",
+          "Use the separately presented Childline route for a real concern."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2026-12-27",
+    "reviewTrigger": "Reopen when official help eligibility, trusted-role guidance or source wording changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "childline-uk",
+        "url": "https://www.childline.org.uk/get-support/contacting-childline/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Free support from Childline for people under 19 in the UK. Open separately if you want support with a real concern.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "help-seeking-rehearsal",
+  "steps": [
+    {
+      "id": "prepare",
+      "instruction": "Take a blank sheet for the prompt or read it here. Use the made-up example of a confusing club notice. A listener is optional.",
+      "alternative": "Use the text silently or listen to someone read it. No paper is needed."
+    },
+    {
+      "id": "choose-role",
+      "instruction": "Think of a role such as a trusted adult or an organiser you already know. Keep the choice in mind.",
+      "alternative": "Point to a role word or have someone say the choices."
+    },
+    {
+      "id": "say-opener",
+      "instruction": "Read, sign or point to this prompt: “Could you help me work out what this means?” A listener can reply, “I’m glad you asked. What sort of help would you like?”",
+      "alternative": "Think of the words silently or ask someone to read the fixed line. Keep the example fictional."
+    },
+    {
+      "id": "try-backup",
+      "instruction": "Imagine the first person is unavailable. Choose another trusted role, a different way to ask, or the separate Childline contact route for a young person with a real concern.",
+      "alternative": "Choose in your head. You can ask for a quiet moment later if the situation can wait."
+    },
+    {
+      "id": "finish",
+      "instruction": "Say whether you can remember the first line and another route. Put the blank prompt away or recycle it.",
+      "alternative": "Pass or finish silently. Leave the browser practice to clear it."
+    }
+  ],
+  "expectedOutput": "A rehearsed line on a neutral paper prompt and a second support route chosen aloud or silently.",
+  "safeStop": "Stop when anyone wants to stop. If a real worry comes up, put the activity aside, speak to a trusted adult or use the separately presented official help route.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Print or read the fixed prompt only. Keep no names, answers, messages, stories, notes, identity information or completion record. No form, upload, tracking or sharing is used."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "SRC-04-BILLING",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-offer-terms"
+  ],
+  "url": "https://www.gov.uk/online-and-distance-selling-for-businesses#before-an-order-is-placed",
+  "supportingSection": "GOV.UK · Online and distance selling: Distance selling — Before an order is placed (minimum length, billing period and cancellation conditions). Used as a terms-reading checklist.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Billing and cancellation questions only. No legal claim about a fictional offer."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "3169f0a7250f76ce26ba27c8e74b33b99281fef94d4c0df51270118a9238369a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

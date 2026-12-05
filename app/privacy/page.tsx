@@ -1,0 +1,67 @@
+import React from "react";
+import type { Metadata } from "next";
+import { SiteHeader } from "../../components/SiteHeader";
+import { SiteFooter } from "../../components/SiteFooter";
+import { brand } from "../../lib/brand";
+import { legal, legalReady } from "../../lib/legal";
+
+export const metadata: Metadata = { title: "Privacy notice, in plain English" };
+
+export default function PrivacyPage() {
+  return (
+    <>
+      <SiteHeader descriptor="Privacy" />
+      <main>
+        <section className="section">
+          <div className="container legal-content">
+            {!legalReady() && <p role="status">Draft. These terms are not yet in force.</p>}
+            <h1 className="page-title">Privacy notice, in plain English</h1>
+            <section>
+              <h2>Who is responsible.</h2>
+              <p>{legal.name}, {legal.address}, {legal.supportEmail}. ICO registration: {legal.icoNumber}.</p>
+            </section>
+            <section>
+              <h2>What we hold about you (the adult).</h2>
+              <ul>
+                <li>Your email address, so you can sign in.</li>
+                <li>Your purchase: the amount, the date, the payment provider's reference and whether it was refunded.</li>
+                <li>That you ticked "I am an adult signing in to my own account".</li>
+                <li>Ordinary technical records our hosting keeps for security, such as the time of a request.</li>
+              </ul>
+            </section>
+            <section>
+              <h2>What we never ask for or hold.</h2>
+              <p>A child's name, date of birth, school, photos, messages or account names. Your answers to the questions (age band, phones and apps) and your plan stay in your browser on your device. We cannot see them.</p>
+            </section>
+            <section>
+              <h2>Cookies.</h2>
+              <p>One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. No advertising or tracking cookies.</p>
+            </section>
+            <section>
+              <h2>Why we hold it and the legal basis.</h2>
+              <p>To give you the membership you paid for (contract). To keep payment records the tax rules require (legal obligation). To keep the site secure (legitimate interests). We send no marketing emails.</p>
+            </section>
+            <section>
+              <h2>Who else handles it for us.</h2>
+              <p>Stripe (payments). {legal.hostingProvider} (runs the site). {legal.dataProvider} (holds your account and sends the sign-in email, through {legal.emailSender}). Some of these companies process data outside the UK under the standard safeguards.</p>
+            </section>
+            <section>
+              <h2>How long we keep it.</h2>
+              <p>Your account: until you ask us to delete it, or 24 months after your membership ends. Payment records: six years, as tax rules require.</p>
+            </section>
+            <section>
+              <h2>Your rights.</h2>
+              <p>You can ask to see, correct or delete what we hold, and you can complain to the Information Commissioner's Office (ico.org.uk) if you are unhappy with how we handle it. Email {legal.supportEmail}.</p>
+            </section>
+            <section>
+              <h2>Children.</h2>
+              <p>{brand.name} is for adults. We do not knowingly collect any child's personal data.</p>
+            </section>
+            <p>Account controls let you download your email and purchase details and clear First Phone browser answers and ticks. Account deletion is not automated in this local candidate; required payment and audit records need a separate retention process.</p>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

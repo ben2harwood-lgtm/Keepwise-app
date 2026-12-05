@@ -1,0 +1,114 @@
+{
+  "content": {
+    "id": "CUR-09-L6",
+    "version": 1,
+    "track": 9,
+    "title": "Review without blame",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-09-l6-review-help-and-friction"
+    ],
+    "behaviours": [
+      "Name one benefit, one inconvenience and one adult action, then choose whether to keep, change or stop the trial."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "5-10",
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-09-l6-revisit-and-adult-modelling",
+        "sources": [
+          {
+            "id": "src-09-family-media",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-09-l6-review-help-and-friction",
+        "caseId": "cur-09-l6-practice",
+        "rationale": "The family could keep the quieter meal routine and preserve the needed call through a checked exception, or return to the previous setup. The adult can take responsibility for testing their own exception. The week gives feedback about the routine, with no need to score the family.",
+        "acceptedAlternatives": [
+          "End the trial if the cost is greater than its benefit.",
+          "Mark the result open if it was rarely tried."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Revisit the goal first. Ask what was easier, what got in the way and which adult action helped. A planned game, a work call or simply forgetting the rule can explain a difficult day without labelling anyone.",
+    "Give everyone an option to pass. Choose keep, adjust one detail or end the trial. Adults can say what they will change in their own routine before asking anyone else to change.",
+    "Use what happened to decide the next step. A useful weekday arrangement might need a weekend exception. If there was too little chance to try it, leave the result open or arrange another short check."
+  ],
+  "do": [
+    "Take the fictional example and identify what helped and what was awkward.",
+    "Choose what the adult can do differently and discuss one adjustment or return to the earlier routine.",
+    "Agree a later check if it would help. Store no child statements or explanation for an exception."
+  ],
+  "output": "A review choice and one adult commitment for the family agreement.",
+  "examples": [
+    {
+      "objectiveId": "cur-09-l6-review-help-and-friction",
+      "example": "Sunday worked with devices on charge, but an adult needed their phone near them for a work call on Tuesday.",
+      "feedback": "The family can keep the parts that worked, make room for that exception and choose one action the adult can follow."
+    }
+  ],
+  "activity": "During a seven-day trial, two meals were quieter and an adult missed a needed call once. What would you keep or change, and what can the adult take responsibility for?",
+  "feedback": "The family could keep the quieter meal routine and preserve the needed call through a checked exception, or return to the previous setup. The adult can take responsibility for testing their own exception. The week gives feedback about the routine, with no need to score the family.",
+  "actionId": "action.family-agreement.all",
+  "missionId": "MIS-09-B",
+  "transcript": "Review without blame\n\nRevisit the goal first. Ask what was easier, what got in the way and which adult action helped. A planned game, a work call or simply forgetting the rule can explain a difficult day without labelling anyone.\n\nGive everyone an option to pass. Choose keep, adjust one detail or end the trial. Adults can say what they will change in their own routine before asking anyone else to change.\n\nUse what happened to decide the next step. A useful weekday arrangement might need a weekend exception. If there was too little chance to try it, leave the result open or arrange another short check.\n\nSunday worked with devices on charge, but an adult needed their phone near them for a work call on Tuesday.\nThe family can keep the parts that worked, make room for that exception and choose one action the adult can follow.\n\nDuring a seven-day trial, two meals were quieter and an adult missed a needed call once. What would you keep or change, and what can the adult take responsibility for?\n\nThe family could keep the quieter meal routine and preserve the needed call through a checked exception, or return to the previous setup. The adult can take responsibility for testing their own exception. The week gives feedback about the routine, with no need to score the family.\n\nTry it this way.\n\nTake the fictional example and identify what helped and what was awkward.\n\nChoose what the adult can do differently and discuss one adjustment or return to the earlier routine.\n\nAgree a later check if it would help. Store no child statements or explanation for an exception.\n\nA review choice and one adult commitment for the family agreement.",
+  "print": "Review without blame\n\nRevisit the goal first. Ask what was easier, what got in the way and which adult action helped. A planned game, a work call or simply forgetting the rule can explain a difficult day without labelling anyone.\n\nGive everyone an option to pass. Choose keep, adjust one detail or end the trial. Adults can say what they will change in their own routine before asking anyone else to change.\n\nUse what happened to decide the next step. A useful weekday arrangement might need a weekend exception. If there was too little chance to try it, leave the result open or arrange another short check.\n\nPractice example\n\nSunday worked with devices on charge, but an adult needed their phone near them for a work call on Tuesday.\nThe family can keep the parts that worked, make room for that exception and choose one action the adult can follow.\n\nDuring a seven-day trial, two meals were quieter and an adult missed a needed call once. What would you keep or change, and what can the adult take responsibility for?\n\nCompare your choice\n\nThe family could keep the quieter meal routine and preserve the needed call through a checked exception, or return to the previous setup. The adult can take responsibility for testing their own exception. The week gives feedback about the routine, with no need to score the family.\n\n1. Take the fictional example and identify what helped and what was awkward.\n2. Choose what the adult can do differently and discuss one adjustment or return to the earlier routine.\n3. Agree a later check if it would help. Store no child statements or explanation for an exception.\n\nA review choice and one adult commitment for the family agreement."
+}

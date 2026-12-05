@@ -1,0 +1,31 @@
+{
+  "id": "SRC-11-LOSS",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "contact-payment-provider"
+  ],
+  "url": "https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-lost-money/",
+  "supportingSection": "Trusted bank contact and payment-method-specific routes",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "UK adult practice. See the cited section and the source's geographic conditions."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "942dfa709163d0650f46281e889b882f31e9253b478f747d74f7525528e68005",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Open Government Licence v3.0 except where stated"
+}

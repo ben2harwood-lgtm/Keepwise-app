@@ -1,0 +1,139 @@
+{
+  "content": {
+    "id": "CUR-16-L3",
+    "version": 1,
+    "track": 16,
+    "title": "Preview a consensual permission transition",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-16-l3-objective"
+    ],
+    "behaviours": [
+      "Preview a consensual permission transition and recognise when a specialist support route is appropriate."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I worked through the fictional exercise and can explain what I would check next.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult-only fictional preview of future access. Actual access changes and incident response are outside the scope."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "album-link-access",
+        "sources": [
+          {
+            "id": "src-album-link-access",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "refuge-specialist-support",
+        "sources": [
+          {
+            "id": "src-refuge-specialist-support",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "refuge-setting-change-context",
+        "sources": [
+          {
+            "id": "src-refuge-setting-change-context",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-16-l3-objective",
+        "caseId": "practice-cur-16-l3",
+        "rationale": "A consensual preview identifies authority and effect before any action. Concern that a change could put someone at risk is a reason to pause the exercise and seek specialist support.",
+        "acceptedAlternatives": [
+          "Keep the fictional access unchanged and schedule a mutually agreed review.",
+          "Skip the exercise and use the specialist support signpost if appropriate."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. A competent named safeguarding reviewer must assess the permission-transition wording, consent boundary and current specialist route before publication."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "privacy",
+      "safeguarding",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if the linked sharing controls, format scope or specialist route changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "refuge-national-domestic-abuse-helpline",
+        "url": "https://refuge.org.uk/i-need-help-now/how-we-can-help-you/national-domestic-abuse-helpline/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Specialist domestic abuse support for adults concerned that an account or device change could put someone at risk. Refuge lists its current contact options.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "A consent-based transition starts with the account owner and the people concerned agreeing what should change. Describe the scope, when it ends and what each person expects will happen before making any change.",
+    "Ending a link or invitation can affect future access through that route. Copies already saved are a separate question. A permission card can record that uncertainty.",
+    "If anyone is worried that changing access could put someone at risk, pause before considering changes. Specialist support can help someone think through their options. The support page is listed with this lesson."
+  ],
+  "do": [
+    "Use an invented album that was shared by agreement for a group project. Compare the current audience with the proposed future audience.",
+    "State who owns the album, whether the people concerned agree, which grants and links would be affected and what might already have been copied.",
+    "Choose either a review date or a pause. Keep the preview on paper or in this fictional exercise."
+  ],
+  "output": "A permission preview with the agreed scope, the owner's role, a review point and an unknown.",
+  "examples": [
+    {
+      "objectiveId": "cur-16-l3-objective",
+      "example": "An owner and a volunteer agree that the volunteer's named access ends after a project. Link sharing is also on. The volunteer may already have a copy.",
+      "feedback": "Preview whether anyone with the link would still have a route in, even after the named access ends. Mark saved copies as unknown. Keep the transition a proposal until the people concerned agree and the owner can confirm the relevant setting."
+    }
+  ],
+  "activity": "A participant now says they are worried someone may react badly if changes are made. Choose a next step. You can skip this question.",
+  "feedback": "Pause the proposed change. A specialist support route is appropriate if there is concern about the consequences. This exercise only previews consensual changes to fictional access.",
+  "actionId": "KW127",
+  "missionId": null,
+  "transcript": "Preview a consensual permission transition\n\nA consent-based transition starts with the account owner and the people concerned agreeing what should change. Describe the scope, when it ends and what each person expects will happen before making any change.\n\nEnding a link or invitation can affect future access through that route. Copies already saved are a separate question. A permission card can record that uncertainty.\n\nIf anyone is worried that changing access could put someone at risk, pause before considering changes. Specialist support can help someone think through their options. The support page is listed with this lesson.\n\nWorked example. An owner and a volunteer agree that the volunteer's named access ends after a project. Link sharing is also on. The volunteer may already have a copy.\n\nPreview whether anyone with the link would still have a route in, even after the named access ends. Mark saved copies as unknown. Keep the transition a proposal until the people concerned agree and the owner can confirm the relevant setting.\n\nTry it.\n\nUse an invented album that was shared by agreement for a group project. Compare the current audience with the proposed future audience.\n\nState who owns the album, whether the people concerned agree, which grants and links would be affected and what might already have been copied.\n\nChoose either a review date or a pause. Keep the preview on paper or in this fictional exercise.\n\nA participant now says they are worried someone may react badly if changes are made. Choose a next step. You can skip this question.\n\nFeedback. Pause the proposed change. A specialist support route is appropriate if there is concern about the consequences. This exercise only previews consensual changes to fictional access.\n\nA permission preview with the agreed scope, the owner's role, a review point and an unknown.",
+  "print": "Preview a consensual permission transition\n\nA consent-based transition starts with the account owner and the people concerned agreeing what should change. Describe the scope, when it ends and what each person expects will happen before making any change.\n\nEnding a link or invitation can affect future access through that route. Copies already saved are a separate question. A permission card can record that uncertainty.\n\nIf anyone is worried that changing access could put someone at risk, pause before considering changes. Specialist support can help someone think through their options. The support page is listed with this lesson.\n\nWorked example. An owner and a volunteer agree that the volunteer's named access ends after a project. Link sharing is also on. The volunteer may already have a copy.\n\nPreview whether anyone with the link would still have a route in, even after the named access ends. Mark saved copies as unknown. Keep the transition a proposal until the people concerned agree and the owner can confirm the relevant setting.\n\nTry it.\n\n1. Use an invented album that was shared by agreement for a group project. Compare the current audience with the proposed future audience.\n\n2. State who owns the album, whether the people concerned agree, which grants and links would be affected and what might already have been copied.\n\n3. Choose either a review date or a pause. Keep the preview on paper or in this fictional exercise.\n\nA participant now says they are worried someone may react badly if changes are made. Choose a next step. You can skip this question.\n\nFeedback. Pause the proposed change. A specialist support route is appropriate if there is concern about the consequences. This exercise only previews consensual changes to fictional access.\n\nWhat you can keep. A permission preview with the agreed scope, the owner's role, a review point and an unknown."
+}

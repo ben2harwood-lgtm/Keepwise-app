@@ -1,0 +1,31 @@
+{
+  "id": "src-google-play-subscription-route",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "google-play-subscription-route"
+  ],
+  "url": "https://support.google.com/googleplay/answer/7018481?hl=en-GB",
+  "supportingSection": "Cancel a subscription on the Google Play app",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "google-play",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Subscriptions billed by Google Play for the purchasing account. Separate terms may apply to payment plans."
+      ]
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "60ff02bdea6bb0ebda74e618679b8b12ad25ba446ec06a4f636843f43d5109b4",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}

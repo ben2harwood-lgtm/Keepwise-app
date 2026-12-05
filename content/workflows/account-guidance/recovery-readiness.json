@@ -1,0 +1,52 @@
+{
+  "id": "recovery-readiness",
+  "capabilityId": "KW034",
+  "version": 1,
+  "title": "Prepare to recover an account",
+  "status": "draft",
+  "sources": [
+    {
+      "id": "google-recovery-options",
+      "version": 1
+    }
+  ],
+  "firstStepId": "start",
+  "scope": "Fictional adult-owned personal account. Complete any real action with the provider yourself.",
+  "steps": [
+    {
+      "id": "start",
+      "prompt": "Prepare to recover an account",
+      "choices": [
+        {
+          "id": "recovery-method",
+          "label": "Recovery options",
+          "nextStepId": "recovery-method"
+        },
+        {
+          "id": "where-kept",
+          "label": "Where instructions are kept",
+          "nextStepId": "where-kept"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "recovery-method",
+      "prompt": "Recovery options",
+      "choices": [],
+      "guidance": "Check which provider recovery options are in place and available if your everyday device is lost.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "where-kept",
+      "prompt": "Where instructions are kept",
+      "choices": [],
+      "guidance": "Choose a broad category for where you keep instructions. Leave names, addresses, credentials and codes out of this record.",
+      "completion": "continue-independently",
+      "actionId": null
+    }
+  ]
+}

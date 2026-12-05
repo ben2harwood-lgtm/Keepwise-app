@@ -1,0 +1,135 @@
+{
+  "content": {
+    "id": "MIS-10-A",
+    "version": 1,
+    "track": 10,
+    "title": "Find help without disclosure",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "describe-a-help-route"
+    ],
+    "behaviours": [
+      "A chosen fictional route, a current-source check to make, and a backup role."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-10-L4",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Examples for ages 14–17. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "mis-10-a-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-10-CHILDLINE-BULLYING",
+            "version": 1
+          },
+          {
+            "id": "SRC-10-DFE-TEACHING",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "describe-a-help-route",
+        "caseId": "mis-10-a-practice",
+        "rationale": "A chosen fictional route, a current-source check to make, and a backup role.",
+        "acceptedAlternatives": [
+          "Read the case silently or ask someone to read it aloud.",
+          "Point to a trusted adult card if looking up information feels unclear.",
+          "Name the card and its purpose without navigating, or pass.",
+          "Finish with ‘I’m still deciding which route fits.’"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing.",
+      "Blocked specialist passage: live intake, current case routing, age and locale eligibility, contact details and incident instructions."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "mis-10-a-rehearse",
+  "steps": [
+    {
+      "id": "choose-case",
+      "instruction": "Use this fictional card: A club member asks where they could learn about support after being mocked online.",
+      "alternative": "Read the case silently or ask someone to read it aloud."
+    },
+    {
+      "id": "pick-route",
+      "instruction": "Compare the paper options: the club app’s fictional ‘Report a post’ menu and Childline’s UK ‘Bullying and cyberbullying’ information page. Choose the card for learning about support.",
+      "alternative": "Point to a trusted adult card if looking up information feels unclear."
+    },
+    {
+      "id": "rehearse",
+      "instruction": "On paper, follow the heading ‘Bullying and cyberbullying’ to ‘Get support from someone you trust’. Check what this heading offers and end at the heading.",
+      "alternative": "Name the card and its purpose without navigating, or pass."
+    },
+    {
+      "id": "privacy",
+      "instruction": "Pick a backup if the information looks out of date: ask a trusted adult role for help finding a current information page.",
+      "alternative": "Finish with ‘I’m still deciding which route fits.’"
+    }
+  ],
+  "expectedOutput": "A chosen fictional route, a current-source check to make, and a backup role.",
+  "safeStop": "Stop before any contact form or account action. Use the printed route or end the activity with the choice open.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Use only the fictional example. Speak or point to a ready-made choice. Keep no stories, names, school details, messages, images or answers in the activity."
+}

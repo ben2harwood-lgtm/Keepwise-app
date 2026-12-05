@@ -1,0 +1,21 @@
+{
+  "capabilityId": "KW117",
+  "lab": 14,
+  "version": 1,
+  "locale": "en-GB",
+  "variant": "younger-together",
+  "ageBands": ["5-10"],
+  "status": "held",
+  "holds": ["A7 child version. G-REVIEWER requires competent safeguarding and age-appropriate education review."],
+  "reviews": [],
+  "practice": {
+    "prompt": "A pretend robot tells Ari it likes hearing Ari's stories. Then it shows a button for more stories that cost money. Ari has already finished the story. What could Ari do?",
+    "choices": [
+      {"text": "Tap the paid button because the robot sounded kind", "feedback": "A kind-sounding line is part of the app. Ari can leave the button alone."},
+      {"text": "Close the app and show the finished story to a grown-up Ari knows", "feedback": "Ari can share the story with a real person and decide together whether any help is still needed."}
+    ],
+    "freshExample": "A pretend drawing helper says Sam should show a drawing only to the helper. Sam can close it and choose a grown-up to talk to.",
+    "boundary": "Use the helper for one drawing idea, then finish the drawing away from it.",
+    "exit": "Close it and ask a grown-up you trust to talk through what appeared."
+  }
+}

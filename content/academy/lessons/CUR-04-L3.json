@@ -1,0 +1,180 @@
+{
+  "content": {
+    "id": "CUR-04-L3",
+    "version": 1,
+    "track": 4,
+    "title": "QR codes before opening",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "c04-inspect-before-opening",
+      "c04-name-what-is-unknown",
+      "c04-choose-independent-route"
+    ],
+    "behaviours": [
+      "Decode the supplied plain-text training grid or use its equivalent decoded text.",
+      "Compare the printed claim with the decoded action.",
+      "Choose an alternate provider route if the preview is unavailable or mismatched."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-04-L2",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The learner inspected the supplied code or matching text and chose the next step.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
+          "Use only the supplied training QR or its text. No device, app or external service is required for the text alternative.",
+          "Reporting routes apply only in the stated UK jurisdictions."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c04-qr-preview-actions",
+        "sources": [
+          {
+            "id": "SRC-04-QR",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-QR-PREVIEW",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-qr-alternate-route",
+        "sources": [
+          {
+            "id": "SRC-04-QR",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-QR-PREVIEW",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "CUR-04-L3",
+        "version": 1
+      },
+      "inputs": [
+        "adult-role",
+        "requested-activity",
+        "en-gb"
+      ],
+      "rationale": "Use this record’s authored adult version when the learner chooses qr codes before opening. Selection uses the activity and declared locale.",
+      "fallback": "Offer the read-aloud or text-only practice. For a different audience or locale, pause and use applicable resources with an adult or facilitator."
+    },
+    "assessments": [
+      {
+        "objectiveId": "c04-inspect-before-opening",
+        "caseId": "c04-l3-menu",
+        "rationale": "Seeing plain decoded text or using the equivalent transcript supplies the same information for the decision.",
+        "acceptedAlternatives": [
+          "Decode the supplied grid using a text-only preview.",
+          "Read aloud or listen to the exact decoded text."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-name-what-is-unknown",
+        "caseId": "c04-l3-menu",
+        "rationale": "Menu and payment are different purposes. Mismatch prompts a check and leaves origin unknown.",
+        "acceptedAlternatives": [
+          "Point out the mismatch.",
+          "Say ‘I can’t tell why this says pay’."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-choose-independent-route",
+        "caseId": "c04-l3-menu",
+        "rationale": "Staff or a known menu route is independent of the printed code.",
+        "acceptedAlternatives": [
+          "Ask staff for the paper menu.",
+          "Use the venue’s usual menu route."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck mapped sections and routes on source or provider change and by the review date. Reassess all exercises and derivatives when their source record changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "SIM-04-C",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Treat choices as session-only. Clear them on exit or reset. Keep any optional paper output with the adult.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A QR code is a picture that carries information. A reader may show text or propose an action such as opening a web page. This activity uses a supplied code that contains plain text only.",
+    "Separate the label from what the reader shows. A card can say “View menu” even when the result proposes a payment. If a reader cannot show you the proposed action without starting it, use another way to reach the service.",
+    "For a real menu, staff or the restaurant’s own usual menu route can help. If a preview is missing or mismatched, you can leave the request undecided while you ask."
+  ],
+  "do": [
+    "Use a QR reader with a text-only preview on the supplied print card, or ask for the same decoded words to be read aloud: “Pay example: cashier dot invalid”.",
+    "Compare the two purposes. Say what the card promises, what the decoded words propose, and how you could get the menu another way."
+  ],
+  "output": "A practice note with three entries: advertised purpose, decoded purpose, alternate menu route.",
+  "examples": [
+    {
+      "objectiveId": "c04-name-what-is-unknown",
+      "example": "The cardboard display says “View menu”. The readable preview says “Pay example: cashier dot invalid”. What can you infer?",
+      "feedback": "The two purposes differ. The preview gives a reason to stop and ask. It cannot tell you who placed the code."
+    },
+    {
+      "objectiveId": "c04-choose-independent-route",
+      "example": "Your reader gives a single Open button and shows no text. How could you get the menu?",
+      "feedback": "Ask for the paper menu or use the normal venue page. The audio and text versions give the same information for practice."
+    }
+  ],
+  "activity": "The display label reads “View menu”. Decode the supplied card, or take the text route: “Pay example: cashier dot invalid”. Choose A. Continue as if it is a menu. B. Point out the difference and ask staff for a menu. C. Conclude every QR menu is deceptive.",
+  "feedback": "B fits the evidence. The decoded words propose payment, while the card promises a menu. Either an independent staff check or a paper menu is a useful next step. Leave the origin unresolved.",
+  "actionId": null,
+  "missionId": "MIS-04-B",
+  "transcript": "QR codes before opening\n\nFictional practice. Read or listen at your pace. You can pause, skip or retry. Choose or say an option. Use the examples supplied.\n\nA QR code is a picture that carries information. A reader may show text or propose an action such as opening a web page. This activity uses a supplied code that contains plain text only.\n\nSeparate the label from what the reader shows. A card can say “View menu” even when the result proposes a payment. If a reader cannot show you the proposed action without starting it, use another way to reach the service.\n\nFor a real menu, staff or the restaurant’s own usual menu route can help. If a preview is missing or mismatched, you can leave the request undecided while you ask.\n\nTry it. The display label reads “View menu”. Decode the supplied card, or take the text route: “Pay example: cashier dot invalid”. Choose A. Continue as if it is a menu. B. Point out the difference and ask staff for a menu. C. Conclude every QR menu is deceptive.\n\nPause here to choose.\n\nFeedback. B fits the evidence. The decoded words propose payment, while the card promises a menu. Either an independent staff check or a paper menu is a useful next step. Leave the origin unresolved.\n\nAnother example. The cardboard display says “View menu”. The readable preview says “Pay example: cashier dot invalid”. What can you infer? Pause here. The two purposes differ. The preview gives a reason to stop and ask. It cannot tell you who placed the code.\n\nAnother example. Your reader gives a single Open button and shows no text. How could you get the menu? Pause here. Ask for the paper menu or use the normal venue page. The audio and text versions give the same information for practice.\n\nUse a QR reader with a text-only preview on the supplied print card, or ask for the same decoded words to be read aloud: “Pay example: cashier dot invalid”.\n\nCompare the two purposes. Say what the card promises, what the decoded words propose, and how you could get the menu another way.\n\nTake away. A practice note with three entries: advertised purpose, decoded purpose, alternate menu route.\n\nShort read. Read what the code proposes before opening anything. If it differs from the sign, get the menu another way.",
+  "print": "QR codes before opening\n\nCUR-04-L3 · v1 · 27 November 2026\n\nFictional practice. Cover the feedback until you have chosen.\n\nShort read. Read what the code proposes before opening anything. If it differs from the sign, get the menu another way.\n\nA QR code is a picture that carries information. A reader may show text or propose an action such as opening a web page. This activity uses a supplied code that contains plain text only.\n\nSeparate the label from what the reader shows. A card can say “View menu” even when the result proposes a payment. If a reader cannot show you the proposed action without starting it, use another way to reach the service.\n\nFor a real menu, staff or the restaurant’s own usual menu route can help. If a preview is missing or mismatched, you can leave the request undecided while you ask.\n\nActivity. The display label reads “View menu”. Decode the supplied card, or take the text route: “Pay example: cashier dot invalid”. Choose A. Continue as if it is a menu. B. Point out the difference and ask staff for a menu. C. Conclude every QR menu is deceptive.\n\nUse a QR reader with a text-only preview on the supplied print card, or ask for the same decoded words to be read aloud: “Pay example: cashier dot invalid”.\n\nCompare the two purposes. Say what the card promises, what the decoded words propose, and how you could get the menu another way.\n\nAnother example. The cardboard display says “View menu”. The readable preview says “Pay example: cashier dot invalid”. What can you infer?\n\nAnother example. Your reader gives a single Open button and shows no text. How could you get the menu?\n\nTraining card. This supplied grid represents a fictional menu card. If you have a preview-only reader for a printed QR, you may use it on this supplied code. If your reader cannot show text before acting, use the text route. The exact decoded plain text appears in the text route. If the grid is stretched or difficult to read, choose the text route.\n███████░█░█░█░░░░██░░░███████\n█░░░░░█░░░░██░░░██░██░█░░░░░█\n█░███░█░░██░░█░████░█░█░███░█\n█░███░█░█░░░░░███░█░░░█░███░█\n█░███░█░████░██░█░░░░░█░███░█\n█░░░░░█░█░██░███░░░██░█░░░░░█\n███████░█░█░█░█░█░█░█░███████\n░░░░░░░░█░█░░░█░░█░░░░░░░░░░░\n█░░░█░███░░░░█████████████░░█\n░█░░█░░██░███░░░░░█░█░█░███░█\n██░██░█░██░░████░█░░░████░░██\n░██░██░██░█░░█░███░█░█████░░█\n░░█░█░██░░░░██░░░█░█░█░█░█░░█\n░░░░░░░██░█████░███░░░█░█░███\n██░██████░█░█░░░██░░███░░█░░█\n██░█░█░███░░░░█░░██░█░░░░█░░█\n░██░█░██░█░░████░█░███░░░░░░░\n█░░█░█░█░░██░░░░░██░░░████░░█\n░░░░███░░░██░████░█░████░░░░█\n░░░░░█░██░░███░█░█░░░░█░██░██\n█████░████░░██░░░█░░██████░░░\n░░░░░░░░███░█████░░██░░░████░\n███████░█░░██░░█░░███░█░██░░█\n█░░░░░█░░██░░░████░██░░░██░██\n█░███░█░█░██████░█░███████░░░\n█░███░█░░█░░█░░██░████░░░░░░█\n█░███░█░░░░█░█████░░█░░░░█░██\n█░░░░░█░░░██░███░██░████░█░██\n███████░█░█░░░██░█░░███░█░░█░\n\nFeedback. B fits the evidence. The decoded words propose payment, while the card promises a menu. Either an independent staff check or a paper menu is a useful next step. Leave the origin unresolved.\n\nThe two purposes differ. The preview gives a reason to stop and ask. It cannot tell you who placed the code.\n\nAsk for the paper menu or use the normal venue page. The audio and text versions give the same information for practice.\n\nTake away. A practice note with three entries: advertised purpose, decoded purpose, alternate menu route.\n\nNext practice. Trusted routes preparation.\n\nFor corrections, use the current version of this activity."
+}

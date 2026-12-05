@@ -1,0 +1,32 @@
+{
+  "id": "SRC-11-SCOTLAND",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "report-scotland",
+    "prepare-private-notes"
+  ],
+  "url": "https://www.mygov.scot/online-safety/report-online-crime-to-police",
+  "supportingSection": "Non-emergency reporting to Police Scotland",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-03-26",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "Police Scotland, for non-emergency reporting under the Scottish route."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "2b2e9fb1b661b3ebccabddc75ca16c3e9339f34151d26e514a6e8ef708d76456",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Open Government Licence v3.0 except where stated"
+}

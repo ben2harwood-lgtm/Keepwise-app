@@ -1,0 +1,28 @@
+{
+  "id": "t12-chromeos-update-policy",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "t12-chromeos-update-months"
+  ],
+  "url": "https://support.google.com/chrome/a/answer/6220366?hl=en-GB",
+  "supportingSection": "Google approved ChromeOS devices, Acer rows: CP514-1H June 2031, CP514-3H June 2032, D651N August 2023, CP311-1H June 2027 with extended-update opt-in required. Dates are month-level.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "chromeos",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "d665491469bd917f60d96bd32f5a9fe760dd88b34ec4bfbdc2c9d151d8164207",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No source material bundled."
+}

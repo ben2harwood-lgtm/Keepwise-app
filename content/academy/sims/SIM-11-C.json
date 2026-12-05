@@ -1,0 +1,282 @@
+{
+  "content": {
+    "id": "SIM-11-C",
+    "version": 1,
+    "track": 11,
+    "title": "A service promises a refund",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "SIM-11-C.choose-the-original-route"
+    ],
+    "behaviours": [
+      "Choose original-provider or official support after an unexpected refund pitch."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed a fictional decision path and saw its written feedback.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "recovery-fees",
+        "sources": [
+          {
+            "id": "SRC-11-RECOVERY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "keep-credentials-private",
+        "sources": [
+          {
+            "id": "SRC-11-SECRETS",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "contact-payment-provider",
+        "sources": [
+          {
+            "id": "SRC-11-BANK",
+            "version": 1
+          },
+          {
+            "id": "SRC-11-LOSS",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "report-england-wales-ni",
+        "sources": [
+          {
+            "id": "SRC-11-REPORT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "report-scotland",
+        "sources": [
+          {
+            "id": "SRC-11-SCOTLAND",
+            "version": 1
+          },
+          {
+            "id": "SRC-11-REPORT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "SIM-11-C.choose-the-original-route",
+        "caseId": "SIM-11-C.refund-pitch",
+        "rationale": "An upfront recovery fee after a fictional loss calls for a pause and an independent official route.",
+        "acceptedAlternatives": [
+          "Contact the original payment provider directly.",
+          "Use the appropriate official reporting service and leave the offer unresolved."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck official links and jurisdiction routing monthly and after a provider or reporting change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "bank-provider",
+        "url": "https://stopthinkfraud.campaign.gov.uk/reporting-fraud/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For suspected money loss or payment-account access, use a known route direct to the bank or payment provider.",
+        "free": true
+      },
+      {
+        "id": "shared-information",
+        "url": "https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "If you have already shared sensitive information, use the official guidance for the type of information involved.",
+        "free": true
+      },
+      {
+        "id": "report-fraud",
+        "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For suspected fraud in England, Wales or Northern Ireland. Scotland routes to Police Scotland.",
+        "free": true
+      },
+      {
+        "id": "police-scotland",
+        "url": "https://www.mygov.scot/online-safety/report-online-crime-to-police",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For a Scottish non-emergency fraud report, call Police Scotland on 101.",
+        "free": true
+      }
+    ]
+  },
+  "startNodeId": "pitch",
+  "nodes": [
+    {
+      "id": "pitch",
+      "prompt": "After a fictional scam, a caller says its recovery service can get every penny back if you pay a release fee. It already knows which transaction you are worried about. What is your next step?",
+      "choices": [
+        {
+          "id": "fee",
+          "text": "Pay the release fee",
+          "feedback": "An upfront recovery charge calls for a pause. Contact the original provider using details you obtain separately.",
+          "nextNodeId": "reroute",
+          "rationale": "The promise and knowledge of a transaction do not establish the caller's identity.",
+          "kind": "repair"
+        },
+        {
+          "id": "official",
+          "text": "Use the original provider or official reporting route",
+          "feedback": "You can leave the pitch unanswered and reach the relevant organisation independently.",
+          "nextNodeId": "next",
+          "rationale": "The original provider and the official reporting service have routes separate from the caller.",
+          "kind": "preferred"
+        },
+        {
+          "id": "secrets",
+          "text": "Give the caller a password to confirm who I am",
+          "feedback": "Keep credentials private. If information was already shared in real life, use the provider's and the government's official guidance.",
+          "nextNodeId": "reroute",
+          "rationale": "A private credential cannot establish who is on the other end.",
+          "kind": "repair"
+        },
+        {
+          "id": "none",
+          "text": "Assume all support is fraudulent and give up",
+          "feedback": "It is reasonable to step away from the call. Support remains accessible through your payment provider or an official reporting service.",
+          "nextNodeId": "reroute",
+          "rationale": "One suspicious route leaves independent support options open.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "next",
+      "prompt": "The original payment provider is available through a known route. The caller is still asking for a response.",
+      "choices": [
+        {
+          "id": "direct",
+          "text": "Speak to the original provider directly",
+          "feedback": "Explain what happened through the official route. Your provider can explain its process.",
+          "nextNodeId": "complete",
+          "rationale": "The provider can discuss its process without relying on the recovery offer.",
+          "kind": "preferred"
+        },
+        {
+          "id": "report",
+          "text": "Use the applicable official fraud reporting route",
+          "feedback": "Use Report Fraud for England, Wales or Northern Ireland, or Police Scotland in Scotland. Contact the payment provider promptly if money or account access is at risk.",
+          "nextNodeId": "help",
+          "rationale": "Provider action and reporting are separate.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "reroute",
+      "prompt": "The fee and credentials are still private in this exercise. Which route could you choose now?",
+      "choices": [
+        {
+          "id": "provider",
+          "text": "Find the known payment provider route",
+          "feedback": "Reach the payment provider through its own site, app or known number.",
+          "nextNodeId": "complete",
+          "rationale": "This route is independent of the unsolicited caller.",
+          "kind": "preferred"
+        },
+        {
+          "id": "route",
+          "text": "Find the official reporting route for my jurisdiction",
+          "feedback": "Use the official reporting guidance. In a real loss, also contact the payment provider promptly.",
+          "nextNodeId": "help",
+          "rationale": "Reporting is available even when the recovery offer has been abandoned.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "complete",
+      "prompt": "Original provider chosen",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You kept the credentials private and chose a route independent of the pitch.",
+      "assetIds": []
+    },
+    {
+      "id": "help",
+      "prompt": "Official route chosen",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "The exercise ends here. Use the source and help links for the relevant route if this resembles a real concern.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "complete",
+    "help"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional text-only practice. You can skip or stop. If the topic feels close to a real situation, use the official route instead of entering details."
+}

@@ -1,0 +1,115 @@
+{
+  "content": {
+    "id": "CUR-02-L4",
+    "version": 1,
+    "track": 2,
+    "title": "Keep personal information out",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-02-L4-OBJ"
+    ],
+    "behaviours": [
+      "Retain useful task constraints while removing unnecessary identifying details and secrets."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "The adult has practised the named skill with the supplied example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "AI-USE-MINIMISE-IDENTIFIERS",
+        "sources": [
+          {
+            "id": "SRC-02-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-02-L4-OBJ",
+        "caseId": "CUR-02-L4-TRANSFER",
+        "rationale": "Keep journey length and weather. Leave out the address and recovery code. An offline list can use the same two constraints.",
+        "acceptedAlternatives": [
+          "Use an offline checklist.",
+          "Generalise the route to the journey length and keep the real route private."
+        ],
+        "permitsUncertainty": false,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication",
+      "privacy"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-02-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Start with what you want the tool to help you do. For a practice task, use invented examples and only the broad constraints the activity needs.",
+    "Names, exact addresses, health details, account credentials and private messages can expose personal information. A generic task can often be done offline or with a prompt containing only ordinary activity constraints."
+  ],
+  "do": [
+    "Read or say the cleaned sample aloud. ‘Suggest three indoor activities that take 20 minutes and use paper and pencils.’",
+    "Choose one privacy rule for the practice card."
+  ],
+  "output": "A fictional prompt reduced to the information needed for the activity.",
+  "examples": [
+    {
+      "objectiveId": "CUR-02-L4-OBJ",
+      "example": "A fictional draft asks for indoor activities on a rainy day and adds placeholders for a street address, a diagnosis and an account passcode.",
+      "feedback": "Indoor, rainy weather and the materials available help choose activities. The address, diagnosis and passcode can be removed entirely."
+    }
+  ],
+  "activity": "Choose the useful pieces for a 20-minute activity using paper and pencils. The sample also includes a name, a contact number and copies of messages.",
+  "feedback": "Keep 20 minutes, paper and pencils. Leave out the name, number and messages. You can also list three ideas on paper and pick one yourself.",
+  "actionId": null,
+  "missionId": "MIS-02-A",
+  "transcript": "Start with what you want the tool to help you do. For a practice task, use invented examples and only the broad constraints the activity needs.\n\nNames, exact addresses, health details, account credentials and private messages can expose personal information. A generic task can often be done offline or with a prompt containing only ordinary activity constraints.\n\nFirst example. A fictional draft asks for indoor activities on a rainy day and adds placeholders for a street address, a diagnosis and an account passcode.\n\nIndoor, rainy weather and the materials available help choose activities. The address, diagnosis and passcode can be removed entirely.\n\nYour turn. Choose the useful pieces for a 20-minute activity using paper and pencils. The sample also includes a name, a contact number and copies of messages.\n\nPause to decide. Keep 20 minutes, paper and pencils. Leave out the name, number and messages. You can also list three ideas on paper and pick one yourself.\n\nTake one action. Read or say the cleaned sample aloud. ‘Suggest three indoor activities that take 20 minutes and use paper and pencils.’ Choose one privacy rule for the practice card.",
+  "print": "Keep personal information out\n\nStart with what you want the tool to help you do. For a practice task, use invented examples and only the broad constraints the activity needs.\n\nNames, exact addresses, health details, account credentials and private messages can expose personal information. A generic task can often be done offline or with a prompt containing only ordinary activity constraints.\n\nFirst example. A fictional draft asks for indoor activities on a rainy day and adds placeholders for a street address, a diagnosis and an account passcode.\n\nIndoor, rainy weather and the materials available help choose activities. The address, diagnosis and passcode can be removed entirely.\n\nYour turn. Choose the useful pieces for a 20-minute activity using paper and pencils. The sample also includes a name, a contact number and copies of messages.\n\nAfter you decide. Keep 20 minutes, paper and pencils. Leave out the name, number and messages. You can also list three ideas on paper and pick one yourself.\n\nPractical action. Read or say the cleaned sample aloud. ‘Suggest three indoor activities that take 20 minutes and use paper and pencils.’ Choose one privacy rule for the practice card.\n\nTakeaway. A fictional prompt reduced to the information needed for the activity.\n\nTry a fresh example another day. An invented packing-list prompt includes journey length, expected weather, an exact address and an account recovery code. Choose what a packing list needs.\n\nCheck your reasoning after you decide. Keep journey length and weather. Leave out the address and recovery code. An offline list can use the same two constraints."
+}

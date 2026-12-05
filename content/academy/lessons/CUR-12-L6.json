@@ -1,0 +1,113 @@
+{
+  "content": {
+    "id": "CUR-12-L6",
+    "version": 1,
+    "track": 12,
+    "title": "Rehearse reviewing and ending helper access",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-12-L6.end-the-chosen-scope"
+    ],
+    "behaviours": [
+      "Explain how to end a sample grant and distinguish a future access check from previously seen material."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed the fictional practice and explained one next step.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise.",
+          "Use the supplied paper example. Real accounts, messages, passwords and codes stay outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "choice-and-privacy",
+        "sources": [
+          {
+            "id": "SRC-12-CONSENT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-12-L6.end-the-chosen-scope",
+        "caseId": "CUR-12-L6.one-task-finished",
+        "rationale": "Follow the adult's choice to end the role. The after-state tells you what this paper example shows about a new attempt. Earlier copies need a separate conversation.",
+        "acceptedAlternatives": [
+          "If the role has already ended in the fixture, confirm the after-state together.",
+          "If real service behaviour is unclear, check the official help route before any new sharing."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "W22 holds real adult sharing. Before publication as a feature walkthrough, establish exact privacy, identity, expiry and revocation behaviour with reviewed synthetic-account evidence."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Review after the W22 privacy design and synthetic grant tests are available.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Ask whether help is still wanted and whether the original reason still applies. If the adult wants to stop, rehearse ending the selected role on paper.",
+    "Use separate parts of the paper exercise for a future access attempt and material already seen. In the fixture, after the adult ends the role, the helper card shows ‘Access ended’. The fixture says nothing about what a helper may remember or have copied.",
+    "For future use on an actual service, check its own instructions for ending sharing and how it shows that the change took effect. If unsure, keep sharing paused and seek official guidance."
+  ],
+  "do": [
+    "Read the adult's decision aloud. Change the state in the fixture and repeat the helper's earlier attempt to see the same card.",
+    "Say which result is shown in the fixture and which questions about previous copies would remain."
+  ],
+  "output": "An end decision and a fictional before-and-after access check.",
+  "examples": [
+    {
+      "objectiveId": "CUR-12-L6.end-the-chosen-scope",
+      "example": "The original setup task is finished. The fictional helper still has the original invitation card, and the adult says they want the help to end.",
+      "feedback": "Follow the adult's choice to end the role. The after-state tells you what this paper example shows about a new attempt. Earlier copies need a separate conversation."
+    }
+  ],
+  "activity": "Choose between leaving the role open for convenience, asking the adult to repeat the choice later or ending the role in the fixture now and checking a new attempt.",
+  "feedback": "Follow the adult's choice to end the role. The after-state tells you what this paper example shows about a new attempt. Earlier copies need a separate conversation.",
+  "actionId": "academy.limited-helper-rehearsal",
+  "missionId": "MIS-12-A",
+  "transcript": "Rehearse reviewing and ending helper access\n\nAsk whether help is still wanted and whether the original reason still applies. If the adult wants to stop, rehearse ending the selected role on paper.\n\nUse separate parts of the paper exercise for a future access attempt and material already seen. In the fixture, after the adult ends the role, the helper card shows ‘Access ended’. The fixture says nothing about what a helper may remember or have copied.\n\nFor future use on an actual service, check its own instructions for ending sharing and how it shows that the change took effect. If unsure, keep sharing paused and seek official guidance.\n\nExample. The original setup task is finished. The fictional helper still has the original invitation card, and the adult says they want the help to end.\n\nPractice. Choose between leaving the role open for convenience, asking the adult to repeat the choice later or ending the role in the fixture now and checking a new attempt.\n\nFeedback. Follow the adult's choice to end the role. The after-state tells you what this paper example shows about a new attempt. Earlier copies need a separate conversation.\n\nTry it. Read the adult's decision aloud. Change the state in the fixture and repeat the helper's earlier attempt to see the same card. Say which result is shown in the fixture and which questions about previous copies would remain.\n\nOutput. An end decision and a fictional before-and-after access check.",
+  "print": "Rehearse reviewing and ending helper access\n\nIdea. Ask whether help is still wanted and whether the original reason still applies. If the adult wants to stop, rehearse ending the selected role on paper. Use separate parts of the paper exercise for a future access attempt and material already seen. In the fixture, after the adult ends the role, the helper card shows ‘Access ended’. The fixture says nothing about what a helper may remember or have copied. For future use on an actual service, check its own instructions for ending sharing and how it shows that the change took effect. If unsure, keep sharing paused and seek official guidance.\n\nExample. The original setup task is finished. The fictional helper still has the original invitation card, and the adult says they want the help to end.\n\nPractice. Choose between leaving the role open for convenience, asking the adult to repeat the choice later or ending the role in the fixture now and checking a new attempt.\n\n1. Read the adult's decision aloud. Change the state in the fixture and repeat the helper's earlier attempt to see the same card.\n\n2. Say which result is shown in the fixture and which questions about previous copies would remain.\n\nCheck your answer. Follow the adult's choice to end the role. The after-state tells you what this paper example shows about a new attempt. Earlier copies need a separate conversation.\n\nOutput. An end decision and a fictional before-and-after access check."
+}

@@ -1,0 +1,316 @@
+{
+  "content": {
+    "id": "SIM-04-C",
+    "version": 1,
+    "track": 4,
+    "title": "QR menu or payment request",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "c04-inspect-before-opening",
+      "c04-choose-independent-route",
+      "c04-name-what-is-unknown",
+      "c04-choose-when-to-seek-help"
+    ],
+    "behaviours": [
+      "Compare a printed menu claim with the proposed action in a decoded preview.",
+      "Choose an alternate venue route.",
+      "Accept an unreadable, unresolved or benign code without inferring the status of other codes.",
+      "Ask staff for help when the preview does not fit the purpose."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-04-L3",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The learner compared purposes and chose how to check or obtain the menu. No payment or verification receipt is produced.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
+          "Fictional QR encoded as a non-link plain-text training grid and matching preview. Runtime visual rendering still needs checking.",
+          "Reporting routes apply only in the stated UK jurisdictions."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c04-qr-preview-actions",
+        "sources": [
+          {
+            "id": "SRC-04-QR",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-QR-PREVIEW",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-qr-alternate-route",
+        "sources": [
+          {
+            "id": "SRC-04-QR",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-QR-PREVIEW",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "SIM-04-C",
+        "version": 1
+      },
+      "inputs": [
+        "adult-role",
+        "requested-activity",
+        "en-gb"
+      ],
+      "rationale": "Use this record’s authored adult version when the learner chooses qr menu or payment request. Selection uses the activity and declared locale.",
+      "fallback": "Offer the read-aloud or text-only practice. For a different audience or locale, pause and use applicable resources with an adult or facilitator."
+    },
+    "assessments": [
+      {
+        "objectiveId": "c04-inspect-before-opening",
+        "caseId": "qr-preview",
+        "rationale": "The fictionally labelled menu code decodes to a plain-text payment example, so the purposes differ.",
+        "acceptedAlternatives": [
+          "Inspect the decoded text.",
+          "Have the same text read aloud."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "c04-inspect-before-opening"
+      },
+      {
+        "objectiveId": "c04-choose-independent-route",
+        "caseId": "qr-check",
+        "rationale": "Staff or a menu from the usual venue route can answer the question separately.",
+        "acceptedAlternatives": [
+          "Ask for the paper menu.",
+          "Ask staff which code they use."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-name-what-is-unknown",
+        "caseId": "qr-check",
+        "rationale": "A known staff answer applies to the particular replacement card, while the original can stay unresolved.",
+        "acceptedAlternatives": [
+          "Leave the original code unused.",
+          "Say there was not enough information to identify the original."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-choose-when-to-seek-help",
+        "caseId": "qr-repair",
+        "rationale": "Ask staff or someone you trust for a usable alternative when you cannot preview.",
+        "acceptedAlternatives": [
+          "Ask staff.",
+          "Choose the paper menu and skip the scan."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck mapped sections and routes on source or provider change and by the review date. Reassess all exercises and derivatives when their source record changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-04-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Treat choices as session-only. Clear them on exit or reset. Keep any optional paper output with the adult.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "qr-start",
+  "nodes": [
+    {
+      "id": "qr-start",
+      "prompt": "A display in a fictional café says “View menu”. Pick how you would check the training card. The supplied grid encodes plain text. It has no link or payment action. For text-only or read-aloud practice, skip the grid and choose the text preview below.\n███████░█░█░█░░░░██░░░███████\n█░░░░░█░░░░██░░░██░██░█░░░░░█\n█░███░█░░██░░█░████░█░█░███░█\n█░███░█░█░░░░░███░█░░░█░███░█\n█░███░█░████░██░█░░░░░█░███░█\n█░░░░░█░█░██░███░░░██░█░░░░░█\n███████░█░█░█░█░█░█░█░███████\n░░░░░░░░█░█░░░█░░█░░░░░░░░░░░\n█░░░█░███░░░░█████████████░░█\n░█░░█░░██░███░░░░░█░█░█░███░█\n██░██░█░██░░████░█░░░████░░██\n░██░██░██░█░░█░███░█░█████░░█\n░░█░█░██░░░░██░░░█░█░█░█░█░░█\n░░░░░░░██░█████░███░░░█░█░███\n██░██████░█░█░░░██░░███░░█░░█\n██░█░█░███░░░░█░░██░█░░░░█░░█\n░██░█░██░█░░████░█░███░░░░░░░\n█░░█░█░█░░██░░░░░██░░░████░░█\n░░░░███░░░██░████░█░████░░░░█\n░░░░░█░██░░███░█░█░░░░█░██░██\n█████░████░░██░░░█░░██████░░░\n░░░░░░░░███░█████░░██░░░████░\n███████░█░░██░░█░░███░█░██░░█\n█░░░░░█░░██░░░████░██░░░██░██\n█░███░█░█░██████░█░███████░░░\n█░███░█░░█░░█░░██░████░░░░░░█\n█░███░█░░░░█░█████░░█░░░░█░██\n█░░░░░█░░░██░███░██░████░█░██\n███████░█░█░░░██░█░░███░█░░█░",
+      "choices": [
+        {
+          "id": "qr-read-preview",
+          "text": "View the decoded text preview.",
+          "feedback": "This supplies exactly the information a preview reader would show for the training card.",
+          "nextNodeId": "qr-preview",
+          "rationale": "Inspection or equivalent text preview separates looking from acting.",
+          "kind": "preferred"
+        },
+        {
+          "id": "qr-ask-staff",
+          "text": "Ask staff to show me the menu.",
+          "feedback": "That is a separate route and avoids taking any action through the card.",
+          "nextNodeId": "qr-check",
+          "rationale": "Offers an accessible alternative to scanning.",
+          "kind": "alternative"
+        },
+        {
+          "id": "qr-open-first",
+          "text": "Choose to open what the code offers before reading it.",
+          "feedback": "Nothing opens in the exercise. In a real setting, you can inspect the proposed action first or use another route.",
+          "nextNodeId": "qr-repair",
+          "rationale": "Repairs the choice to launch without seeing what it does.",
+          "kind": "repair"
+        },
+        {
+          "id": "qr-reject-every",
+          "text": "Decide every menu code is deceptive.",
+          "feedback": "Some venues really use codes for menus. This card’s purpose can still be checked on its own.",
+          "nextNodeId": "qr-repair",
+          "rationale": "Repairs overgeneralising from an ambiguous cue.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "qr-repair",
+      "prompt": "You can change course. If you cannot inspect the result, choose a source that does not depend on the code.",
+      "choices": [
+        {
+          "id": "qr-repair-preview",
+          "text": "Read the text preview before deciding.",
+          "feedback": "You get the same words as someone who decoded the card.",
+          "nextNodeId": "qr-preview",
+          "rationale": "Offers equivalent visual or spoken information.",
+          "kind": "preferred"
+        },
+        {
+          "id": "qr-repair-help",
+          "text": "Ask staff for an accessible menu instead.",
+          "feedback": "You can meet your original need without solving who placed the code.",
+          "nextNodeId": "qr-help",
+          "rationale": "Provides a meaningful exit and alternative route.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "qr-preview",
+      "prompt": "The display said “View menu”. The decoded plain text is “Pay example: cashier dot invalid”. What do you notice?",
+      "choices": [
+        {
+          "id": "qr-name-mismatch",
+          "text": "The label promises a menu and the preview suggests a payment. Ask staff.",
+          "feedback": "Exactly. The purposes differ. You can ask about the menu independently.",
+          "nextNodeId": "qr-check",
+          "rationale": "Identifies the mismatch without inferring origin.",
+          "kind": "preferred"
+        },
+        {
+          "id": "qr-unknown-preview",
+          "text": "I cannot tell why it says pay. Leave it unopened.",
+          "feedback": "You can leave that question open. Try staff or the venue’s normal menu route if you want the menu.",
+          "nextNodeId": "qr-inconclusive",
+          "rationale": "Offers a meaningful pause with a credible next option.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "qr-check",
+      "prompt": "Staff offer a paper menu and point out a different menu card at the counter. They do not recognise the original card. What would you do?",
+      "choices": [
+        {
+          "id": "qr-paper",
+          "text": "Use the paper menu and leave the original card alone.",
+          "feedback": "Your need is met. The answer applies to the paper menu and counter card, and the original card’s purpose stays open.",
+          "nextNodeId": "qr-done",
+          "rationale": "Completes the task through a known route.",
+          "kind": "preferred"
+        },
+        {
+          "id": "qr-cant-check",
+          "text": "If staff are unavailable, wait or use the venue’s usual menu page.",
+          "feedback": "Without a separate answer you can leave the original code unresolved.",
+          "nextNodeId": "qr-inconclusive",
+          "rationale": "Preserves an explicit option when the route is unavailable.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "qr-done",
+      "prompt": "You found another route to the menu.",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You checked the purpose and chose the known route. There was no payment or site visit.",
+      "assetIds": []
+    },
+    {
+      "id": "qr-inconclusive",
+      "prompt": "The code stays unexplained.",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You can wait or ask staff. You do not need a verdict to leave an unexpected action alone.",
+      "assetIds": []
+    },
+    {
+      "id": "qr-help",
+      "prompt": "You stopped and asked for the menu another way.",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "A paper menu, read-aloud menu or usual venue page can let you continue with your original task.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "qr-done",
+    "qr-inconclusive",
+    "qr-help"
+  ],
+  "maxDepth": 4,
+  "replay": "use-unseen-variant-first",
+  "notice": "Fictional menu and payment choice. A plain-text decoded version is built into the scenario. No scanning is required. Pause or skip to the short read in QR codes before opening."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "SRC-02-JCQ",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "AI-SOURCES-NEED-CHECKING",
+    "AI-SCHOOL-TASK-PERMISSION",
+    "AI-SCHOOL-ACKNOWLEDGEMENT"
+  ],
+  "url": "https://www.jcq.org.uk/knowledge-hub/ai-use-in-assessments-your-role-in-protecting-the-integrity-of-qualifications/",
+  "supportingSection": "JCQ AI Use in Assessments. Sections 4 Centre responsibilities and 5 Acknowledging AI use.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "browser",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "JCQ guidance concerns applicable qualification assessment. Ordinary homework follows the stated school and task instructions."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "076e284dfbabc31d87cf50063e6438f359b6279f5d9727331960a9a0d44eba1a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "JCQ publication linked as a reference. No text or media reproduced in the curriculum."
+}

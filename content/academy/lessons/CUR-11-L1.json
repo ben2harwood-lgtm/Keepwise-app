@@ -1,0 +1,120 @@
+{
+  "content": {
+    "id": "CUR-11-L1",
+    "version": 1,
+    "track": 11,
+    "title": "Check a seller and offer",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-11-L1.separate-signals"
+    ],
+    "behaviours": [
+      "Sort a seller's claims from independently checked facts and name one open question."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed the fictional practice and explained one next step.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "offer-context",
+        "sources": [
+          {
+            "id": "SRC-11-ADVERT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "website-identity-limit",
+        "sources": [
+          {
+            "id": "SRC-11-WEBSITE",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-11-L1.separate-signals",
+        "caseId": "CUR-11-L1.folding-table",
+        "rationale": "Opening the marketplace separately or leaving the offer paused both work. The ratings are visible on the listing. They leave the identity, availability and the off-platform payment request unresolved.",
+        "acceptedAlternatives": [
+          "Pause and compare seller information on independently reached review sites.",
+          "Decline the offer while the payment route is unresolved."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck after a relevant source or service change and before publication.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Pause the shopping decision and ask what the listing actually shows. A professional layout or a familiar logo is easy to imitate. A padlock describes the connection to that site. The seller's identity is a separate question.",
+    "Open the marketplace through your usual route and check its own payment guidance. Compare seller information and reviews from sources you reach yourself. A review is a clue. What it covers, how recent it is and whether it belongs to this seller still matter.",
+    "Leave a purchase paused when the identity, item or payment route is unclear. A person can decide to walk away even without a final verdict."
+  ],
+  "do": [
+    "Use the fictional listing below. Say or write one observed detail, one unanswered question and one place to check.",
+    "Say which payment route you would leave alone and what you would do if the independent check were inconclusive."
+  ],
+  "output": "Three short lines headed Seen, Unknown and Next check.",
+  "examples": [
+    {
+      "objectiveId": "CUR-11-L1.separate-signals",
+      "example": "A folding table is advertised on a familiar marketplace. The seller shows several on-site ratings but asks for a direct transfer in a separate message.",
+      "feedback": "Opening the marketplace separately or leaving the offer paused both work. The ratings are visible on the listing. They leave the identity, availability and the off-platform payment request unresolved."
+    }
+  ],
+  "activity": "Before reading the feedback, choose either to pay through the message, open the marketplace yourself and check its payment guidance, or pause because you still lack enough information. Then say what the ratings tell you.",
+  "feedback": "Opening the marketplace separately or leaving the offer paused both work. The ratings are visible on the listing. They leave the identity, availability and the off-platform payment request unresolved.",
+  "actionId": "academy.purchase-verification-worksheet",
+  "missionId": "MIS-11-A",
+  "transcript": "Check a seller and offer\n\nPause the shopping decision and ask what the listing actually shows. A professional layout or a familiar logo is easy to imitate. A padlock describes the connection to that site. The seller's identity is a separate question.\n\nOpen the marketplace through your usual route and check its own payment guidance. Compare seller information and reviews from sources you reach yourself. A review is a clue. What it covers, how recent it is and whether it belongs to this seller still matter.\n\nLeave a purchase paused when the identity, item or payment route is unclear. A person can decide to walk away even without a final verdict.\n\nExample. A folding table is advertised on a familiar marketplace. The seller shows several on-site ratings but asks for a direct transfer in a separate message.\n\nPractice. Before reading the feedback, choose either to pay through the message, open the marketplace yourself and check its payment guidance, or pause because you still lack enough information. Then say what the ratings tell you.\n\nFeedback. Opening the marketplace separately or leaving the offer paused both work. The ratings are visible on the listing. They leave the identity, availability and the off-platform payment request unresolved.\n\nTry it. Use the fictional listing below. Say or write one observed detail, one unanswered question and one place to check. Say which payment route you would leave alone and what you would do if the independent check were inconclusive.\n\nOutput. Three short lines headed Seen, Unknown and Next check.",
+  "print": "Check a seller and offer\n\nIdea. Pause the shopping decision and ask what the listing actually shows. A professional layout or a familiar logo is easy to imitate. A padlock describes the connection to that site. The seller's identity is a separate question. Open the marketplace through your usual route and check its own payment guidance. Compare seller information and reviews from sources you reach yourself. A review is a clue. What it covers, how recent it is and whether it belongs to this seller still matter. Leave a purchase paused when the identity, item or payment route is unclear. A person can decide to walk away even without a final verdict.\n\nExample. A folding table is advertised on a familiar marketplace. The seller shows several on-site ratings but asks for a direct transfer in a separate message.\n\nPractice. Before reading the feedback, choose either to pay through the message, open the marketplace yourself and check its payment guidance, or pause because you still lack enough information. Then say what the ratings tell you.\n\n1. Use the fictional listing below. Say or write one observed detail, one unanswered question and one place to check.\n\n2. Say which payment route you would leave alone and what you would do if the independent check were inconclusive.\n\nCheck your answer. Opening the marketplace separately or leaving the offer paused both work. The ratings are visible on the listing. They leave the identity, availability and the off-platform payment request unresolved.\n\nOutput. Three short lines headed Seen, Unknown and Next check."
+}

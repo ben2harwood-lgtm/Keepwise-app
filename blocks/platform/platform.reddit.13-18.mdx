@@ -1,0 +1,30 @@
+---
+id: platform.reddit.13-18
+version: 1
+status: draft
+blockType: platform
+slot: platform-notes
+ageBands: ["13-14", "15-16", "17-18"]
+platforms: ["reddit"]
+concerns: ["content", "contact"]
+domains: ["contact-platform", "device-settings"]
+triggers:
+  - key: social_platforms
+    op: includes
+    value: "Reddit"
+weight: 50
+pairsWith: []
+sourceFile: content/platforms/reddit.mdx
+sources: ["Reddit", "Ofcom"]
+publishedBy: null
+checkedBy: null
+publishedAt: null
+reviewBy: "2027-01-06"
+---
+**{{platformName}} — content is the main variable, and there's no parent dashboard.** You can't link accounts or set time limits inside Reddit, so the device layer is the only reliable limit. The highest-leverage settings sit in the account itself.
+
+- **Show mature (18+) content** — in Settings, then Account, confirm it is off, and confirm safe search excludes mature results.
+- **Real date of birth** — an adult birthday can expose mature material an accurate teen birthday would gate.
+- **Who can message / send chat requests** — set to the most restrictive option, and show your {{ageBands}} how to block and report from the overflow menu.
+
+Keep the account pseudonymous — no real name, school or location. Official help: reddithelp.com. See the [full guide](/library/platforms/reddit).

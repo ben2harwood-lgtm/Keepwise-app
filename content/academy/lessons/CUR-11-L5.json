@@ -1,0 +1,159 @@
+{
+  "content": {
+    "id": "CUR-11-L5",
+    "version": 1,
+    "track": 11,
+    "title": "Recognise identity and recovery scams",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-11-L5.choose-official-recovery"
+    ],
+    "behaviours": [
+      "Tell an unsolicited recovery offer apart from an official account or provider route."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed the fictional practice and explained one next step.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "recovery-fees",
+        "sources": [
+          {
+            "id": "SRC-11-RECOVERY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "identity-provider",
+        "sources": [
+          {
+            "id": "SRC-11-IDENTITY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "keep-credentials-private",
+        "sources": [
+          {
+            "id": "SRC-11-SECRETS",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "contact-payment-provider",
+        "sources": [
+          {
+            "id": "SRC-11-BANK",
+            "version": 1
+          },
+          {
+            "id": "SRC-11-LOSS",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-11-L5.choose-official-recovery",
+        "caseId": "CUR-11-L5.unexpected-recovery-call",
+        "rationale": "Leave the call and use a route you obtain independently. Keep the fee unpaid and the code private. Legitimate support can still be reached through the original provider or official reporting service.",
+        "acceptedAlternatives": [
+          "If an affected account is the issue, open that provider's official help page independently.",
+          "If unsure which organisation applies, start with the official guidance for the type of information shared."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck official links and jurisdiction routing monthly and after a provider or reporting change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "bank-provider",
+        "url": "https://stopthinkfraud.campaign.gov.uk/reporting-fraud/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For suspected money loss or payment-account access, use a known route direct to the bank or payment provider.",
+        "free": true
+      },
+      {
+        "id": "shared-information",
+        "url": "https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "If you have already shared sensitive information, use the official guidance for the type of information involved.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "An unexpected service might say it knows about a previous loss and can get the money back if you pay first. Knowing facts about the loss leaves the caller's identity and authority unresolved.",
+    "Break contact with an unexpected requester who asks for a fee or financial details. Find the original bank, payment provider or affected account independently. Use the issuer's official route if an identity document itself is lost or stolen.",
+    "If sensitive information has already been shared, go directly to the relevant official guidance. Keep passwords, PINs and one-time codes out of messages, worksheets and conversations with the caller."
+  ],
+  "do": [
+    "Underline or say the promise, the requested action and the earliest point at which you can pause.",
+    "Name the affected organisation and where you would get contact details independent of the caller."
+  ],
+  "output": "A two-line note with a request to stop and an independently found route.",
+  "examples": [
+    {
+      "objectiveId": "CUR-11-L5.choose-official-recovery",
+      "example": "After a fictional loss, a caller says a new recovery office needs an upfront processing charge. It asks for a one-time code to prove the person can receive the money.",
+      "feedback": "Leave the call and use a route you obtain independently. Keep the fee unpaid and the code private. Legitimate support can still be reached through the original provider or official reporting service."
+    }
+  ],
+  "activity": "Choose between asking for proof from the same caller, breaking contact and using the original provider, or assuming every support route is fraudulent. Say what you would keep private.",
+  "feedback": "Leave the call and use a route you obtain independently. Keep the fee unpaid and the code private. Legitimate support can still be reached through the original provider or official reporting service.",
+  "actionId": "academy.private-recovery-preparation",
+  "missionId": "MIS-11-B",
+  "transcript": "Recognise identity and recovery scams\n\nAn unexpected service might say it knows about a previous loss and can get the money back if you pay first. Knowing facts about the loss leaves the caller's identity and authority unresolved.\n\nBreak contact with an unexpected requester who asks for a fee or financial details. Find the original bank, payment provider or affected account independently. Use the issuer's official route if an identity document itself is lost or stolen.\n\nIf sensitive information has already been shared, go directly to the relevant official guidance. Keep passwords, PINs and one-time codes out of messages, worksheets and conversations with the caller.\n\nExample. After a fictional loss, a caller says a new recovery office needs an upfront processing charge. It asks for a one-time code to prove the person can receive the money.\n\nPractice. Choose between asking for proof from the same caller, breaking contact and using the original provider, or assuming every support route is fraudulent. Say what you would keep private.\n\nFeedback. Leave the call and use a route you obtain independently. Keep the fee unpaid and the code private. Legitimate support can still be reached through the original provider or official reporting service.\n\nTry it. Underline or say the promise, the requested action and the earliest point at which you can pause. Name the affected organisation and where you would get contact details independent of the caller.\n\nOutput. A two-line note with a request to stop and an independently found route.",
+  "print": "Recognise identity and recovery scams\n\nIdea. An unexpected service might say it knows about a previous loss and can get the money back if you pay first. Knowing facts about the loss leaves the caller's identity and authority unresolved. Break contact with an unexpected requester who asks for a fee or financial details. Find the original bank, payment provider or affected account independently. Use the issuer's official route if an identity document itself is lost or stolen. If sensitive information has already been shared, go directly to the relevant official guidance. Keep passwords, PINs and one-time codes out of messages, worksheets and conversations with the caller.\n\nExample. After a fictional loss, a caller says a new recovery office needs an upfront processing charge. It asks for a one-time code to prove the person can receive the money.\n\nPractice. Choose between asking for proof from the same caller, breaking contact and using the original provider, or assuming every support route is fraudulent. Say what you would keep private.\n\n1. Underline or say the promise, the requested action and the earliest point at which you can pause.\n\n2. Name the affected organisation and where you would get contact details independent of the caller.\n\nCheck your answer. Leave the call and use a route you obtain independently. Keep the fee unpaid and the code private. Legitimate support can still be reached through the original provider or official reporting service.\n\nOutput. A two-line note with a request to stop and an independently found route."
+}

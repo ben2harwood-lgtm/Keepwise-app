@@ -1,0 +1,56 @@
+/** Server-only erasure boundary. Provider deletion is injectable; never sends email. */
+import { createHash, createHmac } from "node:crypto";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { CheckoutIntent } from "./checkout";
+import { nativeTerminalUnpaid, stripeConfig } from "./billing/fulfilment";
+import { appOrigin } from "./auth/policy";
+
+/** Read-only proof first; SQL rechecks and retires under the billing user lock. */
+export async function eraseAccount(db: SupabaseClient, userId: string, subject: string, receipt: string,
+  terminalUnpaid: (intent: CheckoutIntent) => Promise<string> = async intent => {
+    const config = stripeConfig(); const origin = appOrigin();
+    if (!config || !origin) throw new Error("payment_in_progress");
+    return nativeTerminalUnpaid(config, origin)(intent);
+  }): Promise<void> {
+  const pending = await db.from("billing_intents")
+    .select("id,tier,amount_pence,currency,price_id,session_id,created_at,provider_context")
+    .eq("user_id", userId).is("paid_at", null).eq("refunded", false).is("retired_at", null);
+  if (pending.error || !pending.data) throw new Error("payment_in_progress");
+  const proofs: { intent: string; provider_session: string }[] = [];
+  for (const row of pending.data) {
+    if (!row.session_id) throw new Error("payment_in_progress");
+    let provider_session: string;
+    try {
+      provider_session = await terminalUnpaid({ id: row.id, tier: row.tier, amountPence: row.amount_pence,
+        currency: row.currency, priceId: row.price_id, sessionId: row.session_id,
+        createdAt: row.created_at, providerContext: row.provider_context });
+    } catch { throw new Error("payment_in_progress"); }
+    if (provider_session !== row.session_id) throw new Error("payment_in_progress");
+    proofs.push({ intent: row.id, provider_session });
+  }
+  const result = await db.rpc("kwe_erase_account", { subject, receipt_hash: receiptHash(receipt), terminal_proofs: proofs });
+  if (result.error) throw new Error(result.error.message.includes("payment_in_progress") ? "payment_in_progress" : "erasure_unavailable");
+}
+
+export const ERASURE_COOKIE = "kw_erasure_retry";
+export const receiptHash = (receipt: string) => createHash("sha256").update(receipt).digest("hex");
+export function erasureReceipt(subject: string): string {
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!key) throw new Error("erasure_unavailable");
+  return createHmac("sha256", key).update(`account-erasure:${subject}`).digest("hex");
+}
+export async function deleteProviderUser(db: SupabaseClient, subject: string): Promise<void> {
+  const { error } = await db.auth.admin.deleteUser(subject);
+  // An already deleted user is the successful retry of the same operation.
+  if (error && error.code !== "user_not_found") throw new Error("provider_deletion_pending");
+}
+export async function finishErasure(db: SupabaseClient, receipt: string,
+  removeProvider: (subject: string) => Promise<void> = subject => deleteProviderUser(db, subject)): Promise<void> {
+  const hash = receiptHash(receipt);
+  const job = await db.from("kwe_erasure_jobs").select("subject").eq("receipt_hash", hash).maybeSingle();
+  if (job.error || !job.data) throw new Error("erasure_unavailable");
+  if (job.data.subject === null) return;
+  await removeProvider(job.data.subject);
+  const done = await db.from("kwe_erasure_jobs").update({ subject: null }).eq("receipt_hash", hash);
+  if (done.error) throw new Error("erasure_unavailable");
+}

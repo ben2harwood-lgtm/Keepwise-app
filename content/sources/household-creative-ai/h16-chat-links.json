@@ -1,0 +1,28 @@
+{
+  "id": "h16-chat-links",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "shared-link-copies-separate"
+  ],
+  "url": "https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt",
+  "supportingSection": "Manage and delete shared links; Copies saved by recipients; Delete the original conversation or task",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "a7d99c97ddd880796c64ee0e409edcbfc569f87de59ccdbc07160ee5ec42ec09",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary factual reference. No copied passage."
+}

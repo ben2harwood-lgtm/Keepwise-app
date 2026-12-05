@@ -1,0 +1,111 @@
+{
+  "content": {
+    "id": "CUR-11-L2",
+    "version": 1,
+    "track": 11,
+    "title": "Check changed payment instructions",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-11-L2.check-payment-change"
+    ],
+    "behaviours": [
+      "Describe a second route to the payee before any payment instruction is changed."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed the fictional practice and explained one next step.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "payment-channel",
+        "sources": [
+          {
+            "id": "SRC-11-INVOICE",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-11-L2.check-payment-change",
+        "caseId": "CUR-11-L2.service-invoice",
+        "rationale": "The saved number comes from before the request and gives you a separate route. Replying in the thread or using the number supplied with the change leaves the same claim as your only source.",
+        "acceptedAlternatives": [
+          "Ask your finance team to hold the invoice and confirm the change through the established vendor record.",
+          "Leave the payment held if the established contact is unavailable."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck after a relevant source or service change and before publication.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "The changed payment instruction is a new claim, even when a familiar supplier, amount and email thread appear next to it.",
+    "Put the payment on hold. Use a number you already had from a trusted record, such as the supplier details recorded before the request. If you are at work, follow your usual approval process and tell the people responsible for payments.",
+    "Ask whether the supplier issued the change and how its usual process handles it. Leave the payment on hold if the supplier cannot confirm it through an established route."
+  ],
+  "do": [
+    "In the example, identify two pieces of the message that look familiar and the single piece that has changed.",
+    "Say who you would contact, how you already know that route and what you would do if they cannot confirm the instruction."
+  ],
+  "output": "A hold decision and an independently established contact route.",
+  "examples": [
+    {
+      "objectiveId": "CUR-11-L2.check-payment-change",
+      "example": "A familiar maintenance supplier sends a follow-up to an existing invoice thread saying only the destination account has changed. The supplier's previously saved number is available.",
+      "feedback": "The saved number comes from before the request and gives you a separate route. Replying in the thread or using the number supplied with the change leaves the same claim as your only source."
+    }
+  ],
+  "activity": "Choose whether to reply in the same thread, call the saved number or use the new number in the changed message. Explain the difference between those routes.",
+  "feedback": "The saved number comes from before the request and gives you a separate route. Replying in the thread or using the number supplied with the change leaves the same claim as your only source.",
+  "actionId": "academy.purchase-verification-worksheet",
+  "missionId": "MIS-11-A",
+  "transcript": "Check changed payment instructions\n\nThe changed payment instruction is a new claim, even when a familiar supplier, amount and email thread appear next to it.\n\nPut the payment on hold. Use a number you already had from a trusted record, such as the supplier details recorded before the request. If you are at work, follow your usual approval process and tell the people responsible for payments.\n\nAsk whether the supplier issued the change and how its usual process handles it. Leave the payment on hold if the supplier cannot confirm it through an established route.\n\nExample. A familiar maintenance supplier sends a follow-up to an existing invoice thread saying only the destination account has changed. The supplier's previously saved number is available.\n\nPractice. Choose whether to reply in the same thread, call the saved number or use the new number in the changed message. Explain the difference between those routes.\n\nFeedback. The saved number comes from before the request and gives you a separate route. Replying in the thread or using the number supplied with the change leaves the same claim as your only source.\n\nTry it. In the example, identify two pieces of the message that look familiar and the single piece that has changed. Say who you would contact, how you already know that route and what you would do if they cannot confirm the instruction.\n\nOutput. A hold decision and an independently established contact route.",
+  "print": "Check changed payment instructions\n\nIdea. The changed payment instruction is a new claim, even when a familiar supplier, amount and email thread appear next to it. Put the payment on hold. Use a number you already had from a trusted record, such as the supplier details recorded before the request. If you are at work, follow your usual approval process and tell the people responsible for payments. Ask whether the supplier issued the change and how its usual process handles it. Leave the payment on hold if the supplier cannot confirm it through an established route.\n\nExample. A familiar maintenance supplier sends a follow-up to an existing invoice thread saying only the destination account has changed. The supplier's previously saved number is available.\n\nPractice. Choose whether to reply in the same thread, call the saved number or use the new number in the changed message. Explain the difference between those routes.\n\n1. In the example, identify two pieces of the message that look familiar and the single piece that has changed.\n\n2. Say who you would contact, how you already know that route and what you would do if they cannot confirm the instruction.\n\nCheck your answer. The saved number comes from before the request and gives you a separate route. Replying in the thread or using the number supplied with the change leaves the same claim as your only source.\n\nOutput. A hold decision and an independently established contact route."
+}

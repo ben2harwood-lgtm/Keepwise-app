@@ -1,0 +1,56 @@
+{
+  "id": "lost-device-response",
+  "capabilityId": "KW074",
+  "version": 1,
+  "title": "Find official help for a missing device",
+  "status": "held",
+  "sources": [
+    {
+      "id": "apple-find-my",
+      "version": 1
+    },
+    {
+      "id": "android-find-hub",
+      "version": 1
+    }
+  ],
+  "firstStepId": "start",
+  "scope": "Fictional UK adult examples. Signposting only.",
+  "steps": [
+    {
+      "id": "start",
+      "prompt": "Find official help for a missing device",
+      "choices": [
+        {
+          "id": "apple",
+          "label": "iPhone or iPad",
+          "nextStepId": "apple"
+        },
+        {
+          "id": "android",
+          "label": "Android",
+          "nextStepId": "android"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "apple",
+      "prompt": "iPhone or iPad",
+      "choices": [],
+      "guidance": "Read Apple’s Find My prerequisites and lost device options in its support guide.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "android",
+      "prompt": "Android",
+      "choices": [],
+      "guidance": "Read Google’s Find Hub prerequisites and lost device options in its support guide.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    }
+  ]
+}

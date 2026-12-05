@@ -1,0 +1,117 @@
+{
+  "content": {
+    "id": "CUR-16-L2",
+    "version": 1,
+    "track": 16,
+    "title": "Predict public, link-only and named-recipient access",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-16-l2-objective"
+    ],
+    "behaviours": [
+      "Predict public, link-only and named-recipient access."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I worked through the fictional exercise and can explain what I would check next.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Fictional access rules. Some providers or managed accounts offer different options."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "drive-access-modes",
+        "sources": [
+          {
+            "id": "src-drive-access-modes",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "album-link-access",
+        "sources": [
+          {
+            "id": "src-album-link-access",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-16-l2-objective",
+        "caseId": "practice-cur-16-l2",
+        "rationale": "Access follows the selected sharing rule. A forwarded link can broaden the effective audience in link mode. A prediction from the setting is different from testing a viewer account.",
+        "acceptedAlternatives": [
+          "Keep the audience restricted to the chosen viewers.",
+          "Leave the setting unchanged and check the owner's current official instructions if the mode is unclear."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "privacy",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if the linked sharing controls, format scope or specialist route changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "In this exercise, a public item is open to anyone who can find it. For link-only, anyone with the link can open it, including someone who received a forwarded copy. For named recipients, the service checks whether the viewer has access under an invited account.",
+    "A list of intended readers tells you who the owner wants to reach. Read the access rule to predict who can actually open it. An existing copy can remain after access to the original changes."
+  ],
+  "do": [
+    "For each audience mode, predict access for the named viewer, a second person with a forwarded link and a third person with no invitation or link.",
+    "For the public case, assume the third person can find the published item. For named recipients, assume the viewer is using the invited account.",
+    "Write one unknown, such as another grant on a parent folder or a saved copy. Keep all predictions in the exercise."
+  ],
+  "output": "A three-mode audience comparison with one unknown.",
+  "examples": [
+    {
+      "objectiveId": "cur-16-l2-objective",
+      "example": "A fictional album owner sends a link to Viewer A. Viewer A forwards it to Viewer B. Only Viewer A is on the invitation list.",
+      "feedback": "Under the exercise’s link-only rule, both have the link and can open it. Under its named-recipient rule, only Viewer A with the invited account can. A public item can also be opened by someone who finds it independently."
+    }
+  ],
+  "activity": "Choose the narrowest exercise mode for one invited viewer. Predict what a forwarded link will do under that mode and say how you know.",
+  "feedback": "Named-recipient access fits the one-viewer purpose. In this exercise the forwarded link alone gives Viewer B no permission. A real result would depend on the service, all applicable sharing routes and the account used.",
+  "actionId": null,
+  "missionId": "MIS-16-B",
+  "transcript": "Predict public, link-only and named-recipient access\n\nIn this exercise, a public item is open to anyone who can find it. For link-only, anyone with the link can open it, including someone who received a forwarded copy. For named recipients, the service checks whether the viewer has access under an invited account.\n\nA list of intended readers tells you who the owner wants to reach. Read the access rule to predict who can actually open it. An existing copy can remain after access to the original changes.\n\nWorked example. A fictional album owner sends a link to Viewer A. Viewer A forwards it to Viewer B. Only Viewer A is on the invitation list.\n\nUnder the exercise’s link-only rule, both have the link and can open it. Under its named-recipient rule, only Viewer A with the invited account can. A public item can also be opened by someone who finds it independently.\n\nTry it.\n\nFor each audience mode, predict access for the named viewer, a second person with a forwarded link and a third person with no invitation or link.\n\nFor the public case, assume the third person can find the published item. For named recipients, assume the viewer is using the invited account.\n\nWrite one unknown, such as another grant on a parent folder or a saved copy. Keep all predictions in the exercise.\n\nChoose the narrowest exercise mode for one invited viewer. Predict what a forwarded link will do under that mode and say how you know.\n\nFeedback. Named-recipient access fits the one-viewer purpose. In this exercise the forwarded link alone gives Viewer B no permission. A real result would depend on the service, all applicable sharing routes and the account used.\n\nA three-mode audience comparison with one unknown.",
+  "print": "Predict public, link-only and named-recipient access\n\nIn this exercise, a public item is open to anyone who can find it. For link-only, anyone with the link can open it, including someone who received a forwarded copy. For named recipients, the service checks whether the viewer has access under an invited account.\n\nA list of intended readers tells you who the owner wants to reach. Read the access rule to predict who can actually open it. An existing copy can remain after access to the original changes.\n\nWorked example. A fictional album owner sends a link to Viewer A. Viewer A forwards it to Viewer B. Only Viewer A is on the invitation list.\n\nUnder the exercise’s link-only rule, both have the link and can open it. Under its named-recipient rule, only Viewer A with the invited account can. A public item can also be opened by someone who finds it independently.\n\nTry it.\n\n1. For each audience mode, predict access for the named viewer, a second person with a forwarded link and a third person with no invitation or link.\n\n2. For the public case, assume the third person can find the published item. For named recipients, assume the viewer is using the invited account.\n\n3. Write one unknown, such as another grant on a parent folder or a saved copy. Keep all predictions in the exercise.\n\nChoose the narrowest exercise mode for one invited viewer. Predict what a forwarded link will do under that mode and say how you know.\n\nFeedback. Named-recipient access fits the one-viewer purpose. In this exercise the forwarded link alone gives Viewer B no permission. A real result would depend on the service, all applicable sharing routes and the account used.\n\nWhat you can keep. A three-mode audience comparison with one unknown."
+}

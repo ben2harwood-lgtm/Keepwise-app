@@ -1,0 +1,32 @@
+{
+  "id": "src-06-childline",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-06-l5-uk-support-option",
+    "sim-06-b-provider-report-and-support"
+  ],
+  "url": "https://www.childline.org.uk/get-support/",
+  "supportingSection": "Ways to get support. Childline publishes free UK support options for young people.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "UK English offline exercise. No service or account required."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "ea6b4ee78a1720d3e61ff8bd478254477d782e035347dd68fc265b9210d38359",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

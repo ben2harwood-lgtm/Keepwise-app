@@ -1,0 +1,28 @@
+{
+  "id": "google-passkeys",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/accounts/answer/13548313?hl=en-GB",
+  "supportingSection": "Set up passkeys; personally owned and used devices",
+  "claims": [
+    "google-passkey-setup"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "976363d4059e6ef30398425c443df457861db6a3d72012781bb3cd0c4b611df5",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

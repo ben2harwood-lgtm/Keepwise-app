@@ -1,0 +1,127 @@
+{
+  "content": {
+    "id": "CUR-05-L2",
+    "version": 1,
+    "track": 5,
+    "title": "Notice pressure and secrecy",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "name-the-request"
+    ],
+    "behaviours": [
+      "Name a pressure cue and rehearse a pause or a support choice."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Examples for ages 14–17. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-05-l2-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-05-UKCIS-RELATIONSHIPS",
+            "version": 1
+          },
+          {
+            "id": "SRC-05-NSPCC-LISTENING",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "name-the-request",
+        "caseId": "cur-05-l2-practice",
+        "rationale": "Name a pressure cue and rehearse a pause or a support choice.",
+        "acceptedAlternatives": [
+          "Decline the move to private chat.",
+          "Pause and choose a trusted adult role."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing.",
+      "Any grooming recognition, account investigation, report sequence or incident wording awaits specialist review."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-05-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A friendly invitation and a condition are two different parts of a message. A condition can pressure someone to act before they have time to decide.",
+    "An ordinary surprise can have a clear end and leave room to ask for help. Pay attention when secrecy becomes the condition for staying friends or taking part."
+  ],
+  "do": [
+    "Separate the move to private chat from the demand to keep it secret.",
+    "Try ‘I’m staying in the group chat’ or end the practice and choose a trusted adult role."
+  ],
+  "output": "Name a pressure cue and rehearse a pause or a support choice.",
+  "examples": [
+    {
+      "objectiveId": "name-the-request",
+      "example": "A teammate invites a new player to a private chat. They say the player can stay in the group only if they keep the invitation from adults.",
+      "feedback": "The condition ties belonging to silence. Pausing leaves the choice open. You can identify that pressure without deciding who is behind the account or why they said it."
+    }
+  ],
+  "activity": "Choose the part that changes an invitation into pressure. Pick a reply using only the fictional situation.",
+  "feedback": "The condition ties belonging to silence. Pausing leaves the choice open. You can identify that pressure without deciding who is behind the account or why they said it.",
+  "actionId": null,
+  "missionId": "MIS-05-A",
+  "transcript": "Notice pressure and secrecy\n\nUse the made-up example. You can pause or pass.\n\nA friendly invitation and a condition are two different parts of a message. A condition can pressure someone to act before they have time to decide.\n\nAn ordinary surprise can have a clear end and leave room to ask for help. Pay attention when secrecy becomes the condition for staying friends or taking part.\n\nA teammate invites a new player to a private chat. They say the player can stay in the group only if they keep the invitation from adults.\n\nChoose the part that changes an invitation into pressure. Pick a reply using only the fictional situation.\n\nSeparate the move to private chat from the demand to keep it secret.\n\nTry ‘I’m staying in the group chat’ or end the practice and choose a trusted adult role.\n\nThe condition ties belonging to silence. Pausing leaves the choice open. You can identify that pressure without deciding who is behind the account or why they said it.\n\nName a pressure cue and rehearse a pause or a support choice.",
+  "print": "Notice pressure and secrecy\n\nUse the made-up example. You can pause or pass.\n\nA friendly invitation and a condition are two different parts of a message. A condition can pressure someone to act before they have time to decide.\n\nAn ordinary surprise can have a clear end and leave room to ask for help. Pay attention when secrecy becomes the condition for staying friends or taking part.\n\nA teammate invites a new player to a private chat. They say the player can stay in the group only if they keep the invitation from adults.\n\nChoose the part that changes an invitation into pressure. Pick a reply using only the fictional situation.\n\nSeparate the move to private chat from the demand to keep it secret.\n\nTry ‘I’m staying in the group chat’ or end the practice and choose a trusted adult role.\n\nThe condition ties belonging to silence. Pausing leaves the choice open. You can identify that pressure without deciding who is behind the account or why they said it.\n\nName a pressure cue and rehearse a pause or a support choice."
+}

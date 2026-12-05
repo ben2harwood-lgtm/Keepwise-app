@@ -1,0 +1,45 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import PrivacyReviewScreen from "../../../features/privacy-review/ui";
+import { findReview, addReview, markReviewTask, planItems } from "../../../features/privacy-review/plan";
+
+// 2026-12-04: fictional adult choices only, no accounts or provider calls.
+describe("FIN-H8 practice boundaries", () => {
+  it("shows the own-account and no-live-operation boundary before any choice, including print", () => {
+    const html = renderToStaticMarkup(<PrivacyReviewScreen />);
+    expect(html.indexOf("Draft adult practice")).toBeLessThan(html.indexOf("Choose a review"));
+    expect(html).toContain("your own public exposure");
+    expect(html).toContain("Do not inspect another person, trace an identity from a face, scan, contact a provider or change a real setting");
+    expect(html).toContain("Version and availability may be unknown");
+    expect(html).toContain("a permission is denied, or you are offline");
+    expect(html).toContain("Removal is not guaranteed");
+    // These limits precede the no-print selection so a printed plan retains them.
+    expect(html.indexOf("Removal is not guaranteed")).toBeLessThan(html.indexOf('class="'));
+    expect(html).not.toMatch(/<(?:input|textarea|form)\b/);
+  });
+
+  it("narrows managed pages to own exposure and leaves untested service versions unknown", () => {
+    expect(findReview("own-page")?.applies).toContain("your own page, post or adult account");
+    expect(findReview("own-page")?.applies).toContain("never another person’s private information");
+    for (const id of ["whatsapp", "google-ads", "nest-camera"]) {
+      expect(findReview(id)?.applies).toContain("unknown here");
+    }
+    for (const id of ["publisher", "search-result"]) {
+      expect(findReview(id)?.limits).toContain("Removal is not guaranteed");
+    }
+  });
+
+  it("can return a manual completion to unknown or pending without changing another review", () => {
+    const selected = addReview(addReview({}, "whatsapp"), "publisher");
+    const complete = markReviewTask(selected, "whatsapp", "profile", "complete");
+    const unavailable = markReviewTask(complete, "whatsapp", "profile", "unknown");
+    expect(planItems(complete).find(item => item.id === "whatsapp/profile")?.status).toBe("complete");
+    expect(planItems(unavailable).find(item => item.id === "whatsapp/profile")?.status).toBe("unknown");
+    expect(unavailable.publisher).toBe(selected.publisher);
+    const pending = markReviewTask(unavailable, "whatsapp", "profile", "pending");
+    expect(planItems(pending).every(item => item.status === "pending")).toBe(true);
+    expect(markReviewTask(pending, "whatsapp", "profile", "provider-removed")).toBe(pending);
+    expect(addReview(pending, "unsupported-version")).toBe(pending);
+  });
+});

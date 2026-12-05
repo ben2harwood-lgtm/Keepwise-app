@@ -1,0 +1,108 @@
+{
+  "content": {
+    "id": "CUR-18-L3",
+    "version": 1,
+    "track": 18,
+    "title": "Choose task supports and negotiate a reversible independence trial",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-18-l3-objective"
+    ],
+    "behaviours": [
+      "Choose task supports and negotiate a reversible independence trial."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I worked through the fictional exercise and can explain what I would check next.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult-facilitated fictional planning. A trial applies to an already permitted activity and leaves permissions unchanged."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "w3c-step-by-step-instructions",
+        "sources": [
+          {
+            "id": "src-w3c-step-by-step-instructions",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-18-l3-objective",
+        "caseId": "practice-cur-18-l3",
+        "rationale": "A specific responsibility, chosen support and a review turn a general request for independence into a bounded trial. A person can retain or swap a support without being ranked.",
+        "acceptedAlternatives": [
+          "Use one step at a time, a worked example, a short keyword card or a helper chosen by the person doing the task.",
+          "Keep one step shared or pause the trial when agreement or a required permission is missing."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "privacy",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if device handover or notification guidance changes, or if task support needs differ.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Choose one thing to try and one thing that stays shared. Ask what support would make the task easier, such as seeing an example first, following one step at a time or having someone available if asked.",
+    "Agree the adult's role, a review point and an easy way to return to the previous routine. Review what happened during the task. Age and provider eligibility are separate questions."
+  ],
+  "do": [
+    "Pick one responsibility within an activity that is already allowed. Write what remains shared.",
+    "Choose a support with the person practising, agree how to ask for help, and rehearse two likely snags.",
+    "Set a review after a few agreed attempts. Plan to keep, adjust or pause the trial using one concrete example. Either person can ask to pause earlier."
+  ],
+  "output": "A reversible trial card with one responsibility, chosen support, an adult commitment and a review.",
+  "examples": [
+    {
+      "objectiveId": "cur-18-l3-objective",
+      "example": "A family practises starting a permitted online puzzle independently. The learner chooses a three-step reminder. The adult agrees to be available when asked. The family will talk after two tries.",
+      "feedback": "The responsibility and support are specific. At review, ask which step worked and which needed help. If the site requests a new account or purchase, return to the shared routine and ask the adult."
+    }
+  ],
+  "activity": "The reminder turns out to be too long and a button is confusing. Choose a support to try next and a change you would discuss at review. Later, repeat the plan with another already permitted activity.",
+  "feedback": "A one-step card or seeing a worked example are both reasonable if the learner chooses them. Review the exact step that caused the difficulty. The card is an agreement for one trial.",
+  "actionId": null,
+  "missionId": "MIS-18-B",
+  "transcript": "Choose task supports and negotiate a reversible independence trial\n\nChoose one thing to try and one thing that stays shared. Ask what support would make the task easier, such as seeing an example first, following one step at a time or having someone available if asked.\n\nAgree the adult's role, a review point and an easy way to return to the previous routine. Review what happened during the task. Age and provider eligibility are separate questions.\n\nWorked example. A family practises starting a permitted online puzzle independently. The learner chooses a three-step reminder. The adult agrees to be available when asked. The family will talk after two tries.\n\nThe responsibility and support are specific. At review, ask which step worked and which needed help. If the site requests a new account or purchase, return to the shared routine and ask the adult.\n\nTry it.\n\nPick one responsibility within an activity that is already allowed. Write what remains shared.\n\nChoose a support with the person practising, agree how to ask for help, and rehearse two likely snags.\n\nSet a review after a few agreed attempts. Plan to keep, adjust or pause the trial using one concrete example. Either person can ask to pause earlier.\n\nThe reminder turns out to be too long and a button is confusing. Choose a support to try next and a change you would discuss at review. Later, repeat the plan with another already permitted activity.\n\nFeedback. A one-step card or seeing a worked example are both reasonable if the learner chooses them. Review the exact step that caused the difficulty. The card is an agreement for one trial.\n\nA reversible trial card with one responsibility, chosen support, an adult commitment and a review.",
+  "print": "Choose task supports and negotiate a reversible independence trial\n\nChoose one thing to try and one thing that stays shared. Ask what support would make the task easier, such as seeing an example first, following one step at a time or having someone available if asked.\n\nAgree the adult's role, a review point and an easy way to return to the previous routine. Review what happened during the task. Age and provider eligibility are separate questions.\n\nWorked example. A family practises starting a permitted online puzzle independently. The learner chooses a three-step reminder. The adult agrees to be available when asked. The family will talk after two tries.\n\nThe responsibility and support are specific. At review, ask which step worked and which needed help. If the site requests a new account or purchase, return to the shared routine and ask the adult.\n\nTry it.\n\n1. Pick one responsibility within an activity that is already allowed. Write what remains shared.\n\n2. Choose a support with the person practising, agree how to ask for help, and rehearse two likely snags.\n\n3. Set a review after a few agreed attempts. Plan to keep, adjust or pause the trial using one concrete example. Either person can ask to pause earlier.\n\nThe reminder turns out to be too long and a button is confusing. Choose a support to try next and a change you would discuss at review. Later, repeat the plan with another already permitted activity.\n\nFeedback. A one-step card or seeing a worked example are both reasonable if the learner chooses them. Review the exact step that caused the difficulty. The card is an agreement for one trial.\n\nWhat you can keep. A reversible trial card with one responsibility, chosen support, an adult commitment and a review."
+}

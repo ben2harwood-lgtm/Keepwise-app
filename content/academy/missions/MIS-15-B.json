@@ -1,0 +1,148 @@
+{
+  "content": {
+    "id": "MIS-15-B",
+    "track": 15,
+    "version": 1,
+    "title": "A scoped restore receipt for a harmless generated sample",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "record-specified-sample-restore"
+    ],
+    "behaviours": [
+      "Compare only a generated sample and explain the scoped result, adult-reported route and remaining unknowns."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-15-L2",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "You described the limits of a generated-sample comparison, or completed the labelled rehearsal when a comparison was unavailable.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Household digital resilience. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      },
+      {
+        "platform": "macos-time-machine",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Example provider route only. Follow the Mac-version guidance and stop before replacing anything."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "restore-test-scope",
+        "sources": [
+          {
+            "id": "SRC-15-NCSC-BACKUP",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "restore-destination",
+        "sources": [
+          {
+            "id": "SRC-15-APPLE-RESTORE",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "record-specified-sample-restore",
+        "caseId": "one-selected-sample",
+        "rationale": "A comparison can establish equality for the selected sample at the time shown. It cannot establish which route produced the copy.",
+        "acceptedAlternatives": [
+          "Leave backup location unreported",
+          "Use the rehearsal instead of risking an overwrite"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "help-15-apple-restore",
+        "url": "https://support.apple.com/guide/mac-help/restore-files-mh11422/mac",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Use Apple’s instructions for the Mac version. Continue only for the generated sample and where no existing file will be replaced.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "backup-restore-drill",
+  "steps": [
+    {
+      "id": "step-1",
+      "instruction": "If the adult’s local drill is available, generate the harmless sample and keep its matching reference. Otherwise use the mock receipt in the lesson and mark the mission “rehearsal”.",
+      "alternative": "Read aloud the mock result “one generated sample matched, location adult-reported”. This produces no observed receipt."
+    },
+    {
+      "id": "step-2",
+      "instruction": "The adult chooses how to back up and retrieve just the generated sample using their provider’s current instructions. Keep the original and reference. Stop if the restore would overwrite a file or require restoring a device.",
+      "alternative": "Describe where a separate sample copy could be retrieved or stop if there is no harmless route."
+    },
+    {
+      "id": "step-3",
+      "instruction": "Select only the retrieved sample for the local comparison. Choose the broad location yourself or leave it as “Not provided”. If the original was selected by mistake, leave the retrieval route unknown.",
+      "alternative": "Point to the reference and the copy on the fictional worksheet and say what would be compared."
+    },
+    {
+      "id": "step-4",
+      "instruction": "Read the result and time. For a match, say “this selected sample matched”. For no sample, wrong version or a different result, record the observed limit and check the chosen file and reference. Leave the rest of the backup untested.",
+      "alternative": "Read back the mock status and state which result was simulated and which backup detail stays unknown."
+    }
+  ],
+  "expectedOutput": "A scoped local comparison receipt for one generated sample. The paper alternative gives a labelled rehearsal and no observed receipt.",
+  "safeStop": "Stop at rehearsal or an incomplete drill if the expected sample cannot be retrieved without replacing existing material, deleting the original or restoring an entire device.",
+  "evidence": "technical-receipt",
+  "checkId": "sample-file-comparison",
+  "privacyBoundary": "Use only the generated sample and its own reference. Keep both under adult control. Choose no personal or work files. The sample comparison stays in the browser."
+}

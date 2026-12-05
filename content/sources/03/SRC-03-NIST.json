@@ -1,0 +1,30 @@
+{
+  "id": "SRC-03-NIST",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "MEDIA-VISUAL-CLUES-ARE-LIMITED"
+  ],
+  "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf",
+  "supportingSection": "NIST AI 100-4, Reducing Risks Posed by Synthetic Content. Section 3.2 on detection features, and Section 4.2 on evaluation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2024-11-20",
+  "applicability": [
+    {
+      "platform": "browser",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "Technical overview. The Academy text offers an evidence-checking exercise."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "a387a4977db70d65cdbc178c8b0cb8aa5dedb85fa80d6f473c244e2767a4fd54",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "NIST report linked as a reference. No source assets reproduced."
+}

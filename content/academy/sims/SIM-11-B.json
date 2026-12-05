@@ -1,0 +1,214 @@
+{
+  "content": {
+    "id": "SIM-11-B",
+    "version": 1,
+    "track": 11,
+    "title": "Job offer with an upfront fee",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "SIM-11-B.check-recruitment-privately"
+    ],
+    "behaviours": [
+      "Check the organisation and its process while keeping documents private."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed a fictional decision path and saw its written feedback.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "job-process",
+        "sources": [
+          {
+            "id": "SRC-11-JOBS",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "keep-credentials-private",
+        "sources": [
+          {
+            "id": "SRC-11-SECRETS",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "SIM-11-B.check-recruitment-privately",
+        "caseId": "SIM-11-B.fee-and-id",
+        "rationale": "An independently reached recruitment team can check the vacancy and process while an unexplained fee and document request stay on hold.",
+        "acceptedAlternatives": [
+          "Use an official careers portal reached separately.",
+          "Decline to proceed when the organisation or the process cannot be established."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck after a relevant source or service change and before publication.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "offer",
+  "nodes": [
+    {
+      "id": "offer",
+      "prompt": "A recruiter offers a fictional part-time role and asks for an administration fee and an ID image before giving you interview details. A public careers page is independently available. What would you do?",
+      "choices": [
+        {
+          "id": "comply",
+          "text": "Pay the fee and send the image",
+          "feedback": "This would share money and a document before the vacancy or process was established. Hold both while you check.",
+          "nextNodeId": "repair",
+          "rationale": "The requested payment and document are beyond the evidence available.",
+          "kind": "repair"
+        },
+        {
+          "id": "check-recruitment",
+          "text": "Contact the recruitment team through the official careers page",
+          "feedback": "The team could confirm the role and explain who handles any required check.",
+          "nextNodeId": "details",
+          "rationale": "The contact route can be reached independently.",
+          "kind": "preferred"
+        },
+        {
+          "id": "accuse",
+          "text": "Post that the recruiter is a scammer",
+          "feedback": "The clues call for care. The caller's identity is still open. You can pause and use the platform's reporting option if appropriate.",
+          "nextNodeId": "repair",
+          "rationale": "A suspicion is insufficient for a public accusation.",
+          "kind": "repair"
+        },
+        {
+          "id": "upload",
+          "text": "Send the ID image to a checker",
+          "feedback": "The image adds private information and cannot establish whether the recruiter has a genuine process. Use a description of the request if you want a second opinion.",
+          "nextNodeId": "repair",
+          "rationale": "The vacancy and requested process are the subjects of this check.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "details",
+      "prompt": "The organisation lists a similar role. You cannot confirm the sender or find that payment step.",
+      "choices": [
+        {
+          "id": "ask",
+          "text": "Ask recruitment to confirm the sender and process",
+          "feedback": "Ask who carries out the check and how its official process works. The image and fee stay on hold.",
+          "nextNodeId": "complete",
+          "rationale": "A similar vacancy alone leaves the specific sender and fee unresolved.",
+          "kind": "preferred"
+        },
+        {
+          "id": "pause",
+          "text": "Pause here and keep the document private",
+          "feedback": "You can stop with the sender and fee still open.",
+          "nextNodeId": "unclear",
+          "rationale": "An applicant can choose to end an unconfirmed process.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "repair",
+      "prompt": "You are still at the rehearsal decision. Choose a way to proceed without sharing anything.",
+      "choices": [
+        {
+          "id": "official",
+          "text": "Look up official recruitment independently",
+          "feedback": "Check the vacancy, the sender and the required process with the organisation.",
+          "nextNodeId": "complete",
+          "rationale": "The change repairs the evidence and data boundary.",
+          "kind": "preferred"
+        },
+        {
+          "id": "leave",
+          "text": "Leave the offer alone",
+          "feedback": "The offer stays unresolved and the image stays private.",
+          "nextNodeId": "unclear",
+          "rationale": "Stopping avoids acting on incomplete information.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "complete",
+      "prompt": "A recruitment check is ready",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You chose a route that can explain whether the fee and document belong to the process.",
+      "assetIds": []
+    },
+    {
+      "id": "unclear",
+      "prompt": "The offer can wait",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You can stop with the request unresolved. No information needs to leave the exercise.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "complete",
+    "unclear"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional text-only practice. You can skip or stop. If the topic feels close to a real situation, use the official route instead of entering details."
+}

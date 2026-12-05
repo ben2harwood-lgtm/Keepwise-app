@@ -1,0 +1,31 @@
+{
+  "id": "src-09-kids-autoplay",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-09-l1-supported-kids-autoplay"
+  ],
+  "url": "https://support.google.com/youtubekids/answer/7348846?hl=en-",
+  "supportingSection": "Turn off Autoplay and What settings can a parent or child change. In the documented supervised setup, a parent can turn off autoplay from Family Center.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Adult managing an eligible Google account in a supported location. Confirm device and account eligibility using Google Help."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "2c8bec7bf3b37a6d121678556d3c40a77c9d7322bebc83ad1b35dd5f34b1f08a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "SRC-04-REPORT",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-report-by-where"
+  ],
+  "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
+  "supportingSection": "Report Fraud · Reporting cyber crime and fraud or phishing attempts — Report suspicious email, phone call, text message, social media or website. Report a cyber crime or fraud (report selection and jurisdiction).",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Police report scope: England, Wales and Northern Ireland. Jurisdiction differs in Scotland."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "788697433e5c61b9bbe76d3c48405aa4afb3dbbd44537c49194cf2aaae9fdbb4",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

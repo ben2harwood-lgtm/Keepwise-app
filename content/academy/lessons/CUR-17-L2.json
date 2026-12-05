@@ -1,0 +1,116 @@
+{
+  "content": {
+    "id": "CUR-17-L2",
+    "version": 1,
+    "track": 17,
+    "title": "Calculate a recurring commitment and flag missing terms",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-17-l2-objective"
+    ],
+    "behaviours": [
+      "Calculate a recurring commitment from stated assumptions and flag missing terms."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I worked through the fictional exercise and can explain what I would check next.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Fictional UK quote in pounds. The exercise estimates cash commitments from supplied terms."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cma-periodic-price",
+        "sources": [
+          {
+            "id": "src-cma-periodic-price",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "cma-urgency-cues",
+        "sources": [
+          {
+            "id": "src-cma-urgency-cues",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-17-l2-objective",
+        "caseId": "practice-cur-17-l2",
+        "rationale": "A recurring total depends on the number of charged periods and all applicable one-off and periodic amounts. Unknown renewal terms stay separate from the stated subtotal.",
+        "acceptedAlternatives": [
+          "Write a labelled conditional range where the price uncertainty can be bounded.",
+          "Pause and ask for the price schedule, term and renewal terms before committing."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if billing routes, game purchase controls or the cited price guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Write when payments start, how often they repeat, the minimum number and any one-off charge. Multiply equal charges by the number of paid periods and add one-off amounts. If the charges vary by period, list and add them.",
+    "A stated subtotal only covers its stated period and assumptions. If a fee or tax is unknown, leave the full total open. A trial end date, renewal price and cancellation deadline are different details."
+  ],
+  "do": [
+    "List the known payments and identify which periods they cover. Keep free periods out of the number of paid periods.",
+    "Add the known amounts, keeping any fee with the right period.",
+    "Make a separate list of missing terms and the question you would ask before deciding."
+  ],
+  "output": "A labelled subtotal, a stated period and a question about the missing terms.",
+  "examples": [
+    {
+      "objectiveId": "cur-17-l2-objective",
+      "example": "An invented course app states a £4 setup fee, then three monthly payments of £7. The line about what happens after month three is blank.",
+      "feedback": "The stated first-three-month amount is £4 + £7 + £7 + £7 = £25. Future renewal and its price remain unknown. That question needs the provider’s current terms."
+    }
+  ],
+  "activity": "A different offer says the first month is free, followed by two months at £5 each. An applicable fee is listed without an amount and renewal is unstated. What can you calculate?",
+  "feedback": "The two stated charges add to £10 over the first three months. The full cost is unknown because the applicable fee is missing. Renewal price and date are separate questions.",
+  "actionId": null,
+  "missionId": "MIS-17-A",
+  "transcript": "Calculate a recurring commitment and flag missing terms\n\nWrite when payments start, how often they repeat, the minimum number and any one-off charge. Multiply equal charges by the number of paid periods and add one-off amounts. If the charges vary by period, list and add them.\n\nA stated subtotal only covers its stated period and assumptions. If a fee or tax is unknown, leave the full total open. A trial end date, renewal price and cancellation deadline are different details.\n\nWorked example. An invented course app states a £4 setup fee, then three monthly payments of £7. The line about what happens after month three is blank.\n\nThe stated first-three-month amount is £4 + £7 + £7 + £7 = £25. Future renewal and its price remain unknown. That question needs the provider’s current terms.\n\nTry it.\n\nList the known payments and identify which periods they cover. Keep free periods out of the number of paid periods.\n\nAdd the known amounts, keeping any fee with the right period.\n\nMake a separate list of missing terms and the question you would ask before deciding.\n\nA different offer says the first month is free, followed by two months at £5 each. An applicable fee is listed without an amount and renewal is unstated. What can you calculate?\n\nFeedback. The two stated charges add to £10 over the first three months. The full cost is unknown because the applicable fee is missing. Renewal price and date are separate questions.\n\nA labelled subtotal, a stated period and a question about the missing terms.",
+  "print": "Calculate a recurring commitment and flag missing terms\n\nWrite when payments start, how often they repeat, the minimum number and any one-off charge. Multiply equal charges by the number of paid periods and add one-off amounts. If the charges vary by period, list and add them.\n\nA stated subtotal only covers its stated period and assumptions. If a fee or tax is unknown, leave the full total open. A trial end date, renewal price and cancellation deadline are different details.\n\nWorked example. An invented course app states a £4 setup fee, then three monthly payments of £7. The line about what happens after month three is blank.\n\nThe stated first-three-month amount is £4 + £7 + £7 + £7 = £25. Future renewal and its price remain unknown. That question needs the provider’s current terms.\n\nTry it.\n\n1. List the known payments and identify which periods they cover. Keep free periods out of the number of paid periods.\n\n2. Add the known amounts, keeping any fee with the right period.\n\n3. Make a separate list of missing terms and the question you would ask before deciding.\n\nA different offer says the first month is free, followed by two months at £5 each. An applicable fee is listed without an amount and renewal is unstated. What can you calculate?\n\nFeedback. The two stated charges add to £10 over the first three months. The full cost is unknown because the applicable fee is missing. Renewal price and date are separate questions.\n\nWhat you can keep. A labelled subtotal, a stated period and a question about the missing terms."
+}

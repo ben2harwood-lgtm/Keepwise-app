@@ -1,0 +1,29 @@
+{
+  "id": "google-account-security",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/accounts/answer/6294825?hl=en-GB",
+  "supportingSection": "Step 1 and step 2: sign in, review activity and devices",
+  "claims": [
+    "google-suspected-takeover",
+    "google-follow-up"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "431babc40ac81c2a9ec7a50759846562b94ebd501ce93fe57a2fbe0e5d6d8f0b",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

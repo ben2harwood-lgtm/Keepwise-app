@@ -1,0 +1,24 @@
+---
+id: action.core-rule.all
+version: 1
+status: published
+blockType: action
+slot: top3
+ageBands: ["all"]
+platforms: []
+concerns: ["sextortion", "grooming"]
+domains: ["threat-awareness", "family-readiness"]
+triggers:
+  - key: knows_core_rule
+    op: oneOf
+    value: ["Partly", "No/Don't know"]
+weight: 95
+pairsWith: ["conversation.sextortion.13-18"]
+sourceFile: content/playbooks/sextortion.mdx
+sources: ["NCA"]
+publishedBy: editorial
+checkedBy: editorial-safeguarding
+publishedAt: "2026-07-05"
+reviewBy: "2027-07-05"
+---
+**Make sure they know the one rule that matters most.** *What:* the response to any threat or blackmail online. *Why it matters:* it is the single thing that changes how a bad night ends. *Do this:* tell them, in your words — "if anyone ever threatens or blackmails you online, stop, don't pay, don't delete the messages, and tell me. You won't be in trouble." *Time: 5 minutes.*

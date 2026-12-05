@@ -1,0 +1,188 @@
+{
+  "content": {
+    "id": "SIM-06-A",
+    "version": 1,
+    "track": 6,
+    "title": "Free game currency",
+    "locale": "en-GB",
+    "variant": "pre-teen",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-06-a-verify-without-secrets"
+    ],
+    "behaviours": [
+      "Choose independent verification or disengage from an offer asking for a login code."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Practised a decision in a fictional story. The exercise makes no account changes.",
+    "ageBands": [
+      "11-12"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "epic-games-account-portal",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Account owner on the official web portal. Supported methods depend on the account. No credentials are used in Academy."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-06-a-game-offer-secret-boundary",
+        "sources": [
+          {
+            "id": "src-06-epic-security",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-06-a-verify-without-secrets",
+        "caseId": "sim-06-a-practice",
+        "rationale": "A provider route chosen independently gives better evidence while leaving credentials private.",
+        "acceptedAlternatives": [
+          "Leave the offer unconfirmed and ask an adult for help."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "offer",
+  "nodes": [
+    {
+      "id": "offer",
+      "prompt": "Fictional card: “Free game currency for the next five players. Send your sign-in code.” There is no address or login field in this exercise. What would you do?",
+      "choices": [
+        {
+          "id": "enter",
+          "text": "Send the sign-in code.",
+          "feedback": "A sign-in code can let someone authorise a login. Pause and choose a way to check without sending it.",
+          "nextNodeId": "repair",
+          "rationale": "The code is a credential and the message is an unofficial request.",
+          "kind": "repair"
+        },
+        {
+          "id": "inspect",
+          "text": "Inspect the wording and branding.",
+          "feedback": "That can identify a request for a credential. A logo or familiar style can still be copied. Decide what would count as evidence.",
+          "nextNodeId": "repair",
+          "rationale": "Appearance is weak evidence for the offer.",
+          "kind": "uncertain"
+        },
+        {
+          "id": "official",
+          "text": "Close it and open the known game or official store independently.",
+          "feedback": "That separates the claim from the place you check it and keeps the code private.",
+          "nextNodeId": "checked",
+          "rationale": "The source is independent of the message.",
+          "kind": "preferred"
+        },
+        {
+          "id": "friends",
+          "text": "Ask friends to try the offer first.",
+          "feedback": "That would pass an unconfirmed request to more people. Keep it out of the group and choose another way to check.",
+          "nextNodeId": "repair",
+          "rationale": "Forwarding shifts exposure to other players.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "repair",
+      "prompt": "The message is still unconfirmed. Which next step would you take?",
+      "choices": [
+        {
+          "id": "own-route",
+          "text": "Use the game or official help I already know.",
+          "feedback": "You can check for the offer without engaging the message.",
+          "nextNodeId": "checked",
+          "rationale": "A known provider route supplies more relevant evidence.",
+          "kind": "preferred"
+        },
+        {
+          "id": "close",
+          "text": "Leave it alone and optionally ask an adult for help.",
+          "feedback": "That avoids revealing credentials. You can leave the offer unanswered.",
+          "nextNodeId": "open-question",
+          "rationale": "Disengaging is a valid response even when the claim is unresolved.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "checked",
+      "prompt": "Independent check chosen",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You chose the official route and kept the sign-in code private. Practise the same move if the next offer uses a different reward.",
+      "assetIds": []
+    },
+    {
+      "id": "open-question",
+      "prompt": "Offer unconfirmed",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You stopped without passing along the offer or its request. There is too little evidence here to establish whether a promotion exists.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "checked",
+    "open-question"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": null
+}

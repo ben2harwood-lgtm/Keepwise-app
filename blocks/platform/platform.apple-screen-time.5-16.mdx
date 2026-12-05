@@ -1,0 +1,23 @@
+---
+id: platform.apple-screen-time.5-16
+version: 1
+status: draft
+blockType: platform
+slot: platform-notes
+ageBands: ["5-10", "11-12", "13-14", "15-16"]
+platforms: ["apple-screen-time"]
+concerns: ["device", "content", "location"]
+domains: ["device-settings"]
+triggers:
+  - key: devices_used
+    op: answered
+weight: 75
+pairsWith: []
+sourceFile: content/platforms/apple-screen-time.mdx
+sources: ["Apple", "Ofcom"]
+publishedBy: null
+checkedBy: null
+publishedAt: null
+reviewBy: "2027-01-06"
+---
+**{{platformName}} — the device layer to set up before any single app.** On an iPhone or iPad this governs every app, install and website at once, so it holds even when one app's own controls are bypassed. First, in Settings then your name then **Family Sharing**, add your child's Apple Account; then Settings then **Screen Time** then their name. The three to set: **lock Screen Time with a passcode** they don't know (do this first, or the rest can be switched off); **Downtime** for overnight and homework hours; and **Content & Privacy Restrictions** to lock **Share My Location** and filter age-inappropriate web and apps. Communication Safety, which blurs nude images on-device, is on by default for under-18s. Official help is Apple's Screen Time guide. See the [full guide](/library/platforms/apple-screen-time).

@@ -1,0 +1,29 @@
+{
+  "id": "h3-take-five-invoice",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "payment-confirm-details-independently",
+    "payment-changed-details"
+  ],
+  "url": "https://www.takefive-stopfraud.org.uk/protect-yourself/invoice-and-mandate/",
+  "supportingSection": "How to protect yourself",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "10ad2a829939e06fe49c99a9565a2c17fd9f44c75b9e6e3e4dfa7d018c05cde5",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No copied passage."
+}

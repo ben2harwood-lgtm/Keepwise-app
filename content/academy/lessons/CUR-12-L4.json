@@ -1,0 +1,132 @@
+{
+  "content": {
+    "id": "CUR-12-L4",
+    "version": 1,
+    "track": 12,
+    "title": "Practise independent checking together",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-12-L4.agree-a-checking-routine"
+    ],
+    "behaviours": [
+      "Rehearse a separate checking route while the adult keeps control and all codes stay private."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed the fictional practice and explained one next step.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "independent-provider-route",
+        "sources": [
+          {
+            "id": "SRC-12-PHONE",
+            "version": 1
+          },
+          {
+            "id": "SRC-12-CODES",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "codes-stay-private",
+        "sources": [
+          {
+            "id": "SRC-12-CODES",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "choice-and-privacy",
+        "sources": [
+          {
+            "id": "SRC-12-CONSENT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-12-L4.agree-a-checking-routine",
+        "caseId": "CUR-12-L4.mobile-provider-message",
+        "rationale": "Pause. The adult can use the app they already know or reach the provider's official website separately. The helper can talk it through, and the code stays private.",
+        "acceptedAlternatives": [
+          "Use the provider number from a previously obtained bill.",
+          "Wait if a reliable route is unavailable, or use an official route from another trusted device."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck after a relevant source or service change and before publication.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Make a short plan together. When an unexpected request comes in, pause, say what it asks for and find a contact route separately. For a message that claims to come from a mobile provider, use the provider's own site or known app to find the right route.",
+    "The person receiving help chooses whether to contact the provider and holds onto any password or one-time code. The helper can read out the routine or help find the right page while the adult keeps control.",
+    "If you use a family phrase in real life, agree and keep it offline. This rehearsal needs only the words ‘our private phrase’ as an optional placeholder."
+  ],
+  "do": [
+    "Say the routine aloud while using the fictional example. Choose who speaks, who finds the route and what stays private.",
+    "Later, try the same routine with a made-up unexpected call about a meter appointment. Ask whether the new delivery method changes where you find the contact details."
+  ],
+  "output": "A short offline pause-and-check routine.",
+  "examples": [
+    {
+      "objectiveId": "CUR-12-L4.agree-a-checking-routine",
+      "example": "A fictional text says a mobile account will be closed unless its owner shares a code. There is a contact method in the text and the owner already uses the provider's app.",
+      "feedback": "Pause. The adult can use the app they already know or reach the provider's official website separately. The helper can talk it through, and the code stays private."
+    }
+  ],
+  "activity": "Explain what a helper can do and what the adult would do next. If the app were unavailable, name a way to find the provider independently.",
+  "feedback": "Pause. The adult can use the app they already know or reach the provider's official website separately. The helper can talk it through, and the code stays private.",
+  "actionId": "academy.family-preparedness-card",
+  "missionId": "MIS-12-B",
+  "transcript": "Practise independent checking together\n\nMake a short plan together. When an unexpected request comes in, pause, say what it asks for and find a contact route separately. For a message that claims to come from a mobile provider, use the provider's own site or known app to find the right route.\n\nThe person receiving help chooses whether to contact the provider and holds onto any password or one-time code. The helper can read out the routine or help find the right page while the adult keeps control.\n\nIf you use a family phrase in real life, agree and keep it offline. This rehearsal needs only the words ‘our private phrase’ as an optional placeholder.\n\nExample. A fictional text says a mobile account will be closed unless its owner shares a code. There is a contact method in the text and the owner already uses the provider's app.\n\nPractice. Explain what a helper can do and what the adult would do next. If the app were unavailable, name a way to find the provider independently.\n\nFeedback. Pause. The adult can use the app they already know or reach the provider's official website separately. The helper can talk it through, and the code stays private.\n\nTry it. Say the routine aloud while using the fictional example. Choose who speaks, who finds the route and what stays private. Later, try the same routine with a made-up unexpected call about a meter appointment. Ask whether the new delivery method changes where you find the contact details.\n\nOutput. A short offline pause-and-check routine.",
+  "print": "Practise independent checking together\n\nIdea. Make a short plan together. When an unexpected request comes in, pause, say what it asks for and find a contact route separately. For a message that claims to come from a mobile provider, use the provider's own site or known app to find the right route. The person receiving help chooses whether to contact the provider and holds onto any password or one-time code. The helper can read out the routine or help find the right page while the adult keeps control. If you use a family phrase in real life, agree and keep it offline. This rehearsal needs only the words ‘our private phrase’ as an optional placeholder.\n\nExample. A fictional text says a mobile account will be closed unless its owner shares a code. There is a contact method in the text and the owner already uses the provider's app.\n\nPractice. Explain what a helper can do and what the adult would do next. If the app were unavailable, name a way to find the provider independently.\n\n1. Say the routine aloud while using the fictional example. Choose who speaks, who finds the route and what stays private.\n\n2. Later, try the same routine with a made-up unexpected call about a meter appointment. Ask whether the new delivery method changes where you find the contact details.\n\nCheck your answer. Pause. The adult can use the app they already know or reach the provider's official website separately. The helper can talk it through, and the code stays private.\n\nOutput. A short offline pause-and-check routine."
+}

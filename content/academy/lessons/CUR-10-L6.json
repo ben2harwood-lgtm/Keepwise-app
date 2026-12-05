@@ -1,0 +1,125 @@
+{
+  "content": {
+    "id": "CUR-10-L6",
+    "version": 1,
+    "track": 10,
+    "title": "Follow up after asking for help",
+    "locale": "en-GB",
+    "variant": "pre-teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "choose-a-backup-and-follow-up"
+    ],
+    "behaviours": [
+      "Rehearse a follow-up or a backup route for an invented situation."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "11-12",
+      "13-14"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Parent-led examples for ages 11–13. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-10-l6-pre-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-10-NSPCC-LISTENING",
+            "version": 1
+          },
+          {
+            "id": "SRC-10-CHILDLINE-BULLYING",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "choose-a-backup-and-follow-up",
+        "caseId": "cur-10-l6-practice",
+        "rationale": "Rehearse a follow-up or a backup route for an invented situation.",
+        "acceptedAlternatives": [
+          "Ask for another time with the same person.",
+          "Choose another trusted adult role and use the short opener."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-10-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Asking for help can take more than one conversation. In a practice case, the first person may be busy or the first reply may leave a question open.",
+    "A follow-up can be short. Say what help you want to ask for, or choose another trusted role."
+  ],
+  "do": [
+    "Try ‘Could we talk after the activity? I still want some help.’",
+    "If that route is unavailable, pick another trusted adult role and practise ‘Could I talk to you for a minute?’"
+  ],
+  "output": "Rehearse a follow-up or a backup route for an invented situation.",
+  "examples": [
+    {
+      "objectiveId": "choose-a-backup-and-follow-up",
+      "example": "A fictional club member asks a trusted adult to listen. The adult is needed elsewhere for a club activity and says they cannot talk at that moment.",
+      "feedback": "A clear follow-up or a different trusted adult keeps the request open. A role and a short opener are enough for the exercise."
+    }
+  ],
+  "activity": "Pick a follow-up line and a second role. Use just the role, without names or details.",
+  "feedback": "A clear follow-up or a different trusted adult keeps the request open. A role and a short opener are enough for the exercise.",
+  "actionId": null,
+  "missionId": "MIS-10-B",
+  "transcript": "Follow up after asking for help\n\nUse the made-up example. You can pause or pass.\n\nAsking for help can take more than one conversation. In a practice case, the first person may be busy or the first reply may leave a question open.\n\nA follow-up can be short. Say what help you want to ask for, or choose another trusted role.\n\nA fictional club member asks a trusted adult to listen. The adult is needed elsewhere for a club activity and says they cannot talk at that moment.\n\nPick a follow-up line and a second role. Use just the role, without names or details.\n\nTry ‘Could we talk after the activity? I still want some help.’\n\nIf that route is unavailable, pick another trusted adult role and practise ‘Could I talk to you for a minute?’\n\nA clear follow-up or a different trusted adult keeps the request open. A role and a short opener are enough for the exercise.\n\nRehearse a follow-up or a backup route for an invented situation.",
+  "print": "Follow up after asking for help\n\nUse the made-up example. You can pause or pass.\n\nAsking for help can take more than one conversation. In a practice case, the first person may be busy or the first reply may leave a question open.\n\nA follow-up can be short. Say what help you want to ask for, or choose another trusted role.\n\nA fictional club member asks a trusted adult to listen. The adult is needed elsewhere for a club activity and says they cannot talk at that moment.\n\nPick a follow-up line and a second role. Use just the role, without names or details.\n\nTry ‘Could we talk after the activity? I still want some help.’\n\nIf that route is unavailable, pick another trusted adult role and practise ‘Could I talk to you for a minute?’\n\nA clear follow-up or a different trusted adult keeps the request open. A role and a short opener are enough for the exercise.\n\nRehearse a follow-up or a backup route for an invented situation."
+}

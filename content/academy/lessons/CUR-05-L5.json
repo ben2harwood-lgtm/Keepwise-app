@@ -1,0 +1,127 @@
+{
+  "content": {
+    "id": "CUR-05-L5",
+    "version": 1,
+    "track": 5,
+    "title": "Different ways to get support",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "distinguish-support-options"
+    ],
+    "behaviours": [
+      "Match three kinds of support to their purposes while keeping the practice separate from a real case."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Examples for ages 14–17. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-05-l5-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-05-UKCIS-RELATIONSHIPS",
+            "version": 1
+          },
+          {
+            "id": "SRC-05-CHILDLINE-SUPPORT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "distinguish-support-options",
+        "caseId": "cur-05-l5-practice",
+        "rationale": "Match three kinds of support to their purposes while keeping the practice separate from a real case.",
+        "acceptedAlternatives": [
+          "Offer company while the person decides.",
+          "Choose the trusted-adult card or leave the service choice open."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing.",
+      "Omitted until specialist review: exact blocking/reporting steps, route decisions for harmful contact, and advice about keeping or transferring material."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-05-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A contact control changes what happens inside a service. A platform report asks the service to look at a concern. A trusted person can listen and help someone think about another route.",
+    "These choices have different purposes. You can ask what kind of help someone wants without asking them to show messages."
+  ],
+  "do": [
+    "Point to the card that fits the person’s stated request for company.",
+    "Choose a second option if the first person is unavailable, or leave the second choice open."
+  ],
+  "output": "Match three kinds of support to their purposes while keeping the practice separate from a real case.",
+  "examples": [
+    {
+      "objectiveId": "distinguish-support-options",
+      "example": "In an invented hobby group, contact continues after someone says they want it to stop. They ask for someone to sit with them while they think.",
+      "feedback": "Company answers the request for someone to be there. The platform cards describe different functions. Their names and availability depend on the service. No setting is changed in the rehearsal."
+    }
+  ],
+  "activity": "Match each card to a purpose: contact control, platform review, someone to talk to.",
+  "feedback": "Company answers the request for someone to be there. The platform cards describe different functions. Their names and availability depend on the service. No setting is changed in the rehearsal.",
+  "actionId": null,
+  "missionId": "MIS-05-B",
+  "transcript": "Different ways to get support\n\nUse the made-up example. You can pause or pass.\n\nA contact control changes what happens inside a service. A platform report asks the service to look at a concern. A trusted person can listen and help someone think about another route.\n\nThese choices have different purposes. You can ask what kind of help someone wants without asking them to show messages.\n\nIn an invented hobby group, contact continues after someone says they want it to stop. They ask for someone to sit with them while they think.\n\nMatch each card to a purpose: contact control, platform review, someone to talk to.\n\nPoint to the card that fits the person’s stated request for company.\n\nChoose a second option if the first person is unavailable, or leave the second choice open.\n\nCompany answers the request for someone to be there. The platform cards describe different functions. Their names and availability depend on the service. No setting is changed in the rehearsal.\n\nMatch three kinds of support to their purposes while keeping the practice separate from a real case.",
+  "print": "Different ways to get support\n\nUse the made-up example. You can pause or pass.\n\nA contact control changes what happens inside a service. A platform report asks the service to look at a concern. A trusted person can listen and help someone think about another route.\n\nThese choices have different purposes. You can ask what kind of help someone wants without asking them to show messages.\n\nIn an invented hobby group, contact continues after someone says they want it to stop. They ask for someone to sit with them while they think.\n\nMatch each card to a purpose: contact control, platform review, someone to talk to.\n\nPoint to the card that fits the person’s stated request for company.\n\nChoose a second option if the first person is unavailable, or leave the second choice open.\n\nCompany answers the request for someone to be there. The platform cards describe different functions. Their names and availability depend on the service. No setting is changed in the rehearsal.\n\nMatch three kinds of support to their purposes while keeping the practice separate from a real case."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "h11-nspcc-conversations",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "h11-listen-and-follow-up",
+    "h11-second-help-route",
+    "h11-model-then-hand-back"
+  ],
+  "url": "https://www.nspcc.org.uk/keeping-children-safe/online-safety/talking-child-online-safety/",
+  "supportingSection": "Top tips on timing and open questions; parent and carer questions on listening, privacy, modelling boundaries, and another trusted adult or Childline.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Link and paraphrase only. The source retains its own terms.",
+  "contentHash": "d77b4006cdf290ee72ff3077fd1913c16a92c0c92aac34e0de55929988319c94"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "SRC-04-AFTER",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-after-link",
+    "c04-phishing-help",
+    "c04-account-recovery",
+    "c04-bank-first"
+  ],
+  "url": "https://www.ncsc.gov.uk/section/respond-recover/phishing",
+  "supportingSection": "NCSC · Phishing — What action should I take? → I’ve shared personal information, I’ve clicked on something suspicious, and I’ve received a suspicious message, or spotted a suspicious website.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Use only for the mapped claim and section."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "9be2f7bd9903d6f2068920e58b7492f02b589f5a90417a31e92f8657f5efcc80",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

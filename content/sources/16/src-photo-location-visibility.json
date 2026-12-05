@@ -1,0 +1,31 @@
+{
+  "id": "src-photo-location-visibility",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "photo-location-visibility"
+  ],
+  "url": "https://support.google.com/photos/answer/11190100?hl=en-GB",
+  "supportingSection": "How locations on your photos work",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "google-photos",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Camera-saved location and visible landmarks. Sharing defaults depend on the sharing method."
+      ]
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "92ceb31f48166a4a6f572b8e1da81f8fe2faf954c9c4daed6a3973ca23586e16",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}

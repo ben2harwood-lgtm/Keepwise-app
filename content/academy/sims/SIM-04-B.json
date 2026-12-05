@@ -1,0 +1,313 @@
+{
+  "content": {
+    "id": "SIM-04-B",
+    "version": 1,
+    "track": 4,
+    "title": "Support pop-up",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "c04-read-exact-request",
+      "c04-choose-independent-route",
+      "c04-choose-when-to-seek-help",
+      "c04-name-what-is-unknown"
+    ],
+    "behaviours": [
+      "Identify requests to contact support, install software or share control.",
+      "Choose normal close controls or a separate support channel.",
+      "Ask for help when ordinary controls are unavailable.",
+      "Leave the device’s condition unknown if the independent route has no answer."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-04-L4",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The learner chose how to disengage and seek support in fiction. The exercise makes no observation about their device.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
+          "Plain text only. The Microsoft help reference applies to Windows and Microsoft warnings. No live device handling in practice.",
+          "Reporting routes apply only in the stated UK jurisdictions."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c04-unexpected-support",
+        "sources": [
+          {
+            "id": "SRC-04-SUPPORT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-independent-contact",
+        "sources": [
+          {
+            "id": "SRC-04-SMISHING",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-GMAIL",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-after-link",
+        "sources": [
+          {
+            "id": "SRC-04-AFTER",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "SIM-04-B",
+        "version": 1
+      },
+      "inputs": [
+        "adult-role",
+        "requested-activity",
+        "en-gb"
+      ],
+      "rationale": "Use this record’s authored adult version when the learner chooses support pop-up. Selection uses the activity and declared locale.",
+      "fallback": "Offer the read-aloud or text-only practice. For a different audience or locale, pause and use applicable resources with an adult or facilitator."
+    },
+    "assessments": [
+      {
+        "objectiveId": "c04-read-exact-request",
+        "caseId": "support-start",
+        "rationale": "The warning proposes reaching its own contact and installing a support tool.",
+        "acceptedAlternatives": [
+          "Name the call and install requests.",
+          "Choose the option to explain what it asks."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "c04-read-exact-request"
+      },
+      {
+        "objectiveId": "c04-choose-independent-route",
+        "caseId": "support-route",
+        "rationale": "Normal close controls and an independently found support route avoid using the pop-up’s channel.",
+        "acceptedAlternatives": [
+          "Use a normal browser close control.",
+          "Go to your regular provider help page."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "c04-choose-independent-route"
+      },
+      {
+        "objectiveId": "c04-choose-when-to-seek-help",
+        "caseId": "support-repair",
+        "rationale": "The learner can ask a trusted person or established IT provider for help.",
+        "acceptedAlternatives": [
+          "Ask a trusted person.",
+          "Use the usual IT route on a work device."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-name-what-is-unknown",
+        "caseId": "support-route",
+        "rationale": "A pop-up alone cannot tell you whether your device needs repair.",
+        "acceptedAlternatives": [
+          "State that the device’s condition is unknown.",
+          "Leave the question for known support."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2026-12-27",
+    "reviewTrigger": "Recheck mapped sections and routes on source or provider change and by the review date. Reassess all exercises and derivatives when their source record changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-04-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Treat choices as session-only. Clear them on exit or reset. Keep any optional paper output with the adult.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "SRC-04-SUPPORT",
+        "url": "https://support.microsoft.com/en-us/support/protect-yourself-from-online-scams-and-attacks",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official Microsoft guidance for a real Windows or Microsoft warning. For another device choose the applicable official provider instead. The guidance page is free to read.",
+        "free": true
+      },
+      {
+        "id": "SRC-04-AFTER",
+        "url": "https://www.ncsc.gov.uk/section/respond-recover/phishing",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "UK guidance page for a real suspected phishing incident. Use outside the exercise and choose the advice matching what occurred.",
+        "free": true
+      }
+    ]
+  },
+  "startNodeId": "support-start",
+  "nodes": [
+    {
+      "id": "support-start",
+      "prompt": "A browser page displays a quiet training pop-up: “System warning. Contact support and install a support tool.” There is no contact detail, button or file in the exercise. What is your choice?",
+      "choices": [
+        {
+          "id": "support-close",
+          "text": "Use the normal browser controls to close the warning.",
+          "feedback": "You can leave the page without using the pop-up. Now choose whether to look for help.",
+          "nextNodeId": "support-route",
+          "rationale": "Normal close controls keep control with the learner.",
+          "kind": "preferred"
+        },
+        {
+          "id": "support-known",
+          "text": "Leave it alone and seek help from the provider I use.",
+          "feedback": "Starting from known support is a good option. The warning’s source is still open.",
+          "nextNodeId": "support-route",
+          "rationale": "Independently contacting support is a reasonable alternative.",
+          "kind": "alternative"
+        },
+        {
+          "id": "support-follow",
+          "text": "Choose the pop-up’s call or install option.",
+          "feedback": "Nothing is called or installed here. The request would move you onto the warning’s channel. You have time to change course.",
+          "nextNodeId": "support-repair",
+          "rationale": "Repairs the choice to follow the pop-up.",
+          "kind": "repair"
+        },
+        {
+          "id": "support-share-code",
+          "text": "Choose the option that would share an access code.",
+          "feedback": "This rehearsal takes no codes. Sharing access could give someone control of a device. You can step away from the warning.",
+          "nextNodeId": "support-repair",
+          "rationale": "Repairs the simulated decision to give access.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "support-repair",
+      "prompt": "The warning asks you to trust its own support route. You can stop here and choose your own. If the window is hard to close, what would you do?",
+      "choices": [
+        {
+          "id": "support-repair-continue",
+          "text": "Leave the warning alone and pick my usual route.",
+          "feedback": "That keeps any support contact separate from the pop-up.",
+          "nextNodeId": "support-route",
+          "rationale": "Returns the learner to an independently started route.",
+          "kind": "preferred"
+        },
+        {
+          "id": "support-repair-help",
+          "text": "Ask a trusted person or established IT support for help.",
+          "feedback": "That is a reasonable stop, especially when the window will not close.",
+          "nextNodeId": "support-help",
+          "rationale": "Offers a practical human assistance branch without technical procedures.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "support-route",
+      "prompt": "Your usual provider’s support page opens separately in the story. It gives contact options and leaves the device’s condition unknown. What now?",
+      "choices": [
+        {
+          "id": "support-ask-official",
+          "text": "Ask usual support whether the warning belongs to them.",
+          "feedback": "That is an independent support action. You can leave every offer in the warning alone.",
+          "nextNodeId": "support-done",
+          "rationale": "Completes the choice of independent support without an install or access grant.",
+          "kind": "preferred"
+        },
+        {
+          "id": "support-unknown",
+          "text": "Close the practice and leave the device question open.",
+          "feedback": "The independent page did not tell you the condition of the device. You can seek known support if a real concern remains.",
+          "nextNodeId": "support-inconclusive",
+          "rationale": "Accepts uncertainty rather than a clean-device finding.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "support-done",
+      "prompt": "You chose support independently.",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "The practice finishes when you choose a known route without following the pop-up. Device status remains open.",
+      "assetIds": []
+    },
+    {
+      "id": "support-inconclusive",
+      "prompt": "The warning remains unexplained.",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "If you still need help, use your usual device support route. You can repeat the choice later.",
+      "assetIds": []
+    },
+    {
+      "id": "support-help",
+      "prompt": "You chose to get help.",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "If this was a real device, use a known official provider or usual IT support. Leave real message text and account details outside the activity.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "support-done",
+    "support-inconclusive",
+    "support-help"
+  ],
+  "maxDepth": 3,
+  "replay": "use-unseen-variant-first",
+  "notice": "Fictional text-only device warning with no sound, timer or animation. Read aloud or use text. Pause or skip to the short read in Impersonation and fake support."
+}

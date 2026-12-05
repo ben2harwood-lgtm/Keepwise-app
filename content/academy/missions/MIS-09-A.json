@@ -1,0 +1,122 @@
+{
+  "content": {
+    "id": "MIS-09-A",
+    "version": 1,
+    "track": 9,
+    "title": "Seven-day household experiment",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "mis-09-a-trial-one-routine"
+    ],
+    "behaviours": [
+      "Try one agreed, reversible routine over seven days and use the planned review to choose whether to keep, adjust or stop it."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Adult-confirmed action. A completion mark records the adult’s report of their own step.",
+    "ageBands": [
+      "5-10",
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "mis-09-a-routine-fits-family-and-revision",
+        "sources": [
+          {
+            "id": "src-09-family-media",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "mis-09-a-trial-one-routine",
+        "caseId": "mis-09-a-practice",
+        "rationale": "A useful trial is agreed, reversible and reviewed against the household’s chosen goal in conversation.",
+        "acceptedAlternatives": [
+          "Use a non-device routine when an essential contact route is uncertain."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Use session-only rehearsal. Clear any optional paper or offline copy when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "screen-routine",
+  "steps": [
+    {
+      "id": "choose",
+      "instruction": "Start with the Screen-Routine Builder’s ordinary activity and purpose. In the family conversation choose one broad change: quiet one nonessential chat, choose the last game start, or put devices in a shared place for a short routine.",
+      "alternative": "Use a seven-day paper reminder if a device or account change is unnecessary."
+    },
+    {
+      "id": "check",
+      "instruction": "Choose an exception that preserves necessary contact, work, accessibility or other household needs. If the plan changes notifications, test the ordinary contact route with a willing adult before the quiet period.",
+      "alternative": "If that route cannot be confirmed, use a routine that leaves it unchanged."
+    },
+    {
+      "id": "trial",
+      "instruction": "Agree a start and seven-day review date, and say out loud how to undo the change. Try it on suitable days. Revert early if it gets in the way of an important activity.",
+      "alternative": null
+    },
+    {
+      "id": "review",
+      "instruction": "At the agreed review, ask aloud what helped and what got in the way. Choose to keep, adjust or stop. If there were too few chances to try it, leave the outcome open.",
+      "alternative": null
+    },
+    {
+      "id": "record",
+      "instruction": "Keep only the broad chosen change and review date. The adult can confirm having tried the routine in the household conversation. Keep examples and explanations out of the activity record.",
+      "alternative": null
+    }
+  ],
+  "expectedOutput": "One broad routine choice and its review date, plus a spoken keep, adjust or stop decision after the trial.",
+  "safeStop": "Restore the previous routine if contact or an accessibility function stops working. If the choice is no longer agreed, end the trial without assigning fault.",
+  "evidence": "adult-confirmed",
+  "checkId": null,
+  "privacyBoundary": "Keep only the broad chosen change and review date. Leave device logs, usage totals, exceptions tied to individuals, notes and child responses out of the record."
+}

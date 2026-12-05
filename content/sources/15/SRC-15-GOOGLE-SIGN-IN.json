@@ -1,0 +1,31 @@
+{
+  "id": "SRC-15-GOOGLE-SIGN-IN",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "circular-recovery-risk"
+  ],
+  "url": "https://support.google.com/accounts/answer/185834?linkId=62094586",
+  "supportingSection": "Lost or stolen phone, alternate sign-in options and why Google Voice can create a sign-in loop. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for google-account. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "c75b99da3858b7a4a23fbaa9b20eb52adc80eeb8ab9238bbe6c2b2f078f263d2",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

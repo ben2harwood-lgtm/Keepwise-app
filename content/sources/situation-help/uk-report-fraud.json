@@ -1,0 +1,28 @@
+{
+  "id": "uk-report-fraud",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.reportfraud.police.uk/should-i-report-to-report-fraud/",
+  "supportingSection": "Who should I report my incident to? Inform your bank",
+  "claims": [
+    "uk-fraud-region"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "58acaecf3ad51ba35efff09aaa276cea3cd5fb39553fecf7807fa1ab0537f45c",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

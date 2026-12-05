@@ -1,0 +1,29 @@
+{
+  "id": "h3-ncsc-shopping",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "seller-independent-site",
+    "seller-independent-reviews"
+  ],
+  "url": "https://www.ncsc.gov.uk/guidance/shopping-online-securely",
+  "supportingSection": "Check the shop is legitimate and Spot shopping scams",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "eb80bef5e09052bcb6bc746aaedf5b343d6923b186395d4780b81da0fc7ebb1b",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No copied passage."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "android-find-hub",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/android/answer/6160491?hl=en-GB",
+  "supportingSection": "Find, secure, or erase a device remotely; requirements and mark as lost",
+  "claims": [
+    "android-lost-device"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "3512f0a7c36d0ad5f873c2be4d737dff10b70c15010de024f45c00c521881981",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

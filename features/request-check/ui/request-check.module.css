@@ -1,0 +1,141 @@
+.checker {
+  box-sizing: border-box;
+  max-width: 46rem;
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  color: var(--kw-color-text);
+  font: 1rem/1.55 var(--font-sans, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+}
+
+.checker h1 {
+  margin: 0;
+  color: var(--kw-color-text-strong);
+  font: 700 clamp(1.75rem, 6vw, 2.5rem)/1.15 var(--font-display, system-ui, sans-serif);
+}
+
+.note {
+  color: var(--kw-color-text-muted);
+  font-size: 0.9rem;
+}
+
+.editor {
+  margin-block: 1.5rem;
+}
+
+.editor label {
+  font-weight: 700;
+}
+
+.editor p {
+  margin-block: 0.35rem;
+}
+
+.editor textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 9rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--kw-color-text-muted);
+  border-radius: var(--radius-control, 0.5rem);
+  background: var(--kw-color-surface);
+  color: inherit;
+  font: inherit;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+
+.editor select {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--kw-color-text-muted);
+  border-radius: var(--radius-control, 0.5rem);
+  background: var(--kw-color-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.checker button,
+.family summary {
+  min-height: 44px;
+}
+
+.checker button {
+  max-width: 100%;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-control, 0.5rem);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-link);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.checker button.primary {
+  border-color: transparent;
+  background: var(--kw-color-accent);
+  color: var(--kw-color-text-on-accent);
+}
+
+.checker button:disabled {
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text-muted);
+  cursor: default;
+}
+
+.checker :focus-visible {
+  outline: 2px solid var(--kw-color-text-strong);
+  outline-offset: 3px;
+}
+
+.steps,
+.requests {
+  margin-block: 0.5rem;
+  padding-inline-start: 1.4rem;
+}
+
+.requests li + li {
+  margin-top: 1rem;
+}
+
+.requests p {
+  margin-block: 0.3rem;
+}
+
+.requests mark {
+  background: var(--kw-color-mark);
+  color: var(--kw-color-text-strong);
+  font-weight: 650;
+  white-space: pre-wrap;
+  unicode-bidi: isolate;
+}
+
+.matches,
+.family {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--radius-card, 0.75rem);
+}
+
+.matches h3 {
+  margin: 0;
+}
+
+.family summary {
+  align-content: center;
+  font-weight: 650;
+  cursor: pointer;
+}

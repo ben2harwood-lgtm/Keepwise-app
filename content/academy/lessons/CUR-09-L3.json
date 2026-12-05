@@ -1,0 +1,132 @@
+{
+  "content": {
+    "id": "CUR-09-L3",
+    "version": 1,
+    "track": 9,
+    "title": "Plan notifications and rest",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-09-l3-plan-quiet-period"
+    ],
+    "behaviours": [
+      "Choose a quiet period, preserve one needed contact or accessibility function and name a way to check it."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "iphone",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "An adult's iPhone with the documented Privacy & Security or Focus controls present. Screen labels and capabilities may vary with device or iOS release."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-09-l3-iphone-focus-people-and-apps",
+        "sources": [
+          {
+            "id": "src-09-iphone-focus",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "cur-09-l3-fit-routine-and-exceptions",
+        "sources": [
+          {
+            "id": "src-09-family-media",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-09-l3-plan-quiet-period",
+        "caseId": "cur-09-l3-practice",
+        "rationale": "Quiet only the unrelated chat or use a confirmed exception for the expected route. Check it in low-stakes practice or keep settings unchanged until you can. A setting name alone tells you little about delivery.",
+        "acceptedAlternatives": [
+          "Use an agreed quiet place or mute only a nonessential group while preserving the ordinary call."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Start with the time you want to make quieter and the contact you still need. Examples could include getting a pick-up call, taking a reminder or using an accessibility feature. Households can have different needs on weekdays, weekends or shift nights.",
+    "Apple’s Do Not Disturb guide, checked 27 November 2026, describes choosing people or apps to allow under Settings, then Focus, then Do Not Disturb. Use the labels shown on the adult-owned phone. Other phones and managed devices may work differently.",
+    "Try the smallest change during a low-stakes period. Keep a known route for important contact. If you use a schedule or exception, test with a willing household adult using an ordinary call or message. If it does not work as expected, restore the earlier setting."
+  ],
+  "do": [
+    "Choose a fictional quiet period and one needed route to keep.",
+    "Compare quieting one group, setting a quiet period with a selected notification allowed, or keeping the current arrangement.",
+    "Say how to test the needed contact and when to undo the change. If the route is uncertain, leave the setting alone."
+  ],
+  "output": "A quiet-period plan with a reachable contact route, one exception and a fallback.",
+  "examples": [
+    {
+      "objectiveId": "cur-09-l3-plan-quiet-period",
+      "example": "A busy game chat interrupts a reading hour, and the household expects a transport call.",
+      "feedback": "Quieting only that chat can keep the usual call available. If using Focus instead, check the expected call while testing with a willing adult."
+    }
+  ],
+  "activity": "A fictional family wants fewer nonessential alerts after tea while a family member is travelling. Which change leaves their ordinary check-in available, and how would they confirm it?",
+  "feedback": "Quiet only the unrelated chat or use a confirmed exception for the expected route. Check it in low-stakes practice or keep settings unchanged until you can. A setting name alone tells you little about delivery.",
+  "actionId": null,
+  "missionId": "MIS-09-A",
+  "transcript": "Plan notifications and rest\n\nStart with the time you want to make quieter and the contact you still need. Examples could include getting a pick-up call, taking a reminder or using an accessibility feature. Households can have different needs on weekdays, weekends or shift nights.\n\nApple’s Do Not Disturb guide, checked 27 November 2026, describes choosing people or apps to allow under Settings, then Focus, then Do Not Disturb. Use the labels shown on the adult-owned phone. Other phones and managed devices may work differently.\n\nTry the smallest change during a low-stakes period. Keep a known route for important contact. If you use a schedule or exception, test with a willing household adult using an ordinary call or message. If it does not work as expected, restore the earlier setting.\n\nA busy game chat interrupts a reading hour, and the household expects a transport call.\nQuieting only that chat can keep the usual call available. If using Focus instead, check the expected call while testing with a willing adult.\n\nA fictional family wants fewer nonessential alerts after tea while a family member is travelling. Which change leaves their ordinary check-in available, and how would they confirm it?\n\nQuiet only the unrelated chat or use a confirmed exception for the expected route. Check it in low-stakes practice or keep settings unchanged until you can. A setting name alone tells you little about delivery.\n\nTry it this way.\n\nChoose a fictional quiet period and one needed route to keep.\n\nCompare quieting one group, setting a quiet period with a selected notification allowed, or keeping the current arrangement.\n\nSay how to test the needed contact and when to undo the change. If the route is uncertain, leave the setting alone.\n\nA quiet-period plan with a reachable contact route, one exception and a fallback.",
+  "print": "Plan notifications and rest\n\nStart with the time you want to make quieter and the contact you still need. Examples could include getting a pick-up call, taking a reminder or using an accessibility feature. Households can have different needs on weekdays, weekends or shift nights.\n\nApple’s Do Not Disturb guide, checked 27 November 2026, describes choosing people or apps to allow under Settings, then Focus, then Do Not Disturb. Use the labels shown on the adult-owned phone. Other phones and managed devices may work differently.\n\nTry the smallest change during a low-stakes period. Keep a known route for important contact. If you use a schedule or exception, test with a willing household adult using an ordinary call or message. If it does not work as expected, restore the earlier setting.\n\nPractice example\n\nA busy game chat interrupts a reading hour, and the household expects a transport call.\nQuieting only that chat can keep the usual call available. If using Focus instead, check the expected call while testing with a willing adult.\n\nA fictional family wants fewer nonessential alerts after tea while a family member is travelling. Which change leaves their ordinary check-in available, and how would they confirm it?\n\nCompare your choice\n\nQuiet only the unrelated chat or use a confirmed exception for the expected route. Check it in low-stakes practice or keep settings unchanged until you can. A setting name alone tells you little about delivery.\n\n1. Choose a fictional quiet period and one needed route to keep.\n2. Compare quieting one group, setting a quiet period with a selected notification allowed, or keeping the current arrangement.\n3. Say how to test the needed contact and when to undo the change. If the route is uncertain, leave the setting alone.\n\nA quiet-period plan with a reachable contact route, one exception and a fallback."
+}

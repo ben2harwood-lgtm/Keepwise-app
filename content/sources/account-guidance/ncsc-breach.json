@@ -1,0 +1,30 @@
+{
+  "id": "ncsc-breach",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.ncsc.gov.uk/guidance/data-breaches",
+  "supportingSection": "What to do if you are affected by a data breach, especially steps 1–5",
+  "claims": [
+    "breach-scope",
+    "breach-password-reuse",
+    "breach-suspicious-activity"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "bea505ea792881cc294a013fe4294c1e81dd29acf8de2d1544536a47a177cd1a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,0 +1,62 @@
+.workspace,
+.fields {
+  min-inline-size: 0;
+  padding: 1rem;
+}
+
+.workspace > legend,
+.fields > legend {
+  font-weight: 650;
+}
+
+.section {
+  margin-block: 1.5rem;
+}
+
+.section .fields + .fields {
+  margin-block-start: 0.75rem;
+}
+
+.control,
+.check {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  margin-block: 0.5rem;
+}
+
+.check {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+}
+
+.control > :is(input, select) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+}
+
+.inline,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.history li + li {
+  margin-block-start: 0.35rem;
+}
+
+.sheet {
+  border: 1px solid var(--line);
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+@media print {
+  .sheet {
+    border: 0;
+    padding: 0;
+    break-inside: avoid;
+  }
+}

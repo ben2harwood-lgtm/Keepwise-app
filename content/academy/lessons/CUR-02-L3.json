@@ -1,0 +1,128 @@
+{
+  "content": {
+    "id": "CUR-02-L3",
+    "version": 1,
+    "track": 2,
+    "title": "Find invented sources and calculations",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-02-L3-OBJ"
+    ],
+    "behaviours": [
+      "Check a reference's existence, its support for the claim and a calculation independently."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-02-L2",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The adult has practised the named skill with the supplied example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "AI-OUTPUT-CAN-BE-WRONG",
+        "sources": [
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "AI-SOURCES-NEED-CHECKING",
+        "sources": [
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-JCQ",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-02-L3-OBJ",
+        "caseId": "CUR-02-L3-TRANSFER",
+        "rationale": "Four times six is 24 books. Friday remains unknown from the entry. The existence of the entry settles neither of those checks by itself.",
+        "acceptedAlternatives": [
+          "Use repeated addition or multiplication for 24.",
+          "Label the date unconfirmed and name a dated delivery record."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "CUR-02-L2-OBJ"
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-02-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Check a reference in the publisher’s index or another appropriate catalogue. Then read the relevant part to see whether it supports the exact statement.",
+    "If you cannot find a source, record where you looked and leave the reference unconfirmed. Check arithmetic from the original numbers, including the units."
+  ],
+  "do": [
+    "Locate the cited item in the practice index and say what it actually covers.",
+    "Rework the calculation with paper or a calculator and include the unit."
+  ],
+  "output": "A reference result, a claim-support result and an independently worked total.",
+  "examples": [
+    {
+      "objectiveId": "CUR-02-L3-OBJ",
+      "example": "The fictional answer cites ‘Kite Hall Annual Review 14’. The supplied complete exercise index contains only Reviews 12 and 13. Review 13 lists three groups of eight tickets, while the answer says that totals 28.",
+      "feedback": "Review 14 is absent in this exercise index, so it cannot support the answer here. Three groups of eight make 24 tickets. Review 13 supports the numbers even though the generated total is wrong."
+    }
+  ],
+  "activity": "The answer next cites Review 13 for ‘every group sold all its tickets’. Review 13 shows allocation only. Does this existing source support the sales claim?",
+  "feedback": "The source exists and records allocation. Sales remain unknown. You would need a sales record with the same period and groups.",
+  "actionId": null,
+  "missionId": "MIS-02-B",
+  "transcript": "Check a reference in the publisher’s index or another appropriate catalogue. Then read the relevant part to see whether it supports the exact statement.\n\nIf you cannot find a source, record where you looked and leave the reference unconfirmed. Check arithmetic from the original numbers, including the units.\n\nFirst example. The fictional answer cites ‘Kite Hall Annual Review 14’. The supplied complete exercise index contains only Reviews 12 and 13. Review 13 lists three groups of eight tickets, while the answer says that totals 28.\n\nReview 14 is absent in this exercise index, so it cannot support the answer here. Three groups of eight make 24 tickets. Review 13 supports the numbers even though the generated total is wrong.\n\nYour turn. The answer next cites Review 13 for ‘every group sold all its tickets’. Review 13 shows allocation only. Does this existing source support the sales claim?\n\nPause to decide. The source exists and records allocation. Sales remain unknown. You would need a sales record with the same period and groups.\n\nTake one action. Locate the cited item in the practice index and say what it actually covers. Rework the calculation with paper or a calculator and include the unit.",
+  "print": "Find invented sources and calculations\n\nCheck a reference in the publisher’s index or another appropriate catalogue. Then read the relevant part to see whether it supports the exact statement.\n\nIf you cannot find a source, record where you looked and leave the reference unconfirmed. Check arithmetic from the original numbers, including the units.\n\nFirst example. The fictional answer cites ‘Kite Hall Annual Review 14’. The supplied complete exercise index contains only Reviews 12 and 13. Review 13 lists three groups of eight tickets, while the answer says that totals 28.\n\nReview 14 is absent in this exercise index, so it cannot support the answer here. Three groups of eight make 24 tickets. Review 13 supports the numbers even though the generated total is wrong.\n\nYour turn. The answer next cites Review 13 for ‘every group sold all its tickets’. Review 13 shows allocation only. Does this existing source support the sales claim?\n\nAfter you decide. The source exists and records allocation. Sales remain unknown. You would need a sales record with the same period and groups.\n\nPractical action. Locate the cited item in the practice index and say what it actually covers. Rework the calculation with paper or a calculator and include the unit.\n\nTakeaway. A reference result, a claim-support result and an independently worked total.\n\nTry a fresh example another day. A real entry in a fictional index says four crates held six books each. An AI says 26 books arrived on Friday. The entry has no delivery day. Check both parts.\n\nCheck your reasoning after you decide. Four times six is 24 books. Friday remains unknown from the entry. The existence of the entry settles neither of those checks by itself."
+}

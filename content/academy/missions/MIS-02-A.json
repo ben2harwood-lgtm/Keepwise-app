@@ -1,0 +1,157 @@
+{
+  "content": {
+    "id": "MIS-02-A",
+    "version": 1,
+    "track": 2,
+    "title": "Family AI-use card",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "MIS-02-A-OBJ"
+    ],
+    "behaviours": [
+      "Assemble a paper agreement covering privacy, schoolwork and human help from supplied choices."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Marked complete by you. The adult has made a household practice card.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "AI-USE-MINIMISE-IDENTIFIERS",
+        "sources": [
+          {
+            "id": "SRC-02-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "AI-SCHOOL-TASK-PERMISSION",
+        "sources": [
+          {
+            "id": "SRC-02-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-JCQ",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "AI-SCHOOL-ACKNOWLEDGEMENT",
+        "sources": [
+          {
+            "id": "SRC-02-JCQ",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "AI-USE-ACCOUNTABLE-EXPERTISE",
+        "sources": [
+          {
+            "id": "SRC-02-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "MIS-02-A-OBJ",
+        "caseId": "MIS-02-A-WORKSHEET",
+        "rationale": "The activity is complete when the adult can apply each boundary to a fictional task and identify who to ask if it is unclear.",
+        "acceptedAlternatives": [
+          "Use a spoken card.",
+          "Choose offline work first.",
+          "Review when the assignment or tool changes."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication",
+      "privacy"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "mis-02-a",
+  "steps": [
+    {
+      "id": "choose-purpose",
+      "instruction": "Pick one starting use for your paper card. Choose brainstorming with made-up examples, school-permitted practice or working offline first.",
+      "alternative": "Say your selection aloud."
+    },
+    {
+      "id": "privacy",
+      "instruction": "Use the privacy line ‘For practice, use made-up details. Leave out personal information, private messages and account details.’",
+      "alternative": "Shorten it aloud to ‘Try it with an invented example.’"
+    },
+    {
+      "id": "school",
+      "instruction": "Choose a first step for schoolwork. Try one part independently, or ask the teacher about the particular task before using AI. Add ‘Follow the task’s acknowledgement instructions for any permitted help.’",
+      "alternative": "Practise the question aloud with another adult."
+    },
+    {
+      "id": "human",
+      "instruction": "Choose a person by role for a stuck point. Use ‘Ask a teacher about assignment rules’ or ‘Ask the person responsible for a consequential decision.’",
+      "alternative": "Read the two options and choose one to remember."
+    },
+    {
+      "id": "revisit",
+      "instruction": "Choose a time to look again, such as the next new assignment or a change of tool. Try the card on an invented example.",
+      "alternative": "Explain one part of the agreement aloud and leave the paper blank if you prefer."
+    }
+  ],
+  "expectedOutput": "A four-line household card with a starting use, privacy boundary, schoolwork rule and human-help route, plus a review trigger.",
+  "safeStop": "If the task rule or permission is unclear, pause tool use and check with the teacher or responsible adult. Switch to an invented example if real work comes up.",
+  "evidence": "adult-confirmed",
+  "checkId": null,
+  "privacyBoundary": "Use the supplied choices on paper or aloud. Keep names, schoolwork, real prompts, account details and disclosures out of the app and the example."
+}

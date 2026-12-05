@@ -1,0 +1,147 @@
+{
+  "content": {
+    "id": "MIS-03-A",
+    "version": 1,
+    "track": 3,
+    "title": "Verification routine",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "MIS-03-A-OBJ"
+    ],
+    "behaviours": [
+      "Practise a paper household routine for pausing, choosing a known route and deciding what to pass on."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Marked complete by you. The adult has made a household practice card.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "MEDIA-TRACE-TIME-PLACE-ORIGIN",
+        "sources": [
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "MEDIA-CHECK-VOICE-REQUEST-INDEPENDENTLY",
+        "sources": [
+          {
+            "id": "SRC-03-POLICE-SCOTLAND",
+            "version": 1
+          },
+          {
+            "id": "SRC-03-THINK-FRAUD",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "MEDIA-HOUSEHOLD-PHRASE-IS-OPTIONAL",
+        "sources": [
+          {
+            "id": "SRC-03-POLICE-SCOTLAND",
+            "version": 1
+          },
+          {
+            "id": "SRC-03-THINK-FRAUD",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "MEDIA-AVOID-REPEATING-UNCONFIRMED-CLAIMS",
+        "sources": [
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "MIS-03-A-OBJ",
+        "caseId": "MIS-03-A-WORKSHEET",
+        "rationale": "The adult can describe a check from outside the original message and a proportionate default if the check is inconclusive.",
+        "acceptedAlternatives": [
+          "Use a known contact or an official notice as appropriate.",
+          "Rehearse without a phrase."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication",
+      "privacy"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "mis-03-a",
+  "steps": [
+    {
+      "id": "pause",
+      "instruction": "Write or say ‘Pause before acting or sharing’. Try the line on an invented voice request to pay a transport charge or on a fictional venue repost.",
+      "alternative": "Use the supplied examples aloud."
+    },
+    {
+      "id": "known-route",
+      "instruction": "Choose ‘Use a number we already have’ for the voice request or ‘Go to the usual notices’ for the venue. Use roles only, such as relative or organiser.",
+      "alternative": "Rehearse pointing to the route in words without opening a device."
+    },
+    {
+      "id": "decide",
+      "instruction": "Add ‘If we cannot confirm it, wait and check again’. Practise saying ‘I'm waiting for the usual contact to confirm’ without forwarding the request.",
+      "alternative": "Say the line to another adult and ask them to repeat the next step."
+    },
+    {
+      "id": "optional-phrase",
+      "instruction": "If your household chooses a secret phrase, agree it privately away from this exercise. Record only that you will use a known contact route. Keep the phrase out of the worksheet and the app.",
+      "alternative": "Skip the phrase and use the existing known-contact route."
+    }
+  ],
+  "expectedOutput": "A paper or spoken routine giving the pause, known route and decision when the evidence is incomplete.",
+  "safeStop": "Use no actual payment or contact in the rehearsal. Stop the drill whenever you wish and leave an unclear request unresolved.",
+  "evidence": "adult-confirmed",
+  "checkId": null,
+  "privacyBoundary": "Keep any household phrase, names, numbers and recordings out of the app and the worksheet. Practise with the supplied fictional examples."
+}

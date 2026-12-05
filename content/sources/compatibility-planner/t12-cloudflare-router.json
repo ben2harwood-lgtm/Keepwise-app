@@ -1,0 +1,28 @@
+{
+  "id": "t12-cloudflare-router",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "t12-router-dns-scope"
+  ],
+  "url": "https://developers.cloudflare.com/1.1.1.1/setup/router/",
+  "supportingSection": "Router DNS settings and local network scope. A device must use the configured DNS path for a router-based filter to affect its domain lookups.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-05-01",
+  "applicability": [
+    {
+      "platform": "router",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "2068ede9c8cd95f7c00fd4cc9880cb3b3c2eaa70a68b97d6773bc86cec91a629",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No source material bundled."
+}

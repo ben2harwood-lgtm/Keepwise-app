@@ -1,0 +1,29 @@
+{
+  "id": "h17-recruitment",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "fictional-independent-vacancy",
+    "fictional-training-fee"
+  ],
+  "url": "https://www.reportfraud.police.uk/recruitment-scams/",
+  "supportingSection": "Recruitment scams; Protect yourself against employment fraud",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "80801bbcbea92a8a22743c225d12fb4d8bfec9cd8c29367edcdf427830640261",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary factual reference. No copied passage."
+}

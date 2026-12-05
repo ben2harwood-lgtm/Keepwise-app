@@ -1,0 +1,130 @@
+{
+  "content": {
+    "id": "CUR-07-L1",
+    "version": 1,
+    "track": 7,
+    "title": "Which accounts help you get back in?",
+    "locale": "en-GB",
+    "variant": "younger-together",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "T07-account-priority"
+    ],
+    "behaviours": [
+      "Pick a category another service depends on.",
+      "Explain which way the reset message travels.",
+      "Ask the adult to take the next step privately."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "The learner named a fictional recovery dependency and one helpful next step. No household account details are recorded.",
+    "ageBands": [
+      "5-10"
+    ],
+    "applicability": [
+      {
+        "platform": "account-services",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult-led fiction, generally ages 6–10. An age band is an editorial guide only. No child account changes."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "email-reset-dependency",
+        "sources": [
+          {
+            "id": "SRC-07-NCSC-EMAIL",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "track-07-manual-choice",
+        "version": 1
+      },
+      "inputs": [
+        "learner-role",
+        "discussion-format"
+      ],
+      "rationale": "Parent-led discussion for roughly ages 6–10 using fictional account categories and oral choices.",
+      "fallback": "An adult can read the three cards aloud and invite an answer by pointing, speaking or passing."
+    },
+    "assessments": [
+      {
+        "objectiveId": "T07-account-priority",
+        "caseId": "T07-start-mailbox",
+        "rationale": "Follow the reset destination named in the story. Treat missing details as unknown.",
+        "acceptedAlternatives": [
+          "Choose email because it receives the reset.",
+          "If the destination is missing, ask the adult to check the provider's instructions."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "Keep out of customer delivery until required subject, education, privacy, accessibility and publication reviews and release decisions are recorded."
+    ],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-11-27",
+    "reviewTrigger": "Recheck after a source, provider option, audience or support route change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear this learning session to discard choices. Keep separate any copy you explicitly export. Delete exported files on the device where you saved them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "An account is how a service remembers that you can use it. Sometimes you need help getting back in.",
+    "Some services send a reset message to an email account. If that inbox goes away, getting back into those services can be harder.",
+    "You can find the important connection with pretend cards. Say the kind of account, like email or games. Leave names, addresses and passwords out of the game."
+  ],
+  "do": [
+    "Read the cards in order or ask an adult to read them aloud. Point, say a choice or pass.",
+    "Ask the adult to take the Recovery readiness review in private if they want to check what a real account depends on."
+  ],
+  "output": "A spoken or pointed choice of one pretend account category and the reason it goes first.",
+  "examples": [
+    {
+      "objectiveId": "T07-account-priority",
+      "example": "A pretend game sends its reset message to an email inbox. A pretend photo service uses that same inbox. Which of the three cards would you check first?",
+      "feedback": "Start with the inbox. Both services rely on it to send a reset."
+    },
+    {
+      "objectiveId": "T07-account-priority",
+      "example": "A pretend music service says it has a way back in, but the card leaves that method blank. What would you tell the adult?",
+      "feedback": "Say you are unsure and ask the adult to find the service's own instructions. The blank card gives you a good reason to ask."
+    }
+  ],
+  "activity": "Imagine the game, email and photos as three separate cards. Say which one helps open the other two, and finish this sentence out loud. “I would ask the adult about the ___ because ___.” You can pass or hear the choices again.",
+  "feedback": "Email is a good choice here because of what these example services rely on. A different story can have a different answer. If you started with the photo service, ask where its reset message would go and try again.",
+  "actionId": null,
+  "missionId": "MIS-07-B",
+  "transcript": "Which accounts help you get back in?.\n\nAn account is how a service remembers that you can use it. Sometimes you need help getting back in.\n\nSome services send a reset message to an email account. If that inbox goes away, getting back into those services can be harder.\n\nYou can find the important connection with pretend cards. Say the kind of account, like email or games. Leave names, addresses and passwords out of the game.\n\nDecide.\n\nA pretend game sends its reset message to an email inbox. A pretend photo service uses that same inbox. Which of the three cards would you check first?\n\nA pretend music service says it has a way back in, but the card leaves that method blank. What would you tell the adult?\n\nImagine the game, email and photos as three separate cards. Say which one helps open the other two, and finish this sentence out loud. “I would ask the adult about the ___ because ___.” You can pass or hear the choices again.\n\nFeedback.\n\nStart with the inbox. Both services rely on it to send a reset.\n\nSay you are unsure and ask the adult to find the service's own instructions. The blank card gives you a good reason to ask.\n\nEmail is a good choice here because of what these example services rely on. A different story can have a different answer. If you started with the photo service, ask where its reset message would go and try again.\n\nTry one practical step.\n\nRead the cards in order or ask an adult to read them aloud. Point, say a choice or pass.\n\nAsk the adult to take the Recovery readiness review in private if they want to check what a real account depends on.\n\nYour output. A spoken or pointed choice of one pretend account category and the reason it goes first.",
+  "print": "Which accounts help you get back in? · CUR-07-L1 v1 · Draft dated 27 November 2026\n\nRead aloud. A game and a photo service both send reset messages to an email inbox. Which card would you check first? Say or point to one of the three kinds of account. You can pass.\n\nCheck the reason. The inbox is a good first choice because the other two rely on it. If a reset destination is blank, ask the adult to find the service's own instructions.\n\nNext step for an adult. Review one recovery route privately. Keep names and secrets out of this sheet. Find the current lesson version in the academy before reuse."
+}

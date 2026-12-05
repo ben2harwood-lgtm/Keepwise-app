@@ -1,0 +1,132 @@
+{
+  "content": {
+    "id": "CUR-06-L4",
+    "version": 1,
+    "track": 6,
+    "title": "Understand spending and gifting",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-06-l4-compare-game-costs"
+    ],
+    "behaviours": [
+      "Distinguish purchase price, allocated item value, recurring amount and the approval scope."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "epic-games-account-portal",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult-authorised Epic account with existing Parental Controls PIN. Epic controls have separate scopes from consoles and external apps. Use the dated provider guidance."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-06-l4-epic-pin-payment-boundary",
+        "sources": [
+          {
+            "id": "src-06-epic-controls",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "cur-06-l4-recurring-purchase-example",
+        "sources": [
+          {
+            "id": "src-06-epic-renewal",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-06-l4-compare-game-costs",
+        "caseId": "cur-06-l4-practice",
+        "rationale": "The renewal is £6 per charged month and £18 after three charges at the stated price. Buying the one available pack costs £10 today and leaves 750 tokens after the gift. A family can decline or ask the responsible adult to read the checkout before deciding.",
+        "acceptedAlternatives": [
+          "Decline both purchases while terms or permission are unclear."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Before approving an item or gift, identify the actual charge, who receives it, and which store will take payment. Use the family’s agreed limit in pounds and decide who can approve a purchase before opening a checkout.",
+    "In this invented game, a pack of 1,000 tokens costs £10 and a gift uses 250 tokens. At this pack rate the gift’s share is £2.50. If you have zero tokens and this is the smallest available pack, checkout still costs £10. A separate £6 offer renewing monthly would total £18 over three charged months at a fixed price.",
+    "Epic’s payment PIN applies to eligible real-money charges through Epic payments. A console store or a purchase made with in-game currency needs its own check. A gift itself can involve one of several payment paths, so begin with the seller and the actual price shown."
+  ],
+  "do": [
+    "Say what the fictional household would pay today for the token pack and what remains after the gift.",
+    "Choose a no-spend rule or a limit in pounds, and identify the adult approval point. Include gifts and subscriptions explicitly.",
+    "Rehearse how you would find the purchasing platform and its official controls before agreeing. Leave an unknown renewal or refund term unresolved."
+  ],
+  "output": "A fictional spending rule with one payment path and a clear adult approval point.",
+  "examples": [
+    {
+      "objectiveId": "cur-06-l4-compare-game-costs",
+      "example": "The family has no tokens and a £5 monthly limit. Only the fictional £10 pack is available.",
+      "feedback": "The £10 charge exceeds the fictional limit. The £2.50 item estimate can help compare items, but the whole pack is the amount due."
+    }
+  ],
+  "activity": "A £6 offer says it renews monthly. Separately, another player proposes a 250-token gift and your balance is zero. Explain the monthly amount, the three-charge total, and today’s amount for the smallest token pack in the example.",
+  "feedback": "The renewal is £6 per charged month and £18 after three charges at the stated price. Buying the one available pack costs £10 today and leaves 750 tokens after the gift. A family can decline or ask the responsible adult to read the checkout before deciding.",
+  "actionId": "action.family-agreement.all",
+  "missionId": "MIS-06-A",
+  "transcript": "Understand spending and gifting\n\nBefore approving an item or gift, identify the actual charge, who receives it, and which store will take payment. Use the family’s agreed limit in pounds and decide who can approve a purchase before opening a checkout.\n\nIn this invented game, a pack of 1,000 tokens costs £10 and a gift uses 250 tokens. At this pack rate the gift’s share is £2.50. If you have zero tokens and this is the smallest available pack, checkout still costs £10. A separate £6 offer renewing monthly would total £18 over three charged months at a fixed price.\n\nEpic’s payment PIN applies to eligible real-money charges through Epic payments. A console store or a purchase made with in-game currency needs its own check. A gift itself can involve one of several payment paths, so begin with the seller and the actual price shown.\n\nThe family has no tokens and a £5 monthly limit. Only the fictional £10 pack is available.\nThe £10 charge exceeds the fictional limit. The £2.50 item estimate can help compare items, but the whole pack is the amount due.\n\nA £6 offer says it renews monthly. Separately, another player proposes a 250-token gift and your balance is zero. Explain the monthly amount, the three-charge total, and today’s amount for the smallest token pack in the example.\n\nThe renewal is £6 per charged month and £18 after three charges at the stated price. Buying the one available pack costs £10 today and leaves 750 tokens after the gift. A family can decline or ask the responsible adult to read the checkout before deciding.\n\nTry it this way.\n\nSay what the fictional household would pay today for the token pack and what remains after the gift.\n\nChoose a no-spend rule or a limit in pounds, and identify the adult approval point. Include gifts and subscriptions explicitly.\n\nRehearse how you would find the purchasing platform and its official controls before agreeing. Leave an unknown renewal or refund term unresolved.\n\nA fictional spending rule with one payment path and a clear adult approval point.",
+  "print": "Understand spending and gifting\n\nBefore approving an item or gift, identify the actual charge, who receives it, and which store will take payment. Use the family’s agreed limit in pounds and decide who can approve a purchase before opening a checkout.\n\nIn this invented game, a pack of 1,000 tokens costs £10 and a gift uses 250 tokens. At this pack rate the gift’s share is £2.50. If you have zero tokens and this is the smallest available pack, checkout still costs £10. A separate £6 offer renewing monthly would total £18 over three charged months at a fixed price.\n\nEpic’s payment PIN applies to eligible real-money charges through Epic payments. A console store or a purchase made with in-game currency needs its own check. A gift itself can involve one of several payment paths, so begin with the seller and the actual price shown.\n\nPractice example\n\nThe family has no tokens and a £5 monthly limit. Only the fictional £10 pack is available.\nThe £10 charge exceeds the fictional limit. The £2.50 item estimate can help compare items, but the whole pack is the amount due.\n\nA £6 offer says it renews monthly. Separately, another player proposes a 250-token gift and your balance is zero. Explain the monthly amount, the three-charge total, and today’s amount for the smallest token pack in the example.\n\nCompare your choice\n\nThe renewal is £6 per charged month and £18 after three charges at the stated price. Buying the one available pack costs £10 today and leaves 750 tokens after the gift. A family can decline or ask the responsible adult to read the checkout before deciding.\n\n1. Say what the fictional household would pay today for the token pack and what remains after the gift.\n2. Choose a no-spend rule or a limit in pounds, and identify the adult approval point. Include gifts and subscriptions explicitly.\n3. Rehearse how you would find the purchasing platform and its official controls before agreeing. Leave an unknown renewal or refund term unresolved.\n\nA fictional spending rule with one payment path and a clear adult approval point."
+}

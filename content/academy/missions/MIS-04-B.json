@@ -1,0 +1,300 @@
+{
+  "content": {
+    "id": "MIS-04-B",
+    "version": 1,
+    "track": 4,
+    "title": "Trusted routes preparation",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "c04-choose-independent-route",
+      "c04-choose-when-to-seek-help",
+      "c04-name-what-is-unknown"
+    ],
+    "behaviours": [
+      "Prepare a generic note or adult-managed bookmark plan for known contact routes.",
+      "Match a payment or account problem with the right official route.",
+      "Leave unknown routes blank and record when to revisit the note."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-04-L1",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "Marked complete by you means an adult prepared the route note or bookmark plan. It gives no assurance of live access, successful contact or account recovery.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
+          "Adults prepare a note or public help bookmark. Provider references are conditional. Funding, refunds and technical account changes are outside the mission.",
+          "Reporting routes apply only in the stated UK jurisdictions."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c04-independent-contact",
+        "sources": [
+          {
+            "id": "SRC-04-SMISHING",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-GMAIL",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-unexpected-support",
+        "sources": [
+          {
+            "id": "SRC-04-SUPPORT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-gmail-phishing-report",
+        "sources": [
+          {
+            "id": "SRC-04-GMAIL",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-phishing-help",
+        "sources": [
+          {
+            "id": "SRC-04-AFTER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-account-recovery",
+        "sources": [
+          {
+            "id": "SRC-04-AFTER",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-ACCOUNT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-bank-first",
+        "sources": [
+          {
+            "id": "SRC-04-AFTER",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-FRAUD",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-report-by-where",
+        "sources": [
+          {
+            "id": "SRC-04-REPORT",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-SCOTLAND",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-FRAUD",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-second-approach",
+        "sources": [
+          {
+            "id": "SRC-04-RECOVERY",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "MIS-04-B",
+        "version": 1
+      },
+      "inputs": [
+        "adult-role",
+        "requested-activity",
+        "en-gb"
+      ],
+      "rationale": "Use this record’s authored adult version when the learner chooses trusted routes preparation. Selection uses the activity and declared locale.",
+      "fallback": "Offer the read-aloud or text-only practice. For a different audience or locale, pause and use applicable resources with an adult or facilitator."
+    },
+    "assessments": [
+      {
+        "objectiveId": "c04-choose-independent-route",
+        "caseId": "c04-mb-routes",
+        "rationale": "An established app, earlier order or official help page supplies a separate way to make contact.",
+        "acceptedAlternatives": [
+          "Use the bank’s existing app or a card customer service route.",
+          "Use the provider’s official help route."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-choose-when-to-seek-help",
+        "caseId": "c04-mb-bank-first",
+        "rationale": "Start with the bank or payment provider for suspected money loss, then use the correct police reporting route if appropriate.",
+        "acceptedAlternatives": [
+          "Choose the usual bank app.",
+          "Choose the route on the existing card."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-name-what-is-unknown",
+        "caseId": "c04-mb-fallback",
+        "rationale": "An uncertain route is left blank, with a useful way to find help later.",
+        "acceptedAlternatives": [
+          "Use a category-only reminder.",
+          "Mark ‘still to find’ and seek help separately."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2026-12-27",
+    "reviewTrigger": "Recheck mapped sections and routes on source or provider change and by the review date. Reassess all exercises and derivatives when their source record changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Treat choices as session-only. Clear them on exit or reset. Keep any optional paper output with the adult.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "SRC-04-GMAIL",
+        "url": "https://support.google.com/mail/answer/8253?hl=en",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official Google help. Desktop Gmail instructions only. Read them separately from the lesson. Use the reporting control only for a real email you choose to report.",
+        "free": true
+      },
+      {
+        "id": "SRC-04-SUPPORT",
+        "url": "https://support.microsoft.com/en-us/support/protect-yourself-from-online-scams-and-attacks",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official Microsoft guidance for a real Windows or Microsoft warning. For another device choose the applicable official provider instead. The guidance page is free to read.",
+        "free": true
+      },
+      {
+        "id": "SRC-04-AFTER",
+        "url": "https://www.ncsc.gov.uk/section/respond-recover/phishing",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "UK guidance page for a real suspected phishing incident. Use outside the exercise and choose the advice matching what occurred.",
+        "free": true
+      },
+      {
+        "id": "SRC-04-ACCOUNT",
+        "url": "https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For possible account access. Read the guidance, then use the account provider’s official recovery channel.",
+        "free": true
+      },
+      {
+        "id": "SRC-04-REPORT",
+        "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official online reporting for England, Wales and Northern Ireland. For banking details or suspected loss, contact your own bank or payment provider first.",
+        "free": true
+      },
+      {
+        "id": "SRC-04-SCOTLAND",
+        "url": "https://www.scotland.police.uk/advice/cybercrime/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official Scottish cybercrime reporting guidance with an online option. Check location before choosing a route.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "prepare-trusted-contact-routes",
+  "steps": [
+    {
+      "id": "routes-start",
+      "instruction": "Pick a paper note, bookmark plan or spoken rehearsal. Use these headings: money and payments, online accounts, parcels and shopping, device support. The default note lists types of route only.",
+      "alternative": "Read one heading aloud at a time. Start with one category and add the others when useful."
+    },
+    {
+      "id": "routes-money",
+      "instruction": "For money and payments, write a reminder such as “start from my usual bank app or the customer contact route on my existing card”. Use the same rule for a later request to help recover money.",
+      "alternative": "Say “I’ll use my own bank route” and keep the card details private."
+    },
+    {
+      "id": "routes-providers",
+      "instruction": "For online accounts, write “official account help or recovery”. For parcels and shopping, write “existing order record or my usual provider app”. For devices, write “official device support or usual work IT”. A desktop Gmail user may add the provider’s help article about reporting phishing. Use official help as a reference and leave report submission for a real decision outside practice.",
+      "alternative": "Say one category and one route. If a route is unknown, say “still to find” and leave it open."
+    },
+    {
+      "id": "routes-place",
+      "instruction": "Optional for adults who want bookmarks: keep only public help pages in your own browser. Start from a service you already use or the official provider link outside this exercise. Keep the note separate from any messages. A paper note or a plan to ask for help also counts.",
+      "alternative": "Keep a category-only note somewhere you choose, or ask someone you trust to read the note aloud. There is no upload."
+    },
+    {
+      "id": "routes-check",
+      "instruction": "Rehearse with fiction: a fee text arrives, and a later message asks for payment details. Which line on your note keeps you away from those messages? If payment information was already entered, choose the bank first. A police report uses the official route for your location.",
+      "alternative": "Point to a line, say it aloud or ask a trusted person to say the options."
+    },
+    {
+      "id": "routes-finish",
+      "instruction": "Keep the note with the adult. Choose when to revisit it, such as after changing a provider or when a bookmark moves. If you choose completion, treat it as your own confirmation that the note or bookmarks are ready.",
+      "alternative": "Read your route back and keep it offline. If you only rehearsed and made no prepared note or bookmark plan, leave the mission open."
+    }
+  ],
+  "expectedOutput": "An adult-owned category-only note or public-help bookmark plan, with at least one independent route and a trigger to revisit it. Marked complete by you if prepared.",
+  "safeStop": "Leave unfamiliar contact details blank. If a concern is real, stop the exercise and use the provider’s official help or the appropriate UK reporting route. Do not try a test payment, login, code disclosure or report.",
+  "evidence": "adult-confirmed",
+  "checkId": null,
+  "privacyBoundary": "No display of financial credentials, contact identifiers, message text, secret phrases, names or child data. Any optional note or public help bookmark stays under the adult’s control outside the activity. Choices and bookmarks are never uploaded by this mission."
+}

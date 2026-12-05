@@ -1,0 +1,119 @@
+{
+  "content": {
+    "id": "MIS-02-B",
+    "version": 1,
+    "track": 2,
+    "title": "Source-check session",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "MIS-02-B-OBJ"
+    ],
+    "behaviours": [
+      "Extract one claim, compare it with a primary record and explain what remains open."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "The adult has completed the fictional worksheet or explained the result aloud.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "AI-OUTPUT-CAN-BE-WRONG",
+        "sources": [
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "AI-SOURCES-NEED-CHECKING",
+        "sources": [
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-JCQ",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "MIS-02-B-OBJ",
+        "caseId": "MIS-02-B-WORKSHEET",
+        "rationale": "The learner names the claim, matches the source to the right event and leaves unsupported daily opening unresolved.",
+        "acceptedAlternatives": [
+          "Use a spoken worksheet.",
+          "Check daily opening first and preserve uncertainty."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "mis-02-b",
+  "steps": [
+    {
+      "id": "extract",
+      "instruction": "Read this fictional answer. ‘Kite Hall opened to the public in 2012 and it was open every day from the start, according to Annual Review 14.’ Put each claim on its own line and choose the opening year to check first.",
+      "alternative": "Read the claims aloud one at a time."
+    },
+    {
+      "id": "compare",
+      "instruction": "Use this fictional source pack. The complete exercise archive index lists Reviews 12 and 13 only. The hall’s public opening programme records 2014 and lists opening-weekend events. The planning register records design approval in 2012. Match each date to its event.",
+      "alternative": "Ask another adult to read the three cards and repeat each matching pair."
+    },
+    {
+      "id": "conclude",
+      "instruction": "Use three headings on paper. Claim, Evidence, Conclusion. Decide before comparing. The programme supports public opening in 2014. The exercise index does not contain the cited review. Daily opening remains unknown because the programme covers only the opening weekend. Identify which dated record could answer the daily-opening question.",
+      "alternative": "Give the same three parts aloud and name a dated timetable as a possible next source."
+    }
+  ],
+  "expectedOutput": "One three-part corroboration worksheet giving the match, date mismatch and remaining unknown.",
+  "safeStop": "If the supplied sources do not answer a claim, leave it open and write or say what evidence would help. You can finish with an unresolved item.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Use the fictional pack only. Keep any notes on paper. There is no prompt to paste an answer, attach schoolwork or submit evidence."
+}

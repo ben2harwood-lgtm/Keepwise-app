@@ -1,0 +1,35 @@
+{
+  "id": "SRC-07-CLOUDFLARE-MAC",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "mac-dns-one-service",
+    "mac-dns-restore-preparation",
+    "filtered-preset-differs"
+  ],
+  "url": "https://developers.cloudflare.com/1.1.1.1/setup/macos/",
+  "supportingSection": "macOS, per-service introduction, recording previous settings, steps 1–7 and 9. Note on connectivity (lines 18–37 and 60–68). Mac navigation, malware-only IPv4 preset and reversible setup context.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-05-01",
+  "applicability": [
+    {
+      "platform": "macos",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Adult-owned unmanaged Mac, supported current macOS build, home Wi-Fi, Cloudflare Families malware preset.",
+        "Mac system-resolver IPv4 only. Browsers, IPv6, VPNs, router and other devices are outside the observation.",
+        "Exact supported builds await the adapter and real Mac evidence. No version is asserted here."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance consulted for factual reference. Original paraphrase only. No provider text or media licensed for reuse by this record.",
+  "contentHash": "675e5e241f93b4a6ea70b8e5ed4962c22577d7c412e23b03e4060da5bd25675e"
+}

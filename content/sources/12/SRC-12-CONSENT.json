@@ -1,0 +1,31 @@
+{
+  "id": "SRC-12-CONSENT",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "choice-and-privacy"
+  ],
+  "url": "https://www.gov.uk/government/publications/adult-social-care-digital-skills-framework/adult-social-care-digital-skills-framework",
+  "supportingSection": "Theme 6, adult choice, privacy and informed consent. England social care source used for editorial principles only",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "England adult social care background. Used for the general editorial principles of autonomy and consent."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-11-27",
+  "review": null,
+  "contentHash": "ba135c0403c349428f9253f449a17894fcc005b1cfe04f05c8572f8c5c93cac3",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Open Government Licence v3.0 except where stated"
+}

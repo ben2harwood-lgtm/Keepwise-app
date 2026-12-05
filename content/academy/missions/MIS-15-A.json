@@ -1,0 +1,142 @@
+{
+  "content": {
+    "id": "MIS-15-A",
+    "track": 15,
+    "version": 1,
+    "title": "A private recovery dependency model and one improvement task",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "record-private-recovery-model"
+    ],
+    "behaviours": [
+      "Make a local dependency model and select one owner-led improvement with unknowns visible."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-15-L1",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed the steps and described the scope of the practice output.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Household digital resilience. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "provider-recovery-options",
+        "sources": [
+          {
+            "id": "SRC-15-GOOGLE-RECOVERY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "circular-recovery-risk",
+        "sources": [
+          {
+            "id": "SRC-15-GOOGLE-SIGN-IN",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "record-private-recovery-model",
+        "caseId": "sample-recovery-model",
+        "rationale": "A candidate only breaks a listed dependency when the adult has checked its prerequisites. Provider success stays unknown.",
+        "acceptedAlternatives": [
+          "Record a provider-guidance review only",
+          "Leave an incomplete route marked unknown"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "help-15-google-recovery",
+        "url": "https://support.google.com/accounts/answer/183723?hl=en",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Google Account recovery options for the owner. For a managed workplace or school account, ask its administrator.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "recovery-dependency-model",
+  "steps": [
+    {
+      "id": "step-1",
+      "instruction": "Start with the fictional categories primary phone, recovery email and spare device. Privately keep only these categories if you sketch your own model later.",
+      "alternative": "Use three labels on paper or speak them in order."
+    },
+    {
+      "id": "step-2",
+      "instruction": "Make a “needs” link for each known dependency. Remove the primary phone in the model and trace what stops, still works in the example or stays unknown.",
+      "alternative": "Say the two dependencies aloud and say which one sends you back to the start."
+    },
+    {
+      "id": "step-3",
+      "instruction": "Choose one improvement task. Example: the account owner will read current provider instructions and check whether the spare device uses an independent sign-in route.",
+      "alternative": "If the provider’s route is unclear, set the task to “find account-specific help” and leave that route pending."
+    },
+    {
+      "id": "step-4",
+      "instruction": "Keep the one task and a private review point. Keep working factors in place. A model records dependencies you listed and leaves actual recovery and any provider delay open.",
+      "alternative": "Read back one known link, one unknown and one next step, then leave without saving."
+    },
+    {
+      "id": "optional-later-practice",
+      "instruction": "On another day, remove the recovery email from the same fictional map instead of removing the phone. Say which routes are still available in the model and which are unknown.",
+      "alternative": "Skip this optional practice or say the steps aloud without saving anything."
+    }
+  ],
+  "expectedOutput": "A private recovery model by category and one improvement task, with independent, dependent and unknown routes distinguished.",
+  "safeStop": "Stop if continuing would require a password, code, changing a recovery factor or signing out. Keep the model fictional until the adult account owner can check a supported route.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Keep any optional model locally and use broad categories only. Omit passwords, codes, account identifiers, phone numbers, account names and addresses."
+}

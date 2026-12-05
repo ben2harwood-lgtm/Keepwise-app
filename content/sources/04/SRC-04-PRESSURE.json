@@ -1,0 +1,31 @@
+{
+  "id": "SRC-04-PRESSURE",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-pressure-and-reviews"
+  ],
+  "url": "https://www.gov.uk/government/news/shoppers-urged-to-call-out-online-rip-offs-as-cma-unveils-red-lines",
+  "supportingSection": "CMA · Shoppers urged to call out online rip-offs — Notes to editors: definitions of pressure selling, hidden charges, subscription traps and fake or misleading reviews.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Use only for the mapped claim and section."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "1671e094ac9863add5422cd93da70647ca2e49a95d4ff0639a97ac81ac67b2a2",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

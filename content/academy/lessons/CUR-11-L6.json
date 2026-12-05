@@ -1,0 +1,175 @@
+{
+  "content": {
+    "id": "CUR-11-L6",
+    "version": 1,
+    "track": 11,
+    "title": "Find the right route after suspected loss",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-11-L6.match-response-route"
+    ],
+    "behaviours": [
+      "Put the payment provider first and pick the official reporting route for the fictional jurisdiction."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed the fictional practice and explained one next step.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "contact-payment-provider",
+        "sources": [
+          {
+            "id": "SRC-11-BANK",
+            "version": 1
+          },
+          {
+            "id": "SRC-11-LOSS",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "report-england-wales-ni",
+        "sources": [
+          {
+            "id": "SRC-11-REPORT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "report-scotland",
+        "sources": [
+          {
+            "id": "SRC-11-SCOTLAND",
+            "version": 1
+          },
+          {
+            "id": "SRC-11-REPORT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "prepare-private-notes",
+        "sources": [
+          {
+            "id": "SRC-11-NOTES",
+            "version": 1
+          },
+          {
+            "id": "SRC-11-SCOTLAND",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-11-L6.match-response-route",
+        "caseId": "CUR-11-L6.transfer-in-wales-or-scotland",
+        "rationale": "Both start with the bank or payment provider. The Wales example points to Report Fraud. The Scotland example points to Police Scotland. Keep the reporting step separate from the provider's decision about payment recovery.",
+        "acceptedAlternatives": [
+          "Contact the provider by another independently known route if the app is unavailable.",
+          "Use the official reporting guidance to establish the route if the circumstances span jurisdictions."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck official links and jurisdiction routing monthly and after a provider or reporting change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "bank-provider",
+        "url": "https://stopthinkfraud.campaign.gov.uk/reporting-fraud/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For suspected money loss or payment-account access, use a known route direct to the bank or payment provider.",
+        "free": true
+      },
+      {
+        "id": "report-fraud",
+        "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For suspected fraud in England, Wales or Northern Ireland. Scotland routes to Police Scotland.",
+        "free": true
+      },
+      {
+        "id": "police-scotland",
+        "url": "https://www.mygov.scot/online-safety/report-online-crime-to-police",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For a Scottish non-emergency fraud report, call Police Scotland on 101.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "If you suspect money loss or access to a payment account, contact the bank or payment provider promptly using its official site, app or a number independently known to be correct. Explain what happened. Outcomes depend on the circumstances and the provider's process.",
+    "Use Report Fraud for England, Wales or Northern Ireland. In Scotland the official non-emergency route is Police Scotland on 101. Use the official route's own instructions if the person's location and the location of the incident differ.",
+    "Once the provider is contacted, keep the timeline and relevant records private for the official channels that ask for them. A practice worksheet needs only categories, such as approximate timing, method and what changed."
+  ],
+  "do": [
+    "Say the first provider action in one sentence. Use a known provider app or official site in the example.",
+    "Match the official route to each location. Then name two categories of information to prepare in private without writing any actual details."
+  ],
+  "output": "An ordered practice route and a minimal evidence checklist.",
+  "examples": [
+    {
+      "objectiveId": "CUR-11-L6.match-response-route",
+      "example": "A fictional adult in Wales notices a payment after responding to a message. A second fictional adult has the same problem in Scotland.",
+      "feedback": "Both start with the bank or payment provider. The Wales example points to Report Fraud. The Scotland example points to Police Scotland. Keep the reporting step separate from the provider's decision about payment recovery."
+    }
+  ],
+  "activity": "For each person, choose which contact comes first and then choose between the two reporting routes. If geography is unclear, say how you would resolve it using official guidance.",
+  "feedback": "Both start with the bank or payment provider. The Wales example points to Report Fraud. The Scotland example points to Police Scotland. Keep the reporting step separate from the provider's decision about payment recovery.",
+  "actionId": "academy.private-recovery-preparation",
+  "missionId": "MIS-11-B",
+  "transcript": "Find the right route after suspected loss\n\nIf you suspect money loss or access to a payment account, contact the bank or payment provider promptly using its official site, app or a number independently known to be correct. Explain what happened. Outcomes depend on the circumstances and the provider's process.\n\nUse Report Fraud for England, Wales or Northern Ireland. In Scotland the official non-emergency route is Police Scotland on 101. Use the official route's own instructions if the person's location and the location of the incident differ.\n\nOnce the provider is contacted, keep the timeline and relevant records private for the official channels that ask for them. A practice worksheet needs only categories, such as approximate timing, method and what changed.\n\nExample. A fictional adult in Wales notices a payment after responding to a message. A second fictional adult has the same problem in Scotland.\n\nPractice. For each person, choose which contact comes first and then choose between the two reporting routes. If geography is unclear, say how you would resolve it using official guidance.\n\nFeedback. Both start with the bank or payment provider. The Wales example points to Report Fraud. The Scotland example points to Police Scotland. Keep the reporting step separate from the provider's decision about payment recovery.\n\nTry it. Say the first provider action in one sentence. Use a known provider app or official site in the example. Match the official route to each location. Then name two categories of information to prepare in private without writing any actual details.\n\nOutput. An ordered practice route and a minimal evidence checklist.",
+  "print": "Find the right route after suspected loss\n\nIdea. If you suspect money loss or access to a payment account, contact the bank or payment provider promptly using its official site, app or a number independently known to be correct. Explain what happened. Outcomes depend on the circumstances and the provider's process. Use Report Fraud for England, Wales or Northern Ireland. In Scotland the official non-emergency route is Police Scotland on 101. Use the official route's own instructions if the person's location and the location of the incident differ. Once the provider is contacted, keep the timeline and relevant records private for the official channels that ask for them. A practice worksheet needs only categories, such as approximate timing, method and what changed.\n\nExample. A fictional adult in Wales notices a payment after responding to a message. A second fictional adult has the same problem in Scotland.\n\nPractice. For each person, choose which contact comes first and then choose between the two reporting routes. If geography is unclear, say how you would resolve it using official guidance.\n\n1. Say the first provider action in one sentence. Use a known provider app or official site in the example.\n\n2. Match the official route to each location. Then name two categories of information to prepare in private without writing any actual details.\n\nCheck your answer. Both start with the bank or payment provider. The Wales example points to Report Fraud. The Scotland example points to Police Scotland. Keep the reporting step separate from the provider's decision about payment recovery.\n\nOutput. An ordered practice route and a minimal evidence checklist."
+}

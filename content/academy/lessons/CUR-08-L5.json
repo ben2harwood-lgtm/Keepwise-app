@@ -1,0 +1,142 @@
+{
+  "content": {
+    "id": "CUR-08-L5",
+    "version": 1,
+    "track": 8,
+    "title": "Footprints and impersonation",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-08-l5-choose-correct-report"
+    ],
+    "behaviours": [
+      "Distinguish a public profile edit, suspected impersonation and a privacy complaint in fictional examples."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "youtube-web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Applies to the specific YouTube behaviour discussed. No reporting or live feed use in the exercise."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-08-l5-public-profile-visibility",
+        "sources": [
+          {
+            "id": "src-08-ico-sharing",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "cur-08-l5-channel-report-vs-privacy-removal",
+        "sources": [
+          {
+            "id": "src-08-youtube-impersonation",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-08-l5-choose-correct-report",
+        "caseId": "cur-08-l5-practice",
+        "rationale": "Edit the detail you control. For the channel claiming to be the original, consider YouTube’s channel impersonation report. For personal information, use YouTube’s privacy guidance. Any ambiguous evidence remains open and the provider decides the result.",
+        "acceptedAlternatives": [
+          "Pause and check the channel’s claims through an independent known route."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "youtube-impersonation",
+        "url": "https://support.google.com/youtube/answer/2801947?hl=en-EN",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official reporting and privacy routes for YouTube; the lesson uses only fictional examples.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "Your public footprint can include profile details, comments and old posts. Start with the details you control, such as a public bio that gives more information than the profile’s purpose needs.",
+    "A similar channel name alone leaves identity uncertain. Check the context through a trusted independent route. If a channel is trying to pass itself off as someone else, YouTube offers an official channel report route. YouTube points people with a privacy concern about their personal information to its distinct privacy process.",
+    "Choose the route that matches the issue. A report asks the provider to assess the specific item. Keep identifiers and personal evidence out of this exercise."
+  ],
+  "do": [
+    "Compare the three fictional profile cases below.",
+    "For each choose a first action: edit an owned profile, locate the official impersonation route, or locate the official privacy process.",
+    "If the facts are unclear, identify what you would need to learn through a trusted route. Keep the exercise offline."
+  ],
+  "output": "A fictional public-footprint decision with an appropriate route and a stated uncertainty.",
+  "examples": [
+    {
+      "objectiveId": "cur-08-l5-choose-correct-report",
+      "example": "A craft channel uses a similar title. Its description clearly names a different group.",
+      "feedback": "A similar title alone provides little evidence of impersonation. Pause and check what it actually claims to be."
+    }
+  ],
+  "activity": "Case one: your fictional public profile has a detail you choose to remove. Case two: a copied YouTube channel claims to be the original. Case three: a different video shows someone's personal information. Match each to its sensible first route.",
+  "feedback": "Edit the detail you control. For the channel claiming to be the original, consider YouTube’s channel impersonation report. For personal information, use YouTube’s privacy guidance. Any ambiguous evidence remains open and the provider decides the result.",
+  "actionId": "action.private-accounts.all",
+  "missionId": null,
+  "transcript": "Footprints and impersonation\n\nYour public footprint can include profile details, comments and old posts. Start with the details you control, such as a public bio that gives more information than the profile’s purpose needs.\n\nA similar channel name alone leaves identity uncertain. Check the context through a trusted independent route. If a channel is trying to pass itself off as someone else, YouTube offers an official channel report route. YouTube points people with a privacy concern about their personal information to its distinct privacy process.\n\nChoose the route that matches the issue. A report asks the provider to assess the specific item. Keep identifiers and personal evidence out of this exercise.\n\nA craft channel uses a similar title. Its description clearly names a different group.\nA similar title alone provides little evidence of impersonation. Pause and check what it actually claims to be.\n\nCase one: your fictional public profile has a detail you choose to remove. Case two: a copied YouTube channel claims to be the original. Case three: a different video shows someone's personal information. Match each to its sensible first route.\n\nEdit the detail you control. For the channel claiming to be the original, consider YouTube’s channel impersonation report. For personal information, use YouTube’s privacy guidance. Any ambiguous evidence remains open and the provider decides the result.\n\nTry it this way.\n\nCompare the three fictional profile cases below.\n\nFor each choose a first action: edit an owned profile, locate the official impersonation route, or locate the official privacy process.\n\nIf the facts are unclear, identify what you would need to learn through a trusted route. Keep the exercise offline.\n\nA fictional public-footprint decision with an appropriate route and a stated uncertainty.",
+  "print": "Footprints and impersonation\n\nYour public footprint can include profile details, comments and old posts. Start with the details you control, such as a public bio that gives more information than the profile’s purpose needs.\n\nA similar channel name alone leaves identity uncertain. Check the context through a trusted independent route. If a channel is trying to pass itself off as someone else, YouTube offers an official channel report route. YouTube points people with a privacy concern about their personal information to its distinct privacy process.\n\nChoose the route that matches the issue. A report asks the provider to assess the specific item. Keep identifiers and personal evidence out of this exercise.\n\nPractice example\n\nA craft channel uses a similar title. Its description clearly names a different group.\nA similar title alone provides little evidence of impersonation. Pause and check what it actually claims to be.\n\nCase one: your fictional public profile has a detail you choose to remove. Case two: a copied YouTube channel claims to be the original. Case three: a different video shows someone's personal information. Match each to its sensible first route.\n\nCompare your choice\n\nEdit the detail you control. For the channel claiming to be the original, consider YouTube’s channel impersonation report. For personal information, use YouTube’s privacy guidance. Any ambiguous evidence remains open and the provider decides the result.\n\n1. Compare the three fictional profile cases below.\n2. For each choose a first action: edit an owned profile, locate the official impersonation route, or locate the official privacy process.\n3. If the facts are unclear, identify what you would need to learn through a trusted route. Keep the exercise offline.\n\nA fictional public-footprint decision with an appropriate route and a stated uncertainty."
+}

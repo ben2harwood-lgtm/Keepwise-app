@@ -1,0 +1,60 @@
+{
+  "id": "takeover-response",
+  "capabilityId": "KW073",
+  "version": 1,
+  "title": "Find official account recovery guidance",
+  "status": "held",
+  "sources": [
+    {
+      "id": "google-account-security",
+      "version": 1
+    },
+    {
+      "id": "google-account-recovery",
+      "version": 1
+    },
+    {
+      "id": "apple-account-security",
+      "version": 1
+    }
+  ],
+  "firstStepId": "start",
+  "scope": "Fictional UK adult examples. Signposting only.",
+  "steps": [
+    {
+      "id": "start",
+      "prompt": "Find official account recovery guidance",
+      "choices": [
+        {
+          "id": "google",
+          "label": "Concern about a personal Google Account",
+          "nextStepId": "google"
+        },
+        {
+          "id": "apple",
+          "label": "Concern about a personal Apple Account",
+          "nextStepId": "apple"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "google",
+      "prompt": "Concern about a personal Google Account",
+      "choices": [],
+      "guidance": "Google distinguishes reviewing account activity while signed in from starting its recovery process when locked out.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "apple",
+      "prompt": "Concern about a personal Apple Account",
+      "choices": [],
+      "guidance": "Apple’s account security guide distinguishes changing a password from the reset and recovery routes when access has been lost.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    }
+  ]
+}

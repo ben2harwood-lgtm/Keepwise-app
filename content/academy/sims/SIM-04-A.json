@@ -1,0 +1,358 @@
+{
+  "content": {
+    "id": "SIM-04-A",
+    "version": 1,
+    "track": 4,
+    "title": "Parcel redelivery text",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "c04-read-exact-request",
+      "c04-choose-independent-route",
+      "c04-name-what-is-unknown",
+      "c04-choose-when-to-seek-help"
+    ],
+    "behaviours": [
+      "Separate the fee request from the parcel story.",
+      "Choose a carrier or retailer route independently.",
+      "Leave the fee open if the independent status gives no answer.",
+      "Seek appropriate help if the task stops being a rehearsal."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-04-L1",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "Rehearsal only. Completion means identifying the payment request and using a separate route, with no finding about the sender.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
+          "Plain-text parcel rehearsal. All branches are fictional choices. The older scenario’s review hold follows the adapted exercise.",
+          "Reporting routes apply only in the stated UK jurisdictions."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c04-request-cues",
+        "sources": [
+          {
+            "id": "SRC-04-SMISHING",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-GMAIL",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-independent-contact",
+        "sources": [
+          {
+            "id": "SRC-04-SMISHING",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-GMAIL",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-after-link",
+        "sources": [
+          {
+            "id": "SRC-04-AFTER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-bank-first",
+        "sources": [
+          {
+            "id": "SRC-04-AFTER",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-FRAUD",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "SIM-04-A",
+        "version": 1
+      },
+      "inputs": [
+        "adult-role",
+        "requested-activity",
+        "en-gb"
+      ],
+      "rationale": "Use this record’s authored adult version when the learner chooses parcel redelivery text. Selection uses the activity and declared locale.",
+      "fallback": "Offer the read-aloud or text-only practice. For a different audience or locale, pause and use applicable resources with an adult or facilitator."
+    },
+    "assessments": [
+      {
+        "objectiveId": "c04-read-exact-request",
+        "caseId": "parcel-start",
+        "rationale": "The message requests opening its redelivery option and paying a fee.",
+        "acceptedAlternatives": [
+          "Say ‘open and pay’.",
+          "Choose the option to inspect the wording."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "c04-read-exact-request"
+      },
+      {
+        "objectiveId": "c04-choose-independent-route",
+        "caseId": "parcel-choose-route",
+        "rationale": "A known app or a previous order record supplies the alternate route.",
+        "acceptedAlternatives": [
+          "Use the already-known carrier app.",
+          "Check the retailer’s own order history."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "c04-choose-independent-route"
+      },
+      {
+        "objectiveId": "c04-name-what-is-unknown",
+        "caseId": "parcel-status",
+        "rationale": "An independent status can confirm there is a parcel while leaving the fee and message unresolved.",
+        "acceptedAlternatives": [
+          "Hold payment and check later.",
+          "Ask the carrier through its usual route."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-choose-when-to-seek-help",
+        "caseId": "parcel-repair",
+        "rationale": "A learner can step out for independent help and use official guidance outside the scenario.",
+        "acceptedAlternatives": [
+          "Choose a trusted person.",
+          "Choose an official route."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "Inherited safeguarding review hold from SCN-SCF-001. The adapted parcel graph needs the safeguarding, subject and education dispositions before release consideration."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication",
+      "safeguarding"
+    ],
+    "reviewBy": "2026-12-27",
+    "reviewTrigger": "Recheck mapped sections and routes on source or provider change and by the review date. Reassess all exercises and derivatives when their source record changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-04-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Treat choices as session-only. Clear them on exit or reset. Keep any optional paper output with the adult.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "SRC-04-AFTER",
+        "url": "https://www.ncsc.gov.uk/section/respond-recover/phishing",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "UK guidance page for a real suspected phishing incident. Use outside the exercise and choose the advice matching what occurred.",
+        "free": true
+      }
+    ]
+  },
+  "startNodeId": "parcel-start",
+  "nodes": [
+    {
+      "id": "parcel-start",
+      "prompt": "You are expecting a parcel. A fictional text reads, “Delivery paused. Open redelivery and pay the small fee today.” What do you choose to rehearse?",
+      "choices": [
+        {
+          "id": "parcel-inspect",
+          "text": "Inspect the words asking for action.",
+          "feedback": "Yes. The message wants you to open its redelivery option and pay a fee.",
+          "nextNodeId": "parcel-choose-route",
+          "rationale": "Identifies the exact action before checking the claim.",
+          "kind": "preferred"
+        },
+        {
+          "id": "parcel-use-order",
+          "text": "Pause and go to your existing order record.",
+          "feedback": "That gives you a separate starting point. Keep the fee request in mind when you read the status.",
+          "nextNodeId": "parcel-status",
+          "rationale": "A legitimate checking route is available before any interaction with the message.",
+          "kind": "alternative"
+        },
+        {
+          "id": "parcel-open-pay",
+          "text": "Choose the open-and-pay option.",
+          "feedback": "There is no page or payment here. The parcel might be real while the fee is still unknown.",
+          "nextNodeId": "parcel-repair",
+          "rationale": "Teaches a repair after choosing to open or pay.",
+          "kind": "repair"
+        },
+        {
+          "id": "parcel-provide-card",
+          "text": "Choose the option to provide card details.",
+          "feedback": "The exercise never takes details. The fee has yet to be checked. Take a moment to choose another route.",
+          "nextNodeId": "parcel-repair",
+          "rationale": "Highlights the difference between a plausible parcel and evidence of a fee.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "parcel-repair",
+      "prompt": "The request is to pay for redelivery. The message alone leaves the fee open. You can change course. What would be useful now?",
+      "choices": [
+        {
+          "id": "parcel-repair-inspect",
+          "text": "Pick a separate route to check the fee.",
+          "feedback": "You can keep the original request on hold while you find out.",
+          "nextNodeId": "parcel-choose-route",
+          "rationale": "Restores an independent route.",
+          "kind": "preferred"
+        },
+        {
+          "id": "parcel-repair-leave",
+          "text": "Pause here and ask for help separately.",
+          "feedback": "Asking for help is a valid way to stop. If this is about real card details, leave practice for your bank’s own route.",
+          "nextNodeId": "parcel-help",
+          "rationale": "Allows a supported exit without detail collection.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "parcel-choose-route",
+      "prompt": "Choose a place to start. The existing order was placed before this message arrived.",
+      "choices": [
+        {
+          "id": "parcel-carrier",
+          "text": "Use the delivery app you already use.",
+          "feedback": "Independent route chosen. Read the status it shows in this practice.",
+          "nextNodeId": "parcel-status",
+          "rationale": "The route does not come from the fee request.",
+          "kind": "preferred"
+        },
+        {
+          "id": "parcel-retailer",
+          "text": "Use the existing retailer order record.",
+          "feedback": "Independent route chosen. Read the status shown in this practice.",
+          "nextNodeId": "parcel-status",
+          "rationale": "An earlier order offers equivalent independent context.",
+          "kind": "alternative"
+        },
+        {
+          "id": "parcel-wait",
+          "text": "Leave the request unresolved for now.",
+          "feedback": "That is a useful decision if you cannot reach a source you know.",
+          "nextNodeId": "parcel-unknown",
+          "rationale": "Supports uncertainty without inferring a scam.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "parcel-status",
+      "prompt": "The independent order status says, “Parcel due tomorrow. No payment requested in this status.” The fee text is separate. What can you conclude?",
+      "choices": [
+        {
+          "id": "parcel-status-separate",
+          "text": "The order exists. Leave the separate fee on hold.",
+          "feedback": "That is what the status supports. You can check with the carrier using its known route if you need more detail.",
+          "nextNodeId": "parcel-checked",
+          "rationale": "Distinguishes checked order information from a fee or sender verdict.",
+          "kind": "preferred"
+        },
+        {
+          "id": "parcel-status-unknown",
+          "text": "I’m unsure about the fee and will wait.",
+          "feedback": "That is reasonable. The status does not tie the fee text to the parcel.",
+          "nextNodeId": "parcel-unknown",
+          "rationale": "Distinguishes an unresolved request from a completed decision.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "parcel-checked",
+      "prompt": "You checked the parcel independently.",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "The exercise ends with a decision to hold the fee and a source for the parcel status. The sender is still unknown.",
+      "assetIds": []
+    },
+    {
+      "id": "parcel-unknown",
+      "prompt": "The fee stays unresolved.",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You can leave the fee on hold and return to the order or carrier when a known route is available.",
+      "assetIds": []
+    },
+    {
+      "id": "parcel-help",
+      "prompt": "You paused the exercise to seek help.",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "For a real card or payment concern, contact the relevant bank or payment provider independently. You do not need to enter any information here.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "parcel-checked",
+    "parcel-unknown",
+    "parcel-help"
+  ],
+  "maxDepth": 4,
+  "replay": "use-unseen-variant-first",
+  "notice": "Fictional fee and card-detail choices. Read or listen to each prompt and the numbered choices in order. You may skip, pause or choose the short text route in Read the requested action. Every choice is a rehearsal."
+}

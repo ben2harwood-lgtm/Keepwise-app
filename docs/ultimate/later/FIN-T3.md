@@ -1,0 +1,8 @@
+# FIN-T3 — later and open gates
+
+This file does not approve acceptance or release. Initial builder candidate; no independent review verdict.
+
+- **LATER / SIMPLICITY (builder maintenance observation only):** `features/recovery-map/ui/editors.tsx` selected edit context and `ui/results.tsx` selected preview repeat resource/role/owner/reason presentation. If a later approved change adds another such surface, use one small feature-local connection-description helper based on the existing labels; it would reduce wording drift across edit/preview/action names. No shared abstraction or interface change is needed for this repair. Non-blocking; independent reviewer retains the initial-review simplicity duty.
+- **Open test/review gates:** full A3 and actual pinned-app desktop/375px/200%/keyboard/offline/denied evidence, two independent technical checks, separate fresh Codex PR review, acceptance and independent private merger. Builder HTML tests do not establish focus, interaction or human comprehension.
+- **Source/human gate:** inherited specialist support and location-source wording/dates are preserved, not newly consulted or approved. FIN-X3 and accountable source/suitability review remain open. No representative adult/device/assistive-technology study was performed.
+- **Held scope:** real grants/revocation/invitations/recovery/provider operations and cross-adult sharing remain outside local modelling. Browser-local records do not establish shared-device privacy. Shared graph per-recovery-edge owner/checked-date/observed status and full real-transition lifecycle are not supplied by this narrow UI repair; any residual contract work needs its owning allocation. Keep dark/draft; no release or activation.

@@ -1,0 +1,101 @@
+import { pricing, gbp, offer } from "./pricing";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { AccessUser } from "./access";
+import { membershipAccessDays, renewalOpen } from "./membership";
+
+export const CHECKOUT_TIERS = ["system", "stay-current"] as const;
+export type CheckoutTier = (typeof CHECKOUT_TIERS)[number];
+export function isCheckoutTier(value: string): value is CheckoutTier {
+  return CHECKOUT_TIERS.includes(value as CheckoutTier);
+}
+export function checkoutConfig(tier: CheckoutTier) {
+  return {
+    tier, label: tier === "system" ? "Household membership" : "Membership renewal",
+    price: tier === "system" ? `${gbp(pricing.system)} for a year` : `${gbp(pricing.stayCurrentYear)}, one payment`,
+    note: tier === "system" ? "Twelve months for the whole household. It does not renew by itself."
+      : "One more period of the same household membership. It does not renew by itself.",
+    amountPence: tier === "system" ? offer.systemPence : offer.renewalPence,
+    // Legacy STRIPE_PAYMENT_LINK_SYSTEM / STRIPE_PAYMENT_LINK_STAY_CURRENT
+    // cannot authenticate a buyer and must never enable checkout.
+    available: false,
+  };
+}
+export interface CheckoutIntent {
+  id: string; tier: CheckoutTier; amountPence: number; currency: "GBP";
+  priceId: string; sessionId: string | null; createdAt: string; providerContext?: string | null;
+}
+export interface CheckoutIo {
+  adult(): Promise<AccessUser | null>;
+  createIntent(userId: string, tier: CheckoutTier): Promise<CheckoutIntent>;
+  /** Trusted server adapter: idempotency key = intent.id; never accept browser metadata. */
+  createSession(intent: CheckoutIntent): Promise<{ id: string; url: string; intentId: string; tier: CheckoutTier; amountPence: number; currency: "GBP" }>;
+  bindSession(intentId: string, sessionId: string): Promise<void>;
+}
+/** Redirect only after durable session binding. The native adapter verifies provider mode and terms. */
+export async function prepareCheckout(tier: CheckoutTier, io: CheckoutIo): Promise<string> {
+  const adult = await io.adult();
+  if (!adult || (tier === "stay-current" && !adult.hasPaidPurchase) ||
+      (tier === "system" && adult.hasPaidPurchase)) throw new Error("checkout_denied");
+  // KW-A8D: with MEMBERSHIP_ACCESS_DAYS set, renewal opens only once access has ended or is within the window.
+  if (tier === "stay-current" && membershipAccessDays() !== null && !renewalOpen(adult.accessEndsAt)) throw new Error("checkout_denied");
+  const intent = await io.createIntent(adult.id, tier);
+  if (intent.tier !== tier || intent.amountPence !== checkoutConfig(tier).amountPence || intent.currency !== "GBP") {
+    throw new Error("checkout_binding");
+  }
+  const session = await io.createSession(intent);
+  const url = new URL(session.url);
+  if (session.intentId !== intent.id || session.tier !== tier || session.amountPence !== intent.amountPence ||
+      session.currency !== intent.currency || !/^cs_[A-Za-z0-9_]+$/.test(session.id) || url.origin !== "https://checkout.stripe.com" || url.username || url.password) {
+    throw new Error("checkout_binding");
+  }
+  await io.bindSession(intent.id, session.id);
+  return url.href;
+}
+
+/** Only pass an adult returned by verified server auth. No browser user id enters here. */
+export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
+  createSession: CheckoutIo["createSession"], priceId: string, terminalUnpaid?: (intent: CheckoutIntent) => Promise<string>, providerContext?: string): CheckoutIo {
+  return {
+    adult: async () => adult, createSession,
+    async createIntent(userId, tier) {
+      if (userId !== adult.id) throw new Error("checkout_denied");
+      const identity = await db.from("users").select("auth_subject").eq("id", adult.id).single();
+      if (identity.error || !identity.data?.auth_subject) throw new Error("checkout_denied");
+      // Return an existing opportunity unchanged; retire only after provider proof.
+      for (let attempt = 0; attempt < 2; attempt++) {
+        // KW-A8D: with an access period set, a renewal can be bought before the end (kwa8d_create_renewal).
+        const result = tier === "stay-current" && membershipAccessDays() !== null
+          ? await db.rpc("kwa8d_create_renewal", { context_digest: providerContext ?? null, subject: identity.data.auth_subject,
+            provider_price: priceId, amount: checkoutConfig(tier).amountPence })
+          : await db.rpc(providerContext ? "kwa8b_create_intent" : "kw005_create_intent", { ...(providerContext ? { context_digest: providerContext } : {}), subject: identity.data.auth_subject, package: tier,
+          provider_price: priceId, amount: checkoutConfig(tier).amountPence });
+        const row = result.data;
+        if (result.error || !row) throw new Error("checkout_unavailable");
+        if (row.user_id !== adult.id || row.auth_subject !== identity.data.auth_subject || row.refunded ||
+            row.tier !== tier || row.currency !== "GBP") throw new Error("checkout_binding");
+        const intent: CheckoutIntent = { id: row.id, tier: row.tier, amountPence: row.amount_pence, currency: row.currency,
+          priceId: row.price_id, sessionId: row.session_id, createdAt: row.created_at, providerContext: row.provider_context };
+        const current = row.price_id === priceId && row.amount_pence === checkoutConfig(tier).amountPence;
+        // KW-A8C/KW-A8D: an abandoned renewal is retired the same way as an abandoned first purchase.
+        const retirable = !attempt && !!terminalUnpaid && !!intent.sessionId;
+        if (current && !retirable) return intent;
+        if (!retirable) throw new Error("intent_recovery_required");
+        let provider_session: string;
+        try { provider_session = await terminalUnpaid(intent); } catch (error) {
+          // Today's price, session not proven expired+unpaid (open or paid): reuse it unchanged.
+          if (current && error instanceof Error && error.message === "intent_recovery_required") return intent;
+          throw error;
+        }
+        // Terminal verification is read-only and must confirm the existing exact binding.
+        if (provider_session !== intent.sessionId) throw new Error("intent_recovery_required");
+        const retired = await db.rpc("kwa8b_retire_intent", { intent: intent.id, provider_session });
+        if (retired.error) throw new Error("intent_recovery_required");
+      }
+      throw new Error("intent_recovery_required");
+    },
+    async bindSession(intent, provider_session) {
+      const result = await db.rpc("kw005_bind_session", { intent, provider_session });
+      if (result.error) throw new Error("checkout_unavailable");
+    },
+  };
+}

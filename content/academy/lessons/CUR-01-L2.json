@@ -1,0 +1,121 @@
+{
+  "content": {
+    "id": "CUR-01-L2",
+    "track": 1,
+    "version": 1,
+    "title": "Pause when someone creates pressure",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "identify-pressure-and-request"
+    ],
+    "behaviours": [
+      "Name the pressure cue and the exact thing a message asks you to do.",
+      "Pause and select a proportionate check using a route chosen independently of the request."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You identified a cue, the request and a next step in fictional practice.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult self-directed learning. Participation and spoken responses are optional.",
+          "Use the fictional practice material. Pause, skip or leave at any point."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "pressure-cue",
+        "sources": [
+          {
+            "id": "SRC-01-NCSC",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "independent-channel",
+        "sources": [
+          {
+            "id": "SRC-01-NCSC",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "identify-pressure-and-request",
+        "caseId": "club-offer",
+        "rationale": "A reward and same-day deadline are pressure cues. The request is to sign in.",
+        "acceptedAlternatives": [
+          "Let the offer go.",
+          "Check separately through a route you already use if it matters."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Reopen when official guidance, supported scope or the activity changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A short deadline or a reward can make a request feel harder to leave alone. A request to keep even an ordinary surprise quiet may make it harder to ask a second person. Use that feeling as a cue to pause.",
+    "Put the request into your own words. A sender can claim a reward is waiting and ask you to sign in. Those are two separate statements.",
+    "If the request matters, check using contact details you already trust or get separately from the organisation. You can leave the request unanswered while you find out."
+  ],
+  "do": [
+    "Practise the phrase “I’ll take a moment to check.”",
+    "Use a role such as an organiser or a trusted adult. Practise asking through that role in the help-seeking rehearsal."
+  ],
+  "output": "A pause phrase and one way to check or ask for help.",
+  "examples": [
+    {
+      "objectiveId": "identify-pressure-and-request",
+      "example": "A fictional offer holds a spare place until this afternoon and asks for a sign-in.",
+      "feedback": "The deadline and the offer add pressure. Signing in is the request. You can pause without deciding who sent it."
+    }
+  ],
+  "activity": "A made-up note says, “A spare place is yours until this afternoon. Sign in to claim it.” What is the deadline and what is the request? Choose a next step. A. Sign in immediately. B. Leave it alone. C. Use a route you already use to ask whether the place really exists.",
+  "feedback": "B works if the offer is optional and you are happy to leave it. C keeps the offer open while you check through a separate route. If you picked A, try reading the two sentences again and name the request before deciding.",
+  "actionId": null,
+  "missionId": "MIS-01-B",
+  "transcript": "Pause when someone creates pressure\n\nWork through the example at your own pace. Answer aloud, point to an option, or think it through quietly. You can pause or skip.\n\nA short deadline or a reward can make a request feel harder to leave alone. A request to keep even an ordinary surprise quiet may make it harder to ask a second person. Use that feeling as a cue to pause.\n\nPut the request into your own words. A sender can claim a reward is waiting and ask you to sign in. Those are two separate statements.\n\nIf the request matters, check using contact details you already trust or get separately from the organisation. You can leave the request unanswered while you find out.\n\nTry this\n\nA made-up note says, “A spare place is yours until this afternoon. Sign in to claim it.” What is the deadline and what is the request? Choose a next step. A. Sign in immediately. B. Leave it alone. C. Use a route you already use to ask whether the place really exists.\n\nPause to choose or pass.\n\nWhat the choices show\n\nB works if the offer is optional and you are happy to leave it. C keeps the offer open while you check through a separate route. If you picked A, try reading the two sentences again and name the request before deciding.\n\nWorked example\n\nA fictional offer holds a spare place until this afternoon and asks for a sign-in.\n\nThe deadline and the offer add pressure. Signing in is the request. You can pause without deciding who sent it.\n\nTry one small action\n\nPractise the phrase “I’ll take a moment to check.”\n\nUse a role such as an organiser or a trusted adult. Practise asking through that role in the help-seeking rehearsal.\n\nA pause phrase and one way to check or ask for help.\n\nAnother day\n\nIn a later fictional example, identify the request even if a deadline is missing. Notice if a reward or the wish to keep a surprise quiet makes you feel rushed.",
+  "print": "Pause when someone creates pressure\n\nWork through the example at your own pace. Answer aloud, point to an option, or think it through quietly. You can pause or skip.\n\nA short deadline or a reward can make a request feel harder to leave alone. A request to keep even an ordinary surprise quiet may make it harder to ask a second person. Use that feeling as a cue to pause.\n\nPut the request into your own words. A sender can claim a reward is waiting and ask you to sign in. Those are two separate statements.\n\nIf the request matters, check using contact details you already trust or get separately from the organisation. You can leave the request unanswered while you find out.\n\nTry this\n\nA made-up note says, “A spare place is yours until this afternoon. Sign in to claim it.” What is the deadline and what is the request? Choose a next step. A. Sign in immediately. B. Leave it alone. C. Use a route you already use to ask whether the place really exists.\n\nSay, point to or think of your choice. You can pass.\n\nWhat the choices show\n\nB works if the offer is optional and you are happy to leave it. C keeps the offer open while you check through a separate route. If you picked A, try reading the two sentences again and name the request before deciding.\n\nWorked example\n\nA fictional offer holds a spare place until this afternoon and asks for a sign-in.\n\nThe deadline and the offer add pressure. Signing in is the request. You can pause without deciding who sent it.\n\nTry one small action\n\nPractise the phrase “I’ll take a moment to check.”\n\nUse a role such as an organiser or a trusted adult. Practise asking through that role in the help-seeking rehearsal.\n\nA pause phrase and one way to check or ask for help.\n\nAnother day\n\nIn a later fictional example, identify the request even if a deadline is missing. Notice if a reward or the wish to keep a surprise quiet makes you feel rushed."
+}

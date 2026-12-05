@@ -1,0 +1,113 @@
+{
+  "content": {
+    "id": "CUR-06-L1",
+    "version": 1,
+    "track": 6,
+    "title": "Know the platform’s contact paths",
+    "locale": "en-GB",
+    "variant": "pre-teen",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-06-l1-classify-contact"
+    ],
+    "behaviours": [
+      "Classify five contact paths and identify who can see or use each one in a fictional service."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "11-12"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-06-l1-separate-contact-settings",
+        "sources": [
+          {
+            "id": "src-06-discord-contact",
+            "version": 1
+          },
+          {
+            "id": "src-06-epic-controls",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-06-l1-classify-contact",
+        "caseId": "cur-06-l1-practice",
+        "rationale": "The announcement is the public post. The one-to-one note is the direct message. The call is voice. The room invitation is a group invite. The list request is a friend request. The announcement has the widest stated audience. If the room audience is unclear, record that as a question.",
+        "acceptedAlternatives": [
+          "Name the five paths aloud with the same audience distinctions."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Start with what the app is for. A game can have a public noticeboard, private messages and team voice in the same place. A useful tour separates play, contact and spending.",
+    "A public post can be read by its public audience. A direct message is sent to selected recipients. Voice means people in that call or channel can hear you. A group invite offers access to a group. A friend request proposes an account connection. Accepting the connection may change who can contact you.",
+    "Read who is eligible for each path separately. Discord describes different controls for direct messages from people in a shared server and friend requests. In Epic voice, a setting that includes teammates and connections can cover people beyond the friends list."
+  ],
+  "do": [
+    "Read or say the five labels aloud: post, direct message, voice, group invite, friend request.",
+    "Match the fictional cards below to the five labels. For each add who can see, hear or accept it: public audience, chosen recipient, channel participants or invited account.",
+    "Circle one label you would check using the service’s own help. Leave unknown audiences blank until you can find the scope."
+  ],
+  "output": "A fictional contact map with five paths and one question for the platform guide.",
+  "examples": [
+    {
+      "objectiveId": "cur-06-l1-classify-contact",
+      "example": "A server member sends a one-to-one note. Separately, a group sends an invitation to enter the group.",
+      "feedback": "The note is a direct message. The invitation changes which group you can join. Check the group’s membership and each contact setting separately."
+    }
+  ],
+  "activity": "Match these cards: a patch announcement visible to anyone, a private timetable message to one person, a team speaking together, an invitation to a club room, and a request to add an account to a friends list. Which reaches the widest stated audience?",
+  "feedback": "The announcement is the public post. The one-to-one note is the direct message. The call is voice. The room invitation is a group invite. The list request is a friend request. The announcement has the widest stated audience. If the room audience is unclear, record that as a question.",
+  "actionId": null,
+  "missionId": "MIS-06-B",
+  "transcript": "Know the platform’s contact paths\n\nStart with what the app is for. A game can have a public noticeboard, private messages and team voice in the same place. A useful tour separates play, contact and spending.\n\nA public post can be read by its public audience. A direct message is sent to selected recipients. Voice means people in that call or channel can hear you. A group invite offers access to a group. A friend request proposes an account connection. Accepting the connection may change who can contact you.\n\nRead who is eligible for each path separately. Discord describes different controls for direct messages from people in a shared server and friend requests. In Epic voice, a setting that includes teammates and connections can cover people beyond the friends list.\n\nA server member sends a one-to-one note. Separately, a group sends an invitation to enter the group.\nThe note is a direct message. The invitation changes which group you can join. Check the group’s membership and each contact setting separately.\n\nMatch these cards: a patch announcement visible to anyone, a private timetable message to one person, a team speaking together, an invitation to a club room, and a request to add an account to a friends list. Which reaches the widest stated audience?\n\nThe announcement is the public post. The one-to-one note is the direct message. The call is voice. The room invitation is a group invite. The list request is a friend request. The announcement has the widest stated audience. If the room audience is unclear, record that as a question.\n\nTry it this way.\n\nRead or say the five labels aloud: post, direct message, voice, group invite, friend request.\n\nMatch the fictional cards below to the five labels. For each add who can see, hear or accept it: public audience, chosen recipient, channel participants or invited account.\n\nCircle one label you would check using the service’s own help. Leave unknown audiences blank until you can find the scope.\n\nA fictional contact map with five paths and one question for the platform guide.",
+  "print": "Know the platform’s contact paths\n\nStart with what the app is for. A game can have a public noticeboard, private messages and team voice in the same place. A useful tour separates play, contact and spending.\n\nA public post can be read by its public audience. A direct message is sent to selected recipients. Voice means people in that call or channel can hear you. A group invite offers access to a group. A friend request proposes an account connection. Accepting the connection may change who can contact you.\n\nRead who is eligible for each path separately. Discord describes different controls for direct messages from people in a shared server and friend requests. In Epic voice, a setting that includes teammates and connections can cover people beyond the friends list.\n\nPractice example\n\nA server member sends a one-to-one note. Separately, a group sends an invitation to enter the group.\nThe note is a direct message. The invitation changes which group you can join. Check the group’s membership and each contact setting separately.\n\nMatch these cards: a patch announcement visible to anyone, a private timetable message to one person, a team speaking together, an invitation to a club room, and a request to add an account to a friends list. Which reaches the widest stated audience?\n\nCompare your choice\n\nThe announcement is the public post. The one-to-one note is the direct message. The call is voice. The room invitation is a group invite. The list request is a friend request. The announcement has the widest stated audience. If the room audience is unclear, record that as a question.\n\n1. Read or say the five labels aloud: post, direct message, voice, group invite, friend request.\n2. Match the fictional cards below to the five labels. For each add who can see, hear or accept it: public audience, chosen recipient, channel participants or invited account.\n3. Circle one label you would check using the service’s own help. Leave unknown audiences blank until you can find the scope.\n\nA fictional contact map with five paths and one question for the platform guide."
+}

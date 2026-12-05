@@ -1,0 +1,28 @@
+{
+  "id": "SRC-10-DFE-SCHOOL-BOUNDARY",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "cur-10-l4-family-scope"
+  ],
+  "url": "https://www.gov.uk/government/publications/keeping-children-safe-in-education--2/part-one-overview-for-all-staff",
+  "supportingSection": "Core principles; What you need to know; What you need to do. Statutory guidance overview for England. Author's evidence summary: Schools and colleges have their own safeguarding procedures and designated safeguarding roles. Supports the editorial decision to exclude school delivery from this family exercise.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-11-17",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "e83a45bbb13da0feee1bbd6e82dfcd8ed571dcbf351580703b7c69c9e20c1fd6",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Source consulted for factual support. Practice copy is original. No source text or media reproduced."
+}

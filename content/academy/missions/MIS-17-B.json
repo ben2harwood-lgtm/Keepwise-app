@@ -1,0 +1,116 @@
+{
+  "content": {
+    "id": "MIS-17-B",
+    "version": 1,
+    "track": 17,
+    "title": "A privately selected subscription review task and optional reminder",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "mis-17-b-objective"
+    ],
+    "behaviours": [
+      "Choose a private review task and optional reminder, preserving the exact stage reached."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Marked complete by you means the review task is written. It carries no cancellation outcome.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult-controlled planning rehearsal. No subscription request or change."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "google-play-subscription-route",
+        "sources": [
+          {
+            "id": "src-google-play-subscription-route",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "apple-billing-subscription-route",
+        "sources": [
+          {
+            "id": "src-apple-billing-subscription-route",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "mis-17-b-objective",
+        "caseId": "practice-mis-17-b",
+        "rationale": "A reminder or a located route records intention; a provider outcome must come from the matching subscription record.",
+        "acceptedAlternatives": [
+          "Use the fictional receipt and skip setting a reminder.",
+          "Mark the route or outcome uncertain and choose a specific official check."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if billing routes, game purchase controls or the cited price guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "KW120",
+  "steps": [
+    {
+      "id": "pick-review",
+      "instruction": "Choose the fictional ‘Drawing trial’. Its sample receipt says Google Play and gives no renewal date. Set your task to ‘Check the renewal date and billing route’.",
+      "alternative": null
+    },
+    {
+      "id": "record-stage",
+      "instruction": "Use official provider help to identify the route, or leave it uncertain if the billing evidence is missing. Mark the card ‘route found’ only when you can identify it. Any stages beyond that stay open.",
+      "alternative": null
+    },
+    {
+      "id": "choose-reminder",
+      "instruction": "Optionally choose a date you would review the task and write it in a private diary. Keep the label general, such as ‘Review renewal’.",
+      "alternative": "Leave the reminder blank and do the rehearsal now if that suits you."
+    }
+  ],
+  "expectedOutput": "A private review task with a billing route or an unknown, the current stage and an optional reminder.",
+  "safeStop": "End after planning the check. If an official page asks you to sign in or change anything, stop for this exercise.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Keep the reminder and any note private. Do not enter purchase details, account IDs, receipts or payment information."
+}

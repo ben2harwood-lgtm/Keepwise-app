@@ -1,0 +1,721 @@
+[
+  {
+    "id": "household-plan",
+    "title": "Household Plan Builder",
+    "summary": "Answer four questions and keep an ordered plan for the first phone.",
+    "existingRoutes": [
+      "/start",
+      "/plan"
+    ],
+    "output": "A plan from the existing First Phone engine, with choices downloadable and restorable on this browser."
+  },
+  {
+    "id": "setup-navigator",
+    "title": "Setup Navigator",
+    "summary": "Follow the steps for the two phones you use and mark each one when you have tried it.",
+    "existingRoutes": [
+      "/library/first-phone"
+    ],
+    "output": "The existing pairing-aware steps, dated ticks, setup checks and source links in the handover pack."
+  },
+  {
+    "id": "family-agreement",
+    "title": "Family Agreement Maker",
+    "summary": "Choose a few promises adults and children can make to each other before handover.",
+    "existingRoutes": [
+      "/library/first-phone/pack",
+      "/library/family-agreement"
+    ],
+    "output": "The printable First Phone agreement, family conversation openers and a date to come back to it."
+  },
+  {
+    "id": "ai-homework-agreement",
+    "title": "AI Homework Agreement Maker",
+    "summary": "Choose what help your household can ask for after following the school’s instructions.",
+    "fields": [
+      {
+        "key": "permission",
+        "label": "What has the school said about this task?",
+        "choices": [
+          [
+            "ask",
+            "Ask before using any AI"
+          ],
+          [
+            "none",
+            "No AI help for this task"
+          ],
+          [
+            "bounded",
+            "Only the help the teacher allows"
+          ]
+        ]
+      },
+      {
+        "key": "first",
+        "label": "What should the learner do first?",
+        "choices": [
+          [
+            "attempt",
+            "Make a first attempt on their own"
+          ],
+          [
+            "plan",
+            "Write a plan and choose their first step"
+          ],
+          [
+            "reading",
+            "Read the task and mark what is unclear"
+          ]
+        ]
+      },
+      {
+        "key": "help",
+        "label": "What is the most useful kind of permitted help?",
+        "choices": [
+          [
+            "hint",
+            "One hint for a step they are stuck on"
+          ],
+          [
+            "practice",
+            "A different example to practise on"
+          ],
+          [
+            "feedback",
+            "Feedback on work they have already done"
+          ]
+        ]
+      },
+      {
+        "key": "verification",
+        "label": "How will they show their thinking?",
+        "choices": [
+          [
+            "explain",
+            "Explain one decision in their own words"
+          ],
+          [
+            "source",
+            "Compare an important claim with the original source"
+          ],
+          [
+            "redo",
+            "Try the next example without the tool"
+          ]
+        ]
+      }
+    ],
+    "print": [
+      [
+        "School instruction",
+        "{permission}."
+      ],
+      [
+        "Before asking for help",
+        "{first}."
+      ],
+      [
+        "Help we can ask for if allowed",
+        "{help}."
+      ],
+      [
+        "Afterwards",
+        "{verification}. Keep the learner’s own work and follow the teacher’s disclosure instructions."
+      ],
+      [
+        "Personal information",
+        "Keep names, school records, images and other people’s work out of prompts."
+      ]
+    ]
+  },
+  {
+    "id": "new-app-decision",
+    "title": "New-App Decision Builder",
+    "summary": "Write down what the app is for and choose a small next step.",
+    "fields": [
+      {
+        "key": "purpose",
+        "label": "What is the app for?",
+        "choices": [
+          [
+            "friends",
+            "A group with friends already known to the family"
+          ],
+          [
+            "hobby",
+            "A hobby or project"
+          ],
+          [
+            "school",
+            "Something the school asks for"
+          ],
+          [
+            "entertainment",
+            "Games, audio or video"
+          ]
+        ]
+      },
+      {
+        "key": "feature",
+        "label": "Which part needs an agreement first?",
+        "choices": [
+          [
+            "contact",
+            "Who can contact the account"
+          ],
+          [
+            "sharing",
+            "What can be posted or forwarded"
+          ],
+          [
+            "spending",
+            "What can be bought"
+          ],
+          [
+            "time",
+            "When it can be used"
+          ]
+        ]
+      },
+      {
+        "key": "decision",
+        "label": "What will you do next?",
+        "choices": [
+          [
+            "wait",
+            "Wait while we read the provider’s current age and account rules"
+          ],
+          [
+            "alternative",
+            "Choose another way to do the same thing"
+          ],
+          [
+            "together",
+            "Try the agreed use together, if the account is eligible"
+          ]
+        ]
+      },
+      {
+        "key": "review",
+        "label": "When will you talk again?",
+        "choices": [
+          [
+            "after",
+            "After the first shared use"
+          ],
+          [
+            "week",
+            "In a week"
+          ],
+          [
+            "change",
+            "If the purpose or account changes"
+          ]
+        ]
+      }
+    ],
+    "print": [
+      [
+        "Why we’re considering it",
+        "{purpose}."
+      ],
+      [
+        "What we’ll discuss before agreeing",
+        "{feature}."
+      ],
+      [
+        "Our decision",
+        "{decision}."
+      ],
+      [
+        "Come back to it",
+        "{review}."
+      ]
+    ]
+  },
+  {
+    "id": "gaming-spending",
+    "title": "Gaming Spending Planner",
+    "summary": "Agree a limit before the store opens and decide how a purchase request works.",
+    "fields": [
+      {
+        "key": "amount",
+        "label": "Household limit for the period (£)",
+        "type": "currency",
+        "min": 0,
+        "max": 10000,
+        "step": 0.01,
+        "default": 0
+      },
+      {
+        "key": "period",
+        "label": "What period is this for?",
+        "choices": [
+          [
+            "week",
+            "This week"
+          ],
+          [
+            "month",
+            "This month"
+          ],
+          [
+            "one",
+            "This one purchase"
+          ]
+        ]
+      },
+      {
+        "key": "approver",
+        "label": "Who confirms purchases?",
+        "choices": [
+          [
+            "adult",
+            "The adult responsible for the store account"
+          ],
+          [
+            "together",
+            "The parent and child look at the total together"
+          ]
+        ]
+      },
+      {
+        "key": "rule",
+        "label": "What happens when the limit is reached?",
+        "choices": [
+          [
+            "stop",
+            "Wait until the next agreed period"
+          ],
+          [
+            "compare",
+            "Choose an option that costs nothing"
+          ],
+          [
+            "pause",
+            "Pause and talk about what the purchase would add"
+          ]
+        ]
+      }
+    ],
+    "print": [
+      [
+        "Spending limit",
+        "£{amount}. {period}."
+      ],
+      [
+        "Before paying",
+        "{approver}. Read the price in pounds, including any bundle or recurring charge."
+      ],
+      [
+        "At the limit",
+        "{rule}."
+      ],
+      [
+        "Store settings",
+        "Check which account makes purchases and set the approval controls for that account."
+      ]
+    ]
+  },
+  {
+    "id": "first-device-decision",
+    "title": "First-Device Decision Planner",
+    "summary": "Start from the job the device needs to do and decide how to try the smallest useful option.",
+    "fields": [
+      {
+        "key": "job",
+        "label": "What is the main reason?",
+        "choices": [
+          [
+            "contact",
+            "Contact an adult on the way home"
+          ],
+          [
+            "school",
+            "Use a school service or resource"
+          ],
+          [
+            "family",
+            "Keep in touch across homes"
+          ],
+          [
+            "creative",
+            "Make, learn or play together"
+          ]
+        ]
+      },
+      {
+        "key": "option",
+        "label": "What will you try first?",
+        "choices": [
+          [
+            "shared",
+            "Use an existing shared device for the agreed purpose"
+          ],
+          [
+            "basic",
+            "Compare a simpler device that does the job"
+          ],
+          [
+            "setup",
+            "Prepare the planned phone or tablet before handover"
+          ]
+        ]
+      },
+      {
+        "key": "support",
+        "label": "What should the adult prepare?",
+        "choices": [
+          [
+            "contact",
+            "Practise one contact or meeting arrangement"
+          ],
+          [
+            "accounts",
+            "Agree which adult handles accounts and purchases"
+          ],
+          [
+            "routine",
+            "Set the first week’s routine and charging place"
+          ]
+        ]
+      },
+      {
+        "key": "date",
+        "label": "When will you revisit the decision?",
+        "choices": [
+          [
+            "before",
+            "Before handover"
+          ],
+          [
+            "week",
+            "A week after the trial starts"
+          ],
+          [
+            "end",
+            "At the end of the first month"
+          ]
+        ]
+      }
+    ],
+    "print": [
+      [
+        "The job",
+        "{job}."
+      ],
+      [
+        "Our first option",
+        "{option}."
+      ],
+      [
+        "What the adult will do",
+        "{support}."
+      ],
+      [
+        "When we’ll talk again",
+        "{date}."
+      ]
+    ]
+  },
+  {
+    "id": "screen-routine",
+    "title": "Screen-Routine Builder",
+    "summary": "Make one routine that fits the day and name the exception before it happens.",
+    "fields": [
+      {
+        "key": "moment",
+        "label": "Where would a routine help most?",
+        "choices": [
+          [
+            "dinner",
+            "Before dinner"
+          ],
+          [
+            "sleep",
+            "Before bed"
+          ],
+          [
+            "study",
+            "During homework"
+          ],
+          [
+            "leave",
+            "When it is time to leave the house"
+          ]
+        ]
+      },
+      {
+        "key": "cue",
+        "label": "How will you know it is time to change activity?",
+        "choices": [
+          [
+            "timer",
+            "Use a timer everyone knows about"
+          ],
+          [
+            "round",
+            "Finish the current round without starting another"
+          ],
+          [
+            "event",
+            "Use a regular household event as the reminder"
+          ]
+        ]
+      },
+      {
+        "key": "adult",
+        "label": "What will adults do as well?",
+        "choices": [
+          [
+            "park",
+            "Put their devices in the same agreed place"
+          ],
+          [
+            "warn",
+            "Give a warning before the change"
+          ],
+          [
+            "explain",
+            "Explain any necessary work or travel exception"
+          ]
+        ]
+      },
+      {
+        "key": "fallback",
+        "label": "What if the plan does not fit today?",
+        "choices": [
+          [
+            "short",
+            "Choose a shorter version and say when it ends"
+          ],
+          [
+            "move",
+            "Move the activity to the next free slot"
+          ],
+          [
+            "revisit",
+            "Try once more tomorrow and discuss what got in the way"
+          ]
+        ]
+      }
+    ],
+    "print": [
+      [
+        "When we use it",
+        "{moment}."
+      ],
+      [
+        "How we’ll pause",
+        "{cue}."
+      ],
+      [
+        "What adults will do",
+        "{adult}."
+      ],
+      [
+        "If the day goes differently",
+        "{fallback}."
+      ]
+    ]
+  },
+  {
+    "id": "caregiver-sheet",
+    "title": "Caregiver and Two-Home Sheet",
+    "summary": "Agree how adults handle the device across homes without collecting anyone’s contact details.",
+    "fields": [
+      {
+        "key": "handover",
+        "label": "When should adults coordinate?",
+        "choices": [
+          [
+            "travel",
+            "Before the child travels between homes"
+          ],
+          [
+            "week",
+            "Once a week at an agreed time"
+          ],
+          [
+            "change",
+            "Whenever an account or device setting changes"
+          ]
+        ]
+      },
+      {
+        "key": "requests",
+        "label": "Who handles app and spending requests?",
+        "choices": [
+          [
+            "store",
+            "The adult who manages the store account"
+          ],
+          [
+            "home",
+            "The adult on duty asks the account holder first"
+          ],
+          [
+            "joint",
+            "The adults agree together before changing a rule"
+          ]
+        ]
+      },
+      {
+        "key": "same",
+        "label": "What should work the same way in both homes?",
+        "choices": [
+          [
+            "help",
+            "How a child asks for help"
+          ],
+          [
+            "money",
+            "What to do when asked to pay"
+          ],
+          [
+            "downloads",
+            "How a new download is agreed"
+          ]
+        ]
+      },
+      {
+        "key": "change",
+        "label": "How will you handle differences?",
+        "choices": [
+          [
+            "tell",
+            "Explain both routines without making the child negotiate"
+          ],
+          [
+            "decide",
+            "Agree a temporary rule until the next adult conversation"
+          ],
+          [
+            "write",
+            "Keep the same rule for the shared account and agree different routines locally"
+          ]
+        ]
+      }
+    ],
+    "print": [
+      [
+        "Adult handover",
+        "{handover}."
+      ],
+      [
+        "App and spending requests",
+        "{requests}."
+      ],
+      [
+        "Shared rule",
+        "{same}."
+      ],
+      [
+        "When homes do things differently",
+        "{change}."
+      ]
+    ]
+  },
+  {
+    "id": "independence-review",
+    "title": "Independence Review Planner",
+    "summary": "Give a little more responsibility and agree when to talk again.",
+    "fields": [
+      {
+        "key": "responsibility",
+        "label": "What responsibility would you like to practise?",
+        "choices": [
+          [
+            "apps",
+            "Bring a reason for wanting a new app"
+          ],
+          [
+            "time",
+            "End an activity at the agreed time"
+          ],
+          [
+            "money",
+            "Explain a purchase in pounds before asking"
+          ],
+          [
+            "privacy",
+            "Explain who can see something before posting"
+          ]
+        ]
+      },
+      {
+        "key": "trial",
+        "label": "What will the child do on their own?",
+        "choices": [
+          [
+            "show",
+            "Prepare one example to discuss"
+          ],
+          [
+            "choose",
+            "Choose between two agreed options"
+          ],
+          [
+            "run",
+            "Try one agreed routine without a reminder"
+          ]
+        ]
+      },
+      {
+        "key": "support",
+        "label": "When should the adult step in?",
+        "choices": [
+          [
+            "ask",
+            "When the child asks for help"
+          ],
+          [
+            "change",
+            "When there is a new app, payment or account"
+          ],
+          [
+            "uncomfortable",
+            "When something feels difficult, confusing or pressured"
+          ]
+        ]
+      },
+      {
+        "key": "review",
+        "label": "When will you discuss the result?",
+        "choices": [
+          [
+            "next",
+            "After the next attempt"
+          ],
+          [
+            "week",
+            "In one week"
+          ],
+          [
+            "month",
+            "At the monthly household conversation"
+          ]
+        ]
+      }
+    ],
+    "print": [
+      [
+        "Our next responsibility",
+        "{responsibility}."
+      ],
+      [
+        "The trial",
+        "{trial}."
+      ],
+      [
+        "Support is available",
+        "{support}."
+      ],
+      [
+        "When we’ll talk",
+        "{review}. Ask what felt manageable and whether to repeat, adjust or extend the trial."
+      ]
+    ]
+  }
+]

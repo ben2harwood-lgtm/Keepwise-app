@@ -1,0 +1,30 @@
+{
+  "id": "h3-take-five-impersonation",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "call-end-and-call-back",
+    "call-familiar-person",
+    "message-known-contact"
+  ],
+  "url": "https://www.takefive-stopfraud.org.uk/protect-yourself/impersonation-fraud/",
+  "supportingSection": "How to protect yourself and Examples of impersonation fraud",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "bda35d5fd25653d7dce44475ee31d19beb19195b0a87c98d45f78c48b1d6a923",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No copied passage."
+}

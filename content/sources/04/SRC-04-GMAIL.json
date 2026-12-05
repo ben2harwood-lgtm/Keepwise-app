@@ -1,0 +1,33 @@
+{
+  "id": "SRC-04-GMAIL",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-request-cues",
+    "c04-independent-contact",
+    "c04-gmail-phishing-report"
+  ],
+  "url": "https://support.google.com/mail/answer/8253?hl=en",
+  "supportingSection": "Google · Avoid & report phishing emails — What phishing is. Avoid phishing messages & content, points 3 and 4. Report phishing emails → Report an email as phishing (computer).",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Computer instructions apply to desktop Gmail. General phishing examples are applicable more broadly."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "030360dc86be555511f301e4e66ebea31bbf89c0bf19f4e7e80893e215098c25",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

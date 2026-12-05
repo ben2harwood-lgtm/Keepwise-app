@@ -1,0 +1,31 @@
+{
+  "id": "SRC-11-INVOICE",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "payment-channel"
+  ],
+  "url": "https://stopthinkfraud.campaign.gov.uk/protecting-your-business/",
+  "supportingSection": "Payment diversion fraud, under How to protect your business",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "UK adult practice. See the cited section and the source's geographic conditions."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "58d1d280644c83ed09aeb16d560df8ab515f9600b56ce523fc761226e8a8be56",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Open Government Licence v3.0 except where stated"
+}

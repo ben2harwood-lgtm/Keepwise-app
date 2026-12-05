@@ -1,0 +1,114 @@
+{
+  "content": {
+    "id": "CUR-09-L5",
+    "version": 1,
+    "track": 9,
+    "title": "Run a small experiment",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-09-l5-choose-reversible-change"
+    ],
+    "behaviours": [
+      "Choose a reversible change, one exception and a review question the family can answer."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "5-10",
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-09-l5-revisable-family-plan",
+        "sources": [
+          {
+            "id": "src-09-family-media",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-09-l5-choose-reversible-change",
+        "caseId": "cur-09-l5-practice",
+        "rationale": "Any choice that fits the real match and is easy to undo can work. Review whether it protected the meal and kept the valued activity. If it is hard to keep on a specific evening, test a smaller change or restore the old plan.",
+        "acceptedAlternatives": [
+          "Move the session earlier.",
+          "Use one reminder to decide about starting the next match."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Pick one moment the family wants to change. Keep the good part of the activity and choose a move you can undo. For gaming, an agreed time for starting the last round can make a clear stopping point while leaving the current round intact.",
+    "Agree the change together. Pick a short trial and a review date. A trial question such as 'Was it easier to finish before the agreed time?' gives room for different answers. Allow an exception for a real need.",
+    "Decide how to go back to the earlier arrangement if it gets in the way. Treat one household’s week as local feedback for that plan."
+  ],
+  "do": [
+    "Choose a fictional routine and name the one thing to change.",
+    "Choose one ordinary exception and a review date. Practise describing how to undo the trial.",
+    "Pick one later question, such as 'Was the useful contact still available?'"
+  ],
+  "output": "A short trial card with one change, one exception and a review question.",
+  "examples": [
+    {
+      "objectiveId": "cur-09-l5-choose-reversible-change",
+      "example": "A folk-music group plays online games afterwards. They want to finish earlier without leaving mid-round.",
+      "feedback": "Try no new matches after an agreed time. Choose what to do for an unusually long match and revisit the rule after a week."
+    }
+  ],
+  "activity": "A match sometimes runs into a family meal. Choose either a last-start time, an earlier reminder or a different session window. Add an exception and say what you would ask at the review.",
+  "feedback": "Any choice that fits the real match and is easy to undo can work. Review whether it protected the meal and kept the valued activity. If it is hard to keep on a specific evening, test a smaller change or restore the old plan.",
+  "actionId": null,
+  "missionId": "MIS-09-A",
+  "transcript": "Run a small experiment\n\nPick one moment the family wants to change. Keep the good part of the activity and choose a move you can undo. For gaming, an agreed time for starting the last round can make a clear stopping point while leaving the current round intact.\n\nAgree the change together. Pick a short trial and a review date. A trial question such as 'Was it easier to finish before the agreed time?' gives room for different answers. Allow an exception for a real need.\n\nDecide how to go back to the earlier arrangement if it gets in the way. Treat one household’s week as local feedback for that plan.\n\nA folk-music group plays online games afterwards. They want to finish earlier without leaving mid-round.\nTry no new matches after an agreed time. Choose what to do for an unusually long match and revisit the rule after a week.\n\nA match sometimes runs into a family meal. Choose either a last-start time, an earlier reminder or a different session window. Add an exception and say what you would ask at the review.\n\nAny choice that fits the real match and is easy to undo can work. Review whether it protected the meal and kept the valued activity. If it is hard to keep on a specific evening, test a smaller change or restore the old plan.\n\nTry it this way.\n\nChoose a fictional routine and name the one thing to change.\n\nChoose one ordinary exception and a review date. Practise describing how to undo the trial.\n\nPick one later question, such as 'Was the useful contact still available?'\n\nA short trial card with one change, one exception and a review question.",
+  "print": "Run a small experiment\n\nPick one moment the family wants to change. Keep the good part of the activity and choose a move you can undo. For gaming, an agreed time for starting the last round can make a clear stopping point while leaving the current round intact.\n\nAgree the change together. Pick a short trial and a review date. A trial question such as 'Was it easier to finish before the agreed time?' gives room for different answers. Allow an exception for a real need.\n\nDecide how to go back to the earlier arrangement if it gets in the way. Treat one household’s week as local feedback for that plan.\n\nPractice example\n\nA folk-music group plays online games afterwards. They want to finish earlier without leaving mid-round.\nTry no new matches after an agreed time. Choose what to do for an unusually long match and revisit the rule after a week.\n\nA match sometimes runs into a family meal. Choose either a last-start time, an earlier reminder or a different session window. Add an exception and say what you would ask at the review.\n\nCompare your choice\n\nAny choice that fits the real match and is easy to undo can work. Review whether it protected the meal and kept the valued activity. If it is hard to keep on a specific evening, test a smaller change or restore the old plan.\n\n1. Choose a fictional routine and name the one thing to change.\n2. Choose one ordinary exception and a review date. Practise describing how to undo the trial.\n3. Pick one later question, such as 'Was the useful contact still available?'\n\nA short trial card with one change, one exception and a review question."
+}

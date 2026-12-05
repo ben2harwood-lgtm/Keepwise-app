@@ -1,0 +1,226 @@
+{
+  "content": {
+    "id": "SIM-01-A",
+    "track": 1,
+    "version": 1,
+    "title": "Unexpected prize",
+    "locale": "en-GB",
+    "variant": "pre-teen",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "pause-and-name-the-request"
+    ],
+    "behaviours": [
+      "Pause, name the sign-in request and avoid deciding who sent the fictional notice on appearance alone."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You practised identifying a request or leaving it open. No account was used and no claim about the sender was reached.",
+    "ageBands": [
+      "11-12",
+      "13-14"
+    ],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "For ages 11–13 with an adult nearby or a facilitator present. Age guides the examples only.",
+          "Use the fictional practice material. Pause, skip or leave at any point.",
+          "Every choice is text-only. Nothing is entered, opened or sent."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "pressure-cue",
+        "sources": [
+          {
+            "id": "SRC-01-NCSC",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "independent-channel",
+        "sources": [
+          {
+            "id": "SRC-01-NCSC",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "pause-and-name-the-request",
+        "caseId": "identify",
+        "rationale": "Success requires identifying the request to sign in. A verdict about the sender is unnecessary.",
+        "acceptedAlternatives": [
+          "Ignore the optional offer after naming the request.",
+          "Check through an independently known route."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Reopen when official guidance, supported scope or the activity changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "notice",
+  "nodes": [
+    {
+      "id": "notice",
+      "prompt": "A made-up note says, “You got a bonus in the drawing challenge. Sign in to collect it before the end of the day.” What would you do first?",
+      "choices": [
+        {
+          "id": "enter-details",
+          "text": "Try to enter sign-in details.",
+          "feedback": "Pause here. The choice is just a practice button. Work out what the message wants before deciding.",
+          "nextNodeId": "repair-entry",
+          "rationale": "A repair path lets the learner pull back from a rushed sign-in.",
+          "kind": "repair"
+        },
+        {
+          "id": "ignore",
+          "text": "Leave the message unanswered.",
+          "feedback": "Leaving an unexpected reward alone is reasonable. See if you can name the request first.",
+          "nextNodeId": "identify",
+          "rationale": "An optional offer can be ignored while the learner still practises naming the requested action.",
+          "kind": "alternative"
+        },
+        {
+          "id": "inspect",
+          "text": "Read the words again and name the request.",
+          "feedback": "Look at the action in the message and the reason it gives for doing it.",
+          "nextNodeId": "identify",
+          "rationale": "Read the displayed text without using any outside route.",
+          "kind": "preferred"
+        },
+        {
+          "id": "independent",
+          "text": "Check through a trusted adult and the challenge information you already use.",
+          "feedback": "A separate route can answer whether the offer exists. The message still has a request to identify.",
+          "nextNodeId": "identify",
+          "rationale": "Known routes avoid relying on details from the inbound message.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "repair-entry",
+      "prompt": "The practice is paused before any entry. Try one next step.",
+      "choices": [
+        {
+          "id": "repair-read",
+          "text": "Work out what the message asks for.",
+          "feedback": "Good place to restart. Read the request in the story.",
+          "nextNodeId": "identify",
+          "rationale": "The learner can change course before sending anything.",
+          "kind": "repair"
+        },
+        {
+          "id": "repair-stop",
+          "text": "Stop and leave the offer open.",
+          "feedback": "You can leave the offer alone. The sender’s identity remains open.",
+          "nextNodeId": "open",
+          "rationale": "Stopping is acceptable even if the action was never identified.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "identify",
+      "prompt": "What does the message ask you to do?",
+      "choices": [
+        {
+          "id": "name-action",
+          "text": "Sign in to get the reward.",
+          "feedback": "You named the action. You can ignore the offer or check it through a trusted adult and the challenge information you already use.",
+          "nextNodeId": "completed",
+          "rationale": "Success requires naming the request without making a verdict about the sender.",
+          "kind": "preferred"
+        },
+        {
+          "id": "name-claim",
+          "text": "It says a reward is waiting.",
+          "feedback": "That is the claim. The requested action is to sign in. You can leave without finding out who sent it.",
+          "nextNodeId": "open",
+          "rationale": "The choice states the claim, so the exercise does not count the request as identified.",
+          "kind": "repair"
+        },
+        {
+          "id": "say-unsure",
+          "text": "I’m unsure. Leave it for now.",
+          "feedback": "You can wait and, if it matters, ask through a separate route.",
+          "nextNodeId": "open",
+          "rationale": "Uncertainty is an acceptable endpoint without a sender verdict.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "completed",
+      "prompt": "Request identified",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You paused and named the request. The prize and who sent the message can remain unconfirmed.",
+      "assetIds": []
+    },
+    {
+      "id": "open",
+      "prompt": "Left undecided",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "The practice ends here. You can leave the message unanswered or come back to practising how to spot the request.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "completed",
+    "open"
+  ],
+  "maxDepth": 3,
+  "replay": "allowed",
+  "notice": "Made-up message. Read or listen, pick an option or leave. No sign-in form or link opens."
+}

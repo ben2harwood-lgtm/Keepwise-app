@@ -1,0 +1,207 @@
+{
+  "content": {
+    "id": "SIM-10-A",
+    "version": 1,
+    "track": 10,
+    "title": "Excluded from a group",
+    "locale": "en-GB",
+    "variant": "pre-teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "respond-to-exclusion"
+    ],
+    "behaviours": [
+      "You practised a helpful option and can still leave the other people’s motive undecided."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "11-12",
+      "13-14"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Parent-led examples for ages 11–13. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-10-a-pre-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-10-CHILDLINE-BULLYING",
+            "version": 1
+          },
+          {
+            "id": "SRC-10-UKCIS-BULLYING",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "respond-to-exclusion",
+        "caseId": "sim-10-a-practice",
+        "rationale": "You practised a helpful option and can still leave the other people’s motive undecided.",
+        "acceptedAlternatives": [
+          "Offer to go with the player to a trusted adult",
+          "Compare the made-up platform’s contact and report cards"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "prompt": "In a made-up quiz group, players keep moving the quiz to another chat and laughing about leaving the same player out. The player says it hurts.",
+      "choices": [
+        {
+          "id": "blame",
+          "text": "Tell the player to try harder to fit in",
+          "feedback": "That puts the work on the person who asked for help. A reply can start by taking their experience seriously.",
+          "nextNodeId": "try-again",
+          "rationale": "Behaviour and impact can be recognised without blaming the person targeted.",
+          "kind": "repair"
+        },
+        {
+          "id": "retaliate",
+          "text": "Make another group to mock the people who did it",
+          "feedback": "This creates another audience for more mocking. There are ways to give the player support without adding a new argument.",
+          "nextNodeId": "try-again",
+          "rationale": "Retaliation repeats the behaviour.",
+          "kind": "repair"
+        },
+        {
+          "id": "adult",
+          "text": "Offer to go with the player to a trusted adult",
+          "feedback": "You offered company and let the player choose the adult role in the fiction.",
+          "nextNodeId": "support-stop",
+          "rationale": "A trusted adult is a type of support for the fictional request.",
+          "kind": "preferred"
+        },
+        {
+          "id": "tools",
+          "text": "Compare the made-up platform’s contact and report cards",
+          "feedback": "The cards explain two different functions. You can still ask the player what kind of company or help they want.",
+          "nextNodeId": "practice-done",
+          "rationale": "Platform literacy complements person-to-person support and needs no real account.",
+          "kind": "alternative"
+        },
+        {
+          "id": "skip",
+          "text": "Skip or try a neutral choice on paper",
+          "feedback": "Optional paper example: a group asks to use your drawing. Practise ‘I’ll decide later’ or pass.",
+          "nextNodeId": "pause-stop",
+          "rationale": "The learner can stop or rehearse a neutral boundary without giving details.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "try-again",
+      "prompt": "Choose a different first response to the player.",
+      "choices": [
+        {
+          "id": "repair",
+          "text": "Say ‘I’m glad you told me. Would you like company while you choose someone to ask?’",
+          "feedback": "You gave the person another option without guessing anybody’s motive.",
+          "nextNodeId": "support-stop",
+          "rationale": "The repair restores room for a separate decision or a supportive choice.",
+          "kind": "alternative"
+        },
+        {
+          "id": "leave-open",
+          "text": "Leave the exercise here",
+          "feedback": "You can leave the choice open and end the practice.",
+          "nextNodeId": "pause-stop",
+          "rationale": "Stopping is available after a wrong turn.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "practice-done",
+      "prompt": "End the rehearsal",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You practised a helpful option and can still leave the other people’s motive undecided.",
+      "assetIds": []
+    },
+    {
+      "id": "pause-stop",
+      "prompt": "Pause or leave",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You can leave the exercise here. It has no effect on any real group or account.",
+      "assetIds": []
+    },
+    {
+      "id": "support-stop",
+      "prompt": "End at the support choice",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "You chose a person or an official support category in the fictional example. The rehearsal ends here.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "practice-done",
+    "pause-stop",
+    "support-stop"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional group exclusion. You can pass or use a paper example."
+}

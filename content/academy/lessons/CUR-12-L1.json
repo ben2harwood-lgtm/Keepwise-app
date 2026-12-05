@@ -1,0 +1,110 @@
+{
+  "content": {
+    "id": "CUR-12-L1",
+    "version": 1,
+    "track": 12,
+    "title": "Ask what help is wanted",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-12-L1.offer-specific-help"
+    ],
+    "behaviours": [
+      "Offer two ways to help and wait for the adult to choose the task and pace."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed the fictional practice and explained one next step.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "choice-and-privacy",
+        "sources": [
+          {
+            "id": "SRC-12-CONSENT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-12-L1.offer-specific-help",
+        "caseId": "CUR-12-L1.choose-the-kind-of-help",
+        "rationale": "Both talking it through while they operate the device and offering to stop leave the choice with the adult. Wait for their answer before doing anything on the device.",
+        "acceptedAlternatives": [
+          "Invite the adult to say what they want you to look at.",
+          "Offer a written or spoken outline to use later."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck after a relevant source or service change and before publication.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Make the first question about the person's goal. ‘What would you like to get done?’ gives them a chance to choose the task or decline.",
+    "Offer a small choice. You could talk through the steps aloud, sit alongside while the person uses the device, or leave it for another time. Ask how they would prefer to go through it and give them time to answer.",
+    "If someone wants help with one task, ask again before moving to a different task or opening another screen. Ending the activity is always an option."
+  ],
+  "do": [
+    "Read the example or have someone read it aloud. Try a single opening question.",
+    "Offer two ways to help, and rehearse a calm reply if the person chooses to stop."
+  ],
+  "output": "One question and two optional ways to help.",
+  "examples": [
+    {
+      "objectiveId": "CUR-12-L1.offer-specific-help",
+      "example": "An adult relative wonders where to find the settings for larger text. They want to use the device themselves.",
+      "feedback": "Both talking it through while they operate the device and offering to stop leave the choice with the adult. Wait for their answer before doing anything on the device."
+    }
+  ],
+  "activity": "Try replying in one sentence. Choose between asking them to hand you the device, offering to explain while they operate it, or checking whether they would rather return to it later.",
+  "feedback": "Both talking it through while they operate the device and offering to stop leave the choice with the adult. Wait for their answer before doing anything on the device.",
+  "actionId": "academy.family-preparedness-card",
+  "missionId": "MIS-12-B",
+  "transcript": "Ask what help is wanted\n\nMake the first question about the person's goal. ‘What would you like to get done?’ gives them a chance to choose the task or decline.\n\nOffer a small choice. You could talk through the steps aloud, sit alongside while the person uses the device, or leave it for another time. Ask how they would prefer to go through it and give them time to answer.\n\nIf someone wants help with one task, ask again before moving to a different task or opening another screen. Ending the activity is always an option.\n\nExample. An adult relative wonders where to find the settings for larger text. They want to use the device themselves.\n\nPractice. Try replying in one sentence. Choose between asking them to hand you the device, offering to explain while they operate it, or checking whether they would rather return to it later.\n\nFeedback. Both talking it through while they operate the device and offering to stop leave the choice with the adult. Wait for their answer before doing anything on the device.\n\nTry it. Read the example or have someone read it aloud. Try a single opening question. Offer two ways to help, and rehearse a calm reply if the person chooses to stop.\n\nOutput. One question and two optional ways to help.",
+  "print": "Ask what help is wanted\n\nIdea. Make the first question about the person's goal. ‘What would you like to get done?’ gives them a chance to choose the task or decline. Offer a small choice. You could talk through the steps aloud, sit alongside while the person uses the device, or leave it for another time. Ask how they would prefer to go through it and give them time to answer. If someone wants help with one task, ask again before moving to a different task or opening another screen. Ending the activity is always an option.\n\nExample. An adult relative wonders where to find the settings for larger text. They want to use the device themselves.\n\nPractice. Try replying in one sentence. Choose between asking them to hand you the device, offering to explain while they operate it, or checking whether they would rather return to it later.\n\n1. Read the example or have someone read it aloud. Try a single opening question.\n\n2. Offer two ways to help, and rehearse a calm reply if the person chooses to stop.\n\nCheck your answer. Both talking it through while they operate the device and offering to stop leave the choice with the adult. Wait for their answer before doing anything on the device.\n\nOutput. One question and two optional ways to help."
+}

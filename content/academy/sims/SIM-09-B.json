@@ -1,0 +1,192 @@
+{
+  "content": {
+    "id": "SIM-09-B",
+    "version": 1,
+    "track": 9,
+    "title": "Late-night notification",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-09-b-keep-important-contact"
+    ],
+    "behaviours": [
+      "Preserve a needed route to a fictional family member while reducing nonessential interruptions."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Practised a decision in a fictional story. The exercise makes no account changes.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "iphone",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "An adult's iPhone with the documented Privacy & Security or Focus controls present. Screen labels and capabilities may vary with device or iOS release."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-09-b-focus-notification-exceptions",
+        "sources": [
+          {
+            "id": "src-09-iphone-focus",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-09-b-keep-important-contact",
+        "caseId": "sim-09-b-practice",
+        "rationale": "A worthwhile quiet period preserves the needed contact route and has a way to reverse the change.",
+        "acceptedAlternatives": [
+          "Quiet one chat.",
+          "Keep the current plan until the contact route can be confirmed."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "alerts",
+  "nodes": [
+    {
+      "id": "alerts",
+      "prompt": "On an illustrated iPhone settings card, a club chat keeps interrupting an evening quiet period. A relative may need to call about pick-up. No live controls appear here. What would you try?",
+      "choices": [
+        {
+          "id": "everything-off",
+          "text": "Silence every person and app straight away.",
+          "feedback": "That may also silence the pick-up call. Keep a way for the relative to reach the household that you have tried together.",
+          "nextNodeId": "test",
+          "rationale": "Broad silence can conflict with the stated contact need.",
+          "kind": "repair"
+        },
+        {
+          "id": "chat-off",
+          "text": "Quiet only the club chat and keep the usual call route.",
+          "feedback": "This is a narrow change and keeps the expected route in the plan.",
+          "nextNodeId": "test",
+          "rationale": "A targeted change can fit the goal with fewer side effects.",
+          "kind": "preferred"
+        },
+        {
+          "id": "focus",
+          "text": "Use a Focus with the needed person or app allowed.",
+          "feedback": "That could fit if the phone supports it and the expected call works in a low-stakes rehearsal.",
+          "nextNodeId": "test",
+          "rationale": "A configured exception is useful once its relevant route has been checked.",
+          "kind": "alternative"
+        },
+        {
+          "id": "leave",
+          "text": "Keep the current setup because the needed route is uncertain.",
+          "feedback": "Maintaining essential contact is a reasonable reason to defer.",
+          "nextNodeId": "pending",
+          "rationale": "The needed route takes priority over quieting alerts.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "test",
+      "prompt": "The adult can arrange an ordinary practice call before the trial. What should happen if the call is missed?",
+      "choices": [
+        {
+          "id": "restore",
+          "text": "Restore the earlier setup, then review a smaller change.",
+          "feedback": "Keep the known route while you decide what else to try.",
+          "nextNodeId": "planned",
+          "rationale": "Rollback preserves the priority requirement.",
+          "kind": "preferred"
+        },
+        {
+          "id": "pending",
+          "text": "Leave the setting unchanged and ask the adult to check it later.",
+          "feedback": "That keeps the current contact route and leaves the proposed change open.",
+          "nextNodeId": "pending",
+          "rationale": "No assumption about a setting is needed.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "planned",
+      "prompt": "Contact-first plan chosen",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You named a practical change, a benign check and what to do if it fails. The exercise did not verify delivery.",
+      "assetIds": []
+    },
+    {
+      "id": "pending",
+      "prompt": "Quiet setting deferred",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You kept the ordinary contact route while the proposed change was unresolved.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "planned",
+    "pending"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": null
+}

@@ -1,0 +1,31 @@
+{
+  "id": "SRC-14-OPENAI-RETENTION",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "chat-and-file-scope"
+  ],
+  "url": "https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt",
+  "supportingSection": "Chats, files in Library, GPTs and projects: distinct surfaces and timing or retention exceptions. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for chatgpt. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "7b0bfc0053cd502206acfec70eb0942bd72e338ffb034f3a0012d47dc66c8678",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

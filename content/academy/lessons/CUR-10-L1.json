@@ -1,0 +1,125 @@
+{
+  "content": {
+    "id": "CUR-10-L1",
+    "version": 1,
+    "track": 10,
+    "title": "Recognise harmful behaviour",
+    "locale": "en-GB",
+    "variant": "pre-teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "name-action-and-impact"
+    ],
+    "behaviours": [
+      "Describe the behaviour and its effect without having to establish intent."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "11-12",
+      "13-14"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Parent-led examples for ages 11–13. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-10-l1-pre-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-10-UKCIS-BULLYING",
+            "version": 1
+          },
+          {
+            "id": "SRC-10-CHILDLINE-BULLYING",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "name-action-and-impact",
+        "caseId": "cur-10-l1-practice",
+        "rationale": "Describe the behaviour and its effect without having to establish intent.",
+        "acceptedAlternatives": [
+          "Name repeated exclusion and the reported impact.",
+          "Acknowledge uncertainty and offer to listen."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-10-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Describe what happened in the example before guessing why. You can notice a pattern and its effect even when someone’s reasons are unclear.",
+    "A missed invitation can have many explanations. A repeated act of public exclusion followed by laughing reactions gives you more to describe."
+  ],
+  "do": [
+    "Use ‘The group moved the quiz twice and laughed about leaving the player out.’",
+    "Try ‘The player said it felt lonely.’"
+  ],
+  "output": "Describe the behaviour and its effect without having to establish intent.",
+  "examples": [
+    {
+      "objectiveId": "name-action-and-impact",
+      "example": "A group chat moves its shared quiz twice to exclude the same player, and group members react with laughter about the exclusion. The player says it feels lonely.",
+      "feedback": "You named something that happened and the effect the player described. You can make room for support while leaving unanswered questions open."
+    }
+  ],
+  "activity": "Choose one action you can describe and one effect you heard. Leave the motives open.",
+  "feedback": "You named something that happened and the effect the player described. You can make room for support while leaving unanswered questions open.",
+  "actionId": null,
+  "missionId": "MIS-10-B",
+  "transcript": "Recognise harmful behaviour\n\nUse the made-up example. You can pause or pass.\n\nDescribe what happened in the example before guessing why. You can notice a pattern and its effect even when someone’s reasons are unclear.\n\nA missed invitation can have many explanations. A repeated act of public exclusion followed by laughing reactions gives you more to describe.\n\nA group chat moves its shared quiz twice to exclude the same player, and group members react with laughter about the exclusion. The player says it feels lonely.\n\nChoose one action you can describe and one effect you heard. Leave the motives open.\n\nUse ‘The group moved the quiz twice and laughed about leaving the player out.’\n\nTry ‘The player said it felt lonely.’\n\nYou named something that happened and the effect the player described. You can make room for support while leaving unanswered questions open.\n\nDescribe the behaviour and its effect without having to establish intent.",
+  "print": "Recognise harmful behaviour\n\nUse the made-up example. You can pause or pass.\n\nDescribe what happened in the example before guessing why. You can notice a pattern and its effect even when someone’s reasons are unclear.\n\nA missed invitation can have many explanations. A repeated act of public exclusion followed by laughing reactions gives you more to describe.\n\nA group chat moves its shared quiz twice to exclude the same player, and group members react with laughter about the exclusion. The player says it feels lonely.\n\nChoose one action you can describe and one effect you heard. Leave the motives open.\n\nUse ‘The group moved the quiz twice and laughed about leaving the player out.’\n\nTry ‘The player said it felt lonely.’\n\nYou named something that happened and the effect the player described. You can make room for support while leaving unanswered questions open.\n\nDescribe the behaviour and its effect without having to establish intent."
+}

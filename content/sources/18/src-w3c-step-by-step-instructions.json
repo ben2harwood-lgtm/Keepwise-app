@@ -1,0 +1,31 @@
+{
+  "id": "src-w3c-step-by-step-instructions",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "w3c-step-by-step-instructions"
+  ],
+  "url": "https://www.w3.org/TR/coga-usable/",
+  "supportingSection": "4.5.7 Use Clear Step-by-step Instructions (Pattern)",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2021-04-29",
+  "applicability": [
+    {
+      "platform": "digital-task-support",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "W3C accessibility guidance about dividing instructions into steps and providing examples."
+      ]
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "bfbc1ad06ef3f83c11638fc8811c39a31ff002bd565088c87207b760d1b027fe",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "W3C Working Group Note. Original paraphrase only."
+}

@@ -1,0 +1,969 @@
+[
+  {
+    "id": "their-first-tablet",
+    "title": "Their First Tablet",
+    "summary": "Plan a first tablet around a small set of activities you can enjoy together.",
+    "toolId": "first-device-decision",
+    "sources": [
+      {
+        "title": "Parent masterclass scripts",
+        "file": "29_Masterclass_Scripts.md"
+      },
+      {
+        "title": "Apple Support — Screen Time for iPhone and iPad",
+        "url": "https://support.apple.com/en-gb/108806"
+      },
+      {
+        "title": "Google Families Help — manage app permissions",
+        "url": "https://support.google.com/families/answer/10436839?hl=en"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Choose what the tablet is for",
+        "understand": [
+          "Start with the things your child will actually do in the first week. Drawing together, looking up a recipe and watching an agreed programme call for different apps and access. A short list makes the set-up easier to explain and maintain."
+        ],
+        "do": [
+          "Choose up to three activities you expect in week one.",
+          "Pick a shared place for using and charging the tablet.",
+          "Decide which activities happen with an adult alongside."
+        ],
+        "output": "A first-week use list and shared location."
+      },
+      {
+        "title": "Set up the device before the apps",
+        "understand": [
+          "The operating system and each app have different jobs. Device controls may cover installs or when the tablet can be used. A video or game app can still have separate choices about who can contact the account and what appears next."
+        ],
+        "do": [
+          "Use the maker's family set-up guide for your device and account type.",
+          "Decide how app installs and spending requests will reach an adult.",
+          "Walk through a familiar permitted activity and a new-app request together. Keep an item open if the result is unclear."
+        ],
+        "output": "A dated tablet checklist showing what is done and what remains open."
+      },
+      {
+        "title": "Make handover a shared activity",
+        "understand": [
+          "Start with something your child wants to show you. A simple invitation to bring you a confusing screen is easier to remember than a long list of rules."
+        ],
+        "do": [
+          "Choose an activity you can do together on the first day.",
+          "Agree one ask-first moment, such as installing a game.",
+          "Write one adult promise. Try “If something confuses you, bring it to me and we’ll look together.”",
+          "Choose a date to revisit what worked."
+        ],
+        "output": "A set-up and handover plan for the first tablet."
+      }
+    ]
+  },
+  {
+    "id": "their-first-phone",
+    "title": "Their First Phone",
+    "summary": "Decide what the phone is for, set it up together and make a printable handover pack.",
+    "toolId": "household-plan",
+    "sources": [
+      {
+        "title": "Parent masterclass scripts",
+        "file": "29_Masterclass_Scripts.md"
+      },
+      {
+        "title": "Conversation library",
+        "file": "17_Conversation_Library.md"
+      },
+      {
+        "title": "Apple Support — Screen Time for iPhone and iPad",
+        "url": "https://support.apple.com/en-gb/108806"
+      },
+      {
+        "title": "Google Families Help — manage app permissions",
+        "url": "https://support.google.com/families/answer/10436839?hl=en"
+      },
+      {
+        "title": "First Phone course and pack specification",
+        "file": "KEEPWISE_FULL_PLATFORM_BUILD_PLAN_2026-11-10.md"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Make the first-week plan",
+        "understand": [
+          "A first phone can start with a specific job, such as reaching a parent after a club. Put that job first. Each extra app adds a decision about who can make contact, what can be bought and what to do when a request arrives."
+        ],
+        "do": [
+          "Choose the age band, phone types and apps in the Household Plan Builder.",
+          "Write the phone's first job as one sentence and choose what can wait.",
+          "Open the recommended set-up for your device pairing. Follow the maker’s instructions where the menu differs."
+        ],
+        "output": "An ordered first-week phone plan."
+      },
+      {
+        "title": "Try the set-up together",
+        "understand": [
+          "A setting has a purpose and a limit. An app approval setting can help with new installs while the apps already present still have their own account and contact choices. The simplest rehearsal is an ordinary action your family expects to use."
+        ],
+        "do": [
+          "Open the Setup Navigator from the plan. Work through the account, approvals and app steps it shows.",
+          "Try an ordinary call or message and one app request together. Stop before making a purchase.",
+          "Mark only steps you completed. Leave any step you could not confirm open."
+        ],
+        "output": "A dated set-up checklist with open items visible."
+      },
+      {
+        "title": "Make a handover pack",
+        "understand": [
+          "The agreement should be easy for both sides to repeat. Make the adult part as specific as the child part. For example, agree where the phone charges and how an adult will respond when something feels uncomfortable."
+        ],
+        "do": [
+          "Open the Family Agreement Maker with your choices carried over.",
+          "Pick an opener, a charging spot and one promise each.",
+          "Put the set-up checklist, agreement and conversation opener into the pack. Choose a date around 30 days after handover.",
+          "Print or download it for use at home."
+        ],
+        "output": "A finished handover pack with checklist, agreement, opener and 30-day re-check date."
+      }
+    ]
+  },
+  {
+    "id": "starting-secondary-school",
+    "title": "Starting Secondary School",
+    "summary": "Prepare a simple family plan for the journey, school routines and new group chats.",
+    "toolId": "household-plan",
+    "sources": [
+      {
+        "title": "Age-up cards",
+        "file": "43_AgeUp_Cards_DRAFT.md"
+      },
+      {
+        "title": "Back-to-school reset",
+        "file": "35_Seasonal_Template_Packs.md"
+      },
+      {
+        "title": "Conversation library",
+        "file": "17_Conversation_Library.md"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Map the first week",
+        "understand": [
+          "Starting a new school can change several things at once: travel, homework, new friends and messages. A plan starts with the situations that need a decision. A bus delay calls for a contact routine. A homework notice calls for a place and time to read it."
+        ],
+        "do": [
+          "Write down three first-week moments where a device could help or distract.",
+          "Use the school's own information to find its rules for phones, messages and homework platforms.",
+          "Pick a way to reach an adult if travel plans change, including a backup if the phone has no charge."
+        ],
+        "output": "A short list of first-week situations and contact arrangements."
+      },
+      {
+        "title": "Agree the after-school routine",
+        "understand": [
+          "A rule is easier to use when it says what happens and when. “Check the homework platform after a snack” tells everyone more than “stay organised”. The same approach works for when a group chat goes quiet for the evening."
+        ],
+        "do": [
+          "Choose a place for charging and a time to read school notices.",
+          "Agree when to mute chat notifications, leaving your family’s contact plan clear.",
+          "Practise an opener such as “If a chat gets busy and you want a break, we can sort that out together.”"
+        ],
+        "output": "A travel, homework and chat routine."
+      },
+      {
+        "title": "Run one rehearsal",
+        "understand": [
+          "Practise once while everyone has time. A rehearsal may reveal a weak spot such as no backup way home or an adult unavailable to answer a call. Choose one change rather than adding rules for every possibility."
+        ],
+        "do": [
+          "Walk through a fictional delayed journey and a forgotten piece of homework.",
+          "Agree who does what if either happens.",
+          "Put the contact plan, school rules, routine and review date on one sheet. Revisit after the first full week."
+        ],
+        "output": "A transition plan for the first weeks of secondary school."
+      }
+    ]
+  },
+  {
+    "id": "understanding-gaming",
+    "title": "Understanding Gaming",
+    "summary": "Make a family gaming agreement and decide how spending requests will work.",
+    "toolId": "gaming-spending",
+    "sources": [
+      {
+        "title": "Roblox guide",
+        "file": "content/platforms/roblox.mdx"
+      },
+      {
+        "title": "Fortnite guide",
+        "file": "content/platforms/fortnite.mdx"
+      },
+      {
+        "title": "Minecraft guide",
+        "file": "content/platforms/minecraft.mdx"
+      },
+      {
+        "title": "Steam guide",
+        "file": "content/platforms/steam.mdx"
+      },
+      {
+        "title": "Game console guide",
+        "file": "content/platforms/game-consoles.mdx"
+      },
+      {
+        "title": "Twitch guide",
+        "file": "content/platforms/twitch.mdx"
+      },
+      {
+        "title": "In-game spending and loot boxes",
+        "file": "content/playbooks/gambling-loot-boxes.mdx"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "See what the game involves",
+        "understand": [
+          "Two games can look similar and feel quite different to play. One has a clear stopping point and familiar friends. Another has rounds that run over, an open chat and offers between matches. Watch enough to see the play, contact and payment surfaces."
+        ],
+        "do": [
+          "Ask for a short tour of a favourite game or watch a match together.",
+          "Note where a round ends, who can speak to the player and how people buy items.",
+          "Choose one setting or house rule to review for each issue you actually saw."
+        ],
+        "output": "A map of play, chat and spending for one game."
+      },
+      {
+        "title": "Put purchases in pounds",
+        "understand": [
+          "Virtual currency can make it harder to see what an item costs. Use a fictional example first: if 1,000 tokens cost £10, a 250-token item costs the equivalent of £2.50 at that rate, but you may need to buy the whole £10 pack. The amount paid and the item value answer different questions."
+        ],
+        "do": [
+          "Agree an amount or a no-spend rule. Write it in pounds.",
+          "Find the platform’s current purchase controls. Identify which store or payment path the approval covers.",
+          "Walk through a fictional request and decide how an adult will respond before a purchase is made."
+        ],
+        "output": "A spending plan with a limit, approval rule and purchase example."
+      },
+      {
+        "title": "Plan the end of a session",
+        "understand": [
+          "Stopping is easier to discuss before a match. Try “no new match after half past” when abandoning a round mid-game would be awkward. Separate the stopping rule from a rule about who can be in chat."
+        ],
+        "do": [
+          "Choose a stopping point you can use on a normal school night.",
+          "Agree who can join voice or text chat and when to ask an adult.",
+          "Put the rules and spending plan together. Choose a date to see how they worked."
+        ],
+        "output": "A gaming agreement and spending plan."
+      }
+    ]
+  },
+  {
+    "id": "group-chats-and-messaging",
+    "title": "Group Chats and Messaging",
+    "summary": "Choose who can reach your family, what a busy chat is for and how to step away.",
+    "toolId": "new-app-decision",
+    "sources": [
+      {
+        "title": "WhatsApp guide",
+        "file": "content/platforms/whatsapp.mdx"
+      },
+      {
+        "title": "Discord guide",
+        "file": "content/platforms/discord.mdx"
+      },
+      {
+        "title": "Cyberbullying guide",
+        "file": "content/playbooks/cyberbullying.mdx"
+      },
+      {
+        "title": "Conversation library",
+        "file": "17_Conversation_Library.md"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Decide which chats matter",
+        "understand": [
+          "A chat for football arrangements has a clearer purpose than a group that keeps growing. Start by knowing who set it up, who can invite others and what the group is for. If the account is new, look at the provider’s current age and account rules before set-up."
+        ],
+        "do": [
+          "Sort the proposed groups into family, known friends and wider groups.",
+          "Use official app help to find the options for invites and unknown contacts.",
+          "Agree which kinds of groups you are comfortable starting with."
+        ],
+        "output": "A list of permitted chat types and invite rules."
+      },
+      {
+        "title": "Make leaving an ordinary option",
+        "understand": [
+          "Leaving or muting can feel awkward when the group is a social gathering. Practise words that make it a normal choice. “I’m turning notifications off for homework. I’ll read it tomorrow” gives a clear reason without inviting a debate."
+        ],
+        "do": [
+          "Choose an evening quiet period and any exceptions for family contact.",
+          "Pick one short line for muting a chat and one for leaving a group.",
+          "Ask how a person would get help if the messages felt uncomfortable. Use a fictional scenario."
+        ],
+        "output": "Two chat openers and a quiet-hours rule."
+      },
+      {
+        "title": "Agree what stays in the group",
+        "understand": [
+          "A screenshot can carry someone else's words beyond the intended audience. A good household rule covers forwarding, photos and the choice to pause when a chat is moving quickly."
+        ],
+        "do": [
+          "Choose a rule for forwarding and sharing photos. Use examples without real messages.",
+          "Agree one adult response, such as “Show me what you want help with and we’ll work out what you need.”",
+          "Bring the invite, quiet-hours and sharing rules together and pick a review date."
+        ],
+        "output": "House messaging rules and conversation openers."
+      }
+    ]
+  },
+  {
+    "id": "screen-routines",
+    "title": "Screen Routines That Fit Your Family",
+    "summary": "Build a realistic weekly routine around sleep, family time and the activities you want to keep.",
+    "toolId": "screen-routine",
+    "sources": [
+      {
+        "title": "Screen time and sleep",
+        "file": "content/playbooks/screen-time-sleep.mdx"
+      },
+      {
+        "title": "Room-by-room guide",
+        "file": "content/playbooks/room-by-room.mdx"
+      },
+      {
+        "title": "Seasonal template packs",
+        "file": "35_Seasonal_Template_Packs.md"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Choose the thing you want more room for",
+        "understand": [
+          "Time on a device can include homework, making music, chatting and scrolling. A routine works better when you name the part of the day you want to improve. Start with one point of friction, such as notifications at bedtime."
+        ],
+        "do": [
+          "Pick one time of day that regularly feels difficult.",
+          "Write what you want to make easier, such as a calmer bedtime or an uninterrupted meal.",
+          "Identify which devices and which adults are involved."
+        ],
+        "output": "One clear goal for the weekly routine."
+      },
+      {
+        "title": "Make the next action easy",
+        "understand": [
+          "A shared charging place or an agreed end-of-game signal gives a cue that everyone can see. A family may need a different plan on club nights, travel days or when someone uses a device for accessibility."
+        ],
+        "do": [
+          "Choose a physical cue or location for the new routine.",
+          "Write an ordinary-day rule and one exception. Agree what adults will do too.",
+          "If you use a device schedule, find it in official device help and make sure essential family contact still works."
+        ],
+        "output": "A weekday routine, adult commitment and agreed exception."
+      },
+      {
+        "title": "Adjust after a real week",
+        "understand": [
+          "Ask what was easier and what got in the way. That can tell you whether the rule was hard to remember, the timing was wrong or a device was needed for a real job."
+        ],
+        "do": [
+          "Choose a day next week to talk for five minutes.",
+          "Keep the part that helped. Change one part that caused friction.",
+          "Put the weekday and weekend routines in a place the family already looks."
+        ],
+        "output": "A weekly screen routine with an exception and review date."
+      }
+    ]
+  },
+  {
+    "id": "social-media-and-online-pressure",
+    "title": "Social Media and Online Pressure",
+    "summary": "Decide whether and how to start using a social app and prepare for pressure from friends or feeds.",
+    "toolId": "new-app-decision",
+    "sources": [
+      {
+        "title": "Instagram guide",
+        "file": "content/platforms/instagram.mdx"
+      },
+      {
+        "title": "TikTok guide",
+        "file": "content/platforms/tiktok.mdx"
+      },
+      {
+        "title": "Snapchat guide",
+        "file": "content/platforms/snapchat.mdx"
+      },
+      {
+        "title": "Online challenges",
+        "file": "content/playbooks/online-challenges.mdx"
+      },
+      {
+        "title": "Design patterns and pressure",
+        "file": "content/playbooks/dark-patterns.mdx"
+      },
+      {
+        "title": "Conversation library",
+        "file": "17_Conversation_Library.md"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Find the reason behind the request",
+        "understand": [
+          "“Everyone has it” can mean several things. Your child may want to join a class conversation, follow a team or share a hobby. Knowing the reason makes it easier to find a suitable way to meet it."
+        ],
+        "do": [
+          "Ask what they would use the app for and who they want to reach.",
+          "Use the provider’s current terms and help to find the account rules that apply to your situation.",
+          "Decide whether to wait, choose another way to meet the need or try a limited use."
+        ],
+        "output": "A written app decision with the reason behind it."
+      },
+      {
+        "title": "Look at audience and prompts",
+        "understand": [
+          "A social app can invite people to share more often through recommendations, notifications or prompts from friends. Look at the exact choices on the account. The audience for a post and the people who can send a message may be separate."
+        ],
+        "do": [
+          "If the account is eligible, use official help to find audience, message and notification options.",
+          "Agree what the first week of use would look like. Choose one boundary you can explain in plain words.",
+          "Practise a response to “Post it now or you’re out” using a made-up example."
+        ],
+        "output": "A discussion plan for audience, notifications and social pressure."
+      },
+      {
+        "title": "Set a date to talk again",
+        "understand": [
+          "A good conversation asks what they enjoyed and what felt demanding. That gives your family evidence to decide whether to keep the same arrangement, narrow it or leave the app for later."
+        ],
+        "do": [
+          "Choose a first-week review date and an opener such as “What did you get from it that you wanted?”",
+          "Agree how either person can ask for a pause without it becoming an argument.",
+          "Save the decision, boundaries and review date together."
+        ],
+        "output": "A decision and discussion plan for one social app."
+      }
+    ]
+  },
+  {
+    "id": "privacy-photos-and-digital-footprints",
+    "title": "Privacy, Photos and Digital Footprints",
+    "summary": "Agree who can see family photos and what information everyone keeps to themselves.",
+    "toolId": "family-agreement",
+    "sources": [
+      {
+        "title": "Privacy and digital footprints",
+        "file": "content/playbooks/privacy-footprint.mdx"
+      },
+      {
+        "title": "ICO — taking photos in schools",
+        "url": "https://ico.org.uk/for-the-public/schools/photos/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "See what a photo gives away",
+        "understand": [
+          "A picture can show details the caption never mentions: a school badge, a house number, a timetable or a location. Before sharing, check what someone outside the intended group could learn from the image and accompanying text."
+        ],
+        "do": [
+          "Use a made-up photo description such as a football team outside a school gate.",
+          "Name three details you would check before sharing it.",
+          "Choose an ordinary case where a family-only message would meet the purpose."
+        ],
+        "output": "A family photo checklist covering details and audience."
+      },
+      {
+        "title": "Choose a rule everyone can apply",
+        "understand": [
+          "People in a photograph may have different ideas about where it belongs. A quick ask helps, especially where other children are pictured or a club or school has its own rules. Explain the audience before asking."
+        ],
+        "do": [
+          "Choose an ask-first rule for images of other people.",
+          "Agree which personal details you leave out of public profiles and captions.",
+          "Practise saying “This is for the family album. Are you happy for it to go there?”"
+        ],
+        "output": "A short rule for permission, audience and identifying details."
+      },
+      {
+        "title": "Include the adults",
+        "understand": [
+          "House rules carry more weight when adults apply them to their own posts and forwards. Give everyone a simple way to say they want something kept private."
+        ],
+        "do": [
+          "Add one adult promise and one child choice to the family agreement.",
+          "Agree what an adult will say if a child asks them to remove a photo they posted.",
+          "Choose a date to revisit the rules after an event or new app."
+        ],
+        "output": "House sharing rules with an adult promise and review date."
+      }
+    ]
+  },
+  {
+    "id": "ai-explained-for-parents",
+    "title": "AI Explained for Parents",
+    "summary": "Use a short example to understand what generative AI can produce and how your family might use it.",
+    "toolId": "family-agreement",
+    "sources": [
+      {
+        "title": "AI Readiness Lab",
+        "file": "55_AI_Readiness_Lab_Complete_Course_Pack.md"
+      },
+      {
+        "title": "AI chatbots guide",
+        "file": "content/platforms/ai-chatbots.mdx"
+      },
+      {
+        "title": "Department for Education — generative AI in education",
+        "url": "https://www.gov.uk/government/publications/generative-artificial-intelligence-in-education/generative-artificial-intelligence-ai-in-education"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "See what the tool is doing",
+        "understand": [
+          "A generative AI tool can produce text, images or other material in response to a request. Fluency is easy to mistake for knowledge. A plausible answer about a fictional school or invented bird can contain details the tool made up."
+        ],
+        "do": [
+          "Choose an entirely fictional prompt or read this example: “Tell me about a bird called a silver hillwren.”",
+          "Ask what in the response is a suggestion, an assumption or a claim you can check.",
+          "Pick one claim and decide where you would look for an independent source."
+        ],
+        "output": "A simple explanation of why polished output still needs judgement."
+      },
+      {
+        "title": "Choose a low-stakes use",
+        "understand": [
+          "A useful first experience keeps the task small and leaves the user with a decision. Asking for three ideas for a fictional club poster can be easier to judge than asking for advice about a real family problem."
+        ],
+        "do": [
+          "Write a fictional task with an audience and one constraint.",
+          "Decide what the person will do first, what the tool might suggest and what the person will choose.",
+          "Leave real names, photos, school work and private details out of the example."
+        ],
+        "output": "A low-stakes AI example with a clear human decision."
+      },
+      {
+        "title": "Talk about what stays private",
+        "understand": [
+          "Ask what you would feel comfortable showing someone outside the family. For a first exercise, use invented material even if a tool offers privacy settings. A provider’s terms and the school’s rules still matter when you move beyond practice."
+        ],
+        "do": [
+          "Choose a short line your family can remember, such as “Use fictional details when we’re trying a new tool.”",
+          "Add two questions to ask before using AI for a new job: “What can it help with?” and “How will we know if it helped?”",
+          "Write the answers on a discussion card."
+        ],
+        "output": "A plain explanation and family discussion guide."
+      }
+    ]
+  },
+  {
+    "id": "ai-and-homework",
+    "title": "AI and Homework: Keeping the Thinking",
+    "summary": "Agree when AI can help with practice and what the learner needs to do for themselves.",
+    "toolId": "ai-homework-agreement",
+    "sources": [
+      {
+        "title": "AI Readiness Lab",
+        "file": "55_AI_Readiness_Lab_Complete_Course_Pack.md"
+      },
+      {
+        "title": "AI and schoolwork",
+        "file": "content/playbooks/ai-schoolwork.mdx"
+      },
+      {
+        "title": "Tool build specifications — AI homework policy",
+        "file": "101_Tool_Build_Specs.md"
+      },
+      {
+        "title": "Department for Education — generative AI in education",
+        "url": "https://www.gov.uk/government/publications/generative-artificial-intelligence-in-education/generative-artificial-intelligence-ai-in-education"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Find the rule for this task",
+        "understand": [
+          "Homework, exam preparation and assessed work can come with different instructions. Start with the school or teacher’s rule for the actual task. If it is unclear, ask before using an AI tool."
+        ],
+        "do": [
+          "Find the instruction for one fictional or current task without uploading it to any tool.",
+          "Write down whether help is allowed, what kind and how it should be acknowledged.",
+          "Choose a first step the learner can do alone, such as attempting a problem or drafting their opening idea."
+        ],
+        "output": "A task-specific starting rule and independent first step."
+      },
+      {
+        "title": "Give help a clear stopping point",
+        "understand": [
+          "A useful prompt can ask for a hint or a practice problem, if allowed. After getting help, close the tool and ask the learner to explain the idea or try a fresh example. That gives you something to discuss about learning without making claims about who wrote a piece."
+        ],
+        "do": [
+          "Write an allowed example such as “Give me one hint for a made-up problem. Leave the solution for me.”",
+          "Write an example of what your agreement does not allow, such as generating a whole answer for submission.",
+          "Choose a short explain-back or a new example as the next action."
+        ],
+        "output": "Examples of allowed help, out-of-bounds help and a learning follow-up."
+      },
+      {
+        "title": "Write the homework agreement",
+        "understand": [
+          "Use language the learner can apply alone. A good agreement says what to do if the tool is wrong, if the assignment rule is unclear or if the learner feels stuck."
+        ],
+        "do": [
+          "Add the teacher-rule, first-attempt and privacy commitments to the agreement.",
+          "Agree that any permitted AI help is acknowledged according to the task instructions.",
+          "Write a fallback: ask an adult or teacher, use an approved resource, or bring the stuck point to the next lesson."
+        ],
+        "output": "An AI homework agreement with limits, examples and a fallback."
+      }
+    ]
+  },
+  {
+    "id": "ai-companions",
+    "title": "AI Companions and Emotional Boundaries",
+    "summary": "Discuss the difference between a conversational tool and a relationship, and agree where human support comes from.",
+    "toolId": "family-agreement",
+    "sources": [
+      {
+        "title": "AI Readiness Lab",
+        "file": "55_AI_Readiness_Lab_Complete_Course_Pack.md"
+      },
+      {
+        "title": "AI companions",
+        "file": "content/playbooks/ai-companions.mdx"
+      },
+      {
+        "title": "Conversation library",
+        "file": "17_Conversation_Library.md"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Notice how the tool presents itself",
+        "understand": [
+          "A chatbot may use a name, respond warmly or remember details in a conversation. Those features can make the interaction feel personal. An adult can acknowledge that feeling while explaining that the software is producing responses."
+        ],
+        "do": [
+          "Use a fictional chat opener such as “I missed talking with you”.",
+          "Ask what the words make the reader feel and what the software is doing.",
+          "Choose a plain description of the tool to use at home."
+        ],
+        "output": "A short way to explain a conversational tool."
+      },
+      {
+        "title": "Agree what belongs with a person",
+        "understand": [
+          "People often use a chat when they want someone to listen. Start by finding out what the person hoped to get from it. Private worries, sensitive details and decisions affecting wellbeing deserve help from trusted people."
+        ],
+        "do": [
+          "Choose two trusted people your family already knows how to contact.",
+          "Write an opener such as “What do you like about talking to it? Is there something you’d like help with from me?”",
+          "Agree which private details and decisions stay out of chat tools."
+        ],
+        "output": "A list of human support options and a boundary for private details."
+      },
+      {
+        "title": "Plan an ordinary follow-up",
+        "understand": [
+          "A curious conversation can help you understand when and why a tool gets used. Pick one small change the family can discuss again, such as using it only for an agreed practical job or switching off invitations to return where available."
+        ],
+        "do": [
+          "Choose one question to ask about how the tool feels to use.",
+          "Choose one practical boundary and an adult commitment to listen.",
+          "Set a date to discuss what changed and keep the agreement available at home."
+        ],
+        "output": "A boundaries discussion plan for AI companions."
+      }
+    ]
+  },
+  {
+    "id": "scams-deepfakes-and-persuasive-content",
+    "title": "Scams, Deepfakes and Persuasive Content",
+    "summary": "Practise a simple way to pause, check the source and decide what to do with a persuasive message.",
+    "toolId": "independence-review",
+    "sources": [
+      {
+        "title": "Scams and money muling",
+        "file": "content/playbooks/scams-money-muling.mdx"
+      },
+      {
+        "title": "Critical thinking",
+        "file": "content/playbooks/critical-thinking.mdx"
+      },
+      {
+        "title": "AI Readiness Lab",
+        "file": "55_AI_Readiness_Lab_Complete_Course_Pack.md"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Notice the pressure to act",
+        "understand": [
+          "Urgency can make people act before they look carefully. A fictional message saying “Send a code now or you lose your account” gives you a way to practise spotting pressure without opening a link or discussing a real account."
+        ],
+        "do": [
+          "Use a made-up message and circle the deadline, requested action and claimed sender.",
+          "Ask what would happen if you waited five minutes.",
+          "Agree a rule for what to do before sharing a code, sending money or forwarding a claim."
+        ],
+        "output": "A short pause rule for urgent requests."
+      },
+      {
+        "title": "Find a separate route to the source",
+        "understand": [
+          "An image, audio clip or message may look convincing even when it is misleading. Instead of relying on appearance alone, use a route you already know, such as the organisation’s website or a contact already in your address book."
+        ],
+        "do": [
+          "Pick an official route you would use for a fictional parcel or school notice.",
+          "Explain what would confirm the claim and what would make you leave it unresolved.",
+          "Practise this with an invented voice message or screenshot description. Do not open any suspicious link."
+        ],
+        "output": "A separate-source verification step for the checking routine."
+      },
+      {
+        "title": "Make forwarding a decision",
+        "understand": [
+          "Even passing on something “just in case” can spread a wrong claim. Decide whether you know the source, whether the claim matters and whether the intended reader needs it."
+        ],
+        "do": [
+          "Make a three-line card: pause, use a known source, decide.",
+          "Try it on a made-up giveaway and an invented sensational clip.",
+          "Put the card where the family will see it before sharing or spending."
+        ],
+        "output": "A reusable checking routine for messages, clips and offers."
+      }
+    ]
+  },
+  {
+    "id": "conversations-without-the-lecture",
+    "title": "Conversations Without the Lecture",
+    "summary": "Practise short openings that help a child tell you what their online world is like.",
+    "toolId": "family-agreement",
+    "sources": [
+      {
+        "title": "Conversation library",
+        "file": "17_Conversation_Library.md"
+      },
+      {
+        "title": "Masterclass scripts — conversations by age",
+        "file": "29_Masterclass_Scripts.md"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Start when things are going well",
+        "understand": [
+          "It is easier to ask about online life if conversations also happen on ordinary days. An invitation to show you a game or a favourite clip gives the other person something concrete to talk about."
+        ],
+        "do": [
+          "Choose a low-pressure moment, such as walking somewhere or clearing up together.",
+          "Try “What’s one thing you enjoyed on your phone this week?”",
+          "Let them finish before asking one follow-up about what they liked."
+        ],
+        "output": "An opener you can use during an ordinary week."
+      },
+      {
+        "title": "Try two ways of responding",
+        "understand": [
+          "In a practice scenario, a child says they joined a group after agreeing to wait. Compare “Why did you do that?” with “Thanks for telling me. What happened next?” The second gives them room to describe what they need before you discuss the agreement."
+        ],
+        "do": [
+          "Use the fictional group-chat example or open a practice conversation.",
+          "Say both responses aloud and decide which would invite more detail.",
+          "Choose one follow-up such as “Do you want me to listen or help you think it through?”"
+        ],
+        "output": "A practised first response and follow-up."
+      },
+      {
+        "title": "Make an adult promise you can keep",
+        "understand": [
+          "A useful promise describes how you will respond. “I’ll hear you out first” is easier to keep than promising every conversation will be easy. Put the promise alongside the family’s rules."
+        ],
+        "do": [
+          "Write your own version of the opener and adult promise.",
+          "Practise it once with another adult or read it to yourself.",
+          "Put it somewhere you can find before you next talk about a new app or rule."
+        ],
+        "output": "Practised wording for an opener, first response and adult promise."
+      }
+    ]
+  },
+  {
+    "id": "recognising-pressure-and-manipulation",
+    "title": "Recognising Pressure and Manipulation",
+    "summary": "Prepare an adult reference card for noticing uncomfortable pressure and finding appropriate official help.",
+    "toolId": "family-agreement",
+    "sources": [
+      {
+        "title": "CEOP Safety Centre",
+        "url": "https://www.ceop.police.uk/Safety-Centre/"
+      },
+      {
+        "title": "CEOP — what happens after a parent or carer reports",
+        "url": "https://www.ceop.police.uk/Safety-Centre/What-happens-when-I-make-a-report-YP/What-happens-when-I-make-a-report-parent/"
+      },
+      {
+        "title": "Disclosure scripts",
+        "file": "content/playbooks/disclosure-scripts.mdx"
+      },
+      {
+        "title": "Conversation library",
+        "file": "17_Conversation_Library.md"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Name the behaviour",
+        "understand": [
+          "In a fictional situation, someone repeatedly asks a child to keep a chat secret or pressures them after a refusal. Describe the behaviour in plain words. It is enough to notice discomfort and make space to talk, without trying to work out the person's motives."
+        ],
+        "do": [
+          "Use a fictional example of repeated requests after someone says no.",
+          "Write one phrase that names the pressure, such as “They kept asking after you said no.”",
+          "Write one line that gives permission to talk, such as “You can always bring an uncomfortable chat to me.”"
+        ],
+        "output": "A plain-language recognition prompt for an adult reference card."
+      },
+      {
+        "title": "Practise an opening line",
+        "understand": [
+          "A child may be worried about being blamed or losing access to their device. A calm adult opener can make the conversation easier to start. Keep this exercise hypothetical and leave questions about a real incident to the official help route."
+        ],
+        "do": [
+          "Choose a short reply such as “I’m glad you told me. I’m listening.”",
+          "Practise an open question such as “What would you like me to know?”",
+          "Keep practice details fictional. Do not record messages, names or pictures in the tool."
+        ],
+        "output": "A calm opening and question for the reference card."
+      },
+      {
+        "title": "Know where official help is",
+        "understand": [
+          "Keep the official routes close to the words you want to remember. If a child is in immediate danger in the UK, call 999. The CEOP Safety Centre explains how to report concerns about online child sexual abuse or grooming."
+        ],
+        "do": [
+          "Bookmark the CEOP Safety Centre and the free Keepwise official help page.",
+          "Put the recognition prompt, opener and official links on one card.",
+          "For a real concern, leave the course and use the appropriate official route."
+        ],
+        "output": "An adult reference card with recognition language and official help routes."
+      }
+    ],
+    "visibility": "held"
+  },
+  {
+    "id": "more-independence-less-guesswork",
+    "title": "More Independence, Less Guesswork",
+    "summary": "Agree one new responsibility and a date to see how it went.",
+    "toolId": "independence-review",
+    "sources": [
+      {
+        "title": "Age-up cards",
+        "file": "43_AgeUp_Cards_DRAFT.md"
+      },
+      {
+        "title": "Parent masterclass scripts",
+        "file": "29_Masterclass_Scripts.md"
+      },
+      {
+        "title": "Conversation library",
+        "file": "17_Conversation_Library.md"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Choose one responsibility to hand over",
+        "understand": [
+          "Independence is easiest to practise when the task is specific. Planning notifications for a school week is a different responsibility from managing app purchases or being the first to notice a suspicious message."
+        ],
+        "do": [
+          "Ask which small responsibility they want to take on next.",
+          "Choose one job they can do themselves and one where you will still work together.",
+          "Agree when they can ask for help and how you will respond."
+        ],
+        "output": "One responsibility, one shared job and an agreed source of support."
+      },
+      {
+        "title": "Review age and account changes",
+        "understand": [
+          "Use birthdays and new stages as a prompt to check the rules. Around 13 and 16, different services can have different age terms, defaults and adult roles. Keep the dates as prompts rather than assuming all services change in the same way."
+        ],
+        "do": [
+          "Pick the apps and devices your household uses.",
+          "At the next relevant birthday, use each provider’s official guidance to find whether any terms or settings change.",
+          "Talk through what the change would mean and record which things you still want to discuss together."
+        ],
+        "output": "An age-change reminder based on the services your household uses."
+      },
+      {
+        "title": "Look for something you can observe",
+        "understand": [
+          "Make the review about how the agreed responsibility worked. Ask for one example that went well and one that felt difficult. Decide together whether to keep, adjust or pause the arrangement."
+        ],
+        "do": [
+          "Set a short trial period and a date to talk.",
+          "Agree an example you will use at the review, such as whether the evening quiet period worked on busy days.",
+          "Choose what you will do if a real problem comes up before the review."
+        ],
+        "output": "An independence plan with a trial, support option and review date."
+      }
+    ]
+  },
+  {
+    "id": "getting-more-from-technology",
+    "title": "Getting More from Technology",
+    "summary": "Choose a small project that uses a device to make, learn or share something you care about.",
+    "toolId": "household-plan",
+    "sources": [
+      {
+        "title": "AI Readiness Lab",
+        "file": "55_AI_Readiness_Lab_Complete_Course_Pack.md"
+      },
+      {
+        "title": "Conversation library — show me your world",
+        "file": "17_Conversation_Library.md"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Choose an outcome someone can see",
+        "understand": [
+          "Start with something you want to make or learn. Try recording a fictional radio advert, making a recipe card or comparing two ways to photograph the same object. Pick an outcome you can finish in one sitting."
+        ],
+        "do": [
+          "Choose a small project and who it is for.",
+          "Define what finished looks like in one sentence.",
+          "Pick the simplest tool you already have and choose the first step you can do without it."
+        ],
+        "output": "A small project brief with a clear finished output."
+      },
+      {
+        "title": "Use help for a specific part",
+        "understand": [
+          "A tool is easier to judge when its job is clear. You might ask it to suggest three headings for an invented poster, then choose, rewrite or reject each one. Keep private details out of practice and follow any school rules if the project is for class."
+        ],
+        "do": [
+          "Decide which part of the project belongs to the person doing it.",
+          "Use the tool for a bounded job, such as arranging ideas or practising a technique.",
+          "Compare the result with your brief and explain one choice you made."
+        ],
+        "output": "A completed first version and a reason for one decision."
+      },
+      {
+        "title": "Keep one habit that helped",
+        "understand": [
+          "The project can tell you what you want more of from technology. Perhaps taking photos together felt better than looking for another app. Decide where a repeat session would fit and what you want to try next."
+        ],
+        "do": [
+          "Show or describe the finished output to the person you made it for, when appropriate.",
+          "Write one thing that worked and one thing you would change.",
+          "Choose when to repeat the activity and what tools you will need."
+        ],
+        "output": "A positive-use plan with a project, a next date and one habit to keep."
+      }
+    ]
+  }
+]

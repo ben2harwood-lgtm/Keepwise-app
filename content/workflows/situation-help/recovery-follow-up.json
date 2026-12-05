@@ -1,0 +1,60 @@
+{
+  "id": "recovery-follow-up",
+  "capabilityId": "KW078",
+  "version": 1,
+  "title": "Plan a follow-up",
+  "status": "held",
+  "sources": [
+    {
+      "id": "google-account-security",
+      "version": 1
+    },
+    {
+      "id": "apple-account-security",
+      "version": 1
+    },
+    {
+      "id": "fca-recovery-scam",
+      "version": 1
+    }
+  ],
+  "firstStepId": "start",
+  "scope": "Fictional UK adult examples. Signposting only.",
+  "steps": [
+    {
+      "id": "start",
+      "prompt": "Plan a follow-up",
+      "choices": [
+        {
+          "id": "recheck",
+          "label": "Recheck account activity or access",
+          "nextStepId": "recheck"
+        },
+        {
+          "id": "unexpected-offer",
+          "label": "An unexpected offer to recover money",
+          "nextStepId": "unexpected-offer"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "recheck",
+      "prompt": "Recheck account activity or access",
+      "choices": [],
+      "guidance": "Use your provider’s account security instructions and add a practice recheck date if useful.",
+      "completion": "continue-independently",
+      "actionId": null
+    },
+    {
+      "id": "unexpected-offer",
+      "prompt": "An unexpected offer to recover money",
+      "choices": [],
+      "guidance": "The FCA describes unsolicited offers and upfront fee requests after investment fraud. Use its official guidance to check the next step.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    }
+  ]
+}

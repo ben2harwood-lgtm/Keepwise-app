@@ -1,0 +1,117 @@
+{
+  "content": {
+    "id": "CUR-18-L1",
+    "version": 1,
+    "track": 18,
+    "title": "Rehearse hand-back boundaries with harmless accounts and notifications",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-18-l1-objective"
+    ],
+    "behaviours": [
+      "Rehearse hand-back boundaries with harmless accounts and notifications."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I worked through the fictional exercise and can explain what I would check next.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Text rehearsal of session, tab, sample file and notification surfaces. Device capabilities depend on platform and version."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "chrome-guest-history-scope",
+        "sources": [
+          {
+            "id": "src-chrome-guest-history-scope",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "ipad-lock-screen-previews",
+        "sources": [
+          {
+            "id": "src-ipad-lock-screen-previews",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-18-l1-objective",
+        "caseId": "practice-cur-18-l1",
+        "rationale": "The current browser session, downloaded files and lock-screen previews are each observable surfaces. Closing an app alone says little about the next user's view.",
+        "acceptedAlternatives": [
+          "Use a separate supported profile or browser guest mode when appropriate, while checking the other surfaces separately.",
+          "Pause the hand-back until the device owner can confirm an option."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "privacy",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if device handover or notification guidance changes, or if task support needs differ.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Agree a stopping point that both people can see. The first person might finish one drawing and save it before handing over. Make the boundary for accounts and notifications as clear as the stopping point.",
+    "A browser tab, a signed-in session, a downloaded file and a lock-screen preview can behave separately. Desktop Chrome Guest mode addresses the browser session on platforms where it exists. Apple documents separate per-app preview settings on iPadOS."
+  ],
+  "do": [
+    "Choose a first-user stopping point and select which of the four named surfaces the rehearsal will cover.",
+    "Using made-up screens, rehearse the change of browser session and decide what to do with the sample file and notification preview.",
+    "Read the next-user view after the pretend lock and reopen. Mark each selected surface ‘observed in rehearsal’ or ‘unknown’."
+  ],
+  "output": "A turn-taking rule and a short record of the surfaces the rehearsal covered.",
+  "examples": [
+    {
+      "objectiveId": "cur-18-l1-objective",
+      "example": "The first user saves a pretend sketch and closes the tab. The next-user card shows the previous practice account when the browser reopens and a sample reminder on the lock screen.",
+      "feedback": "The stopping point worked. Browser sign-in and previews still need attention. Check them as separate surfaces and review any sample download separately."
+    }
+  ],
+  "activity": "Talk through two fictional turns. The browser reopens under the agreed profile, but no sample notification arrives after locking. What can you record?",
+  "feedback": "Record the browser profile you saw in the rehearsal. Leave the lock-screen preview unknown until the rehearsal actually shows that surface.",
+  "actionId": null,
+  "missionId": "MIS-18-A",
+  "transcript": "Rehearse hand-back boundaries with harmless accounts and notifications\n\nAgree a stopping point that both people can see. The first person might finish one drawing and save it before handing over. Make the boundary for accounts and notifications as clear as the stopping point.\n\nA browser tab, a signed-in session, a downloaded file and a lock-screen preview can behave separately. Desktop Chrome Guest mode addresses the browser session on platforms where it exists. Apple documents separate per-app preview settings on iPadOS.\n\nWorked example. The first user saves a pretend sketch and closes the tab. The next-user card shows the previous practice account when the browser reopens and a sample reminder on the lock screen.\n\nThe stopping point worked. Browser sign-in and previews still need attention. Check them as separate surfaces and review any sample download separately.\n\nTry it.\n\nChoose a first-user stopping point and select which of the four named surfaces the rehearsal will cover.\n\nUsing made-up screens, rehearse the change of browser session and decide what to do with the sample file and notification preview.\n\nRead the next-user view after the pretend lock and reopen. Mark each selected surface ‘observed in rehearsal’ or ‘unknown’.\n\nTalk through two fictional turns. The browser reopens under the agreed profile, but no sample notification arrives after locking. What can you record?\n\nFeedback. Record the browser profile you saw in the rehearsal. Leave the lock-screen preview unknown until the rehearsal actually shows that surface.\n\nA turn-taking rule and a short record of the surfaces the rehearsal covered.",
+  "print": "Rehearse hand-back boundaries with harmless accounts and notifications\n\nAgree a stopping point that both people can see. The first person might finish one drawing and save it before handing over. Make the boundary for accounts and notifications as clear as the stopping point.\n\nA browser tab, a signed-in session, a downloaded file and a lock-screen preview can behave separately. Desktop Chrome Guest mode addresses the browser session on platforms where it exists. Apple documents separate per-app preview settings on iPadOS.\n\nWorked example. The first user saves a pretend sketch and closes the tab. The next-user card shows the previous practice account when the browser reopens and a sample reminder on the lock screen.\n\nThe stopping point worked. Browser sign-in and previews still need attention. Check them as separate surfaces and review any sample download separately.\n\nTry it.\n\n1. Choose a first-user stopping point and select which of the four named surfaces the rehearsal will cover.\n\n2. Using made-up screens, rehearse the change of browser session and decide what to do with the sample file and notification preview.\n\n3. Read the next-user view after the pretend lock and reopen. Mark each selected surface ‘observed in rehearsal’ or ‘unknown’.\n\nTalk through two fictional turns. The browser reopens under the agreed profile, but no sample notification arrives after locking. What can you record?\n\nFeedback. Record the browser profile you saw in the rehearsal. Leave the lock-screen preview unknown until the rehearsal actually shows that surface.\n\nWhat you can keep. A turn-taking rule and a short record of the surfaces the rehearsal covered."
+}

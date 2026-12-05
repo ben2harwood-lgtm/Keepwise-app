@@ -1,0 +1,29 @@
+{
+  "id": "h16-chat-memory",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "saved-memory-separate",
+    "connected-app-data-separate"
+  ],
+  "url": "https://help.openai.com/en/articles/8590148-memory-in-chatgpt",
+  "supportingSection": "Delete remembered information; Remove remembered information from its sources; Can memory use files or connected apps?",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "024e6bb2a2eff5342dc24a0ebc0121bf897a28ff4729506b949a12af3b07ae04",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary factual reference. No copied passage."
+}

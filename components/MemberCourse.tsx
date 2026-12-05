@@ -1,0 +1,54 @@
+"use client";
+import { memberButton } from "../lib/member/ui";
+import React, { useState } from "react";
+import type { Course, MemberSchema } from "../lib/member/types";
+import { useMember } from "../lib/member/browser";
+import type { MemberState } from "../lib/member/state";
+import { todayLocal } from "../lib/first-phone/progress";
+
+export function MemberCourse({ course, schema }: { course: Course; schema: MemberSchema }) {
+  const [index, setIndex] = useState(0);
+  const { state, ready, update, message } = useMember(schema);
+  return <MemberCourseView course={course} index={index} setIndex={setIndex} state={state} ready={ready} update={update} message={message} />;
+}
+export function MemberCourseView({ course, index, setIndex, state, ready, update, message }: {
+  course: Course; index: number; setIndex: (index: number) => void; state: MemberState;
+  ready: boolean; update: (change: (current: MemberState) => MemberState) => void; message: string;
+}) {
+  const lesson = course.lessons[index];
+  const key = `${course.id}:${index}`;
+  const day = state.lessons[key];
+  return <>
+    <p>{course.summary}</p>
+    <p>Prepared 12 November 2026 from the sources below. Follow the provider’s current instructions if a menu differs.</p>
+    <nav aria-label="Course lessons" style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", margin: "1rem 0" }}>
+      {course.lessons.map((item, i) => <button key={item.title} type="button" style={memberButton} className="button button-secondary" aria-current={index === i ? "step" : undefined}
+        onClick={() => setIndex(i)}>{i + 1}. {item.title}</button>)}
+    </nav>
+    <article aria-live="polite">
+      <p>Lesson {index + 1} of {course.lessons.length}</p>
+      <h2>{lesson.title}</h2>
+      <h3>Understand</h3>{lesson.understand.map((text) => <p key={text}>{text}</p>)}
+      <h3>Do</h3><ul>{lesson.do.map((text) => <li key={text}>{text}</li>)}</ul>
+      <h3>Your output</h3><p>{lesson.output}</p>
+      <label style={{ display: "block", padding: "1rem 0" }}><input type="checkbox" checked={Boolean(day)} disabled={!ready}
+        onChange={(event) => {
+          const checked = event.target.checked;
+          update((current) => {
+            const lessons = { ...current.lessons };
+            if (checked) lessons[key] = todayLocal(); else delete lessons[key];
+            return { ...current, lessons };
+          });
+        }} /> {day ? `Marked complete by you on ${day}` : "Mark this lesson complete"}</label>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+        <button type="button" style={memberButton} className="button button-secondary" disabled={index === 0} onClick={() => setIndex(index - 1)}>Previous lesson</button>
+        <button type="button" style={memberButton} className="button button-secondary" disabled={index === course.lessons.length - 1} onClick={() => setIndex(index + 1)}>Next lesson</button>
+      </div>
+    </article>
+    <p role="status">{message}</p>
+    <p><a href={`/library/tools/${course.toolId}`}>Open the linked tool</a> · <a href="/library/household">Download or restore your choices</a></p>
+    <h2>Sources</h2><ul>{course.sources.map((source) => <li key={source.title}>
+      {source.url ? <a href={source.url} rel="noreferrer">{source.title}</a> : <>{source.title} ({source.file})</>}
+    </li>)}</ul>
+  </>;
+}

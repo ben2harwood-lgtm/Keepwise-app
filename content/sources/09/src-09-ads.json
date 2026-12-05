@@ -1,0 +1,32 @@
+{
+  "id": "src-09-ads",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-09-l4-advertising-disclosure-cue",
+    "sim-09-c-recognising-ad-disclosure"
+  ],
+  "url": "https://www.asa.org.uk/advice-online/recognising-ads-social-media.html",
+  "supportingSection": "Recognising ads on social media. ASA/CAP explains that a prominent ad label helps distinguish marketing from other content.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "UK English offline exercise. No service or account required."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "f5a5bfd76cb668ff27084faff9a4036caa411715dc938373415054cb306efbce",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

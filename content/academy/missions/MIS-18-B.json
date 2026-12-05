@@ -1,0 +1,113 @@
+{
+  "content": {
+    "id": "MIS-18-B",
+    "version": 1,
+    "track": 18,
+    "title": "A reversible trial card with user-chosen support preferences",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "mis-18-b-objective"
+    ],
+    "behaviours": [
+      "Write a trial card for an already permitted activity with agreed support, two rehearsed snags and a review."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Marked complete by you means you finished the stated rehearsal and recorded its limits.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult-facilitated planning for one fictional permitted task. No provider eligibility or access decisions."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "w3c-step-by-step-instructions",
+        "sources": [
+          {
+            "id": "src-w3c-step-by-step-instructions",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "mis-18-b-objective",
+        "caseId": "practice-mis-18-b",
+        "rationale": "The card shows who does what and how to reverse the trial. Chosen task supports inform the exercise without labelling the learner.",
+        "acceptedAlternatives": [
+          "Use a step card, worked example or optional helper chosen by the learner.",
+          "Keep the activity shared if either person wants to pause."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "privacy",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if device handover or notification guidance changes, or if task support needs differ.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "KW125",
+  "steps": [
+    {
+      "id": "choose-one-task",
+      "instruction": "Use the supplied ‘Finish one approved puzzle’ example. Agree which step to try independently and which step remains shared, such as a new permission request.",
+      "alternative": null
+    },
+    {
+      "id": "choose-support",
+      "instruction": "Let the person doing the task choose a support: one step at a time, an example first or someone nearby if they ask. Agree what the adult will do, such as wait for the request and then help with one step.",
+      "alternative": null
+    },
+    {
+      "id": "rehearse-snags",
+      "instruction": "Practise two problems aloud. For a confusing finish button, use the chosen support and ask if it still does not make sense. For a new permission request, pause and return to the shared routine.",
+      "alternative": null
+    },
+    {
+      "id": "review-and-return",
+      "instruction": "Choose a review after two attempts or another agreed point. Ask which step was easy and which support to keep, change or drop. Write how either person can pause sooner and return to the previous routine.",
+      "alternative": null
+    }
+  ],
+  "expectedOutput": "A private trial card with the activity, shared step, chosen support, adult role, two fallback responses and review point.",
+  "safeStop": "Pause if there is no agreement or the activity requires a new permission. Keep the earlier routine until the people concerned choose what to do.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Use role labels and broad support choices. Leave names, diagnosis, personal histories and account details off the card."
+}

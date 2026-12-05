@@ -1,0 +1,29 @@
+{
+  "id": "h3-companies-house",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "seller-company-details",
+    "seller-register-limit"
+  ],
+  "url": "https://www.gov.uk/guidance/searching-the-companies-house-register",
+  "supportingSection": "Get information about a company and Company information supplied to Companies House",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-06-09",
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "0990f1e8be0992b44d1fb3c6e1ae74e8d84dcb90debed18698bc2a4e8d2ece18",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No copied passage."
+}

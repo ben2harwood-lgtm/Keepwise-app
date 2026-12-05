@@ -1,0 +1,31 @@
+{
+  "id": "SRC-11-CHECKER",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "firm-identity-and-permission"
+  ],
+  "url": "https://www.fca.org.uk/consumers/fca-firm-checker",
+  "supportingSection": "Checker introduction and information the tool cannot give",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "UK adult practice. See the cited section and the source's geographic conditions."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "5450e0f35e18cde793811ca4e497d7475ad43c14c3353232cac8b3f918627687",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "FCA copyright. Reference only"
+}

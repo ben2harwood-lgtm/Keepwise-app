@@ -1,0 +1,217 @@
+{
+  "content": {
+    "id": "SIM-10-B",
+    "version": 1,
+    "track": 10,
+    "title": "A harmful post circulates",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "help-without-broadcasting"
+    ],
+    "behaviours": [
+      "You practised avoiding amplification while choosing a way to help."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Examples for ages 14–17. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-10-b-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-10-CHILDLINE-BULLYING",
+            "version": 1
+          },
+          {
+            "id": "SRC-10-UKCIS-BULLYING",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "help-without-broadcasting",
+        "caseId": "sim-10-b-practice",
+        "rationale": "You practised avoiding amplification while choosing a way to help.",
+        "acceptedAlternatives": [
+          "Identify the fictional service’s report card and offer the friend company",
+          "Offer company without repeating the post"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing.",
+      "Posting, actual platform reports and evidence instructions are held for specialist and service review."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "prompt": "An invented club post mocks a member. No words or image from the post are shown. A friend asks you to help without sending it to anyone else.",
+      "choices": [
+        {
+          "id": "forward",
+          "text": "Forward the post so everyone can see what happened",
+          "feedback": "Forwarding gives the post another audience. Try listening or choosing where the service would review it.",
+          "nextNodeId": "try-again",
+          "rationale": "A forwarded copy repeats the exposure.",
+          "kind": "repair"
+        },
+        {
+          "id": "quote",
+          "text": "Quote the post publicly and add an angry response",
+          "feedback": "A critical caption can still repeat the post. You can respond to the friend’s request directly.",
+          "nextNodeId": "try-again",
+          "rationale": "Public outrage can also amplify the original content.",
+          "kind": "repair"
+        },
+        {
+          "id": "report-choices",
+          "text": "Identify the fictional service’s report card and offer the friend company",
+          "feedback": "You chose two different forms of support without reproducing the post.",
+          "nextNodeId": "practice-done",
+          "rationale": "This names the service process and answers the person’s request.",
+          "kind": "preferred"
+        },
+        {
+          "id": "ignore",
+          "text": "Stay silent after the friend directly asks you for help",
+          "feedback": "You can stay out of the public argument and still answer the friend. Try a short reply.",
+          "nextNodeId": "try-again",
+          "rationale": "Avoiding amplification and listening can happen together.",
+          "kind": "repair"
+        },
+        {
+          "id": "listen",
+          "text": "Offer company without repeating the post",
+          "feedback": "You kept the audience from growing and gave the friend a choice about next steps.",
+          "nextNodeId": "support-stop",
+          "rationale": "Person-to-person support answers the immediate fictional request.",
+          "kind": "alternative"
+        },
+        {
+          "id": "skip",
+          "text": "Skip or try a neutral choice on paper",
+          "feedback": "Optional paper example: a group asks to use your drawing. Practise ‘I’ll decide later’ or pass.",
+          "nextNodeId": "pause-stop",
+          "rationale": "The learner can stop or rehearse a neutral boundary without giving details.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "try-again",
+      "prompt": "Try a response that addresses the friend’s request without repeating the post.",
+      "choices": [
+        {
+          "id": "repair",
+          "text": "Say ‘I can sit with you while we think about who could help’",
+          "feedback": "The response offers help without sending or quoting anything.",
+          "nextNodeId": "support-stop",
+          "rationale": "The repair restores room for a separate decision or a supportive choice.",
+          "kind": "alternative"
+        },
+        {
+          "id": "leave-open",
+          "text": "Leave the exercise here",
+          "feedback": "You can leave the choice open and end the practice.",
+          "nextNodeId": "pause-stop",
+          "rationale": "Stopping is available after a wrong turn.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "practice-done",
+      "prompt": "End the rehearsal",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You practised avoiding amplification while choosing a way to help.",
+      "assetIds": []
+    },
+    {
+      "id": "pause-stop",
+      "prompt": "Pause or leave",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "The practice can end here. The fictional post is never reproduced.",
+      "assetIds": []
+    },
+    {
+      "id": "support-stop",
+      "prompt": "End at the support choice",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "You chose a person or an official support category in the fictional example. The rehearsal ends here.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "practice-done",
+    "pause-stop",
+    "support-stop"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional harmful post described in words only. You can pass or use a paper example."
+}

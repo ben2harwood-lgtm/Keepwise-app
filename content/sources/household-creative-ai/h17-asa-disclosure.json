@@ -1,0 +1,28 @@
+{
+  "id": "h17-asa-disclosure",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "fictional-sponsorship-upfront-ad"
+  ],
+  "url": "https://www.asa.org.uk/static/17cf70a4-f904-4684-a68c8310ba7700e1/Influencers-guide-to-making-clear-that-ads-are-ads.pdf",
+  "supportingSection": "What counts as payment or relationship; What labels are OK?; How should you make it clear?",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-10-23",
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "525e002bb5661850206f083b36ca271a9058c4e11d68fb2da1145481eb066730",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary factual reference. No copied passage."
+}

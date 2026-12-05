@@ -1,0 +1,51 @@
+import React from "react";
+import type { Metadata } from "next";
+import { SiteHeader } from "../../components/SiteHeader";
+import { SiteFooter } from "../../components/SiteFooter";
+import { FirstPhonePlan } from "../../components/FirstPhonePlan";
+import { PLAN_TITLE } from "../../lib/first-phone/assemble";
+import { publicFacts } from "../../lib/first-phone/plan";
+import { canAccessLibrary } from "../../lib/guard";
+import { getCurrentUser } from "../../lib/access";
+import { planNotice } from "../../components/StandingNote";
+import { isFreeSiteOnly } from "../../lib/release";
+
+// Per request: membership is read from the signed-in adult's session, never baked in when the site is built.
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Your first-phone plan",
+  description: "Your first-phone plan, in order, made on your own device from your four answers.",
+};
+
+/**
+ * /plan (free). The plan is put together in the browser from the answers kept on the device, so this
+ * page never receives them. It hands the browser the public facts only: a step's how, limit and check
+ * are for members and are not sent here. A member gets a button to the set-up steps instead of the buy box;
+ * a refunded, pending or confirming purchase gets the checkout page's plain words instead (KW-STAGE-END N1).
+ */
+export default async function PlanPage() {
+  // R0 (lib/release.ts): no accounts, so no member button, standing note or buy link.
+  const freeOnly = isFreeSiteOnly();
+  const isMember = !freeOnly && await canAccessLibrary();
+  const notice = isMember || freeOnly ? null : await planNotice(await getCurrentUser());
+  return (
+    <>
+      <SiteHeader descriptor="First-phone plan" />
+      <main>
+        <section className="page-hero fp-hero">
+          <div className="container narrow">
+            <p className="eyebrow">Your first-phone plan</p>
+            <h1 className="fp-title">{PLAN_TITLE}</h1>
+          </div>
+        </section>
+        <section className="section fp-section">
+          <div className="container narrow">
+            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={!freeOnly} />
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

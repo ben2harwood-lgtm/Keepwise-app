@@ -1,0 +1,116 @@
+{
+  "content": {
+    "id": "MIS-16-B",
+    "version": 1,
+    "track": 16,
+    "title": "A permission review card identifying one chosen audience or invitation to check",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "mis-16-b-objective"
+    ],
+    "behaviours": [
+      "Record the intended audience, predicted sharing scope and a next check for one chosen fictional item."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Marked complete by you means you finished the stated rehearsal and recorded its limits.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "An inert card based on one fictional album or file. All selected changes remain proposals."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "album-link-access",
+        "sources": [
+          {
+            "id": "src-album-link-access",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "drive-access-modes",
+        "sources": [
+          {
+            "id": "src-drive-access-modes",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "mis-16-b-objective",
+        "caseId": "practice-mis-16-b",
+        "rationale": "The card records one reviewable decision. Invites, link settings and any inherited permissions may affect what a real viewer could open.",
+        "acceptedAlternatives": [
+          "Leave access unknown and write one question for the owner or provider."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "privacy",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if the linked sharing controls, format scope or specialist route changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "KW131",
+  "steps": [
+    {
+      "id": "choose-item",
+      "instruction": "Choose the invented ‘Project album’ or ‘Practice worksheet’. State why it is being shared and choose a named viewer or a broader audience if the purpose calls for it.",
+      "alternative": null
+    },
+    {
+      "id": "predict-scope",
+      "instruction": "Pick the exercise setting: public, anyone with the link or named recipients. Say what you expect a forwarded link to do and why.",
+      "alternative": null
+    },
+    {
+      "id": "review-one-thing",
+      "instruction": "Write one selected audience or invitation to check later. Example: ‘Owner to check whether Viewer A is the only invited role and whether a link is enabled’. Mark the result ‘preview only’.",
+      "alternative": "If the sharing mode is unclear, write ‘Access unclear’ and use the provider's official help to identify the relevant setting. No sign-in is needed for the exercise."
+    }
+  ],
+  "expectedOutput": "One private permission card with purpose, intended audience, predicted scope, unknown and next check.",
+  "safeStop": "Stop when the card records a next check. Leave real permissions unchanged and skip any screen that asks for a live link or account details.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Use viewer roles only. No invitation, revocation, real link, recipient details or upload."
+}

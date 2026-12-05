@@ -1,0 +1,33 @@
+{
+  "id": "SRC-07-CLOUDFLARE-PRIVACY",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "dns-resolver-sees-connection-metadata"
+  ],
+  "url": "https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/",
+  "supportingSection": "Cloudflare's commitment to privacy: 1.1.1.1 Public DNS Resolver, numbered commitments 2–4, and Data in public resolver logs (lines 29–34 and 45–86). Provider handling of resolver metadata. The product connectivity control has its own release review.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-05-06",
+  "applicability": [
+    {
+      "platform": "macos",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Adult-owned unmanaged Mac, supported current macOS build, home Wi-Fi, Cloudflare Families malware preset.",
+        "Mac system-resolver IPv4 only. Browsers, IPv6, VPNs, router and other devices are outside the observation.",
+        "Exact supported builds await the adapter and real Mac evidence. No version is asserted here."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance consulted for factual reference. Original paraphrase only. No provider text or media licensed for reuse by this record.",
+  "contentHash": "b142696e45e051db27b9e3b9e1e9141fce472e82a28eef50ecfcb7b9624d4af2"
+}

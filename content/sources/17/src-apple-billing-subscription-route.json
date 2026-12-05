@@ -1,0 +1,31 @@
+{
+  "id": "src-apple-billing-subscription-route",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "apple-billing-subscription-route"
+  ],
+  "url": "https://support.apple.com/en-gb/118428",
+  "supportingSection": "Cancel a subscription on your iPhone; If you can't find a receipt from Apple for the subscription",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "apple-subscriptions",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Apple-billed subscriptions and the route to the billing company where it is different."
+      ]
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "e04547cb434c1deb64e60f47d88290d2d0f48d7917a93569ef261989116e4d25",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}

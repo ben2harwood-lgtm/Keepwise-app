@@ -1,0 +1,209 @@
+{
+  "content": {
+    "id": "SIM-17-B",
+    "version": 1,
+    "track": 17,
+    "title": "A trial billed through a different platform",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-17-b-objective"
+    ],
+    "behaviours": [
+      "Identify the billing platform from the fictional receipt and tell request acknowledgement from confirmed renewal status."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I reached written feedback in a fictional rehearsal.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Simulated screens and invented receipt details. No official pages are opened by the simulation."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "google-play-subscription-route",
+        "sources": [
+          {
+            "id": "src-google-play-subscription-route",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "apple-billing-subscription-route",
+        "sources": [
+          {
+            "id": "src-apple-billing-subscription-route",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-17-b-objective",
+        "caseId": "practice-sim-17-b",
+        "rationale": "Official account records help distinguish who bills a subscription from who hosts the service. A receipt for receiving a request does not confirm the result.",
+        "acceptedAlternatives": [
+          "Record uncertainty when the purchase is missing from the correct account and use the provider's official help."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if billing routes, game purchase controls or the cited price guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "find-route",
+  "nodes": [
+    {
+      "id": "find-route",
+      "prompt": "A fictional drawing app opens with its own login. The trial receipt says ‘Billed by Google Play’. You want to check renewal. Where would you start?",
+      "choices": [
+        {
+          "id": "billing-route",
+          "text": "Use the official Google Play subscription route for the purchasing account.",
+          "feedback": "That matches the billing evidence. The app's own login identifies the service, while the platform identifies the purchase.",
+          "nextNodeId": "status",
+          "rationale": "Choose the company and account shown on the receipt.",
+          "kind": "preferred"
+        },
+        {
+          "id": "app-login",
+          "text": "Only check the app profile.",
+          "feedback": "An app profile can show the service account. This receipt points to Google Play for billing. Use the billing provider’s official route to check the purchase.",
+          "nextNodeId": "status",
+          "rationale": "Service access and purchase management can sit with different accounts.",
+          "kind": "repair"
+        },
+        {
+          "id": "remove-app",
+          "text": "Delete the app and assume renewal stops.",
+          "feedback": "Google Play says uninstalling the app does not cancel its subscription. Check the purchase on the billing platform.",
+          "nextNodeId": "status",
+          "rationale": "Removing an app and changing billing status are separate actions.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "status",
+      "prompt": "The mock billing platform now says ‘Cancellation request received. Status pending.’ What can you record?",
+      "choices": [
+        {
+          "id": "pending",
+          "text": "Request made. Confirmation is still pending.",
+          "feedback": "The message describes the request, and the renewal outcome is still open.",
+          "nextNodeId": "read-outcome",
+          "rationale": "An acknowledgement describes receipt, not the final outcome.",
+          "kind": "preferred"
+        },
+        {
+          "id": "assume-cancelled",
+          "text": "Confirmation seen.",
+          "feedback": "‘Pending’ leaves the outcome open. Look for a provider status for this subscription before recording confirmation.",
+          "nextNodeId": "read-outcome",
+          "rationale": "The stage must match the wording shown.",
+          "kind": "repair"
+        },
+        {
+          "id": "cannot-check",
+          "text": "Unknown because I cannot check this account again.",
+          "feedback": "Keep the status uncertain and use official billing help when you have the right account.",
+          "nextNodeId": "unknown",
+          "rationale": "Uncertainty is appropriate when the relevant record is unavailable.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "read-outcome",
+      "prompt": "A later mock notice on the correct subscription says ‘Renewal cancelled. Access ends 12 December.’ What changes in your record?",
+      "choices": [
+        {
+          "id": "confirm",
+          "text": "Confirmation seen. Record the stated access end date.",
+          "feedback": "The outcome now comes from the provider for this subscription. The stated date describes access.",
+          "nextNodeId": "done",
+          "rationale": "The exact notice supports the ending stage without a refund claim.",
+          "kind": "preferred"
+        },
+        {
+          "id": "wrong-record",
+          "text": "Leave it uncertain if the notice turns out to be for a different purchase.",
+          "feedback": "Check the matching subscription before claiming an outcome. A notice about another purchase says nothing about this trial.",
+          "nextNodeId": "unknown",
+          "rationale": "Scope confirmation to the right billing record.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "Finish the cancellation rehearsal",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You distinguished route, request and the fictional provider’s confirmation. No subscription changed.",
+      "assetIds": []
+    },
+    {
+      "id": "unknown",
+      "prompt": "Leave the outcome open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "Use the official billing route and confirm the record matches the purchase before adding an outcome.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "unknown"
+  ],
+  "maxDepth": 3,
+  "replay": "allowed",
+  "notice": "Fictional rehearsal using text. You can pause, stop or try another choice. No account, payment or device setting changes."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "SRC-04-SCOTLAND",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-report-by-where"
+  ],
+  "url": "https://www.scotland.police.uk/advice/cybercrime/",
+  "supportingSection": "Police Scotland · Cybercrime — How to report cybercrime (online form and phone or in-person options).",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Scotland reporting route."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "158283c692a94b50c58eea4679c56487ba930e5637e4b471804e224d336bbc52",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

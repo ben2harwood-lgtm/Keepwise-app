@@ -1,0 +1,31 @@
+{
+  "id": "t12-google-family-link",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "t12-family-link-version-and-profile",
+    "t12-family-link-site-rules"
+  ],
+  "url": "https://support.google.com/chromebook/answer/7680868?hl=en-GB",
+  "supportingSection": "System requirements, profile limits and Chrome browsing options: ChromeOS 71 or later, supervised account in Chrome; other profiles or guest mode may sit outside the setting. School-issued devices have administrator-defined access.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "chromeos",
+      "versions": [
+        "71-or-later"
+      ],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "ba899a25329ddfae1d47530838598d1aa3461fa8605dcb766a9c319c76edfb51",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No source material bundled."
+}

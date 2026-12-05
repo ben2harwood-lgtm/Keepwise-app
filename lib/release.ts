@@ -1,0 +1,30 @@
+/**
+ * R0 release card (master plan rev 3.2, sections 3 and 3.1): the free site goes online before sales open.
+ * With KEEPWISE_RELEASE=r0 only the free pages below are served, and every purchase, billing, sign-in,
+ * account and member-library route is switched off (404), even if LAUNCH_ALL is set. Pages hide their buy
+ * links and the price section. Any other value (or none) keeps the ordinary launch list (lib/launch.ts).
+ * Opening sales (R1) is Ben's release-specific go; it is not something a builder switches.
+ *
+ * The value is fixed at build time (next.config.mjs `env`), so prerendered pages, the header and middleware
+ * can't disagree. Activating R0, or rolling it back, is a rebuild and redeploy with the new value.
+ */
+export const FREE_SITE_PATHS = [
+  "/", "/start", "/plan", "/checklist", "/sample", "/emergency", "/terms", "/privacy",
+] as const;
+
+/** True when this deployment is the free-only R0 site. Reads the server environment. */
+export function isFreeSiteOnly(release: string | undefined = process.env.KEEPWISE_RELEASE): boolean {
+  return release?.trim().toLowerCase() === "r0";
+}
+
+/** True when purchase links and the price may be shown. */
+export function salesShown(release: string | undefined = process.env.KEEPWISE_RELEASE): boolean {
+  return !isFreeSiteOnly(release);
+}
+
+/** True for the free pages (exact match, trailing slash ignored) and root static files. */
+export function isFreeSitePath(pathname: string): boolean {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (/^\/[^/]+\.(ico|png|svg|txt|xml|webmanifest)$/.test(path)) return true;
+  return (FREE_SITE_PATHS as readonly string[]).includes(path);
+}

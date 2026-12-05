@@ -1,0 +1,133 @@
+{
+  "content": {
+    "id": "CUR-08-L6",
+    "version": 1,
+    "track": 8,
+    "title": "Repair a sharing mistake",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-08-l6-choose-repair-and-limit"
+    ],
+    "behaviours": [
+      "Choose an audience-reducing repair for an ordinary fictional post and explain a limit of that repair."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "google-photos-android",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Google Photos for Android, adult-owned album with sharing options already present. Desktop, external copies and other apps are outside the exercise."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-08-l6-member-link-and-copy-limits",
+        "sources": [
+          {
+            "id": "src-08-photos-stop",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "cur-08-l6-ask-and-remove-ordinary-picture",
+        "sources": [
+          {
+            "id": "src-08-ask-first",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-08-l6-choose-repair-and-limit",
+        "caseId": "cur-08-l6-practice",
+        "rationale": "Review membership and link sharing for your own album, or ask the original poster to limit or remove their post. This can change current access. Copies already made could remain elsewhere. The other person can also ask an adult to help with the conversation.",
+        "acceptedAlternatives": [
+          "Ask a trusted adult to help approach the original poster privately."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Use session-only rehearsal. Clear any optional paper or offline copy when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Start with what is still in your control. If you own the post or album, review current access and remove the item or restrict sharing as appropriate. If someone else posted the ordinary picture, you can ask calmly for removal and seek help if you want it.",
+    "Google Photos says an album owner can turn off link sharing and remove members. If a link stays on, a removed member may be able to rejoin. Ending access to the album leaves prior copies and downloads outside that change.",
+    "An adult can acknowledge the mistake plainly and offer a specific next step. Keep a way for everyone to ask for changes without needing to give an explanation in the exercise."
+  ],
+  "do": [
+    "Use the fictional sharing mistake below. Decide who can take the first action.",
+    "Choose an adult response such as 'I can take my post down and check the album settings with you.'",
+    "Say what is still uncertain after the chosen action. Keep the fictional card out of other chats."
+  ],
+  "output": "One practical sharing repair and one stated limit.",
+  "examples": [
+    {
+      "objectiveId": "cur-08-l6-choose-repair-and-limit",
+      "example": "An adult accidentally leaves link sharing on for an album with a craft photo and then removes one member.",
+      "feedback": "The owner can turn the link off as well. Anyone who already made a copy may still have it."
+    }
+  ],
+  "activity": "A relative says an ordinary photo went to a wider audience than agreed. If you own the album, what can you change? If you do not own the post, who can you ask? What remains unknown?",
+  "feedback": "Review membership and link sharing for your own album, or ask the original poster to limit or remove their post. This can change current access. Copies already made could remain elsewhere. The other person can also ask an adult to help with the conversation.",
+  "actionId": "action.family-agreement.all",
+  "missionId": "MIS-08-B",
+  "transcript": "Repair a sharing mistake\n\nStart with what is still in your control. If you own the post or album, review current access and remove the item or restrict sharing as appropriate. If someone else posted the ordinary picture, you can ask calmly for removal and seek help if you want it.\n\nGoogle Photos says an album owner can turn off link sharing and remove members. If a link stays on, a removed member may be able to rejoin. Ending access to the album leaves prior copies and downloads outside that change.\n\nAn adult can acknowledge the mistake plainly and offer a specific next step. Keep a way for everyone to ask for changes without needing to give an explanation in the exercise.\n\nAn adult accidentally leaves link sharing on for an album with a craft photo and then removes one member.\nThe owner can turn the link off as well. Anyone who already made a copy may still have it.\n\nA relative says an ordinary photo went to a wider audience than agreed. If you own the album, what can you change? If you do not own the post, who can you ask? What remains unknown?\n\nReview membership and link sharing for your own album, or ask the original poster to limit or remove their post. This can change current access. Copies already made could remain elsewhere. The other person can also ask an adult to help with the conversation.\n\nTry it this way.\n\nUse the fictional sharing mistake below. Decide who can take the first action.\n\nChoose an adult response such as 'I can take my post down and check the album settings with you.'\n\nSay what is still uncertain after the chosen action. Keep the fictional card out of other chats.\n\nOne practical sharing repair and one stated limit.",
+  "print": "Repair a sharing mistake\n\nStart with what is still in your control. If you own the post or album, review current access and remove the item or restrict sharing as appropriate. If someone else posted the ordinary picture, you can ask calmly for removal and seek help if you want it.\n\nGoogle Photos says an album owner can turn off link sharing and remove members. If a link stays on, a removed member may be able to rejoin. Ending access to the album leaves prior copies and downloads outside that change.\n\nAn adult can acknowledge the mistake plainly and offer a specific next step. Keep a way for everyone to ask for changes without needing to give an explanation in the exercise.\n\nPractice example\n\nAn adult accidentally leaves link sharing on for an album with a craft photo and then removes one member.\nThe owner can turn the link off as well. Anyone who already made a copy may still have it.\n\nA relative says an ordinary photo went to a wider audience than agreed. If you own the album, what can you change? If you do not own the post, who can you ask? What remains unknown?\n\nCompare your choice\n\nReview membership and link sharing for your own album, or ask the original poster to limit or remove their post. This can change current access. Copies already made could remain elsewhere. The other person can also ask an adult to help with the conversation.\n\n1. Use the fictional sharing mistake below. Decide who can take the first action.\n2. Choose an adult response such as 'I can take my post down and check the album settings with you.'\n3. Say what is still uncertain after the chosen action. Keep the fictional card out of other chats.\n\nOne practical sharing repair and one stated limit."
+}

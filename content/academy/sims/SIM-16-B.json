@@ -1,0 +1,186 @@
+{
+  "content": {
+    "id": "SIM-16-B",
+    "version": 1,
+    "track": 16,
+    "title": "The album changes to anyone with the link",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-16-b-objective"
+    ],
+    "behaviours": [
+      "Predict how a switch from named people to anyone with the link affects a forwarded copy of the album link."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I reached written feedback in a fictional rehearsal.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Fictional album and fake viewer labels. No real links or sharing changes."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "album-link-access",
+        "sources": [
+          {
+            "id": "src-album-link-access",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "drive-access-modes",
+        "sources": [
+          {
+            "id": "src-drive-access-modes",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-16-b-objective",
+        "caseId": "practice-sim-16-b",
+        "rationale": "A forwarded link is sufficient in the simulation's link mode. The intended audience and the predicted access are separate from an actual observation.",
+        "acceptedAlternatives": [
+          "Leave the album named-only if the original audience still fits.",
+          "Use a prediction with uncertainty where another sharing route is unknown."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "privacy",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if the linked sharing controls, format scope or specialist route changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "setting-change",
+  "nodes": [
+    {
+      "id": "setting-change",
+      "prompt": "A fictional album was open to named Viewer A only. The owner previews a switch to anyone with the link. Viewer A would forward it to Viewer B. Both are using the exercise's access model. What changes?",
+      "choices": [
+        {
+          "id": "predict-b",
+          "text": "Viewer B could open it with the forwarded link in the new mode.",
+          "feedback": "The link now provides a route without an individual invitation. The owner may still intend to reach only Viewer A.",
+          "nextNodeId": "describe",
+          "rationale": "The new rule is possession of the link rather than membership of the named list.",
+          "kind": "preferred"
+        },
+        {
+          "id": "only-a",
+          "text": "Only Viewer A can open it because only A is named.",
+          "feedback": "The named list describes the earlier setting. In the preview, Viewer B has the link and can open it.",
+          "nextNodeId": "describe",
+          "rationale": "The link route makes named-only reasoning insufficient after the switch.",
+          "kind": "repair"
+        },
+        {
+          "id": "everyone-sees",
+          "text": "Every person will receive the album.",
+          "feedback": "The model predicts who can open a link. It gives no evidence that everybody receives it.",
+          "nextNodeId": "describe",
+          "rationale": "Access and distribution are different questions.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "describe",
+      "prompt": "This is a preview. No viewer account has been tried. Which note describes the result?",
+      "choices": [
+        {
+          "id": "preview-note",
+          "text": "Viewer B could open it in the new mode. This is a prediction.",
+          "feedback": "The note describes the effect of the stated model and leaves a real viewer result unobserved.",
+          "nextNodeId": "complete",
+          "rationale": "No actual access test was run.",
+          "kind": "preferred"
+        },
+        {
+          "id": "keep-named",
+          "text": "Keep access named-only for one viewer. Leave real access untested.",
+          "feedback": "That meets the intended audience in the exercise and correctly limits the observation.",
+          "nextNodeId": "complete",
+          "rationale": "Keeping the scope is a valid alternative when there is no reason to widen it.",
+          "kind": "alternative"
+        },
+        {
+          "id": "unknown-route",
+          "text": "Pause to check whether the real service has another route in.",
+          "feedback": "That is useful if this rehearsal informs a future decision. Keep the live result unknown.",
+          "nextNodeId": "unknown",
+          "rationale": "The simulation cannot inspect other sharing routes.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "complete",
+      "prompt": "Audience preview complete",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You recorded a prediction from the fictional rule. Any real sharing decision stays with the owner.",
+      "assetIds": []
+    },
+    {
+      "id": "unknown",
+      "prompt": "Live access remains unknown",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "A preview cannot establish who opened an album or what copies already exist.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "complete",
+    "unknown"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional rehearsal using text. You can pause, stop or try another choice. No account, payment or device setting changes."
+}

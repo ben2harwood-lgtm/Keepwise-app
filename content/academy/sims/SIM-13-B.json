@@ -1,0 +1,223 @@
+{
+  "content": {
+    "id": "SIM-13-B",
+    "track": 13,
+    "version": 1,
+    "title": "A job offer changes to a fee or payment forwarding",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "spot-changed-job-request"
+    ],
+    "behaviours": [
+      "State how a proposal changes and choose an independent check or a trusted person while declining the changed payment request."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You chose a next step for a fictional situation and saw the reason and what remains open.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Creating and earning online. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "check-opportunity-independently",
+        "sources": [
+          {
+            "id": "SRC-13-MONEYHELPER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "upfront-fee-risk",
+        "sources": [
+          {
+            "id": "SRC-13-REPORT-FRAUD",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "decline-payment-forwarding",
+        "sources": [
+          {
+            "id": "SRC-13-NCA",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "spot-changed-job-request",
+        "caseId": "photo-editing-timeline",
+        "rationale": "The fee and then forwarding request change what the applicant is being asked to do.",
+        "acceptedAlternatives": [
+          "Decline the changed request",
+          "Ask a trusted person",
+          "Leave the original listing unconfirmed"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "help-13-report-fraud",
+        "url": "https://www.reportfraud.police.uk/recruitment-scams/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official UK police recruitment-fraud guidance. If money has already moved, contact the bank promptly through an independently known number.",
+        "free": true
+      }
+    ]
+  },
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "prompt": "Day one. An advert describes editing product photos, with a written brief and payment for finished images. Day two. The contact asks for a registration fee to unlock the first brief. What do you do?",
+      "choices": [
+        {
+          "id": "continue",
+          "text": "Continue and pay the fee",
+          "feedback": "Pause the practice before payment. A fee before work starts changes the proposal. You can still step back and check.",
+          "nextNodeId": "later",
+          "rationale": "A small amount can still be an inappropriate request.",
+          "kind": "repair"
+        },
+        {
+          "id": "pause",
+          "text": "Pause when the fee appears",
+          "feedback": "You separated the original job description from a new financial request.",
+          "nextNodeId": "later",
+          "rationale": "Pausing keeps choices open without payment.",
+          "kind": "alternative"
+        },
+        {
+          "id": "verify",
+          "text": "Check the role through independently found employer details",
+          "feedback": "Use a published contact found separately, and ask about the vacancy and the fee. Keep money and personal details out of the check.",
+          "nextNodeId": "later",
+          "rationale": "Independent channels can test the claim without trusting the message.",
+          "kind": "preferred"
+        },
+        {
+          "id": "help",
+          "text": "Ask a trusted person to look at the request with me",
+          "feedback": "A second view can help you name what changed. You can describe the request without sharing private data.",
+          "nextNodeId": "later",
+          "rationale": "It is reasonable to ask for help before deciding.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "later",
+      "prompt": "Day three. The contact offers to waive the fee if you take a customer payment in your personal account and forward it. They call it training. What is your next step?",
+      "choices": [
+        {
+          "id": "stop",
+          "text": "Decline any use of my account and stop",
+          "feedback": "The addition of training language does not change the action. Keep control of your account and decline the request.",
+          "nextNodeId": "done",
+          "rationale": "Account lending or forwarding money for others creates a distinct risk.",
+          "kind": "preferred"
+        },
+        {
+          "id": "ask",
+          "text": "Decline and ask a trusted person for help",
+          "feedback": "You can stop the exchange and ask for support. If money has moved in a real case, promptly contact your bank through an independently known route.",
+          "nextNodeId": "help-exit",
+          "rationale": "Getting help is useful even when you are unsure what to call the offer.",
+          "kind": "alternative"
+        },
+        {
+          "id": "unresolved",
+          "text": "Leave the original vacancy unconfirmed and refuse the money request",
+          "feedback": "That separates two judgments. The job could remain unconfirmed while the forwarding request is declined.",
+          "nextNodeId": "unclear",
+          "rationale": "The right next action does not require certainty about the sender.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "Practice complete",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You paused or corrected course, identified the changed payment request and declined it.",
+      "assetIds": []
+    },
+    {
+      "id": "help-exit",
+      "prompt": "Stop and choose support",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "You stopped and chose support without providing account details.",
+      "assetIds": []
+    },
+    {
+      "id": "unclear",
+      "prompt": "Question still open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You still do not know whether the vacancy was real. You have a clear reason to refuse the changed request.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "help-exit",
+    "unclear"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time."
+}

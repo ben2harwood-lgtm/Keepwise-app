@@ -1,0 +1,31 @@
+{
+  "id": "SRC-07-APPLE-UPDATE",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "update-compatible-and-backup-first"
+  ],
+  "url": "https://support.apple.com/en-gb/108382",
+  "supportingSection": "Use Software Update to get updates, especially the introductory advice and steps 1–2, and If Software Update doesn’t show an update (lines 28–44 and 54–56). Check update compatibility and back up before installation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-09-14",
+  "applicability": [
+    {
+      "platform": "macos",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Personally owned, unmanaged Mac. Follow current Apple guidance for the installed macOS."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance consulted for factual reference. Original paraphrase only. No provider text or media licensed for reuse by this record.",
+  "contentHash": "afa4030ad2b9e7e6670b824a7547cfbb09f47e9b667710d997cf8afa47fb786c"
+}

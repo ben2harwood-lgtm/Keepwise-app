@@ -1,0 +1,122 @@
+{
+  "content": {
+    "id": "MIS-18-A",
+    "version": 1,
+    "track": 18,
+    "title": "A shared-device hand-back routine rehearsed with harmless data",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "mis-18-a-objective"
+    ],
+    "behaviours": [
+      "Walk through an invented next-user view and record the checked surfaces and remaining questions."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Marked complete by you means you rehearsed the named surfaces and recorded which remained open.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Paper or verbal rehearsal of agreed session, tab, notification preview and download surfaces."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "chrome-guest-history-scope",
+        "sources": [
+          {
+            "id": "src-chrome-guest-history-scope",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "ipad-lock-screen-previews",
+        "sources": [
+          {
+            "id": "src-ipad-lock-screen-previews",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "mis-18-a-objective",
+        "caseId": "practice-mis-18-a",
+        "rationale": "A hand-back record describes only the surfaces rehearsed. Reopening and locking are separate observations from clearing the current screen.",
+        "acceptedAlternatives": [
+          "Read the sample screens aloud or use role cards instead of a device.",
+          "Keep an unsupported or unobserved surface open."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "privacy",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if device handover or notification guidance changes, or if task support needs differ.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "KW121",
+  "steps": [
+    {
+      "id": "agree-turn",
+      "instruction": "Choose a shared stopping point, such as saving the fictional drawing. One person reads the first-user card: ‘Browser open on Practice A, sample drawing saved, sample reminder on lock screen, practice-drawing.png in Downloads.’",
+      "alternative": "Read both roles yourself if working alone."
+    },
+    {
+      "id": "hand-back",
+      "instruction": "Rehearse closing the first user's work, choosing the agreed sign-out or switch, and deciding who can see the sample file and lock-screen alert. State which actions would require the device owner.",
+      "alternative": null
+    },
+    {
+      "id": "read-next-view",
+      "instruction": "Read the second card: ‘Browser reopens under Practice B. A normal tab opens. No sample alert was delivered. Downloads was not opened.’ Record Practice B and the open tab as observed in the exercise. Record preview and download as unknown.",
+      "alternative": null
+    },
+    {
+      "id": "agree-next",
+      "instruction": "For each open item, agree one owner-controlled follow-up. Ask the next person to repeat the agreed stopping point and what to do when a surface appears unexpectedly.",
+      "alternative": null
+    }
+  ],
+  "expectedOutput": "A private hand-back routine plus a four-surface rehearsal record covering account, tab, lock-screen preview and download.",
+  "safeStop": "Stop if a real account, file or notification appears. Return to the written cards. This record only describes the rehearsed surfaces and gives no device-wide erasure result.",
+  "evidence": "adult-confirmed",
+  "checkId": null,
+  "privacyBoundary": "Use the supplied roles and sample labels. Do not record login details, notification text from a real account or personal files."
+}

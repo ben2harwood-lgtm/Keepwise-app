@@ -1,0 +1,29 @@
+{
+  "id": "apple-account-security",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.apple.com/en-us/102560",
+  "supportingSection": "Gain control of your Apple Account; if you can't reset your Apple Account password or sign in",
+  "claims": [
+    "apple-suspected-takeover",
+    "apple-follow-up"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "e1c8f3fd0a380cb862f58ef52be33f4597efc8766935f47bd404a83f53f44f5f",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "src-album-link-access",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "album-link-access"
+  ],
+  "url": "https://support.google.com/photos/answer/9789702?hl=en-GB",
+  "supportingSection": "Link sharing; You're in control",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "google-photos",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Shared albums. Owner controls and forwarding can affect who can access an album."
+      ]
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "d2bf04d9c58c107d305ac153ddbca694aacfd469f9e23c3e3785afd00db2bf4a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}

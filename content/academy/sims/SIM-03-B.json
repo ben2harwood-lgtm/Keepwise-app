@@ -1,0 +1,203 @@
+{
+  "content": {
+    "id": "SIM-03-B",
+    "version": 1,
+    "track": 3,
+    "title": "Urgent voice message",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "SIM-03-B-OBJ"
+    ],
+    "behaviours": [
+      "Use an independent contact route before responding to a familiar-sounding request."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-03-L5",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The adult reached an authored end to the fictional practice. The exit records the exercise outcome only.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "MEDIA-CHECK-VOICE-REQUEST-INDEPENDENTLY",
+        "sources": [
+          {
+            "id": "SRC-03-POLICE-SCOTLAND",
+            "version": 1
+          },
+          {
+            "id": "SRC-03-THINK-FRAUD",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "SIM-03-B-OBJ",
+        "caseId": "SIM-03-B-CASE",
+        "rationale": "Confirm the request through an established route and preserve an unresolved outcome when nobody can corroborate it.",
+        "acceptedAlternatives": [
+          "Use the existing saved number.",
+          "Ask a trusted relative through a separate known route.",
+          "Defer payment."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "CUR-03-L5-OBJ"
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "The consented actor recording, rights, audio integrity and transcript-parity checks are outstanding. The record contains text rehearsal only.",
+      "An appropriate human reviewer must clear the familiar-voice impersonation scenario and all payment-related branches."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication",
+      "privacy",
+      "safeguarding"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-03-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "message",
+  "nodes": [
+    {
+      "id": "message",
+      "prompt": "Read the actor script. A familiar-sounding relative says, ‘Could you cover a transport charge today? I'll send the details.’ The message comes from a new contact. What do you do first?",
+      "choices": [
+        {
+          "id": "pay",
+          "text": "Send the payment",
+          "feedback": "The message leaves the caller and charge unconfirmed. Pause the payment and check with the person independently.",
+          "nextNodeId": "contact",
+          "rationale": "The familiar voice cannot establish identity or authorisation.",
+          "kind": "repair"
+        },
+        {
+          "id": "details",
+          "text": "Ask the same sender for a more personal explanation",
+          "feedback": "Further details from the same sender still come through the same route. Use a contact you already know.",
+          "nextNodeId": "contact",
+          "rationale": "A story from the same channel is not independent.",
+          "kind": "repair"
+        },
+        {
+          "id": "known",
+          "text": "Use the relative’s usual number",
+          "feedback": "That contact is independent of the message. Ask whether they made the request and what it was for.",
+          "nextNodeId": "contact",
+          "rationale": "The route can directly corroborate the request.",
+          "kind": "preferred"
+        },
+        {
+          "id": "tool",
+          "text": "Ask this exercise for certainty about the voice",
+          "feedback": "This exercise can help you pick a next step. The right evidence comes from a known contact route.",
+          "nextNodeId": "contact",
+          "rationale": "Practice cannot classify the voice or confirm identity.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "contact",
+      "prompt": "The saved contact does not answer. A trusted relative may be able to reach them. Pick a response.",
+      "choices": [
+        {
+          "id": "fallback",
+          "text": "Ask the trusted relative to help confirm the request",
+          "feedback": "Use your separate known contact and keep payment pending until the request is confirmed.",
+          "nextNodeId": "done",
+          "rationale": "An independent fallback can help when the person is unavailable.",
+          "kind": "preferred"
+        },
+        {
+          "id": "wait",
+          "text": "Leave the payment pending and try the saved number later",
+          "feedback": "You can leave the request unresolved. A missed call does not tell you who sent the message.",
+          "nextNodeId": "pause",
+          "rationale": "Uncertainty supports a reversible pause.",
+          "kind": "uncertain"
+        },
+        {
+          "id": "new",
+          "text": "Use a new callback number from the message",
+          "feedback": "That number came from the request. Try the known number again or ask the trusted relative independently.",
+          "nextNodeId": "pause",
+          "rationale": "An inbound callback number is not a separate source.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "Use the separate route",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "If the trusted relative cannot confirm it, leave the request unresolved and keep payment pending.",
+      "assetIds": []
+    },
+    {
+      "id": "pause",
+      "prompt": "Leave the request unresolved",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "Wait for the person or another independent source. Hearing a familiar voice does not settle payment authority.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "pause"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional transcript rehearsal. Read or listen only when ready. Pause or stop at any time. No actual payment or contact takes place."
+}

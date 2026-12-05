@@ -1,0 +1,150 @@
+{
+  "version": "1.0.0",
+  "status": "draft",
+  "sources": [
+    {
+      "id": "uk-phishing",
+      "url": "https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/how-to-spot-a-phishing-email/",
+      "checkedOn": "2026-11-27"
+    },
+    {
+      "id": "uk-business",
+      "url": "https://stopthinkfraud.campaign.gov.uk/protecting-your-business/",
+      "checkedOn": "2026-11-27"
+    },
+    {
+      "id": "ncsc-spot",
+      "url": "https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams",
+      "checkedOn": "2026-11-27"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "sc-explain-credential",
+      "actionId": "sc-check-credential",
+      "version": "1.0.0",
+      "status": "draft",
+      "audience": "adult",
+      "circumstances": "Solicitation of credentials or a one-time code",
+      "explanation": "This text asks you to share a code or sign-in detail.",
+      "action": "Leave the code or sign-in detail out of your reply. Open the service through a route you already use and check what it needs there.",
+      "sourceIds": [
+        "uk-phishing"
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "expiresOn": null,
+      "replacementId": null,
+      "nextReviewTrigger": "Recheck before publication and whenever a linked primary source or paired rule changes."
+    },
+    {
+      "id": "sc-explain-payment-change",
+      "actionId": "sc-check-payment-change",
+      "version": "1.0.0",
+      "status": "draft",
+      "audience": "adult",
+      "circumstances": "Request to use changed payment details",
+      "explanation": "This text asks you to use or change payment details.",
+      "action": "Pause before changing the details. Contact the person or organisation using details you already have and ask them to confirm any change.",
+      "sourceIds": [
+        "uk-business"
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "expiresOn": null,
+      "replacementId": null,
+      "nextReviewTrigger": "Recheck before publication and whenever a linked primary source or paired rule changes."
+    },
+    {
+      "id": "sc-explain-payment",
+      "actionId": "sc-check-payment",
+      "version": "1.0.0",
+      "status": "draft",
+      "audience": "adult",
+      "circumstances": "Request to make a payment or move money",
+      "explanation": "This text asks you to make a payment or move money.",
+      "action": "Check what the payment is for with the person or organisation through a route you already use before deciding what to do.",
+      "sourceIds": [
+        "uk-phishing",
+        "uk-business"
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "expiresOn": null,
+      "replacementId": null,
+      "nextReviewTrigger": "Recheck before publication and whenever a linked primary source or paired rule changes."
+    },
+    {
+      "id": "sc-explain-remote-access",
+      "actionId": "sc-check-remote-access",
+      "version": "1.0.0",
+      "status": "draft",
+      "audience": "adult",
+      "circumstances": "Request to allow access to a device or install remote-access software",
+      "explanation": "This text asks you to allow access to your device or use software that can provide access.",
+      "action": "Leave access off for now. If you were expecting support, start a fresh conversation through your usual support route.",
+      "sourceIds": [
+        "uk-business"
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "expiresOn": null,
+      "replacementId": null,
+      "nextReviewTrigger": "Recheck before publication and whenever a linked primary source or paired rule changes."
+    },
+    {
+      "id": "sc-explain-link-details",
+      "actionId": "sc-check-link-details",
+      "version": "1.0.0",
+      "status": "draft",
+      "audience": "adult",
+      "circumstances": "Request to enter sensitive details via a link",
+      "explanation": "This text asks you to use a link to provide personal or sign-in details.",
+      "action": "Open the service using your usual app or address. Check there whether it is asking you for those details.",
+      "sourceIds": [
+        "uk-phishing"
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "expiresOn": null,
+      "replacementId": null,
+      "nextReviewTrigger": "Recheck before publication and whenever a linked primary source or paired rule changes."
+    },
+    {
+      "id": "sc-explain-secrecy",
+      "actionId": "sc-check-secrecy",
+      "version": "1.0.0",
+      "status": "draft",
+      "audience": "adult",
+      "circumstances": "A secrecy instruction accompanies a supported request",
+      "explanation": "A request to keep this private appears alongside a request to take action.",
+      "action": "Take a moment to check the request through contact details you already use.",
+      "sourceIds": [
+        "ncsc-spot"
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "expiresOn": null,
+      "replacementId": null,
+      "nextReviewTrigger": "Recheck before publication and whenever a linked primary source or paired rule changes."
+    },
+    {
+      "id": "sc-explain-pressure",
+      "actionId": "sc-check-pressure",
+      "version": "1.0.0",
+      "status": "draft",
+      "audience": "adult",
+      "circumstances": "An explicit deadline or pressure cue accompanies a supported request",
+      "explanation": "A time limit or pressure cue appears alongside a request to take action.",
+      "action": "Give yourself time to check the request through a route you already use.",
+      "sourceIds": [
+        "ncsc-spot"
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "expiresOn": null,
+      "replacementId": null,
+      "nextReviewTrigger": "Recheck before publication and whenever a linked primary source or paired rule changes."
+    }
+  ]
+}

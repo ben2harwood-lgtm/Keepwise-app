@@ -1,0 +1,124 @@
+{
+  "content": {
+    "id": "CUR-03-L3",
+    "version": 1,
+    "track": 3,
+    "title": "Find origin and context",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-03-L3-OBJ"
+    ],
+    "behaviours": [
+      "Trace a fictional post through dated records and distinguish the earliest find from the original."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-03-L1",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The adult has practised the named skill with the supplied example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "MEDIA-CONTEXT-CAN-CHANGE-MEANING",
+        "sources": [
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "MEDIA-TRACE-TIME-PLACE-ORIGIN",
+        "sources": [
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-03-L3-OBJ",
+        "caseId": "CUR-03-L3-TRANSFER",
+        "rationale": "5 October is the earliest publication in the pack. 3 October refers to recording. Keep the identity and date of the first publisher open unless another record establishes them.",
+        "acceptedAlternatives": [
+          "State ‘earliest dated publication in this pack’ and explain the filming date separately.",
+          "Trace the credited account and reserve judgement about first publication."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "CUR-03-L1-OBJ"
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-03-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Write down the exact claim, then compare dates, location and publisher across the available records. Separate when a post went online from when the event or recording happened.",
+    "The earliest result you find may be a copy. Look for the publisher's own dated item or a record that explains who made the material and when. Leave the origin unresolved when the records stop."
+  ],
+  "do": [
+    "Make a three-line timeline of the repost, bulletin and venue log.",
+    "Use the different dates to explain one thing the timeline can establish and one thing it leaves open."
+  ],
+  "output": "A timeline separating the claim date, recording date and earliest publication found.",
+  "examples": [
+    {
+      "objectiveId": "CUR-03-L3-OBJ",
+      "example": "A 19 June repost shows a hall from a local bulletin. The bulletin’s 12 June item credits the venue. A venue log says the scene was filmed for a rehearsal on 10 June.",
+      "feedback": "The repost date is when it was shared. The bulletin is an earlier publication you have found. The venue log supports when and why it was filmed but does not name the first publisher."
+    }
+  ],
+  "activity": "The oldest result in the sample is the bulletin. How would you refer to it if another earlier upload may exist?",
+  "feedback": "Call it ‘the earliest publication I found’. The venue log supplies recording context. You can keep looking for the first publication if it matters.",
+  "actionId": null,
+  "missionId": "MIS-03-B",
+  "transcript": "Write down the exact claim, then compare dates, location and publisher across the available records. Separate when a post went online from when the event or recording happened.\n\nThe earliest result you find may be a copy. Look for the publisher's own dated item or a record that explains who made the material and when. Leave the origin unresolved when the records stop.\n\nFirst example. A 19 June repost shows a hall from a local bulletin. The bulletin’s 12 June item credits the venue. A venue log says the scene was filmed for a rehearsal on 10 June.\n\nThe repost date is when it was shared. The bulletin is an earlier publication you have found. The venue log supports when and why it was filmed but does not name the first publisher.\n\nYour turn. The oldest result in the sample is the bulletin. How would you refer to it if another earlier upload may exist?\n\nPause to decide. Call it ‘the earliest publication I found’. The venue log supplies recording context. You can keep looking for the first publication if it matters.\n\nTake one action. Make a three-line timeline of the repost, bulletin and venue log. Use the different dates to explain one thing the timeline can establish and one thing it leaves open.",
+  "print": "Find origin and context\n\nWrite down the exact claim, then compare dates, location and publisher across the available records. Separate when a post went online from when the event or recording happened.\n\nThe earliest result you find may be a copy. Look for the publisher's own dated item or a record that explains who made the material and when. Leave the origin unresolved when the records stop.\n\nFirst example. A 19 June repost shows a hall from a local bulletin. The bulletin’s 12 June item credits the venue. A venue log says the scene was filmed for a rehearsal on 10 June.\n\nThe repost date is when it was shared. The bulletin is an earlier publication you have found. The venue log supports when and why it was filmed but does not name the first publisher.\n\nYour turn. The oldest result in the sample is the bulletin. How would you refer to it if another earlier upload may exist?\n\nAfter you decide. Call it ‘the earliest publication I found’. The venue log supplies recording context. You can keep looking for the first publication if it matters.\n\nPractical action. Make a three-line timeline of the repost, bulletin and venue log. Use the different dates to explain one thing the timeline can establish and one thing it leaves open.\n\nTakeaway. A timeline separating the claim date, recording date and earliest publication found.\n\nTry a fresh example another day. An 8 October upload repeats a 5 October item, and the organiser’s notes say filming happened 3 October. Which is the earliest publication you found?\n\nCheck your reasoning after you decide. 5 October is the earliest publication in the pack. 3 October refers to recording. Keep the identity and date of the first publisher open unless another record establishes them."
+}

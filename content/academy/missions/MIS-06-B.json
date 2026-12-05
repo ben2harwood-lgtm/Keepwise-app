@@ -1,0 +1,139 @@
+{
+  "content": {
+    "id": "MIS-06-B",
+    "version": 1,
+    "track": 6,
+    "title": "New-app family decision",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "mis-06-b-choose-app-by-purpose"
+    ],
+    "behaviours": [
+      "Compare two supported ways to watch selected videos and agree to trial or defer with a review date."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Adult-confirmed action. A completion mark records the adult’s report of their own step.",
+    "ageBands": [
+      "5-10",
+      "11-12"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "youtube-family-link",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult managing an eligible Google account in a supported location. Confirm device and account eligibility using Google Help."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "mis-06-b-dated-supported-options-and-eligibility",
+        "sources": [
+          {
+            "id": "src-06-youtube-options",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "mis-06-b-choose-app-by-purpose",
+        "caseId": "mis-06-b-practice",
+        "rationale": "A credible decision states the intended use, compares actual eligible modes, and sets a review even when both options are declined.",
+        "acceptedAlternatives": [
+          "Defer both modes and continue watching a known video together on the existing device."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Use session-only rehearsal. Clear any optional paper or offline copy when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "youtube-options",
+        "url": "https://support.google.com/youtubekids/answer/10495678?hl=en",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Current YouTube Kids and Supervised YouTube eligibility and controls.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "app-decision",
+  "steps": [
+    {
+      "id": "purpose",
+      "instruction": "Use the New-App Decision Builder’s purpose prompt. For the fictional family, choose finding a short tutorial, watching a known video, or browsing together. Compare the two options before picking a decision.",
+      "alternative": "Use the same three choices on paper."
+    },
+    {
+      "id": "compare",
+      "instruction": "Read Google’s current eligibility and location notes. YouTube Kids offers a separate experience with search and content-level controls. Supervised YouTube uses eligible managed accounts and offers YouTube content-level choices. Keep the two modes distinct.",
+      "alternative": null
+    },
+    {
+      "id": "decide",
+      "instruction": "Choose a supported mode for a short, reversible, adult-accompanied trial, or decline both for now. In a trial choose a known video or a chosen search setting. Avoid purchases, new permissions and unsupervised changes.",
+      "alternative": "If eligibility or controls are unclear, choose defer and return after checking the provider’s help."
+    },
+    {
+      "id": "review",
+      "instruction": "Set a date to ask whether the mode met the purpose and what was awkward. Stop the trial by returning to the previous routine if the activity or available controls are a poor fit.",
+      "alternative": null
+    },
+    {
+      "id": "keep",
+      "instruction": "Keep the purpose category, compared modes, trial or decline choice and review date only. An adult confirms the decision when the family has agreed it.",
+      "alternative": null
+    }
+  ],
+  "expectedOutput": "A family app decision with two compared options, one trial or decline choice and a review date.",
+  "safeStop": "Stop at the paper comparison if eligibility, authority or deployment on the intended device is unclear. Use the existing way to meet the purpose where it works.",
+  "evidence": "adult-confirmed",
+  "checkId": null,
+  "privacyBoundary": "Keep only structured purpose, mode, decision and review date. Do not share names, ages, profiles, watch history or account screenshots."
+}

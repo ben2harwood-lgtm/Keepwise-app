@@ -1,0 +1,28 @@
+import React from "react";
+import Link from "next/link";
+import { brand } from "../lib/brand";
+
+/**
+ * Global footer. GUARDRAIL (spec §2 / §7.7): the emergency signpost is linked
+ * here on every page, alongside privacy + terms. `note` lets a page override the
+ * left-hand line; the default carries the "not a substitute for…" disclaimer.
+ */
+export function SiteFooter({ note }: { note?: React.ReactNode }) {
+  return (
+    <footer className="footer">
+      <div className="container footer-grid">
+        <p>
+          {note ??
+            `${brand.name} is planning help for parents. It is not monitoring software, emergency help or a guarantee, and it is not a substitute for the police, social services, a school's safeguarding lead, or legal or medical advice.`}
+        </p>
+        <p>
+          <Link href="/emergency">Emergency signpost</Link>
+          {" / "}
+          <Link href="/privacy">Privacy</Link>
+          {" / "}
+          <Link href="/terms">Terms</Link>
+        </p>
+      </div>
+    </footer>
+  );
+}

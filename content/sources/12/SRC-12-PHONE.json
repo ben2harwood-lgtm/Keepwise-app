@@ -1,0 +1,31 @@
+{
+  "id": "SRC-12-PHONE",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "independent-provider-route"
+  ],
+  "url": "https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/how-to-spot-phone-fraud/",
+  "supportingSection": "What to do if a call or message looks suspicious",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "UK adult practice. See the cited section and the source's geographic conditions."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "eea2e995b9b6246070545cac98770d128e74b305c458df90eee00e46e6f3d7b9",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Open Government Licence v3.0 except where stated"
+}

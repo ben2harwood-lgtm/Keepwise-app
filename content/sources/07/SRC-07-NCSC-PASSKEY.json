@@ -1,0 +1,34 @@
+{
+  "id": "SRC-07-NCSC-PASSKEY",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "passkey-first",
+    "passkey-device-unlock",
+    "passkey-recovery-dependency",
+    "password-and-2sv-fallback"
+  ],
+  "url": "https://www.ncsc.gov.uk/passkeys",
+  "supportingSection": "They are more secure. How do I use a passkey? If passkeys aren’t available (lines 42–45, 57–72). Prefer supported passkeys. A credential manager holds the key and local device unlock authorises it. Understand portability. Strong password and 2SV are the fallback.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "account-services",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Provider support and recovery vary by service, account type and device."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance consulted for factual reference. Original paraphrase only. No provider text or media licensed for reuse by this record.",
+  "contentHash": "d35b8b2c1a43f7c7bf414834bcd167c3cc38adbf79f889ff8c8497e36c266bcd"
+}

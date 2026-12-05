@@ -1,0 +1,141 @@
+{
+  "content": {
+    "id": "CUR-06-L3",
+    "version": 1,
+    "track": 6,
+    "title": "Protect the account",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-06-l3-check-giveaway"
+    ],
+    "behaviours": [
+      "Recognise credential requests in a fictional game offer and select Epic’s own official route to check."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "epic-games-account-portal",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Account owner on the official web portal. Supported methods depend on the account. No credentials are used in Academy."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-06-l3-official-offers-and-credentials",
+        "sources": [
+          {
+            "id": "src-06-epic-security",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "cur-06-l3-supported-two-factor-setup",
+        "sources": [
+          {
+            "id": "src-06-epic-security",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-06-l3-check-giveaway",
+        "caseId": "cur-06-l3-practice",
+        "rationale": "Checking independently and leaving the offer alone both keep the login approval private. If you already shared a credential in a real situation, end the exercise and ask an adult to help you find the provider’s account support.",
+        "acceptedAlternatives": [
+          "Leave the offer alone and ask a trusted adult to help locate official support."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "epic-security",
+        "url": "https://www.epicgames.com/help/c-34254770/c-5719357839387/a24989601?lang=en-US",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Adult checking a game offer or locating official Epic account and two-factor guidance.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "A message can look like a giveaway and still be an attempt to take over an account. Treat a password, login code or approval request in the message as a reason to pause. A familiar-looking sender or game logo gives you little evidence about the offer.",
+    "Check from a route chosen independently of the message, such as an Epic app or a known Epic page. If no offer appears there, leave the claimed reward unconfirmed and keep the credentials private.",
+    "An adult account owner can consult Epic’s two-factor authentication guide, then open account settings through the official Epic portal and use a method offered there. Keep access to the chosen sign-in method and recovery email. No passwords or codes belong in this activity."
+  ],
+  "do": [
+    "Read the fictional offer below and point out which item the sender asks for.",
+    "Name the independent route you would use. Leaving the offer alone is also a valid choice.",
+    "Rehearse the next step aloud: “I’ll close this and open the game myself.” If you need help deciding, pause and ask an adult."
+  ],
+  "output": "A rehearsal of pausing, keeping credentials private and checking independently.",
+  "examples": [
+    {
+      "objectiveId": "cur-06-l3-check-giveaway",
+      "example": "A game-themed message promises free currency if you send a code it calls proof of ownership.",
+      "feedback": "Keep the code private. Use the known official game or support route if you want to check the claim. The message itself gives you too little evidence."
+    }
+  ],
+  "activity": "A message appears to come from a familiar game group and says an approval prompt will unlock a giveaway. Choose between approving it, checking through a known official Epic route, or leaving the offer alone. Explain your choice aloud.",
+  "feedback": "Checking independently and leaving the offer alone both keep the login approval private. If you already shared a credential in a real situation, end the exercise and ask an adult to help you find the provider’s account support.",
+  "actionId": "action.device-setup.all",
+  "missionId": null,
+  "transcript": "Protect the account\n\nA message can look like a giveaway and still be an attempt to take over an account. Treat a password, login code or approval request in the message as a reason to pause. A familiar-looking sender or game logo gives you little evidence about the offer.\n\nCheck from a route chosen independently of the message, such as an Epic app or a known Epic page. If no offer appears there, leave the claimed reward unconfirmed and keep the credentials private.\n\nAn adult account owner can consult Epic’s two-factor authentication guide, then open account settings through the official Epic portal and use a method offered there. Keep access to the chosen sign-in method and recovery email. No passwords or codes belong in this activity.\n\nA game-themed message promises free currency if you send a code it calls proof of ownership.\nKeep the code private. Use the known official game or support route if you want to check the claim. The message itself gives you too little evidence.\n\nA message appears to come from a familiar game group and says an approval prompt will unlock a giveaway. Choose between approving it, checking through a known official Epic route, or leaving the offer alone. Explain your choice aloud.\n\nChecking independently and leaving the offer alone both keep the login approval private. If you already shared a credential in a real situation, end the exercise and ask an adult to help you find the provider’s account support.\n\nTry it this way.\n\nRead the fictional offer below and point out which item the sender asks for.\n\nName the independent route you would use. Leaving the offer alone is also a valid choice.\n\nRehearse the next step aloud: “I’ll close this and open the game myself.” If you need help deciding, pause and ask an adult.\n\nA rehearsal of pausing, keeping credentials private and checking independently.",
+  "print": "Protect the account\n\nA message can look like a giveaway and still be an attempt to take over an account. Treat a password, login code or approval request in the message as a reason to pause. A familiar-looking sender or game logo gives you little evidence about the offer.\n\nCheck from a route chosen independently of the message, such as an Epic app or a known Epic page. If no offer appears there, leave the claimed reward unconfirmed and keep the credentials private.\n\nAn adult account owner can consult Epic’s two-factor authentication guide, then open account settings through the official Epic portal and use a method offered there. Keep access to the chosen sign-in method and recovery email. No passwords or codes belong in this activity.\n\nPractice example\n\nA game-themed message promises free currency if you send a code it calls proof of ownership.\nKeep the code private. Use the known official game or support route if you want to check the claim. The message itself gives you too little evidence.\n\nA message appears to come from a familiar game group and says an approval prompt will unlock a giveaway. Choose between approving it, checking through a known official Epic route, or leaving the offer alone. Explain your choice aloud.\n\nCompare your choice\n\nChecking independently and leaving the offer alone both keep the login approval private. If you already shared a credential in a real situation, end the exercise and ask an adult to help you find the provider’s account support.\n\n1. Read the fictional offer below and point out which item the sender asks for.\n2. Name the independent route you would use. Leaving the offer alone is also a valid choice.\n3. Rehearse the next step aloud: “I’ll close this and open the game myself.” If you need help deciding, pause and ask an adult.\n\nA rehearsal of pausing, keeping credentials private and checking independently."
+}

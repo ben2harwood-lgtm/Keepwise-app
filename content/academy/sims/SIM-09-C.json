@@ -1,0 +1,181 @@
+{
+  "content": {
+    "id": "SIM-09-C",
+    "version": 1,
+    "track": 9,
+    "title": "Influencer comparison",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-09-c-read-sponsorship-and-selection"
+    ],
+    "behaviours": [
+      "Interpret the advertising and selection cues in a fictional feed and choose what to do next."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Practised a decision in a fictional story. The exercise makes no account changes.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-09-c-recognising-ad-disclosure",
+        "sources": [
+          {
+            "id": "src-09-ads",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-09-c-read-sponsorship-and-selection",
+        "caseId": "sim-09-c-practice",
+        "rationale": "A visible label or selected edit supports a bounded interpretation. A personal feed choice can help without deciding the creator’s motives.",
+        "acceptedAlternatives": [
+          "Skip or mute a topic.",
+          "Keep a tutorial with a clear purpose.",
+          "Leave the second arrangement unresolved."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "feed",
+  "nodes": [
+    {
+      "id": "feed",
+      "prompt": "A fictional feed has a clip marked 'Ad' showing a tidy workbench, a cut-down studio tour, and an ordinary project update. The character is comparing the feed with their own room. What could they do?",
+      "choices": [
+        {
+          "id": "assume",
+          "text": "Assume these clips show what every room looks like every day.",
+          "feedback": "Each clip shows a selected moment. Compare what is inside the frame with what it cannot show.",
+          "nextNodeId": "context",
+          "rationale": "A selected scene is incomplete evidence.",
+          "kind": "repair"
+        },
+        {
+          "id": "inspect",
+          "text": "Look for the Ad label and ask what the framing leaves out.",
+          "feedback": "That separates the sales cue and visual choices from the character’s own experience.",
+          "nextNodeId": "context",
+          "rationale": "A visible disclosure and selected framing can be considered separately.",
+          "kind": "preferred"
+        },
+        {
+          "id": "mute",
+          "text": "Keep a useful update and skip or mute clips they prefer to see less.",
+          "feedback": "That is a proportionate feed choice and the character can change it later.",
+          "nextNodeId": "chosen",
+          "rationale": "Managing attention can serve the immediate goal.",
+          "kind": "alternative"
+        },
+        {
+          "id": "attack",
+          "text": "Post an angry message to the creator.",
+          "feedback": "A personal attack would leave the comparison unresolved. The character can change what they watch or privately reflect on the context.",
+          "nextNodeId": "context",
+          "rationale": "A response can address the experience without directing anger at someone.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "context",
+      "prompt": "The Ad label is visible on one post. There is no disclosure on another post. What can the character tell from these clues?",
+      "choices": [
+        {
+          "id": "scope",
+          "text": "The labelled post signals advertising. The other post’s arrangement remains unclear.",
+          "feedback": "That uses the visible cue without filling in missing information.",
+          "nextNodeId": "chosen",
+          "rationale": "A cue is useful within its scope.",
+          "kind": "preferred"
+        },
+        {
+          "id": "defer",
+          "text": "Leave the second post unresolved and take a break.",
+          "feedback": "That leaves the uncertainty open and can be a reasonable choice for the character.",
+          "nextNodeId": "open",
+          "rationale": "The character does not need to settle an unknown commercial relationship.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "chosen",
+      "prompt": "A feed choice made",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You used a visible cue or chose what to give attention to while allowing for a selected view of somebody’s day.",
+      "assetIds": []
+    },
+    {
+      "id": "open",
+      "prompt": "Context remains open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You left the unclear context unresolved and gave yourself a chance to step away.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "chosen",
+    "open"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": null
+}

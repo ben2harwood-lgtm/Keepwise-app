@@ -1,0 +1,32 @@
+{
+  "id": "SRC-07-APPLE-ACCOUNT-ACTIVITY",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "unexpected-code-warning",
+    "unrecognised-activity-support"
+  ],
+  "url": "https://support.apple.com/en-us/102560",
+  "supportingSection": "Signs that your Apple Account has been compromised and Gain control of your Apple Account (lines 31–58). An unrequested code or unexplained activity merits checking via official channels.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2025-12-05",
+  "applicability": [
+    {
+      "platform": "apple-account",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Personal accounts only. Use the provider's instructions for the device and recovery options actually available."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance consulted for factual reference. Original paraphrase only. No provider text or media licensed for reuse by this record.",
+  "contentHash": "55998a800ead36def224387a50711695df5860b8e9ee353e2b6a2224a3b0c746"
+}

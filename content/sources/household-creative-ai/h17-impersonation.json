@@ -1,0 +1,28 @@
+{
+  "id": "h17-impersonation",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "platform-reporting-route"
+  ],
+  "url": "https://www.reportfraud.police.uk/should-i-report-to-report-fraud/",
+  "supportingSection": "Inform other relevant organisations; Suspicious messages and adverts",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "bc61cf28a3d6a0f4be38a7de47efbcb50429c9c1daa6e04cd1ff14158569c0ed",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary factual reference. No copied passage."
+}

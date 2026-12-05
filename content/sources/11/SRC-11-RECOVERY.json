@@ -1,0 +1,31 @@
+{
+  "id": "SRC-11-RECOVERY",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "recovery-fees"
+  ],
+  "url": "https://www.fca.org.uk/consumers/recovery-room-scams",
+  "supportingSection": "How recovery room scams work and How to protect yourself",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-01-19",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "UK adult practice. See the cited section and the source's geographic conditions."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "3b38076cce09bf1af1c78dc1ef788b2380cad96f95ea131b7dd57d46289717bb",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "FCA copyright. Reference only"
+}

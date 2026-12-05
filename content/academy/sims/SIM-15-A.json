@@ -1,0 +1,196 @@
+{
+  "content": {
+    "id": "SIM-15-A",
+    "track": 15,
+    "version": 1,
+    "title": "The primary phone and recovery email depend on one another",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "remove-recovery-node-and-test-candidates"
+    ],
+    "behaviours": [
+      "Remove an unavailable node and choose a candidate fallback whose prerequisites can be reviewed independently."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You chose a next step for a fictional situation and saw the reason and what remains open.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Household digital resilience. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "provider-recovery-options",
+        "sources": [
+          {
+            "id": "SRC-15-GOOGLE-RECOVERY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "circular-recovery-risk",
+        "sources": [
+          {
+            "id": "SRC-15-GOOGLE-SIGN-IN",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "remove-recovery-node-and-test-candidates",
+        "caseId": "phone-outage-recovery-map",
+        "rationale": "A fallback works in the model only if its complete chain remains reachable without the missing node.",
+        "acceptedAlternatives": [
+          "Keep possible routes as candidates",
+          "Defer to official account-specific help"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "help-15-google-recovery",
+        "url": "https://support.google.com/accounts/answer/183723?hl=en",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Google Account recovery options for the owner. For a managed workplace or school account, ask its administrator.",
+        "free": true
+      }
+    ]
+  },
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "prompt": "In a fictional household, replacing the primary phone requires a code sent to the recovery email. Opening that email requires approval on the same primary phone. The phone is now unavailable. What do you try on the drawing?",
+      "choices": [
+        {
+          "id": "remove",
+          "text": "Cross out the primary phone and follow each route",
+          "feedback": "The approval for the email stops at the missing phone. The route back to the replacement stops at the email.",
+          "nextNodeId": "fallback",
+          "rationale": "Removing a node makes the shared dependency visible.",
+          "kind": "preferred"
+        },
+        {
+          "id": "repeat",
+          "text": "Try the email route again as a separate fallback",
+          "feedback": "Trace its first requirement: the missing phone. Retrying that route in the drawing still finds the same loop.",
+          "nextNodeId": "fallback",
+          "rationale": "Two labels do not make two independent paths.",
+          "kind": "repair"
+        },
+        {
+          "id": "say-loop",
+          "text": "Read the two needs aloud and mark the loop",
+          "feedback": "Phone replacement needs email, which needs phone approval. Reading works as well as drawing.",
+          "nextNodeId": "fallback",
+          "rationale": "The relationship can be traced without a visual diagram.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "fallback",
+      "prompt": "There are two candidates. A backup mailbox also needs the primary phone. A spare device might already be signed in, but the owner has yet to check whether its session remains usable. What can you record?",
+      "choices": [
+        {
+          "id": "review-spare",
+          "text": "Add the spare device as a candidate and review its access first",
+          "feedback": "The owner can inspect whether it opens the right account independently. Keep it provisional and preserve the current working factors.",
+          "nextNodeId": "done",
+          "rationale": "An independently reachable trusted device may break the loop in this model if it actually works.",
+          "kind": "preferred"
+        },
+        {
+          "id": "leave-unknown",
+          "text": "Record the loop and mark both recovery availability and timing unresolved",
+          "feedback": "That records what the model shows without assuming a provider result. Use current account-specific help to plan a review later.",
+          "nextNodeId": "unclear",
+          "rationale": "Unknown is appropriate while the candidate remains untested.",
+          "kind": "uncertain"
+        },
+        {
+          "id": "assume-mail",
+          "text": "Count the additional mailbox as independent",
+          "feedback": "The second mailbox also needs the missing phone. Mark it dependent and leave the other candidate open.",
+          "nextNodeId": "unclear",
+          "rationale": "Adding a candidate with the same prerequisite does not remove the common failure.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "Practice complete",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You found the circle and selected a candidate with an owner-led review. Account recovery still depends on the provider and the actual setup.",
+      "assetIds": []
+    },
+    {
+      "id": "unclear",
+      "prompt": "Question still open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "The circle is visible, but no independently reachable fallback has been established in the exercise.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "unclear"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time."
+}

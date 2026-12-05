@@ -1,0 +1,120 @@
+"use client";
+import { useEffect, useState } from "react";
+import { STORAGE_KEY, parseAnswersFile } from "../first-phone/choices";
+import { PROGRESS_KEY } from "../first-phone/progress";
+import type { MemberSchema } from "./types";
+import {
+  MAX_MEMBER_FILE_CHARS, MAX_SLICES_CHARS, MEMBER_KEY, MEMBER_SLICES_KEY,
+  emptyBackup, emptyMember, parseBackup, parseMember, type MemberState, type MemberBackup,
+} from "./state";
+
+export function readMember(schema: MemberSchema): MemberState {
+  const storage = window.localStorage;
+  const raw = storage.getItem(MEMBER_KEY);
+  if (raw !== null && raw.length > MAX_MEMBER_FILE_CHARS) throw new Error("Invalid saved choices");
+  // Keep first-phone library consumers on the original record even after the new tools save slices.
+  const legacy = raw === null ? emptyMember() : parseMember(JSON.parse(raw), { ...schema, sliceReaders: undefined });
+  if (!legacy) throw new Error("Invalid saved choices");
+  if (!schema.sliceReaders) return legacy;
+
+  const storedSlices = storage.getItem(MEMBER_SLICES_KEY);
+  if (storedSlices !== null && storedSlices.length > MAX_SLICES_CHARS) throw new Error("Invalid saved choices");
+  const slices: unknown = storedSlices === null ? {} : JSON.parse(storedSlices);
+  const member = parseMember({ ...legacy, version: 2, slices }, schema);
+  if (!member) throw new Error("Invalid saved choices");
+  return member;
+}
+function backupFor(member: MemberState, schema: MemberSchema): MemberBackup {
+  const storedChoices = window.localStorage.getItem(STORAGE_KEY);
+  const storedProgress = window.localStorage.getItem(PROGRESS_KEY);
+  const choices = storedChoices === null ? null : parseAnswersFile(storedChoices);
+  if (storedChoices !== null && !choices) throw new Error("Invalid saved choices");
+  if (storedProgress !== null && storedProgress.length > MAX_MEMBER_FILE_CHARS) throw new Error("Invalid saved choices");
+  const backup = parseBackup({
+    version: member.version, member, choices,
+    progress: storedProgress === null ? emptyBackup().progress : JSON.parse(storedProgress),
+  }, schema);
+  if (!backup) throw new Error("Invalid saved choices");
+  return backup;
+}
+export function readBackup(schema: MemberSchema): MemberBackup {
+  return backupFor(readMember(schema), schema);
+}
+type StorageEntry = readonly [key: string, value: string | null];
+function memberEntries(member: MemberState): StorageEntry[] {
+  const { lessons, tools, practice } = member;
+  const entries: StorageEntry[] = [[MEMBER_KEY, JSON.stringify({ version: 1, lessons, tools, practice })]];
+  if (member.version === 2) {
+    entries.push([MEMBER_SLICES_KEY, Object.keys(member.slices).length ? JSON.stringify(member.slices) : null]);
+  }
+  return entries;
+}
+function replaceEntries(entries: readonly StorageEntry[]): void {
+  const storage = window.localStorage;
+  const before = entries.map(([key]) => [key, storage.getItem(key)] as const);
+  function write([key, value]: StorageEntry) {
+    if (value === null) storage.removeItem(key); else storage.setItem(key, value);
+  }
+  try {
+    for (const entry of entries) write(entry);
+  } catch (error) {
+    for (const entry of before) {
+      try { write(entry); } catch { /* Storage remains unavailable. */ }
+    }
+    throw error;
+  }
+}
+/** Validate the entire replacement before writing. Legacy restores leave opted-in slices alone. */
+export function restoreBackup(backup: MemberBackup, schema: MemberSchema): void {
+  const parsed = parseBackup(backup, schema);
+  if (!parsed) throw new Error("Invalid backup");
+  replaceEntries([
+    ...memberEntries(parsed.member),
+    [STORAGE_KEY, parsed.choices ? JSON.stringify(parsed.choices) : null],
+    [PROGRESS_KEY, JSON.stringify(parsed.progress)],
+  ]);
+}
+export function updateMember(schema: MemberSchema, change: (current: MemberState) => MemberState): MemberState {
+  const current = readMember(schema);
+  const candidate = change(current);
+  const next = candidate.version === current.version ? parseMember(candidate, schema) : null;
+  if (!next) throw new Error("Invalid choice");
+  // An opted-in update must also leave a backup that fits the file import limit.
+  if (next.version === 2) backupFor(next, schema);
+  replaceEntries(memberEntries(next));
+  return next;
+}
+export function downloadBackup(backup: MemberBackup, schema: MemberSchema) {
+  const parsed = parseBackup(backup, schema);
+  if (!parsed) throw new Error("Invalid backup");
+  const url = URL.createObjectURL(new Blob([JSON.stringify(parsed, null, 2)], { type: "application/json" }));
+  const anchor = document.createElement("a");
+  anchor.href = url; anchor.download = "household-choices.json"; anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+export function useMember(schema: MemberSchema) {
+  const [state, setState] = useState<MemberState>(() => emptyMember(schema));
+  const [ready, setReady] = useState(false);
+  const [message, setMessage] = useState("");
+  useEffect(() => {
+    const load = () => {
+      try { setState(readMember(schema)); setMessage(""); }
+      catch { setMessage("Saved choices could not be read. Nothing was changed. Use Household to clear them or restore a valid download."); }
+      setReady(true);
+    };
+    load(); window.addEventListener("storage", load);
+    return () => window.removeEventListener("storage", load);
+  }, [schema]);
+  /** Returns true only once the change is stored. */
+  function update(change: (current: MemberState) => MemberState): boolean {
+    try {
+      const next = updateMember(schema, change);
+      setState(next); setMessage("Saved in this browser only.");
+      return true;
+    } catch {
+      setMessage("Could not save this choice. Your saved choices were not replaced.");
+      return false;
+    }
+  }
+  return { state, ready, message, update };
+}

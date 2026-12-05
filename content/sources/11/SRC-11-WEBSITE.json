@@ -1,0 +1,31 @@
+{
+  "id": "SRC-11-WEBSITE",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "website-identity-limit"
+  ],
+  "url": "https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/how-to-spot-a-fake-website/",
+  "supportingSection": "How to check if a website is secure",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "UK adult practice. See the cited section and the source's geographic conditions."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "3c647657ebb6ed46ef57a95ab3ad25cd1956743835dbc2d82eb78da51e05a418",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Open Government Licence v3.0 except where stated"
+}

@@ -1,0 +1,224 @@
+{
+  "content": {
+    "id": "MIS-14-B",
+    "track": 14,
+    "version": 1,
+    "title": "A selected-service AI data-surface checklist",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "record-ai-surface-states-and-limits"
+    ],
+    "behaviours": [
+      "Create a checklist naming separate AI data surfaces, the evidence for each selected row and a bounded next step."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-14-L3",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed the steps and described the scope of the practice output.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "AI companions and delegated actions. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      },
+      {
+        "platform": "chatgpt",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Example covers a personal adult ChatGPT account. Check plan, region and available controls before acting. Managed accounts use their own guidance."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "training-is-separate",
+        "sources": [
+          {
+            "id": "SRC-14-OPENAI-DATA",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "memory-is-separate",
+        "sources": [
+          {
+            "id": "SRC-14-OPENAI-MEMORY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "chat-and-file-scope",
+        "sources": [
+          {
+            "id": "SRC-14-OPENAI-RETENTION",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "custom-instructions-scope",
+        "sources": [
+          {
+            "id": "SRC-14-OPENAI-INSTRUCTIONS",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "onward-copies",
+        "sources": [
+          {
+            "id": "SRC-14-OPENAI-SHARING",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "disconnect-has-limits",
+        "sources": [
+          {
+            "id": "SRC-14-OPENAI-APPS",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "record-ai-surface-states-and-limits",
+        "caseId": "checklist-chosen-app",
+        "rationale": "The app connection concerns future access. A copy from its past use, a saved file or a share link must be considered as a separate surface.",
+        "acceptedAlternatives": [
+          "Choose a shared-link check for a different goal",
+          "Leave the rows uninspected when settings cannot be found"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "help-14-openai-data",
+        "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "free": true
+      },
+      {
+        "id": "help-14-openai-memory",
+        "url": "https://help.openai.com/en/articles/8590148-memory-in-chatgpt",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "free": true
+      },
+      {
+        "id": "help-14-openai-retention",
+        "url": "https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "free": true
+      },
+      {
+        "id": "help-14-openai-instructions",
+        "url": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "free": true
+      },
+      {
+        "id": "help-14-openai-sharing",
+        "url": "https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "free": true
+      },
+      {
+        "id": "help-14-openai-apps",
+        "url": "https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "ai-data-surface-checklist",
+  "steps": [
+    {
+      "id": "step-1",
+      "instruction": "Use this fictional personal ChatGPT example: a chat is archived, a preference is saved, a custom instruction is set, one file is saved, an app is connected and a conversation link was shared. The training choice is unknown.",
+      "alternative": "Read the list aloud and choose just two rows to practise with."
+    },
+    {
+      "id": "step-2",
+      "instruction": "Make one row for each surface: history, saved memory, custom instructions, saved files, connected apps, shared links and model improvement. Mark each as present in the example, absent in the example, unavailable or unknown.",
+      "alternative": "Say the surface and its status one at a time. You can leave any uncertain row open."
+    },
+    {
+      "id": "step-3",
+      "instruction": "Choose a goal such as stopping future access through the app. Identify the current official Help Center page for that surface and record “plan only”. List one separate surface it leaves open.",
+      "alternative": "Use the fictional connection and old conversation. Choose the app guidance first and leave the conversation open for separate inspection."
+    },
+    {
+      "id": "step-4",
+      "instruction": "If an adult chooses to consult the directions for their own account later, check account type and exact controls first. Keep only surface labels and statuses. Distinguish an intended action, a request, an adult-observed change and anything still unknown.",
+      "alternative": "Stay with the fictional example and read back the single next step and one limit."
+    }
+  ],
+  "expectedOutput": "A per-surface checklist for the selected service, showing the scope of a planned next step, its source and one uncertainty.",
+  "safeStop": "Stop when the account is managed, the instructions differ or the next step would destroy something you may need. Keep the checklist at “plan only” and use current official guidance for the exact account.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Use only example material in the exercise. An adult later reviewing their own account retains control. Never import or open a child’s chats here. Omit contents, names, URLs, files, credentials and screenshots."
+}

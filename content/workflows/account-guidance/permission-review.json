@@ -1,0 +1,73 @@
+{
+  "id": "permission-review",
+  "capabilityId": "KW035",
+  "version": 1,
+  "title": "Review access to an account",
+  "status": "draft",
+  "sources": [
+    {
+      "id": "google-connections",
+      "version": 1
+    },
+    {
+      "id": "google-sessions",
+      "version": 1
+    },
+    {
+      "id": "google-recovery-options",
+      "version": 1
+    }
+  ],
+  "firstStepId": "start",
+  "scope": "Fictional adult-owned personal account. Complete any real action with the provider yourself.",
+  "steps": [
+    {
+      "id": "start",
+      "prompt": "Review access to an account",
+      "choices": [
+        {
+          "id": "connections",
+          "label": "Connected apps",
+          "nextStepId": "connections"
+        },
+        {
+          "id": "sessions",
+          "label": "Devices and sessions",
+          "nextStepId": "sessions"
+        },
+        {
+          "id": "recovery",
+          "label": "Recovery methods",
+          "nextStepId": "recovery"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "connections",
+      "prompt": "Connected apps",
+      "choices": [],
+      "guidance": "Review why each link exists and what depends on it before deciding whether any change is appropriate.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "sessions",
+      "prompt": "Devices and sessions",
+      "choices": [],
+      "guidance": "Compare the provider’s device and session entries with the owner’s own activity. Follow the provider’s security help if activity is unfamiliar.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "recovery",
+      "prompt": "Recovery methods",
+      "choices": [],
+      "guidance": "Check that the owner can use their recovery methods before making a change.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    }
+  ]
+}

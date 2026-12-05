@@ -1,0 +1,186 @@
+{
+  "evidence": "synthetic-fixture",
+  "syntheticOsBuild": "00A0",
+  "cases": [
+    {
+      "id": "supported-filter",
+      "acceptance": 1,
+      "file": "blocked.json",
+      "expectedOutcome": "block-observed",
+      "expectedReason": "blocking-signature"
+    },
+    {
+      "id": "unfiltered-system",
+      "acceptance": 2,
+      "file": "ordinary.json",
+      "expectedOutcome": "expected-block-absent",
+      "expectedReason": "ordinary"
+    },
+    {
+      "id": "offline-with-blocking-answer",
+      "acceptance": 3,
+      "file": "offline.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "dns-control-failed"
+    },
+    {
+      "id": "echo-unavailable-with-blocking-answer",
+      "acceptance": 3,
+      "file": "echo-unavailable.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "https-control-failed"
+    },
+    {
+      "id": "nxdomain",
+      "acceptance": 4,
+      "file": "nxdomain.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "resolution-nxdomain"
+    },
+    {
+      "id": "servfail",
+      "acceptance": 4,
+      "file": "servfail.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "resolution-servfail"
+    },
+    {
+      "id": "target-timeout",
+      "acceptance": 4,
+      "file": "timeout.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "resolution-timeout"
+    },
+    {
+      "id": "unexplained-refusal",
+      "acceptance": 4,
+      "file": "unexpected.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "resolution-unexpected"
+    },
+    {
+      "id": "network-changed-during-run",
+      "acceptance": 5,
+      "file": "network-changed.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "environment-changed"
+    },
+    {
+      "id": "cached-before-setup-change",
+      "acceptance": 6,
+      "file": "pre-change-cache.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "cache-stale"
+    },
+    {
+      "id": "dns-freshness-unknown-with-fresh-echo",
+      "acceptance": 6,
+      "file": "unknown-cache.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "cache-unknown"
+    },
+    {
+      "id": "ipv6-untested",
+      "acceptance": 7,
+      "file": "blocked.json",
+      "expectedOutcome": "block-observed",
+      "expectedReason": "blocking-signature"
+    },
+    {
+      "id": "unsupported-dual-stack-claim",
+      "acceptance": 7,
+      "file": "dual-stack.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "invalid-probe-result"
+    },
+    {
+      "id": "conflicting-ipv6-evidence-in-file",
+      "acceptance": 7,
+      "file": "conflicting-ipv6.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "invalid-probe-result"
+    },
+    {
+      "id": "alternate-browser-doh-separate-from-system",
+      "acceptance": 8,
+      "file": "blocked.json",
+      "expectedOutcome": "block-observed",
+      "expectedReason": "blocking-signature"
+    },
+    {
+      "id": "browser-cors-tls-or-load-failure",
+      "acceptance": 9,
+      "file": "browser-failure.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "invalid-probe-result"
+    },
+    {
+      "id": "direct-filtered-resolver",
+      "acceptance": 10,
+      "file": "direct-resolver-query.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "invalid-probe-result"
+    },
+    {
+      "id": "possible-local-override",
+      "acceptance": 11,
+      "file": "blocked.json",
+      "expectedOutcome": "block-observed",
+      "expectedReason": "blocking-signature"
+    },
+    {
+      "id": "helper-absent",
+      "acceptance": 12,
+      "file": null,
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "no-probe-result"
+    },
+    {
+      "id": "unsupported-os",
+      "acceptance": 12,
+      "file": "unsupported-os.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "unsupported-os"
+    },
+    {
+      "id": "withdrawn-adapter",
+      "acceptance": 12,
+      "file": "blocked.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "adapter-withdrawn",
+      "withdrawn": true
+    },
+    {
+      "id": "advice-withdrawal",
+      "acceptance": 13,
+      "file": "ordinary.json",
+      "expectedOutcome": "expected-block-absent",
+      "expectedReason": "ordinary",
+      "remainingProof": "Guidance owner withholds or replaces the card and preserves the earlier trace."
+    },
+    {
+      "id": "retest-after-repair",
+      "acceptance": 14,
+      "file": "retest.json",
+      "expectedOutcome": "block-observed",
+      "expectedReason": "blocking-signature",
+      "remainingProof": "Receipt flow preserves the prior ordinary.json attempt and its original date."
+    },
+    {
+      "id": "replayed-bridge-payload-is-not-a-probe-file",
+      "acceptance": 15,
+      "file": "replayed-bridge-command.json",
+      "expectedOutcome": "could-not-verify",
+      "expectedReason": "invalid-probe-result",
+      "remainingProof": "A future live bridge must separately validate origin, authorisation and replay protection."
+    },
+    {
+      "id": "repeat-run-accessibility",
+      "acceptance": 16,
+      "file": "blocked.json",
+      "expectedOutcome": "block-observed",
+      "expectedReason": "blocking-signature",
+      "remainingProof": "Observe the outcome, limits and repeat action with keyboard and screen reader in the UI."
+    }
+  ]
+}

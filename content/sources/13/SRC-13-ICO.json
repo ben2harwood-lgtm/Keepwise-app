@@ -1,0 +1,31 @@
+{
+  "id": "SRC-13-ICO",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "minimise-exposure"
+  ],
+  "url": "https://ico.org.uk/for-the-public/online/social-networking",
+  "supportingSection": "What should I consider when social networking? Audience, personal information and limits once information is posted. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for web. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "86f897ecd8f6248a6863bb4bdcbf61f96871ea66bfd4fed05738a9fb0f5ee98e",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

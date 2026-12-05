@@ -1,0 +1,37 @@
+{
+  "id": "SRC-05-UKCIS-RELATIONSHIPS",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "cur-05-l1-pre-teen-basis",
+    "cur-05-l2-teen-basis",
+    "cur-05-l3-pre-teen-basis",
+    "cur-05-l5-teen-basis",
+    "sim-05-a-teen-basis",
+    "sim-05-c-teen-basis",
+    "mis-05-a-pre-teen-basis",
+    "mis-05-b-teen-basis",
+    "mis-05-a-teen-basis",
+    "mis-05-a-adult-basis"
+  ],
+  "url": "https://assets.publishing.service.gov.uk/media/5efa05b4e90e075c5492d58c/UKCIS_Education_for_a_Connected_World_.pdf",
+  "supportingSection": "2020 edition, Online relationships, pp. 11–14. Author's evidence summary: The age-stage outcomes distinguish knowing, liking and trusting, give examples of permission and refusal, and include seeking help when unsure.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2020-06-30",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "e6424193957b51b547f711efe7a813e0e1e26c0bcab6326bd332cc259ae07ac0",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Source consulted for factual support. Practice copy is original. No source text or media reproduced."
+}

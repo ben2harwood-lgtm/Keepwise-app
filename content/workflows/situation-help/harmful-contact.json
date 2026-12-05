@@ -1,0 +1,34 @@
+{
+  "id": "harmful-contact",
+  "capabilityId": "KW076",
+  "version": 1,
+  "title": "Bullying and harmful contact support",
+  "status": "held",
+  "sources": [],
+  "firstStepId": "start",
+  "scope": "External signposting through the existing emergency page. Requires specialist review.",
+  "steps": [
+    {
+      "id": "start",
+      "prompt": "Bullying and harmful contact support",
+      "choices": [
+        {
+          "id": "signpost",
+          "label": "Existing official support routes",
+          "nextStepId": "signpost"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "signpost",
+      "prompt": "Existing official support routes",
+      "choices": [],
+      "guidance": "Open the existing free emergency signpost. No incident details or images are collected here.",
+      "completion": "pause",
+      "actionId": null
+    }
+  ]
+}

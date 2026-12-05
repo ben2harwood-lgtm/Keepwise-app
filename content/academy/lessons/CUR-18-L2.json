@@ -1,0 +1,109 @@
+{
+  "content": {
+    "id": "CUR-18-L2",
+    "version": 1,
+    "track": 18,
+    "title": "Plan a donor and recipient handover without losing the only recovery route",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-18-l2-objective"
+    ],
+    "behaviours": [
+      "Plan a donor and recipient handover without losing the only recovery route."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I worked through the fictional exercise and can explain what I would check next.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Fictional donor/recipient planning. The linked Apple instructions apply to iPhone and iPad only."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "apple-transfer-recovery-order",
+        "sources": [
+          {
+            "id": "src-apple-transfer-recovery-order",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-18-l2-objective",
+        "caseId": "practice-cur-18-l2",
+        "rationale": "The donor should keep control of the existing route until an independent replacement and essential data transfer have been checked. The recipient uses their own authorised account.",
+        "acceptedAlternatives": [
+          "Defer handover and retain the original route if the replacement is unknown.",
+          "Use the current manufacturer's instructions to plan the order for the specific device."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "privacy",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if device handover or notification guidance changes, or if task support needs differ.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "The old device may be the only place the donor can approve a sign-in or use a recovery method. Handing it over too early can leave the donor without access. A backup copy and an account recovery route solve different problems.",
+    "Apple's handover guidance puts information transfer before removing personal information. It also calls out trusted phone numbers when the donor's number changes. Work from the current instructions for the exact device and account.",
+    "The donor keeps account control. The recipient plans to set up their own authorised account when the device is ready."
+  ],
+  "do": [
+    "Write two columns, Donor and Recipient. Under Donor, list the fictional essential data and current access route. Under Recipient, list the intended own-account set-up.",
+    "Place data transfer and a donor-controlled check of the replacement access route before reset or handover on your timeline.",
+    "Name the checkpoint that would make you postpone handover. Keep the fictional fallback marked unknown until it works independently of the device being handed over."
+  ],
+  "output": "A donor/recipient timeline with one explicit hold condition before handover.",
+  "examples": [
+    {
+      "objectiveId": "cur-18-l2-objective",
+      "example": "The donor has copied a practice file to the replacement device. The only trusted prompt still appears on the old device. The recipient is ready to collect it.",
+      "feedback": "The data copy answers one question. The trusted prompt still relies on the old device. Pause handover until the donor can confirm the replacement route while the old one is still available."
+    }
+  ],
+  "activity": "Reverse the example. The donor can confirm access via the new route, but the essential files have not been checked. Decide whether to proceed.",
+  "feedback": "Leave handover pending. Account access and data transfer have separate checks. The plan can proceed only once the donor can account for both within the intended scope.",
+  "actionId": "KW110",
+  "missionId": null,
+  "transcript": "Plan a donor and recipient handover without losing the only recovery route\n\nThe old device may be the only place the donor can approve a sign-in or use a recovery method. Handing it over too early can leave the donor without access. A backup copy and an account recovery route solve different problems.\n\nApple's handover guidance puts information transfer before removing personal information. It also calls out trusted phone numbers when the donor's number changes. Work from the current instructions for the exact device and account.\n\nThe donor keeps account control. The recipient plans to set up their own authorised account when the device is ready.\n\nWorked example. The donor has copied a practice file to the replacement device. The only trusted prompt still appears on the old device. The recipient is ready to collect it.\n\nThe data copy answers one question. The trusted prompt still relies on the old device. Pause handover until the donor can confirm the replacement route while the old one is still available.\n\nTry it.\n\nWrite two columns, Donor and Recipient. Under Donor, list the fictional essential data and current access route. Under Recipient, list the intended own-account set-up.\n\nPlace data transfer and a donor-controlled check of the replacement access route before reset or handover on your timeline.\n\nName the checkpoint that would make you postpone handover. Keep the fictional fallback marked unknown until it works independently of the device being handed over.\n\nReverse the example. The donor can confirm access via the new route, but the essential files have not been checked. Decide whether to proceed.\n\nFeedback. Leave handover pending. Account access and data transfer have separate checks. The plan can proceed only once the donor can account for both within the intended scope.\n\nA donor/recipient timeline with one explicit hold condition before handover.",
+  "print": "Plan a donor and recipient handover without losing the only recovery route\n\nThe old device may be the only place the donor can approve a sign-in or use a recovery method. Handing it over too early can leave the donor without access. A backup copy and an account recovery route solve different problems.\n\nApple's handover guidance puts information transfer before removing personal information. It also calls out trusted phone numbers when the donor's number changes. Work from the current instructions for the exact device and account.\n\nThe donor keeps account control. The recipient plans to set up their own authorised account when the device is ready.\n\nWorked example. The donor has copied a practice file to the replacement device. The only trusted prompt still appears on the old device. The recipient is ready to collect it.\n\nThe data copy answers one question. The trusted prompt still relies on the old device. Pause handover until the donor can confirm the replacement route while the old one is still available.\n\nTry it.\n\n1. Write two columns, Donor and Recipient. Under Donor, list the fictional essential data and current access route. Under Recipient, list the intended own-account set-up.\n\n2. Place data transfer and a donor-controlled check of the replacement access route before reset or handover on your timeline.\n\n3. Name the checkpoint that would make you postpone handover. Keep the fictional fallback marked unknown until it works independently of the device being handed over.\n\nReverse the example. The donor can confirm access via the new route, but the essential files have not been checked. Decide whether to proceed.\n\nFeedback. Leave handover pending. Account access and data transfer have separate checks. The plan can proceed only once the donor can account for both within the intended scope.\n\nWhat you can keep. A donor/recipient timeline with one explicit hold condition before handover."
+}

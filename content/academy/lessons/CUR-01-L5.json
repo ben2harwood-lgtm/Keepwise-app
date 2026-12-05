@@ -1,0 +1,128 @@
+{
+  "content": {
+    "id": "CUR-01-L5",
+    "track": 1,
+    "version": 1,
+    "title": "What protections can and cannot do",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "explain-control-scope"
+    ],
+    "behaviours": [
+      "Name a control and the layer or connection it covers.",
+      "Explain the difference between an adult marking a step complete and a result observed under stated conditions.",
+      "Leave other routes and inconclusive checks open."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You described the scope of a fictional result. No technical test was run or recorded.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult self-directed learning. Participation and spoken responses are optional.",
+          "Use the fictional practice material. Pause, skip or leave at any point.",
+          "Concept practice only. No setup walk, router commands, service-specific settings or live test."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "settings-scope",
+        "sources": [
+          {
+            "id": "SRC-01-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-01-NSPCC-CONTROLS",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "home-filter-scope",
+        "sources": [
+          {
+            "id": "SRC-01-NSPCC-CONTROLS",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "explain-control-scope",
+        "caseId": "home-filter-mobile",
+        "rationale": "The observation concerns a harmless test on one connection. It carries no result for mobile data.",
+        "acceptedAlternatives": [
+          "Say that the home condition was observed and mobile data is unknown.",
+          "If the home check was unavailable, say that there was no observation."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Reopen when official guidance, supported scope or the activity changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A setting has a job and a scope. A privacy setting can change what an account shares. A home broadband filter can affect requests through that connection.",
+    "Two pieces of information can describe different things. “Marked complete by you” records an adult’s action. “Block observed” describes what happened in a stated test.",
+    "Carry the conditions with any result. If a harmless test was observed on one device and one home connection, the other devices and connections remain unknown. If a usable test does not see the expected block, its result is “Expected block absent”. If the test yields no usable result, say “Couldn’t verify”."
+  ],
+  "do": [
+    "Say which device and connection the imaginary observation covered.",
+    "Name one route that remains unknown without trying it.",
+    "Choose a discussion point about shared devices or connections in the starter map."
+  ],
+  "output": "One example of what a control covers, one limit, and one unknown.",
+  "examples": [
+    {
+      "objectiveId": "explain-control-scope",
+      "example": "A harmless fictional check reports a block on one laptop on one connection.",
+      "feedback": "The result covers the stated test only. Mobile data was outside the test. Without a usable result, the status is “Couldn’t verify”."
+    }
+  ],
+  "activity": "A fictional home broadband test shows “Block observed” while a laptop uses home Wi-Fi. A phone is on mobile data. Choose A. The observation includes the phone. B. The observation covers the stated home test and the phone is untested. Now imagine there was no usable test result. What can you say about either connection?",
+  "feedback": "B keeps the observation within its scope. If there is no usable result, state that you have no observation. A conversation about what to do when something is unexpected still has a place alongside settings.",
+  "actionId": null,
+  "missionId": "MIS-01-A",
+  "transcript": "What protections can and cannot do\n\nWork through the example at your own pace. Answer aloud, point to an option, or think it through quietly. You can pause or skip.\n\nA setting has a job and a scope. A privacy setting can change what an account shares. A home broadband filter can affect requests through that connection.\n\nTwo pieces of information can describe different things. “Marked complete by you” records an adult’s action. “Block observed” describes what happened in a stated test.\n\nCarry the conditions with any result. If a harmless test was observed on one device and one home connection, the other devices and connections remain unknown. If a usable test does not see the expected block, its result is “Expected block absent”. If the test yields no usable result, say “Couldn’t verify”.\n\nTry this\n\nA fictional home broadband test shows “Block observed” while a laptop uses home Wi-Fi. A phone is on mobile data. Choose A. The observation includes the phone. B. The observation covers the stated home test and the phone is untested. Now imagine there was no usable test result. What can you say about either connection?\n\nPause to choose or pass.\n\nWhat the choices show\n\nB keeps the observation within its scope. If there is no usable result, state that you have no observation. A conversation about what to do when something is unexpected still has a place alongside settings.\n\nWorked example\n\nA harmless fictional check reports a block on one laptop on one connection.\n\nThe result covers the stated test only. Mobile data was outside the test. Without a usable result, the status is “Couldn’t verify”.\n\nTry one small action\n\nSay which device and connection the imaginary observation covered.\n\nName one route that remains unknown without trying it.\n\nChoose a discussion point about shared devices or connections in the starter map.\n\nOne example of what a control covers, one limit, and one unknown.\n\nAnother day\n\nAnother day, try the idea with a fictional setting on one app. Explain what you know about that app and what you still need to learn.",
+  "print": "What protections can and cannot do\n\nWork through the example at your own pace. Answer aloud, point to an option, or think it through quietly. You can pause or skip.\n\nA setting has a job and a scope. A privacy setting can change what an account shares. A home broadband filter can affect requests through that connection.\n\nTwo pieces of information can describe different things. “Marked complete by you” records an adult’s action. “Block observed” describes what happened in a stated test.\n\nCarry the conditions with any result. If a harmless test was observed on one device and one home connection, the other devices and connections remain unknown. If a usable test does not see the expected block, its result is “Expected block absent”. If the test yields no usable result, say “Couldn’t verify”.\n\nTry this\n\nA fictional home broadband test shows “Block observed” while a laptop uses home Wi-Fi. A phone is on mobile data. Choose A. The observation includes the phone. B. The observation covers the stated home test and the phone is untested. Now imagine there was no usable test result. What can you say about either connection?\n\nSay, point to or think of your choice. You can pass.\n\nWhat the choices show\n\nB keeps the observation within its scope. If there is no usable result, state that you have no observation. A conversation about what to do when something is unexpected still has a place alongside settings.\n\nWorked example\n\nA harmless fictional check reports a block on one laptop on one connection.\n\nThe result covers the stated test only. Mobile data was outside the test. Without a usable result, the status is “Couldn’t verify”.\n\nTry one small action\n\nSay which device and connection the imaginary observation covered.\n\nName one route that remains unknown without trying it.\n\nChoose a discussion point about shared devices or connections in the starter map.\n\nOne example of what a control covers, one limit, and one unknown.\n\nAnother day\n\nAnother day, try the idea with a fictional setting on one app. Explain what you know about that app and what you still need to learn."
+}

@@ -1,0 +1,175 @@
+{
+  "content": {
+    "id": "CUR-07-L3",
+    "version": 1,
+    "track": 7,
+    "title": "Give each account its own password",
+    "locale": "en-GB",
+    "variant": "easy-reading-adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "T07-password-tool"
+    ],
+    "behaviours": [
+      "Choose a different strong password for each account that still uses one.",
+      "Pick a manager that fits the owner's devices and recovery needs.",
+      "Pause when a familiar password prompt looks wrong."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "The learner chose a way to handle fictional passwords and explained one recovery or shared-device check.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "account-services",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Provider support and recovery vary by service, account type and device."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "unique-manager-generated-passwords",
+        "sources": [
+          {
+            "id": "SRC-07-NCSC-MANAGER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "manager-shared-device-limit",
+        "sources": [
+          {
+            "id": "SRC-07-NCSC-MANAGER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "manager-recovery-route",
+        "sources": [
+          {
+            "id": "SRC-07-NCSC-MANAGER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "manager-autofill-cue",
+        "sources": [
+          {
+            "id": "SRC-07-NCSC-MANAGER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "email-separate-password",
+        "sources": [
+          {
+            "id": "SRC-07-NCSC-EMAIL",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "track-07-manual-choice",
+        "version": 1
+      },
+      "inputs": [
+        "learner-role",
+        "reading-format"
+      ],
+      "rationale": "Short, read-aloud-friendly wording for an adult who wants to practise choosing how to store and find passwords.",
+      "fallback": "Use the print version or listen to a person read one paragraph at a time. Skip a question or ask for a repeat."
+    },
+    "assessments": [
+      {
+        "objectiveId": "T07-password-tool",
+        "caseId": "T07-manager-choice",
+        "rationale": "Different accounts need unique credentials. A shared login profile and an unclear recovery route change the choice.",
+        "acceptedAlternatives": [
+          "Use a suitable manager in a private profile.",
+          "Use another trusted personal device.",
+          "Wait and open the usual service independently if autofill behaves unexpectedly."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "Keep out of customer delivery until required subject, education, privacy, accessibility and publication reviews and release decisions are recorded."
+    ],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-11-27",
+    "reviewTrigger": "Recheck after a source, provider option, audience or support route change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear this learning session to discard choices. Keep separate any copy you explicitly export. Delete exported files on the device where you saved them.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "ncsc-manager-help",
+        "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Use the NCSC guide to compare manager features, device access and recovery.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "Some accounts still use passwords. Give each of those accounts a different strong password. Give special attention to the email account that receives your reset messages.",
+    "A password manager can make a password and remember it for you. It may already be part of your device or browser. Some managers also work across different devices.",
+    "Use a profile that only you can open. On a public or shared profile, skip saving the password. Check how you would get back into the manager if you lost your device or forgot the manager's main password.",
+    "If the manager does not fill a password where you expected it to, pause. There can be several reasons. Open the service in your usual way and check before typing anything."
+  ],
+  "do": [
+    "For the two pretend accounts, choose separate passwords in principle. Leave the actual passwords blank.",
+    "Choose one thing to check about a manager you would use. You can check which devices it works on, how to get back in, or who can open the profile."
+  ],
+  "output": "One spoken or local category choice and one thing to check. The activity takes no stored password.",
+  "examples": [
+    {
+      "objectiveId": "T07-password-tool",
+      "example": "Two pretend accounts use the same password. One is email. What could help?",
+      "feedback": "Use a strong different password for each account. A password manager can make and store them so you do not need to remember each one."
+    },
+    {
+      "objectiveId": "T07-password-tool",
+      "example": "The browser asks to save a password on a computer other people can use under the same profile. What would you choose?",
+      "feedback": "Skip saving. Come back from a device or profile you control."
+    }
+  ],
+  "activity": "Choose a next step for each example. You can say “use a different password”, “leave saving off”, or “I need to check who can open this”. Read the choices again if you like. Keep your own passwords out of the activity.",
+  "feedback": "Different passwords keep one problem from automatically becoming the same password problem on both accounts. Before relying on a manager, check how you will get back into it and on which devices.",
+  "actionId": null,
+  "missionId": "MIS-07-B",
+  "transcript": "Give each account its own password.\n\nSome accounts still use passwords. Give each of those accounts a different strong password. Give special attention to the email account that receives your reset messages.\n\nA password manager can make a password and remember it for you. It may already be part of your device or browser. Some managers also work across different devices.\n\nUse a profile that only you can open. On a public or shared profile, skip saving the password. Check how you would get back into the manager if you lost your device or forgot the manager's main password.\n\nIf the manager does not fill a password where you expected it to, pause. There can be several reasons. Open the service in your usual way and check before typing anything.\n\nDecide.\n\nTwo pretend accounts use the same password. One is email. What could help?\n\nThe browser asks to save a password on a computer other people can use under the same profile. What would you choose?\n\nChoose a next step for each example. You can say “use a different password”, “leave saving off”, or “I need to check who can open this”. Read the choices again if you like. Keep your own passwords out of the activity.\n\nFeedback.\n\nUse a strong different password for each account. A password manager can make and store them so you do not need to remember each one.\n\nSkip saving. Come back from a device or profile you control.\n\nDifferent passwords keep one problem from automatically becoming the same password problem on both accounts. Before relying on a manager, check how you will get back into it and on which devices.\n\nTry one practical step.\n\nFor the two pretend accounts, choose separate passwords in principle. Leave the actual passwords blank.\n\nChoose one thing to check about a manager you would use. You can check which devices it works on, how to get back in, or who can open the profile.\n\nYour output. One spoken or local category choice and one thing to check. The activity takes no stored password.",
+  "print": "Give each account its own password · CUR-07-L3 v1 · Draft dated 27 November 2026\n\nDecide. Would you use one password for a pretend email account and a pretend photo account, or would you use two different passwords? Would you save either on a public browser?\n\nFeedback. Give each one a strong password of its own. Skip saving in a public browser. A manager can make and remember different passwords.\n\nNext step. Check who can open the manager and how you would get back in. Leave actual passwords out. Find the current lesson version in the academy before reuse."
+}

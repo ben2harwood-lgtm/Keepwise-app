@@ -1,0 +1,110 @@
+{
+  "content": {
+    "id": "CUR-02-L1",
+    "version": 1,
+    "track": 2,
+    "title": "What AI produces",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-02-L1-OBJ"
+    ],
+    "behaviours": [
+      "Explain why a plausible generated sentence still needs evidence."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "The adult has practised the named skill with the supplied example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "AI-OUTPUT-CAN-BE-WRONG",
+        "sources": [
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-02-L1-OBJ",
+        "caseId": "CUR-02-L1-TRANSFER",
+        "rationale": "The opening year needs evidence from an appropriate record. The map shape is a design idea you can assess by trying it.",
+        "acceptedAlternatives": [
+          "Call the opening year an unconfirmed fact.",
+          "Identify a park history or opening notice as a possible source."
+        ],
+        "permitsUncertainty": false,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-02-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A generative AI tool can produce text, pictures or other material from a request. A language model learns patterns and uses them to produce a plausible continuation.",
+    "A reply can contain useful ideas and factual errors side by side. A sentence about the world needs evidence before you rely on it."
+  ],
+  "do": [
+    "Say one sentence explaining how the tool could make the claim sound plausible.",
+    "Point to one fact you would check before using a generated answer."
+  ],
+  "output": "An explanation of why fluent output still needs judgement.",
+  "examples": [
+    {
+      "objectiveId": "CUR-02-L1-OBJ",
+      "example": "The tool says an invented bird called a silver hillwren nests in abandoned clocks.",
+      "feedback": "The explanation sounds like a nature guide. The bird is invented, so the confident nesting claim has no supporting observation in this exercise."
+    }
+  ],
+  "activity": "Consider two generated sentences. ‘Try drawing the bird in green.’ ‘The silver hillwren weighs 25 grams.’ Which could be tried as an idea and which would need evidence?",
+  "feedback": "Green is a creative choice you can try. The weight is a factual claim about a bird. A polished sentence gives you a claim to check.",
+  "actionId": null,
+  "missionId": "MIS-02-B",
+  "transcript": "A generative AI tool can produce text, pictures or other material from a request. A language model learns patterns and uses them to produce a plausible continuation.\n\nA reply can contain useful ideas and factual errors side by side. A sentence about the world needs evidence before you rely on it.\n\nFirst example. The tool says an invented bird called a silver hillwren nests in abandoned clocks.\n\nThe explanation sounds like a nature guide. The bird is invented, so the confident nesting claim has no supporting observation in this exercise.\n\nYour turn. Consider two generated sentences. ‘Try drawing the bird in green.’ ‘The silver hillwren weighs 25 grams.’ Which could be tried as an idea and which would need evidence?\n\nPause to decide. Green is a creative choice you can try. The weight is a factual claim about a bird. A polished sentence gives you a claim to check.\n\nTake one action. Say one sentence explaining how the tool could make the claim sound plausible. Point to one fact you would check before using a generated answer.",
+  "print": "What AI produces\n\nA generative AI tool can produce text, pictures or other material from a request. A language model learns patterns and uses them to produce a plausible continuation.\n\nA reply can contain useful ideas and factual errors side by side. A sentence about the world needs evidence before you rely on it.\n\nFirst example. The tool says an invented bird called a silver hillwren nests in abandoned clocks.\n\nThe explanation sounds like a nature guide. The bird is invented, so the confident nesting claim has no supporting observation in this exercise.\n\nYour turn. Consider two generated sentences. ‘Try drawing the bird in green.’ ‘The silver hillwren weighs 25 grams.’ Which could be tried as an idea and which would need evidence?\n\nAfter you decide. Green is a creative choice you can try. The weight is a factual claim about a bird. A polished sentence gives you a claim to check.\n\nPractical action. Say one sentence explaining how the tool could make the claim sound plausible. Point to one fact you would check before using a generated answer.\n\nTakeaway. An explanation of why fluent output still needs judgement.\n\nTry a fresh example another day. A fictional tool offers ‘Use a map shape for the poster’ and ‘The park opened in 1984’. Identify the sentence that needs a dated source.\n\nCheck your reasoning after you decide. The opening year needs evidence from an appropriate record. The map shape is a design idea you can assess by trying it."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "src-06-youtube-options",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "mis-06-b-dated-supported-options-and-eligibility"
+  ],
+  "url": "https://support.google.com/youtubekids/answer/10495678?hl=en",
+  "supportingSection": "Option 1 and Option 2, with location, account eligibility and Family Link limits. YouTube Kids has search and content-level settings, while supervised YouTube has its own content levels.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Adult managing an eligible Google account in a supported location. Confirm device and account eligibility using Google Help."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "47369fafa479e096c8296cd1da30d2b0559237857d3b6e93812467801760ad82",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

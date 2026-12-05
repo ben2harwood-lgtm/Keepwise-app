@@ -1,0 +1,168 @@
+{
+  "content": {
+    "id": "SIM-16-A",
+    "version": 1,
+    "track": 16,
+    "title": "Three posts, one combined clue",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-16-a-objective"
+    ],
+    "behaviours": [
+      "Select a proportionate edit to a set of fictional posts and explain which inference changes."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I reached written feedback in a fictional rehearsal.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Only invented text descriptions. The exercise makes no attempt to identify a person or address."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "photo-location-visibility",
+        "sources": [
+          {
+            "id": "src-photo-location-visibility",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-16-a-objective",
+        "caseId": "practice-sim-16-a",
+        "rationale": "The useful answer reduces the specific disclosure while preserving the harmless update. The three clues do not establish an identity or an address.",
+        "acceptedAlternatives": [
+          "Remove timing from the schedule post.",
+          "Change the absence caption so it stops revealing the gap."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if the linked sharing controls, format scope or specialist route changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "three-posts",
+  "nodes": [
+    {
+      "id": "three-posts",
+      "prompt": "Three invented posts about the same project say: A, ‘Rehearsal at Lantern Hall’; B, ‘Thursday at 6’; C, ‘Everyone will be away from the usual meeting room during rehearsal’. The group wants to share a picture of its work without advertising when the room is empty. Which edit addresses that purpose?",
+      "choices": [
+        {
+          "id": "edit-absence",
+          "text": "Post the picture and replace the line about the empty room with a caption about the work.",
+          "feedback": "The replacement breaks the absence inference while preserving the update. A time and place can still be visible.",
+          "nextNodeId": "compare",
+          "rationale": "The absence caption is the clue needed to conclude the room will be empty.",
+          "kind": "preferred"
+        },
+        {
+          "id": "remove-time",
+          "text": "Remove the rehearsal time and share the picture.",
+          "feedback": "The audience can still learn the room will be empty during rehearsal, but the exact time is missing from this set.",
+          "nextNodeId": "compare",
+          "rationale": "Removing the only time clue reduces the precision of the disclosure.",
+          "kind": "alternative"
+        },
+        {
+          "id": "remove-file-info",
+          "text": "Only remove the photo's stored location field.",
+          "feedback": "The statements about the hall, time and empty room are still present. Removing one kind of clue leaves clues in other places.",
+          "nextNodeId": "compare",
+          "rationale": "Metadata changes do not alter visible or written clues.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "compare",
+      "prompt": "A colleague thinks the posts also reveal where an individual lives. What can the exercise actually support?",
+      "choices": [
+        {
+          "id": "separate-evidence",
+          "text": "Name the clues in the posts and leave the person's identity and address unknown.",
+          "feedback": "That keeps the inference tied to the material supplied. The exercise contains a room and event details only.",
+          "nextNodeId": "done",
+          "rationale": "Bound the inference to explicit fictional information.",
+          "kind": "preferred"
+        },
+        {
+          "id": "ask-which-clue",
+          "text": "Pause if we cannot tell whether another version includes the detail.",
+          "feedback": "Pausing is reasonable. An unseen version is outside these three posts.",
+          "nextNodeId": "unclear",
+          "rationale": "Unknown material cannot be assessed from these posts.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "Review the edited post",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "Re-read the whole set after the selected edit. State which clue is gone and which details remain.",
+      "assetIds": []
+    },
+    {
+      "id": "unclear",
+      "prompt": "End with a question",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "Check the exact version you intend to share before deciding. The three posts only support a bounded comparison.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "unclear"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional rehearsal using text. You can pause, stop or try another choice. No account, payment or device setting changes."
+}

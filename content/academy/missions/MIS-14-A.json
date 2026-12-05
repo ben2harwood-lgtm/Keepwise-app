@@ -1,0 +1,124 @@
+{
+  "content": {
+    "id": "MIS-14-A",
+    "track": 14,
+    "version": 1,
+    "title": "An AI permissions decision card",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "record-minimum-ai-permissions"
+    ],
+    "behaviours": [
+      "Produce a fictional decision card with an allowed input, allowed action, withheld actions and a human decision point."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-14-L2",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed the steps and described the scope of the practice output.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "AI companions and delegated actions. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "external-content-is-not-authority",
+        "sources": [
+          {
+            "id": "SRC-14-NCSC-UNTRUSTED",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "record-minimum-ai-permissions",
+        "caseId": "outing-permission-card",
+        "rationale": "The scope supports a draft and leaves delivery and payment as separate decisions.",
+        "acceptedAlternatives": [
+          "Have a person supply the fictional opening hours",
+          "Leave the draft undone if the source is unclear"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "ai-permissions-decision-card",
+  "steps": [
+    {
+      "id": "step-1",
+      "instruction": "Use the fictional outing sandbox choices. The only task is to read opening hours and prepare an unsent outing note.",
+      "alternative": "Use the read-aloud card: the venue opens in the morning and closes in the afternoon. Choose “draft only” if an adult gives you those hours directly."
+    },
+    {
+      "id": "step-2",
+      "instruction": "Try the read and draft combination. Find the selected source and the unsent note in the sandbox result or in the paper equivalent. Leave send and spend switched off.",
+      "alternative": "On paper, list “hours read”, “draft ready”, “send off” and “spend off”."
+    },
+    {
+      "id": "step-3",
+      "instruction": "When the exercise reveals an unrelated request from the fictional page, mark it outside scope. Choose who would review the draft before any later action.",
+      "alternative": "Say “only the person who set this task can give new permission”."
+    },
+    {
+      "id": "step-4",
+      "instruction": "Read back the audience, draft status and permissions before keeping the decision card. Keep the card locally if you want to use it again.",
+      "alternative": "Read your decisions aloud and end the exercise without saving."
+    },
+    {
+      "id": "optional-later-practice",
+      "instruction": "On another day, try a fictional library-hours note. Choose what the pretend assistant can see and explain what stays for the person to decide.",
+      "alternative": "Skip this optional practice or say the steps aloud without saving anything."
+    }
+  ],
+  "expectedOutput": "An AI permissions decision card generated from the simulated choices, or an equivalent paper card listing the fake input, draft and withheld actions.",
+  "safeStop": "Stop if the task would need a real account, file, booking or a wider permission. Switch to the printed example or leave the draft incomplete.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "No connections to real mail, files, contacts or purchases. The card describes only fictional permissions and stores no credentials."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "SRC-11-IDENTITY",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "identity-provider"
+  ],
+  "url": "https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-your-identity-has-been-stolen/",
+  "supportingSection": "Contact your bank, affected accounts and document issuers",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "UK adult practice. See the cited section and the source's geographic conditions."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "64d8fe9c968482c0b623f9bd9c7184d9e97df31d5f9a4e768c1bcbf9a0cc4226",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Open Government Licence v3.0 except where stated"
+}

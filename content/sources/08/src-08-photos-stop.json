@@ -1,0 +1,34 @@
+{
+  "id": "src-08-photos-stop",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-08-l2-album-sharing-scope",
+    "cur-08-l6-member-link-and-copy-limits",
+    "sim-08-b-ordinary-photo-consent-and-copies",
+    "mis-08-b-android-album-link-review"
+  ],
+  "url": "https://support.google.com/photos/answer/6280921?co=GENIE.Platform%3DAndroid&hl=en",
+  "supportingSection": "Stop sharing an album, Turn Link sharing on & off, and Remove a collaborator. Album owners can remove members and turn off links. Earlier copies and downloads are outside that change.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Google Photos for Android, adult-owned album with sharing options already present. Desktop, external copies and other apps are outside the exercise."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "784f16d7f2f6534535b129d0b33e396d5a97eb1282721bf5215a841f20041554",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

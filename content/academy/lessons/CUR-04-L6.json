@@ -1,0 +1,270 @@
+{
+  "content": {
+    "id": "CUR-04-L6",
+    "version": 1,
+    "track": 4,
+    "title": "After responding",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "c04-read-exact-request",
+      "c04-choose-when-to-seek-help",
+      "c04-name-what-is-unknown"
+    ],
+    "behaviours": [
+      "Distinguish opening from sharing access, sending money and installing something.",
+      "Choose the first provider or official support route for the facts given.",
+      "Keep account compromise and payment recovery as open questions."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-04-L1",
+        "version": 1
+      },
+      {
+        "id": "CUR-04-L4",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The learner chose the first official route for a fictional case and recognised what remained unknown.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
+          "Adult education and referral to official UK help. Current incident handling, financial decisions and device clean-up take place outside the exercise.",
+          "Reporting routes apply only in the stated UK jurisdictions."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c04-after-link",
+        "sources": [
+          {
+            "id": "SRC-04-AFTER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-account-recovery",
+        "sources": [
+          {
+            "id": "SRC-04-AFTER",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-ACCOUNT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-bank-first",
+        "sources": [
+          {
+            "id": "SRC-04-AFTER",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-FRAUD",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-report-by-where",
+        "sources": [
+          {
+            "id": "SRC-04-REPORT",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-SCOTLAND",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-FRAUD",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-second-approach",
+        "sources": [
+          {
+            "id": "SRC-04-RECOVERY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-unexpected-support",
+        "sources": [
+          {
+            "id": "SRC-04-SUPPORT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "CUR-04-L6",
+        "version": 1
+      },
+      "inputs": [
+        "adult-role",
+        "requested-activity",
+        "en-gb"
+      ],
+      "rationale": "Use this record’s authored adult version when the learner chooses after responding. Selection uses the activity and declared locale.",
+      "fallback": "Offer the read-aloud or text-only practice. For a different audience or locale, pause and use applicable resources with an adult or facilitator."
+    },
+    "assessments": [
+      {
+        "objectiveId": "c04-read-exact-request",
+        "caseId": "c04-l6-open-only",
+        "rationale": "Only opening is reported. The case does not support an assumption of loss or account access.",
+        "acceptedAlternatives": [
+          "Choose ‘opened only’.",
+          "Ask whether any download, entry or install occurred without supplying personal material."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-choose-when-to-seek-help",
+        "caseId": "c04-l6-banking",
+        "rationale": "Contact the usual bank or payment provider promptly when card details were entered or money may be involved.",
+        "acceptedAlternatives": [
+          "Use the bank’s existing app.",
+          "Use the customer contact route on the existing card."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-name-what-is-unknown",
+        "caseId": "c04-l6-follow-up",
+        "rationale": "The provider can advise on next steps and the outcome remains open. A new fee request does not establish recovery.",
+        "acceptedAlternatives": [
+          "Leave recovery undecided.",
+          "Take unexpected recovery contact back to the known provider."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2026-12-27",
+    "reviewTrigger": "Recheck mapped sections and routes on source or provider change and by the review date. Reassess all exercises and derivatives when their source record changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-04-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Treat choices as session-only. Clear them on exit or reset. Keep any optional paper output with the adult.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "SRC-04-AFTER",
+        "url": "https://www.ncsc.gov.uk/section/respond-recover/phishing",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "UK guidance page for a real suspected phishing incident. Use outside the exercise and choose the advice matching what occurred.",
+        "free": true
+      },
+      {
+        "id": "SRC-04-ACCOUNT",
+        "url": "https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For possible account access. Read the guidance, then use the account provider’s official recovery channel.",
+        "free": true
+      },
+      {
+        "id": "SRC-04-REPORT",
+        "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official online reporting for England, Wales and Northern Ireland. For banking details or suspected loss, contact your own bank or payment provider first.",
+        "free": true
+      },
+      {
+        "id": "SRC-04-SCOTLAND",
+        "url": "https://www.scotland.police.uk/advice/cybercrime/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official Scottish cybercrime reporting guidance with an online option. Check location before choosing a route.",
+        "free": true
+      },
+      {
+        "id": "SRC-04-SUPPORT",
+        "url": "https://support.microsoft.com/en-us/support/protect-yourself-from-online-scams-and-attacks",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official Microsoft guidance for a real Windows or Microsoft warning. For another device choose the applicable official provider instead. The guidance page is free to read.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "If you already responded, you can still choose the next step. Start with the sort of action that happened. You can do that without giving this lesson any account details or message text.",
+    "If someone only opened a link and did not type details, download a file or install anything, use the NCSC phishing guidance for that case and stay alert for unusual account activity. If an account may be affected, use that provider’s official recovery route. If software was installed or device access was given, use official device support. For a work device use the usual IT support.",
+    "If you entered banking or card details, sent money or suspect bank access, contact your usual bank or payment provider immediately using the route you already know. The provider can explain options. The outcome, including whether any money can be returned, remains open.",
+    "For police reporting, use Report Fraud for England, Wales and Northern Ireland, or Police Scotland if you live in Scotland or it happened there. Read the official options for your situation. If someone contacts you later offering to recover money for a fee, stop and use your own bank route."
+  ],
+  "do": [
+    "Place the fictional case under opened only, account or device, or bank and payments. Choose the first route for that row.",
+    "If you are unsure what occurred, choose the official phishing guidance or ask a trusted person to help work out which category applies. For a real concern, leave practice and use official help without telling the exercise what happened."
+  ],
+  "output": "A route card: opened only → official phishing guidance; account or device → official account, device or work support; banking → bank first.",
+  "examples": [
+    {
+      "objectiveId": "c04-choose-when-to-seek-help",
+      "example": "A fictional adult entered only an account password on a site they no longer trust. Where should they start?",
+      "feedback": "Choose the provider’s help or account recovery route reached independently. The NCSC guidance gives the next account-specific questions."
+    },
+    {
+      "objectiveId": "c04-name-what-is-unknown",
+      "example": "A fictional adult opened a page, closed it, and says no file was downloaded, nothing was entered and nothing was installed. What is still unknown?",
+      "feedback": "There is no evidence in the case of account access or lost money. Use the opened-only section of the NCSC guidance and look for unusual activity."
+    }
+  ],
+  "activity": "A fictional shopper entered card details on a page and then stopped. A later message offers recovery for a fee. Choose the first route. A. The number from the later message. B. The shopper’s usual bank or card provider reached independently. C. Wait until someone confirms who sent the request.",
+  "feedback": "B is the first route for exposed card information. Use the bank’s own channel promptly. The bank can advise about the account and recovery options. Whether any money has moved or can be returned remains open.",
+  "actionId": null,
+  "missionId": "MIS-04-B",
+  "transcript": "After responding\n\nFictional practice. Read or listen at your pace. You can pause, skip or retry. Choose or say an option. Use the examples supplied.\n\nIf you already responded, you can still choose the next step. Start with the sort of action that happened. You can do that without giving this lesson any account details or message text.\n\nIf someone only opened a link and did not type details, download a file or install anything, use the NCSC phishing guidance for that case and stay alert for unusual account activity. If an account may be affected, use that provider’s official recovery route. If software was installed or device access was given, use official device support. For a work device use the usual IT support.\n\nIf you entered banking or card details, sent money or suspect bank access, contact your usual bank or payment provider immediately using the route you already know. The provider can explain options. The outcome, including whether any money can be returned, remains open.\n\nFor police reporting, use Report Fraud for England, Wales and Northern Ireland, or Police Scotland if you live in Scotland or it happened there. Read the official options for your situation. If someone contacts you later offering to recover money for a fee, stop and use your own bank route.\n\nTry it. A fictional shopper entered card details on a page and then stopped. A later message offers recovery for a fee. Choose the first route. A. The number from the later message. B. The shopper’s usual bank or card provider reached independently. C. Wait until someone confirms who sent the request.\n\nPause here to choose.\n\nFeedback. B is the first route for exposed card information. Use the bank’s own channel promptly. The bank can advise about the account and recovery options. Whether any money has moved or can be returned remains open.\n\nAnother example. A fictional adult entered only an account password on a site they no longer trust. Where should they start? Pause here. Choose the provider’s help or account recovery route reached independently. The NCSC guidance gives the next account-specific questions.\n\nAnother example. A fictional adult opened a page, closed it, and says no file was downloaded, nothing was entered and nothing was installed. What is still unknown? Pause here. There is no evidence in the case of account access or lost money. Use the opened-only section of the NCSC guidance and look for unusual activity.\n\nPlace the fictional case under opened only, account or device, or bank and payments. Choose the first route for that row.\n\nIf you are unsure what occurred, choose the official phishing guidance or ask a trusted person to help work out which category applies. For a real concern, leave practice and use official help without telling the exercise what happened.\n\nTake away. A route card: opened only → official phishing guidance; account or device → official account, device or work support; banking → bank first.\n\nShort read. What happened? Choose the right provider. For card details or money, use your bank first. You can ask for help without explaining anything here.",
+  "print": "After responding\n\nCUR-04-L6 · v1 · 27 November 2026\n\nFictional practice. Cover the feedback until you have chosen.\n\nShort read. What happened? Choose the right provider. For card details or money, use your bank first. You can ask for help without explaining anything here.\n\nIf you already responded, you can still choose the next step. Start with the sort of action that happened. You can do that without giving this lesson any account details or message text.\n\nIf someone only opened a link and did not type details, download a file or install anything, use the NCSC phishing guidance for that case and stay alert for unusual account activity. If an account may be affected, use that provider’s official recovery route. If software was installed or device access was given, use official device support. For a work device use the usual IT support.\n\nIf you entered banking or card details, sent money or suspect bank access, contact your usual bank or payment provider immediately using the route you already know. The provider can explain options. The outcome, including whether any money can be returned, remains open.\n\nFor police reporting, use Report Fraud for England, Wales and Northern Ireland, or Police Scotland if you live in Scotland or it happened there. Read the official options for your situation. If someone contacts you later offering to recover money for a fee, stop and use your own bank route.\n\nActivity. A fictional shopper entered card details on a page and then stopped. A later message offers recovery for a fee. Choose the first route. A. The number from the later message. B. The shopper’s usual bank or card provider reached independently. C. Wait until someone confirms who sent the request.\n\nPlace the fictional case under opened only, account or device, or bank and payments. Choose the first route for that row.\n\nIf you are unsure what occurred, choose the official phishing guidance or ask a trusted person to help work out which category applies. For a real concern, leave practice and use official help without telling the exercise what happened.\n\nAnother example. A fictional adult entered only an account password on a site they no longer trust. Where should they start?\n\nAnother example. A fictional adult opened a page, closed it, and says no file was downloaded, nothing was entered and nothing was installed. What is still unknown?\n\nFeedback. B is the first route for exposed card information. Use the bank’s own channel promptly. The bank can advise about the account and recovery options. Whether any money has moved or can be returned remains open.\n\nChoose the provider’s help or account recovery route reached independently. The NCSC guidance gives the next account-specific questions.\n\nThere is no evidence in the case of account access or lost money. Use the opened-only section of the NCSC guidance and look for unusual activity.\n\nTake away. A route card: opened only → official phishing guidance; account or device → official account, device or work support; banking → bank first.\n\nNext practice. Trusted routes preparation.\n\nFor corrections, use the current version of this activity."
+}

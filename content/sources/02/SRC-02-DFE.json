@@ -1,0 +1,32 @@
+{
+  "id": "SRC-02-DFE",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "AI-USE-MINIMISE-IDENTIFIERS",
+    "AI-USE-ACCOUNTABLE-EXPERTISE",
+    "AI-SCHOOL-TASK-PERMISSION"
+  ],
+  "url": "https://www.gov.uk/government/publications/generative-artificial-intelligence-in-education/generative-artificial-intelligence-ai-in-education",
+  "supportingSection": "Department for Education. Understanding the limitations of generative AI, Homework and other unsupervised study, and Data privacy.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2025-08-12",
+  "applicability": [
+    {
+      "platform": "browser",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "DfE guidance applies to England. Consult the applicable school or assessment centre about the actual task."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "0191ee99dc517d4e13a30591760c6b56dd09be39a0d6b54a6c4a744e27af19ff",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Open Government Licence v3.0 except where otherwise stated. Linked reference."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "SRC-14-OPENAI-DATA",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "training-is-separate"
+  ],
+  "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+  "supportingSection": "Find your data controls, what happens to saved chats and managed workspaces. Model-improvement choices and stored conversations are separate. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for chatgpt. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "3bff427ef278fb04d10f1a3e165d7df142031ea4d44e5dd3629c484ff8b55f49",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

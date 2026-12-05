@@ -1,0 +1,285 @@
+{
+  "content": {
+    "id": "SIM-07-C",
+    "version": 1,
+    "track": 7,
+    "title": "The usual phone is missing",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "T07-missing-phone-route"
+    ],
+    "behaviours": [
+      "Identify which recovery option works without the missing phone.",
+      "Keep credentials and recovery codes out of conversations.",
+      "Preserve uncertainty and select official help when no accessible option is known."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "The learner identified a feasible official route or a reason to stop. No reset, sharing, deletion or device change occurred.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "apple-account",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Personal accounts only. Use the provider's instructions for the device and recovery options actually available."
+        ]
+      },
+      {
+        "platform": "account-services",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Teen editorial range roughly 14–17. Fictional practice only. Account ownership and permissions stay with the actual owner."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "apple-recovery-options",
+        "sources": [
+          {
+            "id": "SRC-07-APPLE-RECOVERY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "apple-recovery-delay",
+        "sources": [
+          {
+            "id": "SRC-07-APPLE-RECOVERY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "keep-account-secrets-private",
+        "sources": [
+          {
+            "id": "SRC-07-APPLE-REQUEST",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "track-07-manual-choice",
+        "version": 1
+      },
+      "inputs": [
+        "learner-role",
+        "discussion-format"
+      ],
+      "rationale": "Teen practice following a recovery dependency with an adult owner available when needed.",
+      "fallback": "Use the one-card summary or ask a trusted adult to talk through a pretend account. A real missing device belongs with the owner and official support."
+    },
+    "assessments": [
+      {
+        "objectiveId": "T07-missing-phone-route",
+        "caseId": "T07-phone-dependency",
+        "rationale": "A recovery option must be reachable without the missing device. If the available factors are unknown, leave access unresolved.",
+        "acceptedAlternatives": [
+          "Use another trusted device the owner controls, where supported.",
+          "Consider an accessible documented recovery factor.",
+          "Find official recovery guidance and ask for help if nothing accessible is known."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "Keep out of customer delivery until required subject, education, privacy, accessibility and publication reviews and release decisions are recorded."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck after a source, provider option, audience or support route change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear this learning session to discard choices. Keep separate any copy you explicitly export. Delete exported files on the device where you saved them.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "apple-recovery-help",
+        "url": "https://support.apple.com/en-gb/102656",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Apple Account only. Open the official recovery guidance separately if recovery factors are unavailable. The guidance is free to read.",
+        "free": true
+      },
+      {
+        "id": "apple-account-help",
+        "url": "https://support.apple.com/en-gb/102568",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For a real unexpected Apple Account request, use the article's official support channel found independently. Keep account secrets and messages out of learning.",
+        "free": true
+      }
+    ]
+  },
+  "startNodeId": "missing",
+  "nodes": [
+    {
+      "id": "missing",
+      "prompt": "Fictional Apple Account case. A phone normally receives sign-in prompts and is now unavailable. Another device may already be trusted, but its status is unclear. What would you work out first?",
+      "choices": [
+        {
+          "id": "trusted-device",
+          "text": "Check whether the owner has another trusted device they can reach.",
+          "feedback": "That is a useful first question. Another device has to be reachable and already trusted for this route.",
+          "nextNodeId": "available",
+          "rationale": "The owner can use provider instructions to establish which routes are available.",
+          "kind": "preferred"
+        },
+        {
+          "id": "other-factor",
+          "text": "Read which official recovery option works without the phone.",
+          "feedback": "That includes options the owner previously set up and can still access.",
+          "nextNodeId": "available",
+          "rationale": "Provider documentation describes alternatives with different prerequisites.",
+          "kind": "alternative"
+        },
+        {
+          "id": "share-secret",
+          "text": "Let someone else handle it using the owner's recovery secret.",
+          "feedback": "Keep the recovery secret with its owner. Another person can help read the official guide without taking over the account.",
+          "nextNodeId": "repair",
+          "rationale": "Sharing the secret gives away control and does not establish which factor is available.",
+          "kind": "repair"
+        },
+        {
+          "id": "wait",
+          "text": "Stop for now and ask a trusted adult to help read the official guidance.",
+          "feedback": "That gives you time and a dependable route without making an account change.",
+          "nextNodeId": "help",
+          "rationale": "It is appropriate to defer with no known accessible factor.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "repair",
+      "prompt": "The owner has shared nothing in this practice. Try a next step that keeps control with the owner.",
+      "choices": [
+        {
+          "id": "ask-owner",
+          "text": "Read the official guidance with the owner and check reachable options.",
+          "feedback": "Good repair. Help can mean reading a step with someone.",
+          "nextNodeId": "available",
+          "rationale": "The owner can identify feasible recovery factors privately.",
+          "kind": "repair"
+        },
+        {
+          "id": "pause",
+          "text": "Leave the account unchanged and ask for help.",
+          "feedback": "You can stop and use the provider's official recovery guidance.",
+          "nextNodeId": "help",
+          "rationale": "A pause avoids an uncertain or unauthorised change.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "available",
+      "prompt": "The owner has two possibilities. One is another device that the provider already trusts and the owner can reach. Another is an option that only goes to the missing phone. Compare them.",
+      "choices": [
+        {
+          "id": "reachable",
+          "text": "Name the reachable trusted device and use the official instructions in principle.",
+          "feedback": "That option can be attempted by the owner because the story says the device is trusted and reachable. It gives no promise of success.",
+          "nextNodeId": "complete",
+          "rationale": "The chosen route has a supplied prerequisite without needing the missing phone.",
+          "kind": "preferred"
+        },
+        {
+          "id": "unknown",
+          "text": "If we cannot confirm the other device, leave recovery unresolved.",
+          "feedback": "That is reasonable when no factor can be confirmed. Follow the provider's official recovery guidance if needed.",
+          "nextNodeId": "unclear",
+          "rationale": "A missing prerequisite should stay visible. Formal recovery can take time.",
+          "kind": "uncertain"
+        },
+        {
+          "id": "missing-only",
+          "text": "Count the option that needs the missing phone as available.",
+          "feedback": "That option depends on the very thing the owner cannot reach. Keep it pending and find documented alternatives.",
+          "nextNodeId": "unclear",
+          "rationale": "An unavailable factor cannot support a readiness claim.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "complete",
+      "prompt": "Practice complete.",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You found one route the fictional owner could try with the official guide. Keep the outcome open until the real owner can actually use it.",
+      "assetIds": []
+    },
+    {
+      "id": "unclear",
+      "prompt": "There is no confirmed route yet.",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "An unavailable or unknown factor is a reason to pause. Look up the official recovery options with the owner. Apple says its account recovery process can take several days or more.",
+      "assetIds": []
+    },
+    {
+      "id": "help",
+      "prompt": "Pause and get help.",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "Ask a trusted adult or the account owner for support and use the provider's independently found guidance. Keep credentials private.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "complete",
+    "unclear",
+    "help"
+  ],
+  "maxDepth": 3,
+  "replay": "allowed",
+  "notice": "Fictional missing phone. Read aloud, pause or skip to this takeaway. Check which official recovery option the owner could still reach without the phone. Leave secrets with the owner."
+}

@@ -1,0 +1,123 @@
+{
+  "content": {
+    "id": "MIS-09-B",
+    "version": 1,
+    "track": 9,
+    "title": "Adult commitment check",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "mis-09-b-revise-adult-commitment"
+    ],
+    "behaviours": [
+      "Review one adult action and agree a revised adult commitment in the existing family agreement."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Adult-confirmed action. A completion mark records the adult’s report of their own step.",
+    "ageBands": [
+      "5-10",
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "mis-09-b-adult-modelling-and-revision",
+        "sources": [
+          {
+            "id": "src-09-family-media",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "mis-09-b-revise-adult-commitment",
+        "caseId": "mis-09-b-practice",
+        "rationale": "The adult takes responsibility for an action they can actually follow. The family can keep an appropriate exception or leave the commitment open.",
+        "acceptedAlternatives": [
+          "Keep the existing adult promise if it already works.",
+          "Pause and offer another time to talk."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Use session-only rehearsal. Clear any optional paper or offline copy when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "action.family-agreement.all",
+  "steps": [
+    {
+      "id": "start",
+      "instruction": "Open the existing printable family agreement or use a blank sheet. Choose one adult commitment category: quiet alerts, shared charging, or model a stopping point. Ask if this is still useful and give everyone a choice to pass.",
+      "alternative": "Try it with the sample commitment 'Adult uses the shared charging spot during dinner.'"
+    },
+    {
+      "id": "review",
+      "instruction": "The adult says what they did and which exception they needed. Ask aloud what made the agreement easier to follow. Avoid naming or recording any child’s statements.",
+      "alternative": null
+    },
+    {
+      "id": "adjust",
+      "instruction": "Choose one realistic adult action and one ordinary exception if needed. For example, the adult keeps an expected work call available and puts the phone back after the call.",
+      "alternative": null
+    },
+    {
+      "id": "agree",
+      "instruction": "Use the family agreement’s adult commitment line. Keep only the broad commitment and a review date. Share the agreed rule at home only if everyone is comfortable.",
+      "alternative": null
+    },
+    {
+      "id": "confirm",
+      "instruction": "The adult confirms their own choice in the agreement. If it is still hard to choose, keep the decision open and offer another time to talk.",
+      "alternative": null
+    }
+  ],
+  "expectedOutput": "One adult modelling commitment in the existing agreement and a date to review it.",
+  "safeStop": "Pause if anyone wants to stop, or when a necessary work, care or accessibility exception is unresolved. Leave the current agreement in place until a workable update is agreed.",
+  "evidence": "adult-confirmed",
+  "checkId": null,
+  "privacyBoundary": "Store the broad adult commitment and review date only in the chosen local or paper agreement. Leave child statements, names and incident details out."
+}

@@ -1,0 +1,217 @@
+{
+  "content": {
+    "id": "SIM-05-A",
+    "version": 1,
+    "track": 5,
+    "title": "New gaming friend asks for secrecy",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "choose-support-under-pressure"
+    ],
+    "behaviours": [
+      "You recognised the pressure and practised a boundary that leaves the account’s identity open."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Examples for ages 14–17. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-05-a-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-05-UKCIS-RELATIONSHIPS",
+            "version": 1
+          },
+          {
+            "id": "SRC-05-NSPCC-LISTENING",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "choose-support-under-pressure",
+        "caseId": "sim-05-a-practice",
+        "rationale": "You recognised the pressure and practised a boundary that leaves the account’s identity open.",
+        "acceptedAlternatives": [
+          "Pause and choose a trusted adult role",
+          "Keep the fictional conversation in the group space"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing.",
+      "Specialist review is required before reusing the held grooming scenario or writing case-specific routing."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "prompt": "In a made-up game, a new teammate offers to share tips in a private chat. They ask the player to keep the move from adults and say it is a condition for joining the team again.",
+      "choices": [
+        {
+          "id": "agree",
+          "text": "Agree to the private chat and the condition",
+          "feedback": "Agreeing here leaves the secrecy condition in place. Try a choice that gives the player more time.",
+          "nextNodeId": "try-again",
+          "rationale": "Complying accepts the pressure condition.",
+          "kind": "repair"
+        },
+        {
+          "id": "challenge",
+          "text": "Demand an explanation alone in private",
+          "feedback": "That moves the decision into the private chat the teammate proposed. You can leave their motive uncertain and choose support.",
+          "nextNodeId": "try-again",
+          "rationale": "A private confrontation pressures the player to settle the other person’s motive.",
+          "kind": "repair"
+        },
+        {
+          "id": "pause",
+          "text": "Pause and choose a trusted adult role",
+          "feedback": "You made room for help while leaving the identity and motive unanswered.",
+          "nextNodeId": "support-stop",
+          "rationale": "The response recognises the new condition and offers a route to support.",
+          "kind": "preferred"
+        },
+        {
+          "id": "keep-public",
+          "text": "Keep the fictional conversation in the group space",
+          "feedback": "You gave the player a boundary to use. They can still ask someone for company.",
+          "nextNodeId": "practice-done",
+          "rationale": "The player can decline the move and keep their options open.",
+          "kind": "alternative"
+        },
+        {
+          "id": "share-details",
+          "text": "Offer a personal contact detail so the teammate stays friendly",
+          "feedback": "Personal details are outside the exercise. The player can end the choice without sending anything.",
+          "nextNodeId": "try-again",
+          "rationale": "Sharing details increases the audience without resolving the pressure.",
+          "kind": "repair"
+        },
+        {
+          "id": "skip",
+          "text": "Skip or try a neutral choice on paper",
+          "feedback": "Optional paper example: a group asks to use your drawing. Practise ‘I’ll decide later’ or pass.",
+          "nextNodeId": "pause-stop",
+          "rationale": "The learner can stop or rehearse a neutral boundary without giving details.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "try-again",
+      "prompt": "The player wants a different next move. Pick one.",
+      "choices": [
+        {
+          "id": "repair",
+          "text": "Decline the move and choose a trusted adult role",
+          "feedback": "You chose a boundary and a source of support.",
+          "nextNodeId": "support-stop",
+          "rationale": "The repair restores room for a separate decision or a supportive choice.",
+          "kind": "alternative"
+        },
+        {
+          "id": "leave-open",
+          "text": "Leave the exercise here",
+          "feedback": "You can leave the choice open and end the practice.",
+          "nextNodeId": "pause-stop",
+          "rationale": "Stopping is available after a wrong turn.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "practice-done",
+      "prompt": "End the rehearsal",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You recognised the pressure and practised a boundary that leaves the account’s identity open.",
+      "assetIds": []
+    },
+    {
+      "id": "pause-stop",
+      "prompt": "Pause or leave",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "The player’s decision and the account’s identity can stay open. No contact detail or message is needed.",
+      "assetIds": []
+    },
+    {
+      "id": "support-stop",
+      "prompt": "End at the support choice",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "You chose a person or an official support category in the fictional example. The rehearsal ends here.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "practice-done",
+    "pause-stop",
+    "support-stop"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional pressure about a private conversation. You can skip or try a paper example."
+}

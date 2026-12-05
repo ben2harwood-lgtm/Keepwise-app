@@ -1,0 +1,31 @@
+{
+  "id": "SRC-14-OPENAI-APPS",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "disconnect-has-limits"
+  ],
+  "url": "https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt",
+  "supportingSection": "Disconnecting apps: future access and separately managed past conversations, files, memories and the provider’s own account controls. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for chatgpt. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "8dc9e447e6af7ff45f0bf5d21a5ebcfe8128ba0389612ccaf66549c985716f06",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

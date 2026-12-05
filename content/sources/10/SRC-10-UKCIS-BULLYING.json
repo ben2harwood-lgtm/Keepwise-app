@@ -1,0 +1,36 @@
+{
+  "id": "SRC-10-UKCIS-BULLYING",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "cur-10-l1-pre-teen-basis",
+    "cur-10-l2-pre-teen-basis",
+    "cur-10-l3-teen-basis",
+    "cur-10-l5-teen-basis",
+    "sim-10-a-pre-teen-basis",
+    "sim-10-b-teen-basis",
+    "sim-10-c-teen-basis",
+    "mis-10-b-pre-teen-basis",
+    "mis-10-b-teen-basis"
+  ],
+  "url": "https://assets.publishing.service.gov.uk/media/5efa05b4e90e075c5492d58c/UKCIS_Education_for_a_Connected_World_.pdf",
+  "supportingSection": "2020 edition, Online bullying, pp. 22–24. Author's evidence summary: The age-stage outcomes cover impact, routes to help, bystander choices and supportive action without blame. No legal, evidence capture or alignment claims carried over.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2020-06-30",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "3db373149a73d16dd0e6227864de9f1a8e264e4ab77f7b74f959b31a9fd66055",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Source consulted for factual support. Practice copy is original. No source text or media reproduced."
+}

@@ -1,0 +1,131 @@
+{
+  "content": {
+    "id": "CUR-09-L4",
+    "version": 1,
+    "track": 9,
+    "title": "Understand feeds and comparison",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-09-l4-interpret-feed-cues"
+    ],
+    "behaviours": [
+      "Distinguish a recommendation cue, advertising disclosure and edited presentation in a fictional feed."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "youtube-web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Applies to the specific YouTube behaviour discussed. No reporting or live feed use in the exercise."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-09-l4-recommendations-use-signals",
+        "sources": [
+          {
+            "id": "src-09-recommendations",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "cur-09-l4-advertising-disclosure-cue",
+        "sources": [
+          {
+            "id": "src-09-ads",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-09-l4-interpret-feed-cues",
+        "caseId": "cur-09-l4-practice",
+        "rationale": "Suggested signals curation. Ad signals commercial intent. The friend’s card shows a selected piece of their day, and the description gives no basis for a firm claim about any commercial relationship. Keeping the useful card, skipping or pausing all fit different goals.",
+        "acceptedAlternatives": [
+          "Pause before drawing a conclusion from a missing label or a very short clip."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A feed can mix posts from people you follow, recommendations and ads. YouTube says signals such as viewing and engagement help personalise suggestions. A recommendation says something about what a system chose to show at that moment.",
+    "Creators choose what to record and what to leave out. An edited clip can be useful and still show only a selected moment. An upfront ad label is a cue that the post has a commercial purpose. If the reason for a post remains unclear, you can leave it open.",
+    "Choose how to use the feed. Keep a helpful tutorial, skip an upsetting comparison, select less of a topic if the platform offers that control, or take a break without addressing the creator."
+  ],
+  "do": [
+    "Read the three fictional feed cards and look for the reason each might appear.",
+    "Label what you can see and what you cannot infer from each card.",
+    "Pick one feed action that suits your purpose without involving another person."
+  ],
+  "output": "Three feed cues explained and one optional way to change what you pay attention to.",
+  "examples": [
+    {
+      "objectiveId": "cur-09-l4-interpret-feed-cues",
+      "example": "The feed shows a short clip marked Ad about a spotless model-making bench.",
+      "feedback": "The label gives a reason to consider the sales purpose. The view shows what was selected for the frame and gives little evidence about the bench the rest of the day."
+    }
+  ],
+  "activity": "One card says 'Suggested for you' above an edited sports highlights reel. One starts 'Ad' and shows kit. One is a friend’s project update with no ad label. What can you tell, what is uncertain, and which would you keep watching?",
+  "feedback": "Suggested signals curation. Ad signals commercial intent. The friend’s card shows a selected piece of their day, and the description gives no basis for a firm claim about any commercial relationship. Keeping the useful card, skipping or pausing all fit different goals.",
+  "actionId": null,
+  "missionId": "MIS-09-A",
+  "transcript": "Understand feeds and comparison\n\nA feed can mix posts from people you follow, recommendations and ads. YouTube says signals such as viewing and engagement help personalise suggestions. A recommendation says something about what a system chose to show at that moment.\n\nCreators choose what to record and what to leave out. An edited clip can be useful and still show only a selected moment. An upfront ad label is a cue that the post has a commercial purpose. If the reason for a post remains unclear, you can leave it open.\n\nChoose how to use the feed. Keep a helpful tutorial, skip an upsetting comparison, select less of a topic if the platform offers that control, or take a break without addressing the creator.\n\nThe feed shows a short clip marked Ad about a spotless model-making bench.\nThe label gives a reason to consider the sales purpose. The view shows what was selected for the frame and gives little evidence about the bench the rest of the day.\n\nOne card says 'Suggested for you' above an edited sports highlights reel. One starts 'Ad' and shows kit. One is a friend’s project update with no ad label. What can you tell, what is uncertain, and which would you keep watching?\n\nSuggested signals curation. Ad signals commercial intent. The friend’s card shows a selected piece of their day, and the description gives no basis for a firm claim about any commercial relationship. Keeping the useful card, skipping or pausing all fit different goals.\n\nTry it this way.\n\nRead the three fictional feed cards and look for the reason each might appear.\n\nLabel what you can see and what you cannot infer from each card.\n\nPick one feed action that suits your purpose without involving another person.\n\nThree feed cues explained and one optional way to change what you pay attention to.",
+  "print": "Understand feeds and comparison\n\nA feed can mix posts from people you follow, recommendations and ads. YouTube says signals such as viewing and engagement help personalise suggestions. A recommendation says something about what a system chose to show at that moment.\n\nCreators choose what to record and what to leave out. An edited clip can be useful and still show only a selected moment. An upfront ad label is a cue that the post has a commercial purpose. If the reason for a post remains unclear, you can leave it open.\n\nChoose how to use the feed. Keep a helpful tutorial, skip an upsetting comparison, select less of a topic if the platform offers that control, or take a break without addressing the creator.\n\nPractice example\n\nThe feed shows a short clip marked Ad about a spotless model-making bench.\nThe label gives a reason to consider the sales purpose. The view shows what was selected for the frame and gives little evidence about the bench the rest of the day.\n\nOne card says 'Suggested for you' above an edited sports highlights reel. One starts 'Ad' and shows kit. One is a friend’s project update with no ad label. What can you tell, what is uncertain, and which would you keep watching?\n\nCompare your choice\n\nSuggested signals curation. Ad signals commercial intent. The friend’s card shows a selected piece of their day, and the description gives no basis for a firm claim about any commercial relationship. Keeping the useful card, skipping or pausing all fit different goals.\n\n1. Read the three fictional feed cards and look for the reason each might appear.\n2. Label what you can see and what you cannot infer from each card.\n3. Pick one feed action that suits your purpose without involving another person.\n\nThree feed cues explained and one optional way to change what you pay attention to."
+}

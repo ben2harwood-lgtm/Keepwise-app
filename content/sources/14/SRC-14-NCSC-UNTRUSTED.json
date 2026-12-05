@@ -1,0 +1,31 @@
+{
+  "id": "SRC-14-NCSC-UNTRUSTED",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "external-content-is-not-authority"
+  ],
+  "url": "https://www.ncsc.gov.uk/paper/understanding-adversarial-attacks-against-machine-learning-and-ai",
+  "supportingSection": "LLM input manipulation: indirect prompt injection and untrusted external inputs. Concept only. Example, authority rules and permission labels are fictional. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for web. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "5afeecbbbfa0acd377005723285388410bf4033d3fcc0077816cae538a69a734",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

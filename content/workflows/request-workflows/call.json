@@ -1,0 +1,94 @@
+{
+  "id": "call",
+  "capabilityId": "KW014",
+  "version": 1,
+  "title": "Check a phone call",
+  "status": "draft",
+  "sources": [
+    {
+      "id": "h3-take-five-impersonation",
+      "version": 1
+    }
+  ],
+  "firstStepId": "request",
+  "scope": "Choose the request and plan a separate callback. Keep the caller’s number and anything said on the call outside the guide.",
+  "steps": [
+    {
+      "id": "request",
+      "prompt": "What does the caller ask you to do?",
+      "choices": [
+        {
+          "id": "money",
+          "label": "Move money or make a payment",
+          "nextStepId": "caller"
+        },
+        {
+          "id": "information",
+          "label": "Read out a code or give account details",
+          "nextStepId": "caller"
+        },
+        {
+          "id": "access",
+          "label": "Install something or give them access to a device",
+          "nextStepId": "caller"
+        },
+        {
+          "id": "unclear",
+          "label": "I don’t know what they are asking for",
+          "nextStepId": "pause"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "caller",
+      "prompt": "Who does the caller say they are?",
+      "choices": [
+        {
+          "id": "organisation",
+          "label": "A bank, company or public body",
+          "nextStepId": "organisation-callback"
+        },
+        {
+          "id": "known-person",
+          "label": "A friend or family member",
+          "nextStepId": "personal-callback"
+        },
+        {
+          "id": "uncertain",
+          "label": "I don’t have a clear answer",
+          "nextStepId": "pause"
+        }
+      ],
+      "guidance": "End the call first. Treat the displayed number and a recognisable voice as clues only.",
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "organisation-callback",
+      "prompt": "Call through a number you find yourself",
+      "choices": [],
+      "guidance": "Look in the app or paperwork you normally use, on the back of your card for a bank, or in the organisation’s official directory. Ask whether it made that request. Keep codes, account details and device access to yourself during the check.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "personal-callback",
+      "prompt": "Call the person using your existing contact",
+      "choices": [],
+      "guidance": "Start a new call using the number you already had before this conversation. If they don’t answer, wait or ask a mutual contact you already know how to reach, without sharing private details from the call.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "pause",
+      "prompt": "End the call and leave the request open",
+      "choices": [],
+      "guidance": "Give yourself time to identify the request through a trusted route. Avoid calling back a number given by the caller or using links sent during the call.",
+      "completion": "pause",
+      "actionId": null
+    }
+  ]
+}

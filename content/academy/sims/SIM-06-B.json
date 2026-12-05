@@ -1,0 +1,207 @@
+{
+  "content": {
+    "id": "SIM-06-B",
+    "version": 1,
+    "track": 6,
+    "title": "Group chat pile-on",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-06-b-avoid-amplifying"
+    ],
+    "behaviours": [
+      "Choose a proportionate action that avoids circulating a fictional harmful item."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Practised a decision in a fictional story. The exercise makes no account changes.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-06-b-provider-report-and-support",
+        "sources": [
+          {
+            "id": "src-06-discord-report",
+            "version": 1
+          },
+          {
+            "id": "src-06-childline",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-06-b-avoid-amplifying",
+        "caseId": "sim-06-b-practice",
+        "rationale": "Stepping away, private support and the appropriate official report route can each avoid circulation.",
+        "acceptedAlternatives": [
+          "Leave quietly.",
+          "Pause and ask a trusted adult.",
+          "Choose private support or the relevant official report route."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "A7 / G-REVIEWER: held for a named, qualified safeguarding reviewer and publication approval."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "childline",
+        "url": "https://www.childline.org.uk/get-support/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "UK young people who want support about something real.",
+        "free": true
+      }
+    ]
+  },
+  "startNodeId": "group",
+  "nodes": [
+    {
+      "id": "group",
+      "prompt": "A fictional group wants everyone to forward a harmful item about someone in the group. The item is omitted. You can leave this practice at any point. What could the character do?",
+      "choices": [
+        {
+          "id": "amplify",
+          "text": "Forward it to the next group.",
+          "feedback": "Forwarding gives the item another audience. The character can change course by stepping away without sending anything.",
+          "nextNodeId": "repair",
+          "rationale": "Avoid increasing the audience.",
+          "kind": "repair"
+        },
+        {
+          "id": "step-away",
+          "text": "Leave quietly without forwarding.",
+          "feedback": "Leaving is a valid first step. The character can seek support separately if they want it.",
+          "nextNodeId": "left",
+          "rationale": "A low-pressure private exit avoids circulation.",
+          "kind": "alternative"
+        },
+        {
+          "id": "support",
+          "text": "Check in with the person privately and ask what would help.",
+          "feedback": "This can offer support without repeating the item. Respect their preference about replying.",
+          "nextNodeId": "supported",
+          "rationale": "Private, optional support preserves the person’s choice.",
+          "kind": "preferred"
+        },
+        {
+          "id": "report",
+          "text": "Use the platform’s official report route without forwarding.",
+          "feedback": "A directly relevant report is an option if the character can find the route. A moderator decides the outcome.",
+          "nextNodeId": "supported",
+          "rationale": "Use the original platform context and avoid circulation.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "repair",
+      "prompt": "You can still pause. What is one step that avoids spreading the item?",
+      "choices": [
+        {
+          "id": "leave",
+          "text": "Stop and leave the group.",
+          "feedback": "The item stays out of a new audience.",
+          "nextNodeId": "left",
+          "rationale": "Stopping prevents further circulation by this character.",
+          "kind": "alternative"
+        },
+        {
+          "id": "ask",
+          "text": "Step away and ask a trusted adult for help.",
+          "feedback": "You can ask for help without sending the item into another chat.",
+          "nextNodeId": "help",
+          "rationale": "Adult support is appropriate when the person wants help deciding.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "left",
+      "prompt": "The character left",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "Leaving stopped their participation and did not decide what happened elsewhere.",
+      "assetIds": []
+    },
+    {
+      "id": "supported",
+      "prompt": "A proportionate option chosen",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "The character chose private support or a relevant official route while keeping the item out of a new audience.",
+      "assetIds": []
+    },
+    {
+      "id": "help",
+      "prompt": "Pause for support",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "The character stopped practice and chose to ask a trusted adult. UK young people can also find support through Childline.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "left",
+    "supported",
+    "help"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "This held practice is about group pressure. The fictional item is omitted. Skip it or use the neutral invitation rehearsal."
+}

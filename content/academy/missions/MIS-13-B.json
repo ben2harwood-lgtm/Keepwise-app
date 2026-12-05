@@ -1,0 +1,146 @@
+{
+  "content": {
+    "id": "MIS-13-B",
+    "track": 13,
+    "version": 1,
+    "title": "A first-opportunity verification plan",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "compose-independent-opportunity-plan"
+    ],
+    "behaviours": [
+      "Build an independent checking plan and identify what would stop or leave a fictional opportunity pending."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-13-L2",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed the steps and described the scope of the practice output.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Creating and earning online. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "check-opportunity-independently",
+        "sources": [
+          {
+            "id": "SRC-13-MONEYHELPER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "upfront-fee-risk",
+        "sources": [
+          {
+            "id": "SRC-13-REPORT-FRAUD",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "decline-payment-forwarding",
+        "sources": [
+          {
+            "id": "SRC-13-NCA",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "compose-independent-opportunity-plan",
+        "caseId": "catalogue-offer-plan",
+        "rationale": "Verifying the organisation and checking whether the organisation issued the offer are distinct steps.",
+        "acceptedAlternatives": [
+          "Have a trusted person help inspect the fictional terms",
+          "Decline outright without making contact"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "help-13-report-fraud",
+        "url": "https://www.reportfraud.police.uk/recruitment-scams/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Official UK police recruitment-fraud guidance. If money has already moved, contact the bank promptly through an independently known number.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "first-opportunity-plan",
+  "steps": [
+    {
+      "id": "step-1",
+      "instruction": "Use this example: a catalogue-editing job asks for two sample captions and later introduces a fee. State the first ask and the changed ask.",
+      "alternative": "Read aloud: “They asked for editing, then asked me to pay.”"
+    },
+    {
+      "id": "step-2",
+      "instruction": "Name the source you would find separately. Write two questions: does the organisation know the recruiter, and does the exact role and fee appear in terms it issued?",
+      "alternative": "Use the supplied labels “company jobs page” and “published switchboard”. No live search is necessary."
+    },
+    {
+      "id": "step-3",
+      "instruction": "Add a decline for any request to use your account, handle other people’s funds or pay an unexpected fee. Name a trusted person by role, such as friend or trusted adult.",
+      "alternative": "Say “I will leave it pending until I can check the source. I will not use my account to move their money.”"
+    },
+    {
+      "id": "step-4",
+      "instruction": "Label the exercise status as “plan prepared”. If the separate source cannot confirm the offer, leave it pending or decline it.",
+      "alternative": "Read back one source and one condition that would stop the process."
+    }
+  ],
+  "expectedOutput": "A fictional first-opportunity plan with a separate source, two questions, a stop condition and an unresolved status if evidence is missing.",
+  "safeStop": "Stop before entering real banking or application details, replying, paying or forwarding money. In a real case where money has moved, use your bank’s own contact route promptly.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Keep only choices from the supplied example or a locally held paper card. The mission collects no messages, screenshots, account details or identities."
+}

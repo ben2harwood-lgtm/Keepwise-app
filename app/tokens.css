@@ -1,0 +1,348 @@
+/* ============================================================
+   KEEPWISE DESIGN TOKENS: "LIQUID GLASS"
+   Chosen by Ben on 5 Dec 2026 (direction 1 of 5).
+   Frosted, layered panels over soft green and warm light.
+   Light and dark ("Night Forest") follow the device setting.
+   <html data-theme="light"> or "dark" pins one mode.
+
+   Rules:
+   - Components use only the semantic --kw-* tokens below, never
+     raw hex, rgb() or the primitives in section 1.
+   - The legacy names in section 5 (--canvas, --ink, --cedar...)
+     exist so pages written before the tokens restyle without
+     edits. New code uses --kw-* names.
+   - Spec: docs/design/DESIGN-SYSTEM.md
+   ============================================================ */
+
+:root {
+  /* ---------- 1. Primitives (do not use directly) ---------- */
+  --kw-forest-950: #0a0f0d;
+  --kw-forest-900: #0f1613;
+  --kw-forest-850: #17201c;
+  --kw-forest-800: #0f3b2e;
+  --kw-forest-700: #16483d;
+  --kw-forest-600: #1a5c45;
+  --kw-forest-500: #2e6b55;
+  --kw-forest-400: #4c9674;
+  --kw-sage-300: #8fb5a2;
+  --kw-sage-200: #bfd9c9;
+  --kw-sage-100: #dce9e1;
+  --kw-sage-50: #edf4f0;
+  --kw-mist-100: #eef1ec;
+  --kw-mist-50: #f6f8f5;
+  --kw-white: #ffffff;
+  --kw-ink-900: #0e1512;
+  --kw-ink-700: #2b3530;
+  --kw-ink-600: #3c4a43;
+  --kw-ink-500: #4d5b54;
+  --kw-ink-400: #5f6d66;
+  --kw-ink-200: #cdd5d0;
+  --kw-ink-100: #dfe5e1;
+  --kw-sand-300: #ead9b8;
+  --kw-sand-100: #f6efe1;
+  --kw-brass-400: #d6b67a;
+  --kw-brass-700: #8a6a33;
+  --kw-plum-600: #4b3f58;
+  --kw-plum-50: #f0edf5;
+  --kw-amber-700: #7d5a1c;
+  --kw-amber-50: #f7efdc;
+  --kw-red-700: #9e3a30;
+  --kw-red-50: #f6e7e4;
+
+  /* ---------- 2. Semantic colour: light ---------- */
+  color-scheme: light;
+  --kw-color-bg: var(--kw-mist-100);
+  --kw-color-bg-raised: var(--kw-mist-50);
+  --kw-color-surface: var(--kw-white);
+  --kw-color-surface-2: var(--kw-mist-50);
+  --kw-color-surface-sunken: var(--kw-sage-50);
+  --kw-color-text-strong: var(--kw-ink-900);
+  --kw-color-text: var(--kw-ink-700);
+  --kw-color-text-muted: var(--kw-ink-500);
+  --kw-color-text-subtle: var(--kw-ink-400);
+  --kw-color-text-on-accent: var(--kw-white);
+  --kw-color-border: var(--kw-ink-100);
+  --kw-color-border-strong: var(--kw-ink-200);
+  --kw-color-accent: var(--kw-forest-800);
+  --kw-color-accent-hover: var(--kw-forest-700);
+  --kw-color-accent-soft: var(--kw-sage-50);
+  --kw-color-accent-tint: var(--kw-sage-100);
+  --kw-color-link: var(--kw-forest-600);
+  --kw-color-highlight: var(--kw-brass-700);
+  --kw-color-highlight-soft: var(--kw-sand-100);
+  --kw-color-focus: var(--kw-forest-600);
+  --kw-color-info: var(--kw-plum-600);
+  --kw-color-info-soft: var(--kw-plum-50);
+  --kw-color-caution: var(--kw-amber-700);
+  --kw-color-caution-soft: var(--kw-amber-50);
+  --kw-color-urgent: var(--kw-red-700);
+  --kw-color-urgent-soft: var(--kw-red-50);
+  /* The exact words a scam message is asking for get this mark. */
+  --kw-color-mark: #f1e5c8;
+
+  /* Fixed colours inside fictional content pictures (e.g. practice
+     posters). They stay the same in light and dark. */
+  --kw-art-night: #172940;
+  --kw-art-cream: #fff4d7;
+  --kw-art-lamp: #f1bd5f;
+
+  /* ---------- 3. Glass ---------- */
+  --kw-glass-bg: rgba(255, 255, 255, 0.58);
+  --kw-glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --kw-glass-border: rgba(255, 255, 255, 0.78);
+  --kw-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --kw-glass-blur: blur(28px) saturate(180%);
+  --kw-glass-tinted-bg: rgba(15, 59, 46, 0.84);
+  --kw-glass-tinted-text: #f2f5f2;
+  /* Soft light field behind heroes and glass. */
+  --kw-backdrop:
+    radial-gradient(900px 600px at 78% 20%, rgba(191, 217, 201, 0.9) 0%, rgba(191, 217, 201, 0) 70%),
+    radial-gradient(700px 520px at 12% 85%, rgba(234, 217, 184, 0.75) 0%, rgba(234, 217, 184, 0) 70%),
+    var(--kw-color-bg);
+
+  /* ---------- 4. Shape, depth, type, space, motion ---------- */
+  --kw-radius-xs: 8px;
+  --kw-radius-sm: 12px;
+  --kw-radius-md: 20px;
+  --kw-radius-lg: 28px;
+  --kw-radius-xl: 36px;
+  --kw-radius-pill: 999px;
+
+  --kw-shadow-1: 0 1px 2px rgba(14, 21, 18, 0.05), 0 8px 24px rgba(14, 21, 18, 0.05);
+  --kw-shadow-2: 0 1px 2px rgba(14, 21, 18, 0.04), 0 24px 60px rgba(14, 21, 18, 0.09);
+  --kw-shadow-3: 0 30px 80px rgba(14, 21, 18, 0.14);
+  --kw-shadow-accent: 0 10px 30px rgba(15, 59, 46, 0.28);
+
+  --kw-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --kw-font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --kw-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --kw-text-display-xl: clamp(3rem, 6vw + 1rem, 5rem);   /* 48 to 80 */
+  --kw-text-display: clamp(2.5rem, 4vw + 1rem, 4rem);    /* 40 to 64 */
+  --kw-text-title-1: clamp(1.75rem, 2vw + 1rem, 2.5rem); /* 28 to 40 */
+  --kw-text-title-2: 1.625rem;                            /* 26 */
+  --kw-text-title-3: 1.25rem;                             /* 20 */
+  --kw-text-body-lg: 1.3125rem;                           /* 21 */
+  --kw-text-body: 1.0625rem;                              /* 17 */
+  --kw-text-small: 0.9375rem;                             /* 15 */
+  --kw-text-caption: 0.8125rem;                           /* 13 */
+  --kw-tracking-display: -0.04em;
+  --kw-tracking-title: -0.025em;
+  --kw-tracking-body: -0.01em;
+  --kw-leading-tight: 1.04;
+  --kw-leading-title: 1.2;
+  --kw-leading-body: 1.5;
+
+  --kw-space-1: 4px;
+  --kw-space-2: 8px;
+  --kw-space-3: 12px;
+  --kw-space-4: 16px;
+  --kw-space-5: 24px;
+  --kw-space-6: 32px;
+  --kw-space-7: 48px;
+  --kw-space-8: 64px;
+  --kw-space-9: 96px;
+  --kw-space-10: 128px;
+  --kw-measure: 1180px;
+  --kw-measure-text: 68ch;
+  --kw-tap: 44px;
+
+  --kw-duration-fast: 120ms;
+  --kw-duration: 220ms;
+  --kw-duration-slow: 360ms;
+  --kw-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --kw-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---------- 5. Legacy aliases (pages written before tokens) ---------- */
+  --font-display: var(--kw-font-display);
+  --font-serif: var(--kw-font-display);
+  --font-sans: var(--kw-font-text);
+  --font-mono: var(--kw-font-text);
+  --canvas: var(--kw-color-bg);
+  --surface: var(--kw-color-surface);
+  --surface-soft: var(--kw-color-surface-2);
+  --paper: var(--kw-color-surface);
+  --paper-deep: var(--kw-color-surface-sunken);
+  --ink: var(--kw-color-text-strong);
+  --text: var(--kw-color-text);
+  --muted: var(--kw-color-text-muted);
+  --quiet: var(--kw-color-text-subtle);
+  --line: var(--kw-color-border);
+  --taupe: var(--kw-color-text-muted);
+  --taupe-deep: var(--kw-color-text);
+  --taupe-soft: var(--kw-color-surface-sunken);
+  --cedar: var(--kw-color-accent);
+  --cedar-dark: var(--kw-color-accent-hover);
+  --lichen: var(--kw-color-accent-soft);
+  --copper: var(--kw-color-highlight);
+  --copper-soft: var(--kw-color-highlight-soft);
+  --source-blue: var(--kw-color-link);
+  --source-blue-soft: var(--kw-color-accent-soft);
+  --plum: var(--kw-color-info);
+  --plum-soft: var(--kw-color-info-soft);
+  --warning: var(--kw-color-caution);
+  --warning-soft: var(--kw-color-caution-soft);
+  --emergency: var(--kw-color-urgent);
+  --emergency-soft: var(--kw-color-urgent-soft);
+  --radius-card: var(--kw-radius-md);
+  --radius-control: var(--kw-radius-pill);
+  --shadow-soft: var(--kw-shadow-2);
+  --shadow-report: var(--kw-shadow-3);
+}
+
+/* ---------- Dark mode: "Night Forest" ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --kw-color-bg: var(--kw-forest-950);
+  --kw-color-bg-raised: var(--kw-forest-900);
+  --kw-color-surface: var(--kw-forest-850);
+  --kw-color-surface-2: #1b2621;
+  --kw-color-surface-sunken: var(--kw-forest-900);
+  --kw-color-text-strong: #eef2ee;
+  --kw-color-text: #d9e0db;
+  --kw-color-text-muted: #a7b2ab;
+  --kw-color-text-subtle: #8f9b94;
+  --kw-color-text-on-accent: var(--kw-forest-950);
+  --kw-color-border: rgba(255, 255, 255, 0.09);
+  --kw-color-border-strong: rgba(255, 255, 255, 0.16);
+  --kw-color-accent: #dcebe2;
+  --kw-color-accent-hover: #ffffff;
+  --kw-color-accent-soft: rgba(143, 181, 162, 0.12);
+  --kw-color-accent-tint: rgba(143, 181, 162, 0.2);
+  --kw-color-link: #9fd0b6;
+  --kw-color-highlight: var(--kw-brass-400);
+  --kw-color-highlight-soft: rgba(214, 182, 122, 0.12);
+  --kw-color-focus: #9fd0b6;
+  --kw-color-info: #cfc4e0;
+  --kw-color-info-soft: rgba(207, 196, 224, 0.1);
+  --kw-color-caution: #e6c27f;
+  --kw-color-caution-soft: rgba(230, 194, 127, 0.1);
+  --kw-color-urgent: #f0a99f;
+  --kw-color-urgent-soft: rgba(240, 169, 159, 0.1);
+  --kw-color-mark: rgba(214, 182, 122, 0.3);
+
+  --kw-glass-bg: rgba(23, 32, 28, 0.62);
+  --kw-glass-bg-strong: rgba(23, 32, 28, 0.82);
+  --kw-glass-border: rgba(255, 255, 255, 0.1);
+  --kw-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --kw-glass-tinted-bg: rgba(76, 150, 116, 0.22);
+  --kw-glass-tinted-text: #eef2ee;
+  --kw-backdrop:
+    radial-gradient(1000px 520px at 50% -80px, rgba(76, 150, 116, 0.34) 0%, rgba(76, 150, 116, 0) 70%),
+    var(--kw-color-bg);
+
+  --kw-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --kw-shadow-2: 0 24px 60px rgba(0, 0, 0, 0.4);
+  --kw-shadow-3: 0 30px 90px rgba(0, 0, 0, 0.55);
+  --kw-shadow-accent: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Follow the device setting unless the page pins light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --kw-color-bg: var(--kw-forest-950);
+    --kw-color-bg-raised: var(--kw-forest-900);
+    --kw-color-surface: var(--kw-forest-850);
+    --kw-color-surface-2: #1b2621;
+    --kw-color-surface-sunken: var(--kw-forest-900);
+    --kw-color-text-strong: #eef2ee;
+    --kw-color-text: #d9e0db;
+    --kw-color-text-muted: #a7b2ab;
+    --kw-color-text-subtle: #8f9b94;
+    --kw-color-text-on-accent: var(--kw-forest-950);
+    --kw-color-border: rgba(255, 255, 255, 0.09);
+    --kw-color-border-strong: rgba(255, 255, 255, 0.16);
+    --kw-color-accent: #dcebe2;
+    --kw-color-accent-hover: #ffffff;
+    --kw-color-accent-soft: rgba(143, 181, 162, 0.12);
+    --kw-color-accent-tint: rgba(143, 181, 162, 0.2);
+    --kw-color-link: #9fd0b6;
+    --kw-color-highlight: var(--kw-brass-400);
+    --kw-color-highlight-soft: rgba(214, 182, 122, 0.12);
+    --kw-color-focus: #9fd0b6;
+    --kw-color-info: #cfc4e0;
+    --kw-color-info-soft: rgba(207, 196, 224, 0.1);
+    --kw-color-caution: #e6c27f;
+    --kw-color-caution-soft: rgba(230, 194, 127, 0.1);
+    --kw-color-urgent: #f0a99f;
+    --kw-color-urgent-soft: rgba(240, 169, 159, 0.1);
+    --kw-color-mark: rgba(214, 182, 122, 0.3);
+
+    --kw-glass-bg: rgba(23, 32, 28, 0.62);
+    --kw-glass-bg-strong: rgba(23, 32, 28, 0.82);
+    --kw-glass-border: rgba(255, 255, 255, 0.1);
+    --kw-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --kw-glass-tinted-bg: rgba(76, 150, 116, 0.22);
+    --kw-glass-tinted-text: #eef2ee;
+    --kw-backdrop:
+      radial-gradient(1000px 520px at 50% -80px, rgba(76, 150, 116, 0.34) 0%, rgba(76, 150, 116, 0) 70%),
+      var(--kw-color-bg);
+
+    --kw-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --kw-shadow-2: 0 24px 60px rgba(0, 0, 0, 0.4);
+    --kw-shadow-3: 0 30px 90px rgba(0, 0, 0, 0.55);
+    --kw-shadow-accent: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ---------- Shared glass surfaces ---------- */
+.kw-glass {
+  background: var(--kw-glass-bg);
+  border: 1px solid var(--kw-glass-border);
+  border-radius: var(--kw-radius-lg);
+  box-shadow: var(--kw-glass-highlight), var(--kw-shadow-2);
+  -webkit-backdrop-filter: var(--kw-glass-blur);
+  backdrop-filter: var(--kw-glass-blur);
+}
+
+.kw-glass--tinted {
+  background: var(--kw-glass-tinted-bg);
+  color: var(--kw-glass-tinted-text);
+}
+
+.kw-backdrop {
+  background: var(--kw-backdrop);
+}
+
+.kw-mark {
+  background: var(--kw-color-mark);
+  color: var(--kw-color-text-strong);
+  border-radius: 4px;
+  padding: 0 0.2em;
+  font-weight: 600;
+}
+
+/* Glass must never cost legibility: solid fallbacks.
+   :root:root:root out-ranks the dark-mode selectors so these
+   preferences win in both modes. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .kw-glass {
+    background: var(--kw-color-surface);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root:root:root {
+    --kw-glass-bg: var(--kw-color-surface);
+    --kw-glass-bg-strong: var(--kw-color-surface);
+    --kw-glass-blur: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root:root:root {
+    --kw-glass-bg: var(--kw-color-surface);
+    --kw-glass-border: var(--kw-color-text-strong);
+    --kw-color-border: var(--kw-color-text-muted);
+    --kw-color-text-muted: var(--kw-color-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --kw-duration-fast: 0ms;
+    --kw-duration: 0ms;
+    --kw-duration-slow: 0ms;
+  }
+}

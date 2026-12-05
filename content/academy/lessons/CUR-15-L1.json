@@ -1,0 +1,133 @@
+{
+  "content": {
+    "id": "CUR-15-L1",
+    "track": 15,
+    "version": 1,
+    "title": "Identify circular recovery dependencies and alternatives",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "trace-circular-recovery"
+    ],
+    "behaviours": [
+      "Trace what each recovery step needs, remove one unavailable item and distinguish an independent fallback from a second dependent route."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You practised the decision on a fictional example and can explain one next step and one limit.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Household digital resilience. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "provider-recovery-options",
+        "sources": [
+          {
+            "id": "SRC-15-GOOGLE-RECOVERY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "circular-recovery-risk",
+        "sources": [
+          {
+            "id": "SRC-15-GOOGLE-SIGN-IN",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "trace-circular-recovery",
+        "caseId": "phone-email-loop",
+        "rationale": "Only an already accessible independent route can bypass the missing node in the model.",
+        "acceptedAlternatives": [
+          "Find an already authorised alternate device and inspect dependencies",
+          "Mark the candidate unknown and consult the provider"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-15-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "help-15-google-recovery",
+        "url": "https://support.google.com/accounts/answer/183723?hl=en",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Google Account recovery options for the owner. For a managed workplace or school account, ask its administrator.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "A recovery route can rely on another item. Say “access to this needs access to that” and follow the chain one step at a time.",
+    "A circle occurs when recovering the final item sends you back to the one you started with. Two listed options may still rely on the same missing item.",
+    "Look for a fallback the provider supports and that you can reach without the unavailable item. Provider guidance can help you check methods and account limits. A paper diagram is a model of dependencies."
+  ],
+  "do": [
+    "Read the example from phone to email and back again.",
+    "Pretend the phone is missing and put a cross through that node only.",
+    "For a candidate fallback, name what it needs. If you cannot tell whether it works on its own, write “unknown” and choose a review task. Keep all working recovery factors in place."
+  ],
+  "output": "A two-link model, one fallback candidate and a note about something still untested.",
+  "examples": [
+    {
+      "objectiveId": "trace-circular-recovery",
+      "example": "Restoring the primary phone’s account requires an email confirmation. The email signs in with a prompt on the primary phone. A spare device is only useful if its sign-in works without the primary phone.",
+      "feedback": "Both first routes depend on the missing phone. An already usable independent route may break the circle, but check its prerequisites before treating it as available."
+    }
+  ],
+  "activity": "On paper or aloud, finish these lines: phone account needs the recovery email. Email needs the primary phone. With the phone unavailable, a possible fallback would be ___. I still need to check ___.",
+  "feedback": "A supported fallback can break the loop only if you can actually reach it without the missing item. If the second device also needs the first, keep the route marked dependent. If details are missing, leave them unknown.",
+  "actionId": "recovery-dependency-model",
+  "missionId": "MIS-15-A",
+  "transcript": "Identify circular recovery dependencies and alternatives\n\nStart with this example. Restoring the primary phone’s account requires an email confirmation. The email signs in with a prompt on the primary phone. A spare device is only useful if its sign-in works without the primary phone.\n\nA recovery route can rely on another item. Say “access to this needs access to that” and follow the chain one step at a time.\n\nA circle occurs when recovering the final item sends you back to the one you started with. Two listed options may still rely on the same missing item.\n\nLook for a fallback the provider supports and that you can reach without the unavailable item. Provider guidance can help you check methods and account limits. A paper diagram is a model of dependencies.\n\nTry it. On paper or aloud, finish these lines: phone account needs the recovery email. Email needs the primary phone. With the phone unavailable, a possible fallback would be ___. I still need to check ___.\n\nRead the example from phone to email and back again. Pretend the phone is missing and put a cross through that node only. For a candidate fallback, name what it needs. If you cannot tell whether it works on its own, write “unknown” and choose a review task. Keep all working recovery factors in place.\n\nCompare your decision. A supported fallback can break the loop only if you can actually reach it without the missing item. If the second device also needs the first, keep the route marked dependent. If details are missing, leave them unknown.\n\nOn the example. Both first routes depend on the missing phone. An already usable independent route may break the circle, but check its prerequisites before treating it as available.\n\nTake away. A two-link model, one fallback candidate and a note about something still untested.\n\nYou can make choices aloud, on paper or quietly to yourself. You can skip any question.",
+  "print": "Identify circular recovery dependencies and alternatives\nRestoring the primary phone’s account requires an email confirmation. The email signs in with a prompt on the primary phone. A spare device is only useful if its sign-in works without the primary phone.\nA recovery route can rely on another item. Say “access to this needs access to that” and follow the chain one step at a time.\nA circle occurs when recovering the final item sends you back to the one you started with. Two listed options may still rely on the same missing item.\nLook for a fallback the provider supports and that you can reach without the unavailable item. Provider guidance can help you check methods and account limits. A paper diagram is a model of dependencies.\nOn paper or aloud, finish these lines: phone account needs the recovery email. Email needs the primary phone. With the phone unavailable, a possible fallback would be ___. I still need to check ___.\nRead the example from phone to email and back again.\nPretend the phone is missing and put a cross through that node only.\nFor a candidate fallback, name what it needs. If you cannot tell whether it works on its own, write “unknown” and choose a review task. Keep all working recovery factors in place.\nA supported fallback can break the loop only if you can actually reach it without the missing item. If the second device also needs the first, keep the route marked dependent. If details are missing, leave them unknown.\nBoth first routes depend on the missing phone. An already usable independent route may break the circle, but check its prerequisites before treating it as available.\nA two-link model, one fallback candidate and a note about something still untested."
+}

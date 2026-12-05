@@ -1,0 +1,205 @@
+{
+  "content": {
+    "id": "SIM-11-A",
+    "version": 1,
+    "track": 11,
+    "title": "Changed invoice details",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "SIM-11-A.use-a-separate-channel"
+    ],
+    "behaviours": [
+      "Keep the transfer on hold until the change is independently checked."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed a fictional decision path and saw its written feedback.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "payment-channel",
+        "sources": [
+          {
+            "id": "SRC-11-INVOICE",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "SIM-11-A.use-a-separate-channel",
+        "caseId": "SIM-11-A.known-supplier",
+        "rationale": "A previously established supplier number addresses the new payment claim even when the original invoice looks familiar.",
+        "acceptedAlternatives": [
+          "Ask an authorised payments colleague to use the existing supplier record.",
+          "Keep the invoice on hold while the contact is unreachable."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck after a relevant source or service change and before publication.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "invoice",
+  "nodes": [
+    {
+      "id": "invoice",
+      "prompt": "The invoice is expected and the amount is familiar. An email in the existing thread asks you to send payment to a different account. The supplier number you already use is in your records. What do you do?",
+      "choices": [
+        {
+          "id": "pay",
+          "text": "Pay using the new instruction",
+          "feedback": "The expected invoice leaves the change unresolved. Pause the transfer before using any new payment details.",
+          "nextNodeId": "repair",
+          "rationale": "The recipient account is the part that requires its own check.",
+          "kind": "repair"
+        },
+        {
+          "id": "reply",
+          "text": "Ask in the same thread whether it is genuine",
+          "feedback": "The reply would come through the same route as the instruction. Try a route that was established earlier.",
+          "nextNodeId": "repair",
+          "rationale": "A second message in the thread leaves the source unchanged.",
+          "kind": "repair"
+        },
+        {
+          "id": "saved",
+          "text": "Call the number already on file",
+          "feedback": "You chose a route separate from the change request. Decide what to do if that route cannot confirm it.",
+          "nextNodeId": "contact",
+          "rationale": "The contact details precede the change request.",
+          "kind": "preferred"
+        },
+        {
+          "id": "verdict",
+          "text": "Ask the checker to decide if I can pay",
+          "feedback": "A checker can help organise observations. The supplier and the usual approvals process are the people and procedures that can confirm the instruction.",
+          "nextNodeId": "repair",
+          "rationale": "A message analysis alone cannot establish the payee or account destination.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "repair",
+      "prompt": "The transfer is still paused. Choose your next move.",
+      "choices": [
+        {
+          "id": "switch",
+          "text": "Try the existing supplier contact",
+          "feedback": "Use the contact you already had and ask about the change before following the normal payment process.",
+          "nextNodeId": "complete",
+          "rationale": "Changing the route addresses the evidence gap.",
+          "kind": "preferred"
+        },
+        {
+          "id": "defer",
+          "text": "Leave it paused and hand it to the payment team",
+          "feedback": "The payment stays paused while the team checks its supplier record.",
+          "nextNodeId": "unclear",
+          "rationale": "Waiting and escalating through a known route are valid ways to handle uncertainty.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "contact",
+      "prompt": "The known supplier number is temporarily unavailable.",
+      "choices": [
+        {
+          "id": "hold",
+          "text": "Keep the invoice on hold",
+          "feedback": "Waiting keeps the unresolved instruction from being used.",
+          "nextNodeId": "unclear",
+          "rationale": "No independent confirmation is available yet.",
+          "kind": "preferred"
+        },
+        {
+          "id": "team",
+          "text": "Use the normal finance escalation route",
+          "feedback": "Tell the payment team what changed and ask it to use its existing supplier record.",
+          "nextNodeId": "complete",
+          "rationale": "Normal independent approvals preserve the separation between request and check.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "complete",
+      "prompt": "Independent route chosen",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You identified a separate route before any payment. An actual payment would still follow the usual approvals.",
+      "assetIds": []
+    },
+    {
+      "id": "unclear",
+      "prompt": "The change is still open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You can end the practice with the invoice held. The missing evidence is independent confirmation from the supplier.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "complete",
+    "unclear"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional text-only practice. You can skip or stop. If the topic feels close to a real situation, use the official route instead of entering details."
+}

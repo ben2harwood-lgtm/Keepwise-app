@@ -1,0 +1,181 @@
+{
+  "content": {
+    "id": "SIM-08-C",
+    "version": 1,
+    "track": 8,
+    "title": "Unknown app permission",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-08-c-choose-minimum-access"
+    ],
+    "behaviours": [
+      "Explain why a permission is needed for the task or leave optional access off."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Practised a decision in a fictional story. The exercise makes no account changes.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-08-c-device-permission-choice",
+        "sources": [
+          {
+            "id": "src-08-apple-permission",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-08-c-choose-minimum-access",
+        "caseId": "sim-08-c-practice",
+        "rationale": "Optional or unexplained access can stay off. The learner can defer or choose another tool.",
+        "acceptedAlternatives": [
+          "Use a converter that completes the task without Contacts."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "permissions",
+  "nodes": [
+    {
+      "id": "permissions",
+      "prompt": "A fictional converter turns centimetres into inches. It asks for Contacts to suggest sharing. The example contains no device, permission prompt or contact data. What do you try?",
+      "choices": [
+        {
+          "id": "accept",
+          "text": "Accept every permission so it can get started.",
+          "feedback": "The conversion and the sharing feature have separate purposes. Check what the converter can do with Contacts off.",
+          "nextNodeId": "scope",
+          "rationale": "Broad access is unnecessary for the described task.",
+          "kind": "repair"
+        },
+        {
+          "id": "inspect",
+          "text": "Read what Contacts is used for.",
+          "feedback": "The prompt says it helps suggest who to share with. That differs from converting units.",
+          "nextNodeId": "scope",
+          "rationale": "Match access to the selected purpose.",
+          "kind": "preferred"
+        },
+        {
+          "id": "optional",
+          "text": "Decline Contacts and do the conversion alone.",
+          "feedback": "That matches the stated task, as long as the converter still works.",
+          "nextNodeId": "done",
+          "rationale": "An optional grant can remain off.",
+          "kind": "preferred"
+        },
+        {
+          "id": "accuse",
+          "text": "Say the app must be malicious because it asked.",
+          "feedback": "A broad request is a reason to inspect or decline. The facts given cannot establish anyone’s intent.",
+          "nextNodeId": "scope",
+          "rationale": "Avoid assigning intent from one permission request.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "scope",
+      "prompt": "The fictional app still opens but it is unclear if it can convert without requesting access again. What next?",
+      "choices": [
+        {
+          "id": "try-off",
+          "text": "Keep Contacts off and use a different converter if needed.",
+          "feedback": "That meets the task without needing a contacts list.",
+          "nextNodeId": "done",
+          "rationale": "Choose the minimum access that serves the purpose.",
+          "kind": "alternative"
+        },
+        {
+          "id": "defer",
+          "text": "Defer until I can learn what access is needed.",
+          "feedback": "A pause is appropriate if the access requirement is unclear.",
+          "nextNodeId": "unknown",
+          "rationale": "The app’s actual dependency is unresolved.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "Minimum access chosen",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You matched access to the task instead of making a judgement about the developer.",
+      "assetIds": []
+    },
+    {
+      "id": "unknown",
+      "prompt": "Permission requirement unclear",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You left the fictional permission unchanged. No real permission was granted.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "unknown"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": null
+}

@@ -1,0 +1,28 @@
+{
+  "id": "SRC-19-OFCOM-NOV16",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "kw136-ofcom-nov16"
+  ],
+  "url": "https://www.ofcom.org.uk/online-safety/protecting-children/age-assurance",
+  "supportingSection": "Ofcom, Future expansions to age restrictions. Author's evidence summary: Ofcom describes preparation for consultation after the draft regulations and distinguishes that work from existing Part 3 duties.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-11-16",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "237fffed83ba815f8279c00c14963938389f8f4142b51b761ae9c44f1c7b7e22",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Source consulted for factual support. Practice copy is original. No source text or media reproduced."
+}

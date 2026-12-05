@@ -1,0 +1,24 @@
+---
+id: action.device-setup.all
+version: 1
+status: draft
+blockType: action
+slot: top3
+ageBands: ["all"]
+platforms: []
+concerns: []
+domains: ["device-settings"]
+triggers:
+  - key: settings_setup
+    op: oneOf
+    value: ["No one / not sure", "Came as default"]
+weight: 9
+pairsWith: ["conversation.screen-time.11-16"]
+sourceFile: null
+sources: []
+publishedBy: null
+checkedBy: null
+publishedAt: null
+reviewBy: "2027-07-06"
+---
+**Set up the built-in controls on the main device.** *What:* the screen-time and content settings that come with the phone or tablet (Apple Screen Time or Google Family Link). *Why it matters:* out of the box these are mostly off, so there are no downtime hours and no age filters unless someone turns them on. *Do this:* follow the device guide below to set downtime, an app-age filter and a passcode only you know — one 15-minute sitting. *Time: 15 minutes.*

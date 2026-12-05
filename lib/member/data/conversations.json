@@ -1,0 +1,662 @@
+[
+  {
+    "id": "phone-before-box",
+    "title": "The first phone is in the box",
+    "topic": "First phone",
+    "situation": "A child is eager to take a new phone to school tomorrow. You have twenty minutes together this evening.",
+    "source": "19_Age_Band_Packs.md · Band 11–12",
+    "choices": [
+      {
+        "opening": "What do you most want to be able to do on it tomorrow? Let’s get that working together.",
+        "reply": "I want to call you from the bus stop. Can I do it myself?",
+        "why": "Starting with a job they care about makes the setup useful immediately. The rest of the setup still needs a time.",
+        "followUp": "Yes. Make a practice call to me, then choose when we’ll finish the other settings."
+      },
+      {
+        "opening": "I’d like us to agree when it’s put away before it goes in your bag. What might get in the way?",
+        "reply": "I’ll need it after school to check where we’re meeting.",
+        "why": "Naming a boundary early leaves space for practical exceptions. The conversation can wait until the child has seen how the phone works.",
+        "followUp": "Let’s include the meeting message in our plan. Where could the phone go once you’ve checked it?"
+      }
+    ],
+    "nextStep": "Pick one practical phone task and one household boundary to try before the first school day."
+  },
+  {
+    "id": "phone-first-week",
+    "title": "The first week went differently",
+    "topic": "First phone",
+    "situation": "After a week with their phone, your child sometimes misses the pickup message because the phone stays in their bag.",
+    "source": "19_Age_Band_Packs.md · Band 11–12",
+    "choices": [
+      {
+        "opening": "Walk me through what happened between leaving school and getting to the pickup spot.",
+        "reply": "I had gloves on and didn’t hear it in my bag.",
+        "why": "A timeline can reveal a practical obstacle. It gives both of you something specific to change.",
+        "followUp": "What’s one place you could stop to check our meeting plan?"
+      },
+      {
+        "opening": "Can we agree one pickup rule that works even when one of us can’t read a message?",
+        "reply": "Could we just always meet at the same gate unless we say otherwise before school?",
+        "why": "A default reduces the need to negotiate under time pressure. It may need an exception for activities.",
+        "followUp": "Let’s agree the usual place and a way to tell each other about a change in advance."
+      }
+    ],
+    "nextStep": "Add the pickup default to the household plan and see how it works over the next school week."
+  },
+  {
+    "id": "tablet-take-turns",
+    "title": "One tablet and two turns",
+    "topic": "First tablet",
+    "situation": "Two children both want the family tablet. One is almost at the end of a drawing and the other has been waiting.",
+    "source": "19_Age_Band_Packs.md · Band 5–10",
+    "choices": [
+      {
+        "opening": "Can you show me where you can stop and come back to the drawing?",
+        "reply": "I need to finish colouring the cat. Then I can stop.",
+        "why": "A visible stopping point makes the handover concrete. An open-ended task may still need a time limit.",
+        "followUp": "Let’s give the cat five more minutes. Where will you find the drawing again?"
+      },
+      {
+        "opening": "Let’s agree what a turn looks like before the next person starts. What would feel fair?",
+        "reply": "A timer. But can we finish if it goes off right at the end?",
+        "why": "A shared rule helps the waiting child know what to expect. Agree what counts as a short finish so it stays fair.",
+        "followUp": "We can save or finish the one thing we’re doing when it rings. Let’s try it for both turns."
+      }
+    ],
+    "nextStep": "Try one predictable handover rule and revisit it after two shared sessions."
+  },
+  {
+    "id": "tablet-watch-together",
+    "title": "The tablet goes on to another video",
+    "topic": "First tablet",
+    "situation": "During time together on the tablet, another video begins as soon as the chosen one ends.",
+    "source": "19_Age_Band_Packs.md · Band 5–10",
+    "choices": [
+      {
+        "opening": "We picked one video. Can you help me find where we can stop before the next one?",
+        "reply": "It just starts! I didn’t even press anything.",
+        "why": "Watching alongside them helps both of you see what happened. It creates a chance to practise stopping.",
+        "followUp": "Let’s pause it together. Next time you can be the person who presses stop."
+      },
+      {
+        "opening": "Would you like us to pick the next video together now, or leave it for after lunch?",
+        "reply": "Can we leave it for after lunch if we remember which one?",
+        "why": "A choice about timing can ease the change of activity. It works best when the adult follows through on the agreed option.",
+        "followUp": "Show me the title and I’ll make a note. What are we doing now?"
+      }
+    ],
+    "nextStep": "Practise a deliberate stop and agree how to choose what comes next."
+  },
+  {
+    "id": "secondary-school-group",
+    "title": "The new school group chat",
+    "topic": "School transition",
+    "situation": "A child starting secondary school says a new group chat is the only place they can hear about homework and meetups.",
+    "source": "19_Age_Band_Packs.md · Band 11–12; 17_Conversation_Library.md · Starter 15",
+    "choices": [
+      {
+        "opening": "What do you need from the chat? Let’s separate homework from plans with friends.",
+        "reply": "Homework mostly. People also use it to work out where to sit at lunch.",
+        "why": "Separating the two needs makes the discussion more precise. Each may have a different solution.",
+        "followUp": "Where does the school put homework? For lunch plans, what would help you keep in touch without feeling on call?"
+      },
+      {
+        "opening": "Would you rather make a chat plan with me now or show me a typical day using a made-up example?",
+        "reply": "Can I explain a day? I don’t want you reading other people’s messages.",
+        "why": "A fictional example lets you understand the pattern while respecting other people’s privacy.",
+        "followUp": "Tell me when the messages tend to matter. We can choose one time to look for plans."
+      }
+    ],
+    "nextStep": "Write down where homework information comes from and when group plans are usually made."
+  },
+  {
+    "id": "school-notifications",
+    "title": "Homework alerts and homework time",
+    "topic": "School transition",
+    "situation": "School reminders arrive on a device that also brings in games and social notifications. Your child finds it hard to begin their work.",
+    "source": "19_Age_Band_Packs.md · Band 13–14",
+    "choices": [
+      {
+        "opening": "Let’s try the first ten minutes with only the homework page open. How will you keep track of anything else you need?",
+        "reply": "I’ll want the calculator too. That’s all for this bit.",
+        "why": "A short experiment makes the change reversible. The child still needs the tools for the task.",
+        "followUp": "Let’s keep the calculator handy. After ten minutes tell me which interruptions still matter."
+      },
+      {
+        "opening": "What’s the most distracting moment: opening the assignment or coming back after a break?",
+        "reply": "Coming back. I look at a message and forget where I was.",
+        "why": "Pinpointing the interruption can produce a smaller change than a general rule.",
+        "followUp": "What could you leave yourself before the break, maybe the first line you’ll write when you return?"
+      }
+    ],
+    "nextStep": "Try one change during the next homework session and compare how easy it was to restart."
+  },
+  {
+    "id": "gaming-last-match",
+    "title": "One more match",
+    "topic": "Gaming",
+    "situation": "Dinner is in ten minutes. Your child wants to start a match with a friend and says leaving midway would let the team down.",
+    "source": "17_Conversation_Library.md · Starters 2 and 10",
+    "choices": [
+      {
+        "opening": "How long could this match run if it goes to the end?",
+        "reply": "Twenty minutes, maybe longer.",
+        "why": "Asking about the full round lets you plan from the game’s actual timing.",
+        "followUp": "We have ten minutes. Could you choose a shorter mode or message them to play after dinner?"
+      },
+      {
+        "opening": "Dinner starts in ten minutes. What do you want me to tell you before that so you can finish well?",
+        "reply": "Tell me now and again in five minutes. I can use this time to change my loadout.",
+        "why": "A clear deadline and an agreed reminder give them control over how they stop.",
+        "followUp": "I’ll give you the five-minute reminder. What’s your stopping point when I do?"
+      }
+    ],
+    "nextStep": "Agree a latest time for starting a long match on evenings with a fixed finish."
+  },
+  {
+    "id": "gaming-season-pass",
+    "title": "The pass ends tonight",
+    "topic": "Gaming spending",
+    "situation": "Your child asks to spend pocket money on a game pass before the offer ends. The price is shown in the game’s own currency.",
+    "source": "17_Conversation_Library.md · Starter 9; 19_Age_Band_Packs.md · Band 13–14",
+    "choices": [
+      {
+        "opening": "Can we find the actual cost in pounds and what you get to keep?",
+        "reply": "I have to buy a bigger bundle of points first. I didn’t see that.",
+        "why": "Looking at the whole cost helps them compare the purchase with other choices. It takes a moment while the offer feels urgent.",
+        "followUp": "What would leave your pocket-money balance today? Is there another use you’d rather save for?"
+      },
+      {
+        "opening": "What would make this worth spending your pocket money on? How long do you think you’ll use it?",
+        "reply": "The outfit is the bit I really want. I don’t have time to finish all the levels.",
+        "why": "Starting with value makes it easier to spot a mismatch between the headline offer and what they’ll use.",
+        "followUp": "If you only got the outfit, would it still be worth the full cost to you?"
+      }
+    ],
+    "nextStep": "Set a pocket-money rule for future game purchases and note how you will compare the actual price."
+  },
+  {
+    "id": "gaming-voice-chat",
+    "title": "Voice chat with a team",
+    "topic": "Gaming",
+    "situation": "A child wants to join a team voice chat because typing makes it hard to coordinate during a game.",
+    "source": "17_Conversation_Library.md · Starters 2 and 3; 19_Age_Band_Packs.md · Band 11–12",
+    "choices": [
+      {
+        "opening": "Who do you expect will be in the chat, and what do you need to say during a match?",
+        "reply": "My two friends and whoever the game adds. We only need to say where we’re going.",
+        "why": "This makes the audience and the purpose visible. It may suggest a smaller group or a different way to coordinate.",
+        "followUp": "Could you do that with the friends you know? Let’s look together at who would hear you."
+      },
+      {
+        "opening": "Show me how you would leave or mute the chat in a practice round. Then we’ll talk about when to use it.",
+        "reply": "I know how to mute my mic, but I’m not sure how to leave the channel.",
+        "why": "Rehearsing a practical action can build confidence. You still need to agree who can join the conversation.",
+        "followUp": "Let’s find the exit together. Once we know it, what group would you be comfortable trying first?"
+      }
+    ],
+    "nextStep": "Agree the first group to try and rehearse leaving or muting before the next game."
+  },
+  {
+    "id": "chat-noisy-night",
+    "title": "The chat keeps lighting up",
+    "topic": "Group chats",
+    "situation": "A group chat is lively at bedtime. Your child worries that plans will be decided before morning.",
+    "source": "17_Conversation_Library.md · Starters 10 and 11",
+    "choices": [
+      {
+        "opening": "Which messages would you actually need to see before morning?",
+        "reply": "Just where we’re meeting. Most of it is memes.",
+        "why": "Asking what matters makes room for an exception without treating every alert the same.",
+        "followUp": "Could you ask for the place before bedtime and look again after breakfast?"
+      },
+      {
+        "opening": "Let’s try one quiet evening and see what you actually miss. Which evening would be easiest?",
+        "reply": "Tuesday. There’s nothing happening on Wednesday morning.",
+        "why": "A small trial gives both of you something concrete to discuss. Starting on a quiet day may make it easier to build the habit.",
+        "followUp": "Pick when you’ll look the next morning. We can decide together if the quiet time needs an exception."
+      }
+    ],
+    "nextStep": "Pick a quiet period and an agreed time to catch up."
+  },
+  {
+    "id": "chat-joke-different",
+    "title": "The joke lands differently",
+    "topic": "Group chats",
+    "situation": "Your child says a friend misunderstood a joke in a group chat and now the conversation feels awkward.",
+    "source": "17_Conversation_Library.md · Starters 13 and 15",
+    "choices": [
+      {
+        "opening": "What did you mean them to hear, and what might they have read instead?",
+        "reply": "I was joking about our team, but I think they thought I meant them.",
+        "why": "Talking through intent and impact can give the child words for a repair. There is no need to read the thread.",
+        "followUp": "How would you explain it in one sentence that leaves room for their reaction?"
+      },
+      {
+        "opening": "Would it feel easier to clear it up in the group or speak to them one to one?",
+        "reply": "One to one. I don’t want everyone joining in.",
+        "why": "A private conversation can reduce the audience and pressure. Some children will prefer a calm face-to-face moment.",
+        "followUp": "When could you have that conversation? Try the first line out on me if you’d like."
+      }
+    ],
+    "nextStep": "Practise one line that explains what you meant and acknowledges how it sounded."
+  },
+  {
+    "id": "chat-leaving-group",
+    "title": "Stepping away from a group",
+    "topic": "Group chats",
+    "situation": "Your child likes some people in a busy group chat but says being in it is exhausting.",
+    "source": "17_Conversation_Library.md · Starters 10, 12 and 15",
+    "choices": [
+      {
+        "opening": "Which part do you want to keep and which part do you want a break from?",
+        "reply": "I like getting the weekend plans. I don’t like checking it all day.",
+        "why": "Separating the benefit from the pressure opens up more options.",
+        "followUp": "Could you keep the plans through one friend and take a break from the wider chat for a day?"
+      },
+      {
+        "opening": "Would you rather try quieter notifications first or take a short break from the group?",
+        "reply": "Quieter notifications. I want to see if that’s enough.",
+        "why": "A small trial lets them change one thing at a time. Check later whether they still feel pulled back into the chat.",
+        "followUp": "When will you look on purpose? Let’s talk after you’ve tried it for a few days."
+      }
+    ],
+    "nextStep": "Choose a change and a date to talk about what felt different."
+  },
+  {
+    "id": "app-everyone-has-it",
+    "title": "Everyone else has the app",
+    "topic": "New apps",
+    "situation": "Your child asks for an app they say everyone in their friend group already uses.",
+    "source": "17_Conversation_Library.md · Starter 3; 19_Age_Band_Packs.md · Band 13–14",
+    "choices": [
+      {
+        "opening": "What do your friends do there that you’d like to join in with?",
+        "reply": "They send photos of what they’re drawing. I want to show mine.",
+        "why": "Beginning with the activity helps uncover the real goal. It may take a separate conversation to decide about this app.",
+        "followUp": "Let’s look at who could see your work there. Are there other places that already reach those friends?"
+      },
+      {
+        "opening": "Let’s look at the app’s rules and settings together. What would you want to know before deciding?",
+        "reply": "I want to know if strangers can follow me.",
+        "why": "Starting with concrete conditions gives both of you a basis for deciding. Make time to hear why the child wants it too.",
+        "followUp": "We can find that out from the app’s own help. What would you want to use it for first?"
+      }
+    ],
+    "nextStep": "Use the New-App Decision Builder to agree what to find out and when to make the decision."
+  },
+  {
+    "id": "app-asks-permissions",
+    "title": "An app asks to see your contacts",
+    "topic": "New apps",
+    "situation": "A new app prompts for contacts and location on its first screen. Your child wants to tap through so they can get started.",
+    "source": "17_Conversation_Library.md · Starter 3; 19_Age_Band_Packs.md · Band 13–14",
+    "choices": [
+      {
+        "opening": "What job are you opening the app for? Does it need either of those things for that job?",
+        "reply": "I only want to edit a picture. I don’t know why it wants contacts.",
+        "why": "Starting with purpose helps decide which permissions make sense. Other features may ask again later.",
+        "followUp": "Let’s see what you can do before sharing either. We can look up a specific feature if it needs more."
+      },
+      {
+        "opening": "Can you show me what choices the prompt gives you? We can pause before pressing one.",
+        "reply": "There’s a skip button. I thought I had to say yes to keep going.",
+        "why": "Reading the options together slows down the first decision. It builds a habit the child can use with a different app.",
+        "followUp": "Try skipping and see if you can still do what you came here to do."
+      }
+    ],
+    "nextStep": "Agree a household prompt to say aloud before granting an app access."
+  },
+  {
+    "id": "app-revisit-later",
+    "title": "Revisiting an earlier no",
+    "topic": "New apps",
+    "situation": "A teenager asks you to revisit an app decision you made together a few months ago.",
+    "source": "19_Age_Band_Packs.md · Bands 13–14 and 15–16",
+    "choices": [
+      {
+        "opening": "What has changed since we last talked about it?",
+        "reply": "The club shares its clips there now. That wasn’t why I asked before.",
+        "why": "Taking new information seriously keeps a past decision open to reasoned revision.",
+        "followUp": "Let’s write down what you need from the club and see which account settings would suit that use."
+      },
+      {
+        "opening": "Let’s bring out what we agreed to revisit. What would be a fair trial if we both want to try it?",
+        "reply": "I could use it for club videos and we could talk again in a week.",
+        "why": "A limited trial gives you something to compare. You still need to check the app’s own eligibility and settings before agreeing.",
+        "followUp": "If the app’s rules and settings fit, let’s choose the first week’s boundaries and a review date."
+      }
+    ],
+    "nextStep": "Update the original decision with what changed and one condition for any trial."
+  },
+  {
+    "id": "ai-homework-start",
+    "title": "AI and the blank page",
+    "topic": "AI and homework",
+    "situation": "A child wants to ask an AI tool to write the first paragraph because they are finding it hard to start their homework.",
+    "source": "63_AI_Safety_Course_Scenario_Trainer_Content.md · SCN-VBT-001; 55_AI_Readiness_Lab_Complete_Course_Pack.md · Module 3",
+    "choices": [
+      {
+        "opening": "What do you think the answer is so far? Tell me one idea in your own words.",
+        "reply": "I think the river matters because people need it for work. I don’t know how to make that a paragraph.",
+        "why": "Saying an idea aloud can turn a blank page into a writing task. It gives you a chance to see what help is needed.",
+        "followUp": "Write that first idea as you just said it. Then we can look at the assignment to see what evidence you need."
+      },
+      {
+        "opening": "Before we decide what help to use, what does the teacher say about this assignment?",
+        "reply": "I don’t remember. I can find the instructions.",
+        "why": "Starting with the assignment rules helps avoid relying on a guess. You can still help them begin while you find out.",
+        "followUp": "Find the instructions. While you look, jot down two thoughts you might want to use."
+      }
+    ],
+    "nextStep": "Add an agreed first step and a school-policy reminder to the family AI agreement."
+  },
+  {
+    "id": "ai-source-claim",
+    "title": "The AI answer has a convincing source",
+    "topic": "AI and homework",
+    "situation": "Your child shows you a convincing answer about a local landmark. It includes a date and a source link.",
+    "source": "63_AI_Safety_Course_Scenario_Trainer_Content.md · SCN-VBT-001",
+    "choices": [
+      {
+        "opening": "Which claim would make the biggest difference if it were wrong? Let’s open the source for that one.",
+        "reply": "The opening date. The link goes to an event page, and I don’t see the date there.",
+        "why": "Picking one consequential claim makes a source comparison manageable. A link can lead somewhere that does not support the sentence.",
+        "followUp": "What source would you expect to know the opening date? Try the landmark’s own history page."
+      },
+      {
+        "opening": "Can you explain that answer without looking at the screen? Then tell me which part you’d want to find evidence for.",
+        "reply": "I can explain what the building does. I can’t remember why it opened when it did.",
+        "why": "Retelling reveals which parts they understand and which need more work. Evidence still comes from the source.",
+        "followUp": "Let’s find the original account of the opening. Use that to build your explanation in your own words."
+      }
+    ],
+    "nextStep": "Choose one claim, inspect its source and explain what the source actually says."
+  },
+  {
+    "id": "ai-private-context",
+    "title": "A real problem as a chatbot prompt",
+    "topic": "AI and privacy",
+    "situation": "A teenager thinks a chatbot could help them rehearse a difficult conversation. They are considering pasting the original private messages into it.",
+    "source": "63_AI_Safety_Course_Scenario_Trainer_Content.md · SCN-PRI-001; 17_Conversation_Library.md · Starter 7",
+    "choices": [
+      {
+        "opening": "What words are you trying to find? Could we practise using an invented situation?",
+        "reply": "I just want to say I felt left out without it sounding like an accusation.",
+        "why": "Finding the purpose makes the original messages unnecessary. An invented situation gives enough detail to practise wording.",
+        "followUp": "Try saying that in one sentence as if I were the other person."
+      },
+      {
+        "opening": "Would you prefer to practise a first line with me or think about who else you could talk it through with?",
+        "reply": "Can I talk to my cousin? They know both of us and won’t make it a big thing.",
+        "why": "Offering a trusted person gives the child a choice about support. Let them decide how much personal detail to share with that person.",
+        "followUp": "That sounds like someone you trust. What’s one thing you want them to help you work out?"
+      }
+    ],
+    "nextStep": "Agree that practice can use invented examples and that a real worry can go to a trusted person."
+  },
+  {
+    "id": "ai-companion-role",
+    "title": "A chatbot feels easy to talk to",
+    "topic": "AI and companions",
+    "situation": "Your teenager says they like an AI character because it is always available. You want to understand what they get from it.",
+    "source": "17_Conversation_Library.md · Starter 7; 63_AI_Safety_Course_Scenario_Trainer_Content.md · SCN-AIC-001",
+    "choices": [
+      {
+        "opening": "What do you like about talking to it? When do you find yourself opening it?",
+        "reply": "When everyone’s asleep. I use it for character ideas mostly.",
+        "why": "Curiosity lets the child describe how they actually use the tool. It gives you a clearer starting point for boundaries.",
+        "followUp": "If it’s helping with stories, let’s agree when you can do that. If you need a person, who feels easy to reach?"
+      },
+      {
+        "opening": "Let’s decide what sort of things you’re comfortable using it for and what you’d rather keep for people.",
+        "reply": "Story ideas are fine. I’d want to talk to my friend about anything personal.",
+        "why": "Naming purposes helps the child make their own decisions when a new situation comes up.",
+        "followUp": "That’s a useful line. Let’s agree who else you could go to when your friend’s unavailable."
+      }
+    ],
+    "nextStep": "Choose one creative use and name a trusted person for real worries. If a situation involves current harm, use the official-help page."
+  },
+  {
+    "id": "ai-fake-announcement",
+    "title": "A convincing school announcement",
+    "topic": "AI and media",
+    "situation": "A dramatic image in a group chat says the school has cancelled tomorrow’s event. Friends are forwarding it.",
+    "source": "63_AI_Safety_Course_Scenario_Trainer_Content.md · SCN-SMI-001",
+    "choices": [
+      {
+        "opening": "Who would know for sure? Can you get to their message without using the link in the chat?",
+        "reply": "The school sends announcements through its usual system. I’ll look there.",
+        "why": "A separate route checks the announcement against the organisation that would issue it.",
+        "followUp": "If you can’t find anything there, what could you tell the group while you wait?"
+      },
+      {
+        "opening": "What would change if you forwarded it now and it turned out to be wrong?",
+        "reply": "People might change their lifts and miss it. I’ll hold off.",
+        "why": "Thinking about the consequence makes the decision about sharing concrete. You still need a source to know what happened.",
+        "followUp": "Good. Who could confirm it and when would you know enough to send an update?"
+      }
+    ],
+    "nextStep": "Agree which original source to use for school announcements and practise waiting before sharing."
+  },
+  {
+    "id": "photos-ask-first",
+    "title": "Ask before posting a photo",
+    "topic": "Photos and privacy",
+    "situation": "Your child wants to post a photo from an afternoon with friends. One friend in the photo has gone home.",
+    "source": "17_Conversation_Library.md · Starter 5; 19_Age_Band_Packs.md · Band 13–14",
+    "choices": [
+      {
+        "opening": "If it were a photo of you, who would you want to decide where it goes?",
+        "reply": "I’d want to decide. We only took it to show each other.",
+        "why": "Putting themselves in the picture makes the audience decision easier to understand.",
+        "followUp": "Could you ask what they’re happy with and keep the photo private while you wait?"
+      },
+      {
+        "opening": "What do you want to share about today? Is there a version that doesn’t show someone else?",
+        "reply": "I could post a picture of the cakes we made instead.",
+        "why": "An alternative lets them share the moment while leaving their friend a choice.",
+        "followUp": "Would that still say what you wanted it to? What might you ask before posting the group photo another time?"
+      }
+    ],
+    "nextStep": "Agree to ask each person before sharing their picture, and try a version that leaves others out when useful."
+  },
+  {
+    "id": "photos-adult-example",
+    "title": "An adult’s post about the child",
+    "topic": "Photos and privacy",
+    "situation": "Your child asks you to take down an ordinary family photo you posted without asking them.",
+    "source": "17_Conversation_Library.md · Starters 5 and 13",
+    "choices": [
+      {
+        "opening": "Thanks for saying it. I’ll take it down. What would you like me to do before posting another picture of you?",
+        "reply": "Show it to me first. I don’t want people at school to find it.",
+        "why": "Acting on their request shows the same rule applies to adults. Asking once now does not cover future photos.",
+        "followUp": "I’ll ask you each time and tell you who I’m thinking of sharing it with."
+      },
+      {
+        "opening": "I’ll take it down. Would you like to tell me what bothered you, or leave it there?",
+        "reply": "I’d rather leave it there. It’s just embarrassing.",
+        "why": "Giving them a choice about explaining protects the relationship and still allows you to respond.",
+        "followUp": "Okay. Thanks for telling me what you want. I’ll ask before sharing another one."
+      }
+    ],
+    "nextStep": "Write an adult promise into the family agreement about asking before posting and acting on requests to remove a photo."
+  },
+  {
+    "id": "routine-night-charging",
+    "title": "A charging place for the whole household",
+    "topic": "Screen routines",
+    "situation": "You would like devices to charge outside bedrooms. Your child uses their phone as an alarm and points out that you keep yours by the bed.",
+    "source": "17_Conversation_Library.md · Starters 10 and 11",
+    "choices": [
+      {
+        "opening": "You’re right about mine. What would we both need if we tried charging our phones in the kitchen?",
+        "reply": "An alarm clock. I don’t mind if you do it too.",
+        "why": "A shared experiment makes the adult commitment concrete. The alarm needs a practical replacement.",
+        "followUp": "Let’s find an alarm and pick one night to try it together."
+      },
+      {
+        "opening": "What does the phone need to do for you overnight? Let’s keep that job in mind when we choose a routine.",
+        "reply": "Wake me up. I also check the time if I wake in the night.",
+        "why": "Starting with the device’s useful jobs can reveal why a rule might fail. Solve those jobs before changing the routine.",
+        "followUp": "Would a small clock handle those two things? Where would you want it?"
+      }
+    ],
+    "nextStep": "Set up an alarm alternative, agree the charging place and choose a trial night."
+  },
+  {
+    "id": "routine-weekend-shift",
+    "title": "The weekday rule at the weekend",
+    "topic": "Screen routines",
+    "situation": "A screen routine works during the week but keeps falling apart on Saturday evenings.",
+    "source": "17_Conversation_Library.md · Starter 10; 35_Seasonal_Template_Packs.md · Holidays and a new device",
+    "choices": [
+      {
+        "opening": "What’s different about Saturday that our weekday rule doesn’t fit?",
+        "reply": "My friends can all play later. We don’t start till eight.",
+        "why": "A separate Saturday rule can accommodate a real difference. Define the finish time in advance so it is easy to follow.",
+        "followUp": "What’s a latest time for starting a full round if we agree when to stop?"
+      },
+      {
+        "opening": "Which part of the weekday routine is worth keeping at weekends?",
+        "reply": "Putting the phone away before I sleep. I just want that to be later on Saturday.",
+        "why": "Keeping a familiar part reduces how much the household has to change. Decide what happens when the evening runs late.",
+        "followUp": "Let’s choose one Saturday finish time and a place to charge, then see how it goes."
+      }
+    ],
+    "nextStep": "Set one weekend variation and a day to review it."
+  },
+  {
+    "id": "trust-come-to-me",
+    "title": "What if I broke a rule?",
+    "topic": "Trust and repair",
+    "situation": "While you are making a family agreement, your child asks what would happen if they needed help after breaking a device rule.",
+    "source": "17_Conversation_Library.md · Starters 1 and 13",
+    "choices": [
+      {
+        "opening": "You can tell me and I’ll help first. What would make it easier to tell me in the moment?",
+        "reply": "If I could tell you when no one else is listening.",
+        "why": "Separating the request for help from a later conversation makes the promise easier to understand. Privacy can make it easier to approach you.",
+        "followUp": "You can say ‘Can we talk in the kitchen?’ and I’ll make space for you."
+      },
+      {
+        "opening": "Let’s write down what you can expect from me when you come for help. What promise should go first?",
+        "reply": "That you won’t start shouting or tell everyone straight away.",
+        "why": "Writing the adult’s behaviour into the agreement makes it specific. Avoid promising absolute secrecy if outside support might be needed.",
+        "followUp": "I’ll listen first and tell you if we need another adult to help. We can decide how to start that conversation together."
+      }
+    ],
+    "nextStep": "Add one promise about listening and agree a simple phrase for asking to speak privately."
+  },
+  {
+    "id": "trust-show-me",
+    "title": "Let them show you something they like",
+    "topic": "Trust and curiosity",
+    "situation": "You know little about a game your child enjoys. You want a conversation about it when nobody is upset.",
+    "source": "17_Conversation_Library.md · Starter 2",
+    "choices": [
+      {
+        "opening": "If I watched for five minutes, what would you want me to understand about the game?",
+        "reply": "You’d have to see how we build a base together. That’s the good bit.",
+        "why": "Letting them decide what to show gives you a view of the thing they value. It is a chance to learn without turning it into a settings discussion.",
+        "followUp": "Show me the base. What did you build and what did your friends do?"
+      },
+      {
+        "opening": "Could I try a practice round with you sometime? You can tell me what to press.",
+        "reply": "Yes, but we should use the easy world first.",
+        "why": "Trying a little of the activity gives you a shared reference. Keep it optional and follow their pace.",
+        "followUp": "Easy world sounds good. What should I try first when we’re in?"
+      }
+    ],
+    "nextStep": "Choose one short time to watch or try the activity together."
+  },
+  {
+    "id": "independence-review",
+    "title": "A teenager wants a later finish",
+    "topic": "Growing independence",
+    "situation": "Your teenager asks to manage their own phone finish time on school nights. They say they are ready to try it.",
+    "source": "19_Age_Band_Packs.md · Band 15–16; 17_Conversation_Library.md · Starter 10",
+    "choices": [
+      {
+        "opening": "What will tell you that the later time is working on school mornings?",
+        "reply": "I’ll get up for the alarm without you coming in twice.",
+        "why": "Choosing a concrete sign gives the teenager a role in deciding whether the trial is working. Keep the sign easy to notice and free from tracking.",
+        "followUp": "Let’s try a week and talk about your mornings on Sunday. What will you do if you’re tired partway through?"
+      },
+      {
+        "opening": "What part would you like to take over first: choosing the finish time or remembering to put it away?",
+        "reply": "Remembering. I don’t want you telling me every night.",
+        "why": "Handing over one part at a time makes the change easier to try. Agree when you’ll talk about the next step.",
+        "followUp": "Choose your own reminder. If that works for a week, we can talk about the finish time next."
+      }
+    ],
+    "nextStep": "Agree which responsibility will change, what you’ll both notice and when you’ll talk again."
+  },
+  {
+    "id": "independence-footprint",
+    "title": "A profile for a first application",
+    "topic": "Growing independence",
+    "situation": "An older teenager is applying for a weekend job and asks whether you will help them look at what is public on their profile.",
+    "source": "19_Age_Band_Packs.md · Band 17–18",
+    "choices": [
+      {
+        "opening": "What would you like a person who has never met you to see? You can tell me about the public bits you want to change.",
+        "reply": "I’d like them to see my artwork, but my club times are in the bio too.",
+        "why": "Starting with the person’s own goal makes this a review they control. There is no need to inspect private messages.",
+        "followUp": "How could you keep the artwork easy to find while taking out the details you don’t want public?"
+      },
+      {
+        "opening": "Would you like me to sit with you while you open the public view or talk through what you find afterwards?",
+        "reply": "Afterwards. I can look on my own and ask if I’m unsure.",
+        "why": "Offering two kinds of help respects the older teenager’s ownership. Keep the invitation open if they want another perspective.",
+        "followUp": "Fine. Choose one thing you want a second opinion on and we can look together."
+      }
+    ],
+    "nextStep": "Choose what you want the public profile to do, then review the information visible to a visitor."
+  },
+  {
+    "id": "caregiver-two-homes",
+    "title": "Two homes, different rules",
+    "topic": "Caregiver coordination",
+    "situation": "Your child spends time in two homes with different screen routines. They are tired of carrying messages about the rules between adults.",
+    "source": "17_Conversation_Library.md · Starters 10 and 13; KEEPWISE_FULL_PLATFORM_BUILD_PLAN_2026-11-10.md · Caregiver and Two-Home Sheet",
+    "choices": [
+      {
+        "opening": "What’s one part of the change between houses that makes things harder? I can talk to the other adult about it.",
+        "reply": "I never know whether to bring the charger. I don’t want to text for both of you.",
+        "why": "Naming one practical problem makes it easier for adults to resolve it directly.",
+        "followUp": "I’ll speak to them about charging. You can tell me what you need without passing a message for us."
+      },
+      {
+        "opening": "Some routines can be different in each home. What’s one thing you’d like to be predictable in both?",
+        "reply": "Knowing when I can call my friends after I arrive.",
+        "why": "A single shared expectation can reduce confusion while allowing each home to keep its own routine.",
+        "followUp": "I’ll ask if we can agree a usual time to call, then let you know what we decide."
+      }
+    ],
+    "nextStep": "Use the Caregiver and Two-Home Sheet to agree one shared expectation and who will communicate it."
+  },
+  {
+    "id": "caregiver-grandparent",
+    "title": "An afternoon with another caregiver",
+    "topic": "Caregiver coordination",
+    "situation": "A grandparent is looking after your child and offers to let them use the family tablet. You want to make the handover easy.",
+    "source": "19_Age_Band_Packs.md · Band 5–10; KEEPWISE_FULL_PLATFORM_BUILD_PLAN_2026-11-10.md · Caregiver and Two-Home Sheet",
+    "choices": [
+      {
+        "opening": "We usually pick something together before handing it over. Would it help if I left two things you can start with?",
+        "reply": "Yes. If I know how to get to them, that’ll be enough.",
+        "why": "Giving the caregiver a small set of options makes the handover practical. Show them the route once if they want it.",
+        "followUp": "I can show you both now. If you want a different activity later, you can choose one together."
+      },
+      {
+        "opening": "What would make tablet time easy for you this afternoon? Here’s the part of our routine that matters most to us.",
+        "reply": "An agreed finish before tea would help me. I can tell them when we start.",
+        "why": "Asking about the caregiver’s needs gives them a say in how the plan runs. Agree the specific finish with the child too.",
+        "followUp": "Let’s tell them before we go. We can write down the finish time where they can see it."
+      }
+    ],
+    "nextStep": "Leave the caregiver a short note with what to open, when to finish and whom to ask if something is unclear."
+  }
+]

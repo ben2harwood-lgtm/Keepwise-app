@@ -1,0 +1,32 @@
+{
+  "id": "SRC-07-NCSC-2SV",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "password-and-2sv-fallback",
+    "2sv-provider-options"
+  ],
+  "url": "https://www.ncsc.gov.uk/guidance/setting-2-step-verification-2sv",
+  "supportingSection": "What is 2-Step Verification (2SV)? What are the different types of 2SV? What if 2SV isn’t available? (lines 50–53 and 68–99). Examples include app codes, text codes and provider-supported backup codes.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "account-services",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Provider support and recovery vary by service, account type and device."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance consulted for factual reference. Original paraphrase only. No provider text or media licensed for reuse by this record.",
+  "contentHash": "352fba641342aa9a2e3b693ddd4d2d26c98b5d9cb560df87423933bacda05078"
+}

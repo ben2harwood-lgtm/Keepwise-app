@@ -1,0 +1,126 @@
+{
+  "content": {
+    "id": "CUR-01-L5",
+    "track": 1,
+    "version": 1,
+    "title": "What protections can and cannot do",
+    "locale": "en-GB",
+    "variant": "easy-reading-adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "explain-control-scope"
+    ],
+    "behaviours": [
+      "Name what the home filter covers and leave a different connection unknown.",
+      "Distinguish a setup tick from an observed test and recognise when there is no result."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You said what a fictional check covered. The activity records no technical result.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Short, read-aloud-friendly adult text with the same learning objective. Read or listen at your own pace.",
+          "Use the fictional practice material. Pause, skip or leave at any point.",
+          "Read-aloud script included. No device setup or live test."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "settings-scope",
+        "sources": [
+          {
+            "id": "SRC-01-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-01-NSPCC-CONTROLS",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "home-filter-scope",
+        "sources": [
+          {
+            "id": "SRC-01-NSPCC-CONTROLS",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "explain-control-scope",
+        "caseId": "one-connection",
+        "rationale": "A home broadband check tells you about that test. A separate route remains unknown.",
+        "acceptedAlternatives": [
+          "Say you do not know if the check did not finish."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Reopen when official guidance, supported scope or the activity changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A filter can stop some things from loading. Each filter works in a particular place.",
+    "Think of a filter on your home Wi-Fi. When a phone uses mobile data, it uses a different connection.",
+    "A tick means an adult marked a step as done. A test result tells you what happened in that test. Sometimes a test gives no answer."
+  ],
+  "do": [
+    "Say the name of the connection in the test.",
+    "Say which connection is still unknown.",
+    "Pick one item to discuss on the starter map."
+  ],
+  "output": "One thing you know and one thing you still want to check.",
+  "examples": [
+    {
+      "objectiveId": "explain-control-scope",
+      "example": "One example uses home Wi-Fi and then mobile data.",
+      "feedback": "There is a result for the home test. There is no result for the mobile connection."
+    }
+  ],
+  "activity": "Listen to this made-up example. A home Wi-Fi test shows a block. The learner next uses mobile data. Pick one. A. We have a result for the home test. B. We have a result for mobile data too. Now imagine the home test did not finish. What do you know?",
+  "feedback": "Choose A. The home test gives one answer. The other connection remains unknown. If the test did not finish, you can say, “I don’t know yet.”",
+  "actionId": null,
+  "missionId": "MIS-01-A",
+  "transcript": "What protections can and cannot do\n\nWork through the example at your own pace. Answer aloud, point to an option, or think it through quietly. You can pause or skip.\n\nA filter can stop some things from loading. Each filter works in a particular place.\n\nThink of a filter on your home Wi-Fi. When a phone uses mobile data, it uses a different connection.\n\nA tick means an adult marked a step as done. A test result tells you what happened in that test. Sometimes a test gives no answer.\n\nTry this\n\nListen to this made-up example. A home Wi-Fi test shows a block. The learner next uses mobile data. Pick one. A. We have a result for the home test. B. We have a result for mobile data too. Now imagine the home test did not finish. What do you know?\n\nPause to choose or pass.\n\nWhat the choices show\n\nChoose A. The home test gives one answer. The other connection remains unknown. If the test did not finish, you can say, “I don’t know yet.”\n\nWorked example\n\nOne example uses home Wi-Fi and then mobile data.\n\nThere is a result for the home test. There is no result for the mobile connection.\n\nTry one small action\n\nSay the name of the connection in the test.\n\nSay which connection is still unknown.\n\nPick one item to discuss on the starter map.\n\nOne thing you know and one thing you still want to check.\n\nAnother day\n\nTry this again later with a new fictional example. Say which device or connection the result covers.",
+  "print": "What protections can and cannot do\n\nWork through the example at your own pace. Answer aloud, point to an option, or think it through quietly. You can pause or skip.\n\nA filter can stop some things from loading. Each filter works in a particular place.\n\nThink of a filter on your home Wi-Fi. When a phone uses mobile data, it uses a different connection.\n\nA tick means an adult marked a step as done. A test result tells you what happened in that test. Sometimes a test gives no answer.\n\nTry this\n\nListen to this made-up example. A home Wi-Fi test shows a block. The learner next uses mobile data. Pick one. A. We have a result for the home test. B. We have a result for mobile data too. Now imagine the home test did not finish. What do you know?\n\nSay, point to or think of your choice. You can pass.\n\nWhat the choices show\n\nChoose A. The home test gives one answer. The other connection remains unknown. If the test did not finish, you can say, “I don’t know yet.”\n\nWorked example\n\nOne example uses home Wi-Fi and then mobile data.\n\nThere is a result for the home test. There is no result for the mobile connection.\n\nTry one small action\n\nSay the name of the connection in the test.\n\nSay which connection is still unknown.\n\nPick one item to discuss on the starter map.\n\nOne thing you know and one thing you still want to check.\n\nAnother day\n\nTry this again later with a new fictional example. Say which device or connection the result covers."
+}

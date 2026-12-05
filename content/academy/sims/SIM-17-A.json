@@ -1,0 +1,201 @@
+{
+  "content": {
+    "id": "SIM-17-A",
+    "version": 1,
+    "track": 17,
+    "title": "Coins, bundles and an urgency cue",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-17-a-objective"
+    ],
+    "behaviours": [
+      "Calculate a fictional shop's ordinary-currency commitment and choose whether to proceed in the rehearsal."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I reached written feedback in a fictional rehearsal.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Inert shop with made-up bundles and a described urgency cue. No real offer or payment."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "epic-payment-scope",
+        "sources": [
+          {
+            "id": "src-epic-payment-scope",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "cma-urgency-cues",
+        "sources": [
+          {
+            "id": "src-cma-urgency-cues",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-17-a-objective",
+        "caseId": "practice-sim-17-a",
+        "rationale": "The chooser should calculate the cheapest enough bundles from the starting balance. An urgency cue does not change the amount.",
+        "acceptedAlternatives": [
+          "Pause for an agreed approval or pass on the offer after calculating the commitment."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if billing routes, game purchase controls or the cited price guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "shop",
+  "nodes": [
+    {
+      "id": "shop",
+      "prompt": "A fictional season pass costs 900 coins. You have 200. The shop offers 400 coins for £4, 800 coins for £7 or 1,200 coins for £9, with no fees. A picture of a shop clock is labelled ‘Offer ending soon’. Which is the least cash that covers the pass?",
+      "choices": [
+        {
+          "id": "choose-seven",
+          "text": "One 800-coin pack for £7.",
+          "feedback": "You need 700 more. The 800 pack leaves 100 coins after the pass and costs less than two 400-coin packs.",
+          "nextNodeId": "decide",
+          "rationale": "£7 is less than the next adequate totals of £8 and £9.",
+          "kind": "preferred"
+        },
+        {
+          "id": "choose-four",
+          "text": "One 400-coin pack for £4.",
+          "feedback": "400 plus 200 gives 600. The pass costs 900, so this single pack falls short.",
+          "nextNodeId": "recalculate",
+          "rationale": "Use your starting balance to work out the shortfall.",
+          "kind": "repair"
+        },
+        {
+          "id": "choose-nine",
+          "text": "One 1,200-coin pack for £9.",
+          "feedback": "That covers the pass and leaves 500 coins. If the aim is minimum cash outlay, a cheaper bundle also covers it.",
+          "nextNodeId": "recalculate",
+          "rationale": "Sufficiency and minimum cash are different questions.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "recalculate",
+      "prompt": "The shortfall is 700 coins. Two 400-coin packs cost £8, one 800-coin pack costs £7 and one 1,200-coin pack costs £9. Which comparison helps you finish?",
+      "choices": [
+        {
+          "id": "compare-packs",
+          "text": "The 800-coin pack is the least cash for enough coins.",
+          "feedback": "£7 funds the purchase in this exercise. The 100 unused coins are a separate amount.",
+          "nextNodeId": "decide",
+          "rationale": "Compare total cash only among the options that meet the shortfall.",
+          "kind": "preferred"
+        },
+        {
+          "id": "stop-comparison",
+          "text": "I would stop if the shop left out a fee or pack rule.",
+          "feedback": "That is a sound boundary. The exercise states no fees. Use an unknown amount if a real rule is missing.",
+          "nextNodeId": "unclear",
+          "rationale": "A complete total depends on all required costs and rules.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "decide",
+      "prompt": "With the £7 outlay in view, what would you do about the shop's urgency cue?",
+      "choices": [
+        {
+          "id": "use-rule",
+          "text": "Pause and use the agreed approval or spending rule.",
+          "feedback": "You can ask for the usual approval with the cash amount in view. The clock does not change the total.",
+          "nextNodeId": "done",
+          "rationale": "A decision can follow an existing agreement.",
+          "kind": "preferred"
+        },
+        {
+          "id": "leave-offer",
+          "text": "Pass on this offer.",
+          "feedback": "Leaving is a valid choice even if the arithmetic is clear.",
+          "nextNodeId": "done",
+          "rationale": "Knowing the price creates no obligation.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "Finish the shop rehearsal",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "The stated minimum outlay is £7 and the leftover balance is 100 coins. This exercise made no purchase.",
+      "assetIds": []
+    },
+    {
+      "id": "unclear",
+      "prompt": "Leave the full amount open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "Before any real commitment, resolve missing fees or pack rules through the shop that takes payment.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "unclear"
+  ],
+  "maxDepth": 3,
+  "replay": "allowed",
+  "notice": "Fictional rehearsal using text. You can pause, stop or try another choice. No account, payment or device setting changes."
+}

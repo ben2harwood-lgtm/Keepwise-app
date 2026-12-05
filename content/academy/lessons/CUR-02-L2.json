@@ -1,0 +1,128 @@
+{
+  "content": {
+    "id": "CUR-02-L2",
+    "version": 1,
+    "track": 2,
+    "title": "Check an answer",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-02-L2-OBJ"
+    ],
+    "behaviours": [
+      "Match one exact factual claim to what an appropriate primary source says."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-02-L1",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The adult has practised the named skill with the supplied example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "AI-OUTPUT-CAN-BE-WRONG",
+        "sources": [
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "AI-SOURCES-NEED-CHECKING",
+        "sources": [
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-JCQ",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-02-L2-OBJ",
+        "caseId": "CUR-02-L2-TRANSFER",
+        "rationale": "The May note establishes an announcement. By the June note the move had taken effect. The actual moving day remains unknown from those two records.",
+        "acceptedAlternatives": [
+          "State ‘by June’ and leave the exact date open.",
+          "Use the June club notice to confirm the new room for its stated period."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "CUR-02-L1-OBJ"
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-02-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Start with the smallest claim that matters, such as a date, place or rule. Ask who recorded it or was responsible for issuing it.",
+    "Compare the original record with the answer. Check that the names, dates and event refer to the same thing. Note what the record supports and what it leaves open."
+  ],
+  "do": [
+    "Choose one claim in the supplied fictional answer.",
+    "Say the source, the words that matter and the result. Keep any notes on paper."
+  ],
+  "output": "One claim, one source and a conclusion tied to what the source covers.",
+  "examples": [
+    {
+      "objectiveId": "CUR-02-L2-OBJ",
+      "example": "A generated answer says the fictional Kite Hall opened in 2012. A programme from the hall records public opening in 2014. Its archive lists design approval in 2012.",
+      "feedback": "The answer appears to have used the approval year as the public opening year. The programme directly addresses the opening claim."
+    }
+  ],
+  "activity": "The answer also says the hall opened daily from the start. The 2014 programme lists opening weekend only. Choose ‘supported’, ‘contradicted’ or ‘still unknown’ for daily opening.",
+  "feedback": "Still unknown fits the evidence. A weekend programme can establish what happened that weekend. To check regular hours, look for a dated timetable or opening notice.",
+  "actionId": null,
+  "missionId": "MIS-02-B",
+  "transcript": "Start with the smallest claim that matters, such as a date, place or rule. Ask who recorded it or was responsible for issuing it.\n\nCompare the original record with the answer. Check that the names, dates and event refer to the same thing. Note what the record supports and what it leaves open.\n\nFirst example. A generated answer says the fictional Kite Hall opened in 2012. A programme from the hall records public opening in 2014. Its archive lists design approval in 2012.\n\nThe answer appears to have used the approval year as the public opening year. The programme directly addresses the opening claim.\n\nYour turn. The answer also says the hall opened daily from the start. The 2014 programme lists opening weekend only. Choose ‘supported’, ‘contradicted’ or ‘still unknown’ for daily opening.\n\nPause to decide. Still unknown fits the evidence. A weekend programme can establish what happened that weekend. To check regular hours, look for a dated timetable or opening notice.\n\nTake one action. Choose one claim in the supplied fictional answer. Say the source, the words that matter and the result. Keep any notes on paper.",
+  "print": "Check an answer\n\nStart with the smallest claim that matters, such as a date, place or rule. Ask who recorded it or was responsible for issuing it.\n\nCompare the original record with the answer. Check that the names, dates and event refer to the same thing. Note what the record supports and what it leaves open.\n\nFirst example. A generated answer says the fictional Kite Hall opened in 2012. A programme from the hall records public opening in 2014. Its archive lists design approval in 2012.\n\nThe answer appears to have used the approval year as the public opening year. The programme directly addresses the opening claim.\n\nYour turn. The answer also says the hall opened daily from the start. The 2014 programme lists opening weekend only. Choose ‘supported’, ‘contradicted’ or ‘still unknown’ for daily opening.\n\nAfter you decide. Still unknown fits the evidence. A weekend programme can establish what happened that weekend. To check regular hours, look for a dated timetable or opening notice.\n\nPractical action. Choose one claim in the supplied fictional answer. Say the source, the words that matter and the result. Keep any notes on paper.\n\nTakeaway. One claim, one source and a conclusion tied to what the source covers.\n\nTry a fresh example another day. A tool says a fictional club changed rooms in May. Its May note announces a future move. A June note says the move has taken effect. What can you establish?\n\nCheck your reasoning after you decide. The May note establishes an announcement. By the June note the move had taken effect. The actual moving day remains unknown from those two records."
+}

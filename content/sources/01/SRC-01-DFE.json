@@ -1,0 +1,34 @@
+{
+  "id": "SRC-01-DFE",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "goal-relevant-data",
+    "claim-needs-evidence",
+    "trusted-role",
+    "settings-scope"
+  ],
+  "url": "https://www.gov.uk/government/publications/teaching-online-safety-in-schools/teaching-online-safety-in-schools",
+  "supportingSection": "Underpinning knowledge and behaviours → How to evaluate what they see online (L137–148), How to identify online risks (L174–184), How and when to seek support (L185–194). How to navigate the internet and manage information → Privacy settings (L354–361). Line references are from the consulted rendered text.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2023-01-12",
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "England teaching guidance used as a design reference. It supplies no claim of curriculum alignment."
+      ]
+    }
+  ],
+  "reviewBy": "2027-11-27",
+  "review": null,
+  "contentHash": "f2960dfdab4a0c6df620fbf0703f4caacf5bcc8880e1d8dcd337ad3f6d6b05fb",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Open Government Licence v3.0, except third-party material. Reference only. Original lesson text."
+}

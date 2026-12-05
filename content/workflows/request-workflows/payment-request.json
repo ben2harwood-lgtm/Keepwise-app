@@ -1,0 +1,99 @@
+{
+  "id": "payment-request",
+  "capabilityId": "KW012",
+  "version": 1,
+  "title": "Check a payment request",
+  "status": "draft",
+  "sources": [
+    {
+      "id": "h3-take-five-invoice",
+      "version": 1
+    },
+    {
+      "id": "h3-take-five-impersonation",
+      "version": 1
+    }
+  ],
+  "firstStepId": "request",
+  "scope": "Guide for an adult asked to pay a new recipient or use changed payment instructions. Keep the invoice, amount and bank details outside the guide.",
+  "steps": [
+    {
+      "id": "request",
+      "prompt": "What are you being asked to do?",
+      "choices": [
+        {
+          "id": "new-payee",
+          "label": "Pay a new recipient",
+          "nextStepId": "independent-contact"
+        },
+        {
+          "id": "changed-details",
+          "label": "Use new bank details for someone I’ve paid before",
+          "nextStepId": "independent-contact"
+        },
+        {
+          "id": "unclear",
+          "label": "I’m unsure whether the payment details changed",
+          "nextStepId": "pause"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "independent-contact",
+      "prompt": "Where can you contact the intended recipient?",
+      "choices": [
+        {
+          "id": "separate-contact",
+          "label": "A phone number I already use or a contact I found independently",
+          "nextStepId": "compare-details"
+        },
+        {
+          "id": "request-contact",
+          "label": "I only have contact details from this request",
+          "nextStepId": "pause"
+        }
+      ],
+      "guidance": "Open a contact route the request did not provide. For a known supplier, use an earlier contact record or speak to them in person.",
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "compare-details",
+      "prompt": "What did the recipient confirm through that separate route?",
+      "choices": [
+        {
+          "id": "details-match",
+          "label": "They expect the payment and confirmed the account details",
+          "nextStepId": "confirmed-by-recipient"
+        },
+        {
+          "id": "details-differ",
+          "label": "The details differ or I haven’t spoken to them",
+          "nextStepId": "pause"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "confirmed-by-recipient",
+      "prompt": "Keep the confirmation with the request",
+      "choices": [],
+      "guidance": "You reported what the recipient told you. This guide cannot establish who owns an account. Use your usual payment process separately and pause if any details change.",
+      "completion": "continue-independently",
+      "actionId": null
+    },
+    {
+      "id": "pause",
+      "prompt": "Leave the payment on hold",
+      "choices": [],
+      "guidance": "Use a contact record you already trust or the organisation’s official directory. Ask whether it expects the payment and which details it uses. Keep the payment on hold if the answer is unclear.",
+      "completion": "pause",
+      "actionId": null
+    }
+  ]
+}

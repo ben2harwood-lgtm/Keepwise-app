@@ -1,0 +1,209 @@
+{
+  "content": {
+    "id": "SIM-10-C",
+    "version": 1,
+    "track": 10,
+    "title": "Pressure about a private image",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "offer-support-without-the-image"
+    ],
+    "behaviours": [
+      "You practised a non-blaming first line without asking for the image."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Examples for ages 14–17. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-10-c-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-10-NSPCC-LISTENING",
+            "version": 1
+          },
+          {
+            "id": "SRC-10-UKCIS-BULLYING",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "offer-support-without-the-image",
+        "caseId": "sim-10-c-practice",
+        "rationale": "You practised a non-blaming first line without asking for the image.",
+        "acceptedAlternatives": [
+          "Offer company while they think about a trusted adult or an official support route",
+          "Say ‘I’m glad you asked. I can listen.’"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing.",
+      "Blocked specialist passage: specific official route, age/jurisdiction eligibility, any process for removal or reporting, and legal or evidence advice are omitted pending independent specialist checks."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "prompt": "In a made-up conversation, a friend says they feel pressured about a private image. The friend asks for someone to be with them. There is no image or message to view.",
+      "choices": [
+        {
+          "id": "upload",
+          "text": "Ask the friend to show or upload the image first",
+          "feedback": "Images are outside this exercise. The friend’s request for company gives you enough to practise a response.",
+          "nextNodeId": "try-again",
+          "rationale": "Supporting their request requires no collection or viewing.",
+          "kind": "repair"
+        },
+        {
+          "id": "secret",
+          "text": "Offer a promise that nobody else will be told",
+          "feedback": "A promise of secrecy can close off further support. You can say what help you can offer now.",
+          "nextNodeId": "try-again",
+          "rationale": "A commitment to listen leaves other sources of help available.",
+          "kind": "repair"
+        },
+        {
+          "id": "support",
+          "text": "Offer company while they think about a trusted adult or an official support route",
+          "feedback": "You chose a source of support without asking for the image or the messages.",
+          "nextNodeId": "support-stop",
+          "rationale": "Choosing a person or route category keeps help separate from evidence collection.",
+          "kind": "preferred"
+        },
+        {
+          "id": "listen",
+          "text": "Say ‘I’m glad you asked. I can listen.’",
+          "feedback": "You offered a first response without asking for material or making a promise about who will be involved.",
+          "nextNodeId": "practice-done",
+          "rationale": "Listening is useful without taking over the decision.",
+          "kind": "alternative"
+        },
+        {
+          "id": "skip",
+          "text": "Skip or try a neutral choice on paper",
+          "feedback": "Optional paper example: a group asks to use your drawing. Practise ‘I’ll decide later’ or pass.",
+          "nextNodeId": "pause-stop",
+          "rationale": "The learner can stop or rehearse a neutral boundary without giving details.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "try-again",
+      "prompt": "Try a line that leaves space for support and asks for no image.",
+      "choices": [
+        {
+          "id": "repair",
+          "text": "Say ‘I can sit with you while you decide who could help’",
+          "feedback": "You offered company while keeping images outside the rehearsal.",
+          "nextNodeId": "support-stop",
+          "rationale": "The repair restores room for a separate decision or a supportive choice.",
+          "kind": "alternative"
+        },
+        {
+          "id": "leave-open",
+          "text": "Leave the exercise here",
+          "feedback": "You can leave the choice open and end the practice.",
+          "nextNodeId": "pause-stop",
+          "rationale": "Stopping is available after a wrong turn.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "practice-done",
+      "prompt": "End the rehearsal",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You practised a non-blaming first line without asking for the image.",
+      "assetIds": []
+    },
+    {
+      "id": "pause-stop",
+      "prompt": "Pause or leave",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You can leave this practice, choose a paper example, or stop. The exercise accepts no materials.",
+      "assetIds": []
+    },
+    {
+      "id": "support-stop",
+      "prompt": "End at the support choice",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "You chose a person or an official support category in the fictional example. The rehearsal ends here.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "practice-done",
+    "pause-stop",
+    "support-stop"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional pressure about a private image. You can skip to a paper example with an ordinary drawing."
+}

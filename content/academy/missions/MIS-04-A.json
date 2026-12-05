@@ -1,0 +1,209 @@
+{
+  "content": {
+    "id": "MIS-04-A",
+    "version": 1,
+    "track": 4,
+    "title": "Local checker comparison",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "c04-read-exact-request",
+      "c04-name-what-is-unknown",
+      "c04-choose-independent-route"
+    ],
+    "behaviours": [
+      "Compare each supplied explanation with the exact words on the practice card.",
+      "Describe the boundary between a supported request and an unseen or unsupported request.",
+      "Select an independent next step regardless of the example result."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-04-L1",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "Read and reflect. Completion means comparing fictional evidence and choosing a next step. No observed control, real analysis receipt or saved adult confirmation.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
+          "Static worked outputs illustrate intended checker observations. The activity works before a live checker is available and does not validate detection, privacy or accuracy.",
+          "Reporting routes apply only in the stated UK jurisdictions."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c04-request-cues",
+        "sources": [
+          {
+            "id": "SRC-04-SMISHING",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-GMAIL",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-independent-contact",
+        "sources": [
+          {
+            "id": "SRC-04-SMISHING",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-GMAIL",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-phishing-help",
+        "sources": [
+          {
+            "id": "SRC-04-AFTER",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "MIS-04-A",
+        "version": 1
+      },
+      "inputs": [
+        "adult-role",
+        "requested-activity",
+        "en-gb"
+      ],
+      "rationale": "Use this record’s authored adult version when the learner chooses local checker comparison. Selection uses the activity and declared locale.",
+      "fallback": "Offer the read-aloud or text-only practice. For a different audience or locale, pause and use applicable resources with an adult or facilitator."
+    },
+    "assessments": [
+      {
+        "objectiveId": "c04-read-exact-request",
+        "caseId": "c04-ma-payment",
+        "rationale": "The example’s marked phrase occurs verbatim and gives the reason for checking.",
+        "acceptedAlternatives": [
+          "Point out the exact words.",
+          "Read the phrase aloud."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "c04-read-exact-request"
+      },
+      {
+        "objectiveId": "c04-name-what-is-unknown",
+        "caseId": "c04-ma-no-match",
+        "rationale": "A no-match result describes coverage of the example text. It leaves authenticity open.",
+        "acceptedAlternatives": [
+          "Say ‘the checker may miss a request’.",
+          "Choose to wait and use a known route."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-name-what-is-unknown",
+        "caseId": "c04-ma-unsupported",
+        "rationale": "An unsupported or failed analysis does not tell you whether an action is present.",
+        "acceptedAlternatives": [
+          "Leave the result unresolved.",
+          "Revert to the pause routine."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-choose-independent-route",
+        "caseId": "c04-ma-payment",
+        "rationale": "The prior order or known carrier app is independent of the example’s request.",
+        "acceptedAlternatives": [
+          "Use the usual order route.",
+          "Wait until you have access to a route you already know."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2026-12-27",
+    "reviewTrigger": "Recheck mapped sections and routes on source or provider change and by the review date. Reassess all exercises and derivatives when their source record changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Treat choices as session-only. Clear them on exit or reset. Keep any optional paper output with the adult.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "SRC-04-AFTER",
+        "url": "https://www.ncsc.gov.uk/section/respond-recover/phishing",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "UK guidance page for a real suspected phishing incident. Use outside the exercise and choose the advice matching what occurred.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "review-urgent-request-checking-routine",
+  "steps": [
+    {
+      "id": "compare-choose",
+      "instruction": "Use the fictional cards below. They use placeholders and show illustrative checker wording for this lesson. Keep the exercise in text. You do not need to paste anything or open the live checker.",
+      "alternative": "Have someone read each card and its example response aloud, with a pause before the explanation."
+    },
+    {
+      "id": "compare-payment",
+      "instruction": "Card A reads: “Delivery update for [removed]. Please pay the redelivery fee today.” Example response: “Requests to check.” Marked words: “pay the redelivery fee”. Point to the same words in the card. Ask what they request and what remains unknown.",
+      "alternative": "Say the words and then say “pay”, “reply” or “download”. Choose “pay”."
+    },
+    {
+      "id": "compare-no-match",
+      "instruction": "Card B reads: “Delivery note for [removed]. A later update will follow.” Example response: “No supported request identified.” Choose the information you still need before later action. A notice may be ordinary and the text alone leaves the sender and any future request unresolved.",
+      "alternative": "Read the example response aloud. Finish the sentence: “I would still check through …”"
+    },
+    {
+      "id": "compare-unsupported",
+      "instruction": "Card C stands for an unavailable attachment. There is no attachment. Example response: “Couldn't analyse.” Choose between waiting for more information or making a separate check. Neither response supplies a finding about the attachment.",
+      "alternative": "Say “unknown” and choose the independent route without using a device."
+    },
+    {
+      "id": "compare-decision",
+      "instruction": "For any card, compare the explanation with the supplied words, then choose a known retailer or carrier route. If the route yields no answer, pause. End by keeping the generic three-line pause routine, or simply read it back and clear the session.",
+      "alternative": "Say “Pause. Name the request. Use a separate route.” A spoken rehearsal is enough."
+    }
+  ],
+  "expectedOutput": "A paper or spoken comparison of the three cards: exact words or missing evidence, what remains open, and a separately chosen route. Optional takeaway is only the generic pause routine.",
+  "safeStop": "If anything feels like a real case, stop practice and use the appropriate official help page. For low reading load, choose a single card and compare before stopping. No message or technical result needs to be submitted.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Supplied fictional redacted cards only. No personal messages, files, clipboard reads, sender details, report submission, account data or saved example responses. Use a spoken or paper route and clear the digital session afterwards."
+}

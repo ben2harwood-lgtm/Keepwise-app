@@ -1,0 +1,116 @@
+{
+  "content": {
+    "id": "MIS-17-A",
+    "version": 1,
+    "track": 17,
+    "title": "A cost breakdown using explicit assumptions",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "mis-17-a-objective"
+    ],
+    "behaviours": [
+      "Produce a cost breakdown with a cash outlay, period or balance, and an explicit list of assumptions."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Marked complete by you means you finished the stated rehearsal and recorded its limits.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Fictional, handwritten or verbal calculations only. No bank data or live payment entry."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "epic-payment-scope",
+        "sources": [
+          {
+            "id": "src-epic-payment-scope",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "cma-periodic-price",
+        "sources": [
+          {
+            "id": "src-cma-periodic-price",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "mis-17-a-objective",
+        "caseId": "practice-mis-17-a",
+        "rationale": "The result states what the example can support and can be recalculated if a pack size, term or fee changes.",
+        "acceptedAlternatives": [
+          "Complete either the coin or recurring example.",
+          "Leave the full total unknown if mandatory inputs are missing."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if billing routes, game purchase controls or the cited price guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "KW120",
+  "steps": [
+    {
+      "id": "choose-example",
+      "instruction": "Choose one supplied case. Coins: a 450-coin item, 150 already held, packs of 300 for £3 or 700 for £6.50, no fees. Recurring: a £2 setup fee and four monthly payments of £5, with renewal unstated.",
+      "alternative": null
+    },
+    {
+      "id": "make-breakdown",
+      "instruction": "For coins, calculate the shortfall, compare bundles and record cash outlay and leftover coins. For recurring payments, add the fee and the four paid periods and write what the result covers.",
+      "alternative": "Say the amounts aloud or use an offline calculator. You can record the result on paper."
+    },
+    {
+      "id": "check-and-label",
+      "instruction": "Check your result: coins need 300 more, cost £3 and leave zero. Recurring payments total £22 for the stated four months. Mark renewal unknown in the recurring case and repeat if an input changes.",
+      "alternative": null
+    }
+  ],
+  "expectedOutput": "A private short calculation showing cash paid, the covered period or leftover coins, known fees and remaining unknowns.",
+  "safeStop": "Stop when the arithmetic and the assumptions are written. Leave any unsupported total open. No decision about affordability or payment is part of this exercise.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Use only the supplied invented figures. No account identifiers, receipts, bank data or payment details."
+}

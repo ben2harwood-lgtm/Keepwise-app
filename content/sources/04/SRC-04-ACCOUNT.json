@@ -1,0 +1,31 @@
+{
+  "id": "SRC-04-ACCOUNT",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-account-recovery"
+  ],
+  "url": "https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account",
+  "supportingSection": "NCSC · Recovering a hacked account — Steps to take if your account has been hacked → 1. Contact your account provider. Page also separately publishes its review date.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Use only for the mapped claim and section."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "f922b2bf45cee6d342455b4e171eaeedb3f54346b04f346b9d5ac27e69d2dca9",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

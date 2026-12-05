@@ -1,0 +1,135 @@
+{
+  "content": {
+    "id": "MIS-05-B",
+    "version": 1,
+    "track": 5,
+    "title": "Rehearse finding a support route",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "check-support-route-purpose"
+    ],
+    "behaviours": [
+      "An offline rehearsal of one route, its purpose and one possible fallback."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-05-L5",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Examples for ages 14–17. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "mis-05-b-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-05-CHILDLINE-SUPPORT",
+            "version": 1
+          },
+          {
+            "id": "SRC-05-UKCIS-RELATIONSHIPS",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "check-support-route-purpose",
+        "caseId": "mis-05-b-practice",
+        "rationale": "An offline rehearsal of one route, its purpose and one possible fallback.",
+        "acceptedAlternatives": [
+          "Read the two aims silently and point to one.",
+          "Say what one of the cards is for, or select ‘need more information’.",
+          "Point to the starting card and then the heading on paper. Keep forms, messages and real accounts closed.",
+          "End the rehearsal with the route still open."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing.",
+      "Blocked specialist passage: mapping a real concern to a provider or specialist channel, current contact methods and event-specific actions."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "mis-05-b-rehearse",
+  "steps": [
+    {
+      "id": "set-case",
+      "instruction": "For the made-up hobby-group case, choose one aim: someone to listen, or understand the service’s contact controls.",
+      "alternative": "Read the two aims silently and point to one."
+    },
+    {
+      "id": "compare",
+      "instruction": "Compare two paper cards. ‘Childline, Bullying and cyberbullying’ is a UK information page. ‘Contact controls’ is a fictional service help menu. Point to the route for your chosen aim.",
+      "alternative": "Say what one of the cards is for, or select ‘need more information’."
+    },
+    {
+      "id": "navigate",
+      "instruction": "Rehearse the route using the paper cards. For the first, say ‘I’d start at the provider’s own page and look for the bullying information’. For the second, say ‘I’d start at the service’s own help menu and look for contact controls’. Stop at that heading.",
+      "alternative": "Point to the starting card and then the heading on paper. Keep forms, messages and real accounts closed."
+    },
+    {
+      "id": "fallback",
+      "instruction": "Name another trusted role when the first choice is unclear. For example, say ‘I could ask a trusted adult to help me find the right information page.’",
+      "alternative": "End the rehearsal with the route still open."
+    }
+  ],
+  "expectedOutput": "An offline rehearsal of one route, its purpose and one possible fallback.",
+  "safeStop": "Stop at the headings or keep the route undecided. A paper card is enough. Leave live forms, messages and accounts outside the activity.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Use only the fictional example. Speak or point to a ready-made choice. Keep no stories, names, school details, messages, images or answers in the activity."
+}

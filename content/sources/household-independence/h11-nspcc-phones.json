@@ -1,0 +1,29 @@
+{
+  "id": "h11-nspcc-phones",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "h11-readiness-in-context",
+    "h11-agree-and-review-boundaries"
+  ],
+  "url": "https://www.nspcc.org.uk/keeping-children-safe/online-safety/children-phones-online-safety/",
+  "supportingSection": "Is my child ready for a phone? and the tips on agreed boundaries and regular check-ins. Supports assessing readiness in context, without a platform eligibility claim.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Link and paraphrase only. The source retains its own terms.",
+  "contentHash": "60c1c3eddec728fb8e099f74bf209e966f767bd72e03e6360f2d5e35ae5f69c5"
+}

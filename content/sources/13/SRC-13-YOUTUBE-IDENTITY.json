@@ -1,0 +1,31 @@
+{
+  "id": "SRC-13-YOUTUBE-IDENTITY",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "youtube-impersonation-report"
+  ],
+  "url": "https://support.google.com/youtube/answer/2801947?hl=en-GB",
+  "supportingSection": "Impersonation policy: misleading copying and the option to report the channel. Outcome is for the platform to decide. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for youtube. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "dce150bc3f58b5bf4e961f662638b1596af75b888886059117a51306f673b3e3",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

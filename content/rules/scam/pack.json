@@ -1,0 +1,455 @@
+{
+  "version": "1.0.0",
+  "language": "en",
+  "status": "draft",
+  "rules": [
+    {
+      "id": "sc-credential",
+      "version": "1.0.0",
+      "language": "en",
+      "status": "draft",
+      "kind": "request",
+      "intendedPattern": "Solicitation of credentials or a one-time code",
+      "patterns": [
+        {
+          "actions": [
+            "send",
+            "share",
+            "tell",
+            "give",
+            "read out",
+            "reply with",
+            "provide",
+            "text",
+            "pass on",
+            "forward",
+            "disclose",
+            "confirm"
+          ],
+          "objects": [
+            "one-time passcode",
+            "one-time password",
+            "one-time code",
+            "single-use code",
+            "security code",
+            "login code",
+            "verification code",
+            "authentication code",
+            "passcode",
+            "password",
+            "login details",
+            "sign-in details",
+            "credentials",
+            "otp",
+            "pin"
+          ]
+        }
+      ],
+      "matchingConstraints": "Match bounded fixed phrases and require the listed object where present.",
+      "requiredContext": "A direct request or imperative with an explicit supported object.",
+      "exceptions": [
+        "negated-request",
+        "educational-example",
+        "redaction-or-link-boundary"
+      ],
+      "spanStrategy": "from-action-start-through-object-end",
+      "adviceVersion": "1.0.0",
+      "explanationId": "sc-explain-credential",
+      "actionId": "sc-check-credential",
+      "sourceIds": [
+        "uk-phishing"
+      ],
+      "reviewer": null,
+      "replacementId": null,
+      "fixtureIds": [
+        "SC-001",
+        "SC-002",
+        "SC-081"
+      ],
+      "knownLimitations": "Requests for an unspecified code or a code represented only by a placeholder may be missed."
+    },
+    {
+      "id": "sc-payment-change",
+      "version": "1.0.0",
+      "language": "en",
+      "status": "draft",
+      "kind": "request",
+      "intendedPattern": "Request to use changed payment details",
+      "patterns": [
+        {
+          "actions": [
+            "use",
+            "switch to",
+            "update",
+            "replace",
+            "change",
+            "amend"
+          ],
+          "objects": [
+            "new bank details",
+            "updated bank details",
+            "replacement bank details",
+            "bank details",
+            "bank account details",
+            "payment details",
+            "payment account",
+            "payee details",
+            "new account details",
+            "new bank account",
+            "new payee"
+          ]
+        },
+        {
+          "actions": [
+            "pay into",
+            "pay to",
+            "transfer to",
+            "send payment to",
+            "make payment to"
+          ],
+          "objects": [
+            "new bank account",
+            "updated bank account",
+            "replacement account",
+            "new account",
+            "new payee",
+            "new bank details",
+            "updated bank details"
+          ]
+        }
+      ],
+      "matchingConstraints": "Match bounded fixed phrases and require the listed object where present.",
+      "requiredContext": "A direct request or imperative with an explicit supported object.",
+      "exceptions": [
+        "negated-request",
+        "educational-example",
+        "redaction-or-link-boundary"
+      ],
+      "spanStrategy": "from-action-start-through-object-end",
+      "adviceVersion": "1.0.0",
+      "explanationId": "sc-explain-payment-change",
+      "actionId": "sc-check-payment-change",
+      "sourceIds": [
+        "uk-business"
+      ],
+      "reviewer": null,
+      "replacementId": null,
+      "fixtureIds": [
+        "SC-011",
+        "SC-051"
+      ],
+      "knownLimitations": "Covers explicit changes. A general mention of an account or a change announcement alone is insufficient."
+    },
+    {
+      "id": "sc-payment",
+      "version": "1.0.0",
+      "language": "en",
+      "status": "draft",
+      "kind": "request",
+      "intendedPattern": "Request to make a payment or move money",
+      "patterns": [
+        {
+          "actions": [
+            "pay",
+            "settle",
+            "cover"
+          ],
+          "objects": [
+            "invoice",
+            "bill",
+            "deposit",
+            "balance",
+            "fee",
+            "charge",
+            "trip fee",
+            "fee for the trip",
+            "subscription"
+          ]
+        },
+        {
+          "actions": [
+            "make",
+            "send",
+            "arrange",
+            "process",
+            "authorise",
+            "authorize"
+          ],
+          "objects": [
+            "payment",
+            "bank transfer"
+          ]
+        },
+        {
+          "actions": [
+            "send",
+            "transfer",
+            "move"
+          ],
+          "objects": [
+            "money",
+            "funds",
+            "balance",
+            "savings"
+          ]
+        },
+        {
+          "actions": [
+            "pay",
+            "transfer"
+          ],
+          "objects": [
+            "@amount"
+          ]
+        }
+      ],
+      "matchingConstraints": "Match bounded fixed phrases and require the listed object where present.",
+      "requiredContext": "A direct request or imperative with an explicit supported object.",
+      "exceptions": [
+        "negated-request",
+        "educational-example",
+        "redaction-or-link-boundary"
+      ],
+      "spanStrategy": "from-action-start-through-object-end",
+      "adviceVersion": "1.0.0",
+      "explanationId": "sc-explain-payment",
+      "actionId": "sc-check-payment",
+      "sourceIds": [
+        "uk-phishing",
+        "uk-business"
+      ],
+      "reviewer": null,
+      "replacementId": null,
+      "fixtureIds": [
+        "SC-016",
+        "SC-031"
+      ],
+      "knownLimitations": "Includes ordinary payment requests. It does not infer whether a request is suspicious."
+    },
+    {
+      "id": "sc-remote-access",
+      "version": "1.0.0",
+      "language": "en",
+      "status": "draft",
+      "kind": "request",
+      "intendedPattern": "Request to allow access to a device or install remote-access software",
+      "patterns": [
+        {
+          "actions": [
+            "allow",
+            "give",
+            "grant",
+            "enable",
+            "accept",
+            "permit"
+          ],
+          "objects": [
+            "remote access",
+            "remote control",
+            "remote session",
+            "screen sharing",
+            "screen share"
+          ]
+        },
+        {
+          "actions": [
+            "install",
+            "download",
+            "run",
+            "open"
+          ],
+          "objects": [
+            "remote access app",
+            "remote-access app",
+            "remote control app",
+            "remote-control app",
+            "remote support app",
+            "remote-support app",
+            "remote access software",
+            "remote-access software",
+            "remote control software",
+            "remote-control software",
+            "remote support tool",
+            "remote-support tool"
+          ]
+        },
+        {
+          "actions": [
+            "share"
+          ],
+          "objects": [
+            "screen"
+          ]
+        }
+      ],
+      "matchingConstraints": "Match bounded fixed phrases and require the listed object where present.",
+      "requiredContext": "A direct request or imperative with an explicit supported object.",
+      "exceptions": [
+        "negated-request",
+        "educational-example",
+        "redaction-or-link-boundary"
+      ],
+      "spanStrategy": "from-action-start-through-object-end",
+      "adviceVersion": "1.0.0",
+      "explanationId": "sc-explain-remote-access",
+      "actionId": "sc-check-remote-access",
+      "sourceIds": [
+        "uk-business"
+      ],
+      "reviewer": null,
+      "replacementId": null,
+      "fixtureIds": [
+        "SC-021"
+      ],
+      "knownLimitations": "Generic app installs, troubleshooting and product names without explicit access terms are outside the rule."
+    },
+    {
+      "id": "sc-link-details",
+      "version": "1.0.0",
+      "language": "en",
+      "status": "draft",
+      "kind": "request",
+      "intendedPattern": "Request to enter sensitive details via a link",
+      "patterns": [
+        {
+          "actions": [
+            "follow the link to enter",
+            "click the link to enter",
+            "open the link to enter",
+            "use the link to enter",
+            "follow this link to provide",
+            "click this link and enter",
+            "open the link and submit",
+            "use this link to provide",
+            "enter via the link"
+          ],
+          "objects": [
+            "personal details",
+            "personal information",
+            "bank details",
+            "card details",
+            "payment details",
+            "date of birth",
+            "login details",
+            "sign-in details",
+            "password",
+            "address",
+            "one-time code"
+          ]
+        }
+      ],
+      "matchingConstraints": "Match bounded fixed phrases and require the listed object where present.",
+      "requiredContext": "A direct request or imperative with an explicit supported object.",
+      "exceptions": [
+        "negated-request",
+        "educational-example",
+        "redaction-or-link-boundary"
+      ],
+      "spanStrategy": "from-action-start-through-object-end",
+      "adviceVersion": "1.0.0",
+      "explanationId": "sc-explain-link-details",
+      "actionId": "sc-check-link-details",
+      "sourceIds": [
+        "uk-phishing"
+      ],
+      "reviewer": null,
+      "replacementId": null,
+      "fixtureIds": [
+        "SC-026"
+      ],
+      "knownLimitations": "Only a stated link plus a listed sensitive field is covered. Link destinations and generic links are outside scope."
+    },
+    {
+      "id": "sc-secrecy",
+      "version": "1.0.0",
+      "language": "en",
+      "status": "draft",
+      "kind": "context",
+      "intendedPattern": "A secrecy instruction accompanies a supported request",
+      "patterns": [
+        {
+          "actions": [
+            "keep this between us",
+            "keep this secret",
+            "keep this private",
+            "don't tell anyone",
+            "do not tell anyone",
+            "tell nobody"
+          ],
+          "objects": []
+        }
+      ],
+      "matchingConstraints": "Match bounded fixed phrases and require the listed object where present.",
+      "requiredContext": "A supported request in the same clause or next to a standalone cue.",
+      "exceptions": [
+        "negated-request",
+        "educational-example",
+        "redaction-or-link-boundary"
+      ],
+      "spanStrategy": "attach-to-primary-request",
+      "adviceVersion": "1.0.0",
+      "explanationId": "sc-explain-secrecy",
+      "actionId": "sc-check-secrecy",
+      "sourceIds": [
+        "ncsc-spot"
+      ],
+      "reviewer": null,
+      "replacementId": null,
+      "fixtureIds": [
+        "SC-061"
+      ],
+      "knownLimitations": "Adds context to a nearby supported request. A confidentiality statement alone produces no finding."
+    },
+    {
+      "id": "sc-pressure",
+      "version": "1.0.0",
+      "language": "en",
+      "status": "draft",
+      "kind": "context",
+      "intendedPattern": "An explicit deadline or pressure cue accompanies a supported request",
+      "patterns": [
+        {
+          "actions": [
+            "right now",
+            "immediately",
+            "as soon as possible",
+            "within the hour",
+            "before close today",
+            "by tonight",
+            "no time to check",
+            "no time to wait",
+            "don't wait",
+            "do not wait",
+            "without delay",
+            "to avoid suspension",
+            "to avoid closure",
+            "or your account will close",
+            "as instructed by management"
+          ],
+          "objects": []
+        }
+      ],
+      "matchingConstraints": "Match bounded fixed phrases and require the listed object where present.",
+      "requiredContext": "A supported request in the same clause or next to a standalone cue.",
+      "exceptions": [
+        "negated-request",
+        "educational-example",
+        "redaction-or-link-boundary"
+      ],
+      "spanStrategy": "attach-to-primary-request",
+      "adviceVersion": "1.0.0",
+      "explanationId": "sc-explain-pressure",
+      "actionId": "sc-check-pressure",
+      "sourceIds": [
+        "ncsc-spot"
+      ],
+      "reviewer": null,
+      "replacementId": null,
+      "fixtureIds": [
+        "SC-018",
+        "SC-061"
+      ],
+      "knownLimitations": "Captures a short list of explicit timing, threatened consequences and appeals to authority. These cues never establish the sender’s identity."
+    }
+  ]
+}

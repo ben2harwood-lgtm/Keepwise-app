@@ -1,0 +1,222 @@
+{
+  "content": {
+    "id": "SIM-03-A",
+    "version": 1,
+    "track": 3,
+    "title": "Old video, new claim",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "SIM-03-A-OBJ"
+    ],
+    "behaviours": [
+      "Use a date and independent context to check a repost and avoid amplifying it."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-03-L1",
+        "version": 1
+      },
+      {
+        "id": "CUR-03-L3",
+        "version": 1
+      },
+      {
+        "id": "CUR-03-L6",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The adult reached an authored end to the fictional practice. The exit records the exercise outcome only.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "MEDIA-CONTEXT-CAN-CHANGE-MEANING",
+        "sources": [
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "MEDIA-TRACE-TIME-PLACE-ORIGIN",
+        "sources": [
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "MEDIA-AVOID-REPEATING-UNCONFIRMED-CLAIMS",
+        "sources": [
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "SIM-03-A-OBJ",
+        "caseId": "SIM-03-A-CASE",
+        "rationale": "An earlier matching record undercuts the new caption about filming. A current official record is needed for current venue status.",
+        "acceptedAlternatives": [
+          "Record 12 June as the earliest found publication.",
+          "Wait for the venue without forwarding the clip."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "CUR-03-L1-OBJ"
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "Provide the original fictionalised clip and confirm the storyboard covers all evidence in the clip before clearing the video exercise."
+    ],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication",
+      "safeguarding"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-03-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "repost",
+  "nodes": [
+    {
+      "id": "repost",
+      "prompt": "Fictional news storyboard. At 0:00, volunteers move boxes outside a community hall. At 0:06, the camera pans across a yellow banner, then cuts. A 19 June repost says ‘This morning's closure’. Choose a first step.",
+      "choices": [
+        {
+          "id": "forward",
+          "text": "Forward it so others can decide",
+          "feedback": "The new caption makes a timely claim. Sharing would give that claim a new audience before you have checked it.",
+          "nextNodeId": "record",
+          "rationale": "Reposting spreads the caption as well as the clip.",
+          "kind": "repair"
+        },
+        {
+          "id": "timestamp",
+          "text": "Inspect dates and what the clip actually shows",
+          "feedback": "Start by checking when the same frames appeared and what the recording date refers to.",
+          "nextNodeId": "record",
+          "rationale": "Upload time and event date are different fields.",
+          "kind": "preferred"
+        },
+        {
+          "id": "original",
+          "text": "Look for the source through the venue or bulletin",
+          "feedback": "Use the venue log and the bulletin independently of the repost. Compare the purpose and date.",
+          "nextNodeId": "record",
+          "rationale": "Independent records can address the changed framing.",
+          "kind": "preferred"
+        },
+        {
+          "id": "attack",
+          "text": "Accuse the person who posted it",
+          "feedback": "The repost gives you too little to infer the sender’s intentions. Focus on the event claim and compare it with the records.",
+          "nextNodeId": "record",
+          "rationale": "Evidence about context says little about intent.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "record",
+      "prompt": "The fictional local bulletin published the same frames on 12 June and credited the venue. The venue log records filming on 10 June during a room-move rehearsal. It has no notice about 19 June. What can you conclude?",
+      "choices": [
+        {
+          "id": "gap",
+          "text": "This footage predates 19 June. Today's status still needs checking",
+          "feedback": "The earlier matching frames and the venue log address what the clip shows. Check the current venue notice for today's status.",
+          "nextNodeId": "done",
+          "rationale": "The recording context and present-day status are separate.",
+          "kind": "preferred"
+        },
+        {
+          "id": "open",
+          "text": "Hold sharing while the venue confirms its current status",
+          "feedback": "Waiting is reasonable. You can still note that the clip predates the event it is being used to describe.",
+          "nextNodeId": "pause",
+          "rationale": "You can act proportionately with incomplete evidence.",
+          "kind": "uncertain"
+        },
+        {
+          "id": "original",
+          "text": "Call the 12 June bulletin the first upload ever",
+          "feedback": "It is the earliest publication found in this pack. The credit and filming log do not establish where the clip first appeared.",
+          "nextNodeId": "done",
+          "rationale": "A bounded search cannot establish an absolute earliest publication.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "The old clip cannot settle today's claim",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You can show that the clip predates the reposted claim and leave the current status pending the venue’s notice.",
+      "assetIds": []
+    },
+    {
+      "id": "pause",
+      "prompt": "Wait without forwarding",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "If someone needs an update, say which record you found and that current status remains unconfirmed.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "pause"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional practice with a text storyboard. The description supplies the evidence in reading order. Pause or stop whenever you wish."
+}

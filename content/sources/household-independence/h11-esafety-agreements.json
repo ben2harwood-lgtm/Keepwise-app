@@ -1,0 +1,29 @@
+{
+  "id": "h11-esafety-agreements",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "h11-agree-together",
+    "h11-revisit-agreement"
+  ],
+  "url": "https://www.esafety.gov.au/parents/resources/family-tech-agreement",
+  "supportingSection": "What a family tech agreement is; guidance on making one together and updating it as children grow. General agreement design only.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "AU"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Link and paraphrase only. The source retains its own terms.",
+  "contentHash": "13fe1cac0291b8a3e14c2637f54f169830f3135baa83524bd9285cd94e34c22e"
+}

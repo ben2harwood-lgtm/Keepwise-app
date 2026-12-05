@@ -1,0 +1,163 @@
+{
+  "content": {
+    "id": "CUR-07-L6",
+    "version": 1,
+    "track": 7,
+    "title": "Read the result of a set-up check",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "T07-receipt-interpretation"
+    ],
+    "behaviours": [
+      "Match each outcome to the required evidence.",
+      "State the device, method, time and important exclusions.",
+      "Choose a relevant condition to check before a fresh attempt."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-07-L5",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The learner interpreted a fictional receipt and gave a scoped next step. No practice answer creates a technical observation.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "macos",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult-owned unmanaged Mac, supported current macOS build, home Wi-Fi, Cloudflare Families malware preset.",
+          "Mac system-resolver IPv4 only. Browsers, IPv6, VPNs, router and other devices are outside the observation.",
+          "Exact supported builds await the adapter and real Mac evidence. No version is asserted here."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "provider-documents-test-and-signature",
+        "sources": [
+          {
+            "id": "SRC-07-CLOUDFLARE-PRESET",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "browser-may-use-other-dns",
+        "sources": [
+          {
+            "id": "SRC-07-MOZILLA-DOH",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "track-07-manual-choice",
+        "version": 1
+      },
+      "inputs": [
+        "learner-role",
+        "receipt-format",
+        "approved-adapter"
+      ],
+      "rationale": "Adult interpretation of the three outcome labels, a freshness failure and the scope of the initial Mac method.",
+      "fallback": "Read the written fictional observations. Leave any unavailable or unsupported observation unknown."
+    },
+    "assessments": [
+      {
+        "objectiveId": "T07-receipt-interpretation",
+        "caseId": "T07-receipt-contrast",
+        "rationale": "A validated blocking response plus healthy controls supports a bounded observation. An ordinary usable answer with healthy controls supports the absent outcome. Doubt stays inconclusive.",
+        "acceptedAlternatives": [
+          "Say ‘Couldn't verify’ when freshness or controls are uncertain.",
+          "Review the active service and preset when the expected response is absent.",
+          "Keep a dated observation and treat browser status as unknown."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "Keep out of customer delivery until required subject, education, privacy, accessibility and publication reviews and release decisions are recorded.",
+      "G-MAC and G-ADULTS remain open. Require the supported build and adapter matrix, real Mac run evidence and adult comprehension before pilot use."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck before pilot and after a macOS, adapter, provider, receipt or known route change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear this learning session to discard choices. Keep separate any copy you explicitly export. Delete exported files on the device where you saved them.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "cloudflare-preset-help",
+        "url": "https://developers.cloudflare.com/1.1.1.1/setup/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Read the provider's preset documentation. The approved check uses fixed harmless addresses defined outside this lesson.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "Start with the receipt's device context, date and method. This set-up check asks one question about a harmless test lookup on one adult-owned Mac, on its home Wi-Fi, through the Mac system resolver using IPv4. Browsers, IPv6, VPNs, the router and other devices are outside this observation.",
+    "Block observed means the supported method saw the expected blocking response and the run met its control and freshness requirements. It describes behaviour in that run. It leaves the identity of the resolver that produced the answer open.",
+    "Expected block absent means the checks of ordinary connectivity worked and the fixed test received a normal usable IPv4 answer when the method expected a block. Review the active service and selected preset, then use a fresh attempt if supported.",
+    "Couldn’t verify means the evidence gave no defensible result. A timeout, control failure, unsupported helper, network transition, unexpected DNS reply or uncertain cache state can lead here. A browser error or a direct lookup to a chosen provider is also insufficient for this Mac method.",
+    "If you change a network, router, system, browser or VPN setting, read an earlier result as dated history. A new attempt gets its own receipt when supported. A browser can use a separate DNS path and needs its own evidence."
+  ],
+  "do": [
+    "Read aloud the result, time, system IPv4 method and exclusions. You can use the print text or choose the least detailed example first.",
+    "For practice, choose a next step from the fictional cases. For a real adult-owned supported Mac, use the Repeatable Mac set-up check and keep any earlier receipt dated."
+  ],
+  "output": "A spoken or local interpretation that preserves the outcome, method, time, limits and relevant next step.",
+  "examples": [
+    {
+      "objectiveId": "T07-receipt-interpretation",
+      "example": "A fictional receipt says the benign controls worked and the supported IPv4 lookup gave the recognised block response. The run was stable and fresh. What can you say?",
+      "feedback": "Block observed in that Mac system-resolver IPv4 run. Keep its date and exclusions. Browser and other-device status remain unknown."
+    },
+    {
+      "objectiveId": "T07-receipt-interpretation",
+      "example": "A fictional run's controls work and the fixed lookup gives the ordinary usable answer. Which label fits?",
+      "feedback": "Expected block absent. Review the active Wi-Fi service and chosen preset. The lookup did not open a page."
+    },
+    {
+      "objectiveId": "T07-receipt-interpretation",
+      "example": "A fictional receipt has a possible blocking response but a failed connectivity control. What should the heading say?",
+      "feedback": "Couldn’t verify. Check the connection and run afresh only when the validated conditions are available."
+    }
+  ],
+  "activity": "Match the three fictional records to the outcome words. For one answer, add what the test can say about browser results and what you would do next. Take a pause or read the print version if you prefer.",
+  "feedback": "Start with the weakest evidence in the run. A missing control or unresolved freshness keeps the outcome inconclusive. If you overextended a valid observation, try reading the method, date and exclusions out loud before interpreting it again.",
+  "actionId": null,
+  "missionId": "MIS-07-A",
+  "transcript": "Read the result of a set-up check.\n\nStart with the receipt's device context, date and method. This set-up check asks one question about a harmless test lookup on one adult-owned Mac, on its home Wi-Fi, through the Mac system resolver using IPv4. Browsers, IPv6, VPNs, the router and other devices are outside this observation.\n\nBlock observed means the supported method saw the expected blocking response and the run met its control and freshness requirements. It describes behaviour in that run. It leaves the identity of the resolver that produced the answer open.\n\nExpected block absent means the checks of ordinary connectivity worked and the fixed test received a normal usable IPv4 answer when the method expected a block. Review the active service and selected preset, then use a fresh attempt if supported.\n\nCouldn’t verify means the evidence gave no defensible result. A timeout, control failure, unsupported helper, network transition, unexpected DNS reply or uncertain cache state can lead here. A browser error or a direct lookup to a chosen provider is also insufficient for this Mac method.\n\nIf you change a network, router, system, browser or VPN setting, read an earlier result as dated history. A new attempt gets its own receipt when supported. A browser can use a separate DNS path and needs its own evidence.\n\nDecide.\n\nA fictional receipt says the benign controls worked and the supported IPv4 lookup gave the recognised block response. The run was stable and fresh. What can you say?\n\nA fictional run's controls work and the fixed lookup gives the ordinary usable answer. Which label fits?\n\nA fictional receipt has a possible blocking response but a failed connectivity control. What should the heading say?\n\nMatch the three fictional records to the outcome words. For one answer, add what the test can say about browser results and what you would do next. Take a pause or read the print version if you prefer.\n\nFeedback.\n\nBlock observed in that Mac system-resolver IPv4 run. Keep its date and exclusions. Browser and other-device status remain unknown.\n\nExpected block absent. Review the active Wi-Fi service and chosen preset. The lookup did not open a page.\n\nCouldn’t verify. Check the connection and run afresh only when the validated conditions are available.\n\nStart with the weakest evidence in the run. A missing control or unresolved freshness keeps the outcome inconclusive. If you overextended a valid observation, try reading the method, date and exclusions out loud before interpreting it again.\n\nTry one practical step.\n\nRead aloud the result, time, system IPv4 method and exclusions. You can use the print text or choose the least detailed example first.\n\nFor practice, choose a next step from the fictional cases. For a real adult-owned supported Mac, use the Repeatable Mac set-up check and keep any earlier receipt dated.\n\nYour output. A spoken or local interpretation that preserves the outcome, method, time, limits and relevant next step.",
+  "print": "Read the result of a set-up check · CUR-07-L6 v1 · Draft dated 27 November 2026\n\nBlock observed. Validated response, working controls and stable, fresh run.\nExpected block absent. Working controls and an ordinary usable response where a block was expected.\nCouldn’t verify. Missing control, unclear evidence or unsupported conditions.\n\nPractice. A blocking-looking answer appears but connectivity could not be confirmed. Choose ‘Couldn’t verify’ and identify the missing control.\n\nRead the date, method and exclusions. One Mac system IPv4 run leaves browsers, IPv6, VPNs and other devices outside scope. Keep earlier attempts dated. Find the current lesson version in the academy before reuse."
+}

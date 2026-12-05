@@ -1,0 +1,29 @@
+{
+  "id": "h3-take-five-purchase",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "seller-stay-in-checkout",
+    "offer-shopping-payment"
+  ],
+  "url": "https://www.takefive-stopfraud.org.uk/protect-yourself/purchase-fraud/",
+  "supportingSection": "How to protect yourself",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "003f93ad3f9f4ab9366a0c7bf8664ae17c8be23c90ce60f224ce590d3a320644",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No copied passage."
+}

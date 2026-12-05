@@ -1,0 +1,29 @@
+{
+  "id": "h17-money-muling",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "fictional-payment-forwarding",
+    "fictional-account-lending"
+  ],
+  "url": "https://www.reportfraud.police.uk/money-muling/",
+  "supportingSection": "Behaviours that put you at risk of becoming a money mule; How to protect yourself",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "5240415922d701e9af5ba0c6afa1e36abc048aac8dd0e8e7af08177c3be57553",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary factual reference. No copied passage."
+}

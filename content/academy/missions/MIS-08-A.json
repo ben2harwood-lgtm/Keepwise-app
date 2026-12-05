@@ -1,0 +1,123 @@
+{
+  "content": {
+    "id": "MIS-08-A",
+    "version": 1,
+    "track": 8,
+    "title": "Privacy edit practice",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "mis-08-a-redact-and-recheck-copy"
+    ],
+    "behaviours": [
+      "Redact the fictional sample on paper or in a plain-text copy and compare the final copy with the stated sharing purpose."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed an offline rehearsal or reflection with the supplied example.",
+    "ageBands": [
+      "5-10",
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "mis-08-a-redaction-vs-file-metadata-scope",
+        "sources": [
+          {
+            "id": "src-08-photos-location",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "mis-08-a-redact-and-recheck-copy",
+        "caseId": "mis-08-a-practice",
+        "rationale": "The exercise checks two strings and one remaining line in the intended copy. It teaches separate checks without asserting that any photo was anonymised.",
+        "acceptedAlternatives": [
+          "Use a new paper copy and read it back."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Use session-only rehearsal. Clear any optional paper or offline copy when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "photo-cleaner",
+  "steps": [
+    {
+      "id": "sample",
+      "instruction": "Use this supplied fictional sample on paper or in an offline plain-text editor. Keep its original separate.\nCaption: We finished the toy boat.\nSign in frame: Fictional Workshop C.\nFile panel: Camera location field present.",
+      "alternative": "Read the three labelled lines aloud and write only the selected words onto a clean sheet."
+    },
+    {
+      "id": "choose",
+      "instruction": "The goal is to show the project. Prepare a new sample copy containing only the caption. Leave out the sign and the file-panel line. Save as a new plain-text file or use a new sheet, with an empty title or a neutral title. Do not cover text with colour or a shape.",
+      "alternative": null
+    },
+    {
+      "id": "inspect",
+      "instruction": "Reopen the actual copy or read the new sheet. Compare it with the sample. Confirm the boat line remains and the sign and file-panel text are absent. For a digital copy, search for 'Workshop' and 'Camera' to check both strings are absent.",
+      "alternative": "For a screen-reader version, read from start to finish and confirm which text remains."
+    },
+    {
+      "id": "explain",
+      "instruction": "State the narrow result out loud: 'I removed those two lines from this copy and checked the remaining line.' The file-panel text represents metadata in an exercise. This step cannot check real photo metadata or all information in a real file.",
+      "alternative": null
+    },
+    {
+      "id": "finish",
+      "instruction": "Keep the optional fictional copy offline or discard it. Practice stops before any sharing.",
+      "alternative": null
+    }
+  ],
+  "expectedOutput": "A separate redacted fictional copy and a spoken or written check of the two details removed.",
+  "safeStop": "If the copy still includes a line you meant to remove, make a new copy and check again. If an editor might sync elsewhere, use paper. Keep real photos and files out of this activity.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Only the supplied invented sample is used. No upload, account access, real coordinates, real images or metadata collected."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "SRC-03-C2PA",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "MEDIA-CREDENTIAL-STATUS-LIMITS",
+    "MEDIA-CREDENTIALS-DO-NOT-ESTABLISH-TRUTH"
+  ],
+  "url": "https://spec.c2pa.org/specifications/specifications/2.4/security/Harms_Modelling.html",
+  "supportingSection": "C2PA Specifications 2.4, Harms Modelling, Section 6.2 General considerations for content consumers.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "browser",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "Version 2.4 source. Check behaviour and labels can differ by tool and file format."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "549d57821fb28eaf9aab2c68d79b489dff1c4defe4bf4b171ea5a0e6900047ae",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "CC BY 4.0 as stated in the specification. Linked reference."
+}

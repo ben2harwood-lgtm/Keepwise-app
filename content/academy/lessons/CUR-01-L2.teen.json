@@ -1,0 +1,123 @@
+{
+  "content": {
+    "id": "CUR-01-L2",
+    "track": 1,
+    "version": 1,
+    "title": "Pause when someone creates pressure",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "identify-pressure-and-request"
+    ],
+    "behaviours": [
+      "Separate a persuasive cue from the requested action and choose what to do while the sender remains uncertain."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You named what a fictional message wants and decided whether a separate check is worth making.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "For ages 14–17, self-directed or adult-facilitated at the learner’s choice. Age guides the examples only.",
+          "Use the fictional practice material. Pause, skip or leave at any point."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "pressure-cue",
+        "sources": [
+          {
+            "id": "SRC-01-NCSC",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "independent-channel",
+        "sources": [
+          {
+            "id": "SRC-01-NCSC",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "identify-pressure-and-request",
+        "caseId": "project-preview",
+        "rationale": "The message uses exclusivity and a request for silence. It asks the reader to confirm an account.",
+        "acceptedAlternatives": [
+          "Wait for a confirmation in the familiar project space.",
+          "Decline the preview and leave the message alone."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Reopen when official guidance, supported scope or the activity changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A limited preview or a private invitation can feel flattering. You can stop and work out what the sender asks you to do before deciding if the offer is worth checking.",
+    "An independent check uses a channel you already know or can find yourself. It can tell you more about the offer. The sender of the original note can remain uncertain."
+  ],
+  "do": [
+    "Try a one-sentence answer to yourself: “They want me to confirm an account. I can wait.”",
+    "In the help-seeking rehearsal, try a fictional question for someone who already knows the project."
+  ],
+  "output": "A named request and an independent route or a reason to leave it unanswered.",
+  "examples": [
+    {
+      "objectiveId": "identify-pressure-and-request",
+      "example": "A made-up project preview asks for account confirmation.",
+      "feedback": "The limited preview and the request for silence can make questions feel awkward. The requested action is account confirmation."
+    }
+  ],
+  "activity": "A fictional note says, “A few people can preview the project tonight. Keep the preview quiet. Confirm your account first.” Name the request. Choose A. Confirm because it sounds personal. B. Wait for a notice in the project space you normally use. C. Leave the offer unanswered.",
+  "feedback": "B gives you a route apart from the note. C is fine if you would rather sit out the preview. If you chose A, pause and ask which part of the note made you feel you had to act.",
+  "actionId": null,
+  "missionId": "MIS-01-B",
+  "transcript": "Pause when someone creates pressure\n\nThis is fictional practice. Choose on your own, talk it through if you want, or pass.\n\nA limited preview or a private invitation can feel flattering. You can stop and work out what the sender asks you to do before deciding if the offer is worth checking.\n\nAn independent check uses a channel you already know or can find yourself. It can tell you more about the offer. The sender of the original note can remain uncertain.\n\nTry this\n\nA fictional note says, “A few people can preview the project tonight. Keep the preview quiet. Confirm your account first.” Name the request. Choose A. Confirm because it sounds personal. B. Wait for a notice in the project space you normally use. C. Leave the offer unanswered.\n\nPause to choose or pass.\n\nWhat the choices show\n\nB gives you a route apart from the note. C is fine if you would rather sit out the preview. If you chose A, pause and ask which part of the note made you feel you had to act.\n\nWorked example\n\nA made-up project preview asks for account confirmation.\n\nThe limited preview and the request for silence can make questions feel awkward. The requested action is account confirmation.\n\nTry one small action\n\nTry a one-sentence answer to yourself: “They want me to confirm an account. I can wait.”\n\nIn the help-seeking rehearsal, try a fictional question for someone who already knows the project.\n\nA named request and an independent route or a reason to leave it unanswered.\n\nAnother day\n\nTry a fresh fictional offer with an ordinary deadline and decide what, if anything, merits checking.",
+  "print": "Pause when someone creates pressure\n\nThis is fictional practice. Choose on your own, talk it through if you want, or pass.\n\nA limited preview or a private invitation can feel flattering. You can stop and work out what the sender asks you to do before deciding if the offer is worth checking.\n\nAn independent check uses a channel you already know or can find yourself. It can tell you more about the offer. The sender of the original note can remain uncertain.\n\nTry this\n\nA fictional note says, “A few people can preview the project tonight. Keep the preview quiet. Confirm your account first.” Name the request. Choose A. Confirm because it sounds personal. B. Wait for a notice in the project space you normally use. C. Leave the offer unanswered.\n\nSay, point to or think of your choice. You can pass.\n\nWhat the choices show\n\nB gives you a route apart from the note. C is fine if you would rather sit out the preview. If you chose A, pause and ask which part of the note made you feel you had to act.\n\nWorked example\n\nA made-up project preview asks for account confirmation.\n\nThe limited preview and the request for silence can make questions feel awkward. The requested action is account confirmation.\n\nTry one small action\n\nTry a one-sentence answer to yourself: “They want me to confirm an account. I can wait.”\n\nIn the help-seeking rehearsal, try a fictional question for someone who already knows the project.\n\nA named request and an independent route or a reason to leave it unanswered.\n\nAnother day\n\nTry a fresh fictional offer with an ordinary deadline and decide what, if anything, merits checking."
+}

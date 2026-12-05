@@ -1,0 +1,31 @@
+{
+  "id": "src-refuge-setting-change-context",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "refuge-setting-change-context"
+  ],
+  "url": "https://refuge.org.uk/news/the-benefits-and-dangers-of-safety-apps/",
+  "supportingSection": "Secondly, is it safe to make changes?",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "refuge-tech-guidance",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Potential consequences of device or account changes in a domestic abuse context."
+      ]
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "2298757f15a1dd62fac1296a884d4b262fc5cbbb870fa47574cc0d0440bafed6",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Charity guidance. Original paraphrase only."
+}

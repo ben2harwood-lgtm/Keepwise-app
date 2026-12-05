@@ -1,0 +1,179 @@
+{
+  "content": {
+    "id": "CUR-04-L1",
+    "version": 1,
+    "track": 4,
+    "title": "Read the requested action",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "c04-read-exact-request",
+      "c04-name-what-is-unknown",
+      "c04-choose-independent-route"
+    ],
+    "behaviours": [
+      "Pick out the exact words asking for action.",
+      "Name one thing the wording leaves unknown.",
+      "Choose a separate checking route."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "The learner identified a requested action and chose a checking route in practice.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
+          "Plain-text examples. No service is needed.",
+          "Reporting routes apply only in the stated UK jurisdictions."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c04-request-cues",
+        "sources": [
+          {
+            "id": "SRC-04-SMISHING",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-GMAIL",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-independent-contact",
+        "sources": [
+          {
+            "id": "SRC-04-SMISHING",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-GMAIL",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "CUR-04-L1",
+        "version": 1
+      },
+      "inputs": [
+        "adult-role",
+        "requested-activity",
+        "en-gb"
+      ],
+      "rationale": "Use this record’s authored adult version when the learner chooses read the requested action. Selection uses the activity and declared locale.",
+      "fallback": "Offer the read-aloud or text-only practice. For a different audience or locale, pause and use applicable resources with an adult or facilitator."
+    },
+    "assessments": [
+      {
+        "objectiveId": "c04-read-exact-request",
+        "caseId": "c04-l1-fee-action",
+        "rationale": "The requested action is paying a fee. The delay is a claim and today adds pressure.",
+        "acceptedAlternatives": [
+          "Choose the fee phrase.",
+          "Say ‘pay a fee’ aloud."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-name-what-is-unknown",
+        "caseId": "c04-l1-expected-parcel",
+        "rationale": "Waiting for a parcel makes the claim plausible and leaves sender and fee unconfirmed.",
+        "acceptedAlternatives": [
+          "Say ‘I still need to check the fee.’",
+          "Pause without giving a fraud verdict."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-choose-independent-route",
+        "caseId": "c04-l1-fee-action",
+        "rationale": "A route from the order you already placed gives independent context.",
+        "acceptedAlternatives": [
+          "Use the retailer’s existing order page.",
+          "Use the delivery provider’s app you already use."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck mapped sections and routes on source or provider change and by the review date. Reassess all exercises and derivatives when their source record changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "SIM-04-A",
+        "version": 1
+      },
+      {
+        "id": "MIS-04-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Treat choices as session-only. Clear them on exit or reset. Keep any optional paper output with the adult.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Start with the verb. A message can make a claim, ask you to do something and add a deadline. Pick those three parts out before you decide.",
+    "An urgent message can be genuine. A familiar-looking name can appear on a deceptive message. An expected parcel makes the story plausible and still leaves the fee and sender unknown.",
+    "Use the pause you just took to choose your route. For a parcel, use your existing order record or a delivery app you already know. If the route gives you too little information, leave the request open and wait before acting."
+  ],
+  "do": [
+    "Choose an answer before looking at the feedback. Say it aloud or point to it on paper.",
+    "Finish by choosing the route you would start with. Leave any real messages outside this exercise."
+  ],
+  "output": "A three-line rehearsal card: Pause. Name the request. Use a separate route.",
+  "examples": [
+    {
+      "objectiveId": "c04-name-what-is-unknown",
+      "example": "Independent order status reads: “Parcel due Tuesday. No action required.” What do you still know about the separate fee text?",
+      "feedback": "The order status provides context. It leaves the separate text and fee unconfirmed. Read the full status if you need more detail."
+    },
+    {
+      "objectiveId": "c04-choose-independent-route",
+      "example": "A message attributed to a fictional relative says, “Can you send money for the booking now?” Which route would you choose?",
+      "feedback": "Contact the person using the way you normally reach them, or wait if you cannot reach them. You can pause while the request is unresolved."
+    }
+  ],
+  "activity": "Quick start. Read: “Delivery paused. Pay the redelivery fee today.” Which words ask you to do something? A. “Delivery paused.” B. “Pay the redelivery fee.” C. “Today.” Where would you check the fee separately?",
+  "feedback": "B identifies the request. A is the claim and C adds time pressure. Your usual order page or carrier app could help. If they give no clear answer, it is reasonable to wait.",
+  "actionId": null,
+  "missionId": "MIS-04-A",
+  "transcript": "Read the requested action\n\nFictional practice. Read or listen at your pace. You can pause, skip or retry. Choose or say an option. Use the examples supplied.\n\nStart with the verb. A message can make a claim, ask you to do something and add a deadline. Pick those three parts out before you decide.\n\nAn urgent message can be genuine. A familiar-looking name can appear on a deceptive message. An expected parcel makes the story plausible and still leaves the fee and sender unknown.\n\nUse the pause you just took to choose your route. For a parcel, use your existing order record or a delivery app you already know. If the route gives you too little information, leave the request open and wait before acting.\n\nTry it. Quick start. Read: “Delivery paused. Pay the redelivery fee today.” Which words ask you to do something? A. “Delivery paused.” B. “Pay the redelivery fee.” C. “Today.” Where would you check the fee separately?\n\nPause here to choose.\n\nFeedback. B identifies the request. A is the claim and C adds time pressure. Your usual order page or carrier app could help. If they give no clear answer, it is reasonable to wait.\n\nAnother example. Independent order status reads: “Parcel due Tuesday. No action required.” What do you still know about the separate fee text? Pause here. The order status provides context. It leaves the separate text and fee unconfirmed. Read the full status if you need more detail.\n\nAnother example. A message attributed to a fictional relative says, “Can you send money for the booking now?” Which route would you choose? Pause here. Contact the person using the way you normally reach them, or wait if you cannot reach them. You can pause while the request is unresolved.\n\nChoose an answer before looking at the feedback. Say it aloud or point to it on paper.\n\nFinish by choosing the route you would start with. Leave any real messages outside this exercise.\n\nTake away. A three-line rehearsal card: Pause. Name the request. Use a separate route.\n\nShort read. Pause. Find the action word. Use a route you already know. If you still cannot tell, you can wait.",
+  "print": "Read the requested action\n\nCUR-04-L1 · v1 · 27 November 2026\n\nFictional practice. Cover the feedback until you have chosen.\n\nShort read. Pause. Find the action word. Use a route you already know. If you still cannot tell, you can wait.\n\nStart with the verb. A message can make a claim, ask you to do something and add a deadline. Pick those three parts out before you decide.\n\nAn urgent message can be genuine. A familiar-looking name can appear on a deceptive message. An expected parcel makes the story plausible and still leaves the fee and sender unknown.\n\nUse the pause you just took to choose your route. For a parcel, use your existing order record or a delivery app you already know. If the route gives you too little information, leave the request open and wait before acting.\n\nActivity. Quick start. Read: “Delivery paused. Pay the redelivery fee today.” Which words ask you to do something? A. “Delivery paused.” B. “Pay the redelivery fee.” C. “Today.” Where would you check the fee separately?\n\nChoose an answer before looking at the feedback. Say it aloud or point to it on paper.\n\nFinish by choosing the route you would start with. Leave any real messages outside this exercise.\n\nAnother example. Independent order status reads: “Parcel due Tuesday. No action required.” What do you still know about the separate fee text?\n\nAnother example. A message attributed to a fictional relative says, “Can you send money for the booking now?” Which route would you choose?\n\nFeedback. B identifies the request. A is the claim and C adds time pressure. Your usual order page or carrier app could help. If they give no clear answer, it is reasonable to wait.\n\nThe order status provides context. It leaves the separate text and fee unconfirmed. Read the full status if you need more detail.\n\nContact the person using the way you normally reach them, or wait if you cannot reach them. You can pause while the request is unresolved.\n\nTake away. A three-line rehearsal card: Pause. Name the request. Use a separate route.\n\nNext practice. Local checker comparison.\n\nFor corrections, use the current version of this activity."
+}

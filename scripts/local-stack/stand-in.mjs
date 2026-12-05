@@ -1,0 +1,348 @@
+/**
+ * A small stand-in for the hosted service, for development only. It answers only what the app calls:
+ *
+ *   Sign-in  POST /auth/v1/otp, POST /auth/v1/verify, GET /auth/v1/user, POST /auth/v1/logout
+ *   Data     GET and POST /rest/v1/{users,purchases,subscriptions,billing_intents}
+ *            POST /rest/v1/rpc/{kw005_create_intent,kw005_bind_session,kw005_apply_event,kwa8b_create_intent,kwa8b_retire_intent,kwa8d_create_renewal}
+ *   Outbox   GET /outbox  (the sign-in "emails"; none is ever sent)
+ *
+ * Every data request runs as SQL on the real database, as the role its key stands for, so the real
+ * constraints, grants and functions decide the result. Anything else gets a 501, so a gap is loud.
+ */
+import { KEYS } from "./config.mjs";
+import { createHmac, randomBytes, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
+import { writeFile, readFile } from "node:fs/promises";
+import { madeUpEvent, eventDigest, madeUpSessionId } from "./made-up-event.mjs";
+import path from "node:path";
+
+const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs"];
+const FUNCTIONS = ["kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account"];
+const NAME = /^[a-z_][a-z0-9_]*$/;
+const SESSION_SECONDS = 3600;
+
+class Reply extends Error {
+  constructor(status, body) { super(`reply ${status}`); this.status = status; this.body = body; }
+}
+const authError = (status, error_code, msg) => new Reply(status, { code: status, error_code, msg });
+const notHandled = (what) => new Reply(501, {
+  code: "LOCAL_STACK_NOT_HANDLED", message: `The local stand-in does not handle ${what}.`,
+  hint: "scripts/local-stack/stand-in.mjs answers only what the app calls. Add the request there if the app now needs it.",
+});
+
+const base64url = (value) => Buffer.from(value).toString("base64url");
+const sign = (text) => createHmac("sha256", KEYS.jwtSecret).update(text).digest("base64url");
+const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+async function readJson(request) {
+  const chunks = []; let size = 0;
+  for await (const chunk of request) {
+    size += chunk.length;
+    if (size > 1_000_000) throw new Reply(413, { message: "Request too large" });
+    chunks.push(chunk);
+  }
+  if (!size) return {};
+  try { return JSON.parse(Buffer.concat(chunks).toString("utf8")); }
+  catch { throw new Reply(400, { message: "The request body is not JSON" }); }
+}
+
+/** PostgreSQL error to the status and shape the hosted data API gives. */
+function databaseError(error) {
+  const code = typeof error.code === "string" ? error.code : "XX000";
+  const status = { "23503": 409, "23505": 409, "42501": 403, "42883": 404, "42P01": 404, P0001: 400 }[code]
+    ?? (/^(P0|XX|25|40|53|57|58)/.test(code) ? 500 : 400);
+  return new Reply(status, { code, message: error.message, details: error.detail ?? null, hint: error.hint ?? null });
+}
+
+export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSeconds, log }) {
+  const callback = new URL("/auth/callback", appUrl);
+  const links = new Map(); // token hash -> one outbox entry
+  const outbox = [];
+  const sessions = new Set();
+
+  // ── Sign-in ────────────────────────────────────────────────────────────────
+  function requireKey(request) {
+    if (![KEYS.anon, KEYS.service].includes(request.headers.apikey)) throw authError(401, "no_authorization", "Invalid API key");
+  }
+  function userJson(row) {
+    const at = (value) => (value ? new Date(value).toISOString() : null);
+    return {
+      id: row.id, aud: "authenticated", role: "authenticated", email: row.email, phone: "",
+      email_confirmed_at: at(row.email_confirmed_at), confirmed_at: at(row.email_confirmed_at),
+      last_sign_in_at: at(row.last_sign_in_at), created_at: at(row.created_at), updated_at: at(row.created_at),
+      app_metadata: { provider: "email", providers: ["email"] }, user_metadata: {}, identities: [], is_anonymous: false,
+    };
+  }
+  /** The signed-in user for a bearer token, or a refusal: bad signature, expired or signed out. */
+  function claims(request) {
+    const token = (request.headers.authorization ?? "").replace(/^Bearer\s+/i, "");
+    const [head, body, signature, ...rest] = token.split(".");
+    const expected = head && body ? Buffer.from(sign(`${head}.${body}`)) : null;
+    if (!expected || !signature || rest.length || signature.length !== expected.length ||
+        !timingSafeEqual(Buffer.from(signature), expected)) throw authError(403, "bad_jwt", "invalid JWT");
+    const payload = JSON.parse(Buffer.from(body, "base64url").toString("utf8"));
+    if (payload.exp * 1000 <= now()) throw authError(403, "bad_jwt", "invalid JWT: token is expired");
+    if (!sessions.has(payload.session_id)) throw authError(403, "session_not_found", "Session from session_id claim in JWT does not exist");
+    return payload;
+  }
+
+  async function requestLink(request, url) {
+    requireKey(request);
+    const body = await readJson(request);
+    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw authError(400, "validation_failed", "Unable to validate email address: invalid format");
+    if (body.code_challenge) throw notHandled("the PKCE sign-in flow");
+    let user = (await sql("select * from auth.users where email = $1", [email])).rows[0];
+    if (!user) {
+      if (body.create_user === false) throw authError(422, "otp_disabled", "Signups not allowed for otp");
+      user = (await sql("insert into auth.users (email) values ($1) returning *", [email])).rows[0];
+    }
+    // Like the hosted service: a return address it does not recognise is replaced by the site address.
+    const asked = url.searchParams.get("redirect_to");
+    let redirectTo = appUrl;
+    try {
+      const target = new URL(asked ?? "");
+      if (target.origin === callback.origin && target.pathname === callback.pathname) redirectTo = asked;
+    } catch { /* keep the site address */ }
+    if (redirectTo !== asked) log(`otp: return address ${asked ?? "(none)"} is not ${callback.href}; using the site address instead`);
+    // A new link replaces any earlier unused link for the same person.
+    for (const [hash, entry] of links) if (entry.userId === user.id && !entry.used) links.delete(hash);
+    const tokenHash = randomBytes(28).toString("hex");
+    // Like the hosted service: the same email carries a six-digit code ({{ .Token }}) for the same one-use sign-in.
+    const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
+    const sentAt = now();
+    const entry = {
+      userId: user.id, tokenHash, code, to: email, subject: "Your sign-in link", used: false,
+      // The link the hosted email template must build: {{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email
+      link: `${redirectTo}&token_hash=${tokenHash}&type=email`,
+      sentAt: new Date(sentAt).toISOString(), expiresAt: new Date(sentAt + otpTtlSeconds * 1000).toISOString(),
+    };
+    links.set(tokenHash, entry);
+    outbox.push(entry);
+    const { to, subject, link, expiresAt } = entry;
+    await writeFile(path.join(outboxDir, `${entry.sentAt.replace(/[:.]/g, "-")}-${tokenHash.slice(0, 8)}.json`),
+      `${JSON.stringify({ to, subject, link, code, sentAt: entry.sentAt, expiresAt }, null, 2)}\n`);
+    log(`outbox: sign-in link for ${email}`);
+    return { status: 200, body: {} };
+  }
+
+  async function verifyLink(request) {
+    requireKey(request);
+    const body = await readJson(request);
+    const byCode = typeof body.email === "string" && typeof body.token === "string";
+    if (body.type !== "email" || (typeof body.token_hash !== "string" && !byCode)) {
+      throw notHandled("this kind of verification (only token_hash, or email with token, with type email)");
+    }
+    const email = byCode ? body.email.trim().toLowerCase() : "";
+    const entry = byCode
+      ? [...links.values()].find((item) => item.to === email && item.code === body.token)
+      : links.get(body.token_hash);
+    if (!entry || entry.used || Date.parse(entry.expiresAt) <= now()) throw authError(403, "otp_expired", "Token has expired or is invalid");
+    entry.used = true; // one use: the link and the code are the same sign-in
+    const at = new Date(now()).toISOString();
+    const user = (await sql(
+      "update auth.users set email_confirmed_at = coalesce(email_confirmed_at, $2), last_sign_in_at = $2 where id = $1 returning *",
+      [entry.userId, at])).rows[0];
+    const sessionId = randomUUID();
+    sessions.add(sessionId);
+    const issued = Math.floor(now() / 1000);
+    const unsigned = `${base64url(JSON.stringify({ alg: "HS256", typ: "JWT" }))}.${base64url(JSON.stringify({
+      iss: "local-stack", sub: user.id, aud: "authenticated", role: "authenticated", email: user.email,
+      session_id: sessionId, is_anonymous: false, iat: issued, exp: issued + SESSION_SECONDS,
+    }))}`;
+    return { status: 200, body: {
+      access_token: `${unsigned}.${sign(unsigned)}`, token_type: "bearer", expires_in: SESSION_SECONDS,
+      expires_at: issued + SESSION_SECONDS, refresh_token: randomBytes(12).toString("base64url"), user: userJson(user),
+    } };
+  }
+
+  async function currentUser(request) {
+    requireKey(request);
+    const user = (await sql("select * from auth.users where id = $1", [claims(request).sub])).rows[0];
+    if (!user) throw authError(403, "user_not_found", "User from sub claim in JWT does not exist");
+    return { status: 200, body: userJson(user) };
+  }
+
+  function signOut(request) {
+    requireKey(request);
+    sessions.delete(claims(request).session_id);
+    return { status: 204 };
+  }
+
+  // ── Data ───────────────────────────────────────────────────────────────────
+  function apiRole(request) {
+    const key = (request.headers.authorization ?? "").replace(/^Bearer\s+/i, "") || request.headers.apikey;
+    if (key === KEYS.service) return "service_role";
+    if (key === KEYS.anon) return "anon";
+    throw new Reply(401, { message: "Invalid API key", hint: "Use the made-up local keys that start.mjs prints." });
+  }
+  function columnList(value, what) {
+    if (!value || value === "*") return "*";
+    const names = value.split(",");
+    if (!names.every((name) => NAME.test(name))) throw notHandled(`${what} "${value}"`);
+    return names.map((name) => `"${name}"`).join(", ");
+  }
+  function rowsReply(status, rows, request) {
+    if (!(request.headers.accept ?? "").includes("application/vnd.pgrst.object+json")) return { status, body: rows };
+    if (rows.length === 1) return { status, body: rows[0] };
+    throw new Reply(406, { code: "PGRST116", message: "JSON object requested, multiple (or no) rows returned",
+      details: `The result contains ${rows.length} rows`, hint: null });
+  }
+
+  async function readRows(table, request, url) {
+    const where = []; const values = [];
+    for (const [key, value] of url.searchParams) {
+      if (key === "select") continue;
+      if (!NAME.test(key)) throw notHandled(`the filter ${key}=${value}`);
+      if (value === "is.null") { where.push(`"${key}" is null`); continue; }
+      if (!value.startsWith("eq.")) throw notHandled(`the filter ${key}=${value}`);
+      values.push(value.slice(3));
+      where.push(`"${key}" = $${values.length}`);
+    }
+    const result = await asRole(apiRole(request),
+      `select coalesce(json_agg(row_to_json(t)), '[]')::text as body from (select ${columnList(url.searchParams.get("select"), "select")}
+         from public."${table}"${where.length ? ` where ${where.join(" and ")}` : ""}) t`, values);
+    return rowsReply(200, JSON.parse(result.rows[0].body), request);
+  }
+
+  async function insertRow(table, request, url) {
+    const role = apiRole(request);
+    const row = await readJson(request);
+    const keys = row && typeof row === "object" && !Array.isArray(row) ? Object.keys(row) : [];
+    if (!keys.length || [...url.searchParams.keys()].some((key) => key !== "select")) throw notHandled("this kind of insert (only one row as a JSON object)");
+    const columns = columnList(keys.join(","), "columns");
+    const result = await asRole(role,
+      `with added as (insert into public."${table}" (${columns}) select ${columns} from json_populate_record(null::public."${table}", $1::json) returning *)
+       select coalesce(json_agg(row_to_json(t)), '[]')::text as body from (select ${columnList(url.searchParams.get("select"), "select")} from added) t`,
+      [JSON.stringify(row)]);
+    if (!(request.headers.prefer ?? "").includes("return=representation")) return { status: 201 };
+    return rowsReply(201, JSON.parse(result.rows[0].body), request);
+  }
+
+  async function updateErasureJob(request, url) {
+    const row = await readJson(request);
+    const hash = url.searchParams.get("receipt_hash");
+    const subject = url.searchParams.get("subject");
+    // A verified recovery sign-in rebinds the pending job to its freshly issued receipt.
+    if (Object.keys(row).join(",") === "receipt_hash" && /^[a-f0-9]{64}$/.test(row.receipt_hash ?? "")
+      && /^eq\.[0-9a-f-]{36}$/.test(subject ?? "") && !hash) {
+      await asRole(apiRole(request), "update kwe_erasure_jobs set receipt_hash=$1 where subject=$2", [row.receipt_hash, subject.slice(3)]);
+      return { status: 204 };
+    }
+    if (Object.keys(row).join(",") !== "subject" || row.subject !== null || !/^eq\.[a-f0-9]{64}$/.test(hash ?? ""))
+      throw notHandled("this erasure acknowledgement");
+    await asRole(apiRole(request), "update kwe_erasure_jobs set subject=null where receipt_hash=$1", [hash.slice(3)]);
+    return { status: 204 };
+  }
+
+  /** Finds the real function by its argument names, as the hosted data API does, then calls it. */
+  async function callFunction(name, request) {
+    const role = apiRole(request);
+    const args = await readJson(request);
+    const given = Object.keys(args).sort().join(",");
+    const candidates = (await sql(
+      `select p.proargnames as names, p.prorettype::regtype::text as returns,
+         (select array_agg(format_type(a.type, null) order by a.position) from unnest(p.proargtypes::oid[]) with ordinality as a(type, position)) as types
+       from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = $1`, [name])).rows;
+    const fn = candidates.find((candidate) => [...(candidate.names ?? [])].sort().join(",") === given);
+    if (!fn) throw new Reply(404, { code: "PGRST202", message: `Could not find the function public.${name}(${given}) in the schema cache`, details: null, hint: null });
+    const values = fn.names.map((arg, i) => args[arg] === null ? null : fn.types[i].startsWith("json") ? JSON.stringify(args[arg]) : String(args[arg]));
+    const call = `public."${name}"(${fn.names.map((arg, i) => `"${arg}" := $${i + 1}::${fn.types[i]}`).join(", ")})`;
+    if (fn.returns === "void") { await asRole(role, `select ${call}`, values); return { status: 204 }; }
+    const result = await asRole(role, `select row_to_json(r)::text as body from ${call} r`, values);
+    return { status: 200, body: JSON.parse(result.rows[0].body) };
+  }
+
+  // Synthetic provider only: durable pending marker, then an idempotent confirmed database event.
+  // No refund ledger or entitlement schema is introduced; kw005_apply_event stays authoritative.
+  async function localBilling(action, request) {
+    if (request.headers.apikey !== KEYS.service) throw new Reply(403, { message: "Service key required" });
+    const body = await readJson(request);
+    if (Object.keys(body).sort().join(",") !== "intentId,userId" ||
+        ![body.intentId, body.userId].every(value => typeof value === "string" && /^[a-f0-9-]{36}$/i.test(value))) {
+      throw new Reply(400, { message: "Invalid purchase" });
+    }
+    const result = await asRole("service_role", `select i.* from billing_intents i join users u on u.id=i.user_id
+      where i.id=$1 and i.user_id=$2 and i.auth_subject=u.auth_subject and u.email like '%@example.test'`, [body.intentId, body.userId]);
+    const intent = result.rows[0];
+    if (!intent || intent.session_id !== madeUpSessionId(intent.id) || intent.price_id !== "price_localstack" || intent.retired_at) {
+      throw new Reply(404, { message: "Synthetic purchase not found" });
+    }
+    const pendingFile = path.join(outboxDir, `refund-${intent.id}.json`);
+    let pending = null;
+    try { pending = JSON.parse(await readFile(pendingFile, "utf8")); }
+    catch (error) { if (error.code !== "ENOENT") throw error; }
+    if (pending && (pending.intentId !== intent.id || pending.userId !== intent.user_id)) throw new Reply(409, { message: "Refund binding held" });
+    if (action === "status") return { status: 200, body: { status: intent.refunded ? "confirmed" : pending ? "pending" : "none" } };
+    if (action === "refund" || action === "refund-confirm") {
+      if (intent.refunded) return { status: 200, body: { status: "confirmed" } };
+      const paid = new Date(intent.paid_at).valueOf();
+      if (!intent.paid_at || !Number.isFinite(paid) || paid > now() || (!pending && now() > paid + 14 * 86400000)) {
+        throw new Reply(409, { message: "Outside refund window" });
+      }
+      if (action === "refund-confirm" && !pending) throw new Reply(409, { message: "No pending refund" });
+      if (action === "refund") {
+        try { await writeFile(pendingFile, JSON.stringify({ intentId: intent.id, userId: intent.user_id, requestedAt: new Date(now()).toISOString() }), { flag: "wx", mode: 0o600 }); }
+        catch (error) { if (error.code !== "EEXIST") throw error; }
+        return { status: 200, body: { status: "pending" } };
+      }
+    }
+    const event = madeUpEvent(action === "refund-confirm" ? "refunded" : "paid", intent);
+    await asRole("service_role", "select kw005_apply_event($1::jsonb,$2::text)", [JSON.stringify(event), eventDigest(event)]);
+    return { status: 200, body: { status: action === "refund-confirm" ? "confirmed" : "paid" } };
+  }
+
+  // ── Outbox ─────────────────────────────────────────────────────────────────
+  function showOutbox(url) {
+    const state = (entry) => entry.used ? "used" : links.get(entry.tokenHash) !== entry ? "replaced by a newer link"
+      : Date.parse(entry.expiresAt) <= now() ? "expired" : "ready";
+    const list = [...outbox].reverse().map((entry) => ({ to: entry.to, subject: entry.subject, link: entry.link, code: entry.code,
+      sentAt: entry.sentAt, expiresAt: entry.expiresAt, state: state(entry) }));
+    if (url.searchParams.get("format") === "json") return { status: 200, body: list };
+    const items = list.map((mail) => `<li><p><strong>${escapeHtml(mail.to)}</strong> · ${escapeHtml(mail.subject)} · ${escapeHtml(mail.sentAt)} · ${escapeHtml(mail.state)}</p>
+      <p><a href="${escapeHtml(mail.link)}">${escapeHtml(mail.link)}</a></p><p>Code: <strong>${escapeHtml(mail.code)}</strong></p></li>`).join("\n");
+    return { status: 200, html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local outbox</title><style>body{font:16px/1.5 system-ui;margin:24px;max-width:720px}a{overflow-wrap:anywhere}li{margin-bottom:20px}</style></head>
+<body><h1>Local outbox</h1><p>Sign-in links the app asked for since the stack started, newest first. Nothing here was sent as real email.
+Open a link in the same browser that asked for it, or type its code there.</p><ul>${items || "<li>No sign-in links yet.</li>"}</ul></body></html>` };
+  }
+
+  async function route(request, url) {
+    const { method } = request; const pathname = url.pathname;
+    if (method === "GET" && pathname === "/outbox") return showOutbox(url);
+    if (method === "GET" && pathname === "/favicon.ico") return { status: 204 }; // a browser on the outbox page asks for it
+    if (method === "POST" && pathname === "/auth/v1/otp") return requestLink(request, url);
+    if (method === "POST" && pathname === "/auth/v1/verify") return verifyLink(request);
+    if (method === "GET" && pathname === "/auth/v1/user") return currentUser(request);
+    if (method === "POST" && pathname === "/auth/v1/logout") return signOut(request);
+    const synthetic = pathname.match(/^\/local-billing\/(status|pay|refund|refund-confirm)$/);
+    if (method === "POST" && synthetic) return localBilling(synthetic[1], request);
+    if (method === "DELETE" && /^\/auth\/v1\/admin\/users\/[a-f0-9-]{36}$/.test(pathname)) {
+      if (apiRole(request) !== "service_role") throw authError(403, "not_admin", "Not allowed");
+      const deleted = await sql("delete from auth.users where id=$1 returning id", [pathname.split("/").at(-1)]);
+      if (!deleted.rows.length) throw authError(404, "user_not_found", "User not found");
+      return { status: 200, body: {} };
+    }
+    if (method === "PATCH" && pathname === "/rest/v1/kwe_erasure_jobs") return updateErasureJob(request, url);
+    const rpc = pathname.match(/^\/rest\/v1\/rpc\/([a-z0-9_]+)$/);
+    if (method === "POST" && rpc && FUNCTIONS.includes(rpc[1])) return callFunction(rpc[1], request);
+    const table = pathname.match(/^\/rest\/v1\/([a-z0-9_]+)$/);
+    if (table && TABLES.includes(table[1]) && method === "GET") return readRows(table[1], request, url);
+    if (table && TABLES.includes(table[1]) && method === "POST") return insertRow(table[1], request, url);
+    throw notHandled(`${method} ${pathname}`);
+  }
+
+  return async function handle(request, response) {
+    const url = new URL(request.url ?? "/", "http://127.0.0.1");
+    let reply;
+    try { reply = await route(request, url); }
+    catch (error) {
+      reply = error instanceof Reply ? error : error?.severity && typeof error.code === "string" ? databaseError(error)
+        : new Reply(500, { message: `The local stand-in failed: ${error?.message ?? error}` });
+      if (reply.status === 501 || reply.status === 500) log(`${reply.status} ${request.method} ${url.pathname}: ${reply.body.message}`);
+    }
+    const headers = { "Cache-Control": "no-store" };
+    if (reply.html) response.writeHead(reply.status, { ...headers, "Content-Type": "text/html; charset=utf-8" }).end(reply.html);
+    else if (reply.body === undefined) response.writeHead(reply.status, headers).end();
+    else response.writeHead(reply.status, { ...headers, "Content-Type": "application/json; charset=utf-8" }).end(JSON.stringify(reply.body));
+  };
+}

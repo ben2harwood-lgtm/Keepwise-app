@@ -1,0 +1,111 @@
+{
+  "id": "offer",
+  "capabilityId": "KW013",
+  "version": 1,
+  "title": "Check an offer or advert",
+  "status": "draft",
+  "sources": [
+    {
+      "id": "h3-ncsc-shopping",
+      "version": 1
+    },
+    {
+      "id": "h3-trading-standards-price",
+      "version": 1
+    },
+    {
+      "id": "h3-take-five-purchase",
+      "version": 1
+    },
+    {
+      "id": "h3-report-fraud-recruitment",
+      "version": 1
+    },
+    {
+      "id": "h3-report-fraud-rental",
+      "version": 1
+    },
+    {
+      "id": "h3-fca-firm-checker",
+      "version": 1
+    }
+  ],
+  "firstStepId": "request",
+  "scope": "Pick the type of offer and the action it asks for. The guide cannot rate the offer or tell you what to buy.",
+  "steps": [
+    {
+      "id": "request",
+      "prompt": "What commitment does the advert ask for?",
+      "choices": [
+        {
+          "id": "shopping",
+          "label": "Order an item or take a shopping discount",
+          "nextStepId": "shopping"
+        },
+        {
+          "id": "job",
+          "label": "Pay a fee or share information for a job",
+          "nextStepId": "job"
+        },
+        {
+          "id": "rental",
+          "label": "Send a rental deposit or reservation fee",
+          "nextStepId": "rental"
+        },
+        {
+          "id": "investment",
+          "label": "Pay into an investment or send financial details",
+          "nextStepId": "investment"
+        },
+        {
+          "id": "unclear",
+          "label": "The advert doesn’t make the commitment clear",
+          "nextStepId": "unclear"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "shopping",
+      "prompt": "Look for the item through a separate route",
+      "choices": [],
+      "guidance": "Find the retailer or marketplace independently. Compare the item, full price and payment route there. Keep a separate transfer or emailed payment link unused if the offer only appears in the advert.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "job",
+      "prompt": "Ask the employer about the vacancy",
+      "choices": [],
+      "guidance": "Find the employer’s careers page or use a number from its own website. Ask whether the vacancy and recruiter are known to it and whether anyone expects a fee. Hold payment and document sharing until the employer can explain the request.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "rental",
+      "prompt": "Arrange a viewing through an independent route",
+      "choices": [],
+      "guidance": "Find the letting agency separately or ask another adviser you trust. Compare the listing details, and have you or someone you trust view the property in person before signing or sending money.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "investment",
+      "prompt": "Check the firm and the offer separately",
+      "choices": [],
+      "guidance": "Start on the FCA website and open its Firm Checker. Compare the firm’s permissions for this activity, then use the contact details listed there. A matching firm entry leaves the specific offer and its risks uncertain.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "unclear",
+      "prompt": "Wait for a clear commitment",
+      "choices": [],
+      "guidance": "Write down for yourself what the advert says you will receive, what it expects you to provide, and what could happen if it is wrong. Avoid sending money or documents while those points are unclear.",
+      "completion": "pause",
+      "actionId": null
+    }
+  ]
+}

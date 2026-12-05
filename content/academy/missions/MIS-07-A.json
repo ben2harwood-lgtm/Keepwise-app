@@ -1,0 +1,209 @@
+{
+  "content": {
+    "id": "MIS-07-A",
+    "version": 1,
+    "track": 7,
+    "title": "Repeatable Mac set-up check",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "T07-repeat-mac-check"
+    ],
+    "behaviours": [
+      "Confirm declared setup and consent to the fixed requests.",
+      "Read and keep only the minimal dated receipt from the approved check service.",
+      "Respond to a missing or inconclusive result without guessing."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-07-L5",
+        "version": 1
+      },
+      {
+        "id": "CUR-07-L6",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "Done means a current supported technical receipt exists for the named attempt. The outcome stays as recorded, including an inconclusive outcome.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "macos",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult-owned unmanaged Mac, supported current macOS build, home Wi-Fi, Cloudflare Families malware preset.",
+          "Mac system-resolver IPv4 only. Browsers, IPv6, VPNs, router and other devices are outside the observation.",
+          "Exact supported builds await the adapter and real Mac evidence. No version is asserted here."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "mac-dns-one-service",
+        "sources": [
+          {
+            "id": "SRC-07-CLOUDFLARE-MAC",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "filtered-preset-differs",
+        "sources": [
+          {
+            "id": "SRC-07-CLOUDFLARE-PRESET",
+            "version": 1
+          },
+          {
+            "id": "SRC-07-CLOUDFLARE-MAC",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "provider-documents-test-and-signature",
+        "sources": [
+          {
+            "id": "SRC-07-CLOUDFLARE-PRESET",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "dns-resolver-sees-connection-metadata",
+        "sources": [
+          {
+            "id": "SRC-07-CLOUDFLARE-PRIVACY",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "browser-may-use-other-dns",
+        "sources": [
+          {
+            "id": "SRC-07-MOZILLA-DOH",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "track-07-manual-choice",
+        "version": 1
+      },
+      "inputs": [
+        "learner-role",
+        "adult-ownership",
+        "approved-adapter",
+        "home-wi-fi"
+      ],
+      "rationale": "Adult owner repeats the supported read-only Mac check with consent, scoped receipt and local result-file handling.",
+      "fallback": "Use the fictional receipt and read the printed scope. Keep a rehearsal separate from real observations."
+    },
+    "assessments": [
+      {
+        "objectiveId": "T07-repeat-mac-check",
+        "caseId": "T07-check-evidence",
+        "rationale": "A real observation comes only from the shared validated check. A date, a tick or a fictional receipt alone does not create evidence.",
+        "acceptedAlternatives": [
+          "Read and keep a valid minimal technical receipt.",
+          "Use fiction and leave the real mission pending if the approved method is unavailable."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "Keep out of customer delivery until required subject, education, privacy, accessibility and publication reviews and release decisions are recorded.",
+      "G-MAC and G-ADULTS remain open. Require the supported build and adapter matrix, real Mac run evidence and adult comprehension before pilot use."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck before pilot and after a macOS, adapter, provider, receipt or known route change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear this learning session to discard choices. Keep separate any copy you explicitly export. Delete exported files on the device where you saved them.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "cloudflare-mac-help",
+        "url": "https://developers.cloudflare.com/1.1.1.1/setup/macos/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Use Cloudflare's macOS documentation for the pilot's malware-only IPv4 preset on the active home Wi-Fi service.",
+        "free": true
+      },
+      {
+        "id": "cloudflare-preset-help",
+        "url": "https://developers.cloudflare.com/1.1.1.1/setup/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Read the provider's preset documentation. The approved check uses fixed harmless addresses defined outside this lesson.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "dns-check",
+  "steps": [
+    {
+      "id": "scope",
+      "instruction": "As the adult owner, confirm that the unmanaged Mac's macOS build is on the supported list and that the active service is home Wi-Fi. Start from the supported Families malware preset and keep previous settings private.",
+      "alternative": "If availability, ownership, service or setup is uncertain, talk through the receipt in SIM-07-B. Leave the live mission pending."
+    },
+    {
+      "id": "consent",
+      "instruction": "Before starting, read the check's consent screen. It covers fixed benign DNS lookups and a small HTTPS connection check. The resolver and connection service can see connection metadata, including the visible source address. Proceed only if you want the check to make those requests.",
+      "alternative": "Use the print or read-aloud scope and skip the run. No technical receipt is created."
+    },
+    {
+      "id": "obtain-result",
+      "instruction": "Use the current authorised pilot instructions for the adult-operated read-only Mac check. Load only its own results file in the local viewer. Leave browsing, router settings, other devices and arbitrary test addresses outside the run.",
+      "alternative": "If the approved helper, instructions or local viewer are unavailable, use the supplied fictional receipt in the simulation. Keep the real mission pending."
+    },
+    {
+      "id": "read-outcome",
+      "instruction": "Read the outcome aloud or in text, then check the reason, time, declared device context, Mac system-resolver IPv4 method and exclusions. Keep the adult-reported preset separate from the observation. A provider name in the setup choice does not attribute the observed response.",
+      "alternative": "Use the plain-text version and ask a helper to read just the outcome, scope and next step. Keep the receipt private."
+    },
+    {
+      "id": "next-attempt",
+      "instruction": "If the expected block is absent, check the active service and intended preset against the reviewed repair guidance. If the result is inconclusive, check the stated obstacle first. Retest only when the supported conditions and freshness rule can be met. Keep the next result as a separate attempt.",
+      "alternative": "Stop and keep the dated outcome when the next step is unclear. Use the official Mac setup guide. Leave VPN, browser privacy and other controls as they are."
+    },
+    {
+      "id": "keep-or-clear",
+      "instruction": "Choose whether to keep the minimal dated receipt locally or clear it after reading. Any export you choose is a separate local file. Clear working results and delete any exported copy you no longer need from its saved location.",
+      "alternative": "Read the receipt once and clear the working result instead of saving it."
+    }
+  ],
+  "expectedOutput": "A locally viewed, scoped receipt from the shared check service. It describes one dated Mac system-resolver IPv4 attempt and states the outcome, controls, reason and limits. Keep the earlier attempt dated when retesting.",
+  "safeStop": "If consent, build support, owner permission, valid input or the approved helper is missing, stop and use the fictional activity. If a supported run remains inconclusive, keep that outcome. After a connection problem use the prior setup and official guidance. Leave unrelated privacy and network controls alone.",
+  "evidence": "technical-receipt",
+  "checkId": "dns-check",
+  "privacyBoundary": "Keep receipt handling local by default. Use a generic local device alias if needed. Keep names, account details, Wi-Fi names, IP addresses, device serials, browsing history and raw diagnostics out of the lesson and retained receipt. Fixed check requests expose connection metadata to their recipients. Keep the result file and identifiers within the local viewer."
+}

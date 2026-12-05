@@ -1,0 +1,55 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getDb } from "../../../lib/db";
+import { getAuthClient } from "../../../lib/auth/session";
+import { completeSignIn } from "../../../lib/auth/complete";
+import {
+  appOrigin, AUTH_HEADERS, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryAuthFailure, readAuthForm,
+  readSignInCode, safeReturnPath, sameOriginPost, validEmail,
+} from "../../../lib/auth/policy";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+/**
+ * The emailed code, typed in the browser that asked for the email. It fixes the cross-device case (asked on a
+ * laptop, email read on a phone or in a mail app's own browser) without letting email scanners use up anything:
+ * a scanner can follow a link but does not type codes. The cookie check below is a usability guard (it sends a parent in
+ * the wrong browser back with plain words); the security comes from the one-use code and the provider's own limits.
+ */
+export async function POST(request: NextRequest) {
+  if (!sameOriginPost(request)) return NextResponse.json({ error: "request_not_allowed" }, { status: 403, headers: AUTH_HEADERS });
+  const origin = appOrigin()!;
+  let form: URLSearchParams;
+  try { form = await readAuthForm(request); }
+  catch { return NextResponse.json({ error: "invalid_form" }, { status: 400, headers: AUTH_HEADERS }); }
+  const next = safeReturnPath(form.get("next"));
+  const back = (reason: string, clear = false) => {
+    const url = new URL("/sign-in", origin);
+    url.searchParams.set("reason", reason);
+    url.searchParams.set("next", next);
+    const response = NextResponse.redirect(url, { status: 303, headers: AUTH_HEADERS });
+    if (clear) {
+      response.cookies.set(FLOW_COOKIE, "", cookieOptions(0, "/auth"));
+      response.cookies.set(EMAIL_COOKIE, "", cookieOptions(0, "/auth"));
+    }
+    return response;
+  };
+  const email = request.cookies.get(EMAIL_COOKIE)?.value;
+  const nonce = request.cookies.get(FLOW_COOKIE)?.value;
+  // Only the browser that asked holds both cookies (for ten minutes); anywhere else the parent is told to ask again here.
+  if (!validEmail(email) || !/^[a-f0-9]{64}$/.test(nonce ?? "")) return back("code-no-request");
+  const code = readSignInCode(form.get("code"));
+  if (!code) return back("code-invalid");
+  let providerAcceptedOtp = false;
+  try {
+    const client = getAuthClient();
+    const db = getDb();
+    if (!client || !db) return back("unavailable");
+    const { data, error } = await client.auth.verifyOtp({ email, token: code, type: "email" });
+    // A wrong or expired code keeps this browser's request, so a typo can be fixed within the ten minutes.
+    if (error) return back(isTemporaryAuthFailure(error) ? "unavailable" : "code-invalid");
+    providerAcceptedOtp = true;
+    const result = await completeSignIn(client, db, data.session?.access_token, email, new URL(next, origin));
+    return typeof result === "string" ? back(result, true) : result;
+  } catch { return back("unavailable", providerAcceptedOtp); }
+}

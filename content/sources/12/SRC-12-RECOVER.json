@@ -1,0 +1,31 @@
+{
+  "id": "SRC-12-RECOVER",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "official-account-recovery"
+  ],
+  "url": "https://www.ncsc.gov.uk/section/respond-recover/hacked-accounts",
+  "supportingSection": "What action should I take? Contact your account provider",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "UK adult practice. See the cited section and the source's geographic conditions."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "8f5a88e12af34549b359d5d9bac3e922ade575fa3bbe26401de1981b146bb4b9",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "NCSC reference only"
+}

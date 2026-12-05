@@ -1,0 +1,126 @@
+{
+  "content": {
+    "id": "CUR-10-L3",
+    "version": 1,
+    "track": 10,
+    "title": "Choose a bystander action",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "reduce-amplification"
+    ],
+    "behaviours": [
+      "Choose a supportive action and explain why repeating a harmful post gives it more reach."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Examples for ages 14–17. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-10-l3-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-10-UKCIS-BULLYING",
+            "version": 1
+          },
+          {
+            "id": "SRC-10-CHILDLINE-BULLYING",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "reduce-amplification",
+        "caseId": "cur-10-l3-practice",
+        "rationale": "Choose a supportive action and explain why repeating a harmful post gives it more reach.",
+        "acceptedAlternatives": [
+          "Offer company or help choosing a trusted person.",
+          "Find the fictional report option without quoting or sharing the post."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-10-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Sharing a harmful post to criticise it still gives it a new audience. A bystander can offer company or consider a platform support route without repeating the post.",
+    "What someone wants from a friend and what a service can do are different. Ask a short question about support in the fictional exercise."
+  ],
+  "do": [
+    "Say which option changes the audience for the poll.",
+    "Practise ‘I can sit with you’ or point to the fictional reporting option without opening a real platform."
+  ],
+  "output": "Choose a supportive action and explain why repeating a harmful post gives it more reach.",
+  "examples": [
+    {
+      "objectiveId": "reduce-amplification",
+      "example": "An invented club feed contains a poll mocking one member. Another member says publicly sharing it will prove the point. The member being mocked asks for company.",
+      "feedback": "Company answers the request without giving the poll a new audience. A report option refers the original post to the service. The exercise makes no report and gives no prediction about removal."
+    }
+  ],
+  "activity": "Choose between repeating the poll and offering company. Identify where a report would go in a made-up help menu.",
+  "feedback": "Company answers the request without giving the poll a new audience. A report option refers the original post to the service. The exercise makes no report and gives no prediction about removal.",
+  "actionId": null,
+  "missionId": "MIS-10-B",
+  "transcript": "Choose a bystander action\n\nUse the made-up example. You can pause or pass.\n\nSharing a harmful post to criticise it still gives it a new audience. A bystander can offer company or consider a platform support route without repeating the post.\n\nWhat someone wants from a friend and what a service can do are different. Ask a short question about support in the fictional exercise.\n\nAn invented club feed contains a poll mocking one member. Another member says publicly sharing it will prove the point. The member being mocked asks for company.\n\nChoose between repeating the poll and offering company. Identify where a report would go in a made-up help menu.\n\nSay which option changes the audience for the poll.\n\nPractise ‘I can sit with you’ or point to the fictional reporting option without opening a real platform.\n\nCompany answers the request without giving the poll a new audience. A report option refers the original post to the service. The exercise makes no report and gives no prediction about removal.\n\nChoose a supportive action and explain why repeating a harmful post gives it more reach.",
+  "print": "Choose a bystander action\n\nUse the made-up example. You can pause or pass.\n\nSharing a harmful post to criticise it still gives it a new audience. A bystander can offer company or consider a platform support route without repeating the post.\n\nWhat someone wants from a friend and what a service can do are different. Ask a short question about support in the fictional exercise.\n\nAn invented club feed contains a poll mocking one member. Another member says publicly sharing it will prove the point. The member being mocked asks for company.\n\nChoose between repeating the poll and offering company. Identify where a report would go in a made-up help menu.\n\nSay which option changes the audience for the poll.\n\nPractise ‘I can sit with you’ or point to the fictional reporting option without opening a real platform.\n\nCompany answers the request without giving the poll a new audience. A report option refers the original post to the service. The exercise makes no report and gives no prediction about removal.\n\nChoose a supportive action and explain why repeating a harmful post gives it more reach."
+}

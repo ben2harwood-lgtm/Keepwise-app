@@ -1,0 +1,31 @@
+{
+  "id": "src-09-design",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-09-l1-autoplay-and-interface-prompts"
+  ],
+  "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf?date=2024-03-19",
+  "supportingSection": "Bringing Dark Patterns to Light, taxonomy entries for autoplay and nagging. Used to identify fictional interface patterns, without a legal or clinical inference.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "UK English offline exercise. No service or account required."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "89591cd6ebdbc2ae5549eda2c277afbea761e1a9f927cef1933da6c603687cd9",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

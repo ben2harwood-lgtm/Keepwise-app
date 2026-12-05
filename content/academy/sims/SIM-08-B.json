@@ -1,0 +1,186 @@
+{
+  "content": {
+    "id": "SIM-08-B",
+    "version": 1,
+    "track": 8,
+    "title": "A friend posts a picture",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-08-b-respond-to-sharing-mistake"
+    ],
+    "behaviours": [
+      "Choose a private, proportionate response to sharing an ordinary fictional image without agreement."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Practised a decision in a fictional story. The exercise makes no account changes.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-08-b-ordinary-photo-consent-and-copies",
+        "sources": [
+          {
+            "id": "src-08-ask-first",
+            "version": 1
+          },
+          {
+            "id": "src-08-photos-stop",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-08-b-respond-to-sharing-mistake",
+        "caseId": "sim-08-b-practice",
+        "rationale": "For an ordinary picture, a private request to the poster or trusted adult support can reduce further circulation.",
+        "acceptedAlternatives": [
+          "Ask a trusted adult to help.",
+          "Pause until the poster is known."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "post",
+  "nodes": [
+    {
+      "id": "post",
+      "prompt": "A friend posts a fictional photo of a craft project with its maker visible. The maker wanted the image kept private. The picture has no sensitive or identifying detail in this exercise. What could the maker do?",
+      "choices": [
+        {
+          "id": "retaliate",
+          "text": "Post the friend’s picture back.",
+          "feedback": "That would make a second sharing problem without changing the first post.",
+          "nextNodeId": "try-again",
+          "rationale": "Retaliation exposes another person’s image.",
+          "kind": "repair"
+        },
+        {
+          "id": "ask",
+          "text": "Ask the friend privately to remove or limit the post.",
+          "feedback": "That sends the request to the person who can edit their own post.",
+          "nextNodeId": "response",
+          "rationale": "A clear request to the poster is proportionate here.",
+          "kind": "preferred"
+        },
+        {
+          "id": "support",
+          "text": "Ask a trusted adult for help making the request.",
+          "feedback": "A trusted adult can help without sending the image to more people.",
+          "nextNodeId": "response",
+          "rationale": "Getting support is a valid alternative to approaching the poster alone.",
+          "kind": "alternative"
+        },
+        {
+          "id": "share",
+          "text": "Forward the post widely to explain why it upset them.",
+          "feedback": "Forwarding widens access. You can ask for a change without passing the picture on.",
+          "nextNodeId": "try-again",
+          "rationale": "Choose a way to get support that does not circulate the image.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "try-again",
+      "prompt": "What is a lower-exposure next step?",
+      "choices": [
+        {
+          "id": "private-request",
+          "text": "Use a short private request or ask an adult for help.",
+          "feedback": "You can ask for removal without forwarding the photo.",
+          "nextNodeId": "response",
+          "rationale": "The request reaches a person who can help.",
+          "kind": "alternative"
+        },
+        {
+          "id": "pause",
+          "text": "Pause because I am unsure who made the post.",
+          "feedback": "It is reasonable to pause and find the right person before asking.",
+          "nextNodeId": "paused",
+          "rationale": "Account ownership is still unclear.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "response",
+      "prompt": "Removal request chosen",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "A private request or support route addresses the original post. Other copies can still exist even if the post comes down.",
+      "assetIds": []
+    },
+    {
+      "id": "paused",
+      "prompt": "Poster unknown",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You chose to pause and avoided sending the picture to other people.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "response",
+    "paused"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": null
+}

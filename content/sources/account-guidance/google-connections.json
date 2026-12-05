@@ -1,0 +1,28 @@
+{
+  "id": "google-connections",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/accounts/answer/13533235?hl=en-GB",
+  "supportingSection": "Review linked apps and access; effects of removing access",
+  "claims": [
+    "google-review-connections"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "18f5f87bddba528da5776990399792f9b270df8f069b56e81b7c4468cd2531ec",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

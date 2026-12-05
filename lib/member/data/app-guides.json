@@ -1,0 +1,498 @@
+[
+  {
+    "id": "xbox",
+    "title": "Xbox",
+    "category": "Gaming",
+    "whatItIs": "Console games, multiplayer sessions and a store tied to a Microsoft account.",
+    "whyTheyWantIt": "Friends may already play there, and a family may share the same console.",
+    "whatParentsCanChoose": "Start with a named family member account. Agree who may play online, how a purchase request works, and when a session ends. Use Xbox and Microsoft family settings together where applicable.",
+    "limits": "An app time limit does not decide who a child plays with or apply to browser versions. Match each rule to the account and surface it affects.",
+    "conversation": "Which game are you joining, and how will you tell the other players you’re leaving?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Microsoft Family Safety app and game limits",
+      "url": "https://support.microsoft.com/en-us/family-safety/set-app-and-game-limits",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "playstation",
+    "title": "PlayStation",
+    "category": "Gaming",
+    "whatItIs": "A console network for games, multiplayer, messages and purchases.",
+    "whyTheyWantIt": "They may want to join a particular friend or play a title on the family console.",
+    "whatParentsCanChoose": "Use the family manager’s account to set rules for the correct family member. Look at spending and communication separately, and discuss any exception before making it.",
+    "limits": "A console restriction does not cover a conversation continued through another service or a different account.",
+    "conversation": "Who do you expect to play with, and what should we do if a game asks you to add someone?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "PlayStation parental controls",
+      "url": "https://www.playstation.com/en-gb/support/account/ps5-parental-controls-spending-limits/",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "nintendo-switch",
+    "title": "Nintendo Switch",
+    "category": "Gaming",
+    "whatItIs": "A handheld and television games console, with several hardware models and online features.",
+    "whyTheyWantIt": "It can be a shared family device as well as somewhere to join friends.",
+    "whatParentsCanChoose": "Identify the model and the profile being used before setting play limits and software restrictions. Consult Nintendo separately for account purchase rules and any communication features you plan to use.",
+    "limits": "Console-level limits and account-level purchase settings do different jobs. Features differ by hardware and game.",
+    "conversation": "What will tell us it’s a good point to pause or finish a session?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Nintendo Switch parental controls overview",
+      "url": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/22508/~/parental-controls-on-nintendo-switch-overview-and-faq",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "windows-family-safety",
+    "title": "Windows and Microsoft Family Safety",
+    "category": "Devices",
+    "whatItIs": "Family settings for Microsoft accounts on compatible devices, including Windows PCs.",
+    "whyTheyWantIt": "The same computer may be used for lessons, games and personal browsing.",
+    "whatParentsCanChoose": "Identify each account and device first. Agree distinct rules for school use and recreation, then use the relevant Microsoft device and app settings for that account.",
+    "limits": "A rule on one family account does not apply to a separate login. Browser and app controls can have different coverage.",
+    "conversation": "Which part of your school work needs this computer, and what should remain available when games are finished?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Microsoft screen time across devices",
+      "url": "https://support.microsoft.com/en-gb/family-safety/set-screen-time-limits-across-devices",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "netflix",
+    "title": "Netflix",
+    "category": "Streaming",
+    "whatItIs": "A streaming service with profiles for different household viewers.",
+    "whyTheyWantIt": "Children may return to a series, browse recommendations or watch with siblings.",
+    "whatParentsCanChoose": "Use a separate profile and choose a maturity setting that fits the household. Decide whether other profiles need a lock and consult Netflix’s profile and title controls.",
+    "limits": "A viewing profile does not set a household’s stopping time. Discuss what to do if a suggested title feels too intense.",
+    "conversation": "How do we choose something both siblings want to watch, and when do we stop?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Netflix parental controls",
+      "url": "https://help.netflix.com/en/node/53045",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "disney-plus",
+    "title": "Disney+",
+    "category": "Streaming",
+    "whatItIs": "A streaming service with household profiles and content settings.",
+    "whyTheyWantIt": "They might want a familiar series or a film friends have been talking about.",
+    "whatParentsCanChoose": "Choose the profile used on the television and other devices. Look at the profile’s content settings and whether adult profiles should require a PIN.",
+    "limits": "A restriction on one profile does not automatically apply to another profile on the same television.",
+    "conversation": "Show me which profile you use when I’m making dinner.",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Disney+ UK parental controls",
+      "url": "https://help.disneyplus.com/en-GB/article/disneyplus-en-lc-parental-controls",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "prime-video",
+    "title": "Prime Video",
+    "category": "Streaming",
+    "whatItIs": "A video service with profiles, viewing restrictions and purchase controls.",
+    "whyTheyWantIt": "It may be the first streaming app on a shared television.",
+    "whatParentsCanChoose": "Review viewing restrictions and purchase approval separately. Compare the settings on the television with those on the account, and choose which adult handles paid rentals.",
+    "limits": "PIN and viewing settings can depend on the device. A paid rental and a permitted title are separate decisions.",
+    "conversation": "If you see Rent or Buy while looking for a film, what do you do next?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Amazon UK Prime Video parental controls",
+      "url": "https://digprjsurvey.amazon.co.uk/csad/help/node/GYBCCNGWAJFEUVG3",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "apple-tv",
+    "title": "Apple TV 4K",
+    "category": "Streaming",
+    "whatItIs": "A television device that can run Apple and third-party apps.",
+    "whyTheyWantIt": "It lets the whole household use one screen for films and other services.",
+    "whatParentsCanChoose": "Use the device’s Restrictions settings for the actions Apple documents. Open each third-party streaming app to decide whether it also needs a separate viewing profile or PIN.",
+    "limits": "A device restriction does not replace the settings of every app on it.",
+    "conversation": "Which app do you reach for first on the television? Let’s set that one up together.",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Apple TV 4K parental controls",
+      "url": "https://support.apple.com/en-mide/guide/tv/atvbbaf126df/tvos",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "youtube-kids",
+    "title": "YouTube Kids",
+    "category": "Streaming",
+    "whatItIs": "A separate YouTube experience with profile and content choices for younger viewers.",
+    "whyTheyWantIt": "It offers short videos about hobbies, stories and things to make.",
+    "whatParentsCanChoose": "Select the intended profile and review the available content and search options. Watch the first few choices together so the family knows how to stop or switch when a recommendation is unwanted.",
+    "limits": "A content setting cannot decide whether every video fits your family’s expectations. Another YouTube app has its own settings.",
+    "conversation": "What would you like to find today, and how will we know when we’ve found enough?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Manage YouTube Kids settings",
+      "url": "https://support.google.com/youtubekids/answer/7348846?hl=en",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "youtube-supervised",
+    "title": "Supervised YouTube",
+    "category": "Streaming",
+    "whatItIs": "An account-based experience for eligible children using YouTube under family supervision.",
+    "whyTheyWantIt": "They may want a wider range of hobby, music or school videos than a younger profile offers.",
+    "whatParentsCanChoose": "Read the available content experiences together. Decide what they need YouTube for before picking a setting, and show which account is signed in.",
+    "limits": "Supervised YouTube and YouTube Kids are different experiences. Account availability and available features vary.",
+    "conversation": "What videos would make the wider account useful, and what would make us pause it?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "YouTube supervised child accounts",
+      "url": "https://support.google.com/youtubekids/answer/10314074?hl=en-YT",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "google-play",
+    "title": "Google Play",
+    "category": "Devices",
+    "whatItIs": "An app and media store on Android devices.",
+    "whyTheyWantIt": "It is where a child might find a game recommended by a friend or a tool needed for school.",
+    "whatParentsCanChoose": "Look at purchase approval for the family member and explain what a request looks like. Agree what information you need before approving an unfamiliar app.",
+    "limits": "Google Play purchase approval applies within its stated billing scope. Ask how each app takes payment, and do not rely on one store setting for payments elsewhere.",
+    "conversation": "What do you want to use the app for, and does that need paying for anything?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Google Play purchase approvals",
+      "url": "https://support.google.com/families/answer/7039872?hl=en",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "apple-ask-to-buy",
+    "title": "Apple Ask to Buy",
+    "category": "Devices",
+    "whatItIs": "A Family Sharing feature for approving eligible requests to download or buy items.",
+    "whyTheyWantIt": "A new game or app often starts with a download request.",
+    "whatParentsCanChoose": "Choose which adult receives requests and agree the family’s questions before approving one. Use Apple’s guide to check which devices and requests are covered.",
+    "limits": "It is a request control for eligible purchases and downloads. It does not assess a downloaded app’s contacts, content or privacy choices.",
+    "conversation": "If a request comes through during homework or late at night, when should we look at it together?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Apple Ask to Buy",
+      "url": "https://support.apple.com/en-la/105055",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "google-photos",
+    "title": "Google Photos",
+    "category": "Sharing",
+    "whatItIs": "Photo storage, shared albums and links.",
+    "whyTheyWantIt": "It is an easy way to share a holiday album or send one picture to a relative.",
+    "whatParentsCanChoose": "Choose one album and look at who has access, whether link sharing is enabled and whether others can add photos. Agree which pictures need another person’s permission before sharing.",
+    "limits": "Removing someone’s access cannot recall copies they already saved. Location information also needs its own decision.",
+    "conversation": "Who is this album for, and which photos would you rather keep within the family?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Google Photos sharing",
+      "url": "https://support.google.com/photos/answer/6131416?co=GENIE.Platform%3DDesktop&hl=en",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "google-maps-sharing",
+    "title": "Google Maps location sharing",
+    "category": "Sharing",
+    "whatItIs": "A way to share live location with selected people.",
+    "whyTheyWantIt": "A family might use it during a trip or while meeting at an unfamiliar place.",
+    "whatParentsCanChoose": "Agree a purpose, recipient and end time first. Use Google’s guide for the device in hand to see how sharing can end, and make sure everyone involved understands the agreement.",
+    "limits": "The recipient list and end time matter. Location availability is not proof of where someone is, and access is no substitute for a plan to meet.",
+    "conversation": "Would a text when you arrive do the same job for this trip?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Google Maps real-time location sharing",
+      "url": "https://support.google.com/maps/answer/15437054?hl=en",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "google-meet",
+    "title": "Google Meet",
+    "category": "Communication",
+    "whatItIs": "Video meetings for school, groups and personal calls.",
+    "whyTheyWantIt": "Classes or relatives may send a meeting link.",
+    "whatParentsCanChoose": "Name the organiser, who should be on the call and whether the camera or microphone is needed. Keep the meeting link within the invited group and ask the school about its meeting arrangements.",
+    "limits": "The organiser and account type determine what controls participants have. Avoid assuming a home setting controls a school meeting.",
+    "conversation": "Who invited you, and what would tell you the meeting link had gone to the wrong group?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Google Meet participant reporting",
+      "url": "https://support.google.com/meet/answer/10212037?co=GENIE.Platform%3DDesktop&hl=en",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "signal",
+    "title": "Signal",
+    "category": "Communication",
+    "whatItIs": "A messenger for individual and group conversations, calls and shared media.",
+    "whyTheyWantIt": "Friends or relatives may already coordinate there.",
+    "whatParentsCanChoose": "Start with one expected group. Discuss who can invite others and whether new members should require approval. Check what is visible about each account in the privacy settings.",
+    "limits": "Group membership and privacy controls do not stop people outside the app from copying something they receive.",
+    "conversation": "Who should be allowed to invite someone new to this group?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Signal group chats",
+      "url": "https://support.signal.org/hc/en-us/articles/360007319331-Group-chats",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "telegram",
+    "title": "Telegram",
+    "category": "Communication",
+    "whatItIs": "A service for direct chats, groups and channels.",
+    "whyTheyWantIt": "A friend may send an invitation to a community or interest group.",
+    "whatParentsCanChoose": "Identify the specific group or channel first. Read Telegram’s FAQ about phone number visibility, groups and message types, then agree whether an invitation from an unknown person should be ignored.",
+    "limits": "Account privacy, message type and who can see group activity are separate. Do not assume every conversation has the same privacy properties.",
+    "conversation": "Is there a smaller group of people you already know that would do the same job?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Telegram FAQ",
+      "url": "https://telegram.org/faq",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "chatgpt",
+    "title": "ChatGPT",
+    "category": "AI",
+    "whatItIs": "A general-purpose AI chat service that can draft, explain and generate examples.",
+    "whyTheyWantIt": "It can help with ideas or give an explanation in a different way.",
+    "whatParentsCanChoose": "Begin with a fictional example and agree what will stay out of prompts, such as names, photos and school records. If appropriate and available, use the provider’s linked-account settings.",
+    "limits": "Account controls do not make an answer true or establish what a school allows. Ask the child to explain and verify key claims using another source.",
+    "conversation": "What part will you do first, and what would count as help rather than doing it for you?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "ChatGPT parental controls",
+      "url": "https://help.openai.com/en/articles/12315553-managing-parental-controls-in-chatgpt",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "gemini",
+    "title": "Google Gemini",
+    "category": "AI",
+    "whatItIs": "Google’s conversational AI service for questions, writing and ideas.",
+    "whyTheyWantIt": "It may appear alongside other Google services the family already uses.",
+    "whatParentsCanChoose": "Identify the exact personal, supervised or school account. Read the provider guidance for that account before deciding whether to use it. Try only non-personal examples together.",
+    "limits": "Access and controls vary by account and location. A fluent reply still needs independent evidence.",
+    "conversation": "Can you show me the original source for the most important part of that answer?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Guide your child’s Gemini Apps experience",
+      "url": "https://support.google.com/gemini/answer/16109150",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "microsoft-copilot",
+    "title": "Microsoft Copilot",
+    "category": "AI",
+    "whatItIs": "An AI assistant available in different Microsoft products and account contexts.",
+    "whyTheyWantIt": "A child might encounter it in a search, browser or school tool without installing a separate app.",
+    "whatParentsCanChoose": "Identify which Copilot is on screen and which account is signed in. Set one agreed use, such as asking for a practice example after trying the task independently.",
+    "limits": "Personal and school products can have different rules and controls. A response does not establish its own accuracy.",
+    "conversation": "What could we do if it gave two different answers to the same question?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Microsoft Copilot for young people",
+      "url": "https://support.microsoft.com/en-us/privacy/microsoft-copilot/young-people",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "khanmigo",
+    "title": "Khanmigo",
+    "category": "AI",
+    "whatItIs": "An AI learning assistant connected with Khan Academy.",
+    "whyTheyWantIt": "It may be offered as another way to practise or ask a question about an exercise.",
+    "whatParentsCanChoose": "Look at access and supervision for the relevant account. Choose a topic the parent already knows and try a prompt asking for a hint, leaving the final answer with the learner.",
+    "limits": "Availability and oversight can differ between individual and institutional arrangements. The tool can still misunderstand an answer.",
+    "conversation": "Which hint helped, and how would you finish the next example with the tool closed?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Khan Academy on Khanmigo safety features",
+      "url": "https://support.khanacademy.org/hc/en-us/articles/14394814244365-What-safety-features-does-Khanmigo-have",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "ea-account",
+    "title": "EA accounts and games",
+    "category": "Gaming",
+    "whatItIs": "An account layer used by a range of EA games and services.",
+    "whyTheyWantIt": "A particular football, racing or multiplayer game may prompt for an account.",
+    "whatParentsCanChoose": "Name the actual game, device and account used. Read EA’s account guidance alongside the console or store’s own rules, then agree which online features the family wants.",
+    "limits": "A publisher account and the store or console may enforce different controls. A decision about one game does not cover all titles.",
+    "conversation": "Do you need online play for this game, or is the part you want available without it?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "EA parental controls and child accounts",
+      "url": "https://help.ea.com/en/articles/ea-account/parental-controls/",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "ubisoft-connect",
+    "title": "Ubisoft Connect",
+    "category": "Gaming",
+    "whatItIs": "An account and service layer for Ubisoft games.",
+    "whyTheyWantIt": "Friends may use it to play together or share game progress.",
+    "whatParentsCanChoose": "Start with the game and device rather than the publisher name. Use Ubisoft’s account guidance to identify available controls, then look at the device’s purchasing and communication rules.",
+    "limits": "A publisher setting is only one layer. Look at the game’s in-app chat and the platform account as well.",
+    "conversation": "Which feature needs the account, and which part of the game could we try first?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Ubisoft parental controls",
+      "url": "https://www.ubisoft.com/en-us/company/social-impact/family-gaming/setting-up-parental-controls",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "supercell-games",
+    "title": "Supercell games",
+    "category": "Gaming",
+    "whatItIs": "Mobile games that can include teams, social features and in-app purchases.",
+    "whyTheyWantIt": "Children might join friends in a club or want a seasonal item.",
+    "whatParentsCanChoose": "Read the parent guidance for the exact title. Decide who may join the team or club and set a plan for purchases through the device’s store.",
+    "limits": "Game and device settings cover different actions. A spending rule does not control who is in the group.",
+    "conversation": "What is fun about this game before buying anything, and what are we agreeing about teams?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Supercell parent’s guide",
+      "url": "https://supercell.com/en/parents/",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "spotify",
+    "title": "Spotify",
+    "category": "Streaming",
+    "whatItIs": "A service for music and other audio, with account-specific controls.",
+    "whyTheyWantIt": "They may want a playlist on the way to school or something to listen to while drawing.",
+    "whatParentsCanChoose": "Look at the account type, available explicit content settings and whether a managed account is offered. Choose one playlist together and agree when headphones come off.",
+    "limits": "Explicit labels are an imperfect guide to what fits your household. A filter does not replace a conversation about an episode or song.",
+    "conversation": "What do you want audio for, and which topics would you prefer to skip?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Spotify explicit content settings",
+      "url": "https://support.spotify.com/us/article/explicit-content/",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "google-drive",
+    "title": "Google Drive",
+    "category": "Sharing",
+    "whatItIs": "File storage with sharing and collaboration controls.",
+    "whyTheyWantIt": "A child may need to hand in work or collaborate on a project.",
+    "whatParentsCanChoose": "For a sample file, compare named recipients with general link access. Choose the least access the task needs and revisit it when the project ends.",
+    "limits": "A document shared through a school account may follow rules set by the school. Revoking access does not recover copies.",
+    "conversation": "Who needs to edit this file, who only needs to read it, and when are we done sharing?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Google Drive sharing and access",
+      "url": "https://support.google.com/drive/answer/7166529",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "teams-education",
+    "title": "Microsoft Teams for Education",
+    "category": "School",
+    "whatItIs": "A school-managed space for class meetings, posts and assignments.",
+    "whyTheyWantIt": "It may be where classwork and teacher messages are delivered.",
+    "whatParentsCanChoose": "Ask the school which team and account the child should use, who controls meeting and chat permissions, and what support route to use when something is confusing.",
+    "limits": "An educator or administrator may control settings the parent cannot change. Personal and school accounts serve different purposes.",
+    "conversation": "Where do you find the real assignment, and who do you ask if a message appears in the wrong place?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Microsoft manage student participation",
+      "url": "https://support.microsoft.com/en-gb/teams/education/quick-start/manage-student-participation",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "amazon-kids",
+    "title": "Amazon Kids on Fire tablets",
+    "category": "Devices",
+    "whatItIs": "A child-profile experience on supported Amazon devices.",
+    "whyTheyWantIt": "It is often the default route to books, games and video on a first tablet.",
+    "whatParentsCanChoose": "Set up the intended child profile and decide which content to add first. Use Parent Dashboard for available controls and agree how a child asks for something new.",
+    "limits": "The rules belong to the profile and device in use. A different adult profile can expose a different catalogue.",
+    "conversation": "Which three things would you like ready on the tablet when it’s your turn?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Amazon UK Parent Dashboard",
+      "url": "https://digprjsurvey.amazon.co.uk/csad/help/node/GNTST5RQEYKPGLYE",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "chromebook",
+    "title": "Chromebooks",
+    "category": "Devices",
+    "whatItIs": "A laptop that can be managed by a school or used with a personal Google account.",
+    "whyTheyWantIt": "Classwork may arrive through a school login even on a device used at home.",
+    "whatParentsCanChoose": "Find out who manages the device before changing anything. Ask the school about required accounts or extensions. For a personal device, consult Google’s guidance for the family account.",
+    "limits": "School-managed and personal Chromebooks have different controls. Avoid changing school settings without agreement.",
+    "conversation": "Which login is for school, and which tasks belong in the family account?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Google on school-managed Chromebooks",
+      "url": "https://support.google.com/chromebook/answer/9797958?hl=en",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "google-classroom",
+    "title": "Google Classroom",
+    "category": "School",
+    "whatItIs": "An assignment and classroom information service managed by a school.",
+    "whyTheyWantIt": "It can be the main place a child finds homework and class announcements.",
+    "whatParentsCanChoose": "Ask the school how it uses Classroom and whether guardian summaries are available. Agree a time to look at upcoming work together and identify where to ask for help.",
+    "limits": "Guardian access depends on the school’s configuration. A summary should not be treated as a full copy of everything the learner can see.",
+    "conversation": "What is one thing due soon, and where would you find the teacher’s instructions?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Google Classroom guardian summaries",
+      "url": "https://support.google.com/edu/classroom/answer/6386354?hl=en",
+      "consulted": "2026-11-12"
+    }
+  },
+  {
+    "id": "gmail",
+    "title": "Gmail",
+    "category": "Communication",
+    "whatItIs": "An email service that may be used with a personal or school account.",
+    "whyTheyWantIt": "It can receive assignment notices, account requests and messages from people the family knows.",
+    "whatParentsCanChoose": "Practise with a fictional message. If a message creates urgency, avoid opening links in it and look up the sender through a known route. Show how to find the provider’s report function.",
+    "limits": "An inbox filter does not catch every misleading message. A familiar display name is not proof of identity.",
+    "conversation": "If this message were real, how could we contact the sender without using the message’s link?",
+    "eligibility": "Use the provider’s current terms and the account settings for the child’s age, country and account type. School-managed accounts follow the school’s access rules.",
+    "source": {
+      "title": "Gmail phishing help",
+      "url": "https://support.google.com/mail/answer/8253?hl=en",
+      "consulted": "2026-11-12"
+    }
+  }
+]

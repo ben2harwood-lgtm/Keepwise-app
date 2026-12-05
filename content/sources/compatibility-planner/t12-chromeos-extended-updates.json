@@ -1,0 +1,28 @@
+{
+  "id": "t12-chromeos-extended-updates",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "t12-conditional-extended-updates"
+  ],
+  "url": "https://support.google.com/chrome/a/answer/14328032",
+  "supportingSection": "Asterisked older models require opt-in. Google’s enterprise guidance says that opting in removes Google Play and erases Android-related device data. The planner does not explain how to enable it.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "chromeos",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "6fb2579ae983e71a1d5165bfddfced87b9908585cb79a133237a3dca5084c62a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No source material bundled."
+}

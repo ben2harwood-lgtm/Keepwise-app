@@ -1,0 +1,29 @@
+{
+  "id": "h3-fca-firm-checker",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "offer-investment-permissions",
+    "offer-investment-independent-contact"
+  ],
+  "url": "https://www.fca.org.uk/consumers/how-check-firm-individual-authorised",
+  "supportingSection": "How to check a firm and Firm information and contact details",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-09-22",
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "e6c1dab125f1a8601009dbd73e1bb25d1c374a20773c361cdb635cc1d8fef33a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No copied passage."
+}

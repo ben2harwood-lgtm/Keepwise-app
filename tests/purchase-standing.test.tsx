@@ -1,0 +1,160 @@
+/** KW-A9: what a signed-in adult is told about their purchase, and when no checkout is offered. Fakes only, no network. */
+import React from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+vi.mock("../lib/legal", async importOriginal => ({ ...(await importOriginal<typeof import("../lib/legal")>()), canSell: () => true }));
+vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult" } })) }));
+vi.mock("../lib/billing/standing", async importOriginal => {
+  const real = await importOriginal<typeof import("../lib/billing/standing")>();
+  return { ...real, purchaseStanding: vi.fn(real.purchaseStanding) };
+});
+import { purchaseStanding, STANDING_WORDS } from "../lib/billing/standing";
+import { LibraryLockedView } from "../components/LibraryLocked";
+import CheckoutPage from "../app/checkout/[tier]/page";
+import { planNotice, RefundedHelp } from "../components/StandingNote";
+import { FirstPhonePlanView } from "../components/FirstPhonePlan";
+import { assemblePlan } from "../lib/first-phone/assemble";
+import { publicFacts } from "../lib/first-phone/plan";
+
+const INTENT = "12345678-1234-4234-8234-123456789abc";
+const adult = { id: "adult-1", email: "adult@example.test", hasPaidPurchase: false, isCurrent: false, isAdmin: false };
+const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/\s+/g, " ");
+
+function configure() {
+  vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
+  vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40)); vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_fixture");
+}
+function fakes(rows: Record<string, unknown>[], session: Record<string, unknown> = {}, payment: Record<string, unknown> = {}) {
+  const eq2 = vi.fn(async () => ({ data: rows, error: null }));
+  const db = { from: vi.fn(() => ({ select: vi.fn(() => ({ eq: vi.fn(() => ({ eq: eq2 })) })) })) } as unknown as SupabaseClient;
+  const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+    expect(init?.method).toBe("GET"); expect(init?.body).toBeUndefined();
+    return String(input).includes("/payment_intents/")
+      ? Response.json({ object: "payment_intent", id: "pi_fixture", livemode: false, status: "processing", ...payment })
+      : Response.json({ object: "checkout.session", id: "cs_test_fixture", livemode: false, client_reference_id: INTENT,
+        status: "complete", payment_status: "unpaid", payment_intent: "pi_fixture", ...session });
+  });
+  return { db, fetcher };
+}
+const bound = { id: INTENT, session_id: "cs_test_fixture", refunded: false, retired_at: null, paid_at: null };
+afterEach(() => { vi.unstubAllEnvs(); vi.clearAllMocks(); });
+
+describe("KW-A9 purchase standing (server side, read-only)", () => {
+  it("member and nobody need no lookup", async () => {
+    const { db, fetcher } = fakes([bound]);
+    expect(await purchaseStanding({ ...adult, hasPaidPurchase: true }, db, fetcher)).toBe("member");
+    expect(await purchaseStanding(null, db, fetcher)).toBe("none");
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+  it("a refunded purchase reads as refunded", async () => {
+    configure(); const { db, fetcher } = fakes([{ ...bound, refunded: true }]);
+    expect(await purchaseStanding(adult, db, fetcher)).toBe("refunded");
+  });
+  it("a delayed payment still processing reads as pending, in any browser", async () => {
+    configure(); const { db, fetcher } = fakes([bound]);
+    expect(await purchaseStanding(adult, db, fetcher)).toBe("pending");
+  });
+  it("paid at the provider but the notice not yet stored reads as confirming", async () => {
+    configure(); const { db, fetcher } = fakes([bound], { payment_status: "paid" });
+    expect(await purchaseStanding(adult, db, fetcher)).toBe("confirming");
+  });
+  it.each([
+    ["an open checkout", { status: "open", payment_intent: null }, {}],
+    ["a failed payment", {}, { status: "requires_payment_method" }],
+    ["another adult's checkout", { client_reference_id: "other" }, {}],
+    ["a live object in test mode", { livemode: true }, {}],
+  ])("%s reads as none, so checkout stays offered", async (_label, session, payment) => {
+    configure(); const { db, fetcher } = fakes([bound], session, payment);
+    expect(await purchaseStanding(adult, db, fetcher)).toBe("none");
+  });
+  it("no payment settings, no bound checkout, a retired one or a provider error read as none", async () => {
+    let { db, fetcher } = fakes([bound]);
+    expect(await purchaseStanding(adult, db, fetcher)).toBe("none"); // billing off
+    configure();
+    ({ db, fetcher } = fakes([{ ...bound, session_id: null }, { ...bound, retired_at: "2026-11-01T00:00:00Z" }]));
+    expect(await purchaseStanding(adult, db, fetcher)).toBe("none");
+    expect(fetcher).not.toHaveBeenCalled();
+    ({ db } = fakes([bound]));
+    expect(await purchaseStanding(adult, db, vi.fn(async () => { throw Error("offline"); }))).toBe("none");
+  });
+});
+
+describe("KW-A9 locked library: pending and confirming are told apart, with no buy button", () => {
+  it("pending says it can take a few working days and offers no checkout", () => {
+    const html = renderToStaticMarkup(<LibraryLockedView email="adult@example.test" standing="pending" />);
+    expect(text(html)).toContain("Some payment types take a few working days.");
+    expect(text(html)).not.toContain("reload in a moment");
+    expect(html).not.toContain("data-buy-box"); expect(html).not.toContain('href="/checkout/');
+  });
+  it("confirming (server or return marker) says reload in a moment and offers no checkout", () => {
+    for (const html of [renderToStaticMarkup(<LibraryLockedView email="adult@example.test" standing="confirming" />),
+      renderToStaticMarkup(<LibraryLockedView email="adult@example.test" returned />)]) {
+      expect(text(html)).toContain(STANDING_WORDS.confirming);
+      expect(html).not.toContain("data-buy-box");
+    }
+    expect(STANDING_WORDS.pending).not.toBe(STANDING_WORDS.confirming);
+  });
+  it("refunded offers no checkout; a signed-out visitor never sees a standing", () => {
+    expect(renderToStaticMarkup(<LibraryLockedView email="adult@example.test" standing="refunded" />)).not.toContain("data-buy-box");
+    const visitor = renderToStaticMarkup(<LibraryLockedView email={null} standing="pending" />);
+    expect(visitor).toContain("data-buy-box"); expect(text(visitor)).not.toContain(STANDING_WORDS.pending);
+  });
+});
+
+describe("KW-A9 checkout page: no second checkout, and refusals land on plain words with a way back", () => {
+  it.each(["member", "refunded", "pending", "confirming"] as const)("%s: plain words, no continue button, a way back", async standing => {
+    configure(); vi.mocked(purchaseStanding).mockResolvedValueOnce(standing);
+    const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
+    expect(text(html)).toContain(STANDING_WORDS[standing]);
+    expect(html).not.toContain('action="/api/billing/checkout"');
+    expect(html).toContain(standing === "member" ? 'href="/library/first-phone"' : 'href="/library"');
+    expect(html).toContain('href="/"');
+  });
+  it("a refused start says nothing was charged, keeps the continue button and the way back", async () => {
+    configure();
+    const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }), searchParams: Promise.resolve({ refused: "1" }) }));
+    expect(text(html)).toContain("We could not start checkout just now. Nothing was charged.");
+    expect(html).toContain('action="/api/billing/checkout"'); expect(html).toContain('href="/pricing"');
+  });
+});
+
+describe("KW-STAGE-END: /plan, refunded next step and closed-sale wording", () => {
+  const visitorPlan = assemblePlan(publicFacts, { ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] }, "2026-11-15");
+  it.each(["refunded", "pending", "confirming"] as const)("N1: /plan for a %s adult shows the checkout page's words and no buy link", async standing => {
+    const notice = await planNotice(adult, async () => standing);
+    const html = renderToStaticMarkup(<FirstPhonePlanView plan={visitorPlan} isMember={false} notice={notice} />);
+    expect(text(html)).toContain(STANDING_WORDS[standing]);
+    expect(html).not.toContain("data-buy-box"); expect(html).not.toContain('href="/checkout/');
+    const accountLink = html.match(/<a[^>]+href="([^"]+)"[^>]*>Go to your account<\/a>/);
+    expect(accountLink?.[1]).toBe("/account");
+  });
+  it("N1: /plan keeps the buy box for a visitor or an adult with nothing under way, and asks nothing for a member", async () => {
+    const lookup = vi.fn(async () => "none" as const);
+    expect(await planNotice(null, lookup)).toBeNull();
+    expect(await planNotice(adult, lookup)).toBeNull();
+    expect(await planNotice({ ...adult, hasPaidPurchase: true }, lookup)).toBeNull();
+    expect(renderToStaticMarkup(<FirstPhonePlanView plan={visitorPlan} isMember={false} notice={null} />)).toContain("data-buy-box");
+  });
+  it("N2: a refunded adult is given the support contact when it is set, and a plain line when it is not", () => {
+    const set = renderToStaticMarkup(<RefundedHelp email="help@example.test" />);
+    expect(set).toContain('href="mailto:help@example.test"'); expect(text(set)).toContain("To ask about it, email help@example.test");
+    const unset = renderToStaticMarkup(<RefundedHelp email="to be confirmed" />);
+    expect(unset).not.toContain("mailto:"); expect(unset).toContain('href="/terms"');
+    expect(text(unset)).toContain("To ask about it, use the contact details in our terms");
+  });
+  it("N2: the locked library and the checkout page give a refunded adult that next step; other standings do not get it", async () => {
+    expect(renderToStaticMarkup(<LibraryLockedView email="adult@example.test" standing="refunded" />)).toContain("data-refund-help");
+    expect(renderToStaticMarkup(<LibraryLockedView email="adult@example.test" standing="pending" />)).not.toContain("data-refund-help");
+    configure(); vi.mocked(purchaseStanding).mockResolvedValueOnce("refunded");
+    expect(renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }))).toContain("data-refund-help");
+    expect(renderToStaticMarkup(await planNotice(adult, async () => "refunded") as React.ReactElement)).toContain("data-refund-help");
+  });
+  it("N3: a refusal while checkout is not open does not say to try again in a few minutes", async () => {
+    const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }), searchParams: Promise.resolve({ refused: "1" }) })); // no payment settings
+    expect(text(html)).toContain("Checkout is not open yet, so nothing was charged.");
+    expect(text(html)).not.toContain("try again in a few minutes");
+    expect(html).not.toContain('action="/api/billing/checkout"');
+  });
+});

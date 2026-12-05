@@ -1,0 +1,210 @@
+{
+  "content": {
+    "id": "SIM-12-A",
+    "version": 1,
+    "track": 12,
+    "title": "Helping with a suspicious text",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "SIM-12-A.leave-the-adult-in-control"
+    ],
+    "behaviours": [
+      "Offer a useful check while the adult chooses how much to show."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed a fictional decision path and saw its written feedback.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "choice-and-privacy",
+        "sources": [
+          {
+            "id": "SRC-12-CONSENT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "independent-provider-route",
+        "sources": [
+          {
+            "id": "SRC-12-PHONE",
+            "version": 1
+          },
+          {
+            "id": "SRC-12-CODES",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "suspicious-text-routing",
+        "sources": [
+          {
+            "id": "SRC-12-TEXT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "SIM-12-A.leave-the-adult-in-control",
+        "caseId": "SIM-12-A.one-suspicious-message",
+        "rationale": "The adult can show only an agreed excerpt or use a general checking routine while keeping the device.",
+        "acceptedAlternatives": [
+          "Ask whether the adult wants to describe the request in their own words.",
+          "Offer to explain independent checking while they keep the whole message private."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck official links and jurisdiction routing monthly and after a provider or reporting change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "report-suspicious-text",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For a suspected scam SMS in the UK. Check the NCSC options and use your phone provider's reporting route if 7726 is unavailable.",
+        "free": true
+      }
+    ]
+  },
+  "startNodeId": "text",
+  "nodes": [
+    {
+      "id": "text",
+      "prompt": "An older adult asks for a second opinion about a text that claims to be from a delivery company. They would like to keep the rest of the inbox private. What do you offer?",
+      "choices": [
+        {
+          "id": "inbox",
+          "text": "Ask to see the whole inbox",
+          "feedback": "The adult asked for help with one message. Start by asking what part they would like to discuss.",
+          "nextNodeId": "scope",
+          "rationale": "The full inbox would bring in unrelated information.",
+          "kind": "repair"
+        },
+        {
+          "id": "ask",
+          "text": "Ask if they want to show only the relevant words",
+          "feedback": "A small excerpt or a description can be enough. Let them choose.",
+          "nextNodeId": "scope",
+          "rationale": "This respects the adult's stated boundary.",
+          "kind": "preferred"
+        },
+        {
+          "id": "takeover",
+          "text": "Take the phone and sign in to sort it out",
+          "feedback": "Start with what the adult wants and leave the device in their hands.",
+          "nextNodeId": "scope",
+          "rationale": "The requested help does not include control of the device or account.",
+          "kind": "repair"
+        },
+        {
+          "id": "guide",
+          "text": "Offer to talk through a checking routine",
+          "feedback": "A general routine gives them an option without showing the text.",
+          "nextNodeId": "scope",
+          "rationale": "The adult can take the next step independently.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "scope",
+      "prompt": "The adult says they would prefer to read the request aloud with the identifying details left out.",
+      "choices": [
+        {
+          "id": "check",
+          "text": "Listen and offer a separate route to the delivery company",
+          "feedback": "Use the company's independently found site or known app. The adult decides whether to use it.",
+          "nextNodeId": "complete",
+          "rationale": "The independent source addresses the request without expanding the sharing.",
+          "kind": "preferred"
+        },
+        {
+          "id": "stop",
+          "text": "Offer the option to stop or check later",
+          "feedback": "Leaving the choice open respects the adult's pace.",
+          "nextNodeId": "unclear",
+          "rationale": "A pause is a valid answer when the adult is unsure.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "complete",
+      "prompt": "A small, chosen check",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "The adult controlled the excerpt and the next step. For a real suspicious SMS the adult can choose the official reporting option.",
+      "assetIds": []
+    },
+    {
+      "id": "unclear",
+      "prompt": "Help can wait",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "The inbox stays private. The adult can return to the checking routine whenever they choose.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "complete",
+    "unclear"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional text-only practice. You can skip or stop. If the topic feels close to a real situation, use the official route instead of entering details."
+}

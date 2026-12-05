@@ -1,0 +1,135 @@
+{
+  "content": {
+    "id": "CUR-03-L4",
+    "version": 1,
+    "track": 3,
+    "title": "Read provenance carefully",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-03-L4-OBJ"
+    ],
+    "behaviours": [
+      "Distinguish four credential results and explain what each leaves unknown about the claim."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-03-L3",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The adult has practised the named skill with the supplied example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice.",
+          "The displayed states are authored examples. They describe no real file analysis."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "MEDIA-CREDENTIAL-STATUS-LIMITS",
+        "sources": [
+          {
+            "id": "SRC-03-C2PA",
+            "version": 1
+          },
+          {
+            "id": "SRC-03-C2PA-EXPLAINER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "MEDIA-CREDENTIALS-DO-NOT-ESTABLISH-TRUTH",
+        "sources": [
+          {
+            "id": "SRC-03-C2PA",
+            "version": 1
+          },
+          {
+            "id": "SRC-03-C2PA-EXPLAINER",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-03-L4-OBJ",
+        "caseId": "CUR-03-L4-TRANSFER",
+        "rationale": "The timed-out check is unavailable. The completed check found no credential in its copy, so absent is scoped to that copy. Keep any factual caption claim separate.",
+        "acceptedAlternatives": [
+          "Describe the timeout as ‘could not check’.",
+          "Report absence only for the examined copy."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "CUR-03-L3-OBJ"
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-03-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Content Credentials can attach signed statements about an item's origin or edit history. A valid result means the checker validated the credential for that copy under its trust rules. Consider who signed and what they assert.",
+    "An invalid result means the checks failed. The result alone leaves the cause and the factual claim open.",
+    "Absent means a supported check found no credential in the copy checked. Unavailable means the check could not be performed or completed, for example because the format is unsupported.",
+    "Use independent evidence for the factual claim. A credential covers the information it carries and the asset it is attached to."
+  ],
+  "do": [
+    "Read the four status explanations aloud or use the printable version.",
+    "Choose one result and explain both what the checker observed and what you would still check about the event."
+  ],
+  "output": "A four-status reference with a separate next step for checking the factual claim.",
+  "examples": [
+    {
+      "objectiveId": "CUR-03-L4-OBJ",
+      "example": "A fictional card shows a valid credential for a picture exported on a Tuesday. The caption claims the photographed event also happened on that Tuesday.",
+      "feedback": "The credential describes an export. You need a dated record of the event to check the caption."
+    }
+  ],
+  "activity": "Match these four fictional reports to valid, invalid, absent and unavailable. The credential passed the checks. The credential's signature failed. A completed supported check found no credential. The format was unsupported.",
+  "feedback": "In order, the labels are valid, invalid, absent and unavailable. These labels describe the credential check. Each leaves the event claim to be checked separately.",
+  "actionId": null,
+  "missionId": "MIS-03-B",
+  "transcript": "Content Credentials can attach signed statements about an item's origin or edit history. A valid result means the checker validated the credential for that copy under its trust rules. Consider who signed and what they assert.\n\nAn invalid result means the checks failed. The result alone leaves the cause and the factual claim open.\n\nAbsent means a supported check found no credential in the copy checked. Unavailable means the check could not be performed or completed, for example because the format is unsupported.\n\nUse independent evidence for the factual claim. A credential covers the information it carries and the asset it is attached to.\n\nFirst example. A fictional card shows a valid credential for a picture exported on a Tuesday. The caption claims the photographed event also happened on that Tuesday.\n\nThe credential describes an export. You need a dated record of the event to check the caption.\n\nYour turn. Match these four fictional reports to valid, invalid, absent and unavailable. The credential passed the checks. The credential's signature failed. A completed supported check found no credential. The format was unsupported.\n\nPause to decide. In order, the labels are valid, invalid, absent and unavailable. These labels describe the credential check. Each leaves the event claim to be checked separately.\n\nTake one action. Read the four status explanations aloud or use the printable version. Choose one result and explain both what the checker observed and what you would still check about the event.",
+  "print": "Read provenance carefully\n\nContent Credentials can attach signed statements about an item's origin or edit history. A valid result means the checker validated the credential for that copy under its trust rules. Consider who signed and what they assert.\n\nAn invalid result means the checks failed. The result alone leaves the cause and the factual claim open.\n\nAbsent means a supported check found no credential in the copy checked. Unavailable means the check could not be performed or completed, for example because the format is unsupported.\n\nUse independent evidence for the factual claim. A credential covers the information it carries and the asset it is attached to.\n\nFirst example. A fictional card shows a valid credential for a picture exported on a Tuesday. The caption claims the photographed event also happened on that Tuesday.\n\nThe credential describes an export. You need a dated record of the event to check the caption.\n\nYour turn. Match these four fictional reports to valid, invalid, absent and unavailable. The credential passed the checks. The credential's signature failed. A completed supported check found no credential. The format was unsupported.\n\nAfter you decide. In order, the labels are valid, invalid, absent and unavailable. These labels describe the credential check. Each leaves the event claim to be checked separately.\n\nPractical action. Read the four status explanations aloud or use the printable version. Choose one result and explain both what the checker observed and what you would still check about the event.\n\nTakeaway. A four-status reference with a separate next step for checking the factual claim.\n\nTry a fresh example another day. A viewer timed out before it could inspect a fictional file. Another viewer completed its check on a supported copy and found no credential. Which result is unavailable?\n\nCheck your reasoning after you decide. The timed-out check is unavailable. The completed check found no credential in its copy, so absent is scoped to that copy. Keep any factual caption claim separate."
+}

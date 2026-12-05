@@ -1,0 +1,209 @@
+{
+  "content": {
+    "id": "SIM-05-C",
+    "version": 1,
+    "track": 5,
+    "title": "A friend feels trapped",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "support-without-taking-over"
+    ],
+    "behaviours": [
+      "You practised a response that offers company and leaves room for other help."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Examples for ages 14–17. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-05-c-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-05-NSPCC-LISTENING",
+            "version": 1
+          },
+          {
+            "id": "SRC-05-UKCIS-RELATIONSHIPS",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "support-without-taking-over",
+        "caseId": "sim-05-c-practice",
+        "rationale": "You practised a response that offers company and leaves room for other help.",
+        "acceptedAlternatives": [
+          "Listen and offer to sit with them while they choose a trusted adult or specialist support",
+          "Say ‘I’m glad you asked. I can sit with you for a while.’"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing.",
+      "Threat assessment and specialist pathway selection are omitted pending safeguarding and applicable legal review."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "prompt": "In an invented group, a friend says repeated pressuring messages make leaving feel difficult. The messages are described only in those words. The friend asks for company.",
+      "choices": [
+        {
+          "id": "blame",
+          "text": "Ask why the friend stayed in the group",
+          "feedback": "That can make the first response feel like a judgement. You can answer their request for company first.",
+          "nextNodeId": "try-again",
+          "rationale": "The question shifts attention to judging the person.",
+          "kind": "repair"
+        },
+        {
+          "id": "demand",
+          "text": "Tell the friend to upload the messages here",
+          "feedback": "The exercise takes no messages. A listening response can start with what the person asked for.",
+          "nextNodeId": "try-again",
+          "rationale": "Support in the rehearsal requires no evidence or upload.",
+          "kind": "repair"
+        },
+        {
+          "id": "listen",
+          "text": "Listen and offer to sit with them while they choose a trusted adult or specialist support",
+          "feedback": "You offer company and give the friend room to decide. The rehearsal ends at the support choice.",
+          "nextNodeId": "support-stop",
+          "rationale": "This combines listening with a route to external support without taking over.",
+          "kind": "preferred"
+        },
+        {
+          "id": "company",
+          "text": "Say ‘I’m glad you asked. I can sit with you for a while.’",
+          "feedback": "You responded to the request directly, without asking the person to prove anything.",
+          "nextNodeId": "practice-done",
+          "rationale": "Company is a useful first response.",
+          "kind": "alternative"
+        },
+        {
+          "id": "skip",
+          "text": "Skip or try a neutral choice on paper",
+          "feedback": "Optional paper example: a group asks to use your drawing. Practise ‘I’ll decide later’ or pass.",
+          "nextNodeId": "pause-stop",
+          "rationale": "The learner can stop or rehearse a neutral boundary without giving details.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "try-again",
+      "prompt": "Try a listening line that leaves the friend a choice.",
+      "choices": [
+        {
+          "id": "repair",
+          "text": "Offer to listen and think together about someone who can help",
+          "feedback": "The friend has choices about what support to ask for.",
+          "nextNodeId": "support-stop",
+          "rationale": "The repair restores room for a separate decision or a supportive choice.",
+          "kind": "alternative"
+        },
+        {
+          "id": "leave-open",
+          "text": "Leave the exercise here",
+          "feedback": "You can leave the choice open and end the practice.",
+          "nextNodeId": "pause-stop",
+          "rationale": "Stopping is available after a wrong turn.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "practice-done",
+      "prompt": "End the rehearsal",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You practised a response that offers company and leaves room for other help.",
+      "assetIds": []
+    },
+    {
+      "id": "pause-stop",
+      "prompt": "Pause or leave",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You can stop here or use the neutral boundary prompt. The situation’s details stay outside the exercise.",
+      "assetIds": []
+    },
+    {
+      "id": "support-stop",
+      "prompt": "End at the support choice",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "You chose a person or an official support category in the fictional example. The rehearsal ends here.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "practice-done",
+    "pause-stop",
+    "support-stop"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional pressure in a friendship, without example messages. You can pass or use a paper example."
+}

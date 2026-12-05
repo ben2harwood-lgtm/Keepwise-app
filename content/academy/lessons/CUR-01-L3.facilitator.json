@@ -1,0 +1,120 @@
+{
+  "content": {
+    "id": "CUR-01-L3",
+    "track": 1,
+    "version": 1,
+    "title": "Separate a claim from evidence",
+    "locale": "en-GB",
+    "variant": "facilitator",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "separate-claim-and-evidence"
+    ],
+    "behaviours": [
+      "Invite participants to cite one independent source or say what is still unknown, without collecting individual work."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "The group practised finding a source or naming what remains unknown.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "For authorised facilitators. Offer anonymous choices, listening or passing. Keep no roster, responses or individual results.",
+          "Use the fictional practice material. Pause, skip or leave at any point."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "claim-needs-evidence",
+        "sources": [
+          {
+            "id": "SRC-01-DFE",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "independent-channel",
+        "sources": [
+          {
+            "id": "SRC-01-NCSC",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "separate-claim-and-evidence",
+        "caseId": "workshop-room",
+        "rationale": "A reference to the morning workshop cannot settle the afternoon room change.",
+        "acceptedAlternatives": [
+          "Use a current organiser notice naming the afternoon session.",
+          "Ask at the established event desk.",
+          "Wait if neither is available."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Reopen when official guidance, supported scope or the activity changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Read both cards in order. Explain that the first card offers a claim. Invite the group to decide whether the second card actually supports it.",
+    "A useful check looks for the right session and a source with firsthand responsibility. Keep the discussion about the cards and use fictional examples throughout."
+  ],
+  "do": [
+    "Have the cards and choices on paper or read them aloud with pauses.",
+    "Invite participants to say a checking step for the household starter map. Keep answers private and optional."
+  ],
+  "output": "A group-level practice of saying what a source supports and what it leaves open.",
+  "examples": [
+    {
+      "objectiveId": "separate-claim-and-evidence",
+      "example": "Two fictional cards mention the same room and different sessions.",
+      "feedback": "The second card is from the organiser and covers the morning. The afternoon claim still needs a current notice or a check with the event desk."
+    }
+  ],
+  "activity": "Read Card 1. “The afternoon workshop has moved to the side room.” Read Card 2. “The organiser’s printed programme puts the morning workshop in the side room.” Ask participants to choose silently, point to a printed choice, or pass. A. The afternoon room is confirmed. B. The afternoon room is still unknown. C. The afternoon workshop was cancelled.",
+  "feedback": "B reflects what the cards show. Invite one volunteer to name an independent source, or read the alternatives yourself. An organiser’s current notice and the established event desk are both reasonable. Repeat, “We can leave this open.”",
+  "actionId": null,
+  "missionId": "MIS-01-A",
+  "transcript": "Separate a claim from evidence\n\nRead the Try this section aloud or offer that part in large print. Save the feedback until after a quiet pause. Leave all responses with participants.\n\nRead both cards in order. Explain that the first card offers a claim. Invite the group to decide whether the second card actually supports it.\n\nA useful check looks for the right session and a source with firsthand responsibility. Keep the discussion about the cards and use fictional examples throughout.\n\nTry this\n\nRead Card 1. “The afternoon workshop has moved to the side room.” Read Card 2. “The organiser’s printed programme puts the morning workshop in the side room.” Ask participants to choose silently, point to a printed choice, or pass. A. The afternoon room is confirmed. B. The afternoon room is still unknown. C. The afternoon workshop was cancelled.\n\nPause to choose or pass.\n\nWhat the choices show\n\nB reflects what the cards show. Invite one volunteer to name an independent source, or read the alternatives yourself. An organiser’s current notice and the established event desk are both reasonable. Repeat, “We can leave this open.”\n\nWorked example\n\nTwo fictional cards mention the same room and different sessions.\n\nThe second card is from the organiser and covers the morning. The afternoon claim still needs a current notice or a check with the event desk.\n\nTry one small action\n\nHave the cards and choices on paper or read them aloud with pauses.\n\nInvite participants to say a checking step for the household starter map. Keep answers private and optional.\n\nA group-level practice of saying what a source supports and what it leaves open.\n\nAnother day\n\nAt a later session, read a fictional cancellation note and give the group a source about the wrong date. Ask the same questions with no reminders.",
+  "print": "Separate a claim from evidence\n\nRead the Try this section aloud or offer that part in large print. Save the feedback until after a quiet pause. Leave all responses with participants.\n\nRead both cards in order. Explain that the first card offers a claim. Invite the group to decide whether the second card actually supports it.\n\nA useful check looks for the right session and a source with firsthand responsibility. Keep the discussion about the cards and use fictional examples throughout.\n\nTry this\n\nRead Card 1. “The afternoon workshop has moved to the side room.” Read Card 2. “The organiser’s printed programme puts the morning workshop in the side room.” Ask participants to choose silently, point to a printed choice, or pass. A. The afternoon room is confirmed. B. The afternoon room is still unknown. C. The afternoon workshop was cancelled.\n\nSay, point to or think of your choice. You can pass.\n\nWhat the choices show\n\nB reflects what the cards show. Invite one volunteer to name an independent source, or read the alternatives yourself. An organiser’s current notice and the established event desk are both reasonable. Repeat, “We can leave this open.”\n\nWorked example\n\nTwo fictional cards mention the same room and different sessions.\n\nThe second card is from the organiser and covers the morning. The afternoon claim still needs a current notice or a check with the event desk.\n\nTry one small action\n\nHave the cards and choices on paper or read them aloud with pauses.\n\nInvite participants to say a checking step for the household starter map. Keep answers private and optional.\n\nA group-level practice of saying what a source supports and what it leaves open.\n\nAnother day\n\nAt a later session, read a fictional cancellation note and give the group a source about the wrong date. Ask the same questions with no reminders."
+}

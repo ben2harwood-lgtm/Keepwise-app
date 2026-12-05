@@ -1,0 +1,73 @@
+{
+  "id": "authentication-setup",
+  "capabilityId": "KW033",
+  "version": 1,
+  "title": "Choose a sign-in method",
+  "status": "draft",
+  "sources": [
+    {
+      "id": "google-password-manager",
+      "version": 1
+    },
+    {
+      "id": "google-passkeys",
+      "version": 1
+    },
+    {
+      "id": "google-two-step",
+      "version": 1
+    }
+  ],
+  "firstStepId": "start",
+  "scope": "Fictional adult-owned personal account. Complete any real action with the provider yourself.",
+  "steps": [
+    {
+      "id": "start",
+      "prompt": "Choose a sign-in method",
+      "choices": [
+        {
+          "id": "password-manager",
+          "label": "Password manager",
+          "nextStepId": "password-manager"
+        },
+        {
+          "id": "passkey",
+          "label": "Passkey",
+          "nextStepId": "passkey"
+        },
+        {
+          "id": "two-step",
+          "label": "Two-step sign-in",
+          "nextStepId": "two-step"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "password-manager",
+      "prompt": "Password manager",
+      "choices": [],
+      "guidance": "Use Google’s own guide to set up a password manager and generate a unique password.",
+      "completion": "continue-independently",
+      "actionId": null
+    },
+    {
+      "id": "passkey",
+      "prompt": "Passkey",
+      "choices": [],
+      "guidance": "Follow the official passkey guide on a device that only you can unlock. Keep an available way back into the account.",
+      "completion": "continue-independently",
+      "actionId": null
+    },
+    {
+      "id": "two-step",
+      "prompt": "Two-step sign-in",
+      "choices": [],
+      "guidance": "Open Google’s official two-step sign-in instructions and read available options before making changes.",
+      "completion": "continue-independently",
+      "actionId": null
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "content": {
+    "id": "SIM-18-B",
+    "version": 1,
+    "track": 18,
+    "title": "A family's first independent online activity",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-18-b-objective"
+    ],
+    "behaviours": [
+      "Agree a bounded independent task, chosen supports, adult responsibilities and a review point."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I reached written feedback in a fictional rehearsal.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Fictional family agreement about an already permitted activity."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "w3c-step-by-step-instructions",
+        "sources": [
+          {
+            "id": "src-w3c-step-by-step-instructions",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-18-b-objective",
+        "caseId": "practice-sim-18-b",
+        "rationale": "The learner's choice of support and a shared fallback make a small trial reversible. Neither feedback nor completion changes real permissions.",
+        "acceptedAlternatives": [
+          "Start together and let the learner take one step when ready.",
+          "Pause until both agree on the task and the adult role."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if device handover or notification guidance changes, or if task support needs differ.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "choose-task",
+  "nodes": [
+    {
+      "id": "choose-task",
+      "prompt": "A young person wants to start the family's first independent session in a previously permitted puzzle. They can choose the puzzle but sometimes miss the last step to return to the family home screen. What could the family agree?",
+      "choices": [
+        {
+          "id": "specific-task",
+          "text": "Try opening and finishing one approved puzzle. Ask which finish reminder they want.",
+          "feedback": "The activity has a clear start and end. The learner can choose a reminder or a worked example.",
+          "nextNodeId": "snags",
+          "rationale": "A specific, small responsibility is easier to practise and discuss.",
+          "kind": "preferred"
+        },
+        {
+          "id": "shared-first",
+          "text": "Run the first round together and let the learner choose one step to take over.",
+          "feedback": "This is also a workable start. Agree which later step becomes independent when both are ready to try it.",
+          "nextNodeId": "snags",
+          "rationale": "A shorter supported rehearsal can meet the same purpose.",
+          "kind": "alternative"
+        },
+        {
+          "id": "allow-all",
+          "text": "Give access to every activity as soon as they finish one puzzle.",
+          "feedback": "Finishing a puzzle tells you about that task. Use a shared review for other activities, which may have different provider rules or family limits.",
+          "nextNodeId": "snags",
+          "rationale": "Completion carries no automatic permissions.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "snags",
+      "prompt": "The trial needs a plan for a confusing message and for finding the finish button. Which support and review choice fits?",
+      "choices": [
+        {
+          "id": "choose-plan",
+          "text": "The learner chooses a one-step card. The adult will help on request. Review after two tries and pause if a new permission appears.",
+          "feedback": "Each person knows their role. For a confusing message, return to the shared routine and ask. Use the card for the finish button.",
+          "nextNodeId": "done",
+          "rationale": "Two concrete fallback responses and a review make the trial reversible.",
+          "kind": "preferred"
+        },
+        {
+          "id": "agree-later",
+          "text": "Pause if we have not agreed the adult role or the review.",
+          "feedback": "That is a valid pause. Agree what remains shared before starting the trial.",
+          "nextNodeId": "unknown",
+          "rationale": "Without agreement the trial has no reliable fallback.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "Trial agreement ready to discuss",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "Use the review to choose whether to keep, adjust or pause the trial. The exercise grants no access.",
+      "assetIds": []
+    },
+    {
+      "id": "unknown",
+      "prompt": "Agreement still open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "Choose a smaller shared task or return to the existing routine until there is an agreed plan.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "unknown"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional rehearsal using text. You can pause, stop or try another choice. No account, payment or device setting changes."
+}

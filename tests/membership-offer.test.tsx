@@ -1,0 +1,231 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
+import TermsPage from "../app/terms/page";
+import PrivacyPage from "../app/privacy/page";
+import PricingPage from "../app/pricing/page";
+import HomePage from "../app/page";
+import EmergencyPage from "../app/emergency/page";
+import CheckoutPage from "../app/checkout/[tier]/page";
+import { offer } from "../lib/offer";
+import { brand } from "../lib/brand";
+import { gbp, pricing } from "../lib/pricing";
+import { checkoutConfig } from "../lib/checkout";
+import { LAUNCH_PATHS, isLaunchPath, shouldServe } from "../lib/launch";
+
+// Seller details (KW-D2P canSell) are a separate gate, covered in tests/launch-legal.test.tsx; these checkout tests
+// exercise the payment configuration with seller details present.
+vi.mock("../lib/legal", async importOriginal => ({ ...(await importOriginal<typeof import("../lib/legal")>()), canSell: () => true }));
+vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult" } })) }));
+import { getAdultSession } from "../lib/auth/session";
+afterEach(() => { vi.unstubAllEnvs(); vi.clearAllMocks(); });
+const ROOT = join(__dirname, "..");
+const pricingHtml = renderToStaticMarkup(PricingPage());
+const homeHtml = renderToStaticMarkup(HomePage());
+const checkoutHtml = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
+const emergencyHtml = renderToStaticMarkup(EmergencyPage());
+const text = (html: string) =>
+  html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+
+describe("KW-A1 membership offer", () => {
+  it("the price is one setting: 7900 pence, the same on renewal, shown as the setting says", () => {
+    expect(pricing.system).toBe(79);
+    expect(pricing.stayCurrentYear).toBe(79);
+    expect(checkoutConfig("system").amountPence).toBe(7900);
+    expect(checkoutConfig("stay-current").amountPence).toBe(7900);
+    expect(offer.price).toBe(gbp(pricing.system));
+  });
+
+  it("pricing shows exactly one offer and one buy button, to /checkout/system", () => {
+    expect(pricingHtml.match(/data-offer/g)).toHaveLength(1);
+    expect(pricingHtml.match(/data-buy(?![-\w])/g)).toHaveLength(1);
+    expect(pricingHtml.match(/href="\/checkout\//g)).toHaveLength(1);
+    expect(pricingHtml).toContain('href="/checkout/system"');
+    expect(pricingHtml).not.toContain("stay-current");
+    const t = text(pricingHtml);
+    expect(t).toContain(`Get the membership, ${gbp(pricing.system)}`);
+    expect(t).toContain(offer.priceLine);
+    expect(t).toContain(offer.refund);
+    for (const line of offer.youGet) expect(t).toContain(line);
+  });
+
+  it("home and pricing carry the headline, the price from the setting, the boundary line and both links", () => {
+    for (const html of [homeHtml, pricingHtml]) {
+      const t = text(html);
+      expect(t).toContain(offer.headline);
+      expect(t).toContain(`${gbp(pricing.system)} for a year`);
+      expect(t).toContain("Prevention planning, not emergency help");
+      expect(html).toContain("https://www.nspcc.org.uk/");
+      expect(html).toContain("https://www.ceop.police.uk/ceop-reporting/");
+      expect(html).toContain('href="/emergency"');
+      expect(html).toContain('href="/checkout/system"');
+    }
+    expect(homeHtml).toContain('href="/start"');
+    expect(text(homeHtml)).toContain("Answer the questions first, free");
+    // the boundary sits in the same box as every buy button
+    expect(homeHtml.match(/data-buy-box/g)).toHaveLength(2);
+    expect(homeHtml.match(/data-boundary/g)).toHaveLength(2);
+    for (const line of [...offer.youGet, offer.data, offer.isnt, offer.alsoIncluded]) {
+      expect(text(homeHtml)).toContain(line);
+    }
+  });
+
+  it("none of the dead July / founding wording or banned words appears", () => {
+    const dead = [
+      /£99/, /£49/, /£29/, /founder/i, /founding/i, /ben harwood/i, /working days/i, /first 30 families/i,
+      /30 november/i, /concierge/i, /stay current/i, /in minutes/i, /\bsnapchat\b/i, /\binstagram\b/i,
+      /blackmail/i, /sextortion/i, /under-?16/i, /\bban\b/i,
+    ];
+    const banned = [
+      /\bsafe\b/i, /\bprotected?\b/i, /\bverified\b/i, /\bcertified\b/i, /reviewed for you/i,
+      /checked by a person/i, /editor-?reviewed/i, /\bscore\b/i, /\bstreak\b/i, /\bbadge\b/i, /testimonial/i,
+      /countdown/i, /\bdiscount\b/i,
+    ];
+    for (const html of [homeHtml, pricingHtml, checkoutHtml, emergencyHtml, renderToStaticMarkup(TermsPage()), renderToStaticMarkup(PrivacyPage())]) {
+      const t = text(html);
+      // The emergency signpost legitimately names blackmail, sextortion and so on, so it gets the banned-word list only.
+      const res = html === emergencyHtml ? banned : [...dead, ...banned];
+      for (const re of res) expect(t, String(re)).not.toMatch(re);
+      // "guarantee" may only appear in the "isn't ... a guarantee" line
+      const stripped = t.split(offer.isnt).join("")
+        .replace(`${brand.name} is planning help for parents. It is not monitoring software, emergency help or a guarantee, and it is not a substitute for the police, social services, a school's safeguarding lead, or legal or medical advice.`, "")
+        .replace("and not a guarantee about any child, phone or app.", "");
+      expect(stripped).not.toMatch(/guarantee/i);
+    }
+  });
+
+  it("checkout hand-off is the Household membership, with the price from the setting and an honest unavailable state", () => {
+    const t = text(checkoutHtml);
+    expect(t).toContain("Household membership");
+    expect(t).toContain(`${gbp(pricing.system)} for a year`);
+    expect(t).toContain("This preview does not take payment");
+    expect(checkoutConfig("system").available).toBe(false);
+    for (const html of [homeHtml, pricingHtml, checkoutHtml]) expect(html).not.toContain("/checkout/stay-current");
+  });
+
+  it("header and footer link only to pages on the launch list", () => {
+    for (const file of ["components/SiteHeader.tsx", "components/SiteFooter.tsx"]) {
+      const hrefs = [...readFileSync(join(ROOT, file), "utf8").matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
+      expect(hrefs.length).toBeGreaterThan(0);
+      for (const h of hrefs) expect(isLaunchPath(h), `${file} -> ${h}`).toBe(true);
+    }
+    expect(homeHtml).toContain(">Start</a>");
+  });
+});
+
+describe("KW-A1 launch list", () => {
+  it("serves listed paths and what sits under prefixes", () => {
+    for (const p of ["/", "/pricing", "/start", "/checkout/system", "/sign-in", "/auth/callback",
+      "/api/billing/checkout", "/emergency", "/terms", "/privacy", "/library", "/library/first-phone",
+      "/library/first-phone/pack", "/checklist", "/sample", "/account", "/account/receipt", "/api/account/refund",
+      "/library/courses", "/library/tools", "/library/practice", "/library/platforms/tiktok", "/library/household", "/library/whats-changing"]) {
+      expect(isLaunchPath(p), p).toBe(true);
+      expect(shouldServe(p, undefined), p).toBe(true);
+    }
+    expect(LAUNCH_PATHS).toContain("/pricing");
+  });
+
+  it("refuses switched-off pages, and LAUNCH_ALL=1 turns them back on", () => {
+    for (const p of ["/how-it-works", "/for-schools", "/concierge", "/quiz", "/skins",
+      "/checkout/stay-current", "/library/conversations", "/library/family-agreement", "/admin/blocks", "/pricing-old"]) {
+      expect(isLaunchPath(p), p).toBe(false);
+      expect(shouldServe(p, undefined), p).toBe(false);
+      expect(shouldServe(p, "0"), p).toBe(false);
+      expect(shouldServe(p, "1"), p).toBe(true);
+    }
+  });
+
+  it("lets root static files through, and nothing that merely ends in an extension", () => {
+    for (const p of ["/favicon.ico", "/robots.txt", "/logo.svg"]) expect(shouldServe(p, undefined), p).toBe(true);
+    for (const p of ["/skins/assets/apple-system-hero.png", "/skins/apple.png", "/library/platforms/tiktok.json",
+      "/library/age/11-13.x"]) {
+      expect(isLaunchPath(p), p).toBe(false);
+      expect(shouldServe(p, undefined), p).toBe(false);
+    }
+  });
+});
+
+describe("KW-A1 the name is one setting", () => {
+  /** Files on the launch list, plus every component they import (followed through "@/", "../" and "./"). */
+  function launchFiles(): string[] {
+    const out = new Set<string>();
+    const addDir = (rel: string) => {
+      const abs = join(ROOT, rel);
+      if (!existsSync(abs)) return;
+      for (const e of readdirSync(abs)) {
+        const r = join(rel, e);
+        if (statSync(join(ROOT, r)).isDirectory()) addDir(r);
+        else if (/\.(ts|tsx)$/.test(e)) out.add(r);
+      }
+    };
+    out.add("app/layout.tsx");
+    out.add("app/page.tsx");
+    out.add("app/library/page.tsx");
+    out.add("app/library/layout.tsx");
+    for (const p of LAUNCH_PATHS) {
+      if (p === "/" || p === "/library") continue;
+      addDir(join("app", p));
+    }
+    const queue = [...out];
+    while (queue.length) {
+      const f = queue.pop()!;
+      const src = readFileSync(join(ROOT, f), "utf8");
+      for (const m of src.matchAll(/from\s+["']([^"']+)["']/g)) {
+        const spec = m[1];
+        let base: string | null = null;
+        if (spec.startsWith("@/")) base = join(ROOT, spec.slice(2));
+        else if (spec.startsWith(".")) base = resolve(dirname(join(ROOT, f)), spec);
+        if (!base) continue;
+        for (const ext of [".tsx", ".ts"]) {
+          const full = base + ext;
+          if (existsSync(full)) {
+            const rel = full.slice(ROOT.length + 1);
+            if ((rel.startsWith("app/") || rel.startsWith("components/")) && !out.has(rel)) {
+              out.add(rel);
+              queue.push(rel);
+            }
+          }
+        }
+      }
+    }
+    return [...out].filter((f) => f.startsWith("app/") || f.startsWith("components/"));
+  }
+
+  it("no launch-list file under app/ or components/ contains the literal word Keepwise", () => {
+    const files = launchFiles();
+    expect(files.length).toBeGreaterThan(10);
+    const offenders = files.filter((f) => /Keepwise/.test(readFileSync(join(ROOT, f), "utf8")));
+    expect(offenders).toEqual([]);
+    expect(brand.name.length).toBeGreaterThan(0);
+  });
+});
+
+describe("KW-A8B checkout page", () => {
+  function configure(mode: "test" | "live") {
+    vi.stubEnv("BILLING_MODE", mode); vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("STRIPE_SECRET_KEY", `sk_${mode}_fixture`);
+    vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40));
+    vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_fixture");
+  }
+  it.each(["test", "live"] as const)("%s shows the offer, terms and continue button", async mode => {
+    configure(mode);
+    const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
+    const t = text(html);
+    expect(t).toContain(offer.refund); expect(t).toContain("It does not renew by itself");
+    expect(t).toContain(checkoutConfig("system").price);
+    expect(t).toContain("By continuing you agree to the terms");
+    for (const href of ["/terms", "/privacy", ...["https://www.nspcc.org.uk/", "https://www.ceop.police.uk/ceop-reporting/"]]) {
+      expect(html).toContain(`href="${href}"`);
+    }
+    expect(html).toContain('action="/api/billing/checkout"');
+    if (mode === "test") expect(t).toContain("Test mode. No real money is taken.");
+    else expect(t).not.toContain("Test mode");
+  });
+  it("signed-out adult goes through sign-in with the checkout return path", async () => {
+    configure("test"); vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "absent", user: null });
+    await expect(CheckoutPage({ params: Promise.resolve({ tier: "system" }) })).rejects.toMatchObject({
+      digest: expect.stringContaining("/sign-in?next=%2Fcheckout%2Fsystem"),
+    });
+  });
+});

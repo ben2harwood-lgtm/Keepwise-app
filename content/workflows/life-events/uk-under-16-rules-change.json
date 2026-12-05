@@ -1,0 +1,210 @@
+{
+  "id": "uk-under-16-rules-change",
+  "version": 1,
+  "capabilityId": "KW136",
+  "title": "Under-16 rules change programme",
+  "status": "held",
+  "sources": [
+    {
+      "id": "SRC-19-STATUTORY-POWER",
+      "version": 1
+    },
+    {
+      "id": "SRC-19-DSIT-FACTS",
+      "version": 1
+    },
+    {
+      "id": "SRC-19-DSIT-RESPONSE",
+      "version": 1
+    },
+    {
+      "id": "SRC-19-HANSARD-NOV19",
+      "version": 1
+    },
+    {
+      "id": "SRC-19-OFCOM-NOV16",
+      "version": 1
+    }
+  ],
+  "firstStepId": "editor-start",
+  "scope": "Internal draft workflow based on UK sources consulted 27 November 2026. The statutory power, announced measures, commencement and provider practice are separate evidence checks. Adult editorial use only. Keep held under the launch wording rule and pending qualified evidence review and owner decision. No policy advice, eligibility decision, settings change, account action, age check, child data or learner output.",
+  "steps": [
+    {
+      "id": "editor-start",
+      "prompt": "Internal draft · UK evidence consulted 27 November 2026. Which planned family conversation are you reviewing?",
+      "choices": [
+        {
+          "id": "messaging",
+          "label": "A messaging group may move",
+          "nextStepId": "messaging-groups"
+        },
+        {
+          "id": "games",
+          "label": "A game has chat or livestreaming",
+          "nextStepId": "game-features"
+        },
+        {
+          "id": "chatbots",
+          "label": "A family uses an AI chatbot",
+          "nextStepId": "ai-chatbots"
+        },
+        {
+          "id": "sixteen",
+          "label": "A teenager is approaching 16",
+          "nextStepId": "turning-sixteen"
+        },
+        {
+          "id": "status",
+          "label": "A claim about UK rules needs an update",
+          "nextStepId": "source-gate"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "messaging-groups",
+      "prompt": "Can a fictional group stay in touch if its usual meeting place changes?",
+      "choices": [
+        {
+          "id": "family-plan",
+          "label": "Review the household conversation",
+          "nextStepId": "messaging-plan"
+        },
+        {
+          "id": "provider-scope",
+          "label": "Check whether a service or feature is in scope",
+          "nextStepId": "source-gate"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "messaging-plan",
+      "prompt": "Rehearse continuity with a fictional group.",
+      "choices": [],
+      "guidance": "Discuss how members recognise a known organiser, who may invite others, and how someone could leave or ask for help. Try a paper invitation and a backup way to hear about the next meet-up. Leave platform eligibility open. DSIT describes an intention for messaging services; a service’s name alone leaves the coverage question open.",
+      "completion": "pause",
+      "actionId": null
+    },
+    {
+      "id": "game-features",
+      "prompt": "Which feature or activity matters in the made-up game?",
+      "choices": [
+        {
+          "id": "family-plan",
+          "label": "Separate playing from communication and sharing",
+          "nextStepId": "game-plan"
+        },
+        {
+          "id": "feature-scope",
+          "label": "Check a claim about a particular feature",
+          "nextStepId": "source-gate"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "game-plan",
+      "prompt": "Discuss the features separately.",
+      "choices": [],
+      "guidance": "Use a paper card for playing, contact with known teammates, contact from people the group does not know, and livestreaming. Choose which the family wants to discuss and one question for the provider’s current help. DSIT discussed feature restrictions on other services including games. Leave every game’s eligibility and defaults open until service and legal checks are evidenced.",
+      "completion": "pause",
+      "actionId": null
+    },
+    {
+      "id": "ai-chatbots",
+      "prompt": "What does the fictional household want to use a chatbot for?",
+      "choices": [
+        {
+          "id": "family-plan",
+          "label": "Practise a use boundary",
+          "nextStepId": "chatbot-plan"
+        },
+        {
+          "id": "feature-scope",
+          "label": "Check the stage of a proposed chatbot measure",
+          "nextStepId": "source-gate"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "chatbot-plan",
+      "prompt": "Discuss one purpose and one alternative.",
+      "choices": [],
+      "guidance": "Use make-believe examples such as practising vocabulary or planning a craft. Choose what information to keep out of the example and one person or other source to ask when the bot’s answer matters. The July response describes proposed measures for particular uses and features. Leave provider terms, applicability and dates open. The exercise makes no AI request.",
+      "completion": "pause",
+      "actionId": null
+    },
+    {
+      "id": "turning-sixteen",
+      "prompt": "What should a fictional teen and adult revisit together?",
+      "choices": [
+        {
+          "id": "family-plan",
+          "label": "Plan a conversation about access and preferences",
+          "nextStepId": "sixteen-plan"
+        },
+        {
+          "id": "age-scope",
+          "label": "Check a claim about defaults or age",
+          "nextStepId": "source-gate"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "sixteen-plan",
+      "prompt": "Separate eligibility, service settings and household choice.",
+      "choices": [],
+      "guidance": "The teenager picks one made-up feature to discuss and one preference to revisit. The adult and teen can agree to wait for the provider’s own current information. DSIT announced planned defaults for ages 16 and 17. Turning 16 in the rehearsal triggers a conversation without automatic eligibility, an unlock, a birthday field or any request for identity documents.",
+      "completion": "pause",
+      "actionId": null
+    },
+    {
+      "id": "source-gate",
+      "prompt": "Is there evidence for the instrument, its commencement and the exact service or feature claimed?",
+      "choices": [
+        {
+          "id": "incomplete",
+          "label": "Evidence is incomplete or a source changed",
+          "nextStepId": "evidence-open"
+        },
+        {
+          "id": "candidate",
+          "label": "Sources are ready for qualified review",
+          "nextStepId": "review-gate"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "evidence-open",
+      "prompt": "Keep the wording held.",
+      "choices": [],
+      "guidance": "The enabling power is recorded separately from the announced policy and an implementing instrument. The sources consulted did not establish final implementing text or a commencement date for this programme. Hansard records an expected spring 2027 start. Recheck the official legislation, commencement and transitional text, DSIT, Ofcom and provider sources before making any claim.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "review-gate",
+      "prompt": "Keep the programme held pending current evidence and owner decision.",
+      "choices": [],
+      "guidance": "Record the exact official text and date for each claim, its territorial and age scope, effective date, affected features or services and uncertainty. Seek qualified legal, safeguarding and education review. The launch wording restriction needs Ben’s explicit decision. This step creates no publication or service action.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    }
+  ]
+}

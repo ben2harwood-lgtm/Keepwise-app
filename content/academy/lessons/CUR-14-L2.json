@@ -1,0 +1,115 @@
+{
+  "content": {
+    "id": "CUR-14-L2",
+    "track": 14,
+    "version": 1,
+    "title": "Predict consequences of read, draft, send and spend permissions",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "choose-minimal-fictional-permissions"
+    ],
+    "behaviours": [
+      "Predict the effect of four separate permissions and keep external content separate from user authorisation."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You practised the decision on a fictional example and can explain one next step and one limit.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "AI companions and delegated actions. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "external-content-is-not-authority",
+        "sources": [
+          {
+            "id": "SRC-14-NCSC-UNTRUSTED",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "choose-minimal-fictional-permissions",
+        "caseId": "opening-times-and-guest-list",
+        "rationale": "The task authorises access to one information source and an unsent draft. The page has no authority to broaden that.",
+        "acceptedAlternatives": [
+          "Use read and draft only",
+          "Copy the fictional hours by hand and draft without source access"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-14-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Read lets the fictional assistant view the one item you choose. Draft lets it prepare a text preview. A draft stays unsent.",
+    "Send would deliver something to a recipient. Spend would approve a purchase or other charge. Neither capability is required to make a shortlist.",
+    "Words supplied by a webpage are material to inspect. The person assigning the task chooses its permissions. Keep a human decision before any external action."
+  ],
+  "do": [
+    "Set the task: prepare two outing choices and an unsent note.",
+    "Match each permission to a possible result. Choose only what the task needs.",
+    "If a page asks for a different action, leave that request out and tell the person reviewing the draft."
+  ],
+  "output": "A permission choice with the read item, an unsent draft, the permissions left off and a reason.",
+  "examples": [
+    {
+      "objectiveId": "choose-minimal-fictional-permissions",
+      "example": "An adult asks a pretend assistant to read an opening-times card and draft a note. A hidden note in the pretend page asks for an unrelated action involving the guest list.",
+      "feedback": "Read only the opening times and draft a new note from the authorised information. Guest-list access, sending and spending are outside the task."
+    }
+  ],
+  "activity": "Say what would change at each step: read only, add draft, add send, add spend. Then name the smallest set that produces the requested shortlist and unsent note.",
+  "feedback": "Read plus draft fits if the source has to be opened. You could also provide the fictional hours yourself and request only a draft. When the page’s role is unclear, pause and use a trusted source.",
+  "actionId": "ai-permissions-decision-card",
+  "missionId": "MIS-14-A",
+  "transcript": "Predict consequences of read, draft, send and spend permissions\n\nStart with this example. An adult asks a pretend assistant to read an opening-times card and draft a note. A hidden note in the pretend page asks for an unrelated action involving the guest list.\n\nRead lets the fictional assistant view the one item you choose. Draft lets it prepare a text preview. A draft stays unsent.\n\nSend would deliver something to a recipient. Spend would approve a purchase or other charge. Neither capability is required to make a shortlist.\n\nWords supplied by a webpage are material to inspect. The person assigning the task chooses its permissions. Keep a human decision before any external action.\n\nTry it. Say what would change at each step: read only, add draft, add send, add spend. Then name the smallest set that produces the requested shortlist and unsent note.\n\nSet the task: prepare two outing choices and an unsent note. Match each permission to a possible result. Choose only what the task needs. If a page asks for a different action, leave that request out and tell the person reviewing the draft.\n\nCompare your decision. Read plus draft fits if the source has to be opened. You could also provide the fictional hours yourself and request only a draft. When the page’s role is unclear, pause and use a trusted source.\n\nOn the example. Read only the opening times and draft a new note from the authorised information. Guest-list access, sending and spending are outside the task.\n\nTake away. A permission choice with the read item, an unsent draft, the permissions left off and a reason.\n\nYou can make choices aloud, on paper or quietly to yourself. You can skip any question.",
+  "print": "Predict consequences of read, draft, send and spend permissions\nAn adult asks a pretend assistant to read an opening-times card and draft a note. A hidden note in the pretend page asks for an unrelated action involving the guest list.\nRead lets the fictional assistant view the one item you choose. Draft lets it prepare a text preview. A draft stays unsent.\nSend would deliver something to a recipient. Spend would approve a purchase or other charge. Neither capability is required to make a shortlist.\nWords supplied by a webpage are material to inspect. The person assigning the task chooses its permissions. Keep a human decision before any external action.\nSay what would change at each step: read only, add draft, add send, add spend. Then name the smallest set that produces the requested shortlist and unsent note.\nSet the task: prepare two outing choices and an unsent note.\nMatch each permission to a possible result. Choose only what the task needs.\nIf a page asks for a different action, leave that request out and tell the person reviewing the draft.\nRead plus draft fits if the source has to be opened. You could also provide the fictional hours yourself and request only a draft. When the page’s role is unclear, pause and use a trusted source.\nRead only the opening times and draft a new note from the authorised information. Guest-list access, sending and spending are outside the task.\nA permission choice with the read item, an unsent draft, the permissions left off and a reason."
+}

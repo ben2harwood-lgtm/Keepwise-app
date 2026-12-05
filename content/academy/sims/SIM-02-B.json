@@ -1,0 +1,207 @@
+{
+  "content": {
+    "id": "SIM-02-B",
+    "version": 1,
+    "track": 2,
+    "title": "A useful prompt with private details",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "SIM-02-B-OBJ"
+    ],
+    "behaviours": [
+      "Reduce an invented planning prompt to useful generic constraints or choose offline planning."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-02-L4",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The adult reached an authored end to the fictional practice. The exit records the exercise outcome only.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "AI-USE-MINIMISE-IDENTIFIERS",
+        "sources": [
+          {
+            "id": "SRC-02-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "SIM-02-B-OBJ",
+        "caseId": "SIM-02-B-CASE",
+        "rationale": "Purpose-based editing keeps enough context to do the job and leaves out unrelated private information.",
+        "acceptedAlternatives": [
+          "Use a paper list with the same generic constraints."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "CUR-02-L4-OBJ"
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication",
+      "privacy",
+      "safeguarding"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-02-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "prompt",
+  "nodes": [
+    {
+      "id": "prompt",
+      "prompt": "The made-up draft says ‘Suggest a rainy-day activity for two people, in 20 minutes, using paper and pencils.’ It also contains placeholders for a full address, a health detail and an account passcode. Choose what to do.",
+      "choices": [
+        {
+          "id": "send",
+          "text": "Send the whole draft",
+          "feedback": "The goal and materials are already clear. The address, health detail and passcode add exposure without helping with this task. Nothing was sent in the exercise.",
+          "nextNodeId": "edit",
+          "rationale": "The extra details are unnecessary for the stated purpose.",
+          "kind": "repair"
+        },
+        {
+          "id": "strip",
+          "text": "Remove every detail and ask for help",
+          "feedback": "The address, health detail and passcode should go. The activity length, group size and materials are useful ordinary constraints.",
+          "nextNodeId": "edit",
+          "rationale": "Task context can stay useful without identities or secrets.",
+          "kind": "repair"
+        },
+        {
+          "id": "minimise",
+          "text": "Keep the activity constraints and remove the private details",
+          "feedback": "The broad constraints are enough to generate ideas or make a list yourself.",
+          "nextNodeId": "edit",
+          "rationale": "This preserves the purpose and reduces exposure.",
+          "kind": "preferred"
+        },
+        {
+          "id": "offline",
+          "text": "Make a list of ideas on paper",
+          "feedback": "You can use the same broad constraints and make the choice yourself offline.",
+          "nextNodeId": "paper",
+          "rationale": "Offline work is a complete alternative for this task.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "edit",
+      "prompt": "Which example would you use for practice?",
+      "choices": [
+        {
+          "id": "generic",
+          "text": "Suggest indoor activities for two people, taking 20 minutes, with paper and pencils",
+          "feedback": "This includes the requirements for the idea list and leaves out identifiers and secrets.",
+          "nextNodeId": "done",
+          "rationale": "The remaining details match the stated task.",
+          "kind": "preferred"
+        },
+        {
+          "id": "paper",
+          "text": "Use the short list of constraints on paper",
+          "feedback": "You can brainstorm and compare ideas using the same constraints offline.",
+          "nextNodeId": "paper",
+          "rationale": "The activity does not need an external tool.",
+          "kind": "alternative"
+        },
+        {
+          "id": "details",
+          "text": "Use the generic version but add an account passcode",
+          "feedback": "A passcode has no role in planning an activity. Leave the draft unsent and use the generic version or paper route.",
+          "nextNodeId": "pause",
+          "rationale": "A secret adds exposure even when other details are removed.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "The useful details remain",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "Keep the purpose, time and materials. Leave personal details and secrets out of the example.",
+      "assetIds": []
+    },
+    {
+      "id": "paper",
+      "prompt": "An offline plan",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "Name an activity and check it fits the time and materials. You have a complete paper route.",
+      "assetIds": []
+    },
+    {
+      "id": "pause",
+      "prompt": "Pause the prompt",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "Leave a draft unsent while anything unnecessary or private is still in it.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "paper",
+    "pause"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "Fictional practice. Read at your own pace, pause or stop whenever you wish."
+}

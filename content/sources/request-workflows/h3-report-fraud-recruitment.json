@@ -1,0 +1,29 @@
+{
+  "id": "h3-report-fraud-recruitment",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "offer-independent-employer",
+    "offer-recruitment-fee"
+  ],
+  "url": "https://www.reportfraud.police.uk/recruitment-scams/",
+  "supportingSection": "Protect yourself against employment fraud",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "bbe97c1ba4af12efb56071362448b5301b295a41b28234dd69deddabb963adb9",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No copied passage."
+}

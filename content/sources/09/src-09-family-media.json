@@ -1,0 +1,37 @@
+{
+  "id": "src-09-family-media",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-09-l2-individual-routine-goals",
+    "cur-09-l3-fit-routine-and-exceptions",
+    "cur-09-l5-revisable-family-plan",
+    "cur-09-l6-revisit-and-adult-modelling",
+    "sim-09-a-bounded-revisable-routine",
+    "mis-09-a-routine-fits-family-and-revision",
+    "mis-09-b-adult-modelling-and-revision"
+  ],
+  "url": "https://www.healthychildren.org/English/family-life/Media/Pages/How-to-Make-a-Family-Media-Use-Plan.aspx?form=HealthyChildren",
+  "supportingSection": "Family Media Plan guidance on fitting rules to family routines, involving adults and revising the plan. Used for conversation and routine design, with no clinical claims.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-01-20",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "UK English offline exercise. No service or account required."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "06538d3ef59145fdb1359d467769893addce874d0abd150fd541ebe40aaea621",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

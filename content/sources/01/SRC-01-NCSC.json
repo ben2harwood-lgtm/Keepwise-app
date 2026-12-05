@@ -1,0 +1,32 @@
+{
+  "id": "SRC-01-NCSC",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "pressure-cue",
+    "independent-channel"
+  ],
+  "url": "https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams",
+  "supportingSection": "How to spot scam messages or calls → Urgency, Emotion, Scarcity and How to check if a message is genuine (L67–102 in the consulted rendered text).",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Only the sections and claims listed in this record are used."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "ec826f549194f698827e96b0ea36ed0038acbf488b4e25c75a23bc01e9596ad4",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original lesson text. No source lesson, media or extended quotation reproduced."
+}

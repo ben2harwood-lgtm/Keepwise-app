@@ -1,0 +1,67 @@
+.check {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+  max-width: 48rem;
+  overflow-wrap: anywhere;
+}
+
+.check :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.section {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.section > :is(h2, h3, p, ul) {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.control {
+  justify-self: start;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--source-blue);
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+}
+
+.check :is(a, summary) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.check summary {
+  cursor: pointer;
+}
+
+.file {
+  width: min(100%, 24rem);
+  min-height: 44px;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+.file::file-selector-button {
+  min-height: 44px;
+}
+
+.history {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+}

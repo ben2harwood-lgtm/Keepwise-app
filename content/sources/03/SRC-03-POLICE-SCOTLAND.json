@@ -1,0 +1,31 @@
+{
+  "id": "SRC-03-POLICE-SCOTLAND",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "MEDIA-CHECK-VOICE-REQUEST-INDEPENDENTLY",
+    "MEDIA-HOUSEHOLD-PHRASE-IS-OPTIONAL"
+  ],
+  "url": "https://www.scotland.police.uk/advice/scams-and-frauds/voice-cloning-scams/",
+  "supportingSection": "Police Scotland Voice cloning scams. What voice cloning scams are and Ways to prevent voice cloning scams.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "browser",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "The callback and optional code-word principles are used in fiction. Police Scotland reporting details are outside these exercises."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "1f21026195940db16bbd6bfe83662f2e3de84140f4e1850cec0e5dac54e80ae7",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Police Scotland copyright. Linked reference."
+}

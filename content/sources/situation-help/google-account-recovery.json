@@ -1,0 +1,28 @@
+{
+  "id": "google-account-recovery",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/accounts/answer/7682439?hl=en-GB",
+  "supportingSection": "If you cannot sign in; personal account recovery",
+  "claims": [
+    "google-locked-out"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "dc3d3f2af6c854acc848b2d7fce6d30fd5411c7a17b0a60c77c025ca3a3b75a2",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

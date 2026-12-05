@@ -1,0 +1,122 @@
+{
+  "content": {
+    "id": "CUR-01-L1",
+    "track": 1,
+    "version": 1,
+    "title": "Use the internet with a purpose",
+    "locale": "en-GB",
+    "variant": "younger-together",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "purpose-and-information"
+    ],
+    "behaviours": [
+      "Say what you want to do with a device and choose the clue it needs."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You picked a useful device activity and its clue with an adult.",
+    "ageBands": [
+      "5-10"
+    ],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "For ages 6–10 with an adult leading. The adult can read the options and the learner can point or pass.",
+          "Use the fictional practice material. Pause, skip or leave at any point."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "goal-relevant-data",
+        "sources": [
+          {
+            "id": "SRC-01-DFE",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "positive-start",
+        "sources": [
+          {
+            "id": "SRC-01-NSPCC-TALK",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "purpose-and-information",
+        "caseId": "penguin-goal",
+        "rationale": "A question about penguins can be answered using the animal and what you want to find out.",
+        "acceptedAlternatives": [
+          "Ask the adult to show a book about penguins.",
+          "Choose the kind of penguin together if the answer depends on it."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Reopen when official guidance, supported scope or the activity changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A tablet can help you make something, learn something or talk to someone. Pick one thing you want to do first.",
+    "Think about the clue you need. When you want to know what a penguin eats, the animal and the food question are your clues."
+  ],
+  "do": [
+    "Choose one thing to learn, draw or make together.",
+    "Say or point to something that would help you do it.",
+    "If you want, ask your adult to put one idea from the activity on the household starter map."
+  ],
+  "output": "One thing to do together and one helpful clue.",
+  "examples": [
+    {
+      "objectiveId": "purpose-and-information",
+      "example": "Finding what a penguin eats.",
+      "feedback": "The kind of penguin helps answer the food question. A grown-up or an animal book can help too."
+    }
+  ],
+  "activity": "Let’s find out what a penguin eats. Which clue helps? Option A. The kind of penguin. Option B. Where you live. Option C. Ask for help choosing a kind of penguin.",
+  "feedback": "The kind of penguin helps. Asking for help is fine. Where you live can stay with you. You can look at a book together if you like.",
+  "actionId": null,
+  "missionId": "MIS-01-A",
+  "transcript": "Use the internet with a purpose\n\nRead the example together. The adult can read the choices. You can say an answer, point, listen or pass.\n\nA tablet can help you make something, learn something or talk to someone. Pick one thing you want to do first.\n\nThink about the clue you need. When you want to know what a penguin eats, the animal and the food question are your clues.\n\nTry this\n\nLet’s find out what a penguin eats. Which clue helps? Option A. The kind of penguin. Option B. Where you live. Option C. Ask for help choosing a kind of penguin.\n\nPause to choose or pass.\n\nWhat the choices show\n\nThe kind of penguin helps. Asking for help is fine. Where you live can stay with you. You can look at a book together if you like.\n\nWorked example\n\nFinding what a penguin eats.\n\nThe kind of penguin helps answer the food question. A grown-up or an animal book can help too.\n\nTry one small action\n\nChoose one thing to learn, draw or make together.\n\nSay or point to something that would help you do it.\n\nIf you want, ask your adult to put one idea from the activity on the household starter map.\n\nOne thing to do together and one helpful clue.\n\nAnother day\n\nNext time you start a drawing or look up an animal, ask what would help you finish it.",
+  "print": "Use the internet with a purpose\n\nRead the example together. The adult can read the choices. You can say an answer, point, listen or pass.\n\nA tablet can help you make something, learn something or talk to someone. Pick one thing you want to do first.\n\nThink about the clue you need. When you want to know what a penguin eats, the animal and the food question are your clues.\n\nTry this\n\nLet’s find out what a penguin eats. Which clue helps? Option A. The kind of penguin. Option B. Where you live. Option C. Ask for help choosing a kind of penguin.\n\nSay, point to or think of your choice. You can pass.\n\nWhat the choices show\n\nThe kind of penguin helps. Asking for help is fine. Where you live can stay with you. You can look at a book together if you like.\n\nWorked example\n\nFinding what a penguin eats.\n\nThe kind of penguin helps answer the food question. A grown-up or an animal book can help too.\n\nTry one small action\n\nChoose one thing to learn, draw or make together.\n\nSay or point to something that would help you do it.\n\nIf you want, ask your adult to put one idea from the activity on the household starter map.\n\nOne thing to do together and one helpful clue.\n\nAnother day\n\nNext time you start a drawing or look up an animal, ask what would help you finish it."
+}

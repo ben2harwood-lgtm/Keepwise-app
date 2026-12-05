@@ -1,0 +1,31 @@
+{
+  "id": "SRC-01-CHILDLINE-CONTACT",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "childline-contact"
+  ],
+  "url": "https://www.childline.org.uk/get-support/contacting-childline/",
+  "supportingSection": "Speaking to Childline (L7–13), We’re free and confidential (L25–29), and Our confidentiality (L30–41) in consulted rendered text.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Only the sections and claims listed in this record are used."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "19a798db7420de2db5e29d998a7f38e05d7dcd5f54bf8311820f5c4a464e2f7a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original lesson text. No source lesson, media or extended quotation reproduced."
+}

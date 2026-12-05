@@ -1,0 +1,32 @@
+{
+  "id": "SRC-11-REPORT",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "report-england-wales-ni",
+    "report-scotland"
+  ],
+  "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
+  "supportingSection": "Report a cyber crime or fraud and geographic routing",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "Report Fraud serves England, Wales and Northern Ireland. For Scotland, follow the page's Police Scotland instruction."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "7a68d070b13549c429723929e68fd84af9c92aa7c402ea8dc99280bc2383c7cc",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Uses original paraphrase of City of London Police guidance"
+}

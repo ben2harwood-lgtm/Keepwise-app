@@ -1,0 +1,28 @@
+{
+  "id": "h16-chat-history",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "chat-history-separate"
+  ],
+  "url": "https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt",
+  "supportingSection": "Delete a chat; Manage archived chats; Chat retention",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "31142b8ae6e974874b050a90886075d673b2f255f9296bfd57ddeb8ef50d94aa",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary factual reference. No copied passage."
+}

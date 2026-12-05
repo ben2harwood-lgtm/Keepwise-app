@@ -1,0 +1,113 @@
+{
+  "content": {
+    "id": "CUR-12-L3",
+    "version": 1,
+    "track": 12,
+    "title": "Plan a limited helper role",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-12-L3.describe-a-limited-role"
+    ],
+    "behaviours": [
+      "Describe who can help with one task, how long the permission would last and how the adult would end it."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed the fictional practice and explained one next step.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise.",
+          "Use the supplied paper example. Real accounts, messages, passwords and codes stay outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "choice-and-privacy",
+        "sources": [
+          {
+            "id": "SRC-12-CONSENT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-12-L3.describe-a-limited-role",
+        "caseId": "CUR-12-L3.example-task-preview",
+        "rationale": "The setup list is enough for the example. Keep the invitation on paper. An unclear access preview calls for pausing and checking the service's own instructions.",
+        "acceptedAlternatives": [
+          "Choose a live conversation alongside the adult, with no invitation.",
+          "Wait until scope and the end control can be explained."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "W22 holds real adult sharing. Before publication as a feature walkthrough, establish exact privacy, identity, expiry and revocation behaviour with reviewed synthetic-account evidence."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Review after the W22 privacy design and synthetic grant tests are available.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Imagine a helper role on a printed task card. Begin with the intended helper and a single purpose, such as reading the preparation list for a device setup.",
+    "Agree what the role would allow, when it would end and what would stay private. Use the card for discussion. The exercise ends before any actual invitation.",
+    "Practise asking what the adult would do to stop help early. For any real service, the adult would need that service's current privacy information and instructions before relying on expiry or removal."
+  ],
+  "do": [
+    "Read the example role back as the adult and as the helper. Agree one task, one end point and how the adult calls off the practice.",
+    "Remove any unnecessary permission before the scope is agreed."
+  ],
+  "output": "A paper-only scope and a clear end condition.",
+  "examples": [
+    {
+      "objectiveId": "CUR-12-L3.describe-a-limited-role",
+      "example": "The fictional role card says ‘Help with device preparation for one afternoon’. It would show a short setup checklist. Someone suggests adding access to messages as well.",
+      "feedback": "The setup list is enough for the example. Keep the invitation on paper. An unclear access preview calls for pausing and checking the service's own instructions."
+    }
+  ],
+  "activity": "Write or say a narrower role. Name what you would check before any future use of an actual service and what you would do if the scope was unclear.",
+  "feedback": "The setup list is enough for the example. Keep the invitation on paper. An unclear access preview calls for pausing and checking the service's own instructions.",
+  "actionId": "academy.limited-helper-rehearsal",
+  "missionId": "MIS-12-A",
+  "transcript": "Plan a limited helper role\n\nImagine a helper role on a printed task card. Begin with the intended helper and a single purpose, such as reading the preparation list for a device setup.\n\nAgree what the role would allow, when it would end and what would stay private. Use the card for discussion. The exercise ends before any actual invitation.\n\nPractise asking what the adult would do to stop help early. For any real service, the adult would need that service's current privacy information and instructions before relying on expiry or removal.\n\nExample. The fictional role card says ‘Help with device preparation for one afternoon’. It would show a short setup checklist. Someone suggests adding access to messages as well.\n\nPractice. Write or say a narrower role. Name what you would check before any future use of an actual service and what you would do if the scope was unclear.\n\nFeedback. The setup list is enough for the example. Keep the invitation on paper. An unclear access preview calls for pausing and checking the service's own instructions.\n\nTry it. Read the example role back as the adult and as the helper. Agree one task, one end point and how the adult calls off the practice. Remove any unnecessary permission before the scope is agreed.\n\nOutput. A paper-only scope and a clear end condition.",
+  "print": "Plan a limited helper role\n\nIdea. Imagine a helper role on a printed task card. Begin with the intended helper and a single purpose, such as reading the preparation list for a device setup. Agree what the role would allow, when it would end and what would stay private. Use the card for discussion. The exercise ends before any actual invitation. Practise asking what the adult would do to stop help early. For any real service, the adult would need that service's current privacy information and instructions before relying on expiry or removal.\n\nExample. The fictional role card says ‘Help with device preparation for one afternoon’. It would show a short setup checklist. Someone suggests adding access to messages as well.\n\nPractice. Write or say a narrower role. Name what you would check before any future use of an actual service and what you would do if the scope was unclear.\n\n1. Read the example role back as the adult and as the helper. Agree one task, one end point and how the adult calls off the practice.\n\n2. Remove any unnecessary permission before the scope is agreed.\n\nCheck your answer. The setup list is enough for the example. Keep the invitation on paper. An unclear access preview calls for pausing and checking the service's own instructions.\n\nOutput. A paper-only scope and a clear end condition."
+}

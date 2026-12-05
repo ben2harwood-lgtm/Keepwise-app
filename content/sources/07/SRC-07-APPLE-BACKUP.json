@@ -1,0 +1,31 @@
+{
+  "id": "SRC-07-APPLE-BACKUP",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "time-machine-backup-date"
+  ],
+  "url": "https://support.apple.com/en-us/104984",
+  "supportingSection": "Make a backup and Restore your Mac from a backup (lines 64–88). The Time Machine menu can show current backup progress or the latest backup date. A restore is a separate operation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-10-16",
+  "applicability": [
+    {
+      "platform": "macos",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Personally owned, unmanaged Mac. Follow current Apple guidance for the installed macOS."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance consulted for factual reference. Original paraphrase only. No provider text or media licensed for reuse by this record.",
+  "contentHash": "92795eae55bf0ede90f9ebff2e0cff1afe838197afbb0e10d622f642f848fe4e"
+}

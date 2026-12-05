@@ -1,0 +1,156 @@
+{
+  "content": {
+    "id": "CUR-01-L4",
+    "track": 1,
+    "version": 1,
+    "title": "Choose who can help",
+    "locale": "en-GB",
+    "variant": "pre-teen",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "choose-a-help-route"
+    ],
+    "behaviours": [
+      "Choose a trusted adult role and an alternative if the first is unavailable.",
+      "Practise asking for help in a way that feels manageable."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You practised asking for help and chose another route.",
+    "ageBands": [
+      "11-12",
+      "13-14"
+    ],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "For ages 11–13 with an adult nearby or a facilitator present. Age guides the examples only.",
+          "Use the fictional practice material. Pause, skip or leave at any point."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "trusted-role",
+        "sources": [
+          {
+            "id": "SRC-01-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-01-CHILDLINE-ASK",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "ask-different-way",
+        "sources": [
+          {
+            "id": "SRC-01-CHILDLINE-ASK",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "childline-uk",
+        "sources": [
+          {
+            "id": "SRC-01-CHILDLINE-ABOUT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "childline-contact",
+        "sources": [
+          {
+            "id": "SRC-01-CHILDLINE-CONTACT",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "choose-a-help-route",
+        "caseId": "adult-unavailable",
+        "rationale": "Another trusted adult or the official support route is reasonable when the first adult is unavailable.",
+        "acceptedAlternatives": [
+          "Ask a parent, carer or teacher you trust.",
+          "Point to a printed line to start.",
+          "Open the official Childline route separately if it is a real concern."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2026-12-27",
+    "reviewTrigger": "Reopen when official help eligibility, trusted-role guidance or source wording changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "childline-uk",
+        "url": "https://www.childline.org.uk/get-support/contacting-childline/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Free support from Childline for people under 19 in the UK. Open separately if you want support with a real concern.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "You can ask for help even when you are unsure what to say. Pick an adult you trust to listen, such as a parent, carer or teacher.",
+    "Think of another adult you could try if the first person is away. You can say your first sentence, sign it, or point to it on paper.",
+    "For a real worry, Childline offers free support to people under 19 in the UK. You can leave the exercise and open the contact page separately."
+  ],
+  "do": [
+    "Pick two roles from parent or carer, teacher or another trusted adult.",
+    "Practise with the paper prompt. Keep both people’s names off the page."
+  ],
+  "output": "A way to ask and a second kind of person to try.",
+  "examples": [
+    {
+      "objectiveId": "choose-a-help-route",
+      "example": "The first adult the fictional learner thought of is away.",
+      "feedback": "They can ask a different adult they already trust. Asking for a quiet moment is enough to start."
+    }
+  ],
+  "activity": "A made-up learner wants an adult to help with a confusing notice. The adult they planned to ask is away. Choose a different trusted adult role. Pick a way to start. Say “Could you help me think this through?” or point to those words.",
+  "feedback": "A different trusted adult is a useful choice. You can ask for a time to talk if the adult is busy. Choose the way to ask that works for you. You can stop now or try the paper practice.",
+  "actionId": null,
+  "missionId": "MIS-01-B",
+  "transcript": "Choose who can help\n\nThis is fictional practice. Choose on your own, talk it through if you want, or pass.\n\nYou can ask for help even when you are unsure what to say. Pick an adult you trust to listen, such as a parent, carer or teacher.\n\nThink of another adult you could try if the first person is away. You can say your first sentence, sign it, or point to it on paper.\n\nFor a real worry, Childline offers free support to people under 19 in the UK. You can leave the exercise and open the contact page separately.\n\nTry this\n\nA made-up learner wants an adult to help with a confusing notice. The adult they planned to ask is away. Choose a different trusted adult role. Pick a way to start. Say “Could you help me think this through?” or point to those words.\n\nPause to choose or pass.\n\nWhat the choices show\n\nA different trusted adult is a useful choice. You can ask for a time to talk if the adult is busy. Choose the way to ask that works for you. You can stop now or try the paper practice.\n\nWorked example\n\nThe first adult the fictional learner thought of is away.\n\nThey can ask a different adult they already trust. Asking for a quiet moment is enough to start.\n\nTry one small action\n\nPick two roles from parent or carer, teacher or another trusted adult.\n\nPractise with the paper prompt. Keep both people’s names off the page.\n\nA way to ask and a second kind of person to try.\n\nAnother day\n\nPractise once with the fictional first adult unavailable. Use a different opener or a different way to ask.",
+  "print": "Choose who can help\n\nThis is fictional practice. Choose on your own, talk it through if you want, or pass.\n\nYou can ask for help even when you are unsure what to say. Pick an adult you trust to listen, such as a parent, carer or teacher.\n\nThink of another adult you could try if the first person is away. You can say your first sentence, sign it, or point to it on paper.\n\nFor a real worry, Childline offers free support to people under 19 in the UK. You can leave the exercise and open the contact page separately.\n\nTry this\n\nA made-up learner wants an adult to help with a confusing notice. The adult they planned to ask is away. Choose a different trusted adult role. Pick a way to start. Say “Could you help me think this through?” or point to those words.\n\nSay, point to or think of your choice. You can pass.\n\nWhat the choices show\n\nA different trusted adult is a useful choice. You can ask for a time to talk if the adult is busy. Choose the way to ask that works for you. You can stop now or try the paper practice.\n\nWorked example\n\nThe first adult the fictional learner thought of is away.\n\nThey can ask a different adult they already trust. Asking for a quiet moment is enough to start.\n\nTry one small action\n\nPick two roles from parent or carer, teacher or another trusted adult.\n\nPractise with the paper prompt. Keep both people’s names off the page.\n\nA way to ask and a second kind of person to try.\n\nAnother day\n\nPractise once with the fictional first adult unavailable. Use a different opener or a different way to ask."
+}

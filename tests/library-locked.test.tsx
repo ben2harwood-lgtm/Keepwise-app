@@ -1,0 +1,45 @@
+import React from "react";
+import { describe, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+
+vi.mock("../lib/access", () => ({ getCurrentUser: vi.fn(async () => null) }));
+import { LibraryLockedView } from "../components/LibraryLocked";
+import { checkoutConfig } from "../lib/checkout";
+import { offer } from "../lib/offer";
+
+const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/\s+/g, " ");
+
+describe("KW-A8 locked library view", () => {
+  const signedOut = renderToStaticMarkup(<LibraryLockedView email={null} />);
+  const signedIn = renderToStaticMarkup(<LibraryLockedView email="adult@example.test" />);
+
+  it("signed out: a sign-in link and the buy box", () => {
+    expect(signedOut).toContain('href="/sign-in?next=/library"');
+    expect(signedOut.match(/data-buy-box/g)).toHaveLength(1);
+    expect(signedOut).toContain('href="/checkout/system"');
+    expect(text(signedOut)).not.toContain("Signed in as");
+  });
+  it("signed in without a paid purchase: says so, with the buy box", () => {
+    expect(text(signedIn)).toContain("Signed in as adult@example.test. This account has no membership yet.");
+    expect(signedIn.match(/data-buy-box/g)).toHaveLength(1);
+    expect(signedIn).not.toContain('href="/sign-in');
+  });
+  it("only a signed-in adult with the explicit return marker sees payment confirmation, with no content", () => {
+    const confirming = renderToStaticMarkup(<LibraryLockedView email="adult@example.test" returned />);
+    expect(text(confirming)).toContain("We are confirming your payment. This page opens as soon as it is confirmed; reload in a moment.");
+    expect(confirming).not.toMatch(/href="\/library\//);
+    expect(text(renderToStaticMarkup(<LibraryLockedView email={null} returned />))).not.toContain("We are confirming");
+    expect(text(signedIn)).not.toContain("We are confirming");
+  });
+  it("uses the membership wording, keeps the boundary line, and shows no member content", () => {
+    for (const html of [signedOut, signedIn]) {
+      const t = text(html);
+      expect(t).toContain(`This is part of the ${checkoutConfig("system").label}.`);
+      expect(t).toContain(offer.whatItIs);
+      expect(t).toContain(offer.boundary);
+      expect(t).not.toMatch(/Household System|Keepwise|playbook|age-band|sample/i);
+      expect(html).not.toMatch(/href="\/library\//);
+      expect(html).not.toContain('href="/sample"');
+    }
+  });
+});

@@ -1,0 +1,104 @@
+/**
+ * Set-up progress (KW-A3): which steps the parent has marked complete, and on what day.
+ * Kept in this browser's localStorage only, under the July key so nobody loses July ticks.
+ * Pure helpers: no network and no clock other than a passed-in date.
+ */
+
+export type StageId = "today" | "agreement" | "checkin";
+export const STAGE_ORDER: StageId[] = ["today", "agreement", "checkin"];
+
+/** The July key, kept so earlier ticks carry over. */
+export const PROGRESS_KEY = "keepwise:first-phone:v1";
+
+export interface Progress {
+  version: 2;
+  activeStage: StageId;
+  /** Ticked step key to the day it was ticked (YYYY-MM-DD), or null for a July tick saved without a day. */
+  completed: Record<string, string | null>;
+}
+
+export const EMPTY_PROGRESS: Progress = { version: 2, activeStage: "today", completed: {} };
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+export function taskKey(stageId: StageId, taskId: string): string {
+  return `${stageId}:${taskId}`;
+}
+
+function stage(value: unknown): StageId {
+  return STAGE_ORDER.includes(value as StageId) ? (value as StageId) : "today";
+}
+
+/**
+ * July set-up task ids to today's step ids, for the child's phone July saved (`device`). Only one-to-one
+ * matches are mapped. July's "content-location" covered two of today's steps, so it is left as it was.
+ */
+const JULY_SETUP: Record<string, (device: "iphone" | "android") => string | null> = {
+  "real-age": (d) => `${d}-date-of-birth`,
+  "device-controls-iphone": (d) => (d === "iphone" ? "iphone-family-group" : null),
+  "device-controls-android": (d) => (d === "android" ? "android-family-link" : null),
+  approvals: (d) => `${d}-approvals`,
+  downtime: (d) => `${d}-quiet-period`,
+  "apps-together": (d) => `${d}-apps-together`,
+  "charging-home": (d) => `${d}-charging-spot`,
+};
+
+/** Fixed keys a July set-up can leave behind if it has no one-to-one match. */
+export function isJulySetupKey(key: string): boolean {
+  return key === "today:content-location"
+    || (key.startsWith("today:") && Object.prototype.hasOwnProperty.call(JULY_SETUP, key.slice(6)));
+}
+
+function julyKey(key: string, device: unknown): string {
+  if (!key.startsWith("today:") || (device !== "iphone" && device !== "android")) return key;
+  const mapped = Object.prototype.hasOwnProperty.call(JULY_SETUP, key.slice(6)) ? JULY_SETUP[key.slice(6)](device) : null;
+  return mapped ? taskKey("today", mapped) : key;
+}
+
+/**
+ * Reads what is saved. A July (version 1) record is carried forward: its ticks are kept, with no day,
+ * because July saved no day per tick, and July set-up ids become today's step ids where the match is
+ * one-to-one. Anything unreadable gives empty progress.
+ */
+export function parseProgress(raw: string | null): Progress {
+  if (!raw) return EMPTY_PROGRESS;
+  try {
+    const saved = JSON.parse(raw) as Record<string, unknown>;
+    if (saved?.version === 1 && Array.isArray(saved.completed)) {
+      const completed: Record<string, string | null> = {};
+      for (const key of saved.completed) if (typeof key === "string") completed[julyKey(key, saved.device)] = null;
+      return { version: 2, activeStage: stage(saved.activeStage), completed };
+    }
+    if (saved?.version === 2 && saved.completed && typeof saved.completed === "object" && !Array.isArray(saved.completed)) {
+      const completed: Record<string, string | null> = {};
+      for (const [key, day] of Object.entries(saved.completed as Record<string, unknown>)) {
+        if (day === null || (typeof day === "string" && DAY.test(day))) completed[key] = day;
+      }
+      return { version: 2, activeStage: stage(saved.activeStage), completed };
+    }
+  } catch {
+    // Unreadable progress is treated as none.
+  }
+  return EMPTY_PROGRESS;
+}
+
+/** Ticks (with the day) or unticks one step. Other saved ticks, shown or not, are kept. */
+export function setTick(progress: Progress, key: string, ticked: boolean, today: string): Progress {
+  const completed = { ...progress.completed };
+  if (ticked) completed[key] = today;
+  else delete completed[key];
+  return { ...progress, completed };
+}
+
+/** The latest day among the given ticked keys, or null when none of them has a day. */
+export function latestDay(progress: Progress, keys: string[]): string | null {
+  const days = keys.map((k) => progress.completed[k]).filter((d): d is string => typeof d === "string");
+  return days.length === 0 ? null : days.sort()[days.length - 1];
+}
+
+/** Today on this device, as YYYY-MM-DD. */
+export function todayLocal(): string {
+  const now = new Date();
+  const two = (n: number) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+}

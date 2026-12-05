@@ -1,0 +1,128 @@
+{
+  "content": {
+    "id": "CUR-12-L5",
+    "version": 1,
+    "track": 12,
+    "title": "Plan for an interruption",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-12-L5.choose-a-fallback"
+    ],
+    "behaviours": [
+      "Choose a fallback that is reachable without the usual device or helper."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Completed the fictional practice and explained one next step.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "Voluntary support between adults. Formal authority, care decisions and account access are outside this exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "official-account-recovery",
+        "sources": [
+          {
+            "id": "SRC-12-RECOVER",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "codes-stay-private",
+        "sources": [
+          {
+            "id": "SRC-12-CODES",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-12-L5.choose-a-fallback",
+        "caseId": "CUR-12-L5.phone-lost-on-trip",
+        "rationale": "The backup route gives the adult a next step. An agreed helper can help locate official instructions. Passwords and codes stay with the adult.",
+        "acceptedAlternatives": [
+          "Use the offline card to find the device maker's or mobile provider's support.",
+          "Use another trusted device to open the affected account provider's official help pages."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck official links and jurisdiction routing monthly and after a provider or reporting change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "account-recovery",
+        "url": "https://www.ncsc.gov.uk/section/respond-recover/hacked-accounts",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For unusual activity or lost access, go directly to the provider's official recovery process.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "List two ways to reach help, including one that would still work if the device were lost or the usual helper did not answer.",
+    "For lost account access, go directly to the account provider's help pages from a device you trust and follow its recovery process. For a missing phone, look up the mobile provider's or device maker's official support route for that device. Product steps vary.",
+    "Rehearse how the adult could find the next route without a password handover. A paper card can carry a broad reminder about where to look, together with a second agreed contact route."
+  ],
+  "do": [
+    "Name what is unavailable in the fictional example and identify one backup route an adult can reach.",
+    "Say what the helper could do without logging in on the adult's behalf. Describe what stays off the card."
+  ],
+  "output": "A main route and a usable backup route.",
+  "examples": [
+    {
+      "objectiveId": "CUR-12-L5.choose-a-fallback",
+      "example": "A fictional adult loses a phone on a trip. The usual helper is offline and the adult can use a second trusted device.",
+      "feedback": "The backup route gives the adult a next step. An agreed helper can help locate official instructions. Passwords and codes stay with the adult."
+    }
+  ],
+  "activity": "Choose whether to wait for the helper, share an account password with several people, or look up the official recovery route and contact the agreed backup person if desired.",
+  "feedback": "The backup route gives the adult a next step. An agreed helper can help locate official instructions. Passwords and codes stay with the adult.",
+  "actionId": "academy.family-preparedness-card",
+  "missionId": "MIS-12-B",
+  "transcript": "Plan for an interruption\n\nList two ways to reach help, including one that would still work if the device were lost or the usual helper did not answer.\n\nFor lost account access, go directly to the account provider's help pages from a device you trust and follow its recovery process. For a missing phone, look up the mobile provider's or device maker's official support route for that device. Product steps vary.\n\nRehearse how the adult could find the next route without a password handover. A paper card can carry a broad reminder about where to look, together with a second agreed contact route.\n\nExample. A fictional adult loses a phone on a trip. The usual helper is offline and the adult can use a second trusted device.\n\nPractice. Choose whether to wait for the helper, share an account password with several people, or look up the official recovery route and contact the agreed backup person if desired.\n\nFeedback. The backup route gives the adult a next step. An agreed helper can help locate official instructions. Passwords and codes stay with the adult.\n\nTry it. Name what is unavailable in the fictional example and identify one backup route an adult can reach. Say what the helper could do without logging in on the adult's behalf. Describe what stays off the card.\n\nOutput. A main route and a usable backup route.",
+  "print": "Plan for an interruption\n\nIdea. List two ways to reach help, including one that would still work if the device were lost or the usual helper did not answer. For lost account access, go directly to the account provider's help pages from a device you trust and follow its recovery process. For a missing phone, look up the mobile provider's or device maker's official support route for that device. Product steps vary. Rehearse how the adult could find the next route without a password handover. A paper card can carry a broad reminder about where to look, together with a second agreed contact route.\n\nExample. A fictional adult loses a phone on a trip. The usual helper is offline and the adult can use a second trusted device.\n\nPractice. Choose whether to wait for the helper, share an account password with several people, or look up the official recovery route and contact the agreed backup person if desired.\n\n1. Name what is unavailable in the fictional example and identify one backup route an adult can reach.\n\n2. Say what the helper could do without logging in on the adult's behalf. Describe what stays off the card.\n\nCheck your answer. The backup route gives the adult a next step. An agreed helper can help locate official instructions. Passwords and codes stay with the adult.\n\nOutput. A main route and a usable backup route."
+}

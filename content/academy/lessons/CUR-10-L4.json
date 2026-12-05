@@ -1,0 +1,136 @@
+{
+  "content": {
+    "id": "CUR-10-L4",
+    "version": 1,
+    "track": 10,
+    "title": "Compare platform and specialist routes",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "choose-a-relevant-help-route"
+    ],
+    "behaviours": [
+      "Match the fictional goal to a provider or support source and name one detail to check."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Examples for ages 14–17. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-10-l4-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-10-CHILDLINE-BULLYING",
+            "version": 1
+          },
+          {
+            "id": "SRC-10-DFE-TEACHING",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "cur-10-l4-family-scope",
+        "sources": [
+          {
+            "id": "SRC-10-DFE-SCHOOL-BOUNDARY",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "choose-a-relevant-help-route",
+        "caseId": "cur-10-l4-practice",
+        "rationale": "Match the fictional goal to a provider or support source and name one detail to check.",
+        "acceptedAlternatives": [
+          "Choose the Childline information card to learn about support.",
+          "Choose the platform help card for the service’s process, or leave it open if the source is unclear."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing.",
+      "Omitted until specialist and locale review: route decisions for real concerns, service forms, operating hours, urgent triage, and school handover procedures."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-10-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Support options answer different questions. A platform help menu explains how its own service works. An official support page can describe the people and help available in a particular place.",
+    "In the exercise, use the provider name, audience and area on each card. An unclear card can stay unchecked."
+  ],
+  "do": [
+    "Say what each card offers in a single sentence.",
+    "If the page or area is unclear, mark the fictional choice ‘check again later’ or choose a trusted adult role."
+  ],
+  "output": "Match the fictional goal to a provider or support source and name one detail to check.",
+  "examples": [
+    {
+      "objectiveId": "choose-a-relevant-help-route",
+      "example": "An invented help desk has a ‘Report a post’ card from a service and a Childline ‘Bullying and cyberbullying’ information card. One fictional person wants to know who might listen. Another wants to know where the service reviews posts.",
+      "feedback": "A service menu is for the service’s process. The Childline card illustrates a separate source on bullying and support. An unclear provider or locale calls for a fresh check before anyone relies on it."
+    }
+  ],
+  "activity": "Choose a card for each question. Compare the route, audience and information you still need.",
+  "feedback": "A service menu is for the service’s process. The Childline card illustrates a separate source on bullying and support. An unclear provider or locale calls for a fresh check before anyone relies on it.",
+  "actionId": null,
+  "missionId": "MIS-10-A",
+  "transcript": "Compare platform and specialist routes\n\nUse the made-up example. You can pause or pass.\n\nSupport options answer different questions. A platform help menu explains how its own service works. An official support page can describe the people and help available in a particular place.\n\nIn the exercise, use the provider name, audience and area on each card. An unclear card can stay unchecked.\n\nAn invented help desk has a ‘Report a post’ card from a service and a Childline ‘Bullying and cyberbullying’ information card. One fictional person wants to know who might listen. Another wants to know where the service reviews posts.\n\nChoose a card for each question. Compare the route, audience and information you still need.\n\nSay what each card offers in a single sentence.\n\nIf the page or area is unclear, mark the fictional choice ‘check again later’ or choose a trusted adult role.\n\nA service menu is for the service’s process. The Childline card illustrates a separate source on bullying and support. An unclear provider or locale calls for a fresh check before anyone relies on it.\n\nMatch the fictional goal to a provider or support source and name one detail to check.",
+  "print": "Compare platform and specialist routes\n\nUse the made-up example. You can pause or pass.\n\nSupport options answer different questions. A platform help menu explains how its own service works. An official support page can describe the people and help available in a particular place.\n\nIn the exercise, use the provider name, audience and area on each card. An unclear card can stay unchecked.\n\nAn invented help desk has a ‘Report a post’ card from a service and a Childline ‘Bullying and cyberbullying’ information card. One fictional person wants to know who might listen. Another wants to know where the service reviews posts.\n\nChoose a card for each question. Compare the route, audience and information you still need.\n\nSay what each card offers in a single sentence.\n\nIf the page or area is unclear, mark the fictional choice ‘check again later’ or choose a trusted adult role.\n\nA service menu is for the service’s process. The Childline card illustrates a separate source on bullying and support. An unclear provider or locale calls for a fresh check before anyone relies on it.\n\nMatch the fictional goal to a provider or support source and name one detail to check."
+}

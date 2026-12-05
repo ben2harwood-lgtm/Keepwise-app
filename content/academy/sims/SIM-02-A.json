@@ -1,0 +1,262 @@
+{
+  "content": {
+    "id": "SIM-02-A",
+    "version": 1,
+    "track": 2,
+    "title": "The convincing homework answer",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "SIM-02-A-OBJ"
+    ],
+    "behaviours": [
+      "Check a fictional citation and school task rule before deciding how to use a generated answer."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-02-L2",
+        "version": 1
+      },
+      {
+        "id": "CUR-02-L3",
+        "version": 1
+      },
+      {
+        "id": "CUR-02-L6",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The adult reached an authored end to the fictional practice. The exit records the exercise outcome only.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "AI-OUTPUT-CAN-BE-WRONG",
+        "sources": [
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "AI-SOURCES-NEED-CHECKING",
+        "sources": [
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-JCQ",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "AI-SCHOOL-TASK-PERMISSION",
+        "sources": [
+          {
+            "id": "SRC-02-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-JCQ",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "AI-SCHOOL-ACKNOWLEDGEMENT",
+        "sources": [
+          {
+            "id": "SRC-02-JCQ",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "SIM-02-A-OBJ",
+        "caseId": "SIM-02-A-CASE",
+        "rationale": "Use the hall programme to test the claim and the task instructions to decide what help is permitted.",
+        "acceptedAlternatives": [
+          "Ask the teacher before doing independent work from the supplied records.",
+          "Pause submission pending a source or rule check."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "CUR-02-L2-OBJ"
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication",
+      "safeguarding"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-02-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "answer",
+  "nodes": [
+    {
+      "id": "answer",
+      "prompt": "An invented AI answer reads ‘Kite Hall opened in 2012, according to Kite Hall Annual Review 14’. The assignment asks for the public opening date. What do you do?",
+      "choices": [
+        {
+          "id": "submit",
+          "text": "Submit the polished answer",
+          "feedback": "The sentence still depends on a date and a reference you have yet to check. Open the source pack before using either.",
+          "nextNodeId": "sources",
+          "rationale": "Polish adds no evidence for the claim.",
+          "kind": "repair"
+        },
+        {
+          "id": "reword",
+          "text": "Rewrite the answer in different words",
+          "feedback": "Rewording keeps the same unsupported date and reference. Look up the original records first.",
+          "nextNodeId": "sources",
+          "rationale": "A change of words does not change the evidence.",
+          "kind": "repair"
+        },
+        {
+          "id": "open",
+          "text": "Open the source pack",
+          "feedback": "Check whether Review 14 exists, then look for a source that addresses public opening.",
+          "nextNodeId": "sources",
+          "rationale": "Source existence and claim support require separate checks.",
+          "kind": "preferred"
+        },
+        {
+          "id": "teacher",
+          "text": "Ask the teacher what the task permits",
+          "feedback": "That can establish what help the task permits. You still need a dated record for the claim.",
+          "nextNodeId": "sources",
+          "rationale": "Permission and accuracy ask different questions.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "sources",
+      "prompt": "The complete fictional archive index lists Reviews 12 and 13. A hall programme says ‘Public opening, 2014’. A planning register says ‘Design approval, 2012’. What do you take from this?",
+      "choices": [
+        {
+          "id": "programme",
+          "text": "Use the programme for the public opening date",
+          "feedback": "The hall programme supports 2014. The planning register describes a different event and Review 14 is absent from this exercise index.",
+          "nextNodeId": "school",
+          "rationale": "The programme directly addresses the claim.",
+          "kind": "preferred"
+        },
+        {
+          "id": "approval",
+          "text": "Use the approval year because it matches the answer",
+          "feedback": "Approval and opening are different events. Use the programme for public opening and leave the AI citation out.",
+          "nextNodeId": "school",
+          "rationale": "Matching a number alone does not match the event.",
+          "kind": "repair"
+        },
+        {
+          "id": "wait",
+          "text": "Wait for help checking the source pack",
+          "feedback": "You can leave the task paused and ask the teacher to show which record relates to public opening.",
+          "nextNodeId": "pause",
+          "rationale": "Deferring is reasonable when you cannot judge the evidence.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "school",
+      "prompt": "The fictional teacher says the tool is allowed for revision questions only. The submitted answer needs the learner’s own explanation using the original record. Choose a next step.",
+      "choices": [
+        {
+          "id": "independent",
+          "text": "Write my own answer from the programme after checking it",
+          "feedback": "Use 2014 from the public opening programme. Follow the task's acknowledgement instructions for any permitted help.",
+          "nextNodeId": "done",
+          "rationale": "The decision follows the stated rule and uses relevant evidence.",
+          "kind": "preferred"
+        },
+        {
+          "id": "submit-ai",
+          "text": "Submit the AI answer with a note about the tool",
+          "feedback": "A note describes what happened. The sample rule still limits the tool to revision, so stop before submission and start from the approved source pack.",
+          "nextNodeId": "pause",
+          "rationale": "Disclosure does not change what is permitted.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "Evidence and permission",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "A cited title, a factual date and task permission each need their own check.",
+      "assetIds": []
+    },
+    {
+      "id": "pause",
+      "prompt": "Leave it open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "Set aside the generated answer until you have the relevant record and know the task rule.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "pause"
+  ],
+  "maxDepth": 3,
+  "replay": "allowed",
+  "notice": "Fictional practice. Read at your own pace, pause or stop whenever you wish."
+}

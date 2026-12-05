@@ -1,0 +1,48 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getDb } from "../../../lib/db";
+import { getAuthClient } from "../../../lib/auth/session";
+import { completeSignIn } from "../../../lib/auth/complete";
+import {
+  appOrigin, AUTH_HEADERS, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryAuthFailure, matchesFlowNonce, safeReturnPath, validEmail,
+} from "../../../lib/auth/policy";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+export async function GET(request: NextRequest) {
+  const origin = appOrigin();
+  if (!origin) return NextResponse.json({ error: "sign_in_unavailable" }, { status: 503, headers: AUTH_HEADERS });
+  const params = request.nextUrl.searchParams;
+  const next = safeReturnPath(params.get("next"));
+  const failure = (reason: "invalid" | "unavailable" | "link-required", consumeNonce = false) => {
+    const url = new URL("/sign-in", origin);
+    url.searchParams.set("reason", reason);
+    url.searchParams.set("next", next);
+    const response = NextResponse.redirect(url, { status: 303, headers: AUTH_HEADERS });
+    if (consumeNonce) {
+      response.cookies.set(FLOW_COOKIE, "", cookieOptions(0, "/auth"));
+      response.cookies.set(EMAIL_COOKIE, "", cookieOptions(0, "/auth"));
+    }
+    return response;
+  };
+  // Check the browser-bound nonce BEFORE verification. Email scanners do not
+  // have this cookie, so they cannot consume a user's one-use provider token.
+  // A link opened in another browser lands here too; the same email's code still works where it was asked for.
+  const email = request.cookies.get(EMAIL_COOKIE)?.value;
+  if (!validEmail(email) || !matchesFlowNonce(request.cookies.get(FLOW_COOKIE)?.value, params.get("state"))) return failure("invalid");
+  const tokenHash = params.get("token_hash");
+  if (params.get("type") !== "email" || !tokenHash || !/^[A-Za-z0-9_=-]{20,1024}$/.test(tokenHash)) {
+    return failure("invalid", true);
+  }
+  let providerAcceptedOtp = false;
+  try {
+    const client = getAuthClient();
+    const db = getDb();
+    if (!client || !db) return failure("unavailable");
+    const { data, error } = await client.auth.verifyOtp({ token_hash: tokenHash, type: "email" });
+    if (error) return isTemporaryAuthFailure(error) ? failure("unavailable") : failure("invalid", true);
+    providerAcceptedOtp = true;
+    const result = await completeSignIn(client, db, data.session?.access_token, email, new URL(next, origin));
+    return typeof result === "string" ? failure(result, true) : result;
+  } catch { return failure("unavailable", providerAcceptedOtp); }
+}

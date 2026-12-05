@@ -1,0 +1,124 @@
+{
+  "content": {
+    "id": "MIS-03-B",
+    "version": 1,
+    "track": 3,
+    "title": "Media evidence worksheet",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "MIS-03-B-OBJ"
+    ],
+    "behaviours": [
+      "Compare a fictional caption with dated evidence and keep unknowns visible."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "The adult has completed the fictional worksheet or explained the result aloud.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "MEDIA-CONTEXT-CAN-CHANGE-MEANING",
+        "sources": [
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "MEDIA-TRACE-TIME-PLACE-ORIGIN",
+        "sources": [
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "MEDIA-AVOID-REPEATING-UNCONFIRMED-CLAIMS",
+        "sources": [
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "MIS-03-B-OBJ",
+        "caseId": "MIS-03-B-WORKSHEET",
+        "rationale": "The adult can establish why the reposted recording predates the claim and preserve uncertainty over current status.",
+        "acceptedAlternatives": [
+          "State what the 12 June upload establishes without calling it the original upload.",
+          "Draft a neutral status update pointing to the usual venue notice."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "mis-03-b",
+  "steps": [
+    {
+      "id": "claim",
+      "instruction": "Read the fictional claim ‘This 19 June video shows the community hall closing today’. Write or say the filming date and closure as two separate questions.",
+      "alternative": "Use two spoken prompts, ‘When was it filmed?’ and ‘What is happening today?’"
+    },
+    {
+      "id": "evidence",
+      "instruction": "Compare the supplied fictional records. The local bulletin uploaded the same frames on 12 June and credited the venue. The venue’s 10 June log describes the filmed room-move rehearsal. Its notice dated 18 June covers weekday opening times but says nothing about the date in the claim.",
+      "alternative": "Have another adult read the dates and what each source covers."
+    },
+    {
+      "id": "conclusion",
+      "instruction": "Use three lines on paper. Caption, Evidence, Conclusion. Decide before comparing. The clip was already published on 12 June and the log ties it to the 10 June rehearsal. The 19 June closure remains unknown from these records. Name a current venue notice as your next check.",
+      "alternative": "Say the same three lines aloud, with ‘unknown’ for current status if you lack coverage."
+    }
+  ],
+  "expectedOutput": "A paper or spoken evidence worksheet separating the supported filming context from the unresolved closure claim.",
+  "safeStop": "Leave gaps visible when there is no dated source for a claim. Stop before forwarding the original example or drawing conclusions about a real post.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Use the supplied fictional records only. Keep notes offline and do not bring in real videos, recordings, names or personal accounts."
+}

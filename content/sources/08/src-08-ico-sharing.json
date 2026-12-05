@@ -1,0 +1,34 @@
+{
+  "id": "src-08-ico-sharing",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-08-l1-audience-and-minimisation",
+    "cur-08-l2-ask-first",
+    "cur-08-l5-public-profile-visibility",
+    "mis-08-b-ask-first-family-rule"
+  ],
+  "url": "https://ico.org.uk/for-the-public/online/social-networking",
+  "supportingSection": "What to consider when social networking and how to use settings. Assess who can see posts, review public details and ask people before uploading their images or information.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "UK English offline exercise. No service or account required."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "103875c62109560d7af5e0b430c708a25d78652b66a09118a2b1aa7622547bcb",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

@@ -1,0 +1,110 @@
+{
+  "content": {
+    "id": "CUR-03-L1",
+    "version": 1,
+    "track": 3,
+    "title": "Real media can mislead too",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-03-L1-OBJ"
+    ],
+    "behaviours": [
+      "Explain how an authentic image or clip can be misleading in a different context."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "The adult has practised the named skill with the supplied example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "MEDIA-CONTEXT-CAN-CHANGE-MEANING",
+        "sources": [
+          {
+            "id": "SRC-03-UNESCO",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-03-L1-OBJ",
+        "caseId": "CUR-03-L1-TRANSFER",
+        "rationale": "Check when and why the photo was taken and look for a current park notice about permanent closure. The closed gate alone does not establish a long-term policy.",
+        "acceptedAlternatives": [
+          "Ask the park operator through its usual public route.",
+          "Leave the future closure claim open while you look for a dated notice."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-03-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A genuine recording can be given a new caption, cut short or shared long after it was made. What the picture shows and what the caption claims are separate questions.",
+    "Read the caption as a specific claim about a time, place and event. Ask what the wider image, recording or original description says."
+  ],
+  "do": [
+    "Read the supplied clip description and caption aloud as separate statements.",
+    "Name one piece of context that could change your conclusion, such as the original date or a wider view."
+  ],
+  "output": "One sentence describing what the media shows and one sentence identifying what the caption adds.",
+  "examples": [
+    {
+      "objectiveId": "CUR-03-L1-OBJ",
+      "example": "A cropped picture shows empty seats with the caption ‘No one came’. The wider fictional photograph shows a queue waiting outside before the doors open.",
+      "feedback": "The photograph can be genuine. The crop and caption leave out context that changes what the reader would conclude about attendance."
+    }
+  ],
+  "activity": "A fictional clip of volunteers loading boxes is reposted as ‘The library is closing today’. Its earlier caption says it shows a temporary room move. Name the claim the clip leaves unconfirmed.",
+  "feedback": "The clip shows boxes being moved. Closing the library today would need current evidence from the library. The original caption gives a different reason for the movement.",
+  "actionId": null,
+  "missionId": "MIS-03-B",
+  "transcript": "A genuine recording can be given a new caption, cut short or shared long after it was made. What the picture shows and what the caption claims are separate questions.\n\nRead the caption as a specific claim about a time, place and event. Ask what the wider image, recording or original description says.\n\nFirst example. A cropped picture shows empty seats with the caption ‘No one came’. The wider fictional photograph shows a queue waiting outside before the doors open.\n\nThe photograph can be genuine. The crop and caption leave out context that changes what the reader would conclude about attendance.\n\nYour turn. A fictional clip of volunteers loading boxes is reposted as ‘The library is closing today’. Its earlier caption says it shows a temporary room move. Name the claim the clip leaves unconfirmed.\n\nPause to decide. The clip shows boxes being moved. Closing the library today would need current evidence from the library. The original caption gives a different reason for the movement.\n\nTake one action. Read the supplied clip description and caption aloud as separate statements. Name one piece of context that could change your conclusion, such as the original date or a wider view.",
+  "print": "Real media can mislead too\n\nA genuine recording can be given a new caption, cut short or shared long after it was made. What the picture shows and what the caption claims are separate questions.\n\nRead the caption as a specific claim about a time, place and event. Ask what the wider image, recording or original description says.\n\nFirst example. A cropped picture shows empty seats with the caption ‘No one came’. The wider fictional photograph shows a queue waiting outside before the doors open.\n\nThe photograph can be genuine. The crop and caption leave out context that changes what the reader would conclude about attendance.\n\nYour turn. A fictional clip of volunteers loading boxes is reposted as ‘The library is closing today’. Its earlier caption says it shows a temporary room move. Name the claim the clip leaves unconfirmed.\n\nAfter you decide. The clip shows boxes being moved. Closing the library today would need current evidence from the library. The original caption gives a different reason for the movement.\n\nPractical action. Read the supplied clip description and caption aloud as separate statements. Name one piece of context that could change your conclusion, such as the original date or a wider view.\n\nTakeaway. One sentence describing what the media shows and one sentence identifying what the caption adds.\n\nTry a fresh example another day. An old photograph of a park gate shut before opening is presented as evidence that the park will close permanently. What would you check?\n\nCheck your reasoning after you decide. Check when and why the photo was taken and look for a current park notice about permanent closure. The closed gate alone does not establish a long-term policy."
+}

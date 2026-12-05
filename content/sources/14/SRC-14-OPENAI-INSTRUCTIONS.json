@@ -1,0 +1,31 @@
+{
+  "id": "SRC-14-OPENAI-INSTRUCTIONS",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "custom-instructions-scope"
+  ],
+  "url": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions",
+  "supportingSection": "Frequently asked questions: future use of edits to custom instructions and separately stored prior conversations. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for chatgpt. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "b2399e8259a63dbc784682ea8fa2023bf0721338ef5738ec77541e8ef90e0ae8",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

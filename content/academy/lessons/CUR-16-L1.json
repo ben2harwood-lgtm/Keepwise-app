@@ -1,0 +1,106 @@
+{
+  "content": {
+    "id": "CUR-16-L1",
+    "version": 1,
+    "track": 16,
+    "title": "Compare metadata, visible clues and combined disclosures",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-16-l1-objective"
+    ],
+    "behaviours": [
+      "Compare metadata, visible clues and combined disclosures."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I worked through the fictional exercise and can explain what I would check next.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Use text descriptions of invented images and captions. No identification, upload or file inspection takes place."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "photo-location-visibility",
+        "sources": [
+          {
+            "id": "src-photo-location-visibility",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-16-l1-objective",
+        "caseId": "practice-cur-16-l1",
+        "rationale": "Removing stored location data only changes the file information. A label visible in the picture and a time in the caption still contribute separate clues.",
+        "acceptedAlternatives": [
+          "Replace a revealing caption, crop out a contributing clue, or share with a smaller chosen audience if that suits the purpose."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if the linked sharing controls, format scope or specialist route changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A photo can give away something its caption leaves out. A sign or timetable is visible in the picture. A location field saved with a file is metadata. A statement in a caption is another clue.",
+    "When posts refer to the same event, a place in one and a time in another can tell a reader more than either alone. The details may also be ambiguous. Say what the material shows and what you inferred from it."
+  ],
+  "do": [
+    "Read the made-up description and label one example of each kind of clue: visible detail, file information and caption.",
+    "Keep the purpose of the share in view. Remove one unnecessary clue, then check which facts and guesses remain.",
+    "Ask whether a smaller audience would still get what they need."
+  ],
+  "output": "A short clue list and one proposed edit.",
+  "examples": [
+    {
+      "objectiveId": "cur-16-l1-objective",
+      "example": "An invented photo shows a gate marked ‘Practice Hall’. The sample location field says ‘Demo Square’. Its caption says ‘Thursday at 6’. A second post says ‘All of us are out for the practice slot’.",
+      "feedback": "The hall name is visible and ‘Demo Square’ is stored information in the sample. Thursday at 6 comes from the caption. Combining the two captions suggests an absence on Thursday at 6 if they refer to the same slot. The sample gives no home address."
+    }
+  ],
+  "activity": "Imagine the location field is removed. Which concrete detail still gives a place clue? Rewrite the caption to share the achievement while leaving out the time. Repeat later with a fictional event poster and an unrelated caption.",
+  "feedback": "The gate label is still visible after the location field goes. ‘We finished our practice’ shares the achievement without the time. Check the picture, file information and captions separately before deciding what remains.",
+  "actionId": null,
+  "missionId": "MIS-16-A",
+  "transcript": "Compare metadata, visible clues and combined disclosures\n\nA photo can give away something its caption leaves out. A sign or timetable is visible in the picture. A location field saved with a file is metadata. A statement in a caption is another clue.\n\nWhen posts refer to the same event, a place in one and a time in another can tell a reader more than either alone. The details may also be ambiguous. Say what the material shows and what you inferred from it.\n\nWorked example. An invented photo shows a gate marked ‘Practice Hall’. The sample location field says ‘Demo Square’. Its caption says ‘Thursday at 6’. A second post says ‘All of us are out for the practice slot’.\n\nThe hall name is visible and ‘Demo Square’ is stored information in the sample. Thursday at 6 comes from the caption. Combining the two captions suggests an absence on Thursday at 6 if they refer to the same slot. The sample gives no home address.\n\nTry it.\n\nRead the made-up description and label one example of each kind of clue: visible detail, file information and caption.\n\nKeep the purpose of the share in view. Remove one unnecessary clue, then check which facts and guesses remain.\n\nAsk whether a smaller audience would still get what they need.\n\nImagine the location field is removed. Which concrete detail still gives a place clue? Rewrite the caption to share the achievement while leaving out the time. Repeat later with a fictional event poster and an unrelated caption.\n\nFeedback. The gate label is still visible after the location field goes. ‘We finished our practice’ shares the achievement without the time. Check the picture, file information and captions separately before deciding what remains.\n\nA short clue list and one proposed edit.",
+  "print": "Compare metadata, visible clues and combined disclosures\n\nA photo can give away something its caption leaves out. A sign or timetable is visible in the picture. A location field saved with a file is metadata. A statement in a caption is another clue.\n\nWhen posts refer to the same event, a place in one and a time in another can tell a reader more than either alone. The details may also be ambiguous. Say what the material shows and what you inferred from it.\n\nWorked example. An invented photo shows a gate marked ‘Practice Hall’. The sample location field says ‘Demo Square’. Its caption says ‘Thursday at 6’. A second post says ‘All of us are out for the practice slot’.\n\nThe hall name is visible and ‘Demo Square’ is stored information in the sample. Thursday at 6 comes from the caption. Combining the two captions suggests an absence on Thursday at 6 if they refer to the same slot. The sample gives no home address.\n\nTry it.\n\n1. Read the made-up description and label one example of each kind of clue: visible detail, file information and caption.\n\n2. Keep the purpose of the share in view. Remove one unnecessary clue, then check which facts and guesses remain.\n\n3. Ask whether a smaller audience would still get what they need.\n\nImagine the location field is removed. Which concrete detail still gives a place clue? Rewrite the caption to share the achievement while leaving out the time. Repeat later with a fictional event poster and an unrelated caption.\n\nFeedback. The gate label is still visible after the location field goes. ‘We finished our practice’ shares the achievement without the time. Check the picture, file information and captions separately before deciding what remains.\n\nWhat you can keep. A short clue list and one proposed edit."
+}

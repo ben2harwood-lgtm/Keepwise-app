@@ -1,0 +1,31 @@
+{
+  "id": "src-drive-access-modes",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "drive-access-modes"
+  ],
+  "url": "https://support.google.com/drive/answer/7166529?hl=en-GB",
+  "supportingSection": "Allow general access (Share with a link)",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "google-drive",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Named and link access in Drive. Work and school administrators may restrict sharing."
+      ]
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "68a756c54ca5ce57096b82b85c8317beb28991c62cad9cde0c7c5e61f9d72159",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}

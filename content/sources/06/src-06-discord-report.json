@@ -1,0 +1,32 @@
+{
+  "id": "src-06-discord-report",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-06-l6-desktop-message-report",
+    "sim-06-b-provider-report-and-support"
+  ],
+  "url": "https://discord.com/safety/360044103651-reporting-abusive-behavior-to-discord",
+  "supportingSection": "Reporting a Message. Discord documents the message context menu and the report category step. A moderation outcome remains up to Discord.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-01-22",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Existing eligible Discord account. Contact and message reporting examples cover desktop. No real report in the exercise."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "16c4035d751ca300e5cb5f50271cb8708d90607c3a5e199d410fa38d5c105314",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

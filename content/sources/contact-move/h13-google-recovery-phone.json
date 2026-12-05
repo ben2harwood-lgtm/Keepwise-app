@@ -1,0 +1,27 @@
+{
+  "id": "h13-google-recovery-phone",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "h13-recovery-phone-provider-delay"
+  ],
+  "url": "https://support.google.com/accounts/answer/183723?hl=en",
+  "supportingSection": "Add or change a recovery phone number, introductory paragraph",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "9ec2c42e21d478526d9eba4d1c2e61cd89d65260dd7774e92cc10a9c1ca6feb5",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. Hash records the checked paraphrase."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "SRC-05-NSPCC-LISTENING",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "cur-05-l2-teen-basis",
+    "cur-05-l6-adult-basis",
+    "sim-05-a-teen-basis",
+    "sim-05-c-teen-basis",
+    "mis-05-a-pre-teen-basis",
+    "mis-05-a-teen-basis",
+    "mis-05-a-adult-basis"
+  ],
+  "url": "https://learning.nspcc.org.uk/safeguarding-child-protection/how-to-have-difficult-conversations-with-children",
+  "supportingSection": "Listening and responding, including Show you’re listening, Give them time and Be clear about confidentiality. Author's evidence summary: Listen without pressure and be clear about involving people who can help. Source is written for people working or volunteering with children.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2024-08-27",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "2a812cd4fe1c92212bd826340e50918e2f28b1acf97145d6b1c39c64f886674b",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Source consulted for factual support. Practice copy is original. No source text or media reproduced."
+}

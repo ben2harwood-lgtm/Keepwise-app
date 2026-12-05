@@ -1,0 +1,31 @@
+{
+  "id": "SRC-15-GOOGLE-RECOVERY",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "provider-recovery-options"
+  ],
+  "url": "https://support.google.com/accounts/answer/183723?hl=en",
+  "supportingSection": "Set up recovery options and How recovery info is used. Applicable to the adult’s exact account type, sign-in method and options. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for google-account. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "f27120e32babf28e621526785b437a45c3a6b9ce8c61635cccb623a9b38c5983",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

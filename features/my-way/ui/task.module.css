@@ -1,0 +1,33 @@
+.task {
+  display: grid;
+  gap: 0.9rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.task fieldset {
+  min-inline-size: 0;
+}
+
+.task button,
+.task summary,
+.choice {
+  min-block-size: 2.75rem;
+  padding: 0.4rem 0.65rem;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.task input {
+  flex: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

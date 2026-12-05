@@ -1,0 +1,33 @@
+{
+  "id": "SRC-04-SELLERS",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-lookalikes",
+    "c04-pressure-and-reviews",
+    "c04-seller-research"
+  ],
+  "url": "https://www.police.uk/advice/advice-and-information/fa/fraud/personal-fraud/online-shopping/",
+  "supportingSection": "Police.uk · Online shopping — What you can do to protect yourself → Buying online (research, reviewer history, payment route and terms, copycat addresses).",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Use only for the mapped claim and section."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "152e3a69d316a9351ecb073b51c946a788cd8d0f1e1f24ac7b069ee3626fe7ea",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

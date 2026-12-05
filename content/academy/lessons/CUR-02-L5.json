@@ -1,0 +1,132 @@
+{
+  "content": {
+    "id": "CUR-02-L5",
+    "version": 1,
+    "track": 2,
+    "title": "Choose the right role for AI",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "CUR-02-L5-OBJ"
+    ],
+    "behaviours": [
+      "Choose a bounded learning or creative use and route consequential decisions to the responsible person."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-02-L1",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The adult has practised the named skill with the supplied example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "browser",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "Adult-led fictional practice."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "AI-USE-ACCOUNTABLE-EXPERTISE",
+        "sources": [
+          {
+            "id": "SRC-02-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-NIST",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "AI-SCHOOL-TASK-PERMISSION",
+        "sources": [
+          {
+            "id": "SRC-02-DFE",
+            "version": 1
+          },
+          {
+            "id": "SRC-02-JCQ",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "CUR-02-L5-OBJ",
+        "caseId": "CUR-02-L5-TRANSFER",
+        "rationale": "The day-trip suggestion can be considered. Ask the venue about its actual rules before relying on the claim.",
+        "acceptedAlternatives": [
+          "Find the venue’s current published conditions.",
+          "Wait for the venue reply before making the decision."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": "CUR-02-L1-OBJ"
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck when a linked source, exercise assumption or audience boundary changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-02-A",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "End the session to clear choices. Keep any separate paper notes with you or discard them.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "For brainstorming, a tool can offer ideas and you can choose or start again. For practice, where allowed, you can ask for a hint and then do the work yourself.",
+    "For a consequential decision, ask who has the expertise, authority and facts to make it. You can use an offline note to prepare questions and take them to that person."
+  ],
+  "do": [
+    "Write or say one fictional task, what help would be useful and what decision stays with a person.",
+    "Say one case where you would skip AI and go directly to the responsible person."
+  ],
+  "output": "One bounded use with a clear human decision and one route to accountable help.",
+  "examples": [
+    {
+      "objectiveId": "CUR-02-L5-OBJ",
+      "example": "A fictional club asks for three poster headings. Then it needs a decision about whether a booked room can admit more people.",
+      "feedback": "You can compare the suggested headings yourself. The room decision belongs with the venue team and its current conditions."
+    }
+  ],
+  "activity": "Choose the role for each task. Pick a title for a made-up booklet. Find a practice question for a topic you know. Decide whether a venue rule lets a group change rooms.",
+  "feedback": "Use ideas for a title if helpful and choose one yourself. For practice, keep the thinking with the learner. Use the venue’s own contact for the rule.",
+  "actionId": null,
+  "missionId": "MIS-02-A",
+  "transcript": "For brainstorming, a tool can offer ideas and you can choose or start again. For practice, where allowed, you can ask for a hint and then do the work yourself.\n\nFor a consequential decision, ask who has the expertise, authority and facts to make it. You can use an offline note to prepare questions and take them to that person.\n\nFirst example. A fictional club asks for three poster headings. Then it needs a decision about whether a booked room can admit more people.\n\nYou can compare the suggested headings yourself. The room decision belongs with the venue team and its current conditions.\n\nYour turn. Choose the role for each task. Pick a title for a made-up booklet. Find a practice question for a topic you know. Decide whether a venue rule lets a group change rooms.\n\nPause to decide. Use ideas for a title if helpful and choose one yourself. For practice, keep the thinking with the learner. Use the venue’s own contact for the rule.\n\nTake one action. Write or say one fictional task, what help would be useful and what decision stays with a person. Say one case where you would skip AI and go directly to the responsible person.",
+  "print": "Choose the right role for AI\n\nFor brainstorming, a tool can offer ideas and you can choose or start again. For practice, where allowed, you can ask for a hint and then do the work yourself.\n\nFor a consequential decision, ask who has the expertise, authority and facts to make it. You can use an offline note to prepare questions and take them to that person.\n\nFirst example. A fictional club asks for three poster headings. Then it needs a decision about whether a booked room can admit more people.\n\nYou can compare the suggested headings yourself. The room decision belongs with the venue team and its current conditions.\n\nYour turn. Choose the role for each task. Pick a title for a made-up booklet. Find a practice question for a topic you know. Decide whether a venue rule lets a group change rooms.\n\nAfter you decide. Use ideas for a title if helpful and choose one yourself. For practice, keep the thinking with the learner. Use the venue’s own contact for the rule.\n\nPractical action. Write or say one fictional task, what help would be useful and what decision stays with a person. Say one case where you would skip AI and go directly to the responsible person.\n\nTakeaway. One bounded use with a clear human decision and one route to accountable help.\n\nTry a fresh example another day. A chatbot suggests a day trip and says a venue permits an activity. Which part can you use as an idea and who confirms the rule?\n\nCheck your reasoning after you decide. The day-trip suggestion can be considered. Ask the venue about its actual rules before relying on the claim."
+}

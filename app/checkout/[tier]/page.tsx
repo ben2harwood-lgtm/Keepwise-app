@@ -1,0 +1,142 @@
+import React from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { SiteFooter } from "../../../components/SiteFooter";
+import { SiteHeader } from "../../../components/SiteHeader";
+import { canSell } from "../../../lib/legal";
+import { brand } from "../../../lib/brand";
+import { checkoutConfig, isCheckoutTier } from "../../../lib/checkout";
+
+import { localBillingUrl } from "../../../lib/billing/local";
+import { getAdultSession } from "../../../lib/auth/session";
+import { offer, concernLinks } from "../../../lib/offer";
+import { stripeConfig, stripePriceId } from "../../../lib/billing/fulfilment";
+import { purchaseStanding, STANDING_WORDS, type Standing } from "../../../lib/billing/standing";
+import { RefundedHelp } from "../../../components/StandingNote";
+import { accessOpen, endDateWords, renewalOpen, RENEWAL_WINDOW_DAYS } from "../../../lib/membership";
+import { RENEWAL_PATH } from "../../../lib/launch";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(props: {
+  params: Promise<{ tier: string }>;
+}): Promise<Metadata> {
+  const params = await props.params;
+  if (!isCheckoutTier(params.tier)) return { title: "Checkout" };
+  return { title: `${checkoutConfig(params.tier).label} checkout` };
+}
+
+export default async function CheckoutPage(props: { params: Promise<{ tier: string }>; searchParams?: Promise<{ refused?: string | string[] }> }) {
+  const params = await props.params;
+  const searchParams = await props.searchParams;
+  if (!isCheckoutTier(params.tier)) notFound();
+
+  const config = checkoutConfig(params.tier);
+  const billing = stripeConfig();
+  const local = Boolean(localBillingUrl()) && params.tier === "system";
+  const ready = canSell() && (Boolean(billing) || local) && (local || stripePriceId(params.tier) !== null);
+  let standing: Standing = "none";
+  // KW-A8D renewal: why it is not offered (null when it is), and when access ends (only while the setting is on).
+  let renewalNote: string | null = null;
+  let endsAt: string | null = null;
+  if (ready) {
+    const session = await getAdultSession();
+    if (session.status !== "authenticated") redirect(`/sign-in?next=${encodeURIComponent(`/checkout/${params.tier}`)}`);
+    // Already a member, refunded or a payment under way: no second checkout is offered (KW-A9).
+    if (params.tier === "system") standing = await purchaseStanding(session.user);
+    else {
+      const user = session.user; endsAt = user.accessEndsAt ?? null;
+      if (!user.hasPaidPurchase) {
+        standing = await purchaseStanding(user);
+        if (standing === "none") renewalNote = "Renewal is for an account that already has the membership.";
+      } else if (!endsAt) renewalNote = "This membership does not end, so there is nothing to renew.";
+      else if (!renewalOpen(endsAt)) {
+        renewalNote = `Your membership runs until ${endDateWords(endsAt)}. Renewal opens ${RENEWAL_WINDOW_DAYS} days before that date.`;
+      }
+    }
+  }
+  const available = ready && standing === "none" && !renewalNote;
+  const refused = searchParams?.refused === "1";
+  const renewalStart = endsAt && available ? (accessOpen(endsAt)
+    ? `Your membership runs until ${endDateWords(endsAt)}. The new period starts on that date.`
+    : `Your membership ended on ${endDateWords(endsAt)}. The new period starts when you pay.`) : null;
+  const lede = standing !== "none" ? STANDING_WORDS[standing]
+    : renewalNote ? renewalNote
+    // A refusal while the sale is closed is not a passing fault, so it does not say to try again (KW-STAGE-END N3).
+    : refused && ready ? "We could not start checkout just now. Nothing was charged. Please try again in a few minutes."
+    : refused ? "Checkout is not open yet, so nothing was charged. It opens when the details below are ready."
+    : available ? ((local || billing?.mode === "test") ? "Test mode. No real money is taken." : "Continue to payment for your household membership.")
+    : "Checkout is unavailable while service configuration and launch terms are being checked. This preview does not take payment.";
+
+  return (
+    <>
+      <SiteHeader descriptor="Checkout" />
+      <main>
+        <section className="page-hero">
+          <div className="container narrow">
+            <p className="eyebrow">Checkout setup</p>
+            <h1 className="page-title">{config.label} checkout</h1>
+            <p className="page-lede" role={standing !== "none" || renewalNote || refused ? "status" : undefined}>{lede}</p>
+            <div className="trust-rail">
+              <span className="chip chip-green">{config.price}</span>
+              <span className="chip">Sign-in required</span>
+              <span className="chip chip-copper">18+ parent/carer confirmation required</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="container narrow">
+            {standing !== "none" || renewalNote ? <article className="card" data-standing={standing !== "none" ? standing : "renewal-closed"}>
+              <h2>{config.label}</h2>
+              {standing === "refunded" && <RefundedHelp />}
+              <p>
+                {standing === "member" ? <Link className="button button-primary" href="/library/first-phone">Go to your set-up steps</Link>
+                  : standing === "ended" ? <Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link>
+                  : <Link className="button button-primary" href="/account">Go to your account</Link>}
+                {" "}<Link className="button button-secondary" href="/">Back to the home page</Link>
+              </p>
+            </article> : <article className="card">
+              <h2>{available ? "Your membership" : "Before this goes live"}</h2>
+              <p>{config.note}</p>
+              {renewalStart && <p data-renewal-start>{renewalStart}</p>}
+              {available ? <>
+                <p>{offer.refund}</p>
+                <p className="fine">{offer.boundary}. If you have a current concern, contact{" "}
+                  {concernLinks.map((link, index) => <span key={link.href}>
+                    {index > 0 && " or "}<a href={link.href} rel="noopener noreferrer">{link.label}</a>
+                  </span>)}.
+                </p>
+                <p>By continuing you agree to the <Link href="/terms">terms</Link>. Read our <Link href="/privacy">privacy notice</Link>.</p>
+              </> : <p>
+                Tax treatment, renewal method, cancellation and refund terms need
+                approval before checkout can open. A configured payment link alone
+                cannot enable payment or grant access.
+              </p>}
+              <p className="fine">
+                Do not collect child names, school details, screenshots, messages,
+                account handles or incident details in the payment flow.
+              </p>
+              {available && <form action={local ? "/api/billing/local" : "/api/billing/checkout"} method="post">
+                <input type="hidden" name={local ? "action" : "tier"} value={local ? "start" : params.tier} />
+                <button className="button button-primary" type="submit">{(local || billing?.mode === "test") ? "Continue to test checkout" : "Continue to checkout"}</button>
+              </form>}
+              <p style={{ marginTop: 24 }}>
+                <Link className="button button-primary" href="/pricing">
+                  Back to pricing
+                </Link>{" "}
+                <Link className="button button-secondary" href="/start">
+                  Answer the questions first, free
+                </Link>
+              </p>
+            </article>}
+          </div>
+        </section>
+      </main>
+      <SiteFooter
+        note={ready ? `${brand.name} household membership.` : `${brand.name} live checkout is unavailable. Test-mode payments do not establish live fulfilment.`}
+      />
+    </>
+  );
+}

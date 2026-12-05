@@ -1,0 +1,30 @@
+"use client";
+import React from "react";
+import { useMember } from "../lib/member/browser";
+import type { Conversation, MemberSchema } from "../lib/member/types";
+
+export function MemberPractice({ conversation, schema }: { conversation: Conversation; schema: MemberSchema }) {
+  const { state, ready, update, message } = useMember(schema);
+  const selected = state.practice[conversation.id];
+  return <MemberPracticeView conversation={conversation} selected={selected} ready={ready} message={message}
+    onChoose={(branch) => update((current) => ({ ...current, practice: { ...current.practice, [conversation.id]: branch } }))} />;
+}
+export function MemberPracticeView({ conversation, selected, ready = true, message = "", onChoose }: {
+  conversation: Conversation; selected?: string; ready?: boolean; message?: string; onChoose: (branch: string) => void;
+}) {
+  const branch = selected === undefined ? null : conversation.choices[Number(selected)];
+  return <>
+    <p>Fictional practice for an adult. There is no score or single right opening.</p>
+    <p>{conversation.situation}</p>
+    <fieldset disabled={!ready} style={{ minWidth: 0 }}><legend>Choose an opening to explore</legend>
+      {conversation.choices.map((choice, index) => <label key={index} style={{ display: "block", padding: "1rem 0" }}>
+        <input type="radio" name="opening" checked={selected === String(index)} onChange={() => onChoose(String(index))} /> {choice.opening}
+      </label>)}
+    </fieldset>
+    {branch && <section aria-live="polite"><h2>A fictional reply</h2><p>{branch.reply}</p><h3>Why this opening may help</h3><p>{branch.why}</p>
+      <h3>A possible next line</h3><p>{branch.followUp}</p><h3>Try next</h3><p>{conversation.nextStep}</p></section>}
+    <p role="status">{message}</p>
+    <p>Prepared 12 November 2026. Source: {conversation.source}</p>
+    <p><a href="/library/practice">Choose another situation</a> · <a href="/library/household">Download or restore your choices</a></p>
+  </>;
+}

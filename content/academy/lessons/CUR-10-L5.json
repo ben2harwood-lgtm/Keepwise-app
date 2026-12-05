@@ -1,0 +1,127 @@
+{
+  "content": {
+    "id": "CUR-10-L5",
+    "version": 1,
+    "track": 10,
+    "title": "Practise a boundary around sensitive material",
+    "locale": "en-GB",
+    "variant": "teen",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "practise-no-collection"
+    ],
+    "behaviours": [
+      "Practise a supportive line that does not ask to see, collect or send material."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Examples for ages 14–17. Bands are coarse labels for editorial review.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-10-l5-teen-basis",
+        "sources": [
+          {
+            "id": "SRC-10-NSPCC-LISTENING",
+            "version": 1
+          },
+          {
+            "id": "SRC-10-UKCIS-BULLYING",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "practise-no-collection",
+        "caseId": "cur-10-l5-practice",
+        "rationale": "Practise a supportive line that does not ask to see, collect or send material.",
+        "acceptedAlternatives": [
+          "Offer company.",
+          "Pause or choose the neutral paper exercise."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing.",
+      "Blocked specialist passage: all threat assessment, legal duties, actions on images or messages, evidence handling and removal or reporting steps are omitted pending safeguarding and legal review."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-10-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "This rehearsal names pressure about a private image and contains only words. You can skip it and use the fictional club poll exercise instead.",
+    "In this activity, useful support can start with offering company. The image and message are outside the exercise."
+  ],
+  "do": [
+    "Try ‘I’m glad you asked. I can sit with you while you think about who could help.’",
+    "Choose the neutral exercise or end the practice at any point."
+  ],
+  "output": "Practise a supportive line that does not ask to see, collect or send material.",
+  "examples": [
+    {
+      "objectiveId": "practise-no-collection",
+      "example": "A fictional friend says someone is putting pressure on them about a private image. The friend asks if somebody can be with them.",
+      "feedback": "The reply offers presence. Collecting or sending material would change who has it, so the exercise leaves it out. Specialist decisions sit outside this activity."
+    }
+  ],
+  "activity": "Choose a reply in words without asking to see or receive anything.",
+  "feedback": "The reply offers presence. Collecting or sending material would change who has it, so the exercise leaves it out. Specialist decisions sit outside this activity.",
+  "actionId": null,
+  "missionId": "MIS-10-B",
+  "transcript": "Practise a boundary around sensitive material\n\nUse the made-up example. You can pause or pass.\n\nThis rehearsal names pressure about a private image and contains only words. You can skip it and use the fictional club poll exercise instead.\n\nIn this activity, useful support can start with offering company. The image and message are outside the exercise.\n\nA fictional friend says someone is putting pressure on them about a private image. The friend asks if somebody can be with them.\n\nChoose a reply in words without asking to see or receive anything.\n\nTry ‘I’m glad you asked. I can sit with you while you think about who could help.’\n\nChoose the neutral exercise or end the practice at any point.\n\nThe reply offers presence. Collecting or sending material would change who has it, so the exercise leaves it out. Specialist decisions sit outside this activity.\n\nPractise a supportive line that does not ask to see, collect or send material.",
+  "print": "Practise a boundary around sensitive material\n\nUse the made-up example. You can pause or pass.\n\nThis rehearsal names pressure about a private image and contains only words. You can skip it and use the fictional club poll exercise instead.\n\nIn this activity, useful support can start with offering company. The image and message are outside the exercise.\n\nA fictional friend says someone is putting pressure on them about a private image. The friend asks if somebody can be with them.\n\nChoose a reply in words without asking to see or receive anything.\n\nTry ‘I’m glad you asked. I can sit with you while you think about who could help.’\n\nChoose the neutral exercise or end the practice at any point.\n\nThe reply offers presence. Collecting or sending material would change who has it, so the exercise leaves it out. Specialist decisions sit outside this activity.\n\nPractise a supportive line that does not ask to see, collect or send material."
+}

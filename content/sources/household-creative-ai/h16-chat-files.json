@@ -1,0 +1,28 @@
+{
+  "id": "h16-chat-files",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "saved-library-files-separate"
+  ],
+  "url": "https://help.openai.com/en/articles/20001052-using-library-to-manage-files-in-chatgpt",
+  "supportingSection": "Delete saved files; Restore files or delete them permanently",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "00e1bb762c8f11824ffd44b7e2f274e54a10ed122fa6360f79924f1073ac7a98",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary factual reference. No copied passage."
+}

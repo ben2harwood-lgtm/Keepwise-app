@@ -1,0 +1,28 @@
+{
+  "id": "h3-trading-standards-price",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "offer-price-check"
+  ],
+  "url": "https://www.staffordshire.gov.uk/newsroom/2026/shoppers-urged-pause-and-check-buying-black-friday-deals",
+  "supportingSection": "Trading Standards tips for safe shopping: compare prices with established retailers and go directly to the retailer’s official website or app.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-11-20",
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "878e35df7c810b3b9f5b95d07debc427d366bfb4f4bf558641fc029df147c816",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No copied passage."
+}

@@ -1,0 +1,121 @@
+{
+  "content": {
+    "id": "MIS-05-B",
+    "version": 1,
+    "track": 5,
+    "title": "Rehearse finding a second perspective",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "held",
+    "replacement": null,
+    "objectiveIds": [
+      "find-independent-support-for-a-choice"
+    ],
+    "behaviours": [
+      "One separate source or support choice, with the imaginary payment decision left open."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-05-L4",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed one choice using a made-up example.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult practice. Use the printed text or read it aloud at your own pace.",
+          "Pause, skip, point to an answer, read silently or stop. Use only the example supplied."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "mis-05-b-adult-basis",
+        "sources": [
+          {
+            "id": "SRC-05-STOP-THINK-FRAUD",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "find-independent-support-for-a-choice",
+        "caseId": "mis-05-b-practice",
+        "rationale": "One separate source or support choice, with the imaginary payment decision left open.",
+        "acceptedAlternatives": [
+          "Read the two choices aloud or use the neutral example of checking why a club meeting moved.",
+          "Say ‘I’ll keep the story open’ and skip to the end.",
+          "Point to the line or rehearse it silently."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "A7 and G-REVIEWER. Named safeguarding, subject and education review of the exact wording and audience is pending. Child-safety wording needs two independent checks.",
+      "Family rehearsal only. School or group delivery needs a separate approved safeguarding, education, privacy, accessibility and facilitator review.",
+      "Local finite practice with fictional situations. No account, personal response capture, incident intake, reporting or sharing.",
+      "Adult-only. Recovery, real payment decisions and financial or legal procedures are omitted."
+    ],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Revisit on source, support-route, wording or audience change and before any publication review.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the practice to end it. The record asks for no answers, incident data or retained progress.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "mis-05-b-rehearse",
+  "steps": [
+    {
+      "id": "choose",
+      "instruction": "In the fictional payment request, choose what you want to check: the story, or your own reaction to the request.",
+      "alternative": "Read the two choices aloud or use the neutral example of checking why a club meeting moved."
+    },
+    {
+      "id": "compare",
+      "instruction": "Choose between the made-up operator’s public information and asking a trusted person for a second perspective. Say which of those could answer your question.",
+      "alternative": "Say ‘I’ll keep the story open’ and skip to the end."
+    },
+    {
+      "id": "rehearse",
+      "instruction": "Practise the stop. Read ‘I can set the payment aside while I think. The story and the decision can stay open.’",
+      "alternative": "Point to the line or rehearse it silently."
+    }
+  ],
+  "expectedOutput": "One separate source or support choice, with the imaginary payment decision left open.",
+  "safeStop": "Stop before any payment, account or contact action. The entire exercise can be done offline.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Use only the fictional example. Speak or point to a ready-made choice. Keep no stories, names, school details, messages, images or answers in the activity."
+}

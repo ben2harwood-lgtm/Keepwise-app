@@ -1,0 +1,184 @@
+{
+  "content": {
+    "id": "CUR-07-L5",
+    "version": 1,
+    "track": 7,
+    "title": "Set up the supported Mac filter",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "T07-mac-scoped-setup"
+    ],
+    "behaviours": [
+      "Confirm ownership, active Wi-Fi service, supported build and preset.",
+      "Keep a private record of prior settings and identify the restoration route.",
+      "Recognise that applying a setting is an adult-confirmed action."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "An adult can prepare a reversible setup and distinguish a setup tick from the later technical observation.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "macos",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult-owned unmanaged Mac, supported current macOS build, home Wi-Fi, Cloudflare Families malware preset.",
+          "Mac system-resolver IPv4 only. Browsers, IPv6, VPNs, router and other devices are outside the observation.",
+          "Exact supported builds await the adapter and real Mac evidence. No version is asserted here."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "mac-dns-one-service",
+        "sources": [
+          {
+            "id": "SRC-07-CLOUDFLARE-MAC",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "mac-dns-restore-preparation",
+        "sources": [
+          {
+            "id": "SRC-07-CLOUDFLARE-MAC",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "filtered-preset-differs",
+        "sources": [
+          {
+            "id": "SRC-07-CLOUDFLARE-PRESET",
+            "version": 1
+          },
+          {
+            "id": "SRC-07-CLOUDFLARE-MAC",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "provider-documents-test-and-signature",
+        "sources": [
+          {
+            "id": "SRC-07-CLOUDFLARE-PRESET",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "track-07-manual-choice",
+        "version": 1
+      },
+      "inputs": [
+        "learner-role",
+        "adult-ownership",
+        "platform",
+        "approved-adapter",
+        "home-wi-fi"
+      ],
+      "rationale": "Adult-only pilot preparation for the supported malware DNS preset on one unmanaged Mac.",
+      "fallback": "If any condition is uncertain, use the fictional setup card or read the vendor guide. Leave settings as they are and record no observation."
+    },
+    "assessments": [
+      {
+        "objectiveId": "T07-mac-scoped-setup",
+        "caseId": "T07-mac-scope",
+        "rationale": "An adult-owned supported Mac, its active home Wi-Fi service and a reversible configuration are prerequisites. A tick gives no measured result.",
+        "acceptedAlternatives": [
+          "Confirm scope and the previous settings before proceeding.",
+          "Practise with the card while the validated adapter or rollback path is unavailable."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "Keep out of customer delivery until required subject, education, privacy, accessibility and publication reviews and release decisions are recorded.",
+      "G-MAC and G-ADULTS remain open. Require the supported build and adapter matrix, real Mac run evidence and adult comprehension before pilot use."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck before pilot and after a macOS, adapter, provider, receipt or known route change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear this learning session to discard choices. Keep separate any copy you explicitly export. Delete exported files on the device where you saved them.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "cloudflare-mac-help",
+        "url": "https://developers.cloudflare.com/1.1.1.1/setup/macos/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Use Cloudflare's macOS documentation for the pilot's malware-only IPv4 preset on the active home Wi-Fi service.",
+        "free": true
+      },
+      {
+        "id": "cloudflare-preset-help",
+        "url": "https://developers.cloudflare.com/1.1.1.1/setup/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Read the provider's preset documentation. The approved check uses fixed harmless addresses defined outside this lesson.",
+        "free": true
+      }
+    ]
+  },
+  "understand": [
+    "DNS is the name lookup your computer uses to find an internet address. This pilot uses the malware-blocking preset of Cloudflare Families. Cloudflare also offers a standard resolver without that preset. The broader preset adds another category that this pilot does not test.",
+    "This setup is for one personally owned, unmanaged Mac on home Wi-Fi, with a macOS build supported by the adapter. Check the published pilot support list before anything changes. If there is no supported entry, keep to practice. Managed Macs belong with their administrator. Leave routers, other devices and other network services alone.",
+    "Cloudflare's macOS documentation locates DNS in System Settings, then Network, the active Wi-Fi service, Details, and DNS. Before any change, privately note how you would return this service to its previous state. Keep any previous manual entries outside the lesson and distinguish them from an automatic configuration.",
+    "For an authorised pilot session, use the provider's Mac documentation at the malware-blocking IPv4 choice for Families. Review the intended entries for that active service before applying them. Keep a clear way back to the previous configuration. Leave IPv6, browsers and VPN or privacy settings alone. Stop if the Mac shows unexpected existing settings, a managed restriction or a different service.",
+    "If connectivity changes after setup, stop the check. Return to DNS for that same Wi-Fi service. Use the prior configuration you noted and the official guidance to remove the entries you added and restore the earlier manual or automatic setting. If the earlier state cannot be identified or restored, pause and use the provider's help."
+  ],
+  "do": [
+    "Rehearse the choices on the fictional card. In an authorised session, apply at most the one supported change using the official macOS and provider instructions. Keep your previous configuration private.",
+    "Mark the setup step ‘Marked complete by you’ only if you applied it. If the check becomes available for this exact build and service, use the Repeatable Mac set-up check to obtain a separate dated observation."
+  ],
+  "output": "One declared scope and rollback choice. A real setup tick records only the adult's action.",
+  "examples": [
+    {
+      "objectiveId": "T07-mac-scoped-setup",
+      "example": "A fictional checklist is marked done for Wi-Fi, and another device joins the same router. What can the tick show?",
+      "feedback": "It shows that the adult marked the Wi-Fi setup step complete on their Mac. The other device needs its own supported evidence."
+    },
+    {
+      "objectiveId": "T07-mac-scoped-setup",
+      "example": "A fictional Mac is using a managed network profile and the previous state is unclear. What would you do?",
+      "feedback": "Leave settings alone. Use the paper walkthrough or ask the administrator about the managed device."
+    }
+  ],
+  "activity": "Pick one fictional situation to explain. Your choices are a supported home Wi-Fi service, a managed profile or an unknown connection. Say when you would stop. For the supported case, describe what you would keep privately before applying the preset.",
+  "feedback": "Good preparation includes a way back. If you switched the wrong service in the example, identify the active service before doing anything. Leave an uncertain setup open. The check needs its own evidence.",
+  "actionId": null,
+  "missionId": "MIS-07-A",
+  "transcript": "Set up the supported Mac filter.\n\nDNS is the name lookup your computer uses to find an internet address. This pilot uses the malware-blocking preset of Cloudflare Families. Cloudflare also offers a standard resolver without that preset. The broader preset adds another category that this pilot does not test.\n\nThis setup is for one personally owned, unmanaged Mac on home Wi-Fi, with a macOS build supported by the adapter. Check the published pilot support list before anything changes. If there is no supported entry, keep to practice. Managed Macs belong with their administrator. Leave routers, other devices and other network services alone.\n\nCloudflare's macOS documentation locates DNS in System Settings, then Network, the active Wi-Fi service, Details, and DNS. Before any change, privately note how you would return this service to its previous state. Keep any previous manual entries outside the lesson and distinguish them from an automatic configuration.\n\nFor an authorised pilot session, use the provider's Mac documentation at the malware-blocking IPv4 choice for Families. Review the intended entries for that active service before applying them. Keep a clear way back to the previous configuration. Leave IPv6, browsers and VPN or privacy settings alone. Stop if the Mac shows unexpected existing settings, a managed restriction or a different service.\n\nIf connectivity changes after setup, stop the check. Return to DNS for that same Wi-Fi service. Use the prior configuration you noted and the official guidance to remove the entries you added and restore the earlier manual or automatic setting. If the earlier state cannot be identified or restored, pause and use the provider's help.\n\nDecide.\n\nA fictional checklist is marked done for Wi-Fi, and another device joins the same router. What can the tick show?\n\nA fictional Mac is using a managed network profile and the previous state is unclear. What would you do?\n\nPick one fictional situation to explain. Your choices are a supported home Wi-Fi service, a managed profile or an unknown connection. Say when you would stop. For the supported case, describe what you would keep privately before applying the preset.\n\nFeedback.\n\nIt shows that the adult marked the Wi-Fi setup step complete on their Mac. The other device needs its own supported evidence.\n\nLeave settings alone. Use the paper walkthrough or ask the administrator about the managed device.\n\nGood preparation includes a way back. If you switched the wrong service in the example, identify the active service before doing anything. Leave an uncertain setup open. The check needs its own evidence.\n\nTry one practical step.\n\nRehearse the choices on the fictional card. In an authorised session, apply at most the one supported change using the official macOS and provider instructions. Keep your previous configuration private.\n\nMark the setup step ‘Marked complete by you’ only if you applied it. If the check becomes available for this exact build and service, use the Repeatable Mac set-up check to obtain a separate dated observation.\n\nYour output. One declared scope and rollback choice. A real setup tick records only the adult's action.",
+  "print": "Set up the supported Mac filter · CUR-07-L5 v1 · Draft dated 27 November 2026\n\nPrepare. One adult-owned unmanaged Mac, a build listed by the pilot and its active home Wi-Fi service. Cloudflare's Mac guide names the Families malware-blocking IPv4 choice. Use the official guide and keep prior settings privately. Stop if the scope or restoration path is unclear.\n\nPractice. A managed Mac or an unknown service is a stop. A dated setup tick means ‘Marked complete by you’.\n\nNext step. Use the separate set-up check for an observation only within the supported pilot. Use the current version of the academy lesson for guidance and corrections."
+}

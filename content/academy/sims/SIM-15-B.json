@@ -1,0 +1,170 @@
+{
+  "content": {
+    "id": "SIM-15-B",
+    "track": 15,
+    "version": 1,
+    "title": "The usual household organiser is unavailable",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "respect-stand-in-task-authority"
+    ],
+    "behaviours": [
+      "Complete a harmless task from a scoped handover or defer it when required authority is missing."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You chose a next step for a fictional situation and saw the reason and what remains open.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Household digital resilience. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "keep-sign-in-secrets-private",
+        "sources": [
+          {
+            "id": "SRC-15-NCSC-ACCESS",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "respect-stand-in-task-authority",
+        "caseId": "puzzle-sheet-handover",
+        "rationale": "The one-afternoon handover covers the printed sheet. The guest setting is a new decision.",
+        "acceptedAlternatives": [
+          "Use the printed alternative",
+          "Pause if the agreed task cannot be done"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "prompt": "The household organiser is temporarily away. They left a short handover: set out the printed puzzle sheet for the afternoon, then put it away. An online puzzle version asks for the organiser’s code. What do you choose?",
+      "choices": [
+        {
+          "id": "paper",
+          "text": "Use the printed sheet within the agreed handover",
+          "feedback": "The printed sheet meets the aim and falls within the one-afternoon handover.",
+          "nextNodeId": "next",
+          "rationale": "The task can be completed within the available authority.",
+          "kind": "preferred"
+        },
+        {
+          "id": "ask-code",
+          "text": "Ask someone to send the organiser’s code",
+          "feedback": "Keep the code private. A code gives access beyond putting out a puzzle. Return to the printed copy or ask the organiser about another option later.",
+          "nextNodeId": "next",
+          "rationale": "Sharing access credentials would widen access beyond the agreed task.",
+          "kind": "repair"
+        },
+        {
+          "id": "wait",
+          "text": "Pause and ask the organiser when they are available",
+          "feedback": "Waiting is reasonable if the planned option no longer fits what was agreed.",
+          "nextNodeId": "next",
+          "rationale": "Temporary absence alone creates no new authority.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "next",
+      "prompt": "The online option offers to make the guest permanently able to change settings. The printed task is already available. What do you do about the offer?",
+      "choices": [
+        {
+          "id": "scope",
+          "text": "Leave the settings alone and complete the printed task",
+          "feedback": "The handover ends after the activity. The new request belongs to the account owner or someone with separate authority.",
+          "nextNodeId": "done",
+          "rationale": "The harmless task can finish while the access change remains outside scope.",
+          "kind": "preferred"
+        },
+        {
+          "id": "defer",
+          "text": "Defer the online option because the authority is unclear",
+          "feedback": "Record only “ask the owner later”. Keep credentials and speculative reasons out of the note.",
+          "nextNodeId": "unclear",
+          "rationale": "Missing authority is a reason to defer.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "done",
+      "prompt": "Practice complete",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You used the short, time-limited handover and ended it with the printed task.",
+      "assetIds": []
+    },
+    {
+      "id": "unclear",
+      "prompt": "Question still open",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "Authority for the online action is still open. The account and credentials stay with the owner.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "done",
+    "unclear"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": "This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time."
+}

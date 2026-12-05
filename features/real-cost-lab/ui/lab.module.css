@@ -1,0 +1,46 @@
+.panel {
+  margin-block: 1.5rem;
+}
+
+.group {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  min-inline-size: 0;
+  margin-block: 1rem;
+}
+
+.group legend {
+  font-weight: 600;
+}
+
+.result {
+  margin-block: 1rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 0.2rem solid currentColor;
+}
+
+.result p, .entries p {
+  margin-block: 0.5rem;
+}
+
+.entries {
+  padding-inline-start: 1.5rem;
+}
+
+.entry {
+  margin-block: 1rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.entry summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: 0.65rem;
+}
+
+.statusControl {
+  display: block;
+  max-inline-size: 24rem;
+}

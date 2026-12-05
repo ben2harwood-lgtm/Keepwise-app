@@ -1,0 +1,31 @@
+{
+  "id": "SRC-04-TERMS",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-offer-terms"
+  ],
+  "url": "https://www.gov.uk/online-and-distance-selling-for-businesses/online-selling#before-an-order-is-placed",
+  "supportingSection": "GOV.UK · Online and distance selling: Online selling — Before an order is placed (total price, delivery costs, optional extras, minimum term and ending rolling contracts). Used for questions to ask, with no statement of legal entitlement.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Terms-reading prompts only. Legal obligations, scope exceptions and remedies are outside this track."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "2caf39de58e8305185b8db06c417e2960ceaf6f173c31c8a69d8a4807bd49317",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

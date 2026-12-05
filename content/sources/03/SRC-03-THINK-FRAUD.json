@@ -1,0 +1,31 @@
+{
+  "id": "SRC-03-THINK-FRAUD",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "MEDIA-CHECK-VOICE-REQUEST-INDEPENDENTLY",
+    "MEDIA-HOUSEHOLD-PHRASE-IS-OPTIONAL"
+  ],
+  "url": "https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/how-to-spot-phone-fraud/",
+  "supportingSection": "UK Government Stop! Think Fraud. Artificial intelligence voice cloning and How to protect yourself from phone fraud.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "browser",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "Course uses only the general pause, known-contact and phrase guidance. The routine does not address reporting or recovery."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "e3007c66ebf240c36de5a1825cd7c0843a29f5c7422247a87347b1a91d6f4023",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "UK government campaign linked as a reference. No source assets reproduced."
+}

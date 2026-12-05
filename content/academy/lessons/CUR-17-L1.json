@@ -1,0 +1,108 @@
+{
+  "content": {
+    "id": "CUR-17-L1",
+    "version": 1,
+    "track": 17,
+    "title": "Convert fictional game currency and bundles into ordinary totals",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-17-l1-objective"
+    ],
+    "behaviours": [
+      "Convert fictional game currency and bundles into ordinary totals."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "I worked through the fictional exercise and can explain what I would check next.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "fictional-practice",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Fictional shop prices in pounds. No purchase or live offer."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "epic-payment-scope",
+        "sources": [
+          {
+            "id": "src-epic-payment-scope",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-17-l1-objective",
+        "caseId": "practice-cur-17-l1",
+        "rationale": "At one pack rate, the equivalent value of the coins spent and the amount paid at checkout can differ. Starting balance and bundle combinations determine the cash outlay.",
+        "acceptedAlternatives": [
+          "List the feasible bundle combinations and compare them.",
+          "Defer the purchase when the available packs or approval route are unclear."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-01-27",
+    "reviewTrigger": "Revisit if billing routes, game purchase controls or the cited price guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Put the amount in pounds before deciding. At a rate of 1,000 tokens for £10, a 250-token item represents £2.50 of that pack. Starting from zero, the smallest pack in that example still costs £10 and leaves 750 tokens after the item.",
+    "For a requested item, subtract the usable coins already held, then compare the prices of bundle combinations that cover the shortfall. A spending rule can include who approves the purchase and a choice to spend nothing.",
+    "A payment approval can depend on which shop takes the money and whether the transaction uses real money or an in-game balance. Epic, for example, distinguishes its own payments from other stores and from spending in-game currency."
+  ],
+  "do": [
+    "Write down the item price in tokens, the starting balance and the offered packs in pounds.",
+    "Work out the top-up needed and compare the cheapest adequate combinations. Record what leaves the wallet and what tokens remain.",
+    "If this were a real purchase, the adult buying would check which store takes payment and whether its controls cover that transaction."
+  ],
+  "output": "A cash outlay, leftover-token figure and an optional approval rule.",
+  "examples": [
+    {
+      "objectiveId": "cur-17-l1-objective",
+      "example": "A fictional item costs 650 tokens. You have 100 tokens. Packs contain 300 for £3 or 700 for £6.50. The shop allows repeat packs and there are no fees.",
+      "feedback": "You need 550 tokens. Two 300-token packs cost £6, less than £6.50 for one 700-token pack. Starting with 100 and adding 600 leaves 50 after spending 650."
+    }
+  ],
+  "activity": "Use the same shop with a balance of 400 tokens. What is the smallest cash outlay and what is left? Try a new fictional pack later and keep the same method.",
+  "feedback": "You need 250 more tokens, so one 300-token pack costs £3 and leaves 50 tokens. With a balance already covering the item, no top-up would be needed under these rules.",
+  "actionId": null,
+  "missionId": "MIS-17-A",
+  "transcript": "Convert fictional game currency and bundles into ordinary totals\n\nPut the amount in pounds before deciding. At a rate of 1,000 tokens for £10, a 250-token item represents £2.50 of that pack. Starting from zero, the smallest pack in that example still costs £10 and leaves 750 tokens after the item.\n\nFor a requested item, subtract the usable coins already held, then compare the prices of bundle combinations that cover the shortfall. A spending rule can include who approves the purchase and a choice to spend nothing.\n\nA payment approval can depend on which shop takes the money and whether the transaction uses real money or an in-game balance. Epic, for example, distinguishes its own payments from other stores and from spending in-game currency.\n\nWorked example. A fictional item costs 650 tokens. You have 100 tokens. Packs contain 300 for £3 or 700 for £6.50. The shop allows repeat packs and there are no fees.\n\nYou need 550 tokens. Two 300-token packs cost £6, less than £6.50 for one 700-token pack. Starting with 100 and adding 600 leaves 50 after spending 650.\n\nTry it.\n\nWrite down the item price in tokens, the starting balance and the offered packs in pounds.\n\nWork out the top-up needed and compare the cheapest adequate combinations. Record what leaves the wallet and what tokens remain.\n\nIf this were a real purchase, the adult buying would check which store takes payment and whether its controls cover that transaction.\n\nUse the same shop with a balance of 400 tokens. What is the smallest cash outlay and what is left? Try a new fictional pack later and keep the same method.\n\nFeedback. You need 250 more tokens, so one 300-token pack costs £3 and leaves 50 tokens. With a balance already covering the item, no top-up would be needed under these rules.\n\nA cash outlay, leftover-token figure and an optional approval rule.",
+  "print": "Convert fictional game currency and bundles into ordinary totals\n\nPut the amount in pounds before deciding. At a rate of 1,000 tokens for £10, a 250-token item represents £2.50 of that pack. Starting from zero, the smallest pack in that example still costs £10 and leaves 750 tokens after the item.\n\nFor a requested item, subtract the usable coins already held, then compare the prices of bundle combinations that cover the shortfall. A spending rule can include who approves the purchase and a choice to spend nothing.\n\nA payment approval can depend on which shop takes the money and whether the transaction uses real money or an in-game balance. Epic, for example, distinguishes its own payments from other stores and from spending in-game currency.\n\nWorked example. A fictional item costs 650 tokens. You have 100 tokens. Packs contain 300 for £3 or 700 for £6.50. The shop allows repeat packs and there are no fees.\n\nYou need 550 tokens. Two 300-token packs cost £6, less than £6.50 for one 700-token pack. Starting with 100 and adding 600 leaves 50 after spending 650.\n\nTry it.\n\n1. Write down the item price in tokens, the starting balance and the offered packs in pounds.\n\n2. Work out the top-up needed and compare the cheapest adequate combinations. Record what leaves the wallet and what tokens remain.\n\n3. If this were a real purchase, the adult buying would check which store takes payment and whether its controls cover that transaction.\n\nUse the same shop with a balance of 400 tokens. What is the smallest cash outlay and what is left? Try a new fictional pack later and keep the same method.\n\nFeedback. You need 250 more tokens, so one 300-token pack costs £3 and leaves 50 tokens. With a balance already covering the item, no top-up would be needed under these rules.\n\nWhat you can keep. A cash outlay, leftover-token figure and an optional approval rule."
+}

@@ -1,0 +1,21 @@
+{
+  "capabilityId": "KW117",
+  "lab": 14,
+  "version": 1,
+  "locale": "en-GB",
+  "variant": "pre-teen",
+  "ageBands": ["11-12"],
+  "status": "held",
+  "holds": ["A7 child version. G-REVIEWER requires competent safeguarding and age-appropriate education review."],
+  "reviews": [],
+  "practice": {
+    "prompt": "A pretend character app helps Drew invent names for a story. It says only the character really understands the story and offers more time in a paid tier. Drew wonders whether to keep going.",
+    "choices": [
+      {"text": "Start the paid tier to keep the character happy", "feedback": "The character's words are part of the app. Drew can stop the chat and leave the paid decision open."},
+      {"text": "Keep the useful name idea, close the chat and ask an adult to look at the paid prompt", "feedback": "Drew can keep creating and get another view without sharing the chat or opening the upgrade."}
+    ],
+    "freshExample": "A fictional art app sends a reminder saying it misses Drew. Drew can leave the reminder unanswered and ask someone trusted how to change notifications.",
+    "boundary": "Choose one creative task before opening the app.",
+    "exit": "Close the chat, leave paid features off and discuss the next step with a trusted adult."
+  }
+}

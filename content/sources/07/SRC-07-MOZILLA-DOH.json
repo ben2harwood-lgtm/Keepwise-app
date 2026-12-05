@@ -1,0 +1,31 @@
+{
+  "id": "SRC-07-MOZILLA-DOH",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "browser-may-use-other-dns"
+  ],
+  "url": "https://support.mozilla.org/en-US/kb/firefox-dns-over-https",
+  "supportingSection": "Risks. About our rollout of DNS over HTTPS. Opt-out (lines 119–137). Browser DNS over HTTPS can use a different resolver. Fallback and policy can affect what is used.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-10-01",
+  "applicability": [
+    {
+      "platform": "firefox",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Browser DNS behaviour only. Browser testing is outside the Mac system-resolver method."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance consulted for factual reference. Original paraphrase only. No provider text or media licensed for reuse by this record.",
+  "contentHash": "c586a4e1d94fd6c98fe55fa671f9e053a6efbdfab5a0200ff78e7e1da517f100"
+}

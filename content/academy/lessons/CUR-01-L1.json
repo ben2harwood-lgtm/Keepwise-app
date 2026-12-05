@@ -1,0 +1,121 @@
+{
+  "content": {
+    "id": "CUR-01-L1",
+    "track": 1,
+    "version": 1,
+    "title": "Use the internet with a purpose",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "purpose-and-information"
+    ],
+    "behaviours": [
+      "State a useful online goal as a specific outcome.",
+      "Select what must be known for that goal and leave unrelated personal details aside."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You chose a useful goal and the information it needs in a fictional exercise.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult self-directed learning. Participation and spoken responses are optional.",
+          "Use the fictional practice material. Pause, skip or leave at any point."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "goal-relevant-data",
+        "sources": [
+          {
+            "id": "SRC-01-DFE",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "positive-start",
+        "sources": [
+          {
+            "id": "SRC-01-NSPCC-TALK",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "purpose-and-information",
+        "caseId": "recipe-goal",
+        "rationale": "Finding a cooking time requires the food or recipe and relevant instructions.",
+        "acceptedAlternatives": [
+          "Use a cookbook at home.",
+          "Use the instructions on the pack."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Reopen when official guidance, supported scope or the activity changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard this learning session. Keep paper practice private or recycle it when finished.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Start with what you want to make, find or do. A useful goal has a finish you can describe, such as finding the cooking time for a dish.",
+    "Ask what information gets you to that finish. If a service asks for something extra, pause and decide whether a simpler route will do."
+  ],
+  "do": [
+    "Pick one useful household goal such as choosing a recipe, making a drawing or finding opening times.",
+    "Say what a finished result would look like. Point to one piece of information it needs.",
+    "Use the household starter map to choose one next action for that goal."
+  ],
+  "output": "A spoken goal and one relevant piece of information.",
+  "examples": [
+    {
+      "objectiveId": "purpose-and-information",
+      "example": "Finding the cooking time for a fictional lentil dish.",
+      "feedback": "The instructions for that dish are relevant. Checking which lentils it uses can narrow the answer. A home address adds nothing to this task."
+    }
+  ],
+  "activity": "You want a cooking time for a fictional lentil dish. Choose the useful information. Option A. The dish and cooking instructions. Option B. The dish and your home address. Option C. You need more detail about which lentils the recipe uses.",
+  "feedback": "A gives you a route to the information you need. C is useful when the type of lentil changes the answer. With B, pause at the address request and try the instructions on the pack or a cookbook.",
+  "actionId": null,
+  "missionId": "MIS-01-A",
+  "transcript": "Use the internet with a purpose\n\nWork through the example at your own pace. Answer aloud, point to an option, or think it through quietly. You can pause or skip.\n\nStart with what you want to make, find or do. A useful goal has a finish you can describe, such as finding the cooking time for a dish.\n\nAsk what information gets you to that finish. If a service asks for something extra, pause and decide whether a simpler route will do.\n\nTry this\n\nYou want a cooking time for a fictional lentil dish. Choose the useful information. Option A. The dish and cooking instructions. Option B. The dish and your home address. Option C. You need more detail about which lentils the recipe uses.\n\nPause to choose or pass.\n\nWhat the choices show\n\nA gives you a route to the information you need. C is useful when the type of lentil changes the answer. With B, pause at the address request and try the instructions on the pack or a cookbook.\n\nWorked example\n\nFinding the cooking time for a fictional lentil dish.\n\nThe instructions for that dish are relevant. Checking which lentils it uses can narrow the answer. A home address adds nothing to this task.\n\nTry one small action\n\nPick one useful household goal such as choosing a recipe, making a drawing or finding opening times.\n\nSay what a finished result would look like. Point to one piece of information it needs.\n\nUse the household starter map to choose one next action for that goal.\n\nA spoken goal and one relevant piece of information.\n\nAnother day\n\nOn another day, try the same questions with opening times or a bus timetable. Leave aside details the task can do without.",
+  "print": "Use the internet with a purpose\n\nWork through the example at your own pace. Answer aloud, point to an option, or think it through quietly. You can pause or skip.\n\nStart with what you want to make, find or do. A useful goal has a finish you can describe, such as finding the cooking time for a dish.\n\nAsk what information gets you to that finish. If a service asks for something extra, pause and decide whether a simpler route will do.\n\nTry this\n\nYou want a cooking time for a fictional lentil dish. Choose the useful information. Option A. The dish and cooking instructions. Option B. The dish and your home address. Option C. You need more detail about which lentils the recipe uses.\n\nSay, point to or think of your choice. You can pass.\n\nWhat the choices show\n\nA gives you a route to the information you need. C is useful when the type of lentil changes the answer. With B, pause at the address request and try the instructions on the pack or a cookbook.\n\nWorked example\n\nFinding the cooking time for a fictional lentil dish.\n\nThe instructions for that dish are relevant. Checking which lentils it uses can narrow the answer. A home address adds nothing to this task.\n\nTry one small action\n\nPick one useful household goal such as choosing a recipe, making a drawing or finding opening times.\n\nSay what a finished result would look like. Point to one piece of information it needs.\n\nUse the household starter map to choose one next action for that goal.\n\nA spoken goal and one relevant piece of information.\n\nAnother day\n\nOn another day, try the same questions with opening times or a bus timetable. Leave aside details the task can do without."
+}

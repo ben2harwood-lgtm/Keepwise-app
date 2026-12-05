@@ -1,0 +1,160 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { NextRequest } from "next/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
+const mocks = vi.hoisted(() => ({ session: vi.fn(), client: vi.fn(), verify: vi.fn(), db: vi.fn(), cookie: undefined as string | undefined }));
+vi.mock("../lib/auth/session", () => ({ getAdultSession: mocks.session, getAuthClient: mocks.client, verifyProviderIdentity: mocks.verify }));
+vi.mock("../lib/db", () => ({ getDb: mocks.db }));
+vi.mock("next/headers", () => ({ cookies: () => ({ get: () => mocks.cookie ? { value: mocks.cookie } : undefined }) }));
+import { POST } from "../app/auth/delete-account/route";
+import Page from "../app/account/delete/page";
+import { deleteProviderUser, eraseAccount, erasureReceipt, ERASURE_COOKIE, finishErasure, receiptHash } from "../lib/account-erasure";
+import { isLaunchPath } from "../lib/launch";
+const APP = "https://example.test";
+const SUBJECT = "00000000-0000-4000-8000-000000000001";
+const receipt = "a".repeat(64);
+let job: { subject: string | null } | null;
+let provider: ReturnType<typeof vi.fn>;
+let rpc: ReturnType<typeof vi.fn>;
+let db: SupabaseClient;
+let acknowledgementFails = false;
+const pendingIntent = { id: "server-intent", tier: "system", amount_pence: 7900, currency: "GBP",
+  price_id: "price_fixture", session_id: "cs_test_fixture", created_at: "2026-11-01T00:00:00Z", provider_context: null };
+let pending: (typeof pendingIntent)[];
+function request(body = "confirm=delete", origin: string | null = APP, cookie = "") {
+  return new NextRequest(`${APP}/auth/delete-account`, { method: "POST", body, headers: {
+    "content-type": "application/x-www-form-urlencoded", ...(origin ? { origin } : {}), cookie,
+  } });
+}
+beforeEach(() => {
+  vi.stubEnv("APP_URL", APP); vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "made-up-server-key");
+  acknowledgementFails = false;
+  pending = [];
+  job = { subject: SUBJECT }; mocks.cookie = undefined;
+  mocks.client.mockReturnValue({}); mocks.verify.mockResolvedValue({ id: SUBJECT });
+  provider = vi.fn().mockResolvedValue({ error: null }); rpc = vi.fn().mockResolvedValue({ error: null });
+  db = { rpc, auth: { admin: { deleteUser: provider } }, from: (table: string) => ({
+    select: () => ({ eq: () => ({
+      is: () => ({ eq: () => ({ is: async () => ({ data: pending, error: null }) }) }),
+      single: async () => ({ data: { auth_subject: SUBJECT }, error: null }),
+      maybeSingle: async () => ({ data: table === "kwe_erasure_jobs" ? job : null, error: null }),
+    }) }),
+    update: (value: { subject: null }) => ({ eq: async () => {
+      if (acknowledgementFails) return { error: { message: "database_down" } };
+      job = value; return { error: null };
+    } }),
+  }) } as unknown as SupabaseClient;
+  mocks.db.mockReturnValue(db);
+  mocks.session.mockResolvedValue({ status: "authenticated", user: { id: "server-adult" } });
+});
+afterEach(() => vi.unstubAllEnvs());
+
+describe("adult account erasure", () => {
+  it.each([null, "https://foreign.test"])("refuses foreign/missing origin before any mutation", async origin => {
+    expect((await POST(request("confirm=delete", origin))).status).toBe(403);
+    expect(rpc).not.toHaveBeenCalled(); expect(provider).not.toHaveBeenCalled();
+  });
+  it.each(["", "confirm=no", "confirm=delete&user_id=somebody-else"])("requires deliberate confirmation and accepts no browser account ID", async body => {
+    expect((await POST(request(body))).headers.get("location")).toContain("state=confirm");
+    expect(rpc).not.toHaveBeenCalled();
+  });
+  it("refuses unsigned adults without a server-issued recovery receipt", async () => {
+    mocks.session.mockResolvedValue({ status: "invalid", user: null });
+    expect((await POST(request())).status).toBe(401); expect(rpc).not.toHaveBeenCalled();
+  });
+  it("takes identity from the server, deletes provider user, signs out and repeats harmlessly", async () => {
+    const response = await POST(request());
+    expect(rpc).toHaveBeenCalledWith("kwe_erase_account", { subject: SUBJECT, receipt_hash: receiptHash(erasureReceipt(SUBJECT)), terminal_proofs: [] });
+    expect(provider).toHaveBeenCalledWith(SUBJECT);
+    expect(response.headers.get("location")).toContain("state=done");
+    expect(response.cookies.get("kw_adult_session")?.value).toBe("");
+    expect(job?.subject).toBeNull();
+    mocks.session.mockResolvedValue({ status: "invalid", user: null });
+    expect((await POST(request("confirm=delete", APP, `${ERASURE_COOKIE}=${erasureReceipt(SUBJECT)}`))).headers.get("location")).toContain("state=done");
+    expect(provider).toHaveBeenCalledTimes(1);
+  });
+  it("holds in-progress payments without calling the provider or setting a receipt", async () => {
+    rpc.mockResolvedValue({ error: { message: "payment_in_progress" } });
+    const response = await POST(request());
+    expect(response.headers.get("location")).toContain("state=payment");
+    expect(response.cookies.get(ERASURE_COOKIE)).toBeUndefined(); expect(provider).not.toHaveBeenCalled();
+  });
+  it("sends only an exactly bound terminal proof to the atomic erasure function", async () => {
+    pending = [pendingIntent];
+    const proof = vi.fn(async () => pendingIntent.session_id);
+    await eraseAccount(db, "server-adult", SUBJECT, receipt, proof);
+    expect(proof).toHaveBeenCalledWith(expect.objectContaining({ id: pendingIntent.id, sessionId: pendingIntent.session_id, amountPence: 7900 }));
+    expect(rpc).toHaveBeenCalledWith("kwe_erase_account", { subject: SUBJECT, receipt_hash: receiptHash(receipt),
+      terminal_proofs: [{ intent: pendingIntent.id, provider_session: pendingIntent.session_id }] });
+  });
+  it.each(["open", "processing", "unknown", "wrong-session", "unbound"])("makes no database changes when checkout is %s", async state => {
+    pending = [{ ...pendingIntent, ...(state === "unbound" ? { session_id: null as unknown as string } : {}) }];
+    const proof = vi.fn(async () => {
+      if (state === "wrong-session") return "cs_test_other";
+      throw Error(state);
+    });
+    await expect(eraseAccount(db, "server-adult", SUBJECT, receipt, proof)).rejects.toThrow("payment_in_progress");
+    expect(rpc).not.toHaveBeenCalled(); expect(provider).not.toHaveBeenCalled();
+    if (state === "unbound") expect(proof).not.toHaveBeenCalled();
+  });
+  it("refuses unproven checkout on the route without issuing a retry receipt, and explains recovery truthfully", async () => {
+    pending = [pendingIntent];
+    vi.stubEnv("BILLING_MODE", "");
+    const response = await POST(request());
+    expect(response.headers.get("location")).toContain("state=payment");
+    expect(response.cookies.get(ERASURE_COOKIE)).toBeUndefined();
+    expect(rpc).not.toHaveBeenCalled(); expect(provider).not.toHaveBeenCalled();
+    const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({ state: "payment" }) }));
+    expect(html).toContain("cannot yet confirm"); expect(html).toContain("retry here"); expect(html).toContain("contact support");
+    expect(html).not.toContain("A payment is still in progress.");
+  });
+  it("never claims completion on provider failure, and retries after the adult is unlinked", async () => {
+    provider.mockResolvedValueOnce({ error: { code: "unexpected_failure" } });
+    const failed = await POST(request());
+    expect(failed.headers.get("location")).toContain("state=retry");
+    expect(job?.subject).toBe(SUBJECT);
+    const ticket = failed.cookies.get(ERASURE_COOKIE)!;
+    expect(failed.headers.get("set-cookie")).toContain("HttpOnly");
+    mocks.session.mockResolvedValue({ status: "unlinked", user: null });
+    const retry = await POST(request("confirm=delete", APP, `${ERASURE_COOKIE}=${ticket.value}`));
+    expect(retry.headers.get("location")).toContain("state=done"); expect(job?.subject).toBeNull();
+  });
+  it("recovers a lost first response using the still-verified provider session", async () => {
+    mocks.session.mockResolvedValue({ status: "unlinked", user: null });
+    const response = await POST(request("confirm=delete", APP, "kw_adult_session=old-provider-token"));
+    expect(mocks.verify).toHaveBeenCalledWith(mocks.client(), "old-provider-token");
+    expect(response.headers.get("location")).toContain("state=done");
+    expect(rpc).not.toHaveBeenCalled(); expect(provider).toHaveBeenCalledWith(SUBJECT);
+  });
+  it("does not announce completion when acknowledging provider deletion fails", async () => {
+    acknowledgementFails = true;
+    const response = await POST(request());
+    expect(response.headers.get("location")).toContain("state=retry");
+    expect(job?.subject).toBe(SUBJECT);
+  });
+  it("does not finish a forged receipt, and treats only provider user_not_found as an idempotent success", async () => {
+    job = null;
+    await expect(finishErasure(db, receipt)).rejects.toThrow("erasure_unavailable");
+    provider.mockResolvedValue({ error: { code: "user_not_found" } });
+    await expect(deleteProviderUser(db, SUBJECT)).resolves.toBeUndefined();
+    provider.mockResolvedValue({ error: { status: 404, code: "other_error" } });
+    await expect(deleteProviderUser(db, SUBJECT)).rejects.toThrow();
+  });
+  it("has a plain confirmation page, switched off until its release, with no fixed width or account identifier input", async () => {
+    const html = renderToStaticMarkup(await Page({}));
+    expect(html).toContain('action="/auth/delete-account"'); expect(html).toContain('type="checkbox"');
+    expect(html).toContain("six years"); expect(html).toContain("Request any refund first");
+    expect(html).toContain("Access ends straight away"); expect(html).toContain("No email is sent");
+    expect(html).not.toMatch(/name="(user_id|subject|email)"|width:375px/);
+    // ULT-M1 card: the parked launch-list change stays prohibited; the release owner (lane S2) adds these paths.
+    expect(isLaunchPath("/account/delete")).toBe(false);
+    expect(isLaunchPath("/auth/delete-account")).toBe(true); // under the existing /auth prefix
+  });
+  it("does not trust a done query parameter as evidence of completion", async () => {
+    mocks.session.mockResolvedValue({ status: "absent", user: null });
+    expect(renderToStaticMarkup(await Page({ searchParams: Promise.resolve({ state: "done" }) }))).not.toContain("Your account has been deleted");
+    mocks.cookie = receipt; job = { subject: null };
+    expect(renderToStaticMarkup(await Page({}))).toContain("Your account has been deleted");
+  });
+});

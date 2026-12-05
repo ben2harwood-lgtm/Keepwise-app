@@ -1,0 +1,31 @@
+{
+  "id": "SRC-11-BANK",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "contact-payment-provider"
+  ],
+  "url": "https://stopthinkfraud.campaign.gov.uk/reporting-fraud/",
+  "supportingSection": "Tell your bank and Tell other relevant organisations",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "UK adult practice. See the cited section and the source's geographic conditions."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "064264438646a96c7bfdc065facd0f5172e79da7b8b3bc02b090f08cd6015266",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Open Government Licence v3.0 except where stated"
+}

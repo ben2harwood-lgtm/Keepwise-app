@@ -1,0 +1,131 @@
+{
+  "content": {
+    "id": "MIS-01-A",
+    "track": 1,
+    "version": 1,
+    "title": "Household starter map",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "agree-a-household-next-action"
+    ],
+    "behaviours": [
+      "Select broad device and service categories, exactly two priorities and one achievable next action.",
+      "Confirm the agreed plan without creating a technical result."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "An adult confirms that the household agreed a starter map. Any future action stays open until someone does it.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "web",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult self-directed learning. Participation and spoken responses are optional.",
+          "Use the fictional practice material. Pause, skip or leave at any point.",
+          "An adult chooses whether to keep four kinds of household-level information in the local map. Choose paper or spoken practice on a shared device."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "positive-start",
+        "sources": [
+          {
+            "id": "SRC-01-NSPCC-TALK",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "routine-conversation",
+        "sources": [
+          {
+            "id": "SRC-01-NSPCC-TALK",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "agree-a-household-next-action",
+        "caseId": "choose-action",
+        "rationale": "An agreed next action should match a selected priority and fit the household’s available device or service.",
+        "acceptedAlternatives": [
+          "Agree a paper or spoken plan when no suitable private browser is available."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex draft",
+    "reviews": [],
+    "holds": [
+      "Human subject, education, privacy, accessibility and publication review pending."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Reopen when official guidance, supported scope or the activity changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear or leave to discard temporary practice. Use Clear saved map to remove any adult-kept local map. Keep paper private or recycle it.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "actionId": "household-starter-map",
+  "steps": [
+    {
+      "id": "prepare",
+      "instruction": "Find a quiet moment and choose whether to use a private device, speak the choices or use paper. Pick one useful activity to start with.",
+      "alternative": "Read these steps aloud with a pause after each one."
+    },
+    {
+      "id": "choose-devices",
+      "instruction": "Choose any broad device categories that fit: phone, tablet, computer, games console or shared TV. Choose one or more broad service categories: learning and browsing, messaging, games or videos. Use unknown if a category is unclear.",
+      "alternative": "Use the category words on paper. A device name, app name or account is unnecessary."
+    },
+    {
+      "id": "choose-priorities",
+      "instruction": "Choose exactly two household priorities: start a useful activity, agree who can help, pause before an unfamiliar request, or review where a setting applies. Discuss them without adding personal details.",
+      "alternative": "Ask the adult to read one option at a time, then say or point to two."
+    },
+    {
+      "id": "choose-action",
+      "instruction": "Agree one next action from the matching choices: choose one shared activity, practise an opener, choose a known route to check an update, or discuss which device or connection a setting applies to. Say when you will revisit it, for example at the next shared session.",
+      "alternative": "If the best next action is unclear, talk it through once and leave the map open."
+    },
+    {
+      "id": "confirm-map",
+      "instruction": "Once you have agreed, the adult may choose to keep the broad categories, two priorities and the next action locally. Use “Marked complete by you” only for agreeing the map.",
+      "alternative": "Keep the plan spoken or on paper. You can end without keeping a copy."
+    }
+  ],
+  "expectedOutput": "An agreed household map with broad device and service categories, two priorities and one next action. A review trigger can be spoken.",
+  "safeStop": "Stop if you cannot agree or the device is shared. Keep the plan open, try the fictional paper version or return later. No settings or accounts need to be changed.",
+  "evidence": "adult-confirmed",
+  "checkId": null,
+  "privacyBoundary": "The optional browser copy contains household-level selections only. It holds no review date, child profiles, names, contact details, account IDs, notes or messages. Nothing is sent or shared. Use the local clear control to delete the map."
+}

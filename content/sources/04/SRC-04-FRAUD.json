@@ -1,0 +1,32 @@
+{
+  "id": "SRC-04-FRAUD",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-bank-first",
+    "c04-report-by-where"
+  ],
+  "url": "https://www.reportfraud.police.uk/should-i-report-to-report-fraud/",
+  "supportingSection": "Report Fraud · Should I report to Report Fraud? — Who should I report my incident to? I’ve lost money to a fraud or cyber crime → Inform your bank.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Use only for the mapped claim and section."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "98abce4a8de17bd91294a3911c73d9807073c9ed85cfb51416e773c6ce833bac",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

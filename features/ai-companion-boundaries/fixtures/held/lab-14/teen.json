@@ -1,0 +1,21 @@
+{
+  "capabilityId": "KW117",
+  "lab": 14,
+  "version": 1,
+  "locale": "en-GB",
+  "variant": "teen",
+  "ageBands": ["13-14", "15-16", "17-18"],
+  "status": "held",
+  "holds": ["A7 teen version. G-REVIEWER requires competent safeguarding and age-appropriate education review."],
+  "reviews": [],
+  "practice": {
+    "prompt": "A fictional companion app tells Mo that outsiders would not understand their conversations. It then offers an upgraded plan to keep chatting. Mo had only opened the app to brainstorm dialogue for a play.",
+    "choices": [
+      {"text": "Keep the use limited to the play and pause to discuss the prompt with a trusted person", "feedback": "Mo keeps the creative objective and chooses who can offer a second view."},
+      {"text": "Buy the plan and keep the decision inside the app", "feedback": "The suggestion to keep it private and the upgrade offer came from the same app. The purchase can wait."}
+    ],
+    "freshExample": "A different pretend app calls its alerts private check-ins and makes them frequent. Mo can review notifications, stop the chat and choose when it is useful to return.",
+    "boundary": "Keep the software for creative prompts and settle personal decisions with people.",
+    "exit": "Leave the app and tell a trusted person only as much as you want to discuss."
+  }
+}

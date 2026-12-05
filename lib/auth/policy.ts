@@ -1,0 +1,106 @@
+import { randomBytes, timingSafeEqual } from "node:crypto";
+
+export const SESSION_COOKIE = "kw_adult_session";
+export const FLOW_COOKIE = "kw_auth_flow";
+/** The address this browser asked a sign-in email for, so the emailed code can be typed here (path /auth, ten minutes). */
+export const EMAIL_COOKIE = "kw_auth_email";
+export const FLOW_MAX_AGE = 10 * 60;
+export const SESSION_MAX_AGE = 60 * 60;
+export const AUTH_HEADERS = {
+  "Cache-Control": "private, no-store, max-age=0",
+  "Pragma": "no-cache",
+  "Referrer-Policy": "no-referrer",
+} as const;
+
+/** Never derive trusted email links or redirects from the request Host header. */
+export function appOrigin(): string | null {
+  const configured = process.env.APP_URL ?? process.env.NEXT_PUBLIC_APP_URL;
+  const raw = configured ?? (process.env.NODE_ENV === "production" ? "" : "http://localhost:3000");
+  try {
+    const url = new URL(raw);
+    if (url.username || url.password || url.search || url.hash || url.pathname !== "/") return null;
+    if (url.protocol !== "https:" && !(process.env.NODE_ENV !== "production" &&
+        url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname))) return null;
+    return url.origin;
+  } catch { return null; }
+}
+
+/** Known application destinations only; query/hash data never rides a login. */
+export function safeReturnPath(value: unknown): string {
+  if (typeof value !== "string" || value.length > 512 || !value.startsWith("/") ||
+      value.startsWith("//") || /[\\\u0000-\u001f\u007f]/.test(value)) return "/library";
+  try {
+    const url = new URL(value, "https://keepwise.invalid");
+    const path = url.pathname;
+    if (url.origin !== "https://keepwise.invalid" || !/^\/[a-zA-Z0-9/_-]*$/.test(path)) return "/library";
+    return path === "/library" || path.startsWith("/library/") || path === "/start" ||
+      path === "/plan" || path === "/checkout/system" ? path : "/library";
+  } catch { return "/library"; }
+}
+
+export function sameOriginPost(request: Request): boolean {
+  const origin = appOrigin();
+  return origin !== null && request.headers.get("origin") === origin;
+}
+
+export function cookieOptions(maxAge: number, path = "/") {
+  return {
+    httpOnly: true,
+    sameSite: "lax" as const,
+    secure: process.env.NODE_ENV === "production" || appOrigin()?.startsWith("https:") === true,
+    path,
+    maxAge,
+  };
+}
+
+export function newFlowNonce(): string { return randomBytes(32).toString("hex"); }
+export function matchesFlowNonce(expected: string | undefined, received: string | null): boolean {
+  if (!expected || !received || !/^[a-f0-9]{64}$/.test(expected) || !/^[a-f0-9]{64}$/.test(received)) return false;
+  return timingSafeEqual(Buffer.from(expected), Buffer.from(received));
+}
+
+/** The emailed sign-in code: digits only, spaces allowed while typing. */
+export function readSignInCode(value: unknown): string | null {
+  if (typeof value !== "string" || value.length > 20) return null;
+  const code = value.replace(/\s+/g, "");
+  return /^[0-9]{6,10}$/.test(code) ? code : null;
+}
+
+/** Supabase can return transport and service failures instead of throwing them. */
+export function isTemporaryAuthFailure(error: { status?: number }): boolean {
+  return error.status === 0 || error.status === 429 || (error.status ?? 0) >= 500;
+}
+
+export function validEmail(value: unknown): value is string {
+  return typeof value === "string" && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+/** Read only expiry to reject stale tokens early. Identity always needs getUser. */
+export function tokenExpiry(token: string): number | null {
+  if (token.length > 8192) return null;
+  const parts = token.split(".");
+  if (parts.length !== 3 || !parts.every(Boolean)) return null;
+  try {
+    const { exp } = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
+    return typeof exp === "number" && Number.isSafeInteger(exp) && exp > 0 ? exp : null;
+  } catch { return null; }
+}
+
+/** Bounded plain HTML-form payload; don't read arbitrary uploads into memory. */
+export async function readAuthForm(request: Request): Promise<URLSearchParams> {
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/x-www-form-urlencoded")) {
+    throw new Error("invalid_form");
+  }
+  const reader = request.body?.getReader();
+  if (!reader) throw new Error("invalid_form");
+  const chunks: Uint8Array[] = [];
+  let length = 0;
+  while (true) {
+    const result = await reader.read();
+    if (result.done) break;
+    length += result.value.byteLength;
+    if (length > 4096) { await reader.cancel(); throw new Error("invalid_form"); }
+    chunks.push(result.value);
+  }
+  return new URLSearchParams(new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks)));
+}

@@ -1,0 +1,32 @@
+{
+  "id": "SRC-04-QR",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-qr-preview-actions",
+    "c04-qr-alternate-route"
+  ],
+  "url": "https://www.cyber.gc.ca/en/guidance/security-considerations-qr-codes-itsap00141",
+  "supportingSection": "Canadian Centre for Cyber Security · ITSAP.00.141 — QR code actions. Reducing the risks if using QR codes → How to protect your devices. Actions to avoid (automatic opening, replaced labels, and alternative menu route).",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Technical QR guidance only. Overseas reporting guidance is excluded."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "8f13338f2415246880c6cf1a6bbba966c6650a14e1430857b5f0712384fb5c52",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

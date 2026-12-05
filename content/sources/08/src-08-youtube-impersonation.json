@@ -1,0 +1,31 @@
+{
+  "id": "src-08-youtube-impersonation",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-08-l5-channel-report-vs-privacy-removal"
+  ],
+  "url": "https://support.google.com/youtube/answer/2801947?hl=en-EN",
+  "supportingSection": "Impersonation policy and What to do. Suspected channel impersonation has a report route. Privacy complaints about personal information have a distinct route.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Applies to the specific YouTube behaviour discussed. No reporting or live feed use in the exercise."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "466ef9e105913044e01fad04c596afc6ad74e701b9db9e33868a0980f147ed51",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

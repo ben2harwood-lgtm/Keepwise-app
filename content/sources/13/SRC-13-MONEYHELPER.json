@@ -1,0 +1,31 @@
+{
+  "id": "SRC-13-MONEYHELPER",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "check-opportunity-independently"
+  ],
+  "url": "https://www.moneyhelper.org.uk/en/blog/scams-and-fraud/how-to-spot-and-avoid-fake-job-offers",
+  "supportingSection": "Red flags and How to check if a job offer is genuine: independently found contact, role listing and recruiter confirmation. Applied to a sponsorship by analogy. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for web. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "f0f144d0b52e45bd05edc3f8f2a2a3eee3db3cea280b96fb7a3b2fb14041e89b",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

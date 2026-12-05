@@ -1,0 +1,34 @@
+{
+  "id": "src-06-epic-controls",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-06-l1-separate-contact-settings",
+    "cur-06-l2-voice-menu-and-scope",
+    "cur-06-l4-epic-pin-payment-boundary",
+    "mis-06-a-adult-voice-setup-scope"
+  ],
+  "url": "https://safety.epicgames.com/parental-controls",
+  "supportingSection": "Social Permissions and Purchasing Permissions. Epic voice, friend requests and real-money payment approval are separate controls. Epic payment approval excludes third-party platform payments and in-game currency purchases.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Adult-authorised Epic account with existing Parental Controls PIN. Epic controls have separate scopes from consoles and external apps. Use the dated provider guidance."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "6f5bf72d09eddd01362ad21342788c66c8e57363a096b57a16c17f4716451ff0",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

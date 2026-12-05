@@ -1,0 +1,34 @@
+{
+  "id": "SRC-07-CLOUDFLARE-PRESET",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "filtered-preset-differs",
+    "provider-documents-test-and-signature"
+  ],
+  "url": "https://developers.cloudflare.com/1.1.1.1/setup/",
+  "supportingSection": "1.1.1.1 for Families, Block malware and the paragraph on the blocking response. Test 1.1.1.1 for Families, malware test entry (lines 35–58 and 63–67). Provider documentation establishes a fixture and intended response. Mac adapter behaviour requires separate evidence.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-05-06",
+  "applicability": [
+    {
+      "platform": "macos",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Adult-owned unmanaged Mac, supported current macOS build, home Wi-Fi, Cloudflare Families malware preset.",
+        "Mac system-resolver IPv4 only. Browsers, IPv6, VPNs, router and other devices are outside the observation.",
+        "Exact supported builds await the adapter and real Mac evidence. No version is asserted here."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance consulted for factual reference. Original paraphrase only. No provider text or media licensed for reuse by this record.",
+  "contentHash": "f24c6c1457a7601354af47c31f201709859142e38efab0054e417c41bd4b5d8f"
+}

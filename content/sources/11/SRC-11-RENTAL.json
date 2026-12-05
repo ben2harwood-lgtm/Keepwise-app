@@ -1,0 +1,31 @@
+{
+  "id": "SRC-11-RENTAL",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "rental-viewing"
+  ],
+  "url": "https://www.reportfraud.police.uk/rental-fraud/",
+  "supportingSection": "Rental fraud, including Always view the property and Signs of fraud",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "UK adult practice. See the cited section and the source's geographic conditions."
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "3341e15cd5fad78f48b7603504bacc6298bf512507ad1046447214cfb0185f0f",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Uses original paraphrase of City of London Police guidance"
+}

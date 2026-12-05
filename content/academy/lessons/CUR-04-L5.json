@@ -1,0 +1,189 @@
+{
+  "content": {
+    "id": "CUR-04-L5",
+    "version": 1,
+    "track": 4,
+    "title": "Shopping and subscription traps",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "c04-compare-terms",
+      "c04-choose-independent-route",
+      "c04-name-what-is-unknown"
+    ],
+    "behaviours": [
+      "Find the total price, first renewal, recurring amount and ending terms in an offer.",
+      "Choose a source of seller information outside the advert.",
+      "Leave missing terms or seller information unresolved."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-04-L1",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The learner compared terms and chose an independent seller check or decided to wait.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adults, including adult-facilitated adult groups. Fictional activities with a low-reading-load path.",
+          "Fictional shopping and subscription choices. No transactions, legal entitlement assessment or refund estimate.",
+          "Reporting routes apply only in the stated UK jurisdictions."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c04-pressure-and-reviews",
+        "sources": [
+          {
+            "id": "SRC-04-PRESSURE",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-SELLERS",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-offer-terms",
+        "sources": [
+          {
+            "id": "SRC-04-TERMS",
+            "version": 1
+          },
+          {
+            "id": "SRC-04-BILLING",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "c04-seller-research",
+        "sources": [
+          {
+            "id": "SRC-04-SELLERS",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "CUR-04-L5",
+        "version": 1
+      },
+      "inputs": [
+        "adult-role",
+        "requested-activity",
+        "en-gb"
+      ],
+      "rationale": "Use this record’s authored adult version when the learner chooses shopping and subscription traps. Selection uses the activity and declared locale.",
+      "fallback": "Offer the read-aloud or text-only practice. For a different audience or locale, pause and use applicable resources with an adult or facilitator."
+    },
+    "assessments": [
+      {
+        "objectiveId": "c04-compare-terms",
+        "caseId": "c04-l5-offer",
+        "rationale": "The introductory payment is visible while renewal amount and cancellation instructions are missing.",
+        "acceptedAlternatives": [
+          "Name the three missing facts.",
+          "Point out price today and leave later costs unknown."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-choose-independent-route",
+        "caseId": "c04-l5-seller",
+        "rationale": "The marketplace’s own seller page and independent feedback add information outside the advert.",
+        "acceptedAlternatives": [
+          "Open the marketplace separately and inspect seller history.",
+          "Compare with independent information or another offer."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "c04-name-what-is-unknown",
+        "caseId": "c04-l5-offer",
+        "rationale": "An urgent tag and reviews leave terms and seller reliability unresolved.",
+        "acceptedAlternatives": [
+          "Pause for terms.",
+          "Decline when the information stays unclear."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck mapped sections and routes on source or provider change and by the review date. Reassess all exercises and derivatives when their source record changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [
+      {
+        "id": "MIS-04-B",
+        "version": 1
+      }
+    ],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Treat choices as session-only. Clear them on exit or reset. Keep any optional paper output with the adult.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Before you choose an offer, find the total now, including compulsory extras and delivery. For a trial or subscription, ask when it renews, how much each renewal costs, how often it repeats and how to end it.",
+    "Some adverts use pressure, hidden charges or copied reviews. Open the marketplace or seller information separately. Compare the seller’s history, independent feedback and the written terms. A good review tells you about one experience at most and may be misleading.",
+    "If important terms are missing, take time to check or choose another offer. A familiar seller and clear terms can inform your decision. They leave the result of a purchase uncertain."
+  ],
+  "do": [
+    "Read the offer, then read the terms line aloud. Pick the first unknown detail you would check.",
+    "Choose a seller check outside the advert and a reason to wait if the terms are still missing."
+  ],
+  "output": "A five-question offer checklist covering total now, renewal date, repeat cost, ending terms and independent seller information.",
+  "examples": [
+    {
+      "objectiveId": "c04-compare-terms",
+      "example": "Offer B says “Trial for one week. Rolls into a monthly plan.” Which two extra billing facts should you find?",
+      "feedback": "Find when the first charge lands and how much it is, then confirm the repeat schedule and how to end the plan."
+    },
+    {
+      "objectiveId": "c04-choose-independent-route",
+      "example": "A listing shows five glowing quotes and a “last chance” banner. Where else could you look?",
+      "feedback": "Use the marketplace’s usual seller directory or an independent source of feedback. Compare what each source can tell you and keep unknowns open."
+    }
+  ],
+  "activity": "Fictional offer A. “Introductory price. Today only.” The terms say “Delivery extra. Renews monthly. See account settings for options.” What do you still need? A. The full initial price, first renewal date and cost, and how to end. B. The colour of the main button. C. Another copy of the advert.",
+  "feedback": "A names the information that affects the decision. The example leaves the initial total, first renewal charge and ending process unclear. Wait, ask through the marketplace’s normal route or choose another offer.",
+  "actionId": null,
+  "missionId": "MIS-04-B",
+  "transcript": "Shopping and subscription traps\n\nFictional practice. Read or listen at your pace. You can pause, skip or retry. Choose or say an option. Use the examples supplied.\n\nBefore you choose an offer, find the total now, including compulsory extras and delivery. For a trial or subscription, ask when it renews, how much each renewal costs, how often it repeats and how to end it.\n\nSome adverts use pressure, hidden charges or copied reviews. Open the marketplace or seller information separately. Compare the seller’s history, independent feedback and the written terms. A good review tells you about one experience at most and may be misleading.\n\nIf important terms are missing, take time to check or choose another offer. A familiar seller and clear terms can inform your decision. They leave the result of a purchase uncertain.\n\nTry it. Fictional offer A. “Introductory price. Today only.” The terms say “Delivery extra. Renews monthly. See account settings for options.” What do you still need? A. The full initial price, first renewal date and cost, and how to end. B. The colour of the main button. C. Another copy of the advert.\n\nPause here to choose.\n\nFeedback. A names the information that affects the decision. The example leaves the initial total, first renewal charge and ending process unclear. Wait, ask through the marketplace’s normal route or choose another offer.\n\nAnother example. Offer B says “Trial for one week. Rolls into a monthly plan.” Which two extra billing facts should you find? Pause here. Find when the first charge lands and how much it is, then confirm the repeat schedule and how to end the plan.\n\nAnother example. A listing shows five glowing quotes and a “last chance” banner. Where else could you look? Pause here. Use the marketplace’s usual seller directory or an independent source of feedback. Compare what each source can tell you and keep unknowns open.\n\nRead the offer, then read the terms line aloud. Pick the first unknown detail you would check.\n\nChoose a seller check outside the advert and a reason to wait if the terms are still missing.\n\nTake away. A five-question offer checklist covering total now, renewal date, repeat cost, ending terms and independent seller information.\n\nShort read. Find the total now. Find the next charge and how to stop it. Look up the seller away from the advert.",
+  "print": "Shopping and subscription traps\n\nCUR-04-L5 · v1 · 27 November 2026\n\nFictional practice. Cover the feedback until you have chosen.\n\nShort read. Find the total now. Find the next charge and how to stop it. Look up the seller away from the advert.\n\nBefore you choose an offer, find the total now, including compulsory extras and delivery. For a trial or subscription, ask when it renews, how much each renewal costs, how often it repeats and how to end it.\n\nSome adverts use pressure, hidden charges or copied reviews. Open the marketplace or seller information separately. Compare the seller’s history, independent feedback and the written terms. A good review tells you about one experience at most and may be misleading.\n\nIf important terms are missing, take time to check or choose another offer. A familiar seller and clear terms can inform your decision. They leave the result of a purchase uncertain.\n\nActivity. Fictional offer A. “Introductory price. Today only.” The terms say “Delivery extra. Renews monthly. See account settings for options.” What do you still need? A. The full initial price, first renewal date and cost, and how to end. B. The colour of the main button. C. Another copy of the advert.\n\nRead the offer, then read the terms line aloud. Pick the first unknown detail you would check.\n\nChoose a seller check outside the advert and a reason to wait if the terms are still missing.\n\nAnother example. Offer B says “Trial for one week. Rolls into a monthly plan.” Which two extra billing facts should you find?\n\nAnother example. A listing shows five glowing quotes and a “last chance” banner. Where else could you look?\n\nFeedback. A names the information that affects the decision. The example leaves the initial total, first renewal charge and ending process unclear. Wait, ask through the marketplace’s normal route or choose another offer.\n\nFind when the first charge lands and how much it is, then confirm the repeat schedule and how to end the plan.\n\nUse the marketplace’s usual seller directory or an independent source of feedback. Compare what each source can tell you and keep unknowns open.\n\nTake away. A five-question offer checklist covering total now, renewal date, repeat cost, ending terms and independent seller information.\n\nNext practice. Trusted routes preparation.\n\nFor corrections, use the current version of this activity."
+}

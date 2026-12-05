@@ -1,0 +1,129 @@
+{
+  "content": {
+    "id": "CUR-09-L1",
+    "version": 1,
+    "track": 9,
+    "title": "Notice how design holds attention",
+    "locale": "en-GB",
+    "variant": "younger-together",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "cur-09-l1-classify-interface-prompts"
+    ],
+    "behaviours": [
+      "Identify autoplay, variable rewards and notifications in three fictional interfaces and choose a deliberate stopping cue."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Read and practise the stated skill using fictional details.",
+    "ageBands": [
+      "5-10"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      },
+      {
+        "platform": "youtube-family-link",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult managing an eligible Google account in a supported location. Confirm device and account eligibility using Google Help."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "cur-09-l1-autoplay-and-interface-prompts",
+        "sources": [
+          {
+            "id": "src-09-design",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "cur-09-l1-supported-kids-autoplay",
+        "sources": [
+          {
+            "id": "src-09-kids-autoplay",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "cur-09-l1-classify-interface-prompts",
+        "caseId": "cur-09-l1-practice",
+        "rationale": "A is autoplay, B is a variable reward and C is a notification. An agreed end point, a choice to skip the next round, or opening nonessential alerts later can each fit the right example.",
+        "acceptedAlternatives": [
+          "Use a paper reminder or verbal agreement where a settings change is unavailable."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "routine",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "A video may start the next clip by itself. That is autoplay. A game may offer a reward whose contents vary from round to round. A notification can call you back even after you have put the app down. These are different ways of prompting another action.",
+    "You may enjoy any of these features. Compare what the feature offers with what you wanted to do. You can decide before the session how you want to stop, or look for a relevant setting if there is one.",
+    "For example, Google documents a parent setting to disable autoplay on a supported supervised YouTube Kids setup. A paper stopping cue works when an app has no matching control."
+  ],
+  "do": [
+    "Read the three cards below. Match each to one of the three design features.",
+    "Choose one way to take back the decision: stop at the credits, decide how many rounds to play, or look at an alert at a time you choose.",
+    "When an example is unclear, say what you saw and what you would check before naming the feature."
+  ],
+  "output": "A match for three prompts and one stopping cue.",
+  "examples": [
+    {
+      "objectiveId": "cur-09-l1-classify-interface-prompts",
+      "example": "At the end of a tutorial another clip begins without a new choice.",
+      "feedback": "That is autoplay. Pause at the end, or check the documented autoplay option for the account."
+    }
+  ],
+  "activity": "Card A: a new clip starts at the credits. Card B: a free mystery item changes each round. Card C: a pop-up appears after the game was closed. Name each feature and choose one deliberate response.",
+  "feedback": "A is autoplay, B is a variable reward and C is a notification. An agreed end point, a choice to skip the next round, or opening nonessential alerts later can each fit the right example.",
+  "actionId": null,
+  "missionId": "MIS-09-A",
+  "transcript": "Notice how design holds attention\n\nA video may start the next clip by itself. That is autoplay. A game may offer a reward whose contents vary from round to round. A notification can call you back even after you have put the app down. These are different ways of prompting another action.\n\nYou may enjoy any of these features. Compare what the feature offers with what you wanted to do. You can decide before the session how you want to stop, or look for a relevant setting if there is one.\n\nFor example, Google documents a parent setting to disable autoplay on a supported supervised YouTube Kids setup. A paper stopping cue works when an app has no matching control.\n\nAt the end of a tutorial another clip begins without a new choice.\nThat is autoplay. Pause at the end, or check the documented autoplay option for the account.\n\nCard A: a new clip starts at the credits. Card B: a free mystery item changes each round. Card C: a pop-up appears after the game was closed. Name each feature and choose one deliberate response.\n\nA is autoplay, B is a variable reward and C is a notification. An agreed end point, a choice to skip the next round, or opening nonessential alerts later can each fit the right example.\n\nTry it this way.\n\nRead the three cards below. Match each to one of the three design features.\n\nChoose one way to take back the decision: stop at the credits, decide how many rounds to play, or look at an alert at a time you choose.\n\nWhen an example is unclear, say what you saw and what you would check before naming the feature.\n\nA match for three prompts and one stopping cue.",
+  "print": "Notice how design holds attention\n\nA video may start the next clip by itself. That is autoplay. A game may offer a reward whose contents vary from round to round. A notification can call you back even after you have put the app down. These are different ways of prompting another action.\n\nYou may enjoy any of these features. Compare what the feature offers with what you wanted to do. You can decide before the session how you want to stop, or look for a relevant setting if there is one.\n\nFor example, Google documents a parent setting to disable autoplay on a supported supervised YouTube Kids setup. A paper stopping cue works when an app has no matching control.\n\nPractice example\n\nAt the end of a tutorial another clip begins without a new choice.\nThat is autoplay. Pause at the end, or check the documented autoplay option for the account.\n\nCard A: a new clip starts at the credits. Card B: a free mystery item changes each round. Card C: a pop-up appears after the game was closed. Name each feature and choose one deliberate response.\n\nCompare your choice\n\nA is autoplay, B is a variable reward and C is a notification. An agreed end point, a choice to skip the next round, or opening nonessential alerts later can each fit the right example.\n\n1. Read the three cards below. Match each to one of the three design features.\n2. Choose one way to take back the decision: stop at the credits, decide how many rounds to play, or look at an alert at a time you choose.\n3. When an example is unclear, say what you saw and what you would check before naming the feature.\n\nA match for three prompts and one stopping cue."
+}

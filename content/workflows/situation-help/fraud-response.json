@@ -1,0 +1,90 @@
+{
+  "id": "fraud-response",
+  "capabilityId": "KW075",
+  "version": 1,
+  "title": "Find the right UK fraud route",
+  "status": "held",
+  "sources": [
+    {
+      "id": "uk-report-fraud",
+      "version": 1
+    },
+    {
+      "id": "govuk-bank-fraud",
+      "version": 1
+    },
+    {
+      "id": "police-scotland",
+      "version": 1
+    },
+    {
+      "id": "govuk-suspicious-messages",
+      "version": 1
+    }
+  ],
+  "firstStepId": "start",
+  "scope": "Fictional UK adult examples. Signposting only.",
+  "steps": [
+    {
+      "id": "start",
+      "prompt": "Find the right UK fraud route",
+      "choices": [
+        {
+          "id": "bank",
+          "label": "Bank or payment account concern",
+          "nextStepId": "bank"
+        },
+        {
+          "id": "scotland",
+          "label": "Scotland",
+          "nextStepId": "scotland"
+        },
+        {
+          "id": "rest-of-uk",
+          "label": "England, Wales or Northern Ireland",
+          "nextStepId": "rest-of-uk"
+        },
+        {
+          "id": "message",
+          "label": "Suspicious message",
+          "nextStepId": "message"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "bank",
+      "prompt": "Bank or payment account concern",
+      "choices": [],
+      "guidance": "Contact the bank or payment provider directly through a number or app you already trust. The provider can explain the options available.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    },
+    {
+      "id": "scotland",
+      "prompt": "Scotland",
+      "choices": [],
+      "guidance": "Use Police Scotland’s reporting page.",
+      "completion": "continue-independently",
+      "actionId": null
+    },
+    {
+      "id": "rest-of-uk",
+      "prompt": "England, Wales or Northern Ireland",
+      "choices": [],
+      "guidance": "Use the police Report Fraud reporting guide.",
+      "completion": "continue-independently",
+      "actionId": null
+    },
+    {
+      "id": "message",
+      "prompt": "Suspicious message",
+      "choices": [],
+      "guidance": "Use the UK government’s reporting guidance for the type of communication.",
+      "completion": "continue-independently",
+      "actionId": null
+    }
+  ]
+}

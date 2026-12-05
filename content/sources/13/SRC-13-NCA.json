@@ -1,0 +1,31 @@
+{
+  "id": "SRC-13-NCA",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "decline-payment-forwarding"
+  ],
+  "url": "https://www.nationalcrimeagency.gov.uk/moneymuling",
+  "supportingSection": "What is money muling? How are people targeted? What should you do? Decline account lending and forwarding payments, and ask a trusted person. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for web. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "e5b3752f31a56bc4d870b09eb7c669d79ceebcd54cbc3ce936fde4d61f164bfe",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

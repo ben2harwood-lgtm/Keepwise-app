@@ -1,0 +1,31 @@
+{
+  "id": "SRC-13-YOUTUBE-COMMENTS",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "youtube-comment-moderation"
+  ],
+  "url": "https://support.google.com/youtube/answer/9483359?hl=en-GB",
+  "supportingSection": "Comment settings and Change your default settings for comments: holding comments and turning comments off when available. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for youtube. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "947e28d851bae92ba2431c95b4cd6e42fd7b9417edea5e3c543b8ce83133cdaa",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

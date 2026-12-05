@@ -1,0 +1,47 @@
+{
+  "id": "recovery-tasks",
+  "capabilityId": "KW077",
+  "version": 1,
+  "title": "Keep a private practice task list",
+  "status": "draft",
+  "sources": [],
+  "firstStepId": "start",
+  "scope": "Fictional, structured tasks only. Use the clear button to remove the list from the open page.",
+  "steps": [
+    {
+      "id": "start",
+      "prompt": "Keep a private practice task list",
+      "choices": [
+        {
+          "id": "track",
+          "label": "Track a practice task",
+          "nextStepId": "track"
+        },
+        {
+          "id": "clear",
+          "label": "Clear the list",
+          "nextStepId": "clear"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "track",
+      "prompt": "Track a practice task",
+      "choices": [],
+      "guidance": "Choose an action, add an optional date and mark it complete yourself.",
+      "completion": "continue-independently",
+      "actionId": null
+    },
+    {
+      "id": "clear",
+      "prompt": "Clear the list",
+      "choices": [],
+      "guidance": "Clear every task, date and completion choice in one step.",
+      "completion": "continue-independently",
+      "actionId": null
+    }
+  ]
+}

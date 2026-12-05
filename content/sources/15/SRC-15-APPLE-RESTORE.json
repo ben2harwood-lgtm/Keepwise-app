@@ -1,0 +1,31 @@
+{
+  "id": "SRC-15-APPLE-RESTORE",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "restore-destination"
+  ],
+  "url": "https://support.apple.com/guide/mac-help/restore-files-mh11422/mac",
+  "supportingSection": "Restore items backed up with Time Machine on Mac: selected items return to their original location. Confirm the instructions for the Mac version and stop before any overwrite. Digest covers a selected rendered evidence line from the consultation.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Learning reference for macos-time-machine. Where controls vary, use the current guidance for that provider and the adult account or device."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "3e8e54879d32e2a82ea4a5395c0f85ec21a5dd810762c642c764072e6be434dc",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original teaching text; no copied lessons or media."
+}

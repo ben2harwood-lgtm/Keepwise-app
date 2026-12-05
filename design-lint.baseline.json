@@ -1,0 +1,9 @@
+{
+  "exempt": {
+    "features/photo-cleaner/logic/raster.ts": "Canvas pixel processing, not interface colour",
+    "features/link-and-qr/logic/qr-image.ts": "Canvas pixel processing, not interface colour",
+    "features/creator-studio/project.ts": "Colours drawn into a child's exported picture, not interface colour",
+    "app/skins/[skin]/route.ts": "Serves the frozen design-exploration skins, kept as they were"
+  },
+  "counts": {}
+}

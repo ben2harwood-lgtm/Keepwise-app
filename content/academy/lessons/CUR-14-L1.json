@@ -1,0 +1,111 @@
+{
+  "content": {
+    "id": "CUR-14-L1",
+    "track": 14,
+    "version": 1,
+    "title": "Distinguish simulated warmth from human accountability",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "choose-human-support-boundary"
+    ],
+    "behaviours": [
+      "Explain how generated warmth can feel personal, choose one limited use and identify a human support route."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "You practised the decision on a fictional example and can explain one next step and one limit.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "AI companions and delegated actions. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "keep-human-support",
+        "sources": [
+          {
+            "id": "SRC-14-OPENAI-TIES",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "choose-human-support-boundary",
+        "caseId": "warm-treehouse-reply",
+        "rationale": "Friendly phrasing is a feature of the conversation. Choosing where to seek human follow-up is a separate decision.",
+        "acceptedAlternatives": [
+          "Keep the story task and speak to a trusted person",
+          "Pause or leave the tool entirely"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "safeguarding",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "safeguarding",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "understand": [
+    "Friendly words, remembered story details and quick replies can feel personal. Say what the exchange gives you and what the tool is doing in plain language.",
+    "Use a limited purpose such as making up story ideas. A person can ask how you are, agree to follow up and take responsibility for their decisions.",
+    "Decide ahead of time when to close the tool and who you would speak to. Keep personal worries and sensitive details outside the practice."
+  ],
+  "do": [
+    "Read the fictional greeting and say what makes it feel warm.",
+    "Choose one use for the tool, a point to stop and someone to speak to by role.",
+    "Practise a simple follow-up, such as “Do you have time to talk later?” You can say the line aloud without making contact."
+  ],
+  "output": "A boundary card with a permitted topic, a stop point and a human support route.",
+  "examples": [
+    {
+      "objectiveId": "choose-human-support-boundary",
+      "example": "A story tool greets an adult warmly and remembers the fictional treehouse from the last story. The adult is deciding whom to talk to about a real worry.",
+      "feedback": "Remembering a story element can make a tool useful for the story. An adult friend or another trusted person is an appropriate choice for a real conversation."
+    }
+  ],
+  "activity": "Name one part of the reply that sounds friendly and one thing a trusted person could do after a conversation. Choose one limited use and one condition for closing the tool.",
+  "feedback": "A clear boundary could be “use it for invented stories and close it when I want help with a real decision”. If your usual person is unavailable, choose another trusted adult or arrange a time to talk.",
+  "actionId": "companion-boundary-card",
+  "missionId": null,
+  "transcript": "Distinguish simulated warmth from human accountability\n\nStart with this example. A story tool greets an adult warmly and remembers the fictional treehouse from the last story. The adult is deciding whom to talk to about a real worry.\n\nFriendly words, remembered story details and quick replies can feel personal. Say what the exchange gives you and what the tool is doing in plain language.\n\nUse a limited purpose such as making up story ideas. A person can ask how you are, agree to follow up and take responsibility for their decisions.\n\nDecide ahead of time when to close the tool and who you would speak to. Keep personal worries and sensitive details outside the practice.\n\nTry it. Name one part of the reply that sounds friendly and one thing a trusted person could do after a conversation. Choose one limited use and one condition for closing the tool.\n\nRead the fictional greeting and say what makes it feel warm. Choose one use for the tool, a point to stop and someone to speak to by role. Practise a simple follow-up, such as “Do you have time to talk later?” You can say the line aloud without making contact.\n\nCompare your decision. A clear boundary could be “use it for invented stories and close it when I want help with a real decision”. If your usual person is unavailable, choose another trusted adult or arrange a time to talk.\n\nOn the example. Remembering a story element can make a tool useful for the story. An adult friend or another trusted person is an appropriate choice for a real conversation.\n\nTake away. A boundary card with a permitted topic, a stop point and a human support route.\n\nYou can make choices aloud, on paper or quietly to yourself. You can skip any question.",
+  "print": "Distinguish simulated warmth from human accountability\nA story tool greets an adult warmly and remembers the fictional treehouse from the last story. The adult is deciding whom to talk to about a real worry.\nFriendly words, remembered story details and quick replies can feel personal. Say what the exchange gives you and what the tool is doing in plain language.\nUse a limited purpose such as making up story ideas. A person can ask how you are, agree to follow up and take responsibility for their decisions.\nDecide ahead of time when to close the tool and who you would speak to. Keep personal worries and sensitive details outside the practice.\nName one part of the reply that sounds friendly and one thing a trusted person could do after a conversation. Choose one limited use and one condition for closing the tool.\nRead the fictional greeting and say what makes it feel warm.\nChoose one use for the tool, a point to stop and someone to speak to by role.\nPractise a simple follow-up, such as “Do you have time to talk later?” You can say the line aloud without making contact.\nA clear boundary could be “use it for invented stories and close it when I want help with a real decision”. If your usual person is unavailable, choose another trusted adult or arrange a time to talk.\nRemembering a story element can make a tool useful for the story. An adult friend or another trusted person is an appropriate choice for a real conversation.\nA boundary card with a permitted topic, a stop point and a human support route."
+}

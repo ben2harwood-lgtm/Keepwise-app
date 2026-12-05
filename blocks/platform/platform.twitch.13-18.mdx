@@ -1,0 +1,30 @@
+---
+id: platform.twitch.13-18
+version: 1
+status: draft
+blockType: platform
+slot: platform-notes
+ageBands: ["13-14", "15-16", "17-18"]
+platforms: ["twitch"]
+concerns: ["content", "contact"]
+domains: ["contact-platform"]
+triggers:
+  - key: social_platforms
+    op: includes
+    value: "Twitch"
+weight: 50
+pairsWith: []
+sourceFile: content/platforms/twitch.mdx
+sources: ["Twitch", "Ofcom"]
+publishedBy: null
+checkedBy: null
+publishedAt: null
+reviewBy: "2027-01-06"
+---
+**{{platformName}} — live streams can't be pre-screened, so whispers and who they follow matter most.** Twitch has no parental dashboard; control is the account settings, each stream's own controls and the device layer.
+
+- **Block Whispers from Strangers** — under Security and Privacy, turn this on; whispers (private one-to-one messages) aren't moderated by Twitch, so this is the priority.
+- **Content Classification Labels** — for under-18s, Sexual Themes, Drugs, Violence and Gambling are filtered from browsing by default, but following a channel or going straight to its page bypasses that, so who your {{ageBands}} follows still shapes what they see.
+- **Two-factor authentication** — enable it under Security and Privacy.
+
+If they stream, keep identifying detail off camera and set AutoMod first. Official help: safety.twitch.tv. See the [full guide](/library/platforms/twitch).

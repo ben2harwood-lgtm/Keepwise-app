@@ -1,0 +1,321 @@
+{
+  "content": {
+    "id": "SIM-07-B",
+    "version": 1,
+    "track": 7,
+    "title": "The filter check couldn’t verify",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "T07-inconclusive-mac"
+    ],
+    "behaviours": [
+      "Keep an inconclusive result when a connectivity or freshness condition fails.",
+      "Choose a relevant condition to correct before a fresh attempt.",
+      "Keep an earlier result tied to that run."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-07-L6",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "The learner preserved uncertainty in a simulated receipt. No technical result is produced by this practice.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "macos",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Adult-owned unmanaged Mac, supported current macOS build, home Wi-Fi, Cloudflare Families malware preset.",
+          "Mac system-resolver IPv4 only. Browsers, IPv6, VPNs, router and other devices are outside the observation.",
+          "Exact supported builds await the adapter and real Mac evidence. No version is asserted here."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "provider-documents-test-and-signature",
+        "sources": [
+          {
+            "id": "SRC-07-CLOUDFLARE-PRESET",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "browser-may-use-other-dns",
+        "sources": [
+          {
+            "id": "SRC-07-MOZILLA-DOH",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "rule": {
+        "id": "track-07-manual-choice",
+        "version": 1
+      },
+      "inputs": [
+        "learner-role",
+        "receipt-format"
+      ],
+      "rationale": "Adult practice reading an inconclusive fictional Mac receipt and choosing a supported next step.",
+      "fallback": "Use the plain text summary from the receipt lesson and skip the simulation. No real test is required."
+    },
+    "assessments": [
+      {
+        "objectiveId": "T07-inconclusive-mac",
+        "caseId": "T07-control-timeout",
+        "rationale": "A failed control and uncertain freshness prevent a defensible result even if a blocking-looking answer appears.",
+        "acceptedAlternatives": [
+          "Read the failed control first.",
+          "Wait for a stable connection and use a fresh supported attempt.",
+          "Keep the result inconclusive when conditions remain unknown."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      },
+      {
+        "objectiveId": "T07-inconclusive-mac",
+        "caseId": "T07-new-mac-attempt",
+        "rationale": "A later valid response can support only its own scoped observation.",
+        "acceptedAlternatives": [
+          "Record the new outcome with time and scope while keeping the old attempt as history."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [
+      "Keep out of customer delivery until required subject, education, privacy, accessibility and publication reviews and release decisions are recorded.",
+      "G-MAC and G-ADULTS remain open. Require the supported build and adapter matrix, real Mac run evidence and adult comprehension before pilot use."
+    ],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": "2027-02-27",
+    "reviewTrigger": "Recheck before pilot and after a macOS, adapter, provider, receipt or known route change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Clear this learning session to discard choices. Keep separate any copy you explicitly export. Delete exported files on the device where you saved them.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "cloudflare-preset-help",
+        "url": "https://developers.cloudflare.com/1.1.1.1/setup/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Read the provider's preset documentation. The approved check uses fixed harmless addresses defined outside this lesson.",
+        "free": true
+      }
+    ]
+  },
+  "startNodeId": "receipt",
+  "nodes": [
+    {
+      "id": "receipt",
+      "prompt": "Fictional receipt. One adult Mac on home Wi-Fi. Mac system-resolver IPv4. A possible blocking response appeared. The fresh connectivity control timed out and the freshness of the DNS answer is unclear. Choose what this run tells you.",
+      "choices": [
+        {
+          "id": "claim-good",
+          "text": "Assume the filter is working.",
+          "feedback": "The possible response needs working controls and current evidence. Read the failed control before drawing a conclusion.",
+          "nextNodeId": "repair",
+          "rationale": "A cached or unclear target response cannot make up for failed connectivity evidence.",
+          "kind": "repair"
+        },
+        {
+          "id": "claim-filter-failed",
+          "text": "Assume the filter failed.",
+          "feedback": "This receipt cannot establish that it failed. It lacks the working controls and ordinary answer required for Expected block absent.",
+          "nextNodeId": "repair",
+          "rationale": "A test failure is different from observing a missing block.",
+          "kind": "repair"
+        },
+        {
+          "id": "inspect",
+          "text": "Read the method and the failed control. Keep Couldn’t verify.",
+          "feedback": "That matches the evidence. Check the reason and look for a relevant prerequisite before trying again.",
+          "nextNodeId": "next",
+          "rationale": "The observed issue explains why neither definitive outcome is justified.",
+          "kind": "preferred"
+        },
+        {
+          "id": "retest-now",
+          "text": "Try again immediately without checking what timed out.",
+          "feedback": "A repeat might still have the same missing control. Check normal connectivity and whether the method can run afresh first.",
+          "nextNodeId": "repair",
+          "rationale": "Repeating an invalid run without considering its cause teaches little.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "repair",
+      "prompt": "The text still says the connectivity control timed out. Other scope details are unchanged. What do you do with the earlier result?",
+      "choices": [
+        {
+          "id": "keep-unknown",
+          "text": "Keep Couldn’t verify and identify the missing control.",
+          "feedback": "That repairs the interpretation. The earlier result belongs to its own attempt.",
+          "nextNodeId": "next",
+          "rationale": "An inconclusive original attempt remains inconclusive.",
+          "kind": "repair"
+        },
+        {
+          "id": "leave",
+          "text": "Stop and leave the result inconclusive.",
+          "feedback": "Stopping here is reasonable. The existing evidence does not justify a different label.",
+          "nextNodeId": "unknown",
+          "rationale": "Stopping avoids an unsupported conclusion.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "next",
+      "prompt": "In the story the Mac is back on its original stable home connection. The approved method can meet its freshness rules. What would you check next?",
+      "choices": [
+        {
+          "id": "new-attempt",
+          "text": "Use a fresh supported attempt and keep the earlier receipt as history.",
+          "feedback": "A separate attempt can provide its own evidence. It leaves the old outcome intact.",
+          "nextNodeId": "new-receipt",
+          "rationale": "A current result requires fresh observations under validated conditions.",
+          "kind": "preferred"
+        },
+        {
+          "id": "read-old",
+          "text": "Keep the earlier result and come back later.",
+          "feedback": "Reasonable. The older outcome stays Couldn’t verify.",
+          "nextNodeId": "unknown",
+          "rationale": "A person can stop instead of treating a retest as compulsory.",
+          "kind": "uncertain"
+        },
+        {
+          "id": "unsupported",
+          "text": "Stop and get the official setup guide if conditions are uncertain.",
+          "feedback": "Use the guide for the active Wi-Fi service and wait for support. Leave other network settings alone.",
+          "nextNodeId": "help",
+          "rationale": "Unsupported circumstances call for guidance instead of improvisation.",
+          "kind": "alternative"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "new-receipt",
+      "prompt": "The second fictional receipt shows healthy controls, a stable fresh run and the validated blocking response. Its date and time differ. Which sentence fits?",
+      "choices": [
+        {
+          "id": "scoped-observation",
+          "text": "Block observed in this new Mac system-resolver IPv4 run.",
+          "feedback": "The response supports the new bounded outcome. The older receipt remains inconclusive.",
+          "nextNodeId": "observed",
+          "rationale": "The evidence supports this method on this attempt. Other methods remain untested.",
+          "kind": "preferred"
+        },
+        {
+          "id": "blanket-observation",
+          "text": "All browsers and devices now have a working filter.",
+          "feedback": "The new result covers one Mac method. Browser and other-device results remain unknown.",
+          "nextNodeId": "scope-repair",
+          "rationale": "The named resolver path is narrower than device, browser or household coverage.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "scope-repair",
+      "prompt": "Read the method line again. It says Mac system-resolver IPv4. How can you state the new result?",
+      "choices": [
+        {
+          "id": "state-the-scope",
+          "text": "Name this run and leave browser, IPv6 and other-device status open.",
+          "feedback": "That matches the named method and date.",
+          "nextNodeId": "observed",
+          "rationale": "The statement keeps unsupported paths outside the result.",
+          "kind": "repair"
+        },
+        {
+          "id": "pause-scope",
+          "text": "Pause to read the receipt lesson again.",
+          "feedback": "The plain-text lesson has examples for each of the three labels.",
+          "nextNodeId": "help",
+          "rationale": "A pause gives space for method and scope clarification.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "observed",
+      "prompt": "Practice complete.",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "The first attempt remains Couldn’t verify. The second is a fictional Block observed result for its own device, time and method.",
+      "assetIds": []
+    },
+    {
+      "id": "unknown",
+      "prompt": "Leave this attempt inconclusive.",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "Keep the reason beside the dated result. Consider a fresh check if the supported conditions become available.",
+      "assetIds": []
+    },
+    {
+      "id": "help",
+      "prompt": "Pause for the relevant guide.",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "Read the provider's setup guide or the plain-text receipt lesson. Use only the supported procedure when the prerequisite is clear.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "observed",
+    "unknown",
+    "help"
+  ],
+  "maxDepth": 5,
+  "replay": "allowed",
+  "notice": "Fictional receipts in plain text. Changes and retests are choices in the story only. Pause, read the summary or exit at any point."
+}

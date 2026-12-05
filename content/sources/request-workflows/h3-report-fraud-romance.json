@@ -1,0 +1,30 @@
+{
+  "id": "h3-report-fraud-romance",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "relationship-money-request",
+    "relationship-pressure-and-secrecy",
+    "relationship-trusted-person"
+  ],
+  "url": "https://www.reportfraud.police.uk/romance-fraud/",
+  "supportingSection": "How to protect yourself from romance fraud",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "9076c7862658a482474299992becca607df7c882d0a3dafba425268da321027a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Primary reference for factual support. No copied passage."
+}

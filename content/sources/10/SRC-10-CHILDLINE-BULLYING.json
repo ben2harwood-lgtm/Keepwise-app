@@ -1,0 +1,36 @@
+{
+  "id": "SRC-10-CHILDLINE-BULLYING",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "cur-10-l1-pre-teen-basis",
+    "cur-10-l3-teen-basis",
+    "cur-10-l4-teen-basis",
+    "cur-10-l6-pre-teen-basis",
+    "sim-10-a-pre-teen-basis",
+    "sim-10-b-teen-basis",
+    "mis-10-a-teen-basis",
+    "mis-10-b-pre-teen-basis",
+    "mis-10-b-teen-basis"
+  ],
+  "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/",
+  "supportingSection": "What is bullying?; Tips to help; Dealing with bullying; Talk about it. Author's evidence summary: Support from a trusted adult and platform reporting serve different purposes. Avoid giving the harmful post extra reach. Only those points are used, without evidence collection or incident instructions.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "cb34c59c2f5d36fddc0bd9237140fd91ab6690085f7557d0d59fd7d09cbaf194",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Source consulted for factual support. Practice copy is original. No source text or media reproduced."
+}

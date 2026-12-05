@@ -1,0 +1,28 @@
+{
+  "id": "fca-recovery-scam",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.fca.org.uk/consumers/recovery-room-scams",
+  "supportingSection": "How recovery room scams work; upfront fees and unsolicited contact",
+  "claims": [
+    "uk-recovery-scam"
+  ],
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-01-19",
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-01-27",
+  "review": null,
+  "contentHash": "02dcea87f445ef8618d9b0edd1a89468349ba984659c1c27c132bca72c2c689a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "SRC-04-CODE",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "c04-codes"
+  ],
+  "url": "https://www.nationwide.co.uk/help/online-banking-help/codes-by-text-message",
+  "supportingSection": "Nationwide · One-time codes by text message — About codes → Information (sharing and calling independently). Help with codes and keeping your codes secure (provider-specific).",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Use only for the mapped claim and section."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "0b07557618b7cf8e081374847ee36ab1890e54976d340bc51d06e8c293ff5602",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Public primary-source reference. Original paraphrase; no source imagery, lesson or step-by-step text reproduced."
+}

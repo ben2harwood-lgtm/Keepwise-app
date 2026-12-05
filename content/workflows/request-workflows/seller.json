@@ -1,0 +1,143 @@
+{
+  "id": "seller",
+  "capabilityId": "KW011",
+  "version": 1,
+  "title": "Check a seller or website",
+  "status": "draft",
+  "sources": [
+    {
+      "id": "h3-companies-house",
+      "version": 1
+    },
+    {
+      "id": "h3-ncsc-shopping",
+      "version": 1
+    },
+    {
+      "id": "h3-take-five-purchase",
+      "version": 1
+    }
+  ],
+  "firstStepId": "request",
+  "scope": "Use the details you already have to decide what to check. Keep names, listings and web addresses out of the guide.",
+  "steps": [
+    {
+      "id": "request",
+      "prompt": "What does the seller ask you to do?",
+      "choices": [
+        {
+          "id": "marketplace",
+          "label": "Pay through a marketplace I already use",
+          "nextStepId": "marketplace"
+        },
+        {
+          "id": "shop",
+          "label": "Buy or enter details on an unfamiliar shop website",
+          "nextStepId": "shop"
+        },
+        {
+          "id": "off-platform",
+          "label": "Pay separately by bank transfer or move outside the marketplace",
+          "nextStepId": "pause-transfer"
+        },
+        {
+          "id": "unclear",
+          "label": "I can’t tell what payment route they want",
+          "nextStepId": "pause-unclear"
+        }
+      ],
+      "guidance": null,
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "marketplace",
+      "prompt": "Can you find the listing in your own marketplace account?",
+      "choices": [
+        {
+          "id": "listed",
+          "label": "I can find it independently",
+          "nextStepId": "compare"
+        },
+        {
+          "id": "missing",
+          "label": "I only have the seller’s link or message",
+          "nextStepId": "pause-unclear"
+        }
+      ],
+      "guidance": "Open the marketplace as you normally would and look for the listing there.",
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "shop",
+      "prompt": "Can you find the shop address independently?",
+      "choices": [
+        {
+          "id": "known",
+          "label": "I found a separate route to the shop’s site",
+          "nextStepId": "compare"
+        },
+        {
+          "id": "uncertain",
+          "label": "The address is unclear or differs from the one I was sent",
+          "nextStepId": "pause-difference"
+        }
+      ],
+      "guidance": "Look up the shop independently and compare the full website address. Use reviews from a consumer source you already trust.",
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "compare",
+      "prompt": "Do the seller details line up?",
+      "choices": [
+        {
+          "id": "line-up",
+          "label": "The site, seller details and item appear consistent",
+          "nextStepId": "still-unconfirmed"
+        },
+        {
+          "id": "disagree",
+          "label": "A detail differs or I can’t check it",
+          "nextStepId": "pause-difference"
+        }
+      ],
+      "guidance": "If it is a limited company, compare its registered name and address using Companies House. A matching entry tells you about the company record. A seller can still use another company’s details.",
+      "completion": null,
+      "actionId": null
+    },
+    {
+      "id": "pause-transfer",
+      "prompt": "Keep the payment on hold",
+      "choices": [],
+      "guidance": "Open the marketplace separately and check the payment options in your account. Leave bank transfers and payment links from the seller unused.",
+      "completion": "pause",
+      "actionId": null
+    },
+    {
+      "id": "pause-unclear",
+      "prompt": "Find the listing independently",
+      "choices": [],
+      "guidance": "Open the marketplace or shop from a route you choose. Wait until you can see the item, seller name and payment terms in that place.",
+      "completion": "pause",
+      "actionId": null
+    },
+    {
+      "id": "pause-difference",
+      "prompt": "Resolve the mismatch",
+      "choices": [],
+      "guidance": "Use an independently found marketplace or shop contact to ask about the specific detail that differs. Wait if you can’t confirm it.",
+      "completion": "pause",
+      "actionId": null
+    },
+    {
+      "id": "still-unconfirmed",
+      "prompt": "Check terms and payment options",
+      "choices": [],
+      "guidance": "Matching details leave delivery uncertain. Check the price, returns and payment options in the marketplace or shop you found independently.",
+      "completion": "needs-confirmation",
+      "actionId": null
+    }
+  ]
+}

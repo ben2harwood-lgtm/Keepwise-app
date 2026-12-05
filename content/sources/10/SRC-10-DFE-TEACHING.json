@@ -1,0 +1,29 @@
+{
+  "id": "SRC-10-DFE-TEACHING",
+  "version": 1,
+  "status": "held",
+  "claims": [
+    "cur-10-l4-teen-basis",
+    "mis-10-a-teen-basis"
+  ],
+  "url": "https://www.gov.uk/government/publications/teaching-online-safety-in-schools/teaching-online-safety-in-schools",
+  "supportingSection": "Underpinning knowledge and behaviours, How and when to seek support; How to stay safe online, Abuse (online). Author's evidence summary: England teaching guidance distinguishes knowledge and skills from asking for help. It is a design reference, with no school-use or alignment claim.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2023-01-12",
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "d1df32952858bd47169a39c3b382c9d7390a0f3179964384a6e7bffd80c2da7e",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Source consulted for factual support. Practice copy is original. No source text or media reproduced."
+}

@@ -1,0 +1,48 @@
+# KeepWise build lanes (founding-membership sale)
+
+Approved by Ben on 5 Dec 2026. Goal: founding memberships on sale **Fri 18 Dec 2026** (backstop Fri 8 Jan 2027).
+Full plan: "KeepWise: build order to sell founding memberships early" (Claude Doc, project files).
+
+**Builder capacity (5 Dec, Ben):** Codex has about 30% of its tokens left until its reset. Until then Claude builds
+lanes S3 and S4 as well, and Codex is kept for Tier 2 reviews (payments, legal, auth, security). Google Antigravity
+joins through a bridge for lane AG below. When Codex resets, S3 and S4 can move back to Codex: update this file when
+they do.
+
+**Before you start a job, check this file.** If your job writes a file owned by another lane, stop and ask that lane's
+owner instead. Add your in-flight work to the "In flight" table at the bottom in the same PR that starts it.
+
+## Review tiers (KeepWise only)
+
+- **Tier 1** (copy, static pages, layout, styling, tokens, tests/CI): merges on green CI.
+- **Tier 2** (payments, checkout, auth, personal data, storage/sync, security/privacy, scam checker logic, and
+  **legal, offer and refund wording**): needs a review by a different model from the builder before merge.
+  Claude-built Tier 2 work is reviewed by Codex (`@codex review`); Codex-built Tier 2 work is reviewed by Claude or Astra.
+  Work Antigravity does with Opus inside counts as Claude for this rule: it is not a second-model review of Claude's work.
+- State the tier in every PR description.
+
+## Lanes and file ownership
+
+| Lane | Builder | Owns | Jobs, in order |
+| --- | --- | --- | --- |
+| **S1 Money path** | Claude | `app/api/billing/**`, `app/checkout/**`, `app/auth/**`, `app/api/account/**`, `app/account/**`, `lib/billing/**`, `lib/auth/**`, `lib/membership.ts`, `lib/access.ts`, `lib/checkout.ts`, `supabase/migrations/**` | M1-lite (reconcile parked KW-ERASE, KW-EMAILS, KW-CONVERGE, KW-RENEW-REHEARSAL) → founding access date + offer version stamp → launch walk (buy, access, first output, refund, erasure, second browser, sign-out clearing) → FIN-KEEP → M3/M4 in full → M5 allowlist and privacy-safe counts |
+| **S2 Hosting and release** | Claude | `wrangler.jsonc`, `open-next.config.ts`, `lib/launch.ts`, `docs/launch/**`, monitoring and disable switch | Free-site hosting (M0-FREE) → founding release card → hosted test-mode rehearsal → live switch with Ben |
+| **Build thread** | Claude | Approved FINISH-INDEX cards, `features/_shell/**` and `lib/member/browser.ts` (FIN-SHELL), `lib/release.ts`, `docs/release/**`; until PR 17 merges also `middleware.ts`, `next.config.mjs`, `components/BuyBox.tsx`, `components/SiteHeader.tsx` | PR 17 (R0 free-only switch) → FIN-CLAIMS → household core for day one: FIN-H1, T16, H18, H2, H12 → H9-ROUTING and H9-CORRECTIONS if FIN-CONTENT clears |
+| **S3 Funnel pages** | Claude (Codex after its reset) | New guide routes and content files for the funnels, `app/sitemap.ts`, `app/robots.ts`, small edits to `app/checklist`, `app/sample`, `app/start` (after PR 17 merges) | First phone and iPhone → Android and Family Link → "hi mum" and parcel texts → Spot the Scam → Roblox (after Keyword Planner data) → remind me to recheck (Tier 2) |
+| **S4 Offer, legal and trust copy** | Claude (Codex after its reset) | `lib/offer.ts`, wording in `lib/pricing.ts` (price value stays 7900), `app/pricing/**`, `app/terms/**`, `app/privacy/**`, `lib/legal.ts`, homepage copy in `app/page.tsx` (after PR 17 merges), new Trust and People pages | Founding offer wording with a day-one list (Tier 2) → terms, refund and privacy for the founding offer (Tier 2: Codex reviews, then Ben approves) → homepage front door with the three funnels → Trust page v1 → People page, press page drafts |
+| **DS / tokens** | Claude (PR 15) | `app/tokens.css`, `app/globals.css`, `app/brand.css`, `tailwind.config.ts`, `scripts/design-lint.mjs` | Liquid Glass tokens and design lint. S3 and S4 build on them |
+
+| **AG Antigravity** (watched closely at first) | Antigravity | Only files named in each job's brief, inside: new funnel/content page routes handed over by S3, `tests/**` it creates, screen files being migrated to the Liquid Glass tokens, visual QA reports under `docs/qa/**` | Tier 1 only: content pages S3 hands over, dark mode screen migration to tokens, tests for existing behaviour, visual QA screenshots and reports. **Never:** payments, checkout, auth, account, personal data, migrations, legal, offer or refund wording, scam checker logic, `lib/launch.ts`, middleware. Every AG PR gets a Claude read before merge until Ben relaxes this |
+
+After PR 17 merges, `middleware.ts` and `next.config.mjs` pass to S2, and `components/BuyBox.tsx` to S1.
+
+## Never without Ben
+
+Live Stripe keys, domain/DNS, publishing a page, sending email to real people, switching on `LAUNCH_ALL`, spending money.
+
+## In flight
+
+| PR / branch | Lane | Builder | Tier | What |
+| --- | --- | --- | --- | --- |
+| #12, #14 (`ult/fin-t5`, `ult/fin-h8`) | FINISH-INDEX cards | Codex | 1 | T5, H8 |
+| #17 | Build thread | Claude | 2 | R0 free-only switch |
+| #18 | Coordination | Claude | 1 | This file |

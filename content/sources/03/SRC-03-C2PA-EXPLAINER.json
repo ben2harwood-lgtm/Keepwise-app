@@ -1,0 +1,31 @@
+{
+  "id": "SRC-03-C2PA-EXPLAINER",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "MEDIA-CREDENTIAL-STATUS-LIMITS",
+    "MEDIA-CREDENTIALS-DO-NOT-ESTABLISH-TRUTH"
+  ],
+  "url": "https://spec.c2pa.org/specifications/specifications/2.4/explainer/Explainer.html",
+  "supportingSection": "C2PA and Content Credentials Explainer 2.4, Sections 6 and 7.2 on validation, signed assertions, incomplete history and removed metadata.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "browser",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "limits": [
+        "Version 2.4 source. Unavailable is the lesson's description when the check cannot be conducted."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "551880544eacda684baa321ff0772eab1cfbb6da97483a8a11b9a5a40eacba0f",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "CC BY 4.0 as stated on the specification site. Linked reference."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "SRC-07-NCSC-MANAGER",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "unique-manager-generated-passwords",
+    "manager-shared-device-limit",
+    "manager-recovery-route",
+    "manager-autofill-cue"
+  ],
+  "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers",
+  "supportingSection": "What are the advantages of using a password manager? Be careful about saving on shared devices. Which one should I use? Remembering your primary password (lines 60–73, 88–92, 101–115). Generation, autofill, device access and provider-dependent recovery.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": "2026-05-21",
+  "applicability": [
+    {
+      "platform": "account-services",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Provider support and recovery vary by service, account type and device."
+      ]
+    }
+  ],
+  "reviewBy": "2027-11-27",
+  "review": null,
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official guidance consulted for factual reference. Original paraphrase only. No provider text or media licensed for reuse by this record.",
+  "contentHash": "011bbe02ac1981e812575081cc70ea9787a8283d110dfb5e641db2c88776a3f9"
+}

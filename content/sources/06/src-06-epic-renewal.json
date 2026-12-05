@@ -1,0 +1,32 @@
+{
+  "id": "src-06-epic-renewal",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "cur-06-l4-recurring-purchase-example",
+    "sim-06-c-renewal-versus-cancellation"
+  ],
+  "url": "https://www.epicgames.com/help/c-34254770/c-Fortnite_BillingSupport/a10258427?lang=en-US",
+  "supportingSection": "Introduction and platform-specific cancellation. Fortnite Crew renews until cancelled through the purchasing platform. Stopping renewal leaves the current billing period in place and does not itself refund it.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "any",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Adult-authorised Epic account with existing Parental Controls PIN. Epic controls have separate scopes from consoles and external apps. Use the dated provider guidance."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-27",
+  "review": null,
+  "contentHash": "9299cf025787dfb57c6ddcbf281af18c85c10f8963f09799d02f2abf811fda71",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Publisher rights retained. Linked and paraphrased for factual reference. No page text, imagery or branded sample redistributed."
+}

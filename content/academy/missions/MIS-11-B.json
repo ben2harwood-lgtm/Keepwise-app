@@ -1,0 +1,185 @@
+{
+  "content": {
+    "id": "MIS-11-B",
+    "version": 1,
+    "track": 11,
+    "title": "Make a private recovery preparation list",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "MIS-11-B.prepare-a-minimal-route-list"
+    ],
+    "behaviours": [
+      "Make an offline list of provider and reporting routes and two information categories for any later report."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Marked complete by you after making and reading back the fictional paper output.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "limits": [
+          "For adults aged 18 and over.",
+          "Fictional practice for adults. Real payments, accounts and personal records stay outside the exercise.",
+          "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
+          "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise."
+        ],
+        "region": "GB"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "contact-payment-provider",
+        "sources": [
+          {
+            "id": "SRC-11-BANK",
+            "version": 1
+          },
+          {
+            "id": "SRC-11-LOSS",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "report-england-wales-ni",
+        "sources": [
+          {
+            "id": "SRC-11-REPORT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "report-scotland",
+        "sources": [
+          {
+            "id": "SRC-11-SCOTLAND",
+            "version": 1
+          },
+          {
+            "id": "SRC-11-REPORT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "prepare-private-notes",
+        "sources": [
+          {
+            "id": "SRC-11-NOTES",
+            "version": 1
+          },
+          {
+            "id": "SRC-11-SCOTLAND",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "MIS-11-B.prepare-a-minimal-route-list",
+        "caseId": "MIS-11-B.fictional-unexpected-payment",
+        "rationale": "The bank or payment provider can be contacted first through its own route. A short list can help you find it without carrying account data.",
+        "acceptedAlternatives": [
+          "Keep only generic route labels on the checklist and practise describing them aloud.",
+          "Use official reporting guidance if the fictional location is unclear."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck official links and jurisdiction routing monthly and after a provider or reporting change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard any private paper notes at the end unless you choose to keep the fictional worksheet.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "bank-provider",
+        "url": "https://stopthinkfraud.campaign.gov.uk/reporting-fraud/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For suspected money loss or payment-account access, use a known route direct to the bank or payment provider.",
+        "free": true
+      },
+      {
+        "id": "report-fraud",
+        "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For suspected fraud in England, Wales or Northern Ireland. Scotland routes to Police Scotland.",
+        "free": true
+      },
+      {
+        "id": "police-scotland",
+        "url": "https://www.mygov.scot/online-safety/report-online-crime-to-police",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "For a Scottish non-emergency fraud report, call Police Scotland on 101.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "academy.private-recovery-preparation",
+  "steps": [
+    {
+      "id": "use-example",
+      "instruction": "A fictional adult sees a payment they do not recognise in Northern Ireland. On paper or aloud, start with the labels ‘bank or payment provider’, ‘official reporting’ and ‘affected account provider’.",
+      "alternative": "Use the three labels already printed here and point to the first one."
+    },
+    {
+      "id": "set-first-contact",
+      "instruction": "For the bank or payment provider, write where you would find an independent contact: known app, official site or the number on the back of the card. Start with this route when money or access is at risk.",
+      "alternative": "Say your chosen route aloud. Leave out any real number or account information."
+    },
+    {
+      "id": "map-jurisdiction",
+      "instruction": "For official reporting, pair Northern Ireland, England and Wales with Report Fraud. Pair Scotland with Police Scotland on 101 for a non-emergency. If the fictional location is unclear, use the official routing guidance.",
+      "alternative": "Read both pairings aloud or point to them in the lesson."
+    },
+    {
+      "id": "choose-categories",
+      "instruction": "List two categories to have ready if the relevant provider or official service requests them, such as when it happened and how the payment was made. Use placeholder words only.",
+      "alternative": "Say ‘time’ and ‘payment method’ aloud, then stop."
+    },
+    {
+      "id": "read-back",
+      "instruction": "Check that your list still makes sense when you are away from your usual device. Keep or discard the fictional list yourself.",
+      "alternative": "Read the list with a partner and leave the page blank."
+    }
+  ],
+  "expectedOutput": "A short private or spoken list of official route categories and preparation tasks.",
+  "safeStop": "If a loss is real, end this rehearsal and reach the bank or payment provider promptly through a known route.",
+  "evidence": "adult-confirmed",
+  "checkId": null,
+  "privacyBoundary": "Use paper or spoken practice only. Leave out financial credentials, codes, transactions, personal details and screenshots."
+}

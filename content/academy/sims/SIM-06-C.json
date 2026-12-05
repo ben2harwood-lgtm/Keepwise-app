@@ -1,0 +1,180 @@
+{
+  "content": {
+    "id": "SIM-06-C",
+    "version": 1,
+    "track": 6,
+    "title": "Purchase surprise",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "sim-06-c-identify-renewal"
+    ],
+    "behaviours": [
+      "Read the charge, renewal and cancellation terms before agreeing to a fictional purchase."
+    ],
+    "prerequisites": [],
+    "expectedTime": null,
+    "completionMeaning": "Practised a decision in a fictional story. The exercise makes no account changes.",
+    "ageBands": [
+      "11-12",
+      "13-14",
+      "15-16",
+      "17-18"
+    ],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "UK English offline exercise. No service or account required."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "sim-06-c-renewal-versus-cancellation",
+        "sources": [
+          {
+            "id": "src-06-epic-renewal",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "sim-06-c-identify-renewal",
+        "caseId": "sim-06-c-practice",
+        "rationale": "Identifying renewal and the billing platform supports a decision. A real provider determines refund eligibility.",
+        "acceptedAlternatives": [
+          "Defer while an adult checks the store and terms."
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck linked sources and stated scope before publication and after relevant guidance changes.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Discard the practice choices when the session ends.",
+      "caching": "none"
+    },
+    "helpRoutes": []
+  },
+  "startNodeId": "checkout",
+  "nodes": [
+    {
+      "id": "checkout",
+      "prompt": "Fictional checkout: “Club Pass — £6 today. Renews monthly.” The family expected a one-off item. No payment is possible here. What is the next step?",
+      "choices": [
+        {
+          "id": "complete",
+          "text": "Approve because £6 is within the limit today.",
+          "feedback": "The charge today tells only part of the story. It repeats under these terms. Pause and read the next line.",
+          "nextNodeId": "review",
+          "rationale": "A one-time limit does not settle a recurring commitment.",
+          "kind": "repair"
+        },
+        {
+          "id": "terms",
+          "text": "Read when it renews and which store manages it.",
+          "feedback": "That identifies both the ongoing cost and where future changes would be made.",
+          "nextNodeId": "review",
+          "rationale": "Purchase terms distinguish a recurring payment from a one-off.",
+          "kind": "preferred"
+        },
+        {
+          "id": "adult",
+          "text": "Pause and ask the adult responsible for this store to review.",
+          "feedback": "The adult can check the terms and the household’s purchasing rules with you.",
+          "nextNodeId": "review",
+          "rationale": "The responsible adult can assess both scope and permission.",
+          "kind": "alternative"
+        },
+        {
+          "id": "refund",
+          "text": "Approve because a refund should be guaranteed.",
+          "feedback": "Cancellation and refunds answer different questions. Read the terms without assuming a refund.",
+          "nextNodeId": "review",
+          "rationale": "A hoped-for refund is not evidence of a one-off charge.",
+          "kind": "repair"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "review",
+      "prompt": "The fictional terms now say £6 every month until cancelled through the purchase store. The household has no rule for recurring purchases. What next?",
+      "choices": [
+        {
+          "id": "decline",
+          "text": "Decline this purchase and agree the rule first.",
+          "feedback": "You identified a recurring commitment and deferred until there is a family decision.",
+          "nextNodeId": "understood",
+          "rationale": "This respects the stated household uncertainty.",
+          "kind": "preferred"
+        },
+        {
+          "id": "unresolved",
+          "text": "Pause because I have not found the purchasing store.",
+          "feedback": "It is fine to leave the details open and stop. Ask the account owner to identify the store independently.",
+          "nextNodeId": "unresolved",
+          "rationale": "Cancellation scope remains unknown without the purchasing store.",
+          "kind": "uncertain"
+        }
+      ],
+      "outcome": null,
+      "feedback": null,
+      "assetIds": []
+    },
+    {
+      "id": "understood",
+      "prompt": "Renewal understood",
+      "choices": [],
+      "outcome": "completed",
+      "feedback": "You distinguished today’s price from future charges and identified where the cancellation terms belong.",
+      "assetIds": []
+    },
+    {
+      "id": "unresolved",
+      "prompt": "Purchase details unresolved",
+      "choices": [],
+      "outcome": "inconclusive",
+      "feedback": "You stopped before committing. Find the purchasing store and its current terms before deciding.",
+      "assetIds": []
+    }
+  ],
+  "exitNodeIds": [
+    "understood",
+    "unresolved"
+  ],
+  "maxDepth": 2,
+  "replay": "allowed",
+  "notice": null
+}

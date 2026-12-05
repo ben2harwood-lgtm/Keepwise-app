@@ -1,0 +1,32 @@
+{
+  "id": "SRC-01-CHILDLINE-ASK",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "trusted-role",
+    "ask-different-way"
+  ],
+  "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/getting-help/asking-adult-help/",
+  "supportingSection": "Who should I talk to? (L18–27), how to start a conversation → Write a letter (L32–53) and Ask if they can keep what you tell them private (L54–61), Ways to feel confident → Practise (L80–88). Line references are from consulted rendered text.",
+  "consulted": "2026-11-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Only the sections and claims listed in this record are used."
+      ]
+    }
+  ],
+  "reviewBy": "2026-12-27",
+  "review": null,
+  "contentHash": "83a5b308bd63a21a12a848f7d90c6c07d8a68099a74cec29c16e3b7852be47a0",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Reference only. Original lesson text. No source lesson, media or extended quotation reproduced."
+}

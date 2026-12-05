@@ -1,0 +1,180 @@
+{
+  "content": {
+    "id": "MIS-13-A",
+    "track": 13,
+    "version": 1,
+    "title": "A fictional creator release card",
+    "locale": "en-GB",
+    "variant": "adult",
+    "status": "draft",
+    "replacement": null,
+    "objectiveIds": [
+      "compose-fictional-release-card"
+    ],
+    "behaviours": [
+      "Create a release card that connects the intended audience, disclosures and comment decision to a finished project."
+    ],
+    "prerequisites": [
+      {
+        "id": "CUR-13-L1",
+        "version": 1
+      },
+      {
+        "id": "CUR-13-L3",
+        "version": 1
+      }
+    ],
+    "expectedTime": null,
+    "completionMeaning": "You rehearsed the steps and described the scope of the practice output.",
+    "ageBands": [],
+    "applicability": [
+      {
+        "platform": "any",
+        "versions": [],
+        "locales": [
+          "en-GB"
+        ],
+        "region": "GB",
+        "limits": [
+          "Creating and earning online. For UK adults aged 18 or over.",
+          "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details."
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "minimise-exposure",
+        "sources": [
+          {
+            "id": "SRC-13-ICO",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "youtube-audience",
+        "sources": [
+          {
+            "id": "SRC-13-YOUTUBE-AUDIENCE",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "youtube-comment-moderation",
+        "sources": [
+          {
+            "id": "SRC-13-YOUTUBE-COMMENTS",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "claimId": "youtube-impersonation-report",
+        "sources": [
+          {
+            "id": "SRC-13-YOUTUBE-IDENTITY",
+            "version": 1
+          }
+        ]
+      }
+    ],
+    "selection": null,
+    "assessments": [
+      {
+        "objectiveId": "compose-fictional-release-card",
+        "caseId": "release-card-check",
+        "rationale": "An audience setting is useful only when it matches the intended viewer and exposure choice.",
+        "acceptedAlternatives": [
+          "Keep the project offline",
+          "Make the public copy less revealing without changing the demonstration"
+        ],
+        "permitsUncertainty": true,
+        "prerequisiteSkill": null
+      }
+    ],
+    "author": "Codex",
+    "reviews": [],
+    "holds": [],
+    "effectiveDate": null,
+    "riskTier": "consequential",
+    "requiredReviewRoles": [
+      "subject",
+      "education",
+      "privacy",
+      "accessibility",
+      "publication"
+    ],
+    "reviewBy": null,
+    "reviewTrigger": "Recheck the cited source, audience wording and linked mechanism before publication or after a material change.",
+    "correctionSummary": null,
+    "derivatives": [],
+    "dependentAssets": [],
+    "privacy": {
+      "allowedEvents": [],
+      "saveAdultProgress": false,
+      "localSession": true,
+      "deletion": "Leave the exercise to clear its session. Discard any optional paper or local copy yourself.",
+      "caching": "none"
+    },
+    "helpRoutes": [
+      {
+        "id": "help-13-youtube-audience",
+        "url": "https://support.google.com/youtube/answer/157177?hl=en-GB",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Use the provider’s current visibility guidance for the adult-owned YouTube channel.",
+        "free": true
+      },
+      {
+        "id": "help-13-youtube-comments",
+        "url": "https://support.google.com/youtube/answer/9483359?hl=en-GB",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Check the controls that actually appear for the chosen audience and video.",
+        "free": true
+      },
+      {
+        "id": "help-13-youtube-identity",
+        "url": "https://support.google.com/youtube/answer/2801947?hl=en-GB",
+        "locale": "en-GB",
+        "checkedDate": "2026-11-27",
+        "conditions": "Use YouTube’s official channel-report route for suspected misleading impersonation.",
+        "free": true
+      }
+    ]
+  },
+  "actionId": "creator-release-card",
+  "steps": [
+    {
+      "id": "step-1",
+      "instruction": "Use the supplied paper-folding video description. Say what success looks like for an intended viewer in one line.",
+      "alternative": "A viewer can repeat the fold after seeing it once."
+    },
+    {
+      "id": "step-2",
+      "instruction": "Pick offline, private invitees, link-only or public for that audience. Check which of the profile, image, sound, caption or file details add unnecessary information.",
+      "alternative": "Say “two workshop partners, private preview” and describe replacing the paper label with a blank one."
+    },
+    {
+      "id": "step-3",
+      "instruction": "Choose who would handle replies and when, then choose held or off where available. If a channel pretends to be yours, point to the provider’s official report route.",
+      "alternative": "Leave it offline and make comments inapplicable. Say “check the impersonation policy” as the response to a copycat."
+    },
+    {
+      "id": "step-4",
+      "instruction": "Read the fictional card back before calling it complete. If access remains unclear, record “draft stays offline”.",
+      "alternative": "Use four spoken phrases: intended viewer, selected audience, detail removed and reply or report plan."
+    },
+    {
+      "id": "optional-later-practice",
+      "instruction": "On another day, rehearse with a fictional recipe card made only for two friends. Name the audience and one detail you would leave out.",
+      "alternative": "Skip this optional practice or say the steps aloud without saving anything."
+    }
+  ],
+  "expectedOutput": "A fictional release card with the project aim, audience, avoidable details, comment handling and an official copycat reporting plan.",
+  "safeStop": "Stop at an offline draft if an audience, disclosure or moderation choice is unresolved. Any live account or personal example is outside this mission.",
+  "evidence": "read-reflect",
+  "checkId": null,
+  "privacyBoundary": "Use provided descriptions only. Do not upload an image or publish a post. No accounts, real identifiers, contacts or analytics are needed."
+}

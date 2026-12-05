@@ -1,0 +1,22 @@
+.panel {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(0.9rem, 4vw, 1.35rem);
+  margin-block: 1rem;
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.panel fieldset, .panel form { display: grid; gap: 0.75rem; min-inline-size: 0; }
+.panel fieldset { padding: 0.75rem; }
+.panel label { display: grid; gap: 0.25rem; min-inline-size: 0; }
+.panel :is(button, select, input) { color: inherit; max-inline-size: 100%; min-block-size: 44px; }
+.panel :is(select, input) { inline-size: 100%; }
+.panel button { justify-self: start; }
+.panel :is(a, button, select, input):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.panel a { text-decoration: underline; }
+.panel ul { padding-inline-start: 1.2rem; }
+.panel li + li { margin-block-start: 0.4rem; }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.65rem; }
+.options article { padding: 0.75rem; border: 1px solid var(--kw-color-border-strong); border-radius: 0.5rem; }
