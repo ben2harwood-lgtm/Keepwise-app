@@ -81,7 +81,8 @@ async function liveSubscription(config: StripeConfig, sub: MemberSubscription, f
 export async function setRenewal(config: StripeConfig, sub: MemberSubscription, cancel: boolean,
   fetcher: typeof fetch = fetch): Promise<void> {
   const provider = await liveSubscription(config, sub, fetcher);
-  if (!["active", "trialing"].includes(String(provider.status)) || provider.ended_at !== null) throw new Error("membership_not_live");
+  // past_due is still running (Stripe is retrying a failed renewal), so it can be cancelled or resumed too.
+  if (!LIVE.includes(String(provider.status)) || provider.ended_at !== null) throw new Error("membership_not_live");
   if (provider.cancel_at_period_end === cancel) return;
   const updated = modeObject(await stripeRequest(config, `/v1/subscriptions/${sub.providerSubscription}`,
     new URLSearchParams({ cancel_at_period_end: String(cancel) }), undefined, fetcher), "subscription", config);
@@ -97,10 +98,17 @@ export async function setRenewal(config: StripeConfig, sub: MemberSubscription, 
 export async function refundAndEnd(config: StripeConfig, sub: MemberSubscription, payment: MemberPayment,
   now = new Date(), fetcher: typeof fetch = fetch): Promise<void> {
   if (!sub.payments.some((p) => p.invoice === payment.invoice && p.paymentId === payment.paymentId)) throw new Error("payment_unknown");
-  if (!paymentRefund(payment, now).right) throw new Error("refund_window_ended");
   const provider = await liveSubscription(config, sub, fetcher);
+  // The accepted request is recorded at Stripe on the ending itself, before any money moves. A retry of
+  // an accepted request (ended for this payment's refund) may finish after the window has closed.
+  const marker = `kws-refund:${payment.paymentId}`;
+  const details = provider.cancellation_details && typeof provider.cancellation_details === "object"
+    ? provider.cancellation_details as Record<string, unknown> : {};
+  const accepted = provider.status === "canceled" && details.comment === marker;
+  if (!accepted && !paymentRefund(payment, now).right) throw new Error("refund_window_ended");
   if (provider.status !== "canceled") {
-    const ended = modeObject(await stripeRequest(config, `/v1/subscriptions/${sub.providerSubscription}`, undefined, undefined, fetcher, "DELETE"),
+    const query = new URLSearchParams({ "cancellation_details[comment]": marker });
+    const ended = modeObject(await stripeRequest(config, `/v1/subscriptions/${sub.providerSubscription}?${query}`, undefined, undefined, fetcher, "DELETE"),
       "subscription", config);
     if (ended.id !== sub.providerSubscription || ended.status !== "canceled") throw new Error("stripe_subscription");
   }

@@ -11,24 +11,29 @@ import { paymentRefund } from "../lib/billing/membership-account";
 const now = Date.parse("2027-02-01T12:00:00.000Z");
 const APP = "https://keepwise.test";
 
-function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolean } = {}) {
+function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolean; refundFailsOnce?: boolean } = {}) {
   const subRow = { id: "row1", user_id: opts.otherAdult ? "someone-else" : "adult", intent_id: "intent", provider_subscription: "sub_mine",
     plan: "founding", status: "active", cancel_at_period_end: false, access_starts: "2027-01-18T00:00:00Z",
     current_period_end: "2028-01-18T00:00:00Z", ended_at: null, created_at: "2026-12-20T10:00:00Z" };
   const payRow = { subscription_id: "row1", invoice_id: "in_first", payment_id: "pi_first", amount_pence: opts.renewal ? 9900 : 7900,
     renewal: opts.renewal ?? false, paid_at: opts.paidAt ?? "2027-01-25T12:00:00Z", period_end: "2028-01-18T00:00:00Z", refunded: false };
   const provider = { object: "subscription", id: "sub_mine", livemode: false, status: "active", ended_at: null as number | null,
-    cancel_at_period_end: false };
+    cancel_at_period_end: false, cancellation_details: { comment: null as string | null } };
+  let refundFails = opts.refundFailsOnce ?? false;
   const calls: { method: string; path: string; body: URLSearchParams; key: string | null }[] = [];
   const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
     const path = new URL(String(input)).pathname; const method = init?.method ?? "GET";
     const body = new URLSearchParams(String(init?.body ?? ""));
     calls.push({ method, path, body, key: new Headers(init?.headers).get("Idempotency-Key") });
     if (path === "/v1/subscriptions/sub_mine") {
-      if (method === "DELETE") { provider.status = "canceled"; provider.ended_at = now / 1000; }
+      if (method === "DELETE") {
+        provider.status = "canceled"; provider.ended_at = now / 1000;
+        provider.cancellation_details.comment = new URL(String(input)).searchParams.get("cancellation_details[comment]");
+      }
       if (method === "POST") provider.cancel_at_period_end = body.get("cancel_at_period_end") === "true";
       return Response.json(provider);
     }
+    if (path === "/v1/refunds" && method === "POST" && refundFails) { refundFails = false; return new Response("timeout", { status: 500 }); }
     if (path === "/v1/refunds" && method === "POST") return Response.json({ object: "refund", id: "re_1", payment_intent: body.get("payment_intent"),
       amount: Number(body.get("amount")), currency: "gbp", status: "succeeded" });
     throw new Error(`unexpected ${method} ${path}`);
@@ -79,6 +84,26 @@ describe("KW-S2 account membership actions", () => {
     await post("action=refund&invoice=in_first");
     expect(f.calls.filter((c) => c.method === "DELETE")).toHaveLength(1);
     expect(f.calls.filter((c) => c.path === "/v1/refunds").map((c) => c.key)).toEqual(["kws-refund-pi_first", "kws-refund-pi_first"]);
+  });
+  it("records the accepted request on the ending, so a retry after the window still completes the refund", async () => {
+    const f = fixture({ paidAt: "2027-01-18T12:30:00Z", refundFailsOnce: true });
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
+    expect(f.provider.cancellation_details.comment).toBe("kws-refund:pi_first");
+    vi.setSystemTime(Date.parse("2027-02-03T12:00:00Z")); // the 14 days have passed
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=refunded");
+    expect(f.calls.filter((c) => c.method === "DELETE")).toHaveLength(1);
+  });
+  it("a subscription ended for another reason does not reopen a closed refund window", async () => {
+    const f = fixture({ paidAt: "2027-01-10T12:00:00Z" });
+    Object.assign(f.provider, { status: "canceled", ended_at: now / 1000 - 60 });
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
+    expect(f.calls.filter((c) => c.method !== "GET")).toHaveLength(0);
+  });
+  it("can cancel and resume while Stripe retries a failed renewal (past_due)", async () => {
+    const f = fixture(); f.provider.status = "past_due";
+    expect((await post("action=cancel")).headers.get("location")).toBe("/account?result=cancelled");
+    expect(f.provider.cancel_at_period_end).toBe(true);
+    expect((await post("action=resume")).headers.get("location")).toBe("/account?result=resumed");
   });
   it("refuses a refund after the window, without touching Stripe", async () => {
     const f = fixture({ paidAt: "2027-01-10T12:00:00Z" });
