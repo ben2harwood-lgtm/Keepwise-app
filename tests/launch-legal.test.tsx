@@ -114,9 +114,13 @@ it("analytics touches no storage, network or third-party script when the event r
 });
 
 
-it("discloses the local expiry/renewal and account-erasure limitations", async () => {
+it("keeps build notes off the public pages and lists the launch conditions the wording depends on", async () => {
   const Terms = (await import("../app/terms/page")).default;
   const Privacy = (await import("../app/privacy/page")).default;
-  expect(text(renderToStaticMarkup(Terms()))).toContain("automatic expiry and renewal are not complete");
-  expect(text(renderToStaticMarkup(Privacy()))).toContain("Account deletion is not automated in this local candidate");
+  for (const html of [Terms(), Privacy()].map(page => text(renderToStaticMarkup(page)))) {
+    expect(html).not.toMatch(/local candidate|rehearsal|not automated/i);
+  }
+  const draft = readFileSync("docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md", "utf8");
+  expect(draft).toContain("MEMBERSHIP_ACCESS_DAYS=365");
+  expect(draft).toContain("(`/account/delete`) is not on the launch list");
 });
