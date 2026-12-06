@@ -43,7 +43,7 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>7. Your account.</h2>
-              <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household; please do not share your sign-in outside it. We email you only to sign you in. Your payment receipt comes from Stripe. We send no marketing emails.</p>
+              <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household; please do not share your sign-in outside it. We email you only to sign you in or, rarely, to tell you about an important change to your account, these terms or our privacy notice. Your payment receipt comes from Stripe. We send no marketing emails.</p>
             </section>
             <section>
               <h2>8. Your answers and progress.</h2>
@@ -67,7 +67,7 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>13. Our responsibility to you.</h2>
-              <p>We are responsible for our own content, including our instructions. If the service is not as described, or our content is wrong or does not work properly, tell us and we will put it right or, if we cannot, refund you, as UK consumer law requires. We are not responsible for changes a phone, app or game maker makes after the date we last checked a step, or for losses we could not have foreseen. Nothing in these terms limits our responsibility where the law does not allow it, such as for fraud or for death or personal injury caused by our negligence.</p>
+              <p>We are responsible for our own content, including our instructions. If the service is not as described, or our content is wrong or does not work properly, tell us and we will put it right. If we cannot, or it would take too long or cause you real inconvenience, you can have some or all of your money back, as UK consumer law provides. We are not responsible for changes a phone, app or game maker makes after the date we last checked a step, or for losses we could not have foreseen. Nothing in these terms limits our responsibility where the law does not allow it, such as for fraud or for death or personal injury caused by our negligence.</p>
             </section>
             <section>
               <h2>14. Complaints.</h2>

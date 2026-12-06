@@ -47,8 +47,8 @@ will not charge you again. If you want another year you can choose to renew at t
 **6. Refunds.** As above: 14 days, in full, for any reason. This is on top of your legal rights in section 13.
 
 **7. Your account.** You sign in with a code we email to you, so keep access to that email address. The membership is
-for your household; please do not share your sign-in outside it. We email you only to sign you in. Your payment receipt
-comes from Stripe. We send no marketing emails.
+for your household; please do not share your sign-in outside it. We email you only to sign you in or, rarely, to tell you
+about an important change to your account, these terms or our privacy notice. Your payment receipt comes from Stripe. We send no marketing emails.
 
 **8. Your answers and progress.** The answers you give, your plan and your progress in the library are kept in your
 browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them.
@@ -73,8 +73,9 @@ close your membership. If we do, we will refund the unused part.
 the unused part. If we change these terms, the terms you agreed to when you paid still apply until that membership ends.
 
 **13. Our responsibility to you.** We are responsible for our own content, including our instructions. If the
-service is not as described, or our content is wrong or does not work properly, tell us and we will put it right or, if
-we cannot, refund you, as UK consumer law requires. We are not responsible for changes a phone, app or game maker makes
+service is not as described, or our content is wrong or does not work properly, tell us and we will put it right. If we
+cannot, or it would take too long or cause you real inconvenience, you can have some or all of your money back, as UK
+consumer law provides. We are not responsible for changes a phone, app or game maker makes
 after the date we last checked a step, or for losses we could not have foreseen. Nothing in these terms limits our
 responsibility where the law does not allow it, such as for fraud or for death or personal injury caused by our
 negligence.
@@ -101,7 +102,7 @@ us and we cannot see them. Clearing this site's data in your browser removes the
 
 **What we never ask for or hold.** A child's name, date of birth, school, photos, messages or account names.
 
-**Emails we send.** Sign-in codes only. Your payment receipt is emailed by Stripe. We send no marketing emails.
+**Emails we send.** Sign-in codes and, rarely, a message about an important change to your account, our terms or this notice. Your payment receipt is emailed by Stripe. We send no marketing emails.
 
 **Cookies.** One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. No advertising or tracking cookies.
 [TO CONFIRM AT BUILD: whether page visits are counted at launch, and if so say here that it is done without cookies and
@@ -123,7 +124,8 @@ lets you download your email address and purchase details. You can complain to t
 
 **Children.** [NAME] is for adults. We do not knowingly collect any child's personal data.
 
-**Changes to this notice.** If we change what we hold or why, we will update this page before the change happens.
+**Changes to this notice.** If we change what we hold or why, we will update this page before the change happens. If we
+want to use your information for anything new, we will email you before we start.
 
 ## Before this is published
 

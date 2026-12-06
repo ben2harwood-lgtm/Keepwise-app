@@ -40,7 +40,7 @@ export default function PrivacyPage() {
             </section>
             <section>
               <h2>Emails we send.</h2>
-              <p>Sign-in codes only. Your payment receipt is emailed by Stripe. We send no marketing emails.</p>
+              <p>Sign-in codes and, rarely, a message about an important change to your account, our terms or this notice. Your payment receipt is emailed by Stripe. We send no marketing emails.</p>
             </section>
             <section>
               <h2>Cookies.</h2>
@@ -68,7 +68,7 @@ export default function PrivacyPage() {
             </section>
             <section>
               <h2>Changes to this notice.</h2>
-              <p>If we change what we hold or why, we will update this page before the change happens.</p>
+              <p>If we change what we hold or why, we will update this page before the change happens. If we want to use your information for anything new, we will email you before we start.</p>
             </section>
           </div>
         </section>
