@@ -100,6 +100,25 @@
     radial-gradient(700px 520px at 12% 85%, rgba(234, 217, 184, 0.75) 0%, rgba(234, 217, 184, 0) 70%),
     var(--kw-color-bg);
 
+  /* ---------- 3b. Home (v2, Team 7, 6 Dec 2026) ---------- */
+  /* Aurora lights behind the home hero, and the deep forest band. */
+  --kw-aurora-1: rgba(76, 150, 116, 0.42);
+  --kw-aurora-2: rgba(214, 182, 122, 0.38);
+  --kw-aurora-3: rgba(143, 181, 162, 0.5);
+  --kw-band-bg:
+    radial-gradient(800px 420px at 85% 0%, rgba(76, 150, 116, 0.35) 0%, rgba(76, 150, 116, 0) 70%),
+    radial-gradient(600px 400px at 0% 100%, rgba(214, 182, 122, 0.16) 0%, rgba(214, 182, 122, 0) 70%),
+    var(--kw-forest-800);
+  --kw-band-text: #f2f5f2;
+  --kw-band-text-muted: #bfd9c9;
+  --kw-band-label: var(--kw-brass-400);
+  --kw-phone-frame: var(--kw-ink-900);
+  --kw-phone-screen: #f4f6f3;
+  --kw-phone-text: var(--kw-ink-900);
+  --kw-phone-muted: var(--kw-ink-500);
+  --kw-bubble-bg: #e5e9e4;
+  --kw-text-hero: clamp(2.5rem, 5.2vw + 0.5rem, 4.75rem); /* 40 to 76 */
+
   /* ---------- 4. Shape, depth, type, space, motion ---------- */
   --kw-radius-xs: 8px;
   --kw-radius-sm: 12px;
@@ -231,6 +250,18 @@
     radial-gradient(1000px 520px at 50% -80px, rgba(76, 150, 116, 0.34) 0%, rgba(76, 150, 116, 0) 70%),
     var(--kw-color-bg);
 
+  --kw-aurora-1: rgba(76, 150, 116, 0.3);
+  --kw-aurora-2: rgba(214, 182, 122, 0.12);
+  --kw-aurora-3: rgba(46, 107, 85, 0.35);
+  --kw-band-bg:
+    radial-gradient(800px 420px at 85% 0%, rgba(76, 150, 116, 0.3) 0%, rgba(76, 150, 116, 0) 70%),
+    var(--kw-forest-900);
+  --kw-phone-frame: #000000;
+  --kw-phone-screen: #121a16;
+  --kw-phone-text: #eef2ee;
+  --kw-phone-muted: #a7b2ab;
+  --kw-bubble-bg: #26312c;
+
   --kw-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
   --kw-shadow-2: 0 24px 60px rgba(0, 0, 0, 0.4);
   --kw-shadow-3: 0 30px 90px rgba(0, 0, 0, 0.55);
@@ -278,6 +309,18 @@
     --kw-backdrop:
       radial-gradient(1000px 520px at 50% -80px, rgba(76, 150, 116, 0.34) 0%, rgba(76, 150, 116, 0) 70%),
       var(--kw-color-bg);
+
+    --kw-aurora-1: rgba(76, 150, 116, 0.3);
+    --kw-aurora-2: rgba(214, 182, 122, 0.12);
+    --kw-aurora-3: rgba(46, 107, 85, 0.35);
+    --kw-band-bg:
+      radial-gradient(800px 420px at 85% 0%, rgba(76, 150, 116, 0.3) 0%, rgba(76, 150, 116, 0) 70%),
+      var(--kw-forest-900);
+    --kw-phone-frame: #000000;
+    --kw-phone-screen: #121a16;
+    --kw-phone-text: #eef2ee;
+    --kw-phone-muted: #a7b2ab;
+    --kw-bubble-bg: #26312c;
 
     --kw-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
     --kw-shadow-2: 0 24px 60px rgba(0, 0, 0, 0.4);
