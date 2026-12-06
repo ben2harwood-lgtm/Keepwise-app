@@ -1,0 +1,80 @@
+import { describe, expect, it } from "vitest";
+import { lintCopy } from "../../scripts/gate/claims-lint.mjs";
+import { affectedRoutes, globToRe, routeFromPageFile } from "../../scripts/gate/routes.mjs";
+import { copyBlocks } from "../../scripts/gate/copy-text.mjs";
+
+type Problem = { rule: string; label: string; match: string };
+
+const page = (body: string) => `export default function P() { return <main className="w-[100%] safe-area">${body}</main>; }`;
+const lint = (body: string, register?: unknown): Problem[] => lintCopy("app/x/page.tsx", page(body), { register, allow: [] });
+
+describe("gate: claims lint", () => {
+  it("flags claims KeepWise never makes", () => {
+    const found = lint(`<p>It keeps your family safe.</p><p>Make your home AI-proof.</p><p>We detect deepfakes.</p><p>Fully protected.</p><p>Results guaranteed.</p>`);
+    expect(found.map((p) => p.label)).toEqual(expect.arrayContaining([
+      "\"safe\" as an outcome", "\"-proof\"", "detects deepfakes or scams", "\"protected\"", "\"guarantee\"",
+    ]));
+  });
+
+  it("clears a claim negated earlier in the same sentence", () => {
+    expect(lint(`<p>We never say it keeps anyone safe.</p><p>None of it is a guarantee.</p>`)).toEqual([]);
+  });
+
+  it("flags fake urgency", () => {
+    const found = lint(`<p>Hurry, only 3 left!</p><p>Offer ends tonight.</p>`);
+    expect(found.filter((p) => p.rule === "fake-urgency").length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("ignores class names, styles and URLs", () => {
+    expect(lint(`<div style={{ width: "100%" }} className="safe-area w-[50%]"><a href="/safe">Read the plan</a></div>`)).toEqual([]);
+  });
+
+  it("needs figures to be in the claims register for this file", () => {
+    expect(lint(`<p>Scam losses rose 19% last year.</p>`).map((p) => p.rule)).toEqual(["unregistered-figure"]);
+    const register = { claims: [{ status: "pending-ben", sources: ["app/x/page.tsx"], wording: "Scam losses rose 19% last year." }] };
+    expect(lint(`<p>Scam losses rose 19% last year.</p>`, register)).toEqual([]);
+    const elsewhere = { claims: [{ status: "approved", sources: ["app/other.tsx"], wording: "Scam losses rose 19% last year." }] };
+    expect(lint(`<p>Scam losses rose 19% last year.</p>`, elsewhere)).toHaveLength(1);
+  });
+
+  it("reads JSX text, prose strings and alt text, not imports", () => {
+    const blocks = copyBlocks("app/x/page.tsx", `import a from "some module here"; const t = "Plain words here"; export const P = () => <img alt="Alt words here" src="/x y.png" />;`);
+    expect(blocks.map((b: { text: string }) => b.text)).toEqual(["Plain words here", "Alt words here"]);
+  });
+});
+
+describe("gate: routes a change touches", () => {
+  it("maps page files to routes", () => {
+    expect(routeFromPageFile("app/page.tsx")).toBe("/");
+    expect(routeFromPageFile("app/(marketing)/pricing/page.tsx")).toBe("/pricing");
+    expect(routeFromPageFile("app/_private/page.tsx")).toBeNull();
+  });
+
+  it("matches globs", () => {
+    expect(globToRe("app/**/*.css").test("app/library/dashboard.module.css")).toBe(true);
+    expect(globToRe("content/**").test("content/a/b.mdx")).toBe(true);
+    expect(globToRe("middleware.ts").test("lib/middleware.ts")).toBe(false);
+  });
+
+  it("follows imports from a page and leaves unrelated files alone", () => {
+    expect(affectedRoutes(["app/terms/page.tsx"]).routes).toEqual(["/terms"]);
+    expect(affectedRoutes(["docs/LANES.md"]).routes).toEqual([]);
+    expect(affectedRoutes(["app/globals.css"]).routes).toContain("/pricing");
+    expect(affectedRoutes(["lib/pricing.ts"]).routes).toContain("/pricing");
+  });
+});
+
+describe("gate: no worse than the base branch", () => {
+  it("lets old problems through and stops new or worse ones", async () => {
+    // @ts-ignore plain .mjs gate script
+    const { isWorse } = await import("../../scripts/gate/browser.mjs");
+    const base = ["Lighthouse performance 94 (needs 95)", "375-light: axe serious color-contrast (2x) Contrast at .chip", "TBT 250 ms (needs under 200; lab stand-in for INP)"];
+    expect(isWorse("Lighthouse performance 93 (needs 95)", base)).toBe(false); // within noise
+    expect(isWorse("Lighthouse performance 88 (needs 95)", base)).toBe(true);
+    expect(isWorse("Lighthouse seo 90 (needs 100)", base)).toBe(true); // new
+    expect(isWorse("375-light: axe serious color-contrast (2x) Contrast at .chip", base)).toBe(false);
+    expect(isWorse("375-light: axe serious color-contrast (5x) Contrast at .chip", base)).toBe(true);
+    expect(isWorse("TBT 290 ms (needs under 200; lab stand-in for INP)", base)).toBe(false);
+    expect(isWorse("TBT 400 ms (needs under 200; lab stand-in for INP)", base)).toBe(true);
+  });
+});
