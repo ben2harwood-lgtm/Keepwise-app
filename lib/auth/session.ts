@@ -19,7 +19,9 @@ export type AdultSession =
 export interface SessionIo {
   verify(token: string): Promise<VerifiedIdentity | null>;
   findAdult(subject: string): Promise<AdultIdentity | null>;
-  accessRows(userId: string): Promise<{ purchases: PurchaseAccessRow[]; subscriptions: SubscriptionAccessRow[]; renewals?: RenewalAccessRow[] }>;
+  accessRows(userId: string): Promise<{ purchases: PurchaseAccessRow[]; subscriptions: SubscriptionAccessRow[]; renewals?: RenewalAccessRow[];
+    /** KW-S2: the auto-renewing membership's access window (kws_access_window), when one exists. */
+    membership?: { access_starts: string; access_ends: string } | null }>;
 }
 export interface IdentityStore {
   find(subject: string): Promise<AdultIdentity | null>;
@@ -132,6 +134,16 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
     const isCurrent = hasPaidPurchase && accessOpen(accessEndsAt, now) && (purchases.some((p) => currentDay(p.updates_until, today)) ||
       rows.subscriptions.some((s) => s.user_id === adult.id && s.status === "active" &&
         s.current_period_end !== null && Date.parse(s.current_period_end) > now));
+    // KW-S2: an auto-renewing membership carries its own window: open from access_starts (18 Jan 2027
+    // for founding) to the latest unrefunded paid period, closed on refund or end. It takes precedence.
+    const window = rows.membership;
+    if (window && Number.isFinite(Date.parse(window.access_starts)) && Number.isFinite(Date.parse(window.access_ends))) {
+      const open = Date.parse(window.access_starts) <= now && Date.parse(window.access_ends) > now;
+      return { status: "authenticated", expiresAt: expiry, user: {
+        id: adult.id, email: verified.email, isAdmin: adult.is_admin === true, hasPaidPurchase: true, isCurrent: open,
+        accessStartsAt: new Date(window.access_starts).toISOString(), accessEndsAt: new Date(window.access_ends).toISOString(),
+      } };
+    }
     return { status: "authenticated", expiresAt: expiry, user: {
       id: adult.id, email: verified.email, isAdmin: adult.is_admin === true, hasPaidPurchase, isCurrent,
       ...(days !== null ? { accessEndsAt } : {}),
@@ -153,14 +165,16 @@ export async function getAdultSession(): Promise<AdultSession> {
       findAdult: store.find,
       async accessRows(userId) {
         const ends = membershipAccessDays() !== null;
-        const [purchases, subscriptions, renewals] = await Promise.all([
+        const [purchases, subscriptions, renewals, membership] = await Promise.all([
           db.from("purchases").select(ends ? "user_id,tier,status,updates_until,purchased_at" : "user_id,tier,status,updates_until").eq("user_id", userId).eq("tier", "system").eq("status", "paid"),
           db.from("subscriptions").select("user_id,status,current_period_end").eq("user_id", userId),
           ends ? db.from("billing_intents").select("user_id,paid_at,refunded").eq("user_id", userId).eq("tier", "stay-current") : null,
+          db.rpc("kws_access_window", { adult: userId }),
         ]);
-        if (purchases.error || subscriptions.error || renewals?.error) throw new Error("access_unavailable");
+        if (purchases.error || subscriptions.error || renewals?.error || membership.error) throw new Error("access_unavailable");
+        const windowRows = (membership.data ?? []) as { access_starts: string; access_ends: string }[];
         return { purchases: (purchases.data ?? []) as unknown as PurchaseAccessRow[], subscriptions: subscriptions.data ?? [],
-          ...(renewals ? { renewals: (renewals.data ?? []) as RenewalAccessRow[] } : {}) };
+          ...(renewals ? { renewals: (renewals.data ?? []) as RenewalAccessRow[] } : {}), membership: windowRows[0] ?? null };
       },
     });
   } catch { return { status: "unavailable", user: null }; }

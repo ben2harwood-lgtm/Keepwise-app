@@ -23,6 +23,15 @@ export interface AccessUser {
    * while MEMBERSHIP_ACCESS_DAYS is unset (lib/membership.ts).
    */
   accessEndsAt?: string | null;
+  /** KW-S2: when an auto-renewing membership's access opens (founding: 18 Jan 2027). Absent: already open. */
+  accessStartsAt?: string | null;
+}
+
+/** Access has started: no start time, or the start is not in the future. */
+export function accessStarted(user: AccessUser, now = Date.now()): boolean {
+  if (!user.accessStartsAt) return true;
+  const start = Date.parse(user.accessStartsAt);
+  return Number.isFinite(start) && start <= now;
 }
 
 /**
@@ -40,7 +49,7 @@ function previewUnlocked(): boolean {
 export function hasLibraryAccess(user: AccessUser | null | undefined): boolean {
   if (previewUnlocked()) return true;
   if (!user) return false;
-  return user.hasPaidPurchase && accessOpen(user.accessEndsAt);
+  return user.hasPaidPurchase && accessStarted(user) && accessOpen(user.accessEndsAt);
 }
 
 /** "Current" entitlement: briefings/alerts/refreshed content (spec §6). */
@@ -49,7 +58,7 @@ export function hasCurrentEntitlement(
 ): boolean {
   if (previewUnlocked()) return true;
   if (!user) return false;
-  return user.hasPaidPurchase && user.isCurrent && accessOpen(user.accessEndsAt);
+  return user.hasPaidPurchase && user.isCurrent && accessStarted(user) && accessOpen(user.accessEndsAt);
 }
 
 /**

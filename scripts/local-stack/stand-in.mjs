@@ -16,7 +16,7 @@ import { madeUpEvent, eventDigest, madeUpSessionId } from "./made-up-event.mjs";
 import path from "node:path";
 
 const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs"];
-const FUNCTIONS = ["kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account"];
+const FUNCTIONS = ["kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window"];
 const NAME = /^[a-z_][a-z0-9_]*$/;
 const SESSION_SECONDS = 3600;
 
@@ -240,7 +240,7 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
     const args = await readJson(request);
     const given = Object.keys(args).sort().join(",");
     const candidates = (await sql(
-      `select p.proargnames as names, p.prorettype::regtype::text as returns,
+      `select (p.proargnames)[1:p.pronargs] as names, p.prorettype::regtype::text as returns, p.proretset as many,
          (select array_agg(format_type(a.type, null) order by a.position) from unnest(p.proargtypes::oid[]) with ordinality as a(type, position)) as types
        from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = $1`, [name])).rows;
     const fn = candidates.find((candidate) => [...(candidate.names ?? [])].sort().join(",") === given);
@@ -249,6 +249,8 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
     const call = `public."${name}"(${fn.names.map((arg, i) => `"${arg}" := $${i + 1}::${fn.types[i]}`).join(", ")})`;
     if (fn.returns === "void") { await asRole(role, `select ${call}`, values); return { status: 204 }; }
     const result = await asRole(role, `select row_to_json(r)::text as body from ${call} r`, values);
+    // Like PostgREST: a set-returning function answers with an array (possibly empty).
+    if (fn.many) return { status: 200, body: result.rows.map((row) => JSON.parse(row.body)) };
     return { status: 200, body: JSON.parse(result.rows[0].body) };
   }
 

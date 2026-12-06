@@ -101,4 +101,22 @@ It must be live before the first annual reminder window for Jan 2028 renewals op
 4. One-step cancel and undo on the account page, refunds for each payment (invoice-bound refund adapter), and immediate cooling-off cancellation with the calendar-day deadline.
 5. Reminder emails: A now. B (two annual reminders, the s266 notice and confirmations) before the first renewal reminder window.
 
+### As built: steps 2 and 3 (founding only)
+
+- **Settings.** `STRIPE_PRICE_SYSTEM` is the yearly £99 recurring GBP price. Setting `STRIPE_COUPON_FOUNDING` (a £20, duration `once` coupon) switches the first purchase to subscription mode. Without the coupon, checkout stays on the old one-off path. Standard plans and `STRIPE_PRICE_FOUNDING_RENEWAL` come later; the founding renewal amount is `offer.foundingRenewalPence`.
+- **Database.** `supabase/migrations/kws_subscriptions.sql` adds `billing_subscriptions`, `billing_payments` (one row per paid invoice) and `billing_subscription_events`. It also adds three service-only functions: `kws_bind_subscription`, `kws_apply_event` and `kws_access_window`. It replaces the planned `invoice_id` column on `billing_intents`. **Deploy order:** apply the migration before deploying the code, because the session reads `kws_access_window` on every signed-in request.
+- **Checkout completion.** `checkout.session.completed` for a paid subscription session works in this order:
+  1. It verifies the subscription, its first invoice and the captured payment.
+  2. It binds the subscription to the intent, with access from 18 Jan 2027 (or payment, if later).
+  3. It moves the first renewal to 365 days after that with `trial_end` and `proration_behavior=none`.
+  4. It answers 204.
+  Both writes are idempotent, so a retry finishes the job.
+- **Webhooks.** `lib/billing/subscription-events.ts` handles four kinds of event:
+  - `invoice.paid` records one paid period. Founding's first period ends at the moved renewal date. Expected amounts come from the plan, and £0 trial invoices are ignored.
+  - `invoice.payment_failed` records the subscription's state.
+  - `customer.subscription.updated` and `customer.subscription.deleted` record the subscription's state.
+  - Refunds of subscription payments are resolved through `invoice_payments`, and only full refunds are recorded.
+  Anything unexplained is held with a 503 response.
+- **Access.** `lib/auth/session.ts` reads the window. `lib/access.ts` keeps the library closed until access starts.
+
 Live keys, DNS, publishing, real emails and spending stay with Ben.

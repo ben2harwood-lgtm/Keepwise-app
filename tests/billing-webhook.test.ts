@@ -41,6 +41,8 @@ function fixture() {
     if (path.startsWith("/v1/charges/")) return Response.json(charge);
     if (path === "/v1/refunds") return Response.json({ object: "list", has_more: false, data: [refund] });
     if (path.startsWith("/v1/refunds/")) return Response.json(refund);
+    // One-off payments belong to no invoice, so the subscription refund adapter passes them on.
+    if (path === "/v1/invoice_payments") return Response.json({ object: "list", has_more: false, data: [] });
     throw new Error("unexpected fixture request");
   });
   vi.mocked(getDb).mockReturnValue(db); vi.stubGlobal("fetch", fetcher);
@@ -192,9 +194,16 @@ describe("configured native Stripe route with mocked fetch/DB only", () => {
       client_reference_id: intentId, metadata: { auth_subject: "subject" } })))).status).toBe(503);
     expect(f.rpc).not.toHaveBeenCalled();
   });
-  it.each(["customer.subscription.updated", "customer.subscription.deleted", "refund.failed", "payment_intent.succeeded"])("holds unsupported %s without lifecycle/access mutation", async type => {
+  it.each(["refund.failed", "payment_intent.succeeded", "customer.subscription.created", "invoice.created"])("holds unsupported %s without lifecycle/access mutation", async type => {
     const f = fixture(); expect((await POST(signed(notification(type, { object: "subscription", id: "sub_fixture" })))).status).toBe(503);
     expect(f.rpc).not.toHaveBeenCalled(); expect(f.fetcher).not.toHaveBeenCalled();
+  });
+  it("turning the founding coupon on later still reconciles one-off purchases and their refunds", async () => {
+    vi.stubEnv("STRIPE_COUPON_FOUNDING", "founding-first-year");
+    const f = fixture(); expect((await POST(signed())).status).toBe(204);
+    Object.assign(f.charge, { amount_refunded: 7900, refunded: true });
+    expect((await POST(signed(notification("charge.refunded", { object: "charge", id: "ch_fixture", livemode: false }, "evt_refund")))).status).toBe(204);
+    expect(f.rpc.mock.calls.map(([, p]) => p.e.kind)).toEqual(["paid", "refunded"]);
   });
   it("a delayed event uses provider financial time, not current delivery time", async () => {
     const f = fixture(); vi.setSystemTime(now + 30 * 86400000);

@@ -597,6 +597,8 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
         const refund = refundFor(session); expect(refund).not.toHaveProperty("livemode");
         return Response.json(route === "/v1/refunds" ? { object: "list", has_more: false, data: [refund] } : refund);
       }
+      // KW-S2: one-off payments belong to no invoice, so the subscription refund adapter passes them on.
+      if (route === "/v1/invoice_payments") return Response.json({ object: "list", has_more: false, data: [] });
       throw Error("unexpected synthetic provider request");
     });
     const checkout = () => checkoutPost(new Request(`${APP}/api/billing/checkout`, { method: "POST",
