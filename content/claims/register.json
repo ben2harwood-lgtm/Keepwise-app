@@ -99,6 +99,24 @@
       "approvedBy": null,
       "approvedOn": null,
       "withdrawWhen": "Never expected to change; /emergency is pinned."
+    },
+    {
+      "id": "CLM-008",
+      "wording": "people and businesses in the UK lost £576.4 million to scams that tricked them into sending money",
+      "sources": [
+        "app/first-hour/page.tsx"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "sources",
+      "evidence": "UK Finance Annual Fraud Report 2026 press release (June 2026): authorised push payment (APP) fraud losses of £576.4 million in 2025, up 19 per cent. https://www.ukfinance.org.uk/news-and-insight/press-release/fraud-report-2026-press-release . Checked 6 Dec 2026. Reviewers asked for the APP figure, not the £1.28bn total.",
+      "scope": "APP fraud losses only (payments the victim was tricked into authorising), calendar year 2025, UK, as reported by UK Finance members. Not total fraud, and not a KeepWise outcome.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "approvedBy": null,
+      "approvedOn": null,
+      "withdrawWhen": "UK Finance publishes its 2027 Annual Fraud Report (replace with the newer year), or the figure is revised."
     }
   ]
 }
