@@ -51,14 +51,14 @@ export default function CodeWordPage() {
                 scenario={
                   <>
                     <p>
-                      Your phone rings from a number you don&apos;t know. It&apos;s your son&apos;s voice, upset: &ldquo;It&apos;s me, I&apos;ve lost my phone, I&apos;m on a friend&apos;s. I need £400 for a train home right now. Our word is kettle zebra, OK? Please hurry.&rdquo;
+                      Your phone rings from a number you don&apos;t know. It&apos;s your son&apos;s voice, upset: &ldquo;It&apos;s me, I&apos;ve lost my phone, I&apos;m on a friend&apos;s. I need £400 for a train home right now. Our word is kettle zebra, OK? I'm really scared.&rdquo;
                     </p>
                   </>
                 }
                 question="What do you do?"
                 options={[
                   { label: "Send the money. He knew our word.", right: false, why: "The word can be overheard, guessed or said under pressure, and he said it before you asked. A request for money is the signal to stop, whatever they know. Hang up and call back on his saved number, then on someone who's with him." },
-                  { label: "Keep him talking and ask more questions.", right: false, why: "Questions buy the caller time to build pressure, and a cloned voice can be convincing. Ending the call is safer: then call back on a number you already have." },
+                  { label: "Keep him talking and ask more questions.", right: false, why: "Questions buy the caller time to build pressure, and a cloned voice can be convincing. Ending the call takes the pressure off: then call back on a number you already have." },
                   { label: "Say you'll call straight back, hang up, and ring his saved number.", right: true, why: "If it's really him, a two-minute delay costs nothing. If you can't reach him, call the backup person on your card. A real emergency survives a callback. A scam usually doesn't." },
                 ]}
               />

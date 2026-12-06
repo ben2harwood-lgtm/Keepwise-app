@@ -15,7 +15,7 @@
 
 .kicker {
   margin: 0 0 var(--kw-space-3);
-  color: var(--kw-color-highlight);
+  color: var(--kw-color-text-muted);
   font-size: var(--kw-text-small);
   font-weight: 600;
   letter-spacing: 0;
@@ -505,4 +505,12 @@ textarea.input {
 .panelBody a {
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+/* Solid panel: for the first-hour page, where legibility and speed on old phones beat glass. */
+.solidPanel {
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-lg);
+  background: var(--kw-color-surface);
+  box-shadow: var(--kw-shadow-1);
 }

@@ -32,7 +32,7 @@ const STEPS = [
 
 function Step({ n, id, title, children }: { n: number; id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} className={`kw-glass ${styles.panel}`} aria-labelledby={`${id}-title`}>
+    <section id={id} className={`${styles.solidPanel} ${styles.panel}`} aria-labelledby={`${id}-title`}>
       <div className={styles.panelHead}>
         <span className={styles.stepNumber} aria-hidden="true">{n}</span>
         <h2 id={`${id}-title`} className={styles.panelTitle}>
@@ -67,7 +67,7 @@ export default function FirstHourPage() {
         </div>
       </aside>
 
-      <main className={`${styles.page} kw-backdrop`}>
+      <main className={styles.page}>
         <section className={styles.hero}>
           <div className="narrow">
             <p className={styles.kicker}>Free · no account · nothing to buy</p>
@@ -188,7 +188,7 @@ export default function FirstHourPage() {
             </ul>
           </Step>
 
-          <section className={`kw-glass ${styles.panel}`} aria-labelledby="other">
+          <section className={`${styles.solidPanel} ${styles.panel}`} aria-labelledby="other">
             <h2 id="other" className={styles.panelTitle}>Something else happened?</h2>
             <div className={styles.panelBody}>
               <h3 className={styles.legend}>An account has been hacked</h3>
@@ -212,7 +212,7 @@ export default function FirstHourPage() {
             </div>
             <h2 id="sources" className={styles.srOnly}>Sources</h2>
             <p className={styles.source}>
-              Last checked 6 December 2026 against: Stop Scams UK (159); Report Fraud and Police Scotland (reporting routes); the Payment Systems Regulator (reimbursement rules and protections for vulnerable customers); UK Finance Annual Fraud Report 2026 (£576.4 million lost to authorised push payment fraud in 2025); the Financial Ombudsman Service; the National Cyber Security Centre; Samaritans. This is general guidance, not legal or financial advice. {brand.name} is not an emergency service and can&apos;t act for you with your bank or the police.
+              Last checked 6 December 2026 against: Stop Scams UK (159); Report Fraud and Police Scotland (reporting routes); the Payment Systems Regulator (reimbursement rules and protections for vulnerable customers); UK Finance Annual Fraud Report 2026 (authorised push payment fraud losses for 2025); the Financial Ombudsman Service; the National Cyber Security Centre; Samaritans. This is general guidance, not legal or financial advice. {brand.name} is not an emergency service and can&apos;t act for you with your bank or the police.
             </p>
           </section>
         </div>
