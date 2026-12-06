@@ -1,0 +1,74 @@
+/**
+ * 10/10 gate: pull the words a person reads out of source files, so copy checks don't trip on code.
+ *  - .tsx/.ts/.jsx/.js: JSX text (each element's own text joined), and string or template literals that read like
+ *    prose (a letter and a space), except class names, styles, URLs, imports, object keys and test ids.
+ *  - .md/.mdx: the whole file without front-matter keys and code fences. .json: every string value.
+ * Each block keeps the line it starts on.
+ */
+import ts from "typescript";
+
+const SKIP_ATTRS = new Set(["className", "class", "style", "href", "src", "srcSet", "id", "key", "type", "rel", "target",
+  "d", "viewBox", "fill", "stroke", "data-testid", "role", "as", "lang", "name", "htmlFor", "method", "action", "sizes",
+  "strategy", "autoComplete", "inputMode", "pattern", "variant", "size", "tone", "icon"]);
+const SKIP_CALLS = new Set(["cn", "clsx", "classNames", "require", "import", "fetch", "redirect", "join", "resolve", "readFileSync",
+  "getItem", "setItem", "removeItem", "querySelector", "querySelectorAll", "get", "set", "has", "startsWith", "endsWith",
+  "includes", "split", "replace", "match", "test", "matchMedia", "addEventListener", "removeEventListener", "describe", "it", "expect"]);
+
+const prose = (s) => /[A-Za-z]/.test(s) && /\s/.test(s.trim()) && !/^(?:https?:|\/|#|\.|@)\S*$/.test(s.trim());
+
+/** @returns {{ text: string, line: number }[]} */
+export function copyBlocks(file, source) {
+  if (/\.(md|mdx)$/.test(file)) {
+    const body = source.replace(/^---\n[\s\S]*?\n---\n/, (m) => m.replace(/[^\n]/g, " ")).replace(/```[\s\S]*?```/g, (m) => m.replace(/[^\n]/g, " "));
+    return [{ text: body, line: 1 }];
+  }
+  if (file.endsWith(".json")) {
+    const blocks = [];
+    const lines = source.split("\n");
+    lines.forEach((l, i) => {
+      for (const m of l.matchAll(/:\s*"((?:[^"\\]|\\.)*)"/g)) if (prose(m[1])) blocks.push({ text: m[1], line: i + 1 });
+      for (const m of l.matchAll(/^\s*"((?:[^"\\]|\\.)*)",?\s*$/g)) if (prose(m[1])) blocks.push({ text: m[1], line: i + 1 });
+    });
+    return blocks;
+  }
+  const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  const blocks = [];
+  const lineOf = (node) => sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
+
+  const skipped = (node) => {
+    for (let p = node.parent; p; p = p.parent) {
+      if (ts.isImportDeclaration(p) || ts.isExportDeclaration(p)) return true;
+      if (ts.isJsxAttribute(p)) return SKIP_ATTRS.has(p.name.getText(sf)) || /^(data-|aria-(?!label|description))/.test(p.name.getText(sf));
+      if (ts.isCallExpression(p)) {
+        const callee = p.expression;
+        const name = ts.isIdentifier(callee) ? callee.text : ts.isPropertyAccessExpression(callee) ? callee.name.text : "";
+        if (SKIP_CALLS.has(name)) return true;
+      }
+      if (ts.isPropertyAssignment(p) && p.name === node) return true;
+      if (ts.isPropertyAssignment(p) && /^(className|style|href|src|id|key|type|path|url|icon|tone|variant)$/.test(p.name.getText(sf))) return true;
+      if (ts.isJsxElement(p) || ts.isJsxSelfClosingElement(p) || ts.isFunctionLike(p)) return false;
+    }
+    return false;
+  };
+
+  const visit = (node) => {
+    if (ts.isJsxElement(node) || ts.isJsxFragment(node)) {
+      const parts = [];
+      for (const child of node.children) {
+        if (ts.isJsxText(child)) parts.push(child.text);
+        else if (ts.isJsxExpression(child) && child.expression && (ts.isStringLiteral(child.expression) || ts.isNoSubstitutionTemplateLiteral(child.expression))) parts.push(child.expression.text);
+        else parts.push(" ");
+      }
+      const text = parts.join("").replace(/\s+/g, " ").trim();
+      if (text && /[A-Za-z0-9£%]/.test(text)) blocks.push({ text, line: lineOf(node) });
+    } else if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && !ts.isJsxExpression(node.parent ?? node)) {
+      if (prose(node.text) && !skipped(node)) blocks.push({ text: node.text, line: lineOf(node) });
+    } else if (ts.isTemplateExpression(node) && !skipped(node)) {
+      const text = [node.head.text, ...node.templateSpans.map((s) => `… ${s.literal.text}`)].join("");
+      if (prose(text)) blocks.push({ text, line: lineOf(node) });
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+  return blocks;
+}
