@@ -28,7 +28,7 @@ env:
 
 jobs:
   copy:
-    name: Claims lint and lints
+    name: Claims lint, privacy guard, lints
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -45,13 +45,15 @@ jobs:
           if [ -n "$BASE_REF" ]; then node scripts/gate/claims-lint.mjs --base "$BASE_REF"; else node scripts/gate/claims-lint.mjs || true; fi
       - name: Claims register
         run: node scripts/claims-check.mjs
+      - name: Privacy guard (network calls, storage keys, analytics events)
+        run: node scripts/gate/privacy-guard.mjs
       - name: Glossary lint
         run: node scripts/glossary-lint.mjs
       - name: Design lint (strict)
         run: node scripts/design-lint.mjs --strict
       - name: Summary
         if: always()
-        run: cat "$GATE_OUT"/claims.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+        run: cat "$GATE_OUT"/claims.md "$GATE_OUT"/privacy.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
 
   browser:
     name: Axe, Lighthouse, screenshots

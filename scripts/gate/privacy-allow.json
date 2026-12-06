@@ -1,0 +1,49 @@
+{
+  "$comment": "Privacy guard approved list (scripts/gate/privacy-guard.mjs). Every network call, browser storage key, cookie and analytics event the app code makes must be listed with a reason. Adding or changing an entry is Tier 2 (security and privacy): a second model reviews it before merge. Entries present on 6 Dec 2026 were recorded as the starting list in the gate PR.",
+  "network": {
+    "${…}/local-billing/${…}": "Local test billing stub (scripts/local-stack); never a live payment.",
+    "/api/concierge": "Concierge enquiry form posts to our own API.",
+    "/api/events": "Privacy-safe event counts to our own API (lib/events.ts); off until /api/events is on the launch list.",
+    "/api/schools": "Schools enquiry form posts to our own API.",
+    "<dynamic input> in lib/auth/session.ts": "Supabase auth client fetch wrapper (adds no-store and a timeout); server side.",
+    "https://api.stripe.com${…}": "Stripe checkout and fulfilment, server side only.",
+    "https://plausible.io": "Plausible script; loads only when NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set and /api/events is launched. No cookies.",
+    "supabase": "Supabase auth and database clients, server side."
+  },
+  "cookie": {
+    "kw_adult_session": "Signed-in adult session (httpOnly).",
+    "kw_auth_email": "Email held during the sign-in code step only.",
+    "kw_auth_flow": "Sign-in flow state during the code step only.",
+    "kw_erasure_retry": "Lets a person retry account deletion after a failure."
+  },
+  "localStorage": {
+    "first-phone:choices:v1": "First-phone answers kept on the device only (CLM-001).",
+    "keepwise:first-phone:v1": "Walkthrough ticks and dates kept on the device only."
+  },
+  "sessionStorage": {
+    "academy-preview:lesson:v1": "Lesson bookmark for the current tab only.",
+    "bsid": "Random per-tab id so a visit is counted once; no personal data."
+  },
+  "analytics": {
+    "concierge_enquiry_start": "Funnel step count sent to /api/events (lib/events.ts); the server strips child-identifying keys (lib/pii.ts).",
+    "concierge_enquiry_submit": "Funnel step count sent to /api/events (lib/events.ts); the server strips child-identifying keys (lib/pii.ts).",
+    "emergency_signpost_click": "Funnel step count sent to /api/events (lib/events.ts); the server strips child-identifying keys (lib/pii.ts).",
+    "intake_data_boundary_view": "Funnel step count sent to /api/events (lib/events.ts); the server strips child-identifying keys (lib/pii.ts).",
+    "intake_start": "Funnel step count sent to /api/events (lib/events.ts); the server strips child-identifying keys (lib/pii.ts).",
+    "intake_step_complete": "Funnel step count sent to /api/events (lib/events.ts); the server strips child-identifying keys (lib/pii.ts).",
+    "plan_recommendation_view": "Funnel step count sent to /api/events (lib/events.ts); the server strips child-identifying keys (lib/pii.ts).",
+    "plan_select_household": "Funnel step count sent to /api/events (lib/events.ts); the server strips child-identifying keys (lib/pii.ts).",
+    "school_enquiry_start": "Funnel step count sent to /api/events (lib/events.ts); the server strips child-identifying keys (lib/pii.ts).",
+    "school_enquiry_submit": "Funnel step count sent to /api/events (lib/events.ts); the server strips child-identifying keys (lib/pii.ts).",
+    "start_safety_check_click": "Funnel step count sent to /api/events (lib/events.ts); the server strips child-identifying keys (lib/pii.ts).",
+    "visit": "Funnel step count sent to /api/events (lib/events.ts); the server strips child-identifying keys (lib/pii.ts).",
+    "what_we_ask_view": "Funnel step count sent to /api/events (lib/events.ts); the server strips child-identifying keys (lib/pii.ts)."
+  },
+  "analytics-field": {
+    "sessionId": "Random per-tab id from sessionStorage \"bsid\"; not linked to a person.",
+    "props.ageBand": "Age band chosen in the start check (a range, not a birthday).",
+    "props.startingPoint": "Which starting point was picked (a fixed list).",
+    "props.selectedTools": "Which tool types were ticked (a fixed list).",
+    "props.step": "Step number in the start check."
+  }
+}

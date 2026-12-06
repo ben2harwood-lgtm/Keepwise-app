@@ -1,0 +1,170 @@
+#!/usr/bin/env node
+/**
+ * 10/10 gate: privacy guard (Part A). Lists every place the app code
+ *   - talks to the network: fetch, sendBeacon, WebSocket, EventSource, XMLHttpRequest, a <script>/<Script>/<iframe>
+ *     loaded from another site, or a Supabase/Stripe client;
+ *   - keeps something in the browser or on the person: localStorage, sessionStorage, cookies, IndexedDB, Cache Storage;
+ *   - sends an analytics event: track({ type }).
+ * and fails when any of them isn't on the approved list, scripts/gate/privacy-allow.json.
+ * String constants are resolved through TypeScript, so renaming a key's value is caught even when the call site
+ * stays the same. A value the guard can't resolve is listed with its file, so moving it needs a fresh approval.
+ *
+ * Changing privacy-allow.json is Tier 2 (security and privacy): a second model reviews it before merge.
+ *
+ *   node scripts/gate/privacy-guard.mjs            # check
+ *   node scripts/gate/privacy-guard.mjs --list     # print the full inventory as JSON
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import ts from "typescript";
+import { ROOT } from "./routes.mjs";
+
+const SCOPE = /^(app|components|features|lib|blocks)\/|^middleware\.ts$/;
+const OUT_OF_SCOPE = /(\.test\.|\/fixtures\/|\/__tests__\/|\.d\.ts$)/;
+const STORAGE_METHODS = new Set(["getItem", "setItem", "removeItem"]);
+const COOKIE_METHODS = new Set(["get", "set", "delete", "has"]);
+
+const posix = (p) => p.split(sep).join("/");
+
+export function inventory(root = ROOT) {
+  const cfg = ts.readConfigFile(join(root, "tsconfig.json"), ts.sys.readFile);
+  const parsed = ts.parseJsonConfigFileContent(cfg.config, ts.sys, root);
+  const files = parsed.fileNames.filter((f) => {
+    const rel = posix(relative(root, f));
+    return SCOPE.test(rel) && !OUT_OF_SCOPE.test(rel) && !rel.includes("node_modules/");
+  });
+  const program = ts.createProgram(files, { ...parsed.options, noEmit: true });
+  const checker = program.getTypeChecker();
+  const items = [];
+
+  for (const sf of program.getSourceFiles()) {
+    const file = posix(relative(root, sf.fileName));
+    if (!SCOPE.test(file) || OUT_OF_SCOPE.test(file) || file.startsWith("..")) continue;
+
+    const line = (node) => sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
+    /** String value(s) of an expression, or null when it can't be pinned down. */
+    const values = (expr) => {
+      if (!expr) return null;
+      if (ts.isStringLiteral(expr) || ts.isNoSubstitutionTemplateLiteral(expr)) return [expr.text];
+      if (ts.isTemplateExpression(expr)) {
+        return [expr.head.text + expr.templateSpans.map((s) => {
+          const v = values(s.expression);
+          return (v?.length === 1 ? v[0] : "${…}") + s.literal.text;
+        }).join("")];
+      }
+      const type = checker.getTypeAtLocation(expr);
+      const parts = type.isUnion() ? type.types : [type];
+      if (parts.every((t) => t.isStringLiteral())) return parts.map((t) => t.value);
+      return null;
+    };
+    const add = (kind, node, expr, what) => {
+      const v = values(expr);
+      const at = `${file}:${line(node)}`;
+      if (v) for (const value of v) items.push({ kind, value, what, at });
+      else items.push({ kind, value: `<dynamic ${expr ? expr.getText(sf).replace(/\s+/g, " ").slice(0, 80) : "?"}> in ${file}`, what, at });
+    };
+    const calleeName = (e) => (ts.isIdentifier(e) ? e.text : ts.isPropertyAccessExpression(e) ? e.name.text : "");
+    const text = (e) => e.getText(sf).replace(/\s+/g, "");
+
+    /** A call to something typed like fetch (an injected `fetcher`, `fetchImpl`, ...): it resolves to a Response. */
+    const returnsResponse = (call) => {
+      const sig = checker.getResolvedSignature(call);
+      const ret = sig ? checker.typeToString(checker.getReturnTypeOfSignature(sig)) : "";
+      if (ret !== "Promise<Response>") return false;
+      const t = checker.getTypeAtLocation(call.expression);
+      return t.getCallSignatures().some((s) => s.getParameters()[0] && /RequestInfo|URL/.test(checker.typeToString(checker.getTypeOfSymbolAtLocation(s.getParameters()[0], call))));
+    };
+    /** Next route handlers called directly (GET(req)) are not network calls. */
+    const isLocalHandler = (call) => ts.isIdentifier(call.expression) && /^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|middleware)$/.test(call.expression.text);
+
+    const visit = (node) => {
+      if (ts.isCallExpression(node)) {
+        const callee = node.expression;
+        const name = calleeName(callee);
+        const target = ts.isPropertyAccessExpression(callee) ? text(callee.expression) : "";
+        if (name === "fetch" && (ts.isIdentifier(callee) || /^(window|globalThis|self)$/.test(target))) add("network", node, node.arguments[0], "fetch");
+        else if (returnsResponse(node) && !/^(NextResponse|Response)$/.test(target) && name !== "json" && !isLocalHandler(node)) add("network", node, node.arguments[0], `${name || "call"} (a fetch passed in)`);
+        else if (name === "sendBeacon") add("network", node, node.arguments[0], "sendBeacon");
+        else if (name === "createClient" && ts.isIdentifier(callee)) items.push({ kind: "network", value: "supabase", what: "createClient", at: `${file}:${line(node)}` });
+        else if (STORAGE_METHODS.has(name) && /(local|session)Storage$/.test(target)) add(`${/session/.test(target) ? "sessionStorage" : "localStorage"}`, node, node.arguments[0], name);
+        else if (COOKIE_METHODS.has(name) && /cookies(\(\))?\)?$/.test(target)) {
+          const a = node.arguments[0];
+          const nameProp = a && ts.isObjectLiteralExpression(a) ? a.properties.find((p) => ts.isPropertyAssignment(p) && p.name.getText(sf) === "name") : null;
+          add("cookie", node, nameProp ? nameProp.initializer : a, `cookies.${name}`);
+        } else if (name === "open" && /indexedDB$/.test(target)) add("indexedDB", node, node.arguments[0], "indexedDB.open");
+        else if (name === "open" && /caches$/.test(target)) add("cacheStorage", node, node.arguments[0], "caches.open");
+        else if (name === "track" && ts.isIdentifier(callee)) {
+          const a = node.arguments[0];
+          const typeProp = a && ts.isObjectLiteralExpression(a) ? a.properties.find((p) => ts.isPropertyAssignment(p) && p.name.getText(sf) === "type") : null;
+          add("analytics", node, typeProp ? typeProp.initializer : a, "track");
+          // What each event carries: every property name, and every key inside props, must be approved too.
+          if (a && ts.isObjectLiteralExpression(a)) {
+            for (const p of a.properties) {
+              const key = p.name?.getText(sf) ?? `<spread ${p.getText(sf).slice(0, 40)}>`;
+              if (key === "type") continue;
+              if (key === "props" && ts.isPropertyAssignment(p) && ts.isObjectLiteralExpression(p.initializer)) {
+                for (const q of p.initializer.properties) items.push({ kind: "analytics-field", value: `props.${q.name?.getText(sf) ?? `<spread> in ${file}`}`, what: "track", at: `${file}:${line(q)}` });
+              } else if (key === "props") items.push({ kind: "analytics-field", value: `props <dynamic> in ${file}`, what: "track", at: `${file}:${line(p)}` });
+              else items.push({ kind: "analytics-field", value: key, what: "track", at: `${file}:${line(p)}` });
+            }
+          } else if (a) items.push({ kind: "analytics-field", value: `<dynamic event object> in ${file}`, what: "track", at: `${file}:${line(node)}` });
+        }
+      } else if (ts.isNewExpression(node) && ts.isIdentifier(node.expression)) {
+        const n = node.expression.text;
+        if (["WebSocket", "EventSource"].includes(n)) add("network", node, node.arguments?.[0], `new ${n}`);
+        else if (n === "XMLHttpRequest") items.push({ kind: "network", value: `<XMLHttpRequest> in ${file}`, what: "new XMLHttpRequest", at: `${file}:${line(node)}` });
+        else if (n === "Stripe") items.push({ kind: "network", value: "stripe", what: "new Stripe", at: `${file}:${line(node)}` });
+      } else if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && /document\.cookie$/.test(text(node.left))) {
+        items.push({ kind: "cookie", value: `<document.cookie write> in ${file}`, what: "document.cookie", at: `${file}:${line(node)}` });
+      } else if ((ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) && /^(script|Script|iframe|img|link|Image)$/.test(node.tagName.getText(sf))) {
+        for (const attr of node.attributes.properties) {
+          if (!ts.isJsxAttribute(attr) || !/^(src|href)$/.test(attr.name.getText(sf)) || !attr.initializer) continue;
+          const expr = ts.isJsxExpression(attr.initializer) ? attr.initializer.expression : attr.initializer;
+          const v = values(expr);
+          for (const url of v ?? []) {
+            const m = /^(?:https?:)?\/\/([^/]+)/.exec(url);
+            if (m) items.push({ kind: "network", value: `https://${m[1]}`, what: `<${node.tagName.getText(sf)} ${attr.name.getText(sf)}>`, at: `${file}:${line(node)}` });
+          }
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+  }
+  return items.sort((a, b) => a.kind.localeCompare(b.kind) || a.value.localeCompare(b.value) || a.at.localeCompare(b.at));
+}
+
+export function check(items, allow) {
+  const approved = new Set(Object.entries(allow).filter(([k]) => !k.startsWith("$")).flatMap(([kind, entries]) => Object.keys(entries).map((v) => `${kind}\u0000${v}`)));
+  const seen = new Set(items.map((i) => `${i.kind}\u0000${i.value}`));
+  const unapproved = items.filter((i) => !approved.has(`${i.kind}\u0000${i.value}`));
+  const unused = [...approved].filter((k) => !seen.has(k)).map((k) => k.replace("\u0000", ": "));
+  return { unapproved, unused };
+}
+
+function main() {
+  const items = inventory();
+  if (process.argv.includes("--list")) { process.stdout.write(JSON.stringify(items, null, 2) + "\n"); return; }
+  const allow = JSON.parse(readFileSync(join(ROOT, "scripts/gate/privacy-allow.json"), "utf8"));
+  const { unapproved, unused } = check(items, allow);
+  const md = ["### Privacy guard", ""];
+  if (unapproved.length) {
+    console.error(`Privacy guard FAILED: ${unapproved.length} network call(s), storage key(s) or analytics event(s) aren't on the approved list (scripts/gate/privacy-allow.json).`);
+    for (const i of unapproved) console.error(`  ✖ ${i.kind} "${i.value}" (${i.what}) at ${i.at}`);
+    console.error("Approving one means adding it to scripts/gate/privacy-allow.json with a reason. That is a Tier 2 change: ask for a second-model review.");
+    md.push(`**${unapproved.length} not on the approved list:**`, "", ...unapproved.map((i) => `- ${i.kind} \`${i.value}\` (${i.what}) at \`${i.at}\``));
+    process.exitCode = 1;
+  } else {
+    const kinds = Object.entries(items.reduce((acc, i) => ({ ...acc, [i.kind]: (acc[i.kind] ?? 0) + 1 }), {})).map(([k, n]) => `${n} ${k}`).join(", ");
+    console.log(`✓ Privacy guard passed: every network call, storage key and analytics event is approved (${kinds}).`);
+    md.push(`Passed: every network call, storage key and analytics event is on the approved list (${kinds}).`);
+  }
+  if (unused.length) {
+    console.log(`  ○ ${unused.length} approved entr${unused.length === 1 ? "y is" : "ies are"} no longer used; remove ${unused.length === 1 ? "it" : "them"} from privacy-allow.json:\n${unused.map((u) => `    - ${u}`).join("\n")}`);
+    md.push("", `${unused.length} approved entries are no longer used and can be removed.`);
+  }
+  if (process.env.GATE_OUT) writeFileSync(join(process.env.GATE_OUT, "privacy.md"), md.join("\n") + "\n");
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();
