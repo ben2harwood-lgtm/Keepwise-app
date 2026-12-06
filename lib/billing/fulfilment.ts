@@ -152,9 +152,13 @@ function subscriptionAmounts(intent: CheckoutIntent): { list: number; discount: 
   if (intent.amountPence >= list) throw new Error("stripe_package");
   return { list, discount: list - intent.amountPence };
 }
-function validatePrice(value: unknown, intent: CheckoutIntent, config: StripeConfig, requireActive = false): void {
+/**
+ * `recurring` comes from durable facts, never from today's settings: the verified session's own mode
+ * for an existing session, or the coupon setting only at the moment a new session is created.
+ * So turning the coupon on or off never strands an existing checkout, payment or refund.
+ */
+function validatePrice(value: unknown, intent: CheckoutIntent, config: StripeConfig, recurring: boolean, requireActive = false): void {
   const price = modeObject(value, "price", config);
-  const recurring = foundingCoupon(intent.tier) !== null;
   const termsMatch = recurring
     ? price.type === "recurring" && object(price.recurring).interval === "year" && object(price.recurring).interval_count === 1 &&
       object(price.recurring).usage_type === "licensed" && price.unit_amount === subscriptionAmounts(intent).list
@@ -166,7 +170,8 @@ async function validateSession(session: Record<string, unknown>, intent: Checkou
   config: StripeConfig, fetcher: typeof fetch): Promise<void> {
   modeObject(session, "checkout.session", config);
   const sessionId = providerId(session.id, sessionPrefix(config));
-  if (foundingCoupon(intent.tier) !== null) return validateSubscriptionSession(session, sessionId, intent, config, fetcher);
+  // The verified session's mode picks the rules; each mode's rules then check every amount and the price type.
+  if (session.mode === "subscription") return validateSubscriptionSession(session, sessionId, intent, config, fetcher);
   if (session.client_reference_id !== intent.id || session.mode !== "payment" || session.subscription !== null ||
       session.payment_link !== null || Object.keys(object(session.metadata)).length !== 0 || session.currency !== "gbp" || session.amount_total !== intent.amountPence ||
       session.amount_subtotal !== intent.amountPence || !["open", "complete", "expired"].includes(String(session.status)) ||
@@ -176,9 +181,19 @@ async function validateSession(session: Record<string, unknown>, intent: Checkou
   if (totals.amount_discount !== 0 || totals.amount_tax !== 0 || totals.amount_shipping !== 0) throw new Error("stripe_terms");
   const items = list(await stripeRequest(config, `/v1/checkout/sessions/${sessionId}/line_items?limit=2`, undefined, undefined, fetcher));
   if (items.length !== 1) throw new Error("stripe_package");
-  const item = items[0]; validatePrice(item.price, intent, config);
+  const item = items[0]; validatePrice(item.price, intent, config, false);
   if (item.quantity !== 1 || item.currency !== "gbp" || item.amount_subtotal !== intent.amountPence ||
       item.amount_total !== intent.amountPence || item.amount_discount !== 0 || item.amount_tax !== 0) throw new Error("stripe_package");
+}
+/**
+ * The founding coupon must take exactly the founding discount off the first invoice only. A coupon
+ * that repeated ("forever" or "repeating") would undercharge every renewal, so it is refused.
+ */
+async function validateCoupon(id: string, intent: CheckoutIntent, config: StripeConfig, fetcher: typeof fetch): Promise<void> {
+  const coupon = await stripeRequest(config, `/v1/coupons/${encodeURIComponent(id)}`, undefined, undefined, fetcher);
+  if (coupon.object !== "coupon" || coupon.id !== id || coupon.livemode !== (config.mode === "live") || coupon.valid !== true ||
+      coupon.duration !== "once" || coupon.amount_off !== subscriptionAmounts(intent).discount || coupon.currency !== "gbp" ||
+      coupon.percent_off !== null) throw new Error("stripe_coupon");
 }
 /** Subscription-mode session: list price minus exactly the founding coupon, nothing else. */
 async function validateSubscriptionSession(session: Record<string, unknown>, sessionId: string, intent: CheckoutIntent,
@@ -195,7 +210,8 @@ async function validateSubscriptionSession(session: Record<string, unknown>, ses
   if (totals.amount_discount !== discount || totals.amount_tax !== 0 || totals.amount_shipping !== 0) throw new Error("stripe_terms");
   const items = list(await stripeRequest(config, `/v1/checkout/sessions/${sessionId}/line_items?limit=2`, undefined, undefined, fetcher));
   if (items.length !== 1) throw new Error("stripe_package");
-  const item = items[0]; validatePrice(item.price, intent, config);
+  if (intent.tier !== "system") throw new Error("stripe_package");
+  const item = items[0]; validatePrice(item.price, intent, config, true);
   if (item.quantity !== 1 || item.currency !== "gbp" || item.amount_subtotal !== listPence ||
       item.amount_total !== intent.amountPence || item.amount_discount !== discount || item.amount_tax !== 0) throw new Error("stripe_package");
 }
@@ -220,8 +236,9 @@ async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, ori
     if (intent.providerContext !== checkoutContext(config, origin)) throw new Error("stripe_recovery_required");
     const age = Date.now() - Date.parse(intent.createdAt);
     if (!Number.isFinite(age) || age < -300000 || age > 23 * 3600000) throw new Error("stripe_recovery_required");
-    validatePrice(await stripeRequest(config, `/v1/prices/${intent.priceId}`, undefined, undefined, fetcher), intent, config, true);
     const coupon = foundingCoupon(intent.tier);
+    validatePrice(await stripeRequest(config, `/v1/prices/${intent.priceId}`, undefined, undefined, fetcher), intent, config, coupon !== null, true);
+    if (coupon) await validateCoupon(coupon, intent, config, fetcher);
     const body = coupon ? new URLSearchParams({ mode: "subscription", client_reference_id: intent.id,
       "line_items[0][price]": intent.priceId, "line_items[0][quantity]": "1", "discounts[0][coupon]": coupon,
       // Card only, as below. The first renewal is moved to a year after access opens once this is paid.

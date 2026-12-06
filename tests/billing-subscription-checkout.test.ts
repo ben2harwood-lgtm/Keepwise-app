@@ -40,6 +40,8 @@ function fixture() {
     balance_transaction: { object: "balance_transaction", source: "ch_first", type: "charge", amount: 7900, currency: "gbp", created: seconds - 300 } };
   const row = { id: INTENT_ID, user_id: "adult", auth_subject: "subject", tier: "system", amount_pence: 7900, currency: "GBP",
     price_id: "price_year", session_id: "cs_test_sub", payment_id: null, created_at: intent.createdAt };
+  const coupon = { object: "coupon", id: "founding-first-year", livemode: false, valid: true, duration: "once", amount_off: 2000,
+    currency: "gbp", percent_off: null as number | null };
   const posts: { path: string; body: URLSearchParams; key: string | null }[] = [];
   const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
     const path = new URL(String(input)).pathname;
@@ -52,6 +54,7 @@ function fixture() {
       }
     }
     if (path === "/v1/prices/price_year") return Response.json(price);
+    if (path === "/v1/coupons/founding-first-year") return Response.json(coupon);
     if (path.endsWith("/line_items")) return Response.json({ object: "list", has_more: false, data: [item] });
     if (path === "/v1/checkout/sessions/cs_test_sub") return Response.json(session);
     if (path === "/v1/subscriptions/sub_new") return Response.json(subscription);
@@ -68,7 +71,7 @@ function fixture() {
   })) })) }));
   const db = { from, rpc } as unknown as SupabaseClient;
   vi.mocked(getDb).mockReturnValue(db); vi.stubGlobal("fetch", fetcher);
-  return { intent, price, session, item, subscription, invoice, payment, charge, posts, fetcher, rpc };
+  return { intent, coupon, price, session, item, subscription, invoice, payment, charge, posts, fetcher, rpc };
 }
 function completed(type = "checkout.session.completed") {
   const event = { object: "event", livemode: false, id: "evt_done", created: seconds - 30, type,
@@ -109,6 +112,10 @@ describe("KW-S2 founding subscription checkout", () => {
     ["a one-off price", (f: ReturnType<typeof fixture>) => Object.assign(f.price, { type: "one_time", recurring: null })],
     ["a monthly price", (f: ReturnType<typeof fixture>) => { f.price.recurring.interval = "month"; }],
     ["a list price other than £99", (f: ReturnType<typeof fixture>) => { f.price.unit_amount = 12900; }],
+    ["a coupon that repeats every renewal", (f: ReturnType<typeof fixture>) => { f.coupon.duration = "forever"; }],
+    ["a coupon for another amount", (f: ReturnType<typeof fixture>) => { f.coupon.amount_off = 3000; }],
+    ["a percentage coupon", (f: ReturnType<typeof fixture>) => { f.coupon.percent_off = 20; }],
+    ["a coupon that is no longer valid", (f: ReturnType<typeof fixture>) => { f.coupon.valid = false; }],
   ])("refuses to sell on %s", async (_label, change) => {
     const f = fixture(); change(f);
     await expect(nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher)(f.intent)).rejects.toThrow();
@@ -131,6 +138,11 @@ describe("KW-S2 founding subscription checkout", () => {
     const move = f.posts.find((p) => p.path === "/v1/subscriptions/sub_new")!;
     expect(Object.fromEntries(move.body)).toEqual({ trial_end: String(RENEWAL_2028), proration_behavior: "none" });
     expect(move.key).toBe(`kws-first-renewal-sub_new-${RENEWAL_2028}`);
+  });
+  it("turning the coupon setting off later does not strand a paid subscription checkout", async () => {
+    const f = fixture(); paidSession(f); vi.stubEnv("STRIPE_COUPON_FOUNDING", "");
+    expect((await POST(completed())).status).toBe(204);
+    expect(f.rpc).toHaveBeenCalledWith("kws_bind_subscription", expect.objectContaining({ provider_subscription: "sub_new" }));
   });
   it("a buyer after 18 January 2027 gets 365 days from their payment", async () => {
     vi.setSystemTime(Date.parse("2027-03-01T10:00:00.000Z"));
