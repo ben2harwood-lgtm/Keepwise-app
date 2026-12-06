@@ -37,6 +37,8 @@ owner instead. Add your in-flight work to the "In flight" table at the bottom in
 
 | **AG Antigravity** (watched closely at first) | Antigravity | Only files named in each job's brief, inside: new funnel/content page routes handed over by S3, `tests/**` it creates, screen files being migrated to the Liquid Glass tokens, visual QA reports under `docs/qa/**` | Tier 1 only: content pages S3 hands over, dark mode screen migration to tokens, tests for existing behaviour, visual QA screenshots and reports. **Never:** payments, checkout, auth, account, personal data, migrations, legal, offer or refund wording, scam checker logic, `lib/launch.ts`, middleware. Every AG PR gets a Claude read before merge until Ben relaxes this |
 
+**Wave 1 (from 6 Dec): Team 2, money, account and legal** (PR label `team-2`) holds the S1 money files and the S4 legal and offer files above for auto-renewing memberships (KW-S2): `lib/billing/**`, `lib/pricing.ts`, `lib/offer.ts`, `lib/membership.ts`, `lib/checkout.ts`, `app/checkout/**`, `app/api/billing/**`, `app/api/account/refund` and `export`, `app/terms/**`, `app/privacy/**`, the subscription migration, and `docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md` and `SUBSCRIPTIONS.md`. It also owns `lib/auth/session.ts` and `lib/access.ts`, because the membership's access window is read there (agreed with the coordinator 6 Dec). Other teams ask before changing them.
+
 After PR 17 merges, `middleware.ts` and `next.config.mjs` pass to S2, and `components/BuyBox.tsx` to S1.
 
 ## Never without Ben

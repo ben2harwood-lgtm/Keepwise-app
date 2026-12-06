@@ -1,9 +1,11 @@
-/** Server-only native Stripe integration. Explicit mode; no automatic renewal. */
+/** Server-only native Stripe integration. Explicit mode. Auto-renewing memberships: ./subscription-events.ts. */
 import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isCheckoutTier, type CheckoutTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
 import { membershipAccessDays } from "../membership";
 import { STRIPE_API_VERSION } from "./stripe-api-version.mjs";
+import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest,
+  persistSubscriptionEvent } from "./subscription-events";
 export const BILLING_KINDS = ["paid", "refunded", "failed", "abandoned", "canceled", "reactivated"] as const;
 export interface BillingEvent {
   version: 1; id: string; intentId: string; sessionId: string; paymentId: string | null;
@@ -88,24 +90,24 @@ export function stripePriceId(tier: CheckoutTier): string | null {
     : process.env.STRIPE_PRICE_MEMBERSHIP || (membershipAccessDays() !== null ? process.env.STRIPE_PRICE_SYSTEM : undefined)) ?? "";
   return /^price_[A-Za-z0-9]+$/.test(price) ? price : null;
 }
-function object(value: unknown): Record<string, unknown> {
+export function object(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("stripe_shape");
   return value as Record<string, unknown>;
 }
-function providerId(value: unknown, prefix: string): string {
+export function providerId(value: unknown, prefix: string): string {
   if (typeof value !== "string" || !new RegExp(`^${prefix}_[A-Za-z0-9_]{1,120}$`).test(value)) throw new Error("stripe_id");
   return value;
 }
-function modeObject(value: unknown, type: string, config: StripeConfig): Record<string, unknown> {
+export function modeObject(value: unknown, type: string, config: StripeConfig): Record<string, unknown> {
   const obj = object(value);
   if (obj.object !== type || obj.livemode !== (config.mode === "live")) throw new Error("stripe_mode");
   return obj;
 }
 /** Refund has no documented livemode; an explicit contradictory field still fails. */
-function refundModeMatches(refund: Record<string, unknown>, config: StripeConfig): boolean {
+export function refundModeMatches(refund: Record<string, unknown>, config: StripeConfig): boolean {
   return !Object.prototype.hasOwnProperty.call(refund, "livemode") || refund.livemode === (config.mode === "live");
 }
-function timestamp(value: unknown): string {
+export function timestamp(value: unknown): string {
   if (typeof value !== "number" || !Number.isSafeInteger(value) || value <= 0 || value * 1000 > Date.now() + 300000) {
     throw new Error("stripe_time");
   }
@@ -128,7 +130,7 @@ export async function stripeRequest(config: StripeConfig, path: string, body?: U
   if (!response.ok) throw new Error("stripe_unavailable");
   return object(await response.json());
 }
-function list(value: unknown): Record<string, unknown>[] {
+export function list(value: unknown): Record<string, unknown>[] {
   const result = object(value);
   if (result.object !== "list" || result.has_more !== false || !Array.isArray(result.data)) throw new Error("stripe_list");
   return result.data.map(object);
@@ -341,6 +343,18 @@ export async function receiveStripeEvent(request: Request, config: StripeConfig,
     if (event.object !== "event" || event.livemode !== (config.mode === "live") || event.account || event.context) throw new Error("stripe_mode");
   } catch { return new Response("Invalid event", { status: 400, headers }); }
   try {
+    // KW-S2: auto-renewing memberships. Subscription events, and refunds of subscription invoices,
+    // go to the subscription projection; everything else stays on the one-off path below.
+    if (isSubscriptionEventType(event.type)) {
+      const projection = await subscriptionProjection(event, config, db, fetcher);
+      if (projection) await persistSubscriptionEvent(db, projection, subscriptionEventDigest(event));
+      return new Response(null, { status: 204, headers });
+    }
+    const subscriptionRefund = await subscriptionRefundProjection(event, config, fetcher);
+    if (subscriptionRefund) {
+      await persistSubscriptionEvent(db, subscriptionRefund, subscriptionEventDigest(event));
+      return new Response(null, { status: 204, headers });
+    }
     const projection = await nativeProjection(event, config, db, fetcher);
     if (projection) {
       // Stable native identity digest: mutable retrieved state must not create a
