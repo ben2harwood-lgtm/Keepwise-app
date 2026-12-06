@@ -57,14 +57,14 @@ describe("launch legal settings and copy", () => {
       let expected = draft.split(start)[1].split(end)[0]
         .replace(/\[TO CONFIRM AT BUILD:.*?\]/s, "").replace(/ \[Confirm.*?\]/gs, "")
         .replace("As above: 14 days, in full, for any reason.",
-          "14-day refund. You get access straight away. If it isn't for you, email [EMAIL] within 14 days of paying and we will refund you in full, whether or not you have used it. A refund closes the membership.")
+          "14-day refund. If it isn't for you, email [EMAIL] within 14 days of any payment, your first or a renewal, and we will refund that payment in full, whether or not you have used the membership. A refund ends the membership straight away.")
         .split("**").join("").replace(/^-/gm, "");
       for (const [key, value] of Object.entries({
         // The drafts name the product Keepwise since 14 Nov (7786e97); the page still reads brand.name.
         "[NAME]": "Fixture Brand", "Keepwise": "Fixture Brand", "[LEGAL NAME]": "Fixture Seller Ltd", "[ADDRESS]": "1 Example Street, Test Town",
         "[EMAIL]": "support@fixture.example", "[ICO NUMBER]": "FIXTURE-ICO", "[VAT LINE]": "Fixture VAT wording",
         "[HOSTING PROVIDER]": "Fixture Hosting", "[DATABASE AND SIGN-IN PROVIDER]": "Fixture Data",
-        "[EMAIL SENDER]": "Fixture Mail", "£79": gbp(pricing.system),
+        "[EMAIL SENDER]": "Fixture Mail", "£79": gbp(pricing.system), "£99": gbp(pricing.foundingRenewal),
       })) expected = expected.split(key).join(value);
       expect(text(html)).toContain(expected.replace(/\s+/g, " ").trim());
     }

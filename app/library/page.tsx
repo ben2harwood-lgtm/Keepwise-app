@@ -190,7 +190,7 @@ async function MemberHome() {
           <Link href="/account">Your account</Link>
         </div>
         {endsAt && <p data-membership-end>
-          Your membership runs until {endDateWords(endsAt)}. It does not renew by itself.
+          Your membership runs until {endDateWords(endsAt)}.
           {renewalOpen(endsAt) && <> <Link href={RENEWAL_PATH}>Renew the membership</Link></>}
         </p>}
         <RefundRequest purchase={refund} />

@@ -49,7 +49,7 @@ it.each([
   signIn({ ...member, accessEndsAt });
   const html = await account();
   expect(html).toContain(message);
-  expect(html).toContain("Your membership does not renew automatically.");
+  expect(html).not.toMatch(/does not renew/i);
   expect(html).not.toContain('action="/api/billing/checkout"');
 });
 

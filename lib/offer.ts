@@ -1,4 +1,4 @@
-import { gbp, pricing } from "./pricing";
+import { FOUNDING_ACCESS_START, dateWords, gbp, pricing } from "./pricing";
 
 /**
  * Every customer-facing offer string lives here. The wording is a DRAFT for Ben to approve (KW-A1);
@@ -17,7 +17,8 @@ export const offer = {
     "A printable pack: your dated checklist, a family agreement, conversation openers and a 30-day re-check date.",
   ],
   alsoIncluded: "Anything we add during your year is included.",
-  priceLine: `${price} for a year, for the whole household. It does not renew by itself.`,
+  priceLine: `${price} for your first year, for the whole household. It then renews at ${gbp(pricing.foundingRenewal)} a year unless you cancel, and we remind you before it does. Cancel any time from your account.`,
+  startLine: `Founding memberships open on ${dateWords(FOUNDING_ACCESS_START)}. Your first year runs from then, or from the day you pay if that is later.`,
   refund: "14-day refund if it isn't for you.",
   data:
     "We ask for age band, devices and apps only. No child names, no school, no screenshots. Your answers and your plan stay on your own device.",

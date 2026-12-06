@@ -1,4 +1,4 @@
-import { pricing, gbp, offer } from "./pricing";
+import { pricing, gbp, offer, FOUNDING_ACCESS_START, dateWords } from "./pricing";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "./access";
 import { membershipAccessDays, renewalOpen } from "./membership";
@@ -12,8 +12,9 @@ export function checkoutConfig(tier: CheckoutTier) {
   return {
     tier, label: tier === "system" ? "Household membership" : "Membership renewal",
     price: tier === "system" ? `${gbp(pricing.system)} for a year` : `${gbp(pricing.stayCurrentYear)}, one payment`,
-    note: tier === "system" ? "Twelve months for the whole household. It does not renew by itself."
-      : "One more period of the same household membership. It does not renew by itself.",
+    note: tier === "system"
+      ? `Founding membership for the whole household. Your first year runs from ${dateWords(FOUNDING_ACCESS_START)}, or from the day you pay if that is later. It then renews automatically at ${gbp(pricing.foundingRenewal)} a year unless you cancel. We email you before each renewal, and you can cancel any time from your account in one step.`
+      : "One more year of the same household membership.",
     amountPence: tier === "system" ? offer.systemPence : offer.renewalPence,
     // Legacy STRIPE_PAYMENT_LINK_SYSTEM / STRIPE_PAYMENT_LINK_STAY_CURRENT
     // cannot authenticate a buyer and must never enable checkout.

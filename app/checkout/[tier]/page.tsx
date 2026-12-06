@@ -11,6 +11,7 @@ import { checkoutConfig, isCheckoutTier } from "../../../lib/checkout";
 import { localBillingUrl } from "../../../lib/billing/local";
 import { getAdultSession } from "../../../lib/auth/session";
 import { offer, concernLinks } from "../../../lib/offer";
+import { refundTimingLine } from "../../../lib/pricing";
 import { stripeConfig, stripePriceId } from "../../../lib/billing/fulfilment";
 import { purchaseStanding, STANDING_WORDS, type Standing } from "../../../lib/billing/standing";
 import { RefundedHelp } from "../../../components/StandingNote";
@@ -103,6 +104,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
               {renewalStart && <p data-renewal-start>{renewalStart}</p>}
               {available ? <>
                 <p>{offer.refund}</p>
+                {params.tier === "system" && refundTimingLine() && <p data-refund-timing>{refundTimingLine()}</p>}
                 <p className="fine">{offer.boundary}. If you have a current concern, contact{" "}
                   {concernLinks.map((link, index) => <span key={link.href}>
                     {index > 0 && " or "}<a href={link.href} rel="noopener noreferrer">{link.label}</a>
