@@ -1,6 +1,6 @@
 import { sameOriginPost, readAuthForm, AUTH_HEADERS, appOrigin } from "../../../../lib/auth/policy";
 import { getAdultSession } from "../../../../lib/auth/session";
-import { isCheckoutTier, prepareCheckout, databaseCheckoutIo } from "../../../../lib/checkout";
+import { isCheckoutTier, prepareCheckout, databaseCheckoutIo, liveCheckoutAllowed } from "../../../../lib/checkout";
 import { getDb } from "../../../../lib/db";
 import { canSell } from "../../../../lib/legal";
 import { stripeConfig, stripePriceId, nativeCheckoutSession, nativeTerminalUnpaid, checkoutContext } from "../../../../lib/billing/fulfilment";
@@ -25,6 +25,8 @@ export async function POST(request: Request): Promise<Response> {
     const config = stripeConfig(); const priceId = stripePriceId(tier); const origin = appOrigin();
     const db = config?.webhookSecret && priceId && origin ? getDb() : null;
     if (!config?.webhookSecret || !priceId || !origin || !db) return refused(back);
+    // Live payments wait for subscription billing: the offer promises renewal and cancel (lib/checkout.ts).
+    if (!liveCheckoutAllowed(config.mode)) return refused(back);
     let destination: string;
     try {
       destination = await prepareCheckout(tier, databaseCheckoutIo(db, session.user,

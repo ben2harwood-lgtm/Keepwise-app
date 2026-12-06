@@ -1,0 +1,104 @@
+# Auto-renewing memberships: design (wave 1, team 2)
+
+**Status: DESIGN for review (Tier 2).** Nothing here is built yet. The code changes follow it in separate PRs, each with a Codex review.
+Owner: team 2 (money, account, legal).
+Decided by Ben, 6 Dec 2026 (plan of record, "Membership + Decisions").
+
+## What Ben decided
+
+| Item | Decision |
+|---|---|
+| Founding membership | £79 for the first year. The year runs 365 days from 18 Jan 2027, or from the purchase date if later. |
+| Renewal | Every membership auto-renews, founding included. Founding renews at £99/yr unless Ben sets a founding renewal price, so the renewal price is a setting. |
+| Standard price | £9.99/month or £99/year. Not shown during the founding sale. |
+| Refund | In full within 14 days of **payment**, for any reason, plus statutory rights. This applies to every payment, renewals included. |
+| Seller | FRM Systems, 27 Ambleside Gardens, HA9 8TL. Not VAT registered. ICO registration is pending, and the site cannot go live until it is done. |
+| Wording | "Does not renew by itself" is removed everywhere. |
+
+## The law we build to from day one
+
+The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected to commence in 2027; sources differ between January and spring. We build to them now:
+
+1. **Before payment**, the checkout shows clearly:
+   - that the membership renews automatically
+   - the renewal price and date
+   - how often it renews
+   - how to cancel
+2. **Renewal reminders** on a durable medium (email), with the date, the price and how to cancel.
+   - Yearly plans get **two** separately timed reminders (s259(6)–(8)): an earlier additional notice, and a second one shortly before renewal. The exact windows follow the commencement regulations, and both are configurable.
+   - Monthly plans get a reminder every six months.
+3. **One-step online cancel**, at any time, from the account page. No call and no retention maze.
+4. **Fresh cooling-off after a yearly renewal (s264–266).**
+   - **Deadline.** The period runs to the end of the 14th day beginning with the day after renewal, counted on the UK calendar (Europe/London). It is modelled separately from our commercial "14 days from payment" refund, and a request is accepted if either one applies.
+   - **Effect.** A cooling-off cancellation ends the contract **immediately**: the subscription is cancelled now, not at period end, and access closes. The refund is tracked separately until Stripe confirms it, so a slow refund never leaves an active contract or a further renewal charge.
+   - **Notice (s266).** On the first day of the period, or as soon as practicable, a separate cooling-off notice is sent. It explains the right, the dates, how to cancel and what is refunded. Stripe's receipt or renewal email does not count as this notice.
+5. **Refunds paid within 14 days** of the request.
+
+**Founding buyers in December** pay before access opens on 18 Jan 2027, so their 14-day refund window closes before access starts. Checkout must say so plainly before payment ("Your 14-day refund window starts today, when you pay"). This is Ben's decision.
+
+## Approach: Stripe Billing subscriptions (generally available features only)
+
+Stripe's "trial offers" feature, which charges a different price for the first period, is in private preview, so we don't use it. We use stable features instead.
+
+- **Prices (test mode first):**
+  - `STRIPE_PRICE_YEAR` (£99/yr)
+  - `STRIPE_PRICE_MONTH` (£9.99/mo)
+  - `STRIPE_PRICE_FOUNDING_RENEWAL` (optional; defaults to the yearly price)
+- **Founding first year.**
+  - Checkout uses `mode=subscription` on the yearly renewal price, with a once-only coupon (`STRIPE_COUPON_FOUNDING`, duration `once`) that brings the first invoice to £79.
+  - After the first invoice is paid, the server moves the first renewal to *access start + 365 days*. It does this with `trial_end` and `proration_behavior=none`, which charges nothing.
+  - Access start is 18 Jan 2027, or the payment date if later.
+  - The amounts and dates are fixed in config (`lib/pricing.ts`) and checked against Stripe before the redirect, just as the current one-off checkout checks amount and currency.
+- **Standard plans.** Checkout uses `mode=subscription` on the monthly or yearly price, with no coupon.
+- **Access.**
+  - Access comes from our own records, not from the browser.
+  - A paid, unrefunded invoice grants access to the end of its period, and access stays open while the subscription is `active` or `trialing`.
+  - Founding access opens on 18 Jan 2027. Before that, a founding buyer sees "Your membership starts on 18 January 2027" and can use the free pages.
+- **Cancel.**
+  - `POST /api/account/cancel` (same-origin, signed in) sets `cancel_at_period_end=true` and shows the end date.
+  - Undo is allowed until that date.
+  - Cancelling is never hidden behind a refund flow.
+- **Refund.**
+  - The commercial 14-day rule (`refundEligible`, from `paid_at`) applies to each invoice payment. A statutory renewal cooling-off check (calendar-day deadline, above) sits beside it, and either one is enough.
+  - A refund of the first payment, or of a renewal within cooling-off, cancels the subscription immediately and closes access.
+  - **Refund projection adapter.** Today's refund handling resolves charge → PaymentIntent → Checkout Session. Renewals have no Checkout Session, so a new adapter resolves the verified charge → invoice → subscription → our bound subscription and paid-period record. It keeps every existing capture, amount, currency and full-refund check, and refunds that can't be resolved stay held (503), as now.
+- **Webhooks.** These events are added to the verified projection, and each is re-fetched from Stripe before we use it:
+  - `invoice.paid`
+  - `invoice.payment_failed`
+  - `customer.subscription.updated`
+  - `customer.subscription.deleted`
+
+  The event store keeps its present rules: verified signature, events applied once and in order, provider objects re-fetched, and no metadata trusted for ownership.
+- **Database.** A new migration adds `subscriptions` (provider ids, plan, status, period end, cancel flag), and `billing_intents` gets an `invoice_id` per paid period. The old fixed £49/£29 amount checks are replaced by the configured plan amounts. This needs its own careful migration and is run on disposable PostgreSQL first.
+
+## Renewal reminder emails
+
+The site has no email sender apart from sign-in codes, so there are two ways to send reminders:
+- **A. Stripe's own "upcoming renewal" emails** (Billing settings), with the number of days set to fit the rules. This is quick and needs no new code. The risk is that Stripe's template may not carry everything the new rules require (price, date and how to cancel).
+- **B. Our own reminder email** through the sign-in provider's email sender. It is a scheduled job, with wording we control. It needs a cron, and email setup that Ben owns.
+
+**Decided (Ben, 6 Dec 19:37):** A for the founding sale, since no renewal falls before Jan 2028. B is built before the first renewal reminder is due (Dec 2027), or earlier once the rules commence.
+
+Stripe's single upcoming-renewal email cannot meet the rules once they commence. They need two timed annual reminders and a separate post-renewal cooling-off notice. B must therefore send three things:
+- both reminders
+- the s266 cooling-off notice when a renewal is paid
+- the immediate-cancel confirmation
+
+It must be live before the first annual reminder window for Jan 2028 renewals opens, and that date is checked against the commencement regulations.
+
+## Wording changes (need Ben's approval)
+
+- **Terms section 5:** auto-renewal, the renewal price and date, the reminder, cancel any time from the account page, and the cooling-off period after renewal.
+- **Terms section 4:** founding price and standard prices.
+- **Checkout:** the pre-payment summary above, plus the December refund-window line.
+- **Offer, pricing and standing copy:** remove "does not renew by itself".
+
+## Order of work (separate PRs, each Tier 2)
+
+1. Config and wording: pricing config (founding, year and month, renewal price setting, founding start date) and all copy, with the checkout summary. Checkout stays off.
+2. Migration and webhook projection for subscriptions, on a local PostgreSQL stand-in with tests.
+3. Checkout in subscription mode (founding and standard), with the first-renewal date move.
+4. One-step cancel and undo on the account page, refunds for each payment (invoice-bound refund adapter), and immediate cooling-off cancellation with the calendar-day deadline.
+5. Reminder emails: A now. B (two annual reminders, the s266 notice and confirmations) before the first renewal reminder window.
+
+Live keys, DNS, publishing, real emails and spending stay with Ben.

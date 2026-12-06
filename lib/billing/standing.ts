@@ -43,7 +43,7 @@ export async function purchaseStanding(adult: AccessUser | null, db: SupabaseCli
 /** Plain words for each standing, shared by the locked library and the checkout page. */
 export const STANDING_WORDS: Record<Exclude<Standing, "none">, string> = {
   member: "This account already has the membership. There is nothing more to pay.",
-  ended: "This account's membership has ended. You can renew it with one payment. It does not renew by itself.",
+  ended: "This account's membership has ended. You can start it again with one payment.",
   refunded: "This account's membership was refunded, so the members' pages are closed. It cannot be bought again here.",
   confirming: "We are confirming your payment. This page opens as soon as it is confirmed; reload in a moment. There is no need to pay again.",
   pending: "Your payment is still being processed. Some payment types take a few working days. The members' pages open as soon as it clears. There is no need to pay again.",

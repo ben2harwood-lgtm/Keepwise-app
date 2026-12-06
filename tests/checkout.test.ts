@@ -230,6 +230,18 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
   });
 });
 
+describe("live checkout waits for subscription billing", () => {
+  it("a complete live configuration is refused before any intent or provider call", async () => {
+    nativeEnv(); const f = nativeFixture(); vi.stubGlobal("fetch", f.fetcher);
+    vi.stubEnv("NODE_ENV", "production"); vi.stubEnv("BILLING_MODE", "live"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_fixture");
+    vi.mocked(getDb).mockReturnValue(f.db);
+    expect(stripeConfig()?.mode).toBe("live");
+    expectRefused(await POST(nativePost()));
+    expect(vi.mocked(f.db.rpc)).not.toHaveBeenCalled();
+    expect(f.fetcher).not.toHaveBeenCalled();
+  });
+});
+
 describe("KW-A8B mode and price-transition fixtures", () => {
   it.each(["", "off", "invalid"])("mode %s is off even with otherwise complete configuration", async mode => {
     nativeEnv(); vi.stubEnv("BILLING_MODE", mode); const f = nativeFixtureForOff();

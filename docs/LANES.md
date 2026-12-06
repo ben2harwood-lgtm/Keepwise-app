@@ -35,10 +35,11 @@ owner instead. Add your in-flight work to the "In flight" table at the bottom in
 | **S4 Offer, legal and trust copy** | Claude (Codex after its reset) | `lib/offer.ts`, wording in `lib/pricing.ts` (price value stays 7900), `app/pricing/**`, `app/terms/**`, `app/privacy/**`, `lib/legal.ts`, homepage copy in `app/page.tsx` (after PR 17 merges), new Trust and People pages | Founding offer wording with a day-one list (Tier 2) → terms, refund and privacy for the founding offer (Tier 2: Codex reviews, then Ben approves) → homepage front door with the three funnels → Trust page v1 → People page, press page drafts |
 | **DS / tokens** | Claude (PR 15) | `app/tokens.css`, `app/globals.css`, `app/brand.css`, `tailwind.config.ts`, `scripts/design-lint.mjs` | Liquid Glass tokens and design lint. S3 and S4 build on them |
 
-| **Team 6 Free tools** (wave 1) | Claude | `app/code-word/**`, `app/family-pact/**`, `app/first-hour/**`, `components/free-tools/**`, `tests/free-tools/**`; one-line route additions to `lib/release.ts` and `lib/launch.ts` (per the rule in launch.ts) | Family code word + callback card → Family AI & Trust Pact → first hour after a scam (Tier 2: reimbursement wording) → wave 2: practice rounds and the public scam radar. Never touches `app/page.tsx`, tokens or brand.css (Team 7), billing/terms (Team 2), layout/middleware/CI (Team 1) |
 | **AG Antigravity** (watched closely at first) | Antigravity | Only files named in each job's brief, inside: new funnel/content page routes handed over by S3, `tests/**` it creates, screen files being migrated to the Liquid Glass tokens, visual QA reports under `docs/qa/**` | Tier 1 only: content pages S3 hands over, dark mode screen migration to tokens, tests for existing behaviour, visual QA screenshots and reports. **Never:** payments, checkout, auth, account, personal data, migrations, legal, offer or refund wording, scam checker logic, `lib/launch.ts`, middleware. Every AG PR gets a Claude read before merge until Ben relaxes this |
+| **Team 1 Gate and release** (wave 1, from 6 Dec) | Claude (Opus, cloud) | `.github/workflows/**`, `scripts/gate/**`, `tests/gate/**`, `app/layout.tsx`, `app/icon.svg`, `middleware.ts`, `next.config.mjs`, `components/SiteHeader.tsx`, `components/SiteFooter.tsx`; later hosting, the app shell and the share-to-check entry | 10/10 gate Part A in CI (`scripts/gate/README.md`) → test member for gating member screens (with Team 2) → hosting and release. Changes to `scripts/gate/claims-allow.json` (and the privacy guard's list, once it lands) are Tier 2 whoever makes them |
+| **Team 6 Free tools** (wave 1) | Claude | `app/code-word/**`, `app/family-pact/**`, `app/first-hour/**`, `components/free-tools/**`, `tests/free-tools/**`; one-line route additions to `lib/release.ts` and `lib/launch.ts` (per the rule in launch.ts) | Family code word + callback card → Family AI & Trust Pact → first hour after a scam (Tier 2: reimbursement wording) → wave 2: practice rounds and the public scam radar. Never touches `app/page.tsx`, tokens or brand.css (Team 7), billing/terms (Team 2), layout/middleware/CI (Team 1) |
 
-After PR 17 merges, `middleware.ts` and `next.config.mjs` pass to S2, and `components/BuyBox.tsx` to S1.
+After PR 17 merges, `middleware.ts` and `next.config.mjs` pass to S2 (from 6 Dec: Team 1), and `components/BuyBox.tsx` to S1.
 
 ## Never without Ben
 
@@ -51,6 +52,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | this PR | Coordination | Claude | 1 | Point this file at the new repo |
 | next | S4 / build thread | Claude | 2 | R0 free-site terms and privacy (old PR 25; Codex passed; waits for Ben's wording approval) |
 | next | Styling thread | Claude | 1 | Narrow-screen clipping fixes (old PR 23) |
-| `claude/project-thread-wqy6md` | Team 6 Free tools | Claude | 2 | /code-word, /family-pact, /first-hour |
+| `claude/project-thread-pcihix` | Team 1 Gate | Claude (Opus, cloud) | 1 | 10/10 gate Part A: claims lint, axe, Lighthouse mobile, screenshots, JS budget (`.github/workflows/gate.yml`). Privacy guard follows as a Tier 2 PR |
+| `claude/project-thread-wqy6md` | Team 6 Free tools | Claude | 2 | /code-word, /family-pact, /first-hour (PR 6) |
 
 Merged in the old repo before the move (all included in this repo's first commit): PRs 12, 14, 16–18, 20–22, 24.

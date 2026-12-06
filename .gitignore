@@ -29,3 +29,4 @@ coverage/
 .open-next/
 .wrangler/
 .dev.vars
+gate-out/

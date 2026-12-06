@@ -201,7 +201,7 @@ describe("KW-A8D page words", () => {
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "stay-current" }) }));
     expect(html).toContain('name="tier" value="stay-current"');
     expect(text(html)).toContain(`Your membership runs until ${endDateWords(near)}. The new period starts on that date.`);
-    expect(text(html)).toContain("It does not renew by itself.");
+    expect(text(html)).toContain("One more year of the same household membership.");
     for (const page of [closed, text(html)]) expect(page).not.toMatch(banned);
   });
 

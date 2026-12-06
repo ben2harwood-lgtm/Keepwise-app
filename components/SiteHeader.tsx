@@ -19,7 +19,7 @@ function NavigationLinks() {
       {sales && <Link href="/account">Your account</Link>}
       <Link href="/emergency">Emergency</Link>
       <Link className="button button-primary" href="/start">
-        Start
+        Start your check
       </Link>
     </>
   );
@@ -29,7 +29,7 @@ export function SiteHeader({ descriptor }: { descriptor?: string }) {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link className="brand-mark" href="/" aria-label={brand.name}>
+        <Link className="brand-mark" href="/">
           <strong>{brand.name}</strong>
           <span>{descriptor ?? brand.descriptor}</span>
         </Link>
