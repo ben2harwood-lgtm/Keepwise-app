@@ -40,7 +40,7 @@ export default function PrivacyPage() {
             </section>
             <section>
               <h2>Emails we send.</h2>
-              <p>Sign-in codes and messages about your purchase, such as your receipt. We send no marketing emails.</p>
+              <p>Sign-in codes only. Your payment receipt is emailed by Stripe. We send no marketing emails.</p>
             </section>
             <section>
               <h2>Cookies.</h2>

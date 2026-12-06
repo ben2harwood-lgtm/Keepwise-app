@@ -47,8 +47,8 @@ will not charge you again. If you want another year you can choose to renew at t
 **6. Refunds.** As above: 14 days, in full, for any reason. This is on top of your legal rights in section 13.
 
 **7. Your account.** You sign in with a code we email to you, so keep access to that email address. The membership is
-for your household; please do not share your sign-in outside it. We email you only about your account and your purchase,
-such as sign-in codes and receipts. We send no marketing emails.
+for your household; please do not share your sign-in outside it. We email you only to sign you in. Your payment receipt
+comes from Stripe. We send no marketing emails.
 
 **8. Your answers and progress.** The answers you give, your plan and your progress in the library are kept in your
 browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them.
@@ -97,7 +97,7 @@ us and we cannot see them. Clearing this site's data in your browser removes the
 
 **What we never ask for or hold.** A child's name, date of birth, school, photos, messages or account names.
 
-**Emails we send.** Sign-in codes and messages about your purchase, such as your receipt. We send no marketing emails.
+**Emails we send.** Sign-in codes only. Your payment receipt is emailed by Stripe. We send no marketing emails.
 
 **Cookies.** One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. No advertising or tracking cookies.
 [TO CONFIRM AT BUILD: whether page visits are counted at launch, and if so say here that it is done without cookies and
@@ -128,3 +128,4 @@ lets you download your email address and purchase details. You can complain to t
 3. The pages still say "draft" until then, and the buy button stays on the honest "not open yet" page.
 4. The text promises 12 months, so the live site must run with `MEMBERSHIP_ACCESS_DAYS=365` (lib/membership.ts). Unset, access never ends, which is more than the terms say but not less.
 5. Self-service account deletion (`/account/delete`) is not on the launch list yet, so until it is, a deletion request is handled from an email to [EMAIL].
+6. Stripe's email receipts must be switched on for the live account, because the site itself sends no receipt.

@@ -43,7 +43,7 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>7. Your account.</h2>
-              <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household; please do not share your sign-in outside it. We email you only about your account and your purchase, such as sign-in codes and receipts. We send no marketing emails.</p>
+              <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household; please do not share your sign-in outside it. We email you only to sign you in. Your payment receipt comes from Stripe. We send no marketing emails.</p>
             </section>
             <section>
               <h2>8. Your answers and progress.</h2>
