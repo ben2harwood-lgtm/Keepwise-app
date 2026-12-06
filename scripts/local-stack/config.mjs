@@ -32,4 +32,5 @@ export const SQL_FILES = [
   "supabase/migrations/kwa8d_membership_renewal.sql",
   "supabase/migrations/kwa8e_account_data_api_grants.sql",
   "supabase/migrations/kwe_account_erasure.sql",
+  "supabase/migrations/kws_subscriptions.sql",
 ];

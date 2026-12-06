@@ -1,0 +1,120 @@
+/**
+ * KW-S2 database tests (`npm run test:db`): the subscription tables and RPCs in
+ * supabase/migrations/kws_subscriptions.sql, on real PostgreSQL built from the real SQL files.
+ * Made-up ids only; no payment provider is contacted.
+ */
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createHash, randomUUID } from "node:crypto";
+import { createServer, type AddressInfo } from "node:net";
+import path from "node:path";
+import { startStack } from "../scripts/local-stack/stack.mjs";
+
+let stack: Awaited<ReturnType<typeof startStack>>;
+const freePort = () => new Promise<number>((resolve, reject) => {
+  const probe = createServer().once("error", reject).listen(0, "127.0.0.1", () => {
+    const { port } = probe.address() as AddressInfo; probe.close(() => resolve(port));
+  });
+});
+beforeAll(async () => {
+  stack = await startStack({ dir: path.join(process.cwd(), ".local-stack", "subs"), pgPort: await freePort(), apiPort: 0,
+    appUrl: "http://localhost:3998", reset: false });
+});
+afterAll(async () => { await stack?.stop(); });
+
+let n = 0;
+const run = randomUUID().slice(0, 8);
+const id = (prefix: string) => `${prefix}_made${run}x${++n}up`;
+const digest = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
+async function rows<T = Record<string, unknown>>(sql: string, args: unknown[] = []): Promise<T[]> {
+  const result = await stack.sql(sql, args);
+  return (Array.isArray(result) ? result : result.rows) as T[];
+}
+
+/** A made-up adult with a bound founding checkout intent. */
+async function adultWithIntent() {
+  const subject = randomUUID();
+  const [user] = await rows<{ id: string }>("insert into users (email, auth_subject) values ($1, $2) returning id", [`s-${subject}@example.test`, subject]);
+  const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
+    period_start, period_end, session_id) values ($1, $2, 'system', 'price_madeup', 7900, now(), now() + interval '1 year', $3) returning id`,
+    [user.id, subject, id("cs_test")]);
+  return { user: user.id, intent: intent.id };
+}
+async function bind(intent: string, sub: string, starts = "2027-01-18T00:00:00Z", ends = "2028-01-18T00:00:00Z") {
+  return rows("select * from kws_bind_subscription($1, $2, 'founding', $3, $4, now() - interval '500 days')", [intent, sub, starts, ends]);
+}
+async function apply(event: Record<string, unknown>) {
+  const e = { version: "1", ...event };
+  return stack.sql("select kws_apply_event($1::jsonb, $2)", [JSON.stringify(e), digest(e)]);
+}
+const ago = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+const window = async (user: string) => rows<{ access_starts: Date; access_ends: Date }>("select * from kws_access_window($1)", [user]);
+
+describe("kws_subscriptions", () => {
+  it("binds once per intent and per subscription, idempotently", async () => {
+    const a = await adultWithIntent(); const sub = id("sub");
+    await bind(a.intent, sub);
+    await expect(bind(a.intent, sub)).resolves.toHaveLength(1);
+    await expect(bind(a.intent, id("sub"))).rejects.toThrow(/subscription_conflict/);
+    const b = await adultWithIntent();
+    await expect(bind(b.intent, sub)).rejects.toThrow(/subscription_conflict/);
+  });
+
+  it("grants a founding window from 18 Jan 2027 to the paid period end, and nothing before a paid first invoice", async () => {
+    const a = await adultWithIntent(); const sub = id("sub"); await bind(a.intent, sub);
+    expect(await window(a.user)).toHaveLength(0);
+    const paid = { id: id("evt"), kind: "invoice_paid", subscription: sub, invoice: id("in"), paymentId: id("pi"),
+      amountPence: 7900, currency: "GBP", renewal: false, paidAt: ago(3), periodEnd: "2028-01-18T00:00:00Z",
+      occurredAt: ago(2.9) };
+    await apply(paid);
+    await apply(paid); // replay is a no-op
+    await expect(apply({ ...paid, amountPence: 100 })).rejects.toThrow(/event_conflict/);
+    const [w] = await window(a.user);
+    expect(w.access_starts.toISOString()).toBe("2027-01-18T00:00:00.000Z");
+    expect(w.access_ends.toISOString()).toBe("2028-01-18T00:00:00.000Z");
+  });
+
+  it("a refunded renewal falls back to the earlier period; a refunded first payment closes access", async () => {
+    const firstEnd = ago(35);
+    const a = await adultWithIntent(); const sub = id("sub"); await bind(a.intent, sub, ago(400), firstEnd);
+    const first = { invoice: id("in"), paymentId: id("pi") };
+    await apply({ id: id("evt"), kind: "invoice_paid", subscription: sub, ...first, amountPence: 7900, currency: "GBP",
+      renewal: false, paidAt: ago(400), periodEnd: firstEnd, occurredAt: ago(399) });
+    const renewal = { invoice: id("in"), paymentId: id("pi") };
+    await apply({ id: id("evt"), kind: "invoice_paid", subscription: sub, ...renewal, amountPence: 9900, currency: "GBP",
+      renewal: true, paidAt: ago(35), periodEnd: "2028-01-18T00:00:00Z", occurredAt: ago(34) });
+    expect((await window(a.user))[0].access_ends.toISOString()).toBe("2028-01-18T00:00:00.000Z");
+    await apply({ id: id("evt"), kind: "invoice_refunded", subscription: sub, ...renewal, occurredAt: ago(30) });
+    expect((await window(a.user))[0].access_ends.toISOString()).toBe(firstEnd);
+    await apply({ id: id("evt"), kind: "invoice_refunded", subscription: sub, ...first, occurredAt: ago(29) });
+    expect(await window(a.user)).toHaveLength(0);
+    await expect(apply({ id: id("evt"), kind: "invoice_refunded", subscription: sub, invoice: id("in"), paymentId: id("pi"),
+      occurredAt: ago(1) })).rejects.toThrow(/payment_unknown/);
+    await expect(apply({ id: id("evt"), kind: "invoice_refunded", subscription: sub, ...first,
+      occurredAt: new Date(Date.now() + 3_600_000).toISOString() })).rejects.toThrow(/event_time/);
+  });
+
+  it("a cancelled subscription is not revived by an older or later state event, and ending cuts access", async () => {
+    const a = await adultWithIntent(); const sub = id("sub"); await bind(a.intent, sub);
+    await apply({ id: id("evt"), kind: "invoice_paid", subscription: sub, invoice: id("in"), paymentId: id("pi"), amountPence: 7900,
+      currency: "GBP", renewal: false, paidAt: ago(5), periodEnd: "2028-01-18T00:00:00Z", occurredAt: ago(4.9) });
+    const state = (status: string, occurredAt: string, endedAt = "") => apply({ id: id("evt"), kind: "subscription_state", subscription: sub,
+      status, periodEnd: "2028-01-18T00:00:00Z", cancelAtPeriodEnd: false, endedAt, occurredAt });
+    await state("active", ago(4.8));
+    const ended = ago(3);
+    await state("canceled", ended, ended);
+    await state("active", ago(4));
+    await state("active", ago(1));
+    const [s] = await rows<{ status: string }>("select status from billing_subscriptions where provider_subscription = $1", [sub]);
+    expect(s.status).toBe("canceled");
+    expect((await window(a.user))[0].access_ends.toISOString()).toBe(ended);
+  });
+
+  it("is service-only", async () => {
+    for (const role of ["anon", "authenticated"]) {
+      const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, 'billing_payments', 'select') as ok", [role]);
+      expect(grant.ok).toBe(false);
+      const [fn] = await rows<{ ok: boolean }>("select has_function_privilege($1, 'kws_access_window(uuid)', 'execute') as ok", [role]);
+      expect(fn.ok).toBe(false);
+    }
+  });
+});
