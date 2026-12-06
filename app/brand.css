@@ -2000,7 +2000,6 @@ select:focus {
     radial-gradient(520px 420px at 78% 30%, var(--kw-aurora-1) 0%, transparent 70%),
     radial-gradient(460px 380px at 92% 78%, var(--kw-aurora-2) 0%, transparent 70%),
     radial-gradient(640px 520px at 8% 90%, var(--kw-aurora-3) 0%, transparent 70%);
-  filter: blur(20px);
 }
 
 .kw-home-hero__grid {
@@ -2142,8 +2141,8 @@ select:focus {
   margin-top: 16px;
   padding: 14px 16px;
   border-radius: var(--kw-radius-md);
-  background: var(--kw-glass-tinted-bg);
-  color: var(--kw-glass-tinted-text);
+  background: var(--kw-rule-bg);
+  color: var(--kw-rule-text);
   box-shadow: var(--kw-shadow-accent);
 }
 

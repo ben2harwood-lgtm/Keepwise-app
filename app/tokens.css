@@ -42,6 +42,7 @@
   --kw-sand-100: #f6efe1;
   --kw-brass-400: #d6b67a;
   --kw-brass-700: #8a6a33;
+  --kw-brass-800: #73572a; /* small brass labels: 4.5:1 or better on every light surface */
   --kw-plum-600: #4b3f58;
   --kw-plum-50: #f0edf5;
   --kw-amber-700: #7d5a1c;
@@ -68,7 +69,7 @@
   --kw-color-accent-soft: var(--kw-sage-50);
   --kw-color-accent-tint: var(--kw-sage-100);
   --kw-color-link: var(--kw-forest-600);
-  --kw-color-highlight: var(--kw-brass-700);
+  --kw-color-highlight: var(--kw-brass-800);
   --kw-color-highlight-soft: var(--kw-sand-100);
   --kw-color-focus: var(--kw-forest-600);
   --kw-color-info: var(--kw-plum-600);
@@ -117,6 +118,8 @@
   --kw-phone-text: var(--kw-ink-900);
   --kw-phone-muted: var(--kw-ink-500);
   --kw-bubble-bg: #e5e9e4;
+  --kw-rule-bg: var(--kw-forest-800);
+  --kw-rule-text: #f2f5f2;
   --kw-text-hero: clamp(2.5rem, 5.2vw + 0.5rem, 4.75rem); /* 40 to 76 */
 
   /* ---------- 4. Shape, depth, type, space, motion ---------- */
@@ -261,6 +264,7 @@
   --kw-phone-text: #eef2ee;
   --kw-phone-muted: #a7b2ab;
   --kw-bubble-bg: #26312c;
+  --kw-rule-bg: var(--kw-forest-700);
 
   --kw-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
   --kw-shadow-2: 0 24px 60px rgba(0, 0, 0, 0.4);
@@ -321,6 +325,8 @@
     --kw-phone-text: #eef2ee;
     --kw-phone-muted: #a7b2ab;
     --kw-bubble-bg: #26312c;
+    --kw-rule-bg: var(--kw-forest-700);
+  --kw-rule-bg: var(--kw-forest-700);
 
     --kw-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
     --kw-shadow-2: 0 24px 60px rgba(0, 0, 0, 0.4);
