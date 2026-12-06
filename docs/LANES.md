@@ -3,6 +3,10 @@
 Approved by Ben on 5 Dec 2026. Goal: founding memberships on sale **Fri 18 Dec 2026** (backstop Fri 8 Jan 2027).
 Full plan: "KeepWise: build order to sell founding memberships early" (Claude Doc, project files).
 
+**Repository (from 6 Dec 2026):** `ben2harwood-lgtm/Keepwise-app` (public). Target branch `ultimate`. The old
+`ben2harwood-lgtm/keepwise` repo is private and frozen: do not open PRs there. PR numbers below restart in this repo;
+earlier numbers refer to the old repo.
+
 **Builder capacity (5 Dec, Ben):** Codex has about 30% of its tokens left until its reset. Until then Claude builds
 lanes S3 and S4 as well, and Codex is kept for Tier 2 reviews (payments, legal, auth, security). Google Antigravity
 joins through a bridge for lane AG below. When Codex resets, S3 and S4 can move back to Codex: update this file when
@@ -43,6 +47,8 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
-| #12, #14 (`ult/fin-t5`, `ult/fin-h8`) | FINISH-INDEX cards | Codex | 1 | T5, H8 |
-| #17 | Build thread | Claude | 2 | R0 free-only switch |
-| #18 | Coordination | Claude | 1 | This file |
+| this PR | Coordination | Claude | 1 | Point this file at the new repo |
+| next | S4 / build thread | Claude | 2 | R0 free-site terms and privacy (old PR 25; Codex passed; waits for Ben's wording approval) |
+| next | Styling thread | Claude | 1 | Narrow-screen clipping fixes (old PR 23) |
+
+Merged in the old repo before the move (all included in this repo's first commit): PRs 12, 14, 16–18, 20–22, 24.
