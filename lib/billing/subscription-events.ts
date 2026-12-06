@@ -14,6 +14,8 @@
 import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { offer } from "../pricing";
+import type { CheckoutIntent } from "../checkout";
+import { foundingAccessStart, FIRST_YEAR_DAYS } from "./subscription";
 import { type StripeConfig, stripeRequest, object, providerId, modeObject, refundModeMatches, timestamp, list } from "./fulfilment";
 
 export const SUBSCRIPTION_EVENT_TYPES = ["invoice.paid", "invoice.payment_failed",
@@ -83,19 +85,9 @@ async function stateProjection(eventId: string, occurredAt: string, subscription
     endedAt: sub.ended_at === null ? null : instant(sub.ended_at) };
 }
 
-async function paidProjection(eventId: string, occurredAt: string, invoice: Record<string, unknown>, config: StripeConfig,
-  db: SupabaseClient, fetcher: typeof fetch): Promise<InvoicePaid | null> {
-  // Starting or moving a trial produces a £0 invoice: nothing was paid, so there is nothing to record.
-  if (invoice.amount_due === 0 && invoice.amount_paid === 0) return null;
-  const invoiceId = providerId(invoice.id, "in");
-  const subscription = invoiceSubscription(invoice);
-  if (invoice.status !== "paid" || invoice.currency !== "gbp") throw new Error("stripe_invoice");
-  const renewal = invoice.billing_reason === "subscription_cycle";
-  if (!renewal && invoice.billing_reason !== "subscription_create") throw new Error("stripe_invoice_reason");
-  const bound = await boundSubscription(db, subscription);
-  const amount = expectedPence(bound.plan, renewal);
-  if (invoice.amount_paid !== amount || invoice.amount_due !== amount || invoice.amount_remaining !== 0) throw new Error("stripe_invoice_amount");
-
+/** The one succeeded card payment behind a paid invoice, checked down to the captured balance transaction. */
+async function verifiedInvoicePayment(invoice: Record<string, unknown>, invoiceId: string, amount: number, config: StripeConfig,
+  fetcher: typeof fetch): Promise<{ paymentId: string; paidAt: string }> {
   const paid = list(invoice.payments).filter((p) => p.status === "paid");
   if (paid.length !== 1) throw new Error("stripe_invoice_payments");
   const record = paid[0]; const pay = object(record.payment);
@@ -113,13 +105,30 @@ async function paidProjection(eventId: string, occurredAt: string, invoice: Reco
   if (balance.object !== "balance_transaction" || balance.source !== chargeId || balance.type !== "charge" ||
       balance.amount !== amount || balance.currency !== "gbp") throw new Error("stripe_capture_time");
   const paidAt = timestamp(balance.created);
+  return { paymentId, paidAt };
+}
+
+async function paidProjection(eventId: string, occurredAt: string, invoice: Record<string, unknown>, config: StripeConfig,
+  db: SupabaseClient, fetcher: typeof fetch): Promise<InvoicePaid | null> {
+  // Starting or moving a trial produces a £0 invoice: nothing was paid, so there is nothing to record.
+  if (invoice.amount_due === 0 && invoice.amount_paid === 0) return null;
+  const invoiceId = providerId(invoice.id, "in");
+  const subscription = invoiceSubscription(invoice);
+  if (invoice.status !== "paid" || invoice.currency !== "gbp") throw new Error("stripe_invoice");
+  const renewal = invoice.billing_reason === "subscription_cycle";
+  if (!renewal && invoice.billing_reason !== "subscription_create") throw new Error("stripe_invoice_reason");
+  const bound = await boundSubscription(db, subscription);
+  const amount = expectedPence(bound.plan, renewal);
+  if (invoice.amount_paid !== amount || invoice.amount_due !== amount || invoice.amount_remaining !== 0) throw new Error("stripe_invoice_amount");
+
+  const { paymentId, paidAt } = await verifiedInvoicePayment(invoice, invoiceId, amount, config, fetcher);
 
   let periodEnd: string;
   if (bound.plan === "founding" && !renewal) {
     // Founding's first year runs 365 days from when access opens (18 Jan 2027, or payment if later);
     // the checkout step moves the first renewal there with trial_end, so the first invoice's own
     // period is not the paid period.
-    periodEnd = new Date(Date.parse(bound.access_starts) + 365 * DAY_MS).toISOString();
+    periodEnd = new Date(Date.parse(bound.access_starts) + FIRST_YEAR_DAYS * DAY_MS).toISOString();
   } else {
     const lines = list(invoice.lines).filter((line) => object(line.parent ?? {}).type === "subscription_item_details");
     if (lines.length !== 1) throw new Error("stripe_invoice_lines");
@@ -203,4 +212,45 @@ export function subscriptionEventDigest(event: Record<string, unknown>): string 
 export async function persistSubscriptionEvent(db: SupabaseClient, projection: SubscriptionEvent, digest: string): Promise<void> {
   const result = await db.rpc("kws_apply_event", { e: projection, digest });
   if (result.error) throw new Error("billing_unavailable");
+}
+
+/**
+ * KW-S2 step 3: a paid founding checkout. Binds the provider subscription to our intent (the only
+ * source of ownership), then moves the first renewal to 365 days after access opens with trial_end
+ * and no proration, which charges nothing. Both steps are idempotent, so a retry after a fault
+ * finishes the job; any fault answers 503 and Stripe retries.
+ */
+export async function completeSubscriptionCheckout(event: Record<string, unknown>, session: Record<string, unknown>,
+  intent: CheckoutIntent, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch = fetch): Promise<void> {
+  const subscriptionId = providerId(session.subscription, "sub");
+  const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${subscriptionId}`, undefined, undefined, fetcher), "subscription", config);
+  const items = list(sub.items);
+  if (sub.id !== subscriptionId || !["active", "trialing"].includes(String(sub.status)) || sub.currency !== "gbp" ||
+      items.length !== 1 || object(items[0].price).id !== intent.priceId || items[0].quantity !== 1) throw new Error("stripe_subscription");
+  const invoice = await fetchInvoice(providerId(sub.latest_invoice, "in"), config, fetcher);
+  const invoiceId = providerId(invoice.id, "in");
+  // The first invoice is the founding payment. Once the renewal has moved, the latest invoice is the
+  // £0 trial invoice; then the first one is found through the bound record instead.
+  if (invoice.billing_reason === "subscription_create") {
+    if (invoiceSubscription(invoice) !== subscriptionId || invoice.status !== "paid" || invoice.currency !== "gbp" ||
+        invoice.amount_paid !== intent.amountPence) throw new Error("stripe_invoice");
+  } else if (!(invoice.billing_reason === "subscription_update" && invoice.amount_paid === 0)) throw new Error("stripe_invoice_reason");
+  let accessStarts: Date;
+  if (invoice.billing_reason === "subscription_create") {
+    const { paidAt } = await verifiedInvoicePayment(invoice, invoiceId, intent.amountPence, config, fetcher);
+    accessStarts = foundingAccessStart(new Date(paidAt));
+  } else {
+    const bound = await boundSubscription(db, subscriptionId);
+    accessStarts = new Date(bound.access_starts);
+  }
+  const firstRenewal = new Date(accessStarts.getTime() + FIRST_YEAR_DAYS * DAY_MS);
+  const bind = await db.rpc("kws_bind_subscription", { intent: intent.id, provider_subscription: subscriptionId, plan: "founding",
+    access_starts: accessStarts.toISOString(), period_end: firstRenewal.toISOString(), observed_at: timestamp(event.created) });
+  if (bind.error) throw new Error("subscription_binding");
+  const renewalSeconds = Math.floor(firstRenewal.getTime() / 1000);
+  if (sub.trial_end === renewalSeconds) return;
+  const moved = modeObject(await stripeRequest(config, `/v1/subscriptions/${subscriptionId}`,
+    new URLSearchParams({ trial_end: String(renewalSeconds), proration_behavior: "none" }),
+    `kws-first-renewal-${subscriptionId}-${renewalSeconds}`, fetcher), "subscription", config);
+  if (moved.id !== subscriptionId || moved.trial_end !== renewalSeconds) throw new Error("stripe_first_renewal");
 }

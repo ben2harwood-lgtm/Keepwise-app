@@ -1,0 +1,171 @@
+/** KW-S2 step 3: founding membership sold as a yearly subscription with a once-only coupon (mocked Stripe and database). */
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createHmac } from "node:crypto";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { POST } from "../app/api/billing/webhook/route";
+import { nativeCheckoutSession, stripeConfig, checkoutContext, foundingCoupon } from "../lib/billing/fulfilment";
+import type { CheckoutIntent } from "../lib/checkout";
+vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
+import { getDb } from "../lib/db";
+
+const now = Date.parse("2026-12-20T10:00:00.000Z");
+const seconds = now / 1000;
+const secret = "whsec_" + "f".repeat(40);
+const INTENT_ID = "12345678-1234-4234-8234-123456789abc";
+const RENEWAL_2028 = Date.parse("2028-01-18T00:00:00.000Z") / 1000;
+
+function fixture() {
+  const intent: CheckoutIntent = { id: INTENT_ID, tier: "system", amountPence: 7900, currency: "GBP", priceId: "price_year",
+    sessionId: null, createdAt: new Date(now - 60_000).toISOString(), providerContext: checkoutContext(stripeConfig()!, "https://keepwise.test") };
+  const price = { object: "price", id: "price_year", livemode: false, active: true, type: "recurring", currency: "gbp", unit_amount: 9900,
+    recurring: { interval: "year", interval_count: 1, usage_type: "licensed" }, billing_scheme: "per_unit", transform_quantity: null };
+  const session = { object: "checkout.session", id: "cs_test_sub", livemode: false, mode: "subscription", subscription: null as string | null,
+    payment_intent: null, payment_link: null, client_reference_id: INTENT_ID, metadata: {}, currency: "gbp",
+    amount_subtotal: 9900, amount_total: 7900, automatic_tax: { enabled: false },
+    total_details: { amount_discount: 2000, amount_tax: 0, amount_shipping: 0 },
+    status: "open", payment_status: "unpaid", url: "https://checkout.stripe.com/c/pay/cs_test_sub" };
+  const item = { price, quantity: 1, currency: "gbp", amount_subtotal: 9900, amount_total: 7900, amount_discount: 2000, amount_tax: 0 };
+  const subscription = { object: "subscription", id: "sub_new", livemode: false, status: "active", currency: "gbp",
+    latest_invoice: "in_first", trial_end: null as number | null,
+    items: { object: "list", has_more: false, data: [{ price: { id: "price_year" }, quantity: 1, current_period_end: seconds + 365 * 86400 }] } };
+  const invoice = { object: "invoice", id: "in_first", livemode: false, status: "paid", currency: "gbp", billing_reason: "subscription_create",
+    amount_due: 7900, amount_paid: 7900, amount_remaining: 0,
+    parent: { type: "subscription_details", subscription_details: { subscription: "sub_new" } },
+    payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_first", amount_paid: 7900, currency: "gbp",
+      status: "paid", payment: { type: "payment_intent", payment_intent: "pi_first" } }] } };
+  const payment = { object: "payment_intent", id: "pi_first", livemode: false, status: "succeeded", amount: 7900, amount_received: 7900,
+    currency: "gbp", latest_charge: "ch_first" };
+  const charge = { object: "charge", id: "ch_first", livemode: false, payment_intent: "pi_first", amount: 7900, amount_captured: 7900,
+    currency: "gbp", paid: true, captured: true, status: "succeeded",
+    balance_transaction: { object: "balance_transaction", source: "ch_first", type: "charge", amount: 7900, currency: "gbp", created: seconds - 300 } };
+  const row = { id: INTENT_ID, user_id: "adult", auth_subject: "subject", tier: "system", amount_pence: 7900, currency: "GBP",
+    price_id: "price_year", session_id: "cs_test_sub", payment_id: null, created_at: intent.createdAt };
+  const posts: { path: string; body: URLSearchParams; key: string | null }[] = [];
+  const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+    const path = new URL(String(input)).pathname;
+    if (init?.method === "POST") {
+      posts.push({ path, body: new URLSearchParams(String(init.body)), key: new Headers(init.headers).get("Idempotency-Key") });
+      if (path === "/v1/checkout/sessions") return Response.json(session);
+      if (path === "/v1/subscriptions/sub_new") {
+        subscription.trial_end = Number(new URLSearchParams(String(init.body)).get("trial_end"));
+        return Response.json(subscription);
+      }
+    }
+    if (path === "/v1/prices/price_year") return Response.json(price);
+    if (path.endsWith("/line_items")) return Response.json({ object: "list", has_more: false, data: [item] });
+    if (path === "/v1/checkout/sessions/cs_test_sub") return Response.json(session);
+    if (path === "/v1/subscriptions/sub_new") return Response.json(subscription);
+    if (path === `/v1/invoices/${invoice.id}`) return Response.json(invoice);
+    if (path === "/v1/payment_intents/pi_first") return Response.json(payment);
+    if (path === "/v1/charges/ch_first") return Response.json(charge);
+    throw new Error(`unexpected fixture request ${path}`);
+  });
+  const rpc = vi.fn(async (_name: string, _args: Record<string, unknown>) => ({ error: null, data: null }));
+  const from = vi.fn((table: string) => ({ select: vi.fn(() => ({ eq: vi.fn(() => ({
+    single: vi.fn(async () => ({ error: null, data: table === "billing_intents" ? row
+      : table === "users" ? { id: "adult", auth_subject: "subject" }
+      : { plan: "founding", access_starts: "2027-01-18T00:00:00.000Z", provider_subscription: "sub_new" } })),
+  })) })) }));
+  const db = { from, rpc } as unknown as SupabaseClient;
+  vi.mocked(getDb).mockReturnValue(db); vi.stubGlobal("fetch", fetcher);
+  return { intent, price, session, item, subscription, invoice, payment, charge, posts, fetcher, rpc };
+}
+function completed(type = "checkout.session.completed") {
+  const event = { object: "event", livemode: false, id: "evt_done", created: seconds - 30, type,
+    data: { object: { object: "checkout.session", id: "cs_test_sub", livemode: false } } };
+  const body = JSON.stringify(event);
+  return new Request("https://keepwise.test/api/billing/webhook", { method: "POST", body, headers: {
+    "Stripe-Signature": `t=${seconds},v1=${createHmac("sha256", secret).update(`${seconds}.${body}`).digest("hex")}` } });
+}
+function paidSession(f: ReturnType<typeof fixture>) {
+  Object.assign(f.session, { status: "complete", payment_status: "paid", subscription: "sub_new" });
+}
+beforeEach(() => {
+  vi.useFakeTimers(); vi.setSystemTime(now); vi.stubEnv("NODE_ENV", "test");
+  vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_year"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
+  vi.stubEnv("STRIPE_WEBHOOK_SECRET", secret); vi.stubEnv("STRIPE_COUPON_FOUNDING", "founding-first-year");
+});
+afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
+
+describe("KW-S2 founding subscription checkout", () => {
+  it("is on only for the first purchase, and only when the coupon is configured", () => {
+    expect(foundingCoupon("system")).toBe("founding-first-year");
+    expect(foundingCoupon("stay-current")).toBeNull();
+    vi.stubEnv("STRIPE_COUPON_FOUNDING", ""); expect(foundingCoupon("system")).toBeNull();
+    vi.stubEnv("STRIPE_COUPON_FOUNDING", "bad coupon"); expect(foundingCoupon("system")).toBeNull();
+  });
+  it("creates a subscription-mode session on the yearly price with the once-only coupon, card only", async () => {
+    const f = fixture();
+    const created = await nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher)(f.intent);
+    expect(created).toMatchObject({ id: "cs_test_sub", amountPence: 7900, intentId: INTENT_ID });
+    const create = f.posts.find((p) => p.path === "/v1/checkout/sessions")!;
+    expect(create.key).toBe(INTENT_ID);
+    expect(Object.fromEntries(create.body)).toEqual({ mode: "subscription", client_reference_id: INTENT_ID,
+      "line_items[0][price]": "price_year", "line_items[0][quantity]": "1", "discounts[0][coupon]": "founding-first-year",
+      "allowed_payment_method_types[0]": "card",
+      success_url: "https://keepwise.test/library?checkout=returned", cancel_url: "https://keepwise.test/checkout/system" });
+  });
+  it.each([
+    ["a one-off price", (f: ReturnType<typeof fixture>) => Object.assign(f.price, { type: "one_time", recurring: null })],
+    ["a monthly price", (f: ReturnType<typeof fixture>) => { f.price.recurring.interval = "month"; }],
+    ["a list price other than £99", (f: ReturnType<typeof fixture>) => { f.price.unit_amount = 12900; }],
+  ])("refuses to sell on %s", async (_label, change) => {
+    const f = fixture(); change(f);
+    await expect(nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher)(f.intent)).rejects.toThrow();
+    expect(f.posts).toHaveLength(0);
+  });
+  it.each([
+    ["a bigger discount", (f: ReturnType<typeof fixture>) => { f.session.total_details.amount_discount = 5000; f.session.amount_total = 4900; }],
+    ["a payment-mode session", (f: ReturnType<typeof fixture>) => { f.session.mode = "payment"; }],
+    ["tax added", (f: ReturnType<typeof fixture>) => { f.session.total_details.amount_tax = 100; }],
+  ])("refuses a returned session with %s", async (_label, change) => {
+    const f = fixture(); change(f);
+    await expect(nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher)(f.intent)).rejects.toThrow();
+  });
+  it("on payment, binds the subscription with access from 18 January 2027 and moves the first renewal to 18 January 2028", async () => {
+    const f = fixture(); paidSession(f);
+    expect((await POST(completed())).status).toBe(204);
+    expect(f.rpc).toHaveBeenCalledTimes(1);
+    expect(f.rpc).toHaveBeenCalledWith("kws_bind_subscription", { intent: INTENT_ID, provider_subscription: "sub_new", plan: "founding",
+      access_starts: "2027-01-18T00:00:00.000Z", period_end: "2028-01-18T00:00:00.000Z", observed_at: new Date((seconds - 30) * 1000).toISOString() });
+    const move = f.posts.find((p) => p.path === "/v1/subscriptions/sub_new")!;
+    expect(Object.fromEntries(move.body)).toEqual({ trial_end: String(RENEWAL_2028), proration_behavior: "none" });
+    expect(move.key).toBe(`kws-first-renewal-sub_new-${RENEWAL_2028}`);
+  });
+  it("a buyer after 18 January 2027 gets 365 days from their payment", async () => {
+    vi.setSystemTime(Date.parse("2027-03-01T10:00:00.000Z"));
+    const f = fixture(); paidSession(f);
+    const paid = Date.parse("2027-03-01T09:55:00.000Z") / 1000; f.charge.balance_transaction.created = paid;
+    const event = { object: "event", livemode: false, id: "evt_done", created: paid + 60, type: "checkout.session.completed",
+      data: { object: { object: "checkout.session", id: "cs_test_sub", livemode: false } } };
+    const body = JSON.stringify(event); const t = Date.now() / 1000;
+    expect((await POST(new Request("https://keepwise.test/api/billing/webhook", { method: "POST", body, headers: {
+      "Stripe-Signature": `t=${t},v1=${createHmac("sha256", secret).update(`${t}.${body}`).digest("hex")}` } }))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1]).toMatchObject({ access_starts: new Date(paid * 1000).toISOString(),
+      period_end: new Date((paid + 365 * 86400) * 1000).toISOString() });
+  });
+  it("a retry after the renewal moved re-binds idempotently and does not move it again", async () => {
+    const f = fixture(); paidSession(f);
+    expect((await POST(completed())).status).toBe(204);
+    Object.assign(f.invoice, { id: "in_trial", billing_reason: "subscription_update", amount_due: 0, amount_paid: 0 });
+    f.subscription.latest_invoice = "in_trial";
+    f.posts.length = 0;
+    expect((await POST(completed())).status).toBe(204);
+    expect(f.posts).toHaveLength(0);
+    expect(f.rpc.mock.calls[1][1]).toMatchObject({ access_starts: "2027-01-18T00:00:00.000Z", period_end: "2028-01-18T00:00:00.000Z" });
+  });
+  it.each([
+    ["a first invoice for another amount", (f: ReturnType<typeof fixture>) => { f.invoice.amount_paid = 9900; }],
+    ["a subscription on another price", (f: ReturnType<typeof fixture>) => { f.subscription.items.data[0].price.id = "price_other"; }],
+    ["a subscription that is not active", (f: ReturnType<typeof fixture>) => { f.subscription.status = "incomplete"; }],
+  ])("holds %s without binding or moving anything", async (_label, change) => {
+    const f = fixture(); paidSession(f); change(f);
+    expect((await POST(completed())).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled(); expect(f.posts).toHaveLength(0);
+  });
+  it("an expired subscription checkout records nothing", async () => {
+    const f = fixture(); f.session.status = "expired";
+    expect((await POST(completed("checkout.session.expired"))).status).toBe(204);
+    expect(f.rpc).not.toHaveBeenCalled(); expect(f.posts).toHaveLength(0);
+  });
+});
