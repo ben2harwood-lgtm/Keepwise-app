@@ -54,7 +54,9 @@ describe("KW-A1 membership offer", () => {
     for (const html of [homeHtml, pricingHtml]) {
       const t = text(html);
       expect(t).toContain(offer.headline);
-      expect(t).toContain(`${gbp(pricing.system)} for a year`);
+      expect(t).toContain(`${gbp(pricing.system)} for your first year`);
+      // Auto-renewal (Ben, 6 Dec): the renewal price is stated before payment, never as a crossed-out anchor.
+      expect(t).toContain(`renews at ${gbp(pricing.foundingRenewal)} a year unless you cancel`);
       expect(t).toContain("Prevention planning, not emergency help");
       expect(html).toContain("https://www.nspcc.org.uk/");
       expect(html).toContain("https://www.ceop.police.uk/ceop-reporting/");
@@ -73,7 +75,7 @@ describe("KW-A1 membership offer", () => {
 
   it("none of the dead July / founding wording or banned words appears", () => {
     const dead = [
-      /£99/, /£49/, /£29/, /founder/i, /founding/i, /ben harwood/i, /working days/i, /first 30 families/i,
+      /£49/, /£29/, /founder/i, /ben harwood/i, /working days/i, /first 30 families/i,
       /30 november/i, /concierge/i, /stay current/i, /in minutes/i, /\bsnapchat\b/i, /\binstagram\b/i,
       /blackmail/i, /sextortion/i, /under-?16/i, /\bban\b/i,
     ];
@@ -87,6 +89,8 @@ describe("KW-A1 membership offer", () => {
       // The emergency signpost legitimately names blackmail, sextortion and so on, so it gets the banned-word list only.
       const res = html === emergencyHtml ? banned : [...dead, ...banned];
       for (const re of res) expect(t, String(re)).not.toMatch(re);
+      // £99 appears only as the stated renewal price, never as a "was" price or anchor.
+      expect(t.split(`renews at ${gbp(pricing.foundingRenewal)} a year`).join("").split(`renews automatically at ${gbp(pricing.foundingRenewal)} a year`).join("").split(`then ${gbp(pricing.foundingRenewal)} a year`).join(""), "£99 only as renewal").not.toMatch(/£99/);
       // "guarantee" may only appear in the "isn't ... a guarantee" line
       const stripped = t.split(offer.isnt).join("")
         .replace(`${brand.name} is planning help for parents. It is not monitoring software, emergency help or a guarantee, and it is not a substitute for the police, social services, a school's safeguarding lead, or legal or medical advice.`, "")
@@ -208,24 +212,61 @@ describe("KW-A8B checkout page", () => {
     vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40));
     vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_fixture");
   }
-  it.each(["test", "live"] as const)("%s shows the offer, terms and continue button", async mode => {
+  it("live checkout stays closed until subscription billing lands, because the offer promises renewal and cancel", async () => {
+    configure("live");
+    const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
+    expect(html).not.toContain("<form");
+    expect(text(html)).toContain("This preview does not take payment");
+    const { SUBSCRIPTION_BILLING_READY, liveCheckoutAllowed } = await import("../lib/checkout");
+    expect(SUBSCRIPTION_BILLING_READY).toBe(false);
+    expect(liveCheckoutAllowed("live")).toBe(false); expect(liveCheckoutAllowed("test")).toBe(true);
+  });
+  it.each(["test"] as const)("%s shows the offer, the key information, terms and continue button", async mode => {
     configure(mode);
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
     const t = text(html);
-    expect(t).toContain(offer.refund); expect(t).toContain("It does not renew by itself");
+    expect(t).toContain(offer.refund); expect(t).toContain(`renews automatically at ${gbp(pricing.foundingRenewal)} a year unless you cancel`);
+    expect(t).toContain("cancel any time from your account in one step"); expect(t).not.toMatch(/does not renew/i);
     expect(t).toContain(checkoutConfig("system").price);
     expect(t).toContain("By continuing you agree to the terms");
     for (const href of ["/terms", "/privacy", ...["https://www.nspcc.org.uk/", "https://www.ceop.police.uk/ceop-reporting/"]]) {
       expect(html).toContain(`href="${href}"`);
     }
     expect(html).toContain('action="/api/billing/checkout"');
-    if (mode === "test") expect(t).toContain("Test mode. No real money is taken.");
-    else expect(t).not.toContain("Test mode");
+    expect(t).toContain("Test mode. No real money is taken.");
+    // DMCC key information, together and before payment (s256, Sch 23).
+    expect(html).toContain("data-key-info");
+    for (const line of (await import("../lib/checkout")).foundingKeyInfo()) expect(t).toContain(line);
   });
   it("signed-out adult goes through sign-in with the checkout return path", async () => {
     configure("test"); vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "absent", user: null });
     await expect(CheckoutPage({ params: Promise.resolve({ tier: "system" }) })).rejects.toMatchObject({
       digest: expect.stringContaining("/sign-in?next=%2Fcheckout%2Fsystem"),
     });
+  });
+});
+
+describe("founding key information", () => {
+  it("states first-year and renewal prices with monthly equivalents, reminder timing, cancel and cooling-off", async () => {
+    const { foundingKeyInfo, RENEWAL_REMINDER_DAYS } = await import("../lib/checkout");
+    const early = foundingKeyInfo(new Date("2026-12-18T10:00:00Z")).join(" ");
+    expect(early).toContain("£79 for your first year (about £6.58 a month)");
+    expect(early).toContain("at £99 (about £8.25 a month) unless you cancel");
+    expect(early).toContain(`at least ${RENEWAL_REMINDER_DAYS} days before each renewal`);
+    expect(early).toContain("in one step, from your account page");
+    expect(early).toContain("After each yearly renewal you also have 14 days to cancel");
+    expect(early).toContain("ends on 1 January 2027");
+    expect(foundingKeyInfo(new Date("2027-02-01T10:00:00Z")).join(" ")).not.toContain("refund window starts today");
+  });
+});
+
+describe("founding refund timing line (Ben, 6 Dec)", () => {
+  it("tells early buyers their refund window closes before access opens, and says nothing once it does not", async () => {
+    const { refundTimingLine } = await import("../lib/pricing");
+    expect(refundTimingLine(new Date("2026-12-18T10:00:00Z"))).toBe(
+      "Your 14-day refund window starts today, when you pay, and ends on 1 January 2027. That is before your membership opens on 18 January 2027.");
+    expect(refundTimingLine(new Date("2027-01-03T23:59:00Z"))).toContain("ends on 17 January 2027");
+    expect(refundTimingLine(new Date("2027-01-04T00:00:00Z"))).toBeNull();
+    expect(refundTimingLine(new Date("2027-03-01T00:00:00Z"))).toBeNull();
   });
 });

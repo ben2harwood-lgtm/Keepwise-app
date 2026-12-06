@@ -31,15 +31,15 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>4. Price and payment.</h2>
-              <p>{gbp(pricing.system)}, paid once. {legal.vatLine} Payment is taken by Stripe; we never see or hold your card details.</p>
+              <p>Founding membership: {gbp(pricing.system)} for your first year, then {gbp(pricing.foundingRenewal)} a year. {legal.vatLine} Payment is taken by Stripe; we never see or hold your card details. If we ever change the renewal price, we will tell you before your next renewal, in time for you to cancel before you are charged.</p>
             </section>
             <section>
-              <h2>5. How long it lasts.</h2>
-              <p>Your membership runs for 12 months from the day you pay. It does not renew by itself and we will not charge you again. If you want another year you can choose to renew at the price shown then.</p>
+              <h2>5. How long it lasts and renewal.</h2>
+              <p>Your first year runs for 365 days from 18 January 2027, or from the day you pay if that is later. Your membership then renews automatically for another year, and the renewal price is taken on the renewal date, unless you cancel before then. Before each renewal we email you with the date, the price and how to cancel. You can cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for and is not renewed.</p>
             </section>
             <section>
-              <h2>6. Refunds.</h2>
-              <p>14-day refund. You get access straight away. If it isn't for you, email {legal.supportEmail} within 14 days of paying and we will refund you in full, whether or not you have used it. A refund closes the membership. This is on top of your legal rights in section 13.</p>
+              <h2>6. Refunds and cancelling after a renewal.</h2>
+              <p>14-day refund. If it isn't for you, email {legal.supportEmail} within 14 days of any payment, your first or a renewal, and we will refund that payment in full, whether or not you have used the membership. A refund ends the membership straight away. After each yearly renewal you also have a legal right to cancel until the end of the 14th day after the day the renewal starts. If you cancel in that time, your membership ends straight away and we refund the renewal payment in full. If you pay before 4 January 2027, your 14-day refund window ends before your membership opens on 18 January 2027. This is on top of your legal rights in section 13.</p>
             </section>
             <section>
               <h2>7. Your account.</h2>

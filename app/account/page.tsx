@@ -66,7 +66,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     }))}
     {accessNote && <>
       <h2>Renewal and expiry</h2>
-      <p>{accessNote} Your membership does not renew automatically.</p>
+      <p>{accessNote}</p>
     </>}
     <h2>Privacy controls</h2>
     <p><a href="/api/account/export">Download account and purchase details</a>. This contains your email and purchase records only.</p>
