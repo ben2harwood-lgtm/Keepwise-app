@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
  * 10/10 gate: privacy guard (Part A). Lists every place the app code
- *   - talks to the network: fetch, sendBeacon, WebSocket, EventSource, XMLHttpRequest, a <script>/<Script>/<iframe>
- *     loaded from another site, or a Supabase/Stripe client;
- *   - keeps something in the browser or on the person: localStorage, sessionStorage, cookies, IndexedDB, Cache Storage;
+ *   - talks to the network: fetch, sendBeacon, WebSocket, EventSource, XMLHttpRequest, a <script>/<Script>/<iframe>/
+ *     <img>/<link> loaded from another site (or from an address it can't resolve), a form or button that posts to a URL,
+ *     or a Supabase client (bound to its destination and to browser or server) or Stripe client;
+ *   - keeps something in the browser or on the person: localStorage, sessionStorage (also through an alias typed
+ *     Storage), cookies, IndexedDB, Cache Storage;
  *   - sends an analytics event: track({ type }).
  * and fails when any of them isn't on the approved list, scripts/gate/privacy-allow.json.
  * String constants are resolved through TypeScript, so renaming a key's value is caught even when the call site
@@ -64,6 +66,20 @@ export function inventory(root = ROOT) {
       if (v) for (const value of v) items.push({ kind, value, what, at });
       else items.push({ kind, value: `<dynamic ${expr ? expr.getText(sf).replace(/\s+/g, " ").slice(0, 80) : "?"}> in ${file}`, what, at });
     };
+    // A "use client" file runs in the browser. (Server files imported by client code are not told apart here.)
+    const runsInBrowser = sf.statements.slice(0, 3).some((st) => ts.isExpressionStatement(st) && ts.isStringLiteral(st.expression) && st.expression.text === "use client");
+    /** localStorage / sessionStorage for a receiver, also through an alias such as `const storage = window.localStorage`. */
+    const storageKind = (receiver, targetText) => {
+      if (/sessionStorage$/.test(targetText)) return "sessionStorage";
+      if (/localStorage$/.test(targetText)) return "localStorage";
+      if (checker.typeToString(checker.getTypeAtLocation(receiver)) !== "Storage") return null;
+      const sym = checker.getSymbolAtLocation(receiver);
+      const decl = sym?.valueDeclaration;
+      const init = decl && ts.isVariableDeclaration(decl) && decl.initializer ? decl.initializer.getText(decl.getSourceFile()) : "";
+      if (/sessionStorage/.test(init)) return "sessionStorage";
+      if (/localStorage/.test(init)) return "localStorage";
+      return "webStorage"; // a Storage we can't place; it still needs approval
+    };
     const calleeName = (e) => (ts.isIdentifier(e) ? e.text : ts.isPropertyAccessExpression(e) ? e.name.text : "");
     const text = (e) => e.getText(sf).replace(/\s+/g, "");
 
@@ -86,8 +102,18 @@ export function inventory(root = ROOT) {
         if (name === "fetch" && (ts.isIdentifier(callee) || /^(window|globalThis|self)$/.test(target))) add("network", node, node.arguments[0], "fetch");
         else if (returnsResponse(node) && !/^(NextResponse|Response)$/.test(target) && name !== "json" && !isLocalHandler(node)) add("network", node, node.arguments[0], `${name || "call"} (a fetch passed in)`);
         else if (name === "sendBeacon") add("network", node, node.arguments[0], "sendBeacon");
-        else if (name === "createClient" && ts.isIdentifier(callee)) items.push({ kind: "network", value: "supabase", what: "createClient", at: `${file}:${line(node)}` });
-        else if (STORAGE_METHODS.has(name) && /(local|session)Storage$/.test(target)) add(`${/session/.test(target) ? "sessionStorage" : "localStorage"}`, node, node.arguments[0], name);
+        else if (name === "createClient" && ts.isIdentifier(callee)) {
+          // Bound to its destination and where it runs, so approving today's server clients approves nothing else.
+          const dest = values(node.arguments[0]);
+          const where = runsInBrowser ? "browser" : "server";
+          const arg = node.arguments[0];
+          const sym = arg && ts.isIdentifier(arg) ? checker.getSymbolAtLocation(arg) : null;
+          const decl = sym?.valueDeclaration;
+          const source = decl && ts.isVariableDeclaration(decl) && decl.initializer ? decl.initializer : arg;
+          const label = dest?.length === 1 ? dest[0] : `<${source ? source.getText(source.getSourceFile()).replace(/\s+/g, " ").slice(0, 60) : "?"}>`;
+          const pinned = dest?.length === 1 || /^<process\.env\.[A-Z_]+>$/.test(label);
+          items.push({ kind: "network", value: `supabase ${label} (${where})${pinned ? "" : ` in ${file}`}`, what: "createClient", at: `${file}:${line(node)}` });
+        } else if (STORAGE_METHODS.has(name) && ts.isPropertyAccessExpression(callee) && storageKind(callee.expression, target)) add(storageKind(callee.expression, target), node, node.arguments[0], name);
         else if (COOKIE_METHODS.has(name) && /cookies(\(\))?\)?$/.test(target)) {
           const a = node.arguments[0];
           const nameProp = a && ts.isObjectLiteralExpression(a) ? a.properties.find((p) => ts.isPropertyAssignment(p) && p.name.getText(sf) === "name") : null;
@@ -117,14 +143,24 @@ export function inventory(root = ROOT) {
         else if (n === "Stripe") items.push({ kind: "network", value: "stripe", what: "new Stripe", at: `${file}:${line(node)}` });
       } else if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && /document\.cookie$/.test(text(node.left))) {
         items.push({ kind: "cookie", value: `<document.cookie write> in ${file}`, what: "document.cookie", at: `${file}:${line(node)}` });
-      } else if ((ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) && /^(script|Script|iframe|img|link|Image)$/.test(node.tagName.getText(sf))) {
+      } else if ((ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) && /^(script|Script|iframe|img|link|Image|form|button|input)$/.test(node.tagName.getText(sf))) {
+        const tag = node.tagName.getText(sf);
+        const urlAttr = tag === "form" ? /^action$/ : /^(button|input)$/.test(tag) ? /^formAction$/ : tag === "link" ? /^href$/ : /^src$/;
         for (const attr of node.attributes.properties) {
-          if (!ts.isJsxAttribute(attr) || !/^(src|href)$/.test(attr.name.getText(sf)) || !attr.initializer) continue;
+          if (!ts.isJsxAttribute(attr) || !urlAttr.test(attr.name.getText(sf)) || !attr.initializer) continue;
           const expr = ts.isJsxExpression(attr.initializer) ? attr.initializer.expression : attr.initializer;
+          if (!expr) continue;
+          const what = `<${tag} ${attr.name.getText(sf)}>`;
+          const at = `${file}:${line(node)}`;
+          // A form or button bound to a server action (a function) posts to this app, not to a URL.
+          const isFunction = checker.getTypeAtLocation(expr).getCallSignatures().length > 0;
+          if (isFunction && /^(form|button|input)$/.test(tag)) continue;
           const v = values(expr);
-          for (const url of v ?? []) {
+          if (!v) { items.push({ kind: "network", value: `<dynamic ${what} ${expr.getText(sf).replace(/\s+/g, " ").slice(0, 60)}> in ${file}`, what, at }); continue; }
+          for (const url of v) {
             const m = /^(?:https?:)?\/\/([^/]+)/.exec(url);
-            if (m) items.push({ kind: "network", value: `https://${m[1]}`, what: `<${node.tagName.getText(sf)} ${attr.name.getText(sf)}>`, at: `${file}:${line(node)}` });
+            if (m) items.push({ kind: "network", value: `https://${m[1]}`, what, at });
+            else if (/^(form|button|input)$/.test(tag)) items.push({ kind: "network", value: url, what, at }); // our own route, still listed
           }
         }
       }

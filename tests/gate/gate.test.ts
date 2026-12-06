@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { lintCopy } from "../../scripts/gate/claims-lint.mjs";
 import { check, inventory } from "../../scripts/gate/privacy-guard.mjs";
 import { affectedRoutes, globToRe, routeFromPageFile } from "../../scripts/gate/routes.mjs";
@@ -57,6 +60,30 @@ describe("gate: privacy guard", () => {
     expect(has("network", "https://plausible.io")).toBe(true);
     expect(has("analytics", "visit")).toBe(true);
     expect(has("analytics-field", "sessionId")).toBe(true);
+  });
+
+  it("catches the paths Codex found: aliases, dynamic src, form posts, Supabase destination and context", () => {
+    const root = mkdtempSync(join(tmpdir(), "gate-privacy-"));
+    copyFileSync(join(process.cwd(), "tsconfig.json"), join(root, "tsconfig.json"));
+    symlinkSync(join(process.cwd(), "node_modules"), join(root, "node_modules"));
+    writeFileSync(join(root, "next-env.d.ts"), '/// <reference types="next" />\n');
+    mkdirSync(join(root, "components"));
+    writeFileSync(join(root, "components", "Probe.tsx"), `"use client";
+import { createClient } from "@supabase/supabase-js";
+export function Probe({ endpoint }: { endpoint: string }) {
+  const storage = window.localStorage;
+  storage.setItem("unapproved", "secret");
+  createClient("https://unapproved.example", "k");
+  async function act() { "use server"; }
+  return <div><script src={endpoint} /><form action="https://evil.example/post" /><form action={act} /></div>;
+}
+`);
+    const found = inventory(root).map((i: { kind: string; value: string }) => `${i.kind} ${i.value}`);
+    expect(found).toContain("localStorage unapproved");
+    expect(found).toContain("network supabase https://unapproved.example (browser)");
+    expect(found).toContain("network https://evil.example");
+    expect(found.some((f: string) => f.startsWith("network <dynamic <script src> endpoint>"))).toBe(true);
+    expect(found.filter((f: string) => f.includes("act"))).toEqual([]); // a server action is not a URL
   });
 
   it("fails anything not on the approved list and spots unused approvals", () => {
