@@ -62,16 +62,20 @@ checked and links to the maker's own page; where the two differ, follow the make
 worries use the free page at /emergency, which points to the NSPCC, CEOP and Childline. We cannot advise on a live
 situation.
 
-**11. Fair use.** Please do not copy, resell or republish the content, share your membership outside your household,
-try to break or overload the site, or use it to harm anyone. If you do, we may close your membership. If we close it for
-any other reason, we will refund the unused part.
+**11. Fair use.** Your membership is for your household. You may use, print and download the content for your
+household's own use, including giving your printed plan or family agreement to the people who look after your child.
+Please do not resell or republish the content, share your sign-in outside your household, try to break or overload the
+site, or use it to harm anyone. If something you do breaks this, we will tell you what is wrong and give you 14 days to
+put it right. Only if it carries on, or if it is serious (such as reselling the content or attacking the site), may we
+close your membership. If we do, we will refund the unused part.
 
 **12. Changes.** We may improve or correct the content. If we ever stop the service during your 12 months we will refund
 the unused part. If we change these terms, the terms you agreed to when you paid still apply until that membership ends.
 
-**13. Our responsibility to you.** If the service is not as described or does not work properly, tell us and we will
-put it right or refund you, as UK consumer law requires. We are not responsible for losses we could not have foreseen,
-for changes made by phone, app or game makers, or for how a device or app behaves. Nothing in these terms limits our
+**13. Our responsibility to you.** We are responsible for our own content, including our instructions. If the
+service is not as described, or our content is wrong or does not work properly, tell us and we will put it right or, if
+we cannot, refund you, as UK consumer law requires. We are not responsible for changes a phone, app or game maker makes
+after the date we last checked a step, or for losses we could not have foreseen. Nothing in these terms limits our
 responsibility where the law does not allow it, such as for fraud or for death or personal injury caused by our
 negligence.
 
