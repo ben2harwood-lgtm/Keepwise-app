@@ -24,9 +24,14 @@ The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected t
    - the renewal price and date
    - how often it renews
    - how to cancel
-2. **Reminder before each renewal.** It is sent on a durable medium (email), with the date, the price and how to cancel. Yearly plans get it 14 to 28 days before the renewal. Monthly plans get a reminder every six months.
+2. **Renewal reminders** on a durable medium (email), with the date, the price and how to cancel.
+   - Yearly plans get **two** separately timed reminders (s259(6)–(8)): an earlier additional notice, and a second one shortly before renewal. The exact windows follow the commencement regulations, and both are configurable.
+   - Monthly plans get a reminder every six months.
 3. **One-step online cancel**, at any time, from the account page. No call and no retention maze.
-4. **Fresh 14-day cooling-off after a yearly renewal.** Our 14-day refund from payment already covers this.
+4. **Fresh cooling-off after a yearly renewal (s264–266).**
+   - **Deadline.** The period runs to the end of the 14th day beginning with the day after renewal, counted on the UK calendar (Europe/London). It is modelled separately from our commercial "14 days from payment" refund, and a request is accepted if either one applies.
+   - **Effect.** A cooling-off cancellation ends the contract **immediately**: the subscription is cancelled now, not at period end, and access closes. The refund is tracked separately until Stripe confirms it, so a slow refund never leaves an active contract or a further renewal charge.
+   - **Notice (s266).** On the first day of the period, or as soon as practicable, a separate cooling-off notice is sent. It explains the right, the dates, how to cancel and what is refunded. Stripe's receipt or renewal email does not count as this notice.
 5. **Refunds paid within 14 days** of the request.
 
 **Founding buyers in December** pay before access opens on 18 Jan 2027, so their 14-day refund window closes before access starts. Checkout must say so plainly before payment ("Your 14-day refund window starts today, when you pay"). This is Ben's decision.
@@ -53,7 +58,10 @@ Stripe's "trial offers" feature, which charges a different price for the first p
   - `POST /api/account/cancel` (same-origin, signed in) sets `cancel_at_period_end=true` and shows the end date.
   - Undo is allowed until that date.
   - Cancelling is never hidden behind a refund flow.
-- **Refund.** The existing 14-day rule (`refundEligible`, from `paid_at`) applies to each invoice payment. A refunded first payment cancels the subscription straight away and closes access.
+- **Refund.**
+  - The commercial 14-day rule (`refundEligible`, from `paid_at`) applies to each invoice payment. A statutory renewal cooling-off check (calendar-day deadline, above) sits beside it, and either one is enough.
+  - A refund of the first payment, or of a renewal within cooling-off, cancels the subscription immediately and closes access.
+  - **Refund projection adapter.** Today's refund handling resolves charge → PaymentIntent → Checkout Session. Renewals have no Checkout Session, so a new adapter resolves the verified charge → invoice → subscription → our bound subscription and paid-period record. It keeps every existing capture, amount, currency and full-refund check, and refunds that can't be resolved stay held (503), as now.
 - **Webhooks.** These events are added to the verified projection, and each is re-fetched from Stripe before we use it:
   - `invoice.paid`
   - `invoice.payment_failed`
@@ -71,6 +79,13 @@ The site has no email sender apart from sign-in codes, so there are two ways to 
 
 **Decided (Ben, 6 Dec 19:37):** A for the founding sale, since no renewal falls before Jan 2028. B is built before the first renewal reminder is due (Dec 2027), or earlier once the rules commence.
 
+Stripe's single upcoming-renewal email cannot meet the rules once they commence. They need two timed annual reminders and a separate post-renewal cooling-off notice. B must therefore send three things:
+- both reminders
+- the s266 cooling-off notice when a renewal is paid
+- the immediate-cancel confirmation
+
+It must be live before the first annual reminder window for Jan 2028 renewals opens, and that date is checked against the commencement regulations.
+
 ## Wording changes (need Ben's approval)
 
 - **Terms section 5:** auto-renewal, the renewal price and date, the reminder, cancel any time from the account page, and the cooling-off period after renewal.
@@ -83,7 +98,7 @@ The site has no email sender apart from sign-in codes, so there are two ways to 
 1. Config and wording: pricing config (founding, year and month, renewal price setting, founding start date) and all copy, with the checkout summary. Checkout stays off.
 2. Migration and webhook projection for subscriptions, on a local PostgreSQL stand-in with tests.
 3. Checkout in subscription mode (founding and standard), with the first-renewal date move.
-4. One-step cancel and undo on the account page, plus refund for each payment.
-5. Reminder emails (A now, B later).
+4. One-step cancel and undo on the account page, refunds for each payment (invoice-bound refund adapter), and immediate cooling-off cancellation with the calendar-day deadline.
+5. Reminder emails: A now. B (two annual reminders, the s266 notice and confirmations) before the first renewal reminder window.
 
 Live keys, DNS, publishing, real emails and spending stay with Ben.
