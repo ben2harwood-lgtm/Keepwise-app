@@ -16,7 +16,8 @@
     { "id": "375-zoom200", "width": 188, "height": 406, "scale": 2, "scheme": "light", "axe": false }
   ],
   "dynamicSamples": {
-    "/checkout/[tier]": ["/checkout/system"]
+    "/checkout/[tier]": ["/checkout/system"],
+    "/apps/[slug]": ["/apps/roblox", "/apps/whatsapp"]
   },
   "notYetGated": {
     "$comment": "A key ending in / skips only the pages below it.",
