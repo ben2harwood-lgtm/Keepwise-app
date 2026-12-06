@@ -23,7 +23,7 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>2. What you are buying.</h2>
-              <p>One membership for your household. Today it gives you: a first-phone plan made from your answers; step-by-step set-up for iPhone and Android with links to Apple's and Google's own instructions; and a printable pack with a checklist, a family agreement, conversation openers and a re-check date. Anything we add in the 12 months after you pay is included.</p>
+              <p>One membership for your household, for 12 months. It opens the member library: a first-phone plan made from your answers, with set-up steps for iPhone and Android that link to Apple's and Google's own instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a household planner; guides to common risks; and dated updates on what has changed. Anything we add during your 12 months is included.</p>
             </section>
             <section>
               <h2>3. Who it is for.</h2>
@@ -39,33 +39,44 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>6. Refunds.</h2>
-              <p>14-day refund. You get access straight away. If it isn't for you, email {legal.supportEmail} within 14 days of paying and we will refund you in full, whether or not you have used it. A refund closes the membership.</p>
+              <p>14-day refund. You get access straight away. If it isn't for you, email {legal.supportEmail} within 14 days of paying and we will refund you in full, whether or not you have used it. A refund closes the membership. This is on top of your legal rights in section 13.</p>
             </section>
             <section>
-              <h2>7. What {brand.name} is not.</h2>
+              <h2>7. Your account.</h2>
+              <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household; please do not share your sign-in outside it. We email you only to sign you in or, rarely, to tell you about an important change to your account, these terms or our privacy notice. Your payment receipt comes from Stripe. We send no marketing emails.</p>
+            </section>
+            <section>
+              <h2>8. Your answers and progress.</h2>
+              <p>The answers you give, your plan and your progress in the library are kept in your browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone, so print or download your plan if you want to keep it.</p>
+            </section>
+            <section>
+              <h2>9. What {brand.name} is not.</h2>
               <p>It is not monitoring software, not emergency help, not legal, medical or safeguarding advice, and not a guarantee about any child, phone or app. Phones and apps change. Each instruction shows the date it was last checked and links to the maker's own page; where the two differ, follow the maker's page.</p>
             </section>
             <section>
-              <h2>8. If something is happening now.</h2>
+              <h2>10. If something is happening now.</h2>
               <p>Do not wait for us. If a child is in immediate danger call 999. For other urgent worries use the free page at /emergency, which points to the NSPCC, CEOP and Childline. We cannot advise on a live situation.</p>
             </section>
             <section>
-              <h2>9. Your account.</h2>
-              <p>You sign in with a link sent to your email address. The membership is for your household; please do not share your sign-in outside it.</p>
+              <h2>11. Fair use.</h2>
+              <p>Your membership is for your household. You may use, print and download the content for your household's own use, including giving your printed plan or family agreement to the people who look after your child. Please do not resell or republish the content, share your sign-in outside your household, try to break or overload the site, or use it to harm anyone. If something you do breaks this, we will tell you what is wrong and give you 14 days to put it right. Only if it carries on, or if it is serious (such as reselling the content or attacking the site), may we close your membership. If we do, we will refund the unused part.</p>
             </section>
             <section>
-              <h2>10. Your answers.</h2>
-              <p>The answers you give and your plan are kept in your browser on your own device, not on our servers. If you clear your browser's data they are gone, so download or print your plan if you want to keep it.</p>
+              <h2>12. Changes.</h2>
+              <p>We may improve or correct the content. If we ever stop the service during your 12 months we will refund the unused part. If we change these terms, the terms you agreed to when you paid still apply until that membership ends.</p>
             </section>
             <section>
-              <h2>11. Changes.</h2>
-              <p>We may improve or correct the content. If we ever stop the service during your 12 months we will refund the unused part.</p>
+              <h2>13. Our responsibility to you.</h2>
+              <p>We are responsible for our own content, including our instructions. If the service is not as described, or our content is wrong or does not work properly, tell us and we will put it right. If we cannot, or it would take too long or cause you real inconvenience, you can have some or all of your money back, as UK consumer law provides. We are not responsible for changes a phone, app or game maker makes after the date we last checked a step, or for losses we could not have foreseen. Nothing in these terms limits our responsibility where the law does not allow it, such as for fraud or for death or personal injury caused by our negligence.</p>
             </section>
             <section>
-              <h2>12. Your legal rights.</h2>
+              <h2>14. Complaints.</h2>
+              <p>If something is wrong, email {legal.supportEmail} and tell us what happened. We will look into it and reply.</p>
+            </section>
+            <section>
+              <h2>15. Your legal rights.</h2>
               <p>Nothing in these terms takes away rights you have under UK consumer law. These terms are governed by the law of England and Wales.</p>
             </section>
-            <p role="status">Local candidate: automatic expiry and renewal are not complete. The account shows purchase dates and supports a fictional refund rehearsal only. Checkout remains off for real payments.</p>
           </div>
         </section>
       </main>

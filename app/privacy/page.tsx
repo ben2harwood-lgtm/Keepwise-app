@@ -24,18 +24,27 @@ export default function PrivacyPage() {
               <h2>What we hold about you (the adult).</h2>
               <ul>
                 <li>Your email address, so you can sign in.</li>
+                <li>When your account was made and when you last signed in.</li>
                 <li>Your purchase: the amount, the date, the payment provider's reference and whether it was refunded.</li>
                 <li>That you ticked "I am an adult signing in to my own account".</li>
-                <li>Ordinary technical records our hosting keeps for security, such as the time of a request.</li>
+                <li>Ordinary technical records our hosting keeps for security, such as the time of a request and the address it came from.</li>
               </ul>
             </section>
             <section>
+              <h2>What stays on your device.</h2>
+              <p>Your answers to the questions (age band, phones and apps), your plan, your progress in the library and anything you note in the household planner are kept in your browser on your device. They are not sent to us and we cannot see them. Clearing this site's data in your browser removes them.</p>
+            </section>
+            <section>
               <h2>What we never ask for or hold.</h2>
-              <p>A child's name, date of birth, school, photos, messages or account names. Your answers to the questions (age band, phones and apps) and your plan stay in your browser on your device. We cannot see them.</p>
+              <p>A child's name, date of birth, school, photos, messages or account names.</p>
+            </section>
+            <section>
+              <h2>Emails we send.</h2>
+              <p>Sign-in codes and, rarely, a message about an important change to your account, our terms or this notice. Your payment receipt is emailed by Stripe. We send no marketing emails.</p>
             </section>
             <section>
               <h2>Cookies.</h2>
-              <p>One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. No advertising or tracking cookies.</p>
+              <p>One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. No advertising or tracking cookies.</p>
             </section>
             <section>
               <h2>Why we hold it and the legal basis.</h2>
@@ -47,17 +56,20 @@ export default function PrivacyPage() {
             </section>
             <section>
               <h2>How long we keep it.</h2>
-              <p>Your account: until you ask us to delete it, or 24 months after your membership ends. Payment records: six years, as tax rules require.</p>
+              <p>Your account: until you ask us to delete it, or 24 months after your membership ends. Payment records: six years, as tax rules require, even if you delete your account.</p>
             </section>
             <section>
               <h2>Your rights.</h2>
-              <p>You can ask to see, correct or delete what we hold, and you can complain to the Information Commissioner's Office (ico.org.uk) if you are unhappy with how we handle it. Email {legal.supportEmail}.</p>
+              <p>You can ask to see, correct or delete what we hold, and to object to how we use it. Your account page lets you download your email address and purchase details. You can complain to the Information Commissioner's Office (ico.org.uk) if you are unhappy with how we handle it. Email {legal.supportEmail}.</p>
             </section>
             <section>
               <h2>Children.</h2>
               <p>{brand.name} is for adults. We do not knowingly collect any child's personal data.</p>
             </section>
-            <p>Account controls let you download your email and purchase details and clear First Phone browser answers and ticks. Account deletion is not automated in this local candidate; required payment and audit records need a separate retention process.</p>
+            <section>
+              <h2>Changes to this notice.</h2>
+              <p>If we change what we hold or why, we will update this page before the change happens. If we want to use your information for anything new, we will email you before we start.</p>
+            </section>
           </div>
         </section>
       </main>
