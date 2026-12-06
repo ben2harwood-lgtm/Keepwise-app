@@ -1,0 +1,11 @@
+{
+  "name": "keepwise-gate",
+  "private": true,
+  "description": "Tools for the 10/10 PR gate (axe, Lighthouse, screenshots). Kept apart from the app's dependencies so the gate never changes the app bundle or the root lockfile.",
+  "type": "module",
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "lighthouse": "13.7.0",
+    "playwright-core": "1.64.1"
+  }
+}

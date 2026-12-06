@@ -1,0 +1,157 @@
+name: 10/10 gate
+
+# Part A of the 10/10 PR gate (scripts/gate/README.md). On a pull request it checks the public routes the change
+# touches and fails if any check fails. On a push to ultimate, or when run by hand, it checks every public route and
+# reports without failing, so the backlog stays visible. No secrets, no deploys; the repo is public, so minutes,
+# caches and artifacts are free.
+on:
+  pull_request:
+  push:
+    branches: [ultimate]
+  workflow_dispatch:
+    inputs:
+      routes:
+        description: "Comma-separated routes to check (empty = every public route)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  GATE_TOOLS_DIR: ${{ github.workspace }}/../gate-tools
+  GATE_OUT: ${{ github.workspace }}/gate-out
+
+jobs:
+  copy:
+    name: Claims lint and lints
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: mkdir -p "$GATE_OUT"
+      - name: Claims lint (never-claims, fake urgency, unregistered figures)
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE_REF" ]; then node scripts/gate/claims-lint.mjs --base "$BASE_REF"; else node scripts/gate/claims-lint.mjs || true; fi
+      - name: Claims register
+        run: node scripts/claims-check.mjs
+      - name: Glossary lint
+        run: node scripts/glossary-lint.mjs
+      - name: Design lint (strict)
+        run: node scripts/design-lint.mjs --strict
+      - name: Summary
+        if: always()
+        run: cat "$GATE_OUT"/claims.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+  browser:
+    name: Axe, Lighthouse, screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            scripts/gate/tools/package-lock.json
+      - run: npm ci --no-audit --no-fund
+
+      - name: Which public routes does this change touch?
+        id: routes
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha }}
+          INPUT_ROUTES: ${{ github.event.inputs.routes }}
+        run: |
+          if [ -n "$INPUT_ROUTES" ]; then routes="$INPUT_ROUTES"
+          elif [ -n "$BASE_REF" ]; then
+            node scripts/gate/routes.mjs --base "$BASE_REF" > routes.json
+            routes=$(node -e 'const r=require("./routes.json"); if (r.missingSamples.length) { console.error("Add a sample URL to scripts/gate/config.json dynamicSamples for: " + r.missingSamples.join(", ")); process.exit(1) } console.log(r.routes.join(","))')
+            indirect=$(node -e 'console.log(require("./routes.json").indirect.join(","))')
+          else node scripts/gate/routes.mjs --all > routes.json; routes=$(node -e 'console.log(require("./routes.json").routes.join(","))')
+          fi
+          echo "routes=$routes" >> "$GITHUB_OUTPUT"
+          echo "indirect=${indirect:-}" >> "$GITHUB_OUTPUT"
+          echo "Routes to check: ${routes:-none}"
+          echo "Reached only through shared code (must be no worse than base): ${indirect:-none}"
+
+      - name: Build this change
+        if: steps.routes.outputs.routes != ''
+        env: { LAUNCH_ALL: "1" }
+        run: npm run build
+
+      - name: Build the base branch (for the JavaScript budget)
+        if: steps.routes.outputs.routes != '' && github.event.pull_request.base.sha != ''
+        env:
+          LAUNCH_ALL: "1"
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add ../base "$BASE_SHA"
+          cd ../base && npm ci --no-audit --no-fund && npm run build
+
+      - name: Install gate tools (axe-core, Lighthouse, Playwright)
+        if: steps.routes.outputs.routes != ''
+        run: |
+          mkdir -p "$GATE_TOOLS_DIR" && cp scripts/gate/tools/package.json scripts/gate/tools/package-lock.json "$GATE_TOOLS_DIR"/
+          npm ci --prefix "$GATE_TOOLS_DIR" --no-audit --no-fund
+
+      - name: Run browser checks
+        id: browser
+        if: steps.routes.outputs.routes != ''
+        env:
+          LAUNCH_ALL: "1"
+          CHROME_PATH: /usr/bin/google-chrome
+          ROUTES: ${{ steps.routes.outputs.routes }}
+          INDIRECT: ${{ steps.routes.outputs.indirect }}
+          HAS_BASE: ${{ github.event.pull_request.base.sha != '' }}
+          REPORT_ONLY: ${{ github.event_name != 'pull_request' }}
+        run: |
+          npx next start -p 3100 > server.log 2>&1 &
+          base_arg=""
+          if [ "$HAS_BASE" = "true" ]; then (cd ../base && npx next start -p 3200 > ../base-server.log 2>&1 &); base_arg="--base-url http://localhost:3200"; fi
+          for i in $(seq 1 60); do curl -sf http://localhost:3100/ >/dev/null && break; sleep 1; done
+          if [ -n "$base_arg" ]; then for i in $(seq 1 60); do curl -sf http://localhost:3200/ >/dev/null && break; sleep 1; done; fi
+          set +e
+          node scripts/gate/browser.mjs --url http://localhost:3100 --routes "$ROUTES" --indirect "$INDIRECT" --out gate-out $base_arg
+          status=$?
+          set -e
+          cat gate-out/report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$REPORT_ONLY" = "true" ]; then echo "Report only on ${GITHUB_EVENT_NAME}; not failing."; exit 0; fi
+          exit $status
+
+      - name: Attach screenshots and report
+        if: always() && steps.routes.outputs.routes != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-screens-and-report
+          path: gate-out/
+          retention-days: 14
+
+      - name: Post the result on the PR
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && steps.routes.outputs.routes != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          marker='<!-- keepwise-gate -->'
+          { echo "$marker"; echo "## 10/10 gate, Part A"; echo; cat gate-out/report.md; echo; echo "Screenshots (375 and 1280, light and dark, 200% zoom) are in the **gate-screens-and-report** artifact of [this run]($RUN_URL)."; } > comment.md
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
+          if [ -n "$id" ]; then gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@comment.md >/dev/null
+          else gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@comment.md >/dev/null; fi
