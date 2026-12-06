@@ -1,0 +1,4 @@
+{
+  "$comment": "Exceptions to the gate's claims lint. Each entry needs file, phrase (a match or the sentence it sits in) and a reason. Adding an entry is legal copy (Tier 2): a second model reviews it before merge. Keep it short; an empty list is the goal.",
+  "allow": []
+}

@@ -17,8 +17,8 @@ solicitor reads this before the first sale is Ben's call; the July rule said one
 
 ## Refund wording (shown beside the price and in the terms)
 
-> **14-day refund.** You get access straight away. If it isn't for you, email [EMAIL] within 14 days of paying and we
-> will refund you in full, whether or not you have used it. A refund closes the membership.
+> **14-day refund.** If it isn't for you, email [EMAIL] within 14 days of any payment, your first or a renewal, and we
+> will refund that payment in full, whether or not you have used the membership. A refund ends the membership straight away.
 
 Choice made here: the refund applies even after the parent has used the site. That is more generous than the law
 requires and avoids the tick-box about losing cancellation rights that instant digital access otherwise needs. Until
@@ -39,12 +39,21 @@ is included.
 **3. Who it is for.** Adults aged 18 or over who are parents or carers. Nothing on [NAME] is for a child to use, and no
 child account is created.
 
-**4. Price and payment.** £79, paid once. [VAT LINE] Payment is taken by Stripe; we never see or hold your card details.
+**4. Price and payment.** Founding membership: £79 for your first year, then £99 a year. [VAT LINE] Payment is taken by
+Stripe; we never see or hold your card details. If we ever change the renewal price, we will tell you before your next
+renewal, in time for you to cancel before you are charged.
 
-**5. How long it lasts.** Your membership runs for 12 months from the day you pay. It does not renew by itself and we
-will not charge you again. If you want another year you can choose to renew at the price shown then.
+**5. How long it lasts and renewal.** Your first year runs for 365 days from 18 January 2027, or from the day you pay if
+that is later. Your membership then renews automatically for another year, and the renewal price is taken on the renewal
+date, unless you cancel before then. Before each renewal we email you with the date, the price and how to cancel. You can
+cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for
+and is not renewed.
 
-**6. Refunds.** As above: 14 days, in full, for any reason. This is on top of your legal rights in section 13.
+**6. Refunds and cancelling after a renewal.** As above: 14 days, in full, for any reason. After each yearly renewal
+you also have a legal right to cancel until the end of the 14th day after the day the renewal starts. If you cancel in
+that time, your membership ends straight away and we refund the renewal payment in full. If you pay before 4 January 2027,
+your 14-day refund window ends before your membership opens on 18 January 2027. This is on top of your legal rights in
+section 13.
 
 **7. Your account.** You sign in with a code we email to you, so keep access to that email address. The membership is
 for your household; please do not share your sign-in outside it. We email you only to sign you in or, rarely, to tell you
@@ -135,3 +144,5 @@ want to use your information for anything new, we will email you before we start
 4. The text promises 12 months, so the live site must run with `MEMBERSHIP_ACCESS_DAYS=365` (lib/membership.ts). Unset, access never ends, which is more than the terms say but not less.
 5. Self-service account deletion (`/account/delete`) is not on the launch list yet, so until it is, a deletion request is handled from an email to [EMAIL].
 6. Stripe's email receipts must be switched on for the live account, because the site itself sends no receipt.
+7. Stripe's upcoming-renewal email must be on and set to `RENEWAL_REMINDER_DAYS` (lib/checkout.ts, 15 days), which the checkout's key information promises.
+8. Live checkout stays shut (`SUBSCRIPTION_BILLING_READY` in lib/checkout.ts) until subscription billing, one-step cancel and the reminders exist.

@@ -37,8 +37,9 @@ owner instead. Add your in-flight work to the "In flight" table at the bottom in
 | **Team 7 Style** (wave 1, from 6 Dec) | Claude (Opus, cloud) | Takes over DS / tokens above, plus `app/page.tsx` (layout and homepage copy; offer, price, refund and data wording stay in `lib/offer.ts` with Team 2) and shared page templates | Homepage for the AI age → style exemplar and page templates → token freeze 11–14 Dec (after that, token changes only by agreement) |
 
 | **AG Antigravity** (watched closely at first) | Antigravity | Only files named in each job's brief, inside: new funnel/content page routes handed over by S3, `tests/**` it creates, screen files being migrated to the Liquid Glass tokens, visual QA reports under `docs/qa/**` | Tier 1 only: content pages S3 hands over, dark mode screen migration to tokens, tests for existing behaviour, visual QA screenshots and reports. **Never:** payments, checkout, auth, account, personal data, migrations, legal, offer or refund wording, scam checker logic, `lib/launch.ts`, middleware. Every AG PR gets a Claude read before merge until Ben relaxes this |
+| **Team 1 Gate and release** (wave 1, from 6 Dec) | Claude (Opus, cloud) | `.github/workflows/**`, `scripts/gate/**`, `tests/gate/**`, `app/layout.tsx`, `app/icon.svg`, `middleware.ts`, `next.config.mjs`, `components/SiteHeader.tsx`, `components/SiteFooter.tsx`; later hosting, the app shell and the share-to-check entry | 10/10 gate Part A in CI (`scripts/gate/README.md`) → test member for gating member screens (with Team 2) → hosting and release. Changes to `scripts/gate/claims-allow.json` (and the privacy guard's list, once it lands) are Tier 2 whoever makes them |
 
-After PR 17 merges, `middleware.ts` and `next.config.mjs` pass to S2, and `components/BuyBox.tsx` to S1.
+After PR 17 merges, `middleware.ts` and `next.config.mjs` pass to S2 (from 6 Dec: Team 1), and `components/BuyBox.tsx` to S1.
 
 ## Never without Ben
 
@@ -52,5 +53,6 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | next | S4 / build thread | Claude | 2 | R0 free-site terms and privacy (old PR 25; Codex passed; waits for Ben's wording approval) |
 | next | Styling thread | Claude | 1 | Narrow-screen clipping fixes (old PR 23) |
 | `claude/project-thread-h1k4gb` | Team 7 Style | Claude (Opus, cloud) | 1 | Homepage rebuilt for "family safety for the AI age": hero, three ways in, three pillars, nine-area grid, callback band. Home tokens (v2) in `app/tokens.css`, styles in the "Home" section of `app/brand.css` |
+| `claude/project-thread-pcihix` | Team 1 Gate | Claude (Opus, cloud) | 1 | 10/10 gate Part A: claims lint, axe, Lighthouse mobile, screenshots, JS budget (`.github/workflows/gate.yml`). Privacy guard follows as a Tier 2 PR |
 
 Merged in the old repo before the move (all included in this repo's first commit): PRs 12, 14, 16–18, 20–22, 24.

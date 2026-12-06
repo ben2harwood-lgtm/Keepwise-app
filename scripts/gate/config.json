@@ -1,0 +1,41 @@
+{
+  "$comment": "The 10/10 PR gate, Part A (plan of record 'KeepWise Ultimate: the 10/10 product', gate defined in 'KeepWise: the road to 10/10 on every lens'). Owned by Team 1 (Gate and release). Raising a threshold is Tier 1; lowering one or adding an exclusion needs Ben.",
+  "thresholds": {
+    "lighthouse": { "performance": 95, "accessibility": 100, "best-practices": 100, "seo": 100 },
+    "lcpMs": 2000,
+    "cls": 0.05,
+    "tbtMs": 200,
+    "jsAddedKb": 150,
+    "axeFailImpacts": ["serious", "critical"]
+  },
+  "views": [
+    { "id": "375-light", "width": 375, "height": 812, "scale": 1, "scheme": "light", "axe": true },
+    { "id": "375-dark", "width": 375, "height": 812, "scale": 1, "scheme": "dark", "axe": true },
+    { "id": "1280-light", "width": 1280, "height": 800, "scale": 1, "scheme": "light", "axe": true },
+    { "id": "1280-dark", "width": 1280, "height": 800, "scale": 1, "scheme": "dark", "axe": true },
+    { "id": "375-zoom200", "width": 188, "height": 406, "scale": 2, "scheme": "light", "axe": false }
+  ],
+  "dynamicSamples": {
+    "/checkout/[tier]": ["/checkout/system"]
+  },
+  "notYetGated": {
+    "$comment": "A key ending in / skips only the pages below it.",
+    "/account": "Member screens need a signed-in member. A production-safe test member is a Tier 2 change to lib/access.ts (Team 2).",
+    "/library/": "Member library pages need a signed-in member (same follow-up as /account). The /library front page itself is gated.",
+    "/admin": "Internal admin screen, not public.",
+    "/skins": "Design prototypes, not public."
+  },
+  "allRoutesWhenChanged": [
+    "middleware.ts",
+    "next.config.mjs",
+    "tailwind.config.ts",
+    "postcss.config.mjs",
+    "package.json",
+    "package-lock.json",
+    "app/**/*.css",
+    "public/**",
+    "content/**",
+    "lib/member/data/**",
+    "brand-design/**"
+  ]
+}
