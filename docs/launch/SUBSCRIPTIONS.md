@@ -63,13 +63,13 @@ Stripe's "trial offers" feature, which charges a different price for the first p
   The event store keeps its present rules: verified signature, events applied once and in order, provider objects re-fetched, and no metadata trusted for ownership.
 - **Database.** A new migration adds `subscriptions` (provider ids, plan, status, period end, cancel flag), and `billing_intents` gets an `invoice_id` per paid period. The old fixed £49/£29 amount checks are replaced by the configured plan amounts. This needs its own careful migration and is run on disposable PostgreSQL first.
 
-## Renewal reminder emails: the open gap
+## Renewal reminder emails
 
 The site has no email sender apart from sign-in codes, so there are two ways to send reminders:
 - **A. Stripe's own "upcoming renewal" emails** (Billing settings), with the number of days set to fit the rules. This is quick and needs no new code. The risk is that Stripe's template may not carry everything the new rules require (price, date and how to cancel).
 - **B. Our own reminder email** through the sign-in provider's email sender. It is a scheduled job, with wording we control. It needs a cron, and email setup that Ben owns.
 
-**Recommendation:** use A for the founding sale, since no renewal falls before Jan 2028, then build B before the first renewal reminder is due (Dec 2027), or earlier once the rules commence. This is a decision for Ben.
+**Decided (Ben, 6 Dec 19:37):** A for the founding sale, since no renewal falls before Jan 2028. B is built before the first renewal reminder is due (Dec 2027), or earlier once the rules commence.
 
 ## Wording changes (need Ben's approval)
 
