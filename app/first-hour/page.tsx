@@ -1,0 +1,235 @@
+import React from "react";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { brand } from "../../lib/brand";
+import { PrintButton } from "../../components/free-tools/PrintButton";
+import styles from "../../components/free-tools/FreeTools.module.css";
+
+export const metadata: Metadata = {
+  title: "The first hour after a scam",
+  description:
+    "Been scammed, or think you might have been? Calm steps in order: call your bank or 159, secure your accounts, keep evidence, report it, and what rules may apply. Free, no account.",
+};
+
+/**
+ * /first-hour — signature moment 4. HARD GUARDRAILS (same as /emergency):
+ *  - UNGATED and NON-MONETISED: no account, no price, no purchase prompt, no quiz. Minimal header.
+ *  - Never promises a refund, an outcome or a deadline. Reimbursement is described as rules that MAY apply.
+ *  - Right for each UK nation: Report Fraud covers England, Wales and Northern Ireland; Scotland reports
+ *    to Police Scotland on 101.
+ *  - Facts checked 6 Dec 2026 (sources listed at the foot of the page). Recheck monthly.
+ */
+
+const STEPS = [
+  { id: "stop", title: "Stop all contact" },
+  { id: "bank", title: "Call your bank" },
+  { id: "secure", title: "Secure your accounts" },
+  { id: "evidence", title: "Keep the evidence" },
+  { id: "report", title: "Report it" },
+  { id: "rules", title: "What rules may apply" },
+  { id: "family", title: "Tell your family" },
+] as const;
+
+function Step({ n, id, title, children }: { n: number; id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className={`kw-glass ${styles.panel}`} aria-labelledby={`${id}-title`}>
+      <div className={styles.panelHead}>
+        <span className={styles.stepNumber} aria-hidden="true">{n}</span>
+        <h2 id={`${id}-title`} className={styles.panelTitle}>
+          <span className={styles.srOnly}>Step {n}: </span>
+          {title}
+        </h2>
+      </div>
+      <div className={styles.panelBody}>{children}</div>
+    </section>
+  );
+}
+
+export default function FirstHourPage() {
+  return (
+    <>
+      <header className="site-header">
+        <div className="container site-header__inner">
+          <Link className="brand-mark" href="/">
+            <strong>{brand.name}</strong>
+            <span>The first hour</span>
+          </Link>
+          <nav className="nav" aria-label="Site">
+            <Link href="/emergency">Emergency signpost</Link>
+            <Link href="/privacy">Privacy</Link>
+          </nav>
+        </div>
+      </header>
+
+      <aside className={styles.urgentBand} aria-label="Urgent help">
+        <div className="narrow">
+          If someone is in danger, or a crime is happening right now, call <span className={styles.number}>999</span>.
+        </div>
+      </aside>
+
+      <main className={`${styles.page} kw-backdrop`}>
+        <section className={styles.hero}>
+          <div className="narrow">
+            <p className={styles.kicker}>Free · no account · nothing to buy</p>
+            <h1 className={styles.title}>The first hour after a scam</h1>
+            <p className={styles.lede}>
+              Take a breath. You are far from alone, and it is not your fault: in 2025, people and businesses in the UK lost £576.4 million to scams that tricked them into sending money. Work through these steps in order. Most take a few minutes.
+            </p>
+            <nav aria-label="Steps on this page" className={styles.screenOnly}>
+              <ol className={styles.meta}>
+                {STEPS.map((s, i) => (
+                  <li key={s.id}>
+                    <a href={`#${s.id}`}>{i + 1}. {s.title}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </div>
+        </section>
+
+        <div className={`narrow ${styles.stack}`}>
+          <Step n={1} id="stop" title="Stop all contact">
+            <p className={styles.doFirst}>Hang up, stop replying, and don&apos;t send any more money.</p>
+            <ul>
+              <li>Don&apos;t argue or tell them you know. Just stop.</li>
+              <li>If they call back pretending to be your bank, the police or a lawyer, hang up. Real ones will never ask you to move money to keep it safe.</li>
+              <li>If you let someone control your computer or phone, turn off its Wi-Fi or mobile data now.</li>
+            </ul>
+          </Step>
+
+          <Step n={2} id="bank" title="Call your bank">
+            <p className={styles.doFirst}>
+              Call the number on the back of your card, or call <span className={styles.number}>159</span>.
+            </p>
+            <p>
+              159 connects you to your own bank and covers most UK current accounts. Scammers can&apos;t fake it. The sooner the bank knows, the more it may be able to do.
+            </p>
+            <ul>
+              <li>On a landline, wait five minutes or use a different phone, because the line can stay connected to the scammer.</li>
+              <li>Ask the bank to try to stop or recall the payment, block your cards, and check for any other payments or new payees.</li>
+              <li>Write down the date, the time, who you spoke to and any reference number.</li>
+              <li>Paid by card on a website? Call your card provider in the same way.</li>
+            </ul>
+          </Step>
+
+          <Step n={3} id="secure" title="Secure your accounts">
+            <p className={styles.doFirst}>If you gave a password or a code, change it now, starting with your email.</p>
+            <ul>
+              <li>Your email can reset everything else, so do it first. Then banking, then anything that uses the same password.</li>
+              <li>Turn on 2-step verification wherever you can.</li>
+              <li>If you installed an app because someone asked you to, remove it. Don&apos;t use online banking on that device until it has been checked.</li>
+              <li>If you gave card details, freeze the card in your banking app or ask the bank to cancel it.</li>
+            </ul>
+          </Step>
+
+          <Step n={4} id="evidence" title="Keep the evidence">
+            <p className={styles.doFirst}>Don&apos;t delete anything yet. Write down what happened while it&apos;s fresh.</p>
+            <ul>
+              <li>Screenshot the messages, the profile and any website address.</li>
+              <li>Note the number that called you, the time, and the account details you paid.</li>
+              <li>Keep emails, receipts and bank statements together.</li>
+            </ul>
+            <div className={styles.callout}>
+              <p>
+                <strong>One exception.</strong> Never screenshot, save or forward a nude or sexual image of anyone under 18, even as evidence. Go to the <Link href="/emergency">emergency signpost</Link> instead.
+              </p>
+            </div>
+          </Step>
+
+          <Step n={5} id="report" title="Report it">
+            <p className={styles.doFirst}>Reporting helps police link cases, and your bank may ask for the reference.</p>
+            <ul>
+              <li>
+                <strong>England, Wales and Northern Ireland:</strong> <a href="https://www.reportfraud.police.uk/">Report Fraud</a> online, or call <span className={styles.number}>0300 123 2040</span>.
+              </li>
+              <li>
+                <strong>Scotland:</strong> call Police Scotland on <span className={styles.number}>101</span>.
+              </li>
+              <li>Forward a scam text to <span className={styles.number}>7726</span>. It&apos;s free.</li>
+              <li>Forward a scam email to <a href="mailto:report@phishing.gov.uk">report@phishing.gov.uk</a>.</li>
+              <li>If it started on a website, app or social media, report the account there too.</li>
+            </ul>
+          </Step>
+
+          <Step n={6} id="rules" title="What rules may apply">
+            <p className={styles.doFirst}>We can&apos;t tell you whether you&apos;ll get money back. Your bank decides, and you can challenge its answer.</p>
+            <ul>
+              <li>
+                <strong>A bank transfer you were tricked into making.</strong> Since October 2024, UK banks and payment firms have had to reimburse many victims of these scams when the money went by Faster Payments or CHAPS, up to £85,000 per claim. They can take off up to £100, and they can refuse in some cases, for example if they decide you were very careless.
+              </li>
+              <li>
+                <strong>A card payment.</strong> Ask your card provider about a chargeback. For something bought on a credit card for between £100 and £30,000, Section 75 of the Consumer Credit Act may also help.
+              </li>
+              <li>
+                <strong>A payment you didn&apos;t make or agree to.</strong> Different rules apply. Tell your bank it was taken without your permission.
+              </li>
+              <li>
+                <strong>Cash, cryptocurrency or gift cards.</strong> The rules above usually don&apos;t cover these, but report it anyway.
+              </li>
+              <li>
+                <strong>If you disagree with your bank,</strong> complain to the bank first, then to the free <a href="https://www.financial-ombudsman.org.uk/">Financial Ombudsman Service</a>.
+              </li>
+            </ul>
+            <div className={styles.callout}>
+              <p>
+                <strong>Watch for a second scam.</strong> Anyone who contacts you offering to get your money back for a fee is very likely another scammer.
+              </p>
+            </div>
+          </Step>
+
+          <Step n={7} id="family" title="Tell your family">
+            <p className={styles.doFirst}>Tell one person you trust today. No blame: these scams are built to fool careful people.</p>
+            <ul>
+              <li>Warn family and friends if the scammer used your name, number or accounts.</li>
+              <li>When you&apos;re ready, agree a <Link href="/code-word">family code word and callback rule</Link> together, so the next call is easier to check.</li>
+              <li>
+                If this has left you very low, talk to someone now: Samaritans, any time, on <span className={styles.number}>116 123</span>.
+              </li>
+            </ul>
+          </Step>
+
+          <section className={`kw-glass ${styles.panel}`} aria-labelledby="other">
+            <h2 id="other" className={styles.panelTitle}>Something else happened?</h2>
+            <div className={styles.panelBody}>
+              <h3 className={styles.legend}>An account has been hacked</h3>
+              <p>
+                Use the service&apos;s own recovery page: type its address yourself, never use a link from a message. Start with your email account. Then change the password, turn on 2-step verification, check the recovery phone and email, and tell your contacts not to trust messages from that account for now. The <a href="https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account">National Cyber Security Centre</a> has step-by-step help.
+              </p>
+              <h3 className={styles.legend}>A phone is lost or stolen</h3>
+              <p>
+                From another device, use Apple&apos;s Find My or Google&apos;s Find Hub to lock or erase it. Call your mobile network to block the SIM. If it was stolen, report it to the police on <span className={styles.number}>101</span>. Then change your email and banking passwords.
+              </p>
+              <h3 className={styles.legend}>A private or intimate image has been shared</h3>
+              <p>
+                Don&apos;t pay, and don&apos;t forward it. If the person in the image is under 18, use the routes on the <Link href="/emergency">emergency signpost</Link>. For adults, <a href="https://stopncii.org/">StopNCII</a> can help stop an image being shared on many platforms.
+              </p>
+            </div>
+          </section>
+
+          <section aria-labelledby="sources">
+            <div className={`${styles.actions} ${styles.screenOnly}`}>
+              <PrintButton label="Print this page" quiet />
+            </div>
+            <h2 id="sources" className={styles.srOnly}>Sources</h2>
+            <p className={styles.source}>
+              Last checked 6 December 2026 against: Stop Scams UK (159); Report Fraud and Police Scotland (reporting routes); the Payment Systems Regulator (reimbursement rules); UK Finance Annual Fraud Report 2026 (£576.4 million lost to authorised push payment fraud in 2025); the Financial Ombudsman Service; the National Cyber Security Centre; Samaritans. This is general guidance, not legal or financial advice. {brand.name} is not an emergency service and can&apos;t act for you with your bank or the police.
+            </p>
+          </section>
+        </div>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-grid">
+          <p>There&apos;s nothing to sell you on this page. Everything here is free.</p>
+          <p>
+            <Link href="/">Home</Link>
+            {" / "}
+            <Link href="/emergency">Emergency signpost</Link>
+            {" / "}
+            <Link href="/privacy">Privacy</Link>
+          </p>
+        </div>
+      </footer>
+    </>
+  );
+}

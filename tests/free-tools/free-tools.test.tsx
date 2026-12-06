@@ -1,0 +1,120 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { NextRequest } from "next/server";
+import { middleware } from "../../middleware";
+import { isFreeSitePath } from "../../lib/release";
+import CodeWordPage from "../../app/code-word/page";
+import FamilyPactPage from "../../app/family-pact/page";
+import FirstHourPage from "../../app/first-hour/page";
+import { suggestWord, CALLBACK_RULE } from "../../components/free-tools/CodeWordBuilder";
+import { PACT_SECTIONS, defaultsFor } from "../../components/free-tools/pact-content";
+
+const ROOT = join(__dirname, "../..");
+const ROUTES = ["/code-word", "/family-pact", "/first-hour"];
+const status = (path: string) => middleware(new NextRequest(new URL(path, "https://example.invalid"))).status;
+const internalLinks = (html: string) => [...html.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]);
+const render = () => ({
+  codeWord: renderToStaticMarkup(<CodeWordPage />),
+  pact: renderToStaticMarkup(<FamilyPactPage />),
+  firstHour: renderToStaticMarkup(<FirstHourPage />),
+});
+
+afterEach(() => vi.unstubAllEnvs());
+
+describe("free signature tools are reachable without an account", () => {
+  it("are served on the R0 free site and the ordinary launch list", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0");
+    for (const path of ROUTES) expect(status(path), `r0 ${path}`).toBe(200);
+    vi.stubEnv("KEEPWISE_RELEASE", "");
+    for (const path of ROUTES) expect(status(path), path).toBe(200);
+  });
+
+  it("link only to free pages and carry no price, buy link or quiz", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0");
+    for (const [name, html] of Object.entries(render())) {
+      for (const href of internalLinks(html)) expect(isFreeSitePath(href), `${name} -> ${href}`).toBe(true);
+      expect(html, name).not.toContain("data-buy");
+      expect(html, name).not.toMatch(/href="\/(pricing|checkout|quiz)/);
+    }
+  });
+});
+
+describe("nothing typed into the tools is stored or sent", () => {
+  const files = [
+    "components/free-tools/CodeWordBuilder.tsx",
+    "components/free-tools/FamilyPact.tsx",
+    "components/free-tools/TryIt.tsx",
+    "app/code-word/page.tsx",
+    "app/family-pact/page.tsx",
+    "app/first-hour/page.tsx",
+  ];
+  it.each(files)("%s has no storage, network or analytics calls", (file) => {
+    const src = readFileSync(join(ROOT, file), "utf8");
+    expect(src).not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|sendBeacon|XMLHttpRequest|track\(|Analytics/);
+  });
+});
+
+describe("family code word and callback card", () => {
+  it("never asks for the code word and never prints it", () => {
+    const html = render().codeWord;
+    expect(html).not.toMatch(/(name|aria-label|placeholder)="[^"]*code word/i);
+    expect(html).toMatch(/code word is not on either card/i);
+  });
+  it("teaches that the word never replaces the callback", () => {
+    expect(CALLBACK_RULE).toMatch(/call back on a number we already have/i);
+    expect(CALLBACK_RULE).toMatch(/even if they know our code word/i);
+    expect(render().codeWord).toMatch(/Even if they knew the word/);
+  });
+  it("suggests two everyday words, picked on the device", () => {
+    for (let i = 0; i < 20; i++) expect(suggestWord()).toMatch(/^[a-z]+ [a-z]+$/);
+  });
+});
+
+describe("Family AI & Trust Pact", () => {
+  it("covers homework, chatbots, photos, fakes and who to ask, and opens with no blame", () => {
+    expect(PACT_SECTIONS.map((s) => s.id)).toEqual(["homework", "chatbots", "photos", "fakes", "who"]);
+    expect(render().pact).toContain("We help first. No blame.");
+  });
+  it("gives every age band at least one line in every section", () => {
+    for (const band of ["8-12", "13-15", "16-18"] as const) {
+      const chosen = defaultsFor(band);
+      for (const s of PACT_SECTIONS) expect(s.lines.some((l) => chosen.has(l.id)), `${band} ${s.id}`).toBe(true);
+    }
+  });
+});
+
+describe("the first hour after a scam", () => {
+  const html = render().firstHour;
+  const text = html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/\s+/g, " ");
+
+  it("is ungated and non-monetised, like the emergency signpost", () => {
+    const src = readFileSync(join(ROOT, "app/first-hour/page.tsx"), "utf8");
+    expect(src).not.toMatch(/<SiteHeader\b/);
+    expect(src).not.toMatch(/salesShown|BuyBox|button-primary/);
+  });
+  it("gives the official routes for every UK nation", () => {
+    expect(text).toMatch(/\b159\b/);
+    expect(text).toMatch(/Report Fraud/);
+    expect(text).toMatch(/0300 123 2040/);
+    expect(text).toMatch(/Police Scotland on 101/);
+    expect(text).toMatch(/England, Wales and Northern Ireland/);
+    expect(text).toMatch(/\b7726\b/);
+    expect(text).toMatch(/\b999\b/);
+    expect(text).toMatch(/116 123/);
+  });
+  it("uses only the sourced APP figure", () => {
+    expect(text).toMatch(/£576\.4 million/);
+    expect(text).toMatch(/UK Finance Annual Fraud Report 2026/);
+    expect(text).not.toMatch(/£1\.28 ?bn|£1\.28 billion/);
+  });
+  it("never promises a refund, an outcome or a deadline", () => {
+    expect(text).toMatch(/can't tell you whether you'll get money back/);
+    expect(text).not.toMatch(/you will (?:get|be) (?:refunded|reimbursed|paid back)|guarantee|within \d+ (?:hours|days|months)/i);
+  });
+  it("keeps the under-18 image exception next to the evidence advice", () => {
+    expect(text).toMatch(/Never screenshot, save or forward a nude or sexual image of anyone under 18/);
+  });
+});

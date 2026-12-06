@@ -1,0 +1,508 @@
+/*
+ * Shared layout for the free signature tools (Team 6): /code-word, /family-pact, /first-hour.
+ * Liquid Glass tokens only (docs/design/DESIGN-SYSTEM.md). Every block reflows down to 188 CSS px
+ * (375px at 200% zoom). Printing shows only the printable card or pact, black on white.
+ */
+
+.page {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hero {
+  padding-block: var(--kw-space-8) var(--kw-space-6);
+}
+
+.kicker {
+  margin: 0 0 var(--kw-space-3);
+  color: var(--kw-color-highlight);
+  font-size: var(--kw-text-small);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--kw-color-text-strong);
+  font-family: var(--kw-font-display);
+  font-size: var(--kw-text-display);
+  line-height: var(--kw-leading-tight);
+  letter-spacing: var(--kw-tracking-display);
+  max-width: 18ch;
+}
+
+.lede {
+  max-width: var(--kw-measure);
+  margin: var(--kw-space-5) 0 0;
+  color: var(--kw-color-text);
+  font-size: var(--kw-text-body-lg);
+  line-height: var(--kw-leading-body);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-2);
+  margin: var(--kw-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meta li {
+  padding: var(--kw-space-1) var(--kw-space-3);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-pill);
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+}
+
+.stack {
+  display: grid;
+  gap: var(--kw-space-6);
+  padding-bottom: var(--kw-space-9);
+}
+
+.panel {
+  min-width: 0;
+  padding: clamp(var(--kw-space-4), 4vw, var(--kw-space-6));
+}
+
+.panelHead {
+  display: flex;
+  gap: var(--kw-space-4);
+  align-items: flex-start;
+}
+
+.stepNumber {
+  display: inline-grid;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: var(--kw-radius-pill);
+  background: var(--kw-color-accent);
+  color: var(--kw-color-text-on-accent);
+  font-weight: 700;
+  font-size: var(--kw-text-small);
+}
+
+.panelTitle {
+  margin: 0;
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-title-2);
+  line-height: var(--kw-leading-title);
+  letter-spacing: var(--kw-tracking-title);
+}
+
+.panelBody {
+  margin-top: var(--kw-space-4);
+  color: var(--kw-color-text);
+  font-size: var(--kw-text-body);
+  line-height: var(--kw-leading-body);
+}
+
+.panelBody > p {
+  max-width: var(--kw-measure-text);
+  margin: 0 0 var(--kw-space-3);
+}
+
+.panelBody ul,
+.panelBody ol {
+  margin: 0 0 var(--kw-space-3);
+  padding-left: 1.25em;
+  max-width: var(--kw-measure-text);
+}
+
+.panelBody li + li {
+  margin-top: var(--kw-space-2);
+}
+
+.doFirst {
+  margin: 0 0 var(--kw-space-3);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-body-lg);
+  font-weight: 600;
+  line-height: var(--kw-leading-title);
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--kw-space-1);
+  color: var(--kw-color-highlight);
+  font-size: var(--kw-text-caption);
+  font-weight: 700;
+}
+
+.callout {
+  margin: var(--kw-space-4) 0 0;
+  padding: var(--kw-space-4);
+  border-left: 4px solid var(--kw-color-accent);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-accent-soft);
+  color: var(--kw-color-text-strong);
+}
+
+.callout p {
+  margin: 0;
+}
+
+.callout p + p {
+  margin-top: var(--kw-space-2);
+}
+
+.urgentBand {
+  padding: var(--kw-space-3) 0;
+  background: var(--kw-color-urgent-soft);
+  color: var(--kw-color-text-strong);
+  font-weight: 600;
+}
+
+.urgentBand a {
+  color: inherit;
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.source {
+  margin: var(--kw-space-6) 0 0;
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-caption);
+  line-height: var(--kw-leading-body);
+}
+
+/* ---------- Forms ---------- */
+
+.fieldset {
+  min-width: 0;
+  margin: 0 0 var(--kw-space-4);
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: var(--kw-space-3);
+  padding: 0;
+  color: var(--kw-color-text-strong);
+  font-weight: 600;
+  font-size: var(--kw-text-body);
+}
+
+.hint {
+  margin: calc(-1 * var(--kw-space-2)) 0 var(--kw-space-3);
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+}
+
+.field {
+  display: grid;
+  gap: var(--kw-space-1);
+  min-width: 0;
+}
+
+.field span {
+  color: var(--kw-color-text-strong);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--kw-text-small);
+  font-weight: 600;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 var(--kw-space-3);
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface-2);
+  color: var(--kw-color-text-strong);
+  font: inherit;
+}
+
+textarea.input {
+  min-height: 88px;
+  padding-block: var(--kw-space-3);
+  resize: vertical;
+}
+
+.input:focus-visible,
+.choice input:focus-visible + span,
+.toolButton:focus-visible {
+  outline: 2px solid var(--kw-color-focus);
+  outline-offset: 3px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--kw-space-3);
+}
+
+.personRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--kw-space-3);
+  padding: var(--kw-space-3) 0;
+  border-top: 1px solid var(--kw-color-border);
+}
+
+.choices {
+  display: grid;
+  gap: var(--kw-space-2);
+}
+
+.choice {
+  display: flex;
+  gap: var(--kw-space-3);
+  align-items: flex-start;
+  min-height: var(--kw-tap);
+  padding: var(--kw-space-3);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface);
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--kw-color-accent);
+  background: var(--kw-color-accent-soft);
+}
+
+.choice input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--kw-color-accent);
+}
+
+.choice span {
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-3);
+  align-items: center;
+  margin-top: var(--kw-space-4);
+}
+
+.toolButton {
+  min-height: var(--kw-tap);
+}
+
+.suggestion {
+  display: block;
+  margin: var(--kw-space-3) 0 0;
+  padding: var(--kw-space-4);
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-color-surface-2);
+  color: var(--kw-color-text-strong);
+  font-family: var(--kw-font-display);
+  font-size: var(--kw-text-title-2);
+  font-weight: 600;
+  text-align: center;
+}
+
+.feedback {
+  margin-top: var(--kw-space-4);
+  padding: var(--kw-space-4);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface-2);
+  color: var(--kw-color-text-strong);
+}
+
+.feedback p {
+  margin: 0;
+}
+
+.feedback p + p {
+  margin-top: var(--kw-space-2);
+}
+
+.privacyNote {
+  display: flex;
+  gap: var(--kw-space-2);
+  align-items: flex-start;
+  margin: var(--kw-space-3) 0 0;
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+}
+
+/* ---------- Printable cards ---------- */
+
+.preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--kw-space-5);
+  align-items: start;
+}
+
+.printCard {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--kw-space-4);
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-small);
+  line-height: 1.35;
+}
+
+.printCard h3,
+.printCard h4 {
+  margin: 0 0 var(--kw-space-2);
+  font-size: var(--kw-text-body);
+}
+
+.printCard p {
+  margin: 0 0 var(--kw-space-2);
+}
+
+.printCard ul,
+.printCard ol {
+  margin: 0 0 var(--kw-space-2);
+  padding-left: 1.2em;
+}
+
+.cardCaption {
+  margin: var(--kw-space-2) 0 0;
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-caption);
+}
+
+.numbers {
+  display: grid;
+  gap: var(--kw-space-1);
+  margin: 0 0 var(--kw-space-2);
+}
+
+.numbers div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--kw-space-3);
+  border-bottom: 1px dotted var(--kw-color-border-strong);
+}
+
+.numbers dt {
+  font-weight: 600;
+}
+
+.numbers dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.signatures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--kw-space-4);
+  margin-top: var(--kw-space-4);
+}
+
+.signatures span {
+  display: block;
+  padding-top: var(--kw-space-6);
+  border-bottom: 1px solid var(--kw-color-text-strong);
+}
+
+.printOnly {
+  display: none;
+}
+
+@media (max-width: 400px) {
+  .hero {
+    padding-block: var(--kw-space-6) var(--kw-space-4);
+  }
+  .panelHead {
+    gap: var(--kw-space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice {
+    transition: none;
+  }
+}
+
+@media print {
+  .screenOnly {
+    display: none !important;
+  }
+  .printOnly {
+    display: block;
+  }
+  .page,
+  .page * {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .preview {
+    display: block;
+  }
+  .printCard {
+    border: 1px solid #000;
+    break-inside: avoid;
+    margin-bottom: 10mm;
+    font-size: 10pt;
+  }
+  .walletCard {
+    width: 85.6mm;
+    min-height: 54mm;
+    padding: 3mm;
+    font-size: 7.5pt;
+  }
+  .fridgeCard {
+    width: 148mm;
+    padding: 8mm;
+    font-size: 11pt;
+  }
+  .pactSheet {
+    width: auto;
+    padding: 0;
+    border: 0;
+    font-size: 10pt;
+    line-height: 1.3;
+  }
+  .pactSheet h4 {
+    margin: 3mm 0 1mm;
+  }
+  .pactSheet li + li {
+    margin-top: 0.5mm;
+  }
+  .signatures {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 4mm;
+  }
+  .signatures span {
+    padding-top: 8mm;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.panelBody a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
