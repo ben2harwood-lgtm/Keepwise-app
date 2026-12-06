@@ -47,16 +47,27 @@ function Membership({ sub }: { sub: MemberSubscription }) {
         <button className="button button-secondary" type="submit">Keep my membership</button></form>
     </>}
     {state === "ended" && <p>Your membership has ended{sub.endedAt ? ` (${ukDay(sub.endedAt)})` : ""}.</p>}
+    <p><Link href={`/account/receipt?purchase=${sub.intentId}`}>View and print your first receipt</Link></p>
     <h3>Payments</h3>
     {sub.payments.length === 0 && <p>No payment is confirmed yet.</p>}
     <ul>{sub.payments.map((payment) => {
       const refund = paymentRefund(payment, now);
+      // A refund you asked for in time ends the membership first; if the money step then failed, you can
+      // finish it here after the deadline (the server checks Stripe's record of your request).
+      const ended = sub.endedAt ? Date.parse(sub.endedAt) : NaN;
+      const unfinished = !payment.refunded && !refund.right && state === "ended" && Number.isFinite(ended) &&
+        ended >= Date.parse(payment.paidAt) && paymentRefund(payment, new Date(ended)).right !== null;
       return <li key={payment.invoice}>
         <p>{gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.renewal ? ", renewal" : ", first year"}. {payment.refunded ? "Refunded." : ""}</p>
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
           <p>You can have this payment back in full until {refundDeadline(payment.renewal ? "cooling-off" : "commercial", refund.until)}{payment.renewal ? ", the end of your 14-day cooling-off period after a renewal" : ""}. A refund ends your membership straight away.</p>
           <button className="button button-secondary" type="submit">Refund this payment</button>
+        </form>}
+        {unfinished && <form action="/api/account/membership" method="post">
+          <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
+          <p>Your membership ended while this payment could still be refunded. If you asked for that refund and it has not arrived, finish it here.</p>
+          <button className="button button-secondary" type="submit">Finish my refund</button>
         </form>}
       </li>;
     })}</ul>

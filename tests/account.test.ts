@@ -26,7 +26,7 @@ describe("explicit loopback synthetic billing", () => {
     }
   });
   it("allows exact account APIs and partner roots without opening held route families", () => {
-    for (const path of ["/account", "/account/receipt", "/api/account/refund", "/api/account/export", "/api/billing/local", "/checklist", "/sample", "/library/courses", "/library/practice"]) expect(isLaunchPath(path)).toBe(true);
-    for (const path of ["/api/account/delete", "/api/billing/other", "/api/account/refund/anything", "/account/admin", "/library/ai-safety", "/library/conversations", "/admin", "/checkout/stay-current"]) expect(isLaunchPath(path), path).toBe(false);
+    for (const path of ["/account", "/account/receipt", "/api/account/refund", "/api/account/membership", "/api/account/export", "/api/billing/local", "/checklist", "/sample", "/library/courses", "/library/practice"]) expect(isLaunchPath(path)).toBe(true);
+    for (const path of ["/api/account/delete", "/api/billing/other", "/api/account/refund/anything", "/api/account/membership/x", "/account/admin", "/library/ai-safety", "/library/conversations", "/admin", "/checkout/stay-current"]) expect(isLaunchPath(path), path).toBe(false);
   });
 });

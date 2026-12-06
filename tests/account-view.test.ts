@@ -108,6 +108,13 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     const html = await account();
     expect(html).toContain("until the end of 13 June 2027, the end of your 14-day cooling-off period after a renewal");
   });
+  it("links the first receipt, and offers to finish a refund whose ending happened in time", async () => {
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ status: "canceled", endedAt: "2027-05-07T10:00:00Z",
+      payments: [{ ...sub().payments[0], paidAt: "2027-05-01T12:00:00Z" }] }));
+    const html = await account();
+    expect(html).toContain('href="/account/receipt?purchase=intent"');
+    expect(html).toContain(">Finish my refund</button>");
+  });
   it("an ended membership offers nothing to change", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ status: "canceled", endedAt: "2027-05-30T10:00:00Z",
       payments: [{ ...sub().payments[0], refunded: true }] }));
