@@ -25,7 +25,7 @@
     "kw_erasure_retry": "Lets a person retry account deletion after a failure."
   },
   "localStorage": {
-    "<dynamic key> in lib/member/browser.ts": "replaceEntries writes only the two member keys above (built in memberEntries); keeps a before-copy to roll back.",
+    "<dynamic key> in lib/member/browser.ts (could be: first-phone:choices:v1, keepwise:first-phone:v1, member:choices:v1, member:slices:v2)": "replaceEntries writes the member keys built in memberEntries; every storage key constant in this file is listed, so a new one changes this entry and needs approval.",
     "first-phone:choices:v1": "First-phone answers kept on the device only (CLM-001).",
     "keepwise:first-phone:v1": "Walkthrough ticks and dates kept on the device only.",
     "member:choices:v1": "Member library choices kept on the device only (lib/member/browser.ts).",

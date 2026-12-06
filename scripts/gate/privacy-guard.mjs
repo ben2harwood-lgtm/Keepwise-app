@@ -60,11 +60,33 @@ export function inventory(root = ROOT) {
       if (parts.every((t) => t.isStringLiteral())) return parts.map((t) => t.value);
       return null;
     };
+    /**
+     * Storage keys a file could pass through a variable: every string constant in it, local or imported, that looks
+     * like a storage key ("area:name:v1"). Listed with a dynamic storage call, so adding a key there needs approval.
+     */
+    let candidates;
+    const keyCandidates = () => {
+      if (candidates) return candidates;
+      const found = new Set();
+      const walk = (n) => {
+        if (ts.isIdentifier(n) || ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) {
+          const t = ts.isIdentifier(n) ? checker.getTypeAtLocation(n) : null;
+          const text = t ? (t.isStringLiteral() ? t.value : null) : n.text;
+          if (text && /^[\w.-]+(:[\w.-]+)+$/.test(text)) found.add(text);
+        }
+        ts.forEachChild(n, walk);
+      };
+      walk(sf);
+      return (candidates = [...found].sort());
+    };
     const add = (kind, node, expr, what) => {
       const v = values(expr);
       const at = `${file}:${line(node)}`;
       if (v) for (const value of v) items.push({ kind, value, what, at });
-      else items.push({ kind, value: `<dynamic ${expr ? expr.getText(sf).replace(/\s+/g, " ").slice(0, 80) : "?"}> in ${file}`, what, at });
+      else {
+        const keys = /Storage$|^webStorage$/.test(kind) ? ` (could be: ${keyCandidates().join(", ") || "nothing found"})` : "";
+        items.push({ kind, value: `<dynamic ${expr ? expr.getText(sf).replace(/\s+/g, " ").slice(0, 80) : "?"}> in ${file}${keys}`, what, at });
+      }
     };
     // A "use client" file runs in the browser. (Server files imported by client code are not told apart here.)
     const runsInBrowser = sf.statements.slice(0, 3).some((st) => ts.isExpressionStatement(st) && ts.isStringLiteral(st.expression) && st.expression.text === "use client");
@@ -159,8 +181,15 @@ export function inventory(root = ROOT) {
           if (!v) { items.push({ kind: "network", value: `<dynamic ${what} ${expr.getText(sf).replace(/\s+/g, " ").slice(0, 60)}> in ${file}`, what, at }); continue; }
           for (const url of v) {
             const m = /^(?:https?:)?\/\/([^/]+)/.exec(url);
-            if (m) items.push({ kind: "network", value: `https://${m[1]}`, what, at });
-            else if (/^(form|button|input)$/.test(tag)) items.push({ kind: "network", value: url, what, at }); // our own route, still listed
+            if (m && !m[1].includes("${")) items.push({ kind: "network", value: `https://${m[1]}`, what, at });
+            else if (url.startsWith("/") && !url.startsWith("//")) {
+              if (/^(form|button|input)$/.test(tag)) items.push({ kind: "network", value: url, what, at }); // our own route, still listed
+            } else if (!m && !url.includes("${") && !/^[a-z][a-z0-9+.-]*:/i.test(url)) {
+              // a relative path on our own site: nothing leaves it
+            } else if (!/^(data|blob|mailto|tel):/i.test(url)) {
+              // Unresolved host (e.g. `${endpoint}/script.js`) or another scheme: needs approval, scoped to this file.
+              items.push({ kind: "network", value: `<dynamic ${what} ${expr.getText(sf).replace(/\s+/g, " ").slice(0, 60)}> in ${file}`, what, at });
+            }
           }
         }
       }

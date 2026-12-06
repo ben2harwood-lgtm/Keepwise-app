@@ -73,9 +73,11 @@ import { createClient } from "@supabase/supabase-js";
 export function Probe({ endpoint }: { endpoint: string }) {
   const storage = window.localStorage;
   storage.setItem("unapproved", "secret");
+  const entries: [string, string][] = [["probe:extra:v1", "x"]];
+  for (const [k, v] of entries) storage.setItem(k, v);
   createClient("https://unapproved.example", "k");
   async function act() { "use server"; }
-  return <div><script src={endpoint} /><form action="https://evil.example/post" /><form action={act} /></div>;
+  return <div><script src={endpoint} /><script src={\`\${endpoint}/script.js\`} /><form action="https://evil.example/post" /><form action={act} /></div>;
 }
 `);
     const found = inventory(root).map((i: { kind: string; value: string }) => `${i.kind} ${i.value}`);
@@ -83,6 +85,8 @@ export function Probe({ endpoint }: { endpoint: string }) {
     expect(found).toContain("network supabase https://unapproved.example (browser)");
     expect(found).toContain("network https://evil.example");
     expect(found.some((f: string) => f.startsWith("network <dynamic <script src> endpoint>"))).toBe(true);
+    expect(found.some((f: string) => f.startsWith("network <dynamic <script src> `${endpoint}/script.js`>"))).toBe(true);
+    expect(found.some((f: string) => f.startsWith("localStorage <dynamic k>") && f.includes("probe:extra:v1"))).toBe(true);
     expect(found.filter((f: string) => f.includes("act"))).toEqual([]); // a server action is not a URL
   });
 
