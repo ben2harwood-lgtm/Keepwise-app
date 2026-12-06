@@ -29,8 +29,8 @@ const doors = [
     label: "Something has happened",
     title: "A scam, a hacked account or a lost phone",
     body: "Official numbers first, then the next steps, in order. Free, with no account.",
-    href: "/emergency",
-    cta: "Open the emergency signpost",
+    href: "/first-hour",
+    cta: "The first hour after a scam",
     tone: "urgent",
   },
   {
@@ -44,9 +44,9 @@ const doors = [
   {
     label: "A worry about AI or scams",
     title: "Cloned voices, fake texts, chatbots at homework time",
-    body: "See how a family plan names who checks what, and what everyone does when something feels wrong.",
-    href: "/sample",
-    cta: "See a fictional sample plan",
+    body: "Pick a family code word and a callback rule together, then print the card for the fridge and wallets.",
+    href: "/code-word",
+    cta: "Make your family's card, free",
     tone: "info",
   },
 ] as const;
@@ -56,7 +56,7 @@ const pillars: { n: string; title: string; body: string; items: [string, Status]
     n: "01",
     title: "Spot the fakes",
     body: "Everyone in the family can question a message, image or link, knows what to ask on a call, and calls back before acting.",
-    items: [["Emergency signpost", "now"], ["Family callback routine", "planned"], ["Check a message", "planned"], ["The first hour after a scam", "planned"]],
+    items: [["Family code word and callback card", "now"], ["The first hour after a scam", "now"], ["Emergency signpost", "now"], ["Check a message", "planned"]],
   },
   {
     n: "02",
@@ -68,21 +68,21 @@ const pillars: { n: string; title: string; body: string; items: [string, Status]
     n: "03",
     title: "Grow up AI-wise and online-wise",
     body: "Children and adults use AI and the internet well, question what they see, handle pressure, and live by rules the family agreed together.",
-    items: [["Family agreement and conversation openers", "now"], ["Family AI and Trust Pact", "planned"], ["Course: AI, Fakes and What to Trust", "planned"]],
+    items: [["Family AI and Trust Pact", "now"], ["Family agreement and conversation openers", "now"], ["Course: AI, Fakes and What to Trust", "planned"]],
   },
 ];
 
 /** The nine areas ("Everything KeepWise covers"). A tile links only where a free page already exists. */
 const areas: { title: string; body: string; icon: keyof typeof icons; href?: string }[] = [
-  { title: "Scams, fraud and money", body: "“Hi Mum” texts, parcel scams, money mules, crypto and investment scams, in-game spending.", icon: "coin" },
-  { title: "AI", body: "Homework rules, chatbots and AI companions, image apps, deepfakes, questioning what AI tells you.", icon: "spark" },
+  { title: "Scams, fraud and money", body: "“Hi Mum” texts, parcel scams, money mules, crypto and investment scams, in-game spending.", icon: "coin", href: "/code-word" },
+  { title: "AI", body: "Homework rules, chatbots and AI companions, image apps, deepfakes, questioning what AI tells you.", icon: "spark", href: "/family-pact" },
   { title: "Apps, games and social media", body: "Roblox, Minecraft, Fortnite, TikTok, WhatsApp, YouTube, Discord and more: settings and what to talk about.", icon: "grid" },
   { title: "Devices and home network", body: "Phones, tablets, consoles, school laptops, the router and parental controls.", icon: "device", href: "/checklist" },
   { title: "Screen time, sleep and wellbeing", body: "Healthy habits, bedtime agreements, room-by-room rules and “is this normal?”", icon: "moon" },
   { title: "Privacy and digital footprint", body: "What a photo gives away, who can see a profile, cleaning up old posts.", icon: "eye" },
   { title: "Online harms", body: "Bullying, grooming, pressure to share images and harmful content, with what to say and who to call.", icon: "shield" },
   { title: "Growing up online", body: "Age-by-age guidance from 5 to 18, independence step by step, conversation guides.", icon: "steps" },
-  { title: "When something happens", body: "The first hour after a scam, a hacked account, a lost phone or a worrying contact.", icon: "life", href: "/emergency" },
+  { title: "When something happens", body: "The first hour after a scam, a hacked account, a lost phone or a worrying contact.", icon: "life", href: "/first-hour" },
 ];
 
 const icons = {
@@ -251,6 +251,9 @@ export default function HomePage() {
             </h2>
             <p className="kw-home-band__sub">
               Even if the voice sounds right. Even if they know the family code word. A real person will understand.
+            </p>
+            <p className="kw-home-band__actions">
+              <Link className="button kw-home-band__button" href="/code-word">Make your family&apos;s callback card, free</Link>
             </p>
           </div>
         </section>

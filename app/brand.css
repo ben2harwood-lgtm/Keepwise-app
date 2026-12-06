@@ -2479,6 +2479,21 @@ a.kw-home-area__link:hover {
   line-height: 1.45;
 }
 
+.kw-home-band__actions {
+  margin: var(--kw-space-6) 0 0;
+}
+
+.kw-home-band__button {
+  background: var(--kw-band-text);
+  border-color: var(--kw-band-text);
+  color: var(--kw-rule-bg);
+}
+
+.kw-home-band__button:hover {
+  background: transparent;
+  color: var(--kw-band-text);
+}
+
 /* ---------- Membership today ---------- */
 
 .kw-home-split {
