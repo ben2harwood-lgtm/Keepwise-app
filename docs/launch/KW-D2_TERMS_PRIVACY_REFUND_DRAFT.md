@@ -144,3 +144,5 @@ want to use your information for anything new, we will email you before we start
 4. The text promises 12 months, so the live site must run with `MEMBERSHIP_ACCESS_DAYS=365` (lib/membership.ts). Unset, access never ends, which is more than the terms say but not less.
 5. Self-service account deletion (`/account/delete`) is not on the launch list yet, so until it is, a deletion request is handled from an email to [EMAIL].
 6. Stripe's email receipts must be switched on for the live account, because the site itself sends no receipt.
+7. Stripe's upcoming-renewal email must be on and set to `RENEWAL_REMINDER_DAYS` (lib/checkout.ts, 15 days), which the checkout's key information promises.
+8. Live checkout stays shut (`SUBSCRIPTION_BILLING_READY` in lib/checkout.ts) until subscription billing, one-step cancel and the reminders exist.

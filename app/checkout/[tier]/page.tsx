@@ -6,12 +6,11 @@ import { SiteFooter } from "../../../components/SiteFooter";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { canSell } from "../../../lib/legal";
 import { brand } from "../../../lib/brand";
-import { checkoutConfig, isCheckoutTier } from "../../../lib/checkout";
+import { checkoutConfig, foundingKeyInfo, isCheckoutTier, liveCheckoutAllowed } from "../../../lib/checkout";
 
 import { localBillingUrl } from "../../../lib/billing/local";
 import { getAdultSession } from "../../../lib/auth/session";
 import { offer, concernLinks } from "../../../lib/offer";
-import { refundTimingLine } from "../../../lib/pricing";
 import { stripeConfig, stripePriceId } from "../../../lib/billing/fulfilment";
 import { purchaseStanding, STANDING_WORDS, type Standing } from "../../../lib/billing/standing";
 import { RefundedHelp } from "../../../components/StandingNote";
@@ -36,7 +35,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
   const config = checkoutConfig(params.tier);
   const billing = stripeConfig();
   const local = Boolean(localBillingUrl()) && params.tier === "system";
-  const ready = canSell() && (Boolean(billing) || local) && (local || stripePriceId(params.tier) !== null);
+  const ready = canSell() && (Boolean(billing) || local) && (local || stripePriceId(params.tier) !== null) && (local || liveCheckoutAllowed(billing?.mode));
   let standing: Standing = "none";
   // KW-A8D renewal: why it is not offered (null when it is), and when access ends (only while the setting is on).
   let renewalNote: string | null = null;
@@ -104,7 +103,10 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
               {renewalStart && <p data-renewal-start>{renewalStart}</p>}
               {available ? <>
                 <p>{offer.refund}</p>
-                {params.tier === "system" && refundTimingLine() && <p data-refund-timing>{refundTimingLine()}</p>}
+                {params.tier === "system" && <section data-key-info aria-labelledby="key-info-heading">
+                  <h3 id="key-info-heading">Key information before you pay</h3>
+                  <ul>{foundingKeyInfo().map(line => <li key={line}>{line}</li>)}</ul>
+                </section>}
                 <p className="fine">{offer.boundary}. If you have a current concern, contact{" "}
                   {concernLinks.map((link, index) => <span key={link.href}>
                     {index > 0 && " or "}<a href={link.href} rel="noopener noreferrer">{link.label}</a>

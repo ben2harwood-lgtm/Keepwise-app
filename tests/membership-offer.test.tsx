@@ -212,7 +212,16 @@ describe("KW-A8B checkout page", () => {
     vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40));
     vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_fixture");
   }
-  it.each(["test", "live"] as const)("%s shows the offer, terms and continue button", async mode => {
+  it("live checkout stays closed until subscription billing lands, because the offer promises renewal and cancel", async () => {
+    configure("live");
+    const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
+    expect(html).not.toContain("<form");
+    expect(text(html)).toContain("This preview does not take payment");
+    const { SUBSCRIPTION_BILLING_READY, liveCheckoutAllowed } = await import("../lib/checkout");
+    expect(SUBSCRIPTION_BILLING_READY).toBe(false);
+    expect(liveCheckoutAllowed("live")).toBe(false); expect(liveCheckoutAllowed("test")).toBe(true);
+  });
+  it.each(["test"] as const)("%s shows the offer, the key information, terms and continue button", async mode => {
     configure(mode);
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
     const t = text(html);
@@ -224,14 +233,30 @@ describe("KW-A8B checkout page", () => {
       expect(html).toContain(`href="${href}"`);
     }
     expect(html).toContain('action="/api/billing/checkout"');
-    if (mode === "test") expect(t).toContain("Test mode. No real money is taken.");
-    else expect(t).not.toContain("Test mode");
+    expect(t).toContain("Test mode. No real money is taken.");
+    // DMCC key information, together and before payment (s256, Sch 23).
+    expect(html).toContain("data-key-info");
+    for (const line of (await import("../lib/checkout")).foundingKeyInfo()) expect(t).toContain(line);
   });
   it("signed-out adult goes through sign-in with the checkout return path", async () => {
     configure("test"); vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "absent", user: null });
     await expect(CheckoutPage({ params: Promise.resolve({ tier: "system" }) })).rejects.toMatchObject({
       digest: expect.stringContaining("/sign-in?next=%2Fcheckout%2Fsystem"),
     });
+  });
+});
+
+describe("founding key information", () => {
+  it("states first-year and renewal prices with monthly equivalents, reminder timing, cancel and cooling-off", async () => {
+    const { foundingKeyInfo, RENEWAL_REMINDER_DAYS } = await import("../lib/checkout");
+    const early = foundingKeyInfo(new Date("2026-12-18T10:00:00Z")).join(" ");
+    expect(early).toContain("£79 for your first year (about £6.58 a month)");
+    expect(early).toContain("at £99 (about £8.25 a month) unless you cancel");
+    expect(early).toContain(`at least ${RENEWAL_REMINDER_DAYS} days before each renewal`);
+    expect(early).toContain("in one step, from your account page");
+    expect(early).toContain("After each yearly renewal you also have 14 days to cancel");
+    expect(early).toContain("ends on 1 January 2027");
+    expect(foundingKeyInfo(new Date("2027-02-01T10:00:00Z")).join(" ")).not.toContain("refund window starts today");
   });
 });
 

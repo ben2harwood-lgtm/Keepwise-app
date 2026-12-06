@@ -1,4 +1,4 @@
-import { pricing, gbp, offer, FOUNDING_ACCESS_START, dateWords } from "./pricing";
+import { pricing, gbp, gbpPence, offer, FOUNDING_ACCESS_START, dateWords, refundTimingLine } from "./pricing";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "./access";
 import { membershipAccessDays, renewalOpen } from "./membership";
@@ -99,4 +99,36 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
       if (result.error) throw new Error("checkout_unavailable");
     },
   };
+}
+
+/**
+ * Live payments stay closed until subscription billing (docs/launch/SUBSCRIPTIONS.md steps 2-5) lands:
+ * the offer now promises automatic renewal, reminders and one-step cancel, which the one-off
+ * payment flow cannot keep. Test mode takes no money, so it stays open for building. Flipping this
+ * is part of the step that ships renewal, reminders and cancel; it is never an environment setting.
+ */
+export const SUBSCRIPTION_BILLING_READY = false;
+export function liveCheckoutAllowed(mode: "test" | "live" | undefined): boolean {
+  return mode !== "live" || SUBSCRIPTION_BILLING_READY;
+}
+
+/** Days before each renewal that the reminder email goes; the live Stripe setting must match (launch condition). */
+export const RENEWAL_REMINDER_DAYS = 15;
+
+/**
+ * The key information shown together before payment, separate from the full terms
+ * (DMCC Act 2024 s256, Schedule 23). Monthly equivalents are rounded to the penny.
+ */
+export function foundingKeyInfo(now = new Date()): string[] {
+  const monthly = (pence: number) => gbpPence(Math.round(pence / 12));
+  const timing = refundTimingLine(now);
+  return [
+    `Price: ${gbp(pricing.system)} for your first year (about ${monthly(offer.systemPence)} a month), paid today.`,
+    `First year: 365 days from ${dateWords(FOUNDING_ACCESS_START)}, or from the day you pay if that is later.`,
+    `Renewal: it renews automatically every year at ${gbp(pricing.foundingRenewal)} (about ${monthly(offer.foundingRenewalPence)} a month) unless you cancel.`,
+    `Reminder: we email you at least ${RENEWAL_REMINDER_DAYS} days before each renewal, with the date, the price and how to cancel.`,
+    "Cancel: any time, in one step, from your account page. Your membership then runs to the end of the year you have paid for.",
+    "Refunds: a full refund within 14 days of any payment. After each yearly renewal you also have 14 days to cancel and get that renewal payment back.",
+    ...(timing ? [timing] : []),
+  ];
 }
