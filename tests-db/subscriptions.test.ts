@@ -73,6 +73,26 @@ describe("kws_subscriptions", () => {
     expect(w.access_ends.toISOString()).toBe("2028-01-18T00:00:00.000Z");
   });
 
+  it("the first payment confirms the checkout intent for the account page, receipt and erasure; a renewal leaves it alone", async () => {
+    const a = await adultWithIntent(); const sub = id("sub"); await bind(a.intent, sub);
+    const intent = async () => (await rows<{ paid_at: Date | null; payment_id: string | null; period_start: Date; period_end: Date; refunded: boolean }>(
+      "select paid_at, payment_id, period_start, period_end, refunded from billing_intents where id = $1", [a.intent]))[0];
+    const first = { invoice: id("in"), paymentId: id("pi") };
+    const paidAt = ago(3);
+    await apply({ id: id("evt"), kind: "invoice_paid", subscription: sub, ...first, amountPence: 7900, currency: "GBP",
+      renewal: false, paidAt, periodEnd: "2028-01-18T00:00:00Z", occurredAt: ago(2.9) });
+    expect(await intent()).toMatchObject({ payment_id: first.paymentId, refunded: false });
+    expect((await intent()).paid_at?.toISOString()).toBe(paidAt);
+    expect((await intent()).period_start.toISOString()).toBe("2027-01-18T00:00:00.000Z");
+    expect((await intent()).period_end.toISOString()).toBe("2028-01-18T00:00:00.000Z");
+    await apply({ id: id("evt"), kind: "invoice_paid", subscription: sub, invoice: id("in"), paymentId: id("pi"), amountPence: 9900,
+      currency: "GBP", renewal: true, paidAt: ago(2), periodEnd: "2029-01-18T00:00:00Z", occurredAt: ago(1.9) });
+    expect((await intent()).payment_id).toBe(first.paymentId);
+    expect((await rows("select 1 from purchases where user_id = $1", [a.user]))).toHaveLength(0);
+    await apply({ id: id("evt"), kind: "invoice_refunded", subscription: sub, ...first, occurredAt: ago(1) });
+    expect((await intent()).refunded).toBe(true);
+  });
+
   it("a refunded renewal falls back to the earlier period; a refunded first payment closes access", async () => {
     const firstEnd = ago(35);
     const a = await adultWithIntent(); const sub = id("sub"); await bind(a.intent, sub, ago(400), firstEnd);

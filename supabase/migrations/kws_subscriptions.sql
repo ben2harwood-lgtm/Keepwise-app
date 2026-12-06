@@ -106,10 +106,22 @@ begin
         values (e->>'invoice', s.id, e->>'paymentId', (e->>'amountPence')::integer, 'GBP', (e->>'renewal')::boolean,
           (e->>'paidAt')::timestamptz, (e->>'periodEnd')::timestamptz);
     end if;
+    -- The first payment also confirms the originating checkout intent, so the account page, receipt and
+    -- erasure (which read billing_intents) see a confirmed payment. No purchases row: access comes from
+    -- kws_access_window. The intent's period is display only (its check needs exactly one year).
+    if not (e->>'renewal')::boolean then
+      update billing_intents set payment_id = e->>'paymentId',
+        paid_at = coalesce(paid_at, (e->>'paidAt')::timestamptz),
+        period_start = case when paid_at is null then s.access_starts else period_start end,
+        period_end = case when paid_at is null then s.access_starts + interval '1 year' else period_end end
+        where id = s.intent_id and (payment_id is null or payment_id = e->>'paymentId');
+      if not found then raise exception 'payment_conflict'; end if;
+    end if;
   elsif e->>'kind' = 'invoice_refunded' then
     update billing_payments set refunded = true, refunded_at = coalesce(refunded_at, occurred)
       where invoice_id = e->>'invoice' and subscription_id = s.id and payment_id = e->>'paymentId';
     if not found then raise exception 'payment_unknown'; end if;
+    update billing_intents set refunded = true where id = s.intent_id and payment_id = e->>'paymentId';
   else
     if e->>'status' not in ('incomplete','incomplete_expired','trialing','active','past_due','canceled','unpaid','paused') then
       raise exception 'event_binding';
