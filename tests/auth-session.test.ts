@@ -251,3 +251,29 @@ describe("auth request policy", () => {
     expect(tokenExpiry("not-a-token")).toBeNull();
   });
 });
+
+describe("KW-S2 auto-renewing membership access", () => {
+  const withWindow = (access_starts: string, access_ends: string) => {
+    const deps = io();
+    vi.mocked(deps.accessRows).mockResolvedValue({ purchases: [], subscriptions: [], membership: { access_starts, access_ends } });
+    return deps;
+  };
+  it("a founding member who paid before 18 Jan 2027 is a member but not yet in the library", async () => {
+    const { hasLibraryAccess, hasCurrentEntitlement } = await import("../lib/access");
+    const user = (await resolveAdultSession(token(), withWindow("2027-01-18T00:00:00Z", "2028-01-18T00:00:00Z"), NOW)).user!;
+    expect(user).toMatchObject({ hasPaidPurchase: true, isCurrent: false, accessStartsAt: "2027-01-18T00:00:00.000Z",
+      accessEndsAt: "2028-01-18T00:00:00.000Z" });
+    expect(hasLibraryAccess(user)).toBe(false); expect(hasCurrentEntitlement(user)).toBe(false);
+  });
+  it("opens inside the window and closes at its end", async () => {
+    const { hasLibraryAccess } = await import("../lib/access");
+    const inside = (await resolveAdultSession(token(), withWindow("2026-10-01T00:00:00Z", "2027-10-01T00:00:00Z"), NOW)).user!;
+    expect(inside.isCurrent).toBe(true); expect(hasLibraryAccess(inside)).toBe(true);
+    const ended = (await resolveAdultSession(token(), withWindow("2025-10-01T00:00:00Z", "2026-10-30T00:00:00Z"), NOW)).user!;
+    expect(ended.isCurrent).toBe(false); expect(hasLibraryAccess(ended)).toBe(false);
+  });
+  it("an unreadable window is ignored rather than trusted", async () => {
+    const user = (await resolveAdultSession(token(), withWindow("not a date", "2027-10-01T00:00:00Z"), NOW)).user!;
+    expect(user.hasPaidPurchase).toBe(false);
+  });
+});

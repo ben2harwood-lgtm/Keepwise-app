@@ -1,0 +1,170 @@
+/** KW-S2: Stripe subscription events through the real webhook route, with mocked Stripe and database only. */
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createHmac } from "node:crypto";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { POST } from "../app/api/billing/webhook/route";
+vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
+import { getDb } from "../lib/db";
+
+const now = Date.parse("2026-12-10T12:00:00.000Z");
+const seconds = now / 1000;
+const secret = "whsec_" + "f".repeat(40);
+const accessStarts = "2027-01-18T00:00:00.000Z";
+const iso = (s: number) => new Date(s * 1000).toISOString();
+
+function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; bound?: boolean } = {}) {
+  const renewal = opts.renewal ?? false;
+  const amount = opts.amount ?? (renewal ? 9900 : 7900);
+  const lineEnd = seconds + 365 * 86400;
+  const invoice = { object: "invoice", id: "in_fixture", livemode: false, status: "paid", currency: "gbp",
+    billing_reason: renewal ? "subscription_cycle" : "subscription_create",
+    amount_due: amount, amount_paid: amount, amount_remaining: 0,
+    parent: { type: "subscription_details", subscription_details: { subscription: "sub_fixture" } },
+    payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", id: "inpay_fixture", invoice: "in_fixture",
+      amount_paid: amount, currency: "gbp", status: "paid", payment: { type: "payment_intent", payment_intent: "pi_sub" } }] },
+    lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details" }, period: { start: seconds, end: lineEnd } }] } };
+  const payment = { object: "payment_intent", id: "pi_sub", livemode: false, amount, amount_received: amount, currency: "gbp",
+    status: "succeeded", latest_charge: "ch_sub" };
+  const charge = { object: "charge", id: "ch_sub", livemode: false, payment_intent: "pi_sub", amount, amount_captured: amount,
+    amount_refunded: 0, refunded: false, currency: "gbp", captured: true, paid: true, status: "succeeded",
+    balance_transaction: { object: "balance_transaction", source: "ch_sub", type: "charge", amount, currency: "gbp", created: seconds - 120 } };
+  const refund = { object: "refund", id: "re_sub", charge: "ch_sub", payment_intent: "pi_sub", amount, status: "succeeded",
+    currency: "gbp", created: seconds - 30 };
+  const subscription = { object: "subscription", id: "sub_fixture", livemode: false, status: "active", currency: "gbp",
+    cancel_at_period_end: false, ended_at: null as number | null,
+    items: { object: "list", has_more: false, data: [{ current_period_end: lineEnd }] } };
+  const invoicePayments = { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_fixture",
+    payment: { type: "payment_intent", payment_intent: "pi_sub" } }] };
+  const rpc = vi.fn(async (_name: string, _params: { e: Record<string, unknown>; digest: string }) => ({ error: null }));
+  const bound = opts.bound ?? true;
+  const from = vi.fn((_table: string) => ({ select: vi.fn(() => ({ eq: vi.fn((_k: string, value: string) => ({
+    single: vi.fn(async () => bound
+      ? { error: null, data: { plan: opts.plan ?? "founding", access_starts: accessStarts, provider_subscription: value } }
+      : { error: { message: "no rows" }, data: null }),
+  })) })) }));
+  const db = { from, rpc } as unknown as SupabaseClient;
+  const fetcher = vi.fn(async (input: string | URL | Request) => {
+    const path = new URL(String(input)).pathname;
+    if (path === "/v1/invoices/in_fixture") return Response.json(invoice);
+    if (path === "/v1/subscriptions/sub_fixture") return Response.json(subscription);
+    if (path === "/v1/payment_intents/pi_sub") return Response.json(payment);
+    if (path === "/v1/charges/ch_sub") return Response.json(charge);
+    if (path === "/v1/invoice_payments") return Response.json(invoicePayments);
+    if (path === "/v1/refunds") return Response.json({ object: "list", has_more: false, data: [refund] });
+    if (path === "/v1/refunds/re_sub") return Response.json(refund);
+    throw new Error("unexpected fixture request");
+  });
+  vi.mocked(getDb).mockReturnValue(db); vi.stubGlobal("fetch", fetcher);
+  return { invoice, payment, charge, refund, subscription, invoicePayments, rpc, from, fetcher };
+}
+function notification(type: string, object: unknown, id = "evt_sub") {
+  return { object: "event", livemode: false, id, created: seconds - 10, type, data: { object } };
+}
+function signed(event: unknown) {
+  const body = JSON.stringify(event);
+  return new Request("https://keepwise.test/api/billing/webhook", { method: "POST", body, headers: {
+    "Stripe-Signature": `t=${seconds},v1=${createHmac("sha256", secret).update(`${seconds}.${body}`).digest("hex")}` } });
+}
+const paidEvent = () => notification("invoice.paid", { object: "invoice", id: "in_fixture", livemode: false });
+beforeEach(() => {
+  vi.useFakeTimers(); vi.setSystemTime(now); vi.stubEnv("NODE_ENV", "test");
+  vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_system");
+  vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture"); vi.stubEnv("STRIPE_WEBHOOK_SECRET", secret);
+});
+afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
+
+describe("KW-S2 subscription webhooks", () => {
+  it("records a founding first payment of £79 with a first year that runs 365 days from 18 January 2027", async () => {
+    const f = fixture();
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(f.rpc).toHaveBeenCalledTimes(1);
+    expect(f.rpc).toHaveBeenCalledWith("kws_apply_event", { e: {
+      version: 1, id: "evt_sub", kind: "invoice_paid", occurredAt: iso(seconds - 10), subscription: "sub_fixture",
+      invoice: "in_fixture", paymentId: "pi_sub", amountPence: 7900, currency: "GBP", renewal: false,
+      paidAt: iso(seconds - 120), periodEnd: "2028-01-18T00:00:00.000Z",
+    }, digest: expect.stringMatching(/^[a-f0-9]{64}$/) });
+  });
+  it("records a £99 renewal with the paid period taken from the invoice line", async () => {
+    const f = fixture({ renewal: true });
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    const e = f.rpc.mock.calls[0][1].e;
+    expect(e).toMatchObject({ kind: "invoice_paid", renewal: true, amountPence: 9900, periodEnd: iso(seconds + 365 * 86400) });
+  });
+  it("a standard monthly plan must charge £9.99", async () => {
+    const f = fixture({ plan: "standard-month", amount: 999, renewal: true });
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ amountPence: 999 });
+  });
+  it("acknowledges a £0 trial invoice without recording anything", async () => {
+    const f = fixture(); Object.assign(f.invoice, { amount_due: 0, amount_paid: 0, billing_reason: "subscription_update" });
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+  it.each([
+    ["a founding first invoice at the renewal price", (f: ReturnType<typeof fixture>) => Object.assign(f.invoice, { amount_due: 9900, amount_paid: 9900 })],
+    ["an invoice that is not paid", (f: ReturnType<typeof fixture>) => { f.invoice.status = "open"; }],
+    ["an invoice for a reason we do not sell", (f: ReturnType<typeof fixture>) => { f.invoice.billing_reason = "manual"; }],
+    ["an invoice with no subscription parent", (f: ReturnType<typeof fixture>) => { (f.invoice as Record<string, unknown>).parent = { type: "quote_details" }; }],
+    ["a payment that did not succeed", (f: ReturnType<typeof fixture>) => { f.payment.status = "processing"; }],
+    ["a charge for another payment", (f: ReturnType<typeof fixture>) => { f.charge.payment_intent = "pi_other"; }],
+    ["a payment in the wrong mode", (f: ReturnType<typeof fixture>) => { f.payment.livemode = true; }],
+    ["two paid payments on one invoice", (f: ReturnType<typeof fixture>) => { f.invoice.payments.data.push({ ...f.invoice.payments.data[0], id: "inpay_two" }); }],
+  ])("holds %s", async (_label, change) => {
+    const f = fixture(); change(f);
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+  it("holds a payment for a subscription that is not bound to an account yet, so Stripe retries", async () => {
+    const f = fixture({ bound: false });
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+  it("takes subscription state from Stripe, not from the notification", async () => {
+    const f = fixture(); f.subscription.cancel_at_period_end = true;
+    const event = notification("customer.subscription.updated", { object: "subscription", id: "sub_fixture", livemode: false, status: "canceled" });
+    expect((await POST(signed(event))).status).toBe(204);
+    expect(f.rpc).toHaveBeenCalledWith("kws_apply_event", { e: {
+      version: 1, id: "evt_sub", kind: "subscription_state", occurredAt: iso(seconds - 10), subscription: "sub_fixture",
+      status: "active", periodEnd: iso(seconds + 365 * 86400), cancelAtPeriodEnd: true, endedAt: null,
+    }, digest: expect.stringMatching(/^[a-f0-9]{64}$/) });
+  });
+  it("records an ended subscription and a failed renewal as subscription state", async () => {
+    const f = fixture(); Object.assign(f.subscription, { status: "canceled", ended_at: seconds - 60 });
+    expect((await POST(signed(notification("customer.subscription.deleted", { object: "subscription", id: "sub_fixture", livemode: false })))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ status: "canceled", endedAt: iso(seconds - 60) });
+    f.subscription.status = "past_due"; f.subscription.ended_at = null;
+    expect((await POST(signed(notification("invoice.payment_failed", { object: "invoice", id: "in_fixture", livemode: false }, "evt_failed")))).status).toBe(204);
+    expect(f.rpc.mock.calls[1][1].e).toMatchObject({ id: "evt_failed", kind: "subscription_state", status: "past_due" });
+  });
+  it("refuses a notification from the other mode without calling Stripe", async () => {
+    const f = fixture();
+    expect((await POST(signed(notification("invoice.paid", { object: "invoice", id: "in_fixture", livemode: true })))).status).toBe(503);
+    expect(f.fetcher).not.toHaveBeenCalled(); expect(f.rpc).not.toHaveBeenCalled();
+  });
+  it("a retry after the payment was refunded keeps the same digest", async () => {
+    const f = fixture();
+    await POST(signed(paidEvent()));
+    Object.assign(f.charge, { refunded: true, amount_refunded: 7900 });
+    await POST(signed(paidEvent()));
+    expect(f.rpc.mock.calls[0][1].digest).toBe(f.rpc.mock.calls[1][1].digest);
+  });
+  it("routes a full refund of a subscription payment to its invoice (invoice-bound refund adapter)", async () => {
+    const f = fixture(); Object.assign(f.charge, { refunded: true, amount_refunded: 7900 });
+    for (const [type, object] of [["charge.refunded", { object: "charge", id: "ch_sub", livemode: false }],
+      ["refund.created", { object: "refund", id: "re_sub" }]] as const) {
+      f.rpc.mockClear();
+      expect((await POST(signed(notification(type, object)))).status).toBe(204);
+      expect(f.rpc).toHaveBeenCalledWith("kws_apply_event", { e: {
+        version: 1, id: "evt_sub", kind: "invoice_refunded", occurredAt: iso(seconds - 30), subscription: "sub_fixture",
+        invoice: "in_fixture", paymentId: "pi_sub",
+      }, digest: expect.stringMatching(/^[a-f0-9]{64}$/) });
+    }
+  });
+  it("holds a partial or pending refund of a subscription payment", async () => {
+    const f = fixture(); Object.assign(f.charge, { refunded: false, amount_refunded: 2000 });
+    expect((await POST(signed(notification("charge.refunded", { object: "charge", id: "ch_sub", livemode: false })))).status).toBe(503);
+    Object.assign(f.charge, { refunded: true, amount_refunded: 7900 }); f.refund.status = "pending";
+    expect((await POST(signed(notification("refund.updated", { object: "refund", id: "re_sub" })))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+});

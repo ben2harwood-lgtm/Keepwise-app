@@ -1,9 +1,12 @@
-/** Server-only native Stripe integration. Explicit mode; no automatic renewal. */
+/** Server-only native Stripe integration. Explicit mode. Auto-renewing memberships: ./subscription-events.ts. */
 import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isCheckoutTier, type CheckoutTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
 import { membershipAccessDays } from "../membership";
+import { offer } from "../pricing";
 import { STRIPE_API_VERSION } from "./stripe-api-version.mjs";
+import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest,
+  persistSubscriptionEvent, completeSubscriptionCheckout } from "./subscription-events";
 export const BILLING_KINDS = ["paid", "refunded", "failed", "abandoned", "canceled", "reactivated"] as const;
 export interface BillingEvent {
   version: 1; id: string; intentId: string; sessionId: string; paymentId: string | null;
@@ -88,24 +91,24 @@ export function stripePriceId(tier: CheckoutTier): string | null {
     : process.env.STRIPE_PRICE_MEMBERSHIP || (membershipAccessDays() !== null ? process.env.STRIPE_PRICE_SYSTEM : undefined)) ?? "";
   return /^price_[A-Za-z0-9]+$/.test(price) ? price : null;
 }
-function object(value: unknown): Record<string, unknown> {
+export function object(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("stripe_shape");
   return value as Record<string, unknown>;
 }
-function providerId(value: unknown, prefix: string): string {
+export function providerId(value: unknown, prefix: string): string {
   if (typeof value !== "string" || !new RegExp(`^${prefix}_[A-Za-z0-9_]{1,120}$`).test(value)) throw new Error("stripe_id");
   return value;
 }
-function modeObject(value: unknown, type: string, config: StripeConfig): Record<string, unknown> {
+export function modeObject(value: unknown, type: string, config: StripeConfig): Record<string, unknown> {
   const obj = object(value);
   if (obj.object !== type || obj.livemode !== (config.mode === "live")) throw new Error("stripe_mode");
   return obj;
 }
 /** Refund has no documented livemode; an explicit contradictory field still fails. */
-function refundModeMatches(refund: Record<string, unknown>, config: StripeConfig): boolean {
+export function refundModeMatches(refund: Record<string, unknown>, config: StripeConfig): boolean {
   return !Object.prototype.hasOwnProperty.call(refund, "livemode") || refund.livemode === (config.mode === "live");
 }
-function timestamp(value: unknown): string {
+export function timestamp(value: unknown): string {
   if (typeof value !== "number" || !Number.isSafeInteger(value) || value <= 0 || value * 1000 > Date.now() + 300000) {
     throw new Error("stripe_time");
   }
@@ -128,21 +131,47 @@ export async function stripeRequest(config: StripeConfig, path: string, body?: U
   if (!response.ok) throw new Error("stripe_unavailable");
   return object(await response.json());
 }
-function list(value: unknown): Record<string, unknown>[] {
+export function list(value: unknown): Record<string, unknown>[] {
   const result = object(value);
   if (result.object !== "list" || result.has_more !== false || !Array.isArray(result.data)) throw new Error("stripe_list");
   return result.data.map(object);
 }
-function validatePrice(value: unknown, intent: CheckoutIntent, config: StripeConfig, requireActive = false): void {
+/**
+ * KW-S2 step 3: the founding membership is sold as a yearly subscription at the renewal price with a
+ * once-only coupon that brings the first year to the founding price. It is on when the coupon is
+ * configured (STRIPE_COUPON_FOUNDING), only for the first purchase; live sales stay closed until
+ * SUBSCRIPTION_BILLING_READY (lib/checkout.ts).
+ */
+export function foundingCoupon(tier: CheckoutTier): string | null {
+  const coupon = process.env.STRIPE_COUPON_FOUNDING ?? "";
+  return tier === "system" && /^[A-Za-z0-9_-]{1,64}$/.test(coupon) ? coupon : null;
+}
+/** List price of the subscription line, and the once-only discount that makes the first payment. */
+function subscriptionAmounts(intent: CheckoutIntent): { list: number; discount: number } {
+  const list = offer.foundingRenewalPence;
+  if (intent.amountPence >= list) throw new Error("stripe_package");
+  return { list, discount: list - intent.amountPence };
+}
+/**
+ * `recurring` comes from durable facts, never from today's settings: the verified session's own mode
+ * for an existing session, or the coupon setting only at the moment a new session is created.
+ * So turning the coupon on or off never strands an existing checkout, payment or refund.
+ */
+function validatePrice(value: unknown, intent: CheckoutIntent, config: StripeConfig, recurring: boolean, requireActive = false): void {
   const price = modeObject(value, "price", config);
-  if (price.id !== intent.priceId || price.type !== "one_time" || price.recurring !== null ||
-      price.currency !== "gbp" || price.unit_amount !== intent.amountPence || (requireActive && price.active !== true) ||
+  const termsMatch = recurring
+    ? price.type === "recurring" && object(price.recurring).interval === "year" && object(price.recurring).interval_count === 1 &&
+      object(price.recurring).usage_type === "licensed" && price.unit_amount === subscriptionAmounts(intent).list
+    : price.type === "one_time" && price.recurring === null && price.unit_amount === intent.amountPence;
+  if (price.id !== intent.priceId || !termsMatch || price.currency !== "gbp" || (requireActive && price.active !== true) ||
       price.billing_scheme !== "per_unit" || price.transform_quantity !== null) throw new Error("stripe_price");
 }
 async function validateSession(session: Record<string, unknown>, intent: CheckoutIntent,
   config: StripeConfig, fetcher: typeof fetch): Promise<void> {
   modeObject(session, "checkout.session", config);
   const sessionId = providerId(session.id, sessionPrefix(config));
+  // The verified session's mode picks the rules; each mode's rules then check every amount and the price type.
+  if (session.mode === "subscription") return validateSubscriptionSession(session, sessionId, intent, config, fetcher);
   if (session.client_reference_id !== intent.id || session.mode !== "payment" || session.subscription !== null ||
       session.payment_link !== null || Object.keys(object(session.metadata)).length !== 0 || session.currency !== "gbp" || session.amount_total !== intent.amountPence ||
       session.amount_subtotal !== intent.amountPence || !["open", "complete", "expired"].includes(String(session.status)) ||
@@ -152,9 +181,39 @@ async function validateSession(session: Record<string, unknown>, intent: Checkou
   if (totals.amount_discount !== 0 || totals.amount_tax !== 0 || totals.amount_shipping !== 0) throw new Error("stripe_terms");
   const items = list(await stripeRequest(config, `/v1/checkout/sessions/${sessionId}/line_items?limit=2`, undefined, undefined, fetcher));
   if (items.length !== 1) throw new Error("stripe_package");
-  const item = items[0]; validatePrice(item.price, intent, config);
+  const item = items[0]; validatePrice(item.price, intent, config, false);
   if (item.quantity !== 1 || item.currency !== "gbp" || item.amount_subtotal !== intent.amountPence ||
       item.amount_total !== intent.amountPence || item.amount_discount !== 0 || item.amount_tax !== 0) throw new Error("stripe_package");
+}
+/**
+ * The founding coupon must take exactly the founding discount off the first invoice only. A coupon
+ * that repeated ("forever" or "repeating") would undercharge every renewal, so it is refused.
+ */
+async function validateCoupon(id: string, intent: CheckoutIntent, config: StripeConfig, fetcher: typeof fetch): Promise<void> {
+  const coupon = await stripeRequest(config, `/v1/coupons/${encodeURIComponent(id)}`, undefined, undefined, fetcher);
+  if (coupon.object !== "coupon" || coupon.id !== id || coupon.livemode !== (config.mode === "live") || coupon.valid !== true ||
+      coupon.duration !== "once" || coupon.amount_off !== subscriptionAmounts(intent).discount || coupon.currency !== "gbp" ||
+      coupon.percent_off !== null) throw new Error("stripe_coupon");
+}
+/** Subscription-mode session: list price minus exactly the founding coupon, nothing else. */
+async function validateSubscriptionSession(session: Record<string, unknown>, sessionId: string, intent: CheckoutIntent,
+  config: StripeConfig, fetcher: typeof fetch): Promise<void> {
+  const { list: listPence, discount } = subscriptionAmounts(intent);
+  if (session.client_reference_id !== intent.id || session.mode !== "subscription" || session.payment_intent !== null ||
+      session.payment_link !== null || Object.keys(object(session.metadata)).length !== 0 || session.currency !== "gbp" ||
+      session.amount_total !== intent.amountPence || session.amount_subtotal !== listPence ||
+      !["open", "complete", "expired"].includes(String(session.status)) || !["paid", "unpaid"].includes(String(session.payment_status)) ||
+      object(session.automatic_tax).enabled !== false || (intent.sessionId !== null && intent.sessionId !== sessionId) ||
+      !(session.subscription === null || (session.status === "complete" && typeof session.subscription === "string" &&
+        /^sub_[A-Za-z0-9]{1,120}$/.test(session.subscription)))) throw new Error("stripe_session");
+  const totals = object(session.total_details);
+  if (totals.amount_discount !== discount || totals.amount_tax !== 0 || totals.amount_shipping !== 0) throw new Error("stripe_terms");
+  const items = list(await stripeRequest(config, `/v1/checkout/sessions/${sessionId}/line_items?limit=2`, undefined, undefined, fetcher));
+  if (items.length !== 1) throw new Error("stripe_package");
+  if (intent.tier !== "system") throw new Error("stripe_package");
+  const item = items[0]; validatePrice(item.price, intent, config, true);
+  if (item.quantity !== 1 || item.currency !== "gbp" || item.amount_subtotal !== listPence ||
+      item.amount_total !== intent.amountPence || item.amount_discount !== discount || item.amount_tax !== 0) throw new Error("stripe_package");
 }
 /** Durable request context prevents an ambiguous unbound create crossing request versions, mode or origin. */
 export function checkoutContext(config: StripeConfig, origin: string): string {
@@ -177,8 +236,15 @@ async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, ori
     if (intent.providerContext !== checkoutContext(config, origin)) throw new Error("stripe_recovery_required");
     const age = Date.now() - Date.parse(intent.createdAt);
     if (!Number.isFinite(age) || age < -300000 || age > 23 * 3600000) throw new Error("stripe_recovery_required");
-    validatePrice(await stripeRequest(config, `/v1/prices/${intent.priceId}`, undefined, undefined, fetcher), intent, config, true);
-    const body = new URLSearchParams({ mode: "payment", client_reference_id: intent.id,
+    const coupon = foundingCoupon(intent.tier);
+    validatePrice(await stripeRequest(config, `/v1/prices/${intent.priceId}`, undefined, undefined, fetcher), intent, config, coupon !== null, true);
+    if (coupon) await validateCoupon(coupon, intent, config, fetcher);
+    const body = coupon ? new URLSearchParams({ mode: "subscription", client_reference_id: intent.id,
+      "line_items[0][price]": intent.priceId, "line_items[0][quantity]": "1", "discounts[0][coupon]": coupon,
+      // Card only, as below. The first renewal is moved to a year after access opens once this is paid.
+      "allowed_payment_method_types[0]": "card",
+      success_url: `${origin}/library?checkout=returned`, cancel_url: `${origin}/checkout/${intent.tier}`,
+    }) : new URLSearchParams({ mode: "payment", client_reference_id: intent.id,
       "line_items[0][price]": intent.priceId, "line_items[0][quantity]": "1",
       // Card only (KW-A9): a delayed bank-style payment could leave a checkout complete but unpaid for days.
       "allowed_payment_method_types[0]": "card", "payment_intent_data[capture_method]": "automatic",
@@ -283,6 +349,17 @@ async function nativeProjection(event: Record<string, unknown>, config: StripeCo
   const session = await stripeRequest(config, `/v1/checkout/sessions/${sessionId}`, undefined, undefined, fetcher);
   if (session.id !== sessionId) throw new Error("stripe_session");
   await validateSession(session, intent, config, fetcher);
+  if (session.mode === "subscription") {
+    // KW-S2: access comes from the subscription records, not from a one-off purchase event. An expired or
+    // failed subscription checkout records nothing (the intent is retired by the next checkout, as before).
+    if (refundEvents.includes(type)) throw new Error("stripe_session");
+    if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
+      if (session.status === "complete" && session.payment_status === "paid") {
+        await completeSubscriptionCheckout(event, session, intent, config, db, fetcher);
+      } else if (type === "checkout.session.async_payment_succeeded") throw new Error("stripe_payment_pending");
+    }
+    return null;
+  }
   let kind = sessionEvents[type] ?? "refunded";
   let occurredAt = timestamp(event.created); let capturedAt: string | null = null;
   let paymentId: string | null = session.payment_intent === null ? null : providerId(session.payment_intent, "pi");
@@ -341,6 +418,18 @@ export async function receiveStripeEvent(request: Request, config: StripeConfig,
     if (event.object !== "event" || event.livemode !== (config.mode === "live") || event.account || event.context) throw new Error("stripe_mode");
   } catch { return new Response("Invalid event", { status: 400, headers }); }
   try {
+    // KW-S2: auto-renewing memberships. Subscription events, and refunds of subscription invoices,
+    // go to the subscription projection; everything else stays on the one-off path below.
+    if (isSubscriptionEventType(event.type)) {
+      const projection = await subscriptionProjection(event, config, db, fetcher);
+      if (projection) await persistSubscriptionEvent(db, projection, subscriptionEventDigest(event));
+      return new Response(null, { status: 204, headers });
+    }
+    const subscriptionRefund = await subscriptionRefundProjection(event, config, fetcher);
+    if (subscriptionRefund) {
+      await persistSubscriptionEvent(db, subscriptionRefund, subscriptionEventDigest(event));
+      return new Response(null, { status: 204, headers });
+    }
     const projection = await nativeProjection(event, config, db, fetcher);
     if (projection) {
       // Stable native identity digest: mutable retrieved state must not create a
