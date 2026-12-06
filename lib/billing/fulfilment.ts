@@ -116,13 +116,13 @@ export function timestamp(value: unknown): string {
 }
 /** Fixed host/version, injected fetch for fixtures. Never log response bodies or credentials. */
 export async function stripeRequest(config: StripeConfig, path: string, body?: URLSearchParams,
-  idempotencyKey?: string, fetcher: typeof fetch = fetch): Promise<Record<string, unknown>> {
+  idempotencyKey?: string, fetcher: typeof fetch = fetch, method?: "DELETE"): Promise<Record<string, unknown>> {
   const current = stripeConfig();
   if (!current || current.key !== config.key || current.mode !== config.mode || current.webhookSecret !== config.webhookSecret || !path.startsWith("/v1/")) {
     throw new Error("stripe_unavailable");
   }
   const response = await fetcher(`https://api.stripe.com${path}`, {
-    method: body ? "POST" : "GET", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(10000),
+    method: method ?? (body ? "POST" : "GET"), cache: "no-store", redirect: "error", signal: AbortSignal.timeout(10000),
     headers: { Authorization: `Bearer ${config.key}`, "Stripe-Version": STRIPE_API_VERSION,
       ...(body ? { "Content-Type": "application/x-www-form-urlencoded" } : {}),
       ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),

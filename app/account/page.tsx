@@ -9,22 +9,69 @@ import { accountPurchases, refundEligible, type AccountPurchase } from "../../li
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { legal } from "../../lib/legal";
 import { accessOpen, endDateWords } from "../../lib/membership";
-import { gbp } from "../../lib/pricing";
+import { gbp, gbpPence } from "../../lib/pricing";
+import { memberSubscription, renewalState, nextRenewalPence, paymentRefund, type MemberSubscription } from "../../lib/billing/membership-account";
 import { BrowserPrivacy } from "./BrowserPrivacy";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
 const date = (value: string) => new Date(value).toISOString().slice(0, 10);
+/** A day in words on the UK calendar, e.g. "18 January 2028". */
+const ukDay = (value: string | Date) => new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
+const RESULTS: Record<string, string> = {
+  cancelled: "Done. Your membership will not renew. It stays open until the end of the period you have paid for, and you can undo this until then.",
+  resumed: "Done. Your membership will renew as before.",
+  refunded: "Done. Your refund is on its way to the card you paid with and your membership has ended. Refunds usually take 5 to 10 working days to arrive.",
+};
+
+/** KW-S2 step 4: the auto-renewing membership, with one-step cancel, undo and refunds. */
+function Membership({ sub }: { sub: MemberSubscription }) {
+  const state = renewalState(sub); const now = new Date();
+  return <article className="card" style={{ marginBottom: 24, overflowWrap: "anywhere" }} data-membership={state}>
+    <h2>Household membership</h2>
+    {Date.parse(sub.accessStarts) > now.getTime() && state !== "ended" && <p>Your membership opens on {ukDay(sub.accessStarts)}.</p>}
+    {state === "renews" && <>
+      <p>It renews on {ukDay(sub.currentPeriodEnd)} at {gbpPence(nextRenewalPence(sub))} a year unless you cancel. We email you before it renews.</p>
+      <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="cancel" />
+        <button className="button button-secondary" type="submit">Cancel renewal</button></form>
+      <p>Cancelling takes one step. Your membership stays open until {ukDay(sub.currentPeriodEnd)} and then stops. Nothing more is charged.</p>
+    </>}
+    {state === "ends" && <>
+      <p>Your membership will not renew. It ends on {ukDay(sub.currentPeriodEnd)}.</p>
+      <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="resume" />
+        <button className="button button-secondary" type="submit">Keep my membership</button></form>
+    </>}
+    {state === "ended" && <p>Your membership has ended{sub.endedAt ? ` (${ukDay(sub.endedAt)})` : ""}.</p>}
+    <h3>Payments</h3>
+    {sub.payments.length === 0 && <p>No payment is confirmed yet.</p>}
+    <ul>{sub.payments.map((payment) => {
+      const refund = paymentRefund(payment, now);
+      return <li key={payment.invoice}>
+        <p>{gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.renewal ? ", renewal" : ", first year"}. {payment.refunded ? "Refunded." : ""}</p>
+        {refund.right && refund.until && <form action="/api/account/membership" method="post">
+          <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
+          <p>You can have this payment back in full until {ukDay(refund.until)}{refund.right === "cooling-off" ? " (your 14-day cooling-off period after a renewal)" : ""}. A refund ends your membership straight away.</p>
+          <button className="button button-secondary" type="submit">Refund this payment</button>
+        </form>}
+      </li>;
+    })}</ul>
+  </article>;
+}
 export default async function AccountPage(props: { searchParams?: Promise<{ result?: string }> }) {
   const searchParams = await props.searchParams;
   const session = await getAdultSession();
   if (session.status !== "authenticated") redirect("/sign-in");
-  let purchases: AccountPurchase[] = []; let unavailable = false;
-  try { const db = getDb(); if (!db) throw new Error("unavailable"); purchases = await accountPurchases(db, session.user); }
+  let purchases: AccountPurchase[] = []; let unavailable = false; let membership: MemberSubscription | null = null;
+  try {
+    const db = getDb(); if (!db) throw new Error("unavailable");
+    [purchases, membership] = await Promise.all([accountPurchases(db, session.user), memberSubscription(db, session.user)]);
+    // The membership's own checkout intent is shown in the membership card, not as a one-off purchase.
+    if (membership) purchases = purchases.filter((p) => p.id !== membership!.intentId);
+  }
   catch { unavailable = true; }
   const local = Boolean(localBillingUrl());
   const endsAt = session.user.accessEndsAt;
   let accessNote: string | null = null;
-  if (session.user.hasPaidPurchase) {
+  if (session.user.hasPaidPurchase && !membership) {
     if (endsAt == null) accessNote = "Your library access has no set end date.";
     // The session uses the Unix epoch to deny access when the payment time cannot be read.
     else if (!(Date.parse(endsAt) > 0)) accessNote = "We could not confirm the end date for your library access.";
@@ -34,9 +81,11 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   }
   return <><SiteHeader /><main><section className="section"><div className="container narrow">
     <h1 className="page-title">Your account</h1><p>Signed in as {session.user.email}.</p>
+    {searchParams?.result && RESULTS[searchParams.result] && <p role="status">{RESULTS[searchParams.result]}</p>}
     {(unavailable || searchParams?.result === "held") && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
     <p><Link href="/library">Open your membership</Link></p>
-    {!unavailable && purchases.length === 0 && <p>No purchase is recorded. <Link href="/checkout/system">See the membership</Link>.</p>}
+    {membership && <Membership sub={membership} />}
+    {!unavailable && !membership && purchases.length === 0 && <p>No purchase is recorded. <Link href="/checkout/system">See the membership</Link>.</p>}
     {await Promise.all(purchases.map(async purchase => {
       let status = purchase.refunded ? "confirmed" : "none";
       let refundUnavailable = false;
