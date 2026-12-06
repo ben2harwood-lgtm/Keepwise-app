@@ -114,6 +114,11 @@ describe("the first hour after a scam", () => {
     expect(text).toMatch(/can't tell you whether you'll get money back/);
     expect(text).not.toMatch(/you will (?:get|be) (?:refunded|reimbursed|paid back)|guarantee|within \d+ (?:hours|days|months)/i);
   });
+  it("states the reimbursement safeguards and Section 75 limits precisely", () => {
+    expect(text).toMatch(/gross negligence, which is a high bar/);
+    expect(text).toMatch(/Neither applies if something about your circumstances made it harder/);
+    expect(text).toMatch(/cash price was more than £100 and no more than £30,000/);
+  });
   it("keeps the under-18 image exception next to the evidence advice", () => {
     expect(text).toMatch(/Never screenshot, save or forward a nude or sexual image of anyone under 18/);
   });

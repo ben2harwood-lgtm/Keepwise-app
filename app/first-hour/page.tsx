@@ -155,10 +155,10 @@ export default function FirstHourPage() {
             <p className={styles.doFirst}>We can&apos;t tell you whether you&apos;ll get money back. Your bank decides, and you can challenge its answer.</p>
             <ul>
               <li>
-                <strong>A bank transfer you were tricked into making.</strong> Since October 2024, UK banks and payment firms have had to reimburse many victims of these scams when the money went by Faster Payments or CHAPS, up to £85,000 per claim. They can take off up to £100, and they can refuse in some cases, for example if they decide you were very careless.
+                <strong>A bank transfer you were tricked into making.</strong> Since October 2024, UK banks and payment firms have had to reimburse many victims of these scams when the money went by Faster Payments or CHAPS, up to £85,000 per claim. They can take off up to £100, and they can refuse in a few cases, such as gross negligence, which is a high bar. Neither applies if something about your circumstances made it harder for you to protect yourself from the scam, so tell your bank if that was true for you.
               </li>
               <li>
-                <strong>A card payment.</strong> Ask your card provider about a chargeback. For something bought on a credit card for between £100 and £30,000, Section 75 of the Consumer Credit Act may also help.
+                <strong>A card payment.</strong> Ask your card provider about a chargeback. If you paid at least part of it on a credit card and the item's cash price was more than £100 and no more than £30,000, Section 75 of the Consumer Credit Act may also help.
               </li>
               <li>
                 <strong>A payment you didn&apos;t make or agree to.</strong> Different rules apply. Tell your bank it was taken without your permission.
@@ -212,7 +212,7 @@ export default function FirstHourPage() {
             </div>
             <h2 id="sources" className={styles.srOnly}>Sources</h2>
             <p className={styles.source}>
-              Last checked 6 December 2026 against: Stop Scams UK (159); Report Fraud and Police Scotland (reporting routes); the Payment Systems Regulator (reimbursement rules); UK Finance Annual Fraud Report 2026 (£576.4 million lost to authorised push payment fraud in 2025); the Financial Ombudsman Service; the National Cyber Security Centre; Samaritans. This is general guidance, not legal or financial advice. {brand.name} is not an emergency service and can&apos;t act for you with your bank or the police.
+              Last checked 6 December 2026 against: Stop Scams UK (159); Report Fraud and Police Scotland (reporting routes); the Payment Systems Regulator (reimbursement rules and protections for vulnerable customers); UK Finance Annual Fraud Report 2026 (£576.4 million lost to authorised push payment fraud in 2025); the Financial Ombudsman Service; the National Cyber Security Centre; Samaritans. This is general guidance, not legal or financial advice. {brand.name} is not an emergency service and can&apos;t act for you with your bank or the police.
             </p>
           </section>
         </div>
