@@ -10,6 +10,7 @@
  */
 export const FREE_SITE_PATHS = [
   "/", "/start", "/plan", "/checklist", "/sample", "/emergency", "/terms", "/privacy",
+  "/code-word", "/family-pact", "/first-hour",
 ] as const;
 
 /** True when this deployment is the free-only R0 site. Reads the server environment. */
