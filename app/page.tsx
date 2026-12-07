@@ -6,8 +6,10 @@ import { SiteFooter } from "../components/SiteFooter";
 import { BuyBox } from "../components/BuyBox";
 import { brand } from "../lib/brand";
 import { offer } from "../lib/offer";
-import { isFreeSitePath, salesShown } from "../lib/release";
-import { shouldServe } from "../lib/launch";
+import { salesShown } from "../lib/release";
+import { servedPath } from "../components/marketing/served";
+import { FullOffer, Moments, WhyNow } from "../components/marketing/Sections";
+import { showStatus } from "../components/marketing/product";
 
 /*
  * Home: the front door, "family safety for the AI age" (plan of record: "KeepWise Ultimate: the 10/10 product").
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
     "AI can fake a voice, a face and a text from someone you love. One household plan for what's real, what to check and who to call, from a child's first phone to a grandparent's landline.",
 };
 
-type Status = "now" | "planned";
+type Status = "now" | "planned" | "february";
 
 const doors = [
   {
@@ -69,7 +71,7 @@ const pillars: { n: string; title: string; body: string; items: [string, Status]
     n: "03",
     title: "Grow up AI-wise and online-wise",
     body: "Children and adults use AI and the internet well, question what they see, handle pressure, and live by rules the family agreed together.",
-    items: [["Family AI and Trust Pact", "now"], ["Family agreement and conversation openers", "now"], ["Course: AI, Fakes and What to Trust", "planned"]],
+    items: [["Family AI and Trust Pact", "now"], ["Family agreement and conversation openers", "now"], ["Course: AI, Fakes and What to Trust", "february"]],
   },
 ];
 
@@ -144,14 +146,8 @@ function FakeTextExample() {
   );
 }
 
-/**
- * A link target only if this deployment serves it: on the launch list (lib/launch.ts, or LAUNCH_ALL), and on the
- * free-only R0 site only the free pages. So the grid opens the /topics pages the day they are published, and
- * never points at a page that would 404.
- */
 function served(path: string | undefined, sales: boolean): string | undefined {
-  if (!path || !shouldServe(path, process.env.LAUNCH_ALL)) return undefined;
-  return sales || isFreeSitePath(path) ? path : undefined;
+  return servedPath(path, sales);
 }
 
 export default function HomePage() {
@@ -180,6 +176,9 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* 1b. Why now (fear-led, claims register only) */}
+        <WhyNow />
+
         {/* 2. Three ways in */}
         <section className="kw-home-section kw-home-section--tight" aria-labelledby="kw-doors-title">
           <div className="container">
@@ -196,6 +195,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* 2b. Seven signature moments */}
+        <Moments served={(p) => served(p, sales)} />
 
         {/* 3. Three pillars */}
         <section className="kw-home-section" aria-labelledby="kw-pillars-title">
@@ -216,16 +218,17 @@ export default function HomePage() {
                   <p>{p.body}</p>
                   <ul>
                     {p.items.map(([item, status]) => (
-                      <li key={item} data-status={status}>
+                      <li key={item} data-status={status === "now" || !showStatus() ? "now" : "planned"}>
                         {item}
-                        {status === "planned" && <span className="kw-home-tag">Planned</span>}
+                        {showStatus() && status === "planned" && <span className="kw-home-tag">Planned</span>}
+                        {showStatus() && status === "february" && <span className="kw-home-tag">Course planned for February</span>}
                       </li>
                     ))}
                   </ul>
                 </li>
               ))}
             </ol>
-            <p className="kw-home-note">Items marked Planned are being built and are not available yet.</p>
+            {showStatus() && <p className="kw-home-note">Items marked Planned are being built and are not available yet. The course is planned for February.</p>}
           </div>
         </section>
 
@@ -255,9 +258,30 @@ export default function HomePage() {
                 );
               })}
             </ul>
-            {served("/everything-we-cover", sales) && (
+            {(served("/guides", sales) || served("/everything-we-cover", sales)) && (
               <p className="kw-home-more">
-                <Link href="/everything-we-cover" prefetch={false}>Everything we cover, A to Z <span aria-hidden="true">→</span></Link>
+                {served("/guides", sales) && <Link href="/guides" prefetch={false}>Read the free guides <span aria-hidden="true">→</span></Link>}
+                {served("/everything-we-cover", sales) && <Link href="/everything-we-cover" prefetch={false}>Everything we cover, A to Z <span aria-hidden="true">→</span></Link>}
+              </p>
+            )}
+          </div>
+        </section>
+
+        {/* 4b. The whole package */}
+        <section className="kw-home-section" aria-labelledby="kw-offer-title">
+          <div className="container">
+            <div className="kw-home-head">
+              <p className="kw-home-label">One-stop family safety</p>
+              <h2 id="kw-offer-title" className="kw-home-h2">Stop piecing it together from a dozen websites.</h2>
+              <p className="kw-home-sub">
+                Scam help, AI rules, app and device set-up, screen time, privacy and what to do when something goes
+                wrong, for everyone from a first phone to a grandparent. One plan, one place.
+              </p>
+            </div>
+            <FullOffer served={(p) => served(p, sales)} compact />
+            {served("/what-you-get", sales) && (
+              <p className="kw-home-more">
+                <Link href="/what-you-get" prefetch={false}>See everything you get <span aria-hidden="true">→</span></Link>
               </p>
             )}
           </div>

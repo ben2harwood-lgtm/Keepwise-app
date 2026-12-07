@@ -123,7 +123,7 @@ describe("KW-A1 launch list", () => {
     for (const p of ["/", "/pricing", "/start", "/checkout/system", "/sign-in", "/auth/callback",
       "/api/billing/checkout", "/emergency", "/terms", "/privacy", "/library", "/library/first-phone",
       "/library/first-phone/pack", "/checklist", "/sample", "/account", "/account/receipt", "/api/account/refund",
-      "/library/courses", "/library/tools", "/library/practice", "/library/platforms/tiktok", "/library/household", "/library/whats-changing"]) {
+      "/library/courses", "/library/tools", "/library/practice", "/library/platforms/tiktok", "/library/household", "/library/whats-changing", "/how-it-works", "/what-you-get"]) {
       expect(isLaunchPath(p), p).toBe(true);
       expect(shouldServe(p, undefined), p).toBe(true);
     }
@@ -131,7 +131,7 @@ describe("KW-A1 launch list", () => {
   });
 
   it("refuses switched-off pages, and LAUNCH_ALL=1 turns them back on", () => {
-    for (const p of ["/how-it-works", "/for-schools", "/concierge", "/quiz", "/skins",
+    for (const p of ["/for-schools", "/concierge", "/quiz", "/skins",
       "/checkout/stay-current", "/library/conversations", "/library/family-agreement", "/admin/blocks", "/pricing-old"]) {
       expect(isLaunchPath(p), p).toBe(false);
       expect(shouldServe(p, undefined), p).toBe(false);

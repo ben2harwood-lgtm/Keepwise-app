@@ -1,0 +1,70 @@
+# AI, Fakes & What to Trust: session scripts
+
+The flagship family course (FIN-FLAGSHIP). Outline and decisions: https://claude.ai/artifact/6Vrkcg4o4N4v7ywTEekwUy
+
+All scripts are **drafts**. Pages (none on the launch list, so all stay off the live site until Ben publishes them):
+`/course` (progress path and certificate; progress is opt-in and kept on the device only, in `lib/course/progress.ts`),
+`/course/record` (paper record, nothing stored), `/course/the-voice-and-the-ask` (free sample) and
+`/course/<session>` for sessions 2 to 10, each with a `/paper` version (every case, answers for the adult). Answers stay
+in the player's memory. Step data: `components/course/session-01.ts` and `components/course/sessions/`, kept in step
+with the scripts.
+
+**Sign-off (decided by Ben, 7 Dec 2026):** Ben is the course's named educator and safeguarding lead and signs off each
+session. Family testing (ages 8 to 18, with parental consent and child assent) happens once the course is finished,
+against `assessment.md`. Before launch each session also passes the reviewer agents (safeguarding, educator,
+accessibility) and the 10/10 checks. Copy never says "expert reviewed". Child-alone versions wait for the safeguarding
+review (G2) and the KW152 children's privacy assessment.
+
+| # | Session | File |
+| --- | --- | --- |
+| 1 | The voice and the ask (free sample) | `session-01-the-voice-and-the-ask.md` |
+| 2 | AI writes, it doesn't know | `session-02-ai-writes-it-doesnt-know.md` |
+| 3 | A source can exist and still not back the claim | `session-03-a-source-can-exist.md` |
+| 4 | What never goes in | `session-04-what-never-goes-in.md` |
+| 5 | AI and schoolwork | `session-05-ai-and-schoolwork.md` |
+| 6 | Real, changed or can't tell yet | `session-06-real-changed-or-cant-tell-yet.md` |
+| 7 | Who posted it first | `session-07-who-posted-it-first.md` |
+| 8 | The code on your phone | `session-08-the-code-on-your-phone.md` |
+| 9 | When you can't tell | `session-09-when-you-cant-tell.md` |
+| 10 | Our family plan (and the certificate) | `session-10-our-family-plan.md` |
+| Held | AI that acts like a friend | Not written: waits for the safeguarding review (G2) |
+
+Age routes: A Together (8 to 11, co-play), B Alongside (12 to 14), C Hard cases (15 to 18). Answers are "forward or act",
+"wait", "check somewhere else", with no scores. Routes may reword the three answers for the age group; each maps to one of the three. Source material: Own Mind / Workings AI Learning Lab in
+`ben2harwood-lgtm/next-gen-learning-platform` (branch `integration/own-mind-reconciled-2026-08-21`) and the academy
+tracks in `content/academy/`.
+
+## For the adult running a session
+
+Read this once before session 1. It's shown again, briefly, at the start of every session.
+
+- **Anyone can stop or skip at any time.** Every case has a skip button and "We'll stop here" is always fine.
+- **If your child tells you something worrying** (about a person, a message, an image, or how they feel), say:
+  "Thank you for telling me. We can stop. Let's find someone who can help." Then stop the session. Don't ask for
+  details, don't ask to see images, and don't forward anything. Go to the [emergency signpost](/emergency) together
+  for the right service. You don't need to have the answer.
+- **Children need a trusted adult outside the home too.** Every route asks the child to name one: a teacher, a
+  relative, a family friend, or Childline (0800 1111, checked 7 Dec 2026 against childline.org.uk before publishing).
+  Don't ask who they chose if they'd rather not say.
+- **Some answers are private.** The family check word, the "who we ask" list and anything your child says about
+  worries are never saved to the shared progress view (see Progress and privacy below).
+- **Mistakes are part of it.** If your child chooses the risky option, use the retry; never tease or score.
+
+## Progress and privacy (requirements for the course player, Tier 2)
+
+The progress path and certificate are built (Tier 2, Codex-reviewed 7 Dec 2026); the KW152 children's privacy
+assessment is still to do. The requirements it was built to:
+
+1. **Progress shows only which sessions are done.** Ten steps, ticked when the family finishes. No scores, first
+   choices, times, streaks or rankings in the shared view.
+2. **Secrets and disclosures never enter progress or any record.** The check word is spoken only. Free-text fields
+   ("who we ask", worries) stay on the device and are never synced, sent to KeepWise, or used in analytics.
+3. **Show the child who can see a routine before it's saved:** "This will be on the family plan. [Names] can see it."
+   with an option to keep it on paper only.
+4. **The certificate is made on the device.** Names are optional, held in the page's memory, never saved or sent
+   (checked by the privacy guard and Codex, 7 Dec 2026); the page says so, and warns that a print or PDF keeps a copy.
+   Wording: "Our family marked all ten sessions ... finished on [date]. It records completion, not a score or a
+   measured skill." Public copy may describe what families practise; it must not claim they finish it, use it unaided
+   or keep the skill until testing results exist.
+5. **The 4-week rehearsal reminder is opt-in**, and the family chooses how it arrives.
+6. **Measurement data is separate and anonymous** (see `assessment.md`): only with consent, never linked to names.

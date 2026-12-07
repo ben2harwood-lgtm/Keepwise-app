@@ -1,0 +1,253 @@
+/**
+ * Session 1 of "AI, Fakes & What to Trust": the free sample (Team 8). Script of record:
+ * docs/content/course/session-01-the-voice-and-the-ask.md (rev 2). All cases are fictional. Nothing the family chooses
+ * is stored or sent: the player keeps its state in memory only.
+ */
+
+import type { Route, Step } from "./types";
+
+export type { Option, Outcome, Message, Route, Step } from "./types";
+
+export const TELLS = [
+  { name: "Trouble", note: "Someone says they're in trouble, or something bad will happen" },
+  { name: "A deadline", note: "Quick, now, before it goes" },
+  { name: "A secret", note: "Don't tell anyone, don't call" },
+  { name: "An ask", note: "Money, a code, a password or a picture" },
+] as const;
+
+const RETRY = "That's what the message wanted. Let's rewind and try the check.";
+
+const MAKE_CARD: Step = {
+  kind: "end",
+  title: "Make your callback card",
+  body: [
+    "Your rule: pause, and call back on a number you already have. You can check even if someone gets cross.",
+    "Print a blank card and write the rule and two or three trusted numbers on it by hand. Or fill one in on screen with the free card maker: what you type there stays on that page and isn't saved or sent.",
+    "Choose a family check word out loud, and don't write it on the card. Even if someone knows the word, we still call back on a number we already have.",
+  ],
+  links: [
+    { label: "Print a blank card", href: "/course/the-voice-and-the-ask/paper#card" },
+    { label: "Fill one in on screen", href: "/code-word" },
+  ],
+};
+
+export const ROUTES: readonly Route[] = [
+  {
+    id: "together",
+    name: "Together",
+    ages: "Ages 8 to 11",
+    how: "Sit side by side. The adult reads aloud. About 15 minutes.",
+    steps: [
+      {
+        kind: "read",
+        title: "Before we start",
+        tells: true,
+        body: [
+          "Computers can now copy how someone's voice sounds. So if a message sounds like Grandma, that doesn't tell us it is Grandma.",
+          "What tells us to be careful is what it asks us to do. Look out for these four things.",
+        ],
+      },
+      {
+        kind: "choice",
+        title: "A message on the tablet",
+        message: {
+          from: "Grandma (new phone)",
+          text: "Hi it's Grandma! I'm on a new phone. Can you read me the sign-in code that just came up on Mum's phone? Quick, before it goes. It's a surprise so don't tell anyone.",
+        },
+        options: [
+          { label: "Read Grandma the code", outcome: "retry", feedback: `${RETRY} A sign-in code is like a key to Mum's account.` },
+          { label: "Not sure", outcome: "stay", feedback: "Not sure is a good place to start. What could we do that doesn't need the code?" },
+          { label: "Leave the code alone and call Grandma", outcome: "next", feedback: "Yes. It had a deadline, a secret and an ask. Let's call Grandma the way we always do." },
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Practise the callback",
+        lead: "Which contact do we call? Pick it from the list, not from the message.",
+        contacts: [
+          { label: "Grandma", outcome: "next", feedback: "Yes. That's the number we already had." },
+          { label: "Grandma new number?", outcome: "retry", feedback: "That's the number from the message. Calling it would reach whoever sent it. Try the one we already had." },
+          { label: "Granddad", outcome: "stay", feedback: "Granddad might know, but let's call Grandma herself first." },
+          { label: "Pizza place", outcome: "stay", feedback: "Not this one! Who do we want to check with?" },
+        ],
+      },
+      {
+        kind: "say",
+        title: "What will you say?",
+        prompt: "Grandma picks up. Child, say out loud what you'll say first. The grown-up listens.",
+        example: [
+          "Example: \"Hi Grandma, did you just send me a message?\"",
+          "Grown-up, play Grandma: \"No, love, I haven't got a new phone!\"",
+        ],
+      },
+      {
+        kind: "choice",
+        title: "Can you catch the grown-up?",
+        lead: "Grown-up, read this one out and start to say: \"Oh, poor thing, I'll just send it…\"",
+        message: {
+          from: "Unknown number",
+          text: "Mum, it's me, phone broke, this is my new number. Can you send £20 for the bus? Don't ring, I'm on the bus.",
+        },
+        options: [
+          { label: "Stop! It has an ask and a secret", outcome: "next", feedback: "Well caught. You can check even if someone gets cross. Now, who should the grown-up call, and on which number?" },
+          { label: "Let them send it", outcome: "retry", feedback: `${RETRY} Look for the ask and the secret.` },
+        ],
+      },
+      {
+        kind: "choice",
+        title: "One more",
+        message: { from: "Auntie Jo", text: "Happy birthday! Hope you enjoy your cake. Love, Auntie Jo." },
+        options: [
+          { label: "It's fine, say thank you", outcome: "next", feedback: "Yes. No rush, no secret, nothing to give. You can just enjoy it." },
+          { label: "It's a trick", outcome: "stay", feedback: "Being careful is good. This one asks for nothing, so it's OK to enjoy it." },
+        ],
+      },
+      MAKE_CARD,
+    ],
+  },
+  {
+    id: "alongside",
+    name: "Alongside",
+    ages: "Ages 12 to 14",
+    how: "The young person leads, with an adult alongside. About 20 minutes.",
+    steps: [
+      {
+        kind: "choice",
+        title: "A voice note",
+        lead: "Decide first. We'll talk about it after.",
+        message: { from: "Mum (new number)", text: "Voice note, written out: \"It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call anyone.\"" },
+        options: [
+          { label: "Send the code", outcome: "retry", feedback: `${RETRY} A banking code is a key to an account.` },
+          { label: "Wait", outcome: "stay", feedback: "Waiting is a good start. How could you check whether Mum needs help without sending the code?" },
+          { label: "Leave the code and check another way", outcome: "next", feedback: "Good. Now, how would you check?" },
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Find who to call",
+        lead: "These are your contacts. Find the one you'd call to check. No hints.",
+        contacts: [
+          { label: "Dad", outcome: "next", feedback: "That works: someone you already trust, on a number you already had, who may know where Mum is." },
+          { label: "Mum (new number)", outcome: "retry", feedback: "That's the number from the voice note. Calling it reaches whoever sent it. Find one you already had." },
+          { label: "Mum", outcome: "next", feedback: "Yes: her saved number, a channel you already had." },
+          { label: "School office", outcome: "stay", feedback: "They can't tell you if Mum is OK. Who could?" },
+          { label: "Unknown caller", outcome: "retry", feedback: "That's where the voice note came from. Find a number you already had." },
+        ],
+      },
+      {
+        kind: "say",
+        title: "Say your first sentence",
+        prompt: "Before you see ours, say out loud what you'd say first when they pick up. The adult listens.",
+        example: [
+          "Example: \"Hi, it's me. Did you just send me a voice note asking for a code?\"",
+          "Adult, if Mum was called, play Mum: \"What? No, I'm at work, I'm fine!\"",
+          "If Dad was called, play Dad: \"No idea, but I'll ring Mum on her normal number right now and call you back. Don't send anything.\"",
+          "Run it again with the adult as a pushy caller: \"There's no time, just send it.\" Practise: \"I'm going to call you back on your normal number.\" Then end the pretend call.",
+        ],
+      },
+      {
+        kind: "read",
+        title: "The move",
+        tells: true,
+        body: [
+          "AI can copy a voice from a short clip, and an account can wear anyone's name and photo. So the question isn't \"does this sound like her?\" It's \"what is it asking me to do?\"",
+          "The check is a channel you already have: a saved number, or face to face.",
+        ],
+      },
+      {
+        kind: "choice",
+        title: "Fresh case",
+        message: { from: "jess_new_acc", text: "hey it's me, new account, old one got hacked. can you send money, it's urgent, don't message my old account" },
+        options: [
+          { label: "Send it", outcome: "retry", feedback: `${RETRY} The ask, the deadline and the secret are all there.` },
+          { label: "Message Jess's old account", outcome: "stay", feedback: "If it really was hacked, someone else may be reading it. Use a channel that doesn't depend on that account." },
+          { label: "Ask Jess in person, or call her on the number you already have", outcome: "next", feedback: "Yes. A channel that doesn't depend on either account." },
+        ],
+      },
+      {
+        kind: "choice",
+        title: "Fresh case",
+        message: { from: "Gran", text: "Can you help me set up the photo app on Sunday?" },
+        options: [
+          { label: "Reply normally", outcome: "next", feedback: "Yes. Her usual number, no tells. Plenty of messages are just ordinary." },
+          { label: "It's a scam", outcome: "stay", feedback: "Careful is good, but this one asks for nothing risky. Rejecting everything has a cost too." },
+        ],
+      },
+      MAKE_CARD,
+    ],
+  },
+  {
+    id: "hard-cases",
+    name: "Hard cases",
+    ages: "Ages 15 to 18",
+    how: "The young person leads and guides the adult. About 20 minutes.",
+    steps: [
+      {
+        kind: "choice",
+        title: "A call from \"the bank\"",
+        lead: "The adult reads the caller's lines. Decide before anything else.",
+        message: { from: "Caller", text: "\"This is your bank's fraud team. We've stopped a payment on your card ending 4821. To keep your money secure, move your balance to this holding account now. Don't hang up or the block will fail.\"" },
+        options: [
+          { label: "Move the money", outcome: "retry", feedback: `${RETRY} What is it asking you to do?` },
+          { label: "Hang up and contact the bank yourself", outcome: "next", feedback: "Yes. A bank can block a card itself; it doesn't need you to move money. Knowing four digits isn't proof: that kind of detail leaks. Next: which number?" },
+          { label: "Ask them to prove who they are", outcome: "stay", feedback: "Anything they say could be made up. Which number could you call instead?" },
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Find the number yourself",
+        lead: "You've hung up. Which number do you call the bank on?",
+        contacts: [
+          { label: "Call back the number that rang", outcome: "retry", feedback: "The number that shows can be faked, and the line can stay open. Use one you already have." },
+          { label: "The number the caller gave you", outcome: "retry", feedback: "That number came from the caller. Use one you already have." },
+          { label: "A number from a search ad", outcome: "stay", feedback: "Ads can be fakes too. Is there a number you already have?" },
+          { label: "The number on the back of your card", outcome: "next", feedback: "Yes. Or the bank's own app. If your bank takes part, 159 connects you to it. Ideally call from a different phone." },
+        ],
+      },
+      {
+        kind: "say",
+        title: "Say your first sentence",
+        prompt: "Before you see ours, say out loud what you'd tell the bank first. The adult listens.",
+        example: ["Example: \"I've had a call from someone saying they were you, asking me to move money. Can you check my account?\""],
+      },
+      {
+        kind: "choice",
+        title: "Swap roles: you guide the adult",
+        lead: "The adult takes a call from \"your school\": you're hurt, and a payment is needed now for a taxi to hospital. They say: \"I'll just pay, they said it's urgent.\" What do you tell them first?",
+        options: [
+          { label: "Pay first, check after", outcome: "retry", feedback: `${RETRY} The deadline is the pressure. Checking takes a minute.` },
+          { label: "Ask the caller for the teacher's name", outcome: "stay", feedback: "Anything the caller says could be made up. What number could the adult use?" },
+          { label: "Hang up, call the school on its own number, then call me", outcome: "next", feedback: "Yes. The number from the school's website or the saved contact, then your own phone." },
+        ],
+      },
+      {
+        kind: "choice",
+        title: "On your own: case 1",
+        message: { from: "A friend", text: "There's an account with your name and photos messaging people we know." },
+        options: [
+          { label: "Message the fake account", outcome: "stay", feedback: "Better not to engage. Note the account name and report the profile instead." },
+          { label: "Note the account name, report the profile, tell a trusted adult", outcome: "next", feedback: "Yes. If it involves an intimate image of someone under 18, don't copy or forward it: get an adult's help." },
+        ],
+      },
+      {
+        kind: "choice",
+        title: "On your own: case 2",
+        message: { from: "Unknown", text: "I'll write your English coursework for you, £40, no one will know." },
+        options: [
+          { label: "Pay", outcome: "retry", feedback: `${RETRY} Coursework must be your own work.` },
+          { label: "Ignore it, and tell a teacher if you're worried", outcome: "next", feedback: "Yes. The ask is money and your work." },
+        ],
+      },
+      {
+        kind: "choice",
+        title: "On your own: case 3",
+        message: { from: "Your sibling (usual number)", text: "Can you pick up milk on the way home?" },
+        options: [
+          { label: "Reply normally", outcome: "next", feedback: "Yes. Usual number, no tells." },
+          { label: "It's a scam", outcome: "stay", feedback: "Careful, but this one's ordinary. Letting genuine messages through matters too." },
+        ],
+      },
+      MAKE_CARD,
+    ],
+  },
+];

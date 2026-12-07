@@ -30,9 +30,19 @@ Thresholds live in `config.json`. Raising one is Tier 1. Lowering one, or adding
   build is checked in the same run. Old problems are listed as notes so the page's owner can see them.
 - The claims lint fails on problems in files the PR changed. Older problems elsewhere are listed, and they block the
   next PR that edits that file. Touch a page, bring it to the bar.
+- A change to the gate itself (`gateSelfCheck` in `config.json`) touches no page, so it checks the front page and a few
+  member pages instead, no worse than base. That proves the gate, member sign-in included, still runs.
 - Dynamic routes need a sample URL in `config.json` (`dynamicSamples`); the gate fails until one is added.
-- Member screens (`/account`, `/library/*`) aren't gated yet: they need a signed-in member, and a production-safe test
-  member is a Tier 2 change in `lib/access.ts`. Until then they are listed in every report.
+- Member screens (`/account`, `/library/*`, see `member` in `config.json`) are checked signed in as a made-up paid
+  member (`member.mjs`), with no change to app code. CI starts the local test stack (`scripts/local-stack`: real
+  PostgreSQL from the SQL files plus the stand-in for sign-in and data) behind a TLS proxy with a certificate made for
+  that run, because a production build only accepts an https `SUPABASE_URL`. Second app servers on 3101 (this change)
+  and 3201 (base) use the same builds with that stack and `APP_URL=https://localhost:<port>`. The member signs in the
+  real way (`/auth/request`, the code from the stand-in outbox, `/auth/code`), then gets a made-up auto-renewing
+  membership through the same database functions the payment provider's events use (`kws_bind_subscription`,
+  `kws_apply_event`), so `/account` shows the membership card. Each member route gets a fresh session. A member
+  page that sends the browser elsewhere fails as "member session refused". Nothing leaves the machine, nothing
+  calls `/api/account/membership` (it talks to the payment provider), and the gate never presses a button.
 
 ## Exceptions
 
@@ -40,6 +50,15 @@ Thresholds live in `config.json`. Raising one is Tier 1. Lowering one, or adding
 - `privacy-allow.json`: each approved call, key or event with a reason. Security and privacy, so Tier 2.
 
 ## Running it locally
+
+Member pages, after `LAUNCH_ALL=1 npm run build`:
+
+```sh
+node scripts/gate/member.mjs up --out gate-out/member &        # wait for gate-out/member/member.env
+(set -a; . gate-out/member/member.env; set +a; APP_URL=https://localhost:3101 LAUNCH_ALL=1 npx next start -p 3101 &)
+node scripts/gate/member.mjs pay --out gate-out/member --server http://localhost:3101
+node scripts/gate/browser.mjs --member gate-out/member/member.json --member-url http://localhost:3101 --routes /account,/library
+```
 
 ```sh
 node scripts/gate/claims-lint.mjs --base origin/ultimate

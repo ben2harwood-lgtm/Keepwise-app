@@ -156,6 +156,13 @@ export function affectedRoutes(changed, root = ROOT, config = CONFIG) {
       else { routes.push(...samples); if (!direct.has(route)) indirect.push(...samples); }
     } else { routes.push(route); if (!direct.has(route)) indirect.push(route); }
   }
+  // A change to the gate itself: check a few pages, member ones included, so the gate proves it still runs.
+  const self = config.gateSelfCheck;
+  if (changed !== "all" && self && changed.some((f) => self.files.map(globToRe).some((re) => re.test(f)))) {
+    for (const route of self.routes) {
+      if (!routes.includes(route)) { routes.push(route); indirect.push(route); reasons[route] ??= "the gate itself changed"; }
+    }
+  }
   // "all" (push to ultimate, run by hand) holds every route to the full bar, so the report shows the real gap.
   return { routes: [...new Set(routes)], indirect: changed === "all" ? [] : [...new Set(indirect)], notYetGated, missingSamples, reasons };
 }

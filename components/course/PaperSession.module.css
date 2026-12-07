@@ -1,0 +1,239 @@
+/* Paper version of a course session (Team 8). Liquid Glass tokens only; prints black on white. */
+
+.page {
+  min-width: 0;
+  padding-bottom: var(--kw-space-9);
+  overflow-wrap: anywhere;
+}
+
+.head {
+  padding-block: var(--kw-space-8) var(--kw-space-5);
+}
+
+.kicker {
+  margin: 0 0 var(--kw-space-3);
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+  font-weight: 600;
+}
+
+.title {
+  margin: 0;
+  color: var(--kw-color-text-strong);
+  font-family: var(--kw-font-display);
+  font-size: var(--kw-text-display);
+  line-height: var(--kw-leading-tight);
+  letter-spacing: var(--kw-tracking-display);
+}
+
+.lede {
+  max-width: var(--kw-measure);
+  margin: var(--kw-space-4) 0 var(--kw-space-4);
+  color: var(--kw-color-text);
+  font-size: var(--kw-text-body-lg);
+  line-height: var(--kw-leading-body);
+}
+
+.block {
+  margin-top: var(--kw-space-6);
+  color: var(--kw-color-text);
+  line-height: var(--kw-leading-body);
+}
+
+.summary {
+  display: list-item;
+  padding: var(--kw-space-3) var(--kw-space-4);
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-color-surface);
+  cursor: pointer;
+}
+
+.summary .h2 {
+  display: inline;
+  margin: 0;
+}
+
+details[open] > .summary {
+  margin-bottom: var(--kw-space-4);
+}
+
+.h2 {
+  margin: 0 0 var(--kw-space-3);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-title-2);
+  line-height: var(--kw-leading-title);
+}
+
+.h3 {
+  hyphens: manual;
+  margin: 0 0 var(--kw-space-2);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-title-3);
+  line-height: var(--kw-leading-title);
+}
+
+.how {
+  margin: 0 0 var(--kw-space-3);
+  color: var(--kw-color-text-muted);
+}
+
+.tells {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.5em;
+}
+
+.step {
+  margin-bottom: var(--kw-space-4);
+  break-inside: avoid;
+}
+
+.step p {
+  max-width: var(--kw-measure-text);
+  margin: 0 0 var(--kw-space-2);
+}
+
+.message {
+  max-width: 34rem;
+  margin: var(--kw-space-2) 0;
+  padding: var(--kw-space-3) var(--kw-space-4);
+  border-left: 4px solid var(--kw-color-accent);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface-sunken);
+  color: var(--kw-color-text-strong);
+}
+
+.from {
+  display: block;
+  margin-bottom: var(--kw-space-1);
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+  font-weight: 600;
+}
+
+.boxes {
+  margin: var(--kw-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.boxes li {
+  margin-bottom: var(--kw-space-1);
+}
+
+.boxes li {
+  position: relative;
+  padding-left: 1.75em;
+}
+
+/* A drawn tick box (a ballot-box character would send the browser hunting through fonts). */
+.boxes li::before {
+  content: "";
+  position: absolute;
+  top: 0.2em;
+  left: 0;
+  width: 1em;
+  height: 1em;
+  border: 2px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-xs);
+}
+
+.answers {
+  margin-top: var(--kw-space-4);
+  padding: var(--kw-space-4);
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-color-surface);
+  break-before: auto;
+}
+
+.answers h3 {
+  color: var(--kw-color-text-strong);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.answers ol {
+  margin: var(--kw-space-3) 0 0;
+  padding-left: 1.25em;
+}
+
+.answers ul {
+  margin: var(--kw-space-1) 0 var(--kw-space-3);
+  padding-left: 1.25em;
+}
+
+.answers p {
+  margin: var(--kw-space-1) 0;
+}
+
+.card {
+  max-width: 148mm;
+  padding: var(--kw-space-5);
+  border: 2px dashed var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-color-surface);
+  break-inside: avoid;
+}
+
+.cardRule {
+  margin: 0 0 var(--kw-space-3);
+  color: var(--kw-color-text-strong);
+  font-weight: 700;
+}
+
+.line {
+  margin: var(--kw-space-4) 0 0;
+}
+
+.note {
+  max-width: var(--kw-measure-text);
+  margin-top: var(--kw-space-6);
+  color: var(--kw-color-text);
+  font-size: var(--kw-text-small);
+  line-height: var(--kw-leading-body);
+}
+
+.nowrap {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media print {
+  .summary {
+    padding: 0;
+    border: 0;
+    list-style: none;
+  }
+  .noPrint {
+    display: none !important;
+  }
+  .page,
+  .page * {
+    background: none !important;
+    color: var(--kw-ink-900) !important;
+  }
+  .head {
+    padding-block: 0 4mm;
+  }
+}
+
+.before {
+  max-width: var(--kw-measure-text);
+  margin-top: var(--kw-space-4);
+  padding: var(--kw-space-4);
+  border-left: 4px solid var(--kw-color-accent);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-accent-soft);
+  color: var(--kw-color-text-strong);
+  line-height: var(--kw-leading-body);
+}
+
+.before p {
+  margin: 0 0 var(--kw-space-2);
+}
