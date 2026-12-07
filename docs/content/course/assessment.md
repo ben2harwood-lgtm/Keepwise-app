@@ -72,7 +72,7 @@ Version 2 was written privately the same day. It lives in the project's private 
   route: envelopes 1 to 9 (one risky and one genuine card each, already in a random order, opened straight after that
   session) and one week-4 envelope (that route's nine sealed cases in a random order). Session 10 has no immediate
   envelope; its outcome is the week-4 envelope. SHA-256:
-  `11812684759cac27a5eefea58e46b64e972c0f5abbc47413138f867ef5b81329`.
+  `b1ca4dbcd8449b3556ae27f65cb48fea0f96d9178fedff9237d49192ee9f6d6e`.
 - `course/scoring-keys-v2.md`: the scoring key for every card and which cards are genuine. Ben only, opened only at
   scoring, never sent to families. SHA-256: `60406e828aab048688f729796d9e2be16278e2ec7638981d336745a67d4b24ea`.
 
