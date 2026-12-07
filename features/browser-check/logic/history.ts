@@ -1,0 +1,87 @@
+import type { CheckDecision, Headline, SiteOutcome } from "./classify";
+import { CATEGORIES, EXPECTATIONS, NETWORKS, type Category, type Expectation, type NetworkLabel } from "./sites";
+
+/**
+ * A finished run as kept in this browser (localStorage) so the home network check can compare networks.
+ * It holds no address, network name, location or household detail: only the outcomes, the adult's own label
+ * for the network, a coarse browser name and the time.
+ */
+export interface SavedRun {
+  readonly at: string;
+  readonly network: NetworkLabel;
+  readonly browser: string;
+  readonly expectation: Expectation;
+  readonly headline: Headline;
+  readonly sites: Readonly<Record<Category, SiteOutcome>>;
+}
+
+export const HISTORY_KEY = "keepwise:set-up-check:browser:v1";
+export const ROUTER_KEY = "keepwise:set-up-check:router-steps:v1";
+export const MAX_RUNS = 10;
+
+const HEADLINES: readonly Headline[] = ["block-observed", "expected-block-absent", "no-block-observed", "could-not-verify"];
+const OUTCOMES: readonly SiteOutcome[] = ["blocked", "reached", "could-not-verify"];
+const BROWSERS = ["Safari", "Chrome", "Firefox", "Edge", "Samsung Internet", "Opera", "another browser"] as const;
+
+/** A coarse browser name from the user agent. Versions, devices and models are deliberately left out. */
+export function browserName(userAgent: string): (typeof BROWSERS)[number] {
+  if (/SamsungBrowser\//.test(userAgent)) return "Samsung Internet";
+  if (/Edg(?:A|iOS)?\//.test(userAgent)) return "Edge";
+  if (/OPR\/|Opera/.test(userAgent)) return "Opera";
+  if (/Firefox\/|FxiOS\//.test(userAgent)) return "Firefox";
+  if (/Chrome\/|CriOS\//.test(userAgent)) return "Chrome";
+  if (/Safari\//.test(userAgent)) return "Safari";
+  return "another browser";
+}
+
+export function savedRun(decision: CheckDecision, network: NetworkLabel, browser: string, at: Date): SavedRun {
+  return {
+    at: at.toISOString(),
+    network,
+    browser,
+    expectation: decision.expectation,
+    headline: decision.headline,
+    sites: { malware: decision.sites.malware.outcome, adult: decision.sites.adult.outcome },
+  };
+}
+
+function isSavedRun(value: unknown): value is SavedRun {
+  if (!value || typeof value !== "object") return false;
+  const run = value as Record<string, unknown>;
+  const sites = run.sites as Record<string, unknown> | undefined;
+  return typeof run.at === "string" && !Number.isNaN(Date.parse(run.at)) && run.at.length <= 40
+    && typeof run.network === "string" && Object.prototype.hasOwnProperty.call(NETWORKS, run.network)
+    && typeof run.browser === "string" && (BROWSERS as readonly string[]).includes(run.browser)
+    && typeof run.expectation === "string" && Object.prototype.hasOwnProperty.call(EXPECTATIONS, run.expectation)
+    && HEADLINES.includes(run.headline as Headline)
+    && !!sites && typeof sites === "object"
+    && CATEGORIES.every((category) => OUTCOMES.includes(sites[category] as SiteOutcome));
+}
+
+/** Reads saved runs, dropping anything malformed. Never throws. */
+export function parseHistory(text: string | null): SavedRun[] {
+  if (!text || text.length > 20_000) return [];
+  try {
+    const value: unknown = JSON.parse(text);
+    return Array.isArray(value) ? value.filter(isSavedRun).slice(0, MAX_RUNS) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function addRun(history: readonly SavedRun[], run: SavedRun): SavedRun[] {
+  return [run, ...history].slice(0, MAX_RUNS);
+}
+
+/** Ticked router steps: step id → ISO date it was marked complete by the adult. */
+export function parseRouterMarks(text: string | null, stepIds: readonly string[]): Record<string, string> {
+  if (!text || text.length > 4_000) return {};
+  try {
+    const value: unknown = JSON.parse(text);
+    if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+    return Object.fromEntries(Object.entries(value as Record<string, unknown>).filter(([id, at]) =>
+      stepIds.includes(id) && typeof at === "string" && at.length <= 40 && !Number.isNaN(Date.parse(at)))) as Record<string, string>;
+  } catch {
+    return {};
+  }
+}

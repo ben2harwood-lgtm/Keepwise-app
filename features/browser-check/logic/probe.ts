@@ -1,0 +1,97 @@
+import type { Attempt, Reference, RunObservations } from "./classify";
+import { CATEGORIES, PROBE_BUDGET, TEST_SITES, type Category } from "./sites";
+
+export type LoadImage = (url: string, timeoutMs: number) => Promise<Attempt>;
+export type FetchReference = () => Promise<Record<Category, Reference>>;
+
+export const REFERENCE_PATH = "/api/set-up-check/reference";
+/** A small image served by KeepWise itself: if this doesn't load, the connection is the problem. */
+export const CONTROL_PATH = "/icon.svg";
+
+const unknownReference = (): Record<Category, Reference> => ({ malware: "unknown", adult: "unknown" });
+
+/**
+ * Loads one image without adding it to the page. No referrer is sent and nothing is read from the image:
+ * only whether it loaded, and how long that took.
+ */
+export function browserImageLoader(now: () => number = () => performance.now()): LoadImage {
+  return (url, timeoutMs) => new Promise<Attempt>((resolve) => {
+    const image = new Image();
+    const started = now();
+    let settled = false;
+    const finish = (attempt: Attempt) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      image.onload = null;
+      image.onerror = null;
+      if (attempt.result === "timed-out") image.src = "";
+      resolve(attempt);
+    };
+    const timer = setTimeout(() => finish({ result: "timed-out" }), timeoutMs);
+    image.referrerPolicy = "no-referrer";
+    image.decoding = "async";
+    image.onload = () => finish({ result: "loaded", ms: Math.round(now() - started) });
+    image.onerror = () => finish({ result: "failed", ms: Math.round(now() - started) });
+    image.src = url;
+  });
+}
+
+/** Asks KeepWise's server whether it can reach the same test images right now. Any problem reads as unknown. */
+export function serverReference(fetcher: typeof fetch = fetch): FetchReference {
+  return async () => {
+    try {
+      const response = await fetcher(REFERENCE_PATH, { cache: "no-store", credentials: "omit" });
+      if (!response.ok) return unknownReference();
+      const body: unknown = await response.json();
+      return parseReference(body);
+    } catch {
+      return unknownReference();
+    }
+  };
+}
+
+export function parseReference(body: unknown): Record<Category, Reference> {
+  const read = (value: unknown): Reference => value === "up" || value === "down" ? value : "unknown";
+  if (!body || typeof body !== "object") return unknownReference();
+  const record = body as Record<string, unknown>;
+  return { malware: read(record.malware), adult: read(record.adult) };
+}
+
+/** A fresh random token so no cached copy of an image can stand in for a real load. */
+export function freshToken(random: (bytes: Uint8Array) => Uint8Array = (bytes) => crypto.getRandomValues(bytes)): string {
+  return Array.from(random(new Uint8Array(8)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+export function testImageUrl(category: Category, token: string, attempt: number): string {
+  return `${TEST_SITES[category].url}?kw=${token}-${attempt}`;
+}
+
+/**
+ * One run: the server reference, a control load before and after, and every test site tried
+ * `PROBE_BUDGET.attempts` times in turn (the two sites in parallel).
+ */
+export async function runBrowserCheck({ load, reference, online, origin, token }: {
+  load: LoadImage;
+  reference: FetchReference;
+  online: () => boolean;
+  origin: string;
+  token: string;
+}): Promise<RunObservations> {
+  const control = (attempt: number) => load(`${origin}${CONTROL_PATH}?kw=${token}-c${attempt}`, PROBE_BUDGET.timeoutMs);
+  const [seen, before] = await Promise.all([reference(), control(0)]);
+  const sites = await Promise.all(CATEGORIES.map(async (category) => {
+    const attempts: Attempt[] = [];
+    for (let attempt = 0; attempt < PROBE_BUDGET.attempts; attempt += 1) {
+      attempts.push(await load(testImageUrl(category, token, attempt), PROBE_BUDGET.timeoutMs));
+    }
+    return [category, attempts] as const;
+  }));
+  const after = await control(1);
+  return {
+    online: online(),
+    control: [before, after],
+    sites: Object.fromEntries(sites) as Record<Category, Attempt[]>,
+    reference: seen,
+  };
+}
