@@ -7,6 +7,7 @@ import { BuyBox } from "../components/BuyBox";
 import { brand } from "../lib/brand";
 import { offer } from "../lib/offer";
 import { isFreeSitePath, salesShown } from "../lib/release";
+import { shouldServe } from "../lib/launch";
 
 /*
  * Home: the front door, "family safety for the AI age" (plan of record: "KeepWise Ultimate: the 10/10 product").
@@ -143,9 +144,13 @@ function FakeTextExample() {
   );
 }
 
-/** A link target only if this deployment serves it (R0 serves the free pages alone). */
+/**
+ * A link target only if this deployment serves it: on the launch list (lib/launch.ts, or LAUNCH_ALL), and on the
+ * free-only R0 site only the free pages. So the grid opens the /topics pages the day they are published, and
+ * never points at a page that would 404.
+ */
 function served(path: string | undefined, sales: boolean): string | undefined {
-  if (!path) return undefined;
+  if (!path || !shouldServe(path, process.env.LAUNCH_ALL)) return undefined;
   return sales || isFreeSitePath(path) ? path : undefined;
 }
 
