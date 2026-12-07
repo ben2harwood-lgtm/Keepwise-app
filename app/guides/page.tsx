@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const GROUPS: { kind: string; heading: string }[] = [
   { kind: "Scam guide", heading: "A text or message you're not sure about" },
-  { kind: "Setup guide", heading: "A new phone" },
+  { kind: "Setup guide", heading: "Setting up phones, apps and games" },
   { kind: "AI guide", heading: "AI at home" },
 ];
 

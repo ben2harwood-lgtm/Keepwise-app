@@ -1,0 +1,26 @@
+import type { Route } from "../types";
+import { ROUTES as S2 } from "./session-02";
+import { ROUTES as S3 } from "./session-03";
+import { ROUTES as S4 } from "./session-04";
+import { ROUTES as S5 } from "./session-05";
+import { ROUTES as S6 } from "./session-06";
+import { ROUTES as S7 } from "./session-07";
+import { ROUTES as S8 } from "./session-08";
+import { ROUTES as S9 } from "./session-09";
+import { ROUTES as S10 } from "./session-10";
+
+/**
+ * Step data for the playable sessions after the free sample (Team 8). Server-only: pages pass one session's routes
+ * to the player as props, so a page never ships the other sessions' data.
+ */
+export const SESSION_ROUTES: Readonly<Record<string, { routes: readonly Route[]; routine: string }>> = {
+  "ai-writes-it-doesnt-know": { routes: S2, routine: "Find it before you use it." },
+  "a-source-can-exist": { routes: S3, routine: "Check the source says what the answer says." },
+  "what-never-goes-in": { routes: S4, routine: "Our never-goes-in list, in our own words, by the screen." },
+  "ai-and-schoolwork": { routes: S5, routine: "The school's AI rule in our own words, and the explain-it-back test." },
+  "real-changed-or-cant-tell-yet": { routes: S6, routine: "Hold it, then check somewhere else." },
+  "who-posted-it-first": { routes: S7, routine: "Trace it back before sharing it on." },
+  "the-code-on-your-phone": { routes: S8, routine: "Never act on a link or number the message gave you." },
+  "when-you-cant-tell": { routes: S9, routine: "When we can't tell, we ask someone we trust, on a channel we already have." },
+  "our-family-plan": { routes: S10, routine: "Our updated Family AI & Trust Pact, with a date to look at it again." },
+};

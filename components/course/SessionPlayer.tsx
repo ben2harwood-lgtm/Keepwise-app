@@ -1,0 +1,414 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { TELLS } from "./session-01";
+import type { Message, Option, Route, Step } from "./types";
+import { TrackSession } from "./TrackSession";
+import styles from "./SessionPlayer.module.css";
+
+/**
+ * Plays session 1 of the family course (Team 8). Choices live in this component's memory only: nothing about the
+ * family's answers is stored or sent. The one optional save is TrackSession (session finished + day, on the device).
+ * Read aloud uses only a voice the browser says runs on this device (localService), so the words aren't sent to a
+ * speech service. If there is no on-device voice, the button isn't shown.
+ */
+
+type Picked = { label: string; option: Option } | null;
+
+/** Everything on a step, in reading order, for read aloud. */
+export function stepSpeech(step: Step, revealed: boolean, feedback?: string): string {
+  const parts: string[] = [step.title];
+  if (step.kind === "read" || step.kind === "end") parts.push(...step.body);
+  if ((step.kind === "read" || step.kind === "choice") && step.cards) parts.push(...step.cards.map((c) => `${c.from}: ${c.text}`));
+  if (step.kind === "read" && step.tells) parts.push(...TELLS.map((t) => `${t.name}: ${t.note}.`));
+  if (step.kind === "choice") {
+    if (step.lead) parts.push(step.lead);
+    if (step.message) parts.push(`Made up. ${step.message.from}: ${step.message.text}`);
+    parts.push("What do you do?", ...step.options.map((o) => `${o.label}.`));
+  }
+  if (step.kind === "contacts") parts.push(step.lead, "Contacts:", ...step.contacts.map((o) => `${o.label}.`));
+  if (step.kind === "say") parts.push(step.prompt, ...(revealed ? step.example : []));
+  if (feedback) parts.push(feedback);
+  return parts.join(" ");
+}
+
+export type RouteSummary = Pick<Route, "id" | "name" | "ages" | "how">;
+
+/**
+ * The session's steps arrive as JSON in the page (see SessionData), not as props: React then doesn't parse and hydrate
+ * every step of all three routes at load, which kept the page inside the gate's blocking-time budget.
+ */
+function loadRoute(dataId: string, id: Route["id"]): Route | null {
+  try {
+    const all = JSON.parse(document.getElementById(dataId)?.textContent ?? "[]") as Route[];
+    return all.find((r) => r.id === id) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function SessionPlayer({
+  sessionId,
+  routes,
+  paperHref,
+  dataId,
+}: {
+  sessionId: string;
+  routes: readonly RouteSummary[];
+  paperHref: string;
+  dataId: string;
+}) {
+  const [route, setRoute] = useState<Route | null>(null);
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState<Picked>(null);
+  const [revealed, setRevealed] = useState(false);
+  const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
+  const canSpeak = voice !== null;
+  const heading = useRef<HTMLHeadingElement>(null);
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    const pick = () => {
+      const local = synth.getVoices().filter((v) => v.localService);
+      setVoice(local.find((v) => v.lang === "en-GB") ?? local.find((v) => v.lang.startsWith("en")) ?? null);
+    };
+    pick();
+    synth.addEventListener("voiceschanged", pick);
+    return () => synth.removeEventListener("voiceschanged", pick);
+  }, []);
+
+  useEffect(() => {
+    if (canSpeak) window.speechSynthesis.cancel();
+    // Move focus to the new step's heading, but not on first page load.
+    if (!started.current) return;
+    heading.current?.focus();
+  }, [route, index, canSpeak]);
+
+  function chooseRoute(next: RouteSummary | null) {
+    started.current = true;
+    setRoute(next ? loadRoute(dataId, next.id) : null);
+    setIndex(0);
+    setPicked(null);
+    setRevealed(false);
+  }
+
+  function advance() {
+    setIndex((value) => value + 1);
+    setPicked(null);
+    setRevealed(false);
+  }
+
+  function speak(text: string) {
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    if (!voice) return;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
+    utterance.rate = 0.95;
+    synth.speak(utterance);
+  }
+
+  if (!route) {
+    return (
+      <section className={`kw-glass ${styles.panel}`} aria-labelledby="choose-route">
+        <h2 id="choose-route" ref={heading} tabIndex={-1} className={styles.stepTitle}>
+          Who&apos;s doing this together?
+        </h2>
+        <p className={styles.text}>Pick the route that fits the youngest person taking part. You can switch at any time.</p>
+        <ul className={styles.routes}>
+          {routes.map((option) => (
+            <li key={option.id}>
+              <button type="button" className={styles.routeButton} onClick={() => chooseRoute(option)}>
+                <span className={styles.routeName}>{option.name}</span>
+                <span className={styles.routeAges}>{option.ages}</span>
+                <span className={styles.routeHow}>{option.how}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className={styles.before}>
+          <p>
+            <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up.
+          </p>
+          <p>
+            If something real comes up, stop and talk. Children can call Childline free on{" "}
+            <span className={styles.nowrap}>0800 1111</span>. If someone is in danger now,{" "}
+            <a href="/emergency">see what to do now</a>.
+          </p>
+          <p>
+            Prefer paper? <a href={paperHref}>Print the whole session</a>.
+          </p>
+        </div>
+      </section>
+    );
+  }
+
+  const step = route.steps[index];
+  const total = route.steps.length;
+
+  return (
+    <section className={`kw-glass ${styles.panel}`} aria-labelledby="session-step">
+      <div className={styles.topline}>
+        <p className={styles.progress}>
+          {route.name} · Step {index + 1} of {total}
+        </p>
+        <div className={styles.tools}>
+          {canSpeak && (
+            <button type="button" className={styles.textButton} onClick={() => speak(stepSpeech(step, revealed, picked?.option.feedback))}>
+              Read aloud
+            </button>
+          )}
+          {step.kind !== "end" && (
+            <button type="button" className={styles.textButton} onClick={advance}>
+              Skip this step
+            </button>
+          )}
+          <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
+            Change route
+          </button>
+        </div>
+      </div>
+      <div className={styles.bar} aria-hidden="true">
+        <span style={{ width: `${((index + 1) / total) * 100}%` }} />
+      </div>
+
+      <h2 id="session-step" ref={heading} tabIndex={-1} className={styles.stepTitle}>
+        {step.title}
+      </h2>
+
+      <StepBody
+        step={step}
+        picked={picked}
+        revealed={revealed}
+        onPick={setPicked}
+        onReveal={() => setRevealed(true)}
+        onNext={advance}
+      />
+
+      {step.kind === "end" && (
+        <>
+          {step.links && step.links.length > 0 && (
+            <div className={styles.actions}>
+              {/* Plain links keep next/link's router code out of this page's bundle (TBT budget). */}
+              {step.links.map((link, i) => (
+                <a key={link.href} className={`button ${i === 0 ? "button-primary" : "button-secondary"}`} href={link.href}>
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          )}
+          <div className={styles.actions}>
+            <button type="button" className={styles.textButton} onClick={() => chooseRoute(route)}>
+              Play this route again
+            </button>
+            <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
+              Try another route
+            </button>
+          </div>
+          <TrackSession sessionId={sessionId} />
+        </>
+      )}
+    </section>
+  );
+}
+
+function StepBody({
+  step,
+  picked,
+  revealed,
+  onPick,
+  onReveal,
+  onNext,
+}: {
+  step: Step;
+  picked: Picked;
+  revealed: boolean;
+  onPick: (value: Picked) => void;
+  onReveal: () => void;
+  onNext: () => void;
+}) {
+  const group = useRef<HTMLDivElement>(null);
+
+  if (step.kind === "read" || step.kind === "end") {
+    return (
+      <>
+        {step.body.map((line) => (
+          <p key={line} className={styles.text}>
+            {line}
+          </p>
+        ))}
+        {step.kind === "read" && step.cards && <Cards cards={step.cards} />}
+        {step.kind === "read" && step.tells && <Tells />}
+        {step.kind === "read" && (
+          <div className={styles.actions}>
+            <button type="button" className="button button-primary" onClick={onNext}>
+              Continue
+            </button>
+          </div>
+        )}
+      </>
+    );
+  }
+
+  if (step.kind === "say") {
+    return (
+      <>
+        <p className={styles.text}>{step.prompt}</p>
+        <div aria-live="polite" className={styles.live}>
+          {revealed && (
+            <div className={`${styles.feedback} ${styles.next}`}>
+              {step.example.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className={styles.actions}>
+          {revealed ? (
+            <button type="button" className="button button-primary" onClick={onNext}>
+              Continue
+            </button>
+          ) : (
+            <button type="button" className="button button-primary" onClick={onReveal}>
+              We said it. Show an example
+            </button>
+          )}
+        </div>
+      </>
+    );
+  }
+
+  const options = step.kind === "choice" ? step.options : step.contacts;
+  const resolved = picked?.option.outcome === "next";
+  const after = step.kind === "contacts" ? step.after ?? [] : [];
+
+  function retry() {
+    onPick(null);
+    // Put focus back on the choices, so keyboard and screen-reader users land where they try again.
+    requestAnimationFrame(() => group.current?.querySelector("button")?.focus());
+  }
+
+  return (
+    <>
+      {step.lead && <p className={styles.text}>{step.lead}</p>}
+      {step.kind === "choice" && step.message && (
+        <figure className={styles.message}>
+          <figcaption className={styles.messageFrom}>
+            <span className={styles.srOnly}>Made up: </span>
+            {step.message.from}
+          </figcaption>
+          <blockquote className={styles.bubble}>{step.message.text}</blockquote>
+        </figure>
+      )}
+      {step.kind === "choice" && step.cards && <Cards cards={step.cards} />}
+
+      <div
+        ref={group}
+        role="group"
+        aria-label={step.kind === "contacts" ? "Contacts" : "What do you do?"}
+        className={step.kind === "contacts" ? styles.contacts : styles.options}
+      >
+        {options.map((option) => (
+          <button
+            key={option.label}
+            type="button"
+            className={step.kind === "contacts" ? styles.contact : styles.option}
+            aria-pressed={picked?.label === option.label}
+            disabled={resolved && picked?.label !== option.label}
+            onClick={() => onPick({ label: option.label, option })}
+          >
+            {step.kind === "contacts" && (
+              <span className={styles.avatar} aria-hidden="true">
+                {option.label.charAt(0)}
+              </span>
+            )}
+            <span>{option.label}</span>
+          </button>
+        ))}
+      </div>
+
+      <div aria-live="polite" className={styles.live}>
+        {picked && (
+          <div className={`${styles.feedback} ${styles[picked.option.outcome]}`}>
+            <p>{picked.option.feedback}</p>
+            {resolved && after.length > 0 && (
+              <ul className={styles.after}>
+                {after.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div className={styles.actions}>
+        {picked?.option.outcome === "retry" && (
+          <button type="button" className="button button-secondary" onClick={retry}>
+            Rewind and try again
+          </button>
+        )}
+        {resolved && (
+          <button type="button" className="button button-primary" onClick={onNext}>
+            Continue
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
+
+function Cards({ cards }: { cards: Message[] }) {
+  return (
+    <ul className={styles.cards} aria-label="Made-up sources to check">
+      {cards.map((card) => (
+        <li key={card.from + card.text} className={styles.card}>
+          <span className={styles.cardFrom}>{card.from}</span>
+          <span>{card.text}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Simple drawn pictures for the four tells, so younger children can point to them. Decorative: the words carry it. */
+const TELL_ICONS: Record<string, React.ReactNode> = {
+  Trouble: <path d="M24 6 L44 40 H4 Z M24 18 V28 M24 33 V34" />,
+  "A deadline": (
+    <>
+      <circle cx="24" cy="26" r="16" />
+      <path d="M24 16 V26 L31 31 M18 6 H30" />
+    </>
+  ),
+  "A secret": (
+    <>
+      <rect x="10" y="22" width="28" height="20" rx="4" />
+      <path d="M16 22 V16 A8 8 0 0 1 32 16 V22 M24 30 V34" />
+    </>
+  ),
+  "An ask": (
+    <>
+      <path d="M8 30 H18 L26 24 C29 22 32 25 29 28 L24 32 H32 L40 26 C42 25 44 28 42 30 L32 38 H8" />
+      <circle cx="30" cy="12" r="6" />
+    </>
+  ),
+};
+
+function Tells() {
+  return (
+    <ul className={styles.tells} aria-label="Four things to look out for">
+      {TELLS.map((tell) => (
+        <li key={tell.name} className={styles.tell}>
+          <svg className={styles.tellIcon} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            {TELL_ICONS[tell.name]}
+          </svg>
+          <strong>{tell.name}</strong>
+          <span>{tell.note}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}

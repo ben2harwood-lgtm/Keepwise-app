@@ -15,7 +15,7 @@ function routeExists(href: string): boolean {
 }
 
 describe("free guides", () => {
-  it("has the five priority sale guides", () => {
+  it("has the priority sale guides", () => {
     for (const slug of ["first-iphone", "first-android", "hi-mum-texts", "parcel-texts", "ai-and-schoolwork"]) {
       expect(getGuide(slug), slug).toBeDefined();
     }
