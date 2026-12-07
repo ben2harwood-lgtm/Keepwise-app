@@ -22,12 +22,47 @@ describe("topic areas (KW-AG-101)", () => {
 
   it("makes no safety, protection, guarantee or detection claims", () => {
     for (const a of AREAS) {
-      const text = [a.name, a.line, ...a.items].join(" ");
+      const text = [
+        a.name, a.line, a.aiAge, a.pillar, ...a.items, ...(a.planned ?? []),
+        ...(a.free ?? []).flatMap((f) => [f.label, f.note]),
+      ].join(" ");
       expect(text, a.slug).not.toMatch(/\b(safe|safer|protected|guarantee|guaranteed|detects)\b/i);
     }
   });
 
   it("lists only the review-cleared online harms topics", () => {
     expect(getArea("online-harms")?.items).toEqual(["Cyberbullying", "Online challenges", "Livestreaming", "Doxxing"]);
+  });
+});
+
+describe("AI-age follow-up", () => {
+  const PILLARS = ["Spot the fakes", "Set up right and live well", "Grow up AI-wise and online-wise"];
+  const routeExists = (href: string) => {
+    const m = /^\/apps\/([a-z0-9-]+)$/.exec(href);
+    if (m) return existsSync(join(ROOT, "content/platforms", `${m[1]}.mdx`));
+    return existsSync(join(ROOT, "app", href.slice(1), "page.tsx"));
+  };
+
+  it("gives every area a pillar and an AI-age line with no statistics", () => {
+    for (const a of AREAS) {
+      expect(PILLARS, a.slug).toContain(a.pillar);
+      expect(a.aiAge.length, a.slug).toBeGreaterThan(40);
+      expect(a.aiAge, a.slug).not.toMatch(/\d/);
+    }
+  });
+
+  it("links only items that exist, to public pages that exist", () => {
+    for (const a of AREAS) {
+      for (const [item, href] of Object.entries(a.links ?? {})) {
+        expect(a.items, `${a.slug}: ${item}`).toContain(item);
+        expect(routeExists(href), `${a.slug} -> ${href}`).toBe(true);
+      }
+      for (const f of a.free ?? []) expect(routeExists(f.href), `${a.slug} -> ${f.href}`).toBe(true);
+    }
+  });
+
+  it("never links into the member library, pricing or checkout", () => {
+    const hrefs = AREAS.flatMap((a) => [...Object.values(a.links ?? {}), ...(a.free ?? []).map((f) => f.href)]);
+    for (const h of hrefs) expect(h).not.toMatch(/^\/(library|pricing|checkout|account)/);
   });
 });

@@ -90,3 +90,53 @@
 .back a {
   color: var(--kw-color-link);
 }
+
+/* AI-age follow-up: area kicker, AI-age note, Planned line */
+
+.kicker {
+  margin: 0 0 var(--kw-space-3);
+  font-size: var(--kw-text-small);
+  font-weight: 600;
+}
+
+.kicker a {
+  color: var(--kw-color-link);
+}
+
+.aiAge {
+  padding: var(--kw-space-5);
+  border-left: 4px solid var(--kw-color-accent);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface);
+}
+
+.aiAge p {
+  margin: 0;
+  max-width: var(--kw-measure-text);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-body-lg);
+  line-height: var(--kw-leading-body);
+}
+
+.label {
+  margin: 0 0 var(--kw-space-2);
+  color: var(--kw-color-highlight);
+  font-size: var(--kw-text-caption);
+  font-weight: 700;
+  line-height: var(--kw-leading-title);
+}
+
+.h2 {
+  margin: 0 0 var(--kw-space-3);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-title-3);
+  line-height: var(--kw-leading-title);
+  letter-spacing: var(--kw-tracking-title);
+}
+
+.plannedLine {
+  margin: 0;
+  color: var(--kw-color-text);
+  font-size: var(--kw-text-body);
+  line-height: var(--kw-leading-body);
+}

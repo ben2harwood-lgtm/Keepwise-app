@@ -163,3 +163,100 @@
     transition: none;
   }
 }
+
+/* AI-age follow-up: pillar kicker, AI-age note, free pages, Planned tags */
+
+.kicker {
+  margin: 0 0 var(--kw-space-3);
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+  font-weight: 600;
+}
+
+.aiAge {
+  padding: var(--kw-space-5);
+  border-left: 4px solid var(--kw-color-accent);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface);
+}
+
+.aiAge p {
+  margin: 0;
+  max-width: var(--kw-measure-text);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-body-lg);
+  line-height: var(--kw-leading-body);
+}
+
+.label {
+  margin: 0 0 var(--kw-space-2);
+  color: var(--kw-color-highlight);
+  font-size: var(--kw-text-caption);
+  font-weight: 700;
+  line-height: var(--kw-leading-title);
+}
+
+.itemLink {
+  color: var(--kw-color-link);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--kw-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: var(--kw-space-2);
+  min-width: 0;
+  padding: var(--kw-space-5);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-color-surface);
+}
+
+.cardLink {
+  color: var(--kw-color-link);
+  font-size: var(--kw-text-title-3);
+  font-weight: 650;
+  line-height: var(--kw-leading-title);
+}
+
+.cardNote {
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-body);
+  line-height: var(--kw-leading-body);
+}
+
+.plannedList {
+  display: grid;
+  gap: var(--kw-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--kw-color-text);
+  font-size: var(--kw-text-body);
+  line-height: var(--kw-leading-body);
+}
+
+.plannedList li {
+  min-width: 0;
+}
+
+.planned {
+  display: inline-block;
+  margin-right: var(--kw-space-2);
+  padding: 0 var(--kw-space-2);
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-pill);
+  background: var(--kw-color-info-soft);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-caption);
+  font-weight: 700;
+  line-height: 1.6;
+  vertical-align: 0.1em;
+}
