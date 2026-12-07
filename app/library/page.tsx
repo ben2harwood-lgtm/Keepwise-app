@@ -195,6 +195,14 @@ async function MemberHome() {
         </p>}
         <RefundRequest purchase={refund} />
 
+        <section className={styles.featured} aria-labelledby="household-heading" data-household-entry>
+          <div>
+            <h2 id="household-heading">Your household map</h2>
+            <p>Three questions draw your household: each person, their devices, apps and AI tools. Then you get this week’s three actions, kept current as things change.</p>
+            <Link className={`button button-primary ${styles.sample}`} href="/library/household">Open your household</Link>
+          </div>
+        </section>
+
         <section className={styles.featured} aria-labelledby="first-phone-heading">
           <div>
             <h2 id="first-phone-heading">Setting up a first phone?</h2>

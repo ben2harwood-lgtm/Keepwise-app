@@ -1,0 +1,237 @@
+"use client";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  ACCOUNTS, AGE_BANDS, AGE_BAND_LABELS, AI_TOOLS, APPS, APP_LABELS, DEVICES, RELATIONS, RELATIONS_FOR, SHARED, keys,
+  type AgeBand, type Relation, type Role,
+} from "../../lib/household/catalogue";
+import { buildPlan, type PlannedAction } from "../../lib/household/plan";
+import {
+  addDays, addPerson, markDone, nextPersonId, personLabel, removePerson, setLater, toggleIn, undoDone, updatePerson,
+  type HouseholdMap, type Link, type Person,
+} from "../../lib/household/state";
+import { Chips, formatDay } from "./parts";
+import styles from "./household.module.css";
+
+type Save = (next: HouseholdMap | null) => boolean;
+type Apply = (next: HouseholdMap) => unknown;
+
+export function MapHome({ map, today, justMade, save }: { map: HouseholdMap; today: string; justMade: boolean; save: Save }) {
+  const plan = buildPlan(map, today);
+  const [editing, setEditing] = useState<Person["id"] | null>(null);
+  const [firstDone, setFirstDone] = useState(false);
+  const [clearing, setClearing] = useState(false);
+  const top = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (justMade) top.current?.focus(); }, [justMade]);
+
+  const devices = map.people.reduce((n, p) => n + p.devices.length, 0);
+  const ai = map.people.reduce((n, p) => n + p.ai.length, 0);
+  const first = plan.thisWeek.find((a) => a.answer) ?? plan.thisWeek[0];
+  const showFirst = justMade && first && !firstDone;
+  const openFor = (id: Person["id"]) => plan.actions.filter((a) => a.people.includes(id) && a.status !== "done" && a.status !== "later").length;
+  const act = (action: PlannedAction, next: HouseholdMap) => { if (save(next) && justMade && action.key === first?.key) setFirstDone(true); };
+
+  return <>
+    <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="household-summary">
+      <h2 id="household-summary" className={styles.h2} ref={top} tabIndex={-1}>{justMade ? "Your household, whole" : "Your household"}</h2>
+      <ul className={styles.stats}>
+        <li><strong>{map.people.length}</strong> {map.people.length === 1 ? "person" : "people"}</li>
+        <li><strong>{devices}</strong> {devices === 1 ? "device" : "devices"}</li>
+        <li><strong>{ai}</strong> AI {ai === 1 ? "tool" : "tools"}</li>
+        <li><strong>{plan.done}/{plan.total}</strong> actions done</li>
+      </ul>
+      <p className={styles.small} style={{ marginBottom: 0 }}>Kept in this browser only. Nothing on this page is sent to KeepWise.</p>
+    </section>
+
+    {showFirst && <section className={styles.glass} aria-labelledby="first-action">
+      <h2 id="first-action" className={styles.h2}>Do one thing now</h2>
+      <p className={styles.muted}>It takes about {first.minutes} {first.minutes === 1 ? "minute" : "minutes"}. Everything else waits in your plan.</p>
+      <ActionCard map={map} action={first} today={today} save={(next) => act(first, next)} />
+    </section>}
+    {justMade && firstDone && <p className={styles.celebrate} role="status">Done. That’s the first thing in your household plan, finished today.</p>}
+
+    <section aria-labelledby="this-week">
+      <h2 id="this-week" className={styles.h2}>This week</h2>
+      {plan.thisWeek.length === 0
+        ? <p>Nothing is due this week. {plan.comingUp[0] ? `Next look: ${plan.comingUp[0].title}, on ${formatDay(plan.comingUp[0].reviewOn!)}.` : ""}</p>
+        : <ol className={styles.week}>{plan.thisWeek.filter((a) => !(showFirst && a.key === first.key)).map((action) => <li key={action.key}>
+          <ActionCard map={map} action={action} today={today} save={(next) => act(action, next)} />
+        </li>)}</ol>}
+    </section>
+
+    <section aria-labelledby="the-map">
+      <h2 id="the-map" className={styles.h2}>The map</h2>
+      <ul className={styles.map}>
+        {map.people.map((person) => <li key={person.id} className={`${styles.glass} ${styles.person}`}>
+          <PersonCard map={map} person={person} open={openFor(person.id)} editing={editing === person.id}
+            onEdit={() => setEditing(editing === person.id ? null : person.id)} save={save} today={today} />
+        </li>)}
+      </ul>
+      <div className={`${styles.actions} ${styles.noPrint}`}>
+        {(["adult", "child", "older"] as const).map((role) => <button key={role} type="button" className={`button button-secondary ${styles.button}`}
+          disabled={!nextPersonId(map)} onClick={() => { const next = addPerson(map, role, today); if (save(next)) setEditing(next.people[next.people.length - 1].id); }}>
+          {role === "adult" ? "Add an adult" : role === "child" ? "Add a child" : "Add an older relative"}
+        </button>)}
+      </div>
+      <div className={styles.glass} style={{ marginTop: "var(--kw-space-4)" }}>
+        <Chips label="Shared at home" options={keys(SHARED)} labels={SHARED} selected={map.shared}
+          onToggle={(s) => save({ ...map, shared: toggleIn(map.shared, s) })} />
+      </div>
+    </section>
+
+    <section className={styles.glass} aria-labelledby="unlocks">
+      <h2 id="unlocks" className={styles.h2}>Which account unlocks which</h2>
+      <p className={styles.muted}>Each person’s main account opens their email, photos and backups. This is who can get them back in.</p>
+      <ul className={styles.list}>{map.people.map((person) => <li key={person.id}>
+        <span>{personLabel(map, person)}: {person.account === "unsure" ? "main account not noted yet" : ACCOUNTS[person.account]}</span>
+        <span className={styles.muted}>{person.account === "none" || person.account === "unsure" ? "" : recoveryWords(map, person.recovery)}</span>
+      </li>)}</ul>
+    </section>
+
+    <section aria-labelledby="whole-plan">
+      <h2 id="whole-plan" className={styles.h2}>Your whole plan</h2>
+      <PlanList title="Still to do" map={map} today={today} save={save} items={plan.actions.filter((a) => a.status !== "done" && a.status !== "later")} />
+      <PlanList title="Set aside for now" map={map} today={today} save={save} items={plan.actions.filter((a) => a.status === "later")} />
+      <PlanList title="Done" map={map} today={today} save={save} items={plan.actions.filter((a) => a.status === "done")} />
+    </section>
+
+    <section className={styles.noPrint} aria-labelledby="clear-map">
+      <h2 id="clear-map" className={styles.h3}>Start again</h2>
+      {!clearing ? <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearing(true)}>Clear the map from this browser</button>
+        : <div className={styles.row}>
+          <span>This removes the map and its done marks from this browser. Download your household first if you want a copy.</span>
+          <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { save(null); setClearing(false); }}>Clear the map</button>
+          <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearing(false)}>Keep it</button>
+        </div>}
+    </section>
+  </>;
+}
+
+function recoveryWords(map: HouseholdMap, link: Link): string {
+  if (link === "self") return "Gets back in with their own phone or email";
+  if (link === "unsure" || link === "outside") return "Recovery not checked yet";
+  const helper = map.people.find((p) => p.id === link);
+  return helper ? `Gets back in through ${personLabel(map, helper)}` : "Recovery not checked yet";
+}
+
+function linkOptions(map: HouseholdMap, person: Person, field: "recovery" | "checksWith"): [Link, string][] {
+  const others = map.people.filter((p) => p.id !== person.id).map((p) => [p.id, personLabel(map, p)] as [Link, string]);
+  return field === "recovery"
+    ? [["unsure", "Not checked yet"], ["self", person.role === "you" ? "My own phone or email" : "Their own phone or email"], ...others]
+    : [["unsure", "Not decided yet"], ...others, ["outside", "Someone outside the household"]];
+}
+
+function AnswerSelect({ map, person, field, save }: { map: HouseholdMap; person: Person; field: "recovery" | "checksWith" | "account"; save: Apply }) {
+  const label = field === "account" ? "Main account" : field === "recovery" ? "Who can get them back in" : "Checks with";
+  const options: [string, string][] = field === "account" ? keys(ACCOUNTS).map((a) => [a, ACCOUNTS[a]]) : linkOptions(map, person, field);
+  return <label className={styles.field}>{label}
+    <select className={styles.select} value={person[field]} onChange={(e) => save(updatePerson(map, person.id, { [field]: e.target.value } as Partial<Person>))}>
+      {options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+    </select>
+  </label>;
+}
+
+function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: PlannedAction; today: string; save: Apply }) {
+  const person = action.answer && map.people.find((p) => p.id === action.answer!.person);
+  return <article className={styles.task}>
+    <div className={styles.taskHead}>
+      <h3 className={styles.h3}>{action.title}</h3>
+      <span className={styles.small}>
+        {action.status === "recheck" && <span className={`${styles.tag} ${styles.tagDue}`}>Time to look again</span>}
+        {action.status === "updated" && <span className={`${styles.tag} ${styles.tagDue}`}>Guidance updated</span>}{" "}
+        About {action.minutes} min
+      </span>
+    </div>
+    <p style={{ margin: 0 }}>{action.why}</p>
+    <ol className={styles.steps}>{action.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+    {action.link && <p style={{ margin: 0 }}><a href={action.link.href}>{action.link.label}</a></p>}
+    <div className={`${styles.row} ${styles.noPrint}`}>
+      {person ? <AnswerSelect map={map} person={person} field={action.answer!.field} save={save} />
+        : <button type="button" className={`button button-primary ${styles.button}`} onClick={() => save(markDone(map, action.key, action.v, today))}>Mark done</button>}
+      <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(setLater(map, action.key, addDays(today, 7)))}>Not this week</button>
+    </div>
+  </article>;
+}
+
+function PlanList({ title, items, map, today, save, open }: { title: string; items: PlannedAction[]; map: HouseholdMap; today: string; save: Save; open?: boolean }) {
+  if (!items.length) return null;
+  return <details className={styles.glass} open={open} style={{ marginTop: "var(--kw-space-3)" }}>
+    <summary><strong>{title}</strong> ({items.length})</summary>
+    <ul className={styles.list}>{items.map((a) => <li key={a.key}>
+      <span>{a.link ? <a href={a.link.href}>{a.title}</a> : a.title}{" "}
+        <span className={styles.muted}>
+          {a.status === "done" && `· done ${formatDay(a.doneOn!)}, look again ${formatDay(a.reviewOn!)}`}
+          {a.status === "later" && `· back on ${formatDay(a.laterUntil!)}`}
+          {a.status === "recheck" && "· time to look again"}
+          {a.status === "updated" && "· guidance updated since you did it"}
+          {a.answer && a.status === "open" && "· answer it on the map"}
+        </span>
+      </span>
+      <span className={styles.noPrint}>
+        {a.status === "done" && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(undoDone(map, a.key))}>Undo</button>}
+        {a.status === "later" && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(setLater(map, a.key, null))}>Bring back</button>}
+        {(a.status === "open" || a.status === "recheck" || a.status === "updated") && !a.answer &&
+          <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(markDone(map, a.key, a.v, today))}>Mark done</button>}
+      </span>
+    </li>)}</ul>
+  </details>;
+}
+
+function PersonCard({ map, person, open, editing, onEdit, save, today }: {
+  map: HouseholdMap; person: Person; open: number; editing: boolean; onEdit: () => void; save: Save; today: string;
+}) {
+  const label = personLabel(map, person);
+  const set = (change: Partial<Person>) => save(updatePerson(map, person.id, change));
+  const checks = person.checksWith === "unsure" ? "Not decided yet" : person.checksWith === "outside" ? "Someone outside the household"
+    : personLabel(map, map.people.find((p) => p.id === person.checksWith)!);
+  const bandDue = person.role === "child" && person.bandOn && addDays(person.bandOn, 365) <= today;
+  return <>
+    <div className={styles.personHead}>
+      <span className={styles.avatar} aria-hidden="true">{label.replace(/[^A-Z0-9]/g, "").slice(0, 2) || label[0]}</span>
+      <div>
+        <h3 className={styles.h3}>{label}</h3>
+        {person.ageBand && <span className={styles.small}>Age {AGE_BAND_LABELS[person.ageBand]}</span>}
+      </div>
+    </div>
+    {!editing ? <>
+      <Tags items={person.devices.map((d) => DEVICES[d])} apps={person.apps.map((a) => APPS[a].label)} ai={person.ai.map((t) => AI_TOOLS[t])} />
+      <p className={styles.line}>Main account: {ACCOUNTS[person.account]}</p>
+      {person.account !== "none" && person.account !== "unsure" && <p className={styles.line}>{recoveryWords(map, person.recovery)}</p>}
+      <p className={styles.line}>Checks with: {checks}</p>
+      {bandDue && <p className={styles.line}><span className={`${styles.tag} ${styles.tagDue}`}>Is the age band still right?</span></p>}
+      {open > 0 ? <p className={styles.open} style={{ margin: 0 }}>{open} {open === 1 ? "action" : "actions"} to do</p> : <p className={styles.line}><span className={`${styles.tag} ${styles.tagDone}`}>All done for now</span></p>}
+    </> : <div>
+      {person.role === "child" && <label className={styles.field}>Age band
+        <select className={styles.select} value={person.ageBand} onChange={(e) => set({ ageBand: e.target.value as AgeBand, bandOn: today })}>
+          {AGE_BANDS.map((b) => <option key={b} value={b}>{AGE_BAND_LABELS[b]}</option>)}
+        </select></label>}
+      {(person.role === "adult" || person.role === "older") && <label className={styles.field}>Shown as
+        <select className={styles.select} value={person.relation} onChange={(e) => set({ relation: e.target.value as Relation })}>
+          {RELATIONS_FOR[person.role as Exclude<Role, "you" | "child">].map((r) => <option key={r} value={r}>{RELATIONS[r]}</option>)}
+        </select></label>}
+      <Chips label="Devices" options={keys(DEVICES)} labels={DEVICES} selected={person.devices} onToggle={(d) => set({ devices: toggleIn(person.devices, d) })} />
+      <Chips label="Apps and games" options={keys(APPS)} labels={APP_LABELS} selected={person.apps} onToggle={(a) => set({ apps: toggleIn(person.apps, a) })} />
+      <Chips label="AI tools" options={keys(AI_TOOLS)} labels={AI_TOOLS} selected={person.ai} onToggle={(t) => set({ ai: toggleIn(person.ai, t) })} />
+      <div className={styles.fields}>
+        <AnswerSelect map={map} person={person} field="account" save={save} />
+        {person.account !== "none" && person.account !== "unsure" && <AnswerSelect map={map} person={person} field="recovery" save={save} />}
+        <AnswerSelect map={map} person={person} field="checksWith" save={save} />
+      </div>
+      {person.role === "child" && person.bandOn && addDays(person.bandOn, 365) <= today &&
+        <p className={styles.small}>Choosing the age band again confirms it for another year.</p>}
+    </div>}
+    <div className={`${styles.row} ${styles.noPrint}`}>
+      <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={editing} onClick={onEdit}>{editing ? "Done editing" : person.role === "you" ? "Edit your details" : `Edit ${label}`}</button>
+      {editing && person.role !== "you" && <button type="button" className={`button button-secondary ${styles.button}`}
+        onClick={() => save(removePerson(map, person.id))}>Remove from the map</button>}
+    </div>
+  </>;
+}
+
+function Tags({ items, apps, ai }: { items: string[]; apps: string[]; ai: string[] }) {
+  if (!items.length && !apps.length && !ai.length) return <p className={`${styles.line} ${styles.muted}`}>Nothing added yet</p>;
+  return <ul className={styles.chips} aria-label="Devices, apps and AI tools">
+    {items.map((t) => <li key={t} className={styles.tag}>{t}</li>)}
+    {apps.map((t) => <li key={t} className={styles.tag}>{t}</li>)}
+    {ai.map((t) => <li key={t} className={`${styles.tag} ${styles.tagAi}`}>{t} <span className="visually-hidden">(AI tool)</span></li>)}
+  </ul>;
+}

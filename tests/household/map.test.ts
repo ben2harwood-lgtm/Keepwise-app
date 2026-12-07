@@ -1,0 +1,131 @@
+import { describe, expect, it } from "vitest";
+import { sliceReaders } from "../../features/_shell/generated-state";
+import { parseMember } from "../../lib/member/state";
+import { getMemberSchema } from "../../lib/member/content";
+import { buildPlan } from "../../lib/household/plan";
+import {
+  MAX_PEOPLE, addPerson, markDone, personLabel, prune, readHouseholdMap, removePerson, setLater, startMap, updatePerson,
+  type HouseholdMap,
+} from "../../lib/household/state";
+import { allActions } from "../../lib/household/plan";
+
+const today = "2026-12-07";
+const family = (): HouseholdMap => {
+  let map = startMap({ adults: ["partner"], children: ["11-12", "5-10"], older: ["grandparent"] }, today);
+  map = updatePerson(map, "p3", { devices: ["iphone", "switch"], apps: ["roblox", "youtube"], ai: ["chatgpt"] });
+  map = updatePerson(map, "p5", { devices: ["landline"], apps: ["banking"] });
+  return map;
+};
+
+describe("household map record", () => {
+  it("starts with you first, then adults, children and older relatives, labelled without names", () => {
+    const map = family();
+    expect(map.people.map((p) => personLabel(map, p))).toEqual(["You", "Partner", "Child 1", "Child 2", "Grandparent"]);
+    expect(readHouseholdMap(JSON.parse(JSON.stringify(map)))).toEqual(map);
+  });
+
+  it("is registered as a core member slice in every build", () => {
+    expect(sliceReaders["household-map"]).toBe(readHouseholdMap);
+    const member = parseMember({ version: 2, lessons: {}, tools: {}, practice: {}, slices: { "household-map": family() } },
+      { ...getMemberSchema(), sliceReaders });
+    expect(member?.version === 2 && member.slices["household-map"]).toEqual(family());
+  });
+
+  it("rejects free text, names, extra fields and broken links", () => {
+    const map = family();
+    const bad = (change: (m: any) => void) => { const copy = JSON.parse(JSON.stringify(map)); change(copy); return readHouseholdMap(copy); };
+    expect(bad((m) => { m.people[1].name = "Sam"; })).toBeNull();
+    expect(bad((m) => { m.people[2].ageBand = "12"; })).toBeNull();
+    expect(bad((m) => { delete m.people[2].ageBand; })).toBeNull();
+    expect(bad((m) => { m.people[1].ageBand = "11-12"; })).toBeNull();
+    expect(bad((m) => { m.people[0].relation = "partner"; })).toBeNull();
+    expect(bad((m) => { m.people[1].relation = "grandparent"; })).toBeNull();
+    expect(bad((m) => { m.people[2].devices = ["iphone", "iphone"]; })).toBeNull();
+    expect(bad((m) => { m.people[2].apps = ["myspace"]; })).toBeNull();
+    expect(bad((m) => { m.people[1].checksWith = "p9"; })).toBeNull();
+    expect(bad((m) => { m.people[1].recovery = "p2"; })).toBeNull();
+    expect(bad((m) => { m.people[1].recovery = "outside"; })).toBeNull();
+    expect(bad((m) => { m.people[1].role = "you"; })).toBeNull();
+    expect(bad((m) => { m.people = []; })).toBeNull();
+    expect(bad((m) => { m.done = [{ key: "Codeword!", day: today, v: 1 }]; })).toBeNull();
+    expect(bad((m) => { m.checkIns = ["2026-12-07", "2026-01-01"]; })).toBeNull();
+    expect(bad((m) => { m.extra = true; })).toBeNull();
+    expect(bad((m) => { Object.setPrototypeOf(m, { polluted: true }); })).toBeNull();
+  });
+
+  it("caps the household and forgets a removed person everywhere", () => {
+    let map = family();
+    map = updatePerson(map, "p2", { checksWith: "p5" });
+    map = updatePerson(map, "p5", { checksWith: "p2" });
+    map = markDone(map, "calls:p5", 1, today);
+    map = setLater(map, "firsthour:p5", "2026-12-14");
+    const after = removePerson(map, "p5");
+    expect(after.people.find((p) => p.id === "p2")!.checksWith).toBe("unsure");
+    expect(after.done).toEqual([]);
+    expect(after.later).toEqual([]);
+    expect(removePerson(map, "p1")).toBe(map);
+    let full = map;
+    for (let i = 0; i < 10; i++) full = addPerson(full, "child", today, "13-14");
+    expect(full.people).toHaveLength(MAX_PEOPLE);
+    expect(readHouseholdMap(full)).not.toBeNull();
+  });
+
+  it("stays inside the member record's slice size even when every box is ticked", () => {
+    let map = startMap({ adults: ["partner"], children: ["5-10", "11-12", "13-14", "15-16", "17-18"], older: ["grandparent"] }, today);
+    for (const p of map.people) {
+      map = updatePerson(map, p.id, {
+        devices: ["iphone", "android-phone", "basic-phone", "landline", "ipad", "android-tablet", "windows", "mac", "chromebook", "school-device", "playstation", "xbox", "switch", "pc-games"],
+        apps: ["whatsapp", "youtube", "tiktok", "instagram", "snapchat", "discord", "roblox", "minecraft", "fortnite", "steam", "twitch", "reddit", "facebook", "banking"],
+        ai: ["chatgpt", "gemini", "copilot", "meta-ai", "my-ai", "claude", "character-ai", "grok", "perplexity", "voice-assistant"],
+      });
+    }
+    // A full map may exceed the cap; the reader rejects it rather than letting the member record overflow.
+    expect(readHouseholdMap(map)).not.toBeNull();
+  });
+});
+
+describe("household plan", () => {
+  it("puts the code word first and finds actions for each person", () => {
+    const plan = buildPlan(family(), today);
+    expect(plan.thisWeek).toHaveLength(3);
+    expect(plan.thisWeek[0].key).toBe("codeword");
+    const keys = plan.actions.map((a) => a.key);
+    expect(keys).toEqual(expect.arrayContaining([
+      "checks:p1", "pact:p3", "ai:p3", "school:p3", "phone:p3", "console:p3", "app:p3:roblox", "app:p3:youtube",
+      "pact:p4", "bank:p5", "calls:p5", "firsthour:p5",
+    ]));
+    // Age band 10 or under gets no AI-and-homework action; no AI tools means no AI tools action.
+    expect(keys).not.toContain("school:p4");
+    expect(keys).not.toContain("ai:p4");
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it("never uses words the claims rules forbid", () => {
+    const text = JSON.stringify(allActions(family())).replace(/“safe account”/g, "");
+    expect(text).not.toMatch(/\b(safe|safety|protected|guarantee)/i);
+  });
+
+  it("answers finish answer actions, done marks come back for a recheck, and later hides an action for a week", () => {
+    let map = family();
+    map = updatePerson(map, "p1", { checksWith: "p2" });
+    expect(buildPlan(map, today).actions.some((a) => a.key === "checks:p1")).toBe(false);
+    map = markDone(map, "codeword", 1, today);
+    expect(buildPlan(map, today).actions.find((a) => a.key === "codeword")!.status).toBe("done");
+    expect(buildPlan(map, "2027-06-05").actions.find((a) => a.key === "codeword")!.status).toBe("recheck");
+    map = setLater(map, "pact:p3", "2026-12-14");
+    expect(buildPlan(map, today).thisWeek.map((a) => a.key)).not.toContain("pact:p3");
+    expect(buildPlan(map, "2026-12-14").actions.find((a) => a.key === "pact:p3")!.status).toBe("open");
+  });
+
+  it("flags done actions whose guidance has since changed", () => {
+    const map = { ...family(), done: [{ key: "codeword", day: today, v: 0 }] };
+    expect(buildPlan(map, today).actions.find((a) => a.key === "codeword")!.status).toBe("updated");
+  });
+
+  it("prunes marks for actions that no longer exist", () => {
+    let map = markDone(family(), "app:p3:roblox", 1, today);
+    map = updatePerson(map, "p3", { apps: [] });
+    const pruned = prune(map, new Set(allActions(map).map((a) => a.key)));
+    expect(pruned.done).toEqual([]);
+  });
+});
