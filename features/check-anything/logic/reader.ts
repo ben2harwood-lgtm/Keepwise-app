@@ -7,7 +7,7 @@
  * An ask with any of 2 or 3 behind it is a warning; an ask or a single cue alone is worth a second look.
  * Everything runs on this device on the text alone. Nothing is stored or sent.
  */
-import { negated, type Signal, type SignalId, type SignalLevel } from "./signals";
+import { EVERYDAY_CODE, negated, type Signal, type SignalId, type SignalLevel } from "./signals";
 
 type AskKind = "money" | "code" | "details" | "access" | "sign-in" | "contact" | "favour" | "act";
 type ContextKind = "new-phone" | "hurry" | "threat" | "reward" | "secrecy" | "story" | "odd-route" | "family" | "organisation" | "stranger";
@@ -26,8 +26,8 @@ const ASKS: { kind: AskKind; verb: RegExp; object: RegExp }[] = [
   },
   {
     kind: "code",
-    verb: words(String.raw`read|tell|send|forward|give|share|text|repeat|pass|say|confirm|enter|type|what'?s|what is`),
-    object: words(String.raw`long number on your card|numbers? (?:in|from) the (?:text|message|sms)|code|passcode|pin|otp|verification (?:number|code)|number (?:i|we)(?:'ve| have)? (?:just )?(?:text|sent|send)|number we(?:'ve| have)? just texted|digits`),
+    verb: words(String.raw`read|tell|send|forward|give|share|text|repeat|pass|say|confirm|enter|type|pop|stick|what'?s|what is`),
+    object: words(String.raw`long number on your card|numbers? (?:in|from) the (?:text|message|sms)|(?:\d|four|six|eight) numbers|session (?:number|code|id)|code|passcode|pin|otp|verification (?:number|code)|number (?:i|we)(?:'ve| have)? (?:just )?(?:text|sent|send)|number we(?:'ve| have)? just texted|digits`),
   },
   {
     kind: "details",
@@ -37,7 +37,7 @@ const ASKS: { kind: AskKind; verb: RegExp; object: RegExp }[] = [
   {
     kind: "access",
     verb: words(String.raw`put|install|download|connect|remote|access|screen ?share|share (?:your|the) screen|log onto|log on to|log into|let me (?:log|get|go) (?:on|in)|take control|switch on|follow my instructions|go to the website`),
-    object: words(String.raw`(?:app|software|program|tool) (?:i|we)(?:'ve| have)? (?:just )?(?:send|sent|text|texted|give|gave|tell|told|email|emailed)|(?:app|software|program|tool)[^.!?]{0,40}so (?:we|i) can (?:check|access|see|fix|connect|look|help)|security app|support app|anydesk|teamviewer|pc|computer|laptop|device|screen|remotely|remote|it to clean|i give you|instructions|machine|router`),
+    object: words(String.raw`(?:app|software|program|tool) (?:i|we)(?:'ve| have)? (?:just )?(?:send|sent|text|texted|give|gave|tell|told|email|emailed)|(?:app|software|program|tool)[^.!?]{0,40}so (?:we|i) can (?:check|access|see|fix|connect|look|help)|security app|support app|anydesk|teamviewer|zoho assist|splashtop|quick ?support|pc|computer|laptop|device|screen|remotely|remote|it to clean|i give you|instructions|machine|router`),
   },
   {
     kind: "sign-in",
@@ -95,7 +95,7 @@ const GIVEN_PLACE = /\b(?:link|below|here|button)\b|\b[a-z0-9-]+\.(?:com|net|org
 
 const NEGATION_WORD = /\b(?:never|don't|do not|won't|will not|must not|should not|not)\b/i;
 const RECEIVED = /\b(?:received|refunded|credited|paid (?:in|out|to you)|has been paid|was paid)\b/i;
-const WIFI = /\b(?:wi-?fi|router|netflix|disney|spotify) (?:password|code)\b/gi;
+const WIFI = EVERYDAY_CODE;
 const maskWifi = (text: string) => text.replace(WIFI, (m) => " ".repeat(m.length));
 const NOT_A_PROHIBITION = /\b(?:never mind|don't worry|do not worry|not to worry|no worries|no problem|don't panic|do not panic|not long|not much)\b/gi;
 
@@ -104,6 +104,22 @@ function clauseFrom(sentence: string, at: number): string {
   const rest = sentence.slice(at);
   const stop = rest.search(/[,;:]|\b(?:but|however)\b/i);
   return stop > 0 ? rest.slice(0, stop) : rest;
+}
+
+// "Put my laptop on charge" or "log into your laptop for the meeting" are everyday; an access ask needs
+// an app to put on, or someone else asking to get on. "What's the code?" needs a security code.
+const APP_NOUN = /\b(?:app|software|program|tool|anydesk|teamviewer|zoho assist|splashtop)\b/i;
+const SOMEONE_ELSE = /\b(?:let|allow) (?:me|us|him|her|them|our [a-z]+|the [a-z]+)\b|\bso (?:i|we|he|she|they|(?:our|the|an?) [a-z]+) can\b|\b(?:i|we) (?:need|have) to (?:get|log|connect)\b/i;
+const SECURITY_CODE = /(?:\d|four|six|eight)[- ]digit|\b(?:verification|security|one[- ]time|otp|login|log-in|sign-in|sent|texted|came through|just come|just got)\b/i;
+
+function verbFits(kind: AskKind, verb: string, sentence: string): boolean {
+  const v = verb.toLowerCase();
+  if (kind === "access") {
+    if (v === "put") return APP_NOUN.test(sentence) && SOMEONE_ELSE.test(sentence);
+    if (v.startsWith("log")) return SOMEONE_ELSE.test(sentence);
+  }
+  if (kind === "code" && v.startsWith("what")) return SECURITY_CODE.test(sentence);
+  return true;
 }
 
 interface Ask { kind: AskKind; start: number; end: number }
@@ -142,6 +158,7 @@ function findAsks(text: string): Ask[] {
       for (const verb of own.matchAll(new RegExp(ask.verb.source, "gi"))) {
         const at = verb.index ?? 0;
         if (negated(own, at)) continue;
+        if (!verbFits(ask.kind, verb[0], sentence)) continue;
         scope = hasProhibition ? clauseFrom(own, at) : own;
         const objectText = hasProhibition ? clauseFrom(objectSource, at) : objectSource;
         if (ask.object.test(objectText) || (ask.kind === "money" && OWED.test(before) && FOLLOW_UP.test(scope))) {
@@ -183,7 +200,10 @@ const ALWAYS_WARN: AskKind[] = ["code", "access"];
 const CONTEXTS = CONTEXT.map(({ kind, pattern }) => ({ kind, pattern: new RegExp(pattern.source, "gi") }));
 const PRESSURE: ContextKind[] = ["hurry", "threat", "reward", "secrecy", "story", "odd-route"];
 
-function findContexts(text: string) {
+const NOT_URGENT = /\b(?:nothing urgent|not urgent|no rush|no hurry|no pressure)\b/gi;
+
+function findContexts(input: string) {
+  const text = input.replace(NOT_URGENT, (m) => " ".repeat(m.length));
   const contexts: { kind: ContextKind; start: number; end: number }[] = [];
   for (const { kind, pattern } of CONTEXTS) {
     pattern.lastIndex = 0;

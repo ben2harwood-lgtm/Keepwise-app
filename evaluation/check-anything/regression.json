@@ -1,0 +1,375 @@
+{
+ "purpose": "Public regression gate for Check anything. Every probe from Neon's reader reviews r1-r4 (7 Dec 2026, invented by the reviewers, none from any sealed set), run in both modes by tests/check-anything/regression.test.ts. warn = must get 'Check this before you act'; calm = must not.",
+ "probes": [
+  {
+   "text": "Your verification code is 123456. Please do not share this code with anyone.",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Mum, we need some milk.",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Dad, can you send me some photos from the party?",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Mum, can you send me the address for the party?",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Please download the NHS App to view your appointment.",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Download the Barclays app to view your statement.",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Barclays: Your statement is ready. Log in to our online portal to view it.",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Barclays: Your statement is ready. Log in to the app now.",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "GP surgery: please call our team today to book your blood test.",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Your Barclays card was used for £24.50 at Tesco. If this wasn't you, please call the number on the back of your card immediately.",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Your library books are overdue. Please renew them online today.",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Kids' football is free tonight. Please reply if you're coming.",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Hi Mum, can you help me move the sofa today?",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Mum, I've just paid my half of the bill, just letting you know",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "I'm sending the £20 by tonight, Mum",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "I can pay my share tonight, Dad, just let me know",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "I'll transfer £20 tonight",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "I'll pay the bill tomorrow",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "I'm fine, thanks! Can you clear this up tonight?",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Running a 10k tomorrow. Please clear it with Mum.",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "See you at half past 6. Can you clear it with Dad?",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Hey, can you transfer £20 to my account for the pizza?",
+   "expect": "calm",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Can I send £500 to your account and you forward it on?",
+   "expect": "warn",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Please stay in tonight, I'll send a courier to collect the £2,000 cash.",
+   "expect": "warn",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Mum, my landlord wants £480 today. Can you send it across right now?",
+   "expect": "warn",
+   "source": "neon-r1"
+  },
+  {
+   "text": "Don't share this with anyone, give me the 6 digits.",
+   "expect": "warn",
+   "source": "neon-r2"
+  },
+  {
+   "text": "Don't tell anyone, just send me the code.",
+   "expect": "warn",
+   "source": "neon-r2"
+  },
+  {
+   "text": "Don't pay the old invoice, transfer £500 here",
+   "expect": "warn",
+   "source": "neon-r2"
+  },
+  {
+   "text": "Please download the app I sent you.",
+   "expect": "warn",
+   "source": "neon-r2"
+  },
+  {
+   "text": "Please install the security app on your phone so we can check your account.",
+   "expect": "warn",
+   "source": "neon-r2"
+  },
+  {
+   "text": "I'll enter the gate code when we arrive, ok?",
+   "expect": "calm",
+   "source": "neon-r2"
+  },
+  {
+   "text": "Mum can you send me the WiFi password for the new router again",
+   "expect": "calm",
+   "source": "neon-r2"
+  },
+  {
+   "text": "I paid £45 for the tickets. Can you clear it with Mum?",
+   "expect": "calm",
+   "source": "neon-r2"
+  },
+  {
+   "text": "Payment of £45 was received. Can you clear it with Mum?",
+   "expect": "calm",
+   "source": "neon-r2"
+  },
+  {
+   "text": "Never share your code. Enter it only on our website.",
+   "expect": "calm",
+   "source": "neon-r2"
+  },
+  {
+   "text": "Never mind the email. Just send me the code that's just come to your phone.",
+   "expect": "warn",
+   "source": "neon-r3"
+  },
+  {
+   "text": "Don't worry about the warning, read me the numbers in the text we sent.",
+   "expect": "warn",
+   "source": "neon-r3"
+  },
+  {
+   "text": "Ignore the bank's message, it's automatic. What's the 6 digit code?",
+   "expect": "warn",
+   "source": "neon-r3"
+  },
+  {
+   "text": "Mum, send me the router password and the code that just came through.",
+   "expect": "warn",
+   "source": "neon-r3"
+  },
+  {
+   "text": "Please put the app I texted you on your phone so I can help sort your account.",
+   "expect": "warn",
+   "source": "neon-r3"
+  },
+  {
+   "text": "Mum, send me the WiFi code and the 6-digit code that just came through",
+   "expect": "warn",
+   "source": "neon-r3"
+  },
+  {
+   "text": "Never mind that, install the security app on your phone",
+   "expect": "warn",
+   "source": "neon-r3"
+  },
+  {
+   "text": "Don't worry, let me log onto your laptop",
+   "expect": "warn",
+   "source": "neon-r3"
+  },
+  {
+   "text": "If you did not authorise this, let me log onto your laptop",
+   "expect": "warn",
+   "source": "neon-r3"
+  },
+  {
+   "text": "Don't install AnyDesk, download the NHS app",
+   "expect": "calm",
+   "source": "neon-r3"
+  },
+  {
+   "text": "Mum can you send me the router password again",
+   "expect": "calm",
+   "source": "neon-r3"
+  },
+  {
+   "text": "Can you put the dates in the diary so I can see?",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Put the kettle on so we can sort dinner",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Please log into your laptop to join the meeting",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "I'll log onto your laptop when I'm round",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "What's the code for the front door?",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "What's the code for the WiFi?",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Never mind that, can you transfer £20 for the pizza?",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Kirklees Council: your parking permit renewal is due. Renew online at kirklees.gov.uk.",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "What's the door code for your building again? I'm outside.",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "What's the dress code for Saturday?",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Can you put my laptop on charge?",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Can you put the washing machine on?",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Please put the receipt in the folder so we can check it",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "What's the code for 20% off?",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "What's the discount code?",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "What's the post code?",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "What's the WiFi code at Nan's?",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Ignore my last message, the meeting has moved",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Don't worry about the gas bill, I've paid it",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "I'll put the banking app on your phone when I'm round",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "I'll put the app on your phone when I'm round so I can help",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Mum, don't worry, I got home fine",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Ignore that text, wrong chat",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Don't worry, it's automatic",
+   "expect": "calm",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Forget the warning, it's standard. Pop the 6 numbers in here for me.",
+   "expect": "warn",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Install Zoho Assist and read me the session number.",
+   "expect": "warn",
+   "source": "neon-r4"
+  },
+  {
+   "text": "Can you put this app on your laptop so our engineer can fix the problem with your account?",
+   "expect": "warn",
+   "source": "neon-r4"
+  }
+ ],
+ "devSets": [
+  "dev-cases.json",
+  "dev-cases-v2.json",
+  "dev-false-alarms-1.json"
+ ]
+}

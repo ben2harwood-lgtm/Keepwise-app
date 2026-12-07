@@ -4,7 +4,7 @@ import type { RequestCheckRelease } from "../../request-check/ui/release";
 import { presentMatches } from "../../request-check/ui/present-result";
 import { checkLinksInText, type LinkResult } from "./links";
 import { hasRiskContext, readStructure, SAFE_CALLBACK } from "./reader";
-import { findSignals, SELF_SUBJECT, type Signal } from "./signals";
+import { EVERYDAY_CODE, findSignals, SELF_SUBJECT, type Signal } from "./signals";
 
 /**
  * "Check anything" for message text and links. Runs entirely in the caller's memory: no storage, no network,
@@ -67,7 +67,7 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const merged = typeof text === "string" && text.length <= 16_000
     ? mergeSignals(findSignals(text), options.reader ? readStructure(text) : [])
     : [];
-  const signals = weighBareMoneyAsk(text, merged, linkCheck.links);
+  const signals = weighBareMoneyAsk(text, govUkOnly(merged, linkCheck.links), linkCheck.links);
   // The money ask was the only thing in the message, and it was a plain one.
   const bareMoneyOnly = signals !== merged;
 
@@ -76,7 +76,9 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const onlyLinks = result.uncertaintyReasons[0] === "insufficient-context" && links.length > 0;
   const incomplete = (textFailed && !onlyLinks) || linkCheck.truncated;
   // "I'll transfer the money tomorrow" is the writer acting, not asking.
-  const requests = (presented?.requests ?? []).filter((request) => !SELF_SUBJECT.test(text.slice(Math.max(0, request.start - 30), request.start)));
+  // A WiFi password or door code between family ("tell me your password for the wifi") is not a security code.
+  const requests = (presented?.requests ?? []).filter((request) => !SELF_SUBJECT.test(text.slice(Math.max(0, request.start - 30), request.start))
+    && !new RegExp(EVERYDAY_CODE.source, "i").test(text.slice(Math.max(0, request.start - 10), request.end + 25)));
   // A plain money ask was demoted; only the request-engine findings on that same money ask go with it.
   const demoted = bareMoneyOnly ? signals.find((signal) => signal.id === "asks-for-money") : undefined;
   const liveRequests = demoted ? requests.filter((r) => r.end <= demoted.start || r.start >= demoted.end) : requests;
@@ -146,4 +148,14 @@ function weighBareMoneyAsk(text: string, signals: Signal[], links: LinkResult[])
   // Payees, invoices and "pay it here" are business payments, where changed details do the damage.
   if (BUSINESS_PAYMENT.test(text)) return signals;
   return signals.map((signal) => (signal === money ? { ...signal, level: "check" } : signal));
+}
+
+/**
+ * Only public bodies can register gov.uk, nhs.uk and police.uk addresses. "Renew online at kirklees.gov.uk"
+ * is worth a second look, not a warning, when every place the message gives is one of those.
+ */
+const PUBLIC_SUFFIX = /(?:^|\.)(?:gov\.uk|nhs\.uk|police\.uk|parliament\.uk|mod\.uk|sch\.uk)$/i;
+function govUkOnly(signals: Signal[], links: LinkResult[]): Signal[] {
+  if (!links.length || !links.every((link) => link.host && PUBLIC_SUFFIX.test(link.host) && link.level !== "warning")) return signals;
+  return signals.map((signal) => (signal.id === "asks-to-log-in-or-pay-by-link" ? { ...signal, level: "check" } : signal));
 }
