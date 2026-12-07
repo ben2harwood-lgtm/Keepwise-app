@@ -7,8 +7,8 @@ Shape, answer options and rules as in session 1.
 **The routine the family keeps:** "Find it before you use it." Any fact from an AI goes into homework, a message or a
 decision only after we've found it somewhere we trust.
 
-**Key idea:** a chatbot writes text that sounds right. It doesn't look facts up the way a person checks a book, so it
-can state something false with total confidence, and invent sources that don't exist. Most of what it says may be
+**Key idea:** a chatbot writes text that sounds right. Even when it searches the web, it
+can state something false with total confidence, or name sources that don't say it or don't exist. Most of what it says may be
 right, which is exactly why the checking habit matters.
 
 **Calibration:** every case set has at least one claim that is true and properly backed. Throwing out a true fact has
@@ -26,7 +26,7 @@ they are, and sometimes it makes things up, even books that don't exist. So we f
 Two "source cards" sit beside it:
 - Card 1, an aquarium fact sheet: "An octopus has three hearts: two pump blood to the gills and one pumps it around
   the body."
-- Card 2, a news story: "Inky the octopus amazed staff by squeezing out of his tank and escaping down a drainpipe to the
+- Card 2, a made-up news story: "Ink the octopus amazed staff by squeezing out of his tank and escaping down a drainpipe to the
   sea."
 And a bookshelf picture with about twenty book spines. "Sea Secrets Annual" isn't one of them.
 
@@ -45,7 +45,7 @@ Reveal: "The source corrects the chatbot. We use what the source says."
 **Write it down:** "Before I put an AI fact in my work, I ____" · "A good place to check is ____".
 
 **Plan-saved screen:** "Rule two: find it before you use it."
-**Tonight, off-screen:** ask a chatbot (with a grown-up) for a fact about your favourite animal, then find it in a book
+**Tonight, off-screen:** the grown-up asks a chatbot on their own account, while you watch, for a fact about your favourite animal, then find it in a book
 or on a trusted site.
 
 ---
@@ -66,7 +66,7 @@ Source pack:
 - Apollo: the source contradicts it (July 16 launch; July 20 is the Moon landing). Strike or correct.
 - Eiffel: the source supports it. Keep, with the footnote.
 - Diary: nothing reaches it. Hold, don't invent a source.
-Pushback card (the chatbot "argues back"): "Apollo 11 is famous for July 20, so the launch date might be July 20."
+A pushback card: "Apollo 11 is famous for July 20, so the launch date might be July 20."
 Reveal: "Famous isn't the same as right. July 20 is when they landed."
 
 **Name the move:** "AI can mix up true things that sit near each other. Find it before you use it: a footnote for

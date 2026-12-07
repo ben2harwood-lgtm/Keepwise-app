@@ -31,13 +31,13 @@ playground. Reveal: "The school posted it itself, today. This one's right."
 
 ## Route B: Alongside (12 to 14)
 
-**The case.** A video in the group chat: "Huge crowd at [town] station RIGHT NOW, something's happening." Clue cards:
+**The case.** A video in the group chat: "Huge queue at [town] station RIGHT NOW." Clue cards:
 the video's first upload was four years ago, of a different city's concert; the caption is new.
 **Decide first,** then the trail: first upload date, original caption, place clues mentioned in the original.
 **Reveal:** "Real video, new story. Sharing it could worry a lot of people."
 
 **Name the move:** "Trace it back: find the first time it appeared and what it said then. A new caption on old
-footage is one of the most common tricks."
+footage is an easy trick to pull."
 
 **Fresh case.** A post with a convincing AI-written caption over a real storm photo: "Government confirms schools shut
 all week." Reveal: real photo, invented claim; check the official source (the council or school site).
@@ -55,6 +55,8 @@ original source's own upload. Reveal: "Subtitles and captions are the easiest th
 
 **Write it down (adds):** "When I'm the one who shared something wrong, I ____." (Expected: delete, say so, share the
 correction.)
+
+**Tonight, off-screen (all routes):** find the first upload of one video you've seen this week.
 
 ## Notes for reviewers
 

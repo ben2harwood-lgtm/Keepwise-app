@@ -12,7 +12,7 @@ this session reviews the nine routines and ends with the certificate.
 ## All routes (8 to 18; adult and child together, 20 to 30 minutes)
 
 **1. A mixed case set** (one quick case from each earlier session, at the route's level). The child decides each one
-and names the routine that settled it. Two of the cases are genuine; the child must let them through.
+and names the routine that settled it. Some cases are genuine. Letting them through counts as much as stopping the others.
 
 **2. Read back the routines.** The nine routines the family wrote, in their own words, shown one after another:
 1. The callback rule and our check question (session 1)
@@ -30,13 +30,14 @@ The family can change any of them. The child goes first.
 three months, or at the next birthday or new device).
 
 **4. The certificate.** Printable, one per family:
-> This records that the [family name] family completed "AI, Fakes & What to Trust" together and agreed their own
+> This records that [names typed by the family] completed "AI, Fakes & What to Trust" together and agreed their own
 > routines on [date]. It records completion, not a score or a measured skill.
 
 Rules for the certificate: no grades, percentages, "AI-ready", "certified" or "expert". The child's first name appears
 only if the family types it, and it is never sent to KeepWise.
 
-**5. Four weeks later:** a short rehearsal prompt with two new cases the family hasn't seen.
+**5. Four weeks later:** a short rehearsal prompt with two new cases the family hasn't seen. The family opts in to
+the reminder and chooses how it arrives (KW152 children's privacy assessment covers this).
 
 ## Notes for reviewers
 

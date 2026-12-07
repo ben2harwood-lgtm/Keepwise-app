@@ -48,8 +48,8 @@ isn't the test any more."
 Recovery lines: "Cover the logo and colours; read only the verbs and the deadline." "If the route came from inside the
 message, it is the same channel wearing a disguise."
 
-**Name the move:** "A code that arrives by text is a key to an account. No real friend or family member needs it.
-Check through the app, site or number you already have."
+**Name the move:** "A code that arrives by text is a key to an account. Never send a code because a message asked. If
+someone at home needs one, they can ask you face to face. Check through the app, site or number you already have."
 
 **Fresh case.** A gaming message: "Your account will be banned in 1 hour. Log in here to appeal." Reveal: ask (log in),
 deadline (1 hour), link from inside the message. Check in the game itself.
@@ -62,12 +62,14 @@ deadline (1 hour), link from inside the message. Check in the game itself.
 
 As Route B, plus: a job offer for "easy money": "Receive payments into your account and send them on; keep 10%."
 Reveal: the ask is the use of your bank account. "This is money muling. It can lead to a criminal record and a closed
-bank account." (Facts to be checked against a dated official source before publishing.)
+bank account. If you've already said yes, tell an adult or your bank now. Asking for help is the right move." (Facts to be checked against a dated official source before publishing.)
 Calibration case: a message from the teen's own bank app (inside the app, not a text) about a card payment they did
 make. Reveal: inside the real app is the right channel.
 
 **Write it down (adds):** "If money has already moved, I call ____ first." (Expected: the bank, on the number on the
 card, or 159 where the bank takes part.)
+
+**Tonight, off-screen (all routes):** adults show children where the real delivery and bank apps are on their phones.
 
 ## Notes for reviewers
 

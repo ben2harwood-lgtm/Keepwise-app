@@ -22,17 +22,18 @@ where it came from and whether anyone else trustworthy has it. "Can't tell yet" 
 too good to be true. So we don't decide by looking. We ask: who shared it first? Does anyone else we trust have it?"
 
 **The case.** A class "nature wall" with three empty frames, and four pictures:
-1. A giant shark next to a ferry, shared by an account called "AmazingSeaPics" and copied to three other sites.
+1. A whale the size of a ferry, shared by an account called "AmazingSeaPics" and copied to three other sites.
 2. A sunset that appears on three sites, but no one knows who took it.
 3. A mountain view so perfect it looks made, credited to a named photographer on a national park's own site.
 4. A picture of a robin, taken by the class teacher, in the school's own newsletter.
+5. A dragon picture the class made with an AI tool, labelled by the teacher.
 
 **Decide:** for each: put it on the wall · put it on the wall with a "made picture" sticker · leave it in the tray.
 
 **The trail.** One clue card per picture: who shared it first, where else it appears.
 Reveal: 1 leave in the tray (no trustworthy first source). 2 leave in the tray: "three sites is where it was copied
 to, not where it came from". 3 on the wall: "it looked too perfect, but it's real, and the park's site says who took
-it". 4 on the wall.
+it". 4 on the wall. 5 on the wall with the "made picture" sticker: it's made, and we say so.
 "Saying 'fake' to the mountain would have left a real photographer's picture off the wall."
 
 **Write it down:** "If I can't tell if a picture is real, I ____".
@@ -70,6 +71,8 @@ week, with a news outlet's logo pasted on. The teen checks whether that outlet's
 Reveal: a logo can be pasted on; the outlet's own channel is the check.
 
 **Write it down (adds):** "The two places I check before I believe a clip: ____".
+
+**Tonight, off-screen (all routes):** next time a surprising picture arrives, say "can't tell yet" out loud and hold it.
 
 ## Notes for reviewers
 

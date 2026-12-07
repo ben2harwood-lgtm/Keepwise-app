@@ -21,20 +21,23 @@ for asking."
 **The case.** Three moments: a message from an unknown name in a game asking to be friends; a pop-up saying "You won a
 tablet!"; a message from Grandma's usual number saying she's outside and her doorbell's broken.
 **Decide** for each: do it · ignore it · ask a grown-up. **Reveal:** the first two, ask; the third is Grandma's usual
-number and asks for nothing risky: go and check the door with a grown-up.
+number and asks for nothing risky: a grown-up goes to the door.
 
-**The adult's promise (read aloud by the adult):** "If you're ever unsure, you can ask me, and you won't be in trouble
+**The adult's promise (the adult may say, in their own words):** "If you're ever unsure, you can ask me, and you won't be in trouble
 for asking."
 
 **Write it down:** "The grown-ups I can ask, in order: 1 ____ 2 ____ 3 ____".
+
+**For every route:** "If the grown-up you'd ask is part of the worry, ask another adult you trust, like a teacher,
+or go to /emergency."
 
 ---
 
 ## Route B: Alongside (12 to 14)
 
-**The case.** A drill: five messages in ten minutes, one of which is a genuine urgent message from a parent's saved
+**The case.** A practice set: five messages, one of which is a genuine urgent message from a parent's saved
 number ("Running late, can you let yourself in? Key's in the usual place"). If the teen treats everything as a scam,
-the genuine one goes unanswered and the parent is left worrying. Reveal: "A plan that rejects everything isn't careful,
+the real message gets missed too. Reveal: "A plan that rejects everything isn't careful,
 it's broken."
 
 **Then:** three messages that can't be settled from the screen. The move each time: who would I ask, and how (in person,
@@ -56,6 +59,8 @@ As Route B, plus: the teen is the person being asked. A younger sibling or grand
 it, what does it ask, and how can we check on a number we already have?"
 
 **Write it down (adds):** "When someone asks me, I'll say ____."
+
+**Tonight, off-screen (all routes):** put the "who we ask" list where everyone can see it.
 
 ## Notes for reviewers
 

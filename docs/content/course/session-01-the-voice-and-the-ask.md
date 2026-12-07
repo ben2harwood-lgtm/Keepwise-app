@@ -42,26 +42,26 @@ an open hand (ask).
 
 **2. The case.** A picture of a tablet showing a message:
 > "Hi it's Grandma! I'm on a new phone. Can you tell me the number that just came up on Mum's phone? Quick, before it
-> goes. It's a surprise so don't tell Mum."
+> goes. It's a surprise so don't tell anyone."
 
 **3. Decide.** Child picks: tell Grandma the number · wait · ask a grown-up first.
 
 **4. The trail (adult and child together).** Tap each tell card that's in the message.
 - Clock: "Quick, before it goes."
-- Finger on lips: "Don't tell Mum."
+- Finger on lips: "Don't tell anyone."
 - Open hand: "the number that just came up."
-Reveal: "Three tells. Whoever it sounds like, we stop and ask a grown-up. A real Grandma won't mind."
+Reveal: "Three tells. Whoever it sounds like, we stop and ask a grown-up. Checking is always OK."
 
 **5. A fresh case.**
 > "Hi, it's Uncle Dev. Are you coming to the park on Saturday? Bring your bike!"
-Child picks again. Reveal: "No tells. No secret, no rush, nothing to give. Most messages are just fine, like this one."
+Child picks again. Reveal: "No tells. No secret, no rush, nothing to give. Plenty of messages are just ordinary, like this one."
 (The calibration case: a child who says "fake" to everything learns that has a cost too.)
 
 **6. Write it down.** Child and adult fill in, in their own words:
 - "If a message asks for a number, a password or money, I ____" (expected shape: stop and ask a grown-up)
 - "The grown-ups I can ask are ____"
 
-**Plan-saved screen:** "Your family plan has its first rule. A real person who loves you won't mind the check."
+**Plan-saved screen:** "Your family plan has its first rule. Checking is always OK. The people who care about you expect it."
 **Tonight, off-screen:** choose your family check question together. It takes two minutes.
 
 ---
@@ -69,13 +69,13 @@ Child picks again. Reveal: "No tells. No secret, no rush, nothing to give. Most 
 ## Route B: Alongside (ages 12 to 14, adult alongside, 20 to 25 minutes)
 
 **1. The case.** A phone screen, written transcript of a voice note:
-> "It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call your dad."
+> "It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call anyone."
 Label: "Voice note from: Mum (new number)".
 
 **2. Decide first.** Send the code · wait · check somewhere else. Child writes one line: why?
 
 **3. The trail.** Reveal the tells, each one named:
-- Deadline: "quickly". Secret: "don't call your dad". Ask: the banking code. Threat, implied: "I'm in trouble".
+- Deadline: "quickly". Secret: "don't call anyone". Ask: the banking code. Threat, implied: "I'm in trouble".
 - "Three tells. This is a script, whoever it sounds like."
 Then two more cards, stripped to their asks to show the same script in different costumes:
 - A DM: "hey it's me, new account, old one got hacked. Can you send money, it's urgent, don't message my old account."
@@ -88,20 +88,20 @@ already have: call back on the saved number, or ask face to face. Never use a nu
 
 **5. A fresh case.**
 > Gran texts: "Can you help me set up the photo app on Sunday?"
-Reveal: "No tells. Most messages are fine, and this one is." Then one harder fresh case:
-> A message from your coach's account: "Change of plan, training's at the other ground. Bring your kit money in
-> cash and give it to the new assistant, don't bother your parents with it."
-Reveal: "Two tells: a secret and an ask. Check with the coach on a number you already have, or a parent."
+Reveal: "No tells. Plenty of messages are ordinary, and this one is." Then one harder fresh case:
+> A message from your coach's account: "Change of plan, training's at the other ground. Pay the new assistant your
+> kit money in cash today."
+Reveal: "One tell: the ask, through a channel you can't check. Check with the coach on a number you already have, or a parent."
 
 **6. Write it down (child's own words, four short fields):**
 - **Pause:** what I do first when a message has a tell
 - **Second channel:** how I'd reach the real person (a saved number, face to face)
 - **Check question:** a question only the real person could answer (agreed at home; the family chooses whether to
-  write it down)
+  write it down). A check question only tells you who's asking. It never means you have to do what they ask.
 - **Never on one message:** money, codes and pictures never move because one message asked
 
-**Plan-saved screen:** "Plan saved: pause, second channel, check question. A real person who loves you won't mind
-the check."
+**Plan-saved screen:** "Plan saved: pause, second channel, check question. Checking is always OK. The people who
+care about you expect it."
 **Tonight, off-screen:** agree your family check question. It takes two minutes. The free family code word card
 (/code-word) helps.
 
@@ -126,7 +126,7 @@ photo or real details about you. None of that changes the check."
 
 **5. Fresh cases (teen sorts three, then explains one to the adult):**
 - Someone has made an account with your name and photos and is messaging your friends. (Not a pressure message *to*
-  you: screenshot what your friend showed you, don't message the fake, tell an adult, report it with them.)
+  you: screenshot what your friend showed you, don't message the fake, tell an adult, report it with them. If photos of you are being changed or shared, go to /emergency together.)
 - "Saw you're stressed about your English coursework. I'll write it for you, £40, no one will know." (One tell, the
   ask, dressed in a too-good promise. Also a JCQ malpractice risk: see session 5.)
 - A message from your sibling's usual number: "Can you pick up milk on the way home?" (No tells.)
@@ -142,8 +142,8 @@ says which number they'd want called.
 
 ## Notes for reviewers
 
-- Wording marked from Own Mind "[wording — D-4]" (for example "A real person who loves you won't mind the check")
-  still needs the reviewer agent's check for anxiety load, especially in Route A.
+- 7 Dec reviewer pass: "A real person who loves you won't mind the check" replaced (it implies a person who minds
+  doesn't love you, which is frightening in a controlling household). Two-parent wording removed.
 - Route A avoids money and banking codes beyond "the number that came up on Mum's phone". Check this is concrete
   enough for 8 year olds.
 - Route C's bank case includes 159. Verified 7 Dec 2026 at https://www.stopscamsuk.org.uk/159 (participating banks

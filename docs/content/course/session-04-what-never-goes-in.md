@@ -9,7 +9,7 @@ written in our own words and stuck by the screen.
 
 **Key idea:** what you type or upload to an AI app leaves your device. Depending on the app and its settings it may be
 stored, read by people who check the service, or used to improve it. Small details add up: a first name, a school
-jumper in a photo and a street sign can together say exactly where a child is.
+jumper in a photo and a street sign can together point to where a child lives or goes to school.
 
 **Calibration:** plenty of AI use needs no personal detail at all. The session shows good, ordinary uses too.
 
@@ -17,7 +17,7 @@ jumper in a photo and a street sign can together say exactly where a child is.
 
 ## Route A: Together (8 to 11)
 
-**Name the move first:** "When we type into a chatbot, it goes to the company that runs it. So some things stay with
+**Name the move first:** "When a grown-up uses a chatbot with us, what we type goes to the company that runs it. So some things stay with
 us: our full name, our school, where we live, photos of people, and secrets."
 
 **The case.** A child wants help writing a birthday poem. Three ways to ask, on cards:
@@ -52,13 +52,13 @@ good use."
 **Decide first:** for each, send it · change it first · don't send it.
 
 **The trail.** Reveal per card: 1 shares other people's words without asking them; change it to "how do I ask a friend
-if they're upset with me?". 2 can be asked without names or the school. 3 is a face plus a uniform: skip it or use a
+if they're upset with me?". 2 can be asked without names or the school, and if something a teacher did worried you, tell a trusted adult: that's not a chatbot job. 3 is a face plus a uniform: skip it or use a
 photo with no school details, and check the app's settings. 4 is fine.
 
 **Name the move:** "Ask yourself: does the AI need this to help me? Usually it doesn't. Other people's names, photos and
 messages aren't ours to share."
 
-**Fresh case.** A quiz app built into a game asks: "To make your AI buddy, tell us your full name, birthday and school."
+**Fresh case.** A quiz app built into a game asks: "To make your avatar, tell us your full name, birthday and school."
 Reveal: "The ask is the tell again. Use a nickname, skip the rest, and check with an adult."
 
 **Write it down:** the family's "never goes in" list, plus "If an AI app asks me for ____, I ____".

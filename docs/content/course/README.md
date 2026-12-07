@@ -22,6 +22,6 @@ assessment.
 | Held | AI that acts like a friend | Not written: waits for the safeguarding review (G2) |
 
 Age routes: A Together (8 to 11, co-play), B Alongside (12 to 14), C Hard cases (15 to 18). Answers are "forward or act",
-"wait", "check somewhere else", with no scores. Source material: Own Mind / Workings AI Learning Lab in
+"wait", "check somewhere else", with no scores. Routes may reword the three answers for the age group; each maps to one of the three. Source material: Own Mind / Workings AI Learning Lab in
 `ben2harwood-lgtm/next-gen-learning-platform` (branch `integration/own-mind-reconciled-2026-08-21`) and the academy
 tracks in `content/academy/`.

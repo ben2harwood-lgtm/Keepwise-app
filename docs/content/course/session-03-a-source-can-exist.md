@@ -17,17 +17,17 @@ everything out.
 **Name the move first:** "A link is like someone saying 'it's in this book'. We still open the book and find the
 page."
 
-**The case.** A post says: "Scientists say children should sleep 15 hours a night! (link: Sleep Facts for Families)".
-The linked page (a made-up site for practice) says: "Most children aged 6 to 12 need about 9 to 12 hours
-of sleep."
+**The case.** A post says: "Scientists say a snail can sleep for 10 years! (link: Garden Animal Facts)".
+The linked page (a made-up site for practice) says: "Some snails can rest for a long time, for months, when the
+weather is very dry."
 
 **Decide:** share it with your class · wait · check the page.
 
-**The trail.** Child reads the page sentence with the adult. Reveal: "The page is real and about sleep. But it doesn't
-say 15 hours. It says 9 to 12. The post changed the number."
+**The trail.** Child reads the page sentence with the adult. Reveal: "The page is about snails resting. But it doesn't
+say 10 years. The post made the number bigger."
 
-**Fresh case (calibration):** A school newsletter says: "Sports day is on Friday 4 July (see the school calendar)."
-The calendar card says "Sports day: Friday 4 July." Reveal: "This one matches. Good sources often do."
+**Fresh case (calibration):** A school newsletter says: "Sports day is on Friday (see the school calendar)."
+The calendar card says "Sports day: this Friday." Reveal: "This one matches. Good sources often do."
 
 **Write it down:** "When something has a link, I ____".
 
@@ -54,8 +54,8 @@ Recovery line: "This source is about ____, but the claim says ____."
 **Name the move:** "A source can exist and still not support the claim. Narrow the claim to what the source says. If
 nothing's left, drop it."
 
-**Fresh case.** A video caption: "Study proves dogs understand 1,000 words (link)". The linked summary: "One trained dog
-learned the names of over 1,000 toys." Reveal: narrow it to one trained dog and toy names.
+**Fresh case.** A video caption: "Study proves dogs understand 1,000 words (link)". The linked summary (based on a real study): "One
+trained dog learned the names of over 1,000 toys." Reveal: narrow it to one trained dog and toy names.
 
 **Write it down:** "Before I trust a link, I read ____" · "If the source says less than the claim, I ____".
 
@@ -69,8 +69,10 @@ teacher who asks "where's this from?"
 
 **Write it down (adds):** "My check before a reference goes in my coursework: ____".
 
+**Tonight, off-screen (all routes):** open one link someone shared with you this week and find the sentence that backs it, or doesn't.
+
 ## Notes for reviewers
 
 - All studies and pages in this session are fictional and labelled as such on screen ("made up for practice").
-- The Route A sleep page is a made-up site. Its figure is course wording, not a health claim; keep it fictional or
-  check it against a live official page before naming one.
+- Route A uses a made-up snail page with no figures; nothing here is a health claim. Route C's three references
+  still need writing.

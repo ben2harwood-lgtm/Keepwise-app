@@ -61,11 +61,12 @@ the learning happened.
 
 ## Route C: Hard cases (15 to 18)
 
-As Route B, then coursework under JCQ rules (GCSE, A level and other JCQ qualifications):
+As Route B, then coursework (non-examination assessment, NEA) under JCQ rules (GCSE, A level and other JCQ qualifications):
 - Work submitted for assessment must be the student's own.
 - Where AI use is allowed, students must say which parts came from AI, name the tool and when it was used, and keep
   their prompts and the AI's answers.
 - JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification.
+- In Scotland, check your school's and exam body's rules.
 
 **Case:** "I'll write your coursework for you, £40, no one will know." Reveal: one tell, the ask, and a malpractice risk.
 **Case (calibration):** the teacher has said AI may be used to generate practice questions for revision. Reveal: fine,
@@ -73,8 +74,10 @@ note it if asked.
 
 **Write it down (adds):** "For coursework I will ____ before using AI, and I'll keep ____."
 
+**Tonight, off-screen (all routes):** ask the teacher, or look on the school's website, for its AI rule.
+
 ## Notes for reviewers
 
 - JCQ wording paraphrases the page checked 7 Dec 2026; recheck before publishing.
-- Scotland uses SQA, not JCQ: Route C should say "your exam board's rules" for Scottish families, or add SQA guidance
-  once checked.
+- Scotland: Route C now tells families to check their school's and exam body's rules (the SQA's successor body
+  should be confirmed before naming it).
