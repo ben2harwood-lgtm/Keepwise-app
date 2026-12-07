@@ -2,38 +2,75 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { ROUTES, TELLS, type Option, type Route, type Step } from "./session-01";
+import { TrackSession } from "./TrackSession";
 import styles from "./SessionPlayer.module.css";
 
 /**
- * Plays session 1 of the family course (Team 8). Everything lives in this component's memory:
- * no storage, no cookies, nothing sent. Leaving the page forgets it, by design.
+ * Plays session 1 of the family course (Team 8). Choices live in this component's memory only: nothing about the
+ * family's answers is stored or sent. The one optional save is TrackSession (session finished + day, on the device).
+ * Read aloud uses the browser's own speech, which needs no network call from us.
  */
 
 type Picked = { label: string; option: Option } | null;
+
+const PAPER = "/course/the-voice-and-the-ask/paper";
+
+/** Everything on a step, in reading order, for read aloud. */
+export function stepSpeech(step: Step, revealed: boolean): string {
+  const parts: string[] = [step.title];
+  if (step.kind === "read" || step.kind === "end") parts.push(...step.body);
+  if (step.kind === "read" && step.tells) parts.push(...TELLS.map((t) => `${t.name}: ${t.note}.`));
+  if (step.kind === "choice") {
+    if (step.lead) parts.push(step.lead);
+    if (step.message) parts.push(`A made-up message from ${step.message.from}: ${step.message.text}`);
+    parts.push("What do you do?", ...step.options.map((o) => `${o.label}.`));
+  }
+  if (step.kind === "contacts") parts.push(step.lead, "Contacts:", ...step.contacts.map((o) => `${o.label}.`));
+  if (step.kind === "say") parts.push(step.prompt, ...(revealed ? step.example : []));
+  return parts.join(" ");
+}
 
 export function SessionPlayer() {
   const [route, setRoute] = useState<Route | null>(null);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<Picked>(null);
+  const [revealed, setRevealed] = useState(false);
+  const [canSpeak, setCanSpeak] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
 
   useEffect(() => {
+    setCanSpeak(typeof window !== "undefined" && "speechSynthesis" in window);
+  }, []);
+
+  useEffect(() => {
+    if (canSpeak) window.speechSynthesis.cancel();
     // Move focus to the new step's heading, but not on first page load.
     if (!started.current) return;
     heading.current?.focus();
-  }, [route, index]);
+  }, [route, index, canSpeak]);
 
   function chooseRoute(next: Route | null) {
     started.current = true;
     setRoute(next);
     setIndex(0);
     setPicked(null);
+    setRevealed(false);
   }
 
   function advance() {
     setIndex((value) => value + 1);
     setPicked(null);
+    setRevealed(false);
+  }
+
+  function speak(text: string) {
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-GB";
+    utterance.rate = 0.95;
+    synth.speak(utterance);
   }
 
   if (!route) {
@@ -54,6 +91,19 @@ export function SessionPlayer() {
             </li>
           ))}
         </ul>
+        <div className={styles.before}>
+          <p>
+            <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up.
+          </p>
+          <p>
+            If something real comes up, stop and talk. Children can call Childline free on{" "}
+            <span className={styles.nowrap}>0800 1111</span>. If someone is in danger now,{" "}
+            <a href="/emergency">see what to do now</a>.
+          </p>
+          <p>
+            Prefer paper? <a href={PAPER}>Print the whole session</a>, with a blank callback card.
+          </p>
+        </div>
       </section>
     );
   }
@@ -67,9 +117,21 @@ export function SessionPlayer() {
         <p className={styles.progress}>
           {route.name} · Step {index + 1} of {total}
         </p>
-        <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
-          Change route
-        </button>
+        <div className={styles.tools}>
+          {canSpeak && (
+            <button type="button" className={styles.textButton} onClick={() => speak(stepSpeech(step, revealed))}>
+              Read aloud
+            </button>
+          )}
+          {step.kind !== "end" && (
+            <button type="button" className={styles.textButton} onClick={advance}>
+              Skip this step
+            </button>
+          )}
+          <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
+            Change route
+          </button>
+        </div>
       </div>
       <div className={styles.bar} aria-hidden="true">
         <span style={{ width: `${((index + 1) / total) * 100}%` }} />
@@ -79,21 +141,36 @@ export function SessionPlayer() {
         {step.title}
       </h2>
 
-      <StepBody step={step} picked={picked} onPick={setPicked} onRetry={() => setPicked(null)} onNext={advance} />
+      <StepBody
+        step={step}
+        picked={picked}
+        revealed={revealed}
+        onPick={setPicked}
+        onReveal={() => setRevealed(true)}
+        onNext={advance}
+      />
 
       {step.kind === "end" && (
-        <div className={styles.actions}>
-          {/* A plain link keeps next/link's router code out of this page's bundle (TBT budget). */}
-          <a className="button button-primary" href="/code-word">
-            Make and print the free callback card
-          </a>
-          <button type="button" className="button button-secondary" onClick={() => chooseRoute(route)}>
-            Play this route again
-          </button>
-          <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
-            Try another route
-          </button>
-        </div>
+        <>
+          <div className={styles.actions}>
+            {/* Plain links keep next/link's router code out of this page's bundle (TBT budget). */}
+            <a className="button button-primary" href={`${PAPER}#card`}>
+              Print a blank card
+            </a>
+            <a className="button button-secondary" href="/code-word">
+              Fill one in on screen
+            </a>
+          </div>
+          <div className={styles.actions}>
+            <button type="button" className={styles.textButton} onClick={() => chooseRoute(route)}>
+              Play this route again
+            </button>
+            <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
+              Try another route
+            </button>
+          </div>
+          <TrackSession sessionId="the-voice-and-the-ask" />
+        </>
       )}
     </section>
   );
@@ -102,16 +179,20 @@ export function SessionPlayer() {
 function StepBody({
   step,
   picked,
+  revealed,
   onPick,
-  onRetry,
+  onReveal,
   onNext,
 }: {
   step: Step;
   picked: Picked;
+  revealed: boolean;
   onPick: (value: Picked) => void;
-  onRetry: () => void;
+  onReveal: () => void;
   onNext: () => void;
 }) {
+  const group = useRef<HTMLDivElement>(null);
+
   if (step.kind === "read" || step.kind === "end") {
     return (
       <>
@@ -132,13 +213,47 @@ function StepBody({
     );
   }
 
+  if (step.kind === "say") {
+    return (
+      <>
+        <p className={styles.text}>{step.prompt}</p>
+        <div aria-live="polite" className={styles.live}>
+          {revealed && (
+            <div className={`${styles.feedback} ${styles.next}`}>
+              {step.example.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className={styles.actions}>
+          {revealed ? (
+            <button type="button" className="button button-primary" onClick={onNext}>
+              Continue
+            </button>
+          ) : (
+            <button type="button" className="button button-primary" onClick={onReveal}>
+              We said it. Show an example
+            </button>
+          )}
+        </div>
+      </>
+    );
+  }
+
   const options = step.kind === "choice" ? step.options : step.contacts;
-  const lead = step.lead;
   const resolved = picked?.option.outcome === "next";
+  const after = step.kind === "contacts" ? step.after ?? [] : [];
+
+  function retry() {
+    onPick(null);
+    // Put focus back on the choices, so keyboard and screen-reader users land where they try again.
+    requestAnimationFrame(() => group.current?.querySelector("button")?.focus());
+  }
 
   return (
     <>
-      {lead && <p className={styles.text}>{lead}</p>}
+      {step.lead && <p className={styles.text}>{step.lead}</p>}
       {step.kind === "choice" && step.message && (
         <figure className={styles.message}>
           <figcaption className={styles.messageFrom}>
@@ -150,6 +265,7 @@ function StepBody({
       )}
 
       <div
+        ref={group}
         role="group"
         aria-label={step.kind === "contacts" ? "Contacts" : "What do you do?"}
         className={step.kind === "contacts" ? styles.contacts : styles.options}
@@ -177,9 +293,9 @@ function StepBody({
         {picked && (
           <div className={`${styles.feedback} ${styles[picked.option.outcome]}`}>
             <p>{picked.option.feedback}</p>
-            {resolved && step.kind === "contacts" && (
+            {resolved && after.length > 0 && (
               <ul className={styles.after}>
-                {step.after.map((line) => (
+                {after.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
               </ul>
@@ -190,7 +306,7 @@ function StepBody({
 
       <div className={styles.actions}>
         {picked?.option.outcome === "retry" && (
-          <button type="button" className="button button-secondary" onClick={onRetry}>
+          <button type="button" className="button button-secondary" onClick={retry}>
             Rewind and try again
           </button>
         )}

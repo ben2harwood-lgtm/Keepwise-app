@@ -1,0 +1,192 @@
+/*
+ * Course progress path and certificate (Team 8). Liquid Glass tokens only. Reflows to 188 CSS px.
+ * Printing shows only the certificate.
+ */
+
+.panel {
+  min-width: 0;
+  padding: clamp(var(--kw-space-4), 4vw, var(--kw-space-6));
+  overflow-wrap: anywhere;
+}
+
+.title {
+  margin: 0 0 var(--kw-space-3);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-title-2);
+  line-height: var(--kw-leading-title);
+  letter-spacing: var(--kw-tracking-title);
+}
+
+.summary {
+  margin: 0 0 var(--kw-space-4);
+  color: var(--kw-color-text);
+  line-height: var(--kw-leading-body);
+}
+
+.path {
+  display: grid;
+  gap: var(--kw-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-3);
+  align-items: center;
+  padding: var(--kw-space-3) var(--kw-space-4);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-color-surface);
+}
+
+.done {
+  border-color: var(--kw-color-accent-tint);
+  background: var(--kw-color-accent-soft);
+}
+
+.number {
+  display: inline-grid;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: var(--kw-radius-pill);
+  background: var(--kw-color-accent-tint);
+  color: var(--kw-color-accent);
+  font-weight: 700;
+  font-size: var(--kw-text-small);
+}
+
+.done .number {
+  background: var(--kw-color-accent);
+  color: var(--kw-color-text-on-accent);
+}
+
+.body {
+  display: grid;
+  flex: 1 1 12rem;
+  gap: var(--kw-space-1);
+  min-width: 0;
+}
+
+.name {
+  color: var(--kw-color-text-strong);
+  font-weight: 600;
+  line-height: var(--kw-leading-title);
+}
+
+.status {
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+}
+
+.play {
+  color: var(--kw-color-link);
+  font-weight: 600;
+}
+
+.forget {
+  margin: var(--kw-space-4) 0 0;
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+  line-height: var(--kw-leading-body);
+}
+
+.forget:empty {
+  display: none;
+}
+
+.textButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--kw-color-link);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Certificate */
+
+.label {
+  display: block;
+  margin-bottom: var(--kw-space-2);
+  color: var(--kw-color-text-strong);
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  max-width: 28rem;
+  min-height: 48px;
+  padding: var(--kw-space-2) var(--kw-space-3);
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text-strong);
+  font: inherit;
+}
+
+.hint {
+  margin: var(--kw-space-2) 0 var(--kw-space-4);
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+}
+
+.certificate {
+  margin: 0 0 var(--kw-space-5);
+  padding: var(--kw-space-6) var(--kw-space-5);
+  border: 2px solid var(--kw-color-highlight);
+  border-radius: var(--kw-radius-lg);
+  background: var(--kw-color-highlight-soft);
+  text-align: center;
+}
+
+.certKicker {
+  margin: 0 0 var(--kw-space-4);
+  color: var(--kw-color-highlight);
+  font-size: var(--kw-text-small);
+  font-weight: 700;
+}
+
+.certText {
+  max-width: 32rem;
+  margin: 0 auto;
+  color: var(--kw-color-text-strong);
+  font-family: var(--kw-font-display);
+  font-size: var(--kw-text-title-3);
+  line-height: var(--kw-leading-body);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media print {
+  .screenOnly {
+    display: none !important;
+  }
+  .panel {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .certificate {
+    border-color: var(--kw-ink-900);
+    background: none;
+    color: var(--kw-ink-900);
+  }
+}

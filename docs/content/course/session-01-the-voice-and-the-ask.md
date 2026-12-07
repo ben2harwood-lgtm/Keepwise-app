@@ -100,7 +100,8 @@ your normal number." and ends the pretend call.
 
 **5. Fresh cases, no hints.**
 - A DM: "hey it's me, new account, old one got hacked. Can you send money, it's urgent, don't message my old account."
-  (Expected: leave it, message the friend's old account or ask them in person.)
+  (Expected: leave it; ask them in person or call them on the number you already have. Not the old account: if it was
+  really hacked, someone else may be reading it.)
 - From the coach's usual account: "Change of plan, pay the new assistant your kit money in cash today." (Expected:
   check with the coach on a number you already have, or a parent.)
 - Genuine: Gran texts from her usual number: "Can you help me set up the photo app on Sunday?" (Expected: reply
@@ -108,8 +109,9 @@ your normal number." and ends the pretend call.
 
 **6. Make the card.** As Route A, step 7. The teen writes the rule in their own words on the paper card.
 
-**Ending screen:** "Plan saved: pause, call back on a number you already have. You can check even if someone gets
-cross." Shown only after a real save or the paper card.
+**Ending screen:** "Your rule: pause, call back on a number you already have. You can check even if someone gets
+cross." It never says "saved": the only save is the family's own opt-in "mark this session finished on this device",
+and the page confirms that only after the browser has kept it.
 
 ---
 
@@ -161,6 +163,9 @@ session.
   don't copy or forward, get an adult (UK guidance:
   https://www.gov.uk/government/publications/sharing-nudes-and-semi-nudes-advice-for-education-settings-working-with-children-and-young-people);
   "Plan saved" only after a real save; printable card for free visitors.
+- Rev 3 (Astra round 2, 7 Dec): hacked-account answer now uses an independent channel; the ending never says "saved";
+  the player has a skip on every step, a read-aloud button, older routes find the contact themselves and rehearse the
+  first sentence before any reveal, and a full paper version with a blank card (/course/the-voice-and-the-ask/paper).
 - 159: verified 7 Dec 2026 at https://www.stopscamsuk.org.uk/159 (participating banks only).
 - No statistics, so no claims register entry is needed.
 - Never: audio of a cloned voice, steps for making a fake, real people, "safe" outcome wording, alarm styling, or any

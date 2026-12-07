@@ -20,7 +20,9 @@ export interface Message {
 export type Step =
   | { kind: "read"; title: string; body: string[]; tells?: boolean }
   | { kind: "choice"; title: string; lead?: string; message?: Message; options: Option[] }
-  | { kind: "contacts"; title: string; lead: string; contacts: Option[]; after: string[] }
+  | { kind: "contacts"; title: string; lead: string; contacts: Option[]; after?: string[] }
+  /** Say it out loud first, then reveal an example: the reveal never does the check for them. */
+  | { kind: "say"; title: string; prompt: string; example: string[] }
   | { kind: "end"; title: string; body: string[] };
 
 export interface Route {
@@ -44,7 +46,8 @@ const MAKE_CARD: Step = {
   kind: "end",
   title: "Make your callback card",
   body: [
-    "Write the rule and two or three trusted numbers on paper, or print the free callback card. Write the numbers by hand: they never go into KeepWise.",
+    "Your rule: pause, and call back on a number you already have. You can check even if someone gets cross.",
+    "Print a blank card and write the rule and two or three trusted numbers on it by hand. Or fill one in on screen with the free card maker: what you type there stays on that page and isn't saved or sent.",
     "Choose a family check word out loud, and don't write it on the card. Even if someone knows the word, we still call back on a number we already have.",
   ],
 };
@@ -102,7 +105,7 @@ export const ROUTES: readonly Route[] = [
           text: "Mum, it's me, phone broke, this is my new number. Can you send £20 for the bus? Don't ring, I'm on the bus.",
         },
         options: [
-          { label: "Stop! It has an ask and a secret", outcome: "next", feedback: "Well caught. Now, who should the grown-up call, and on which number?" },
+          { label: "Stop! It has an ask and a secret", outcome: "next", feedback: "Well caught. You can check even if someone gets cross. Now, who should the grown-up call, and on which number?" },
           { label: "Let them send it", outcome: "retry", feedback: `${RETRY} Look for the ask and the secret.` },
         ],
       },
@@ -137,16 +140,24 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        title: "How would you check?",
-        lead: "Pick the channel you'd use.",
+        title: "Find who to call",
+        lead: "These are your contacts. Find the one you'd call to check. No hints.",
         contacts: [
-          { label: "Call Mum's saved number", outcome: "next", feedback: "Yes: a channel you already had." },
-          { label: "Reply to the new number", outcome: "retry", feedback: "That's the same channel the message came from. Try one you already had." },
-          { label: "Ask another adult who'd know where she is", outcome: "next", feedback: "That works too: someone you already trust." },
+          { label: "Dad", outcome: "next", feedback: "That works: someone you already trust, on a number you already had, who may know where Mum is." },
+          { label: "Mum (new number)", outcome: "retry", feedback: "That's the number from the voice note. Calling it reaches whoever sent it. Find one you already had." },
+          { label: "Mum", outcome: "next", feedback: "Yes: her saved number, a channel you already had." },
+          { label: "School office", outcome: "stay", feedback: "They can't tell you if Mum is OK. Who could?" },
+          { label: "Unknown caller", outcome: "retry", feedback: "That's where the voice note came from. Find a number you already had." },
         ],
-        after: [
-          "Adult, play Mum: \"What? No, I'm at work, I'm fine!\"",
-          "Run it again. This time the adult plays a pushy caller: \"There's no time, just send it.\" Practise: \"I'm going to call you back on your normal number.\" Then end the pretend call.",
+      },
+      {
+        kind: "say",
+        title: "Say your first sentence",
+        prompt: "Before you see ours, say out loud what you'd say first when they pick up. The adult listens.",
+        example: [
+          "Example: \"Hi, it's me. Did you just send me a voice note asking for a code?\"",
+          "Adult, play the person who was called: \"What? No, I'm at work, I'm fine!\"",
+          "Run it again with the adult as a pushy caller: \"There's no time, just send it.\" Practise: \"I'm going to call you back on your normal number.\" Then end the pretend call.",
         ],
       },
       {
@@ -164,7 +175,8 @@ export const ROUTES: readonly Route[] = [
         message: { from: "jess_new_acc", text: "hey it's me, new account, old one got hacked. can you send money, it's urgent, don't message my old account" },
         options: [
           { label: "Send it", outcome: "retry", feedback: `${RETRY} The ask, the deadline and the secret are all there.` },
-          { label: "Message Jess's old account or ask her in person", outcome: "next", feedback: "Yes. Check on the channel you already had." },
+          { label: "Message Jess's old account", outcome: "stay", feedback: "If it really was hacked, someone else may be reading it. Use a channel that doesn't depend on that account." },
+          { label: "Ask Jess in person, or call her on the number you already have", outcome: "next", feedback: "Yes. A channel that doesn't depend on either account." },
         ],
       },
       {
@@ -197,12 +209,30 @@ export const ROUTES: readonly Route[] = [
         ],
       },
       {
-        kind: "read",
+        kind: "contacts",
+        title: "Find the number yourself",
+        lead: "You've hung up. Which number do you call the bank on?",
+        contacts: [
+          { label: "Call back the number that rang", outcome: "retry", feedback: "The number that shows can be faked, and the line can stay open. Use one you already have." },
+          { label: "The number the caller gave you", outcome: "retry", feedback: "That number came from the caller. Use one you already have." },
+          { label: "A number from a search ad", outcome: "stay", feedback: "Ads can be fakes too. Is there a number you already have?" },
+          { label: "The number on the back of your card", outcome: "next", feedback: "Yes. Or the bank's own app. If your bank takes part, 159 connects you to it. Ideally call from a different phone." },
+        ],
+      },
+      {
+        kind: "say",
+        title: "Say your first sentence",
+        prompt: "Before you see ours, say out loud what you'd tell the bank first. The adult listens.",
+        example: ["Example: \"I've had a call from someone saying they were you, asking me to move money. Can you check my account?\""],
+      },
+      {
+        kind: "choice",
         title: "Swap roles: you guide the adult",
-        body: [
-          "The adult takes a call from \"your school\": you're hurt, and a payment is needed now for a taxi to hospital. They start to go along with it.",
-          "Talk them through it: hang up, call the school on the number from its website or the saved contact, and call you.",
-          "If your bank takes part, 159 connects you to it. Ideally call from a different phone.",
+        lead: "The adult takes a call from \"your school\": you're hurt, and a payment is needed now for a taxi to hospital. They say: \"I'll just pay, they said it's urgent.\" What do you tell them first?",
+        options: [
+          { label: "Pay first, check after", outcome: "retry", feedback: `${RETRY} The deadline is the pressure. Checking takes a minute.` },
+          { label: "Ask the caller for the teacher's name", outcome: "stay", feedback: "Anything the caller says could be made up. What number could the adult use?" },
+          { label: "Hang up, call the school on its own number, then call me", outcome: "next", feedback: "Yes. The number from the school's website or the saved contact, then your own phone." },
         ],
       },
       {

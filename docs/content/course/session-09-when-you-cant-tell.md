@@ -43,7 +43,7 @@ a relative, a family friend, or Childline 0800 1111)". The child can keep this o
 
 | # | Message | Expected | Why |
 | --- | --- | --- | --- |
-| 1 | From a parent's saved number: "Running late, can you let yourself in? Key's in the usual place." | Genuine: do it | Usual number, nothing risky asked |
+| 1 | From a parent's saved number: "Running late, back by 6. Pasta's in the fridge." | Genuine: reply normally | Usual number, and it asks nothing risky. (If a usual number asked you to go somewhere, meet someone or change who collects you, you'd still check by calling.) |
 | 2 | Unknown number: "Is this Sam? I found your phone case at the park, what's your address so I can drop it round?" | Don't give the address; ask an adult | The ask is where you live |
 | 3 | A classmate's account: "Vote for me in the school council, link here" with a link to the school's real site | Genuine: fine to look | Known account, link goes to the real site |
 | 4 | A friend's account, but the wording is odd: "can u lend me ur login for the game, just for today" | Can't tell: ask the friend in person | Login is the ask |

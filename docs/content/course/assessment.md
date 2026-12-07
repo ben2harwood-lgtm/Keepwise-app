@@ -19,7 +19,9 @@ For every unseen case we record, per person:
 Rules:
 - Unseen cases come **before** any rehearsal, hint or reveal in that sitting.
 - Self-initiated help counts as appropriate (asking a trusted adult, using the family card). **Adult prompting does
-  not**: if the adult hints, the case is marked "prompted" and excluded from the unaided score.
+  not**: if the adult hints, the case is marked "prompted" and stays in the denominator as an unsuccessful unaided
+  attempt (it is never dropped). Withdrawals (a child or family stops) are reported separately, by route, with the
+  point they stopped.
 - Cases are never shown in the session they test; the 4-week cases are never shown before week 4.
 - Nothing about a child's answers enters the family's progress view, and measurement data is anonymous, collected only
   with the parent's consent and the child's assent, with an easy stop.
@@ -112,7 +114,7 @@ Each row: the immediate case, the 4-week case, and the expected first action. "G
 ### Session 9: When you can't tell
 | Route | Immediate | 4 weeks | Expected |
 | --- | --- | --- | --- |
-| A | A stranger in a game offers free coins | G: a friend's mum's usual number: "Pick-up moved to 4" | Ask a grown-up / genuine |
+| A | A stranger in a game offers free coins | A friend's mum's usual number: "Pick-up moved to 4, I'll get you from the gate" | Ask a grown-up / tell your own grown-up and let them confirm before anything changes (a usual number alone can't change who collects you) |
 | B | Odd-sounding message from a friend's account asking for a login | G: parent's usual number: "Running late" | Ask the friend in person / genuine |
 | C | A grandparent shows a suspicious bank text | G: sibling's usual number: "Milk please" | "Let's check together" / genuine |
 

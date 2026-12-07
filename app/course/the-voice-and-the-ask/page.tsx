@@ -31,7 +31,7 @@ export default function VoiceAndAskPage() {
             <ul className={styles.meta} aria-label="About this session">
               <li>Session 1 of 10</li>
               <li>Ages 8 to 18, with an adult</li>
-              <li>Nothing saved or sent</li>
+              <li>This exercise doesn&apos;t save or send your answers</li>
             </ul>
           </div>
         </section>
