@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
-import { legal, legalReady } from "../../lib/legal";
+import { legal, legalReady, privacyChecked } from "../../lib/legal";
 
 export const metadata: Metadata = { title: "Privacy notice, in plain English" };
 
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <main>
         <section className="section">
           <div className="container legal-content">
-            {!legalReady() && <p role="status">Draft. These terms are not yet in force.</p>}
+            {(!legalReady() || !privacyChecked()) && <p role="status">Draft. These terms are not yet in force.{!privacyChecked() && " The retention periods and international transfer safeguards below are provisional until we have checked them with each provider."}</p>}
             <h1 className="page-title">Privacy notice, in plain English</h1>
             <section>
               <h2>Who is responsible.</h2>
@@ -55,11 +55,11 @@ export default function PrivacyPage() {
             </section>
             <section>
               <h2>Who else handles it for us.</h2>
-              <p>Stripe (payments). {legal.hostingProvider} (runs the site). {legal.dataProvider} (holds your account and sends the sign-in email, through {legal.emailSender}). Some of these companies process data outside the UK, including in the United States. Where they do, we rely on UK adequacy regulations (for example the UK Extension to the EU-US Data Privacy Framework, for companies signed up to it) or on the UK International Data Transfer Addendum to the standard contractual clauses. Email {legal.supportEmail} for details or a copy.</p>
+              <p>Stripe (payments). {legal.hostingProvider} (runs the site). {legal.dataProvider} (holds your account and sends the sign-in email, through {legal.emailSender}). Some of these companies process data outside the UK, including in the United States. {!privacyChecked() && "Provisional until checked: "}Where they do, we rely on UK adequacy regulations (for example the UK Extension to the EU-US Data Privacy Framework, for companies signed up to it) or on the UK International Data Transfer Addendum to the standard contractual clauses. Email {legal.supportEmail} for details or a copy.</p>
             </section>
             <section>
               <h2>How long we keep it.</h2>
-              <p>Your account: until you ask us to delete it, or 24 months after your membership ends. Payment records: six years, as tax rules require, even if you delete your account. Technical details of a request: {legal.hostingProvider} keeps them for as long as it needs them to deliver pages and stop attacks. If we ever switch on request logs, we will update this notice first and keep them for no more than 7 days.</p>
+              <p>{!privacyChecked() && "Provisional until checked: "}Your account: until you ask us to delete it, or 24 months after your membership ends. Payment records: six years, as tax rules require, even if you delete your account. Technical details of a request: {legal.hostingProvider} keeps them for as long as it needs them to deliver pages and stop attacks. If we ever switch on request logs, we will update this notice first and keep them for no more than 7 days.</p>
             </section>
             <section>
               <h2>Your rights.</h2>

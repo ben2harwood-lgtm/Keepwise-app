@@ -127,6 +127,10 @@ It must be live before the first annual reminder window for Jan 2028 renewals op
   - A retry of an accepted request finishes after the deadline, and the card offers "Finish my refund" for that case.
   - Our records change only through the verified webhooks.
 - **Erasure** (`kws_erasure.sql`, apply after `kws_subscriptions.sql`). Erasure is refused while a membership can still renew (`subscription_live`). Once the membership has ended, the adult's id and subject are removed from `billing_subscriptions`, and the financial rows stay.
+- **Retention** (`kws_retention.sql`, apply after `kws_erasure.sql`). The privacy notice keeps an account "until you ask us to delete it, or 24 months after your membership ends".
+  - `kws_lapsed_members(cutoff)` lists adults whose memberships all ended before the cutoff. For subscriptions, the end is the earlier of the last unrefunded paid period end and `ended_at`. For pre-subscription one-off memberships, it is the refund time or the period end.
+  - `POST /api/ops/retention` with `Authorization: Bearer $RETENTION_JOB_SECRET` (32+ characters; the route is off without it) and `{"mode":"dry-run"}` or `{"mode":"erase"}`. Erase runs each account through the same `kwe_erase_account` and provider deletion as self-service deletion, up to 100 a call, and reports accounts held (for example a checkout still open).
+  - Adults who never had a paid membership are not covered by this rule.
 
 ### Before `SUBSCRIPTION_BILLING_READY` can be switched on (live sales)
 
@@ -135,12 +139,18 @@ Code (Team 2):
 - [x] Founding subscription checkout with the once-only coupon and the first-renewal move (PR 8)
 - [x] One-step cancel, undo and refunds with the UK cooling-off deadline (PR 11)
 - [x] Erasure for subscribers
+- [x] Retention: 24 months after a membership ends (`kws_retention.sql`, `/api/ops/retention`)
 - [ ] A hosted test-mode rehearsal against real Stripe test objects: buy, webhook, renewal (test clock), cancel, refund
 
 Settings and accounts (Ben):
 - [ ] Stripe test keys and webhook secret for the rehearsal, then live ones
 - [ ] Stripe: £99 yearly price, a £20 `once` coupon, email receipts on, and upcoming-renewal reminders on with the gap set to 15 days
 - [ ] Seller details at deploy: FRM Systems, 27 Ambleside Gardens, HA9 8TL, VAT line blank. ICO registration number and support email still to come.
-- [ ] Apply `kws_subscriptions.sql` then `kws_erasure.sql` before deploying the code
+- [ ] Apply `kws_subscriptions.sql`, then `kws_erasure.sql`, then `kws_retention.sql`, before deploying the code
+- [ ] Set `RETENTION_JOB_SECRET` and schedule a monthly `POST /api/ops/retention`: a dry run first, then `erase`
+- [ ] Privacy notice checks, then set `NEXT_PUBLIC_PRIVACY_CHECKED=yes`. Until then the notice says it is a draft, and its retention and transfer lines say "provisional":
+  - Cloudflare: request logging, Logpush and other exports are off in the live dashboard, and Cloudflare's retention terms for request data match the notice
+  - for Cloudflare, Stripe, and the database and sign-in provider: where data goes outside the UK, and which safeguard applies to each (UK adequacy, including the UK Extension to the Data Privacy Framework, or the UK Addendum)
+  - account retention: the monthly retention call is scheduled. Payment records: a plan to remove them after six years.
 
 Live keys, DNS, publishing, real emails and spending stay with Ben.

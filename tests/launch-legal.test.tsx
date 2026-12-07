@@ -14,6 +14,7 @@ const text = (html: string) => html.replace(/<[^>]*>/g, " ")
 const fixture = () => {
   vi.stubEnv("NEXT_PUBLIC_LEGAL_NAME", "Fixture Seller Ltd");
   vi.stubEnv("NEXT_PUBLIC_LEGAL_ADDRESS", "1 Example Street, Test Town");
+  vi.stubEnv("NEXT_PUBLIC_PRIVACY_CHECKED", "yes");
   vi.stubEnv("NEXT_PUBLIC_SUPPORT_EMAIL", "support@fixture.example");
   vi.stubEnv("NEXT_PUBLIC_ICO_NUMBER", "FIXTURE-ICO");
   vi.stubEnv("NEXT_PUBLIC_VAT_LINE", "Fixture VAT wording");
@@ -91,6 +92,18 @@ describe("launch legal settings and copy", () => {
       "Cloudflare", "same rights over your information", "Childline for free on 0800 1111"]) expect(kids).toContain(phrase);
     expect(text(html)).not.toContain("is for adults. We do not knowingly collect");
     expect(kids).toContain("You can leave the certificate blank"); expect(text(html)).not.toMatch(/never ask for/);
+  });
+
+  it("keeps the notice in draft, and marks retention and transfers provisional, until the provider checks are done", async () => {
+    fixture(); vi.stubEnv("NEXT_PUBLIC_PRIVACY_CHECKED", "");
+    const Page = (await import("../app/privacy/page")).default;
+    const html = text(renderToStaticMarkup(Page()));
+    expect(html).toContain("Draft. These terms are not yet in force.");
+    expect(html).toContain("provisional until we have checked them with each provider");
+    expect(html.match(/Provisional until checked:/g)).toHaveLength(2);
+    vi.stubEnv("NEXT_PUBLIC_PRIVACY_CHECKED", "yes"); vi.resetModules();
+    const checked = text(renderToStaticMarkup((await import("../app/privacy/page")).default()));
+    expect(checked).not.toMatch(/Draft\.|[Pp]rovisional/);
   });
 
   it("hides checkout's payment form even with test credentials when seller details are missing", async () => {

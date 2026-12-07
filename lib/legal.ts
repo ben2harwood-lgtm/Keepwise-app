@@ -13,6 +13,14 @@ export const legal = {
   emailSender: process.env.NEXT_PUBLIC_EMAIL_SENDER?.trim() || "our email sender",
 };
 
+/**
+ * The privacy notice's retention periods and transfer safeguards stay provisional until Ben has checked them
+ * with each provider (go-live checklist in docs/launch/SUBSCRIPTIONS.md) and set NEXT_PUBLIC_PRIVACY_CHECKED=yes.
+ */
+export function privacyChecked(): boolean {
+  return process.env.NEXT_PUBLIC_PRIVACY_CHECKED?.trim() === "yes";
+}
+
 export function legalReady(): boolean {
   return [legal.name, legal.address, legal.supportEmail].every(value => value !== "to be confirmed");
 }
