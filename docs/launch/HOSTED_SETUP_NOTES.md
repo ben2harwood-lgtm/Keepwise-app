@@ -70,8 +70,6 @@ The email must link to that address with two things added, exactly:
 | `NEXT_PUBLIC_ICO_NUMBER` | ICO registration, if applicable. |
 | `NEXT_PUBLIC_VAT_LINE` | Optional VAT wording; omitted when empty. |
 | `NEXT_PUBLIC_HOSTING_PROVIDER` | Privacy notice hosting name; defaults to Cloudflare (Ben's choice); set it only to override. |
-| `NEXT_PUBLIC_PRIVACY_CHECKED` | `yes` once the privacy notice's retention and transfer checks are done (docs/launch/SUBSCRIPTIONS.md); until then the notice says draft and provisional. |
-| `RETENTION_JOB_SECRET` | Server-only, 32+ characters. Lets a monthly scheduler call `POST /api/ops/retention`; unset keeps the route off. |
 | `NEXT_PUBLIC_DATA_PROVIDER` | Privacy notice database/sign-in name; defaults to our database and sign-in provider. |
 | `NEXT_PUBLIC_EMAIL_SENDER` | Privacy notice sender name; defaults to our email sender. |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Page-count analytics; disabled while /api/events is outside the launch list. |

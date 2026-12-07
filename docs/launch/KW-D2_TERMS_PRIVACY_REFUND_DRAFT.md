@@ -161,4 +161,4 @@ want to use your information for anything new, we will also email everyone with 
 6. Stripe's email receipts must be switched on for the live account, because the site itself sends no receipt.
 7. Stripe's upcoming-renewal email must be on and set to `RENEWAL_REMINDER_DAYS` (lib/checkout.ts, 15 days), which the checkout's key information promises.
 8. Live checkout stays shut (`SUBSCRIPTION_BILLING_READY` in lib/checkout.ts) until subscription billing, one-step cancel and the reminders exist.
-9. The privacy notice stays marked draft, with its retention and transfer lines marked provisional, until the provider checks in docs/launch/SUBSCRIPTIONS.md are done and `NEXT_PUBLIC_PRIVACY_CHECKED=yes` is set.
+9. The privacy notice stays marked draft, with its retention and transfer lines marked provisional, until the provider checks in docs/launch/SUBSCRIPTIONS.md are recorded in `lib/privacy-verification.ts` by a reviewed PR.

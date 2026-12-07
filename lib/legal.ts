@@ -1,4 +1,5 @@
 import { brand } from "./brand";
+import { verificationComplete } from "./privacy-verification";
 
 const detail = (value: string | undefined) => value?.trim() || "to be confirmed";
 export const legal = {
@@ -14,11 +15,11 @@ export const legal = {
 };
 
 /**
- * The privacy notice's retention periods and transfer safeguards stay provisional until Ben has checked them
- * with each provider (go-live checklist in docs/launch/SUBSCRIPTIONS.md) and set NEXT_PUBLIC_PRIVACY_CHECKED=yes.
+ * The privacy notice's retention periods and transfer safeguards stay provisional, and the notice stays a draft,
+ * until every provider check is recorded in lib/privacy-verification.ts (a reviewed PR; there is no setting).
  */
 export function privacyChecked(): boolean {
-  return process.env.NEXT_PUBLIC_PRIVACY_CHECKED?.trim() === "yes";
+  return verificationComplete();
 }
 
 export function legalReady(): boolean {

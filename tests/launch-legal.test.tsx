@@ -4,6 +4,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { SiteHeader } from "../components/SiteHeader";
 
+const verified = vi.hoisted(() => ({ value: true }));
+vi.mock("../lib/privacy-verification", async (original) => ({
+  ...await original<typeof import("../lib/privacy-verification")>(),
+  verificationComplete: () => verified.value,
+}));
+
 vi.mock("react", async (original) => ({
   ...await original<typeof import("react")>(),
   useEffect: (effect: () => void) => effect(),
@@ -14,7 +20,7 @@ const text = (html: string) => html.replace(/<[^>]*>/g, " ")
 const fixture = () => {
   vi.stubEnv("NEXT_PUBLIC_LEGAL_NAME", "Fixture Seller Ltd");
   vi.stubEnv("NEXT_PUBLIC_LEGAL_ADDRESS", "1 Example Street, Test Town");
-  vi.stubEnv("NEXT_PUBLIC_PRIVACY_CHECKED", "yes");
+  verified.value = true;
   vi.stubEnv("NEXT_PUBLIC_SUPPORT_EMAIL", "support@fixture.example");
   vi.stubEnv("NEXT_PUBLIC_ICO_NUMBER", "FIXTURE-ICO");
   vi.stubEnv("NEXT_PUBLIC_VAT_LINE", "Fixture VAT wording");
@@ -95,13 +101,13 @@ describe("launch legal settings and copy", () => {
   });
 
   it("keeps the notice in draft, and marks retention and transfers provisional, until the provider checks are done", async () => {
-    fixture(); vi.stubEnv("NEXT_PUBLIC_PRIVACY_CHECKED", "");
+    fixture(); verified.value = false;
     const Page = (await import("../app/privacy/page")).default;
     const html = text(renderToStaticMarkup(Page()));
     expect(html).toContain("Draft. These terms are not yet in force.");
     expect(html).toContain("provisional until we have checked them with each provider");
     expect(html.match(/Provisional until checked:/g)).toHaveLength(2);
-    vi.stubEnv("NEXT_PUBLIC_PRIVACY_CHECKED", "yes"); vi.resetModules();
+    verified.value = true; vi.resetModules();
     const checked = text(renderToStaticMarkup((await import("../app/privacy/page")).default()));
     expect(checked).not.toMatch(/Draft\.|[Pp]rovisional/);
   });
