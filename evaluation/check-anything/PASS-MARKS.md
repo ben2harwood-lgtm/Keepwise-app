@@ -59,3 +59,9 @@ reader to check another way; "Nothing matched" on a scam is the harmful miss tha
 - **Members' preview** (labelled "Preview"): M1 to M6 pass on the sealed set, and Codex has reviewed the code.
 - **Free public checker**: the above, plus the guidance blocks reviewed and published (`content/advice/scam`),
   plus an adversarial review of the built checker.
+
+## Candidates for sealed v3 (added 7 Dec, marks unchanged)
+
+- Rules candidate: commit 7c81d21, run as above.
+- Rules + structured reader candidate: the commit that adds `features/check-anything/logic/reader.ts`, run as
+  above (the reader is on by default there). `--rules-only` on that commit scores the phrase checks alone.

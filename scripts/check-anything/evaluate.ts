@@ -2,13 +2,13 @@
  * Runs the Check anything engine over a case file and scores it against the fixed pass marks in
  * evaluation/check-anything/PASS-MARKS.md. Used by the independent runner on the sealed set, and by CI on the
  * public development set. Prints a report; exits 1 if any mark fails.
- *   npx vite-node scripts/check-anything/evaluate.ts <cases.json> [--today 2026-12-14]
+ *   npx vite-node scripts/check-anything/evaluate.ts <cases.json> [--today 2026-12-14] [--rules-only]
  */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { callVerdict, CALL_QUESTIONS, type Answer, type CallQuestionId } from "../../features/check-anything/logic/call";
 import { checkText } from "../../features/check-anything/logic/check";
-import { checkMode, checkRelease } from "../../features/check-anything/release";
+import { checkMode, checkReader, checkRelease } from "../../features/check-anything/release";
 
 export type Expected = "scam" | "check-first" | "looks-ok";
 
@@ -30,18 +30,18 @@ export const MARKS = {
   looksOkCheckFirst: 0.15, // M4
 } as const;
 
-export function verdictFor(item: Case, today: string): string {
+export function verdictFor(item: Case, today: string, reader = checkReader): string {
   if (item.format === "call") {
     const answers = item.answers ?? {};
     const full = Object.fromEntries(CALL_QUESTIONS.map(({ id }) => [id, answers[id] ?? "no"])) as Record<CallQuestionId, Answer>;
     return callVerdict(full);
   }
   if (item.format === "screenshot" && typeof item.text !== "string") return "not-run";
-  return checkText(item.text ?? "", checkRelease, { today, mode: checkMode }).verdict;
+  return checkText(item.text ?? "", checkRelease, { today, mode: checkMode, reader }).verdict;
 }
 
-export function score(cases: Case[], today: string) {
-  const rows = cases.map((item) => ({ ...item, verdict: verdictFor(item, today) }));
+export function score(cases: Case[], today: string, reader = checkReader) {
+  const rows = cases.map((item) => ({ ...item, verdict: verdictFor(item, today, reader) }));
   const run = rows.filter((row) => row.verdict !== "not-run");
   const of = (expected: Expected) => run.filter((row) => row.expected === expected);
   const rate = (list: typeof run, test: (row: (typeof run)[number]) => boolean) => list.length ? list.filter(test).length / list.length : 1;
@@ -71,10 +71,11 @@ if (process.argv[2]) {
   const today = todayFlag > 0 ? process.argv[todayFlag + 1] : new Date().toISOString().slice(0, 10);
   const raw = readFileSync(path);
   const file = JSON.parse(raw.toString("utf8")) as { cases: Case[] };
-  const { result, pass, failures, notRun, rows } = score(file.cases, today);
+  const reader = checkReader && !process.argv.includes("--rules-only");
+  const { result, pass, failures, notRun, rows } = score(file.cases, today, reader);
   const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
   console.log(`Case file sha256 ${createHash("sha256").update(raw).digest("hex")}`);
-  console.log(`Engine: rules ${checkRelease.rules.version}, guidance ${checkRelease.advice.version}, mode ${checkMode}, today ${today}`);
+  console.log(`Engine: rules ${checkRelease.rules.version}, guidance ${checkRelease.advice.version}, mode ${checkMode}, structured reader ${reader ? "on" : "off"}, today ${today}`);
   console.log(`Cases ${rows.length}, run ${rows.length - notRun}, not run (screenshots without reader) ${notRun}`);
   console.log(`M1 scams -> "Check this before you act": ${pct(result.M1)} (pass mark >= ${pct(MARKS.scamCheckFirst)}) ${pass.M1 ? "PASS" : "FAIL"}`);
   console.log(`M2 scams -> "Nothing matched": ${pct(result.M2)} (<= ${pct(MARKS.scamNothingMatched)}), critical ${result.M2critical} (must be 0) ${pass.M2 ? "PASS" : "FAIL"}`);

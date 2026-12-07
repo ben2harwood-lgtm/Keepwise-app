@@ -173,3 +173,23 @@ describe("broadened message cues (round 3)", () => {
     expect(verdict("Payment received: £250 from J Smith. Your new balance is £1,032.")).not.toBe("check-first");
   });
 });
+
+describe("structured reader: who is asking, for what, with what pressure", () => {
+  const withReader = (text: string) => checkText(text, checkRelease, { today: "2026-12-07", mode: "preview", reader: true }).verdict;
+  it("warns on an ask backed by a story, without set phrases", () => {
+    expect(withReader("Hi love, I'm stuck abroad and my wallet was stolen. Could you get £300 over to me tonight?")).toBe("check-first");
+  });
+  it("warns on an advance fee to release a prize", () => {
+    expect(withReader("Good news, you have won £2,000. A small admin cost of £20 is required before we can release it.")).toBe("check-first");
+  });
+  it("does not read an offer to pay as an ask", () => {
+    expect(withReader("Don't forget the rent is due on Friday mate, I'll transfer my half tonight")).not.toBe("check-first");
+  });
+  it("keeps prices and web addresses inside one sentence", () => {
+    expect(withReader("Royal Mail: a fee of £1.50 is outstanding. Pay it at rm-fees.info today.")).toBe("check-first");
+  });
+  it("leaves ordinary reminders alone", () => {
+    expect(withReader("Training is cancelled tonight because of the rain.")).not.toBe("check-first");
+    expect(withReader("Hi, it's Dr Patel's surgery. Please call us to book your blood test.")).not.toBe("check-first");
+  });
+});

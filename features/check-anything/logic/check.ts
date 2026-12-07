@@ -3,6 +3,7 @@ import { createRequestAnalyser } from "../../request-check/logic/analyse";
 import type { RequestCheckRelease } from "../../request-check/ui/release";
 import { presentMatches } from "../../request-check/ui/present-result";
 import { checkLinksInText, type LinkResult } from "./links";
+import { readStructure } from "./reader";
 import { findSignals, type Signal } from "./signals";
 
 /**
@@ -43,6 +44,8 @@ export interface CheckOptions {
   mode: "published" | "preview";
   /** Set when the text was read from a screenshot on this device: low confidence never gives "nothing matched". */
   screenshot?: { confidence: number };
+  /** Also run the structured reader (reader.ts): who is asking, for what, and with what pressure. */
+  reader?: boolean;
 }
 
 /** Below this average reading confidence (0 to 100), a screenshot counts as only partly read. */
@@ -61,7 +64,9 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const presented = result.state === "requests-to-check" ? presentMatches(text, result, shown) : null;
   const linkCheck = typeof text === "string" && text.length <= 16_000 ? checkLinksInText(text) : { links: [], truncated: false };
   const links = linkCheck.links;
-  const signals = typeof text === "string" && text.length <= 16_000 ? findSignals(text) : [];
+  const signals = typeof text === "string" && text.length <= 16_000
+    ? mergeSignals(findSignals(text), options.reader ? readStructure(text) : [])
+    : [];
 
   const textFailed = result.state === "could-not-analyse" || (result.state === "requests-to-check" && !presented);
   // Text that is only links has no words to check, so the link checks are the whole check.
@@ -101,4 +106,15 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
     coverage: incomplete ? (links.length ? "partial" : "none") : partlyRead || (!onlyLinks && result.coverage !== "complete") ? "partial" : "complete",
     versions: { rules: result.ruleVersion, guidance: result.contentVersion, engine: result.engineVersion },
   };
+}
+
+/** One signal per id, keeping the stronger level and the phrase-level wording where both found it. */
+function mergeSignals(rules: Signal[], structured: Signal[]): Signal[] {
+  const byId = new Map<string, Signal>();
+  for (const signal of [...rules, ...structured]) {
+    const seen = byId.get(signal.id);
+    if (!seen) byId.set(signal.id, signal);
+    else if (seen.level === "check" && signal.level === "warning") byId.set(signal.id, { ...seen, level: "warning" });
+  }
+  return [...byId.values()].sort((a, b) => a.start - b.start);
 }

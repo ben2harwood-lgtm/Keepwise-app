@@ -6,7 +6,7 @@ import { checkText, type CheckOutcome, type Verdict } from "@/features/check-any
 import { CALL_QUESTIONS, callVerdict, type Answer, type CallQuestionId } from "@/features/check-anything/logic/call";
 import type { LinkResult } from "@/features/check-anything/logic/links";
 import type { SignalId } from "@/features/check-anything/logic/signals";
-import { checkMode, checkRelease } from "@/features/check-anything/release";
+import { checkMode, checkReader, checkRelease } from "@/features/check-anything/release";
 import { readScreenshot, type ScreenshotRead } from "@/features/check-anything/ui/read-screenshot";
 import { MAX_INPUT_CHARACTERS } from "@/features/request-check/logic/analyse";
 import styles from "./check-anything.module.css";
@@ -97,6 +97,8 @@ const SIGNAL_COPY: Record<SignalId, string> = {
   "payment-alert": "Asks about a payment or charge you may not know about. Check it in your banking app or on the back of your card, not through this message.",
   "job-offer": "Offers work out of the blue, a common start to job scams.",
   "famous-name": "Uses a famous name or a \"mentor\" to sell an investment. Famous people don't endorse these.",
+  "sad-story": "Tells a story of trouble or hardship before asking. Scammers use stories to stop you checking.",
+  "odd-payment-route": "Asks for money a roundabout way, like crypto, gift cards, a courier or someone else's account.",
   "avoids-a-call": "Tries to stop you calling. Calling them on the number you already have is the best check.",
 };
 
@@ -193,7 +195,7 @@ export function CheckAnything() {
 
   function runCheck() {
     setOutcome(checkText(text.trim() ? text : "", checkRelease, {
-      today: today(), mode: checkMode, ...screenshotOption(mode, shot, shotEdited),
+      today: today(), mode: checkMode, reader: checkReader, ...screenshotOption(mode, shot, shotEdited),
     }));
   }
 
@@ -219,7 +221,7 @@ export function CheckAnything() {
     setText(words);
     setShot({ confidence: read.confidence });
     setEditorKey((key) => key + 1);
-    setOutcome(checkText(words, checkRelease, { today: today(), mode: checkMode, screenshot: { confidence: read.confidence } }));
+    setOutcome(checkText(words, checkRelease, { today: today(), mode: checkMode, reader: checkReader, screenshot: { confidence: read.confidence } }));
   }
 
   const call = callVerdict(answers);

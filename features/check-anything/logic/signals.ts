@@ -27,7 +27,10 @@ export type SignalId =
   | "payment-alert"
   | "job-offer"
   | "famous-name"
-  | "avoids-a-call";
+  | "avoids-a-call"
+  // Found only by the structured reader (reader.ts)
+  | "sad-story"
+  | "odd-payment-route";
 
 export type SignalLevel = "warning" | "check";
 
