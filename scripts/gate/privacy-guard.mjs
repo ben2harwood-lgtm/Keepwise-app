@@ -139,11 +139,12 @@ export function inventory(root = ROOT) {
       const urls = list ? v.flatMap((entry) => entry.split(",").map((c) => c.trim().split(/\s+/)[0]).filter(Boolean)) : v;
       for (const raw of urls) {
         const url = browserUrl(raw);
-        const m = /^(?:https?:)?\/\/([^/?#]+)/i.exec(url);
+        // Any run of two or more leading slashes is another host ("///evil.example" loads evil.example).
+        const m = /^(?:https?:)?\/{2,}([^/?#]+)/i.exec(url);
         if (m && !m[1].includes("${")) items.push({ kind: "network", value: `https://${m[1].toLowerCase()}`, what, at });
         else if (url.startsWith("/") && !url.startsWith("//") && !url.startsWith("/${")) {
           if (/^(form|button|input)$/.test(tag)) items.push({ kind: "network", value: url, what, at }); // our own route, still listed
-        } else if (!m && !url.startsWith("${") && !url.includes("${") && !/^[a-z][a-z0-9+.-]*:/i.test(url)) {
+        } else if (!m && !url.startsWith("/") && !url.includes("${") && !/^[a-z][a-z0-9+.-]*:/i.test(url)) {
           // a relative path on our own site: nothing leaves it
         } else if (!/^(data|blob|mailto|tel):/i.test(url)) {
           // Unresolved host (e.g. `${endpoint}/script.js`) or another scheme: needs approval, scoped to this file.

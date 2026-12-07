@@ -77,13 +77,14 @@ export function Probe({ endpoint }: { endpoint: string }) {
   for (const [k, v] of entries) storage.setItem(k, v);
   createClient("https://unapproved.example", "k");
   async function act() { "use server"; }
-  return <div><script src={endpoint} /><script src={\`\${endpoint}/script.js\`} /><form action="https://evil.example/post" /><form action={act} /></div>;
+  return <div><script src={endpoint} /><script src={\`\${endpoint}/script.js\`} /><form action="https://evil.example/post" /><img src="///jsx-triple.example/p.gif" /><form action={act} /></div>;
 }
 `);
     const found = inventory(root).map((i: { kind: string; value: string }) => `${i.kind} ${i.value}`);
     expect(found).toContain("localStorage unapproved");
     expect(found).toContain("network supabase https://unapproved.example (browser)");
     expect(found).toContain("network https://evil.example");
+    expect(found).toContain("network https://jsx-triple.example");
     expect(found.some((f: string) => f.startsWith("network <dynamic <script src> endpoint>"))).toBe(true);
     expect(found.some((f: string) => f.startsWith("network <dynamic <script src> `${endpoint}/script.js`>"))).toBe(true);
     expect(found.some((f: string) => f.startsWith("localStorage <dynamic k>") && f.includes("probe:extra:v1"))).toBe(true);
@@ -130,6 +131,8 @@ export function Probe({ endpoint }: { endpoint: string }) {
   video.poster = "https://v-poster.example/p.png";
   new Audio("https://w-audio.example/a.mp3");
   document.createElement(tagVar).setAttribute("src", "https://x-tagvar.example/p.gif");
+  image.src = "///y-triple.example/p.gif";
+  image.src = "//z-double.example/p.gif";
   const local = new Image();
   local.src = "/icon.svg";
   local.srcset = "small.png 1x, big.png 2x";
@@ -168,6 +171,8 @@ export function Probe({ endpoint }: { endpoint: string }) {
         "https://v-poster.example",
         "https://w-audio.example",
         "https://x-tagvar.example",
+        "https://y-triple.example",
+        "https://z-double.example",
       ].sort());
     } finally {
       rmSync(root, { recursive: true, force: true });

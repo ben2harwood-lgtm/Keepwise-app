@@ -7,11 +7,17 @@ const defaultPause = (ms: number) => new Promise<void>((resolve) => setTimeout(r
 export type ProbeBase = typeof CONTROL_PATH | typeof OTHER_SITE_CONTROL.url | (typeof TEST_SITES)[Category]["url"];
 /** Loads `${base}?kw=${query}`; `query` is the fresh token plus the try number. */
 export type LoadImage = (base: ProbeBase, query: string, timeoutMs: number) => Promise<Attempt>;
+
 export type FetchReference = () => Promise<Record<Category, Reference>>;
 
 export const REFERENCE_PATH = "/api/set-up-check/reference";
 /** A small image served by KeepWise itself: if this doesn't load, the connection is the problem. */
 export const CONTROL_PATH = "/icon.svg";
+
+/** The same list at run time: the type alone can be cast away, so the loader refuses anything else. */
+export const PROBE_BASES: ReadonlySet<string> = new Set<string>([
+  CONTROL_PATH, OTHER_SITE_CONTROL.url, ...CATEGORIES.map((category) => TEST_SITES[category].url),
+]);
 
 const unknownReference = (): Record<Category, Reference> => ({ malware: "unknown", adult: "unknown" });
 
@@ -20,7 +26,11 @@ const unknownReference = (): Record<Category, Reference> => ({ malware: "unknown
  * only whether it loaded, and how long that took.
  */
 export function browserImageLoader(now: () => number = () => performance.now()): LoadImage {
-  return (base, query, timeoutMs) => new Promise<Attempt>((resolve) => {
+  return (base, query, timeoutMs) => new Promise<Attempt>((resolve, reject) => {
+    if (!PROBE_BASES.has(base)) {
+      reject(new Error("The set-up check only loads its own fixed images."));
+      return;
+    }
     const image = new Image();
     const started = now();
     let settled = false;

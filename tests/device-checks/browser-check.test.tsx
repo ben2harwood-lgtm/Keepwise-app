@@ -8,7 +8,7 @@ import {
   MAX_RUNS, addRun, browserName, parseHistory, parseRouterMarks, savedRun, type SavedRun,
 } from "@/features/browser-check/logic/history";
 import {
-  browserImageLoader, freshToken, parseReference, runBrowserCheck, serverReference,
+  PROBE_BASES, browserImageLoader, freshToken, parseReference, runBrowserCheck, serverReference, type ProbeBase,
 } from "@/features/browser-check/logic/probe";
 import { REFERENCE_FRESH_MS, REFERENCE_MAX_BYTES, REFERENCE_RETRY_MS, createReferenceCheck, looksLikeSvg } from "@/features/browser-check/logic/reference";
 import { PROBE_BUDGET } from "@/features/browser-check/logic/sites";
@@ -317,6 +317,18 @@ describe("loading one image in the browser", () => {
     const attempt = await browserImageLoader(() => (clock += 40))("/icon.svg", "t-1", 1_000);
     expect(attempt).toEqual({ result: "loaded", ms: 40 });
     expect(made[0]).toMatchObject({ referrerPolicy: "no-referrer", decoding: "async", src: "/icon.svg?kw=t-1" });
+  });
+
+  it("refuses any image that isn't one of the check's fixed images, even if the type is cast away", async () => {
+    const made = fakeImage((image) => image.onload?.());
+    await expect(browserImageLoader()("https://evil.example/p.gif" as ProbeBase, "t", 1_000)).rejects.toThrow(/fixed images/);
+    expect(made).toHaveLength(0);
+    expect([...PROBE_BASES].sort()).toEqual([
+      "/icon.svg",
+      "https://malware.testcategory.com/static/gateway-logo.svg",
+      "https://nudity.testcategory.com/static/gateway-logo.svg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg",
+    ]);
   });
 
   it("reports a failure with its time", async () => {
