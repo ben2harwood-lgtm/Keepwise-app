@@ -7,7 +7,7 @@ const baseConfig = {
   reactStrictMode: true,
   // R0 release card (lib/release.ts): inlined at build time so prerendered pages and middleware always agree.
   // Switching to or from the free-only site therefore needs a rebuild, never a runtime variable change.
-  env: { KEEPWISE_RELEASE: process.env.KEEPWISE_RELEASE ?? "" },
+  env: { KEEPWISE_RELEASE: process.env.KEEPWISE_RELEASE ?? "", KEEPWISE_PREVIEW: process.env.KEEPWISE_PREVIEW ?? "" },
   transpilePackages: ["next-mdx-remote"],
   // Next 16 no longer runs ESLint during `next build`; lint stays advisory.
 };
@@ -15,7 +15,7 @@ const baseConfig = {
 export default async function nextConfig(phase) {
   if (phase === "phase-production-build" || phase === "phase-development-server") {
     runContentCommand(["--compile"]);
-    await generateCapabilityIndex(undefined, process.env.LAUNCH_ALL === "1");
+    await generateCapabilityIndex(undefined, process.env.LAUNCH_ALL === "1" || process.env.KEEPWISE_PREVIEW === "1");
   }
   if (phase !== "phase-production-build") return baseConfig;
   const { published, excluded } = contentTrace();

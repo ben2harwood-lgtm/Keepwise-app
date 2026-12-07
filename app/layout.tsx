@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { brand } from "@/lib/brand";
 import { Analytics } from "@/components/Analytics";
+import { PreviewBanner } from "@/components/PreviewBanner";
+import { isPreviewSite } from "@/lib/preview";
 
 export const metadata: Metadata = {
   title: {
@@ -11,6 +13,8 @@ export const metadata: Metadata = {
   description:
     "Four questions, an instant first-phone plan, and step-by-step set-up linked to Apple's and Google's own instructions. Not monitoring software.",
   metadataBase: new URL(brand.url),
+  // A preview build is never indexed (lib/preview.ts).
+  ...(isPreviewSite() ? { robots: { index: false, follow: false } } : {}),
 };
 
 export default function RootLayout({
@@ -21,6 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en-GB">
       <body>
+        <PreviewBanner />
         {children}
         <Analytics />
       </body>

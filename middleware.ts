@@ -2,10 +2,20 @@ import { NextResponse, type NextRequest } from "next/server";
 import { shouldServe } from "./lib/launch";
 import { membershipAccessDays } from "./lib/membership";
 import { isFreeSiteOnly, isFreeSitePath } from "./lib/release";
+import { PREVIEW_ROBOTS_HEADER, PREVIEW_ROBOTS_TXT, isPreviewSite } from "./lib/preview";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
 export function middleware(request: NextRequest) {
+  // Preview build (lib/preview.ts): everything is served, nothing is indexed.
+  if (isPreviewSite()) {
+    if (request.nextUrl.pathname === "/robots.txt") {
+      return new NextResponse(PREVIEW_ROBOTS_TXT, { headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": PREVIEW_ROBOTS_HEADER } });
+    }
+    const response = NextResponse.next();
+    response.headers.set("x-robots-tag", PREVIEW_ROBOTS_HEADER);
+    return response;
+  }
   // R0 (lib/release.ts): only the free pages, whatever else is set.
   if (isFreeSiteOnly() && !isFreeSitePath(request.nextUrl.pathname)) return notFound();
   if (shouldServe(request.nextUrl.pathname, process.env.LAUNCH_ALL, membershipAccessDays() !== null)) return NextResponse.next();
