@@ -109,16 +109,36 @@ function mentionedBrands(text: string): Brand[] {
   }));
 }
 
+// "paypal.com@evil.example/login" or "paypal.com:443@evil.example": text before an @ posing as the host.
+const USER_INFO_TAIL = /^@[^\s<>"'()@]+?(?=[\s<>"'()]|$)/u;
+
 export function findLinks(text: string): { start: number; end: number; text: string }[] & { truncated?: boolean } {
   const found: { start: number; end: number; text: string }[] & { truncated?: boolean } = [];
-  for (const match of text.matchAll(LINK)) {
+  LINK.lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = LINK.exec(text)) !== null) {
     let value = match[0];
-    const start = match.index ?? 0;
-    // Skip the domain part of an email address: we describe links, not addresses people write to.
-    if (start > 0 && text[start - 1] === "@") continue;
+    const start = match.index;
+    const explicit = /^https?:\/\//i.test(value);
+    if (!explicit && text[match.index + value.length] === "@") {
+      const tail = USER_INFO_TAIL.exec(text.slice(match.index + value.length))?.[0] ?? "";
+      // A port before the @, or a path after the next host, means a disguised link. Otherwise it is an email
+      // address, which we do not describe: neither part is a link.
+      if (/:\d+$/.test(value) || /[/?#:]/.test(tail.slice(1))) {
+        value += tail;
+        LINK.lastIndex = match.index + value.length;
+      } else {
+        LINK.lastIndex = match.index + value.length + tail.length;
+        continue;
+      }
+    }
     value = value.replace(TRAILING, "");
-    if (!/[.\u3002\uff0e\uff61]/u.test(value) || FILE_LIKE.test(value) && !/^(?:https?:\/\/|www\.)/i.test(value)) continue;
-    if (/^\d+(?:\.\d+)*$/.test(value)) continue; // a plain number such as 12.50
+    // The dotted-host and file-name heuristics apply only to scheme-free text; explicit web addresses are
+    // parsed as written, so dotless IP hosts such as https://[2001:db8::1]/ or https://2130706433/ are kept.
+    if (!explicit) {
+      if (!/[.\u3002\uff0e\uff61]/u.test(value) || (FILE_LIKE.test(value) && !/^www\./i.test(value))) continue;
+      if (/^\d+(?:\.\d+)*$/.test(value)) continue; // a plain number such as 12.50
+    }
     if (found.length >= MAX_LINKS) {
       found.truncated = true;
       break;
@@ -129,7 +149,8 @@ export function findLinks(text: string): { start: number; end: number; text: str
 }
 
 export function checkLink(address: string, messageText = ""): LinkResult | null {
-  const parsed = explainAddress(address);
+  // Read scheme-free text as a browser would after "https://", so "host:port@other" is not mistaken for a scheme.
+  const parsed = explainAddress(/^https?:\/\//i.test(address) ? address : `https://${address}`);
   if (parsed.kind !== "web") return null;
   const host = parsed.host.replace(/\.$/, "");
   const findings: LinkFinding[] = [];

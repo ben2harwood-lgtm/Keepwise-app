@@ -72,6 +72,24 @@ describe("Check anything: links", () => {
     expect(checkLinksInText(many).truncated).toBe(true);
   });
 
+  it("reads the whole address when text before an @ poses as the host (Codex review)", () => {
+    const [link] = findLinks("Sign in: paypal.com:443@evil.example/login");
+    expect(link.text).toBe("paypal.com:443@evil.example/login");
+    const result = checkLink(link.text);
+    expect(result?.host).toBe("evil.example");
+    expect(result?.findings).toContain("user-info");
+    expect(result?.level).toBe("warning");
+    expect(findLinks("paypal.com@evil.example/login")[0].text).toBe("paypal.com@evil.example/login");
+    expect(findLinks("Email john.smith@gmail.com or help@royalmail.com")).toEqual([]);
+  });
+
+  it("keeps explicit links to IP addresses written without dots (Codex review)", () => {
+    expect(findLinks("Go to https://[2001:db8::1]/login now")).toHaveLength(1);
+    expect(checkLink("https://[2001:db8::1]/login")?.findings).toContain("ip-address");
+    expect(findLinks("Go to https://2130706433/ now")).toHaveLength(1);
+    expect(checkLink("https://2130706433/")?.findings).toContain("ip-address");
+  });
+
   it("reads hosts with international letters and full-width dots whole (Codex review)", () => {
     expect(findLinks("Log in at pаypal.com today").map((l) => l.text)).toEqual(["pаypal.com"]);
     expect(checkLink("pаypal.com")?.level).toBe("warning");
