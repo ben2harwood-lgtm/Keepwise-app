@@ -104,6 +104,7 @@ describe("Check anything: privacy and wording rules", () => {
     "features/check-anything/logic/signals.ts", "features/check-anything/logic/call.ts",
     "features/check-anything/logic/brands.ts", "features/check-anything/release.ts",
     "components/check-anything/CheckAnything.tsx", "features/check-anything/ui/read-screenshot.ts",
+    "components/check-anything/ClearSharedFragment.tsx",
   ].map((path) => [path, readFileSync(path, "utf8")] as const);
 
   it.each(files)("%s never stores or sends what you paste", (_path, source) => {

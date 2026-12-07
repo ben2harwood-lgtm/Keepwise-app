@@ -208,9 +208,12 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
   const userHosted = isUserHosted(host);
   if (userHosted) findings.push("user-hosted");
   const official = userHosted ? null : officialBrand(host);
-  if (!inHost) {
+  const mentioned = mentionedBrands(messageText);
+  // A link to the own site of any organisation the message names ("your Evri parcel from Amazon: evri.com") is fine.
+  const ownSiteOfNamed = !userHosted && mentioned.some((candidate) => isOfficialFor(host, candidate));
+  if (!inHost && !ownSiteOfNamed) {
     // The message names one organisation but links somewhere that isn't theirs, including another firm's site.
-    const named = mentionedBrands(messageText).find((candidate) => !isOfficialFor(host, candidate)
+    const named = mentioned.find((candidate) => !isOfficialFor(host, candidate)
       && (!official || official.name !== candidate.name) && !(official && candidate.domains.some((d) => official.domains.includes(d))));
     if (named) {
       findings.push("mentioned-brand-elsewhere");
@@ -238,8 +241,11 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
 export function checkLinksInText(text: string): { links: LinkResult[]; truncated: boolean } {
   const results: LinkResult[] = [];
   const found = findLinks(text);
+  // Organisations are "named" by the words of the message, not by the links in it.
+  let words = text;
+  for (const link of found) words = words.slice(0, link.start) + " ".repeat(link.end - link.start) + words.slice(link.end);
   for (const link of found) {
-    const checked = checkLink(link.text, text);
+    const checked = checkLink(link.text, words);
     if (checked) results.push({ ...checked, start: link.start, end: link.end });
   }
   return { links: results, truncated: Boolean(found.truncated) };

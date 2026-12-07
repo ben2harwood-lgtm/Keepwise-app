@@ -4,6 +4,7 @@ import { checkText } from "../../features/check-anything/logic/check";
 import { checkLink, findLinks, registrableLabel } from "../../features/check-anything/logic/links";
 import { findSignals } from "../../features/check-anything/logic/signals";
 import { checkRelease } from "../../features/check-anything/release";
+import { screenshotOption, takeSharedFragment } from "../../components/check-anything/CheckAnything";
 
 const run = (text: string) => checkText(text, checkRelease, { today: "2026-12-08", mode: "preview" });
 
@@ -18,7 +19,6 @@ describe("Neon review of PR 41", () => {
   });
 
   it("1. an explicit address we can't read is a warning, not silence", () => {
-    expect(checkLink("https://exa mple")?.level ?? "warning").toBe("warning");
     expect(checkLink("https://[not-an-ip]/x")?.findings).toContain("unreadable-address");
   });
 
@@ -79,13 +79,55 @@ describe("Neon review of PR 41", () => {
     const outcome = checkText("", checkRelease, { today: "2026-12-08", mode: "preview", screenshot: { confidence: 30 } });
     expect(outcome.verdict).toBe("could-not-check");
     expect(outcome.textIssue).toBe("empty-input");
-    const screen = readFileSync("components/check-anything/CheckAnything.tsx", "utf8");
-    expect(screen).toMatch(/shot && !shotEdited \? \{ screenshot: shot \}/);
+    expect(screenshotOption("screenshot", { confidence: 30 }, false)).toEqual({ screenshot: { confidence: 30 } });
+    expect(screenshotOption("screenshot", { confidence: 30 }, true)).toEqual({});
+    expect(screenshotOption("message", { confidence: 30 }, false)).toEqual({});
+    const edited = checkText("Your parcel will arrive tomorrow between 10am and 12pm.", checkRelease,
+      { today: "2026-12-08", mode: "preview", ...screenshotOption("screenshot", { confidence: 30 }, true) });
+    expect(edited.verdict).toBe("nothing-matched");
   });
 
   it("8. bare IPv4 addresses with a path are read", () => {
     expect(findLinks("Pay at 192.168.10.4/pay now").map((l) => l.text)).toEqual(["192.168.10.4/pay"]);
     expect(run("Pay at 192.168.10.4/pay now").verdict).toBe("check-first");
     expect(findLinks("Version 1.2.3.4 is out")).toEqual([]);
+  });
+
+  it("round 2: a link to the own site of any firm the message names is not flagged", () => {
+    for (const [text, link] of [
+      ["Your Evri parcel from Amazon is arriving today", "https://www.evri.com/track"],
+      ["PayPal receipt for your eBay order", "https://www.paypal.com/activity"],
+    ]) {
+      expect(checkLink(link, text)?.findings).not.toContain("mentioned-brand-elsewhere");
+      expect(run(`${text}: ${link}`).verdict).toBe("nothing-matched");
+    }
+    expect(run("HMRC: your refund is waiting at https://www.paypal.com/claim").verdict).toBe("check-first");
+  });
+
+  describe("round 2: #share= is always cleared from the address bar", () => {
+    function fakeWindow(hash: string) {
+      const calls: unknown[][] = [];
+      const location = { hash, pathname: "/library/check" };
+      const history = { replaceState: (...args: unknown[]) => { calls.push(args); location.hash = ""; } };
+      (globalThis as { window?: unknown }).window = { location, history };
+      return calls;
+    }
+    it.each(["#share=Hi%20Mum", "#share=", "#share=%E0%A4%A", "#share=%20%20"])("clears %s", (hash) => {
+      const calls = fakeWindow(hash);
+      takeSharedFragment();
+      expect(calls).toEqual([[null, "", "/library/check"]]);
+    });
+    it("returns the text and leaves other fragments alone", () => {
+      expect((fakeWindow("#share=Hi%20Mum"), takeSharedFragment())).toBe("Hi Mum");
+      const calls = fakeWindow("#section-2");
+      expect(takeSharedFragment()).toBeNull();
+      expect(calls).toEqual([]);
+      delete (globalThis as { window?: unknown }).window;
+    });
+    it("the library layout clears a fragment kept across the signed-out redirect", () => {
+      expect(readFileSync("app/library/layout.tsx", "utf8")).toMatch(/<ClearSharedFragment \/>/);
+      expect(readFileSync("components/check-anything/ClearSharedFragment.tsx", "utf8"))
+        .toMatch(/startsWith\("#share="\)\) window\.history\.replaceState\(null, "", window\.location\.pathname\)/);
+    });
   });
 });

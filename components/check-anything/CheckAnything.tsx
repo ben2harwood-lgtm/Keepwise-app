@@ -96,6 +96,19 @@ export function readSharedText(hash: string): string | null {
   }
 }
 
+/** Clears any "#share=" fragment from the address bar and returns its text, or null if there is none to use. */
+export function takeSharedFragment(): string | null {
+  const hash = window.location.hash;
+  if (!hash.startsWith("#share=")) return null;
+  window.history.replaceState(null, "", window.location.pathname);
+  return readSharedText(hash);
+}
+
+/** The screenshot reading confidence applies only to the words as read; once the person edits them, it doesn't. */
+export function screenshotOption(mode: string, shot: { confidence: number } | null, edited: boolean) {
+  return mode === "screenshot" && shot && !edited ? { screenshot: shot } : {};
+}
+
 function today() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -146,18 +159,24 @@ export function CheckAnything() {
 
   useEffect(() => {
     // Share-to-check from the phone apps: /library/check#share=<text>. The fragment never reaches the server.
-    // Fill the box without running the check, so the person sees what was shared, then clear the address.
-    const shared = readSharedText(window.location.hash);
-    if (shared === null) return;
-    window.history.replaceState(null, "", window.location.pathname);
-    setMode("message");
-    setText(shared);
-    setEditorKey((key) => key + 1);
-  }, []);
+    // Fill the box without running the check, so the person sees what was shared, then clear the address,
+    // also when the shared text is empty or can't be read. A share into an open tab arrives as a hashchange.
+    const take = () => {
+      const shared = takeSharedFragment();
+      if (shared === null) return;
+      clearAll();
+      setMode("message");
+      setText(shared);
+      setEditorKey((key) => key + 1);
+    };
+    take();
+    window.addEventListener("hashchange", take);
+    return () => window.removeEventListener("hashchange", take);
+  }, [clearAll]);
 
   function runCheck() {
     setOutcome(checkText(text.trim() ? text : "", checkRelease, {
-      today: today(), mode: checkMode, ...(mode === "screenshot" && shot && !shotEdited ? { screenshot: shot } : {}),
+      today: today(), mode: checkMode, ...screenshotOption(mode, shot, shotEdited),
     }));
   }
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ClearSharedFragment } from "@/components/check-anything/ClearSharedFragment";
 
 /**
  * Chrome for all /library/** routes. force-dynamic makes the subtree render per
@@ -21,6 +22,7 @@ export default function LibraryLayout({
   return (
     <>
       <SiteHeader descriptor="Library" />
+      <ClearSharedFragment />
       {/* A labelled landmark, so screen reader users can find it and no content sits outside a landmark. */}
       <aside className="emergency-band" aria-label="Emergency help">
         <div className="container">
