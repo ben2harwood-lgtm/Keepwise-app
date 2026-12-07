@@ -38,11 +38,11 @@ Thresholds live in `config.json`. Raising one is Tier 1. Lowering one, or adding
   PostgreSQL from the SQL files plus the stand-in for sign-in and data) behind a TLS proxy with a certificate made for
   that run, because a production build only accepts an https `SUPABASE_URL`. Second app servers on 3101 (this change)
   and 3201 (base) use the same builds with that stack and `APP_URL=https://localhost:<port>`. The member signs in the
-  real way (`/auth/request`, the code from the stand-in outbox, `/auth/code`), and a made-up "paid" event goes through
-  the database functions (`scripts/local-stack/billing-event.mjs`). Each member route gets a fresh session. A member
-  page that sends the browser elsewhere fails as "member session refused". Nothing leaves the machine, and nothing
-  calls `/api/account/membership` (it talks to the payment provider). The auto-renewing membership card on `/account`
-  isn't set up yet (it needs `kws_bind_subscription` and `kws_apply_event`).
+  real way (`/auth/request`, the code from the stand-in outbox, `/auth/code`), then gets a made-up auto-renewing
+  membership through the same database functions the payment provider's events use (`kws_bind_subscription`,
+  `kws_apply_event`), so `/account` shows the membership card. Each member route gets a fresh session. A member
+  page that sends the browser elsewhere fails as "member session refused". Nothing leaves the machine, nothing
+  calls `/api/account/membership` (it talks to the payment provider), and the gate never presses a button.
 
 ## Exceptions
 
