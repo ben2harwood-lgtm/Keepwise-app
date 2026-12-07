@@ -5,7 +5,8 @@ import { BRANDS, isListedImitationException, isOfficialFor, isShortener, officia
  * Finds web addresses in pasted text and describes them from their text alone. Nothing is fetched,
  * opened, resolved or sent: this module has no network access and the checks read only the characters.
  */
-export const MAX_LINKS = 10;
+/** Enough for any message within the 8,000-character limit. Beyond it, the result says the check was incomplete. */
+export const MAX_LINKS = 200;
 
 export type LinkLevel = "warning" | "check" | "official" | "unknown";
 
@@ -34,7 +35,10 @@ export interface LinkResult {
   brand: string | null;
 }
 
-const LINK = /\b(?:https?:\/\/[^\s<>"'()]+|www\.[^\s<>"'()]+|(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,24}|xn--[a-z0-9-]{2,59})(?::\d{1,5})?(?:[/?#][^\s<>"'()]*)?)/giu;
+const LABEL = String.raw`[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?`;
+const DOT = "[.。．｡]";
+// Hosts may use international letters and the full-width dots browsers treat as ".", so read them whole.
+const LINK = new RegExp(String.raw`(?<![\p{L}\p{N}@._-])(?:https?:\/\/[^\s<>"'()]+|www${DOT}[^\s<>"'()]+|(?:${LABEL}${DOT})+(?:\p{L}{2,24}|xn--[a-z0-9-]{2,59})(?::\d{1,5})?(?:[/?#][^\s<>"'()]*)?)`, "giu");
 // Common words that look like domains in ordinary prose ("e.g", "i.e") are excluded by requiring a known shape.
 const TRAILING = /[.,!?;:'"\])]+$/u;
 const FILE_LIKE = /\.(?:jpe?g|png|gif|pdf|docx?|xlsx?|txt|zip|mp[34]|mov|heic)$/i;
@@ -105,18 +109,21 @@ function mentionedBrands(text: string): Brand[] {
   }));
 }
 
-export function findLinks(text: string): { start: number; end: number; text: string }[] {
-  const found: { start: number; end: number; text: string }[] = [];
+export function findLinks(text: string): { start: number; end: number; text: string }[] & { truncated?: boolean } {
+  const found: { start: number; end: number; text: string }[] & { truncated?: boolean } = [];
   for (const match of text.matchAll(LINK)) {
     let value = match[0];
     const start = match.index ?? 0;
     // Skip the domain part of an email address: we describe links, not addresses people write to.
     if (start > 0 && text[start - 1] === "@") continue;
     value = value.replace(TRAILING, "");
-    if (!value.includes(".") || FILE_LIKE.test(value) && !/^(?:https?:\/\/|www\.)/i.test(value)) continue;
+    if (!/[.\u3002\uff0e\uff61]/u.test(value) || FILE_LIKE.test(value) && !/^(?:https?:\/\/|www\.)/i.test(value)) continue;
     if (/^\d+(?:\.\d+)*$/.test(value)) continue; // a plain number such as 12.50
+    if (found.length >= MAX_LINKS) {
+      found.truncated = true;
+      break;
+    }
     found.push({ start, end: start + value.length, text: value });
-    if (found.length >= MAX_LINKS) break;
   }
   return found;
 }
@@ -161,11 +168,12 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
   return { text: address, start: 0, end: address.length, host, level, findings, brand };
 }
 
-export function checkLinksInText(text: string): LinkResult[] {
+export function checkLinksInText(text: string): { links: LinkResult[]; truncated: boolean } {
   const results: LinkResult[] = [];
-  for (const link of findLinks(text)) {
+  const found = findLinks(text);
+  for (const link of found) {
     const checked = checkLink(link.text, text);
     if (checked) results.push({ ...checked, start: link.start, end: link.end });
   }
-  return results;
+  return { links: results, truncated: Boolean(found.truncated) };
 }

@@ -56,6 +56,28 @@ describe("Check anything: messages", () => {
     expect(outcome.verdict).toBe("check-first");
   });
 
+  it("keeps a failed text check inconclusive even when a link looks ordinary (Codex review)", () => {
+    expect(run("send me £300 ".repeat(85) + " https://example.com").verdict).toBe("could-not-check");
+  });
+
+  it("does not let ten ordinary links hide an eleventh (Codex review)", () => {
+    const text = Array.from({ length: 10 }, (_, i) => `https://site${i}.example`).join(" ") + " https://paypa1.com";
+    expect(run(text).verdict).toBe("check-first");
+  });
+
+  it("treats a link on its own as a complete check of that link", () => {
+    expect(run("https://www.gov.uk/check-vehicle-tax").verdict).toBe("nothing-matched");
+    expect(run("https://bit.ly/3xYz").verdict).toBe("second-look");
+  });
+
+  it.each([
+    "Do not worry, pay with gift cards",
+    "Never mind the delay, send gift cards",
+    "Don't worry about the bank, just buy Steam cards and send me the codes",
+  ])("reassurance does not switch off the gift card warning: %s (Codex review)", (text) => {
+    expect(run(text).verdict).toBe("check-first");
+  });
+
   it("ignores warnings and negations", () => {
     expect(findSignals("We will never ask you to pay with gift cards.")).toEqual([]);
     expect(run("Don't send money to anyone who says they're from your bank.").verdict).toBe("nothing-matched");

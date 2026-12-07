@@ -61,12 +61,24 @@ describe("Check anything: links", () => {
   it("finds links in text, but not email addresses, prices or file names", () => {
     const text = "Pay £1.45 at https://rm-fee.example/x. Email help@royalmail.com or open photo.jpg, then www.evri-fee.co.uk.";
     expect(findLinks(text).map((l) => l.text)).toEqual(["https://rm-fee.example/x", "www.evri-fee.co.uk"]);
-    const links = checkLinksInText(text);
+    const { links } = checkLinksInText(text);
     expect(text.slice(links[0].start, links[0].end)).toBe("https://rm-fee.example/x");
   });
 
-  it("caps the number of links it reads", () => {
-    const many = Array.from({ length: 30 }, (_, i) => `site${i}.example`).join(" ");
-    expect(findLinks(many)).toHaveLength(10);
+  it("reads every link in a message of normal length, and says when it had to stop", () => {
+    const thirty = Array.from({ length: 30 }, (_, i) => `site${i}.example`).join(" ");
+    expect(findLinks(thirty)).toHaveLength(30);
+    const many = Array.from({ length: 250 }, (_, i) => `s${i}.uk`).join(" ");
+    expect(checkLinksInText(many).truncated).toBe(true);
+  });
+
+  it("reads hosts with international letters and full-width dots whole (Codex review)", () => {
+    expect(findLinks("Log in at pаypal.com today").map((l) => l.text)).toEqual(["pаypal.com"]);
+    expect(checkLink("pаypal.com")?.level).toBe("warning");
+    const joined = findLinks("Open paypal.com\u3002evil.example now");
+    expect(joined).toHaveLength(1);
+    const result = checkLink(joined[0].text);
+    expect(result?.host).toBe("paypal.com.evil.example");
+    expect(result?.level).not.toBe("official");
   });
 });

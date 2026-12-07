@@ -20,7 +20,10 @@ export interface Signal {
   end: number;
 }
 
-const NEGATION = /\b(?:never|don't|do not|won't|will not|wouldn't|would not|shouldn't|should not|must not|not)\b[^.!?\n]{0,40}$/i;
+const NEGATION = /\b(?:never|don't|do not|won't|will not|wouldn't|would not|shouldn't|should not|must not|not)\b/i;
+// Reassurance that negates nothing about the request ("don't worry, pay with gift cards").
+const NOT_A_PROHIBITION = /\b(?:never mind|don't worry|do not worry|not to worry|no worries|no problem|don't panic|do not panic|not long|not much)\b/gi;
+const CLAUSE_BREAK = /[,.;:!?\n]|\b(?:but|however|so|then|instead|and just|just)\b/gi;
 
 const RELATION = /\b(?:mum|mom|mam|mummy|mother|dad|daddy|father|nan|nana|nanna|gran|granny|grandma|grandad|grandpa|auntie|aunt|uncle|son|daughter|bro|sis)\b/i;
 const PHONE_STORY = /\b(?:(?:this is|it'?s|here'?s) my new (?:number|phone|mobile)|new (?:number|phone|mobile)|lost my (?:phone|mobile)|broke my (?:phone|mobile)|(?:dropped|smashed|cracked) my (?:phone|mobile)|(?:phone|mobile) (?:is |got |has )?(?:broken|broke|smashed|dead|stolen)|can'?t (?:call|talk|ring|speak)|old (?:number|phone) (?:is|isn'?t|doesn'?t))/i;
@@ -33,8 +36,13 @@ const PATTERNS: { id: Exclude<SignalId, "family-new-number">; level: SignalLevel
   { id: "prize-or-refund", level: "check", pattern: /\b(?:you(?:'ve| have) won|claim (?:your|the) (?:prize|reward|refund|winnings|compensation)|tax (?:refund|rebate)|you are (?:owed|due|eligible for) a (?:refund|rebate|payment)|(?:energy|council tax|cost of living) (?:rebate|refund|payment) (?:is )?(?:waiting|due|ready))\b/gi },
 ];
 
+/** True only when a prohibition in the same clause governs the cue, as in "we will never ask for gift cards". */
 function negated(text: string, start: number): boolean {
-  return NEGATION.test(text.slice(Math.max(0, start - 60), start));
+  let prefix = text.slice(Math.max(0, start - 60), start).replace(NOT_A_PROHIBITION, " ");
+  let cut = -1;
+  for (const brk of prefix.matchAll(CLAUSE_BREAK)) cut = (brk.index ?? 0) + brk[0].length;
+  if (cut >= 0) prefix = prefix.slice(cut);
+  return NEGATION.test(prefix);
 }
 
 export function findSignals(text: string): Signal[] {

@@ -59,10 +59,14 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
     ? { ...release, advice: { ...release.advice, blocks: release.advice.blocks.map((block) => ({ ...block, status: "published" })) } }
     : release;
   const presented = result.state === "requests-to-check" ? presentMatches(text, result, shown) : null;
-  const links = typeof text === "string" && text.length <= 16_000 ? checkLinksInText(text) : [];
+  const linkCheck = typeof text === "string" && text.length <= 16_000 ? checkLinksInText(text) : { links: [], truncated: false };
+  const links = linkCheck.links;
   const signals = typeof text === "string" && text.length <= 16_000 ? findSignals(text) : [];
 
   const textFailed = result.state === "could-not-analyse" || (result.state === "requests-to-check" && !presented);
+  // Text that is only links has no words to check, so the link checks are the whole check.
+  const onlyLinks = result.uncertaintyReasons[0] === "insufficient-context" && links.length > 0;
+  const incomplete = (textFailed && !onlyLinks) || linkCheck.truncated;
   const requests = presented?.requests ?? [];
   const warning = requests.length > 0
     || links.some((link) => link.level === "warning")
@@ -70,9 +74,11 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const softer = links.some((link) => link.level === "check") || signals.length > 0;
 
   let verdict: Verdict;
+  // A failed or incomplete check never becomes "nothing matched" or "worth a second look": only a warning
+  // found independently can override it.
   if (warning) verdict = "check-first";
+  else if (incomplete) verdict = "could-not-check";
   else if (softer) verdict = "second-look";
-  else if (textFailed && links.length === 0) verdict = "could-not-check";
   else verdict = "nothing-matched";
 
   // KW155: a screenshot read only in part never gives "nothing matched".
@@ -86,8 +92,9 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
     actions: presented?.actions ?? [],
     links,
     signals,
-    textIssue: partlyRead ? "screenshot-partly-read" : textFailed ? (result.uncertaintyReasons[0] ?? "analysis-failed") : null,
-    coverage: textFailed ? (links.length ? "partial" : "none") : partlyRead || result.coverage !== "complete" ? "partial" : "complete",
+    textIssue: partlyRead ? "screenshot-partly-read" : linkCheck.truncated ? "too-many-links"
+      : textFailed && !onlyLinks ? (result.uncertaintyReasons[0] ?? "analysis-failed") : null,
+    coverage: incomplete ? (links.length ? "partial" : "none") : partlyRead || (!onlyLinks && result.coverage !== "complete") ? "partial" : "complete",
     versions: { rules: result.ruleVersion, guidance: result.contentVersion, engine: result.engineVersion },
   };
 }

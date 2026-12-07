@@ -45,6 +45,9 @@ const TEXT_ISSUES: Record<string, string> = {
   "unsupported-language": "We can only read messages in English for now.",
   "unsupported-format": "Paste the words as plain text.",
   "insufficient-context": "Paste the part of the message that asks you to do something.",
+  "too-many-links": "There were too many links to check them all. Paste the part that asks you to do something.",
+  "match-limit-reached": "There was too much to check at once. Paste the part that asks you to do something.",
+  "analysis-timeout": "The check took too long. Paste the part that asks you to do something.",
   "screenshot-partly-read": "We could only read part of the picture. Check the words above, or paste the message instead.",
 };
 
@@ -269,7 +272,10 @@ function MessageResult({ outcome, text, headingRef }: {
     <section className={`${styles.result} ${styles[outcome.verdict]}`} aria-live="polite" data-verdict={outcome.verdict}>
       <h2 ref={headingRef} tabIndex={-1} className={styles.verdict}>{copy.title}</h2>
       <p>{copy.line}</p>
-      {issue && (outcome.verdict === "could-not-check" || outcome.textIssue === "screenshot-partly-read") && <p>{issue}</p>}
+      {outcome.textIssue && outcome.verdict !== "could-not-check" && outcome.verdict !== "nothing-matched" && (
+        <p>{issue ?? "We couldn't check all of the words, so there may be more to check."}</p>
+      )}
+      {outcome.verdict === "could-not-check" && <p>{issue ?? "Something stopped the check from finishing."}</p>}
 
       {(asks || outcome.links.length > 0 || outcome.signals.length > 0) && (
         <>
