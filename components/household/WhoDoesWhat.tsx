@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import type { Plan } from "../../lib/household/plan";
+import { actionName, type Plan } from "../../lib/household/plan";
 import { logEntries, owners, personLabel, type HouseholdMap, type LogEntry } from "../../lib/household/state";
 import { formatDay } from "./parts";
 import styles from "./household.module.css";
@@ -37,7 +37,7 @@ export function HouseholdRecord({ map, plan }: { map: HouseholdMap; plan: Plan }
   const titles = new Map(plan.actions.map((a) => [a.key, a.title]));
   const rows: { day: string; text: string }[] = [
     ...logEntries(map).flatMap((entry) => {
-      const title = titles.get(entry.key);
+      const title = actionName(map, entry.key, titles);
       const text = title && words(map, entry, title);
       return text ? [{ day: entry.day, text }] : [];
     }),

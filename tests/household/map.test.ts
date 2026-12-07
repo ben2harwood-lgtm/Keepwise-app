@@ -8,7 +8,7 @@ import {
   readHouseholdMap, readHouseholdMarks, removePerson, setLater, setOwner, splitHousehold, startMap, undoDone, updatePerson,
   type HouseholdMap,
 } from "../../lib/household/state";
-import { allActions } from "../../lib/household/plan";
+import { actionName, allActions } from "../../lib/household/plan";
 
 const today = "2026-12-07";
 /** Store and read back both slices, as the member record does. */
@@ -290,5 +290,18 @@ describe("who does what and the household record", () => {
     for (const bad of [["2026-12-07 own codeword"], ["2026-12-07 done codeword p2"], ["2026-12-07 done call mum"], ["2026-12-07 note hello"],
       ["2026-13-07 done codeword"], Array(MAX_LOG + 1).fill("2026-12-07 done codeword")]) expect(withLog(bad)).toBeNull();
     for (const bad of ["@p0", "@mum", "2026-12-07/1@", "@p2>2026-12-08"]) expect(marksOk({ codeword: bad })).toBe(false);
+  });
+});
+
+describe("household record names", () => {
+  it("names every action the plan can make, even once it has left the plan", () => {
+    const map = updatePerson(family(), "p2", { account: "google", ai: ["chatgpt"] });
+    for (const a of allActions(map)) expect(actionName(map, a.key), a.key).toBeTruthy();
+    // An answered "checks with" action leaves the plan, but the record still names it.
+    const answered = updatePerson(map, "p5", { checksWith: "p1" });
+    expect(allActions(answered).some((a) => a.key === "checks:p5")).toBe(false);
+    expect(actionName(answered, "checks:p5")).toBe("Choose who your grandparent checks with");
+    expect(actionName(answered, "app:p3:roblox")).toBe("Go through Roblox with Child 1");
+    expect(actionName(answered, "pact:p9")).toBeNull();
   });
 });

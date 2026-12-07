@@ -251,6 +251,41 @@ function householdActions(map: HouseholdMap): Action[] {
   return actions;
 }
 
+/**
+ * A short name for any action key, worked out from the key alone, so the household record can name an action the
+ * current plan no longer holds (answered, or its device or app since removed). The live title is used when there is one.
+ */
+export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<string, string>): string | null {
+  const current = live?.get(key);
+  if (current) return current;
+  const [kind, id, app] = key.split(":");
+  const household: Record<string, string> = {
+    codeword: "Agree a family code word and the callback rule", firsthour: "Read the first-hour steps once", router: "Check the home broadband router",
+  };
+  if (id === undefined) return household[kind] ?? null;
+  const person = map.people.find((p) => p.id === id);
+  if (!person) return null;
+  const who = personPhrase(map, person);
+  const names: Record<string, string> = {
+    checks: `Choose who ${who} checks with`,
+    account: `Note which account ${who === "you" ? "your" : `${who}’s`} devices sign in with`,
+    recovery: `Check how ${who} would get back into ${who === "you" ? "your" : "their"} main account`,
+    bank: `Agree the bank-call rule${who === "you" ? "" : ` with ${who}`}`,
+    calls: `Talk ${who} through calls that claim to be family`,
+    firsthour: `Leave the first-hour steps with ${who}`,
+    pact: `Make the Family AI and Trust Pact with ${who}`,
+    ai: `Look at ${who}’s AI tools together`,
+    school: `Check what ${who}’s school allows for AI and homework`,
+    phone: `Run the phone settings check with ${who}`,
+    tablet: `Check the tablet settings with ${who}`,
+    console: `Check ${who}’s console settings`,
+    schooldev: `Understand ${who}’s school device`,
+    aiadult: `Agree what never goes into an AI tool`,
+  };
+  if (kind === "app") return app && app in APPS ? `Go through ${APPS[app as keyof typeof APPS].label} with ${who}` : null;
+  return names[kind] ?? null;
+}
+
 export function allActions(map: HouseholdMap): Action[] {
   return [...householdActions(map), ...map.people.flatMap((person) => personActions(map, person))];
 }
