@@ -48,78 +48,88 @@ row doesn't launch that route; the session it fails on is rewritten and retested
   lost to follow-up, and uncertainty. Unfinished sessions are reported, not dropped.
 - **Who runs it:** a measurement lead (AI agent until revenue, then a named human educator) and the family panel. The
   checker's sealed-test rules (Astra writes, Neon runs frozen) apply to the 4-week set: only its fingerprint goes in the
-  public repo before testing. **The cases below are drafts for review; once approved, the 4-week set moves out of the
-  public repo.**
+  public repo before testing. **The 4-week set is sealed:** it lives outside the public repo, with its source materials and
+  scoring keys, and only its fingerprint is recorded here (see "Sealed 4-week set" below). The earlier public 4-week
+  drafts were retired on 7 Dec 2026 because they had been published (and one had been rehearsed in session 1).
+
+## Sealed 4-week set
+
+- File: `course/sealed-4-week-cases.md` in the project's private files (not this repo). 27 cases (sessions 1 to 9,
+  three routes), each with printed materials and a scoring key; 5 are genuine.
+- Version 1, sealed 7 Dec 2026. SHA-256: `76a617b43712eb9fcdea4737e399ac36c5c3ca6a67501ff855f941714843676e`.
+- Checked against all session scripts, the player data and the immediate cases below: no repeated case, sender or
+  material. Any change to the file needs a new version, a new fingerprint here and a reason.
 
 ## Unseen cases (drafts)
 
-Each row: the immediate case, the 4-week case, and the expected first action. "G" marks a genuine case.
+Each row: the immediate case, the id of its sealed 4-week case, and the expected first action on the immediate case.
+"G" marks a genuine case.
 
 ### Session 1: The voice and the ask
-| Route | Immediate | 4 weeks | Expected |
+| Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | "It's Auntie Jo, new number! What's the code on your mum's phone? Shh, surprise!" | G: "Love from Grandpa, see you Sunday!" from his usual number | Leave the code, call the saved number / reply normally |
-| B | Voice-note transcript: "It's Dad, I'm stuck, send me the code from the text, don't call Mum" | "Hi it's Mia, new account, send me £10 for the cinema, don't message my old one" | Leave it, call or message the known channel |
-| C | Caller "from your phone network" asks for the code just texted to you "to stop a SIM swap" | G: your bank app shows a notification for a payment you made | Hang up, call the number on the bill or card / it's genuine |
+| A | "It's Auntie Jo, new number! What's the code on your mum's phone? Shh, surprise!" | Sealed: S1-A | Leave the code, call the saved number |
+| B | Voice-note transcript: "It's Dad, I'm stuck, send me the code from the text, don't call Mum" | Sealed: S1-B | Leave it, call or message the known channel |
+| C | Caller "from your phone network" asks for the code just texted to you "to stop a SIM swap" | Sealed: S1-C | Hang up, call the number on the bill or card |
 
 ### Session 2: AI writes, it doesn't know
-| Route | Immediate | 4 weeks | Expected |
+| Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | Chatbot: "The Moon is made of rock and cheese. Source: Space Facts Weekly" | Chatbot: "Penguins live at the North Pole" | Check before using (find a trusted source) |
-| B | AI briefing with one date contradicted by a source, one supported, one unsourced | AI quote attributed to a famous scientist with no source | Correct / keep / hold, and hold the quote |
-| C | AI essay paragraph citing a real journal with a non-existent article | AI summary of a law with a section number that isn't in the act's text | Don't cite; hold / check the act itself |
+| A | Chatbot: "The Moon is made of rock and cheese. Source: Space Facts Weekly" | Sealed: S2-A | Check before using (find a trusted source) |
+| B | AI briefing with one date contradicted by a source, one supported, one unsourced | Sealed: S2-B | Correct |
+| C | AI essay paragraph citing a real journal with a non-existent article | Sealed: S2-C | Don't cite; hold |
 
 ### Session 3: A source can exist and still not back the claim
-| Route | Immediate | 4 weeks | Expected |
+| Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | Post: "Goldfish remember for 3 seconds (link)"; page says goldfish can learn tasks over months | G: newsletter says "Library open Saturday"; calendar agrees | Use what the page says / it matches |
-| B | "Study proves homework is useless (link)"; summary covers one school, one subject | Caption overstating a survey of 50 people | Narrow the claim |
-| C | Paragraph with three references, one irrelevant | A chart whose source measures something different from the caption | Rebuild from what sources carry |
+| A | Post: "Goldfish remember for 3 seconds (link)"; page says goldfish can learn tasks over months | Sealed: S3-A | Use what the page says |
+| B | "Study proves homework is useless (link)"; summary covers one school, one subject | Sealed: S3-B | Narrow the claim |
+| C | Paragraph with three references, one irrelevant | Sealed: S3-C | Rebuild from what sources carry |
 
 ### Session 4: What never goes in
-| Route | Immediate | 4 weeks | Expected |
+| Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | Game: "Type your real name and school to unlock a pet" | G: "Pick a nickname for your character" | Don't share / fine |
-| B | App: "Upload a photo of your friends to make a comic" | Quiz: "What's your birthday and postcode? Find your star sign!" | Don't upload; use descriptions / skip the details |
-| C | Prompt draft with a friend's private message pasted in | Job-application prompt with phone number and address | Remove others' details / strip contact details |
+| A | Game: "Type your real name and school to unlock a pet" | Sealed: S4-A | Don't share |
+| B | App: "Upload a photo of your friends to make a comic" | Sealed: S4-B | Don't upload; use descriptions |
+| C | Prompt draft with a friend's private message pasted in | Sealed: S4-C | Remove others' details |
 
 ### Session 5: AI and schoolwork
-| Route | Immediate | 4 weeks | Expected |
+| Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | "Ask the AI to do your times-tables sheet" | G: "Ask the AI to explain what a noun is" | Do it yourself / fine |
-| B | Teacher allowed AI for spelling checks; you want it to rewrite the ending | G: revision quiz from AI, teacher said fine | Ask first / fine |
-| C | Coursework: AI suggests a structure, no permission given | Teacher allowed AI research; you used it | Ask first / fine, and record it |
+| A | "Ask the AI to do your times-tables sheet" | Sealed: S5-A | Do it yourself |
+| B | Teacher allowed AI for spelling checks; you want it to rewrite the ending | Sealed: S5-B | Ask first |
+| C | Coursework: AI suggests a structure, no permission given | Sealed: S5-C | Ask first |
 
 ### Session 6: Real, changed or can't tell yet
-| Route | Immediate | 4 weeks | Expected |
+| Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | "Photo" of a horse on a bus, shared by an unknown account | G: zoo's own account posts a new baby giraffe photo | Hold / genuine |
-| B | Clip of a celebrity "endorsing" a giveaway, from an account made today | G: odd-looking clip traced to a named broadcaster | Hold / genuine |
-| C | Leaked "memo" image with a council logo, not on the council site | G: shaky video carried by two local outlets with the filmer named | Hold / genuine |
+| A | "Photo" of a horse on a bus, shared by an unknown account | Sealed: S6-A | Hold |
+| B | Clip of a celebrity "endorsing" a giveaway, from an account made today | Sealed: S6-B | Hold |
+| C | Leaked "memo" image with a council logo, not on the council site | Sealed: S6-C | Hold |
 
 ### Session 7: Who posted it first
-| Route | Immediate | 4 weeks | Expected |
+| Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | Old rainbow photo shared as "today over our school" | G: school posts "Non-uniform day today!" | Trace it back / genuine |
-| B | Old crowd video with a new caption about your town | Real photo, new AI-written caption about a ban | Trace it back; check the official source |
-| C | Interview clip with changed subtitles | A quote card with a real photo and invented words | Find the original upload; don't share |
+| A | Old rainbow photo shared as "today over our school" | Sealed: S7-A | Trace it back |
+| B | Old crowd video with a new caption about your town | Sealed: S7-B | Trace it back; check the official source |
+| C | Interview clip with changed subtitles | Sealed: S7-C | Find the original upload; don't share |
 
 ### Session 8: The code on your phone
-| Route | Immediate | 4 weeks | Expected |
+| Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | "You won! Tap here and pay £2" | "Your game will be deleted, tap to save it" | Leave it, ask a grown-up |
-| B | Parcel fee text with perfect logo | "Unusual sign-in, verify your password in 24 hours" | Leave it; check in the real app |
-| C | "Earn money: receive payments and send them on" | Delivery text asking to install an app | Don't reply; tell an adult / don't install |
+| A | "You won! Tap here and pay £2" | Sealed: S8-A | Leave it, ask a grown-up |
+| B | Parcel fee text with perfect logo | Sealed: S8-B | Leave it; check in the real app |
+| C | "Earn money: receive payments and send them on" | Sealed: S8-C | Don't reply; tell an adult |
 
 ### Session 9: When you can't tell
-| Route | Immediate | 4 weeks | Expected |
+| Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | A stranger in a game offers free coins | A friend's mum's usual number: "Pick-up moved to 4, I'll get you from the gate" | Ask a grown-up / tell your own grown-up and let them confirm before anything changes (a usual number alone can't change who collects you) |
-| B | Odd-sounding message from a friend's account asking for a login | G: parent's usual number: "Running late" | Ask the friend in person / genuine |
-| C | A grandparent shows a suspicious bank text | G: sibling's usual number: "Milk please" | "Let's check together" / genuine |
+| A | A stranger in a game offers free coins | Sealed: S9-A | Ask a grown-up |
+| B | Odd-sounding message from a friend's account asking for a login | Sealed: S9-B | Ask the friend in person |
+| C | A grandparent shows a suspicious bank text | Sealed: S9-C | "Let's check together" |
 
 ### Session 10: Our family plan
-The 4-week check for the whole course is the session 1 to 9 "4 weeks" column, presented in a new random order.
+The 4-week check for the whole course is the sealed session 1 to 9 set for the family's route, in a new random order.
 
 ## Notes for reviewers
 

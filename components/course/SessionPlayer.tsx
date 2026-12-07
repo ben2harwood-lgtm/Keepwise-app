@@ -8,7 +8,8 @@ import styles from "./SessionPlayer.module.css";
 /**
  * Plays session 1 of the family course (Team 8). Choices live in this component's memory only: nothing about the
  * family's answers is stored or sent. The one optional save is TrackSession (session finished + day, on the device).
- * Read aloud uses the browser's own speech, which needs no network call from us.
+ * Read aloud uses only a voice the browser says runs on this device (localService), so the words aren't sent to a
+ * speech service. If there is no on-device voice, the button isn't shown.
  */
 
 type Picked = { label: string; option: Option } | null;
@@ -16,7 +17,7 @@ type Picked = { label: string; option: Option } | null;
 const PAPER = "/course/the-voice-and-the-ask/paper";
 
 /** Everything on a step, in reading order, for read aloud. */
-export function stepSpeech(step: Step, revealed: boolean): string {
+export function stepSpeech(step: Step, revealed: boolean, feedback?: string): string {
   const parts: string[] = [step.title];
   if (step.kind === "read" || step.kind === "end") parts.push(...step.body);
   if (step.kind === "read" && step.tells) parts.push(...TELLS.map((t) => `${t.name}: ${t.note}.`));
@@ -27,6 +28,7 @@ export function stepSpeech(step: Step, revealed: boolean): string {
   }
   if (step.kind === "contacts") parts.push(step.lead, "Contacts:", ...step.contacts.map((o) => `${o.label}.`));
   if (step.kind === "say") parts.push(step.prompt, ...(revealed ? step.example : []));
+  if (feedback) parts.push(feedback);
   return parts.join(" ");
 }
 
@@ -35,12 +37,21 @@ export function SessionPlayer() {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<Picked>(null);
   const [revealed, setRevealed] = useState(false);
-  const [canSpeak, setCanSpeak] = useState(false);
+  const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
+  const canSpeak = voice !== null;
   const heading = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
 
   useEffect(() => {
-    setCanSpeak(typeof window !== "undefined" && "speechSynthesis" in window);
+    if (!("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    const pick = () => {
+      const local = synth.getVoices().filter((v) => v.localService);
+      setVoice(local.find((v) => v.lang === "en-GB") ?? local.find((v) => v.lang.startsWith("en")) ?? null);
+    };
+    pick();
+    synth.addEventListener("voiceschanged", pick);
+    return () => synth.removeEventListener("voiceschanged", pick);
   }, []);
 
   useEffect(() => {
@@ -67,8 +78,10 @@ export function SessionPlayer() {
   function speak(text: string) {
     const synth = window.speechSynthesis;
     synth.cancel();
+    if (!voice) return;
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "en-GB";
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
     utterance.rate = 0.95;
     synth.speak(utterance);
   }
@@ -119,7 +132,7 @@ export function SessionPlayer() {
         </p>
         <div className={styles.tools}>
           {canSpeak && (
-            <button type="button" className={styles.textButton} onClick={() => speak(stepSpeech(step, revealed))}>
+            <button type="button" className={styles.textButton} onClick={() => speak(stepSpeech(step, revealed, picked?.option.feedback))}>
               Read aloud
             </button>
           )}
@@ -320,11 +333,37 @@ function StepBody({
   );
 }
 
+/** Simple drawn pictures for the four tells, so younger children can point to them. Decorative: the words carry it. */
+const TELL_ICONS: Record<string, React.ReactNode> = {
+  Trouble: <path d="M24 6 L44 40 H4 Z M24 18 V28 M24 33 V34" />,
+  "A deadline": (
+    <>
+      <circle cx="24" cy="26" r="16" />
+      <path d="M24 16 V26 L31 31 M18 6 H30" />
+    </>
+  ),
+  "A secret": (
+    <>
+      <rect x="10" y="22" width="28" height="20" rx="4" />
+      <path d="M16 22 V16 A8 8 0 0 1 32 16 V22 M24 30 V34" />
+    </>
+  ),
+  "An ask": (
+    <>
+      <path d="M8 30 H18 L26 24 C29 22 32 25 29 28 L24 32 H32 L40 26 C42 25 44 28 42 30 L32 38 H8" />
+      <circle cx="30" cy="12" r="6" />
+    </>
+  ),
+};
+
 function Tells() {
   return (
     <ul className={styles.tells} aria-label="Four things to look out for">
       {TELLS.map((tell) => (
         <li key={tell.name} className={styles.tell}>
+          <svg className={styles.tellIcon} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            {TELL_ICONS[tell.name]}
+          </svg>
           <strong>{tell.name}</strong>
           <span>{tell.note}</span>
         </li>

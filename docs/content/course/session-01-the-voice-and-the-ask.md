@@ -166,6 +166,11 @@ session.
 - Rev 3 (Astra round 2, 7 Dec): hacked-account answer now uses an independent channel; the ending never says "saved";
   the player has a skip on every step, a read-aloud button, older routes find the contact themselves and rehearse the
   first sentence before any reveal, and a full paper version with a blank card (/course/the-voice-and-the-ask/paper).
+- Rev 4 (Astra round 3, 7 Dec): every route says its first sentence before any example (Route A too); in Route B, if
+  Dad is called he offers to ring Mum on her normal number (he doesn't deny sending it); in Route C the first answer is
+  "contact the bank yourself" so the number is found in the next step, not named early; paper version puts help and
+  permission to skip before the cases; read aloud includes the feedback and uses only an on-device voice; the four
+  tells have simple drawings.
 - 159: verified 7 Dec 2026 at https://www.stopscamsuk.org.uk/159 (participating banks only).
 - No statistics, so no claims register entry is needed.
 - Never: audio of a cloned voice, steps for making a fake, real people, "safe" outcome wording, alarm styling, or any

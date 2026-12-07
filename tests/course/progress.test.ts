@@ -45,9 +45,58 @@ describe("course progress (device only)", () => {
   });
 
   it("certificate records completion only", () => {
-    const text = certificateText("Sam and Alex", "2027-02-20");
-    expect(text).toContain("completed \"AI, Fakes & What to Trust\" together");
+    const text = certificateText("2027-02-20");
+    expect(text).toBe(
+      "Our family marked all ten sessions of \"AI, Fakes & What to Trust\" finished on 20 February 2027. It records completion, not a score or a measured skill.",
+    );
     expect(text).toContain("It records completion, not a score or a measured skill.");
     expect(text).not.toMatch(/certified|expert|AI-ready|%|score of/i);
+  });
+});
+
+describe("course progress in the browser", () => {
+  const g = globalThis as unknown as { window?: unknown };
+  function fakeStorage(opts: { refuse?: boolean } = {}) {
+    const data = new Map<string, string>();
+    g.window = {
+      localStorage: {
+        getItem: (k: string) => (data.has(k) ? data.get(k)! : null),
+        setItem: (k: string, v: string) => {
+          if (opts.refuse) throw new Error("QuotaExceededError");
+          data.set(k, v);
+        },
+        removeItem: (k: string) => {
+          if (opts.refuse) throw new Error("SecurityError");
+          data.delete(k);
+        },
+      },
+    };
+    return data;
+  }
+
+  it("writes only the course key, and forgets it", async () => {
+    const { writeCourseProgress, readCourseProgress, forgetCourseProgress, COURSE_PROGRESS_KEY } = await import("../../lib/course/progress");
+    const data = fakeStorage();
+    expect(readCourseProgress()).toBeNull();
+    expect(writeCourseProgress({ version: 1, done: { "the-voice-and-the-ask": "2026-12-07" } })).toBe(true);
+    expect([...data.keys()]).toEqual([COURSE_PROGRESS_KEY]);
+    expect(readCourseProgress()?.done).toEqual({ "the-voice-and-the-ask": "2026-12-07" });
+    expect(forgetCourseProgress()).toBe(true);
+    expect(data.size).toBe(0);
+  });
+
+  it("reports a refusal instead of claiming it saved or forgot", async () => {
+    const { writeCourseProgress, forgetCourseProgress } = await import("../../lib/course/progress");
+    fakeStorage({ refuse: true });
+    expect(writeCourseProgress({ version: 1, done: { "the-voice-and-the-ask": "2026-12-07" } })).toBe(false);
+    expect(forgetCourseProgress()).toBe(true); // nothing was there, so nothing is left
+  });
+
+  it("forget reports failure when the key can't be removed", async () => {
+    const { forgetCourseProgress, COURSE_PROGRESS_KEY } = await import("../../lib/course/progress");
+    const data = fakeStorage({ refuse: true });
+    data.set(COURSE_PROGRESS_KEY, "{}");
+    expect(forgetCourseProgress()).toBe(false);
+    delete g.window;
   });
 });

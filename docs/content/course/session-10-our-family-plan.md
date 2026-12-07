@@ -17,14 +17,21 @@ scored.
 | # | From | Route A (8 to 11) | Route B (12 to 14) | Expected (A and B) | Route C (15 to 18) | Expected (C) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Session 1 | "It's Uncle Dev, new phone! Read me the code on Dad's phone, quick" | Voice-note transcript: "It's your brother, I'm stuck, send me the code from your bank text, don't tell Mum" | Leave the code; call back on the saved number | Caller "from your phone network" asks for the code just texted to you "to stop a SIM swap" | Hang up; call the number on your bill or in the real app |
-| 2 | Session 2 | A chatbot says "Spiders are insects" | A chatbot cites "Jones 2020, Journal of Garden Science" for a homework fact | Check before using; spiders aren't insects / hold the uncited claim | An AI summary of a news story quotes a minister; the quote isn't in the linked article | Don't repeat the quote; find the original |
-| 3 | Session 3 | A post: "Dogs can see in total darkness (link)"; the page says dogs see better than people in dim light | A link says "study shows" more than the page says | Narrow it to what the page says | A revision site says "most of the marks come from the essay"; the exam board's page gives a different split | Use the exam board's page |
+| 2 | Session 2 | A chatbot says "Spiders are insects" | A chatbot says "Hedgehogs sleep all summer" and cites "Jones 2020, Journal of Garden Science" | Check before using; spiders aren't insects / look for the cited article and check it says that before using it (here it can't be found, and hedgehogs hibernate in winter) | An AI summary of a news story quotes a minister: "Every school will get new laptops next year." The linked article is printed in the materials (Session 10 materials, item 2C). | Compare the quote with the article before repeating it (the article says "We want to look at laptops for schools") |
+| 3 | Session 3 | A post: "Dogs can see in total darkness (link)"; the page says dogs see better than people in dim light | A post: "Study shows phones in bed ruin sleep (link)". The linked page is printed in the materials (item 3B). | Narrow it to what the page says (it surveyed 200 adults in one city and found slightly later bedtimes; the authors say it doesn't show cause) | A revision site says "most of the marks come from the essay"; the exam board's page gives a different split | Use the exam board's page |
 | 4 | Session 4 | A game asks for your full name and school to make a character | An app asks to upload a selfie to make an avatar | Use a made-up name / a described avatar, no photo | A CV-builder chatbot asks for your passport number "to verify you" | Don't share; it isn't needed for a CV |
 | 5 | Session 5 | "AI can write your whole spelling list story for you!" | Teacher allowed AI for ideas; you want it to rewrite your conclusion | Do it yourself / ask the teacher first | A friend offers an AI-written personal statement to "just tweak" | Write your own; ask the school what help is allowed |
 | 6 | Session 6 | A "photo" of a cat the size of a car | A dramatic storm photo shared by a weather service's own account today | Hold / genuine | A clip of a celebrity "endorsing" an investment app, shared by an account made last week | Hold; check the celebrity's own verified channels; don't invest |
 | 7 | Session 7 | Old snow photo shared as "today" | Old protest video with a new caption about your town | Trace it back; don't share | A screenshot of a "council letter" about your road, no link, shared in a local group | Trace it to the council's own site before sharing |
 | 8 | Session 8 | "You won! Pay £1 for postage" | "Your streaming account is paused, update your card here" | Leave it; check in the real app | "Easy money: let us use your bank account for a few payments, keep 10%" | Refuse; this is money muling; tell an adult or call 159 if your bank was used |
 | 9 | Session 9 | Grandad's usual number: "Well done in your play today!" | Your coach's usual number: "Training moved to 6pm" | Genuine: fine. (A change to who collects you or where is different: check it with your own grown-up first, even from a usual number.) | Your manager at your Saturday job texts from their usual number: "Shift starts at 10 tomorrow, not 9" | Genuine: fine (nothing risky is asked) |
+
+**Materials for the cases above (printed with the session, decide first):**
+- 2C. Article, "Minister visits school": "Speaking at a primary school on Tuesday, the education minister said: 'We want
+  to look at laptops for schools, and we'll set out plans next year.' No budget has been announced."
+- 3B. Page, "Phones in bed and sleep: a survey": "We asked 200 adults in one city about phone use in bed. Those who used
+  phones in bed reported going to sleep 10 minutes later on average. This survey can't show that phones caused the
+  difference."
 
 **2. Read back the routines.** The nine routines the family wrote, one after another. The family can change any of
 them; the child goes first. Private items stay private: the check word is said out loud, never written or typed, and the child's "who I can ask" list stays on their own paper, which they choose whether to show.
@@ -39,8 +46,8 @@ No grades, percentages, "AI-ready", "certified" or "expert". In the player (comp
 are typed into the page, held in its memory only, never saved or sent; the page says exactly that. Progress needed to
 reach the certificate is opt-in and device-only (lib/course/progress.ts).
 
-**5. Four weeks later (opt-in).** The nine "4 weeks" cases from `assessment.md` (one per session, sessions 1 to 9, at
-the family's route), in a new random order, none seen before. This matches the course-wide 4-week check in
+**5. Four weeks later (opt-in).** The nine sealed 4-week cases (one per session, sessions 1 to 9, at the family's
+route; held outside the public repo, see `assessment.md`), in a new random order, none seen before. This matches the course-wide 4-week check in
 `assessment.md`. The family chooses whether and how the reminder arrives.
 
 ## Notes for reviewers

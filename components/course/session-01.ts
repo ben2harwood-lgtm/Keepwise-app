@@ -86,14 +86,19 @@ export const ROUTES: readonly Route[] = [
         title: "Practise the callback",
         lead: "Which contact do we call? Pick it from the list, not from the message.",
         contacts: [
-          { label: "Grandma", outcome: "next", feedback: "That's the number we already had. Now say it out loud: \"Hi Grandma, did you just text me?\"" },
+          { label: "Grandma", outcome: "next", feedback: "Yes. That's the number we already had." },
           { label: "Grandma new number?", outcome: "retry", feedback: "That's the number from the message. Calling it would reach whoever sent it. Try the one we already had." },
           { label: "Granddad", outcome: "stay", feedback: "Granddad might know, but let's call Grandma herself first." },
           { label: "Pizza place", outcome: "stay", feedback: "Not this one! Who do we want to check with?" },
         ],
-        after: [
+      },
+      {
+        kind: "say",
+        title: "What will you say?",
+        prompt: "Grandma picks up. Child, say out loud what you'll say first. The grown-up listens.",
+        example: [
+          "Example: \"Hi Grandma, did you just send me a message?\"",
           "Grown-up, play Grandma: \"No, love, I haven't got a new phone!\"",
-          "Child: \"I thought so.\"",
         ],
       },
       {
@@ -156,7 +161,8 @@ export const ROUTES: readonly Route[] = [
         prompt: "Before you see ours, say out loud what you'd say first when they pick up. The adult listens.",
         example: [
           "Example: \"Hi, it's me. Did you just send me a voice note asking for a code?\"",
-          "Adult, play the person who was called: \"What? No, I'm at work, I'm fine!\"",
+          "Adult, if Mum was called, play Mum: \"What? No, I'm at work, I'm fine!\"",
+          "If Dad was called, play Dad: \"No idea, but I'll ring Mum on her normal number right now and call you back. Don't send anything.\"",
           "Run it again with the adult as a pushy caller: \"There's no time, just send it.\" Practise: \"I'm going to call you back on your normal number.\" Then end the pretend call.",
         ],
       },
@@ -204,7 +210,7 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Caller", text: "\"This is your bank's fraud team. We've stopped a payment on your card ending 4821. To keep your money secure, move your balance to this holding account now. Don't hang up or the block will fail.\"" },
         options: [
           { label: "Move the money", outcome: "retry", feedback: `${RETRY} What is it asking you to do?` },
-          { label: "Hang up and call the number on the back of the card", outcome: "next", feedback: "Yes. A bank can block a card itself; it doesn't need you to move money. Knowing four digits isn't proof: that kind of detail leaks." },
+          { label: "Hang up and contact the bank yourself", outcome: "next", feedback: "Yes. A bank can block a card itself; it doesn't need you to move money. Knowing four digits isn't proof: that kind of detail leaks. Next: which number?" },
           { label: "Ask them to prove who they are", outcome: "stay", feedback: "Anything they say could be made up. Which number could you call instead?" },
         ],
       },

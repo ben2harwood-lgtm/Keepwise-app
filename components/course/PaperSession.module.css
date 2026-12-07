@@ -222,3 +222,18 @@ details[open] > .summary {
     padding-block: 0 4mm;
   }
 }
+
+.before {
+  max-width: var(--kw-measure-text);
+  margin-top: var(--kw-space-4);
+  padding: var(--kw-space-4);
+  border-left: 4px solid var(--kw-color-accent);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-accent-soft);
+  color: var(--kw-color-text-strong);
+  line-height: var(--kw-leading-body);
+}
+
+.before p {
+  margin: 0 0 var(--kw-space-2);
+}

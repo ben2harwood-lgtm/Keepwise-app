@@ -23,12 +23,12 @@ export default function CoursePage() {
             <p className={styles.kicker}>Family course · ten short sessions · ages 8 to 18 with an adult</p>
             <h1 className={styles.title}>{COURSE_TITLE}</h1>
             <p className={styles.lede}>
-              A voice, a photo or a confident answer can be made by AI. Each session practises one habit for deciding what to trust, with made-up cases and no scores. Session 1 is free to play now. Course planned for February.
+              A voice, a photo or a confident answer can be made by AI. Each session practises one habit for deciding what to trust, with made-up cases and no scores. Session 1 is a free sample. The full course is planned for February.
             </p>
             <ul className={styles.meta} aria-label="About this course">
               <li>15 to 30 minutes a session</li>
               <li>Progress kept on your device only if you choose</li>
-              <li>A printable family certificate at the end</li>
+              <li>A family certificate once all ten sessions are finished</li>
             </ul>
           </div>
         </section>

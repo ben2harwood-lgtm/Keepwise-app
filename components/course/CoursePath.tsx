@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import {
+  COURSE_PROGRESS_KEY,
   completionDay,
   dayLabel,
   forgetCourseProgress,
@@ -22,6 +23,12 @@ export function CoursePath() {
 
   useEffect(() => {
     setProgress(readCourseProgress());
+    // Another tab marked or forgot progress: show the same thing here.
+    const sync = (event: StorageEvent) => {
+      if (event.key === null || event.key === COURSE_PROGRESS_KEY) setProgress(readCourseProgress());
+    };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
   }, []);
 
   function forget() {
@@ -44,7 +51,7 @@ export function CoursePath() {
         </h2>
         <p className={styles.summary} aria-live="polite">
           {finished === 0
-            ? "Nothing is kept yet. At the end of a session you can choose to mark it finished on this device."
+            ? "Nothing is kept yet. At the end of a session you can choose to mark it finished on this device, or keep a paper record instead."
             : `${finished} of ${COURSE_SESSIONS.length} sessions finished on this device.`}
         </p>
         <ol className={styles.path}>
@@ -61,7 +68,7 @@ export function CoursePath() {
                     {session.title}
                   </span>
                   <span className={styles.status}>
-                    {done ? `Finished ${dayLabel(done)}` : session.href ? "Free to play now" : "Planned for February"}
+                    {done ? `Finished ${dayLabel(done)}` : session.number === 1 ? "Free sample" : session.href ? "Ready to play" : "Planned for February"}
                   </span>
                 </span>
                 {session.href && (
@@ -82,6 +89,9 @@ export function CoursePath() {
             </button>
           </p>
         )}
+        <p className={styles.forget}>
+          Rather not keep anything on a device? <a href="/course/record">Print a paper record</a> and tick sessions off by hand.
+        </p>
         <p className={styles.forget} role="status">
           {message}
         </p>

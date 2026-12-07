@@ -30,8 +30,9 @@ me. And if I'm not the right person, or I'm not around, there are other people y
 2. A pop-up: "You won a tablet! Tap to claim." (Expected: ignore it, or ask.)
 3. Grandma's usual number: "I'm outside, my doorbell's broken!" (Expected: a grown-up goes to the door. Genuine.)
 
-**Write it down:** "The people I can ask: 1 ____ (at home) 2 ____ (at home) 3 ____ (outside home: a teacher,
-a relative, a family friend, or Childline 0800 1111)". The child can keep this on paper and doesn't have to show anyone.
+**Write it down:** "People I can ask: 1 ____ 2 ____ 3 ____". Any grown-up the child trusts counts, at home or not: a
+parent or carer, a teacher, a relative, a family friend, a club leader, or Childline (0800 1111). One or two names is
+fine, and at least one outside the home is a good idea. The child can keep this on paper and doesn't have to show anyone.
 
 **Tonight, off-screen:** put the paper list somewhere the child chooses.
 

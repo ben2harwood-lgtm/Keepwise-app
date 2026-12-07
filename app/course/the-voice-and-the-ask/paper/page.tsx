@@ -80,6 +80,14 @@ export default function PaperSessionPage() {
             </div>
           </header>
 
+          <section className={styles.before} aria-labelledby="before-title">
+            <h2 id="before-title" className={styles.h2}>Before you start</h2>
+            <p>Any of you can skip a case or stop at any time, without saying why. Every message here is made up.</p>
+            <p>
+              If a child tells you about something real, say: &ldquo;Thank you for telling me. We can stop. Let&apos;s find someone who can help.&rdquo; Children can call Childline free on <span className={styles.nowrap}>0800 1111</span>. If someone is in danger now, <a href="/emergency">see what to do now</a>.
+            </p>
+          </section>
+
           <section className={styles.block} aria-labelledby="tells">
             <h2 id="tells" className={styles.h2}>Four things to look out for</h2>
             <ul className={styles.tells}>
@@ -110,9 +118,7 @@ export default function PaperSessionPage() {
             </div>
           </section>
 
-          <p className={styles.note}>
-            If a child tells you about something real, say: &ldquo;Thank you for telling me. We can stop. Let&apos;s find someone who can help.&rdquo; Children can call Childline free on <span className={styles.nowrap}>0800 1111</span>. If someone is in danger now, <a href="/emergency">see what to do now</a>.
-          </p>
+
         </div>
       </main>
       <SiteFooter />

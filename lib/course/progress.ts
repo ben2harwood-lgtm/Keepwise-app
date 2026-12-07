@@ -89,6 +89,7 @@ export function writeCourseProgress(progress: CourseProgress): boolean {
 
 export function forgetCourseProgress(): boolean {
   try {
+    if (window.localStorage.getItem("keepwise:course:v1") === null) return true;
     window.localStorage.removeItem("keepwise:course:v1");
     return window.localStorage.getItem("keepwise:course:v1") === null;
   } catch {

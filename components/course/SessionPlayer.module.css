@@ -354,3 +354,14 @@
 .feedback p + p {
   margin-top: var(--kw-space-2);
 }
+
+.tellIcon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--kw-space-1);
+  fill: none;
+  stroke: var(--kw-color-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

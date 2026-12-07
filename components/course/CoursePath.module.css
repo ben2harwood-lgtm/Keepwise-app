@@ -163,6 +163,13 @@
   line-height: var(--kw-leading-body);
 }
 
+.certNames {
+  margin: var(--kw-space-4) 0 0;
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-body-lg);
+  font-weight: 700;
+}
+
 .srOnly {
   position: absolute;
   width: 1px;

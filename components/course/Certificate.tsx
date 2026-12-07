@@ -5,9 +5,12 @@ import { COURSE_TITLE } from "../../lib/course/sessions";
 import { dayLabel } from "../../lib/course/progress";
 import styles from "./CoursePath.module.css";
 
-/** Wording from docs/content/course/session-10-our-family-plan.md. It records completion, never a score. */
-export function certificateText(names: string, day: string): string {
-  return `This records that ${names} completed "${COURSE_TITLE}" together and agreed their own routines on ${dayLabel(day)}. It records completion, not a score or a measured skill.`;
+/**
+ * Wording (Astra round 3): ticks on a device can only show that the family marked the sessions finished, so that is
+ * all it says. Names are optional and never part of the claim.
+ */
+export function certificateText(day: string): string {
+  return `Our family marked all ten sessions of "${COURSE_TITLE}" finished on ${dayLabel(day)}. It records completion, not a score or a measured skill.`;
 }
 
 /**
@@ -17,7 +20,7 @@ export function certificateText(names: string, day: string): string {
 export function Certificate({ day }: { day: string }) {
   const id = useId();
   const [names, setNames] = useState("");
-  const shown = names.trim() || "our family";
+  const family = names.trim();
 
   return (
     <section className={`kw-glass ${styles.panel}`} aria-labelledby={`${id}-title`}>
@@ -26,7 +29,7 @@ export function Certificate({ day }: { day: string }) {
       </h2>
       <div className={styles.screenOnly}>
         <label htmlFor={`${id}-names`} className={styles.label}>
-          Your names (first names are enough)
+          Family names on the certificate (optional; first names are enough)
         </label>
         <input
           id={`${id}-names`}
@@ -40,7 +43,8 @@ export function Certificate({ day }: { day: string }) {
       </div>
       <div className={styles.certificate}>
         <p className={styles.certKicker}>Keepwise · {COURSE_TITLE}</p>
-        <p className={styles.certText}>{certificateText(shown, day)}</p>
+        <p className={styles.certText}>{certificateText(day)}</p>
+        {family && <p className={styles.certNames}>{family}</p>}
       </div>
       <div className={styles.screenOnly}>
         <button type="button" className="button button-primary" onClick={() => window.print()}>
