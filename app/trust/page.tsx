@@ -91,8 +91,8 @@ export default function TrustPage() {
             <h2 id="q-limits" className={styles.h2}>5. What won&rsquo;t KeepWise say?</h2>
             <div className={styles.prose}>
               <p>
-                We won&rsquo;t tell you an app, a device or a setting is safe. We don&rsquo;t claim to spot every scam
-                or fake, and we teach you not to rely on how something looks. Settings lower some risks; they never
+                We never describe an app, a device or a setting as safe. We don&rsquo;t claim to recognise every
+                scam or fake, and we teach you not to rely on how something looks. Settings lower some risks; they never
                 remove them. When something matters, check another way: call back on a number you already have, or ask
                 someone you trust.
               </p>
