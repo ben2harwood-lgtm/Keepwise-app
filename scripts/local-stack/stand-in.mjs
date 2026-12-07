@@ -2,7 +2,7 @@
  * A small stand-in for the hosted service, for development only. It answers only what the app calls:
  *
  *   Sign-in  POST /auth/v1/otp, POST /auth/v1/verify, GET /auth/v1/user, POST /auth/v1/logout
- *   Data     GET and POST /rest/v1/{users,purchases,subscriptions,billing_intents}
+ *   Data     GET and POST /rest/v1/{users,purchases,subscriptions,billing_intents}; GET /rest/v1/{billing_subscriptions,billing_payments}
  *            POST /rest/v1/rpc/{kw005_create_intent,kw005_bind_session,kw005_apply_event,kwa8b_create_intent,kwa8b_retire_intent,kwa8d_create_renewal}
  *   Outbox   GET /outbox  (the sign-in "emails"; none is ever sent)
  *
@@ -16,6 +16,8 @@ import { madeUpEvent, eventDigest, madeUpSessionId } from "./made-up-event.mjs";
 import path from "node:path";
 
 const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs"];
+/** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
+const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments"];
 const FUNCTIONS = ["kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window"];
 const NAME = /^[a-z_][a-z0-9_]*$/;
 const SESSION_SECONDS = 3600;
@@ -328,7 +330,7 @@ Open a link in the same browser that asked for it, or type its code there.</p><u
     const rpc = pathname.match(/^\/rest\/v1\/rpc\/([a-z0-9_]+)$/);
     if (method === "POST" && rpc && FUNCTIONS.includes(rpc[1])) return callFunction(rpc[1], request);
     const table = pathname.match(/^\/rest\/v1\/([a-z0-9_]+)$/);
-    if (table && TABLES.includes(table[1]) && method === "GET") return readRows(table[1], request, url);
+    if (table && READ_TABLES.includes(table[1]) && method === "GET") return readRows(table[1], request, url);
     if (table && TABLES.includes(table[1]) && method === "POST") return insertRow(table[1], request, url);
     throw notHandled(`${method} ${pathname}`);
   }

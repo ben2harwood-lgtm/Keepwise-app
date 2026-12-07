@@ -12,14 +12,17 @@
  *     APP_URL=https://localhost:<port> themselves) and
  *     <out>/member.json, then keeps running until it is stopped.
  *   node scripts/gate/member.mjs pay --out gate-out/member --server http://localhost:3101
- *     Signs the test member in once (so their account exists) and applies the made-up "paid" event
- *     through the same database functions the real purchase path uses (scripts/local-stack/billing-event.mjs).
+ *     Signs the test member in once (so their account exists) and gives them a made-up auto-renewing
+ *     membership through the same database functions the payment provider's events go through.
  *
  * browser.mjs calls memberCookie() before each member route, so a session never runs out mid-run.
  * Sign-in goes the real way: POST /auth/request, the code from the stand-in's outbox, POST /auth/code.
  * It never calls /api/account/membership (that path talks to the payment provider) or anything off this machine.
+ * The gate only loads pages; it never presses "Cancel renewal" or any other button.
  */
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
+import { createHash, randomUUID } from "node:crypto";
+import { createRequire } from "node:module";
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer as createHttpsServer } from "node:https";
 import { request as httpRequest } from "node:http";
@@ -93,7 +96,8 @@ async function up(out, appUrl) {
   const dir = mkdtempSync(join(tmpdir(), "keepwise-gate-member-"));
   // Started as root, embedded-postgres runs initdb as its own user, which must be able to write here.
   if (process.getuid?.() === 0) chmodSync(dir, 0o777);
-  const stack = await startStack({ dir, pgPort: Number(process.env.GATE_MEMBER_PG_PORT ?? 54339), apiPort: 0, appUrl,
+  const pgPort = Number(process.env.GATE_MEMBER_PG_PORT ?? 54339);
+  const stack = await startStack({ dir, pgPort, apiPort: 0, appUrl,
     log: (line) => console.log(`[member] ${line}`) });
   const certs = makeCertificate(dir);
   const proxy = await startProxy(certs, stack.apiUrl);
@@ -103,29 +107,54 @@ async function up(out, appUrl) {
   delete env.APP_URL; // each member server sets its own: APP_URL=https://localhost:<its port>
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, "member.env"), Object.entries(env).map(([k, v]) => `${k}=${JSON.stringify(String(v))}`).join("\n") + "\n");
-  writeFileSync(join(out, "member.json"), JSON.stringify({ appUrl, supabaseUrl, standIn: stack.apiUrl, outboxUrl: `${stack.apiUrl}/outbox`, email: MEMBER_EMAIL }, null, 2));
+  writeFileSync(join(out, "member.json"), JSON.stringify({ appUrl, supabaseUrl, pgPort, standIn: stack.apiUrl, outboxUrl: `${stack.apiUrl}/outbox`, email: MEMBER_EMAIL }, null, 2));
   console.log(`[member] stand-in ${stack.apiUrl}, TLS proxy ${supabaseUrl}, env in ${join(out, "member.env")}`);
   const stop = async () => { proxy.close(); await stack.stop(); process.exit(0); };
   process.on("SIGTERM", stop);
   process.on("SIGINT", stop);
 }
 
+/**
+ * The test member holds an auto-renewing membership (all memberships auto-renew), set up the way the payment
+ * provider's events would: a bound checkout intent, kws_bind_subscription, then kws_apply_event with a paid first
+ * invoice and an active subscription state (shapes from tests-db/subscriptions.test.ts). Made-up ids only, straight
+ * into this run's made-up database; no provider and no app endpoint is involved. Access opened 3 days ago, so the
+ * library is open and /account shows the membership card with "Cancel renewal".
+ */
 async function pay(out, server) {
   const info = JSON.parse(readFileSync(join(out, "member.json"), "utf8"));
-  await memberCookie({ server, outboxUrl: info.outboxUrl });
-  const port = new URL(info.standIn).port;
-  const run = spawnSync(process.execPath, [fileURLToPath(new URL("../local-stack/billing-event.mjs", import.meta.url)), "paid", info.email],
-    { env: { ...process.env, LOCAL_STACK_API_PORT: port }, encoding: "utf8" });
-  process.stdout.write(run.stdout); process.stderr.write(run.stderr);
-  if (run.status !== 0 || !/"paid"/.test(run.stdout)) throw new Error("test member: the made-up payment did not apply");
-  // The receipt page takes the paid billing intent's id (app/account/page.tsx links it; browser.mjs fills
-  // {purchase} in config.json member.query). Made-up service key from scripts/local-stack/config.mjs.
-  const key = "local-stack-service-role-key";
-  const rows = await (await fetch(`${info.standIn}/rest/v1/billing_intents?select=id,paid_at&tier=eq.system`,
-    { headers: { apikey: key, authorization: `Bearer ${key}` } })).json();
-  const purchase = rows.find((row) => row.paid_at)?.id;
-  if (!purchase) throw new Error("test member: no paid purchase row after the made-up payment");
-  writeFileSync(join(out, "member.json"), JSON.stringify({ ...info, purchase }, null, 2));
+  await memberCookie({ server, outboxUrl: info.outboxUrl }); // the account exists once the member has signed in
+  const require = createRequire(createRequire(import.meta.url).resolve("embedded-postgres"));
+  const { Client } = require("pg");
+  const db = new Client({ host: "127.0.0.1", port: info.pgPort, user: "postgres", password: "local-stack", database: "app" });
+  await db.connect();
+  try {
+    const one = async (text, values) => (await db.query(text, values)).rows[0];
+    const user = await one("select id, auth_subject from users where email = $1", [info.email]);
+    if (!user?.auth_subject) throw new Error("test member: no signed-in account");
+    const day = 86_400_000; const now = Date.now();
+    const iso = (t) => new Date(t).toISOString();
+    const made = (prefix) => `${prefix}_gatemadeup${randomUUID().replaceAll("-", "")}`;
+    const starts = iso(now - 3 * day); const ends = iso(now + 362 * day);
+    const intent = await one(`insert into billing_intents (user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id)
+      values ($1, $2, 'system', 'price_gatemadeup', 7900, $3, $4, $5) returning id`, [user.id, user.auth_subject, starts, ends, made("cs_test")]);
+    const sub = made("sub");
+    await db.query("select * from kws_bind_subscription($1, $2, 'founding', $3, $4, now() - interval '4 days')", [intent.id, sub, starts, ends]);
+    const apply = (event) => {
+      const e = { version: "1", ...event };
+      return db.query("select kws_apply_event($1::jsonb, $2)", [JSON.stringify(e), createHash("sha256").update(JSON.stringify(e)).digest("hex")]);
+    };
+    await apply({ id: made("evt"), kind: "invoice_paid", subscription: sub, invoice: made("in"), paymentId: made("pi"), amountPence: 7900,
+      currency: "GBP", renewal: false, paidAt: iso(now - 3 * day), periodEnd: ends, occurredAt: iso(now - 3 * day + 60_000) });
+    await apply({ id: made("evt"), kind: "subscription_state", subscription: sub, status: "active", periodEnd: ends,
+      cancelAtPeriodEnd: false, endedAt: "", occurredAt: iso(now - 3 * day + 120_000) });
+    const window = await one("select access_starts, access_ends from kws_access_window($1)", [user.id]);
+    if (!window) throw new Error("test member: the made-up membership did not open access");
+    // The receipt page takes the membership's checkout intent id (app/account/page.tsx links it; browser.mjs
+    // fills {purchase} in config.json member.query).
+    writeFileSync(join(out, "member.json"), JSON.stringify({ ...info, purchase: intent.id }, null, 2));
+    console.log(`[member] ${info.email}: auto-renewing membership open until ${iso(window.access_ends)}`);
+  } finally { await db.end(); }
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

@@ -21,12 +21,13 @@ export default function LibraryLayout({
   return (
     <>
       <SiteHeader descriptor="Library" />
-      <div className="emergency-band">
+      {/* A labelled landmark, so screen reader users can find it and no content sits outside a landmark. */}
+      <aside className="emergency-band" aria-label="Emergency help">
         <div className="container">
           If something is happening right now, see the{" "}
           <Link href="/emergency">emergency signpost</Link>.
         </div>
-      </div>
+      </aside>
       {children}
       <SiteFooter />
     </>

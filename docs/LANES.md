@@ -57,7 +57,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | next | S4 / build thread | Claude | 2 | R0 free-site terms and privacy (old PR 25; Codex passed; waits for Ben's wording approval) |
 | next | Styling thread | Claude | 1 | Narrow-screen clipping fixes (old PR 23) |
 | `claude/project-thread-h1k4gb` | Team 7 Style | Claude (Opus, cloud) | 1 | Homepage rebuilt for "family safety for the AI age": hero, three ways in, three pillars, nine-area grid, callback band. Home tokens (v2) in `app/tokens.css`, styles in the "Home" section of `app/brand.css` |
-| `claude/project-thread-pcihix` | Team 1 Gate | Claude (Opus, cloud) | 1 | Test member for the 10/10 gate: `/account` and `/library/*` checked signed in as a made-up paid member (`scripts/gate/member.mjs`, CI only, no app code change). Gate Part A (PR 7), privacy guard (PR 12) and reflow fixes (PR 18) merged |
+| `claude/project-thread-pcihix` | Team 1 Gate | Claude (Opus, cloud) | 2 | Gate's test member gets an auto-renewing membership, so `/account` is gated with its membership card (stand-in now reads `billing_subscriptions` and `billing_payments`); emergency band on member pages becomes a labelled landmark. Test member merged in PR 20 |
 | `claude/project-thread-wqy6md` | Team 6 Free tools | Claude | 2 | /code-word, /family-pact, /first-hour (PR 6) |
 | `claude/project-thread-hwznzz` | Team 8 Content | Claude (Opus, cloud) | 1 | Five free guides at `/guides` for the 18 Dec sale, plus the Team 8 lane |
 | `ag/kw-ag-101-topic-areas` | AG Antigravity | Antigravity (Opus 5.5) | 1 | Topic area template and the nine area pages (`/topics/*`) |
