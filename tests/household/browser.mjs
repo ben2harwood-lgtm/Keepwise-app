@@ -141,6 +141,34 @@ try {
     // No sideways scroll.
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.ok(overflow <= 0, `sideways scroll of ${overflow}px at ${name}`);
+    // Keep it current: a map made four months ago with a child's age band last confirmed over a year ago.
+    await page.evaluate(() => {
+      const day = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return d.toLocaleDateString("en-CA"); };
+      const you = { id: "p1", role: "you", devices: ["iphone"], apps: [], ai: [], account: "apple", recovery: "self", checksWith: "p2" };
+      const partner = { id: "p2", role: "adult", relation: "partner", devices: [], apps: [], ai: [], account: "unsure", recovery: "unsure", checksWith: "p1" };
+      const child = { id: "p3", role: "child", ageBand: "11-12", bandOn: day(400), devices: ["iphone"], apps: [], ai: [], account: "apple", recovery: "p1", checksWith: "p1" };
+      const map = { version: 1, madeOn: day(120), people: [you, partner, child], shared: [], checkIns: [] };
+      const marks = { version: 1, marks: { codeword: `${day(200)}/1` } };
+      localStorage.setItem("member:slices:v2", JSON.stringify({ "household-map": map, "household-marks": marks }));
+    });
+    await page.reload();
+    const checkIn = page.getByRole("region", { name: "Time for your family check-in" });
+    await checkIn.waitFor();
+    await checkIn.getByRole("link", { name: "Agree a family code word and the callback rule" }).waitFor();
+    await checkIn.getByRole("button", { name: "Yes, still right" }).click();
+    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+    await page.addScriptTag({ content: axeSource });
+    const found2 = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] }))
+      .violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes[0]?.target}`));
+    await shot("5-check-in");
+    await checkIn.getByRole("button", { name: "We’ve done our check-in" }).click();
+    await page.getByText("Check-in recorded.").waitFor();
+    await page.getByRole("region", { name: "Family check-in" }).getByRole("button", { name: "Add it to your calendar" }).waitFor();
+    const after = JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")))["household-map"];
+    assert.equal(after.checkIns.length, 1);
+    assert.equal(after.people[2].bandOn, after.checkIns[0]);
+    assert.deepEqual(found2, [], `axe on the check-in at ${name}`);
+
     // Clearing saved choices with the controls below the map clears the map on the same page, and it stays cleared.
     await page.getByRole("button", { name: "Clear saved household choices" }).click();
     await page.getByRole("heading", { name: "Who’s in your household?" }).waitFor();
