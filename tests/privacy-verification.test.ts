@@ -17,6 +17,11 @@ describe("privacy verification record", () => {
     expect(verificationComplete({ ...full, checkedOn: "soon" })).toBe(false);
     expect(verificationComplete({ ...full, transfers: { ...full.transfers, stripe: " " } })).toBe(false);
     expect(verificationConsistent({ ...full, accountRetention: null })).toBe(false);
+    for (const key of ["cloudflare", "stripe", "databaseAndSignIn", "emailSender"] as const) {
+      const transfers: Record<string, string | null> = { ...full.transfers }; delete transfers[key];
+      const missing = { ...full, transfers } as unknown as PrivacyVerification;
+      expect(verificationComplete(missing)).toBe(false); expect(verificationConsistent(missing)).toBe(false);
+    }
     expect(privacyChecked()).toBe(verificationComplete(PRIVACY_VERIFICATION));
   });
 });

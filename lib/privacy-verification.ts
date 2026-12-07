@@ -28,9 +28,12 @@ export const PRIVACY_VERIFICATION: PrivacyVerification = {
   paymentRecordRetention: null,
 };
 
-const filled = (value: string | null) => typeof value === "string" && value.trim().length > 0;
-const fields = (record: PrivacyVerification) => [record.checkedOn, record.checkedBy, record.cloudflareLogsOff,
-  record.cloudflareRetentionTerms, ...Object.values(record.transfers), record.accountRetention, record.paymentRecordRetention];
+const filled = (value: unknown) => typeof value === "string" && value.trim().length > 0;
+/** Every provider the notice names. Listed here, not read from the record, so a missing key fails. */
+export const TRANSFER_PROVIDERS = ["cloudflare", "stripe", "databaseAndSignIn", "emailSender"] as const;
+const fields = (record: PrivacyVerification): unknown[] => [record.checkedOn, record.checkedBy, record.cloudflareLogsOff,
+  record.cloudflareRetentionTerms, ...TRANSFER_PROVIDERS.map(key => (record.transfers as Record<string, unknown> | undefined)?.[key]),
+  record.accountRetention, record.paymentRecordRetention];
 
 /** Every check recorded. */
 export function verificationComplete(record: PrivacyVerification = PRIVACY_VERIFICATION): boolean {

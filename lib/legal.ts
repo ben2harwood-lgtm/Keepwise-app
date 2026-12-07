@@ -22,6 +22,11 @@ export function privacyChecked(): boolean {
   return verificationComplete();
 }
 
+/** The privacy notice leaves Draft only with seller details, the ICO registration and every provider check recorded. */
+export function privacyNoticeReady(): boolean {
+  return legalReady() && legal.icoNumber !== "to be confirmed" && privacyChecked();
+}
+
 export function legalReady(): boolean {
   return [legal.name, legal.address, legal.supportEmail].every(value => value !== "to be confirmed");
 }

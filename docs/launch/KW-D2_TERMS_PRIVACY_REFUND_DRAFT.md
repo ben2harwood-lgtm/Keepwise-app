@@ -128,8 +128,9 @@ the UK, including in the United States. Where they do, we rely on UK adequacy re
 to the EU-US Data Privacy Framework, for companies signed up to it) or on the UK International Data Transfer Addendum to the
 standard contractual clauses. Email [EMAIL] for details or a copy. [Confirm each provider's name and location once Ben has chosen them.]
 
-**How long we keep it.** Your account: until you ask us to delete it, or 24 months after your membership ends. Payment
-records: six years, as tax rules require, even if you delete your account. Technical details of a request: [HOSTING PROVIDER] keeps
+**How long we keep it.** Your account: until you ask us to delete it, which you can do at any time. We plan to also delete
+accounts automatically 24 months after a membership ends; that is not running yet, and we will update this notice when it
+is. Payment records: our policy is to keep them for six years, as tax rules require, even if you delete your account. Technical details of a request: [HOSTING PROVIDER] keeps
 them for as long as it needs them to deliver pages and stop attacks. If we ever switch on request logs, we will update this notice first and keep them for no more than 7 days.
 
 **Your rights.** You can ask to see, correct or delete what we hold, to restrict or object to how we use it, and to get a copy

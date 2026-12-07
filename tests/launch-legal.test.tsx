@@ -112,6 +112,12 @@ describe("launch legal settings and copy", () => {
     expect(checked).not.toMatch(/Draft\.|[Pp]rovisional/);
   });
 
+  it("keeps the privacy notice in draft while the ICO number alone is missing", async () => {
+    fixture(); verified.value = true; vi.stubEnv("NEXT_PUBLIC_ICO_NUMBER", "");
+    const html = text(renderToStaticMarkup((await import("../app/privacy/page")).default()));
+    expect(html).toContain("Draft. These terms are not yet in force."); expect(html).not.toMatch(/[Pp]rovisional/);
+  });
+
   it("hides checkout's payment form even with test credentials when seller details are missing", async () => {
     fixture(); vi.stubEnv("NEXT_PUBLIC_LEGAL_NAME", "");
     vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("NODE_ENV", "production");
