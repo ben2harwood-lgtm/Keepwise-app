@@ -22,6 +22,18 @@ export function isLaunchPath(pathname: string): boolean {
     path === p || (!EXACT_ONLY.includes(p) && path.startsWith(`${p}/`)));
 }
 
+/**
+ * Family testing study build (KEEPWISE_STUDY=1, docs/content/course/family-testing.md): the ordinary launch list plus
+ * the unpublished course at /course, so testing families can reach it without publishing it. Nothing else is added:
+ * the event route, admin and every other off-list page stay switched off. Fixed at build time (next.config.mjs).
+ */
+export const STUDY_PATH = "/course";
+
+/** True when this deployment is the family testing study build. */
+export function isStudyBuild(study: string | undefined = process.env.KEEPWISE_STUDY): boolean {
+  return study?.trim() === "1";
+}
+
 /** KW-A8D: the renewal checkout is on the list only while an access period is set (lib/membership.ts). */
 export const RENEWAL_PATH = "/checkout/stay-current";
 
@@ -29,7 +41,8 @@ export const RENEWAL_PATH = "/checkout/stay-current";
  * Middleware decision: serve unless the path is switched off and LAUNCH_ALL is not "1". `renewals` is true only
  * while MEMBERSHIP_ACCESS_DAYS is set; then the renewal checkout is served too.
  */
-export function shouldServe(pathname: string, launchAll: string | undefined, renewals = false): boolean {
+export function shouldServe(pathname: string, launchAll: string | undefined, renewals = false, study = false): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  return launchAll === "1" || isLaunchPath(pathname) || (renewals && path === RENEWAL_PATH);
+  const studyPath = study && /^\/[a-z0-9/-]*$/.test(path) && (path === STUDY_PATH || path.startsWith(`${STUDY_PATH}/`));
+  return launchAll === "1" || isLaunchPath(pathname) || (renewals && path === RENEWAL_PATH) || studyPath;
 }
