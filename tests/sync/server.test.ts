@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { makeDeviceKeys, makeHouseholdKey, sealRecord, useKey, wrapForDevice } from "../../lib/sync/crypto";
+import { makeDeviceKeys, makeHouseholdKey, sealRecord, importHouseholdKey, wrapForDevice } from "../../lib/sync/crypto";
 import { SyncError, handleSync, readSyncRequest, tokenHash } from "../../lib/sync/server";
 
 const U = "6f1c3c9e-4d0b-4b8a-9d6e-2a7f1c0e5b11";
@@ -8,7 +8,7 @@ const D = "0b5e7d2c-1a3f-4c6e-8b9d-7e2f4a6c8d10";
 async function shapes() {
   const keys = await makeDeviceKeys(); const raw = makeHouseholdKey();
   const wrapped = await wrapForDevice(raw, keys.publicKey, { household: U, device: D, epoch: 1 });
-  const sealed = await sealRecord(await useKey(raw), { v: 1 }, { household: U, epoch: 1, version: 1 });
+  const sealed = await sealRecord(await importHouseholdKey(raw), { v: 1 }, { household: U, epoch: 1, version: 1 });
   return { publicKey: keys.publicKey, wrapped, sealed };
 }
 const fakeDb = (data: unknown, error: { message: string } | null = null) => {

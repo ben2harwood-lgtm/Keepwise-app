@@ -9,7 +9,7 @@ import type { MemberSchema } from "../member/types";
 import { MARKS_SLICE, SLICE, readHouseholdMap, readHouseholdMarks } from "../household/state";
 import {
   forget, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode, openRecord, safetyCode, sealRecord, unwrapForDevice,
-  unwrapWithRecovery, useKey, wrapForDevice, wrapForRecovery, type Sealed,
+  unwrapWithRecovery, importHouseholdKey, wrapForDevice, wrapForRecovery, type Sealed,
 } from "./crypto";
 import { mergeHousehold, type Notice, type SyncedHousehold } from "./merge";
 
@@ -105,7 +105,7 @@ export async function startHousehold(schema: MemberSchema, withRecovery: boolean
   const keys = await makeDeviceKeys(); const raw = makeHouseholdKey();
   try {
     const wrapped = await wrapForDevice(raw, keys.publicKey, { household, device, epoch: 1 });
-    const sealed = await sealRecord(await useKey(raw), plain(local), { household, epoch: 1, version: 1 });
+    const sealed = await sealRecord(await importHouseholdKey(raw), plain(local), { household, epoch: 1, version: 1 });
     const recoveryCode = withRecovery ? makeRecoveryCode() : null;
     const recovery = recoveryCode ? await wrapForRecovery(raw, recoveryCode, household, 1) : null;
     await api({ action: "create", household, device, publicKey: keys.publicKey, wrapped, ...sealed, recovery });
@@ -186,7 +186,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
 
     const raw = await householdKey(me, state);
     try {
-      const key = await useKey(raw);
+      const key = await importHouseholdKey(raw);
       const remote = readSynced(await openRecord(key, { iv: state.iv, ct: state.ciphertext },
         { household: me.household, epoch: state.epoch, version: state.version }));
       if (!remote) throw new SyncProblem("record_rejected");
@@ -222,7 +222,7 @@ async function rotate(me: DeviceRecord, state: ActiveState, value: SyncedHouseho
   try {
     const wraps: Record<string, unknown> = {};
     for (const device of keep) wraps[device.id] = await wrapForDevice(raw, device.publicKey, { household: me.household, device: device.id, epoch });
-    const sealed = await sealRecord(await useKey(raw), plain(value), { household: me.household, epoch, version: state.version + 1 });
+    const sealed = await sealRecord(await importHouseholdKey(raw), plain(value), { household: me.household, epoch, version: state.version + 1 });
     const result = await api<{ ok: boolean; version?: number }>({ action: "rotate", device: me.device, remove, epoch, base: state.version, ...sealed, wraps, recovery: null });
     if (!result.ok) return null;
     await saveDevice({ ...me, epoch, version: result.version!, base: value });

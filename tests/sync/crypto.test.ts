@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   RECORD_BYTES, SEALED_CT_CHARS, forget, fromBase64, isSealed, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode,
   normaliseRecoveryCode, openRecord, readWrapped, safetyCode, sealRecord, toBase64, unwrapForDevice, unwrapWithRecovery,
-  useKey, wrapForDevice, wrapForRecovery,
+  importHouseholdKey, wrapForDevice, wrapForRecovery,
 } from "../../lib/sync/crypto";
 
 const H = "6f1c3c9e-4d0b-4b8a-9d6e-2a7f1c0e5b11";
@@ -28,7 +28,7 @@ describe("sync crypto", () => {
   });
 
   it("seals records at a fixed size and rejects tampering or a different context", async () => {
-    const key = await useKey(makeHouseholdKey());
+    const key = await importHouseholdKey(makeHouseholdKey());
     const ctx = { household: H, epoch: 1, version: 3 };
     const small = await sealRecord(key, { a: 1 }, ctx);
     const big = await sealRecord(key, { a: "x".repeat(15000) }, ctx);
@@ -40,7 +40,7 @@ describe("sync crypto", () => {
     await expect(openRecord(key, small, { ...ctx, household: D })).rejects.toThrow("record_rejected");
     const ct = fromBase64(small.ct)!; ct[100] ^= 1;
     await expect(openRecord(key, { ...small, ct: toBase64(ct) }, ctx)).rejects.toThrow("record_rejected");
-    await expect(openRecord(await useKey(makeHouseholdKey()), small, ctx)).rejects.toThrow("record_rejected");
+    await expect(openRecord(await importHouseholdKey(makeHouseholdKey()), small, ctx)).rejects.toThrow("record_rejected");
     await expect(sealRecord(key, { a: "x".repeat(RECORD_BYTES) }, ctx)).rejects.toThrow("record_too_large");
   });
 

@@ -70,7 +70,7 @@ export function isPublicKey(value: unknown): value is string {
 /** Raw household key bytes. Callers wrap them at once and then drop them (see `forget`). */
 export function makeHouseholdKey(): Uint8Array<ArrayBuffer> { return random(KEY_BYTES); }
 export function forget(raw: Uint8Array): void { raw.fill(0); }
-export function useKey(raw: Uint8Array): Promise<CryptoKey> {
+export function importHouseholdKey(raw: Uint8Array): Promise<CryptoKey> {
   if (raw.length !== KEY_BYTES) throw new Error("invalid_key");
   return subtle().importKey("raw", bytes(raw), "AES-GCM", false, ["encrypt", "decrypt"]);
 }
@@ -106,7 +106,7 @@ export function readWrapped(value: unknown): Wrapped | null {
   return record as unknown as Wrapped;
 }
 
-/** Unwrap with this device's private key. Returns the raw bytes: import with `useKey`, then `forget` them. */
+/** Unwrap with this device's private key. Returns the raw bytes: import with `importHouseholdKey`, then `forget` them. */
 export async function unwrapForDevice(wrapped: unknown, privateKey: CryptoKey, ctx: WrapContext): Promise<Uint8Array<ArrayBuffer>> {
   const value = readWrapped(wrapped);
   if (!value) throw new Error("invalid_wrapped_key");

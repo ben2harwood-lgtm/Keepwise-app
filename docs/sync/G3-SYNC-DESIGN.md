@@ -147,6 +147,24 @@ Routes `app/api/sync/**` (session cookie, same-origin check on every POST, `no-s
 strict base64 and shape checks). The server never parses the record. All routes are off unless
 `/api/sync` is on the launch list.
 
+## 8a. Build notes (7 Dec)
+
+- Browser picks the household and device ids at start (they are sealed into the record and the wrapped key).
+- Recovery: a signed-in adult who still has a device row in the household gets the recovery wrap
+  (`kwsync_recovery`), unwraps it with the printed code and adds a new device (`kwsync_recover`). It shows in
+  the member list like any other device. Rotation clears the recovery wrap; the screen offers a new code.
+- Leaving or account erasure leaves fewer active devices than `keyed_devices`; the next member device
+  rotates before it may write (`kwsync_put` answers `rotate`).
+- **What survives an adult's erasure:** their devices, wrapped keys and invites go at once (cascade). The
+  household record stays for the other adults while any remain: it is ciphertext, and its plain content is
+  the shared household map (fixed choices about each person by role, never names or free text), which the
+  other adults already hold. When the last adult's devices go, the household row is deleted.
+- **Open dependency (Team 2, access):** joining needs only sign-in, but the household page needs library
+  access today. Until access covers the adults of a member's household, each adult who wants to see the
+  plan needs their own membership.
+- **Team 3 hooks:** `components/sync/HouseholdSync.tsx` (mount on the household page; one status line and
+  a link) and a link to `/library/household/sharing`.
+
 ## 9. Browser storage (privacy guard: Tier 2 entries)
 
 IndexedDB database `keepwise-sync`: the device's non-extractable private key, the household id,
