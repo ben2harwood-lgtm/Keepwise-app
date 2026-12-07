@@ -62,7 +62,8 @@ export default function EmergencyPage() {
           </div>
         </section>
 
-        <section className="section" style={{ paddingTop: 0 }}>
+        <section className="section" style={{ paddingTop: 0 }} aria-labelledby="who-to-contact">
+          <h2 id="who-to-contact" className="visually-hidden">Who to contact</h2>
           <div className="container two-card-grid">
             <article className="emergency-card">
               <h3>Sextortion or blackmail in progress</h3>

@@ -804,3 +804,25 @@
     accent-color: #000;
   }
 }
+
+/* 10/10 gate (WCAG 1.4.10 reflow): long words wrap, and stop pushing grids wider, instead of making the page
+   scroll sideways at 200% zoom on a phone. "anywhere" only breaks a word when it would otherwise overflow. */
+h1, h2, h3, h4, h5, h6, p, li, dt, dd, th, td, blockquote, figcaption, label, summary, legend {
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 {
+  hyphens: auto;
+}
+
+/* Text for screen readers only (for example a section heading that keeps the heading order intact). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
