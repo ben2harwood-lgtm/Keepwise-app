@@ -135,9 +135,11 @@ async function pay(out, server) {
     const day = 86_400_000; const now = Date.now();
     const iso = (t) => new Date(t).toISOString();
     const made = (prefix) => `${prefix}_gatemadeup${randomUUID().replaceAll("-", "")}`;
-    const starts = iso(now - 3 * day); const ends = iso(now + 362 * day);
+    // One calendar year, worked out by PostgreSQL as billing_intents requires (leap years included).
     const intent = await one(`insert into billing_intents (user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id)
-      values ($1, $2, 'system', 'price_gatemadeup', 7900, $3, $4, $5) returning id`, [user.id, user.auth_subject, starts, ends, made("cs_test")]);
+      select $1, $2, 'system', 'price_gatemadeup', 7900, s, s + interval '1 year', $3 from (select now() - interval '3 days' as s) start
+      returning id, period_start, period_end`, [user.id, user.auth_subject, made("cs_test")]);
+    const starts = iso(intent.period_start); const ends = iso(intent.period_end);
     const sub = made("sub");
     await db.query("select * from kws_bind_subscription($1, $2, 'founding', $3, $4, now() - interval '4 days')", [intent.id, sub, starts, ends]);
     const apply = (event) => {
