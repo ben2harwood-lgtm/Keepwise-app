@@ -2,10 +2,14 @@ import { NextResponse, type NextRequest } from "next/server";
 import { isStudyBuild, shouldServe } from "./lib/launch";
 import { membershipAccessDays } from "./lib/membership";
 import { isFreeSiteOnly, isFreeSitePath } from "./lib/release";
+import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
 export function middleware(request: NextRequest) {
+  // The store apps never sell (lib/store-app.ts): buying routes don't exist for them, including Next's
+  // client-side navigations, which come through here too.
+  if (isStoreApp(request.headers.get("user-agent")) && isStoreAppBlockedPath(request.nextUrl.pathname)) return notFound();
   // R0 (lib/release.ts): only the free pages, whatever else is set.
   if (isFreeSiteOnly() && !isFreeSitePath(request.nextUrl.pathname)) return notFound();
   const study = isStudyBuild();

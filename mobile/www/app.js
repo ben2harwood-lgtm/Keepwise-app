@@ -34,6 +34,11 @@
   window.addEventListener("online", function () { showOffline(false); });
   window.addEventListener("offline", function () { showOffline(true); });
   showOffline(!online());
+  // The app lands here with #offline-share when something was shared while offline.
+  if (window.location.hash === "#offline-share") {
+    document.getElementById("offline-share-note").hidden = false;
+    history.replaceState(null, "", window.location.pathname);
+  }
 
   // Family check-in reminder: the choice lives on this phone only.
   var KEY = "kw.reminder";

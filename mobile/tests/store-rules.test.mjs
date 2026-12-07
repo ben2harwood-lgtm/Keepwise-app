@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
-const www = readdirSync(new URL("../www", import.meta.url)).filter((f) => /\.(html|js)$/.test(f));
+// store-guard.js names the buying paths in order to hide them, so it is checked on its own below.
+const www = readdirSync(new URL("../www", import.meta.url)).filter((f) => /\.(html|js)$/.test(f) && f !== "store-guard.js");
 
 test("the app shows no prices and no way to buy (App Store rule 3.1.1, UK steering rules)", () => {
   for (const file of www) {
@@ -37,7 +38,7 @@ test("Android keeps sign-in cookies out of backups and doesn't ask for exact ala
 });
 
 test("iOS and Android build the same checker link as the home screen", () => {
-  const swift = read("ios/App/App/KeepWiseBridge.swift");
+  const swift = read("ios/App/App/KeepWiseBridge.swift") + read("ios/App/CheckThis/SharedInbox.swift");
   const java = read("android/app/src/main/java/uk/keepwise/app/ShareLink.java");
   for (const native of [swift, java]) {
     assert.match(native, /\/library\/check#share=/);
@@ -45,13 +46,49 @@ test("iOS and Android build the same checker link as the home screen", () => {
   }
 });
 
-test("both apps block the buying paths and hide [data-kw-buy] the same way", () => {
+test("both apps block the buying paths and Stripe, and load the same guard script", () => {
   const swift = read("ios/App/App/KeepWiseBridge.swift");
-  const java = read("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
+  const java = read("android/app/src/main/java/uk/keepwise/app/StoreRules.java");
   for (const path of ["/checkout", "/pricing", "/api/billing"]) {
     assert.ok(swift.includes(`"${path}"`), `iOS misses ${path}`);
     assert.ok(java.includes(`"${path}"`), `Android misses ${path}`);
   }
-  for (const native of [swift, java]) assert.match(native, /\[data-kw-buy\]\{display:none!important\}/);
-  assert.match(read("android/app/src/main/java/uk/keepwise/app/MainActivity.java"), /registerPlugin\(StoreRulesPlugin\.class\);\s*super\.onCreate/);
+  for (const native of [swift, java]) assert.match(native, /stripe\.com/);
+  assert.match(swift, /forResource: "store-guard"[\s\S]*injectionTime: \.atDocumentStart/);
+  const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  assert.match(main, /registerPlugin\(StoreRulesPlugin\.class\);\s*super\.onCreate/);
+  assert.match(main, /addDocumentStartJavaScript/);
+  assert.match(main, /public\/store-guard\.js/);
+  assert.match(main, /setAllowFileAccess\(false\)/);
+  assert.match(read("android/app/proguard-rules.pro"), /-keep class uk\.keepwise\.app\.\*\*/);
+});
+
+test("the guard hides buy elements and membership prices, not money in guides", async () => {
+  const { createRequire } = await import("node:module");
+  const guard = createRequire(import.meta.url)("../www/store-guard.js");
+  for (const sel of ["[data-kw-buy]", "[data-buy]", 'a[href^="/pricing"]', 'a[href^="/checkout"]', 'a[href*="stripe.com"]']) {
+    assert.ok(guard.CSS.includes(sel), sel);
+  }
+  for (const price of ["£79 a year", "£9.99/mo", "£99 per year", "then £99/yr", "£9.99 a month"]) assert.match(price, guard.PRICE, price);
+  for (const money of ["send £200 now", "lost £1,200 to a scam", "a £5 gift card", "£79"]) assert.doesNotMatch(money, guard.PRICE, money);
+});
+
+test("Android 12+ transfer rules exclude every domain with a path", () => {
+  const rules = read("android/app/src/main/res/xml/data_extraction_rules.xml");
+  for (const section of ["cloud-backup", "device-transfer"]) {
+    const body = rules.split(`<${section}>`)[1].split(`</${section}>`)[0];
+    for (const domain of ["root", "file", "database", "sharedpref", "external"]) {
+      assert.match(body, new RegExp(`<exclude domain="${domain}" path="\\." />`), `${section} ${domain}`);
+    }
+  }
+  assert.match(read("android/app/src/main/AndroidManifest.xml"), /usesCleartextTraffic="false"/);
+});
+
+test("iOS share hand-over: capped before writing, file in Caches, out of backups, expires", () => {
+  const inbox = read("ios/App/CheckThis/SharedInbox.swift");
+  assert.match(inbox, /func put[\s\S]*clean\(text\)/);
+  assert.match(inbox, /Library\/Caches/);
+  assert.match(inbox, /isExcludedFromBackup = true/);
+  assert.match(inbox, /completeFileProtection/);
+  assert.doesNotMatch(inbox, /UserDefaults/);
 });

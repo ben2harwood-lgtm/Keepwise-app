@@ -10,6 +10,10 @@
   /** The scam checker URL for some shared text. The text goes in the fragment, so it never reaches the server. */
   function checkUrl(site, text) {
     var clean = String(text || "").replace(/\u0000/g, "").trim().slice(0, MAX_SHARE);
+    // Don't cut an emoji (a surrogate pair) in half: encodeURIComponent throws on a lone half.
+    var last = clean.charCodeAt(clean.length - 1);
+    if (last >= 0xd800 && last <= 0xdbff) clean = clean.slice(0, -1);
+    clean = clean.replace(/[\ud800-\udbff](?![\udc00-\udfff])|(^|[^\ud800-\udbff])[\udc00-\udfff]/g, "$1");
     if (!clean) return null;
     return site + "/library/check#share=" + encodeURIComponent(clean);
   }

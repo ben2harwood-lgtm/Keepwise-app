@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 /// for the app, and opens the app on the scam checker. Nothing is sent anywhere from here.
 final class ShareViewController: UIViewController {
     private let label = UILabel()
+    private var started = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -25,6 +26,8 @@ final class ShareViewController: UIViewController {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        guard !started else { return }
+        started = true
         Task { await handOver() }
     }
 
@@ -51,7 +54,9 @@ final class ShareViewController: UIViewController {
         for item in items {
             for provider in item.attachments ?? [] {
                 if provider.hasItemConformingToTypeIdentifier(UTType.url.identifier),
-                   let url = try? await provider.loadItem(forTypeIdentifier: UTType.url.identifier) as? URL {
+                   let url = try? await provider.loadItem(forTypeIdentifier: UTType.url.identifier) as? URL,
+                   let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" {
+                    // Web links only: never a file:// path from the sharing app.
                     parts.append(url.absoluteString)
                 } else if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier),
                           let text = try? await provider.loadItem(forTypeIdentifier: UTType.plainText.identifier) as? String {

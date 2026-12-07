@@ -31,23 +31,30 @@ check, then clears the address. iOS hands the text from the extension to the app
 ## No buying inside the apps
 
 Apple still bans UK apps from linking to web payment (the CMA's steering rule was consulted on in July 2026 and is not
-decided). So the apps never show prices or a way to buy: members buy on the website and sign in. Both apps:
+decided). So the apps never show prices or a way to buy: members buy on the website and sign in. Four layers, so it
+fails closed:
 
-- block `/checkout`, `/pricing` and `/api/billing` on KeepWise hosts (`StoreRules` in `KeepWiseBridge.swift` and
-  `StoreRulesPlugin.java`), and
-- hide every element marked `data-kw-buy` and add the class `kw-store-app` to `<html>`.
+1. **Server:** `middleware.ts` answers 404 to `/pricing`, `/checkout/*` and `/api/billing/*` for any request whose user
+   agent carries `KeepWiseApp/` (`lib/store-app.ts`). Next's client-side `<Link>` navigations fetch through middleware
+   too, so they get nothing.
+2. **Native navigation:** `StoreRules` (Swift in `KeepWiseBridge.swift`, Java in `StoreRules.java`, unit-tested) cancels
+   those paths however written (case, `//`, `..`, percent-encoding) and anything on `stripe.com`.
+3. **Page guard:** `www/store-guard.js`, injected at document start (iOS `WKUserScript`, Android
+   `addDocumentStartJavaScript`), hides `[data-kw-buy]`, BuyBox's `[data-buy]`, links to the buying paths or Stripe,
+   and any text that reads as a membership price ("£79 a year", "£9.99/mo"). It re-applies itself after hydration.
+4. **Tags:** site owners mark buy elements `data-kw-buy` (PR 46 and the owners' own PRs).
 
-**Before the first store submission, the site owners must mark every price, buy button and "join" link with
-`data-kw-buy`** (Team 2: `BuyBox`, pricing, checkout links; Team 1: `SiteHeader`, `SiteFooter`; Team 7: homepage;
-others: `StartSafetyCheck`, `FirstPhonePlan`, `LibraryLocked`, `what-you-get`, `how-it-works`, `sample`, `checklist`,
-`concierge`). `LibraryLocked` (the non-member page) must not say "buy on our website" inside the app either: the
-`kw-store-app` class lets it show "Sign in to your membership" only. When the CMA rule lands, revisit.
+Before the first submission, walk the app signed out and signed in: no £ price, no buy button.
 
 ## Privacy
 
 - No analytics, no tracking SDKs, no ads. Plugins: `@capacitor/app`, `@capacitor/local-notifications` only.
 - Reminder choice stays on the phone (`localStorage`). Shared text stays on the phone until the checker reads it.
-- Android: no cloud backup or device transfer of app data (`allowBackup=false`, `data_extraction_rules.xml`).
+- Android: no cloud backup or device transfer of app data (`allowBackup=false`, `data_extraction_rules.xml` with
+  `path="."` on every domain), no cleartext traffic, WebView file and content access off.
+- iOS: shared text waits in one file in the app group's Caches folder, capped at 4,000 units before writing, excluded
+  from backup, file protection on, read once and gone after 10 minutes. Shared while offline: the app shows a note
+  and drops the text rather than an error page holding it.
 - iOS: `ITSAppUsesNonExemptEncryption=false` (HTTPS only), so no export compliance paperwork.
 
 ## Building

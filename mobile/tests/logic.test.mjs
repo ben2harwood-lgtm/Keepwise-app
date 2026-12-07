@@ -59,3 +59,10 @@ test("off means no reminders, and every reminder has a fixed id to cancel", () =
   assert.equal(logic.reminderIds().length, 12);
   assert.ok(logic.reminderDates("monthly", new Date()).length <= logic.reminderIds().length);
 });
+
+test("an emoji at the 4,000 cut is dropped whole, never split", () => {
+  const url = logic.checkUrl(SITE, "a".repeat(3999) + "\u{1F600}");
+  assert.equal(decodeURIComponent(url.split("#share=")[1]), "a".repeat(3999));
+  const lone = logic.checkUrl(SITE, "x\ud83d y");
+  assert.equal(decodeURIComponent(lone.split("#share=")[1]), "x y");
+});
