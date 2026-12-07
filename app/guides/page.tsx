@@ -17,6 +17,7 @@ const GROUPS: { kind: string; heading: string }[] = [
   { kind: "Scam guide", heading: "A text or message you're not sure about" },
   { kind: "Setup guide", heading: "Setting up phones, apps and games" },
   { kind: "AI guide", heading: "AI at home" },
+  { kind: "Family guide", heading: "Family habits, and when something goes wrong" },
 ];
 
 function Cards({ guides }: { guides: Guide[] }) {
