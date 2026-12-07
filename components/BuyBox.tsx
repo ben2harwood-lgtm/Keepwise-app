@@ -8,7 +8,7 @@ export function BuyBox({ withFree = true, sales = true }: { withFree?: boolean; 
     <div className="buy-box" data-buy-box>
       {(sales || withFree) && <p className="hero-actions">
         {sales && (
-          <Link className="button button-primary" href={offer.buyHref} data-buy>
+          <Link className="button button-primary" href={offer.buyHref} data-buy data-kw-buy>
             {offer.buyButton}
           </Link>
         )}
