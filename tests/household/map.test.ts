@@ -75,6 +75,14 @@ describe("household map record", () => {
     expect(bad((m) => { Object.setPrototypeOf(m, { polluted: true }); })).toBeNull();
   });
 
+  it("asks for recovery to be checked again when the main account changes", () => {
+    let map = updatePerson(family(), "p1", { account: "apple", recovery: "self" });
+    expect(updatePerson(map, "p1", { account: "apple" }).people[0].recovery).toBe("self");
+    map = updatePerson(map, "p1", { account: "google" });
+    expect(map.people[0].recovery).toBe("unsure");
+    expect(buildPlan(map, today).actions.some((a) => a.key === "recovery:p1")).toBe(true);
+  });
+
   it("confirms an unchanged age band for another year", () => {
     const map = confirmBand(family(), "p3", "2027-12-08");
     expect(map.people[2].bandOn).toBe("2027-12-08");

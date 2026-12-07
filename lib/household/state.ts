@@ -228,7 +228,12 @@ export function removePerson(map: HouseholdMap, id: PersonId): HouseholdMap {
 }
 
 export function updatePerson(map: HouseholdMap, id: PersonId, change: Partial<Omit<Person, "id" | "role">>): HouseholdMap {
-  return { ...map, people: map.people.map((person) => person.id === id ? { ...person, ...change } : person) };
+  return { ...map, people: map.people.map((person) => {
+    if (person.id !== id) return person;
+    // A different main account has its own recovery details: they haven't been checked yet.
+    const accountChanged = change.account !== undefined && change.account !== person.account && change.recovery === undefined;
+    return { ...person, ...change, ...(accountChanged ? { recovery: "unsure" as const } : {}) };
+  }) };
 }
 
 export function toggleIn<T extends string>(items: readonly T[], item: T): T[] {
