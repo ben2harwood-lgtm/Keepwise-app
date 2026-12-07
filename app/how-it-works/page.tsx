@@ -1,149 +1,140 @@
+import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
-import { brand } from "@/lib/brand";
+import { SiteHeader } from "../../components/SiteHeader";
+import { SiteFooter } from "../../components/SiteFooter";
+import { BuyBox } from "../../components/BuyBox";
+import { Moments, Tag } from "../../components/marketing/Sections";
+import { servedPath } from "../../components/marketing/served";
+import { brand } from "../../lib/brand";
+import { offer } from "../../lib/offer";
+import { salesShown } from "../../lib/release";
 
 export const metadata: Metadata = {
   title: "How it works",
   description:
-    "A short safety check, a few structured questions, then a plan you can act on in minutes. No child account, no app on their phone, no uploads, and no child-identifiable data.",
+    "Start free tonight with the family code word and the AI pact, make it your household plan, keep it current, and know the first hour if something goes wrong.",
 };
 
-/**
- * /how-it-works (spec §5.2). The three steps + what's inside. Composed from the
- * home page's process section and the spec's milestone description.
- */
+type Step = { n: string; title: string; body: string; items: { name: string; status: "now" | "planned"; href?: string; when?: string }[] };
+
+const steps: Step[] = [
+  {
+    n: "1",
+    title: "Start free, tonight",
+    body: "No account and no card. Agree the two rules that matter most in the AI age, and see a first-phone plan built from your answers.",
+    items: [
+      { name: "Family code word and callback card", status: "now", href: "/code-word" },
+      { name: "Family AI and Trust Pact", status: "now", href: "/family-pact" },
+      { name: "First-phone plan", status: "now", href: "/start" },
+    ],
+  },
+  {
+    n: "2",
+    title: "Make it your household plan",
+    body: "Membership turns advice from a dozen places into one plan for your household, with owners, dates and checks you run yourself.",
+    items: [
+      { name: "Step-by-step set-up and printable pack", status: "now" },
+      { name: "Household map of people, devices and AI tools", status: "planned" },
+      { name: "Programmes for life events", status: "planned" },
+    ],
+  },
+  {
+    n: "3",
+    title: "Keep it current",
+    body: "Apps, scams and AI tools change every month. The plan tells you when to look again, and what changed.",
+    items: [
+      { name: "Set-up guides, sourced and dated", status: "now", href: "/guides" },
+      { name: "Scam radar for your household", status: "planned" },
+      { name: "Quarterly family check-in", status: "planned" },
+      { name: "Course: AI, Fakes and What to Trust", status: "planned", when: "Course planned for February" },
+    ],
+  },
+  {
+    n: "4",
+    title: "If something happens",
+    body: "The worst hour of the year needs the calmest page. Official numbers first, then the steps in order, for each UK nation.",
+    items: [
+      { name: "The first hour after a scam", status: "now", href: "/first-hour" },
+      { name: "Emergency signpost", status: "now", href: "/emergency" },
+    ],
+  },
+];
+
+/** /how-it-works: the journey from a free start to a plan kept current. Team 7 (Style). */
 export default function HowItWorksPage() {
+  const sales = salesShown();
+  const served = (p: string | undefined) => servedPath(p, sales);
   return (
     <>
       <SiteHeader descriptor="How it works" />
-      <main>
-        <section className="page-hero">
+      <main className="kw-home">
+        <section className="kw-home-hero kw-mk-hero" aria-labelledby="kw-hiw-title">
+          <div className="kw-home-hero__aurora" aria-hidden="true" />
           <div className="container">
-            <p className="eyebrow">How it works</p>
-            <h1 className="page-title">
-              A short safety check, a few questions, then a plan you can act on —
-              in minutes.
+            <p className="kw-home-label">How it works</p>
+            <h1 id="kw-hiw-title" className="kw-home-title kw-mk-title">
+              From &ldquo;what if?&rdquo; to a family that knows what to do. <span>In four steps.</span>
             </h1>
-            <p className="page-lede">
-              No child account, no app on their phone, no uploads, no screenshots,
-              and no child-identifiable data required. {brand.name} is parent
-              education and planning — not monitoring software.
+            <p className="kw-home-lede">
+              {brand.name} is family safety for the AI age: one plan for scams, AI fakes, apps, games, devices and
+              screen time. It isn&apos;t monitoring software, and it never needs your child&apos;s name.
             </p>
           </div>
         </section>
 
-        <section className="section" style={{ paddingTop: 0 }}>
-          <div className="container two-col">
-            <div>
-              <p className="eyebrow">The three steps</p>
-              <h2 className="section-title">
-                From a couple of minutes of answers to one clear plan.
-              </h2>
-              <p className="section-kicker">
-                The order is the point: you act once, on the things that matter
-                most for your child right now.
-              </p>
+        <section className="kw-home-section kw-home-section--tight" aria-label="The four steps">
+          <div className="container">
+            <ol className="kw-mk-steps">
+              {steps.map((s) => (
+                <li key={s.n} className="kw-mk-step">
+                  <span className="kw-mk-step__n" aria-hidden="true">{s.n}</span>
+                  <div>
+                    <h2 className="kw-mk-step__title">{s.title}</h2>
+                    <p className="kw-mk-step__body">{s.body}</p>
+                    <ul className="kw-mk-list kw-mk-list--inline">
+                      {s.items.map((it) => {
+                        const href = it.status === "now" ? served(it.href) : undefined;
+                        return (
+                          <li key={it.name} data-status={it.status}>
+                            <span className="kw-mk-list__name">
+                              {href ? <Link href={href} prefetch={false}>{it.name}</Link> : it.name}
+                              <Tag f={it} />
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <Moments served={served} />
+
+        <section className="kw-home-section kw-home-section--raised" aria-labelledby="kw-hiw-never">
+          <div className="container">
+            <div className="kw-home-head">
+              <p className="kw-home-label">How we work</p>
+              <h2 id="kw-hiw-never" className="kw-home-h2">Calm, sourced and on your side.</h2>
             </div>
-            <div className="artefact">
-              <div className="artefact__body">
-                <div className="action-list">
-                  <div className="action-item">
-                    <div className="action-number">1</div>
-                    <div>
-                      <strong>Start the safety check.</strong>
-                      <span>
-                        Choose the age band, situation and broad areas you are
-                        planning around.
-                      </span>
-                    </div>
-                  </div>
-                  <div className="action-item">
-                    <div className="action-number">2</div>
-                    <div>
-                      <strong>
-                        Answer a few questions about your household.
-                      </strong>
-                      <span>
-                        Just structured questions — no names, schools, photos or
-                        message uploads.
-                      </span>
-                    </div>
-                  </div>
-                  <div className="action-item">
-                    <div className="action-number">3</div>
-                    <div>
-                      <strong>Receive your plan in minutes.</strong>
-                      <span>
-                        Your plan is assembled from guidance our editors have
-                        reviewed, dated and versioned, and links directly into the
-                        guides and playbooks that apply.
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div className="kw-home-trust">
+              <div><h3>Your data</h3><p>{offer.data}</p></div>
+              <div><h3>Sourced and dated</h3><p>Every step links to its source and shows when it was last checked. When something changes, we correct it and say so.</p></div>
+              <div><h3>What it isn&apos;t</h3><p>{offer.isnt}</p></div>
             </div>
           </div>
         </section>
 
-        <section className="section section-soft">
-          <div className="container editorial-layout">
-            <div>
-              <p className="eyebrow">What&apos;s inside</p>
-              <h2 className="editorial-lead">
-                Everything you need to act this week — your plan, the guides for
-                your apps, and the words to use.
-              </h2>
-            </div>
-            <div className="artefact-menu">
-              <div className="artefact-row">
-                <div className="code">Plan</div>
-                <div>
-                  <h3>{brand.name} Household Plan</h3>
-                  <p>
-                    Your first three actions, a plain read of where your child is
-                    most exposed, and one conversation to have this week.
-                  </p>
-                </div>
-              </div>
-              <div className="artefact-row">
-                <div className="code">Library</div>
-                <div>
-                  <h3>Current Guidance Library</h3>
-                  <p>
-                    Age-band packs, platform setting guides, threat playbooks,
-                    conversation scripts and the Family Agreement builder.
-                  </p>
-                </div>
-              </div>
-              <div className="artefact-row">
-                <div className="code">Updates</div>
-                <div>
-                  <h3>Stay Current Briefing</h3>
-                  <p>
-                    Monthly notes on what changed, what it means, and what to check
-                    next — your first year is included.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="container narrow" style={{ textAlign: "center" }}>
-            <h2 className="section-title">See where your household stands.</h2>
-            <p className="page-lede" style={{ margin: "0 auto 24px" }}>
-              The safety check takes about two minutes and shows the right next
-              step before you choose a package.
-            </p>
-            <p>
-              <Link className="button button-primary" href="/start">
-                Start the safety check
-              </Link>
-            </p>
+        <section className="kw-home-section" aria-labelledby="kw-hiw-start">
+          <div className="container narrow">
+            <h2 id="kw-hiw-start" className="kw-home-h2">Start with the rules, then make the plan.</h2>
+            {served("/what-you-get") && (
+              <p className="kw-home-more"><Link href="/what-you-get" prefetch={false}>See everything you get <span aria-hidden="true">→</span></Link></p>
+            )}
+            <BuyBox sales={sales} />
           </div>
         </section>
       </main>
