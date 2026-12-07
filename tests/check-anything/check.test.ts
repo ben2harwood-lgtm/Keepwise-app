@@ -193,3 +193,20 @@ describe("structured reader: who is asking, for what, with what pressure", () =>
     expect(withReader("Hi, it's Dr Patel's surgery. Please call us to book your blood test.")).not.toBe("check-first");
   });
 });
+
+describe("structured reader round 2", () => {
+  const v = (text: string) => checkText(text, checkRelease, { today: "2026-12-07", mode: "preview", reader: true }).verdict;
+  it("warns on a favour asked from a new number", () => {
+    expect(v("Hey, new number this, my other phone's playing up. Have you got a sec to help me with something?")).toBe("check-first");
+  });
+  it("does not warn on a favour asked by family on their usual number", () => {
+    expect(v("Hi Mum, can you help me move the sofa on Saturday?")).not.toBe("check-first");
+  });
+  it("gives a plain ask to pay or reply a second look, never a warning on its own", () => {
+    expect(v("Please confirm your attendance for the parents' meeting by replying YES.")).toBe("second-look");
+    expect(v("Your appointment at the dental practice is confirmed for Tuesday at 9:30am. Reply C to cancel.")).not.toBe("check-first");
+  });
+  it("finds an amount named one sentence before the ask", () => {
+    expect(v("Your driving licence has an unpaid penalty. You must clear it before midnight.")).toBe("check-first");
+  });
+});

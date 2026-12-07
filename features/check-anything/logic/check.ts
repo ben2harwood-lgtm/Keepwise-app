@@ -77,7 +77,8 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
     || links.some((link) => link.level === "warning")
     || signals.some((signal) => signal.level === "warning");
   // Two different softer cues together (say, an account threat and a reward) are how scams usually read.
-  const softKinds = new Set(signals.filter((signal) => signal.level === "check").map((signal) => signal.id));
+  // A plain "please pay / reply / book" is ordinary on its own, so it never counts towards two cues.
+  const softKinds = new Set(signals.filter((signal) => signal.level === "check" && signal.id !== "asks-to-act").map((signal) => signal.id));
   const softer = links.some((link) => link.level === "check") || signals.length > 0;
   const combined = softKinds.size + (links.some((link) => link.level === "check") ? 1 : 0) >= 2;
 

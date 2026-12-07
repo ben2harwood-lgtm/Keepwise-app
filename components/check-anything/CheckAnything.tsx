@@ -97,6 +97,8 @@ const SIGNAL_COPY: Record<SignalId, string> = {
   "payment-alert": "Asks about a payment or charge you may not know about. Check it in your banking app or on the back of your card, not through this message.",
   "job-offer": "Offers work out of the blue, a common start to job scams.",
   "famous-name": "Uses a famous name or a \"mentor\" to sell an investment. Famous people don't endorse these.",
+  "asks-to-act": "Asks you to do something, like pay, sign or reply. If it matters, do it through a website, app or number you already know.",
+  "asks-for-a-favour": "Asks for a favour from a new number or after a worrying story. Call them on the number you've always had before you help.",
   "sad-story": "Tells a story of trouble or hardship before asking. Scammers use stories to stop you checking.",
   "odd-payment-route": "Asks for money a roundabout way, like crypto, gift cards, a courier or someone else's account.",
   "avoids-a-call": "Tries to stop you calling. Calling them on the number you already have is the best check.",
