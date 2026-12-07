@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KeepWise</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <p class="brand">KeepWise</p>
+    <p class="lede">Family safety for the AI age.</p>
+  </header>
+
+  <main>
+    <section class="card card--accent" aria-labelledby="check-title">
+      <h1 id="check-title">Not sure about a message or link?</h1>
+      <p>Paste it here, or share it to KeepWise from any app. It opens in the scam checker. What you paste stays on this phone.</p>
+      <form id="check-form" novalidate>
+        <label for="check-text" class="visually-hidden">Message or link to check</label>
+        <textarea id="check-text" rows="4" maxlength="4000" placeholder="Paste the message or link"></textarea>
+        <button type="submit" class="button">Check this</button>
+      </form>
+      <p class="note" id="offline-note" hidden>You're offline. Checking needs a connection. If money or a child is at risk, use the routes under "Something happening now?".</p>
+    </section>
+
+    <section class="card card--urgent" aria-labelledby="now-title">
+      <h2 id="now-title">Something happening now?</h2>
+      <p>Who to contact for scams, blackmail, images and distress. Works without a connection.</p>
+      <a class="button button--urgent" href="emergency.html">Who to contact</a>
+    </section>
+
+    <nav class="tiles" aria-label="KeepWise">
+      <a class="tile" data-site="/library/household" href="#">
+        <strong>Your household plan</strong><span>This week's actions and check-ins</span>
+      </a>
+      <a class="tile" data-site="/code-word" href="#">
+        <strong>Family code word</strong><span>A word only your family knows, for calls that ask for money</span>
+      </a>
+      <a class="tile" data-site="/guides" href="#">
+        <strong>Guides</strong><span>Phones, apps, AI and scams, step by step</span>
+      </a>
+      <a class="tile" data-site="/first-hour" href="#">
+        <strong>The first hour after a scam</strong><span>What to do, in order</span>
+      </a>
+    </nav>
+
+    <section class="card" aria-labelledby="remind-title">
+      <h2 id="remind-title">Family check-in reminder</h2>
+      <p>A quiet reminder on this phone to sit down for ten minutes and run your household check-in.</p>
+      <fieldset class="choices">
+        <legend class="visually-hidden">How often</legend>
+        <label><input type="radio" name="remind" value="off"> Off</label>
+        <label><input type="radio" name="remind" value="monthly"> Every month</label>
+        <label><input type="radio" name="remind" value="quarterly"> Every 3 months</label>
+      </fieldset>
+      <p class="note" id="remind-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a data-site="/sign-in" href="#">Sign in</a>
+    <a data-site="/privacy" href="#">Privacy</a>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
