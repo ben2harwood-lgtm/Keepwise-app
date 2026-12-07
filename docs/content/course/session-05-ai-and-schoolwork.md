@@ -1,0 +1,80 @@
+# Session 5: AI and schoolwork
+
+Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 7 Dec 2026.** Not published.
+Built from: KeepWise guide "AI and schoolwork" (/guides/ai-and-schoolwork); Own Mind L46 room rules ("For [this task],
+may I use AI to [this one thing]?", "AI helped with...; the rest is mine."); JCQ guidance on AI use in assessments
+(https://jcq.org.uk/exams-office/malpractice/artificial-intelligence). Shape and rules as in session 1.
+
+**The routine the family keeps:** the school's AI rule in the child's own words, plus the "explain it back" test.
+
+**Key idea:** the same AI action can be fine in one place and not in another. Revising with AI is practice; writing
+assessed work with it can break the rules. When unsure, ask the person in charge first.
+
+**Calibration:** plenty of AI help is allowed and useful. A rule that says "never" everywhere stops good practice too.
+
+---
+
+## Route A: Together (8 to 11)
+
+**Name the move first:** "AI can help us learn, like a helper that explains. But homework is for our brain to do the
+work. So the rule is: try first, then ask the helper to explain, then do it ourselves."
+
+**The case.** Three homework moments:
+1. "Write my story about a dragon for me."
+2. "I wrote my dragon story. Can you tell me two spelling mistakes?"
+3. "What does 'habitat' mean? Explain it simply."
+
+**Decide:** for each: OK to ask AI · ask a grown-up first · not OK.
+
+**Reveal:** 1 means the story isn't theirs; 2 and 3 help them learn. "If you're not sure, ask your teacher."
+
+**Write it down:** "At home, AI can help me ____. It doesn't ____."
+
+---
+
+## Route B: Alongside (12 to 14)
+
+**The case.** Five "rooms" where a teen wants to use AI to rewrite a paragraph:
+1. Revision practice nobody will mark.
+2. Homework the teacher said may use AI for ideas.
+3. A marked assessment meant to show what you can do alone.
+4. A group project, where others' work is affected.
+5. Their own story, for fun.
+
+**Decide first:** for each room: yes · yes, and say what the tool did · ask first · no.
+
+**Reveal:** 1 and 5 yes; 2 yes, saying what it did; 3 no, unless the teacher says otherwise; 4 ask the group first.
+"Same action, different room, different rule."
+
+**Name the move:** "Find out the rule from the person in charge. Ask: 'For this task, may I use AI to do this one
+thing?' If you use it, say so: 'AI helped with...; the rest is mine.'"
+
+**Fresh case.** A message from a classmate: "Just put the whole essay through a paraphrasing tool, no one can tell."
+Reveal: "The rule isn't about being caught. Ask the teacher; if the work is meant to be yours, it needs to be yours."
+
+**The explain-it-back test:** the teen explains one paragraph of their own recent homework to the adult. If they can,
+the learning happened.
+
+**Write it down:** "My school's AI rule, in my words: ____" (blank if they don't know yet: "I'll ask ____ by ____").
+
+---
+
+## Route C: Hard cases (15 to 18)
+
+As Route B, then coursework under JCQ rules (GCSE, A level and other JCQ qualifications):
+- Work submitted for assessment must be the student's own.
+- Where AI use is allowed, students must say which parts came from AI, name the tool and when it was used, and keep
+  their prompts and the AI's answers.
+- JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification.
+
+**Case:** "I'll write your coursework for you, £40, no one will know." Reveal: one tell, the ask, and a malpractice risk.
+**Case (calibration):** the teacher has said AI may be used to generate practice questions for revision. Reveal: fine,
+note it if asked.
+
+**Write it down (adds):** "For coursework I will ____ before using AI, and I'll keep ____."
+
+## Notes for reviewers
+
+- JCQ wording paraphrases the page checked 7 Dec 2026; recheck before publishing.
+- Scotland uses SQA, not JCQ: Route C should say "your exam board's rules" for Scottish families, or add SQA guidance
+  once checked.
