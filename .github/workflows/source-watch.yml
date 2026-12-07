@@ -1,0 +1,57 @@
+name: Source watcher
+
+# KW167 (Team 10 Trust and sources; workflow file agreed with Team 1). Weekly, and by hand: fetch every official
+# page KeepWise advice relies on and compare it with the last recorded fingerprint (scripts/sources/watch.mjs).
+# A material change raises a recheck. Results go to a pull request for a person to merge; nothing edits advice and
+# nothing is pushed to `ultimate` directly. Public repository, so the minutes are free.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: source-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ultimate
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Check every source
+        run: node scripts/sources/watch.mjs | tee watch-report.md
+
+      - name: Open or update the recheck pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- content/watch; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          branch=watch/source-rechecks
+          git config user.name "keepwise-source-watcher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add content/watch
+          git commit -m "Source watcher: $(date -u +%F) results"
+          git push --force origin "$branch"
+          body="$(printf 'Tier 1, data only. Weekly source watcher run (KW167).\n\n```\n%s\n```\n\nMerging marks the listed pages \"being rechecked\". To clear one after rechecking: `node scripts/sources/watch.mjs --clear URL`. See docs/trust/CORRECTIONS.md.' "$(cat watch-report.md)")"
+          existing=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${GITHUB_REPOSITORY_OWNER}:${branch}&state=open" --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/pulls/${existing}" -f body="$body" > /dev/null
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="Source watcher results" -f head="$branch" -f base=ultimate -f body="$body" > /dev/null
+          fi

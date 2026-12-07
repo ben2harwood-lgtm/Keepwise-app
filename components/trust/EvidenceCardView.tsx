@@ -3,6 +3,7 @@ import Link from "next/link";
 import { checkedLabel } from "../topics/PlatformEntryPage";
 import { LABELS, type EvidenceCard } from "../../lib/trust/evidence";
 import { getGuide } from "../../lib/guides";
+import { recheckFor } from "../../lib/trust/rechecks";
 import styles from "./Trust.module.css";
 
 const PAGE_NAMES: Record<string, string> = {
@@ -27,8 +28,15 @@ export function LabelChip({ card }: { card: EvidenceCard }) {
 /** One evidence card in full (/trust/evidence/[slug]). Server component. */
 export function EvidenceCardView({ card }: { card: EvidenceCard }) {
   const l = LABELS[card.label];
+  const recheck = recheckFor(`/trust/evidence/${card.slug}`);
   return (
     <>
+      {recheck && (
+        <p className={`kw-glass ${styles.panel}`} role="note">
+          Being rechecked since <time dateTime={recheck.raisedOn}>{checkedLabel(recheck.raisedOn)}</time>: one of the
+          sources below has changed. Until we finish, read the source itself.
+        </p>
+      )}
       <section className={`kw-glass ${styles.panel}`} aria-labelledby="answer-title">
         <h2 id="answer-title" className={styles.h2}>The short answer</h2>
         <p className={styles.prose}>{card.answer}</p>

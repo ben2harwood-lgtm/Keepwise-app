@@ -1,0 +1,99 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { MATERIAL_BITS, clearRecheck, collectSources, distance, pageText, runWatch, simhash } from "../../scripts/sources/watch.mjs";
+import { recheckFor } from "../../lib/trust/rechecks";
+
+type Fp = { fingerprint?: string; pendingFingerprint?: string };
+const src = (out: { state: unknown }) => (out.state as { sources: Record<string, Fp> }).sources["https://example.gov.uk/scam-texts"];
+
+/** KW167 source watcher (Team 10): a planted source change raises a recheck; noise doesn't; it never edits advice. */
+
+const words = (n: number, seed: string) => Array.from({ length: n }, (_, i) => `${seed}${(i * 7919) % 997}`).join(" ");
+const PAGE = `<html><head><script>var t=1</script><style>p{}</style></head><body><h1>Scam texts</h1><p>Updated 3 December 2026</p><p>${words(400, "w")}</p><p>Forward suspicious texts to the short number and delete them.</p></body></html>`;
+
+function sandbox(): string {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "kw-watch-"));
+  fs.mkdirSync(path.join(root, "content", "guides"), { recursive: true });
+  fs.mkdirSync(path.join(root, "content", "watch"), { recursive: true });
+  fs.writeFileSync(path.join(root, "content", "guides", "parcel-texts.mdx"), `---\ntitle: "Parcel"\nslug: parcel-texts\nsourceLinks:\n  - title: "NCSC"\n    url: "https://example.gov.uk/scam-texts"\n---\nBody mentions url: "https://not-a-source.example".\n`);
+  return root;
+}
+
+function save(root: string, out: { state: unknown; rechecks: unknown }) {
+  fs.writeFileSync(path.join(root, "content/watch/state.json"), JSON.stringify(out.state));
+  fs.writeFileSync(path.join(root, "content/watch/rechecks.json"), JSON.stringify(out.rechecks));
+}
+
+describe("fingerprints", () => {
+  it("ignore scripts, styles, tags and numbers", () => {
+    expect(pageText(PAGE)).not.toMatch(/var t|p\{|<|\d/);
+    expect(simhash(pageText(PAGE))).toBe(simhash(pageText(PAGE.replace("3 December", "9 December"))));
+  });
+
+  it("move a little for a small edit and a lot for a rewrite", () => {
+    const base = simhash(pageText(PAGE));
+    const small = simhash(pageText(PAGE.replace("</body>", "<p>Accept cookies</p></body>")));
+    const rewrite = simhash(pageText(PAGE.replace(words(400, "w"), words(400, "z"))));
+    expect(distance(base, small)).toBeLessThan(MATERIAL_BITS);
+    expect(distance(base, rewrite)).toBeGreaterThanOrEqual(MATERIAL_BITS);
+  });
+});
+
+describe("watch run", () => {
+  it("collects frontmatter source links only, with the pages that rely on them", () => {
+    const s = collectSources(sandbox());
+    expect([...s.keys()]).toEqual(["https://example.gov.uk/scam-texts"]);
+    expect(s.get("https://example.gov.uk/scam-texts")).toEqual(["/guides/parcel-texts"]);
+  });
+
+  it("covers every real guide, evidence card and source record link", () => {
+    const s = collectSources();
+    expect(s.size).toBeGreaterThan(200);
+    expect(s.get("https://www.ic3.gov/PSA/2024/PSA241203")).toContain("/trust/evidence/call-back-on-a-number-you-know");
+  });
+
+  it("raises a recheck for a planted change, keeps the old baseline, and clears only by a person", async () => {
+    const root = sandbox();
+    const guide = fs.readFileSync(path.join(root, "content/guides/parcel-texts.mdx"), "utf8");
+    let html = PAGE;
+    const fetchPage = async () => ({ status: 200, html });
+
+    const first = await runWatch({ root, fetchPage, today: "2026-12-07" });
+    expect(first.report.baseline).toHaveLength(1);
+    save(root, first);
+
+    html = PAGE.replace("3 December", "8 December");
+    const quiet = await runWatch({ root, fetchPage, today: "2026-12-08" });
+    expect(quiet.report.unchanged).toBe(1);
+    expect(quiet.rechecks.rechecks).toEqual([]);
+    save(root, quiet);
+
+    html = PAGE.replace(words(400, "w"), words(400, "planted"));
+    const changed = await runWatch({ root, fetchPage, today: "2026-12-09" });
+    expect(changed.report.changed).toHaveLength(1);
+    expect(changed.rechecks.rechecks[0]).toMatchObject({ url: "https://example.gov.uk/scam-texts", raisedOn: "2026-12-09", pages: ["/guides/parcel-texts"] });
+    const st = src(changed);
+    expect(st.fingerprint).toBe(src(first).fingerprint);
+    expect(recheckFor("/guides/parcel-texts", changed.rechecks.rechecks)?.raisedOn).toBe("2026-12-09");
+    save(root, changed);
+
+    const again = await runWatch({ root, fetchPage, today: "2026-12-10" });
+    expect(again.rechecks.rechecks).toHaveLength(1);
+    expect(again.rechecks.rechecks[0].raisedOn).toBe("2026-12-09");
+
+    const cleared = clearRecheck({ state: again.state, rechecks: again.rechecks }, "https://example.gov.uk/scam-texts", "2026-12-10");
+    expect(cleared.rechecks.rechecks).toEqual([]);
+    expect(src(cleared).fingerprint).toBe(st.pendingFingerprint);
+
+    expect(fs.readFileSync(path.join(root, "content/guides/parcel-texts.mdx"), "utf8")).toBe(guide);
+  });
+
+  it("reports an unreachable source without raising a recheck", async () => {
+    const root = sandbox();
+    const out = await runWatch({ root, fetchPage: async () => { throw new Error("blocked"); }, today: "2026-12-07" });
+    expect(out.report.unreachable).toHaveLength(1);
+    expect(out.rechecks.rechecks).toEqual([]);
+  });
+});
