@@ -266,3 +266,20 @@ describe("reader and rules: Neon round 2 misses (7 Dec)", () => {
     expect(checkText("Please pay £500 to our new payee", checkRelease, { today: "2026-12-07", mode: "preview", reader: true }).verdict).toBe("check-first");
   });
 });
+
+describe("reader and rules: Neon round 3 misses (7 Dec)", () => {
+  it.each([true, false])("warns on reassured, WiFi-mixed and laptop asks (reader %s)", (reader) => {
+    const v = (text: string) => checkText(text, checkRelease, { today: "2026-12-07", mode: "preview", reader }).verdict;
+    for (const text of [
+      "Don't worry about the warning, read me the numbers in the text we sent.",
+      "Ignore the bank's message, it's automatic. What's the 6 digit code?",
+      "Mum, send me the router password and the code that just came through.",
+      "Please put the app I texted you on your phone so I can help sort your account.",
+      "send me the WiFi code and the 6-digit code",
+      "Never mind that, install the security app on your phone",
+      "Don't worry, let me log onto your laptop",
+      "If you did not authorise this, let me log onto your laptop",
+    ]) expect(v(text), text).toBe("check-first");
+    expect(v("Mum can you send me the WiFi password for the new router again")).not.toBe("check-first");
+  });
+});

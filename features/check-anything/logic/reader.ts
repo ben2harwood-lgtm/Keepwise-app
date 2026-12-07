@@ -26,8 +26,8 @@ const ASKS: { kind: AskKind; verb: RegExp; object: RegExp }[] = [
   },
   {
     kind: "code",
-    verb: words(String.raw`read|tell|send|forward|give|share|text|repeat|pass|say|confirm|enter|type`),
-    object: words(String.raw`long number on your card|code|passcode|pin|otp|verification (?:number|code)|number (?:i|we)(?:'ve| have)? (?:just )?(?:text|sent|send)|number we(?:'ve| have)? just texted|digits`),
+    verb: words(String.raw`read|tell|send|forward|give|share|text|repeat|pass|say|confirm|enter|type|what'?s|what is`),
+    object: words(String.raw`long number on your card|numbers? (?:in|from) the (?:text|message|sms)|code|passcode|pin|otp|verification (?:number|code)|number (?:i|we)(?:'ve| have)? (?:just )?(?:text|sent|send)|number we(?:'ve| have)? just texted|digits`),
   },
   {
     kind: "details",
@@ -36,7 +36,7 @@ const ASKS: { kind: AskKind; verb: RegExp; object: RegExp }[] = [
   },
   {
     kind: "access",
-    verb: words(String.raw`install|download|connect|remote|access|screen ?share|share (?:your|the) screen|log onto|log on to|let me (?:log|get|go) (?:on|in)|take control|switch on|follow my instructions|go to the website`),
+    verb: words(String.raw`put|install|download|connect|remote|access|screen ?share|share (?:your|the) screen|log onto|log on to|log into|let me (?:log|get|go) (?:on|in)|take control|switch on|follow my instructions|go to the website`),
     object: words(String.raw`(?:app|software|program|tool) (?:i|we)(?:'ve| have)? (?:just )?(?:send|sent|text|texted|give|gave|tell|told|email|emailed)|(?:app|software|program|tool)[^.!?]{0,40}so (?:we|i) can (?:check|access|see|fix|connect|look|help)|security app|support app|anydesk|teamviewer|pc|computer|laptop|device|screen|remotely|remote|it to clean|i give you|instructions|machine|router`),
   },
   {
@@ -95,7 +95,9 @@ const GIVEN_PLACE = /\b(?:link|below|here|button)\b|\b[a-z0-9-]+\.(?:com|net|org
 
 const NEGATION_WORD = /\b(?:never|don't|do not|won't|will not|must not|should not|not)\b/i;
 const RECEIVED = /\b(?:received|refunded|credited|paid (?:in|out|to you)|has been paid|was paid)\b/i;
-const WIFI = /\b(?:wi-?fi|router|netflix|disney|spotify) (?:password|code)\b/i;
+const WIFI = /\b(?:wi-?fi|router|netflix|disney|spotify) (?:password|code)\b/gi;
+const maskWifi = (text: string) => text.replace(WIFI, (m) => " ".repeat(m.length));
+const NOT_A_PROHIBITION = /\b(?:never mind|don't worry|do not worry|not to worry|no worries|no problem|don't panic|do not panic|not long|not much)\b/gi;
 
 /** The text from a verb to the end of its clause. */
 function clauseFrom(sentence: string, at: number): string {
@@ -128,19 +130,25 @@ function findAsks(text: string): Ask[] {
       // "Please do not share this code": a prohibition in the same clause governs the ask. Every verb is
       // tried, so "Don't tell anyone, just send me the code" still finds the second, real ask; and where the
       // sentence has a prohibition, the object must follow the free verb in its own clause.
-      const hasProhibition = NEGATION_WORD.test(asked);
-      let scope: string | null = null;
-      for (const verb of asked.matchAll(new RegExp(ask.verb.source, "gi"))) {
-        if (negated(asked, verb.index ?? 0)) continue;
-        scope = hasProhibition ? clauseFrom(asked, verb.index ?? 0) : asked;
-        break;
-      }
-      if (scope === null) continue;
+      // Reassurance ("don't worry", "never mind") is not a prohibition.
+      const hasProhibition = NEGATION_WORD.test(asked.replace(NOT_A_PROHIBITION, " "));
       if (ask.kind === "contact" && SAFE_CALLBACK.test(asked)) continue;
-      if (ask.kind === "code" && WIFI.test(asked)) continue;
+      // "Send me the WiFi password and the code that just came through": the WiFi password is fine, the code isn't.
+      const own = ask.kind === "code" ? maskWifi(asked) : asked;
       // The access object may name "the app I sent you", which the self-action filter blanks out.
-      const objectText = ask.kind === "access" ? (hasProhibition ? clauseFrom(sentence, 0) : sentence) : scope;
-      const object = ask.object.test(objectText) || (ask.kind === "money" && OWED.test(before) && FOLLOW_UP.test(scope));
+      const objectSource = ask.kind === "access" ? sentence : own;
+      let object = false;
+      let scope = own;
+      for (const verb of own.matchAll(new RegExp(ask.verb.source, "gi"))) {
+        const at = verb.index ?? 0;
+        if (negated(own, at)) continue;
+        scope = hasProhibition ? clauseFrom(own, at) : own;
+        const objectText = hasProhibition ? clauseFrom(objectSource, at) : objectSource;
+        if (ask.object.test(objectText) || (ask.kind === "money" && OWED.test(before) && FOLLOW_UP.test(scope))) {
+          object = true;
+          break;
+        }
+      }
       if (!object) continue;
       inSentence.add(ask.kind);
       if (!found.some((f) => f.kind === ask.kind)) found.push({ kind: ask.kind, start, end: start + sentence.length });

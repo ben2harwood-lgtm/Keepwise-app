@@ -99,6 +99,7 @@ const SIGNAL_COPY: Record<SignalId, string> = {
   "famous-name": "Uses a famous name or a \"mentor\" to sell an investment. Famous people don't endorse these.",
   "asks-to-act": "Asks you to do something, like pay, sign or reply. If it matters, do it through a website, app or number you already know.",
   "asks-for-a-favour": "Asks for a favour. If it comes from a new number or with a worrying story, call them on the number you've always had before you help.",
+  "dismisses-warning": "Tells you to ignore a warning. Warnings from your bank or phone are there to stop exactly this.",
   "sad-story": "Tells a story of trouble or hardship before asking. Scammers use stories to stop you checking.",
   "odd-payment-route": "Asks for money a roundabout way, like crypto, gift cards, a courier or someone else's account.",
   "avoids-a-call": "Tries to stop you calling. Calling them on the number you already have is the best check.",
