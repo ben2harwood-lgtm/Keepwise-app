@@ -1,4 +1,4 @@
--- Team 12 (notices and email). Apply after kws_erasure.sql. Design: docs/notices/NOTICES.md.
+-- Team 12 (notices and email). Apply after kws_retention.sql (last in SQL_FILES). Design: docs/notices/NOTICES.md.
 -- Two service-only tables: a member's email choices, and a send ledger so no notice goes twice.
 -- No email address is stored here: the job reads users.email at send time. Both tables cascade
 -- when kwe_erase_account deletes the users row. Every function is service_role only and reads

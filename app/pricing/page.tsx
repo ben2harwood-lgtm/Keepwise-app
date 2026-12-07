@@ -26,7 +26,7 @@ export default function PricingPage() {
 
         <section className="section" style={{ paddingTop: 0 }}>
           <div className="container narrow">
-            <article className="price-card featured" data-offer>
+            <article className="price-card featured" data-offer data-kw-buy>
               <h2>{brand.name} household membership</h2>
               <div className="price">{offer.price}</div>
               <p>{offer.priceLine}</p>
