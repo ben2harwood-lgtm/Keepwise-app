@@ -82,7 +82,12 @@ same steps (approve it from your first device).
 - **Encrypted roster.** The record holds the list of approved devices (id + public key). Rotation wraps the
   new key only to roster devices the server still lists as active with the same key. A server row that is
   not on the roster gets nothing and is removed at the next sync. Approval and recovery add to the roster
-  in the same transaction as the server change (compare-and-swap).
+  in the same transaction as the server change (compare-and-swap), and drop roster entries the server no
+  longer has, so the roster can't grow past 12.
+- **Rotate first.** After anyone leaves (fewer active devices than `keyed_devices`), the server refuses
+  `put` and `approve` with `rotate`; the approving browser changes the key and then approves, so a newcomer
+  never gets a key that someone who left still holds. A recovered browser rotates straight after it is added.
+  Only the latest key link is kept, since a device can only follow one step.
 - Residual: a removed adult who still holds the old key and colludes with a compromised server could make
   a link for a key of the server's choosing for the epoch that removed them, and so read what remaining
   devices write afterwards. Closing this needs per-device signing keys; recorded for the independent
@@ -113,7 +118,8 @@ same steps (approve it from your first device).
 - Removal **rotates** atomically: the removing device makes a new `K'`, re-encrypts the record,
   wraps `K'` to every remaining active device and posts it all as one transaction (epoch + 1). A
   removed device keeps what it had already seen (we cannot reach into it) but gets nothing new.
-- Rotation makes the old printed recovery code useless; the screen offers a new one.
+- Rotation makes the old printed recovery code useless (the sharing screen says so when the code is shown).
+  Offering a new code after a rotation is a follow-up.
 - Leaving keeps your own copy in this browser unless you choose **Leave and remove from this
   browser**.
 
@@ -183,7 +189,10 @@ is used by test households only.
 
 Migration `supabase/migrations/kwsync_household.sql` (new file; Team 2 / S1 informed):
 
-- `sync_households(id, epoch, version, iv, ciphertext, recovery_wrap, created_at, updated_at)`
+- `sync_households(id, epoch, version, iv, ciphertext, keyed_devices, recovery_wrap, recovery_check, key_links,
+  created_at, updated_at)`
+- `sync_user_calls(user_id → users cascade, window_start, calls)`: at most 200 write calls per adult in ten
+  minutes (`sync_slow_down`). Leaving is never limited.
 - `sync_devices(id, household_id → cascade, user_id → users cascade, public_key, status pending|active,
   wrapped_key, key_epoch, created_at)`
 - `sync_invites(token_hash pk, household_id → cascade, created_by, expires_at, used_at)`
@@ -192,7 +201,8 @@ Migration `supabase/migrations/kwsync_household.sql` (new file; Team 2 / S1 info
   membership, status and versions inside one transaction (compare-and-swap, rotation, approval).
 
 Routes `app/api/sync/**` (session cookie, same-origin check on every POST, `no-store`, size caps,
-strict base64 and shape checks). The server never parses the record. All routes are off unless
+strict base64 and shape checks). The session is checked before the body is read, and the body is read as a
+stream with a hard 40 KB cap. The server never parses the record. All routes are off unless
 `/api/sync` is on the launch list.
 
 ## 8a. Build notes (7 Dec)
@@ -200,7 +210,13 @@ strict base64 and shape checks). The server never parses the record. All routes 
 - Browser picks the household and device ids at start (they are sealed into the record and the wrapped key).
 - Recovery: a signed-in adult who still has a device row in the household gets the recovery wrap
   (`kwsync_recovery`), unwraps it with the printed code and adds a new device (`kwsync_recover`). It shows in
-  the member list like any other device. Rotation clears the recovery wrap; the screen offers a new code.
+  the member list like any other device. Rotation clears the recovery wrap.
+- **Recovery proof (Neon review):** at start the browser derives a separate verifier from the printed code
+  (HKDF, label `recovery-proof v1`, the wrap's salt) and sends only its SHA-256 (`recovery_check`).
+  `kwsync_recover` requires the verifier before it touches the record or adds a device, so a stolen web
+  session without the code can't overwrite the plan or add a browser.
+- **Adults locked one at a time** for start, join and recover (`FOR NO KEY UPDATE` on `users`), so two
+  concurrent calls can't put one adult in two households.
 - Leaving or account erasure leaves fewer active devices than `keyed_devices`; the next member device
   rotates before it may write (`kwsync_put` answers `rotate`).
 - **What survives an adult's erasure:** their devices, wrapped keys and invites go at once (cascade). The

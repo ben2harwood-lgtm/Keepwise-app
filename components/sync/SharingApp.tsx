@@ -18,9 +18,10 @@ import { isPersonId, type PersonId } from "../../lib/household/state";
 import { deviceCode } from "../../lib/sync/crypto";
 import {
   SyncProblem, approveDevice, cancelInvites, codeFor, confirmJoin, declineDevice, joinHousehold, loadDevice, makeInvite, peekNow,
-  removeFromHousehold, restoreWithCode, setViewer, startHousehold, stopSharing, syncNow, type Member, type StopResult, type SyncStatus,
+  removeFromHousehold, restoreWithCode, retryLeave, setViewer, startHousehold, stopSharing, syncNow, type Member, type StopResult, type SyncStatus,
 } from "../../lib/sync/client";
 import { HelpIfWorried, QuickExit } from "./HelpIfWorried";
+import { noticeText } from "./notices";
 import styles from "./sharing.module.css";
 
 const PROBLEMS: Record<string, string> = {
@@ -32,6 +33,9 @@ const PROBLEMS: Record<string, string> = {
   sync_too_many_invites: "There are already 3 open invites. Cancel them to make a new one.",
   sync_no_recovery: "There is no recovery code for a household on this account.",
   wrong_code: "That recovery code didn’t work. Check each character and try again.",
+  sync_wrong_code: "That recovery code didn’t work. Check each character and try again.",
+  sync_slow_down: "Too many changes in a short time. Wait ten minutes and try again. Stop sharing still works.",
+  household_full: "This household is full (6 adults or 12 browsers).",
   request_changed: "That request changed. Nothing was approved. Check the code again.",
   sign_in_required: "Please sign in again. You can still stop sharing on this browser below.",
   rollback: "The shared plan looked older than the copy here, so nothing was changed. Try again later.",
@@ -85,14 +89,21 @@ function StopHere({ schema, onDone }: { schema: MemberSchema; onDone: (result: S
   </section>;
 }
 
-function StopReport({ result }: { result: StopResult }) {
+function StopReport({ result, onRetry, busy }: { result: StopResult; onRetry: () => void; busy: boolean }) {
+  const unreached = result.server === "failed";
   return <section className={styles.glass} role="status" aria-labelledby="stopped-h">
     <h2 id="stopped-h" className={styles.h2}>What happened</h2>
     <ul className={styles.points}>
-      <li>This browser: {result.local === "done" ? "stopped. Its sharing keys are deleted." : "its keys couldn’t be deleted, perhaps because another KeepWise tab is open. Close other tabs and try again."}</li>
-      <li>The household list: {result.server === "done" ? "you’ve been taken off it." : result.server === "not-needed" ? "nothing to change." : "couldn’t be reached, so the other adults still see this browser listed until someone removes it. It can’t read anything new."}</li>
+      <li>This browser: {result.local === "done" ? "stopped. Its sharing keys are deleted." : "still shares: its keys couldn’t be deleted, perhaps because another KeepWise tab is open. Close other KeepWise tabs and press Stop sharing again below."}</li>
+      <li>The household list: {result.server === "done" ? (result.everywhere ? "you and all your browsers have been taken off it." : "this browser has been taken off it.")
+        : result.server === "not-needed" ? "nothing to change."
+        : result.everywhere ? "couldn’t be reached. Your other browsers are still connected and can still see and change the plan, and the other adults still see them listed. Try again when you’re online and signed in, or stop sharing on each of them."
+        : "couldn’t be reached, so the other adults still see this browser listed until you try again or someone removes it. It can’t read anything new."}</li>
       <li>The plan on this browser: {result.plan === "cleared" ? "removed." : result.plan === "kept" ? "kept here." : "couldn’t be removed. Use Household to clear it."}</li>
     </ul>
+    {unreached && result.device && <div className={styles.actions}>
+      <button type="button" className={`button button-secondary ${styles.button}`} disabled={busy} onClick={onRetry}>Try again to take {result.everywhere ? "all my browsers" : "this browser"} off the list</button>
+    </div>}
   </section>;
 }
 
@@ -110,6 +121,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
   const [tags, setTags] = useState<Record<string, string>>({});
   const [approved, setApproved] = useState<{ adult: string; check: string } | null>(null);
   const [stopped, setStopped] = useState<StopResult | null>(null);
+  const [notes, setNotes] = useState<string[]>([]);
 
   /** Look only. Never sends this browser's edits. */
   const look = useCallback(async () => {
@@ -139,11 +151,16 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
     finally { setBusy(false); }
   }
   const button = (primary = false) => `button ${primary ? "button-primary" : "button-secondary"} ${styles.button}`;
-  const stopPanel = enrolled ? <StopHere schema={schema} onDone={(result) => { setStopped(result); setEnrolled(false); setStatus({ kind: "off" }); }} /> : null;
+  // The stop panel goes only once this browser's keys really are gone, so a blocked delete can be tried again.
+  const stopPanel = enrolled ? <StopHere schema={schema} onDone={(result) => {
+    setStopped(result);
+    if (result.local === "done") { setEnrolled(false); setStatus({ kind: "off" }); }
+  }} /> : null;
+  const retry = () => { if (stopped?.device) void act(async () => { setStopped({ ...stopped, server: await retryLeave(stopped.device!, stopped.everywhere) }); }); };
 
   return <div className={styles.root}>
     <div className={styles.topBar}><QuickExit /></div>
-    {stopped && <StopReport result={stopped} />}
+    {stopped && <StopReport result={stopped} busy={busy} onRetry={retry} />}
     {!signedIn && <p>Please <a href="/sign-in?next=/library/household/sharing">sign in</a> to start, join or manage sharing. If someone sent you an invite link, open it again once you’re signed in.</p>}
     {enrolled === null && <p className={styles.lede} aria-busy="true">Checking this browser…</p>}
 
@@ -218,10 +235,15 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
     </section>}
 
     {status?.kind === "synced" && <>
+      {notes.length > 0 && <section className={`${styles.glass} ${styles.tinted}`} role="status" aria-labelledby="notes-h">
+        <h2 id="notes-h" className={styles.h2}>Two changes overlapped</h2>
+        <ul className={styles.points}>{notes.map((note) => <li key={note}>{note}</li>)}</ul>
+        <div className={styles.actions}><button type="button" className={button()} onClick={() => setNotes([])}>OK</button></div>
+      </section>}
       {recoveryCode && <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="rc-h">
         <h2 id="rc-h" className={styles.h2}>Your recovery code</h2>
         <p className={styles.code}>{recoveryCode}</p>
-        <p>Print it or write it down now. It won’t be shown again. It stops working when anyone is removed from the household.</p>
+        <p>Print it or write it down now. It won’t be shown again. It stops working when the household’s key changes, which happens whenever an adult or browser leaves or is removed.</p>
         <div className={`${styles.actions} ${styles.noPrint}`}>
           <button type="button" className={button(true)} onClick={() => window.print()}>Print</button>
           <button type="button" className={button()} onClick={() => setRecoveryCode(null)}>I’ve kept it</button>
@@ -235,9 +257,10 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
           <p className={styles.code}>{codes[member.id] ?? "…"}</p>
           <ul className={styles.points}>
             <li>Check in person, or on a call you start yourself. A message or email isn’t enough.</li>
-            <li>Saying yes lets them see and change everything listed under “What every adult can see”, and invite or remove others.</li>
+            <li>Saying yes lets them see and change everything listed below, and invite or remove others.</li>
             <li>The code checks the phone or computer, not whether the person is choosing freely.</li>
           </ul>
+          <WhatIsShared />
           <div className={styles.actions}>
             <button type="button" className={button(true)} disabled={busy || !codes[member.id]} onClick={() => act(async () => {
               setApproved({ adult: member.adult, check: await approveDevice(member) });
@@ -279,7 +302,11 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
             setInvite({ link: `${window.location.origin}/library/household/sharing#join=${made.token}`, expires: made.expires });
           })}>Invite an adult</button>
           <button type="button" className={button()} disabled={busy} onClick={() => act(async () => { await cancelInvites(); setInvite(null); }, "Open invites cancelled.")}>Cancel open invites</button>
-          <button type="button" className={button()} disabled={busy} onClick={() => act(async () => { await syncNow(schema); }, "This browser’s plan and the shared plan are now the same.")}>Send and get changes now</button>
+          <button type="button" className={button()} disabled={busy} onClick={() => act(async () => {
+            const result = await syncNow(schema);
+            const notes = result.kind === "synced" ? result.notices.map(noticeText) : [];
+            setNotes(notes);
+          }, "This browser’s plan and the shared plan are now the same.")}>Send and get changes now</button>
         </div>
         {invite && <div>
           <h3 className={styles.h3}>Send this link to one adult</h3>

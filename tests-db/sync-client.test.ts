@@ -2,7 +2,9 @@
  * G3-SYNC browser client (lib/sync/client.ts) against the real handler, stand-in and PostgreSQL, with two
  * simulated browsers (each its own IndexedDB and localStorage). Checks the safeguarding rules from the Astra
  * review of PR 38: opening Sharing only looks, removal never uploads a private local edit first, an adult's
- * browsers all go at once, and stopping works offline and reports each part honestly.
+ * browsers all go at once, and stopping works offline and reports each part honestly. Then the Neon review:
+ * removal keeps edits this browser hadn't pulled, approval changes the key first after someone left, and
+ * recovery needs the printed code.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { randomUUID } from "node:crypto";
@@ -131,7 +133,64 @@ describe("sync client in two browsers", () => {
     use(b); offline = true;
     const stopped = await client.stopSharing(schema, false, true);
     offline = false;
-    expect(stopped).toEqual({ local: "done", server: "failed", plan: "cleared" });
+    expect(stopped).toMatchObject({ local: "done", server: "failed", plan: "cleared", everywhere: false });
+    use(b); expect(await client.retryLeave(stopped.device!, false)).toBe("done");
     expect(await client.loadDevice()).toBeUndefined();
+  });
+
+  it("keeps unseen edits after a removal, changes the key before approving after someone left, and needs the printed code to recover", async () => {
+    const client = await import("../lib/sync/client");
+    const member = await import("../lib/member/browser");
+    const mk = async (name: string, user?: string): Promise<Browser> => ({ name, user: user ?? await adult(), idb: new IDBFactory(), storage: new Storage() });
+    const c = await mk("C"); const d = await mk("D"); const e = await mk("E");
+    const plan = startMap({ adults: ["partner"], children: ["11-12"], older: [] }, today);
+    const save = (value: typeof plan) => member.updateMember(schema, (m) => {
+      const [map, marks] = splitHousehold(value);
+      return { ...m, slices: { ...(m.version === 2 ? m.slices : {}), [SLICE]: map, ...(Object.keys(marks.marks).length ? { [MARKS_SLICE]: marks } : {}) } } as typeof m;
+    });
+    const marksOf = (browser: Browser) => Object.keys(readHouseholdMarks(JSON.parse(browser.storage.getItem("member:slices:v2")!)[MARKS_SLICE] ?? { version: 1, marks: {} })?.marks ?? {});
+    const add = async (joiner: Browser) => {
+      use(c); const invite = await client.makeInvite();
+      use(joiner); await client.joinHousehold(invite.token);
+      use(c); const seen = await client.peekNow(); if (seen.kind !== "synced") throw new Error(seen.kind);
+      calls.length = 0;
+      const check = await client.approveDevice(seen.members.find((m) => m.status === "pending")!);
+      const approving = calls.map(({ action }) => action);
+      use(joiner); await client.confirmJoin(check); await client.syncNow(schema);
+      return approving;
+    };
+
+    use(c); save(plan);
+    const { recoveryCode } = await client.startHousehold(schema, true);
+    expect(recoveryCode).toMatch(/^[A-Z2-9]{5}(-[A-Z2-9]{1,5}){5}$/);
+    await add(d); await add(e);
+
+    // D changes the plan and sends it. C hasn't pulled it, then removes E: C's next sync keeps D's change.
+    use(d); save(markDone({ ...plan, marks: {} }, "codeword", 1, today)); await client.syncNow(schema);
+    expect(marksOf(d)).toContain("codeword");
+    use(e); const eMe = await client.loadDevice();
+    use(c); await client.removeFromHousehold({ devices: [eMe!.device] });
+    await client.syncNow(schema);
+    expect(marksOf(c)).toContain("codeword");
+
+    // D leaves. Approving a new browser changes the key first, so the newcomer never gets a key D still has.
+    use(d); await client.stopSharing(schema, true, false);
+    const f = await mk("F");
+    const approving = await add(f);
+    expect(approving.indexOf("rotate")).toBeGreaterThan(-1);
+    expect(approving.indexOf("rotate")).toBeLessThan(approving.indexOf("approve"));
+    use(f); expect((await client.peekNow()).kind).toBe("synced");
+
+    // A key change ends the printed code (it opens one key only), so start a fresh household to check recovery.
+    const g2 = await mk("G"); use(g2); save(plan);
+    const fresh = await client.startHousehold(schema, true);
+    const g3 = await mk("G3", g2.user); use(g3);
+    calls.length = 0;
+    await expect(client.restoreWithCode("AAAAA-AAAAA-AAAAA-AAAAA-AAAAA-A")).rejects.toThrow("wrong_code");
+    expect(calls.map(({ action }) => action)).toEqual(["recovery"]);
+    await client.restoreWithCode(fresh.recoveryCode!);
+    const restored = await client.peekNow();
+    if (restored.kind !== "synced") throw new Error(restored.kind);
+    expect(restored.members.filter((m) => m.status === "active")).toHaveLength(2);
   });
 });

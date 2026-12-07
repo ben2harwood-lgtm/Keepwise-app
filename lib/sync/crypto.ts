@@ -214,6 +214,27 @@ export async function unwrapWithRecovery(wrap: unknown, code: string, household:
   catch { throw new Error("unwrap_failed"); }
 }
 
+/**
+ * Proof of the printed code, separate from the key that opens the wrap: the server keeps only a hash of it
+ * (`recoveryCheck`) and asks for the proof before a recovery may change anything. Derived with its own label,
+ * so neither the proof nor its hash helps to open the wrap.
+ */
+export async function recoveryProof(code: string, wrap: unknown, household: string, epoch: number): Promise<string> {
+  const value = readRecoveryWrap(wrap);
+  const canonical = normaliseRecoveryCode(code);
+  if (!value || !canonical) throw new Error("invalid_recovery_code");
+  const material = await subtle().importKey("raw", utf8(canonical), "HKDF", false, ["deriveBits"]);
+  const bits = await subtle().deriveBits({ name: "HKDF", hash: "SHA-256", salt: fromBase64(value.salt)!,
+    info: context("keepwise-sync recovery-proof v1", household, epoch) }, material, 256);
+  return toBase64(new Uint8Array(bits));
+}
+/** What the server stores for a proof: hex SHA-256 of its bytes. */
+export async function recoveryCheck(proof: string): Promise<string> {
+  const data = fromBase64(proof, 32);
+  if (!data) throw new Error("invalid_recovery_proof");
+  return Array.from(new Uint8Array(await subtle().digest("SHA-256", data)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
 /* ---------- Key fingerprints, join check and key links (Codex P1, PR 38) ---------- */
 
 /** Full fingerprint of one epoch's key: kept on each device to spot a key the server swapped. */

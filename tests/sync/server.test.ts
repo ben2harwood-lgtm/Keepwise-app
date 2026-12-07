@@ -4,6 +4,7 @@ import { SyncError, handleSync, readSyncRequest, tokenHash } from "../../lib/syn
 
 const U = "6f1c3c9e-4d0b-4b8a-9d6e-2a7f1c0e5b11";
 const D = "0b5e7d2c-1a3f-4c6e-8b9d-7e2f4a6c8d10";
+const toB64 = (n: number) => Buffer.from(Array.from({ length: n }, (_, i) => (i * 37 + 11) & 255)).toString("base64");
 
 async function shapes() {
   const keys = await makeDeviceKeys(); const raw = makeHouseholdKey();
@@ -20,8 +21,17 @@ const fakeDb = (data: unknown, error: { message: string } | null = null) => {
 describe("sync request reader", () => {
   it("accepts exact shapes only", async () => {
     const { publicKey, wrapped, sealed, link } = await shapes();
-    expect(readSyncRequest({ action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: null })).not.toBeNull();
-    expect(readSyncRequest({ action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: null, extra: 1 })).toBeNull();
+    expect(readSyncRequest({ action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: null, recoveryCheck: null })).not.toBeNull();
+    expect(readSyncRequest({ action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: null, recoveryCheck: null, extra: 1 })).toBeNull();
+    expect(readSyncRequest({ action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: null, recoveryCheck: "a".repeat(64) })).toBeNull();
+    const recoveryWrap = { v: 1, salt: toB64(32), iv: toB64(12), ct: toB64(48) };
+    expect(readSyncRequest({ action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: recoveryWrap, recoveryCheck: null })).toBeNull();
+    expect(readSyncRequest({ action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: recoveryWrap, recoveryCheck: "a".repeat(64) })).not.toBeNull();
+    const recover = { action: "recover", household: U, device: D, publicKey, epoch: 1, wrapped, base: 1, ...sealed };
+    expect(readSyncRequest(recover)).toBeNull();
+    expect(readSyncRequest({ ...recover, proof: toB64(32) })).not.toBeNull();
+    expect(readSyncRequest({ ...recover, proof: toB64(32), epoch: 2 ** 31 })).toBeNull();
+    expect(readSyncRequest({ action: "rotate", device: D, remove: [], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: recoveryWrap, link, removeAdults: [] })).toBeNull();
     expect(readSyncRequest({ action: "put", device: D, epoch: 1, base: 1, ...sealed })).not.toBeNull();
     expect(readSyncRequest({ action: "put", device: D, epoch: 0, base: 1, ...sealed })).toBeNull();
     expect(readSyncRequest({ action: "put", device: D, epoch: 1, base: 1, iv: sealed.iv, ct: sealed.ct.slice(4) })).toBeNull();
@@ -41,7 +51,7 @@ describe("sync request reader", () => {
 describe("sync handler", () => {
   it("refuses to start a household without a membership, before touching the database", async () => {
     const { publicKey, wrapped, sealed } = await shapes(); const { db, rpc } = fakeDb({});
-    const request = readSyncRequest({ action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: null })!;
+    const request = readSyncRequest({ action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: null, recoveryCheck: null })!;
     expect(await handleSync(db, U, request, false)).toEqual({ status: 402, body: { error: "membership_required" } });
     expect(rpc).not.toHaveBeenCalled();
   });

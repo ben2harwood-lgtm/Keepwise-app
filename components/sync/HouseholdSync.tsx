@@ -9,6 +9,7 @@ import { sliceReaders } from "../../features/_shell/generated-state";
 import { MEMBER_CHANGE_EVENT } from "../../lib/member/change-event";
 import type { MemberSchema } from "../../lib/member/types";
 import { loadDevice, syncNow, type SyncStatus } from "../../lib/sync/client";
+import { noticeText } from "./notices";
 import styles from "./sharing.module.css";
 
 export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchema; enabled: boolean }) {
@@ -53,7 +54,8 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
   const adults = new Set(active.map((m) => m.adultId)).size;
   const browsers = active.length === 1 ? "1 browser" : `${active.length} browsers`;
   const waiting = status.kind === "synced" && status.members.some((m) => m.status === "pending");
-  return <p className={styles.small} role="status" aria-live="polite">
+  const notes = status.kind === "synced" ? [...new Set(status.notices)].map(noticeText) : [];
+  return <>{notes.map((note) => <p key={note} className={styles.small} role="alert">{note}</p>)}<p className={styles.small} role="status" aria-live="polite">
     {failed ? "Couldn’t reach the shared plan just now. Your changes are kept here and will be sent next time. "
       : status.kind === "synced" ? adults <= 1 ? `Sharing is on (${browsers}). No other adults have joined yet. Changes here are sent automatically. `
       : `Shared with ${adults === 2 ? "1 other adult" : `${adults - 1} other adults`} (${browsers} in all). Changes here are sent automatically. `
@@ -61,5 +63,5 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
       : "This browser no longer shares the plan. "}
     {waiting && <strong>A browser is asking to join. </strong>}
     <a href="/library/household/sharing">Sharing</a>
-  </p>;
+  </p></>;
 }

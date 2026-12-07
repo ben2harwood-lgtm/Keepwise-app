@@ -12,20 +12,42 @@ import { MAX_SYNC_BODY_CHARS, SyncError, handleSync, readSyncRequest } from "../
 export const dynamic = "force-dynamic";
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: AUTH_HEADERS });
 
+/** Reads at most `limit` bytes; null if the body is longer, missing or not UTF-8. Never buffers more. */
+async function readCapped(request: Request, limit: number): Promise<string | null> {
+  const reader = request.body?.getReader();
+  if (!reader) return null;
+  const chunks: Uint8Array[] = [];
+  let length = 0;
+  while (true) {
+    const result = await reader.read();
+    if (result.done) break;
+    length += result.value.byteLength;
+    if (length > limit) { await reader.cancel().catch(() => undefined); return null; }
+    chunks.push(result.value);
+  }
+  const all = new Uint8Array(length);
+  let offset = 0;
+  for (const chunk of chunks) { all.set(chunk, offset); offset += chunk.byteLength; }
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(all); } catch { return null; }
+}
+
 export async function POST(request: Request) {
   if (!sameOriginPost(request)) return reply({ error: "request_not_allowed" }, 403);
-  if (!request.headers.get("content-type")?.startsWith("application/json")) return reply({ error: "invalid_request" }, 415);
-  const declared = Number(request.headers.get("content-length") ?? "0");
-  if (declared > MAX_SYNC_BODY_CHARS) return reply({ error: "too_large" }, 413);
-  const text = await request.text();
-  if (text.length > MAX_SYNC_BODY_CHARS) return reply({ error: "too_large" }, 413);
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return reply({ error: "invalid_request" }, 415);
+  const header = request.headers.get("content-length");
+  if (header !== null && !/^\d{1,9}$/.test(header)) return reply({ error: "invalid_request" }, 400);
+  if (Number(header ?? "0") > MAX_SYNC_BODY_CHARS) return reply({ error: "too_large" }, 413);
+
+  // Who is asking before reading the body, so an unsigned-in caller can't make the server hold anything.
+  const session = await getAdultSession();
+  if (session.status !== "authenticated") return reply({ error: "sign_in_required" }, 401);
+  const text = await readCapped(request, MAX_SYNC_BODY_CHARS);
+  if (text === null) return reply({ error: "too_large" }, 413);
   let parsed: unknown;
   try { parsed = JSON.parse(text); } catch { return reply({ error: "invalid_request" }, 400); }
   const body = readSyncRequest(parsed);
   if (!body) return reply({ error: "invalid_request" }, 400);
 
-  const session = await getAdultSession();
-  if (session.status !== "authenticated") return reply({ error: "sign_in_required" }, 401);
   const db = getDb();
   if (!db) return reply({ error: "sync_unavailable" }, 503);
   try {

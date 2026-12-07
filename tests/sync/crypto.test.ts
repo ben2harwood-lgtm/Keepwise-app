@@ -3,7 +3,7 @@ import {
   checkDigits, keyFingerprint, sealKeyLink, verifyKeyLink,
   RECORD_BYTES, SEALED_CT_CHARS, forget, fromBase64, isSealed, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode,
   normaliseRecoveryCode, openRecord, readWrapped, safetyCode, sealRecord, toBase64, unwrapForDevice, unwrapWithRecovery,
-  importHouseholdKey, wrapForDevice, wrapForRecovery,
+  importHouseholdKey, wrapForDevice, wrapForRecovery, recoveryProof, recoveryCheck,
 } from "../../lib/sync/crypto";
 
 const H = "6f1c3c9e-4d0b-4b8a-9d6e-2a7f1c0e5b11";
@@ -94,5 +94,17 @@ describe("sync crypto", () => {
     expect(await keyFingerprint(a, H, 1)).toBe(fa);
     expect(await keyFingerprint(b, H, 1)).not.toBe(fa);
     expect(await keyFingerprint(a, H, 2)).not.toBe(fa);
+  });
+
+  it("derives a recovery proof only the printed code gives, separate from the key that opens the wrap", async () => {
+    const code = makeRecoveryCode(); const raw = makeHouseholdKey();
+    const wrap = await wrapForRecovery(raw, code, H, 1);
+    const proof = await recoveryProof(code.toLowerCase().replace(/-/g, " "), wrap, H, 1);
+    expect(proof).toBe(await recoveryProof(code, wrap, H, 1));
+    expect(fromBase64(proof, 32)).not.toBeNull();
+    expect(await recoveryProof(makeRecoveryCode(), wrap, H, 1)).not.toBe(proof);
+    expect(await recoveryProof(code, wrap, D, 1)).not.toBe(proof);
+    expect(await recoveryCheck(proof)).toMatch(/^[a-f0-9]{64}$/);
+    expect(await recoveryCheck(proof)).not.toBe(proof);
   });
 });

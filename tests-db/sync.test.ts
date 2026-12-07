@@ -34,6 +34,7 @@ const wrapValue = () => ({ v: 1, epk: b64(91), salt: b64(32), iv: b64(12), ct: b
 const wrap = () => JSON.stringify(wrapValue());
 const record = () => [b64(12), b64(24 * 1024 + 16)] as const;
 const hash = (token: string) => createHash("sha256").update(token).digest("hex");
+const sha = (proof: string) => createHash("sha256").update(Buffer.from(proof, "base64")).digest("hex");
 
 async function adult() {
   const subject = randomUUID();
@@ -42,7 +43,7 @@ async function adult() {
 }
 async function household() {
   const owner = await adult(); const [iv, ct] = record();
-  const made = await call<{ household: string; device: string }>("kwsync_create", [owner, randomUUID(), randomUUID(), b64(91), wrap(), iv, ct, null]);
+  const made = await call<{ household: string; device: string }>("kwsync_create", [owner, randomUUID(), randomUUID(), b64(91), wrap(), iv, ct, null, null]);
   return { owner, ...made };
 }
 async function version(h: { owner: string; device: string }) {
@@ -66,7 +67,7 @@ describe("kwsync", () => {
     expect(JSON.stringify(state)).toMatch(/s•••@example\.test/);
     expect(JSON.stringify(state)).not.toContain("sync-");
     expect(await call("kwsync_state", [await adult(), h.device])).toEqual({ status: "none" });
-    await expect(call("kwsync_create", [h.owner, randomUUID(), randomUUID(), b64(91), wrap(), ...record(), null])).rejects.toThrow(/sync_already_member/);
+    await expect(call("kwsync_create", [h.owner, randomUUID(), randomUUID(), b64(91), wrap(), ...record(), null, null])).rejects.toThrow(/sync_already_member/);
   });
 
   it("writes by compare-and-swap only", async () => {
@@ -123,6 +124,48 @@ describe("kwsync", () => {
     expect(await call("kwsync_state", [h.owner, h.device])).toMatchObject({ rotate: false, epoch: 2 });
   });
 
+  it("refuses to approve anyone until the key has changed after someone left (Neon blocker 2)", async () => {
+    const h = await household(); const j = await joined(h); const k = await joined(h);
+    await call("kwsync_approve", [h.owner, h.device, j.device, 1, wrap(), ...await version(h), ...record()]);
+    await call("kwsync_leave", [j.user, j.device, true]);
+    expect(await call("kwsync_approve", [h.owner, h.device, k.device, 1, wrap(), ...await version(h), ...record()])).toEqual({ ok: false, reason: "rotate" });
+    expect(await call("kwsync_state", [k.user, k.device])).toMatchObject({ status: "pending" });
+    await call("kwsync_rotate", [h.owner, h.device, [], 2, (await version(h))[0], ...record(), one(h.device), null, link(), []]);
+    expect(await call("kwsync_approve", [h.owner, h.device, k.device, 2, wrap(), ...await version(h), ...record()])).toMatchObject({ ok: true });
+  });
+
+  it("keeps only the latest key link, ends the recovery code on a key change, and refuses empty links", async () => {
+    const owner = await adult(); const hid = randomUUID(); const dev = randomUUID(); const proof = b64(32);
+    await call("kwsync_create", [owner, hid, dev, b64(91), wrap(), ...record(), JSON.stringify({ v: 1, salt: b64(32), iv: b64(12), ct: b64(48) }), sha(proof)]);
+    const h = { owner, device: dev };
+    await expect(call("kwsync_rotate", [owner, dev, [], 2, 1, ...record(), one(dev), null, null, []])).rejects.toThrow(/sync_invalid/);
+    await expect(call("kwsync_rotate", [owner, dev, [], 2, 1, ...record(), one(dev), JSON.stringify({ v: 1, salt: b64(32), iv: b64(12), ct: b64(48) }), link(), []]))
+      .rejects.toThrow(/sync_invalid/);
+    await call("kwsync_rotate", [owner, dev, [], 2, 1, ...record(), one(dev), null, link(), []]);
+    await call("kwsync_rotate", [owner, dev, [], 3, (await version(h))[0], ...record(), one(dev), null, link(), []]);
+    const state = await call<{ links: Record<string, unknown>; hasRecovery: boolean }>("kwsync_state", [owner, dev]);
+    expect(Object.keys(state.links)).toEqual(["3"]);
+    expect(state.hasRecovery).toBe(false);
+  });
+
+  it("deletes a household whose last approved browser left, with any browser still asking to join", async () => {
+    const h = await household(); const j = await joined(h);
+    await call("kwsync_leave", [h.owner, h.device, true]);
+    expect(await rows("select 1 from sync_households where id = $1", [h.household])).toHaveLength(0);
+    expect(await call("kwsync_state", [j.user, j.device])).toEqual({ status: "none" });
+  });
+
+  it("slows down an adult who makes too many changes, but always lets them leave", async () => {
+    const h = await household();
+    await rows("update sync_user_calls set calls = 200 where user_id = $1", [h.owner]);
+    await expect(call("kwsync_put", [h.owner, h.device, 1, 1, ...record()])).rejects.toThrow(/sync_slow_down/);
+    await rows("update sync_user_calls set window_start = now() - interval '11 minutes' where user_id = $1", [h.owner]);
+    expect(await call("kwsync_put", [h.owner, h.device, 1, 1, ...record()])).toEqual({ ok: true, version: 2 });
+    await rows("update sync_user_calls set calls = 500 where user_id = $1", [h.owner]);
+    await call("kwsync_leave", [h.owner, h.device, false]);
+    expect(await call("kwsync_state", [h.owner, h.device])).toEqual({ status: "none" });
+  });
+
   it("deletes a member's sync rows with their account, and an empty household with its last member", async () => {
     const h = await household(); const j = await joined(h);
     await call("kwsync_approve", [h.owner, h.device, j.device, 1, wrap(), ...await version(h), ...record()]);
@@ -170,12 +213,21 @@ describe("kwsync removing an adult", () => {
 describe("kwsync recovery", () => {
   it("lets a signed-in member with the printed code add a new device, and no one else", async () => {
     const owner = await adult(); const hid = randomUUID(); const dev = randomUUID(); const recovery = JSON.stringify({ v: 1, salt: b64(32), iv: b64(12), ct: b64(48) });
-    await call("kwsync_create", [owner, hid, dev, b64(91), wrap(), ...record(), recovery]);
+    const proof = b64(32);
+    await expect(call("kwsync_create", [owner, hid, dev, b64(91), wrap(), ...record(), recovery, null])).rejects.toThrow(/sync_invalid/);
+    await call("kwsync_create", [owner, hid, dev, b64(91), wrap(), ...record(), recovery, sha(proof)]);
     expect(await call("kwsync_recovery", [owner])).toMatchObject({ household: hid, epoch: 1, version: 1, recovery: JSON.parse(recovery) });
     await expect(call("kwsync_recovery", [await adult()])).rejects.toThrow(/sync_no_recovery/);
-    await expect(call("kwsync_recover", [await adult(), hid, randomUUID(), b64(91), 1, wrap(), 1, ...record()])).rejects.toThrow(/sync_no_recovery/);
+    await expect(call("kwsync_recover", [await adult(), hid, randomUUID(), b64(91), 1, wrap(), 1, ...record(), proof])).rejects.toThrow(/sync_no_recovery/);
+    // A signed-in session without the printed code changes nothing (Neon blocker 1).
+    const [before] = await rows<{ ciphertext: string }>("select ciphertext from sync_households where id = $1", [hid]);
+    await expect(call("kwsync_recover", [owner, hid, randomUUID(), b64(91), 1, wrap(), 1, ...record(), b64(32)])).rejects.toThrow(/sync_wrong_code/);
+    await expect(call("kwsync_recover", [owner, hid, randomUUID(), b64(91), 1, wrap(), 1, ...record(), null])).rejects.toThrow(/sync_wrong_code/);
+    const [after] = await rows<{ ciphertext: string }>("select ciphertext from sync_households where id = $1", [hid]);
+    expect(after.ciphertext).toBe(before.ciphertext);
+    expect(await rows("select 1 from sync_devices where household_id = $1", [hid])).toHaveLength(1);
     const fresh = randomUUID();
-    expect(await call("kwsync_recover", [owner, hid, fresh, b64(91), 1, wrap(), 1, ...record()])).toMatchObject({ ok: true, version: 2 });
+    expect(await call("kwsync_recover", [owner, hid, fresh, b64(91), 1, wrap(), 1, ...record(), proof])).toMatchObject({ ok: true, version: 2 });
     expect(await call("kwsync_state", [owner, fresh])).toMatchObject({ status: "active", rotate: false });
   });
 });

@@ -68,9 +68,9 @@ describe("encrypted household sync, two adults", () => {
     const sealed = await sealRecord(await importHouseholdKey(raw), contents(base, [{ d: a.id, k: a.keys.publicKey }]), { household, epoch: 1, version: 1 });
     const aCheck = checkDigits(await keyFingerprint(raw, household, 1));
     forget(raw);
-    await expect(send(a.user, { action: "create", household, device: a.id, publicKey: a.keys.publicKey, wrapped, ...sealed, recovery: null }, false))
+    await expect(send(a.user, { action: "create", household, device: a.id, publicKey: a.keys.publicKey, wrapped, ...sealed, recovery: null, recoveryCheck: null }, false))
       .rejects.toThrow("membership_required");
-    await send(a.user, { action: "create", household, device: a.id, publicKey: a.keys.publicKey, wrapped, ...sealed, recovery: null });
+    await send(a.user, { action: "create", household, device: a.id, publicKey: a.keys.publicKey, wrapped, ...sealed, recovery: null, recoveryCheck: null });
 
     // A invites B. B joins with a fresh key pair and is pending, with nothing to read.
     const { token } = await send(a.user, { action: "invite", device: a.id });

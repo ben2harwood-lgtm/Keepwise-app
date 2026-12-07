@@ -16,8 +16,8 @@ import type { MemberSchema } from "../member/types";
 import { MARKS_SLICE, SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, type PersonId } from "../household/state";
 import {
   checkDigits, forget, importHouseholdKey, isPublicKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode,
-  openRecord, safetyCode, sealKeyLink, verifyKeyLink, sealRecord, unwrapForDevice, unwrapWithRecovery, wrapForDevice,
-  wrapForRecovery,
+  openRecord, recoveryCheck, recoveryProof, safetyCode, sealKeyLink, verifyKeyLink, sealRecord, unwrapForDevice, unwrapWithRecovery,
+  wrapForDevice, wrapForRecovery,
 } from "./crypto";
 import { mergeHousehold, type Notice, type SyncedHousehold } from "./merge";
 
@@ -141,7 +141,8 @@ async function activeState(me: DeviceRecord): Promise<ActiveState> {
  */
 async function currentKey(me: DeviceRecord, state: ActiveState): Promise<{ me: DeviceRecord; key: CryptoKey }> {
   if (!me.key || !me.fp) throw new SyncProblem("not_confirmed");
-  if (state.epoch < me.epoch || (state.epoch === me.epoch && state.version < me.version)) throw new SyncProblem("rollback");
+  // Versions only go up, across key changes too: an older record from the server is refused.
+  if (state.epoch < me.epoch || state.version < me.version || (state.epoch > me.epoch && state.version <= me.version)) throw new SyncProblem("rollback");
   if (state.epoch === me.epoch) return { me, key: me.key };
   if (state.epoch !== me.epoch + 1 || state.keyEpoch !== state.epoch) throw new SyncProblem("key_unverified");
   const raw = await unwrapForDevice(state.wrapped, me.privateKey, { household: me.household, device: me.device, epoch: state.epoch })
@@ -149,6 +150,8 @@ async function currentKey(me: DeviceRecord, state: ActiveState): Promise<{ me: D
   try {
     if (!await verifyKeyLink(me.key, state.links[String(state.epoch)], raw, me.household, state.epoch)) throw new SyncProblem("key_unverified");
     const next = { ...me, key: await importHouseholdKey(raw), fp: await keyFingerprint(raw, me.household, state.epoch), epoch: state.epoch };
+    // Keep the new key only once it opens the current record.
+    await openContents(next.key, me.household, state);
     await saveDevice(next);
     return { me: next, key: next.key };
   } finally { forget(raw); }
@@ -182,7 +185,8 @@ export async function startHousehold(schema: MemberSchema, withRecovery: boolean
     const sealed = await sealRecord(key, contents(local, [{ d: device, k: keys.publicKey }]), { household, epoch: 1, version: 1 });
     const recoveryCode = withRecovery ? makeRecoveryCode() : null;
     const recovery = recoveryCode ? await wrapForRecovery(raw, recoveryCode, household, 1) : null;
-    await api({ action: "create", household, device, publicKey: keys.publicKey, wrapped, ...sealed, recovery });
+    const check = recoveryCode && recovery ? await recoveryCheck(await recoveryProof(recoveryCode, recovery, household, 1)) : null;
+    await api({ action: "create", household, device, publicKey: keys.publicKey, wrapped, ...sealed, recovery, recoveryCheck: check });
     await saveDevice({ household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: 1, version: 1, base: local, key, fp, viewer: null });
     return { recoveryCode };
   } finally { forget(raw); }
@@ -197,6 +201,13 @@ export async function joinHousehold(token: string): Promise<string> {
   return safetyCode(joined.household, keys.publicKey);
 }
 
+/** Approved browsers on the server that the encrypted roster doesn't list: they get no key and are removed. */
+const rogueDevices = (state: ActiveState, roster: RosterEntry[]) => state.devices.filter((device) => device.status === "active"
+  && !roster.some(({ d, k }) => d === device.id && k === device.publicKey)).map(({ id }) => id);
+/** The roster without browsers the server no longer has (left or removed). */
+const activeRoster = (state: ActiveState, roster: RosterEntry[]) => roster.filter(({ d, k }) =>
+  state.devices.some((device) => device.status === "active" && device.id === d && device.publicKey === k));
+
 /**
  * Approve a pending device after the people checked its join code. Adds it to the encrypted roster in the
  * same change. Returns the eight check digits the joiner's screen must also show.
@@ -209,13 +220,20 @@ export async function approveDevice(target: Member): Promise<string> {
     if (!pending || pending.publicKey !== target.publicKey) throw new SyncProblem("request_changed");
     const { me, key } = await currentKey(stored, state);
     const now = await openContents(key, me.household, state);
-    const roster = [...now.roster.filter(({ d }) => d !== pending.id), { d: pending.id, k: pending.publicKey }];
+    // Someone left, or the server lists a browser that isn't on the roster: change the key first, so the new
+    // browser never gets a key someone who left still holds. The shared record is used as is.
+    const rogue = rogueDevices(state, now.roster);
+    if (state.rotate || rogue.length) { await rotate(me, state, key, now.household, now.roster, rogue, [], me.base); continue; }
+    // Only browsers the server still has, so a stale roster can't grow past the limit.
+    const roster = [...activeRoster(state, now.roster).filter(({ d }) => d !== pending.id), { d: pending.id, k: pending.publicKey }];
+    if (roster.length > 12) throw new SyncProblem("household_full");
     const raw = await verifiedRaw(me, state);
     try {
       const wrapped = await wrapForDevice(raw, pending.publicKey, { household: me.household, device: pending.id, epoch: state.epoch });
       const sealed = await sealRecord(key, contents(now.household, roster), { household: me.household, epoch: state.epoch, version: state.version + 1 });
       const result = await api<{ ok: boolean; version?: number }>({ action: "approve", device: me.device, target: pending.id, epoch: state.epoch, wrapped, base: state.version, ...sealed });
       if (!result.ok) continue;
+      await saveDevice({ ...me, version: result.version! });
       return checkDigits(me.fp!);
     } finally { forget(raw); }
   }
@@ -310,12 +328,14 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     // First sync after joining: the household's plan replaces this browser's (the join screen said so).
     const { value, notices } = me.base === null || local === null
       ? { value: remote.household, notices: [] as Notice[] } : mergeHousehold(me.base, local, remote.household);
-    if (local === null || plain(value) !== plain(local)) writeLocal(schema, value);
+    // This browser's plan is written only after the server took the change, so a failed send never leaves a
+    // half-merged copy that the next merge would mistake for local edits.
+    const keepLocal = () => { if (local === null || plain(value) !== plain(local)) writeLocal(schema, value); };
 
-    const rogue = state.devices.filter((device) => device.status === "active"
-      && !remote.roster.some(({ d, k }) => d === device.id && k === device.publicKey)).map(({ id }) => id);
+    const rogue = rogueDevices(state, remote.roster);
     if (state.rotate || rogue.length) {
-      if (!await rotate(me, state, key, value, remote.roster, rogue)) continue;
+      if (!await rotate(me, state, key, value, remote.roster, rogue, [], value)) continue;
+      keepLocal();
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
         hasRecovery: false, notices, viewer: me.viewer, map: value.map, device: me.device, checkedAt: new Date().toISOString() };
     }
@@ -326,6 +346,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
       if (!put.ok) continue;
       version = put.version!;
     }
+    keepLocal();
     await saveDevice({ ...me, version, base: value });
     return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, viewer: me.viewer,
       map: value.map, device: me.device, checkedAt: new Date().toISOString() };
@@ -337,8 +358,13 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
  * New key for everyone left on the roster, linked to the old key, the record re-sealed under it, sent as one
  * change. Server rows that are not on the roster get nothing and are removed. False if the household moved on.
  */
+/**
+ * `base` is what this browser's next merge starts from: the merged value when this browser's plan was merged
+ * in, or the old base when the shared record was rotated as is (so edits this browser hasn't pulled yet are
+ * not later read as local reverts).
+ */
 async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, value: SyncedHousehold, roster: RosterEntry[], remove: string[],
-  removeAdults: string[] = []): Promise<boolean> {
+  removeAdults: string[], base: SyncedHousehold | null): Promise<boolean> {
   const gone = (device: Member) => remove.includes(device.id) || removeAdults.includes(device.adultId);
   const active = state.devices.filter((device) => device.status === "active" && !gone(device));
   const keep = roster.filter(({ d, k }) => active.some((device) => device.id === d && device.publicKey === k));
@@ -355,7 +381,7 @@ async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, valu
     const result = await api<{ ok: boolean; version?: number }>({ action: "rotate", device: me.device, remove: removeIds, removeAdults,
       epoch, base: state.version, ...sealed, wraps, recovery: null, link });
     if (!result.ok) return false;
-    await saveDevice({ ...me, key: next, fp: await keyFingerprint(raw, me.household, epoch), epoch, version: result.version!, base: value });
+    await saveDevice({ ...me, key: next, fp: await keyFingerprint(raw, me.household, epoch), epoch, version: result.version!, base });
     return true;
   } finally { forget(raw); }
 }
@@ -373,7 +399,7 @@ export async function removeFromHousehold(target: { devices?: string[]; adult?: 
     if (target.devices?.includes(stored.device) || (target.adult && mine?.adultId === target.adult)) throw new SyncProblem("use_leave");
     const { me, key } = await currentKey(stored, state);
     const now = await openContents(key, me.household, state);
-    if (await rotate(me, state, key, now.household, now.roster, target.devices ?? [], target.adult ? [target.adult] : [])) return;
+    if (await rotate(me, state, key, now.household, now.roster, target.devices ?? [], target.adult ? [target.adult] : [], me.base)) return;
   }
   throw new SyncProblem("busy");
 }
@@ -385,6 +411,8 @@ export interface StopResult {
   server: "done" | "failed" | "not-needed";
   /** The household plan in this browser. */
   plan: "kept" | "cleared" | "failed";
+  /** What was asked, and the browser's id so the server part can be tried again after its keys are gone. */
+  everywhere: boolean; device?: string;
 }
 /**
  * Stop sharing on this browser now. Local first, so it works offline, signed out or after an error: the keys are
@@ -407,26 +435,42 @@ export async function stopSharing(schema: MemberSchema, everywhere: boolean, cle
       plan = "cleared";
     } catch { plan = "failed"; }
   }
-  let server: StopResult["server"] = me ? "failed" : "not-needed";
-  if (me) { try { await api({ action: "leave", device: me.device, everywhere }); server = "done"; } catch { server = "failed"; } }
-  return { local, server, plan };
+  const server: StopResult["server"] = me ? await retryLeave(me.device, everywhere) : "not-needed";
+  return { local, server, plan, everywhere, device: me?.device };
+}
+/** Ask the server to drop this browser (or all of this adult's browsers). Needs only the id and a sign-in. */
+export async function retryLeave(device: string, everywhere: boolean): Promise<"done" | "failed"> {
+  try { await api({ action: "leave", device, everywhere }); return "done"; } catch { return "failed"; }
 }
 
 /** After losing every device: a signed-in adult rejoins on this browser with the printed recovery code. */
 export async function restoreWithCode(code: string): Promise<void> {
-  const found = await api<{ household: string; epoch: number; recovery: unknown; version: number; iv: string; ciphertext: string }>({ action: "recovery" });
+  const found = await api<{ household: string; epoch: number; recovery: unknown; version: number; iv: string; ciphertext: string;
+    active: { id: string; publicKey: string }[] }>({ action: "recovery" });
   const raw = await unwrapWithRecovery(found.recovery, code, found.household, found.epoch).catch(() => { throw new SyncProblem("wrong_code"); });
+  let me: DeviceRecord; let key: CryptoKey;
   try {
-    const key = await importHouseholdKey(raw);
+    key = await importHouseholdKey(raw);
     const now = await openContents(key, found.household, found);
+    const proof = await recoveryProof(code, found.recovery, found.household, found.epoch);
     const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
     const wrapped = await wrapForDevice(raw, keys.publicKey, { household: found.household, device, epoch: found.epoch });
-    const sealed = await sealRecord(key, contents(now.household, [...now.roster, { d: device, k: keys.publicKey }]),
-      { household: found.household, epoch: found.epoch, version: found.version + 1 });
+    // Only browsers the server still has, plus this one, so a stale roster can't grow past the limit.
+    const roster = [...now.roster.filter(({ d, k }) => found.active.some((device) => device.id === d && device.publicKey === k)), { d: device, k: keys.publicKey }];
+    if (roster.length > 12) throw new SyncProblem("household_full");
+    const sealed = await sealRecord(key, contents(now.household, roster), { household: found.household, epoch: found.epoch, version: found.version + 1 });
     const result = await api<{ ok: boolean; version?: number }>({ action: "recover", household: found.household, device, publicKey: keys.publicKey,
-      epoch: found.epoch, wrapped, base: found.version, ...sealed });
+      epoch: found.epoch, wrapped, base: found.version, ...sealed, proof });
     if (!result.ok) throw new SyncProblem("busy");
-    await saveDevice({ household: found.household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: found.epoch,
-      version: result.version!, base: null, key, fp: await keyFingerprint(raw, found.household, found.epoch), viewer: null });
+    me = { household: found.household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: found.epoch,
+      version: result.version!, base: null, key, fp: await keyFingerprint(raw, found.household, found.epoch), viewer: null };
+    await saveDevice(me);
   } finally { forget(raw); }
+  // If someone left since the last key change, change it now, before this browser does anything else.
+  try {
+    const state = await activeState(me);
+    const now = await openContents(key, me.household, state);
+    const rogue = rogueDevices(state, now.roster);
+    if (state.rotate || rogue.length) await rotate(me, state, key, now.household, now.roster, rogue, [], null);
+  } catch { /* The next sync rotates. */ }
 }
