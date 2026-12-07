@@ -5,7 +5,7 @@ import { getMemberSchema } from "../../lib/member/content";
 import { buildPlan } from "../../lib/household/plan";
 import {
   MAX_LOG, MAX_PEOPLE, addPerson, confirmBand, isActionKey, joinHousehold, logEntries, markDone, ownerMarks, personLabel, prune,
-  personPhrase, readHouseholdMap, readHouseholdMarks, removePerson, viewerOf, setLater, setOwner, splitHousehold, startMap, undoDone, updatePerson,
+  nextPersonId, personPhrase, readHouseholdMap, readHouseholdMarks, removePerson, viewerOf, setLater, setOwner, splitHousehold, startMap, undoDone, updatePerson,
   type HouseholdMap,
 } from "../../lib/household/state";
 import { actionName, allActions } from "../../lib/household/plan";
@@ -339,5 +339,16 @@ describe("seen by another adult (household sharing)", () => {
     expect(mine.find((a) => a.key === "checks:p2")!.title).toBe("Choose who you would check with");
     expect(mine.find((a) => a.key === "checks:p1")!.title).toBe("Choose who your partner checks with");
     expect(mine.find((a) => a.key === "recovery:p2")!.title).toMatch(/^Check how you would get back into your /);
+  });
+});
+
+describe("person ids", () => {
+  it("doesn't hand a removed person's id straight to someone new", () => {
+    let map = removePerson(family(), "p3");
+    expect(nextPersonId(map)).toBe("p6");
+    map = addPerson(map, "child", today, "13-14");
+    expect(map.people.at(-1)!.id).toBe("p6");
+    const full = { ...map, people: [...map.people.slice(0, 4), { ...map.people[4], id: "p99" as const }] };
+    expect(nextPersonId(full)).toBe("p3");
   });
 });

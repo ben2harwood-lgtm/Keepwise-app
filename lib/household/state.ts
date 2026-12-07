@@ -232,8 +232,14 @@ export function startMap(draft: Draft, today: string): HouseholdMap {
   return { version: 1, madeOn: today, people, shared: [], marks: {}, checkIns: [] };
 }
 
+/**
+ * A new person gets the next id above the highest in use, so a removed person's id isn't handed straight to someone
+ * else (other slices and synced copies key progress by person id). Freed ids are reused only once p99 is taken.
+ */
 export function nextPersonId(map: HouseholdMap): PersonId | null {
   if (map.people.length >= MAX_PEOPLE) return null;
+  const highest = Math.max(...map.people.map(({ id }) => Number(id.slice(1))));
+  if (highest < 99) return `p${highest + 1}` as PersonId;
   for (let n = 1; n <= 99; n++) {
     const id = `p${n}` as PersonId;
     if (!map.people.some((person) => person.id === id)) return id;
