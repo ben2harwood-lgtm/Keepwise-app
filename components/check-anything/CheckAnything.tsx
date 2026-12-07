@@ -83,6 +83,19 @@ const SIGNAL_COPY: Record<SignalId, string> = {
   "prize-or-refund": "Offers a prize, refund or payment, a common way in for scam messages.",
 };
 
+export const SHARE_LIMIT = 4_000;
+
+/** Reads "#share=<encoded text>" from the phone apps' share sheet. Anything else, or bad encoding, is ignored. */
+export function readSharedText(hash: string): string | null {
+  if (!hash.startsWith("#share=")) return null;
+  try {
+    const text = decodeURIComponent(hash.slice("#share=".length)).slice(0, SHARE_LIMIT);
+    return text.trim() ? text : null;
+  } catch {
+    return null;
+  }
+}
+
 function today() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -130,6 +143,17 @@ export function CheckAnything() {
   useEffect(() => {
     if (outcome) resultHeading.current?.focus();
   }, [outcome]);
+
+  useEffect(() => {
+    // Share-to-check from the phone apps: /library/check#share=<text>. The fragment never reaches the server.
+    // Fill the box without running the check, so the person sees what was shared, then clear the address.
+    const shared = readSharedText(window.location.hash);
+    if (shared === null) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    setMode("message");
+    setText(shared);
+    setEditorKey((key) => key + 1);
+  }, []);
 
   function runCheck() {
     setOutcome(checkText(text.trim() ? text : "", checkRelease, {

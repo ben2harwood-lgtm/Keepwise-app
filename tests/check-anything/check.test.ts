@@ -107,7 +107,11 @@ describe("Check anything: privacy and wording rules", () => {
   ].map((path) => [path, readFileSync(path, "utf8")] as const);
 
   it.each(files)("%s never stores or sends what you paste", (_path, source) => {
-    expect(source).not.toMatch(/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|sessionStorage|indexedDB|document\.cookie|caches\.|console\.|history\.(?:push|replace)State|searchParams/);
+    expect(source).not.toMatch(/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|sessionStorage|indexedDB|document\.cookie|caches\.|console\.|history\.pushState|searchParams/);
+    // The only address change allowed is clearing a shared fragment back to the bare path.
+    for (const call of source.matchAll(/history\.replaceState\(([^)]*)\)/g)) {
+      expect(call[1]).toBe('null, "", window.location.pathname');
+    }
   });
 
   it("never claims what the checker can't do", () => {
