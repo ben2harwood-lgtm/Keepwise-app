@@ -1,0 +1,14 @@
+{
+  // Preview Worker (lib/preview.ts): a separate free workers.dev address, never the production "keepwise" Worker.
+  // Build with KEEPWISE_PREVIEW=1, then: npx wrangler deploy --config wrangler.preview.jsonc
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keepwise-preview",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "keepwise-preview" }],
+  "vars": { "KEEPWISE_PREVIEW": "1", "BILLING_MODE": "off" }
+}
