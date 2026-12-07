@@ -3,6 +3,7 @@
   // Build with KEEPWISE_PREVIEW=1, then: npx wrangler deploy --config wrangler.preview.jsonc
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "keepwise-preview",
+  "account_id": "544788a8015d657e70cc3ac3604e01c1",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],

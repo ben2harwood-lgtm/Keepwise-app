@@ -1,7 +1,7 @@
 name: Preview site (keepwise-preview Worker)
 # Rebuilds the no-index, payments-off preview (lib/preview.ts) whenever `ultimate` changes.
-# Free: public repo Actions minutes + Cloudflare Workers Free. Skips quietly until the two repo secrets exist:
-# CLOUDFLARE_API_TOKEN (template "Edit Cloudflare Workers") and CLOUDFLARE_ACCOUNT_ID.
+# Free: public repo Actions minutes + Cloudflare Workers Free. Skips quietly until the repo secret exists:
+# CLOUDFLARE_API_TOKEN (template "Edit Cloudflare Workers"). The account ID is in wrangler.preview.jsonc.
 on:
   push:
     branches: [ultimate]
@@ -21,12 +21,11 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
       WRANGLER_SEND_METRICS: "false"
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - name: Skip until the Cloudflare secrets are set
         id: ready
         run: |
-          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Cloudflare secrets not set; preview not deployed."; fi
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "CLOUDFLARE_API_TOKEN not set; preview not deployed."; fi
       - uses: actions/checkout@v4
         if: steps.ready.outputs.go == '1'
         with: { persist-credentials: false }
