@@ -68,6 +68,9 @@ const LINK_COPY: Record<string, (link: LinkResult) => string> = {
   "mentioned-brand-elsewhere": (l) => `The message mentions ${l.brand}, but this link doesn't go to ${l.brand}'s own website.`,
   "not-encrypted": () => "Isn't a secure (https) address.",
   "unusual-port": () => "Uses an unusual technical setting (a port number).",
+  "user-hosted": () => "Is on a site where anyone can make a page, so the address doesn't show who made it.",
+  "hidden-characters": () => "Has hidden characters or backslashes in it, a trick to slip past checks.",
+  "unreadable-address": () => "Is written in a way we can't read. Web addresses that are hard to read are a warning sign.",
   official: (l) => `This is ${l.brand}'s own web address. Scam messages sometimes link to real sites too, so if it asks you to do something, open the ${l.brand} app or type their website yourself.`,
 };
 
@@ -93,6 +96,7 @@ export function CheckAnything() {
   const [reading, setReading] = useState<number | null>(null);
   const [shot, setShot] = useState<{ confidence: number } | null>(null);
   const [shotIssue, setShotIssue] = useState<string | null>(null);
+  const [shotEdited, setShotEdited] = useState(false);
   const readRun = useRef({ cancelled: false });
   const id = useId();
   const resultHeading = useRef<HTMLHeadingElement>(null);
@@ -102,6 +106,7 @@ export function CheckAnything() {
     setReading(null);
     setShot(null);
     setShotIssue(null);
+    setShotEdited(false);
     setText("");
     setOutcome(null);
     setAnswers({});
@@ -114,7 +119,9 @@ export function CheckAnything() {
     const onShow = (event: PageTransitionEvent) => { if (event.persisted) onHide(); };
     window.addEventListener("pagehide", onHide);
     window.addEventListener("pageshow", onShow);
+    const run = readRun;
     return () => {
+      run.current.cancelled = true;
       window.removeEventListener("pagehide", onHide);
       window.removeEventListener("pageshow", onShow);
     };
@@ -126,7 +133,7 @@ export function CheckAnything() {
 
   function runCheck() {
     setOutcome(checkText(text.trim() ? text : "", checkRelease, {
-      today: today(), mode: checkMode, ...(mode === "screenshot" && shot ? { screenshot: shot } : {}),
+      today: today(), mode: checkMode, ...(mode === "screenshot" && shot && !shotEdited ? { screenshot: shot } : {}),
     }));
   }
 
@@ -138,6 +145,7 @@ export function CheckAnything() {
     setOutcome(null);
     setShotIssue(null);
     setShot(null);
+    setShotEdited(false);
     setText("");
     setReading(0);
     const read = await readScreenshot(file, (fraction) => { if (!run.cancelled) setReading(fraction); }, run);
@@ -225,7 +233,7 @@ export function CheckAnything() {
               <textarea key={editorKey} id={`${id}-shot-text`} className={styles.textarea} value={text} rows={6}
                 maxLength={MAX_INPUT_CHARACTERS} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}
                 aria-describedby={`${id}-shot-text-help`}
-                onChange={(event) => { setText(event.currentTarget.value); setOutcome(null); }} />
+                onChange={(event) => { setText(event.currentTarget.value); setShotEdited(true); setOutcome(null); }} />
               <div className={styles.buttons}>
                 <button type="button" className="button button-primary" onClick={runCheck}>Check again</button>
                 <button type="button" className="button button-secondary" onClick={clearAll}>Clear</button>
@@ -289,7 +297,7 @@ function MessageResult({ outcome, text, headingRef }: {
             ))}
             {outcome.links.map((link) => (
               <li key={`l${link.start}`}>
-                <span className={styles.link}>Link to <strong>{link.host}</strong></span>
+                <span className={styles.link}>{link.host ? <>Link to <strong>{link.host}</strong></> : <>Link <strong>{link.text.slice(0, 80)}</strong></>}</span>
                 {link.findings.length === 0
                   ? <span className={styles.why}>We don&apos;t know who runs this website. We haven&apos;t opened it, and you don&apos;t need to.</span>
                   : link.findings.map((finding) => <span key={finding} className={styles.why}>{LINK_COPY[finding](link)}</span>)}

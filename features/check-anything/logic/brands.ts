@@ -29,14 +29,14 @@ export const BRANDS: readonly Brand[] = [
   { name: "DVLA", tokens: ["dvla"], mentions: ["dvla"], domains: ["gov.uk"] },
   { name: "the NHS", tokens: ["nhs"], mentions: ["nhs"], domains: ["nhs.uk", "nhs.net"] },
   { name: "TV Licensing", tokens: ["tvlicensing", "tv-licensing", "tvlicence", "tv-licence"], mentions: ["tv licensing", "tv licence"], domains: ["tvlicensing.co.uk"] },
-  { name: "Amazon", tokens: ["amazon", "amzn"], mentions: ["amazon"], domains: ["amazon.co.uk", "amazon.com", "amazon.de", "amazon.fr", "amazon.es", "amazon.it", "amzn.to", "amzn.eu"] },
+  { name: "Amazon", tokens: ["amazon", "amzn"], mentions: ["amazon"], domains: ["amazon.co.uk", "amazon.com", "amazon.de", "amazon.fr", "amazon.es", "amazon.it"] },
   { name: "PayPal", tokens: ["paypal"], mentions: ["paypal"], domains: ["paypal.com", "paypal.me"] },
-  { name: "Apple", tokens: ["apple", "appleid", "icloud"], mentions: ["apple", "icloud", "apple id"], domains: ["apple.com", "icloud.com", "apple.co", "me.com"] },
+  { name: "Apple", tokens: ["apple", "appleid", "icloud"], mentions: ["apple", "icloud", "apple id"], domains: ["apple.com", "icloud.com", "me.com"] },
   { name: "Microsoft", tokens: ["microsoft", "office365", "outlook", "msft"], mentions: ["microsoft", "outlook", "office 365"], domains: ["microsoft.com", "live.com", "outlook.com", "office.com", "office365.com", "microsoftonline.com", "sharepoint.com", "onedrive.com"] },
-  { name: "Google", tokens: ["google", "gmail"], mentions: ["google", "gmail"], domains: ["google.com", "google.co.uk", "gmail.com", "googlemail.com", "googleusercontent.com", "googleapis.com", "goo.gl", "youtube.com"] },
+  { name: "Google", tokens: ["google", "gmail"], mentions: ["google", "gmail"], domains: ["google.com", "google.co.uk", "gmail.com", "googlemail.com", "googleusercontent.com", "googleapis.com", "youtube.com"] },
   { name: "Netflix", tokens: ["netflix"], mentions: ["netflix"], domains: ["netflix.com"] },
   { name: "WhatsApp", tokens: ["whatsapp"], mentions: ["whatsapp"], domains: ["whatsapp.com", "wa.me"] },
-  { name: "Facebook", tokens: ["facebook"], mentions: ["facebook"], domains: ["facebook.com", "fb.com", "fb.me", "meta.com"] },
+  { name: "Facebook", tokens: ["facebook"], mentions: ["facebook"], domains: ["facebook.com", "fb.com", "meta.com"] },
   { name: "Instagram", tokens: ["instagram"], mentions: ["instagram"], domains: ["instagram.com"] },
   { name: "eBay", tokens: ["ebay"], mentions: ["ebay"], domains: ["ebay.co.uk", "ebay.com"] },
   { name: "Barclays", tokens: ["barclays"], mentions: ["barclays"], domains: ["barclays.co.uk", "barclays.com"] },
@@ -57,7 +57,7 @@ export const BRANDS: readonly Brand[] = [
   { name: "EDF", tokens: ["edfenergy"], mentions: ["edf"], domains: ["edfenergy.com"] },
   { name: "Vodafone", tokens: ["vodafone"], mentions: ["vodafone"], domains: ["vodafone.co.uk", "vodafone.com"] },
   { name: "Virgin Media", tokens: ["virginmedia"], mentions: ["virgin media"], domains: ["virginmedia.com"] },
-  { name: "Sky", tokens: ["sky"], mentions: [], domains: ["sky.com", "sky.co.uk"] },
+  { name: "Sky", tokens: [], mentions: [], domains: ["sky.com", "sky.co.uk"] },
   { name: "Roblox", tokens: ["roblox"], mentions: ["roblox"], domains: ["roblox.com"] },
   { name: "Steam", tokens: ["steampowered", "steamcommunity"], mentions: ["steam"], domains: ["steampowered.com", "steamcommunity.com"] },
   { name: "Epic Games", tokens: ["epicgames"], mentions: ["epic games", "fortnite"], domains: ["epicgames.com", "fortnite.com"] },
@@ -72,7 +72,23 @@ export const NOT_IMITATIONS: readonly string[] = ["lloydspharmacy.com", "applebe
 export const SHORTENERS: readonly string[] = [
   "bit.ly", "tinyurl.com", "t.co", "is.gd", "cutt.ly", "rb.gy", "shorturl.at", "tiny.cc", "ow.ly", "rebrand.ly",
   "t.ly", "s.id", "shorturl.me", "bl.ink", "goo.su", "v.gd", "qrco.de", "linktr.ee", "short.gy", "tiny.one",
+  // Organisations' own shorteners still hide where the link goes.
+  "goo.gl", "forms.gle", "amzn.to", "amzn.eu", "fb.me", "apple.co", "youtu.be", "lnkd.in", "wa.link",
 ];
+
+/** Sites where anyone can publish a page, so the address says nothing about who made it. Listed, not exhaustive. */
+export const USER_HOSTED: readonly string[] = [
+  "sites.google.com", "docs.google.com", "drive.google.com", "storage.googleapis.com", "googleusercontent.com",
+  "firebaseapp.com", "web.app", "github.io", "gitlab.io", "netlify.app", "vercel.app", "pages.dev", "workers.dev",
+  "wixsite.com", "weebly.com", "blogspot.com", "wordpress.com", "square.site", "glitch.me", "ngrok.io", "ngrok-free.app",
+  "onrender.com", "herokuapp.com", "azurewebsites.net", "web.core.windows.net", "blob.core.windows.net",
+  "s3.amazonaws.com", "amazonaws.com", "r2.dev", "notion.site", "carrd.co", "typedream.app", "framer.website",
+  "forms.office.com", "1drv.ms", "sharepoint.com", "dropbox.com", "dl.dropboxusercontent.com", "telegra.ph",
+];
+
+export function isUserHosted(host: string): boolean {
+  return USER_HOSTED.some((domain) => host === domain || host.endsWith("." + domain));
+}
 
 export function isOfficialFor(host: string, brand: Brand): boolean {
   return brand.domains.some((domain) => host === domain || host.endsWith("." + domain));

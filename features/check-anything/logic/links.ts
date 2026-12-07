@@ -1,5 +1,5 @@
 import { explainAddress } from "../../link-and-qr/logic/address";
-import { BRANDS, isListedImitationException, isOfficialFor, isShortener, officialBrand, type Brand } from "./brands";
+import { BRANDS, isListedImitationException, isOfficialFor, isShortener, isUserHosted, officialBrand, type Brand } from "./brands";
 
 /**
  * Finds web addresses in pasted text and describes them from their text alone. Nothing is fetched,
@@ -17,6 +17,9 @@ export type LinkFinding =
   | "lookalike-characters" // mixed writing systems or international encoding
   | "ip-address"
   | "shortener"
+  | "user-hosted" // anyone can publish a page on this site
+  | "hidden-characters" // invisible characters or backslashes inside the address
+  | "unreadable-address" // an explicit web address that cannot be read as written
   | "mentioned-brand-elsewhere" // the message names an organisation, the link goes elsewhere
   | "not-encrypted"
   | "unusual-port"
@@ -38,7 +41,7 @@ export interface LinkResult {
 const LABEL = String.raw`[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?`;
 const DOT = "[.。．｡]";
 // Hosts may use international letters and the full-width dots browsers treat as ".", so read them whole.
-const LINK = new RegExp(String.raw`(?<![\p{L}\p{N}@._-])(?:https?:\/\/[^\s<>"'()]+|www${DOT}[^\s<>"'()]+|(?:${LABEL}${DOT})+(?:\p{L}{2,24}|xn--[a-z0-9-]{2,59})(?::\d{1,5})?(?:[/?#][^\s<>"'()]*)?)`, "giu");
+const LINK = new RegExp(String.raw`(?<![\p{L}\p{N}@._-])(?:https?:\/\/[^\s<>"'()]+|www${DOT}[^\s<>"'()]+|\d{1,3}(?:\.\d{1,3}){3}(?::\d{1,5})?[/?#][^\s<>"'()]*|(?:${LABEL}${DOT})+(?:\p{L}{2,24}|xn--[a-z0-9-]{2,59})(?::\d{1,5})?(?:[/?#][^\s<>"'()]*)?)`, "giu");
 // Common words that look like domains in ordinary prose ("e.g", "i.e") are excluded by requiring a known shape.
 const TRAILING = /^[.,!?;:'"\])]$/u;
 const FILE_LIKE = /\.(?:jpe?g|png|gif|pdf|docx?|xlsx?|txt|zip|mp[34]|mov|heic)$/i;
@@ -64,6 +67,16 @@ function distance(a: string, b: string): number {
   return Math.min(d[a.length][b.length], 2);
 }
 
+const TWO_PART_SUFFIXES = new Set(["co.uk", "org.uk", "gov.uk", "ac.uk", "me.uk", "ltd.uk", "plc.uk", "net.uk", "sch.uk", "nhs.uk", "police.uk", "com.au", "co.nz", "co.za", "com.br", "co.in"]);
+
+/** The label someone registers, e.g. "royalmail-redelivery" in www.royalmail-redelivery.co.uk. */
+export function registrableLabel(host: string): string {
+  const labels = host.split(".");
+  const suffixTwo = labels.slice(-2).join(".");
+  const index = TWO_PART_SUFFIXES.has(suffixTwo) ? labels.length - 3 : labels.length - 2;
+  return labels[Math.max(0, index)] ?? host;
+}
+
 function hostParts(host: string): string[] {
   return host.split(".").flatMap((label) => [label, ...label.split("-")]).filter(Boolean);
 }
@@ -87,12 +100,16 @@ export function brandInHost(host: string): { brand: Brand; kind: "name" | "looka
       if (named) return { brand, kind: "name" };
     }
   }
+  // Lookalike spellings are judged on the registered name only, never on subdomains such as email. or apply.,
+  // and never for an organisation's own address.
+  if (officialBrand(host)) return null;
+  const label = registrableLabel(host);
+  const labelParts = [label, ...label.split("-")].filter(Boolean);
   for (const brand of BRANDS) {
-    if (isOfficialFor(host, brand)) continue;
     for (const token of brand.tokens) {
       const plain = token.replace(/[-.]/g, "");
       if (plain.length < 5) continue;
-      for (const part of parts) {
+      for (const part of labelParts) {
         const normal = normaliseLabel(part);
         if (normal === plain || (part.length >= 5 && distance(normal, plain) === 1)) return { brand, kind: "lookalike" };
       }
@@ -114,7 +131,8 @@ function trimProse(value: string): string {
   let end = value.length;
   while (end > 0 && TRAILING.test(value[end - 1])) {
     const head = value.slice(0, end);
-    if (value[end - 1] === "]" && head.split("[").length === head.split("]").length) break;
+    // Keep the "]" that closes an IPv6 host at the end of the authority, e.g. https://[2001:db8::1].
+    if (value[end - 1] === "]" && /(?:\/\/|@)\[[0-9a-f:.]+\](?::\d{1,5})?$/i.test(head.replace(/:\d{1,5}$/, ""))) break;
     end -= 1;
   }
   return value.slice(0, end);
@@ -160,12 +178,23 @@ export function findLinks(text: string): { start: number; end: number; text: str
 }
 
 export function checkLink(address: string, messageText = ""): LinkResult | null {
+  // Browsers ignore some invisible characters and read "\" as "/" in web addresses, so a link can hide behind
+  // them. Read the address as a browser would, and say that it was disguised.
+  const hidden = /[\p{Cf}\\]/u.test(address) || /[\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]/u.test(address);
+  const cleaned = address.replace(/[\p{Cf}\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]/gu, "").replace(/\\/g, "/");
+  const explicit = /^https?:\/\//i.test(cleaned);
   // Read scheme-free text as a browser would after "https://", so "host:port@other" is not mistaken for a scheme.
-  const parsed = explainAddress(/^https?:\/\//i.test(address) ? address : `https://${address}`);
-  if (parsed.kind !== "web") return null;
+  const parsed = explainAddress(explicit ? cleaned : `https://${cleaned}`);
+  if (parsed.kind !== "web") {
+    // An explicit web address we cannot read is never passed over in silence.
+    return explicit || hidden
+      ? { text: address, start: 0, end: address.length, host: "", level: "warning", findings: ["unreadable-address"], brand: null }
+      : null;
+  }
   const host = parsed.host.replace(/\.$/, "");
   const findings: LinkFinding[] = [];
   let brand: string | null = null;
+  if (hidden) findings.push("hidden-characters");
 
   const inHost = brandInHost(host);
   if (inHost) {
@@ -176,9 +205,13 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
   if (parsed.notes.includes("mixed-scripts") || parsed.notes.includes("international-host")) findings.push("lookalike-characters");
   if (parsed.notes.includes("ip")) findings.push("ip-address");
   if (isShortener(host)) findings.push("shortener");
-  const official = officialBrand(host);
-  if (!official && !inHost) {
-    const named = mentionedBrands(messageText).find((candidate) => !isOfficialFor(host, candidate));
+  const userHosted = isUserHosted(host);
+  if (userHosted) findings.push("user-hosted");
+  const official = userHosted ? null : officialBrand(host);
+  if (!inHost) {
+    // The message names one organisation but links somewhere that isn't theirs, including another firm's site.
+    const named = mentionedBrands(messageText).find((candidate) => !isOfficialFor(host, candidate)
+      && (!official || official.name !== candidate.name) && !(official && candidate.domains.some((d) => official.domains.includes(d))));
     if (named) {
       findings.push("mentioned-brand-elsewhere");
       brand = named.name;
@@ -188,7 +221,9 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
   if (parsed.notes.includes("non-standard-port")) findings.push("unusual-port");
 
   const warning = findings.some((f) => f === "brand-name-elsewhere" || f === "brand-lookalike" || f === "user-info"
-    || f === "lookalike-characters" || f === "ip-address");
+    || f === "lookalike-characters" || f === "ip-address" || f === "hidden-characters" || f === "unreadable-address")
+    // Naming one organisation but linking to a page anyone can make, or to another firm's site, is a warning sign.
+    || (findings.includes("mentioned-brand-elsewhere") && (userHosted || official !== null));
   let level: LinkLevel;
   if (warning) level = "warning";
   else if (findings.length) level = "check";

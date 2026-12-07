@@ -82,7 +82,7 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   else verdict = "nothing-matched";
 
   // KW155: a screenshot read only in part never gives "nothing matched".
-  const partlyRead = options.screenshot !== undefined
+  const partlyRead = options.screenshot !== undefined && !(textFailed && !onlyLinks)
     && (options.screenshot.confidence < SCREENSHOT_MIN_CONFIDENCE || text.trim().split(/\s+/).length < 4);
   if (partlyRead && verdict === "nothing-matched") verdict = "could-not-check";
 
@@ -92,8 +92,8 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
     actions: presented?.actions ?? [],
     links,
     signals,
-    textIssue: partlyRead ? "screenshot-partly-read" : linkCheck.truncated ? "too-many-links"
-      : textFailed && !onlyLinks ? (result.uncertaintyReasons[0] ?? "analysis-failed") : null,
+    textIssue: textFailed && !onlyLinks ? (result.uncertaintyReasons[0] ?? "analysis-failed")
+      : linkCheck.truncated ? "too-many-links" : partlyRead ? "screenshot-partly-read" : null,
     coverage: incomplete ? (links.length ? "partial" : "none") : partlyRead || (!onlyLinks && result.coverage !== "complete") ? "partial" : "complete",
     versions: { rules: result.ruleVersion, guidance: result.contentVersion, engine: result.engineVersion },
   };

@@ -26,7 +26,8 @@ const NOT_A_PROHIBITION = /\b(?:never mind|don't worry|do not worry|not to worry
 const CLAUSE_BREAK = /[,.;:!?\n]|\b(?:but|however|so|then|instead|and just|just)\b/gi;
 
 const RELATION = /\b(?:mum|mom|mam|mummy|mother|dad|daddy|father|nan|nana|nanna|gran|granny|grandma|grandad|grandpa|auntie|aunt|uncle|son|daughter|bro|sis)\b/i;
-const PHONE_STORY = /\b(?:(?:this is|it'?s|here'?s) my new (?:number|phone|mobile)|new (?:number|phone|mobile)|lost my (?:phone|mobile)|broke my (?:phone|mobile)|(?:dropped|smashed|cracked) my (?:phone|mobile)|(?:phone|mobile) (?:is |got |has )?(?:broken|broke|smashed|dead|stolen)|can'?t (?:call|talk|ring|speak)|old (?:number|phone) (?:is|isn'?t|doesn'?t))/i;
+// "Can't talk" alone is ordinary ("in a meeting, can't talk"), so it is not a cue on its own.
+const PHONE_STORY = /\b(?:(?:this is|it'?s|here'?s) my new (?:number|phone|mobile)|new (?:number|phone|mobile)|lost my (?:phone|mobile)|broke my (?:phone|mobile)|(?:dropped|smashed|cracked) my (?:phone|mobile)|(?:phone|mobile) (?:is |got |has )?(?:broken|broke|smashed|dead|stolen)|old (?:number|phone) (?:is|isn'?t|doesn'?t))/gi;
 
 const PATTERNS: { id: Exclude<SignalId, "family-new-number">; level: SignalLevel; pattern: RegExp }[] = [
   { id: "gift-card-or-crypto", level: "warning", pattern: /\b(?:gift ?cards?|(?:itunes|apple|google play|steam|amazon|ebay|xbox|playstation|psn) (?:gift )?(?:cards?|vouchers?)|bitcoin|crypto(?:currency)?|usdt|tether|btc)\b/gi },
@@ -45,7 +46,9 @@ function negated(text: string, start: number): boolean {
   return NEGATION.test(prefix);
 }
 
-export function findSignals(text: string): Signal[] {
+export function findSignals(input: string): Signal[] {
+  // Phones type curly apostrophes ("won’t"). Each replacement keeps the length, so offsets still match the input.
+  const text = input.replace(/[‘’ʼ]/g, "'");
   const signals: Signal[] = [];
   for (const { id, level, pattern } of PATTERNS) {
     for (const match of text.matchAll(pattern)) {
@@ -55,9 +58,13 @@ export function findSignals(text: string): Signal[] {
       break; // one cue of each kind is enough to explain it
     }
   }
-  const story = PHONE_STORY.exec(text);
-  if (story && (RELATION.test(text) || /my new (?:number|phone|mobile)/i.test(story[0])) && !negated(text, story.index)) {
-    signals.push({ id: "family-new-number", level: "warning", start: story.index, end: story.index + story[0].length });
+  const relation = RELATION.test(text);
+  for (const story of text.matchAll(PHONE_STORY)) {
+    const at = story.index ?? 0;
+    if ((relation || /my new (?:number|phone|mobile)/i.test(story[0])) && !negated(text, at)) {
+      signals.push({ id: "family-new-number", level: "warning", start: at, end: at + story[0].length });
+      break;
+    }
   }
   return signals.sort((a, b) => a.start - b.start);
 }

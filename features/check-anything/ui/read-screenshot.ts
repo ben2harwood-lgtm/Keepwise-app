@@ -22,7 +22,7 @@ function draw(bitmap: ImageBitmap, side: number): HTMLCanvasElement | null {
   canvas.height = Math.max(1, Math.floor(bitmap.height * scale));
   const context = canvas.getContext("2d", { alpha: false, willReadFrequently: true });
   if (!context) return null;
-  context.fillStyle = "#fff";
+  context.fillStyle = "white"; // canvas background for reading, not a UI colour
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   return canvas;
@@ -35,12 +35,16 @@ export async function readScreenshot(file: File, onProgress: (fraction: number) 
     const buffer = await file.arrayBuffer();
     const image = readImageDimensions(buffer);
     if (!image) return { kind: "unsupported-image" };
+    if (image.width < 1 || image.height < 1) return { kind: "unreadable-image" };
     if (Math.max(image.width, image.height) > MAX_SOURCE_SIDE || image.width * image.height > MAX_SOURCE_PIXELS) return { kind: "too-large" };
     bitmap = await createImageBitmap(new Blob([buffer], { type: image.type }));
   } catch {
     return { kind: "unreadable-image" };
   }
   try {
+    // Check again after the browser applies the picture's orientation.
+    if (bitmap.width < 1 || bitmap.height < 1 || Math.max(bitmap.width, bitmap.height) > MAX_SOURCE_SIDE
+      || bitmap.width * bitmap.height > MAX_SOURCE_PIXELS) return { kind: "too-large" };
     const qrCanvas = draw(bitmap, QR_SIDE);
     const ocrCanvas = draw(bitmap, OCR_SIDE);
     if (!qrCanvas || !ocrCanvas) return { kind: "unreadable-image" };

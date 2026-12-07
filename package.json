@@ -18,7 +18,7 @@
     "test": "vitest run",
     "rehearse:hosted": "node scripts/hosted-rehearsal/rehearse.mjs",
     "test:db": "vitest run --config vitest.db.config.ts",
-    "build:cloudflare": "opennextjs-cloudflare build",
+    "build:cloudflare": "node scripts/check-anything/copy-ocr.mjs && opennextjs-cloudflare build",
     "preview:cloudflare": "wrangler dev --local"
   },
   "dependencies": {
