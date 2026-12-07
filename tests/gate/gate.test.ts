@@ -151,5 +151,8 @@ describe("gate: member pages", () => {
     expect(result.notYetGated.map((n) => n.route).filter((r) => r !== null && isMemberRoute(r))).toEqual([]);
     expect(result.routes).toContain("/account");
     expect(result.routes).toContain("/library/tools/household-plan");
+    const self = affectedRoutes(["scripts/gate/member.mjs"]);
+    expect(self.routes).toEqual(expect.arrayContaining(["/", "/account", "/library"]));
+    expect(self.indirect).toEqual(expect.arrayContaining(["/", "/account", "/library"]));
   });
 });

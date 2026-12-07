@@ -30,6 +30,8 @@ Thresholds live in `config.json`. Raising one is Tier 1. Lowering one, or adding
   build is checked in the same run. Old problems are listed as notes so the page's owner can see them.
 - The claims lint fails on problems in files the PR changed. Older problems elsewhere are listed, and they block the
   next PR that edits that file. Touch a page, bring it to the bar.
+- A change to the gate itself (`gateSelfCheck` in `config.json`) touches no page, so it checks the front page and a few
+  member pages instead, no worse than base. That proves the gate, member sign-in included, still runs.
 - Dynamic routes need a sample URL in `config.json` (`dynamicSamples`); the gate fails until one is added.
 - Member screens (`/account`, `/library/*`, see `member` in `config.json`) are checked signed in as a made-up paid
   member (`member.mjs`), with no change to app code. CI starts the local test stack (`scripts/local-stack`: real

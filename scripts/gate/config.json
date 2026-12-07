@@ -37,6 +37,11 @@
     "/admin": "Internal admin screen, not public.",
     "/skins": "Design prototypes, not public."
   },
+  "gateSelfCheck": {
+    "$comment": "A change to the gate itself touches no page, so it checks these instead (no worse than base), to prove the gate still runs, member sign-in included.",
+    "files": [".github/workflows/gate.yml", "scripts/gate/**", "scripts/local-stack/**"],
+    "routes": ["/", "/account", "/account/receipt", "/library", "/library/courses/their-first-phone"]
+  },
   "allRoutesWhenChanged": [
     "middleware.ts",
     "next.config.mjs",
