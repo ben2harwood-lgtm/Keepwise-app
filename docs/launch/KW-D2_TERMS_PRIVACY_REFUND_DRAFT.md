@@ -103,9 +103,9 @@ governed by the law of England and Wales. [Confirm if the seller is based elsewh
 - When your account was made and when you last signed in.
 - Your purchase and membership: each payment's amount and date, the payment provider's reference, whether it was refunded, your renewal date and whether renewal is switched off.
 - That you ticked "I am an adult signing in to my own account".
-- Ordinary technical details [HOSTING PROVIDER] handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks. We have not switched on request logs or log exports for this site, so we keep no copy.
+- Ordinary technical details [HOSTING PROVIDER] handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks. We have not switched on request logs or log exports in our site's configuration.
 
-**What we get from Stripe.** When you pay, renew, cancel or get a refund, Stripe tells us the amount, the date, the status and its reference. Stripe holds your card details; we never see them.
+**What we get from Stripe.** When a payment is made or refunded, Stripe tells us the amount, the date and its reference. When your membership changes, for example when renewal is switched off or the membership ends, Stripe tells us the new status and the dates. Stripe holds your card details; we never see them.
 
 **What stays on your device.** Your answers to the questions (age band, phones and apps), your plan, your progress in
 the library, which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to
@@ -130,8 +130,7 @@ standard contractual clauses. Email [EMAIL] for details or a copy. [Confirm each
 
 **How long we keep it.** Your account: until you ask us to delete it, or 24 months after your membership ends. Payment
 records: six years, as tax rules require, even if you delete your account. Technical details of a request: [HOSTING PROVIDER] keeps
-them only as long as it needs them to deliver pages and stop attacks, and then deletes them, under its data processing
-terms with us. If we ever switch on request logs, we will update this notice first and keep them for no more than 7 days. [Confirm periods.]
+them for as long as it needs them to deliver pages and stop attacks. If we ever switch on request logs, we will update this notice first and keep them for no more than 7 days.
 
 **Your rights.** You can ask to see, correct or delete what we hold, to restrict or object to how we use it, and to get a copy
 to take elsewhere. Your account page
@@ -145,7 +144,7 @@ course and the guides without an account. This part is written for you.
 - If you press "Mark session finished on this device", this device remembers which sessions are done and on what day. Nothing else. "Forget progress on this device" wipes it.
 - You can leave the certificate blank. If you type names, they stay on this page. We don't keep them or send them anywhere. Anyone with access to the PDF or printer may see them.
 - Read aloud only uses a voice that is built into your device. If your device doesn't have one, the button is hidden.
-- Like every website, the company that runs our site, [HOSTING PROVIDER], sees your device's internet address when a page opens. It uses this to send you the page and to stop attacks. We have not switched on any request logs, so we don't keep these addresses.
+- Like every website, the company that runs our site, [HOSTING PROVIDER], sees your device's internet address when a page opens. It uses this to send you the page and to stop attacks. We have not switched on request logs in our site's settings.
 - You have the same rights over your information as adults do. To ask us anything about it, you or an adult you trust can email [EMAIL].
 - If something in a session worries you, stop and tell an adult you trust. You can also talk to Childline for free on 0800 1111.
 

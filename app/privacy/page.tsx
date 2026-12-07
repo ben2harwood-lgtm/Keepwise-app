@@ -26,12 +26,12 @@ export default function PrivacyPage() {
                 <li>When your account was made and when you last signed in.</li>
                 <li>Your purchase and membership: each payment's amount and date, the payment provider's reference, whether it was refunded, your renewal date and whether renewal is switched off.</li>
                 <li>That you ticked "I am an adult signing in to my own account".</li>
-                <li>Ordinary technical details {legal.hostingProvider} handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks. We have not switched on request logs or log exports for this site, so we keep no copy.</li>
+                <li>Ordinary technical details {legal.hostingProvider} handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks. We have not switched on request logs or log exports in our site's configuration.</li>
               </ul>
             </section>
             <section>
               <h2>What we get from Stripe.</h2>
-              <p>When you pay, renew, cancel or get a refund, Stripe tells us the amount, the date, the status and its reference. Stripe holds your card details; we never see them.</p>
+              <p>When a payment is made or refunded, Stripe tells us the amount, the date and its reference. When your membership changes, for example when renewal is switched off or the membership ends, Stripe tells us the new status and the dates. Stripe holds your card details; we never see them.</p>
             </section>
             <section>
               <h2>What stays on your device.</h2>
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
             </section>
             <section>
               <h2>How long we keep it.</h2>
-              <p>Your account: until you ask us to delete it, or 24 months after your membership ends. Payment records: six years, as tax rules require, even if you delete your account. Technical details of a request: {legal.hostingProvider} keeps them only as long as it needs them to deliver pages and stop attacks, and then deletes them, under its data processing terms with us. If we ever switch on request logs, we will update this notice first and keep them for no more than 7 days.</p>
+              <p>Your account: until you ask us to delete it, or 24 months after your membership ends. Payment records: six years, as tax rules require, even if you delete your account. Technical details of a request: {legal.hostingProvider} keeps them for as long as it needs them to deliver pages and stop attacks. If we ever switch on request logs, we will update this notice first and keep them for no more than 7 days.</p>
             </section>
             <section>
               <h2>Your rights.</h2>
@@ -74,7 +74,7 @@ export default function PrivacyPage() {
                 <li>If you press "Mark session finished on this device", this device remembers which sessions are done and on what day. Nothing else. "Forget progress on this device" wipes it.</li>
                 <li>You can leave the certificate blank. If you type names, they stay on this page. We don't keep them or send them anywhere. Anyone with access to the PDF or printer may see them.</li>
                 <li>Read aloud only uses a voice that is built into your device. If your device doesn't have one, the button is hidden.</li>
-                <li>Like every website, the company that runs our site, {legal.hostingProvider}, sees your device's internet address when a page opens. It uses this to send you the page and to stop attacks. We have not switched on any request logs, so we don't keep these addresses.</li>
+                <li>Like every website, the company that runs our site, {legal.hostingProvider}, sees your device's internet address when a page opens. It uses this to send you the page and to stop attacks. We have not switched on request logs in our site's settings.</li>
                 <li>You have the same rights over your information as adults do. To ask us anything about it, you or an adult you trust can email {legal.supportEmail}.</li>
                 <li>If something in a session worries you, stop and tell an adult you trust. You can also talk to Childline for free on 0800 1111.</li>
               </ul>
