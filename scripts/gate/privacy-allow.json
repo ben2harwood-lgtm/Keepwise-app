@@ -9,6 +9,7 @@
     "/api/concierge": "Concierge enquiry form posts to our own API.",
     "/api/events": "Privacy-safe event counts to our own API (lib/events.ts); off until /api/events is on the launch list.",
     "/api/schools": "Schools enquiry form posts to our own API.",
+    "/api/sync": "End-to-end encrypted household sync (G3-SYNC, lib/sync/client.ts): our own route. Carries only public keys, wrapped keys and fixed-size ciphertext made in this browser; the server never sees a household key or the plan.",
     "/auth/code": "Sign-in code form (our own route).",
     "/auth/delete-account": "Account deletion form (our own route).",
     "/auth/request": "Sign-in email request form (our own route).",
@@ -58,5 +59,8 @@
     "props.startingPoint": "Which starting point was picked (a fixed list).",
     "props.selectedTools": "Which tool types were ticked (a fixed list).",
     "props.step": "Step number in the start check."
+  },
+  "indexedDB": {
+    "keepwise-sync": "This device's sync record (lib/sync/client.ts): its non-extractable private key, household and device ids, the last seen version, and the last synced copy of the household plan for merging. Only after the adult turns sharing on; \"Stop sharing on this browser\" deletes it."
   }
 }

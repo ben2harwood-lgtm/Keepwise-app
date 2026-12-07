@@ -1,0 +1,65 @@
+import { describe, expect, it, vi } from "vitest";
+import { makeDeviceKeys, makeHouseholdKey, sealRecord, useKey, wrapForDevice } from "../../lib/sync/crypto";
+import { SyncError, handleSync, readSyncRequest, tokenHash } from "../../lib/sync/server";
+
+const U = "6f1c3c9e-4d0b-4b8a-9d6e-2a7f1c0e5b11";
+const D = "0b5e7d2c-1a3f-4c6e-8b9d-7e2f4a6c8d10";
+
+async function shapes() {
+  const keys = await makeDeviceKeys(); const raw = makeHouseholdKey();
+  const wrapped = await wrapForDevice(raw, keys.publicKey, { household: U, device: D, epoch: 1 });
+  const sealed = await sealRecord(await useKey(raw), { v: 1 }, { household: U, epoch: 1, version: 1 });
+  return { publicKey: keys.publicKey, wrapped, sealed };
+}
+const fakeDb = (data: unknown, error: { message: string } | null = null) => {
+  const rpc = vi.fn(async () => ({ data, error }));
+  return { db: { rpc } as never, rpc };
+};
+
+describe("sync request reader", () => {
+  it("accepts exact shapes only", async () => {
+    const { publicKey, wrapped, sealed } = await shapes();
+    expect(readSyncRequest({ action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: null })).not.toBeNull();
+    expect(readSyncRequest({ action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: null, extra: 1 })).toBeNull();
+    expect(readSyncRequest({ action: "put", device: D, epoch: 1, base: 1, ...sealed })).not.toBeNull();
+    expect(readSyncRequest({ action: "put", device: D, epoch: 0, base: 1, ...sealed })).toBeNull();
+    expect(readSyncRequest({ action: "put", device: D, epoch: 1, base: 1, iv: sealed.iv, ct: sealed.ct.slice(4) })).toBeNull();
+    expect(readSyncRequest({ action: "state", device: "not-a-uuid" })).toBeNull();
+    expect(readSyncRequest({ action: "join", token: "short", publicKey })).toBeNull();
+    expect(readSyncRequest({ action: "rotate", device: D, remove: [D, D], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: null })).toBeNull();
+    expect(readSyncRequest({ action: "rotate", device: D, remove: [], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: null })).not.toBeNull();
+    expect(readSyncRequest({ action: "drop-tables" })).toBeNull();
+    expect(readSyncRequest([])).toBeNull();
+  });
+});
+
+describe("sync handler", () => {
+  it("refuses to start a household without a membership, before touching the database", async () => {
+    const { publicKey, wrapped, sealed } = await shapes(); const { db, rpc } = fakeDb({});
+    const request = readSyncRequest({ action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: null })!;
+    expect(await handleSync(db, U, request, false)).toEqual({ status: 402, body: { error: "membership_required" } });
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it("stores only a hash of the invite token and returns the token once", async () => {
+    const { db, rpc } = fakeDb({ expires: "2026-12-08T21:00:00Z" });
+    const result = await handleSync(db, U, { action: "invite", device: D }, false);
+    const token = result.body.token as string;
+    expect(token).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    expect(rpc).toHaveBeenCalledWith("kwsync_invite", { p_user: U, p_device: D, p_token_hash: tokenHash(token) });
+    expect(JSON.stringify(rpc.mock.calls)).not.toContain(token);
+  });
+
+  it("passes the server's user id, never one from the body", async () => {
+    const { db, rpc } = fakeDb({ status: "none" });
+    await handleSync(db, U, { action: "state", device: D }, true);
+    expect(rpc).toHaveBeenCalledWith("kwsync_state", { p_user: U, p_device: D });
+  });
+
+  it("maps known database refusals and hides the rest", async () => {
+    await expect(handleSync(fakeDb(null, { message: "sync_not_member" }).db, U, { action: "state", device: D }, true))
+      .rejects.toEqual(new SyncError("sync_not_member", 403));
+    await expect(handleSync(fakeDb(null, { message: "relation does not exist" }).db, U, { action: "state", device: D }, true))
+      .rejects.toEqual(new SyncError("sync_unavailable", 503));
+  });
+});
