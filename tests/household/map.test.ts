@@ -4,12 +4,20 @@ import { parseMember } from "../../lib/member/state";
 import { getMemberSchema } from "../../lib/member/content";
 import { buildPlan } from "../../lib/household/plan";
 import {
-  MAX_PEOPLE, addPerson, confirmBand, isActionKey, markDone, personLabel, prune, readHouseholdMap, removePerson, setLater, startMap, updatePerson,
+  MAX_PEOPLE, addPerson, confirmBand, isActionKey, joinHousehold, markDone, personLabel, prune, readHouseholdMap, readHouseholdMarks,
+  removePerson, setLater, splitHousehold, startMap, updatePerson,
   type HouseholdMap,
 } from "../../lib/household/state";
 import { allActions } from "../../lib/household/plan";
 
 const today = "2026-12-07";
+/** Store and read back both slices, as the member record does. */
+const roundTrip = (map: HouseholdMap) => {
+  const [stored, marks] = splitHousehold(JSON.parse(JSON.stringify(map)));
+  const read = readHouseholdMap(stored);
+  return read && joinHousehold(read, readHouseholdMarks(marks));
+};
+const marksOk = (marks: unknown) => readHouseholdMarks({ version: 1, marks }) !== null;
 const family = (): HouseholdMap => {
   let map = startMap({ adults: ["partner"], children: ["11-12", "5-10"], older: ["grandparent"] }, today);
   map = updatePerson(map, "p3", { devices: ["iphone", "switch"], apps: ["roblox", "youtube"], ai: ["chatgpt"] });
@@ -21,19 +29,22 @@ describe("household map record", () => {
   it("starts with you first, then adults, children and older relatives, labelled without names", () => {
     const map = family();
     expect(map.people.map((p) => personLabel(map, p))).toEqual(["You", "Partner", "Child 1", "Child 2", "Grandparent"]);
-    expect(readHouseholdMap(JSON.parse(JSON.stringify(map)))).toEqual(map);
+    expect(roundTrip(map)).toEqual(map);
   });
 
   it("is registered as a core member slice in every build", () => {
     expect(sliceReaders["household-map"]).toBe(readHouseholdMap);
-    const member = parseMember({ version: 2, lessons: {}, tools: {}, practice: {}, slices: { "household-map": family() } },
+    expect(sliceReaders["household-marks"]).toBe(readHouseholdMarks);
+    const [stored, marks] = splitHousehold(markDone(family(), "codeword", 1, today));
+    const member = parseMember({ version: 2, lessons: {}, tools: {}, practice: {}, slices: { "household-map": stored, "household-marks": marks } },
       { ...getMemberSchema(), sliceReaders });
-    expect(member?.version === 2 && member.slices["household-map"]).toEqual(family());
+    expect(member?.version === 2 && member.slices["household-map"]).toEqual(stored);
+    expect(member?.version === 2 && member.slices["household-marks"]).toEqual({ version: 1, marks: { codeword: "2026-12-07/1" } });
   });
 
   it("rejects free text, names, extra fields and broken links", () => {
     const map = family();
-    const bad = (change: (m: any) => void) => { const copy = JSON.parse(JSON.stringify(map)); change(copy); return readHouseholdMap(copy); };
+    const bad = (change: (m: any) => void) => { const copy = JSON.parse(JSON.stringify(splitHousehold(map)[0])); change(copy); return readHouseholdMap(copy); };
     expect(bad((m) => { m.people[1].name = "Sam"; })).toBeNull();
     expect(bad((m) => { m.people[2].ageBand = "12"; })).toBeNull();
     expect(bad((m) => { delete m.people[2].ageBand; })).toBeNull();
@@ -47,14 +58,18 @@ describe("household map record", () => {
     expect(bad((m) => { m.people[1].recovery = "outside"; })).toBeNull();
     expect(bad((m) => { m.people[1].role = "you"; })).toBeNull();
     expect(bad((m) => { m.people = []; })).toBeNull();
-    expect(bad((m) => { m.done = [{ day: today, v: 1, keys: ["Codeword!"] }]; })).toBeNull();
-    // Marks hold only the fixed action grammar, never free text such as a name or a number.
-    expect(bad((m) => { m.done = [{ day: today, v: 1, keys: ["sam-smith:07700123456"] }]; })).toBeNull();
-    expect(bad((m) => { m.later = [{ until: today, keys: ["sam"] }]; })).toBeNull();
-    expect(bad((m) => { m.done = [{ day: today, v: 1, keys: ["app:p3:myspace"] }]; })).toBeNull();
-    expect(bad((m) => { m.done = [{ day: today, v: 1, keys: ["pact:p3:extra"] }]; })).toBeNull();
-    expect(bad((m) => { m.done = [{ day: today, v: 1, keys: ["pact:p9"] }]; })).toBeNull();
-    expect(bad((m) => { m.done = [{ day: today, v: 1, keys: ["app:p3:roblox", "codeword"] }]; })).not.toBeNull();
+    expect(bad((m) => { m.marks = {}; })).toBeNull();
+    // Marks hold only the fixed action grammar and mark grammar, never free text such as a name or a number.
+    expect(marksOk({ "Codeword!": "2026-12-07/1" })).toBe(false);
+    expect(marksOk({ "sam-smith:07700123456": "2026-12-07/1" })).toBe(false);
+    expect(marksOk({ codeword: "Sam Smith" })).toBe(false);
+    expect(marksOk({ codeword: "2026-02-30/1" })).toBe(false);
+    expect(marksOk({ codeword: "" })).toBe(false);
+    expect(marksOk({ "app:p3:myspace": "2026-12-07/1" })).toBe(false);
+    expect(marksOk({ "pact:p3:extra": "2026-12-07/1" })).toBe(false);
+    expect(marksOk({ "app:p3:roblox": "2026-12-07/1", codeword: ">2027-01-04", "pact:p3": "2026-12-07/2>2027-01-04" })).toBe(true);
+    // A mark for someone no longer on the map is dropped when the slices are joined.
+    expect(joinHousehold(splitHousehold(map)[0], { version: 1, marks: { "pact:p9": "2026-12-07/1" } }).marks).toEqual({});
     expect(bad((m) => { m.checkIns = ["2026-12-07", "2026-01-01"]; })).toBeNull();
     expect(bad((m) => { m.extra = true; })).toBeNull();
     expect(bad((m) => { Object.setPrototypeOf(m, { polluted: true }); })).toBeNull();
@@ -74,13 +89,12 @@ describe("household map record", () => {
     map = setLater(map, "firsthour:p5", "2026-12-14");
     const after = removePerson(map, "p5");
     expect(after.people.find((p) => p.id === "p2")!.checksWith).toBe("unsure");
-    expect(after.done).toEqual([]);
-    expect(after.later).toEqual([]);
+    expect(after.marks).toEqual({});
     expect(removePerson(map, "p1")).toBe(map);
     let full = map;
     for (let i = 0; i < 10; i++) full = addPerson(full, "child", today, "13-14");
     expect(full.people).toHaveLength(MAX_PEOPLE);
-    expect(readHouseholdMap(full)).not.toBeNull();
+    expect(roundTrip(full)).toEqual(full);
   });
 
   it("stays inside the member record's slice size even when every box is ticked", () => {
@@ -93,7 +107,7 @@ describe("household map record", () => {
       });
     }
     // A full map may exceed the cap; the reader rejects it rather than letting the member record overflow.
-    expect(readHouseholdMap(map)).not.toBeNull();
+    expect(roundTrip(map)).toEqual(map);
   });
 });
 
@@ -143,8 +157,9 @@ describe("household plan", () => {
   });
 
   it("flags done actions whose guidance has since changed", () => {
-    const map = { ...family(), done: [{ day: today, v: 0, keys: ["codeword"] }] };
-    expect(buildPlan(map, today).actions.find((a) => a.key === "codeword")!.status).toBe("updated");
+    const map = markDone(family(), "codeword", 1, today);
+    const newer = allActions(map).map((a) => a.key === "codeword" ? { ...a, v: 2 } : a);
+    expect(buildPlan(map, today, newer).actions.find((a) => a.key === "codeword")!.status).toBe("updated");
   });
 
   it("keeps every done mark for the largest household, within the record's size", () => {
@@ -158,20 +173,34 @@ describe("household plan", () => {
     for (const [i, a] of doable.entries()) map = markDone(map, a.key, a.v, i % 2 ? today : "2026-12-08");
     expect(doable.length).toBeGreaterThan(100);
     expect(buildPlan(map, "2026-12-09").actions.filter((a) => !a.answer).every((a) => a.status === "done")).toBe(true);
-    expect(readHouseholdMap(JSON.parse(JSON.stringify(map)))).toEqual(map);
+    expect(roundTrip(map)).toEqual(map);
   });
 
-  it("rejects a key marked done twice or split groups", () => {
-    const map = family();
-    expect(readHouseholdMap({ ...map, done: [{ day: today, v: 1, keys: ["codeword"] }, { day: "2026-12-08", v: 1, keys: ["codeword"] }] })).toBeNull();
-    expect(readHouseholdMap({ ...map, done: [{ day: today, v: 1, keys: ["codeword"] }, { day: today, v: 1, keys: ["router"] }] })).toBeNull();
-    expect(readHouseholdMap({ ...map, done: [{ day: today, v: 1, keys: [] }] })).toBeNull();
+  it("fits every action done on a different day for the largest household", () => {
+    let map = startMap({ adults: [], children: ["13-14", "13-14", "13-14", "13-14", "13-14", "13-14", "13-14"], older: [] }, today);
+    for (const p of map.people) map = updatePerson(map, p.id, {
+      devices: ["iphone", "android-phone", "basic-phone", "landline", "ipad", "android-tablet", "windows", "mac", "chromebook", "school-device", "playstation", "xbox", "switch", "pc-games"],
+      apps: ["whatsapp", "youtube", "tiktok", "instagram", "snapchat", "discord", "roblox", "minecraft", "fortnite", "steam", "twitch", "reddit", "facebook", "banking"],
+      ai: ["chatgpt", "gemini", "copilot", "meta-ai", "my-ai", "claude", "character-ai", "grok", "perplexity", "voice-assistant"], account: "apple",
+    });
+    map = { ...map, shared: ["router", "smart-speaker", "smart-tv", "family-computer"] };
+    const doable = allActions(map).filter((a) => !a.answer);
+    // Every action done on its own day, and set aside again after a recheck: the longest mark each can have.
+    for (const [i, a] of doable.entries()) {
+      const day = `2027-${String(1 + (i % 12)).padStart(2, "0")}-${String(1 + (i % 28)).padStart(2, "0")}`;
+      map = setLater(markDone(map, a.key, a.v, day), a.key, "2028-12-31");
+    }
+    expect(doable.length).toBeGreaterThan(130);
+    expect(roundTrip(map)).toEqual(map);
+    const [stored, marks] = splitHousehold(map);
+    expect(JSON.stringify(stored).length).toBeLessThan(7800);
+    expect(JSON.stringify(marks).length).toBeLessThan(7800);
   });
 
   it("prunes marks for actions that no longer exist", () => {
     let map = markDone(family(), "app:p3:roblox", 1, today);
     map = updatePerson(map, "p3", { apps: [] });
     const pruned = prune(map, new Set(allActions(map).map((a) => a.key)));
-    expect(pruned.done).toEqual([]);
+    expect(pruned.marks).toEqual({});
   });
 });

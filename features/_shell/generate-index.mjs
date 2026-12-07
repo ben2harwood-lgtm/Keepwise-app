@@ -5,7 +5,10 @@ import ts from "typescript";
 const root = new URL("../", import.meta.url);
 
 /** [slice key, reader export, import path from features/_shell]. */
-const CORE_SLICES = [["household-map", "readHouseholdMap", "../../lib/household/state"]];
+const CORE_SLICES = [
+  ["household-map", "readHouseholdMap", "../../lib/household/state"],
+  ["household-marks", "readHouseholdMarks", "../../lib/household/state"],
+];
 
 async function readIfPresent(url) {
   try {
@@ -65,7 +68,7 @@ export async function generateCapabilityIndex(features = root, preview = false) 
   // Core member slices are always on: they belong to the member home, not to a capability. Owner: Team 3 Household.
   for (const [slice, name, from] of CORE_SLICES) {
     if (folders.includes(slice)) throw new Error(`Capability ${slice} clashes with a core member slice`);
-    stateImports.push(`import { ${name} } from "${from}";`);
+    if (!stateImports.some((line) => line.includes(`{ ${name} }`))) stateImports.push(`import { ${name} } from "${from}";`);
     readers.push(`  "${slice}": ${name},`);
   }
 

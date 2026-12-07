@@ -9,7 +9,7 @@ import { todayLocal } from "../../lib/first-phone/progress";
 import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { allActions } from "../../lib/household/plan";
-import { SLICE, prune, readHouseholdMap, type HouseholdMap } from "../../lib/household/state";
+import { MARKS_SLICE, SLICE, joinHousehold, prune, readHouseholdMap, readHouseholdMarks, splitHousehold, type HouseholdMap } from "../../lib/household/state";
 import { FirstRun } from "./FirstRun";
 import { MapHome } from "./MapHome";
 import styles from "./household.module.css";
@@ -18,16 +18,23 @@ export function HouseholdApp({ baseSchema }: { baseSchema: MemberSchema }) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const { state, ready, message, update } = useMember(schema);
   const [justMade, setJustMade] = useState(false);
-  const stored = state.version === 2 ? state.slices[SLICE] : undefined;
-  const map = stored === undefined ? null : readHouseholdMap(stored);
+  const slices = state.version === 2 ? state.slices : {};
+  const stored = slices[SLICE] === undefined ? null : readHouseholdMap(slices[SLICE]);
+  const map = stored && joinHousehold(stored, slices[MARKS_SLICE] === undefined ? null : readHouseholdMarks(slices[MARKS_SLICE]));
 
   /** Store a new map, dropping marks for actions that no longer apply. Returns true once saved. */
   function save(next: HouseholdMap | null): boolean {
     return update((member) => {
       if (member.version !== 2) return member;
       const slices = { ...member.slices };
-      if (next) slices[SLICE] = prune(next, new Set(allActions(next).map(({ key }) => key)));
-      else delete slices[SLICE];
+      if (next) {
+        const [map, marks] = splitHousehold(prune(next, new Set(allActions(next).map(({ key }) => key))));
+        slices[SLICE] = map;
+        if (Object.keys(marks.marks).length) slices[MARKS_SLICE] = marks; else delete slices[MARKS_SLICE];
+      } else {
+        delete slices[SLICE];
+        delete slices[MARKS_SLICE];
+      }
       return { ...member, slices };
     });
   }

@@ -11,22 +11,47 @@ const QUESTIONS = ["Who’s at home", "What they use", "Their AI tools"] as cons
 export function FirstRun({ today, onDone }: { today: string; onDone: (map: HouseholdMap) => void }) {
   const [step, setStep] = useState(0);
   const [draft, setDraft] = useState<Draft>({ adults: [], children: [], older: [] });
+  // Stable identities for each draft person, so answers follow the person, not their position. "You" is 0.
+  const [uids, setUids] = useState<Record<keyof Draft, number[]>>({ adults: [], children: [], older: [] });
+  const nextUid = useRef(1);
+  const [answers, setAnswers] = useState<Record<number, Pick<Person, "devices" | "apps" | "ai">>>({});
   const [map, setMap] = useState<HouseholdMap | null>(null);
+  const order = [0, ...uids.adults, ...uids.children, ...uids.older];
   const heading = useRef<HTMLHeadingElement>(null);
   const count = 1 + draft.adults.length + draft.children.length + draft.older.length;
   const full = count >= MAX_PEOPLE;
 
   function go(next: number) {
     if (next === 1) {
-      // Keep answers already given for people who are still in the draft.
+      // Keep answers already given for people who are still in the draft, matched by identity.
       const fresh = startMap(draft, today);
-      setMap(map ? { ...fresh, people: fresh.people.map((p, i) => map.people[i]?.role === p.role ? { ...p, devices: map.people[i].devices, apps: map.people[i].apps, ai: map.people[i].ai } : p) } : fresh);
+      setMap({ ...fresh, people: fresh.people.map((p, i) => ({ ...p, ...answers[order[i]] })) });
     }
     setStep(next);
     requestAnimationFrame(() => heading.current?.focus());
   }
-  const setPerson = (id: Person["id"], change: Partial<Person>) =>
-    setMap((m) => m && { ...m, people: m.people.map((p) => p.id === id ? { ...p, ...change } : p) });
+  const setPerson = (id: Person["id"], change: Pick<Partial<Person>, "devices" | "apps" | "ai">) => {
+    if (!map) return;
+    const index = map.people.findIndex((p) => p.id === id);
+    const person = { ...map.people[index], ...change };
+    setMap({ ...map, people: map.people.map((p, i) => i === index ? person : p) });
+    setAnswers({ ...answers, [order[index]]: { devices: person.devices, apps: person.apps, ai: person.ai } });
+  };
+  function editor<K extends keyof Draft>(kind: K) {
+    type Item = Draft[K][number];
+    return {
+      items: draft[kind] as Item[],
+      onSet: (i: number, value: Item) => setDraft({ ...draft, [kind]: draft[kind].map((x, j) => j === i ? value : x) }),
+      onAdd: (value: Item) => {
+        setDraft({ ...draft, [kind]: [...draft[kind], value] });
+        setUids({ ...uids, [kind]: [...uids[kind], nextUid.current++] });
+      },
+      onRemove: (i: number) => {
+        setDraft({ ...draft, [kind]: draft[kind].filter((_, j) => j !== i) });
+        setUids({ ...uids, [kind]: uids[kind].filter((_, j) => j !== i) });
+      },
+    };
+  }
 
   return <section className={styles.glass} aria-labelledby="household-question">
     <ol className={styles.stepper} aria-label="Three questions">
@@ -37,16 +62,13 @@ export function FirstRun({ today, onDone }: { today: string; onDone: (map: House
       <h2 id="household-question" className={styles.question} ref={heading} tabIndex={-1}>Who’s in your household?</h2>
       <p className={styles.muted}>Include anyone you look out for online, even if they live elsewhere. We never ask for names: people are shown by role and children by age band.</p>
       <fieldset className={styles.fieldset}><legend>Other adults</legend>
-        <ListEditor items={draft.adults} options={RELATIONS_FOR.adult} labels={RELATIONS} full={full} noun="adult"
-          onChange={(adults) => setDraft({ ...draft, adults })} />
+        <ListEditor {...editor("adults")} options={RELATIONS_FOR.adult} labels={RELATIONS} full={full} noun="adult" />
       </fieldset>
       <fieldset className={styles.fieldset}><legend>Children</legend>
-        <ListEditor items={draft.children} options={AGE_BANDS} labels={AGE_BAND_LABELS} full={full} noun="child" prefix="Age "
-          onChange={(children) => setDraft({ ...draft, children })} />
+        <ListEditor {...editor("children")} options={AGE_BANDS} labels={AGE_BAND_LABELS} full={full} noun="child" prefix="Age " />
       </fieldset>
       <fieldset className={styles.fieldset}><legend>Older relatives</legend>
-        <ListEditor items={draft.older} options={RELATIONS_FOR.older} labels={RELATIONS} full={full} noun="older relative"
-          onChange={(older) => setDraft({ ...draft, older })} />
+        <ListEditor {...editor("older")} options={RELATIONS_FOR.older} labels={RELATIONS} full={full} noun="older relative" />
       </fieldset>
       {full && <p className={styles.small}>A map holds up to {MAX_PEOPLE} people.</p>}
       <div className={styles.actions}><button type="button" className={`button button-primary ${styles.button}`} onClick={() => go(1)}>Next: what they use</button></div>
@@ -84,21 +106,21 @@ export function FirstRun({ today, onDone }: { today: string; onDone: (map: House
   </section>;
 }
 
-function ListEditor<T extends string>({ items, options, labels, full, noun, prefix = "", onChange }: {
-  items: T[]; options: readonly T[]; labels: Record<T, string>; full: boolean; noun: string; prefix?: string; onChange: (items: T[]) => void;
+function ListEditor<T extends string>({ items, options, labels, full, noun, prefix = "", onSet, onAdd, onRemove }: {
+  items: T[]; options: readonly T[]; labels: Record<T, string>; full: boolean; noun: string; prefix?: string;
+  onSet: (i: number, value: T) => void; onAdd: (value: T) => void; onRemove: (i: number) => void;
 }) {
   return <>
     {items.map((item, i) => <div key={i} className={styles.row} style={{ marginTop: "var(--kw-space-3)" }}>
       <label className={styles.rowLabel}>{noun === "child" ? `Child ${i + 1}` : `${noun[0].toUpperCase()}${noun.slice(1)} ${i + 1}`}{" "}
-        <select className={styles.select} value={item} onChange={(e) => onChange(items.map((x, j) => j === i ? e.target.value as T : x))}>
+        <select className={styles.select} value={item} onChange={(e) => onSet(i, e.target.value as T)}>
           {options.map((o) => <option key={o} value={o}>{prefix}{labels[o]}</option>)}
         </select>
       </label>
-      <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => onChange(items.filter((_, j) => j !== i))}>Remove</button>
+      <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => onRemove(i)}>Remove</button>
     </div>)}
     <div className={styles.actions} style={{ marginTop: "var(--kw-space-3)" }}>
-      <button type="button" className={`button button-secondary ${styles.button}`} disabled={full} onClick={() => onChange([...items, options[0]])}>Add {noun === "child" ? "a child" : `an ${noun}`}</button>
+      <button type="button" className={`button button-secondary ${styles.button}`} disabled={full} onClick={() => onAdd(options[0])}>Add {noun === "child" ? "a child" : `an ${noun}`}</button>
     </div>
   </>;
 }
-

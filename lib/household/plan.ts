@@ -250,10 +250,11 @@ export function allActions(map: HouseholdMap): Action[] {
   return [...householdActions(map), ...map.people.flatMap((person) => personActions(map, person))];
 }
 
-export function buildPlan(map: HouseholdMap, today: string): Plan {
+/** `actions` is for tests that need a newer guidance version than the live one. */
+export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map)): Plan {
   const dones = new Map(doneMarks(map).map((d) => [d.key, d]));
   const laters = new Map(laterMarks(map).map((l) => [l.key, l]));
-  const actions = allActions(map).map((action): PlannedAction => {
+  const planned = actions.map((action): PlannedAction => {
     const done = dones.get(action.key);
     const later = laters.get(action.key);
     const deferred = later && later.until > today ? later.until : undefined;
@@ -270,15 +271,15 @@ export function buildPlan(map: HouseholdMap, today: string): Plan {
   const due = (action: PlannedAction) => action.status === "open" || action.status === "recheck" || action.status === "updated";
   const rank = (action: PlannedAction) => action.weight + (action.status === "open" ? 0 : 3);
   // One action of each kind first (a code word, a pact, an app check...), so the week isn’t three of the same.
-  const ranked = actions.filter(due).sort((a, b) => rank(b) - rank(a));
+  const ranked = planned.filter(due).sort((a, b) => rank(b) - rank(a));
   const kind = (a: Action) => a.key.split(":")[0];
   const varied = ranked.filter((a, i) => ranked.findIndex((b) => kind(b) === kind(a)) === i);
   const thisWeek = [...varied, ...ranked.filter((a) => !varied.includes(a))].slice(0, THIS_WEEK);
   const soon = addDays(today, 30);
-  const comingUp = actions.filter((a) => a.status === "done" && a.reviewOn! <= soon).sort((a, b) => a.reviewOn!.localeCompare(b.reviewOn!));
+  const comingUp = planned.filter((a) => a.status === "done" && a.reviewOn! <= soon).sort((a, b) => a.reviewOn!.localeCompare(b.reviewOn!));
   return {
-    actions, thisWeek, comingUp,
-    done: actions.filter((a) => a.status === "done").length,
-    total: actions.length,
+    actions: planned, thisWeek, comingUp,
+    done: planned.filter((a) => a.status === "done").length,
+    total: planned.length,
   };
 }

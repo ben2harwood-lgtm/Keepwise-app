@@ -72,10 +72,29 @@ try {
     await person("You").getByRole("group", { name: "Devices" }).getByRole("button", { name: "iPhone" }).click();
     assert.equal(await person("Grandparent").getByRole("button", { name: "Landline" }).getAttribute("aria-pressed"), "true");
     await shot("2-use");
+    // Answers follow the person: add a third child with Fortnite, go back, remove them, and nobody inherits Fortnite.
+    await page.getByRole("button", { name: "Back" }).click();
+    await page.getByRole("button", { name: "Add a child" }).click();
+    await page.getByRole("button", { name: "Next: what they use" }).click();
+    await person("Child 3, age 10 or under").getByRole("button", { name: "Fortnite" }).click();
+    await page.getByRole("button", { name: "Back" }).click();
+    await page.getByRole("button", { name: "Remove" }).nth(1).click(); // Child 1 (the adult is the first Remove)
+    await page.getByRole("button", { name: "Next: what they use" }).click();
+    assert.equal(await person("Child 1, age 10 or under").getByRole("button", { name: "iPad" }).getAttribute("aria-pressed"), "true");
+    assert.equal(await person("Child 2, age 10 or under").getByRole("button", { name: "Fortnite" }).getAttribute("aria-pressed"), "true");
+    assert.equal(await person("Child 1, age 10 or under").getByRole("button", { name: "Roblox" }).getAttribute("aria-pressed"), "false");
+    // Put Child 1 (11 to 12, iPhone, Roblox) back for the rest of the walk.
+    await page.getByRole("button", { name: "Back" }).click();
+    await page.getByRole("button", { name: "Remove" }).nth(2).click();
+    await page.getByRole("button", { name: "Add a child" }).click();
+    await page.getByLabel("Child 2").selectOption("11-12");
+    await page.getByRole("button", { name: "Next: what they use" }).click();
+    await person("Child 2, age 11 to 12").getByRole("group", { name: "Devices" }).getByRole("button", { name: "iPhone" }).click();
+    await person("Child 2, age 11 to 12").getByRole("group", { name: "Apps and games" }).getByRole("button", { name: "Roblox" }).click();
     await page.getByRole("button", { name: "Next: AI tools" }).click();
 
     // Question 3: AI tools.
-    await person("Child 1, age 11 to 12").getByRole("button", { name: "ChatGPT" }).click();
+    await person("Child 2, age 11 to 12").getByRole("button", { name: "ChatGPT" }).click();
     await person("You").getByRole("button", { name: "Gemini" }).click();
     await page.getByRole("button", { name: "Draw my household map" }).click();
 
@@ -97,7 +116,7 @@ try {
     // It is all in the member record in this browser, and survives a reload.
     const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")));
     assert.equal(saved["household-map"].people.length, 5);
-    assert.deepEqual(saved["household-map"].done[0].keys, ["codeword"]);
+    assert.match(saved["household-marks"].marks.codeword, /^\d{4}-\d{2}-\d{2}\/1$/);
     assert.equal(JSON.stringify(saved).includes("name"), false);
     await page.reload();
     await page.getByRole("heading", { name: "Your household" }).first().waitFor();
@@ -105,11 +124,11 @@ try {
     await shot("4-plan");
 
     // Edit a person: add an AI tool to Child 2 and see a new action.
-    await page.getByRole("button", { name: "Edit Child 2" }).click();
+    await page.getByRole("button", { name: "Edit Child 1" }).click();
     await page.getByRole("group", { name: "AI tools" }).getByRole("button", { name: "Gemini" }).click();
     await page.getByRole("button", { name: "Done editing" }).click();
     await page.getByText("Still to do").click();
-    await page.getByRole("link", { name: "Look at Child 2’s AI tools together" }).waitFor();
+    await page.getByRole("link", { name: "Look at Child 1’s AI tools together" }).waitFor();
 
     // axe on the first-run map state and the edited map: no serious or critical issues (the gate's bar).
     await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
