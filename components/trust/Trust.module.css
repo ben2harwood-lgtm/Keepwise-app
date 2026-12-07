@@ -208,3 +208,65 @@
     font-weight: 600;
   }
 }
+
+/* Evidence cards */
+
+.chip {
+  display: inline-block;
+  padding: var(--kw-space-1) var(--kw-space-3);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-pill);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-small);
+  font-weight: 600;
+}
+
+.labelLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-2);
+  align-items: baseline;
+  margin: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--kw-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: var(--kw-space-3);
+  align-content: start;
+  min-width: 0;
+  padding: var(--kw-space-5);
+}
+
+.cardLink {
+  color: var(--kw-color-link);
+  font-size: var(--kw-text-body-lg);
+  font-weight: 600;
+  line-height: var(--kw-leading-title);
+}
+
+.legend {
+  display: grid;
+  gap: var(--kw-space-2);
+  margin: 0;
+}
+
+.legend dt {
+  margin-top: var(--kw-space-2);
+}
+
+.legend dd {
+  margin: 0;
+  color: var(--kw-color-text);
+  font-size: var(--kw-text-body);
+  line-height: var(--kw-leading-body);
+}

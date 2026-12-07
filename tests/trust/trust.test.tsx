@@ -12,6 +12,10 @@ import TrustPage from "../../app/trust/page";
 import CorrectionsPage from "../../app/trust/corrections/page";
 import FreshnessPage from "../../app/trust/freshness/page";
 import PeoplePage from "../../app/trust/people/page";
+import EvidenceLibrary from "../../app/trust/evidence/page";
+import EvidenceCardRoute from "../../app/trust/evidence/[slug]/page";
+import { checkCard, getEvidenceCards, cardsForPage } from "../../lib/trust/evidence";
+import config from "../../scripts/gate/config.json";
 
 /** Trust centre (Team 10): freshness maths, the correction log's shape, and that every page renders with live links. */
 
@@ -77,7 +81,7 @@ describe("correction log", () => {
 
 describe("trust centre pages", () => {
   const pages: [string, () => React.ReactElement][] = [
-    ["/trust", TrustPage], ["/trust/corrections", CorrectionsPage], ["/trust/freshness", FreshnessPage], ["/trust/people", PeoplePage],
+    ["/trust", TrustPage], ["/trust/corrections", CorrectionsPage], ["/trust/freshness", FreshnessPage], ["/trust/people", PeoplePage], ["/trust/evidence", EvidenceLibrary],
   ];
 
   it("has a page for every sub-navigation link", () => {
@@ -93,7 +97,9 @@ describe("trust centre pages", () => {
       if (clean === "") continue;
       const ok = clean.startsWith("guides/")
         ? getGuides().some((g) => `guides/${g.slug}` === clean)
-        : fs.existsSync(path.join(process.cwd(), "app", clean, "page.tsx")) || fs.existsSync(path.join(process.cwd(), "app", clean, "route.ts"));
+        : clean.startsWith("trust/evidence/")
+          ? getEvidenceCards().some((c) => `trust/evidence/${c.slug}` === clean)
+          : fs.existsSync(path.join(process.cwd(), "app", clean, "page.tsx")) || fs.existsSync(path.join(process.cwd(), "app", clean, "route.ts"));
       expect(ok, `${href} links to ${link}`).toBe(true);
     }
   });
@@ -102,5 +108,49 @@ describe("trust centre pages", () => {
     for (const [, Page] of pages) {
       expect(renderToStaticMarkup(<Page />)).not.toMatch(/expert[\s-]+review/i);
     }
+  });
+});
+
+describe("evidence cards", () => {
+  const dir = path.join(process.cwd(), "content", "evidence");
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
+
+  it("are all well formed", () => {
+    expect(files.length).toBeGreaterThanOrEqual(7);
+    for (const f of files) {
+      expect(checkCard(JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")), f)).toEqual([]);
+    }
+  });
+
+  it("refuse neuroscience claims and claims about KeepWise", () => {
+    const card = { ...getEvidenceCards()[0] };
+    expect(checkCard({ ...card, answer: "It rewires the teenage brain quickly." }, `${card.slug}.json`).join()).toContain("neuroscience");
+    expect(checkCard({ ...card, answer: "KeepWise reduces scams for every family." }, `${card.slug}.json`).join()).toContain("never KeepWise");
+  });
+
+  it("point only at pages that exist", () => {
+    for (const c of getEvidenceCards()) {
+      for (const href of c.usedIn) {
+        const clean = href.replace(/^\//, "");
+        const ok = clean.startsWith("guides/")
+          ? getGuides().some((g) => `guides/${g.slug}` === clean)
+          : fs.existsSync(path.join(process.cwd(), "app", clean, "page.tsx"));
+        expect(ok, `${c.slug} -> ${href}`).toBe(true);
+      }
+    }
+    expect(cardsForPage("/code-word").length).toBeGreaterThan(0);
+  });
+
+  it("have gate samples that are real cards", () => {
+    const samples = (config.dynamicSamples as Record<string, string[]>)["/trust/evidence/[slug]"];
+    const slugs = getEvidenceCards().map((c) => `/trust/evidence/${c.slug}`);
+    for (const s of samples) expect(slugs).toContain(s);
+  });
+
+  it.each(getEvidenceCards().map((c) => c.slug))("%s renders with one h1 and its sources", async (slug) => {
+    const html = renderToStaticMarkup(await EvidenceCardRoute({ params: Promise.resolve({ slug }) }));
+    expect(html.match(/<h1/g)?.length).toBe(1);
+    expect(html).toContain("What we still don");
+    expect(html).not.toMatch(/expert[\s-]+review/i);
   });
 });

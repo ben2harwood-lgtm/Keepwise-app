@@ -48,6 +48,10 @@ export default function TrustPage() {
                 National Cyber Security Centre, Report Fraud, Ofcom and others. Every free guide lists the pages it was
                 checked against, with links, under &ldquo;Checked against&rdquo;.
               </p>
+              <p>
+                For our main advice, such as calling back on a number you already have, <Link href="/trust/evidence">why
+                we advise this</Link> shows the research behind it, how strong it is, and what is still unknown.
+              </p>
               <p>If a menu on your screen differs from ours, the official page is the one to follow.</p>
             </div>
           </section>
