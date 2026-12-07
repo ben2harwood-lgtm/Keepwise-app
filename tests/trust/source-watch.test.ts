@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { MATERIAL_BITS, clearRecheck, collectSources, distance, pageText, runWatch, simhash } from "../../scripts/sources/watch.mjs";
+import { MATERIAL_BITS, clearRecheck, collectSources, distance, isPrivateAddress, isWatchableUrl, pageText, runWatch, simhash } from "../../scripts/sources/watch.mjs";
 import { recheckFor } from "../../lib/trust/rechecks";
 
 type Fp = { fingerprint?: string; pendingFingerprint?: string };
@@ -38,6 +38,31 @@ describe("fingerprints", () => {
     const rewrite = simhash(pageText(PAGE.replace(words(400, "w"), words(400, "z"))));
     expect(distance(base, small)).toBeLessThan(MATERIAL_BITS);
     expect(distance(base, rewrite)).toBeGreaterThanOrEqual(MATERIAL_BITS);
+  });
+});
+
+describe("fetch safety (Neon review)", () => {
+  it("strips unclosed blocks in linear time", () => {
+    const evil = "<!--<script".repeat(200_000);
+    const t = Date.now();
+    pageText(evil);
+    pageText("<script>".repeat(200_000));
+    expect(Date.now() - t).toBeLessThan(2000);
+    expect(pageText("<p>kept</p><script>dropped")).toBe("kept");
+  });
+
+  it("watches only plain public https URLs", () => {
+    expect(isWatchableUrl("https://www.ncsc.gov.uk/guidance/x")).toBe(true);
+    for (const bad of ["http://www.ncsc.gov.uk/", "https://user:pw@example.gov.uk/", "https://127.0.0.1/", "https://[::1]/", "https://localhost/", "https://printer.local/", "https://example.gov.uk/a b", "https://example.gov.uk/`x`", "not a url"]) {
+      expect(isWatchableUrl(bad), bad).toBe(false);
+    }
+  });
+
+  it("refuses private and local addresses", () => {
+    for (const ip of ["10.1.2.3", "127.0.0.1", "169.254.169.254", "172.20.0.1", "192.168.1.1", "100.64.0.1", "0.0.0.0", "::1", "fd00::1", "fe80::1", "::ffff:10.0.0.1"]) {
+      expect(isPrivateAddress(ip), ip).toBe(true);
+    }
+    for (const ip of ["8.8.8.8", "151.101.1.1", "2a00:1450:4009::1"]) expect(isPrivateAddress(ip), ip).toBe(false);
   });
 });
 
@@ -79,7 +104,9 @@ describe("watch run", () => {
     expect(recheckFor("/guides/parcel-texts", changed.rechecks.rechecks)?.raisedOn).toBe("2026-12-09");
     save(root, changed);
 
+    html = PAGE.replace(words(400, "w"), words(400, "planted")).replace("3 December", "5 December").replace("</body>", "<p>Accept cookies</p></body>");
     const again = await runWatch({ root, fetchPage, today: "2026-12-10" });
+    expect(src(again).pendingFingerprint).toBe(st.pendingFingerprint);
     expect(again.rechecks.rechecks).toHaveLength(1);
     expect(again.rechecks.rechecks[0].raisedOn).toBe("2026-12-09");
 

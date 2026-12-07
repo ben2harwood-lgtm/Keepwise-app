@@ -27,12 +27,42 @@ export const MATERIAL_BITS = 10;
 const STATE = "content/watch/state.json";
 const RECHECKS = "content/watch/rechecks.json";
 
+/** Most characters of a page that are fingerprinted, and most bytes read from the network (Neon review). */
+export const MAX_TEXT_CHARS = 2_000_000;
+export const MAX_BYTES = 4 * 1024 * 1024;
+
+/**
+ * Remove comments and script/style/noscript/svg/template blocks with indexOf scans (linear time, no regex
+ * backtracking). An unclosed block drops the rest of the page.
+ */
+export function stripBlocks(html) {
+  const lower = html.toLowerCase();
+  let out = "";
+  let i = 0;
+  const openers = ["<!--", "<script", "<style", "<noscript", "<svg", "<template"];
+  while (i < html.length) {
+    let next = -1;
+    let which = "";
+    for (const o of openers) {
+      const at = lower.indexOf(o, i);
+      if (at !== -1 && (next === -1 || at < next)) { next = at; which = o; }
+    }
+    if (next === -1) { out += html.slice(i); break; }
+    out += `${html.slice(i, next)} `;
+    const close = which === "<!--" ? "-->" : `</${which.slice(1)}`;
+    const end = lower.indexOf(close, next + which.length);
+    if (end === -1) break;
+    const gt = which === "<!--" ? end + 3 : lower.indexOf(">", end);
+    if (gt === -1) break;
+    i = which === "<!--" ? gt : gt + 1;
+  }
+  return out;
+}
+
 /** Readable text of an HTML page: no scripts, styles, tags, entities or digits, whitespace collapsed, lower case. */
 export function pageText(html) {
-  return String(html)
-    .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<!--[\s\S]*?-->/g, " ")
-    .replace(/<[^>]+>/g, " ")
+  return stripBlocks(String(html).slice(0, MAX_TEXT_CHARS))
+    .replace(/<[^>]*>/g, " ")
     .replace(/&[a-z#0-9]+;/gi, " ")
     .replace(/[0-9]+/g, " ")
     .toLowerCase()
@@ -74,7 +104,7 @@ function walk(dir) {
 export function collectSources(root = ROOT) {
   const map = new Map();
   const add = (url, page) => {
-    if (!/^https:\/\//.test(url ?? "")) return;
+    if (!isWatchableUrl(url)) return;
     if (!map.has(url)) map.set(url, new Set());
     map.get(url).add(page);
   };
@@ -106,17 +136,26 @@ function readJson(root, file, fallback) {
  * One watch run. `fetchPage(url)` resolves to { status, html } or throws. Returns the new state, the new rechecks
  * and a report; writes nothing itself.
  */
-export async function runWatch({ root = ROOT, fetchPage, today = new Date().toISOString().slice(0, 10) }) {
+export async function runWatch({ root = ROOT, fetchPage, today = new Date().toISOString().slice(0, 10), concurrency = 5 }) {
   const sources = collectSources(root);
   const state = readJson(root, STATE, { sources: {} });
   const rechecks = readJson(root, RECHECKS, { rechecks: [] });
   const open = new Map(rechecks.rechecks.map((r) => [r.url, r]));
   const report = { checked: 0, baseline: [], changed: [], unreachable: [], unchanged: 0 };
   const next = { sources: {} };
-  for (const [url, pages] of sources) {
+  const entries = [...sources];
+  const pagesFetched = new Map();
+  let cursor = 0;
+  const worker = async () => {
+    while (cursor < entries.length) {
+      const [url] = entries[cursor++];
+      try { pagesFetched.set(url, await fetchPage(url)); } catch (e) { pagesFetched.set(url, { status: 0, error: String(e?.message ?? e) }); }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, entries.length) }, worker));
+  for (const [url, pages] of entries) {
     const before = state.sources[url];
-    let page;
-    try { page = await fetchPage(url); } catch (e) { page = { status: 0, error: String(e?.message ?? e) }; }
+    const page = pagesFetched.get(url);
     report.checked++;
     if (!page || page.status < 200 || page.status >= 300 || !page.html) {
       report.unreachable.push({ url, status: page?.status ?? 0, pages });
@@ -134,7 +173,9 @@ export async function runWatch({ root = ROOT, fetchPage, today = new Date().toIS
       report.changed.push({ url, bits, pages });
       if (!open.has(url)) open.set(url, { url, raisedOn: today, bits, pages, reason: "The official page changed materially since it was last recorded." });
       // Keep the old fingerprint until a person clears the recheck, so the change can't silently become the baseline.
-      next.sources[url] = { ...before, pendingFingerprint: fp };
+      // While a recheck is open, only a further material change moves the pending fingerprint (no weekly churn).
+      const keep = before.pendingFingerprint && distance(before.pendingFingerprint, fp) < MATERIAL_BITS;
+      next.sources[url] = { ...before, pendingFingerprint: keep ? before.pendingFingerprint : fp };
     } else {
       report.unchanged++;
       next.sources[url] = before;
@@ -164,20 +205,80 @@ export function formatReport(report, rechecks) {
     for (const u of report.unreachable) lines.push(`- ${u.url} (HTTP ${u.status || "error"})`);
   }
   lines.push("", `Open rechecks: ${rechecks.rechecks.length}.`);
-  return lines.join("\n");
+  const text = lines.join("\n");
+  return text.length > 60_000 ? `${text.slice(0, 60_000)}\n… (cut; run the watcher for the full list)` : text;
 }
 
+/** https only, no credentials, no IP-literal or local hosts, no whitespace or backticks. */
+export function isWatchableUrl(raw) {
+  if (typeof raw !== "string" || /[\s`]/.test(raw)) return false;
+  let u;
+  try { u = new URL(raw); } catch { return false; }
+  if (u.protocol !== "https:" || u.username || u.password) return false;
+  const host = u.hostname.toLowerCase();
+  if (!host.includes(".") || host.endsWith(".local") || host.endsWith(".internal") || host === "localhost") return false;
+  if (/^[\d.]+$/.test(host) || host.startsWith("[")) return false;
+  return true;
+}
+
+/** A resolved address that must never be fetched: loopback, private, link-local, CGNAT, unspecified, multicast. */
+export function isPrivateAddress(ip) {
+  const v4 = /^(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(ip.replace(/^::ffff:/i, ""));
+  if (v4) {
+    const [a, b] = [Number(v4[1]), Number(v4[2])];
+    return a === 0 || a === 10 || a === 127 || a >= 224 || (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254)
+      || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168);
+  }
+  const v6 = ip.toLowerCase();
+  return v6 === "::" || v6 === "::1" || v6.startsWith("fc") || v6.startsWith("fd") || v6.startsWith("fe8") || v6.startsWith("fe9")
+    || v6.startsWith("fea") || v6.startsWith("feb") || v6.startsWith("ff");
+}
+
+async function publicHost(hostname) {
+  const { lookup } = await import("node:dns/promises");
+  const addrs = await lookup(hostname, { all: true });
+  return addrs.length > 0 && addrs.every((a) => !isPrivateAddress(a.address));
+}
+
+async function readCapped(res) {
+  const reader = res.body?.getReader();
+  if (!reader) return Buffer.alloc(0);
+  const chunks = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > MAX_BYTES) { await reader.cancel(); throw new Error(`larger than ${MAX_BYTES} bytes`); }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks.map((c) => Buffer.from(c)));
+}
+
+/** Fetch with manual redirects: at most 5 hops, each https, public and checked before it is requested. */
 async function realFetch(url) {
-  const res = await fetch(url, {
-    redirect: "follow",
-    headers: { "user-agent": "KeepWiseSourceWatcher/1.0 (+https://github.com/ben2harwood-lgtm/Keepwise-app)", accept: "text/html,*/*" },
-    signal: AbortSignal.timeout(20_000),
-  });
-  const type = res.headers.get("content-type") ?? "";
-  // PDFs and other binaries: fingerprint the bytes' hash words so any change is material.
-  const html = type.includes("html") || type.includes("text") ? await res.text()
-    : createHash("sha256").update(Buffer.from(await res.arrayBuffer())).digest("hex").replace(/(.{4})/g, "w$1 ");
-  return { status: res.status, html };
+  let current = url;
+  for (let hop = 0; hop <= 5; hop++) {
+    if (!isWatchableUrl(current)) throw new Error("redirect to a URL that isn't watchable");
+    if (!(await publicHost(new URL(current).hostname))) throw new Error("host resolves to a private address");
+    const res = await fetch(current, {
+      redirect: "manual",
+      headers: { "user-agent": "KeepWiseSourceWatcher/1.0 (+https://github.com/ben2harwood-lgtm/Keepwise-app)", accept: "text/html,*/*" },
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (res.status >= 300 && res.status < 400 && res.headers.get("location")) {
+      await res.body?.cancel();
+      current = new URL(res.headers.get("location"), current).toString();
+      continue;
+    }
+    const type = (res.headers.get("content-type") ?? "").toLowerCase();
+    const bytes = await readCapped(res);
+    // PDFs and other binaries: fingerprint the bytes' hash words so any change is material.
+    const html = type.includes("html") || type.includes("text") ? bytes.toString("utf8")
+      : createHash("sha256").update(bytes).digest("hex").replace(/(.{4})/g, "w$1 ");
+    return { status: res.status, html };
+  }
+  throw new Error("too many redirects");
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
