@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 import { isLaunchPath } from "../../lib/launch";
 import { describe, expect, it } from "vitest";
 import { sliceReaders } from "../../features/_shell/generated-state";
+import { parseMember } from "../../lib/member/state";
+import { getMemberSchema } from "../../lib/member/content";
 import { ACADEMY_SLICE, ACTIVITY_KEYS, EMPTY_ACADEMY, MAX_ACADEMY_CHARS, doneIn, markActivity, readAcademyProgress } from "../../lib/academy/progress";
 import { TRACKS, TRACK_IDS, activityRoute, findActivity } from "../../lib/academy/tracks";
 import type { Step } from "../../components/course/types";
@@ -47,6 +49,22 @@ describe("academy progress record", () => {
     expect(readAcademyProgress({ version: 1, done: { [key]: { day: today, answer: 2 } } })).toBeNull();
     expect(readAcademyProgress({ version: 2, done: {} })).toBeNull();
     expect(readAcademyProgress(JSON.parse(`{"version":1,"done":{"__proto__":"${today}"}}`))).toBeNull();
+    expect(readAcademyProgress({ version: 1, done: { toString: today } })).toBeNull();
+    expect(readAcademyProgress({ version: 1, done: { [key]: "2026-02-30" } })).toBeNull();
+  });
+
+  it("goes through the member record: valid kept, tampered dropped, cleared when empty", () => {
+    const schema = { ...getMemberSchema(), sliceReaders };
+    const key = ACTIVITY_KEYS[0];
+    const member = (slice: unknown) => parseMember({ version: 2, lessons: {}, tools: {}, practice: {}, slices: { [ACADEMY_SLICE]: slice } }, schema);
+    const valid = member({ version: 1, done: { [key]: today } });
+    expect(valid?.version === 2 && valid.slices[ACADEMY_SLICE]).toEqual({ version: 1, done: { [key]: today } });
+    for (const bad of [{ version: 1, done: { [key]: today }, name: "Sam" }, { version: 1, done: { [key]: "2026-02-30" } }, { version: 1, done: { toString: today } }]) {
+      const read = member(bad);
+      expect(read === null || (read.version === 2 && read.slices[ACADEMY_SLICE] === undefined)).toBe(true);
+    }
+    // After Undo of the only activity the record is empty, and the UI deletes the slice rather than store it.
+    expect(markActivity(markActivity(EMPTY_ACADEMY, key, true, today), key, false, today).done).toEqual({});
   });
 
   it("fits the slice budget with every activity done", () => {

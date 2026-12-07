@@ -106,6 +106,14 @@ try {
     await page.getByText(/Done so far: Ages 11 to 12, 1 of 4/).waitFor();
     await page.getByRole("button", { name: "Undo" }).click();
     await page.getByRole("button", { name: "Mark this activity done" }).waitFor();
+    const afterUndo = JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")));
+    assert.deepEqual(Object.keys(afterUndo), ["household-map"], "Undo of the only activity removes academy progress");
+    // Clear academy progress removes every mark at once.
+    await page.getByRole("button", { name: "Mark this activity done" }).click();
+    await page.getByRole("button", { name: "Clear academy progress" }).click();
+    await page.getByRole("button", { name: "Yes, clear all academy progress" }).click();
+    await page.getByText("Academy progress cleared from this browser.").waitFor();
+    assert.deepEqual(Object.keys(JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")))), ["household-map"]);
     await axe("after");
 
     assert.deepEqual(outside, []);

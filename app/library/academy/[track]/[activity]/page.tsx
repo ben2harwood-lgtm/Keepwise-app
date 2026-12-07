@@ -36,7 +36,7 @@ export default async function ActivityPage({ params }: { params: Promise<{ track
       <section className={styles.glass} aria-labelledby="talk-title">
         <h2 id="talk-title" className={styles.h2}>Talk about it</h2>
         <ul className={styles.steps}>{activity.talk.map((q, i) => <li key={i}>{q}</li>)}</ul>
-        <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>Anyone can skip a question. If something real comes up, stop and talk. Children can call Childline free on 0800 1111.</p>
+        <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>Anyone can skip a question. If something real comes up, stop and talk. Anyone under 19 can call Childline free on 0800 1111.</p>
       </section>
       <div className={styles.noPrint}><ActivityDone baseSchema={getMemberSchema()} track={track.id} activity={activity.id} /></div>
       <PaperActivity title={activity.title} steps={activity.practice} />

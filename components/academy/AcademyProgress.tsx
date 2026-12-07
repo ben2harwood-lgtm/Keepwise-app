@@ -33,7 +33,8 @@ function useAcademy(baseSchema: MemberSchema) {
 
 /** Hub: which tracks fit the household, and how far each has got. */
 export function AcademyStatus({ baseSchema }: { baseSchema: MemberSchema }) {
-  const { ready, progress, map } = useAcademy(baseSchema);
+  const { ready, progress, map, save, message } = useAcademy(baseSchema);
+  const [confirm, setConfirm] = React.useState(false);
   if (!ready) return <p className={styles.small} aria-busy="true">Checking this browser for your progress…</p>;
   const bands = new Set(map?.people.filter((p) => p.role === "child").map((p) => p.ageBand) ?? []);
   const suggested = TRACKS.filter((t) => t.band && bands.has(t.band));
@@ -42,7 +43,15 @@ export function AcademyStatus({ baseSchema }: { baseSchema: MemberSchema }) {
     {suggested.length > 0
       ? <p style={{ margin: 0 }}>From your household map: {suggested.map((t, i) => <React.Fragment key={t.id}>{i ? ", " : ""}<a href={`/library/academy/${t.id}`}>{t.name}</a></React.Fragment>)}, and <a href="/library/academy/adults">For adults</a>.</p>
       : <p style={{ margin: 0 }}>Pick the track for each child’s age. <a href="/library/household">Add children to your household map</a> and we’ll suggest their tracks.</p>}
-    {started.length > 0 && <p style={{ margin: "var(--kw-space-2) 0 0" }}>Done so far: {started.map((t) => `${t.name}, ${doneIn(progress, t.id)} of ${t.activities.length}`).join("; ")}.</p>}
+    {started.length > 0 && <>
+      <p style={{ margin: "var(--kw-space-2) 0 0" }}>Done so far: {started.map((t) => `${t.name}, ${doneIn(progress, t.id)} of ${t.activities.length}`).join("; ")}.</p>
+      <p style={{ margin: "var(--kw-space-2) 0 0" }}>
+        {confirm
+          ? <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { save(() => EMPTY_ACADEMY); setConfirm(false); }}>Yes, clear all academy progress</button>
+          : <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setConfirm(true)}>Clear academy progress</button>}
+      </p>
+    </>}
+    {message && <p role="status" style={{ margin: "var(--kw-space-2) 0 0" }}>{started.length === 0 && message.startsWith("Saved") ? "Academy progress cleared from this browser." : message}</p>}
   </div>;
 }
 

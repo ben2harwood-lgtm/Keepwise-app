@@ -389,7 +389,7 @@ function relativeOnline(context: Context): ProgrammeStep[] {
     why: "Calls that claim to be the bank or the police are a common way people are talked into moving money.",
     steps: [
       "A bank or the police will never ask you to move money to a “safe account”.",
-      "If a call says it’s the bank, hang up and call the number on the back of the card, or 159.",
+      "If a call says it’s the bank, hang up and call the number on the back of the card, or 159, which connects you to many UK banks.",
     ],
     link: { href: "/first-hour", label: "Open the first-hour steps" },
   }, {

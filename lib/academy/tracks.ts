@@ -89,7 +89,7 @@ const AGES_8_10: Activity[] = [{
     ] },
     { kind: "choice", title: "A made-up photo", lead: "Imagine a photo: a child on a front doorstep in school uniform. The school badge is clear, and so is the door number, 14.", options: [
       ok("The badge and the door number are clues", "Yes. Together they could show where someone lives and goes to school."),
-      no("It’s just a nice photo, nothing to see", "It is a nice photo. But the badge and the number are clues a stranger could use."),
+      no("It’s just a nice photo, nothing to see", "It is a nice photo. But the badge and the number show people we don’t know where we live and go to school."),
       hmm("Only the face matters", "Faces matter, but places matter too. Look again at the badge and the door."),
     ] },
     { kind: "choice", title: "What could we do?", lead: "We still want to share the photo with Grandad.", options: [
@@ -229,7 +229,7 @@ const AGES_11_12: Activity[] = [{
   mission: { title: "Location check", steps: [
     "Open the phone’s location or privacy settings together.",
     "Look at which apps can see location, and switch off any that don’t need it.",
-    "Check any map-sharing in Snapchat or similar is set to just me or chosen people.",
+    "Check any map-sharing in messaging or social apps is set to just you or chosen people. Apps like Snapchat are for 13 and over.",
   ], link: { href: "/guides/snapchat-family-center", label: "Open the Snapchat guide" } },
   talk: ["When is sharing where you are helpful?", "When would you want it off?"],
 }, {
@@ -297,7 +297,7 @@ const AGES_13_14: Activity[] = [{
     ] },
     { kind: "choice", title: "Phone gone", lead: "You left your phone on the bus. You’re home. What first?", options: [
       ok("Use a grown-up’s device to find or lock it with Find My or Find Hub", "Yes. Lock it first, then try to find it."),
-      hmm("Wait and hope someone hands it in", "They might. Locking it first means nobody can use it meanwhile."),
+      hmm("Wait and hope someone hands it in", "They might. Turning on remote lock straight away helps keep others out once the phone connects."),
     ] },
     { kind: "choice", title: "Getting back in", lead: "Your accounts want a code sent to the lost phone.", options: [
       ok("Use the backup codes or recovery email you set up", "Yes. That’s why setting them up first matters."),
@@ -378,7 +378,7 @@ const AGES_15_16: Activity[] = [{
     ] },
     { kind: "choice", title: "Already paid", lead: "A friend paid the £30 yesterday and now the post has gone.", options: [
       ok("Tell them to call their bank now and tell an adult", "Yes. The sooner the bank knows, the more it can try."),
-      no("Tell them to keep quiet, it’s only £30", "Telling the bank and an adult can help, and stops it happening again."),
+      no("Tell them to keep quiet, it’s only £30", "Telling the bank and an adult can help, and may stop others being caught too."),
     ] },
     { kind: "say", title: "Say no out loud", prompt: "Teen, say your rule for job offers.", example: ["Example: “If a job wants me to pay first, it’s not a job.”"] },
     end("check your bank app’s security settings together."),
@@ -386,7 +386,7 @@ const AGES_15_16: Activity[] = [{
   mission: { title: "Bank app check", steps: [
     "Open your bank app’s security settings together.",
     "Turn on payment notifications and check the app lock.",
-    "Save the bank’s number from the back of your card, and 159, in your contacts.",
+    "Save the number on the back of your bank card in your contacts, and 159, which connects you to many UK banks if you think it’s a scam.",
   ], link: { href: "/first-hour", label: "Open the first-hour steps" } },
   talk: ["Have you seen job offers like this online?", "What would a real first job ask you for?"],
 }, {
@@ -398,7 +398,7 @@ const AGES_15_16: Activity[] = [{
       "You can check what’s out there and change some of it.",
     ] },
     { kind: "choice", title: "An old post", lead: "You find a public post from when you were 12, with your full name and school.", options: [
-      ok("Delete it or make it private", "Yes. You decide what stays."),
+      ok("Delete it or make it private", "Yes. Tidying your own posts reduces what’s easy to find."),
       hmm("Leave it, nobody looks at old posts", "Some people do. It takes a minute to change."),
     ] },
     { kind: "choice", title: "A tag", lead: "A friend tagged you in a photo you don’t like.", options: [
@@ -490,7 +490,7 @@ const AGES_17_18: Activity[] = [{
   mission: { title: "Payment set-up", steps: [
     "Turn on instant payment notifications in your bank app.",
     "Check the daily transfer limit and lower it if you can.",
-    "Save 159 in your contacts.",
+    "Save 159 in your contacts. It connects you to many UK banks if you think a call or message is a scam.",
   ], link: { href: "/first-hour", label: "Open the first-hour steps" } },
   talk: ["What would you do if you paid a scammer?", "Who would you call first?"],
 }, {
@@ -503,9 +503,9 @@ const AGES_17_18: Activity[] = [{
     ] },
     { kind: "choice", title: "A post", cards: [{ from: "Social post (made up)", text: "2x tickets, can't go anymore 😭 face value, bank transfer only, first to DM" }], options: [
       no("DM fast before someone else does", "First-to-DM and bank-transfer-only are pressure and no protection."),
-      ok("Use the event’s official resale instead", "Yes. It costs the same and you get real tickets."),
+      ok("Use the event’s official resale instead", "Yes. Official resale cancels the old ticket and issues a valid one to you, even if there’s a small fee."),
     ] },
-    { kind: "say", title: "Explain the risk", prompt: "Explain to the adult why “bank transfer only” is a warning sign.", example: ["Example: “If it goes wrong, there’s no way to get the money back.”"] },
+    { kind: "say", title: "Explain the risk", prompt: "Explain to the adult why “bank transfer only” is a warning sign.", example: ["Example: “If it’s a scam, a bank transfer is much harder to get back than paying by card or through official resale. Even so, I’d call my bank straight away.”"] },
     end("find the official resale for one event you’d go to."),
   ],
   mission: { title: "Know the official route", steps: [
@@ -527,7 +527,7 @@ const AGES_17_18: Activity[] = [{
       hmm("Leave it, it’s fine", "It might be. But if they change number, you could be locked out."),
     ] },
     { kind: "choice", title: "Shared house Wi-Fi", lead: "Your new house has the router’s default password on a sticker.", options: [
-      ok("Change the Wi-Fi and router passwords together", "Yes. Default passwords are easy to find."),
+      ok("Change the Wi-Fi and router passwords together", "Yes. Previous tenants or visitors who saw the sticker could still have it."),
       no("Leave it, it works", "Everyone who saw the sticker can use it."),
     ] },
     { kind: "say", title: "Your handover", prompt: "Say which accounts you’ll move to your own details.", example: ["Example: “My phone account, my email recovery, and my bank app.”"] },
@@ -641,8 +641,8 @@ const ADULTS: Activity[] = [{
       "They stay more confident, and less exposed to scams, when they can do things themselves and know the callback rule.",
     ] },
     { kind: "choice", title: "Passwords", lead: "Your mum offers to give you all her passwords “just in case”.", options: [
-      ok("Set you up as a recovery contact instead", "Yes. You can help her get back in without holding her passwords."),
-      hmm("Take them on a piece of paper", "Some families do. A recovery contact keeps her in charge."),
+      ok("Set you up as an Apple Recovery Contact, or agree recovery details together", "Yes. An Apple Recovery Contact helps her get back in without seeing her account. On other accounts, a recovery email or phone can reset the password, so agree together whose it is."),
+      hmm("Take them on a piece of paper", "Some families do. A way back in that she chose keeps her in charge."),
     ] },
     { kind: "say", title: "Your role", prompt: "Say how you’d describe your role to them.", example: ["Example: “I’m here to show you, and you can always call me before you pay or share anything.”"] },
     end("use the relative-going-online programme together."),
