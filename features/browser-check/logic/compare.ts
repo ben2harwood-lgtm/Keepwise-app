@@ -2,12 +2,16 @@ import type { SiteOutcome } from "./classify";
 import type { Category } from "./sites";
 import type { SavedRun } from "./history";
 
+export type Pattern = "both-filtered" | "home-only" | "mobile-only" | "neither";
+
 export type NetworkComparison =
   | { readonly kind: "needs-run"; readonly missing: readonly ("home-wifi" | "mobile-data")[] }
   | { readonly kind: "needs-clear-result"; readonly category: Category }
   | {
-      readonly kind: "both-filtered" | "home-only" | "mobile-only" | "neither";
+      readonly kind: Pattern;
       readonly category: Category;
+      /** The other test site's pattern, when it was read clearly on both networks and differs. */
+      readonly otherCategory: { readonly category: Category; readonly kind: Pattern } | null;
       readonly home: SavedRun;
       readonly mobile: SavedRun;
     };
@@ -34,8 +38,13 @@ export function compareNetworks(runs: readonly SavedRun[]): NetworkComparison {
   }
   const category = (["malware", "adult"] as const).find((name) => clear(home.sites[name]) && clear(mobile.sites[name]));
   if (!category) return { kind: "needs-clear-result", category: "malware" };
-  const atHome = home.sites[category] === "blocked";
-  const onMobile = mobile.sites[category] === "blocked";
-  const kind = atHome && onMobile ? "both-filtered" : atHome ? "home-only" : onMobile ? "mobile-only" : "neither";
-  return { kind, category, home, mobile };
+  const pattern = (name: Category): Pattern => {
+    const atHome = home.sites[name] === "blocked";
+    const onMobile = mobile.sites[name] === "blocked";
+    return atHome && onMobile ? "both-filtered" : atHome ? "home-only" : onMobile ? "mobile-only" : "neither";
+  };
+  const kind = pattern(category);
+  const other: Category = category === "malware" ? "adult" : "malware";
+  const otherKind = clear(home.sites[other]) && clear(mobile.sites[other]) ? pattern(other) : null;
+  return { kind, category, home, mobile, otherCategory: otherKind && otherKind !== kind ? { category: other, kind: otherKind } : null };
 }

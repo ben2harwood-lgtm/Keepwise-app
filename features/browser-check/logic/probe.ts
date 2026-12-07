@@ -37,16 +37,35 @@ export function browserImageLoader(now: () => number = () => performance.now()):
   });
 }
 
-/** Asks KeepWise's server whether it can reach the same test images right now. Any problem reads as unknown. */
-export function serverReference(fetcher: typeof fetch = fetch): FetchReference {
+/** The browser waits at most this long for the server reference, body included. */
+export const REFERENCE_DEADLINE_MS = 6_000;
+
+/** Asks KeepWise's server whether it can reach the same test images right now. Any problem, or no answer within
+ * the deadline, reads as unknown, so a stalled request can never hold the check on "Checking". */
+export function serverReference(fetcher: typeof fetch = fetch, deadlineMs = REFERENCE_DEADLINE_MS): FetchReference {
   return async () => {
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const deadline = new Promise<Record<Category, Reference>>((resolve) => {
+      timer = setTimeout(() => {
+        controller.abort();
+        resolve(unknownReference());
+      }, deadlineMs);
+    });
+    const ask = (async () => {
+      try {
+        const response = await fetcher(REFERENCE_PATH, { cache: "no-store", credentials: "omit", signal: controller.signal });
+        if (!response.ok) return unknownReference();
+        const body: unknown = await response.json();
+        return parseReference(body);
+      } catch {
+        return unknownReference();
+      }
+    })();
     try {
-      const response = await fetcher(REFERENCE_PATH, { cache: "no-store", credentials: "omit" });
-      if (!response.ok) return unknownReference();
-      const body: unknown = await response.json();
-      return parseReference(body);
-    } catch {
-      return unknownReference();
+      return await Promise.race([ask, deadline]);
+    } finally {
+      clearTimeout(timer);
     }
   };
 }

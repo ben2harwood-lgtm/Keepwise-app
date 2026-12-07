@@ -120,6 +120,15 @@ describe("home network check", () => {
     expect(compareNetworks(runs)).toMatchObject({ kind: "home-only", category: "adult" });
   });
 
+  it("never lets one site's result stand for the other", () => {
+    const runs = [run("home-wifi", "2026-12-07T10:00:00Z", "reached", "blocked"), run("mobile-data", "2026-12-07T10:05:00Z", "reached", "reached")];
+    const result = compareNetworks(runs);
+    expect(result).toMatchObject({ kind: "neither", category: "malware", otherCategory: { category: "adult", kind: "home-only" } });
+    const text = comparisonText(result);
+    expect(text.title).toBe("Cloudflare's malware test site: not blocked on either network");
+    expect(text.body).toContain("Cloudflare's adult-content test site gave a different result: blocked on home Wi-Fi only.");
+  });
+
   it("asks for a rerun when neither site was read clearly on both", () => {
     const runs = [run("home-wifi", "2026-12-07T10:00:00Z", "could-not-verify"), run("mobile-data", "2026-12-07T10:05:00Z", "blocked")];
     expect(compareNetworks(runs)).toEqual({ kind: "needs-clear-result", category: "malware" });
@@ -127,8 +136,9 @@ describe("home network check", () => {
 
   it("words every comparison as a likely cause, never an observed setting", () => {
     for (const kind of ["both-filtered", "home-only", "mobile-only"] as const) {
-      const text = comparisonText({ kind, category: "malware", home: run("home-wifi", "2026-12-07T10:00:00Z", "blocked"), mobile: run("mobile-data", "2026-12-07T10:00:00Z", "blocked") });
+      const text = comparisonText({ kind, category: "malware", otherCategory: null, home: run("home-wifi", "2026-12-07T10:00:00Z", "blocked"), mobile: run("mobile-data", "2026-12-07T10:00:00Z", "blocked") });
       expect(text.body).toMatch(/probably/);
+      expect(text.title).toMatch(/^Cloudflare's malware test site: /);
       expect(`${text.title} ${text.body}`).not.toMatch(/\b(safe|protected|guarantee|verified|confirmed)\b/i);
     }
   });
@@ -204,6 +214,17 @@ describe("running the check", () => {
     expect(testImageUrl("adult", "t", 1)).toBe("https://nudity.testcategory.com/static/gateway-logo.svg?kw=t-1");
   });
 
+  it("gives up on a stalled server reference and reads it as unknown", async () => {
+    vi.useFakeTimers();
+    let signal: AbortSignal | undefined;
+    const stalled = serverReference(((_url: string, init?: RequestInit) => { signal = init?.signal ?? undefined; return new Promise(() => undefined); }) as typeof fetch, 1_000);
+    const pending = stalled();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(await pending).toEqual({ malware: "unknown", adult: "unknown" });
+    expect(signal?.aborted).toBe(true);
+    vi.useRealTimers();
+  });
+
   it("reads the server reference defensively", async () => {
     expect(parseReference({ malware: "up", adult: "maybe" })).toEqual({ malware: "up", adult: "unknown" });
     expect(parseReference(null)).toEqual({ malware: "unknown", adult: "unknown" });
@@ -217,7 +238,7 @@ describe("running the check", () => {
       return Response.json({ malware: "up", adult: "down" });
     }) as typeof fetch);
     expect(await ok()).toEqual({ malware: "up", adult: "down" });
-    expect(calls).toEqual([["/api/set-up-check/reference", { cache: "no-store", credentials: "omit" }]]);
+    expect(calls).toEqual([["/api/set-up-check/reference", expect.objectContaining({ cache: "no-store", credentials: "omit" })]]);
   });
 });
 

@@ -1,5 +1,5 @@
 import type { CheckDecision, Headline, SiteReason } from "../logic/classify";
-import type { NetworkComparison } from "../logic/compare";
+import type { NetworkComparison, Pattern } from "../logic/compare";
 import type { SavedRun } from "../logic/history";
 import { NETWORKS, TEST_SITES, type Category, type Expectation, type NetworkLabel } from "../logic/sites";
 
@@ -70,6 +70,33 @@ export function runSummary(run: SavedRun): string {
   return `${NETWORKS[run.network]}, ${run.browser}, ${dated(run.at)}: ${headlines[run.headline]}`;
 }
 
+const patternText: Record<Pattern, { title: string; body: string }> = {
+  "both-filtered": {
+    title: "blocked on home Wi-Fi and on mobile data",
+    body: "The filter is probably set on this phone itself, so it goes with the phone. It's also possible that both networks filter.",
+  },
+  "home-only": {
+    title: "blocked on home Wi-Fi only",
+    body: "Your router or broadband is probably doing the filtering. On mobile data, this phone reached it. To cover mobile data too, set the filter on the phone (see \"Set the filter up\").",
+  },
+  "mobile-only": {
+    title: "blocked on mobile data only",
+    body: "Your mobile network, or a phone setting that only applies to mobile data, is probably doing it. On home Wi-Fi, this phone reached it.",
+  },
+  neither: {
+    title: "not blocked on either network",
+    body: "If you use a different filter, check it in its own app or account page.",
+  },
+};
+
+const shortPattern: Record<Pattern, string> = {
+  "both-filtered": "blocked on both networks",
+  "home-only": "blocked on home Wi-Fi only",
+  "mobile-only": "blocked on mobile data only",
+  neither: "not blocked on either network",
+};
+
+/** Every claim names the test site it compares, so one site's result is never stated as the whole filter's. */
 export function comparisonText(comparison: NetworkComparison): { title: string; body: string } {
   switch (comparison.kind) {
     case "needs-run":
@@ -82,25 +109,12 @@ export function comparisonText(comparison: NetworkComparison): { title: string; 
         title: "One run couldn't be read clearly",
         body: "Run the check again on the network whose result reads \"Couldn't verify\".",
       };
-    case "both-filtered":
-      return {
-        title: "Filtered on home Wi-Fi and on mobile data",
-        body: "The filter is probably set on this phone itself, so it goes with the phone. It's also possible that both networks filter.",
-      };
-    case "home-only":
-      return {
-        title: "Filtered on home Wi-Fi only",
-        body: "Your router or broadband is probably doing the filtering. On mobile data, this phone wasn't filtered for the test sites. To cover mobile data too, set the filter on the phone (see \"Set the filter up\").",
-      };
-    case "mobile-only":
-      return {
-        title: "Filtered on mobile data only",
-        body: "Your mobile network, or a phone setting that only applies to mobile data, is probably doing it. Home Wi-Fi wasn't filtered for the test sites.",
-      };
-    case "neither":
-      return {
-        title: "No block observed on either network",
-        body: "Neither network blocked Cloudflare's test sites in this browser. If you use a different filter, check it in its own app or account page.",
-      };
+    default: {
+      const text = patternText[comparison.kind];
+      const other = comparison.otherCategory
+        ? ` ${siteNames[comparison.otherCategory.category]} gave a different result: ${shortPattern[comparison.otherCategory.kind]}.`
+        : "";
+      return { title: `${siteNames[comparison.category]}: ${text.title}`, body: `${text.body}${other}` };
+    }
   }
 }
