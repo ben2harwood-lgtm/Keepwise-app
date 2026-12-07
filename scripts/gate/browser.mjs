@@ -20,6 +20,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
 import { CONFIG, ROOT } from "./routes.mjs";
+import { memberCookie, SESSION_COOKIE } from "./member.mjs";
 
 const args = process.argv.slice(2);
 const arg = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback; };
@@ -38,9 +39,21 @@ async function launch() {
   return chromium.launch({ executablePath, args: ["--no-sandbox"] });
 }
 
+/** Member routes (config.json member) are checked signed in as the gate's made-up paid member (member.mjs). */
+const memberInfo = arg("--member") ? JSON.parse(readFileSync(arg("--member"), "utf8")) : null;
+export const isMemberRoute = (route, config = CONFIG) =>
+  config.member.routes.some((p) => route === p || route.startsWith(`${p}/`));
+const withQuery = (route) => route + (CONFIG.member.query[route] ?? "").replace("{purchase}", encodeURIComponent(memberInfo?.purchase ?? ""));
+/** A fresh session for each route and server, so none runs out during a long run. */
+const sessionFor = (server) => memberCookie({ server, outboxUrl: memberInfo.outboxUrl });
+async function signedIn(ctx, url, cookie) {
+  if (cookie) await ctx.addCookies([{ name: SESSION_COOKIE, value: cookie, url: new URL(url).origin, httpOnly: true, secure: true, sameSite: "Lax" }]);
+}
+
 /** Compressed bytes of JavaScript a route loads on first view at 375px. */
-async function jsBytes(browser, url) {
+async function jsBytes(browser, url, cookie) {
   const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
+  await signedIn(ctx, url, cookie);
   const page = await ctx.newPage();
   const responses = [];
   page.on("response", (r) => { if (r.request().resourceType() === "script") responses.push(r); });
@@ -80,7 +93,7 @@ function layoutProblems() {
   return problems;
 }
 
-async function viewChecks(browser, base, route, outDir, axeSource) {
+async function viewChecks(browser, base, route, outDir, axeSource, cookie) {
   const results = [];
   for (const view of CONFIG.views) {
     const ctx = await browser.newContext({
@@ -89,11 +102,15 @@ async function viewChecks(browser, base, route, outDir, axeSource) {
       colorScheme: view.scheme,
       reducedMotion: "reduce",
     });
+    await signedIn(ctx, base, cookie);
     const page = await ctx.newPage();
     const consoleErrors = [];
     page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text().slice(0, 200)); });
-    const res = await page.goto(base + route, { waitUntil: "networkidle", timeout: 60_000 });
-    const status = res?.status() ?? 0;
+    const res = await page.goto(base + withQuery(route), { waitUntil: "networkidle", timeout: 60_000 });
+    let status = res?.status() ?? 0;
+    // A member page that sends the browser elsewhere (sign-in, pricing) means the member session was refused.
+    const landed = new URL(page.url()).pathname;
+    if (cookie && landed !== route) status = 401;
     await page.evaluate(() => document.fonts?.ready);
     const shot = `screens/${slug(route)}__${view.id}.png`;
     await page.screenshot({ path: join(outDir, shot), fullPage: true });
@@ -107,13 +124,13 @@ async function viewChecks(browser, base, route, outDir, axeSource) {
         axe.run(document, { resultTypes: ["violations"], runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] } }));
       axe = run.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length, target: v.nodes[0]?.target?.join(" ") }));
     }
-    results.push({ view: view.id, status, screenshot: shot, layout, axe, consoleErrors, noindex });
+    results.push({ view: view.id, status, landed, screenshot: shot, layout, axe, consoleErrors, noindex });
     await ctx.close();
   }
   return results;
 }
 
-async function lighthouseRun(url, { noindex = false } = {}) {
+async function lighthouseRun(url, { noindex = false, cookie } = {}) {
   const { default: lighthouse } = await importTool("lighthouse");
   const chromeLauncher = await importTool("chrome-launcher");
   const chrome = await chromeLauncher.launch({
@@ -126,6 +143,7 @@ async function lighthouseRun(url, { noindex = false } = {}) {
       logLevel: "error",
       output: "json",
       onlyCategories: ["performance", "accessibility", "best-practices", "seo"],
+      ...(cookie ? { extraHeaders: { Cookie: `${SESSION_COOKIE}=${cookie}` } } : {}),
       // A page that asks not to be indexed (sign-in, for example) isn't marked down for it.
       ...(noindex ? { skipAudits: ["is-crawlable"] } : {}),
     });
@@ -169,15 +187,15 @@ async function lighthouseBest(url, opts) {
 }
 
 /** Problems for a route on the base build (views without screenshots kept, plus Lighthouse). */
-async function checkBase(browser, baseUrl, route, outDir, axeSource) {
+async function checkBase(browser, baseUrl, route, outDir, axeSource, cookie) {
   const problems = [];
-  const views = await viewChecks(browser, baseUrl, route, join(outDir, "base"), axeSource);
+  const views = await viewChecks(browser, baseUrl, route, join(outDir, "base"), axeSource, cookie);
   for (const v of views) {
     if (v.status >= 400) return { problems: [] }; // new route: nothing to compare with, so everything counts
     for (const l of v.layout) problems.push(`${v.view}: ${l}`);
     for (const a of v.axe ?? []) if (T.axeFailImpacts.includes(a.impact)) problems.push(`${v.view}: axe ${a.impact} ${a.id} (${a.nodes}x) ${a.help}${a.target ? ` at ${a.target}` : ""}`);
   }
-  if (!flag("--no-lighthouse")) problems.push(...(await lighthouseBest(baseUrl + route, { noindex: views.some((v) => v.noindex) })).problems);
+  if (!flag("--no-lighthouse")) problems.push(...(await lighthouseBest(baseUrl + withQuery(route), { noindex: views.some((v) => v.noindex), cookie })).problems);
   return { problems };
 }
 
@@ -208,7 +226,9 @@ export function isWorse(problem, baseProblems) {
 
 async function main() {
   const base = arg("--url", "http://localhost:3100").replace(/\/$/, "");
-  const baseUrl = arg("--base-url");
+  let baseUrl = arg("--base-url");
+  const memberUrl = arg("--member-url", "http://localhost:3101").replace(/\/$/, "");
+  const baseMemberUrl = arg("--base-member-url")?.replace(/\/$/, "");
   const routes = (arg("--routes", "") || "").split(",").map((s) => s.trim()).filter(Boolean);
   const indirect = new Set((arg("--indirect", "") || "").split(",").map((s) => s.trim()).filter(Boolean));
   const outDir = join(ROOT, arg("--out", "gate-out"));
@@ -217,14 +237,27 @@ async function main() {
   const browser = await launch();
   const axeSource = flag("--js-only") ? "" : readFileSync(requireTool.resolve("axe-core/axe.min.js"), "utf8");
   const report = { generatedAt: new Date().toISOString(), url: base, thresholds: T, routes: [] };
+  const plainBase = base; const plainBaseUrl = baseUrl;
   for (const route of routes) {
     process.stderr.write(`gate: ${route}\n`);
     const entry = { route, problems: [], warnings: [] };
+    const member = isMemberRoute(route);
+    let cookie = null; let baseCookie = null; let base = plainBase; baseUrl = plainBaseUrl;
+    if (member) {
+      entry.member = true;
+      if (!memberInfo) {
+        entry.problems.push("member page: run with --member (the test member, scripts/gate/member.mjs) to check it signed in");
+        entry.pass = false; report.routes.push(entry); continue;
+      }
+      base = memberUrl; cookie = await sessionFor(memberUrl);
+      baseUrl = baseMemberUrl;
+      if (baseUrl) { try { baseCookie = await sessionFor(baseUrl); } catch (e) { entry.warnings.push(`base member sign-in failed, so nothing to compare with: ${e.message}`); baseUrl = undefined; } }
+    }
     const kb = (bytes) => (bytes === null ? null : Math.round(bytes / 1024));
-    entry.jsKb = kb(await jsBytes(browser, base + route)) ?? 0;
+    entry.jsKb = kb(await jsBytes(browser, base + withQuery(route), cookie)) ?? 0;
     if (baseUrl) {
       try {
-        entry.baseJsKb = kb(await jsBytes(browser, baseUrl + route));
+        entry.baseJsKb = kb(await jsBytes(browser, baseUrl + withQuery(route), baseCookie));
       } catch { entry.baseJsKb = null; }
       // A new route is compared with the base build's front page, i.e. the framework JavaScript every page loads.
       if (entry.baseJsKb === null) entry.baseRef = "/";
@@ -233,10 +266,11 @@ async function main() {
       if (added > T.jsAddedKb) entry.problems.push(`adds ${added} KB of JavaScript over ${entry.baseRef ? "the base front page" : "the base build"} (budget ${T.jsAddedKb} KB)`);
     }
     if (!flag("--js-only")) {
-      entry.views = await viewChecks(browser, base, route, outDir, axeSource);
+      entry.views = await viewChecks(browser, base, route, outDir, axeSource, cookie);
       entry.mode = indirect.has(route) && baseUrl ? "no-worse" : "full";
       for (const v of entry.views) {
-        if (v.status >= 400) entry.problems.push(`${v.view}: HTTP ${v.status}`);
+        if (v.status === 401) entry.problems.push(`${v.view}: the member session was refused (landed on ${v.landed})`);
+        else if (v.status >= 400) entry.problems.push(`${v.view}: HTTP ${v.status}`);
         for (const l of v.layout) entry.problems.push(`${v.view}: ${l}`);
         for (const a of v.axe ?? []) {
           const line = `${v.view}: axe ${a.impact} ${a.id} (${a.nodes}x) ${a.help}${a.target ? ` at ${a.target}` : ""}`;
@@ -244,16 +278,17 @@ async function main() {
         }
         for (const c of v.consoleErrors) entry.warnings.push(`${v.view}: console error ${c}`);
       }
-      if (!flag("--no-lighthouse")) {
+      // A page that only answers with an error has nothing to score (and Lighthouse can stall on it).
+      if (!flag("--no-lighthouse") && entry.views.some((v) => v.status < 400)) {
         entry.noindex = entry.views.some((v) => v.noindex);
-        entry.lighthouse = await lighthouseBest(base + route, { noindex: entry.noindex });
+        entry.lighthouse = await lighthouseBest(base + withQuery(route), { noindex: entry.noindex, cookie });
         entry.problems.push(...entry.lighthouse.problems);
         for (const a of entry.lighthouse.failingAudits) entry.warnings.push(`Lighthouse audit: ${a}`);
       }
     }
     if (entry.mode === "no-worse") {
       // Reached only through shared code: hold it to "no worse than the base branch". Its own PR brings it to the bar.
-      const baseEntry = await checkBase(browser, baseUrl, route, outDir, axeSource);
+      const baseEntry = await checkBase(browser, baseUrl, route, outDir, axeSource, baseCookie);
       entry.baseProblems = baseEntry.problems;
       const kept = entry.problems.filter((p) => isWorse(p, baseEntry.problems));
       for (const p of entry.problems) if (!kept.includes(p)) entry.warnings.unshift(`already on the base branch: ${p}`);

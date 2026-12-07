@@ -128,8 +128,24 @@ jobs:
           if [ "$HAS_BASE" = "true" ]; then (cd ../base && npx next start -p 3200 > ../base-server.log 2>&1 &); base_arg="--base-url http://localhost:3200"; fi
           for i in $(seq 1 60); do curl -sf http://localhost:3100/ >/dev/null && break; sleep 1; done
           if [ -n "$base_arg" ]; then for i in $(seq 1 60); do curl -sf http://localhost:3200/ >/dev/null && break; sleep 1; done; fi
+          # Member pages (/account, /library/*): sign in as the made-up paid test member (scripts/gate/member.mjs).
+          # Same builds, second servers on 3101 (this change) and 3201 (base), pointed at the local test stack.
+          member_arg=""
+          if node -e 'const c=require("./scripts/gate/config.json"); process.exit(process.env.ROUTES.split(",").some((r)=>c.member.routes.some((p)=>r===p||r.startsWith(p+"/")))?0:1)'; then
+            node scripts/gate/member.mjs up --out gate-out/member > member-stack.log 2>&1 &
+            for i in $(seq 1 120); do [ -f gate-out/member/member.env ] && break; sleep 1; done
+            ( set -a; . gate-out/member/member.env; set +a; APP_URL=https://localhost:3101 npx next start -p 3101 > member-server.log 2>&1 & )
+            for i in $(seq 1 60); do curl -sf http://localhost:3101/ >/dev/null && break; sleep 1; done
+            node scripts/gate/member.mjs pay --out gate-out/member --server http://localhost:3101
+            member_arg="--member gate-out/member/member.json --member-url http://localhost:3101"
+            if [ -n "$base_arg" ]; then
+              ( cd ../base && set -a && . "$GITHUB_WORKSPACE/gate-out/member/member.env" && set +a && APP_URL=https://localhost:3201 npx next start -p 3201 > ../base-member-server.log 2>&1 & )
+              for i in $(seq 1 60); do curl -sf http://localhost:3201/ >/dev/null && break; sleep 1; done
+              member_arg="$member_arg --base-member-url http://localhost:3201"
+            fi
+          fi
           set +e
-          node scripts/gate/browser.mjs --url http://localhost:3100 --routes "$ROUTES" --indirect "$INDIRECT" --out gate-out $base_arg
+          node scripts/gate/browser.mjs --url http://localhost:3100 --routes "$ROUTES" --indirect "$INDIRECT" --out gate-out $base_arg $member_arg
           status=$?
           set -e
           cat gate-out/report.md >> "$GITHUB_STEP_SUMMARY"

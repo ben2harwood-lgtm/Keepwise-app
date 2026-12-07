@@ -17,12 +17,22 @@
   ],
   "dynamicSamples": {
     "/checkout/[tier]": ["/checkout/system"],
-    "/apps/[slug]": ["/apps/roblox", "/apps/whatsapp"]
+    "/apps/[slug]": ["/apps/roblox", "/apps/whatsapp"],
+    "/library/age/[band]": ["/library/age/11-12"],
+    "/library/courses/[slug]": ["/library/courses/their-first-phone"],
+    "/library/platforms/[slug]": ["/library/platforms/roblox"],
+    "/library/playbooks/[slug]": ["/library/playbooks/ai-companions"],
+    "/library/practice/[slug]": ["/library/practice/phone-before-box"],
+    "/library/tools/[slug]": ["/library/tools/household-plan"],
+    "/library/x/[feature]": ["/library/x/ai-at-home"]
+  },
+  "member": {
+    "$comment": "Checked as the gate's made-up paid member (scripts/gate/member.mjs): the local test stack behind a TLS proxy, the real sign-in, a made-up payment. A route matches a prefix exactly or below it. {purchase} is that member's purchase id.",
+    "routes": ["/account", "/library"],
+    "query": { "/account/receipt": "?purchase={purchase}" }
   },
   "notYetGated": {
     "$comment": "A key ending in / skips only the pages below it.",
-    "/account": "Member screens need a signed-in member. A production-safe test member is a Tier 2 change to lib/access.ts (Team 2).",
-    "/library/": "Member library pages need a signed-in member (same follow-up as /account). The /library front page itself is gated.",
     "/admin": "Internal admin screen, not public.",
     "/skins": "Design prototypes, not public."
   },
