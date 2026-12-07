@@ -96,20 +96,22 @@ governed by the law of England and Wales. [Confirm if the seller is based elsewh
 
 ## Privacy notice, in plain English
 
-**Who is responsible.** [LEGAL NAME], [ADDRESS], [EMAIL]. ICO registration: [ICO NUMBER].
+**Who is responsible.** [LEGAL NAME], [ADDRESS]. ICO registration: [ICO NUMBER]. For anything about your information, email [EMAIL].
 
 **What we hold about you (the adult).**
 - Your email address, so you can sign in.
 - When your account was made and when you last signed in.
-- Your purchase: the amount, the date, the payment provider's reference and whether it was refunded.
+- Your purchase and membership: each payment's amount and date, the payment provider's reference, whether it was refunded, your renewal date and whether renewal is switched off.
 - That you ticked "I am an adult signing in to my own account".
-- Ordinary technical records [HOSTING PROVIDER] keeps for security when a page is opened, such as the time of a request and the internet address it came from. We do not keep our own copy.
+- Ordinary technical details [HOSTING PROVIDER] handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks. We have not switched on request logs or log exports for this site, so we keep no copy.
+
+**What we get from Stripe.** When you pay, renew, cancel or get a refund, Stripe tells us the amount, the date, the status and its reference. Stripe holds your card details; we never see them.
 
 **What stays on your device.** Your answers to the questions (age band, phones and apps), your plan, your progress in
 the library, which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to
 us and we cannot see them. Clearing this site's data in your browser removes them.
 
-**What we never ask for or hold.** A child's name, date of birth, school, photos, messages or account names.
+**What we never collect about a child.** A child's name, date of birth, school, photos, messages or account names. The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them.
 
 **Emails we send.** Sign-in codes and, rarely, a message about an important change to your account, our terms or this notice. Your payment receipt is emailed by Stripe. We send no marketing emails.
 
@@ -122,13 +124,17 @@ tax rules require (legal obligation). To keep the site secure (legitimate intere
 
 **Who else handles it for us.** Stripe (payments). [HOSTING PROVIDER] (runs the site). [DATABASE AND SIGN-IN PROVIDER]
 (holds your account and sends the sign-in email, through [EMAIL SENDER]). Some of these companies process data outside
-the UK under the standard safeguards. [Confirm each provider's name and location once Ben has chosen them.]
+the UK, including in the United States. Where they do, we rely on UK adequacy regulations (for example the UK Extension
+to the EU-US Data Privacy Framework, for companies signed up to it) or on the UK International Data Transfer Addendum to the
+standard contractual clauses. Email [EMAIL] for details or a copy. [Confirm each provider's name and location once Ben has chosen them.]
 
 **How long we keep it.** Your account: until you ask us to delete it, or 24 months after your membership ends. Payment
-records: six years, as tax rules require, even if you delete your account. Security records: [HOSTING PROVIDER] keeps them
-only as long as it needs them to run and protect the site, under its contract with us. [Confirm periods.]
+records: six years, as tax rules require, even if you delete your account. Technical details of a request: [HOSTING PROVIDER] keeps
+them only as long as it needs them to deliver pages and stop attacks, and then deletes them, under its data processing
+terms with us. If we ever switch on request logs, we will update this notice first and keep them for no more than 7 days. [Confirm periods.]
 
-**Your rights.** You can ask to see, correct or delete what we hold, and to object to how we use it. Your account page
+**Your rights.** You can ask to see, correct or delete what we hold, to restrict or object to how we use it, and to get a copy
+to take elsewhere. Your account page
 lets you download your email address and purchase details. You can complain to the Information Commissioner's Office
 (ico.org.uk) if you are unhappy with how we handle it. Email [EMAIL].
 
@@ -137,14 +143,14 @@ course and the guides without an account. This part is written for you.
 - We don't ask who you are, and we never collect your name, age, school, where you live, photos or messages.
 - When you play a session, your answers stay on the screen. They are gone when you close the page. We don't save them or send them anywhere.
 - If you press "Mark session finished on this device", this device remembers which sessions are done and on what day. Nothing else. "Forget progress on this device" wipes it.
-- The certificate has an optional box for names, if your family wants them printed on it. They stay on your screen and are only used to print it. We don't keep them or send them anywhere. A printed or saved copy stays with your family.
+- You can leave the certificate blank. If you type names, they stay on this page. We don't keep them or send them anywhere. Anyone with access to the PDF or printer may see them.
 - Read aloud only uses a voice that is built into your device. If your device doesn't have one, the button is hidden.
-- Like every website, the company that runs our site, [HOSTING PROVIDER], sees your device's internet address when a page opens. It uses this to keep the site running and to stop attacks. It doesn't tell us who you are.
+- Like every website, the company that runs our site, [HOSTING PROVIDER], sees your device's internet address when a page opens. It uses this to send you the page and to stop attacks. We have not switched on any request logs, so we don't keep these addresses.
 - You have the same rights over your information as adults do. To ask us anything about it, you or an adult you trust can email [EMAIL].
 - If something in a session worries you, stop and tell an adult you trust. You can also talk to Childline for free on 0800 1111.
 
 **Changes to this notice.** If we change what we hold or why, we will update this page before the change happens. If we
-want to use your information for anything new, we will email you before we start.
+want to use your information for anything new, we will also email everyone with an account before we start.
 
 ## Before this is published
 
