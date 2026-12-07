@@ -47,7 +47,7 @@ const steps: Step[] = [
     items: [
       { name: "Set-up guides, sourced and dated", status: "now", href: "/guides" },
       { name: "Scam radar for your household", status: "planned" },
-      { name: "Quarterly family check-in", status: "planned" },
+      { name: "Quarterly family check-in", status: "now", href: "/library/household" },
       { name: "Course: AI, Fakes and What to Trust", status: "planned", when: "Course planned for February" },
     ],
   },
