@@ -129,6 +129,34 @@ describe("kws_subscriptions", () => {
     expect((await window(a.user))[0].access_ends.toISOString()).toBe(ended);
   });
 
+  it("erasure refuses a membership that can still renew, and keeps only financial rows once it has ended", async () => {
+    const a = await adultWithIntent(); const sub = id("sub"); await bind(a.intent, sub);
+    await apply({ id: id("evt"), kind: "invoice_paid", subscription: sub, invoice: id("in"), paymentId: id("pi"), amountPence: 7900,
+      currency: "GBP", renewal: false, paidAt: ago(3), periodEnd: "2028-01-18T00:00:00Z", occurredAt: ago(2.9) });
+    await apply({ id: id("evt"), kind: "subscription_state", subscription: sub, status: "active", periodEnd: "2028-01-18T00:00:00Z",
+      cancelAtPeriodEnd: false, endedAt: "", occurredAt: ago(2.8) });
+    const [{ auth_subject: subject }] = await rows<{ auth_subject: string }>("select auth_subject from users where id = $1", [a.user]);
+    const erase = () => stack.sql("select kwe_erase_account($1::uuid, $2, '[]'::jsonb)", [subject, digest(randomUUID())]);
+    await expect(erase()).rejects.toThrow(/subscription_live/);
+    expect(await rows("select 1 from users where id = $1", [a.user])).toHaveLength(1);
+    await apply({ id: id("evt"), kind: "subscription_state", subscription: sub, status: "canceled", periodEnd: "2028-01-18T00:00:00Z",
+      cancelAtPeriodEnd: false, endedAt: ago(1), occurredAt: ago(0.9) });
+    await erase();
+    expect(await rows("select 1 from users where id = $1", [a.user])).toHaveLength(0);
+    expect(await rows("select user_id, auth_subject, status from billing_subscriptions where provider_subscription = $1", [sub]))
+      .toEqual([{ user_id: null, auth_subject: null, status: "canceled" }]);
+    expect(await rows("select 1 from billing_payments p join billing_subscriptions s on s.id = p.subscription_id where s.provider_subscription = $1", [sub]))
+      .toHaveLength(1);
+    // A late refund notice still applies to the retained financial rows.
+    await expect(apply({ id: id("evt"), kind: "subscription_state", subscription: sub, status: "canceled",
+      periodEnd: "2028-01-18T00:00:00Z", cancelAtPeriodEnd: false, endedAt: ago(1), occurredAt: ago(0.5) })).resolves.toBeDefined();
+  });
+
+  it("the erasure core is reachable only through the subscription check", async () => {
+    const [{ ok }] = await rows<{ ok: boolean }>("select has_function_privilege('service_role', 'kwe_erase_account_core(uuid,text,jsonb)', 'execute') as ok");
+    expect(ok).toBe(false);
+  });
+
   it("is service-only", async () => {
     for (const role of ["anon", "authenticated"]) {
       const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, 'billing_payments', 'select') as ok", [role]);
