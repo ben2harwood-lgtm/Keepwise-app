@@ -39,10 +39,11 @@ alter table notice_choices enable row level security;
 alter table notice_sends enable row level security;
 
 -- True while the adult has a membership that is open now (auto-renewing, or an older one-off purchase).
+-- A founding membership bought before 18 Jan 2027 is not open until its access starts.
 create function kwn_member_open(adult uuid, at timestamptz) returns boolean
 language sql stable set search_path = public, pg_temp as $$
   select exists (select 1 from billing_subscriptions s where s.user_id = adult and s.status in ('active','trialing')
-                   and s.ended_at is null and s.current_period_end > at)
+                   and s.ended_at is null and s.access_starts <= at and s.current_period_end > at)
       or exists (select 1 from purchases p where p.user_id = adult and p.status = 'paid'
                    and p.updates_until is not null and p.updates_until >= (at at time zone 'Europe/London')::date);
 $$;

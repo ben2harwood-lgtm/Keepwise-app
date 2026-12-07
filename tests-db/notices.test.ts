@@ -41,13 +41,13 @@ async function adult() {
   const [user] = await rows<{ id: string }>("insert into users (email, auth_subject) values ($1, $2) returning id", [`n-${subject}@example.test`, subject]);
   return user.id;
 }
-async function subscription(user: string, opts: { plan?: string; status?: string; renewsInDays: number; cancel?: boolean }) {
+async function subscription(user: string, opts: { plan?: string; status?: string; renewsInDays: number; cancel?: boolean; startsInDays?: number }) {
   const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
     period_start, period_end, session_id) select $1, auth_subject, 'system', 'price_madeup', 7900, now(), now() + interval '1 year', $2
     from users where id = $1 returning id`, [user, pid("cs_test")]);
   const [sub] = await rows<{ id: string }>(`insert into billing_subscriptions(user_id, intent_id, provider_subscription, plan, status,
     access_starts, current_period_end, cancel_at_period_end, status_at) values ($1, $2, $3, $4, $5, $6, $7, $8, $6) returning id`,
-    [user, intent.id, pid("sub"), opts.plan ?? "founding", opts.status ?? "trialing", at(-400), at(opts.renewsInDays), opts.cancel ?? false]);
+    [user, intent.id, pid("sub"), opts.plan ?? "founding", opts.status ?? "trialing", at(opts.startsInDays ?? -400), at(opts.renewsInDays), opts.cancel ?? false]);
   return sub.id;
 }
 const dueRenewals = (now = NOW.toISOString()) =>
@@ -156,6 +156,10 @@ describe("kwn_notices", () => {
     await rows("select kwn_set_choices($1, true, true, $2)", [midQuarter, "2031-02-01T00:00:00Z"]);
     const lapsed = await adult(); await subscription(lapsed, { renewsInDays: -5, status: "canceled" });
     await rows("select kwn_set_choices($1, true, false, $2)", [lapsed, "2030-12-01T00:00:00Z"]);
+    const notYetOpen = await adult(); await subscription(notYetOpen, { renewsInDays: 400, startsInDays: 5 });
+    await rows("select kwn_set_choices($1, true, false, $2)", [notYetOpen, "2030-12-01T00:00:00Z"]);
+    expect(mine(await due(quarterStart, "2031-Q1"), notYetOpen)).toHaveLength(0);
+    expect(mine(await due(quarterStart, "2031-Q1", at(6)), notYetOpen)).toHaveLength(1);
     const now = mine(await due(quarterStart, "2031-Q1"), before);
     expect(now.map((r) => r.key)).toEqual([`${before}:2031-Q1`]);
     expect(mine(await due(quarterStart, "2031-Q1"), midQuarter)).toHaveLength(0);
