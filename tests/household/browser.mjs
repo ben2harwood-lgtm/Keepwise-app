@@ -33,7 +33,7 @@ const { outputFiles } = await build({
 });
 const script = outputFiles.find((f) => f.path.endsWith(".js")).text;
 const css = outputFiles.filter((f) => f.path.endsWith(".css")).map((f) => f.text).join("\n");
-const site = readFileSync(`${root}/app/tokens.css`, "utf8") + readFileSync(`${root}/app/brand.css`, "utf8");
+const site = readFileSync(`${root}/app/tokens.css`, "utf8") + readFileSync(`${root}/app/brand.css`, "utf8") + readFileSync(`${root}/app/globals.css`, "utf8");
 const html = `<!doctype html><html lang="en-GB"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Household</title>
 <style>${site}\n${css}</style><body><main class="section"><div class="container narrow"><h1 class="page-title">Your household</h1></div></main><script>${script}</script>`;
 
@@ -150,6 +150,20 @@ try {
     // No sideways scroll.
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.ok(overflow <= 0, `sideways scroll of ${overflow}px at ${name}`);
+
+    // The relative view: a large-type page for the grandparent, with no numbers or code word on it.
+    await page.getByRole("button", { name: "Open the view for your grandparent" }).click();
+    const relativeView = page.getByRole("region", { name: "If a call, text or message feels wrong" });
+    await relativeView.getByText("I check with").waitFor();
+    await relativeView.getByText("On your map, who they check with isn’t decided yet").waitFor();
+    await shot("4b-relative");
+    await page.addScriptTag({ content: axeSource });
+    const foundRelative = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] }))
+      .violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes[0]?.target}`));
+    assert.deepEqual(foundRelative, [], `axe on the relative view at ${name}`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 0, `relative view scrolls sideways at ${name}`);
+    await page.getByRole("button", { name: "Back to the map" }).click();
+    await page.getByRole("heading", { name: "Large-type view" }).waitFor();
     // Keep it current: a map made four months ago with a child's age band last confirmed over a year ago.
     await page.evaluate(() => {
       const day = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return d.toLocaleDateString("en-CA"); };

@@ -6,10 +6,11 @@ import {
 } from "../../lib/household/catalogue";
 import { buildPlan, type PlannedAction } from "../../lib/household/plan";
 import {
-  addDays, addPerson, confirmBand, markDone, nextPersonId, owners, personLabel, removePerson, setLater, setOwner, toggleIn,
+  addDays, addPerson, confirmBand, markDone, nextPersonId, owners, personLabel, personPhrase, removePerson, setLater, setOwner, toggleIn,
   undoDone, updatePerson, type HouseholdMap, type Link, type Person,
 } from "../../lib/household/state";
 import { CheckIn } from "./CheckIn";
+import { RelativeView } from "./RelativeView";
 import { Chips, formatDay } from "./parts";
 import { HouseholdRecord, WhoDoesWhat } from "./WhoDoesWhat";
 import styles from "./household.module.css";
@@ -22,6 +23,7 @@ export function MapHome({ map, today, justMade, save }: { map: HouseholdMap; tod
   const [editing, setEditing] = useState<Person["id"] | null>(null);
   const [firstDone, setFirstDone] = useState(false);
   const [clearing, setClearing] = useState(false);
+  const [relative, setRelative] = useState<Person["id"] | null>(null);
   const top = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (justMade) top.current?.focus(); }, [justMade]);
 
@@ -31,6 +33,12 @@ export function MapHome({ map, today, justMade, save }: { map: HouseholdMap; tod
   const showFirst = justMade && first && !firstDone;
   const openFor = (id: Person["id"]) => plan.actions.filter((a) => a.people.includes(id) && a.status !== "done" && a.status !== "later").length;
   const act = (action: PlannedAction, next: HouseholdMap) => { if (save(next) && justMade && action.key === first?.key) setFirstDone(true); };
+  const olderPeople = map.people.filter((p) => p.role === "older");
+  const showing = relative && olderPeople.find((p) => p.id === relative);
+  if (showing) return <RelativeView map={map} person={showing} onClose={() => {
+    setRelative(null);
+    requestAnimationFrame(() => document.getElementById("relative-views")?.scrollIntoView());
+  }} />;
 
   return <>
     <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="household-summary">
@@ -95,6 +103,13 @@ export function MapHome({ map, today, justMade, save }: { map: HouseholdMap; tod
         <span className={styles.muted}>{person.account === "none" || person.account === "unsure" ? "" : recoveryWords(map, person.recovery)}</span>
       </li>)}</ul>
     </section>
+
+    {olderPeople.length > 0 && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="relative-views">
+      <h2 id="relative-views" className={styles.h2}>Large-type view</h2>
+      <p className={styles.muted}>A simple page for an older relative: what to do if something feels wrong, and who they check with. Show it on their tablet or print it for the fridge.</p>
+      <div className={styles.row}>{olderPeople.map((p) => <button key={p.id} type="button" className={`button button-secondary ${styles.button}`}
+        onClick={() => { setRelative(p.id); window.scrollTo(0, 0); }}>Open the view for {personPhrase(map, p)}</button>)}</div>
+    </section>}
 
     <section aria-labelledby="whole-plan">
       <h2 id="whole-plan" className={styles.h2}>Your whole plan</h2>
