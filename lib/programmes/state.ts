@@ -83,11 +83,24 @@ export function readProgrammes(value: unknown): StoredProgrammes | null {
 
 /* ---------- Working with runs (pure; the UI stores the result through useMember) ---------- */
 
-/** Runs for people still on the map. Runs for someone removed from the map are dropped. */
+/**
+ * Runs for people still on the map, and still a fit for the programme. Runs for someone removed from the map are
+ * dropped, and so are runs whose person id now belongs to someone the programme doesn't fit (a removed child's id
+ * reused for an adult). The household map also deletes a person's runs when they're removed (Team 3's save).
+ */
 export function forMap(stored: StoredProgrammes | null, map: HouseholdMap | null): Run[] {
   if (!stored || !map) return [];
-  const ids = new Set<string>(map.people.map(({ id }) => id));
-  return stored.runs.filter((run) => run.who === "home" || ids.has(run.who));
+  return stored.runs.filter((run) => {
+    if (run.who === "home") return true;
+    const person = map.people.find(({ id }) => id === run.who);
+    return person !== undefined && fitsPerson(PROGRAMMES[run.p], person);
+  });
+}
+
+/** For the household map: delete a removed person's runs, so their progress can never pass to someone new. */
+export function withoutPerson(stored: StoredProgrammes, who: PersonId): StoredProgrammes {
+  const runs = stored.runs.filter((run) => run.who !== who);
+  return runs.length === stored.runs.length ? stored : { version: 1, runs };
 }
 
 /**
@@ -142,7 +155,8 @@ export function start(stored: StoredProgrammes, map: HouseholdMap, p: ProgrammeI
   if (stored.runs.some((run) => run.p === p && run.who === who && run.end === undefined)) return stored;
   // Started again on the day it was finished: carry on with the same run rather than keep two that look alike.
   const sameDay = stored.runs.find((run) => run.p === p && run.who === who && run.on === today);
-  if (sameDay) return { version: 1, runs: stored.runs.map((run) => run === sameDay ? { p, who, ...(pick !== undefined ? { pick } : {}), on: today, done: run.done } : run) };
+  // Marks carry over only when it's the same device, tool or console; a different pick starts fresh.
+  if (sameDay) return { version: 1, runs: stored.runs.map((run) => run === sameDay ? { p, who, ...(pick !== undefined ? { pick } : {}), on: today, done: run.pick === pick ? run.done : {} } : run) };
   const run: Run = { p, who, ...(pick !== undefined ? { pick } : {}), on: today, done: {} };
   let runs = [...stored.runs, run];
   // Make room by letting go of the oldest finished programme; with none finished, nothing new starts.

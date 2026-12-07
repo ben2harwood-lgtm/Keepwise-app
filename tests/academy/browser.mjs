@@ -89,8 +89,8 @@ try {
     await page.getByRole("button", { name: /Ages 11 to 12/ }).click();
     await page.getByRole("heading", { name: "Free stuff that isn’t" }).waitFor();
     await page.getByRole("button", { name: "Continue" }).click();
-    await page.getByRole("heading", { name: "A video comment" }).waitFor();
-    await page.getByRole("button", { name: "Ignore it and report the comment" }).click();
+    await page.getByRole("heading", { name: "A trading site" }).waitFor();
+    await page.getByRole("button", { name: "Close it, and trade only inside the game itself" }).click();
     await page.waitForTimeout(300);
     await axe("choice");
     await shot("2-choice");

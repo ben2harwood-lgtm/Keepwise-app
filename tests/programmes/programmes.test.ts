@@ -8,7 +8,7 @@ import { AI_TOOLS, CONSOLES } from "../../lib/household/catalogue";
 import { startMap, updatePerson, type HouseholdMap, type Person } from "../../lib/household/state";
 import { NEW_DEVICES, PROGRAMMES, PROGRAMME_IDS, fitsPerson, type ProgrammeId } from "../../lib/programmes/catalogue";
 import {
-  EMPTY, MAX_PROGRAMMES_CHARS, MAX_RUNS, PROGRAMMES_SLICE, context, finish, forMap, markStep, pruneRuns, readProgrammes, remove, start, viewRun,
+  EMPTY, MAX_PROGRAMMES_CHARS, MAX_RUNS, PROGRAMMES_SLICE, context, finish, forMap, markStep, pruneRuns, readProgrammes, withoutPerson, remove, start, viewRun,
   type Run, type StoredProgrammes,
 } from "../../lib/programmes/state";
 
@@ -160,6 +160,22 @@ describe("programmes record", () => {
     expect(forMap(stored, smaller).map((r) => r.p)).toEqual(["travel"]);
     expect(pruneRuns(stored, smaller).runs.map((r) => r.p)).toEqual(["travel"]);
     expect(pruneRuns(stored, map)).toBe(stored);
+    // A removed child's id reused for an adult: the console programme doesn't fit, so it isn't shown or kept.
+    const reused = { ...map, people: map.people.map((p) => p.id === "p3" ? { ...p, role: "adult" as const, ageBand: undefined, bandOn: undefined, relation: "partner" as const } : p) };
+    expect(forMap(stored, reused).map((r) => r.p)).toEqual(["travel"]);
+    expect(withoutPerson(stored, "p3").runs.map((r) => r.p)).toEqual(["travel"]);
+    expect(withoutPerson(stored, "p2")).toBe(stored);
+  });
+
+  it("starts fresh when restarted the same day with a different device", () => {
+    const map = family();
+    let stored = start(EMPTY, map, "new-console", "p3", "switch", today);
+    stored = markStep(stored, stored.runs[0], "child-account", true, today);
+    stored = finish(stored, stored.runs[0], today);
+    const xbox = start(stored, map, "new-console", "p3", "xbox", today);
+    expect(xbox.runs).toEqual([{ p: "new-console", who: "p3", pick: "xbox", on: today, done: {} }]);
+    const again = start(stored, map, "new-console", "p3", "switch", today);
+    expect(again.runs[0].done).toEqual({ "child-account": today });
   });
 });
 

@@ -58,12 +58,12 @@ const AGES_8_10: Activity[] = [{
   summary: "Pop-ups and “free” offers in games want a quick tap. The rule: stop and ask a grown-up first.",
   practice: [
     { kind: "read", title: "Games that want a tap", body: [
-      "Some games show boxes that pop up and flash. They might say you’ve won something, or that a deal ends soon.",
+      "Some games show boxes that pop up and flash. They might ask you to watch adverts, or say a deal ends soon.",
       "A box that hurries you is a box to stop at. Today we practise one rule: stop, and ask a grown-up before you tap.",
     ] },
-    { kind: "choice", title: "A box pops up in a game", message: { from: "Pop-up in a made-up game", text: "YOU WON 500 GEMS! Tap here in the next 10 seconds to claim them!" }, options: [
-      no("Tap it quickly before time runs out", "The timer is there to stop you thinking. Real prizes don’t vanish in ten seconds."),
-      ok("Stop, and show a grown-up", "Yes. Stopping is the rule. The grown-up can close it with you."),
+    { kind: "choice", title: "A box pops up in a game", message: { from: "Pop-up in a made-up game", text: "Out of lives! Watch 5 ads to keep playing, or get unlimited lives now." }, options: [
+      no("Tap the first button you see to keep playing", "The box is built so you tap without reading. One of those buttons might cost money."),
+      ok("Stop, and show a grown-up", "Yes. Stopping is the rule. The grown-up can read it with you."),
       hmm("Close the game and say nothing", "Closing it is fine, but telling a grown-up helps them check the game’s settings too."),
     ] },
     { kind: "choice", title: "A shop button in the game", lead: "Now a button says: “Super bundle, only £4.99. Buy now!”", options: [
@@ -189,19 +189,19 @@ const AGES_11_12: Activity[] = [{
   summary: "Offers of free game currency or skins are a common way to take accounts. Real games don’t ask for your password.",
   practice: [
     { kind: "read", title: "Free stuff that isn’t", body: [
-      "Lots of players want rare skins and game money. Scammers know that.",
-      "They post offers of free currency. To “claim” it, you sign in on their page, and they take your account.",
+      "Lots of players want rare skins. Scammers know that.",
+      "They make sites for trading skins that ask you to sign in with your game account. Once you do, they take the account.",
     ] },
-    { kind: "choice", title: "A video comment", cards: [{ from: "Comment under a game video (made up)", text: "FREE 10,000 coins!!! just log in at the link in my profile, works for real no cap" }], options: [
-      no("Try it, it might work", "Signing in there hands over your account. It’s built to look real."),
-      ok("Ignore it and report the comment", "Yes. Games give items inside the game, never through a stranger’s link."),
+    { kind: "choice", title: "A trading site", lead: "You find a site that says it can swap your old skins for rare ones. A button says “Sign in with your game account to start trading”.", options: [
+      no("Sign in, it looks like the real game", "Sites can copy how the game looks. Signing in there can hand over your account."),
+      ok("Close it, and trade only inside the game itself", "Yes. If the game has trading, it’s inside the game, not on another site."),
       hmm("Ask a friend if it worked for them", "A friend might have been tricked too. Check with a grown-up instead."),
     ] },
-    { kind: "choice", title: "Inside the game", lead: "A player in the game says they work for the game and need your password to send you a prize.", options: [
-      ok("Say no and report them in the game", "Yes. Real staff never ask for passwords."),
-      no("Give it, they said they work there", "Anyone can type that they work there."),
+    { kind: "choice", title: "A “generator” video", lead: "A video shows someone getting free gift card codes from a “generator” app. You just need to type in your account name and do a quick survey.", options: [
+      ok("Skip it: there’s no such thing as a free code generator", "Yes. Those apps collect accounts and details, and the codes don’t work."),
+      no("Try the survey, it’s only a few minutes", "The survey is how they collect your details."),
     ] },
-    { kind: "say", title: "The rule in your words", prompt: "Child, say the rule about free offers.", example: ["Example: “If it says free and wants me to sign in somewhere, it’s a trick. I tell someone.”"] },
+    { kind: "say", title: "The rule in your words", prompt: "Child, say the rule about free offers.", example: ["Example: “I only sign in inside the game itself. Anything else, I show someone first.”"] },
     end("turn on two-step sign-in for your main game account."),
   ],
   mission: { title: "Lock the game account", steps: [
@@ -343,12 +343,12 @@ const AGES_13_14: Activity[] = [{
   practice: [
     { kind: "read", title: "The feed learns", body: [
       "Apps notice what you watch, pause on and share, then show you more of it.",
-      "That can be great for hobbies. It can also fill a feed with things that make you feel worse.",
+      "That can be great for hobbies. It can also fill a feed with one thing until it takes over your evenings.",
     ] },
-    { kind: "choice", title: "Your feed changes", lead: "After pausing on a few clips about body comparisons, your feed is full of them, and you feel worse.", options: [
+    { kind: "choice", title: "Your feed changes", lead: "After watching a few clips of one game, your feed is nothing but that game, and evenings vanish into it.", options: [
       ok("Use “not interested”, and watch more of what you actually like", "Yes. You can steer the feed."),
       hmm("Keep scrolling, it’ll change", "It might, but it learns from what you do. Steering helps it change faster."),
-      ok("Talk to someone about how it’s making you feel", "Yes. That matters as much as the settings."),
+      ok("Talk to someone about how the evenings are going", "Yes. That matters as much as the settings."),
     ] },
     { kind: "say", title: "Steer it", prompt: "Teen, name one thing you’d like more of in your feed.", example: ["Example: “More football skills, less drama.”"] },
     end("tidy your feed for ten minutes together."),
@@ -364,23 +364,23 @@ const AGES_13_14: Activity[] = [{
 /* ---------- Ages 15 to 16 ---------- */
 
 const AGES_15_16: Activity[] = [{
-  id: "easy-money", title: "“Easy money” offers", pillar: "spot", minutes: 15,
-  summary: "Offers to earn money by letting someone use your bank account are a crime, and the account holder carries the risk.",
+  id: "easy-money", title: "“Easy money” job offers", pillar: "spot", minutes: 15,
+  summary: "A real job doesn’t ask you to pay to start. Fees upfront are the warning sign.",
   practice: [
-    { kind: "read", title: "When a job is a trap", body: [
-      "Some “jobs” offered online ask you to receive money into your bank account and send it on. That’s called money muling.",
-      "The money is usually stolen. The person whose account it went through can lose their account and face a criminal record.",
+    { kind: "read", title: "When a job costs you money", body: [
+      "Part-time work from home can be real. But some “jobs” are built to take money from you, not pay you.",
+      "The common sign: you have to pay something first, for a starter kit, training or a sign-up fee.",
     ] },
-    { kind: "choice", title: "A DM", message: { from: "Account you don’t know (made up)", text: "Want £200 for 5 mins work? Just need to borrow your bank acc to receive a payment, you keep £200 💸" }, options: [
-      no("It’s only five minutes, why not", "That’s exactly how money mules are recruited. The money is stolen."),
-      ok("Don’t reply, block, report and tell an adult", "Yes. Telling an adult and your bank means it can be sorted."),
-      hmm("Ask them more about it first", "Any reply invites more pressure. Block and report."),
+    { kind: "choice", title: "A job post", cards: [{ from: "Post in a local jobs group (made up)", text: "Earn from home packing orders! Flexible hours. Just £30 for your starter kit, refunded after your first week." }], options: [
+      no("Pay the £30, it gets refunded", "Once it’s paid, it’s hard to get back. A real employer pays you, not the other way round."),
+      ok("Don’t pay, and look the company up somewhere else", "Yes. Search the company’s name plus “reviews” or “scam”, and ask an adult."),
+      hmm("Message them to ask if it’s real", "They’ll say yes. Check somewhere they don’t control."),
     ] },
-    { kind: "choice", title: "Already said yes", lead: "A friend says they’ve already let someone use their account.", options: [
-      ok("Tell them to contact their bank now and tell an adult", "Yes. Acting quickly matters most."),
-      no("Tell them to keep quiet so they don’t get in trouble", "Staying quiet makes it worse. The bank and an adult can help."),
+    { kind: "choice", title: "Already paid", lead: "A friend paid the £30 yesterday and now the post has gone.", options: [
+      ok("Tell them to call their bank now and tell an adult", "Yes. The sooner the bank knows, the more it can try."),
+      no("Tell them to keep quiet, it’s only £30", "Telling the bank and an adult can help, and stops it happening again."),
     ] },
-    { kind: "say", title: "Say no out loud", prompt: "Teen, say how you’d turn down an offer like that.", example: ["Example: “No. Nobody gets to use my bank account.”"] },
+    { kind: "say", title: "Say no out loud", prompt: "Teen, say your rule for job offers.", example: ["Example: “If a job wants me to pay first, it’s not a job.”"] },
     end("check your bank app’s security settings together."),
   ],
   mission: { title: "Bank app check", steps: [
@@ -388,7 +388,7 @@ const AGES_15_16: Activity[] = [{
     "Turn on payment notifications and check the app lock.",
     "Save the bank’s number from the back of your card, and 159, in your contacts.",
   ], link: { href: "/first-hour", label: "Open the first-hour steps" } },
-  talk: ["Have you seen offers like this on social media?", "Who would you tell?"],
+  talk: ["Have you seen job offers like this online?", "What would a real first job ask you for?"],
 }, {
   id: "search-yourself", title: "Search yourself", pillar: "grow", minutes: 15,
   summary: "Colleges and employers may look you up. See what they’d find, and tidy it.",
@@ -547,9 +547,9 @@ const AGES_17_18: Activity[] = [{
       "Older relatives often ask younger people for tech help. You can help them stay in charge of their own things.",
       "Showing beats doing it for them. And never take their passwords.",
     ] },
-    { kind: "choice", title: "A worried call", lead: "Your grandad got a text saying his bank account is locked and he should tap a link.", options: [
-      ok("Tell him not to tap it, and to call the bank on the number on his card", "Yes. That’s the most reliable check."),
-      no("Tap it for him to see if it’s real", "Tapping can lead to a fake sign-in page."),
+    { kind: "choice", title: "His new online banking", lead: "Your grandad is setting up online banking and asks you to choose a password for him and write it in his diary.", options: [
+      ok("Help him choose three random words he’ll remember, and he types it", "Yes. His password, chosen with him, that you don’t keep."),
+      hmm("Choose it for him and keep a copy just in case", "Kind, but it means you hold the key to his money. Better that he knows it and you don’t."),
     ] },
     { kind: "choice", title: "Setting up his phone", lead: "He asks you to just do it all for him.", options: [
       ok("Do it together, with him tapping", "Yes. Then he can do it again without you."),
