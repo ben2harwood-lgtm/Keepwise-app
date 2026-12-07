@@ -13,10 +13,17 @@ export const LAUNCH_PATHS = [
 /** Listed paths that match themselves only, not what sits below them. */
 export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", "/family-pact", "/everything-we-cover", "/what-you-get", "/how-it-works"];
 
+/** The on-device screenshot reader's own files, served from public/ocr. Listed by name, nothing else under /ocr. */
+export const OCR_ASSETS: readonly string[] = [
+  "/ocr/worker.min.js", "/ocr/tesseract-core-relaxedsimd-lstm.wasm.js", "/ocr/tesseract-core-simd-lstm.wasm.js",
+  "/ocr/tesseract-core-lstm.wasm.js", "/ocr/eng.traineddata.gz", "/ocr/LICENSE-tesseract.js.md",
+];
+
 /** True for the listed paths and what sits below them, and for static files. */
 export function isLaunchPath(pathname: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   if (/^\/[^/]+\.(ico|png|svg|txt|xml|webmanifest)$/.test(path)) return true; // root static files only
+  if (OCR_ASSETS.includes(path)) return true; // the screenshot reader for /library/check (scripts/check-anything/copy-ocr.mjs)
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(path)) return false;
   return LAUNCH_PATHS.some((p) =>
     path === p || (!EXACT_ONLY.includes(p) && path.startsWith(`${p}/`)));
