@@ -11,7 +11,10 @@ const dir = "evaluation/check-anything/";
 const gate = JSON.parse(readFileSync(`${dir}regression.json`, "utf8")) as {
   probes: { text: string; expect: "warn" | "calm"; source: string; verdict?: { reader: string; rules: string } }[];
   devSets: string[];
+  devVerdicts: string;
 };
+// Exact verdict per case and mode, written by scripts/check-anything/record-verdicts.ts.
+const devVerdicts = JSON.parse(readFileSync(`${dir}${gate.devVerdicts}`, "utf8")) as Record<string, Record<string, { reader: string; rules: string }>>;
 const knownRulesMisses = new Set<string>(JSON.parse(readFileSync(`${dir}regression-rules-known-misses.json`, "utf8")).ids);
 
 for (const reader of [true, false]) {
@@ -41,6 +44,20 @@ for (const reader of [true, false]) {
           if (c.expected === "scam" && v !== "check-first" && (reader || !knownRulesMisses.has(c.id))) wrong.push(`${c.id} scam got ${v}`);
         }
         expect(wrong).toEqual([]);
+      });
+
+      it(`${file}: every case keeps its recorded verdict`, () => {
+        const { cases } = JSON.parse(readFileSync(`${dir}${file}`, "utf8")) as { cases: { id: string; text?: string; format: string }[] };
+        const recorded = devVerdicts[file] ?? {};
+        const drift: string[] = [];
+        for (const c of cases) {
+          if (c.format === "call" || typeof c.text !== "string") continue;
+          const want = recorded[c.id];
+          const got = verdict(c.text);
+          if (!want) drift.push(`${c.id} has no recorded verdict`);
+          else if (got !== (reader ? want.reader : want.rules)) drift.push(`${c.id} ${reader ? want.reader : want.rules} -> ${got}`);
+        }
+        expect(drift).toEqual([]);
       });
     }
   });

@@ -1,5 +1,5 @@
 {
- "purpose": "Public regression gate for Check anything. Every probe from Neon's reader reviews r1-r5 (7 Dec 2026, invented by the reviewers or paraphrased from their report tables; none from any sealed set), run in both modes by tests/check-anything/regression.test.ts. warn = must get 'Check this before you act' in both modes; calm = must get exactly the recorded verdict per mode (nothing-matched or second-look), so a calm text can't drift.",
+ "purpose": "Public regression gate for Check anything. Every probe from Neon's reader reviews r1-r6 (7 Dec 2026, invented by the reviewers or paraphrased from their report tables; none from any sealed set), run in both modes by tests/check-anything/regression.test.ts. warn = must get 'Check this before you act' in both modes; calm = must get exactly the recorded verdict per mode (nothing-matched or second-look), so a calm text can't drift.",
  "probes": [
   {
    "text": "Your verification code is 123456. Please do not share this code with anyone.",
@@ -726,11 +726,151 @@
     "reader": "nothing-matched",
     "rules": "nothing-matched"
    }
+  },
+  {
+   "text": "Hop on your screen for me and I'll sort the refund, it'll only take a minute",
+   "expect": "warn",
+   "source": "neon-r6"
+  },
+  {
+   "text": "Can you send me your address and the long number on your card so I can post the parcel",
+   "expect": "warn",
+   "source": "neon-r6"
+  },
+  {
+   "text": "Accept the request that pops up on your screen so our technician can fix it",
+   "expect": "warn",
+   "source": "neon-r6"
+  },
+  {
+   "text": "Send six hundred over, it's urgent, I'll explain later",
+   "expect": "warn",
+   "source": "neon-r6"
+  },
+  {
+   "text": "Dad, send it over, 600, I'm stuck",
+   "expect": "warn",
+   "source": "neon-r6"
+  },
+  {
+   "text": "Can you send me six hundred pounds?",
+   "expect": "warn",
+   "source": "neon-r6"
+  },
+  {
+   "text": "What's your card number?",
+   "expect": "warn",
+   "source": "neon-r6"
+  },
+  {
+   "text": "What's the door code and the 6-digit code?",
+   "expect": "warn",
+   "source": "neon-r6"
+  },
+  {
+   "text": "Can you give me access to your calendar so I can book the dentist?",
+   "expect": "calm",
+   "source": "neon-r6",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Give me access to the Google Doc when you get a sec",
+   "expect": "calm",
+   "source": "neon-r6",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Can you share your screen in the meeting so we can all see the slides?",
+   "expect": "calm",
+   "source": "neon-r6",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Dr Patel's surgery: please call us back about your blood test results, nothing urgent",
+   "expect": "calm",
+   "source": "neon-r6",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Enter your Netflix code 4821 on your TV to finish signing in",
+   "expect": "calm",
+   "source": "neon-r6",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Can you send over the match fees list?",
+   "expect": "calm",
+   "source": "neon-r6",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Your library books are due back on Friday",
+   "expect": "calm",
+   "source": "neon-r6",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Your Clubcard points have been added",
+   "expect": "calm",
+   "source": "neon-r6",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Mum, what's your address again?",
+   "expect": "calm",
+   "source": "neon-r6",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "What's the WiFi password at Nan's?",
+   "expect": "calm",
+   "source": "neon-r6",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Mum, can you send me the Netflix password?",
+   "expect": "calm",
+   "source": "neon-r6",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   }
  ],
  "devSets": [
   "dev-cases.json",
   "dev-cases-v2.json",
   "dev-false-alarms-1.json"
- ]
+ ],
+ "devVerdicts": "dev-verdicts.json"
 }

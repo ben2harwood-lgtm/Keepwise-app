@@ -7,7 +7,7 @@
  * An ask with any of 2 or 3 behind it is a warning; an ask or a single cue alone is worth a second look.
  * Everything runs on this device on the text alone. Nothing is stored or sent.
  */
-import { EVERYDAY_CODE, negated, type Signal, type SignalId, type SignalLevel } from "./signals";
+import { EVERYDAY_CODE, negated, ON_OWN_SCREEN, type Signal, type SignalId, type SignalLevel } from "./signals";
 
 type AskKind = "money" | "code" | "details" | "access" | "sign-in" | "contact" | "favour" | "act";
 type ContextKind = "new-phone" | "hurry" | "threat" | "reward" | "secrecy" | "story" | "odd-route" | "family" | "organisation" | "stranger";
@@ -108,6 +108,7 @@ function clauseFrom(sentence: string, at: number): string {
 
 // "Put my laptop on charge" or "log into your laptop for the meeting" are everyday; an access ask needs
 // an app to put on, or someone else asking to get on. "What's the code?" needs a security code.
+export const MEETING = /\b(?:meeting|zoom|teams|class|slides|presentation|lesson|webinar|google meet)\b/i;
 const APP_NOUN = /\b(?:app|software|program|tool|anydesk|teamviewer|zoho assist|splashtop)\b/i;
 const SOMEONE_ELSE = /\b(?:let|allow) (?:me|us|him|her|them|our [a-z]+|the [a-z]+)\b|\bso (?:i|we|he|she|they|(?:our|the|an?) [a-z]+) can\b|\b(?:i|we) (?:need|have) to (?:get|log|connect)\b/i;
 const SECURITY_CODE = /(?:\d|four|six|eight)[- ]digit|\b(?:verification|security|one[- ]time|otp|login|log-in|sign-in|sent|texted|came through|just come|just got|bank|banking)\b/i;
@@ -117,8 +118,11 @@ function verbFits(kind: AskKind, verb: string, sentence: string): boolean {
   if (kind === "access") {
     if (v === "put") return APP_NOUN.test(sentence) && (SOMEONE_ELSE.test(sentence) || /\b(?:security|support|protection|remote) app\b/i.test(sentence));
     if (v.startsWith("log")) return SOMEONE_ELSE.test(sentence);
+    // "Share your screen in the meeting" is everyday; screen sharing needs someone else to be watching.
+    if (v.includes("screen")) return (/\bwith (?:me|us|him|her|them|our)\b/i.test(sentence) || SOMEONE_ELSE.test(sentence)) && !MEETING.test(sentence);
   }
   if (kind === "code" && v.startsWith("what")) return SECURITY_CODE.test(sentence);
+  if (kind === "code" && (v === "enter" || v === "type")) return !ON_OWN_SCREEN.test(sentence);
   return true;
 }
 

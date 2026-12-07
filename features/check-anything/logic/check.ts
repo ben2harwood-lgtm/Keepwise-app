@@ -3,7 +3,7 @@ import { createRequestAnalyser } from "../../request-check/logic/analyse";
 import type { RequestCheckRelease } from "../../request-check/ui/release";
 import { presentMatches } from "../../request-check/ui/present-result";
 import { checkLinksInText, type LinkResult } from "./links";
-import { hasRiskContext, readStructure, SAFE_CALLBACK } from "./reader";
+import { hasRiskContext, MEETING, readStructure, SAFE_CALLBACK } from "./reader";
 import { EVERYDAY_CODE, findSignals, SELF_SUBJECT, type Signal } from "./signals";
 
 /**
@@ -79,7 +79,9 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   // "I'll transfer the money tomorrow" is the writer acting, not asking.
   // A WiFi password or door code between family ("tell me your password for the wifi") is not a security code.
   const requests = (presented?.requests ?? []).filter((request) => !SELF_SUBJECT.test(text.slice(Math.max(0, request.start - 30), request.start))
-    && !new RegExp(EVERYDAY_CODE.source, "i").test(text.slice(Math.max(0, request.start - 10), request.end + 25)));
+    && !new RegExp(EVERYDAY_CODE.source, "i").test(text.slice(Math.max(0, request.start - 10), request.end + 25))
+    // "Share your screen in the meeting so we can see the slides" is a work call, not remote access.
+    && !(/screen/i.test(text.slice(request.start, request.end)) && MEETING.test(text.slice(request.start, request.end + 60))));
   // A plain money ask was demoted; only the request-engine findings on that same money ask go with it.
   const demoted = bareMoneyOnly ? signals.find((signal) => signal.id === "asks-for-money") : undefined;
   const liveRequests = demoted ? requests.filter((r) => r.end <= demoted.start || r.start >= demoted.end) : requests;
@@ -140,6 +142,7 @@ function mergeSignals(rules: Signal[], structured: Signal[]): Signal[] {
  */
 const BUSINESS_PAYMENT = /\b(?:payee|invoice|supplier|account number|sort code|bank details|new account|new details)\b|\b(?:pay|transfer|send)\b[^.!?\n]{0,30}\b(?:here|below|via (?:this|the) link)\b/i;
 
+const LARGE_SUM = /(?:[£$€]\s?(?:[1-9]\d{2,}|\d{1,3},\d{3})|\b(?:[1-9]\d{2,}|\d{1,3},\d{3})\s?(?:pounds|quid)\b|\b(?:hundred|grand|thousand)\b(?! (?:times|years|people|miles))|\b\d+\s?(?:k|grand)\b|\b[1-9]\d{2,}\b(?=[^.!?]{0,40}\b(?:stuck|urgent|now|asap|today)\b))/i;
 function weighBareMoneyAsk(text: string, signals: Signal[], links: LinkResult[]): Signal[] {
   if (!signals.length) return signals;
   const money = signals.find((signal) => signal.id === "asks-for-money" && signal.level === "warning");
@@ -148,6 +151,8 @@ function weighBareMoneyAsk(text: string, signals: Signal[], links: LinkResult[])
   if (others.length || links.some((link) => link.level === "warning" || link.level === "check") || hasRiskContext(text)) return signals;
   // Payees, invoices and "pay it here" are business payments, where changed details do the damage.
   if (BUSINESS_PAYMENT.test(text)) return signals;
+  // "Send six hundred over" or "£600" is not the pizza money: large sums stay a warning on their own.
+  if (LARGE_SUM.test(text)) return signals;
   return signals.map((signal) => (signal === money ? { ...signal, level: "check" } : signal));
 }
 
