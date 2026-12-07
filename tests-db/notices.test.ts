@@ -1,0 +1,210 @@
+/**
+ * Team 12 database tests (`npm run test:db`): supabase/migrations/kwn_notices.sql on real PostgreSQL,
+ * and the notices job end to end through the local stand-in. Made-up people only; nothing is emailed.
+ */
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { randomUUID } from "node:crypto";
+import { createServer, type AddressInfo } from "node:net";
+import path from "node:path";
+import { createClient } from "@supabase/supabase-js";
+import { startStack } from "../scripts/local-stack/stack.mjs";
+import { KEYS } from "../scripts/local-stack/config.mjs";
+import { runNotices } from "../lib/notices/job";
+import type { EmailMessage, EmailSender } from "../lib/notices/provider";
+
+let stack: Awaited<ReturnType<typeof startStack>>;
+const freePort = () => new Promise<number>((resolve, reject) => {
+  const probe = createServer().once("error", reject).listen(0, "127.0.0.1", () => {
+    const { port } = probe.address() as AddressInfo; probe.close(() => resolve(port));
+  });
+});
+beforeAll(async () => {
+  stack = await startStack({ dir: path.join(process.cwd(), ".local-stack", "notices"), pgPort: await freePort(), apiPort: 0,
+    appUrl: "http://localhost:3997", reset: false });
+});
+afterAll(async () => { await stack?.stop(); });
+
+let n = 0;
+const run = randomUUID().slice(0, 8);
+const pid = (prefix: string) => `${prefix}_made${run}x${++n}up`;
+async function rows<T = Record<string, unknown>>(sql: string, args: unknown[] = []): Promise<T[]> {
+  const result = await stack.sql(sql, args);
+  return (Array.isArray(result) ? result : result.rows) as T[];
+}
+const DAY = 86_400_000;
+/** A fixed "now" far from today, so other test files' rows never fall in these windows. */
+const NOW = new Date("2031-03-10T09:00:00Z");
+const at = (days: number) => new Date(NOW.getTime() + days * DAY).toISOString();
+
+async function adult() {
+  const subject = randomUUID();
+  const [user] = await rows<{ id: string }>("insert into users (email, auth_subject) values ($1, $2) returning id", [`n-${subject}@example.test`, subject]);
+  return user.id;
+}
+async function subscription(user: string, opts: { plan?: string; status?: string; renewsInDays: number; cancel?: boolean }) {
+  const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
+    period_start, period_end, session_id) select $1, auth_subject, 'system', 'price_madeup', 7900, now(), now() + interval '1 year', $2
+    from users where id = $1 returning id`, [user, pid("cs_test")]);
+  const [sub] = await rows<{ id: string }>(`insert into billing_subscriptions(user_id, intent_id, provider_subscription, plan, status,
+    access_starts, current_period_end, cancel_at_period_end, status_at) values ($1, $2, $3, $4, $5, $6, $7, $8, $6) returning id`,
+    [user, intent.id, pid("sub"), opts.plan ?? "founding", opts.status ?? "trialing", at(-400), at(opts.renewsInDays), opts.cancel ?? false]);
+  return sub.id;
+}
+const dueRenewals = (now = NOW.toISOString()) =>
+  rows<{ user_id: string; kind: string; key: string }>("select * from kwn_due_renewals($1, 30, 7, 175)", [now]);
+const mine = <T extends { user_id: string }>(list: T[], user: string) => list.filter((r) => r.user_id === user);
+const claim = async (user: string, kind: string, key: string, when = NOW.toISOString()) =>
+  (await rows<{ id: string }>("select * from kwn_claim($1, $2, $3, $4, 15)", [user, kind, key, when]))[0]?.id ?? null;
+
+describe("kwn_notices", () => {
+  it("yearly renewals: early reminder from 30 days, second from 7 days, none further out, cancelled, ended or past due", async () => {
+    const early = await adult(); await subscription(early, { renewsInDays: 20 });
+    const late = await adult(); await subscription(late, { renewsInDays: 5, status: "active", plan: "standard-year" });
+    const far = await adult(); await subscription(far, { renewsInDays: 40 });
+    const cancelled = await adult(); await subscription(cancelled, { renewsInDays: 5, cancel: true });
+    const ended = await adult(); await subscription(ended, { renewsInDays: 5, status: "canceled" });
+    const pastDue = await adult(); await subscription(pastDue, { renewsInDays: 5, status: "past_due" });
+    const due = await dueRenewals();
+    expect(mine(due, early).map((r) => r.kind)).toEqual(["renewal_early"]);
+    expect(mine(due, late).map((r) => r.kind)).toEqual(["renewal_late"]);
+    for (const u of [far, cancelled, ended, pastDue]) expect(mine(due, u)).toHaveLength(0);
+  });
+
+  it("claims a send once; a sent notice is no longer due; a failed or stale claim can be retried", async () => {
+    const u = await adult(); await subscription(u, { renewsInDays: 10 });
+    const [d] = mine(await dueRenewals(), u);
+    const first = await claim(u, d.kind, d.key);
+    expect(first).toMatch(/^[0-9a-f-]{36}$/);
+    expect(await claim(u, d.kind, d.key)).toBeNull();
+    await rows("select kwn_finish($1, false, null, $2)", [first, NOW.toISOString()]);
+    const retry = await claim(u, d.kind, d.key);
+    expect(retry).toBe(first);
+    // Still claimed after the lease: a crashed run's claim may be taken again.
+    expect(await claim(u, d.kind, d.key, at(0.02))).toBe(first);
+    await rows("select kwn_finish($1, true, 'msg_madeup1', $2)", [first, NOW.toISOString()]);
+    expect(mine(await dueRenewals(), u)).toHaveLength(0);
+    expect(await claim(u, d.kind, d.key, at(1))).toBeNull();
+    await expect(rows("select kwn_finish($1, true, 'msg_madeup2', $2)", [first, NOW.toISOString()])).rejects.toThrow(/not_claimed/);
+  });
+
+  it("stops retrying after 5 attempts", async () => {
+    const u = await adult(); const key = `test:${pid("k")}`;
+    for (let i = 0; i < 5; i++) {
+      const c = await claim(u, "checkin", key);
+      expect(c).not.toBeNull();
+      await rows("select kwn_finish($1, false, null, $2)", [c, NOW.toISOString()]);
+    }
+    expect(await claim(u, "checkin", key)).toBeNull();
+  });
+
+  it("monthly plans: a reminder in the 7 days before a renewal, at most once in six months", async () => {
+    const u = await adult(); const sub = await subscription(u, { plan: "standard-month", status: "active", renewsInDays: 3 });
+    const [d] = mine(await dueRenewals(), u);
+    expect(d.kind).toBe("renewal_monthly");
+    const c = await claim(u, d.kind, d.key);
+    await rows("select kwn_finish($1, true, 'msg_madeup3', $2)", [c, NOW.toISOString()]);
+    // Next month's renewal: not due again so soon.
+    await rows("update billing_subscriptions set current_period_end = $2 where id = $1", [sub, at(33)]);
+    expect(mine(await dueRenewals(at(30)), u)).toHaveLength(0);
+    // Six months on, it is due again.
+    await rows("update billing_subscriptions set current_period_end = $2 where id = $1", [sub, at(183)]);
+    expect(mine(await dueRenewals(at(180)), u).map((r) => r.kind)).toEqual(["renewal_monthly"]);
+  });
+
+  it("cooling-off notice: due for a renewal paid in the last 3 days, not for a first payment, a refund or an older one", async () => {
+    const u = await adult(); const sub = await subscription(u, { status: "active", plan: "founding", renewsInDays: 364 });
+    const pay = (renewal: boolean, paidDaysAgo: number, refunded = false) => rows(`insert into billing_payments(invoice_id, subscription_id,
+      payment_id, amount_pence, currency, renewal, paid_at, period_end, refunded, refunded_at) values ($1, $2, $3, $4, 'GBP', $5, $6, $7, $8, $9)
+      returning invoice_id`, [pid("in"), sub, pid("pi"), renewal ? 9900 : 7900, renewal, at(-paidDaysAgo), at(364), refunded, refunded ? NOW.toISOString() : null]);
+    await pay(false, 1);
+    const [fresh] = await pay(true, 1) as { invoice_id: string }[];
+    await pay(true, 1, true);
+    await pay(true, 5);
+    const due = mine(await rows<{ user_id: string; key: string; amount_pence: number }>("select * from kwn_due_cooling_off($1, 3)", [NOW.toISOString()]), u);
+    expect(due.map((r) => r.key)).toEqual([fresh.invoice_id]);
+    expect(due[0].amount_pence).toBe(9900);
+  });
+
+  it("opt-in emails go only to members who opted in before the period began, while their membership is open", async () => {
+    const quarterStart = "2031-01-01T00:00:00Z"; const nextQuarter = "2031-04-01T00:00:00Z";
+    const due = async (start: string, key: string, now = NOW.toISOString()) =>
+      rows<{ user_id: string; key: string }>("select * from kwn_due_optin($1, 'checkin', $2, $3)", [now, start, key]);
+    const before = await adult(); await subscription(before, { renewsInDays: 200, status: "active" });
+    await rows("select kwn_set_choices($1, true, false, $2)", [before, "2030-12-01T00:00:00Z"]);
+    const midQuarter = await adult(); await subscription(midQuarter, { renewsInDays: 200, status: "active" });
+    await rows("select kwn_set_choices($1, true, true, $2)", [midQuarter, "2031-02-01T00:00:00Z"]);
+    const lapsed = await adult(); await subscription(lapsed, { renewsInDays: -5, status: "canceled" });
+    await rows("select kwn_set_choices($1, true, false, $2)", [lapsed, "2030-12-01T00:00:00Z"]);
+    const now = mine(await due(quarterStart, "2031-Q1"), before);
+    expect(now.map((r) => r.key)).toEqual([`${before}:2031-Q1`]);
+    expect(mine(await due(quarterStart, "2031-Q1"), midQuarter)).toHaveLength(0);
+    expect(mine(await due(quarterStart, "2031-Q1"), lapsed)).toHaveLength(0);
+    // A period that hasn't started yet is never due.
+    expect(mine(await due(nextQuarter, "2031-Q2"), before)).toHaveLength(0);
+    expect(mine(await due(nextQuarter, "2031-Q2", "2031-04-02T00:00:00Z"), midQuarter)).toHaveLength(1);
+    // Re-saving keeps the first opt-in time; unsubscribing clears only that email.
+    await rows("select kwn_set_choices($1, true, true, $2)", [before, "2031-03-01T00:00:00Z"]);
+    expect(mine(await due(quarterStart, "2031-Q1"), before)).toHaveLength(1);
+    await rows("select kwn_unsubscribe($1, 'checkin', $2)", [midQuarter, NOW.toISOString()]);
+    const [c] = await rows<{ checkin_since: Date | null; radar_since: Date | null }>("select * from notice_choices where user_id = $1", [midQuarter]);
+    expect(c.checkin_since).toBeNull();
+    expect(c.radar_since).not.toBeNull();
+    await expect(rows("select kwn_unsubscribe($1, 'renewal_late', $2)", [midQuarter, NOW.toISOString()])).rejects.toThrow(/kind/);
+  });
+
+  it("deleting the adult removes their choices and send ledger; no email is stored in either table", async () => {
+    const u = await adult();
+    await rows("select kwn_set_choices($1, true, true, $2)", [u, NOW.toISOString()]);
+    await claim(u, "radar", `${u}:2031-W10`);
+    await rows("delete from users where id = $1", [u]);
+    expect(await rows("select 1 from notice_choices where user_id = $1", [u])).toHaveLength(0);
+    expect(await rows("select 1 from notice_sends where user_id = $1", [u])).toHaveLength(0);
+    const cols = await rows<{ column_name: string }>(`select column_name from information_schema.columns
+      where table_name in ('notice_choices','notice_sends') and column_name ilike '%mail%'`);
+    expect(cols).toHaveLength(0);
+  });
+
+  it("is service-only", async () => {
+    for (const role of ["anon", "authenticated"]) {
+      for (const table of ["notice_choices", "notice_sends"]) {
+        const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, $2, 'select') as ok", [role, table]);
+        expect(grant.ok).toBe(false);
+      }
+      const [fn] = await rows<{ ok: boolean }>("select has_function_privilege($1, 'kwn_due_renewals(timestamptz,integer,integer,integer)', 'execute') as ok", [role]);
+      expect(fn.ok).toBe(false);
+    }
+  });
+
+  it("the job sends each due notice once through the stand-in, statutory notices first, with one-click unsubscribe on opt-ins", async () => {
+    const jobNow = new Date("2032-07-01T08:00:00Z"); // its own window: start of 2032-Q3
+    const jobAt = (days: number) => new Date(jobNow.getTime() + days * DAY).toISOString();
+    const u = await adult();
+    const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
+      period_start, period_end, session_id) select $1, auth_subject, 'system', 'price_madeup', 7900, now(), now() + interval '1 year', $2
+      from users where id = $1 returning id`, [u, pid("cs_test")]);
+    await rows(`insert into billing_subscriptions(user_id, intent_id, provider_subscription, plan, status, access_starts, current_period_end,
+      status_at) values ($1, $2, $3, 'founding', 'trialing', $4, $5, $4)`, [u, intent.id, pid("sub"), jobAt(-300), jobAt(6)]);
+    await rows("select kwn_set_choices($1, true, false, $2)", [u, jobAt(-30)]);
+    const db = createClient(stack.apiUrl, KEYS.service, { auth: { persistSession: false } });
+    const sent: EmailMessage[] = [];
+    const sender: EmailSender = { name: "outbox", async send(m) { sent.push(m); return { id: `msg_${sent.length}` }; } };
+    const env = { NOTICES_TOKEN_SECRET: "x".repeat(40), NEXT_PUBLIC_LEGAL_NAME: "Fictional" };
+    const options = { origin: "https://keepwise.example", now: jobNow, dryRun: false, env };
+    const dry = await runNotices(db, sender, { ...options, dryRun: true });
+    expect(dry.due.renewal_late).toBeGreaterThanOrEqual(1);
+    expect(sent).toHaveLength(0);
+    const report = await runNotices(db, sender, options);
+    expect(report.sent.renewal_late).toBeGreaterThanOrEqual(1);
+    const [{ email }] = await rows<{ email: string }>("select email from users where id = $1", [u]);
+    const mineSent = sent.filter((m) => m.to === email);
+    expect(mineSent.map((m) => m.subject)).toEqual([
+      expect.stringMatching(/^Reminder: your KeepWise membership renews on 7 July 2032$/),
+      "Time for your KeepWise family check-in",
+    ]);
+    expect(mineSent[0].headers).toBeUndefined();
+    expect(mineSent[0].text).toContain("£99");
+    expect(mineSent[1].headers?.["List-Unsubscribe-Post"]).toBe("List-Unsubscribe=One-Click");
+    const again = await runNotices(db, sender, options);
+    expect(again.sent.renewal_late + again.sent.checkin).toBe(0);
+  });
+});

@@ -1,0 +1,66 @@
+# KeepWise notices and email (Team 12)
+
+What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, routes under `app/api/notices/**`,
+`app/api/ops/notices`, pages `/library/emails` and `/emails/unsubscribe`, tables in `supabase/migrations/kwn_notices.sql`.
+
+## What we send
+
+| Email | Who gets it | Can they turn it off? | Why |
+| --- | --- | --- | --- |
+| Sign-in code | Anyone signing in | No (they asked for it) | Sent by the sign-in provider from its own template (`sign-in-email.html` here) |
+| Renewal reminder, early | Yearly members, from 30 days before renewal | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
+| Renewal reminder, second | Yearly members, from 7 days before renewal | No, while the membership renews | DMCC Act 2024 s259 |
+| Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, at most once in about six months (175 days) | No, while the membership renews | DMCC Act 2024 s259 (at least every six months) |
+| Renewal cooling-off notice | Anyone whose renewal payment was just recorded (within 3 days) | No | DMCC Act 2024 s266, a separate notice on the first day of the cooling-off period |
+| Family check-in reminder | Members who ticked it, once a quarter | Yes: `/library/emails` or the link in each email (RFC 8058 one-click) | Opt-in |
+| Weekly scam radar | Members who ticked it, once a week, only when that week's issue exists | Yes, as above | Opt-in |
+
+Rules: no marketing; no household content in any email (the plan stays on the family's device); no tracking
+pixels or tracked links; statutory facts (date, price, how often, how to cancel) come first and stand out.
+The subscription rules apply to contracts made on or after 1 January 2027 (DBT draft guidance). The windows
+(30 and 7 days, six months) must match the key pre-contract information: Team 2 states them in
+`lib/offer.ts` and terms section 5 when this sender is switched on.
+
+Members whose renewal is cancelled, ended, past due or incomplete get no reminders. Founding members are
+`trialing` until their first renewal (trial end), so `trialing` counts as renewing.
+
+## How a run works
+
+`POST /api/ops/notices` with `Authorization: Bearer $NOTICES_JOB_SECRET` and `{"mode":"dry-run"}` (counts only)
+or `{"mode":"send"}`. Once a day is enough. Statutory notices go first; a run sends at most 90 emails (Resend's
+free plan allows 100 a day). Every send is claimed in `notice_sends` before the provider is called and the
+ledger id is the provider's `Idempotency-Key`, so a notice never goes twice. A failed send is retried by later
+runs, up to 5 attempts; a claim left by a crashed run is retried after 15 minutes (Resend's idempotency window
+is 24 hours, so a retry of a send that did reach Resend doesn't send again). A refused key or a rate limit
+stops the run.
+
+No email address is stored by the notices tables: the job reads `users.email` at send time. Erasure deletes
+the `users` row and both tables cascade.
+
+## Switching it on (Ben's steps, all free)
+
+1. Create a Resend account (free plan: 3,000 emails a month, 100 a day, up to 3 domains). Add the domain
+   `keepwise.uk` and put the DNS records it gives you (SPF/DKIM, and a return-path) into Cloudflare DNS.
+   They sit alongside the Zoho Mail records; Resend sends from a subdomain return-path, so they don't clash.
+2. Create an API key with "sending access" only.
+3. Set these on the live site (Cloudflare settings, secrets marked secret):
+   - `NOTICES_SENDER=resend`
+   - `NOTICES_FROM=KeepWise <hello@keepwise.uk>` and `NOTICES_REPLY_TO=hello@keepwise.uk`
+   - `RESEND_API_KEY` (secret)
+   - `NOTICES_TOKEN_SECRET` (secret, 32+ random characters; signs the unsubscribe links. Changing it breaks
+     links already sent)
+   - `NOTICES_JOB_SECRET` (secret, 32+ random characters)
+4. Schedule a daily `POST /api/ops/notices` (Cloudflare Cron Trigger, free) at about 08:00 UK. Run
+   `{"mode":"dry-run"}` once first and read the counts.
+5. Sign-in emails: in the sign-in provider's settings, set custom SMTP to `smtp.resend.com`, port 465, user
+   `resend`, password the API key, sender `hello@keepwise.uk`, and paste `sign-in-email.html` as the
+   magic-link/OTP template. This moves sign-in mail off the provider's shared, rate-limited sender.
+6. Tell Team 2, who then state the reminder windows in the pre-contract information and switch off Stripe's
+   own upcoming-renewal email (or keep it as a backup; it doesn't count as our reminder).
+7. Team 2 updates the privacy notice: the opt-in emails, Resend as the email sender, and that we keep a record of
+   which notices were sent (deleted with the account).
+
+Until step 3, `/library/emails` says the optional emails are coming soon and the job answers `sender_off`.
+
+For development, `NOTICES_SENDER=outbox` writes each email as a JSON file in `.local-stack/notices-outbox`
+(never in production).

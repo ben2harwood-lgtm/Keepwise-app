@@ -1,0 +1,191 @@
+/** Team 12 unit tests: sender settings, the Resend adapter, unsubscribe links, periods, email words and the job. */
+import { describe, expect, it, vi, afterEach } from "vitest";
+import { senderSettings, resendSender, SendFailed, optInEmailsReady, type EmailMessage, type EmailSender } from "../../lib/notices/provider";
+import { readUnsubscribe, unsubscribeQuery, unsubscribeToken } from "../../lib/notices/tokens";
+import { ukQuarter, ukWeek, startOfUkDay } from "../../lib/notices/periods";
+import { coolingOffNotice, checkInReminder, radarEmail, renewalReminder } from "../../lib/notices/templates";
+import { radarIssueFor, validIssue } from "../../lib/notices/radar";
+import { runNotices } from "../../lib/notices/job";
+
+const SECRET = "s".repeat(40);
+const USER = "0b7e3c1a-9a4f-4c4e-8f6a-2d3e4f5a6b7c";
+const msg = (over: Partial<EmailMessage> = {}): EmailMessage =>
+  ({ to: "parent@example.test", subject: "Hello", text: "t", html: "<p>t</p>", idempotencyKey: "k1", ...over });
+
+describe("sender settings", () => {
+  it("is off unless a sender, a valid from address and its key are all set", () => {
+    expect(senderSettings({})).toBeNull();
+    expect(senderSettings({ NOTICES_SENDER: "resend", NOTICES_FROM: "KeepWise <hello@keepwise.uk>" })).toBeNull();
+    expect(senderSettings({ NOTICES_SENDER: "resend", NOTICES_FROM: "not an address", RESEND_API_KEY: "re_abcdefgh123" })).toBeNull();
+    expect(senderSettings({ NOTICES_SENDER: "resend", NOTICES_FROM: "KeepWise <hello@keepwise.uk>", RESEND_API_KEY: "re_abcdefgh123" }))
+      .toMatchObject({ kind: "resend", from: "KeepWise <hello@keepwise.uk>" });
+    expect(senderSettings({ NOTICES_SENDER: "smtp", NOTICES_FROM: "hello@keepwise.uk" })).toBeNull();
+  });
+  it("never writes outbox files in production", () => {
+    expect(senderSettings({ NOTICES_SENDER: "outbox", NOTICES_FROM: "hello@keepwise.uk", NODE_ENV: "production" })).toBeNull();
+    expect(senderSettings({ NOTICES_SENDER: "outbox", NOTICES_FROM: "hello@keepwise.uk", NODE_ENV: "development" })?.kind).toBe("outbox");
+  });
+  it("opt-in emails need both a sender and the unsubscribe secret", () => {
+    const base = { NOTICES_SENDER: "resend", NOTICES_FROM: "hello@keepwise.uk", RESEND_API_KEY: "re_abcdefgh123" };
+    expect(optInEmailsReady(base)).toBe(false);
+    expect(optInEmailsReady({ ...base, NOTICES_TOKEN_SECRET: SECRET })).toBe(true);
+  });
+});
+
+describe("Resend adapter", () => {
+  const settings = { from: "KeepWise <hello@keepwise.uk>", apiKey: "re_abcdefgh123", replyTo: "hello@keepwise.uk" };
+  it("posts one message with an idempotency key and returns the provider id", async () => {
+    const fetcher = vi.fn(async (_url: string, _init: RequestInit) => new Response(JSON.stringify({ id: "4ef9a417-02e9-4d39" }), { status: 200 }));
+    const result = await resendSender(settings, fetcher as unknown as typeof fetch).send(msg({ headers: { "List-Unsubscribe": "<https://x/y>" } }));
+    expect(result.id).toBe("4ef9a417-02e9-4d39");
+    const [url, init] = fetcher.mock.calls[0];
+    expect(url).toBe("https://api.resend.com/emails");
+    expect((init.headers as Record<string, string>)["Idempotency-Key"]).toBe("k1");
+    expect(JSON.parse(String(init.body))).toMatchObject({ from: settings.from, to: ["parent@example.test"], reply_to: "hello@keepwise.uk",
+      headers: { "List-Unsubscribe": "<https://x/y>" } });
+  });
+  it("treats 429 and 5xx as retryable, other refusals as not", async () => {
+    const reply = (status: number) => resendSender(settings, (async () => new Response("{}", { status })) as unknown as typeof fetch);
+    await expect(reply(429).send(msg())).rejects.toMatchObject({ retryable: true, reason: "status_429" });
+    await expect(reply(503).send(msg())).rejects.toMatchObject({ retryable: true });
+    await expect(reply(422).send(msg())).rejects.toMatchObject({ retryable: false });
+  });
+  it("refuses header injection and bad recipients before calling the provider", async () => {
+    const fetcher = vi.fn();
+    const sender = resendSender(settings, fetcher as unknown as typeof fetch);
+    await expect(sender.send(msg({ subject: "Hi\r\nBcc: x@y.z" }))).rejects.toBeInstanceOf(SendFailed);
+    await expect(sender.send(msg({ to: "a@b.c, d@e.f" }))).rejects.toBeInstanceOf(SendFailed);
+    await expect(sender.send(msg({ headers: { "X-Bad": "a\r\nb" } }))).rejects.toBeInstanceOf(SendFailed);
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+});
+
+describe("unsubscribe links", () => {
+  const env = { NOTICES_TOKEN_SECRET: SECRET };
+  it("round-trips and rejects tampering, other kinds and a short secret", () => {
+    const q = new URLSearchParams(unsubscribeQuery(USER, "radar", env)!);
+    expect(readUnsubscribe({ u: q.get("u"), k: q.get("k"), t: q.get("t") }, env)).toEqual({ userId: USER, kind: "radar" });
+    expect(readUnsubscribe({ u: q.get("u"), k: "checkin", t: q.get("t") }, env)).toBeNull();
+    expect(readUnsubscribe({ u: USER.replace("0b", "0c"), k: "radar", t: q.get("t") }, env)).toBeNull();
+    expect(readUnsubscribe({ u: USER, k: "renewal_late", t: q.get("t") }, env)).toBeNull();
+    expect(unsubscribeToken(USER, "radar", { NOTICES_TOKEN_SECRET: "short" })).toBeNull();
+  });
+});
+
+describe("UK periods", () => {
+  it("quarters and ISO weeks start at UK midnight, in GMT and BST", () => {
+    expect(ukQuarter(new Date("2027-02-15T12:00:00Z"))).toEqual({ key: "2027-Q1", start: new Date("2027-01-01T00:00:00Z") });
+    expect(ukQuarter(new Date("2027-04-01T00:30:00+01:00")).start).toEqual(new Date("2027-03-31T23:00:00Z"));
+    expect(ukWeek(new Date("2027-01-01T10:00:00Z")).key).toBe("2026-W53");
+    expect(ukWeek(new Date("2027-01-04T10:00:00Z"))).toEqual({ key: "2027-W01", start: new Date("2027-01-04T00:00:00Z") });
+    expect(startOfUkDay("2027-07-05")).toEqual(new Date("2027-07-04T23:00:00Z"));
+  });
+});
+
+describe("email words", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  it("a yearly reminder leads with the date, price and how often, and how to cancel", () => {
+    const r = renewalReminder({ origin: "https://keepwise.uk", plan: "founding", renewsAt: new Date("2028-01-18T00:00:00Z"), pence: 9900, stage: "early" });
+    expect(r.subject).toBe("Your KeepWise membership renews on 18 January 2028");
+    expect(r.text).toContain("we will take £99 from the card you pay with, for another year");
+    expect(r.text).toContain("https://keepwise.uk/account");
+    expect(r.text).toContain("can't be turned off");
+    expect(r.html).not.toMatch(/<img|utm_/);
+    const late = renewalReminder({ origin: "https://keepwise.uk", plan: "standard-month", renewsAt: new Date("2028-03-02T00:00:00Z"), pence: 999, stage: "monthly" });
+    expect(late.text).toContain("£9.99");
+    expect(late.text).toContain("every month");
+  });
+  it("the cooling-off notice states the period, how to cancel and the full refund", () => {
+    const r = coolingOffNotice({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2028-01-18T06:00:00Z"), pence: 9900, periodEnd: new Date("2029-01-18T00:00:00Z") });
+    expect(r.subject).toBe("Your KeepWise membership has renewed: you can cancel until 1 February 2028");
+    expect(r.text).toContain("started on 18 January 2028 and ends at the end of 1 February 2028 (UK time)");
+    expect(r.text).toContain("Refund this payment");
+    expect(r.text).toContain("the whole £99 back");
+  });
+  it("opt-in emails carry a stop link and no household content; text is escaped in HTML", () => {
+    const c = checkInReminder({ origin: "https://keepwise.uk", unsubscribe: "https://keepwise.uk/emails/unsubscribe?u=1&k=checkin&t=x" });
+    expect(c.html).toContain("Stop these emails");
+    expect(c.html).toContain("&#38;k=checkin");
+    const issue = { week: "2027-W02", title: "Parcel texts <again>", items: [{ headline: "Fake parcel texts", whatToDo: "Don't press the link.", source: "https://www.ncsc.gov.uk/x" }] };
+    const r = radarEmail({ origin: "https://keepwise.uk", unsubscribe: "https://keepwise.uk/u", issue });
+    expect(r.html).toContain("Parcel texts &#60;again&#62;");
+    expect(r.text).toContain("What to do: Don't press the link.");
+  });
+});
+
+describe("radar issues", () => {
+  it("only emails a complete issue with official https sources", () => {
+    const good = { week: "2027-W02", title: "This week", items: [{ headline: "h", whatToDo: "w", source: "https://www.actionfraud.police.uk/a" }] };
+    expect(validIssue(good)).toBe(true);
+    expect(validIssue({ ...good, items: [] })).toBe(false);
+    expect(validIssue({ ...good, items: [{ ...good.items[0], source: "http://example.com" }] })).toBe(false);
+    expect(radarIssueFor("2027-W02", [good])).toBe(good);
+    expect(radarIssueFor("2027-W03", [good])).toBeNull();
+  });
+});
+
+/** A fake database answering the job's RPCs from lists. */
+function fakeDb(due: { renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[] }) {
+  const calls: { name: string; args: Record<string, unknown> }[] = [];
+  let ids = 0;
+  const db = { rpc: async (name: string, args: Record<string, unknown>) => {
+    calls.push({ name, args });
+    if (name === "kwn_due_renewals") return { data: due.renewals ?? [], error: null };
+    if (name === "kwn_due_cooling_off") return { data: due.cooling ?? [], error: null };
+    if (name === "kwn_due_optin") return { data: (args.what === "checkin" ? due.checkin : due.radar) ?? [], error: null };
+    if (name === "kwn_claim") return { data: [{ id: `claim-${++ids}`, attempt: 1 }], error: null };
+    if (name === "kwn_finish") return { data: null, error: null };
+    return { data: null, error: { message: "unknown" } };
+  } };
+  return { db: db as never, calls };
+}
+const renewalRow = (i: number) => ({ user_id: USER, email: `p${i}@example.test`, plan: "founding", renews_at: "2028-01-18T00:00:00Z", kind: "renewal_late", key: `sub${i}:20280118T000000` });
+const NOW = new Date("2027-12-20T08:00:00Z");
+
+describe("notices job", () => {
+  const options = { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: { NOTICES_TOKEN_SECRET: SECRET } };
+  it("a dry run counts and sends nothing", async () => {
+    const { db, calls } = fakeDb({ renewals: [renewalRow(1)] });
+    const send = vi.fn();
+    const report = await runNotices(db, { name: "outbox", send }, { ...options, dryRun: true });
+    expect(report.due.renewal_late).toBe(1);
+    expect(send).not.toHaveBeenCalled();
+    expect(calls.some((c) => c.name === "kwn_claim")).toBe(false);
+  });
+  it("respects the daily cap, statutory first, and records each outcome", async () => {
+    const { db, calls } = fakeDb({ renewals: [renewalRow(1), renewalRow(2)], checkin: [{ user_id: USER, email: "c@example.test", key: `${USER}:2027-Q4` }] });
+    const sent: EmailMessage[] = [];
+    const sender: EmailSender = { name: "outbox", async send(m) { sent.push(m); return { id: `m${sent.length}` }; } };
+    const report = await runNotices(db, sender, { ...options, cap: 2 });
+    expect(sent.map((m) => m.to)).toEqual(["p1@example.test", "p2@example.test"]);
+    expect(report.skipped.capped).toBe(1);
+    expect(calls.filter((c) => c.name === "kwn_finish").map((c) => c.args.ok)).toEqual([true, true]);
+    expect(sent[0].idempotencyKey).toBe("claim-1");
+  });
+  it("stops the run when the provider refuses the key, and marks that send failed", async () => {
+    const { db, calls } = fakeDb({ renewals: [renewalRow(1), renewalRow(2)] });
+    const sender: EmailSender = { name: "resend", async send() { throw new SendFailed("status_401", false); } };
+    const report = await runNotices(db, sender, options);
+    expect(report.failed.renewal_late).toBe(1);
+    expect(calls.filter((c) => c.name === "kwn_claim")).toHaveLength(1);
+    expect(calls.find((c) => c.name === "kwn_finish")?.args.ok).toBe(false);
+  });
+  it("sends no opt-in email without the unsubscribe secret, and no radar without an issue", async () => {
+    const { db, calls } = fakeDb({ checkin: [{ user_id: USER, email: "c@example.test", key: `${USER}:2027-Q4` }] });
+    const send = vi.fn();
+    const report = await runNotices(db, { name: "outbox", send }, { ...options, env: {} });
+    expect(send).not.toHaveBeenCalled();
+    expect(report.skipped.noUnsubscribeLink).toBe(1);
+    expect(report.skipped.noRadarIssue).toBe(true);
+    expect(calls.some((c) => c.name === "kwn_due_optin" && c.args.what === "radar")).toBe(false);
+  });
+  it("opt-in emails carry one-click unsubscribe headers that verify", async () => {
+    const { db } = fakeDb({ checkin: [{ user_id: USER, email: "c@example.test", key: `${USER}:2027-Q4` }] });
+    const sent: EmailMessage[] = [];
+    await runNotices(db, { name: "outbox", async send(m) { sent.push(m); return { id: "m1" }; } }, options);
+    const header = sent[0].headers!["List-Unsubscribe"];
+    const url = new URL(header.slice(1, -1));
+    expect(url.origin + url.pathname).toBe("https://keepwise.uk/api/notices/unsubscribe");
+    expect(readUnsubscribe(Object.fromEntries(url.searchParams), options.env)).toEqual({ userId: USER, kind: "checkin" });
+  });
+});

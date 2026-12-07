@@ -34,4 +34,5 @@ export const SQL_FILES = [
   "supabase/migrations/kwe_account_erasure.sql",
   "supabase/migrations/kws_subscriptions.sql",
   "supabase/migrations/kws_erasure.sql",
+  "supabase/migrations/kwn_notices.sql",
 ];
