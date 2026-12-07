@@ -3,12 +3,13 @@ import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { brand } from "../../lib/brand";
-import type { PlatformEntry } from "../../lib/topics/platforms";
+import { areaFor, type PlatformEntry } from "../../lib/topics/platforms";
+import { PlannedTag } from "./TopicAreaPage";
 import styles from "./PlatformEntryPage.module.css";
 
 /**
  * Public per-platform entry page (brief KW-AG-102). Server component, no client JavaScript.
- * Shows only the guide's title and frontmatter summary; the full guide stays in the member library.
+ * Shows only the guide's title and frontmatter summary, plus its area's AI-age line and a Planned item; the full guide stays in the member library.
  */
 
 /** "13-14" → "13 to 14". */
@@ -26,12 +27,17 @@ export function checkedLabel(isoDate: string): string {
 }
 
 export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
+  const area = areaFor(entry);
+  const isApps = area.slug === "apps-games-and-social";
   return (
     <>
       <SiteHeader descriptor={entry.name} />
       <main className={styles.page}>
         <section className={`kw-backdrop ${styles.hero}`}>
           <div className="narrow">
+            <p className={styles.kicker}>
+              <Link href={`/topics/${area.slug}`}>{area.name}</Link>
+            </p>
             <h1 className={styles.title}>{entry.title}</h1>
             <p className={styles.lede}>{entry.summary}</p>
             <ul className={styles.meta}>
@@ -46,6 +52,11 @@ export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
         </section>
 
         <div className={`narrow ${styles.body}`}>
+          <section className={styles.aiAge} aria-labelledby="ai-age-title">
+            <h2 id="ai-age-title" className={styles.label}>In the AI age</h2>
+            <p>{area.aiAge}</p>
+          </section>
+
           <div className={`kw-glass ${styles.panel}`}>
             <p className={styles.panelText}>
               The full guide, with each setting step by step, is in the {brand.name} library.
@@ -56,8 +67,15 @@ export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
             </div>
           </div>
 
+          <section aria-labelledby="planned-title">
+            <h2 id="planned-title" className={styles.h2}>Coming next</h2>
+            <p className={styles.plannedLine}>
+              <PlannedTag /> <span>Add {entry.name} to your household map, linked to this guide and each person who uses it</span>
+            </p>
+          </section>
+
           <p className={styles.back}>
-            <Link href="/topics/apps-games-and-social">All apps and games</Link>
+            <Link href={`/topics/${area.slug}`}>{isApps ? "All apps and games" : `More in ${area.name}`}</Link>
           </p>
         </div>
       </main>

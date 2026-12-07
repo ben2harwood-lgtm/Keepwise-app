@@ -8,6 +8,7 @@ import { AREAS } from "../../lib/topics/areas";
 import styles from "../../components/topics/TopicAreaPage.module.css";
 
 const LEAD = "Nine areas of family online life, each with guides you can use straight away.";
+const RANGE = "Scams and AI fakes are the sharpest new worry. Apps, games, devices, screen time and privacy matter just as much, so they are all here too.";
 
 export const metadata: Metadata = {
   title: `Everything ${brand.name} covers`,
@@ -24,6 +25,7 @@ export default function TopicsPage() {
           <div className="container">
             <h1 className={styles.title}>Everything {brand.name} covers</h1>
             <p className={styles.lede}>{LEAD}</p>
+            <p className={styles.lede}>{RANGE}</p>
           </div>
         </section>
         <div className={`container ${styles.body}`}>
