@@ -6,11 +6,12 @@ import {
 } from "../../lib/household/catalogue";
 import { buildPlan, type PlannedAction } from "../../lib/household/plan";
 import {
-  addDays, addPerson, confirmBand, markDone, nextPersonId, personLabel, removePerson, setLater, toggleIn, undoDone, updatePerson,
-  type HouseholdMap, type Link, type Person,
+  addDays, addPerson, confirmBand, markDone, nextPersonId, owners, personLabel, removePerson, setLater, setOwner, toggleIn,
+  undoDone, updatePerson, type HouseholdMap, type Link, type Person,
 } from "../../lib/household/state";
 import { CheckIn } from "./CheckIn";
 import { Chips, formatDay } from "./parts";
+import { HouseholdRecord, WhoDoesWhat } from "./WhoDoesWhat";
 import styles from "./household.module.css";
 
 type Save = (next: HouseholdMap | null) => boolean;
@@ -59,6 +60,8 @@ export function MapHome({ map, today, justMade, save }: { map: HouseholdMap; tod
         </li>)}</ol>}
     </section>
 
+    <WhoDoesWhat map={map} plan={plan} />
+
     <CheckIn map={map} plan={plan} today={today} save={save} onEdit={(id) => {
       setEditing(id);
       requestAnimationFrame(() => document.getElementById("the-map")?.scrollIntoView());
@@ -99,6 +102,8 @@ export function MapHome({ map, today, justMade, save }: { map: HouseholdMap; tod
       <PlanList title="Set aside for now" map={map} today={today} save={save} items={plan.actions.filter((a) => a.status === "later")} />
       <PlanList title="Done" map={map} today={today} save={save} items={plan.actions.filter((a) => a.status === "done")} />
     </section>
+
+    <HouseholdRecord map={map} plan={plan} />
 
     <section className={styles.noPrint} aria-labelledby="clear-map">
       <h2 id="clear-map" className={styles.h3}>Start again</h2>
@@ -151,11 +156,28 @@ function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: P
     <ol className={styles.steps}>{action.steps.map((s) => <li key={s}>{s}</li>)}</ol>
     {action.link && <p style={{ margin: 0 }}><a href={action.link.href}>{action.link.label}</a></p>}
     <div className={`${styles.row} ${styles.noPrint}`}>
+      {owners(map).length > 1 && <OwnerSelect map={map} action={action} today={today} save={save} />}
       {person ? <AnswerSelect map={map} person={person} field={action.answer!.field} save={save} />
         : <button type="button" className={`button button-primary ${styles.button}`} onClick={() => save(markDone(map, action.key, action.v, today))}>Mark done</button>}
       <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(setLater(map, action.key, addDays(today, 7), today))}>Not this week</button>
     </div>
   </article>;
+}
+
+function OwnerSelect({ map, action, today, save }: { map: HouseholdMap; action: PlannedAction; today: string; save: Apply }) {
+  return <label className={styles.field}>Who’s doing this
+    <select className={styles.select} value={action.owner ?? ""}
+      onChange={(e) => save(setOwner(map, action.key, (e.target.value || null) as Person["id"] | null, today))}>
+      <option value="">Not decided yet</option>
+      {owners(map).map((p) => <option key={p.id} value={p.id}>{personLabel(map, p)}</option>)}
+    </select>
+  </label>;
+}
+
+function ownerWords(map: HouseholdMap, a: PlannedAction): string {
+  const owner = a.owner && map.people.find((p) => p.id === a.owner);
+  if (!owner || a.status === "done") return "";
+  return owner.role === "you" ? " · you’re doing this" : ` · ${personLabel(map, owner)} is doing this`;
 }
 
 function PlanList({ title, items, map, today, save, open }: { title: string; items: PlannedAction[]; map: HouseholdMap; today: string; save: Save; open?: boolean }) {
@@ -165,11 +187,12 @@ function PlanList({ title, items, map, today, save, open }: { title: string; ite
     <ul className={styles.list}>{items.map((a) => <li key={a.key}>
       <span>{a.link ? <a href={a.link.href}>{a.title}</a> : a.title}{" "}
         <span className={styles.muted}>
-          {a.status === "done" && `· done ${formatDay(a.doneOn!)}, look again ${formatDay(a.reviewOn!)}`}
+          {a.status === "done" && `· marked done by you on ${formatDay(a.doneOn!)}, look again ${formatDay(a.reviewOn!)}`}
           {a.status === "later" && `· back on ${formatDay(a.laterUntil!)}`}
           {a.status === "recheck" && "· time to look again"}
           {a.status === "updated" && "· guidance updated since you did it"}
           {a.answer && a.status === "open" && "· answer it on the map"}
+          {ownerWords(map, a)}
         </span>
       </span>
       <span className={styles.noPrint}>

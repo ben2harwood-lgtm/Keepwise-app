@@ -110,13 +110,22 @@ try {
     // This week: the code word leads; mark it done and it moves to Done with a date to look again.
     const week = page.getByRole("region", { name: "This week" });
     await week.getByRole("heading", { name: "Agree a family code word and the callback rule" }).waitFor();
-    await week.getByRole("button", { name: "Mark done" }).first().click();
+    // Who does what: the partner takes the code word on, and the share shows under their label.
+    const codeword = week.getByRole("article").filter({ has: page.getByRole("heading", { name: "Agree a family code word and the callback rule" }) });
+    await codeword.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
+    await page.getByRole("region", { name: "Who does what" }).getByText("Partner: Agree a family code word and the callback rule").waitFor();
+    await codeword.getByRole("button", { name: "Mark done" }).click();
     await page.getByRole("region", { name: "Your whole plan" }).getByText("Done", { exact: true }).waitFor();
+    // The household record lists what was marked and decided, and says it isn't something KeepWise checked.
+    const recordRegion = page.getByRole("region", { name: "Your household record" });
+    await recordRegion.getByText("Recent entries").click();
+    await recordRegion.getByText("Partner took on: Agree a family code word and the callback rule").waitFor();
+    await recordRegion.getByText("Marked done: Agree a family code word and the callback rule").waitFor();
 
     // It is all in the member record in this browser, and survives a reload.
     const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")));
     assert.equal(saved["household-map"].people.length, 5);
-    assert.match(saved["household-marks"].marks.codeword, /^\d{4}-\d{2}-\d{2}\/1$/);
+    assert.match(saved["household-marks"].marks.codeword, /^\d{4}-\d{2}-\d{2}\/1@p2$/);
     assert.equal(JSON.stringify(saved).includes("name"), false);
     await page.reload();
     await page.getByRole("heading", { name: "Your household" }).first().waitFor();

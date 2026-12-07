@@ -7,7 +7,7 @@
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, type AccountId } from "./catalogue";
-import { addDays, doneMarks, laterMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
+import { addDays, doneMarks, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
 export type Pillar = "spot" | "setup" | "grow";
 export type AnswerField = "checksWith" | "recovery" | "account";
@@ -31,7 +31,11 @@ export interface Action {
 }
 
 export type Status = "open" | "later" | "done" | "recheck" | "updated";
-export interface PlannedAction extends Action { status: Status; doneOn?: string; reviewOn?: string; laterUntil?: string }
+export interface PlannedAction extends Action {
+  status: Status; doneOn?: string; reviewOn?: string; laterUntil?: string;
+  /** The adult who took it on, if anyone has. */
+  owner?: PersonId;
+}
 
 export interface Plan {
   actions: PlannedAction[];
@@ -255,7 +259,12 @@ export function allActions(map: HouseholdMap): Action[] {
 export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map)): Plan {
   const dones = new Map(doneMarks(map).map((d) => [d.key, d]));
   const laters = new Map(laterMarks(map).map((l) => [l.key, l]));
+  const owned = new Map(ownerMarks(map).map((o) => [o.key, o.owner]));
   const planned = actions.map((action): PlannedAction => {
+    const owner = owned.get(action.key);
+    return owner ? { ...plan(action), owner } : plan(action);
+  });
+  function plan(action: Action): PlannedAction {
     const done = dones.get(action.key);
     const later = laters.get(action.key);
     const deferred = later && later.until > today ? later.until : undefined;
@@ -268,7 +277,7 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
     }
     if (deferred) return { ...action, status: "later", laterUntil: deferred };
     return { ...action, status: "open" };
-  });
+  }
   const due = (action: PlannedAction) => action.status === "open" || action.status === "recheck" || action.status === "updated";
   const rank = (action: PlannedAction) => action.weight + (action.status === "open" ? 0 : 3);
   // One action of each kind first (a code word, a pact, an app check...), so the week isn’t three of the same.
