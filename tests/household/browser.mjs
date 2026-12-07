@@ -162,6 +162,16 @@ try {
       .violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes[0]?.target}`));
     assert.deepEqual(foundRelative, [], `axe on the relative view at ${name}`);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 0, `relative view scrolls sideways at ${name}`);
+    // Printed, only the relative view shows: its text is visible and the rest of the page is hidden.
+    await page.emulateMedia({ media: "print" });
+    const printed = await page.evaluate(() => ({
+      title: getComputedStyle(document.getElementById("relative-title")).visibility,
+      line: getComputedStyle(document.querySelector("[data-relative-view] dd")).visibility,
+      // Outside the view: the household data panel below the map app.
+      other: getComputedStyle(document.querySelector("[data-household]").nextElementSibling ?? document.querySelector("[data-household] [role=status]")).visibility,
+    }));
+    assert.deepEqual(printed, { title: "visible", line: "visible", other: "hidden" }, `print at ${name}`);
+    await page.emulateMedia({ media: "screen" });
     await page.getByRole("button", { name: "Back to the map" }).click();
     await page.getByRole("heading", { name: "Large-type view" }).waitFor();
     // Keep it current: a map made four months ago with a child's age band last confirmed over a year ago.
