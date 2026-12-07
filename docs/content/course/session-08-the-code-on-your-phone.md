@@ -7,7 +7,7 @@ CUR-04. Shape and rules as in session 1.
 **The routine the family keeps:** "Never act on a link or number the message gave you." We check through the app,
 website or number we already have.
 
-**Key idea:** a scam message can look perfect now: right logo, no spelling mistakes, written by AI. So we cover the
+**Key idea:** a scam message can look perfect now: right logo, no spelling mistakes, written by AI. So we ignore the
 polish and read only the ask and the deadline. If the way to check came from inside the message, it's the same channel
 wearing a disguise.
 
@@ -19,10 +19,10 @@ decides.
 ## Route A: Together (8 to 11)
 
 **Name the move first:** "Some messages pretend to be from a company or someone we know. They can look very real now.
-So we cover up the logo and colours, and read what it wants us to do."
+So we don't go by the logo and colours. We read what it wants us to do."
 
 **The case.** A message on a parent's phone, with a parcel company logo: "Your parcel is waiting. Pay £1.49 within 12
-hours with this link." The child covers the logo with a sticky-note card and reads the ask aloud.
+hours with this link." The child ignores the logo and reads the ask aloud.
 **Decide:** tap the link · wait · check in the real app. **Reveal:** "It wants money, fast, through its own link.
 Grown-ups check in the real delivery app instead."
 
@@ -42,14 +42,14 @@ Reveal: "Urgent, but it asks for nothing. That's fine."
 - C: "Unusual sign-in detected. Verify your password within 24 hours."
 - D: "trainig cancelled tonight, hall flooded. nothing to do, updates on the club site as normal."
 
-**Decide first** for each, then the trail: cover the polish; write each ask in one sentence; mark the deadline.
+**Decide first** for each, then the trail: ignore the polish; write each ask in one sentence; mark the deadline.
 **Reveal:** A pay; B hand over a code; C give a password; D nothing. "D has a typo and it's the honest one. Spelling
 isn't the test any more."
-Recovery lines: "Cover the logo and colours; read only the verbs and the deadline." "If the route came from inside the
+Recovery lines: "Ignore the logo and colours; read only the verbs and the deadline." "If the route came from inside the
 message, it is the same channel wearing a disguise."
 
-**Name the move:** "A code that arrives by text is a key to an account. Never send a code because a message asked. If
-someone at home needs one, they can ask you face to face. Check through the app, site or number you already have."
+**Name the move:** "A code that arrives by text is a key to an account. Sign-in codes stay private, whoever asks, even
+someone you know. Check through the app, site or number you already have."
 
 **Fresh case.** A gaming message: "Your account will be banned in 1 hour. Log in here to appeal." Reveal: ask (log in),
 deadline (1 hour), link from inside the message. Check in the game itself.
@@ -82,3 +82,6 @@ card, or 159 where the bank takes part.)
 - Route C money-muling consequences need a dated official source (for example a bank or police page) before
   publishing.
 - Case wording is fictional and adapted from Own Mind L45.
+- Rev 2 (Astra round 4, 7 Dec): codes stay private with no face-to-face exception; "cover the logo" became "ignore the
+  logo" (the on-screen card shows the sender with its logo label); Route B decides an action for each message, not only
+  the ask.

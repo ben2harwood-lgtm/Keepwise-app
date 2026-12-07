@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { dayLabel, localDay, markSessionDone, readCourseProgress, writeCourseProgress } from "../../lib/course/progress";
 import styles from "./SessionPlayer.module.css";
@@ -12,6 +12,15 @@ import styles from "./SessionPlayer.module.css";
 export function TrackSession({ sessionId }: { sessionId: string }) {
   const session = COURSE_SESSIONS.find((s) => s.id === sessionId);
   const [state, setState] = useState<{ kind: "idle" } | { kind: "saved"; day: string } | { kind: "failed" }>({ kind: "idle" });
+  // If progress is forgotten in another tab, don't keep showing "Saved" here.
+  useEffect(() => {
+    const sync = () => {
+      setState((current) => (current.kind === "saved" && !readCourseProgress()?.done[sessionId] ? { kind: "idle" } : current));
+    };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, [sessionId]);
+
   if (!session) return null;
 
   function save() {

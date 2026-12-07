@@ -58,8 +58,8 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         title: "Case 3",
         message: { from: "A post", text: "Dogs can see in total darkness (link)" },
-        cards: [{ from: "The linked page", text: "Dogs see better than people in dim light." }],
-        options: [hmm("Share it", "Read what the page says."), ok("Narrow it to what the page says", "Yes: better than people in dim light, not total darkness.")],
+        cards: [{ from: "The linked page", text: "Dogs can see more than people can in dim light." }],
+        options: [hmm("Share it", "Read what the page says."), ok("Narrow it to what the page says", "Yes: more than people in dim light, not in total darkness.")],
       },
       {
         kind: "choice",
@@ -119,9 +119,13 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         title: "Case 2",
         message: { from: "Chatbot", text: "Hedgehogs sleep all summer (Jones 2020, Journal of Garden Science)." },
+        cards: [
+          { from: "Library search", text: "Journal of Garden Science, 2020: no article by Jones." },
+          { from: "Wildlife trust page", text: "Hedgehogs hibernate through the winter, usually from about November to March." },
+        ],
         options: [
           hmm("Use it: it has a reference", "A reference only counts if you find it and it says that."),
-          ok("Look for the cited article and check it says that", "Yes. Here it can't be found, and hedgehogs hibernate in winter."),
+          ok("Don't use it: the article can't be found, and the trust's page says winter", "Yes. Look for the cited article and check it says that; here it isn't there, and hedgehogs hibernate in winter."),
         ],
       },
       {
@@ -151,8 +155,12 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "choice",
         title: "Case 6",
-        message: { from: "A weather service's own account, today", text: "A dramatic storm photo." },
-        options: [ok("Genuine", "Yes. The service's own account posted it today."), hmm("Hold it: it looks too dramatic", "How it looks doesn't settle it. Who posted it?")],
+        message: { from: "A weather service's own account, today", text: "A dramatic storm photo, taken by its own staff." },
+        cards: [{ from: "Elsewhere", text: "Local news shows the same storm today in its own reporter's footage." }],
+        options: [
+          ok("Genuine", "Yes. A named first source, and an independent one with its own footage."),
+          hmm("Hold it: it looks too dramatic", "How it looks doesn't settle it. Who posted it, and who else has it?"),
+        ],
       },
       {
         kind: "choice",
@@ -206,7 +214,9 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         title: "Case 3",
         message: { from: "A revision site", text: "Most of the marks come from the essay." },
-        cards: [{ from: "The exam board's page", text: "A different split of marks." }],
+        cards: [
+          { from: "The exam board's page", text: "Paper 1: 40 marks, short answers. Paper 2: 60 marks, of which the essay is 30 and source questions are 30." },
+        ],
         options: [hmm("Plan around the revision site", "Which source is the one in charge?"), ok("Use the exam board's page", "Yes.")],
       },
       {

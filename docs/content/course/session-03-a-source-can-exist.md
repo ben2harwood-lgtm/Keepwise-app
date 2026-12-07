@@ -78,7 +78,7 @@ paragraph using only what the sources carry.
 
 | Claim | Expected ruling | Narrowed or dropped |
 | --- | --- | --- |
-| Uniform improves exam results [1] | Backs a narrower claim | "In one study, pupils reported feeling more part of the school after uniform was introduced." Results weren't measured |
+| Uniform improves exam results [1] | Doesn't back it | Drop the exam claim: [1] measured belonging, not results. A separate sentence about belonging is fine if it fits the essay: "In one study, pupils reported feeling more part of the school after uniform was introduced." |
 | Most parents support uniform [2] | Backs a narrower claim | "In one survey of 1,200 parents, 61% preferred uniform." (The year isn't given, so drop "2019") |
 | Uniform reduces bullying, per Ofsted [3] | Doesn't back it | Drop: the article mentions both but never links them |
 

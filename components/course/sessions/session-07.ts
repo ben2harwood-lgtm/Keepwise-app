@@ -118,6 +118,10 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "choice",
         title: "What do you do?",
+        cards: [
+          { from: "Search panel", text: "First appearance: the school's own channel, two days earlier." },
+          { from: "The school's full interview, own captions", text: "\"Phones stay in lockers during lessons.\"" },
+        ],
         options: [
           no("Share the subtitled clip", "The subtitles don't match what was said."),
           ok("Don't share it; share the original or say what was really said", "Yes. The first upload is the school's own, and it says phones stay in lockers during lessons."),

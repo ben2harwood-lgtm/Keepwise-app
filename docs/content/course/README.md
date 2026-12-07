@@ -52,8 +52,8 @@ Read this once before session 1. It's shown again, briefly, at the start of ever
 
 ## Progress and privacy (requirements for the course player, Tier 2)
 
-The progress path and certificate are built by the course player, a separate Tier 2 job with a Codex review and the
-KW152 children's privacy assessment. These are the content team's requirements for it:
+The progress path and certificate are built (Tier 2, Codex-reviewed 7 Dec 2026); the KW152 children's privacy
+assessment is still to do. The requirements it was built to:
 
 1. **Progress shows only which sessions are done.** Ten steps, ticked when the family finishes. No scores, first
    choices, times, streaks or rankings in the shared view.
@@ -61,8 +61,10 @@ KW152 children's privacy assessment. These are the content team's requirements f
    ("who we ask", worries) stay on the device and are never synced, sent to KeepWise, or used in analytics.
 3. **Show the child who can see a routine before it's saved:** "This will be on the family plan. [Names] can see it."
    with an option to keep it on paper only.
-4. **The certificate is made on the device.** The names typed on it are not sent to KeepWise. This claim must be
-   verified against the built data flow, including analytics and error logging, before the certificate copy says it.
-   Until then the copy says nothing about where names go.
+4. **The certificate is made on the device.** Names are optional, held in the page's memory, never saved or sent
+   (checked by the privacy guard and Codex, 7 Dec 2026); the page says so, and warns that a print or PDF keeps a copy.
+   Wording: "Our family marked all ten sessions ... finished on [date]. It records completion, not a score or a
+   measured skill." Public copy may describe what families practise; it must not claim they finish it, use it unaided
+   or keep the skill until testing results exist.
 5. **The 4-week rehearsal reminder is opt-in**, and the family chooses how it arrives.
 6. **Measurement data is separate and anonymous** (see `assessment.md`): only with consent, never linked to names.

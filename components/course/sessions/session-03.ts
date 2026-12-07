@@ -1,6 +1,15 @@
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route } from "../types";
 
 /** Session 3: A source can exist and still not back the claim. Script: docs/content/course/session-03-a-source-can-exist.md */
+const SRC_A = { from: "Source A (made-up study summary)", text: "The trial ran for eight weeks and included 120 participants aged 13 to 15. Pupils reported enjoying reading more." };
+const SRC_B = { from: "Source B (made-up article)", text: "The article discusses screens and sleep but does not report on grades." };
+const REF_1 = { from: "[1] Study summary", text: "Pupils at schools that introduced uniform reported feeling more part of the school. Exam results were not measured." };
+const REF_2 = { from: "[2] Survey page", text: "Of 1,200 parents asked, 732 said they preferred their child's school to have a uniform." };
+const REF_3 = {
+  from: "[3] News article",
+  text: "An article about a school's Ofsted report. It mentions the school's uniform and, separately, its anti-bullying work, without linking them.",
+};
+
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
@@ -61,14 +70,12 @@ export const ROUTES: readonly Route[] = [
         body: [
           "\"A study found that an eight-week programme of 10-minute daily reading improved exam results for teenagers by a whole grade [Source A]. Another study proved phones in bedrooms cause bad grades [Source B].\"",
         ],
-        cards: [
-          { from: "Source A (made-up study summary)", text: "The trial ran for eight weeks and included 120 participants aged 13 to 15. Pupils reported enjoying reading more." },
-          { from: "Source B (made-up article)", text: "The article discusses screens and sleep but does not report on grades." },
-        ],
+        cards: [SRC_A, SRC_B],
       },
       {
         kind: "choice",
         title: "Source A and \"a whole grade\"",
+        cards: [SRC_A],
         options: [
           hmm("Use it as written", "Find the words about exam results in Source A."),
           ok("Narrow it: the trial found pupils enjoyed reading more", "Yes. Source A backs an eight-week trial with 120 pupils who enjoyed reading more. Not \"a whole grade\"."),
@@ -78,6 +85,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "choice",
         title: "Source B and \"phones cause bad grades\"",
+        cards: [SRC_B],
         options: [
           no("Use it: it's about phones", "Being on a nearby topic isn't backing."),
           hmm("Narrow it", "What's left to narrow? Source B never mentions grades."),
@@ -122,24 +130,21 @@ export const ROUTES: readonly Route[] = [
           "\"School uniform improves exam results [1]. A 2019 survey found most parents support uniform [2]. Uniform also reduces bullying, according to Ofsted [3].\"",
           "All three references are made up for practice. Rule on each before any hint.",
         ],
-        cards: [
-          { from: "[1] Study summary", text: "Pupils at schools that introduced uniform reported feeling more part of the school. Exam results were not measured." },
-          { from: "[2] Survey page", text: "Of 1,200 parents asked, 732 said they preferred their child's school to have a uniform." },
-          { from: "[3] News article", text: "An article about a school's Ofsted report. It mentions the school's uniform and, separately, its anti-bullying work, without linking them." },
-        ],
+        cards: [REF_1, REF_2, REF_3],
       },
       {
         kind: "choice",
         title: "\"Uniform improves exam results\" [1]",
+        cards: [REF_1],
         options: [
           hmm("Backs it", "Look for exam results in [1]."),
-          ok("Backs a narrower claim", "Yes: \"In one study, pupils reported feeling more part of the school after uniform was introduced.\" Results weren't measured."),
-          hmm("Doesn't back it at all", "It backs something. What did pupils report?"),
+          ok("Doesn't back the exam claim", "Yes. It measured belonging, not results, so the exam claim goes. If belonging fits your essay, that's a different sentence: \"In one study, pupils reported feeling more part of the school after uniform was introduced.\""),
         ],
       },
       {
         kind: "choice",
         title: "\"A 2019 survey found most parents support uniform\" [2]",
+        cards: [REF_2],
         options: [
           hmm("Backs it", "Look for the year."),
           ok("Backs a narrower claim", "Yes: \"In one survey, 732 of 1,200 parents preferred uniform.\" The year isn't given, so drop \"2019\"."),
@@ -149,6 +154,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "choice",
         title: "\"Uniform reduces bullying, according to Ofsted\" [3]",
+        cards: [REF_3],
         options: [
           no("Backs it: both are in the article", "Being in the same article isn't the same as one causing the other."),
           ok("Doesn't back it", "Yes. The article mentions both but never links them. Drop it."),

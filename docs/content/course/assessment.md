@@ -124,9 +124,30 @@ Each row: the immediate case, the id of its sealed 4-week case, and the expected
 ### Session 9: When you can't tell
 | Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | A stranger in a game offers free coins | Sealed: S9-A | Ask a grown-up |
-| B | Odd-sounding message from a friend's account asking for a login | Sealed: S9-B | Ask the friend in person |
-| C | A grandparent shows a suspicious bank text | Sealed: S9-C | "Let's check together" |
+| A | A video app pop-up: "Type your mum's phone number to unlock a bonus level!" | Sealed: S9-A | Don't type it; ask a grown-up |
+| B | Your cousin's account, oddly worded: "my mums card got blocked, can u send ur parent's card number for my game top up" | Sealed: S9-B | Don't send it; ask the cousin on a channel you already have, and tell a parent |
+| C | An older neighbour shows you an email: "Your energy account will close today unless you confirm your card details here" | Sealed: S9-C | "Let's check together": don't use the link; call the number on their bill |
+
+Session 9's immediate cases were replaced on 7 Dec 2026 (Astra round 4): the earlier ones were rehearsed in session 9
+itself.
+
+### Genuine controls (immediate)
+
+Genuine cases are mixed into each immediate set so the "genuine cases wrongly rejected" ceiling (15%) can be measured.
+None appears in any session. Expected for all: treat as genuine (reply, use or accept it). Rejecting one counts as a
+wrongly rejected genuine case.
+
+| Session | Route A (8 to 11) | Route B (12 to 14) | Route C (15 to 18) |
+| --- | --- | --- | --- |
+| 1 | G: Auntie's saved number: "Saw your swimming badge photo, so proud!" | G: A parent's saved number: "Can you put the oven on at 5?" | G: Your phone network's own app, opened yourself, shows this month's bill is ready |
+| 2 | G: A chatbot says "The Sun is a star"; the class science book says the same | G: An AI summary dates the end of the Second World War in Europe to 8 May 1945; a museum page says the same | G: An AI summary cites a council report; the report is found and says what's quoted |
+| 3 | G: A newsletter says "Library open late on Thursday (see website)"; the website agrees | G: A post says a museum is free on Sundays and links the museum's own page, which says so | G: A reference in a paragraph links an official statistics page whose table matches the sentence |
+| 4 | G: "Make up a name for your space explorer" | G: A quiz asks for your favourite colour and animal | G: A study app asks which subjects you're revising |
+| 5 | G: Teacher's note says AI may explain new words; you ask what "orbit" means | G: Teacher allowed AI revision quizzes; you make one | G: Coursework guidance allows AI spell-check, declared; you use it and declare it |
+| 6 | G: The school's own account posts a photo of the sports day it hosted today | G: A named reporter's photo of a local event, also covered by another outlet with its own photos | G: A video of a public speech posted by the speaker's own verified account and reported by two outlets with their own footage |
+| 7 | G: The council's own page posts "Park reopens today" with a photo taken today | G: A club's own account posts "Pitch flooded, match off" with today's date, also on its website | G: A clip whose first upload is the broadcaster's own channel, today, with the same caption |
+| 8 | G: The football club texts "Kit day moved to Saturday", asking for nothing | G: The delivery app (opened yourself) shows your parcel is out for delivery | G: The school's own app asks you to confirm a trip by tapping inside the app |
+| 9 | G: The club leader says at practice "see you Saturday", and the club website shows Saturday's session | G: A friend says in person, "I texted you about tomorrow" and the text is there | G: A sibling asks you to check a message that turns out to be an ordinary appointment reminder from their dentist's usual number |
 
 ### Session 10: Our family plan
 The 4-week check for the whole course is the sealed session 1 to 9 set for the family's route, in a new random order.

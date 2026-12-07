@@ -1,6 +1,9 @@
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route } from "../types";
 
 /** Session 2: AI writes, it doesn't know. Script of record: docs/content/course/session-02-ai-writes-it-doesnt-know.md */
+const CATALOGUE = { from: "Library catalogue (practice)", text: "Journal of Teen Studies: issues 2019 to 2023. No article by Smith and Patel in 2021." };
+const HEALTH = { from: "Health page (practice)", text: "Teenagers need plenty of sleep; a regular bedtime and screens out of the bedroom can help." };
+
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
@@ -85,12 +88,13 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Hand it in as it is", "Check each sentence against the sources first."),
           ok("Check each sentence", "Good. One at a time."),
-          hmm("Hold all of it", "Holding is safe, but some of it can be checked now. Try it."),
+          hmm("Hold all of it", "Holding is careful, but some of it can be checked now. Try it."),
         ],
       },
       {
         kind: "choice",
         title: "Sentence 1: Apollo 11 launched on July 20, 1969",
+        cards: [{ from: "NASA", text: "Apollo 11 launched on July 16, 1969 and splashed down on July 24, 1969." }],
         options: [
           hmm("Keep it", "Look at the NASA line again. What does it say about the launch?"),
           ok("Correct it to July 16", "Yes. The source contradicts it. July 20 is when they landed on the Moon."),
@@ -109,6 +113,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "choice",
         title: "Sentence 2: the Eiffel Tower, March 31, 1889",
+        cards: [{ from: "Encyclopedia", text: "The Eiffel Tower was completed on March 31, 1889 for the 1889 World Fair." }],
         options: [
           ok("Keep it, with a footnote to the encyclopedia", "Yes. The source supports it."),
           hmm("Strike it", "The encyclopedia says the same date. This one is backed."),
@@ -160,14 +165,12 @@ export const ROUTES: readonly Route[] = [
           "\"Teenagers who use phones after 10pm sleep two hours less (Smith and Patel, 2021, Journal of Teen Studies). The NHS recommends 8 to 10 hours for teenagers. Blue light is the main cause of poor sleep in teens.\"",
           "Decide each sentence before any hint.",
         ],
-        cards: [
-          { from: "Library catalogue (practice)", text: "Journal of Teen Studies: issues 2019 to 2023. No article by Smith and Patel in 2021." },
-          { from: "Health page (practice)", text: "Teenagers need plenty of sleep; a regular bedtime and screens out of the bedroom can help." },
-        ],
+        cards: [CATALOGUE, HEALTH],
       },
       {
         kind: "choice",
         title: "\"Sleep two hours less (Smith and Patel 2021)\"",
+        cards: [CATALOGUE],
         options: [
           hmm("Keep it: it has a reference", "A reference only counts if you can find it and it says that. Check the catalogue."),
           ok("Hold it, and don't cite it", "Yes. The journal exists but the article isn't in it. We haven't verified it, so we don't use it."),
@@ -176,6 +179,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "choice",
         title: "\"The NHS recommends 8 to 10 hours\"",
+        cards: [HEALTH],
         options: [
           hmm("Keep it: the NHS is trusted", "The NHS is trusted, but you haven't seen the NHS page. Does the practice page say it?"),
           ok("Hold it until checked on the real NHS page", "Yes. A figure needs the source in front of you."),
@@ -184,6 +188,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "choice",
         title: "\"Blue light is the main cause\"",
+        cards: [HEALTH],
         options: [
           hmm("Keep it", "Nothing you have says \"main cause\"."),
           ok("Hold it", "Yes. Nothing provided supports \"main cause\"."),
@@ -192,6 +197,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "choice",
         title: "The sentence you'd actually write",
+        cards: [HEALTH],
         options: [
           ok("\"Guidance suggests a regular bedtime and keeping screens out of the bedroom.\"", "Yes. That's what the page you have supports."),
           hmm("\"Phones after 10pm cost teens two hours of sleep.\"", "That's the unverified claim again."),

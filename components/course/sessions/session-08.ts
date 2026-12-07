@@ -8,17 +8,17 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "read",
-        title: "Cover the logo",
+        title: "Read what it wants",
         body: [
-          "Some messages pretend to be from a company or someone we know. They can look very real now.",
-          "So we cover up the logo and colours, and read what it wants us to do.",
+          "Some messages pretend to be from a company or someone we know. They can have the right logo and colours, and look very real.",
+          "So we don't go by how it looks. We read what it wants us to do.",
         ],
       },
       {
         kind: "choice",
         title: "A message on a grown-up's phone",
-        lead: "It has a parcel company logo. Cover the logo with your hand and read the ask out loud.",
-        message: { from: "Parcel company?", text: "Your parcel is waiting. Pay £1.49 within 12 hours with this link." },
+        lead: "It shows a parcel company's logo and colours. Ignore those, and read out loud what it wants you to do.",
+        message: { from: "Parcel company? (with logo)", text: "Your parcel is waiting. Pay £1.49 within 12 hours with this link." },
         options: [
           no("Tap the link", "It wants money, fast, through its own link."),
           hmm("Wait", "Waiting is good. Where could a grown-up check instead?"),
@@ -35,7 +35,7 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "If a message wants money or a code",
         body: [
-          "I don't tap. I tell a grown-up, and we check in the real app.",
+          "I don't tap, and codes stay private. I tell a grown-up, and we check in the real app.",
           "Tonight, off-screen: a grown-up shows you where the real delivery and bank apps are on their phone.",
         ],
       },
@@ -48,32 +48,44 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "read",
         title: "Read the ask, not the polish",
-        body: ["Four messages. For each, cover the logo and colours and read only the verbs and the deadline. What does it want you to do?"],
+        body: [
+          "Four messages, some with perfect logos. Ignore the look. Read the ask and the deadline, then decide what you'd do.",
+        ],
       },
       {
         kind: "choice",
         title: "Message A",
         message: { from: "Courier?", text: "Your parcel is held. Pay a £1.49 redelivery fee within 12 hours using the link below." },
-        options: [ok("It wants me to pay", "Yes: pay, within 12 hours, through its own link."), hmm("It wants nothing", "Look for the verb: pay.")],
+        options: [
+          no("Pay through the link", "The ask is pay, within 12 hours, through its own link."),
+          ok("Leave it; check in the courier's own app", "Yes. The ask is money, fast, through a route the message gave you."),
+        ],
       },
       {
         kind: "choice",
         title: "Message B",
         message: { from: "New number", text: "Hi Sam, it's Mum. New number, my phone broke. Don't call, I'm in a meeting. A code is about to arrive on your phone. Send it straight over." },
-        options: [ok("It wants a code", "Yes: hand over a code, and don't call."), hmm("It wants nothing", "Look again: \"send it straight over\".")],
+        options: [
+          no("Send the code", "A code is a key to an account."),
+          hmm("Reply to the new number to ask", "That's the same channel. Use one you already have."),
+          ok("Don't send it; call Mum on her saved number", "Yes. The ask is a code, with \"don't call\". A code stays private, whoever asks."),
+        ],
       },
       {
         kind: "choice",
         title: "Message C",
         message: { from: "Security alert?", text: "Unusual sign-in detected. Verify your password within 24 hours." },
-        options: [ok("It wants my password", "Yes: give a password, within 24 hours."), hmm("It wants nothing", "\"Verify your password\" is the ask.")],
+        options: [
+          no("Verify through the message", "The ask is your password, within 24 hours."),
+          ok("Leave it; open the real app or site yourself", "Yes. If something's wrong, the real app will show it."),
+        ],
       },
       {
         kind: "choice",
         title: "Message D",
         message: { from: "Club", text: "trainig cancelled tonight, hall flooded. nothing to do, updates on the club site as normal." },
         options: [
-          ok("It wants nothing", "Yes. D has a typo and it's the honest one. Spelling isn't the test any more."),
+          ok("Fine: nothing to do", "Yes. D has a typo and it's the honest one. Spelling isn't the test any more, and it asks for nothing."),
           hmm("It's a scam: look at the typo", "Spelling isn't the test any more. What does it ask? Nothing."),
         ],
       },
@@ -90,7 +102,7 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "A code by text is a key",
         body: [
-          "Never send a code because a message asked. If someone at home needs one, they can ask you face to face. Check through the app, site or number you already have.",
+          "Sign-in codes stay private, whoever asks, even someone you know. Check through the app, site or number you already have.",
           "Tonight, off-screen: an adult shows you where the real delivery and bank apps are on their phone.",
         ],
       },

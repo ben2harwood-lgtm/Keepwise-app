@@ -108,10 +108,13 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "choice",
         title: "4. A clip that looks strange",
-        cards: [{ from: "Trail", text: "Odd lighting, jerky. Traced to a named news outlet's own account." }],
+        cards: [
+          { from: "Trail", text: "Odd lighting, jerky. First posted by a named news outlet's own account, which says its reporter filmed it at the scene today." },
+          { from: "Elsewhere", text: "Two other news outlets report the same event today, with their own reporters' footage." },
+        ],
         options: [
           hmm("Hold it: it looks fake", "How it looks doesn't settle it. What does the trail show?"),
-          ok("It's genuine", "Yes. It looked odd, but the trail settles it."),
+          ok("It's genuine", "Yes. It looked odd, but the trail settles it: a named first source, and independent outlets with their own footage."),
         ],
       },
       {
@@ -151,8 +154,14 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         title: "A shaky flood video",
         message: { from: "A post", text: "A shaky phone video of a flood in a (made-up) town, with odd colours." },
-        cards: [{ from: "Trail", text: "The town council's account and a local paper posted the same video with the filmer's name, today." }],
-        options: [hmm("Hold: the colours look wrong", "How it looks doesn't settle it. What does the trail show?"), ok("It's genuine", "Yes. It looked odd, but two independent sources carry it.")],
+        cards: [
+          { from: "Trail", text: "First posted today by a resident who names themself and the street." },
+          { from: "Elsewhere", text: "The town council's account posted its own photos of the same street flooding today, and a local paper's reporter filmed it separately from another angle." },
+        ],
+        options: [
+          hmm("Hold: the colours look wrong", "How it looks doesn't settle it. What does the trail show?"),
+          ok("It's genuine", "Yes. It looked odd, but independent sources with their own pictures show the same flood. (Two outlets sharing one person's video wouldn't count as two.)"),
+        ],
       },
       {
         kind: "choice",

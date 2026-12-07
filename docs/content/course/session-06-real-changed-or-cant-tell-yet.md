@@ -48,7 +48,8 @@ it". 4 on the wall. 5 on the wall with the "made picture" sticker: it's made, an
 1. A famous footballer "announcing" a transfer, from an account with an odd name; no sports news outlet has it.
 2. "SCHOOL CLOSED TOMORROW" with the school crest, forwarded twice; nothing on the school's website.
 3. The giant shark beside a ferry, reposted thousands of times.
-4. A clip that looks strange (odd lighting, jerky), traced to a named news outlet's own account.
+4. A clip that looks strange (odd lighting, jerky), first posted by a named news outlet whose reporter filmed it at the
+   scene; two other outlets report the same event with their own footage.
 
 **Decide first:** forward · wait · check somewhere else, with a one-line reason.
 
@@ -73,7 +74,7 @@ but the trail showed ____, so I decided ____."
 | Post | Trail the teen can open | Expected | Why |
 | --- | --- | --- | --- |
 | Transcript of a politician "admitting" a scandal, from an account made this week, with a news outlet's logo pasted on | The outlet's own site and account don't have it | Hold | A logo can be pasted on; the outlet's own channel is the check |
-| A shaky phone video of a flood in a (made-up) town, with odd colours | The town council's account and a local paper posted the same video with the filmer's name, today | Genuine | It looked odd, but two independent sources carry it |
+| A shaky phone video of a flood in a (made-up) town, with odd colours | First posted today by a named resident; the council posted its own photos of the same street, and a local reporter filmed it separately | Genuine | It looked odd, but independent sources with their own pictures show the same flood (two outlets sharing one person's video wouldn't count as two) |
 | An "official" image announcing free train travel this weekend | Nothing on the train company's site | Hold | No trustworthy first source |
 
 **Coach the adult:** the adult picks one surprising post from their own feed (optional), and the teen walks them through

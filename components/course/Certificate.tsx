@@ -39,7 +39,9 @@ export function Certificate({ day }: { day: string }) {
           autoComplete="off"
           onChange={(event) => setNames(event.target.value)}
         />
-        <p className={styles.hint}>The names stay on this page. They aren&apos;t saved or sent.</p>
+        <p className={styles.hint}>
+          The names stay on this page. They aren&apos;t saved or sent. If you save the certificate as a PDF or your printer keeps a queue, that copy stays on the device until you delete it, so think about who else uses it.
+        </p>
       </div>
       <div className={styles.certificate}>
         <p className={styles.certKicker}>Keepwise · {COURSE_TITLE}</p>

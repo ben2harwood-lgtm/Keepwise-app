@@ -8,7 +8,7 @@ import styles from "../../../components/course/PaperSession.module.css";
 
 export const metadata: Metadata = {
   title: `${COURSE_TITLE}: paper record`,
-  description: "A printable record to tick off the family course by hand. Nothing is kept on a device.",
+  description: "A printable record to tick off the family course by hand. This page doesn't save course progress.",
 };
 
 /** /course/record — the anonymous paper route to completion (Astra round 3). No script, nothing stored. */
@@ -19,10 +19,13 @@ export default function CourseRecordPage() {
       <main className={`${styles.page} kw-backdrop`}>
         <div className="narrow">
           <header className={styles.head}>
-            <p className={styles.kicker}>Paper record · nothing kept on a device</p>
+            <p className={styles.kicker}>Paper record · this page doesn&apos;t save course progress</p>
             <h1 className={styles.title}>Our course record</h1>
             <p className={styles.lede}>
               Print this, tick each session when you finish it, and fill in the last line when all ten are done. No names needed.
+            </p>
+            <p className={`${styles.lede} ${styles.noPrint}`}>
+              If you save it as a PDF or your printer keeps a queue, that copy stays on the device until you delete it.
             </p>
             <div className={styles.noPrint}>
               <PrintButton label="Print the record" />

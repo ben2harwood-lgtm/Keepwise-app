@@ -9,7 +9,7 @@ import styles from "../../components/free-tools/FreeTools.module.css";
 export const metadata: Metadata = {
   title: `${COURSE_TITLE}: a family course`,
   description:
-    "Ten short sessions to do together, for ages 8 to 18 with an adult. Session 1 is free to play now. Course planned for February.",
+    "Ten short sessions to practise together, for ages 8 to 18 with an adult. Session 1 is a free sample. The full course is planned for February.",
 };
 
 /** /course — the family course's progress path (Team 8). Progress is opt-in and kept on the device only. */
