@@ -1,5 +1,7 @@
 import type { Attempt, Reference, RunObservations } from "./classify";
-import { CATEGORIES, PROBE_BUDGET, TEST_SITES, type Category } from "./sites";
+import { CATEGORIES, OTHER_SITE_CONTROL, PROBE_BUDGET, TEST_SITES, type Category } from "./sites";
+
+const defaultPause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 export type LoadImage = (url: string, timeoutMs: number) => Promise<Attempt>;
 export type FetchReference = () => Promise<Record<Category, Reference>>;
@@ -87,29 +89,33 @@ export function testImageUrl(category: Category, token: string, attempt: number)
 }
 
 /**
- * One run: the server reference, a control load before and after, and every test site tried
- * `PROBE_BUDGET.attempts` times in turn (the two sites in parallel).
+ * One run: the server reference, KeepWise's image and a neutral other-site image before and after, and every test
+ * site tried `PROBE_BUDGET.attempts` times with a pause between tries (the two sites in parallel).
  */
-export async function runBrowserCheck({ load, reference, online, origin, token }: {
+export async function runBrowserCheck({ load, reference, online, origin, token, pause = defaultPause }: {
   load: LoadImage;
   reference: FetchReference;
   online: () => boolean;
   origin: string;
   token: string;
+  pause?: (ms: number) => Promise<void>;
 }): Promise<RunObservations> {
   const control = (attempt: number) => load(`${origin}${CONTROL_PATH}?kw=${token}-c${attempt}`, PROBE_BUDGET.timeoutMs);
-  const [seen, before] = await Promise.all([reference(), control(0)]);
+  const other = (attempt: number) => load(`${OTHER_SITE_CONTROL.url}?kw=${token}-o${attempt}`, PROBE_BUDGET.timeoutMs);
+  const [seen, before, otherBefore] = await Promise.all([reference(), control(0), other(0)]);
   const sites = await Promise.all(CATEGORIES.map(async (category) => {
     const attempts: Attempt[] = [];
     for (let attempt = 0; attempt < PROBE_BUDGET.attempts; attempt += 1) {
+      if (attempt > 0) await pause(PROBE_BUDGET.pauseMs);
       attempts.push(await load(testImageUrl(category, token, attempt), PROBE_BUDGET.timeoutMs));
     }
     return [category, attempts] as const;
   }));
-  const after = await control(1);
+  const [after, otherAfter] = await Promise.all([control(1), other(1)]);
   return {
     online: online(),
     control: [before, after],
+    otherSiteControl: [otherBefore, otherAfter],
     sites: Object.fromEntries(sites) as Record<Category, Attempt[]>,
     reference: seen,
   };

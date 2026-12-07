@@ -11,6 +11,8 @@ export interface RunObservations {
   readonly online: boolean;
   /** Loads of a small image from this site, proving the connection works. */
   readonly control: readonly Attempt[];
+  /** Loads of a neutral image from another site, proving this browser loads images from other sites. */
+  readonly otherSiteControl: readonly Attempt[];
   readonly sites: Readonly<Record<Category, readonly Attempt[]>>;
   readonly reference: Readonly<Record<Category, Reference>>;
 }
@@ -19,12 +21,13 @@ export type SiteOutcome = "blocked" | "reached" | "could-not-verify";
 
 export type SiteReason =
   | "reached"
+  | "reached-once"
   | "fast-failure-with-reference"
   | "offline"
   | "control-failed"
+  | "other-site-control-failed"
   | "slow-failure"
   | "timed-out"
-  | "inconsistent"
   | "reference-down"
   | "reference-unknown"
   | "not-run";
@@ -47,17 +50,20 @@ function controlWorks(control: readonly Attempt[]): boolean {
 }
 
 /**
- * Read one test site. A load means this browser reached it, which is conclusive on its own. A failure counts as
- * a block only when the connection works, every attempt failed fast (as a 0.0.0.0 answer does), and KeepWise's
- * server reached the same site moments earlier, so an outage at the test site isn't mistaken for a filter.
+ * Read one test site. Any load means this browser reached it, which is conclusive on its own; one load and one
+ * failure is still "reached" (often a second DNS address that doesn't filter). A failure counts as a block only
+ * when KeepWise's image and a neutral image on another site both load, every attempt failed fast (as a 0.0.0.0
+ * answer does), and KeepWise's server reached the same site moments earlier, so an outage at the test site or a
+ * blocker for all other-site images isn't mistaken for a filter.
  */
 export function classifySite(observations: RunObservations, category: Category): SiteResult {
   const attempts = observations.sites[category];
   if (attempts.length < PROBE_BUDGET.attempts) return { outcome: "could-not-verify", reason: "not-run" };
   if (attempts.every((attempt) => attempt.result === "loaded")) return { outcome: "reached", reason: "reached" };
+  if (attempts.some((attempt) => attempt.result === "loaded")) return { outcome: "reached", reason: "reached-once" };
   if (!observations.online) return { outcome: "could-not-verify", reason: "offline" };
   if (!controlWorks(observations.control)) return { outcome: "could-not-verify", reason: "control-failed" };
-  if (attempts.some((attempt) => attempt.result === "loaded")) return { outcome: "could-not-verify", reason: "inconsistent" };
+  if (!controlWorks(observations.otherSiteControl)) return { outcome: "could-not-verify", reason: "other-site-control-failed" };
   if (attempts.some((attempt) => attempt.result === "timed-out")) return { outcome: "could-not-verify", reason: "timed-out" };
   if (attempts.some((attempt) => attempt.result === "failed" && attempt.ms > PROBE_BUDGET.fastFailureMs)) {
     return { outcome: "could-not-verify", reason: "slow-failure" };

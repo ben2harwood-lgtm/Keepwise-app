@@ -9,7 +9,7 @@ import { CATEGORIES, EXPECTATIONS, NETWORKS, type Category, type Expectation, ty
 export interface SavedRun {
   readonly at: string;
   readonly network: NetworkLabel;
-  readonly browser: string;
+  readonly browser: BrowserName;
   readonly expectation: Expectation;
   readonly headline: Headline;
   readonly sites: Readonly<Record<Category, SiteOutcome>>;
@@ -22,9 +22,14 @@ export const MAX_RUNS = 10;
 const HEADLINES: readonly Headline[] = ["block-observed", "expected-block-absent", "no-block-observed", "could-not-verify"];
 const OUTCOMES: readonly SiteOutcome[] = ["blocked", "reached", "could-not-verify"];
 const BROWSERS = ["Safari", "Chrome", "Firefox", "Edge", "Samsung Internet", "Opera", "another browser"] as const;
+export type BrowserName = (typeof BROWSERS)[number];
+
+/** Strict ISO 8601 UTC time as Date.toISOString() writes it. */
+const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/;
+const isIsoTime = (value: unknown): value is string => typeof value === "string" && ISO_TIME.test(value) && !Number.isNaN(Date.parse(value));
 
 /** A coarse browser name from the user agent. Versions, devices and models are deliberately left out. */
-export function browserName(userAgent: string): (typeof BROWSERS)[number] {
+export function browserName(userAgent: string): BrowserName {
   if (/SamsungBrowser\//.test(userAgent)) return "Samsung Internet";
   if (/Edg(?:A|iOS)?\//.test(userAgent)) return "Edge";
   if (/OPR\/|Opera/.test(userAgent)) return "Opera";
@@ -34,7 +39,7 @@ export function browserName(userAgent: string): (typeof BROWSERS)[number] {
   return "another browser";
 }
 
-export function savedRun(decision: CheckDecision, network: NetworkLabel, browser: string, at: Date): SavedRun {
+export function savedRun(decision: CheckDecision, network: NetworkLabel, browser: BrowserName, at: Date): SavedRun {
   return {
     at: at.toISOString(),
     network,
@@ -49,7 +54,7 @@ function isSavedRun(value: unknown): value is SavedRun {
   if (!value || typeof value !== "object") return false;
   const run = value as Record<string, unknown>;
   const sites = run.sites as Record<string, unknown> | undefined;
-  return typeof run.at === "string" && !Number.isNaN(Date.parse(run.at)) && run.at.length <= 40
+  return isIsoTime(run.at)
     && typeof run.network === "string" && Object.prototype.hasOwnProperty.call(NETWORKS, run.network)
     && typeof run.browser === "string" && (BROWSERS as readonly string[]).includes(run.browser)
     && typeof run.expectation === "string" && Object.prototype.hasOwnProperty.call(EXPECTATIONS, run.expectation)
@@ -63,7 +68,13 @@ export function parseHistory(text: string | null): SavedRun[] {
   if (!text || text.length > 20_000) return [];
   try {
     const value: unknown = JSON.parse(text);
-    return Array.isArray(value) ? value.filter(isSavedRun).slice(0, MAX_RUNS) : [];
+    // Rebuilt field by field, so nothing else stored under the key is ever kept or written back.
+    return Array.isArray(value)
+      ? value.filter(isSavedRun).slice(0, MAX_RUNS).map((run) => ({
+        at: run.at, network: run.network, browser: run.browser, expectation: run.expectation, headline: run.headline,
+        sites: { malware: run.sites.malware, adult: run.sites.adult },
+      }))
+      : [];
   } catch {
     return [];
   }
@@ -80,7 +91,7 @@ export function parseRouterMarks(text: string | null, stepIds: readonly string[]
     const value: unknown = JSON.parse(text);
     if (!value || typeof value !== "object" || Array.isArray(value)) return {};
     return Object.fromEntries(Object.entries(value as Record<string, unknown>).filter(([id, at]) =>
-      stepIds.includes(id) && typeof at === "string" && at.length <= 40 && !Number.isNaN(Date.parse(at)))) as Record<string, string>;
+      stepIds.includes(id) && isIsoTime(at))) as Record<string, string>;
   } catch {
     return {};
   }

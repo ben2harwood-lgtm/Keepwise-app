@@ -24,6 +24,15 @@ export const TEST_SITES = {
   },
 } as const satisfies Record<Category, { readonly url: string; readonly label: string }>;
 
+/**
+ * A neutral image on another site, which no family filter or ad-blocker is expected to block. If it doesn't load,
+ * something in this browser or network blocks images from other sites, so a failed test image proves nothing.
+ */
+export const OTHER_SITE_CONTROL = {
+  url: "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg",
+  label: "Wikimedia Commons",
+} as const;
+
 /** Which filter the adult says they set up, and what a working one blocks. */
 export const EXPECTATIONS = {
   "cloudflare-family": {
@@ -51,10 +60,13 @@ export type NetworkLabel = keyof typeof NETWORKS;
 
 /** Timing budget for one image load. A filter's 0.0.0.0 answer fails at once; a slow failure says nothing. */
 export const PROBE_BUDGET = {
-  /** A failure later than this is not read as a filter block. */
-  fastFailureMs: 2_500,
+  /** A failure later than this is not read as a filter block. Simulated blocks failed in 1 to 12 ms; real-device
+   * runs must confirm this limit before release. */
+  fastFailureMs: 1_000,
   /** Give up on one load after this long. */
   timeoutMs: 8_000,
   /** Each test site is tried this many times; every attempt must agree. */
   attempts: 2,
+  /** Pause between tries, so one brief network hiccup can't fail both. */
+  pauseMs: 500,
 } as const;

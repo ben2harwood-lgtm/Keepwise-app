@@ -34,7 +34,7 @@ export const PHONE_STEPS = [
   {
     id: "android",
     title: "Android",
-    text: "In Settings, find Private DNS (often under Network & internet or Connections), choose the provider hostname option and enter family.cloudflare-dns.com (or security.cloudflare-dns.com for malware only). The menu names vary by phone. This covers Wi-Fi and mobile data.",
+    text: "In Settings, find Private DNS (often under Network & internet or Connections), choose the provider hostname option and enter family.cloudflare-dns.com (or security.cloudflare-dns.com for malware only). The menu names vary by phone. It applies on Wi-Fi and mobile data, for apps that use the phone's own DNS.",
   },
   {
     id: "iphone",

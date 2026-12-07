@@ -17,12 +17,12 @@ export const siteNames: Record<Category, string> = {
   adult: TEST_SITES.adult.label,
 };
 
-export const reasons: Record<Exclude<SiteReason, "reached" | "fast-failure-with-reference">, string> = {
+export const reasons: Record<Exclude<SiteReason, "reached" | "reached-once" | "fast-failure-with-reference">, string> = {
   offline: "This browser said it was offline, so a failed load tells us nothing.",
   "control-failed": "A small image from KeepWise didn't load either, so the connection may be the problem.",
+  "other-site-control-failed": "A neutral image from Wikimedia Commons didn't load either, so something in this browser or on this network (such as an extension, an ad-blocker or a work or school network) may be stopping images from other sites.",
   "slow-failure": "The load failed slowly. A filter's block usually fails at once, so this could be an ordinary network problem.",
   "timed-out": "The load didn't finish in time, which could be an ordinary network problem.",
-  inconsistent: "The tries disagreed: it loaded once and failed once.",
   "reference-down": "KeepWise's server couldn't reach the test site either, so it may be down for everyone.",
   "reference-unknown": "KeepWise's server couldn't confirm the test site was up, so an outage can't be ruled out.",
   "not-run": "This part of the check didn't run.",
@@ -30,9 +30,12 @@ export const reasons: Record<Exclude<SiteReason, "reached" | "fast-failure-with-
 
 export function siteObservation(category: Category, decision: CheckDecision): string | null {
   const site = decision.sites[category];
+  if (site.reason === "reached-once") {
+    return `${siteNames[category]}: loaded on one try and failed on the other. This browser can reach it, which often means a second DNS address that doesn't filter.`;
+  }
   if (site.outcome === "reached") return `${siteNames[category]}: loaded. Nothing blocked it in this browser on this network.`;
   if (site.outcome === "blocked") {
-    return `${siteNames[category]}: blocked. This browser couldn't reach it, while KeepWise's own image loaded and KeepWise's server could reach the test site.`;
+    return `${siteNames[category]}: block observed. The image failed at once in this browser, while KeepWise's image and an image from another site loaded, and KeepWise's server could reach the test site.`;
   }
   return null;
 }
@@ -101,7 +104,7 @@ export const networkPhrase: Record<NetworkLabel, string> = {
 };
 
 export const unknownText =
-  "Other browsers and apps on this device, other devices and other networks weren't checked. A filter that uses its own block list, as many broadband and mobile network filters do, may not block Cloudflare's test sites even when it's on.";
+  "Other browsers and apps on this device, other devices and other networks weren't checked. A filter that uses its own block list, as many broadband and mobile network filters do, may not block Cloudflare's test sites even when it's on. Blocking these test sites doesn't mean every harmful or scam site is blocked. A browser extension, an ad-blocker, or a work or school network can also cause a block here.";
 
 export function dated(iso: string): string {
   return new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/London" }).format(new Date(iso));
@@ -114,15 +117,15 @@ export function runSummary(run: SavedRun): string {
 const patternText: Record<Pattern, { title: string; body: string }> = {
   "both-filtered": {
     title: "blocked on home Wi-Fi and on mobile data",
-    body: "The filter is probably set on this phone itself, so it goes with the phone. It's also possible that both networks filter.",
+    body: "The block is probably set on this device or in this browser, or both networks may filter. Other browsers and apps on this device weren't checked.",
   },
   "home-only": {
     title: "blocked on home Wi-Fi only",
-    body: "Your router or broadband is probably doing the filtering. On mobile data, this phone reached it. To cover mobile data too, set the filter on the phone (see \"Set the filter up\").",
+    body: "Your router or broadband is probably doing the filtering. On mobile data, this browser reached it. To filter on mobile data as well, set up a filter on this device (see \"Set the filter up\").",
   },
   "mobile-only": {
     title: "blocked on mobile data only",
-    body: "Your mobile network, or a phone setting that only applies to mobile data, is probably doing it. On home Wi-Fi, this phone reached it.",
+    body: "Your mobile network, or a setting that only applies to mobile data, is probably doing it. On home Wi-Fi, this browser reached it.",
   },
   neither: {
     title: "not blocked on either network",
@@ -155,7 +158,8 @@ export function comparisonText(comparison: NetworkComparison): { title: string; 
       const other = comparison.otherCategory
         ? ` ${siteNames[comparison.otherCategory.category]} gave a different result: ${shortPattern[comparison.otherCategory.kind]}.`
         : "";
-      return { title: `${siteNames[comparison.category]}: ${text.title}`, body: `${text.body}${other}` };
+      const when = ` Compared: home Wi-Fi run ${dated(comparison.home.at)} and mobile data run ${dated(comparison.mobile.at)}.`;
+      return { title: `${siteNames[comparison.category]}: ${text.title}`, body: `${text.body}${other}${when}` };
     }
   }
 }

@@ -10,7 +10,7 @@ import {
 import {
   browserImageLoader, freshToken, parseReference, runBrowserCheck, serverReference, testImageUrl,
 } from "@/features/browser-check/logic/probe";
-import { REFERENCE_FRESH_MS, REFERENCE_MAX_BYTES, createReferenceCheck, looksLikeSvg } from "@/features/browser-check/logic/reference";
+import { REFERENCE_FRESH_MS, REFERENCE_MAX_BYTES, REFERENCE_RETRY_MS, createReferenceCheck, looksLikeSvg } from "@/features/browser-check/logic/reference";
 import { PROBE_BUDGET } from "@/features/browser-check/logic/sites";
 import { manifest } from "@/features/browser-check/manifest";
 import BrowserCheckScreen from "@/features/browser-check/ui";
@@ -27,6 +27,7 @@ function observe(overrides: Partial<RunObservations> & { malware?: Attempt[]; ad
   return {
     online: true,
     control: [loaded, loaded],
+    otherSiteControl: [loaded, loaded],
     sites: { malware, adult },
     reference: { malware: "up", adult: "up" },
     ...rest,
@@ -47,7 +48,7 @@ describe("browser set-up check: reading one test site", () => {
     ["offline", observe({ online: false })],
     ["control-failed", observe({ control: [loaded, blockedFast] })],
     ["control-failed", observe({ control: [] })],
-    ["inconsistent", observe({ malware: [loaded, blockedFast] })],
+    ["other-site-control-failed", observe({ otherSiteControl: [blockedFast, loaded] })],
     ["timed-out", observe({ malware: [blockedFast, timedOut] })],
     ["slow-failure", observe({ malware: [blockedFast, failedSlow] })],
     ["reference-down", observe({ reference: { malware: "down", adult: "up" } })],
@@ -55,6 +56,16 @@ describe("browser set-up check: reading one test site", () => {
     ["not-run", observe({ malware: [blockedFast] })],
   ] as const)("never calls an ordinary failure a block (%s)", (reason, observations) => {
     expect(classifySite(observations, "malware")).toEqual({ outcome: "could-not-verify", reason });
+  });
+
+  it("reads one load and one failure as reached (often a second DNS address that doesn't filter)", () => {
+    expect(classifySite(observe({ malware: [loaded, blockedFast] }), "malware")).toEqual({ outcome: "reached", reason: "reached-once" });
+    expect(classifyRun(observe({ malware: [blockedFast, loaded] }), "cloudflare-family").headline).toBe("expected-block-absent");
+  });
+
+  it("uses a tight fast-failure limit", () => {
+    expect(PROBE_BUDGET.fastFailureMs).toBeLessThanOrEqual(1_000);
+    expect(PROBE_BUDGET.pauseMs).toBeGreaterThanOrEqual(400);
   });
 
   it("treats a failure exactly at the fast limit as fast", () => {
@@ -159,6 +170,13 @@ describe("home network check", () => {
     expect(compareNetworks(runs)).toEqual({ kind: "needs-clear-result", category: "malware" });
   });
 
+  it("never says the filter goes with the phone, and dates the compared runs", () => {
+    const text = comparisonText(compareNetworks([run("home-wifi", "2026-12-07T10:00:00Z", "blocked"), run("mobile-data", "2026-12-07T10:05:00Z", "blocked")]));
+    expect(text.body).not.toMatch(/goes with the phone/);
+    expect(text.body).toContain("this device or in this browser");
+    expect(text.body).toContain("Compared: home Wi-Fi run 7 December 2026");
+  });
+
   it("words every comparison as a likely cause, never an observed setting", () => {
     for (const kind of ["both-filtered", "home-only", "mobile-only"] as const) {
       const text = comparisonText({ kind, category: "malware", otherCategory: null, home: run("home-wifi", "2026-12-07T10:00:00Z", "blocked"), mobile: run("mobile-data", "2026-12-07T10:00:00Z", "blocked") });
@@ -184,8 +202,11 @@ describe("results kept in this browser", () => {
     expect(parseHistory("not json")).toEqual([]);
     expect(parseHistory(null)).toEqual([]);
     expect(parseHistory(JSON.stringify({ a: 1 }))).toEqual([]);
-    expect(parseHistory(JSON.stringify([good, { ...good, browser: "Chrome 131 on Pixel 9" }, { ...good, network: "BT-Hub-1234" }, { ...good, sites: { malware: "blocked" } }])))
+    expect(parseHistory(JSON.stringify([good, { ...good, browser: "Chrome 131 on Pixel 9" }, { ...good, network: "BT-Hub-1234" }, { ...good, sites: { malware: "blocked" } }, { ...good, at: "7 Dec 2026" }])))
       .toEqual([good]);
+    const extra = parseHistory(JSON.stringify([{ ...good, ssid: "Smith family", sites: { ...good.sites, note: "x" } }]));
+    expect(extra).toEqual([good]);
+    expect(Object.keys(extra[0])).not.toContain("ssid");
     expect(parseHistory("x".repeat(20_001))).toEqual([]);
   });
 
@@ -197,7 +218,7 @@ describe("results kept in this browser", () => {
   });
 
   it("keeps only known router step ticks with dates", () => {
-    const marks = { "note-current": "2026-12-07T10:00:00Z", unknown: "2026-12-07T10:00:00Z", "find-dns": "yesterday" };
+    const marks = { "note-current": "2026-12-07T10:00:00Z", unknown: "2026-12-07T10:00:00Z", "find-dns": "yesterday", "open-settings": "2026-12-07" };
     expect(parseRouterMarks(JSON.stringify(marks), ROUTER_STEP_IDS)).toEqual({ "note-current": "2026-12-07T10:00:00Z" });
     expect(parseRouterMarks("[]", ROUTER_STEP_IDS)).toEqual({});
   });
@@ -217,15 +238,18 @@ describe("results kept in this browser", () => {
 describe("running the check", () => {
   it("loads a control before and after, and tries each test site twice with a fresh token", async () => {
     const urls: string[] = [];
+    const pauses: number[] = [];
     const observations = await runBrowserCheck({
+      pause: async (ms) => { pauses.push(ms); },
       load: async (url) => { urls.push(url); return url.includes("testcategory") ? blockedFast : loaded; },
       reference: async () => ({ malware: "up", adult: "up" }),
       online: () => true,
       origin: "https://keepwise.uk",
       token: "abc123",
     });
-    expect(urls[0]).toBe("https://keepwise.uk/icon.svg?kw=abc123-c0");
-    expect(urls.at(-1)).toBe("https://keepwise.uk/icon.svg?kw=abc123-c1");
+    expect(urls.slice(0, 2)).toEqual(["https://keepwise.uk/icon.svg?kw=abc123-c0", "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg?kw=abc123-o0"]);
+    expect(urls.slice(-2)).toEqual(["https://keepwise.uk/icon.svg?kw=abc123-c1", "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg?kw=abc123-o1"]);
+    expect(pauses).toEqual([PROBE_BUDGET.pauseMs, PROBE_BUDGET.pauseMs]);
     expect(urls.filter((url) => url.startsWith("https://malware.testcategory.com/"))).toEqual([
       "https://malware.testcategory.com/static/gateway-logo.svg?kw=abc123-0",
       "https://malware.testcategory.com/static/gateway-logo.svg?kw=abc123-1",
@@ -316,17 +340,25 @@ const svgBody = '<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg" 
 const svgResponse = () => new Response(svgBody, { headers: { "content-type": "image/svg+xml" } });
 
 describe("server reference", () => {
-  it("shares one answer for five minutes and reads errors as unknown", async () => {
+  it("shares one answer for a minute, and only 20 seconds after a problem", async () => {
     let now = 0;
-    const fetcher = vi.fn(async (url: string) => url.includes("malware") ? svgResponse() : new Response("gone", { status: 503 }));
+    let adultUp = false;
+    const fetcher = vi.fn(async (url: string) => url.includes("malware") || adultUp ? svgResponse() : new Response("gone", { status: 503 }));
     const reference = createReferenceCheck(fetcher as unknown as typeof fetch, () => now);
     expect(await reference()).toEqual({ malware: "up", adult: "down" });
-    now = REFERENCE_FRESH_MS;
+    now = REFERENCE_RETRY_MS;
     await reference();
     expect(fetcher).toHaveBeenCalledTimes(2);
-    now = REFERENCE_FRESH_MS + 1;
+    adultUp = true;
+    now = REFERENCE_RETRY_MS + 1;
+    expect(await reference()).toEqual({ malware: "up", adult: "up" });
+    expect(fetcher).toHaveBeenCalledTimes(4);
+    now = REFERENCE_RETRY_MS + 1 + REFERENCE_FRESH_MS;
     await reference();
     expect(fetcher).toHaveBeenCalledTimes(4);
+    now += 1;
+    await reference();
+    expect(fetcher).toHaveBeenCalledTimes(6);
     const throwing = createReferenceCheck((async () => { throw new Error("dns"); }) as unknown as typeof fetch);
     expect(await throwing()).toEqual({ malware: "unknown", adult: "unknown" });
   });
@@ -348,6 +380,24 @@ describe("server reference", () => {
   ])("never reports %s as up", async (_name, make) => {
     const reference = createReferenceCheck((async () => make()) as unknown as typeof fetch);
     expect(await reference()).toEqual({ malware: "down", adult: "down" });
+  });
+
+  it.each([
+    "<svg><script>alert(1)</script></svg>",
+    "<svg><foreignObject><div/></foreignObject></svg>",
+    "<svg onload=\"x()\"></svg>",
+    "<svg><a href=\"javascript:x()\"/></svg>",
+    "<!DOCTYPE svg [<!ENTITY x \"y\">]><svg>&x;</svg>",
+    "<svg><image href=\"https://example.com/a.png\"/></svg>",
+    "<svg><use xlink:href=\"https://example.com/s.svg#a\"/></svg>",
+    "<svg><rect style=\"fill:url(https://example.com/f)\"/></svg>",
+    "<svg><style>@import 'https://example.com/x.css';</style></svg>",
+  ])("rejects an SVG a plain logo wouldn't contain: %s", (body) => {
+    expect(looksLikeSvg("image/svg+xml", body)).toBe(false);
+  });
+
+  it("allows in-document references", () => {
+    expect(looksLikeSvg("image/svg+xml", '<svg><defs><linearGradient id="g"/></defs><rect fill="url(#g)"/><use href="#g"/></svg>')).toBe(true);
   });
 
   it("recognises the SVG it expects", () => {
@@ -378,7 +428,7 @@ describe("browser set-up check screen", () => {
   it("explains what is loaded before anything runs, and uses the agreed result words", () => {
     const html = renderToStaticMarkup(<BrowserCheckScreen />);
     expect(html).toContain("Start the set-up check");
-    expect(html).toContain("Cloudflare sees your connection&#x27;s address");
+    expect(html).toContain("Cloudflare and Wikimedia see your connection&#x27;s address");
     expect(html).toContain("Nothing about your household is sent");
     expect(html).toContain("Home network check");
     expect(html).toContain("Set the filter up");

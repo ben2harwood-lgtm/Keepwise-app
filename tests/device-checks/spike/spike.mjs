@@ -29,12 +29,15 @@ const site = createHttp((req, res) => {
 }).listen(0);
 let testSiteStatus = 200;
 const testSite = createHttps({ key: readFileSync(join(dir, "key.pem")), cert: readFileSync(join(dir, "cert.pem")) }, (req, res) => {
-  res.writeHead(testSiteStatus, { "content-type": "image/svg+xml" }).end(testSiteStatus === 200 ? svg : "");
+  const status = req.headers.host?.includes("testcategory") ? testSiteStatus : 200;
+  res.writeHead(status, { "content-type": "image/svg+xml" }).end(status === 200 ? svg : "");
 }).listen(0);
 await Promise.all([site, testSite].map((s) => new Promise((r) => s.listening ? r() : s.once("listening", r))));
 const sitePort = site.address().port;
 const testPort = testSite.address().port;
 
+// The neutral other-site image (upload.wikimedia.org) is served by the same local server unless a scenario blocks it.
+const other = () => `MAP upload.wikimedia.org 127.0.0.1:${testPort}`;
 const scenarios = [
   { name: "filter on (DNS answers 0.0.0.0)", rules: "MAP *.testcategory.com 0.0.0.0", reference: "up", expect: "block-observed" },
   { name: "filter off (test site reachable)", rules: `MAP *.testcategory.com 127.0.0.1:${testPort}`, reference: "up", expect: "expected-block-absent" },
@@ -43,16 +46,19 @@ const scenarios = [
   { name: "address refused at once (no route / firewall reject)", rules: "MAP *.testcategory.com 10.255.255.1", reference: "up", expect: "block-observed", note: "anything on the network that refuses the test site at once is a block on this network; the copy never says which filter did it" },
   { name: "test site never answers (hangs)", rules: `MAP *.testcategory.com 127.0.0.1:${testPort}`, reference: "up", expect: "could-not-verify", hang: true },
   { name: "DNS name not found (NXDOMAIN-style)", rules: "MAP *.testcategory.com ~NOTFOUND", reference: "up", expect: "block-observed", note: "an NXDOMAIN-style block also fails fast; reads as a block only with the server reference up" },
+  { name: "blocker stops all other-site images (ad-blocker, school network)", rules: "MAP *.testcategory.com 0.0.0.0", reference: "up", expect: "could-not-verify", blockOtherSites: true },
   { name: "connection lost (control fails too)", rules: "MAP * ~NOTFOUND, EXCLUDE localhost", reference: "up", expect: "could-not-verify", offlineControl: true },
 ];
 
 const results = [];
 for (const scenario of scenarios) {
   testSiteStatus = scenario.status ?? 200;
-  const browser = await chromium.launch({ args: [`--host-resolver-rules=${scenario.rules}`, "--ignore-certificate-errors", "--no-proxy-server"] });
+  const rules = scenario.offlineControl ? scenario.rules : `${scenario.rules}, ${other()}`;
+  const browser = await chromium.launch({ args: [`--host-resolver-rules=${rules}`, "--ignore-certificate-errors", "--no-proxy-server"] });
   const tab = await browser.newPage();
   await tab.goto(`http://localhost:${sitePort}/`);
   if (scenario.hang) await tab.route(/testcategory\.com/, () => undefined);
+  if (scenario.blockOtherSites) await tab.route(/wikimedia\.org/, (route) => route.abort("blockedbyclient"));
   if (scenario.offlineControl) await tab.route("**/icon.svg*", (route) => route.abort("internetdisconnected"));
   const started = Date.now();
   const { decision, observations } = await tab.evaluate((ref) => window.runSpike({ malware: ref, adult: ref }), scenario.reference);
