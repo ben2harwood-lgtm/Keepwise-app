@@ -99,9 +99,9 @@
 .relativeNumbers dt { flex: none; font-weight: 700; }
 .relativeNumbers dd { flex: 1; min-height: 2.5em; margin: 0; border-bottom: 2px solid var(--kw-color-border-strong); }
 @media print {
-  /* The showing rules repeat the hiding selector so they are always more specific than it. */
-  :global(body:has([data-relative-view])) * { visibility: hidden; }
-  :global(body:has([data-relative-view])) .relative,
-  :global(body:has([data-relative-view])) .relative * { visibility: visible; }
+  /* The showing rules repeat the hiding selector (pure: it names the local class) so they are always more specific than it. */
+  :global(body):has(.relative) * { visibility: hidden; }
+  :global(body):has(.relative) .relative,
+  :global(body):has(.relative) .relative * { visibility: visible; }
   .relative { position: absolute; inset: 0; max-width: none; color: inherit; }
 }
