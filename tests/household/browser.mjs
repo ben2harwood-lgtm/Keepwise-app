@@ -104,6 +104,10 @@ try {
     await page.getByRole("heading", { name: "Do one thing now" }).waitFor();
     await shot("3-map");
     const now = page.getByRole("region", { name: "Do one thing now" });
+    // Choosing who does it doesn't finish it: the first action stays until it's answered.
+    await now.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
+    await now.getByLabel("Who’s doing this").selectOption({ label: "Not decided yet" });
+    assert.equal(await page.getByText("Done. That’s the first thing in your household plan").count(), 0);
     await now.getByLabel("Checks with").selectOption({ label: "Partner" });
     await page.getByText("Done. That’s the first thing in your household plan").waitFor();
 

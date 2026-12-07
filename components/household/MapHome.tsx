@@ -32,7 +32,11 @@ export function MapHome({ map, today, justMade, save }: { map: HouseholdMap; tod
   const first = plan.thisWeek.find((a) => a.answer) ?? plan.thisWeek[0];
   const showFirst = justMade && first && !firstDone;
   const openFor = (id: Person["id"]) => plan.actions.filter((a) => a.people.includes(id) && a.status !== "done" && a.status !== "later").length;
-  const act = (action: PlannedAction, next: HouseholdMap) => { if (save(next) && justMade && action.key === first?.key) setFirstDone(true); };
+  // The first action counts as finished only once it is done or answered, never for a deferral or a change of owner.
+  const finished = (next: HouseholdMap, key: string) => { const after = buildPlan(next, today).actions.find((a) => a.key === key); return !after || after.status === "done"; };
+  const act = (action: PlannedAction, next: HouseholdMap) => {
+    if (save(next) && justMade && action.key === first?.key && finished(next, action.key)) setFirstDone(true);
+  };
   const olderPeople = map.people.filter((p) => p.role === "older");
   const showing = relative && olderPeople.find((p) => p.id === relative);
   if (showing) return <RelativeView map={map} person={showing} onClose={() => {
