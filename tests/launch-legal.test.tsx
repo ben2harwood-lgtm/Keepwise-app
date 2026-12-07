@@ -70,15 +70,26 @@ describe("launch legal settings and copy", () => {
     }
   });
 
-  it("uses generic provider names and omits optional VAT without blocking readiness", async () => {
+  it("names Cloudflare by default, uses generic names for the other providers, and omits optional VAT without blocking readiness", async () => {
     fixture();
     for (const key of ["NEXT_PUBLIC_VAT_LINE", "NEXT_PUBLIC_HOSTING_PROVIDER", "NEXT_PUBLIC_DATA_PROVIDER", "NEXT_PUBLIC_EMAIL_SENDER"]) vi.stubEnv(key, "");
     const { legal, canSell } = await import("../lib/legal");
     expect(canSell()).toBe(true); expect(legal.vatLine).toBe("");
     const Page = (await import("../app/privacy/page")).default;
     const html = text(renderToStaticMarkup(Page()));
-    for (const name of ["our hosting provider", "our database and sign-in provider", "our email sender"]) expect(html).toContain(name);
+    for (const name of ["Cloudflare", "our database and sign-in provider", "our email sender"]) expect(html).toContain(name);
     expect(html).not.toMatch(/visits|counted|TO CONFIRM|\[Confirm/);
+  });
+
+  it("has a section written for children, linkable at #children, that matches what the course and guides do", async () => {
+    fixture();
+    const Page = (await import("../app/privacy/page")).default;
+    const html = renderToStaticMarkup(Page());
+    expect(html).toContain('id="children"');
+    const kids = text(html.split('id="children"')[1].split("</section>")[0]);
+    for (const phrase of ["without an account", "We don't save them or send them anywhere", "Forget progress on this device",
+      "Cloudflare", "same rights over your information", "Childline for free on 0800 1111"]) expect(kids).toContain(phrase);
+    expect(text(html)).not.toContain("is for adults. We do not knowingly collect");
   });
 
   it("hides checkout's payment form even with test credentials when seller details are missing", async () => {

@@ -7,7 +7,8 @@ export const legal = {
   icoNumber: detail(process.env.NEXT_PUBLIC_ICO_NUMBER),
   vatLine: process.env.NEXT_PUBLIC_VAT_LINE?.trim() || "",
   supportEmail: detail(brand.supportEmail.trim() === "hello@example.com" ? undefined : brand.supportEmail),
-  hostingProvider: process.env.NEXT_PUBLIC_HOSTING_PROVIDER?.trim() || "our hosting provider",
+  // Ben chose Cloudflare (wrangler.jsonc); the setting stays as an override.
+  hostingProvider: process.env.NEXT_PUBLIC_HOSTING_PROVIDER?.trim() || "Cloudflare",
   dataProvider: process.env.NEXT_PUBLIC_DATA_PROVIDER?.trim() || "our database and sign-in provider",
   emailSender: process.env.NEXT_PUBLIC_EMAIL_SENDER?.trim() || "our email sender",
 };

@@ -69,7 +69,7 @@ The email must link to that address with two things added, exactly:
 | `NEXT_PUBLIC_LEGAL_ADDRESS` | Seller contact address. |
 | `NEXT_PUBLIC_ICO_NUMBER` | ICO registration, if applicable. |
 | `NEXT_PUBLIC_VAT_LINE` | Optional VAT wording; omitted when empty. |
-| `NEXT_PUBLIC_HOSTING_PROVIDER` | Privacy notice hosting name; defaults to our hosting provider. |
+| `NEXT_PUBLIC_HOSTING_PROVIDER` | Privacy notice hosting name; defaults to Cloudflare (Ben's choice); set it only to override. |
 | `NEXT_PUBLIC_DATA_PROVIDER` | Privacy notice database/sign-in name; defaults to our database and sign-in provider. |
 | `NEXT_PUBLIC_EMAIL_SENDER` | Privacy notice sender name; defaults to our email sender. |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Page-count analytics; disabled while /api/events is outside the launch list. |
