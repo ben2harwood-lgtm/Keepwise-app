@@ -191,7 +191,7 @@ async function MemberHome() {
         </div>
         {endsAt && <p data-membership-end>
           Your membership runs until {endDateWords(endsAt)}.
-          {renewalOpen(endsAt) && <> <Link href={RENEWAL_PATH}>Renew the membership</Link></>}
+          {renewalOpen(endsAt) && <span data-kw-buy> <Link href={RENEWAL_PATH}>Renew the membership</Link></span>}
         </p>}
         <RefundRequest purchase={refund} />
 

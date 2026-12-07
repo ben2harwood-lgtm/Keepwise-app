@@ -44,9 +44,12 @@ export function LibraryLockedView({ email, returned = false, standing = "none", 
               Already a member? <Link href="/sign-in?next=/library">Sign in with your email</Link>.
             </p>
           )}
+          {!email && (
+            <p data-kw-store-only><Link className="button button-primary" href="/sign-in?next=/library">Sign in to your membership</Link></p>
+          )}
           {shown === "refunded" && <RefundedHelp />}
           {shown === "none" && <BuyBox />}
-          {shown === "ended" && <p><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
+          {shown === "ended" && <p data-kw-buy><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
           {email && <p><Link href="/account">Purchase details and account controls</Link></p>}
         </div>
       </section>
