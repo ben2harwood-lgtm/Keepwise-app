@@ -1,0 +1,85 @@
+import React from "react";
+import Link from "next/link";
+import { SiteHeader } from "../SiteHeader";
+import { SiteFooter } from "../SiteFooter";
+import { brand } from "../../lib/brand";
+import { areaFor, type PlatformEntry } from "../../lib/topics/platforms";
+import { PlannedTag } from "./TopicAreaPage";
+import styles from "./PlatformEntryPage.module.css";
+
+/**
+ * Public per-platform entry page (brief KW-AG-102). Server component, no client JavaScript.
+ * Shows only the guide's title and frontmatter summary, plus its area's AI-age line and a Planned item; the full guide stays in the member library.
+ */
+
+/** "13-14" → "13 to 14". */
+export function ageBandLabel(band: string): string {
+  return band.replace("-", " to ");
+}
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** "2026-06-20" → "20 June 2026" (UK style, no time zone shift). */
+export function checkedLabel(isoDate: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  if (!m) return isoDate;
+  return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+}
+
+export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
+  const area = areaFor(entry);
+  const isApps = area.slug === "apps-games-and-social";
+  return (
+    <>
+      <SiteHeader descriptor={entry.name} />
+      <main className={styles.page}>
+        <section className={`kw-backdrop ${styles.hero}`}>
+          <div className="narrow">
+            <p className={styles.kicker}>
+              <Link href={`/topics/${area.slug}`}>{area.name}</Link>
+            </p>
+            <h1 className={styles.title}>{entry.title}</h1>
+            <p className={styles.lede}>{entry.summary}</p>
+            <ul className={styles.meta}>
+              {entry.ageBands.length > 0 && <li>Suits ages: {entry.ageBands.map(ageBandLabel).join(", ")}</li>}
+              {entry.updatedAt && (
+                <li>
+                  Last checked: <time dateTime={entry.updatedAt}>{checkedLabel(entry.updatedAt)}</time>
+                </li>
+              )}
+            </ul>
+          </div>
+        </section>
+
+        <div className={`narrow ${styles.body}`}>
+          <section className={styles.aiAge} aria-labelledby="ai-age-title">
+            <h2 id="ai-age-title" className={styles.label}>In the AI age</h2>
+            <p>{area.aiAge}</p>
+          </section>
+
+          <div className={`kw-glass ${styles.panel}`}>
+            <p className={styles.panelText}>
+              The full guide, with each setting step by step, is in the {brand.name} library.
+            </p>
+            <div className={styles.actions}>
+              <Link className="button button-secondary" href="/sample">See a sample plan</Link>
+              <Link className="button button-primary" href="/start">Start the free check</Link>
+            </div>
+          </div>
+
+          <section aria-labelledby="planned-title">
+            <h2 id="planned-title" className={styles.h2}>Coming next</h2>
+            <p className={styles.plannedLine}>
+              <PlannedTag /> <span>Add {entry.name} to your household map, linked to this guide and each person who uses it</span>
+            </p>
+          </section>
+
+          <p className={styles.back}>
+            <Link href={`/topics/${area.slug}`}>{isApps ? "All apps and games" : `More in ${area.name}`}</Link>
+          </p>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
