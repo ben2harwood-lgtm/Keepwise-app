@@ -1,0 +1,285 @@
+/**
+ * The personalised household plan: every action the map calls for, and the three for this week.
+ *
+ * Actions are worked out from the map each time, never stored. Only "done on <day>" and "later until <day>" marks
+ * are stored (lib/household/state.ts). An action comes back as a recheck when its review interval passes, or when
+ * its guidance changes (its version goes up), so the plan keeps itself current. Copy rules: calm, specific,
+ * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
+ */
+import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, type AccountId } from "./catalogue";
+import { addDays, doneMarks, laterMarks, personLabel, type HouseholdMap, type Person, type PersonId } from "./state";
+
+export type Pillar = "spot" | "setup" | "grow";
+export type AnswerField = "checksWith" | "recovery" | "account";
+
+export interface Action {
+  key: string;
+  /** Raise when the guidance behind the action changes: done marks on an older version come back as "updated". */
+  v: number;
+  title: string;
+  why: string;
+  steps: string[];
+  minutes: number;
+  pillar: Pillar;
+  people: PersonId[];
+  weight: number;
+  /** Days until a done action comes back as a recheck. */
+  review: number;
+  link?: { href: string; label: string };
+  /** Answer actions are finished by choosing an answer on the map, not by marking them done. */
+  answer?: { person: PersonId; field: AnswerField };
+}
+
+export type Status = "open" | "later" | "done" | "recheck" | "updated";
+export interface PlannedAction extends Action { status: Status; doneOn?: string; reviewOn?: string; laterUntil?: string }
+
+export interface Plan {
+  actions: PlannedAction[];
+  thisWeek: PlannedAction[];
+  /** Done actions whose next look is due within 30 days, soonest first. */
+  comingUp: PlannedAction[];
+  done: number;
+  total: number;
+}
+
+const THIS_WEEK = 3;
+const older = (band: string | undefined) => band !== undefined && band !== "5-10";
+
+const ACCOUNT_STEPS: Record<Exclude<AccountId, "none" | "unsure">, string[]> = {
+  apple: [
+    "On the iPhone or iPad, open Settings, tap the name at the top, then Sign-In & Security.",
+    "Check the trusted phone numbers listed. Each should be one that is still in use.",
+    "If someone else would help them get back in, check Account Recovery lists them.",
+  ],
+  google: [
+    "Sign in at myaccount.google.com and choose Security.",
+    "Check the recovery phone and recovery email. Each should still be in use.",
+    "Remove any you no longer recognise.",
+  ],
+  microsoft: [
+    "Sign in at account.microsoft.com and open Security.",
+    "Check the email addresses and phone numbers used to prove it’s them.",
+    "Remove any that are out of date.",
+  ],
+};
+
+function personActions(map: HouseholdMap, person: Person): Action[] {
+  const label = personLabel(map, person);
+  const you = person.role === "you";
+  const who = you ? "you" : label;
+  const their = you ? "your" : `${label}’s`;
+  const people = [person.id];
+  const actions: Action[] = [];
+
+  if (person.checksWith === "unsure") actions.push({
+    key: `checks:${person.id}`, v: 1, pillar: "spot", people, weight: you ? 92 : person.role === "older" ? 90 : 84, review: 365, minutes: 2,
+    title: you ? "Choose who you would check with" : `Choose who ${label} checks with`,
+    why: "Most scams push for speed. Knowing who to call first gives everyone a reason to slow down.",
+    steps: [
+      "Pick someone who answers quickly and is calm under pressure.",
+      `Make sure ${who === "you" ? "you have" : `${who} has`} their number saved under a name they recognise.`,
+      "Agree the rule: an urgent request for money, codes or passwords waits until you have spoken to them.",
+    ],
+    answer: { person: person.id, field: "checksWith" },
+  });
+
+  if (person.account === "unsure" && person.devices.some((d) => d !== "landline" && d !== "basic-phone")) actions.push({
+    key: `account:${person.id}`, v: 1, pillar: "setup", people, weight: 60, review: 365, minutes: 2,
+    title: `Note which account ${their} devices sign in with`,
+    why: "The main account unlocks email, photos and backups. It’s the first thing to know if a phone is lost or taken over.",
+    steps: ["On an iPhone or iPad it’s an Apple Account. On Android it’s a Google Account. Windows uses a Microsoft account."],
+    answer: { person: person.id, field: "account" },
+  });
+
+  if (person.account !== "unsure" && person.account !== "none" && person.recovery === "unsure") actions.push({
+    key: `recovery:${person.id}`, v: 1, pillar: "setup", people, weight: you ? 74 : 68, review: 365, minutes: 10,
+    title: `Check how ${who} would get back into ${you ? "your" : "their"} ${ACCOUNTS[person.account]}`,
+    why: "If a phone is lost or an account is taken over, the recovery phone and email are how you get it back.",
+    steps: ACCOUNT_STEPS[person.account],
+    answer: { person: person.id, field: "recovery" },
+  });
+
+  if (person.apps.includes("banking")) actions.push({
+    key: `bank:${person.id}`, v: 1, pillar: "spot", people, weight: person.role === "older" ? 78 : 72, review: 365, minutes: 5,
+    title: you ? "Set your bank-call rule" : `Agree the bank-call rule with ${label}`,
+    why: "Calls that claim to be the bank or the police are a common way people are talked into moving money.",
+    steps: [
+      "Your bank or the police will never ask you to move money to a “safe account”.",
+      "If a call says it’s your bank, hang up and call the number on the back of your card, or 159.",
+      "Keep the first-hour steps somewhere you’ll find them.",
+    ],
+    link: { href: "/first-hour", label: "Open the first-hour steps" },
+  });
+
+  if (person.role === "older") {
+    if (person.devices.some((d) => d === "landline" || d === "basic-phone" || PHONES.includes(d))) actions.push({
+      key: `calls:${person.id}`, v: 1, pillar: "spot", people, weight: 76, review: 180, minutes: 15,
+      title: `Talk ${label} through calls that claim to be family`,
+      why: "A voice can now be copied from a short clip. A family code word and a callback make a copied voice easy to check.",
+      steps: [
+        "Explain that a call can sound like a family member and still be someone else.",
+        "Agree: if a family member calls asking for money, hang up and call them back on the number you already have.",
+        "Give them the code word card to keep by the phone.",
+      ],
+      link: { href: "/code-word", label: "Make the code word card" },
+    });
+    actions.push({
+      key: `firsthour:${person.id}`, v: 1, pillar: "spot", people, weight: 58, review: 365, minutes: 5,
+      title: `Leave the first-hour steps with ${label}`,
+      why: "If something does go wrong, the first hour matters most. A printed page means no searching.",
+      steps: ["Print the first-hour page, or save it on their phone’s home screen.", "Show them where it is."],
+      link: { href: "/first-hour", label: "Open the first-hour steps" },
+    });
+  }
+
+  if (person.role === "child") {
+    const hasAi = person.ai.length > 0;
+    actions.push({
+      key: `pact:${person.id}`, v: 1, pillar: "grow", people, weight: hasAi ? 82 : 52, review: 180, minutes: 15,
+      title: `Make the Family AI and Trust Pact with ${label}`,
+      why: hasAi
+        ? `${label} already uses ${person.ai.length > 1 ? "AI tools" : AI_TOOLS[person.ai[0]]}. Five questions answered together set the rules in their words.`
+        : "It’s easier to agree the rules before AI tools arrive than after.",
+      steps: ["Sit down together for fifteen minutes.", "Answer the five questions, letting them write some of the rules.", "Print it and put it somewhere you’ll both see it."],
+      link: { href: "/family-pact", label: "Start the pact" },
+    });
+    if (hasAi) actions.push({
+      key: `ai:${person.id}`, v: 1, pillar: "grow", people, weight: 66, review: 180, minutes: 15,
+      title: `Look at ${label}’s AI tools together`,
+      why: "Seeing how they use it tells you more than any setting.",
+      steps: [
+        `Ask ${label} to show you how they use ${person.ai.map((id) => AI_TOOLS[id]).join(", ")}.`,
+        "Check each tool’s minimum age and which account it’s signed in with.",
+        "Agree what never goes into a chatbot: full name, school, photos of themselves, passwords.",
+      ],
+      link: { href: "/library/platforms/ai-chatbots", label: "Open the AI chatbots guide" },
+    });
+    if (hasAi && older(person.ageBand)) actions.push({
+      key: `school:${person.id}`, v: 1, pillar: "grow", people, weight: 54, review: 365, minutes: 10,
+      title: `Check what ${label}’s school allows for AI and homework`,
+      why: "Schools and exam boards set their own rules. Knowing them avoids an argument later.",
+      steps: ["Read the guide together.", "Find the school’s AI policy, or ask their teacher.", "Add the rule to your pact."],
+      link: { href: "/guides/ai-and-schoolwork", label: "Open the AI and schoolwork guide" },
+    });
+    if (person.devices.some((d) => PHONES.includes(d))) actions.push({
+      key: `phone:${person.id}`, v: 1, pillar: "setup", people, weight: 70, review: 120, minutes: 30,
+      title: `Run the phone settings check with ${label}`,
+      why: "Settings can change after updates. A check with them there takes half an hour.",
+      steps: ["Open the walkthrough with the phone in hand.", "Go through each setting together, ticking as you go."],
+      link: { href: "/library/first-phone", label: "Open the set-up walkthrough" },
+    });
+    const tablet = person.devices.find((d) => d === "ipad" || d === "android-tablet");
+    if (tablet && !person.devices.some((d) => PHONES.includes(d))) actions.push({
+      key: `tablet:${person.id}`, v: 1, pillar: "setup", people, weight: 56, review: 180, minutes: 20,
+      title: `Check the ${DEVICES[tablet]} settings with ${label}`,
+      why: "A tablet uses the same family controls as a phone.",
+      steps: ["Open the guide with the tablet in hand.", "Check content limits, purchases and who can contact them."],
+      link: tablet === "ipad"
+        ? { href: "/library/platforms/apple-screen-time", label: "Open the Screen Time guide" }
+        : { href: "/library/platforms/google-family-link", label: "Open the Family Link guide" },
+    });
+    if (person.devices.some((d) => CONSOLES.includes(d))) actions.push({
+      key: `console:${person.id}`, v: 1, pillar: "setup", people, weight: 46, review: 180, minutes: 15,
+      title: `Check ${label}’s console settings`,
+      why: "Consoles have their own chat, purchase and play-time settings, separate from the phone.",
+      steps: ["Open the guide next to the console.", "Check chat, spending and friend requests."],
+      link: { href: "/library/platforms/game-consoles", label: "Open the game consoles guide" },
+    });
+    if (person.devices.includes("school-device")) actions.push({
+      key: `schooldev:${person.id}`, v: 1, pillar: "setup", people, weight: 30, review: 365, minutes: 10,
+      title: `Understand ${label}’s school device`,
+      why: "The school manages it, so some settings are theirs, not yours.",
+      steps: ["Read what the school can and can’t see.", "Agree when it’s used at home."],
+      link: { href: "/library/platforms/school-devices", label: "Open the school devices guide" },
+    });
+    for (const app of person.apps) {
+      const info = APPS[app];
+      if (!info.guide) continue;
+      actions.push({
+        key: `app:${person.id}:${app}`, v: 1, pillar: "setup", people, weight: info.chat ? 57 : 42, review: 180, minutes: 15,
+        title: `Go through ${info.label} with ${label}`,
+        why: info.chat ? `${info.label} lets people message ${label}. Check who can, together.` : `Check what ${label} sees on ${info.label}.`,
+        steps: ["Open the guide with the app in front of you.", "Ask them to show you their settings.", "Agree one rule and add it to your pact."],
+        link: { href: `/library/platforms/${info.guide}`, label: `Open the ${info.label} guide` },
+      });
+    }
+  } else if (person.ai.length > 0) {
+    actions.push({
+      key: `aiadult:${person.id}`, v: 1, pillar: "grow", people, weight: 32, review: 365, minutes: 5,
+      title: you ? "Decide what you never paste into an AI tool" : `Agree with ${label} what never goes into an AI tool`,
+      why: "Chat tools can keep what you type. Some things are better kept out.",
+      steps: ["Bank details, passwords and codes stay out.", "So do other people’s personal details and photos of children."],
+      link: { href: "/library/platforms/ai-chatbots", label: "Open the AI chatbots guide" },
+    });
+  }
+  return actions;
+}
+
+function householdActions(map: HouseholdMap): Action[] {
+  const actions: Action[] = [];
+  const everyone = map.people.map(({ id }) => id);
+  if (map.people.length > 1) actions.push({
+    key: "codeword", v: 1, pillar: "spot", people: everyone, weight: 100, review: 180, minutes: 10,
+    title: "Agree a family code word and the callback rule",
+    why: "AI can copy a voice from a short clip. A code word nobody could guess, plus calling back, makes a fake easy to check.",
+    steps: [
+      "Choose a word or phrase nobody could find on social media.",
+      "Agree: if a call or message asks for money or codes, hang up and call back on a number you already have.",
+      "Make the card and give one to each person.",
+    ],
+    link: { href: "/code-word", label: "Make the code word card" },
+  });
+  actions.push({
+    key: "firsthour", v: 1, pillar: "spot", people: [map.people[0].id], weight: 48, review: 365, minutes: 5,
+    title: "Read the first-hour steps once",
+    why: "If someone in the family is scammed, you’ll know the order: bank, accounts, evidence, report.",
+    steps: ["Read the page through once.", "Save it to your phone’s home screen."],
+    link: { href: "/first-hour", label: "Open the first-hour steps" },
+  });
+  if (map.shared.includes("router")) actions.push({
+    key: "router", v: 1, pillar: "setup", people: everyone, weight: 36, review: 365, minutes: 20,
+    title: "Check the home broadband router",
+    why: "Many providers offer filters that cover every device at home, and the router’s admin password is often left as it came.",
+    steps: ["Find the admin page address on the router’s label.", "Follow the guide for your provider."],
+    link: { href: "/library/platforms/broadband-router", label: "Open the broadband router guide" },
+  });
+  return actions;
+}
+
+export function allActions(map: HouseholdMap): Action[] {
+  return [...householdActions(map), ...map.people.flatMap((person) => personActions(map, person))];
+}
+
+/** `actions` is for tests that need a newer guidance version than the live one. */
+export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map)): Plan {
+  const dones = new Map(doneMarks(map).map((d) => [d.key, d]));
+  const laters = new Map(laterMarks(map).map((l) => [l.key, l]));
+  const planned = actions.map((action): PlannedAction => {
+    const done = dones.get(action.key);
+    const later = laters.get(action.key);
+    const deferred = later && later.until > today ? later.until : undefined;
+    if (done) {
+      const reviewOn = addDays(done.day, action.review);
+      const status: Status = done.v < action.v ? "updated" : reviewOn <= today ? "recheck" : "done";
+      // "Not this week" on a recheck sets it aside without losing when it was last done.
+      if (status !== "done" && deferred) return { ...action, status: "later", doneOn: done.day, reviewOn, laterUntil: deferred };
+      return { ...action, status, doneOn: done.day, reviewOn };
+    }
+    if (deferred) return { ...action, status: "later", laterUntil: deferred };
+    return { ...action, status: "open" };
+  });
+  const due = (action: PlannedAction) => action.status === "open" || action.status === "recheck" || action.status === "updated";
+  const rank = (action: PlannedAction) => action.weight + (action.status === "open" ? 0 : 3);
+  // One action of each kind first (a code word, a pact, an app check...), so the week isn’t three of the same.
+  const ranked = planned.filter(due).sort((a, b) => rank(b) - rank(a));
+  const kind = (a: Action) => a.key.split(":")[0];
+  const varied = ranked.filter((a, i) => ranked.findIndex((b) => kind(b) === kind(a)) === i);
+  const thisWeek = [...varied, ...ranked.filter((a) => !varied.includes(a))].slice(0, THIS_WEEK);
+  const soon = addDays(today, 30);
+  const comingUp = planned.filter((a) => a.status === "done" && a.reviewOn! <= soon).sort((a, b) => a.reviewOn!.localeCompare(b.reviewOn!));
+  return {
+    actions: planned, thisWeek, comingUp,
+    done: planned.filter((a) => a.status === "done").length,
+    total: planned.length,
+  };
+}
