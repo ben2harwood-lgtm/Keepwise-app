@@ -1,0 +1,244 @@
+import { describe, expect, it } from "vitest";
+import { sliceReaders } from "../../features/_shell/generated-state";
+import { parseMember } from "../../lib/member/state";
+import { getMemberSchema } from "../../lib/member/content";
+import { buildPlan } from "../../lib/household/plan";
+import {
+  MAX_PEOPLE, addPerson, confirmBand, isActionKey, joinHousehold, markDone, personLabel, prune, readHouseholdMap, readHouseholdMarks,
+  removePerson, setLater, splitHousehold, startMap, updatePerson,
+  type HouseholdMap,
+} from "../../lib/household/state";
+import { allActions } from "../../lib/household/plan";
+
+const today = "2026-12-07";
+/** Store and read back both slices, as the member record does. */
+const roundTrip = (map: HouseholdMap) => {
+  const [stored, marks] = splitHousehold(JSON.parse(JSON.stringify(map)));
+  const read = readHouseholdMap(stored);
+  return read && joinHousehold(read, readHouseholdMarks(marks));
+};
+const marksOk = (marks: unknown) => readHouseholdMarks({ version: 1, marks }) !== null;
+const family = (): HouseholdMap => {
+  let map = startMap({ adults: ["partner"], children: ["11-12", "5-10"], older: ["grandparent"] }, today);
+  map = updatePerson(map, "p3", { devices: ["iphone", "switch"], apps: ["roblox", "youtube"], ai: ["chatgpt"] });
+  map = updatePerson(map, "p5", { devices: ["landline"], apps: ["banking"] });
+  return map;
+};
+
+describe("household map record", () => {
+  it("starts with you first, then adults, children and older relatives, labelled without names", () => {
+    const map = family();
+    expect(map.people.map((p) => personLabel(map, p))).toEqual(["You", "Partner", "Child 1", "Child 2", "Grandparent"]);
+    expect(roundTrip(map)).toEqual(map);
+  });
+
+  it("is registered as a core member slice in every build", () => {
+    expect(sliceReaders["household-map"]).toBe(readHouseholdMap);
+    expect(sliceReaders["household-marks"]).toBe(readHouseholdMarks);
+    const [stored, marks] = splitHousehold(markDone(family(), "codeword", 1, today));
+    const member = parseMember({ version: 2, lessons: {}, tools: {}, practice: {}, slices: { "household-map": stored, "household-marks": marks } },
+      { ...getMemberSchema(), sliceReaders });
+    expect(member?.version === 2 && member.slices["household-map"]).toEqual(stored);
+    expect(member?.version === 2 && member.slices["household-marks"]).toEqual({ version: 1, marks: { codeword: "2026-12-07/1" } });
+  });
+
+  it("rejects free text, names, extra fields and broken links", () => {
+    const map = family();
+    const bad = (change: (m: any) => void) => { const copy = JSON.parse(JSON.stringify(splitHousehold(map)[0])); change(copy); return readHouseholdMap(copy); };
+    expect(bad((m) => { m.people[1].name = "Sam"; })).toBeNull();
+    expect(bad((m) => { m.people[2].ageBand = "12"; })).toBeNull();
+    expect(bad((m) => { delete m.people[2].ageBand; })).toBeNull();
+    expect(bad((m) => { m.people[1].ageBand = "11-12"; })).toBeNull();
+    expect(bad((m) => { m.people[0].relation = "partner"; })).toBeNull();
+    expect(bad((m) => { m.people[1].relation = "grandparent"; })).toBeNull();
+    expect(bad((m) => { m.people[2].devices = ["iphone", "iphone"]; })).toBeNull();
+    expect(bad((m) => { m.people[2].apps = ["myspace"]; })).toBeNull();
+    expect(bad((m) => { m.people[1].checksWith = "p9"; })).toBeNull();
+    expect(bad((m) => { m.people[1].recovery = "p2"; })).toBeNull();
+    expect(bad((m) => { m.people[1].recovery = "outside"; })).toBeNull();
+    expect(bad((m) => { m.people[1].role = "you"; })).toBeNull();
+    expect(bad((m) => { m.people = []; })).toBeNull();
+    expect(bad((m) => { m.marks = {}; })).toBeNull();
+    // Marks hold only the fixed action grammar and mark grammar, never free text such as a name or a number.
+    expect(marksOk({ "Codeword!": "2026-12-07/1" })).toBe(false);
+    expect(marksOk({ "sam-smith:07700123456": "2026-12-07/1" })).toBe(false);
+    expect(marksOk({ codeword: "Sam Smith" })).toBe(false);
+    expect(marksOk({ codeword: "2026-02-30/1" })).toBe(false);
+    expect(marksOk({ codeword: "" })).toBe(false);
+    expect(marksOk({ "app:p3:myspace": "2026-12-07/1" })).toBe(false);
+    expect(marksOk({ "pact:p3:extra": "2026-12-07/1" })).toBe(false);
+    expect(marksOk({ "app:p3:roblox": "2026-12-07/1", codeword: ">2027-01-04", "pact:p3": "2026-12-07/2>2027-01-04" })).toBe(true);
+    // A mark for someone no longer on the map is dropped when the slices are joined.
+    expect(joinHousehold(splitHousehold(map)[0], { version: 1, marks: { "pact:p9": "2026-12-07/1" } }).marks).toEqual({});
+    expect(bad((m) => { m.checkIns = ["2026-12-07", "2026-01-01"]; })).toBeNull();
+    expect(bad((m) => { m.extra = true; })).toBeNull();
+    expect(bad((m) => { Object.setPrototypeOf(m, { polluted: true }); })).toBeNull();
+  });
+
+  it("asks for recovery to be checked again when the main account changes", () => {
+    let map = updatePerson(family(), "p1", { account: "apple", recovery: "self" });
+    expect(updatePerson(map, "p1", { account: "apple" }).people[0].recovery).toBe("self");
+    map = updatePerson(map, "p1", { account: "google" });
+    expect(map.people[0].recovery).toBe("unsure");
+    expect(buildPlan(map, today).actions.some((a) => a.key === "recovery:p1")).toBe(true);
+  });
+
+  it("confirms an unchanged age band for another year", () => {
+    const map = confirmBand(family(), "p3", "2027-12-08");
+    expect(map.people[2].bandOn).toBe("2027-12-08");
+    expect(confirmBand(family(), "p2", "2027-12-08").people[1]).toEqual(family().people[1]);
+  });
+
+  it("caps the household and forgets a removed person everywhere", () => {
+    let map = family();
+    map = updatePerson(map, "p2", { checksWith: "p5" });
+    map = updatePerson(map, "p5", { checksWith: "p2" });
+    map = markDone(map, "calls:p5", 1, today);
+    map = setLater(map, "firsthour:p5", "2026-12-14");
+    const after = removePerson(map, "p5");
+    expect(after.people.find((p) => p.id === "p2")!.checksWith).toBe("unsure");
+    expect(after.marks).toEqual({});
+    expect(removePerson(map, "p1")).toBe(map);
+    let full = map;
+    for (let i = 0; i < 10; i++) full = addPerson(full, "child", today, "13-14");
+    expect(full.people).toHaveLength(MAX_PEOPLE);
+    expect(roundTrip(full)).toEqual(full);
+  });
+
+  it("stays inside the member record's slice size even when every box is ticked", () => {
+    let map = startMap({ adults: ["partner"], children: ["5-10", "11-12", "13-14", "15-16", "17-18"], older: ["grandparent"] }, today);
+    for (const p of map.people) {
+      map = updatePerson(map, p.id, {
+        devices: ["iphone", "android-phone", "basic-phone", "landline", "ipad", "android-tablet", "windows", "mac", "chromebook", "school-device", "playstation", "xbox", "switch", "pc-games"],
+        apps: ["whatsapp", "youtube", "tiktok", "instagram", "snapchat", "discord", "roblox", "minecraft", "fortnite", "steam", "twitch", "reddit", "facebook", "banking"],
+        ai: ["chatgpt", "gemini", "copilot", "meta-ai", "my-ai", "claude", "character-ai", "grok", "perplexity", "voice-assistant"],
+      });
+    }
+    // A full map may exceed the cap; the reader rejects it rather than letting the member record overflow.
+    expect(roundTrip(map)).toEqual(map);
+  });
+});
+
+describe("household plan", () => {
+  it("puts the code word first and finds actions for each person", () => {
+    const plan = buildPlan(family(), today);
+    expect(plan.thisWeek).toHaveLength(3);
+    expect(plan.thisWeek[0].key).toBe("codeword");
+    const keys = plan.actions.map((a) => a.key);
+    expect(keys).toEqual(expect.arrayContaining([
+      "checks:p1", "pact:p3", "ai:p3", "school:p3", "phone:p3", "console:p3", "app:p3:roblox", "app:p3:youtube",
+      "pact:p4", "bank:p5", "calls:p5", "firsthour:p5",
+    ]));
+    // Age band 10 or under gets no AI-and-homework action; no AI tools means no AI tools action.
+    expect(keys).not.toContain("school:p4");
+    expect(keys).not.toContain("ai:p4");
+    expect(new Set(keys).size).toBe(keys.length);
+    // Every key the plan makes is one the reader accepts, so done marks always restore.
+    let everything = startMap({ adults: ["partner"], children: ["13-14"], older: ["grandparent"] }, today);
+    for (const p of everything.people) everything = updatePerson(everything, p.id, {
+      devices: ["iphone", "ipad", "landline", "xbox", "school-device"], apps: ["roblox", "banking", "facebook"], ai: ["chatgpt"], account: "apple",
+    });
+    everything = { ...everything, shared: ["router"] };
+    for (const key of allActions(everything).map((a) => a.key)) expect(isActionKey(key), key).toBe(true);
+  });
+
+  it("never uses words the claims rules forbid", () => {
+    const text = JSON.stringify(allActions(family())).replace(/“safe account”/g, "");
+    expect(text).not.toMatch(/\b(safe|safety|protected|guarantee)/i);
+  });
+
+  it("answers finish answer actions, done marks come back for a recheck, and later hides an action for a week", () => {
+    let map = family();
+    map = updatePerson(map, "p1", { checksWith: "p2" });
+    expect(buildPlan(map, today).actions.some((a) => a.key === "checks:p1")).toBe(false);
+    map = markDone(map, "codeword", 1, today);
+    expect(buildPlan(map, today).actions.find((a) => a.key === "codeword")!.status).toBe("done");
+    expect(buildPlan(map, "2027-06-05").actions.find((a) => a.key === "codeword")!.status).toBe("recheck");
+    map = setLater(map, "pact:p3", "2026-12-14");
+    expect(buildPlan(map, today).thisWeek.map((a) => a.key)).not.toContain("pact:p3");
+    expect(buildPlan(map, "2026-12-14").actions.find((a) => a.key === "pact:p3")!.status).toBe("open");
+    // "Not this week" on a recheck sets it aside and keeps when it was done.
+    const deferred = setLater(map, "codeword", "2027-06-12");
+    const codeword = buildPlan(deferred, "2027-06-05").actions.find((a) => a.key === "codeword")!;
+    expect(codeword).toMatchObject({ status: "later", doneOn: today, laterUntil: "2027-06-12" });
+    expect(buildPlan(deferred, "2027-06-12").actions.find((a) => a.key === "codeword")!.status).toBe("recheck");
+  });
+
+  it("flags done actions whose guidance has since changed", () => {
+    const map = markDone(family(), "codeword", 1, today);
+    const newer = allActions(map).map((a) => a.key === "codeword" ? { ...a, v: 2 } : a);
+    expect(buildPlan(map, today, newer).actions.find((a) => a.key === "codeword")!.status).toBe("updated");
+  });
+
+  it("keeps every done mark for the largest household, within the record's size", () => {
+    let map = startMap({ adults: [], children: ["13-14", "13-14", "13-14", "13-14", "13-14", "13-14", "13-14"], older: [] }, today);
+    const apps = ["whatsapp", "youtube", "tiktok", "instagram", "snapchat", "discord", "roblox", "minecraft", "fortnite", "steam", "twitch", "reddit", "banking"] as const;
+    for (const p of map.people) map = updatePerson(map, p.id, {
+      devices: ["iphone", "ipad", "xbox", "school-device"], apps: [...apps], ai: ["chatgpt", "gemini"], account: "apple", recovery: "unsure",
+    });
+    map = { ...map, shared: ["router"] };
+    const doable = allActions(map).filter((a) => !a.answer);
+    for (const [i, a] of doable.entries()) map = markDone(map, a.key, a.v, i % 2 ? today : "2026-12-08");
+    expect(doable.length).toBeGreaterThan(100);
+    expect(buildPlan(map, "2026-12-09").actions.filter((a) => !a.answer).every((a) => a.status === "done")).toBe(true);
+    expect(roundTrip(map)).toEqual(map);
+  });
+
+  it("fits every action done on a different day for the largest household", () => {
+    let map = startMap({ adults: [], children: ["13-14", "13-14", "13-14", "13-14", "13-14", "13-14", "13-14"], older: [] }, today);
+    for (const p of map.people) map = updatePerson(map, p.id, {
+      devices: ["iphone", "android-phone", "basic-phone", "landline", "ipad", "android-tablet", "windows", "mac", "chromebook", "school-device", "playstation", "xbox", "switch", "pc-games"],
+      apps: ["whatsapp", "youtube", "tiktok", "instagram", "snapchat", "discord", "roblox", "minecraft", "fortnite", "steam", "twitch", "reddit", "facebook", "banking"],
+      ai: ["chatgpt", "gemini", "copilot", "meta-ai", "my-ai", "claude", "character-ai", "grok", "perplexity", "voice-assistant"], account: "apple",
+    });
+    map = { ...map, shared: ["router", "smart-speaker", "smart-tv", "family-computer"] };
+    const doable = allActions(map).filter((a) => !a.answer);
+    // Every action done on its own day, and set aside again after a recheck: the longest mark each can have.
+    for (const [i, a] of doable.entries()) {
+      const day = `2027-${String(1 + (i % 12)).padStart(2, "0")}-${String(1 + (i % 28)).padStart(2, "0")}`;
+      map = setLater(markDone(map, a.key, a.v, day), a.key, "2028-12-31");
+    }
+    expect(doable.length).toBeGreaterThan(130);
+    expect(roundTrip(map)).toEqual(map);
+    const [stored, marks] = splitHousehold(map);
+    expect(JSON.stringify(stored).length).toBeLessThan(7800);
+    expect(JSON.stringify(marks).length).toBeLessThan(7800);
+  });
+
+  it("prunes marks for actions that no longer exist", () => {
+    let map = markDone(family(), "app:p3:roblox", 1, today);
+    map = updatePerson(map, "p3", { apps: [] });
+    const pruned = prune(map, new Set(allActions(map).map((a) => a.key)));
+    expect(pruned.marks).toEqual({});
+  });
+});
+
+import { bandsToConfirm, checkInState, rechecks } from "../../lib/household/plan";
+import { finishCheckIn } from "../../lib/household/state";
+
+describe("keeping it current", () => {
+  it("makes the check-in due a quarter after the map was made, then a quarter after each check-in", () => {
+    const map = family();
+    expect(checkInState(map, "2027-03-07")).toMatchObject({ due: false, dueOn: "2027-03-08", last: null });
+    expect(checkInState(map, "2027-03-08").due).toBe(true);
+    const after = finishCheckIn(finishCheckIn(map, "2027-03-08"), "2027-03-08");
+    expect(after.checkIns).toEqual(["2027-03-08"]);
+    expect(checkInState(after, "2027-03-09")).toMatchObject({ due: false, dueOn: "2027-06-07", count: 1 });
+    let many = map;
+    for (let i = 0; i < 12; i++) many = finishCheckIn(many, `2028-0${1 + (i % 9)}-1${i % 10}`);
+    expect(roundTrip(many)).toEqual(many);
+  });
+
+  it("asks once a year whether a child's age band is still right", () => {
+    const map = family();
+    expect(bandsToConfirm(map, "2027-12-06")).toEqual([]);
+    expect(bandsToConfirm(map, "2027-12-07").map((p) => p.id)).toEqual(["p3", "p4"]);
+    expect(bandsToConfirm(confirmBand(map, "p3", "2027-12-07"), "2027-12-07").map((p) => p.id)).toEqual(["p4"]);
+    expect(confirmBand(map, "p2", "2027-12-07").people[1]).toEqual(map.people[1]);
+  });
+
+  it("lists rechecks for the check-in", () => {
+    const map = markDone(family(), "codeword", 1, today);
+    expect(rechecks(buildPlan(map, "2027-06-05")).map((a) => a.key)).toEqual(["codeword"]);
+  });
+});

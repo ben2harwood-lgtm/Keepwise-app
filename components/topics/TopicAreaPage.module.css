@@ -123,6 +123,7 @@
   gap: var(--kw-space-2);
   height: 100%;
   min-height: var(--kw-tap);
+  scroll-margin-top: calc(var(--kw-space-8) + var(--kw-space-4));
   padding: var(--kw-space-5);
   border: 1px solid var(--kw-color-border);
   border-radius: var(--kw-radius-md);
@@ -198,6 +199,7 @@
 
 .itemLink {
   color: var(--kw-color-link);
+  scroll-margin-top: calc(var(--kw-space-8) + var(--kw-space-4));
 }
 
 .cards {
@@ -224,6 +226,7 @@
   font-size: var(--kw-text-title-3);
   font-weight: 650;
   line-height: var(--kw-leading-title);
+  scroll-margin-top: calc(var(--kw-space-8) + var(--kw-space-4));
 }
 
 .cardNote {
@@ -259,4 +262,18 @@
   font-weight: 700;
   line-height: 1.6;
   vertical-align: 0.1em;
+}
+
+@media (max-width: 320px) {
+  .title {
+    font-size: var(--kw-text-title-1);
+  }
+
+  .areaLink,
+  .card,
+  .aiAge,
+  .item,
+  .panel {
+    padding: var(--kw-space-3);
+  }
 }

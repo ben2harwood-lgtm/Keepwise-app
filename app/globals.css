@@ -826,3 +826,8 @@ h1, h2, h3, h4 {
   white-space: nowrap;
   border: 0;
 }
+
+/* Store apps (docs/mobile): the iPhone and Android apps add .kw-store-app to <html>. Buying stays on the web. */
+[data-kw-store-only] { display: none; }
+.kw-store-app [data-kw-store-only] { display: block; }
+.kw-store-app [data-kw-buy] { display: none !important; }

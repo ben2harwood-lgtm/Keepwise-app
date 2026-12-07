@@ -4,12 +4,13 @@ import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { brand } from "../../lib/brand";
 import { areaFor, type PlatformEntry } from "../../lib/topics/platforms";
+import { guideForPlatform } from "../../lib/guides";
 import { PlannedTag } from "./TopicAreaPage";
 import styles from "./PlatformEntryPage.module.css";
 
 /**
  * Public per-platform entry page (brief KW-AG-102). Server component, no client JavaScript.
- * Shows only the guide's title and frontmatter summary, plus its area's AI-age line and a Planned item; the full guide stays in the member library.
+ * Shows only the member guide's title and frontmatter summary, plus its area's AI-age line, the free public guide for this platform (content/guides, Team 8) and a Planned item; the full member guide stays in the library.
  */
 
 /** "13-14" → "13 to 14". */
@@ -29,6 +30,7 @@ export function checkedLabel(isoDate: string): string {
 export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
   const area = areaFor(entry);
   const isApps = area.slug === "apps-games-and-social";
+  const guide = guideForPlatform(entry.slug);
   return (
     <>
       <SiteHeader descriptor={entry.name} />
@@ -56,6 +58,16 @@ export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
             <h2 id="ai-age-title" className={styles.label}>In the AI age</h2>
             <p>{area.aiAge}</p>
           </section>
+
+          {guide && (
+            <section className={`kw-glass ${styles.panel}`} aria-labelledby="free-guide-title">
+              <h2 id="free-guide-title" className={styles.label}>Free guide, no account</h2>
+              <p className={styles.panelText}>
+                <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>
+              </p>
+              <p className={styles.panelText}>{guide.summary}</p>
+            </section>
+          )}
 
           <div className={`kw-glass ${styles.panel}`}>
             <p className={styles.panelText}>

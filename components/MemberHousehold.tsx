@@ -5,7 +5,7 @@ import { assemblePlan, type FactSet } from "../lib/first-phone/assemble";
 import { todayLocal } from "../lib/first-phone/progress";
 import type { Course, MemberSchema, Tool } from "../lib/member/types";
 import { MAX_MEMBER_FILE_CHARS, emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/state";
-import { downloadBackup, readBackup, restoreBackup } from "../lib/member/browser";
+import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup } from "../lib/member/browser";
 import { PairingNote } from "./FirstPhonePlan";
 import { CONVERSATION_STAGES, isTicked, keysFor, tickLine } from "./FirstPhoneWalkthrough";
 
@@ -24,8 +24,8 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
       try { setBackup(readBackup(schema)); setReady(true); setMessage(""); }
       catch { setMessage("Saved choices could not be read. Download is unavailable until you restore a valid file or clear the saved household choices."); }
     }
-    load(); window.addEventListener("storage", load);
-    return () => window.removeEventListener("storage", load);
+    load(); window.addEventListener("storage", load); window.addEventListener(MEMBER_CHANGE_EVENT, load);
+    return () => { window.removeEventListener("storage", load); window.removeEventListener(MEMBER_CHANGE_EVENT, load); };
   }, [schema]);
   const plan = backup.choices ? assemblePlan(facts, backup.choices, todayLocal()) : null;
   const slices = backup.version === 2 ? Object.keys(backup.member.slices) : [];

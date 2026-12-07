@@ -10,7 +10,7 @@
  */
 export const FREE_SITE_PATHS = [
   "/", "/start", "/plan", "/checklist", "/sample", "/emergency", "/terms", "/privacy",
-  "/code-word", "/family-pact", "/first-hour", "/topics", "/everything-we-cover", "/guides",
+  "/code-word", "/family-pact", "/first-hour", "/topics", "/everything-we-cover", "/guides", "/what-you-get", "/how-it-works",
 ] as const;
 
 /** Free page families served with everything below them: the nine topic areas, the per-platform pages and the free guides. */

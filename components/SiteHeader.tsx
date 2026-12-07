@@ -13,6 +13,7 @@ function NavigationLinks() {
   return (
     <>
       <Link href="/">Home</Link>
+      <Link href="/what-you-get">What you get</Link>
       {sales && <Link href="/pricing">Pricing</Link>}
       {sales && <Link href="/library">Library</Link>}
       <Link href="/checklist">Free checklist</Link>

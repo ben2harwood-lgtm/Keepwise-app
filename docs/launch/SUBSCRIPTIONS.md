@@ -127,6 +127,12 @@ It must be live before the first annual reminder window for Jan 2028 renewals op
   - A retry of an accepted request finishes after the deadline, and the card offers "Finish my refund" for that case.
   - Our records change only through the verified webhooks.
 - **Erasure** (`kws_erasure.sql`, apply after `kws_subscriptions.sql`). Erasure is refused while a membership can still renew (`subscription_live`). Once the membership has ended, the adult's id and subject are removed from `billing_subscriptions`, and the financial rows stay.
+- **Retention** (`kws_retention.sql`, apply after `kws_erasure.sql`). The privacy notice will keep an account "until you ask us to delete it, or 24 months after your membership ends" once this job runs. Until then it says the automatic step is planned.
+  - `kws_membership_due(adult)` covers only paid auto-renewing memberships. That means at least one paid invoice, and every subscription in a terminal status (canceled or incomplete_expired) with `ended_at` set. Each subscription's own anniversary is its `ended_at` + 24 months, worked out in UTC (29 Feb ends fall due on 28 Feb), and the latest anniversary is the due time.
+  - **One-off members are not covered.** An adult with any one-off membership (a legacy purchase, a legacy subscription row, or a paid intent outside a subscription) is never listed. Sign-in works out their access from payment times and `MEMBERSHIP_ACCESS_DAYS`, which can be open-ended. None had been sold when this was written. If any exist when the job is switched on, a person reviews them monthly, or the notice is changed to say how they are handled, before the job runs.
+  - Each membership is due on its own anniversary: `ended_at + 24 months`, inclusive. PostgreSQL clamps 29 February to 28 February, so nothing is deleted early. `kws_lapsed_members(at, …)` lists due adults in pages. `kws_erase_lapsed` re-checks under the erasure locks and then runs `kwe_erase_account`, so a membership bought, renewed or revived after listing stops it. Both refuse a missing `at`, or one later than the database's clock. The app passes its clock minus one minute.
+  - `POST /api/ops/retention` with `Authorization: Bearer $RETENTION_JOB_SECRET` (32+ characters; the route is off without it) and `{"mode":"dry-run"}` or `{"mode":"erase"}`. Each run first finishes any erasure whose provider deletion did not complete, by the job's stored id. It then pages through due adults.
+  - **Limit:** a run handles at most 1,000 due adults and starts from the beginning each time. Held adults (for example an open checkout) are retried every run. If 1,000 or more were ever held at once, later ones would wait. The run reports `held`, so watch that number. A cursor kept between runs is the fix if it ever matters.
 
 ### Before `SUBSCRIPTION_BILLING_READY` can be switched on (live sales)
 
@@ -135,14 +141,15 @@ Code (Team 2):
 - [x] Founding subscription checkout with the once-only coupon and the first-renewal move (PR 8)
 - [x] One-step cancel, undo and refunds with the UK cooling-off deadline (PR 11)
 - [x] Erasure for subscribers
-- [ ] Retention: remove accounts 24 months after a membership ends (separate PR, after the privacy notice PR)
+- [x] Retention: remove accounts 24 months after an auto-renewing membership ends (`kws_retention.sql`, `/api/ops/retention`), switched off until the secret and schedule are set
 - [ ] A hosted test-mode rehearsal against real Stripe test objects: buy, webhook, renewal (test clock), cancel, refund
 
 Settings and accounts (Ben):
 - [ ] Stripe test keys and webhook secret for the rehearsal, then live ones
 - [ ] Stripe: £99 yearly price, a £20 `once` coupon, email receipts on, and upcoming-renewal reminders on with the gap set to 15 days
 - [ ] Seller details at deploy: FRM Systems, 27 Ambleside Gardens, HA9 8TL, VAT line blank. ICO registration number and support email still to come.
-- [ ] Apply `kws_subscriptions.sql` then `kws_erasure.sql` before deploying the code
+- [ ] Apply `kws_subscriptions.sql`, then `kws_erasure.sql`, then `kws_retention.sql`, before deploying the code
+- [ ] Set `RETENTION_JOB_SECRET` and schedule a monthly `POST /api/ops/retention`: a dry run first, then `erase` (go-live step, Ben)
 - [ ] Privacy notice checks, recorded in `lib/privacy-verification.ts` by a reviewed PR (no setting can skip it; a test refuses a part-filled record). Until then the notice says it is a draft, and its retention and transfer lines say "provisional":
   - Cloudflare: request logging, Logpush and other exports are off in the live dashboard, and Cloudflare's retention terms for request data match the notice
   - for Cloudflare, Stripe, and the database and sign-in provider: where data goes outside the UK, and which safeguard applies to each (UK adequacy, including the UK Extension to the Data Privacy Framework, or the UK Addendum)

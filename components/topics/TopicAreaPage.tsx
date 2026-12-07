@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import type { TopicArea } from "../../lib/topics/areas";
+import { guidesForArea } from "../../lib/guides";
 import styles from "./TopicAreaPage.module.css";
 
 /**
@@ -16,6 +17,7 @@ export function PlannedTag() {
 
 export function TopicAreaPage({ area }: { area: TopicArea }) {
   const urgent = area.slug === "when-something-happens";
+  const guides = guidesForArea(area.slug);
   return (
     <>
       <SiteHeader descriptor={area.name} />
@@ -57,6 +59,19 @@ export function TopicAreaPage({ area }: { area: TopicArea }) {
               })}
             </ul>
           </section>
+
+          {guides.length > 0 && (
+            <section aria-labelledby="guides-title">
+              <h2 id="guides-title" className={styles.h2}>Free guides</h2>
+              <ul className={styles.cards}>
+                {guides.map((g) => (
+                  <li key={g.slug} className={styles.card}>
+                    <Link className={styles.cardLink} href={`/guides/${g.slug}`}>{g.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {area.free && area.free.length > 0 && (
             <section aria-labelledby="free-title">

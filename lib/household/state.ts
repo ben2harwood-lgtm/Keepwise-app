@@ -1,0 +1,326 @@
+/**
+ * The household map: who is in the household, what each person uses, and which actions are done.
+ *
+ * Personal data rules (Tier 2; Children's Code):
+ * - Kept in this browser only, inside the member slices record (lib/member/browser.ts). Nothing here is sent anywhere.
+ * - Fixed choices only. No names, free text, dates of birth, schools, phone numbers or locations.
+ * - A child is described by an age band, never an age or birthday.
+ * - The reader accepts only the exact shape below and rejects the whole record otherwise.
+ */
+import { list, oneOf, readRecord, uniqueTextList, validDay } from "../../contracts/primitives";
+import {
+  ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, DEVICES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, keys,
+  type AccountId, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Relation, type Role, type SharedId,
+} from "./catalogue";
+
+export const SLICE = "household-map";
+export const MAX_PEOPLE = 8;
+/** Enough for every action the largest supported household can generate, so a mark is never evicted. */
+export const MAX_MARKS = 240;
+export const MAX_CHECK_INS = 8;
+/** The member slices record caps each slice at 8,000 characters (lib/member/state.ts); stay inside it. */
+export const MAX_MAP_CHARS = 7800;
+
+export type PersonId = `p${number}`;
+/** Who can get this person back into their main account, or who they would call to check an urgent request. */
+export type Link = PersonId | "self" | "outside" | "unsure";
+
+export type Person = {
+  id: PersonId;
+  role: Role;
+  relation?: Relation;
+  ageBand?: AgeBand;
+  /** The day the adult last confirmed a child's age band. Prompts a yearly "still right?" check. */
+  bandOn?: string;
+  devices: DeviceId[];
+  apps: AppKey[];
+  ai: AiToolId[];
+  account: AccountId;
+  recovery: Link;
+  checksWith: Link;
+};
+/** One action's done mark, and one set-aside, as the plan reads them. */
+export type Done = { key: string; day: string; v: number };
+export type Later = { key: string; until: string };
+
+/**
+ * Marks, keyed by action: "<day>/<version>" when done, ">"<day> when set aside until a day, or both
+ * ("2026-12-07/1>2027-01-04"). Compact on purpose: every action of the largest household fits.
+ */
+export type Marks = Record<string, string>;
+const MARK = /^(?:(\d{4}-\d{2}-\d{2})\/([1-9]\d?))?(?:>(\d{4}-\d{2}-\d{2}))?$/;
+
+/** The "household-map" slice: people and what they use. */
+export type StoredMap = {
+  version: 1;
+  madeOn: string;
+  people: Person[];
+  shared: SharedId[];
+  /** Days a household check-in was finished, oldest first. */
+  checkIns: string[];
+};
+/** The "household-marks" slice: done and set-aside marks, kept apart so each slice has room to grow. */
+export type StoredMarks = { version: 1; marks: Marks };
+/** The household as the screens use it: the map with its marks. */
+export type HouseholdMap = StoredMap & { marks: Marks };
+export const MARKS_SLICE = "household-marks";
+
+export const isPersonId = (value: unknown): value is PersonId => typeof value === "string" && /^p(?:[1-9]|[1-9]\d)$/.test(value);
+/** Household-wide action kinds, and kinds that belong to one person ("<kind>:<person>"). Keep in step with lib/household/plan.ts. */
+export const HOUSEHOLD_ACTIONS = ["codeword", "firsthour", "router"] as const;
+export const PERSON_ACTIONS = [
+  "checks", "account", "recovery", "bank", "calls", "firsthour", "pact", "ai", "school", "phone", "tablet", "console", "schooldev", "aiadult",
+] as const;
+/** Only the fixed action grammar: a household kind, "<kind>:<person>", or "app:<person>:<app>". Never free text. */
+export const isActionKey = (value: unknown): value is string => {
+  if (typeof value !== "string") return false;
+  const [kind, person, app, ...rest] = value.split(":");
+  if (rest.length) return false;
+  if (person === undefined) return (HOUSEHOLD_ACTIONS as readonly string[]).includes(kind);
+  if (!isPersonId(person)) return false;
+  if (kind === "app") return app !== undefined && Object.prototype.hasOwnProperty.call(APPS, app);
+  return app === undefined && (PERSON_ACTIONS as readonly string[]).includes(kind);
+};
+/** The person an action key belongs to, if any. */
+export const keyPerson = (key: string): PersonId | null => (key.split(":")[1] as PersonId | undefined) ?? null;
+const isLink = (value: unknown) => value === "self" || value === "outside" || value === "unsure" || isPersonId(value);
+
+function readPerson(value: unknown): Person | null {
+  const person = readRecord<Person>(value, {
+    id: isPersonId,
+    role: oneOf(keys(ROLES)),
+    relation: oneOf(keys(RELATIONS)),
+    ageBand: oneOf(AGE_BANDS),
+    bandOn: validDay,
+    devices: uniqueTextList(oneOf(keys(DEVICES)), keys(DEVICES).length),
+    apps: uniqueTextList(oneOf(keys(APPS)), keys(APPS).length),
+    ai: uniqueTextList(oneOf(keys(AI_TOOLS)), keys(AI_TOOLS).length),
+    account: oneOf(keys(ACCOUNTS)),
+    recovery: isLink,
+    checksWith: isLink,
+  }, ["relation", "ageBand", "bandOn"]);
+  if (!person) return null;
+  const child = person.role === "child";
+  // A child has an age band and no relation; everyone else has no age band. Relations must fit the role.
+  if (child !== (person.ageBand !== undefined) || child !== (person.bandOn !== undefined)) return null;
+  if (person.relation !== undefined) {
+    if (person.role === "you" || person.role === "child" || !RELATIONS_FOR[person.role].includes(person.relation)) return null;
+  }
+  if (person.recovery === "outside" || person.recovery === person.id || person.checksWith === "self" || person.checksWith === person.id) return null;
+  return person;
+}
+
+/** The slice reader registered for the member record. Returns the canonical map or null. */
+export function readHouseholdMap(value: unknown): StoredMap | null {
+  const map = readRecord<StoredMap>(value, {
+    version: oneOf([1]),
+    madeOn: validDay,
+    people: list((entry) => readPerson(entry) !== null, MAX_PEOPLE, 1),
+    shared: uniqueTextList(oneOf(keys(SHARED)), keys(SHARED).length),
+    checkIns: list(validDay, MAX_CHECK_INS),
+  });
+  if (!map) return null;
+  const ids = map.people.map(({ id }) => id);
+  if (new Set(ids).size !== ids.length) return null;
+  if (map.people.filter(({ role }) => role === "you").length !== 1) return null;
+  // Links point at someone on the map.
+  if (map.people.some(({ recovery, checksWith }) => [recovery, checksWith].some((link) => isPersonId(link) && !ids.includes(link)))) return null;
+  if (map.checkIns.some((day, i) => i > 0 && day < map.checkIns[i - 1])) return null;
+  return JSON.stringify(map).length <= MAX_MAP_CHARS ? map : null;
+}
+
+function readMark(value: unknown): { done?: { day: string; v: number }; until?: string } | null {
+  if (typeof value !== "string" || value === "") return null;
+  const match = MARK.exec(value);
+  if (!match || (match[1] !== undefined && !validDay(match[1])) || (match[3] !== undefined && !validDay(match[3]))) return null;
+  return { ...(match[1] ? { done: { day: match[1], v: Number(match[2]) } } : {}), ...(match[3] ? { until: match[3] } : {}) };
+}
+const writeMark = (done?: { day: string; v: number }, until?: string) => `${done ? `${done.day}/${done.v}` : ""}${until ? `>${until}` : ""}`;
+
+/** The slice reader for "household-marks". Keys follow the fixed action grammar; values the mark grammar. */
+export function readHouseholdMarks(value: unknown): StoredMarks | null {
+  const stored = readRecord<StoredMarks>(value, {
+    version: oneOf([1]),
+    marks: (marks) => {
+      if (typeof marks !== "object" || marks === null || Array.isArray(marks)) return false;
+      if (Object.getPrototypeOf(marks) !== Object.prototype && Object.getPrototypeOf(marks) !== null) return false;
+      const keys = Reflect.ownKeys(marks);
+      return keys.length <= MAX_MARKS && keys.every((key) => {
+        const property = Object.getOwnPropertyDescriptor(marks, key);
+        return typeof key === "string" && isActionKey(key) && !!property?.enumerable && "value" in property && readMark(property.value) !== null;
+      });
+    },
+  });
+  return stored && JSON.stringify(stored).length <= MAX_MAP_CHARS ? stored : null;
+}
+
+/** Put the two slices together. Marks for people no longer on the map are dropped. */
+export function joinHousehold(map: StoredMap, stored: StoredMarks | null): HouseholdMap {
+  const ids = new Set<string>(map.people.map(({ id }) => id));
+  const marks: Marks = {};
+  for (const [key, value] of Object.entries(stored?.marks ?? {})) {
+    const person = keyPerson(key);
+    if (person === null || ids.has(person)) marks[key] = value;
+  }
+  return { ...map, marks };
+}
+
+export function splitHousehold({ marks, ...map }: HouseholdMap): [StoredMap, StoredMarks] {
+  return [map, { version: 1, marks }];
+}
+
+/* ---------- Building and changing the map (pure; the UI stores the result through useMember) ---------- */
+
+export interface Draft {
+  adults: Relation[];
+  children: AgeBand[];
+  older: Relation[];
+}
+
+const blank = (id: PersonId, role: Role): Person => ({
+  id, role, devices: [], apps: [], ai: [], account: "unsure", recovery: "unsure", checksWith: "unsure",
+});
+
+/** Question 1: who is in the household. "You" is always first. */
+export function startMap(draft: Draft, today: string): HouseholdMap {
+  const people: Person[] = [blank("p1", "you")];
+  const add = (person: Omit<Person, "id">) => {
+    if (people.length < MAX_PEOPLE) people.push({ ...person, id: `p${people.length + 1}` as PersonId });
+  };
+  for (const relation of draft.adults) add({ ...blank("p0", "adult"), relation });
+  for (const ageBand of draft.children) add({ ...blank("p0", "child"), ageBand, bandOn: today });
+  for (const relation of draft.older) add({ ...blank("p0", "older"), relation });
+  return { version: 1, madeOn: today, people, shared: [], marks: {}, checkIns: [] };
+}
+
+export function nextPersonId(map: HouseholdMap): PersonId | null {
+  if (map.people.length >= MAX_PEOPLE) return null;
+  for (let n = 1; n <= 99; n++) {
+    const id = `p${n}` as PersonId;
+    if (!map.people.some((person) => person.id === id)) return id;
+  }
+  return null;
+}
+
+export function addPerson(map: HouseholdMap, role: Exclude<Role, "you">, today: string, detail?: Relation | AgeBand): HouseholdMap {
+  const id = nextPersonId(map);
+  if (!id) return map;
+  const person = blank(id, role);
+  if (role === "child") Object.assign(person, { ageBand: (detail as AgeBand) ?? AGE_BANDS[0], bandOn: today });
+  else person.relation = (detail as Relation) ?? RELATIONS_FOR[role][0];
+  return { ...map, people: [...map.people, person] };
+}
+
+/** Removing someone also forgets their done actions and resets anyone who pointed at them. */
+export function removePerson(map: HouseholdMap, id: PersonId): HouseholdMap {
+  const target = map.people.find((person) => person.id === id);
+  if (!target || target.role === "you") return map;
+  const mine = (key: string) => keyPerson(key) === id;
+  return {
+    ...map,
+    people: map.people.filter((person) => person.id !== id).map((person) => ({
+      ...person,
+      recovery: person.recovery === id ? "unsure" : person.recovery,
+      checksWith: person.checksWith === id ? "unsure" : person.checksWith,
+    })),
+    marks: keepMarks(map.marks, (key) => !mine(key)),
+  };
+}
+
+export function updatePerson(map: HouseholdMap, id: PersonId, change: Partial<Omit<Person, "id" | "role">>): HouseholdMap {
+  return { ...map, people: map.people.map((person) => {
+    if (person.id !== id) return person;
+    // A different main account has its own recovery details: they haven't been checked yet.
+    const accountChanged = change.account !== undefined && change.account !== person.account && change.recovery === undefined;
+    return { ...person, ...change, ...(accountChanged ? { recovery: "unsure" as const } : {}) };
+  }) };
+}
+
+export function toggleIn<T extends string>(items: readonly T[], item: T): T[] {
+  return items.includes(item) ? items.filter((entry) => entry !== item) : [...items, item];
+}
+
+function keepMarks(marks: Marks, keep: (key: string) => boolean): Marks {
+  return Object.fromEntries(Object.entries(marks).filter(([key]) => keep(key)));
+}
+
+function changeMark(map: HouseholdMap, key: string, change: (mark: NonNullable<ReturnType<typeof readMark>>) => ReturnType<typeof readMark>): HouseholdMap {
+  const current = readMark(map.marks[key]) ?? {};
+  const next = change(current) ?? {};
+  const marks = keepMarks(map.marks, (k) => k !== key);
+  const value = writeMark(next.done, next.until);
+  return { ...map, marks: value ? { ...marks, [key]: value } : marks };
+}
+
+export function doneMarks(map: HouseholdMap): Done[] {
+  return Object.entries(map.marks).flatMap(([key, value]) => { const done = readMark(value)?.done; return done ? [{ key, ...done }] : []; });
+}
+export function laterMarks(map: HouseholdMap): Later[] {
+  return Object.entries(map.marks).flatMap(([key, value]) => { const until = readMark(value)?.until; return until ? [{ key, until }] : []; });
+}
+
+/** Mark an action done today, which also ends any set-aside. */
+export function markDone(map: HouseholdMap, key: string, v: number, today: string): HouseholdMap {
+  return changeMark(map, key, () => ({ done: { day: today, v } }));
+}
+
+export function undoDone(map: HouseholdMap, key: string): HouseholdMap {
+  return changeMark(map, key, ({ until }) => ({ until }));
+}
+
+/** Set an action aside until a day (or bring it back with null). Set-asides already past are dropped at the same time. */
+export function setLater(map: HouseholdMap, key: string, until: string | null, today?: string): HouseholdMap {
+  let next = map;
+  if (today) {
+    for (const old of laterMarks(map)) if (old.until <= today) next = changeMark(next, old.key, ({ done }) => ({ done }));
+  }
+  return changeMark(next, key, ({ done }) => ({ done, until: until ?? undefined }));
+}
+
+/** Drop marks for actions the plan no longer contains, so the record stays small. */
+export function prune(map: HouseholdMap, liveKeys: ReadonlySet<string>): HouseholdMap {
+  const marks = keepMarks(map.marks, (key) => liveKeys.has(key));
+  return Object.keys(marks).length === Object.keys(map.marks).length ? map : { ...map, marks };
+}
+
+export const ROLE_ORDER: Record<Role, number> = { you: 0, adult: 1, child: 2, older: 3 };
+
+/** A label with no name in it: "You", "Partner", "Child 2, 11 to 12", "Grandparent". */
+export function personLabel(map: HouseholdMap, person: Person): string {
+  if (person.role === "you") return "You";
+  if (person.role === "child") {
+    const children = map.people.filter(({ role }) => role === "child");
+    const n = children.findIndex(({ id }) => id === person.id) + 1;
+    return children.length > 1 ? `Child ${n}` : "Your child";
+  }
+  const label = RELATIONS[person.relation ?? (person.role === "older" ? "other-relative" : "other-adult")];
+  const same = map.people.filter((other) => other.role === person.role && other.relation === person.relation);
+  return same.length > 1 ? `${label} ${same.findIndex(({ id }) => id === person.id) + 1}` : label;
+}
+
+export function addDays(day: string, days: number): string {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+/** Record a finished check-in (once a day), keeping the most recent few. */
+export function finishCheckIn(map: HouseholdMap, today: string): HouseholdMap {
+  const earlier = map.checkIns.filter((day) => day < today);
+  return { ...map, checkIns: [...earlier, today].slice(-MAX_CHECK_INS) };
+}
+
+/** The adult says a child's age band is still right; it is asked again in a year. */
+export function confirmBand(map: HouseholdMap, id: PersonId, today: string): HouseholdMap {
+  return { ...map, people: map.people.map((p) => p.id === id && p.role === "child" ? { ...p, bandOn: today } : p) };
+}
+
+/** The same person as a phrase inside a sentence: "your partner", "your child", "Child 2", "the other adult". */
+export function personPhrase(map: HouseholdMap, person: Person): string {
+  const label = personLabel(map, person);
+  if (person.role === "you") return "you";
+  if (person.role === "child") return label === "Your child" ? "your child" : label;
+  const relation = person.relation ?? (person.role === "older" ? "other-relative" : "other-adult");
+  const number = label.match(/ (\d+)$/)?.[0] ?? "";
+  return `${relation === "other-adult" ? "the" : "your"} ${RELATIONS[relation].replace(/^Another /, "other ").toLowerCase()}${number}`;
+}

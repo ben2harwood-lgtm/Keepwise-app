@@ -11,7 +11,7 @@ import { getGuides } from "../lib/guides";
  */
 export const PUBLIC_PAGES = [
   "/", "/start", "/checklist", "/sample", "/first-hour", "/code-word", "/family-pact", "/emergency",
-  "/guides", "/topics", "/everything-we-cover", "/terms", "/privacy",
+  "/what-you-get", "/how-it-works", "/guides", "/topics", "/everything-we-cover", "/terms", "/privacy",
 ] as const;
 
 export function sitemapPaths(sales: boolean = salesShown()): string[] {
