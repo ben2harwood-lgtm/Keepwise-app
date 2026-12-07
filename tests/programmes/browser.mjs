@@ -67,6 +67,7 @@ try {
     // No map yet: points to the household map.
     await page.goto(`${origin}/`);
     await page.getByRole("heading", { name: "Start with your household map" }).waitFor();
+    assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0, "a fresh browser stores nothing");
     await axe("no map");
     await shot("0-no-map");
 

@@ -78,6 +78,8 @@ try {
     };
 
     await page.goto(`${origin}/`);
+    await page.getByText(/Pick the track for each child’s age/).waitFor();
+    assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0, "a fresh browser stores nothing until someone opts in");
     await page.evaluate((m) => localStorage.setItem("member:slices:v2", JSON.stringify({ "household-map": m })), map);
     await page.reload();
     await page.getByText("From your household map:").waitFor();
