@@ -76,7 +76,7 @@ const CANON = {
   conversation: ["conversations"],
   currency: ["whats-changing"],
   // Public free guides (Team 8, 2026-12-07), served at /guides/[slug].
-  guide: ["first-iphone", "first-android", "hi-mum-texts", "parcel-texts", "ai-and-schoolwork"],
+  guide: ["first-iphone", "first-android", "hi-mum-texts", "parcel-texts", "ai-and-schoolwork", "roblox-chat-and-spending", "whatsapp-settings", "snapchat-family-center", "youtube-settings"],
 } as const;
 
 function walk(dir: string, out: string[] = []): string[] {
@@ -104,7 +104,7 @@ describe("content library is seeded", () => {
       CANON.ageband.length +
       CANON.conversation.length +
       CANON.currency.length +
-      CANON.guide.length; // 56 (32 original + 19 Wave 2 + 5 public guides)
+      CANON.guide.length; // 60 (32 original + 19 Wave 2 + 9 public guides)
     expect(files.length).toBe(expected);
   });
 });
