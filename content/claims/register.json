@@ -120,6 +120,48 @@
       "approvedBy": null,
       "approvedOn": null,
       "withdrawWhen": "UK Finance publishes its 2027 Annual Fraud Report (replace with the newer year), or the figure is revised."
+    },
+    {
+      "id": "CLM-009",
+      "wording": "No app, phone or games company pays us to appear or to be recommended, and our guides carry no affiliate links.",
+      "sources": ["app/trust/page.tsx"],
+      "surfaces": ["/trust"],
+      "kind": "boundary",
+      "evidence": "Revenue is membership only (lib/pricing.ts, lib/offer.ts). Repo search 7 Dec 2026 of content/, app/ and components/ found no affiliate, referral or tracking parameters on outbound links (only an advice mention of influencers' affiliate links in content/playbooks/crypto-finance.mdx). Ben to confirm no commercial arrangement with any app, phone or games company.",
+      "scope": "KeepWise's own income and the links in its public guides, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "approvedBy": null,
+      "approvedOn": null,
+      "withdrawWhen": "Any sponsorship, paid placement, partner payment or affiliate link is agreed or added, including partner access codes (KW plan) if a platform pays."
+    },
+    {
+      "id": "CLM-010",
+      "wording": "We fix or withdraw a wrong set-up step within",
+      "sources": ["app/trust/page.tsx", "app/trust/corrections/page.tsx"],
+      "surfaces": ["/trust", "/trust/corrections"],
+      "kind": "boundary",
+      "evidence": "Plan of record KW166 correction promise: a wrong set-up step is fixed or withdrawn within 48 hours of confirmation (lib/trust/corrections.ts CORRECTION_PROMISE_HOURS). Process: docs/trust/CORRECTIONS.md; correction drill proves it.",
+      "scope": "Set-up steps in published free guides and member guides, counted from when KeepWise confirms the step is wrong, not from the first report.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "approvedBy": null,
+      "approvedOn": null,
+      "withdrawWhen": "A correction drill or a real correction misses the 48-hour window, or nobody is available to act on reports (for example the founder is away with no cover)."
+    },
+    {
+      "id": "CLM-011",
+      "wording": "No outside specialist has reviewed our advice yet.",
+      "sources": ["app/trust/page.tsx"],
+      "surfaces": ["/trust"],
+      "kind": "sources",
+      "evidence": "Project record 7 Dec 2026: specialist reviewers are AI agents; a solicitor and paid outside reviews come after revenue. No adviser has given written consent (G5).",
+      "scope": "All KeepWise advice, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "approvedBy": null,
+      "approvedOn": null,
+      "withdrawWhen": "An outside specialist reviews any KeepWise advice; then replace with who reviewed what and when, with their written consent."
     }
   ]
 }
