@@ -233,3 +233,8 @@ export function addDays(day: string, days: number): string {
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 }
+
+/** The adult says a child's age band is still right; it is asked again in a year. */
+export function confirmBand(map: HouseholdMap, id: PersonId, today: string): HouseholdMap {
+  return { ...map, people: map.people.map((p) => p.id === id && p.role === "child" ? { ...p, bandOn: today } : p) };
+}

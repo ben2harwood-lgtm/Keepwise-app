@@ -6,7 +6,7 @@ import {
 } from "../../lib/household/catalogue";
 import { buildPlan, type PlannedAction } from "../../lib/household/plan";
 import {
-  addDays, addPerson, markDone, nextPersonId, personLabel, removePerson, setLater, toggleIn, undoDone, updatePerson,
+  addDays, addPerson, confirmBand, markDone, nextPersonId, personLabel, removePerson, setLater, toggleIn, undoDone, updatePerson,
   type HouseholdMap, type Link, type Person,
 } from "../../lib/household/state";
 import { Chips, formatDay } from "./parts";
@@ -197,7 +197,10 @@ function PersonCard({ map, person, open, editing, onEdit, save, today }: {
       <p className={styles.line}>Main account: {ACCOUNTS[person.account]}</p>
       {person.account !== "none" && person.account !== "unsure" && <p className={styles.line}>{recoveryWords(map, person.recovery)}</p>}
       <p className={styles.line}>Checks with: {checks}</p>
-      {bandDue && <p className={styles.line}><span className={`${styles.tag} ${styles.tagDue}`}>Is the age band still right?</span></p>}
+      {bandDue && <div className={styles.row}>
+        <span className={`${styles.tag} ${styles.tagDue}`}>Still age {AGE_BAND_LABELS[person.ageBand!]}?</span>
+        <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(confirmBand(map, person.id, today))}>Yes, still right</button>
+      </div>}
       {open > 0 ? <p className={styles.open} style={{ margin: 0 }}>{open} {open === 1 ? "action" : "actions"} to do</p> : <p className={styles.line}><span className={`${styles.tag} ${styles.tagDone}`}>All done for now</span></p>}
     </> : <div>
       {person.role === "child" && <label className={styles.field}>Age band
@@ -216,8 +219,6 @@ function PersonCard({ map, person, open, editing, onEdit, save, today }: {
         {person.account !== "none" && person.account !== "unsure" && <AnswerSelect map={map} person={person} field="recovery" save={save} />}
         <AnswerSelect map={map} person={person} field="checksWith" save={save} />
       </div>
-      {person.role === "child" && person.bandOn && addDays(person.bandOn, 365) <= today &&
-        <p className={styles.small}>Choosing the age band again confirms it for another year.</p>}
     </div>}
     <div className={`${styles.row} ${styles.noPrint}`}>
       <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={editing} onClick={onEdit}>{editing ? "Done editing" : person.role === "you" ? "Edit your details" : `Edit ${label}`}</button>

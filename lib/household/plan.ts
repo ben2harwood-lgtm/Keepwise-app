@@ -253,13 +253,16 @@ export function allActions(map: HouseholdMap): Action[] {
 export function buildPlan(map: HouseholdMap, today: string): Plan {
   const actions = allActions(map).map((action): PlannedAction => {
     const done = map.done.find(({ key }) => key === action.key);
+    const later = map.later.find(({ key }) => key === action.key);
+    const deferred = later && later.until > today ? later.until : undefined;
     if (done) {
       const reviewOn = addDays(done.day, action.review);
       const status: Status = done.v < action.v ? "updated" : reviewOn <= today ? "recheck" : "done";
+      // "Not this week" on a recheck sets it aside without losing when it was last done.
+      if (status !== "done" && deferred) return { ...action, status: "later", doneOn: done.day, reviewOn, laterUntil: deferred };
       return { ...action, status, doneOn: done.day, reviewOn };
     }
-    const later = map.later.find(({ key }) => key === action.key);
-    if (later && later.until > today) return { ...action, status: "later", laterUntil: later.until };
+    if (deferred) return { ...action, status: "later", laterUntil: deferred };
     return { ...action, status: "open" };
   });
   const due = (action: PlannedAction) => action.status === "open" || action.status === "recheck" || action.status === "updated";

@@ -3,10 +3,16 @@ import { useEffect, useState } from "react";
 import { STORAGE_KEY, parseAnswersFile } from "../first-phone/choices";
 import { PROGRESS_KEY } from "../first-phone/progress";
 import type { MemberSchema } from "./types";
+import { MEMBER_CHANGE_EVENT } from "./change-event";
 import {
   MAX_MEMBER_FILE_CHARS, MAX_SLICES_CHARS, MEMBER_KEY, MEMBER_SLICES_KEY,
   emptyBackup, emptyMember, parseBackup, parseMember, type MemberState, type MemberBackup,
 } from "./state";
+
+export { MEMBER_CHANGE_EVENT };
+function announce() {
+  try { window.dispatchEvent(new Event(MEMBER_CHANGE_EVENT)); } catch { /* No window: nothing to tell. */ }
+}
 
 export function readMember(schema: MemberSchema): MemberState {
   const storage = window.localStorage;
@@ -73,6 +79,7 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema): void 
     [STORAGE_KEY, parsed.choices ? JSON.stringify(parsed.choices) : null],
     [PROGRESS_KEY, JSON.stringify(parsed.progress)],
   ]);
+  announce();
 }
 export function updateMember(schema: MemberSchema, change: (current: MemberState) => MemberState): MemberState {
   const current = readMember(schema);
@@ -82,6 +89,7 @@ export function updateMember(schema: MemberSchema, change: (current: MemberState
   // An opted-in update must also leave a backup that fits the file import limit.
   if (next.version === 2) backupFor(next, schema);
   replaceEntries(memberEntries(next));
+  announce();
   return next;
 }
 export function downloadBackup(backup: MemberBackup, schema: MemberSchema) {
@@ -102,8 +110,8 @@ export function useMember(schema: MemberSchema) {
       catch { setMessage("Saved choices could not be read. Nothing was changed. Use Household to clear them or restore a valid download."); }
       setReady(true);
     };
-    load(); window.addEventListener("storage", load);
-    return () => window.removeEventListener("storage", load);
+    load(); window.addEventListener("storage", load); window.addEventListener(MEMBER_CHANGE_EVENT, load);
+    return () => { window.removeEventListener("storage", load); window.removeEventListener(MEMBER_CHANGE_EVENT, load); };
   }, [schema]);
   /** Returns true only once the change is stored. */
   function update(change: (current: MemberState) => MemberState): boolean {

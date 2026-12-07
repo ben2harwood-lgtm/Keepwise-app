@@ -22,8 +22,13 @@ const { outputFiles } = await build({
     import React from "react";
     import { createRoot } from "react-dom/client";
     import { HouseholdApp } from "./components/household/HouseholdApp";
+    import { HouseholdWithSlices } from "./features/household-data/ui/household-with-slices";
+    import { apps, pairings, steps } from "./lib/first-phone/facts";
     const baseSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: [] };
-    createRoot(document.querySelector("main")).render(React.createElement(HouseholdApp, { baseSchema }));
+    // As on /library/household: the map, then the download, restore and clear controls for the whole member record.
+    createRoot(document.querySelector("main")).render(React.createElement(React.Fragment, null,
+      React.createElement(HouseholdApp, { baseSchema }),
+      React.createElement(HouseholdWithSlices, { schema: baseSchema, facts: { apps, pairings, steps }, courses: [], tools: [] })));
   ` },
 });
 const script = outputFiles.find((f) => f.path.endsWith(".js")).text;
@@ -117,6 +122,11 @@ try {
     // No sideways scroll.
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.ok(overflow <= 0, `sideways scroll of ${overflow}px at ${name}`);
+    // Clearing saved choices with the controls below the map clears the map on the same page, and it stays cleared.
+    await page.getByRole("button", { name: "Clear saved household choices" }).click();
+    await page.getByRole("heading", { name: "Who’s in your household?" }).waitFor();
+    assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
+
     assert.deepEqual(outside, []);
     assert.deepEqual(errors, []);
     await context.close();

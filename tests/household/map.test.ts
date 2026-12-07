@@ -4,7 +4,7 @@ import { parseMember } from "../../lib/member/state";
 import { getMemberSchema } from "../../lib/member/content";
 import { buildPlan } from "../../lib/household/plan";
 import {
-  MAX_PEOPLE, addPerson, isActionKey, markDone, personLabel, prune, readHouseholdMap, removePerson, setLater, startMap, updatePerson,
+  MAX_PEOPLE, addPerson, confirmBand, isActionKey, markDone, personLabel, prune, readHouseholdMap, removePerson, setLater, startMap, updatePerson,
   type HouseholdMap,
 } from "../../lib/household/state";
 import { allActions } from "../../lib/household/plan";
@@ -58,6 +58,12 @@ describe("household map record", () => {
     expect(bad((m) => { m.checkIns = ["2026-12-07", "2026-01-01"]; })).toBeNull();
     expect(bad((m) => { m.extra = true; })).toBeNull();
     expect(bad((m) => { Object.setPrototypeOf(m, { polluted: true }); })).toBeNull();
+  });
+
+  it("confirms an unchanged age band for another year", () => {
+    const map = confirmBand(family(), "p3", "2027-12-08");
+    expect(map.people[2].bandOn).toBe("2027-12-08");
+    expect(confirmBand(family(), "p2", "2027-12-08").people[1]).toEqual(family().people[1]);
   });
 
   it("caps the household and forgets a removed person everywhere", () => {
@@ -129,6 +135,11 @@ describe("household plan", () => {
     map = setLater(map, "pact:p3", "2026-12-14");
     expect(buildPlan(map, today).thisWeek.map((a) => a.key)).not.toContain("pact:p3");
     expect(buildPlan(map, "2026-12-14").actions.find((a) => a.key === "pact:p3")!.status).toBe("open");
+    // "Not this week" on a recheck sets it aside and keeps when it was done.
+    const deferred = setLater(map, "codeword", "2027-06-12");
+    const codeword = buildPlan(deferred, "2027-06-05").actions.find((a) => a.key === "codeword")!;
+    expect(codeword).toMatchObject({ status: "later", doneOn: today, laterUntil: "2027-06-12" });
+    expect(buildPlan(deferred, "2027-06-12").actions.find((a) => a.key === "codeword")!.status).toBe("recheck");
   });
 
   it("flags done actions whose guidance has since changed", () => {
