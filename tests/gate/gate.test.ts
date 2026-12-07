@@ -135,3 +135,24 @@ describe("gate: no worse than the base branch", () => {
     expect(isWorse("TBT 400 ms (needs under 200; lab stand-in for INP)", base)).toBe(true);
   });
 });
+
+describe("gate: member pages", () => {
+  it("checks /account and /library pages as the test member, with a sample for every dynamic member route", async () => {
+    // @ts-ignore plain .mjs gate script
+    const { isMemberRoute } = await import("../../scripts/gate/browser.mjs");
+    expect(isMemberRoute("/account")).toBe(true);
+    expect(isMemberRoute("/account/receipt")).toBe(true);
+    expect(isMemberRoute("/library")).toBe(true);
+    expect(isMemberRoute("/library/courses/their-first-phone")).toBe(true);
+    expect(isMemberRoute("/librarything")).toBe(false);
+    expect(isMemberRoute("/pricing")).toBe(false);
+    const result = affectedRoutes("all");
+    expect(result.missingSamples).toEqual([]);
+    expect(result.notYetGated.map((n) => n.route).filter((r) => r !== null && isMemberRoute(r))).toEqual([]);
+    expect(result.routes).toContain("/account");
+    expect(result.routes).toContain("/library/tools/household-plan");
+    const self = affectedRoutes(["scripts/gate/member.mjs"]);
+    expect(self.routes).toEqual(expect.arrayContaining(["/", "/account", "/library"]));
+    expect(self.indirect).toEqual(expect.arrayContaining(["/", "/account", "/library"]));
+  });
+});
