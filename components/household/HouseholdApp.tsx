@@ -40,7 +40,13 @@ export function HouseholdApp({ baseSchema }: { baseSchema: MemberSchema }) {
   }
 
   return <div className={styles.root} data-household>
-    {!ready ? <p className={styles.muted}>Loading your household from this browser…</p>
+    {!ready ? <>
+      {/* Hold the first question's space while this browser's record loads, so nothing below jumps (CLS). */}
+      <p className="visually-hidden" role="status">Loading your household from this browser…</p>
+      <div aria-hidden="true" style={{ visibility: "hidden" }}>
+        <FirstRun today={todayLocal()} onDone={() => undefined} />
+      </div>
+    </>
       : map ? <MapHome map={map} today={todayLocal()} justMade={justMade} save={save} />
         : <FirstRun today={todayLocal()} onDone={(made) => { if (save(made)) setJustMade(true); }} />}
     <p role="status" aria-live="polite" className={styles.small}>{message}</p>
