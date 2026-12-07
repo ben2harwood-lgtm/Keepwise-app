@@ -17,7 +17,8 @@
   ],
   "dynamicSamples": {
     "/checkout/[tier]": ["/checkout/system"],
-    "/apps/[slug]": ["/apps/roblox", "/apps/whatsapp"]
+    "/apps/[slug]": ["/apps/roblox", "/apps/whatsapp"],
+    "/guides/[slug]": ["/guides/first-iphone", "/guides/first-android", "/guides/hi-mum-texts", "/guides/parcel-texts", "/guides/ai-and-schoolwork"]
   },
   "notYetGated": {
     "$comment": "A key ending in / skips only the pages below it.",
