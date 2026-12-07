@@ -232,13 +232,19 @@ export function checkDigits(fingerprint: string): string {
   return `${digits.slice(0, 4)} ${digits.slice(4)}`;
 }
 
-/** A new epoch's key sealed under the previous one, so devices accept only a key made by someone who held the old. */
+/**
+ * A link from one epoch to the next: the new key's fingerprint sealed under the previous key. A device accepts
+ * a new key only if its previous key opens a link naming that key. The link holds a hash, never the key, so
+ * someone who kept an old key learns nothing about the next one from it.
+ */
 export interface KeyLink { v: 1; iv: string; ct: string }
-const linkAad = (household: string, epoch: number) => context("keepwise-sync link v1", household, epoch);
+const linkAad = (household: string, epoch: number) => context("keepwise-sync link v2", household, epoch);
+const hexBytes = (hex: string) => new Uint8Array(hex.match(/../g)!.map((pair) => parseInt(pair, 16)));
 export async function sealKeyLink(previous: CryptoKey, rawNext: Uint8Array, household: string, epoch: number): Promise<KeyLink> {
   if (rawNext.length !== KEY_BYTES) throw new Error("invalid_key");
   const iv = random(IV_BYTES);
-  const ct = new Uint8Array(await subtle().encrypt({ name: "AES-GCM", iv, additionalData: linkAad(household, epoch) }, previous, bytes(rawNext)));
+  const fp = hexBytes(await keyFingerprint(rawNext, household, epoch));
+  const ct = new Uint8Array(await subtle().encrypt({ name: "AES-GCM", iv, additionalData: linkAad(household, epoch) }, previous, fp));
   return { v: 1, iv: toBase64(iv), ct: toBase64(ct) };
 }
 export function readKeyLink(value: unknown): KeyLink | null {
@@ -247,13 +253,15 @@ export function readKeyLink(value: unknown): KeyLink | null {
   if (Object.keys(record).sort().join() !== "ct,iv,v" || record.v !== 1) return null;
   return fromBase64(record.iv, IV_BYTES) && fromBase64(record.ct, KEY_BYTES + 16) ? record as unknown as KeyLink : null;
 }
-export async function openKeyLink(previous: CryptoKey, link: unknown, household: string, epoch: number): Promise<Uint8Array<ArrayBuffer>> {
+/** True only if `previous` opens the link and it names exactly this key. */
+export async function verifyKeyLink(previous: CryptoKey, link: unknown, rawNext: Uint8Array, household: string, epoch: number): Promise<boolean> {
   const value = readKeyLink(link);
-  if (!value) throw new Error("invalid_key_link");
+  if (!value) return false;
   try {
-    return new Uint8Array(await subtle().decrypt({ name: "AES-GCM", iv: fromBase64(value.iv)!, additionalData: linkAad(household, epoch) },
+    const named = new Uint8Array(await subtle().decrypt({ name: "AES-GCM", iv: fromBase64(value.iv)!, additionalData: linkAad(household, epoch) },
       previous, fromBase64(value.ct)!));
-  } catch { throw new Error("key_unverified"); }
+    return sameKey(named, hexBytes(await keyFingerprint(rawNext, household, epoch)));
+  } catch { return false; }
 }
 /** Constant-time comparison of two raw keys. */
 export function sameKey(a: Uint8Array, b: Uint8Array): boolean {
@@ -261,4 +269,10 @@ export function sameKey(a: Uint8Array, b: Uint8Array): boolean {
   let diff = 0;
   for (let index = 0; index < a.length; index += 1) diff |= a[index] ^ b[index];
   return diff === 0;
+}
+
+/** A short code for one browser, from its public key: shown in the device list and on that browser itself. */
+export async function deviceCode(publicKey: string): Promise<string> {
+  const digest = new Uint8Array(await subtle().digest("SHA-256", context("keepwise-sync device v1", publicKey)));
+  return Array.from(digest.subarray(0, 4), (byte) => BASE32[byte & 31]).join("");
 }

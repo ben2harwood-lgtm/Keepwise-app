@@ -5,24 +5,25 @@ import { shouldServe } from "../../../../lib/launch";
 import { getMemberSchema } from "../../../../lib/member/content";
 import { MemberFrame } from "../../../../lib/member/ui";
 import { SharingApp } from "../../../../components/sync/SharingApp";
-import { HelpIfWorried } from "../../../../components/sync/HelpIfWorried";
+import { HelpIfWorried, QuickExit } from "../../../../components/sync/HelpIfWorried";
 
 export const metadata = { title: "Share your household plan", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
-/** Signed-in adults only. Joining needs no membership; starting a shared plan does (checked again by /api/sync). */
+/**
+ * Starting, joining and managing sharing need a signed-in adult (starting also needs a membership; /api/sync
+ * checks again). Stopping sharing on this browser never does: the page renders for everyone, so a browser can
+ * always be disconnected, even after sign-in expires. An invite token sits in the link's #fragment, which a
+ * sign-in redirect would lose, so there is no redirect.
+ */
 export default async function SharingPage() {
   const session = await getAdultSession();
-  if (session.status !== "authenticated") {
-    // An invite token sits in the link’s #fragment, which a sign-in round trip would lose, so we don’t redirect.
-    return <MemberFrame title="Share your household plan">
-      <p>Please <a href="/sign-in?next=/library/household/sharing">sign in</a> first. If someone sent you an invite link, open it again once you’re signed in.</p>
-    </MemberFrame>;
-  }
+  const signedIn = session.status === "authenticated";
   const on = shouldServe("/api/sync", process.env.LAUNCH_ALL);
   return <MemberFrame title="Share your household plan">
-    {on ? <SharingApp baseSchema={getMemberSchema()} canStart={hasLibraryAccess(session.user)} />
+    {on ? <SharingApp baseSchema={getMemberSchema()} canStart={signedIn && hasLibraryAccess(session.user)} signedIn={signedIn} />
       : <>
+        <QuickExit />
         <p>Sharing the plan between adults is being tested and isn’t switched on yet. Your plan stays in this browser.</p>
         <HelpIfWorried />
       </>}

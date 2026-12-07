@@ -74,16 +74,19 @@ same steps (approve it from your first device).
 - **Each device keeps the verified key** for the current epoch (non-extractable `CryptoKey` in IndexedDB)
   and its SHA-256 fingerprint. It never re-trusts the server's wrapped copy: before passing a key on (an
   approval) it checks the unwrapped bytes against its fingerprint.
-- **Key links.** Every rotation stores `link_n = AES-GCM(K_(n-1), K_n)` (additional data: household,
-  epoch). A device accepts epoch n only by opening the chain of links from the last key it verified. A
-  server without an old key cannot make a valid link.
+- **Key links.** Every rotation stores `link_n = AES-GCM(K_(n-1), fingerprint(K_n))` (additional data:
+  household, epoch). A device accepts epoch n only if its verified epoch n-1 key opens a link naming the key
+  it unwrapped. The link holds a hash, never the key, so anyone who kept an old key (a removed adult, or a
+  leak of old keys plus the database) learns nothing about later keys from the links. A device that missed
+  two or more key changes can't check the chain and must be removed and added again.
 - **Encrypted roster.** The record holds the list of approved devices (id + public key). Rotation wraps the
   new key only to roster devices the server still lists as active with the same key. A server row that is
   not on the roster gets nothing and is removed at the next sync. Approval and recovery add to the roster
   in the same transaction as the server change (compare-and-swap).
-- Residual: a removed adult who still holds an old key and colludes with a compromised server could forge
-  a link for the epoch that removed them. Closing this needs per-device signing keys; recorded for the
-  independent cryptography review.
+- Residual: a removed adult who still holds the old key and colludes with a compromised server could make
+  a link for a key of the server's choosing for the epoch that removed them, and so read what remaining
+  devices write afterwards. Closing this needs per-device signing keys; recorded for the independent
+  cryptography review and stated plainly on the Trust page before release.
 
 ## 5. Syncing and conflicts
 
@@ -131,27 +134,45 @@ same steps (approve it from your first device).
 The person who sets up sharing may be the abuser, and the household plan is a list of each
 person's accounts, recovery contacts and who they check with.
 
-1. **No surveillance features.** Sync carries only the plan. No locations, activity, last-seen,
-   read receipts, device lists of other people, message content, or notifications to others.
-   Nothing reports what another adult viewed or when.
-2. **Everyone sees who can see the plan.** The sharing screen always lists every adult and device
-   with access, by masked email and join day. No hidden members or silent joins: every join needs
-   a visible approval.
-3. **Safe exit.** Any adult can leave at any time without asking anyone. We send no email about
-   it. Remaining adults will see the member list change; we say that **before** they leave, with a
-   link to the support signposts (Refuge, Women's Aid, Men's Advice Line, police 999/101) on a
-   page that does not record the visit. We never promise to erase browser, device or notification
-   traces.
+1. **What the plan reveals (Astra review).** Sync carries no location, read receipts, last-seen,
+   messages or scam-check inputs, and no notifications. But the shared plan itself shows a lot: each
+   person by role and age band, their devices, apps and account type, **who can recover each person's
+   accounts and who they check with**, done and set-aside marks **with dates**, **check-in dates**, and a
+   short **log of recent steps linked to people**. A controlling adult can watch these change and infer
+   when someone took a protective step, and any adult can edit anything (a mark doesn't prove who acted).
+   Screens say this in full before starting, joining and approving, and suggest leaving sensitive entries
+   as "Not sure". Joiners are told the existing adults see their masked email and request date at once.
+2. **Every browser is visible.** The sharing screen lists every browser (active or asking to join) with
+   its own 4-character code, its adult's masked email and the date, marks "This browser", shows when the
+   list was checked, and lets any adult remove any single browser. A browser shows its own code, so people
+   can match them. Self-approval of a second browser and recovery both create a listed browser. The
+   household page line counts browsers as well as adults (one grouping rule for both screens).
+3. **Exit.** Opening Sharing only looks (`peekNow`): it never sends this browser's edits. "Stop
+   sharing on this browser" is always on screen when this browser shares, and works offline, signed out
+   or after an error: the keys are deleted first, then the server is asked, and the screen reports the
+   browser, the household list and the local plan separately and never claims a part that failed
+   (including a blocked IndexedDB delete). Beside the buttons: no email is sent; others see the change the
+   next time their screen checks, possibly at once; the person's entry, history and recovery details stay
+   on the shared plan, in other browsers and in screenshots. Edits on the Household page are sent
+   automatically while sharing is on, so stop first to change something privately. We never promise to
+   erase browser, device or call traces.
 4. **Protect the survivor's recovery route.** The plan already records who can get each person
    back into their account. Before an adult joins, the screen shows exactly what they will see.
    Sharing a household plan with someone you're worried about is flagged as a risk, and the
    plan's "check who can recover your accounts" action links to the first-hour and account
    pages.
-5. **Removal as protection.** A survivor can remove an abuser; rotation stops new data reaching
-   them. The screen says honestly that what they already saw cannot be taken back.
+5. **Removal as protection.** Removing an adult takes every browser of theirs, active or asking to
+   join, as the server sees it inside the same transaction, so one added while the remover decided goes
+   too. Removal uses the shared record as it is on the server, so nothing private from the remover's
+   browser is sent first. The screen says honestly that what they already saw cannot be taken back, that
+   they will notice, and points to support first.
 6. **Coerced approval.** Anyone forced to approve a join can remove that adult later. Approvals
    never happen silently or in bulk.
-7. **Recovery code risk.** Optional. The sheet says who could use it if they found it.
+7. **Recovery code risk.** Optional. The sheet says who could use it if they found it; a browser added
+   with it shows in the list for every adult.
+8. **Support and quick exit.** Helplines sit behind one discreet "Support and quick exit" control. A
+   keyboard-reachable Quick exit button is first on the page and opens a weather page at once; the text
+   says it doesn't clear browser history or call logs.
 
 Open for the specialist (safeguarding) review before any public release: whether each adult
 should be able to keep their own person entry "on this device only", and the wording of the exit

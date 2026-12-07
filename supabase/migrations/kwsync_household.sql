@@ -18,8 +18,9 @@ create table sync_households (
   -- or was erased, so the next device to sync must rotate before writing.
   keyed_devices  integer not null default 1 check (keyed_devices >= 0),
   recovery_wrap  jsonb,
-  -- Epoch n's key sealed under epoch n-1's ({"2": {...}, "3": {...}}): devices accept a new key only when the
-  -- previous key opens its link, so the server cannot hand out a key of its own.
+  -- Epoch n's key fingerprint sealed under epoch n-1's key ({"2": {...}}): a device accepts a new key only when
+  -- the previous key opens a link naming that key's fingerprint. The link carries a hash, never the key, so an
+  -- old key cannot be used to read later ones.
   key_links      jsonb not null default '{}'::jsonb check (jsonb_typeof(key_links) = 'object'),
   created_at     timestamptz not null default now(),
   updated_at     timestamptz not null default now()
@@ -293,15 +294,20 @@ end $$;
  * the new key wrapped to exactly every remaining active device. Open invites are cancelled.
  */
 create function kwsync_rotate(p_user uuid, p_device uuid, p_remove uuid[], p_epoch integer, p_base_version bigint,
-  p_iv text, p_ciphertext text, p_wraps jsonb, p_recovery jsonb, p_link jsonb) returns jsonb
+  p_iv text, p_ciphertext text, p_wraps jsonb, p_recovery jsonb, p_link jsonb, p_remove_adults text[]) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare h sync_households; remaining uuid[]; given uuid[]; k text;
+declare h sync_households; remaining uuid[]; given uuid[]; k text; gone uuid[];
 begin
   h := kwsync_active(p_user, p_device);
+  -- Removing an adult takes every browser of theirs, active or pending, as the server sees it now: a browser
+  -- added or asking to join while the remover was deciding goes too.
+  select coalesce(array_agg(d.id), '{}') into gone from sync_devices d
+    where d.household_id = h.id and (d.id = any(coalesce(p_remove, '{}'))
+      or md5(h.id::text || d.user_id::text) = any(coalesce(p_remove_adults, '{}')));
+  if exists(select 1 from sync_devices d where d.id = p_device and d.id = any(gone)) then raise exception 'sync_invalid'; end if;
   if p_epoch <> h.epoch + 1 or p_base_version <> h.version then
     return jsonb_build_object('ok', false, 'reason', 'clash', 'epoch', h.epoch, 'version', h.version);
   end if;
-  if p_device = any(coalesce(p_remove, '{}')) then raise exception 'sync_invalid'; end if;
   if exists(select 1 from unnest(coalesce(p_remove, '{}')) r where not exists(
       select 1 from sync_devices d where d.id = r and d.household_id = h.id)) then raise exception 'sync_invalid'; end if;
   if jsonb_typeof(p_wraps) <> 'object' or not kwsync_valid_recovery(p_recovery) or not kwsync_valid_link(p_link) then
@@ -311,10 +317,10 @@ begin
     if k !~ '^[0-9a-f-]{36}$' or not kwsync_valid_wrap(p_wraps->k) then raise exception 'sync_invalid'; end if;
   end loop;
   select coalesce(array_agg(id order by id), '{}') into remaining from sync_devices
-    where household_id = h.id and status = 'active' and not (id = any(coalesce(p_remove, '{}')));
+    where household_id = h.id and status = 'active' and not (id = any(gone));
   select coalesce(array_agg(w::uuid order by w::uuid), '{}') into given from jsonb_object_keys(p_wraps) w;
   if remaining <> given then return jsonb_build_object('ok', false, 'reason', 'devices_changed'); end if;
-  delete from sync_devices where household_id = h.id and id = any(coalesce(p_remove, '{}'));
+  delete from sync_devices where household_id = h.id and id = any(gone);
   update sync_devices d set wrapped_key = p_wraps->(d.id::text), key_epoch = p_epoch where d.household_id = h.id and d.status = 'active';
   delete from sync_invites where household_id = h.id;
   update sync_households set epoch = p_epoch, version = version + 1, iv = p_iv, ciphertext = p_ciphertext,
@@ -344,12 +350,12 @@ revoke all on function
   kwsync_create(uuid, uuid, uuid, text, jsonb, text, text, jsonb), kwsync_state(uuid, uuid), kwsync_recovery(uuid), kwsync_recover(uuid, uuid, uuid, text, integer, jsonb, bigint, text, text),
   kwsync_put(uuid, uuid, integer, bigint, text, text), kwsync_invite(uuid, uuid, text), kwsync_cancel_invites(uuid, uuid),
   kwsync_join(uuid, text, text), kwsync_approve(uuid, uuid, uuid, integer, jsonb, bigint, text, text), kwsync_decline(uuid, uuid, uuid),
-  kwsync_rotate(uuid, uuid, uuid[], integer, bigint, text, text, jsonb, jsonb, jsonb), kwsync_leave(uuid, uuid, boolean)
+  kwsync_rotate(uuid, uuid, uuid[], integer, bigint, text, text, jsonb, jsonb, jsonb, text[]), kwsync_leave(uuid, uuid, boolean)
   from public, anon, authenticated;
 grant execute on function
   kwsync_create(uuid, uuid, uuid, text, jsonb, text, text, jsonb), kwsync_state(uuid, uuid), kwsync_recovery(uuid), kwsync_recover(uuid, uuid, uuid, text, integer, jsonb, bigint, text, text),
   kwsync_put(uuid, uuid, integer, bigint, text, text), kwsync_invite(uuid, uuid, text), kwsync_cancel_invites(uuid, uuid),
   kwsync_join(uuid, text, text), kwsync_approve(uuid, uuid, uuid, integer, jsonb, bigint, text, text), kwsync_decline(uuid, uuid, uuid),
-  kwsync_rotate(uuid, uuid, uuid[], integer, bigint, text, text, jsonb, jsonb, jsonb), kwsync_leave(uuid, uuid, boolean)
+  kwsync_rotate(uuid, uuid, uuid[], integer, bigint, text, text, jsonb, jsonb, jsonb, text[]), kwsync_leave(uuid, uuid, boolean)
   to service_role;
 commit;

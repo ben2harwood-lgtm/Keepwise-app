@@ -10,7 +10,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { KEYS } from "../scripts/local-stack/config.mjs";
 import {
-  checkDigits, forget, importHouseholdKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, openKeyLink, openRecord, safetyCode, sameKey,
+  checkDigits, forget, importHouseholdKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, openRecord, safetyCode, verifyKeyLink,
   sealKeyLink, sealRecord, unwrapForDevice, wrapForDevice, type DeviceKeys,
 } from "../lib/sync/crypto";
 import { contents, readContents, type RosterEntry } from "../lib/sync/client";
@@ -120,14 +120,14 @@ describe("encrypted household sync, two adults", () => {
     const rotated = await send(a.user, { action: "rotate", device: a.id, remove: [b.id], epoch: 2, base: before.state.version,
       ...await sealRecord(await importHouseholdKey(next), contents(both, [{ d: a.id, k: a.keys.publicKey }]), { household, epoch: 2, version: before.state.version + 1 }),
       wraps: { [a.id]: await wrapForDevice(next, a.keys.publicKey, { household, device: a.id, epoch: 2 }) }, recovery: null,
-      link: await sealKeyLink(before.key, next, household, 2) });
+      link: await sealKeyLink(before.key, next, household, 2), removeAdults: [] });
     expect(rotated).toMatchObject({ ok: true, epoch: 2 });
     expect(await send(b.user, { action: "state", device: b.id })).toEqual({ status: "none" });
     const now = await send(a.user, { action: "state", device: a.id });
     await expect(openRecord(latest.key, { iv: now.iv, ct: now.ciphertext }, { household, epoch: 2, version: now.version })).rejects.toThrow("record_rejected");
     expect((await read(a, household)).value).toEqual(both);
     // A device that held epoch 1 accepts the epoch 2 key only through the link.
-    expect(sameKey(await openKeyLink(before.key, now.links["2"], household, 2), next)).toBe(true);
+    expect(await verifyKeyLink(before.key, now.links["2"], next, household, 2)).toBe(true);
     forget(next);
   });
 });

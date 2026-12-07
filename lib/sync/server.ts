@@ -25,7 +25,7 @@ export type SyncRequest =
   | { action: "join"; token: string; publicKey: string }
   | { action: "approve"; device: string; target: string; epoch: number; wrapped: unknown; base: number; iv: string; ct: string }
   | { action: "decline"; device: string; target: string }
-  | { action: "rotate"; device: string; remove: string[]; epoch: number; base: number; iv: string; ct: string; wraps: Record<string, unknown>; recovery: unknown; link: unknown }
+  | { action: "rotate"; device: string; remove: string[]; epoch: number; base: number; iv: string; ct: string; wraps: Record<string, unknown>; recovery: unknown; link: unknown; removeAdults: string[] }
   | { action: "leave"; device: string; everywhere: boolean };
 
 /** Strict reader: exact keys, exact shapes. Anything else is refused before the database is touched. */
@@ -58,7 +58,9 @@ export function readSyncRequest(value: unknown): SyncRequest | null {
     case "decline":
       return exactKeys(body, ["action", "device", "target"]) && isUuid(body.device) && isUuid(body.target) ? body as SyncRequest : null;
     case "rotate": {
-      if (!exactKeys(body, ["action", "device", "remove", "epoch", "base", "iv", "ct", "wraps", "recovery", "link"])) return null;
+      if (!exactKeys(body, ["action", "device", "remove", "removeAdults", "epoch", "base", "iv", "ct", "wraps", "recovery", "link"])) return null;
+      const adults = body.removeAdults;
+      if (!Array.isArray(adults) || adults.length > 6 || !adults.every((a) => typeof a === "string" && /^[0-9a-f]{32}$/.test(a))) return null;
       if (!readKeyLink(body.link)) return null;
       const { remove, wraps } = body;
       if (!isUuid(body.device) || !isCount(body.epoch) || !isCount(body.base) || !sealed()) return null;
@@ -135,7 +137,7 @@ export async function handleSync(db: SupabaseClient, user: string, request: Sync
       return ok({});
     case "rotate":
       return ok(await rpc(db, "kwsync_rotate", { p_user: user, p_device: request.device, p_remove: request.remove, p_epoch: request.epoch,
-        p_base_version: request.base, p_iv: request.iv, p_ciphertext: request.ct, p_wraps: request.wraps, p_recovery: request.recovery, p_link: request.link }));
+        p_base_version: request.base, p_iv: request.iv, p_ciphertext: request.ct, p_wraps: request.wraps, p_recovery: request.recovery, p_link: request.link, p_remove_adults: request.removeAdults }));
     case "leave":
       await rpc(db, "kwsync_leave", { p_user: user, p_device: request.device, p_everywhere: request.everywhere });
       return ok({});

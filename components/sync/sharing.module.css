@@ -43,3 +43,7 @@
   .noPrint { display: none; }
   .glass { background: none; border: 1px solid; box-shadow: none; backdrop-filter: none; }
 }
+.topBar { display: flex; justify-content: flex-end; }
+.quickExit { font-size: var(--kw-text-small); }
+.linkButton { min-height: 44px; padding: 0 var(--kw-space-1); font: inherit; color: var(--kw-color-accent); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.linkButton:focus-visible { outline: 3px solid var(--kw-color-focus); outline-offset: 2px; }

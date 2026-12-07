@@ -1,24 +1,31 @@
+"use client";
 import React from "react";
 import styles from "./sharing.module.css";
 
+/** A neutral page to leave to. Leaving does not clear browser history or call logs, and the screen says so. */
+const EXIT_TO = "https://www.bbc.co.uk/weather";
+export function quickExit() { window.location.replace(EXIT_TO); }
+
+/** One small button, always first on the page, reachable by keyboard. */
+export function QuickExit() {
+  return <button type="button" className={`button button-secondary ${styles.button} ${styles.quickExit}`} onClick={quickExit}>Quick exit</button>;
+}
+
 /**
- * Shown on every sharing screen. Numbers checked against GOV.UK "Domestic abuse: how to get help" on 7 Dec 2026.
+ * Support, behind one discreet control so the headings aren't on screen for someone looking over a shoulder.
+ * Numbers checked against GOV.UK "Domestic abuse: how to get help" on 7 Dec 2026 (Astra re-checked them).
  * Safeguarding review (G2) to confirm wording before sharing is switched on for families.
  */
 export function HelpIfWorried() {
-  return <section className={styles.glass} aria-labelledby="worried-h">
-    <h2 id="worried-h" className={styles.h2}>If you’re worried about someone you share with</h2>
+  return <details className={`${styles.glass} ${styles.details}`}>
+    <summary>Support and quick exit</summary>
     <ul className={styles.points}>
-      <li>Only share the plan with adults you’d trust with your account details. It shows who helps each person get back into their accounts.</li>
-      <li>Leaving or removing someone changes the list they see. If that could put you at risk, talk to a specialist first.</li>
-      <li>We can’t remove what someone has already seen, or clear traces from a device.</li>
-    </ul>
-    <h3 className={styles.h3}>Free, confidential help</h3>
-    <ul className={styles.points}>
+      <li>If you’re worried about someone you share with, you can talk to a specialist before you change anything here. Leaving or removing someone changes the list they see.</li>
       <li>National Domestic Abuse Helpline (England): <a href="tel:08082000247">0808 2000 247</a></li>
       <li>Men’s Advice Line: <a href="tel:08088010327">0808 801 0327</a></li>
       <li>Scotland: <a href="tel:08000271234">0800 027 1234</a> · Wales, Live Fear Free: <a href="tel:08088010100">0808 80 10 100</a> · Northern Ireland: <a href="tel:08088021414">0808 802 1414</a></li>
       <li>In danger now: call 999. If you can’t speak, cough or tap, and on a mobile press 55 when asked.</li>
+      <li>Calling a number leaves it in your phone’s call log. The Quick exit button at the top of this page opens a weather page at once, but it doesn’t clear your browser history or call log.</li>
     </ul>
-  </section>;
+  </details>;
 }

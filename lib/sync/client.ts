@@ -16,7 +16,7 @@ import type { MemberSchema } from "../member/types";
 import { MARKS_SLICE, SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, type PersonId } from "../household/state";
 import {
   checkDigits, forget, importHouseholdKey, isPublicKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode,
-  openKeyLink, openRecord, safetyCode, sealKeyLink, sealRecord, unwrapForDevice, unwrapWithRecovery, wrapForDevice,
+  openRecord, safetyCode, sealKeyLink, verifyKeyLink, sealRecord, unwrapForDevice, unwrapWithRecovery, wrapForDevice,
   wrapForRecovery,
 } from "./crypto";
 import { mergeHousehold, type Notice, type SyncedHousehold } from "./merge";
@@ -64,7 +64,8 @@ const saveDevice = (record: DeviceRecord) => inStore<unknown>("readwrite", (stor
 export function forgetDevice(): Promise<void> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.deleteDatabase(DB);
-    request.onsuccess = () => resolve(); request.onerror = () => reject(request.error); request.onblocked = () => resolve();
+    // "blocked" means another tab still has it open: report failure rather than claim it is gone.
+    request.onsuccess = () => resolve(); request.onerror = () => reject(request.error); request.onblocked = () => reject(new Error("blocked"));
   });
 }
 
@@ -134,22 +135,23 @@ async function activeState(me: DeviceRecord): Promise<ActiveState> {
 }
 
 /**
- * The verified key for the server's current epoch. Follows the key links from this device's last verified key,
- * so a key the server made up is refused. Saves the new key on this device.
+ * The verified key for the server's current epoch. A new key is accepted only if this device's last verified
+ * key opens the link naming it, so a key the server made up is refused. A device that missed more than one
+ * change of key cannot check the chain and must be added again. Saves the new key on this device.
  */
 async function currentKey(me: DeviceRecord, state: ActiveState): Promise<{ me: DeviceRecord; key: CryptoKey }> {
   if (!me.key || !me.fp) throw new SyncProblem("not_confirmed");
   if (state.epoch < me.epoch || (state.epoch === me.epoch && state.version < me.version)) throw new SyncProblem("rollback");
   if (state.epoch === me.epoch) return { me, key: me.key };
-  let key = me.key; let fp = me.fp;
-  for (let epoch = me.epoch + 1; epoch <= state.epoch; epoch += 1) {
-    const raw = await openKeyLink(key, state.links[String(epoch)], me.household, epoch).catch(() => { throw new SyncProblem("key_unverified"); });
-    try { key = await importHouseholdKey(raw); fp = await keyFingerprint(raw, me.household, epoch); }
-    finally { forget(raw); }
-  }
-  const next = { ...me, key, fp, epoch: state.epoch };
-  await saveDevice(next);
-  return { me: next, key };
+  if (state.epoch !== me.epoch + 1 || state.keyEpoch !== state.epoch) throw new SyncProblem("key_unverified");
+  const raw = await unwrapForDevice(state.wrapped, me.privateKey, { household: me.household, device: me.device, epoch: state.epoch })
+    .catch(() => { throw new SyncProblem("key_unverified"); });
+  try {
+    if (!await verifyKeyLink(me.key, state.links[String(state.epoch)], raw, me.household, state.epoch)) throw new SyncProblem("key_unverified");
+    const next = { ...me, key: await importHouseholdKey(raw), fp: await keyFingerprint(raw, me.household, state.epoch), epoch: state.epoch };
+    await saveDevice(next);
+    return { me: next, key: next.key };
+  } finally { forget(raw); }
 }
 
 /** The raw current key, only to pass it on to a new device. Must match this device's fingerprint. */
@@ -266,7 +268,26 @@ export type SyncStatus =
   | { kind: "pending"; code: string }
   | { kind: "confirm"; check: string }
   | { kind: "removed" }
-  | { kind: "synced"; household: string; members: Member[]; hasRecovery: boolean; notices: Notice[]; viewer: PersonId | null; map: SyncedHousehold["map"] };
+  | { kind: "synced"; household: string; members: Member[]; hasRecovery: boolean; notices: Notice[]; viewer: PersonId | null;
+      map: SyncedHousehold["map"]; device: string; checkedAt: string };
+
+/**
+ * Look only: what the server and the shared record say now, with nothing written to the server or to this
+ * browser's plan. The sharing page opens with this, so opening it never sends a private edit.
+ */
+export async function peekNow(): Promise<SyncStatus> {
+  const stored = await loadDevice();
+  if (!stored) return { kind: "off" };
+  const state = await api<ServerState>({ action: "state", device: stored.device });
+  if (state.status === "none") return { kind: "removed" };
+  if (state.status === "pending") return { kind: "pending", code: await safetyCode(stored.household, stored.publicKey) };
+  if (state.household !== stored.household) throw new SyncProblem("wrong_household");
+  if (!stored.key) return { kind: "confirm", check: await joinerCheck(stored, state) };
+  const { me, key } = await currentKey(stored, state);
+  const remote = await openContents(key, me.household, state);
+  return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices: [], viewer: me.viewer,
+    map: remote.household.map, device: me.device, checkedAt: new Date().toISOString() };
+}
 
 /**
  * Bring this browser and the household record together: decrypt, merge, write locally, send if changed,
@@ -296,7 +317,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     if (state.rotate || rogue.length) {
       if (!await rotate(me, state, key, value, remote.roster, rogue)) continue;
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
-        hasRecovery: false, notices, viewer: me.viewer, map: value.map };
+        hasRecovery: false, notices, viewer: me.viewer, map: value.map, device: me.device, checkedAt: new Date().toISOString() };
     }
     let version = state.version;
     if (plain(value) !== plain(remote.household)) {
@@ -306,7 +327,8 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
       version = put.version!;
     }
     await saveDevice({ ...me, version, base: value });
-    return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, viewer: me.viewer, map: value.map };
+    return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, viewer: me.viewer,
+      map: value.map, device: me.device, checkedAt: new Date().toISOString() };
   }
   throw new SyncProblem("busy");
 }
@@ -315,9 +337,11 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
  * New key for everyone left on the roster, linked to the old key, the record re-sealed under it, sent as one
  * change. Server rows that are not on the roster get nothing and are removed. False if the household moved on.
  */
-async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, value: SyncedHousehold, roster: RosterEntry[], remove: string[]): Promise<boolean> {
-  const active = state.devices.filter((device) => device.status === "active");
-  const keep = roster.filter(({ d, k }) => !remove.includes(d) && active.some((device) => device.id === d && device.publicKey === k));
+async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, value: SyncedHousehold, roster: RosterEntry[], remove: string[],
+  removeAdults: string[] = []): Promise<boolean> {
+  const gone = (device: Member) => remove.includes(device.id) || removeAdults.includes(device.adultId);
+  const active = state.devices.filter((device) => device.status === "active" && !gone(device));
+  const keep = roster.filter(({ d, k }) => active.some((device) => device.id === d && device.publicKey === k));
   if (!keep.some(({ d }) => d === me.device)) throw new SyncProblem("not_on_roster");
   const drop = active.filter((device) => !keep.some(({ d }) => d === device.id)).map(({ id }) => id);
   const epoch = state.epoch + 1; const raw = makeHouseholdKey();
@@ -327,7 +351,8 @@ async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, valu
     const next = await importHouseholdKey(raw);
     const sealed = await sealRecord(next, contents(value, keep), { household: me.household, epoch, version: state.version + 1 });
     const link = await sealKeyLink(key, raw, me.household, epoch);
-    const result = await api<{ ok: boolean; version?: number }>({ action: "rotate", device: me.device, remove: [...new Set([...remove, ...drop])],
+    const removeIds = [...new Set([...remove, ...drop])].filter((id) => state.devices.some((device) => device.id === id));
+    const result = await api<{ ok: boolean; version?: number }>({ action: "rotate", device: me.device, remove: removeIds, removeAdults,
       epoch, base: state.version, ...sealed, wraps, recovery: null, link });
     if (!result.ok) return false;
     await saveDevice({ ...me, key: next, fp: await keyFingerprint(raw, me.household, epoch), epoch, version: result.version!, base: value });
@@ -335,34 +360,56 @@ async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, valu
   } finally { forget(raw); }
 }
 
-/** Remove devices (one, or every device of one adult) and rotate the key so they get nothing new. */
-export async function removeDevices(schema: MemberSchema, ids: string[]): Promise<void> {
+/**
+ * Remove one browser, or an adult with every browser they have now or are asking to add (decided by the server
+ * in the same transaction). Rotates the key so they get nothing new. Uses the shared record as it is on the
+ * server, so nothing private from this browser is sent first.
+ */
+export async function removeFromHousehold(target: { devices?: string[]; adult?: string }): Promise<void> {
   for (let attempt = 0; attempt < 4; attempt += 1) {
-    await syncNow(schema);
     const stored = await loadDevice(); if (!stored) throw new SyncProblem("not_sharing");
-    if (ids.includes(stored.device)) throw new SyncProblem("use_leave");
     const state = await activeState(stored);
+    const mine = state.devices.find((device) => device.id === stored.device);
+    if (target.devices?.includes(stored.device) || (target.adult && mine?.adultId === target.adult)) throw new SyncProblem("use_leave");
     const { me, key } = await currentKey(stored, state);
     const now = await openContents(key, me.household, state);
-    const value = readLocal(schema) ?? now.household;
-    if (await rotate(me, state, key, value, now.roster, ids.filter((id) => state.devices.some((device) => device.id === id)))) return;
+    if (await rotate(me, state, key, now.household, now.roster, target.devices ?? [], target.adult ? [target.adult] : [])) return;
   }
   throw new SyncProblem("busy");
 }
 
-/** Leave: this browser, or every device of mine. The plan stays in this browser unless `clearPlan`. */
-export async function leaveHousehold(schema: MemberSchema, everywhere: boolean, clearPlan: boolean): Promise<void> {
-  const me = await loadDevice();
-  if (me) await api({ action: "leave", device: me.device, everywhere });
-  await forgetDevice();
+export interface StopResult {
+  /** This browser's keys and sync record are gone, so it can't read or send anything new. */
+  local: "done" | "failed";
+  /** The server has dropped this browser (or all of this adult's browsers). Others see the change. */
+  server: "done" | "failed" | "not-needed";
+  /** The household plan in this browser. */
+  plan: "kept" | "cleared" | "failed";
+}
+/**
+ * Stop sharing on this browser now. Local first, so it works offline, signed out or after an error: the keys are
+ * deleted before anything is sent. Then it asks the server to drop this browser (or all of this adult's
+ * browsers). Each part is reported separately and never claimed when it didn't happen.
+ */
+export async function stopSharing(schema: MemberSchema, everywhere: boolean, clearPlan: boolean): Promise<StopResult> {
+  const me = await loadDevice().catch(() => undefined);
+  let local: StopResult["local"] = "done";
+  try { await forgetDevice(); } catch { local = "failed"; }
   window.dispatchEvent(new Event(VIEWER_EVENT));
+  let plan: StopResult["plan"] = "kept";
   if (clearPlan) {
-    updateMember(schema, (member) => {
-      if (member.version !== 2) return member;
-      const slices = { ...member.slices }; delete slices[SLICE]; delete slices[MARKS_SLICE];
-      return { ...member, slices };
-    });
+    try {
+      updateMember(schema, (member) => {
+        if (member.version !== 2) return member;
+        const slices = { ...member.slices }; delete slices[SLICE]; delete slices[MARKS_SLICE];
+        return { ...member, slices };
+      });
+      plan = "cleared";
+    } catch { plan = "failed"; }
   }
+  let server: StopResult["server"] = me ? "failed" : "not-needed";
+  if (me) { try { await api({ action: "leave", device: me.device, everywhere }); server = "done"; } catch { server = "failed"; } }
+  return { local, server, plan };
 }
 
 /** After losing every device: a signed-in adult rejoins on this browser with the printed recovery code. */

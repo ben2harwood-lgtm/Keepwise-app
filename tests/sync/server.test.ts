@@ -27,8 +27,9 @@ describe("sync request reader", () => {
     expect(readSyncRequest({ action: "put", device: D, epoch: 1, base: 1, iv: sealed.iv, ct: sealed.ct.slice(4) })).toBeNull();
     expect(readSyncRequest({ action: "state", device: "not-a-uuid" })).toBeNull();
     expect(readSyncRequest({ action: "join", token: "short", publicKey })).toBeNull();
-    expect(readSyncRequest({ action: "rotate", device: D, remove: [D, D], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: null, link })).toBeNull();
-    expect(readSyncRequest({ action: "rotate", device: D, remove: [], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: null, link })).not.toBeNull();
+    expect(readSyncRequest({ action: "rotate", device: D, remove: [D, D], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: null, link, removeAdults: [] })).toBeNull();
+    expect(readSyncRequest({ action: "rotate", device: D, remove: [], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: null, link, removeAdults: ["0123456789abcdef0123456789abcdef"] })).not.toBeNull();
+    expect(readSyncRequest({ action: "rotate", device: D, remove: [], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: null, link, removeAdults: ["x"] })).toBeNull();
     expect(readSyncRequest({ action: "rotate", device: D, remove: [], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: null })).toBeNull();
     expect(readSyncRequest({ action: "approve", device: D, target: U, epoch: 1, wrapped })).toBeNull();
     expect(readSyncRequest({ action: "approve", device: D, target: U, epoch: 1, wrapped, base: 1, ...sealed })).not.toBeNull();

@@ -48,15 +48,18 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
   }, [enabled, schema]);
 
   if (!enabled || !status || status.kind === "off") return null;
-  const adults = status.kind === "synced" ? new Set(status.members.filter((m) => m.status === "active").map((m) => m.adultId)).size : 0;
+  // One grouping rule with the sharing page: adults by account, and every browser counted on its own.
+  const active = status.kind === "synced" ? status.members.filter((m) => m.status === "active") : [];
+  const adults = new Set(active.map((m) => m.adultId)).size;
+  const browsers = active.length === 1 ? "1 browser" : `${active.length} browsers`;
   const waiting = status.kind === "synced" && status.members.some((m) => m.status === "pending");
   return <p className={styles.small} role="status" aria-live="polite">
     {failed ? "Couldn’t reach the shared plan just now. Your changes are kept here and will be sent next time. "
-      : status.kind === "synced" ? adults <= 1 ? "Sharing is on. No other adults have joined yet. "
-      : `Shared with ${adults === 2 ? "1 other adult" : `${adults - 1} other adults`}. Up to date. `
+      : status.kind === "synced" ? adults <= 1 ? `Sharing is on (${browsers}). No other adults have joined yet. Changes here are sent automatically. `
+      : `Shared with ${adults === 2 ? "1 other adult" : `${adults - 1} other adults`} (${browsers} in all). Changes here are sent automatically. `
       : status.kind === "pending" ? "Waiting for an adult in the household to say yes. "
       : "This browser no longer shares the plan. "}
-    {waiting && <strong>Someone is asking to join. </strong>}
+    {waiting && <strong>A browser is asking to join. </strong>}
     <a href="/library/household/sharing">Sharing</a>
   </p>;
 }

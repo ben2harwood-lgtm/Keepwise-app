@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  checkDigits, keyFingerprint, openKeyLink, sameKey, sealKeyLink,
+  checkDigits, keyFingerprint, sealKeyLink, verifyKeyLink,
   RECORD_BYTES, SEALED_CT_CHARS, forget, fromBase64, isSealed, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode,
   normaliseRecoveryCode, openRecord, readWrapped, safetyCode, sealRecord, toBase64, unwrapForDevice, unwrapWithRecovery,
   importHouseholdKey, wrapForDevice, wrapForRecovery,
@@ -75,9 +75,15 @@ describe("sync crypto", () => {
     const oldRaw = makeHouseholdKey(); const old = await importHouseholdKey(oldRaw);
     const next = makeHouseholdKey();
     const link = await sealKeyLink(old, next, H, 2);
-    expect(sameKey(await openKeyLink(old, link, H, 2), next)).toBe(true);
-    await expect(openKeyLink(await importHouseholdKey(makeHouseholdKey()), link, H, 2)).rejects.toThrow("key_unverified");
-    await expect(openKeyLink(old, link, H, 3)).rejects.toThrow("key_unverified");
+    expect(await verifyKeyLink(old, link, next, H, 2)).toBe(true);
+    expect(await verifyKeyLink(old, link, makeHouseholdKey(), H, 2)).toBe(false);
+    expect(await verifyKeyLink(await importHouseholdKey(makeHouseholdKey()), link, next, H, 2)).toBe(false);
+    expect(await verifyKeyLink(old, link, next, H, 3)).toBe(false);
+    // The link names the key by its fingerprint only: opening it with the old key does not give the new key.
+    const opened = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromBase64(link.iv)!,
+      additionalData: new TextEncoder().encode(JSON.stringify(["keepwise-sync link v2", H, 2])) }, old, fromBase64(link.ct)!));
+    expect(Buffer.from(opened).toString("hex")).toBe(await keyFingerprint(next, H, 2));
+    expect(Buffer.from(opened).equals(Buffer.from(next))).toBe(false);
   });
 
   it("gives eight check digits that differ for different keys", async () => {

@@ -102,14 +102,14 @@ describe("kwsync", () => {
     const h = await household(); const j = await joined(h); const k = await joined(h);
     await call("kwsync_approve", [h.owner, h.device, j.device, 1, wrap(), ...await version(h), ...record()]);
     await call("kwsync_approve", [h.owner, h.device, k.device, 1, wrap(), ...await version(h), ...record()]);
-    expect(await call("kwsync_rotate", [h.owner, h.device, [k.device], 2, 3, ...record(), one(h.device), null, link()]))
+    expect(await call("kwsync_rotate", [h.owner, h.device, [k.device], 2, 3, ...record(), one(h.device), null, link(), []]))
       .toEqual({ ok: false, reason: "devices_changed" });
     const wraps = JSON.stringify({ [h.device]: wrapValue(), [j.device]: wrapValue() });
-    expect(await call("kwsync_rotate", [h.owner, h.device, [k.device], 2, 3, ...record(), wraps, null, link()]))
+    expect(await call("kwsync_rotate", [h.owner, h.device, [k.device], 2, 3, ...record(), wraps, null, link(), []]))
       .toEqual({ ok: true, epoch: 2, version: 4 });
     expect(await call("kwsync_state", [k.user, k.device])).toEqual({ status: "none" });
     expect(await call("kwsync_state", [j.user, j.device])).toMatchObject({ epoch: 2, keyEpoch: 2, rotate: false, links: { 2: expect.anything() } });
-    await expect(call("kwsync_rotate", [h.owner, h.device, [], 3, 4, ...record(), one(h.device), null, JSON.stringify({ v: 1 })]))
+    await expect(call("kwsync_rotate", [h.owner, h.device, [], 3, 4, ...record(), one(h.device), null, JSON.stringify({ v: 1 }), []]))
       .rejects.toThrow(/sync_invalid/);
   });
 
@@ -119,7 +119,7 @@ describe("kwsync", () => {
     await call("kwsync_leave", [j.user, j.device, true]);
     expect(await call("kwsync_state", [h.owner, h.device])).toMatchObject({ rotate: true });
     expect(await call("kwsync_put", [h.owner, h.device, 1, 2, ...record()])).toEqual({ ok: false, reason: "rotate" });
-    await call("kwsync_rotate", [h.owner, h.device, [], 2, 2, ...record(), one(h.device), null, link()]);
+    await call("kwsync_rotate", [h.owner, h.device, [], 2, 2, ...record(), one(h.device), null, link(), []]);
     expect(await call("kwsync_state", [h.owner, h.device])).toMatchObject({ rotate: false, epoch: 2 });
   });
 
@@ -142,6 +142,28 @@ describe("kwsync", () => {
       expect(def.d.indexOf("kwsync_lock_user")).toBeGreaterThan(-1);
       expect(def.d.indexOf("kwsync_lock_user")).toBeLessThan(def.d.indexOf("from sync_households"));
     }
+  });
+});
+
+describe("kwsync removing an adult", () => {
+  it("takes every browser of theirs, including one that asked to join while the remover decided", async () => {
+    const h = await household(); const j = await joined(h);
+    await call("kwsync_approve", [h.owner, h.device, j.device, 1, wrap(), ...await version(h), ...record()]);
+    // The same adult asks to join from a second browser after the remover loaded the list.
+    const second = await joined(h, j.user);
+    const [{ id: adultId }] = await rows<{ id: string }>("select md5($1::text || $2::text) as id", [h.household, j.user]);
+    const v = (await version(h))[0];
+    expect(await call("kwsync_rotate", [h.owner, h.device, [], 2, v, ...record(), one(h.device), null, link(), [adultId]]))
+      .toMatchObject({ ok: true, epoch: 2 });
+    expect(await call("kwsync_state", [j.user, j.device])).toEqual({ status: "none" });
+    expect(await call("kwsync_state", [j.user, second.device])).toEqual({ status: "none" });
+    expect(await rows("select 1 from sync_devices where user_id = $1", [j.user])).toHaveLength(0);
+  });
+
+  it("refuses to remove the remover's own browser that way", async () => {
+    const h = await household();
+    const [{ id: self }] = await rows<{ id: string }>("select md5($1::text || $2::text) as id", [h.household, h.owner]);
+    await expect(call("kwsync_rotate", [h.owner, h.device, [], 2, 1, ...record(), one(h.device), null, link(), [self]])).rejects.toThrow(/sync_invalid/);
   });
 });
 
