@@ -62,8 +62,10 @@ export default function WhatYouGetPage() {
                 {offer.youGet.map((line) => <li key={line}>{line}</li>)}
               </ol>
               <p className="kw-home-fine">{offer.alsoIncluded}</p>
-              {sales && <p className="kw-home-price__line">{offer.priceLine}</p>}
-              {sales && <p className="kw-home-fine">{offer.refund}</p>}
+              {sales && <div data-kw-buy>
+                <p className="kw-home-price__line">{offer.priceLine}</p>
+                <p className="kw-home-fine">{offer.refund}</p>
+              </div>}
               <BuyBox sales={sales} />
               {served("/how-it-works") && (
                 <p className="kw-home-more"><Link href="/how-it-works" prefetch={false}>How it works <span aria-hidden="true">→</span></Link></p>
