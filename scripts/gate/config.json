@@ -1,161 +1,40 @@
 {
   "$comment": "The 10/10 PR gate, Part A (plan of record 'KeepWise Ultimate: the 10/10 product', gate defined in 'KeepWise: the road to 10/10 on every lens'). Owned by Team 1 (Gate and release). Raising a threshold is Tier 1; lowering one or adding an exclusion needs Ben.",
   "thresholds": {
-    "lighthouse": {
-      "performance": 95,
-      "accessibility": 100,
-      "best-practices": 100,
-      "seo": 100
-    },
+    "lighthouse": { "performance": 95, "accessibility": 100, "best-practices": 100, "seo": 100 },
     "lcpMs": 2000,
     "cls": 0.05,
     "tbtMs": 200,
     "jsAddedKb": 150,
-    "axeFailImpacts": [
-      "serious",
-      "critical"
-    ]
+    "axeFailImpacts": ["serious", "critical"]
   },
   "views": [
-    {
-      "id": "375-light",
-      "width": 375,
-      "height": 812,
-      "scale": 1,
-      "scheme": "light",
-      "axe": true
-    },
-    {
-      "id": "375-dark",
-      "width": 375,
-      "height": 812,
-      "scale": 1,
-      "scheme": "dark",
-      "axe": true
-    },
-    {
-      "id": "1280-light",
-      "width": 1280,
-      "height": 800,
-      "scale": 1,
-      "scheme": "light",
-      "axe": true
-    },
-    {
-      "id": "1280-dark",
-      "width": 1280,
-      "height": 800,
-      "scale": 1,
-      "scheme": "dark",
-      "axe": true
-    },
-    {
-      "id": "375-zoom200",
-      "width": 188,
-      "height": 406,
-      "scale": 2,
-      "scheme": "light",
-      "axe": false
-    }
+    { "id": "375-light", "width": 375, "height": 812, "scale": 1, "scheme": "light", "axe": true },
+    { "id": "375-dark", "width": 375, "height": 812, "scale": 1, "scheme": "dark", "axe": true },
+    { "id": "1280-light", "width": 1280, "height": 800, "scale": 1, "scheme": "light", "axe": true },
+    { "id": "1280-dark", "width": 1280, "height": 800, "scale": 1, "scheme": "dark", "axe": true },
+    { "id": "375-zoom200", "width": 188, "height": 406, "scale": 2, "scheme": "light", "axe": false }
   ],
   "dynamicSamples": {
-    "/checkout/[tier]": [
-      "/checkout/system"
-    ],
-    "/apps/[slug]": [
-      "/apps/roblox",
-      "/apps/whatsapp"
-    ],
-    "/guides/[slug]": [
-      "/guides/ai-and-schoolwork",
-      "/guides/ai-chatbots",
-      "/guides/broadband-router",
-      "/guides/cyberbullying",
-      "/guides/discord-family-center",
-      "/guides/first-android",
-      "/guides/first-iphone",
-      "/guides/fortnite-settings",
-      "/guides/game-consoles",
-      "/guides/growing-up-online",
-      "/guides/hacked-account-or-lost-phone",
-      "/guides/hi-mum-texts",
-      "/guides/instagram-teen-accounts",
-      "/guides/minecraft-settings",
-      "/guides/parcel-texts",
-      "/guides/pinterest-and-bereal",
-      "/guides/reddit-for-teens",
-      "/guides/roblox-chat-and-spending",
-      "/guides/school-devices",
-      "/guides/screen-time-agreement",
-      "/guides/snapchat-family-center",
-      "/guides/steam-families",
-      "/guides/tiktok-family-pairing",
-      "/guides/twitch-settings",
-      "/guides/what-a-photo-gives-away",
-      "/guides/whatsapp-settings",
-      "/guides/youtube-settings"
-    ],
-    "/course/[session]": [
-      "/course/ai-writes-it-doesnt-know",
-      "/course/a-source-can-exist",
-      "/course/what-never-goes-in",
-      "/course/ai-and-schoolwork",
-      "/course/real-changed-or-cant-tell-yet",
-      "/course/who-posted-it-first",
-      "/course/the-code-on-your-phone",
-      "/course/when-you-cant-tell",
-      "/course/our-family-plan"
-    ],
-    "/course/[session]/paper": [
-      "/course/ai-writes-it-doesnt-know/paper",
-      "/course/a-source-can-exist/paper",
-      "/course/what-never-goes-in/paper",
-      "/course/ai-and-schoolwork/paper",
-      "/course/real-changed-or-cant-tell-yet/paper",
-      "/course/who-posted-it-first/paper",
-      "/course/the-code-on-your-phone/paper",
-      "/course/when-you-cant-tell/paper",
-      "/course/our-family-plan/paper"
-    ],
-    "/library/age/[band]": [
-      "/library/age/11-12"
-    ],
-    "/library/courses/[slug]": [
-      "/library/courses/their-first-phone"
-    ],
-    "/library/platforms/[slug]": [
-      "/library/platforms/roblox"
-    ],
-    "/library/playbooks/[slug]": [
-      "/library/playbooks/ai-companions"
-    ],
-    "/library/practice/[slug]": [
-      "/library/practice/phone-before-box"
-    ],
-    "/library/tools/[slug]": [
-      "/library/tools/household-plan"
-    ],
-    "/library/x/[feature]": [
-      "/library/x/ai-at-home"
-    ],
-    "/library/academy/[track]": [
-      "/library/academy/8-10",
-      "/library/academy/adults"
-    ],
-    "/library/academy/[track]/[activity]": [
-      "/library/academy/8-10/ask-before-you-tap",
-      "/library/academy/15-16/easy-money"
-    ]
+    "/checkout/[tier]": ["/checkout/system"],
+    "/apps/[slug]": ["/apps/roblox", "/apps/whatsapp"],
+    "/guides/[slug]": ["/guides/ai-and-schoolwork", "/guides/ai-chatbots", "/guides/broadband-router", "/guides/cyberbullying", "/guides/discord-family-center", "/guides/first-android", "/guides/first-iphone", "/guides/fortnite-settings", "/guides/game-consoles", "/guides/growing-up-online", "/guides/hacked-account-or-lost-phone", "/guides/hi-mum-texts", "/guides/instagram-teen-accounts", "/guides/minecraft-settings", "/guides/parcel-texts", "/guides/pinterest-and-bereal", "/guides/reddit-for-teens", "/guides/roblox-chat-and-spending", "/guides/school-devices", "/guides/screen-time-agreement", "/guides/snapchat-family-center", "/guides/steam-families", "/guides/tiktok-family-pairing", "/guides/twitch-settings", "/guides/what-a-photo-gives-away", "/guides/whatsapp-settings", "/guides/youtube-settings"],
+    "/course/[session]": ["/course/ai-writes-it-doesnt-know", "/course/a-source-can-exist", "/course/what-never-goes-in", "/course/ai-and-schoolwork", "/course/real-changed-or-cant-tell-yet", "/course/who-posted-it-first", "/course/the-code-on-your-phone", "/course/when-you-cant-tell", "/course/our-family-plan"],
+    "/course/[session]/paper": ["/course/ai-writes-it-doesnt-know/paper", "/course/a-source-can-exist/paper", "/course/what-never-goes-in/paper", "/course/ai-and-schoolwork/paper", "/course/real-changed-or-cant-tell-yet/paper", "/course/who-posted-it-first/paper", "/course/the-code-on-your-phone/paper", "/course/when-you-cant-tell/paper", "/course/our-family-plan/paper"],
+    "/library/academy/[track]": ["/library/academy/8-10", "/library/academy/adults"],
+    "/library/academy/[track]/[activity]": ["/library/academy/8-10/ask-before-you-tap", "/library/academy/15-16/easy-money"],
+    "/library/age/[band]": ["/library/age/11-12"],
+    "/library/courses/[slug]": ["/library/courses/their-first-phone"],
+    "/library/platforms/[slug]": ["/library/platforms/roblox"],
+    "/library/playbooks/[slug]": ["/library/playbooks/ai-companions"],
+    "/library/practice/[slug]": ["/library/practice/phone-before-box"],
+    "/library/tools/[slug]": ["/library/tools/household-plan"],
+    "/library/x/[feature]": ["/library/x/ai-at-home"]
   },
   "member": {
     "$comment": "Checked as the gate's made-up paid member (scripts/gate/member.mjs): the local test stack behind a TLS proxy, the real sign-in, a made-up payment. A route matches a prefix exactly or below it. {purchase} is that member's purchase id.",
-    "routes": [
-      "/account",
-      "/library"
-    ],
-    "query": {
-      "/account/receipt": "?purchase={purchase}"
-    }
+    "routes": ["/account", "/library"],
+    "query": { "/account/receipt": "?purchase={purchase}" }
   },
   "notYetGated": {
     "$comment": "A key ending in / skips only the pages below it.",
@@ -164,18 +43,8 @@
   },
   "gateSelfCheck": {
     "$comment": "A change to the gate itself touches no page, so it checks these instead (no worse than base), to prove the gate still runs, member sign-in included.",
-    "files": [
-      ".github/workflows/gate.yml",
-      "scripts/gate/**",
-      "scripts/local-stack/**"
-    ],
-    "routes": [
-      "/",
-      "/account",
-      "/account/receipt",
-      "/library",
-      "/library/courses/their-first-phone"
-    ]
+    "files": [".github/workflows/gate.yml", "scripts/gate/**", "scripts/local-stack/**"],
+    "routes": ["/", "/account", "/account/receipt", "/library", "/library/courses/their-first-phone"]
   },
   "allRoutesWhenChanged": [
     "middleware.ts",
