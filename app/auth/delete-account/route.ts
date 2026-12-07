@@ -26,6 +26,7 @@ export async function POST(request: NextRequest) {
         await eraseAccount(db, session.user.id, identity.data.auth_subject, receipt);
       } catch (error) {
         if (error instanceof Error && error.message === "payment_in_progress") return back("payment");
+        if (error instanceof Error && error.message === "subscription_live") return back("membership");
         throw error;
       }
     } else if (!receipt) {

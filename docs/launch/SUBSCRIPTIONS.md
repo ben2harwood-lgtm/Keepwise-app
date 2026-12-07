@@ -119,4 +119,28 @@ It must be live before the first annual reminder window for Jan 2028 renewals op
   Anything unexplained is held with a 503 response.
 - **Access.** `lib/auth/session.ts` reads the window. `lib/access.ts` keeps the library closed until access starts.
 
+### As built: step 4 and erasure
+
+- **Account page and `POST /api/account/membership`.** The membership card on the account page offers three actions: one-step cancel (`cancel_at_period_end`), undo, and refund-and-end for any payment still inside a right.
+  - The refund rights are the 14-day commercial right and, for a renewal, cooling-off to the end of the 14th UK day.
+  - Refund-and-end first ends the subscription, recording `cancellation_details[comment]=kws-refund:<pi>` at Stripe. It then refunds the payment in full with the key `kws-refund-<pi>`.
+  - A retry of an accepted request finishes after the deadline, and the card offers "Finish my refund" for that case.
+  - Our records change only through the verified webhooks.
+- **Erasure** (`kws_erasure.sql`, apply after `kws_subscriptions.sql`). Erasure is refused while a membership can still renew (`subscription_live`). Once the membership has ended, the adult's id and subject are removed from `billing_subscriptions`, and the financial rows stay.
+
+### Before `SUBSCRIPTION_BILLING_READY` can be switched on (live sales)
+
+Code (Team 2):
+- [x] Subscription records, verified webhooks and the invoice-bound refund adapter (PR 8)
+- [x] Founding subscription checkout with the once-only coupon and the first-renewal move (PR 8)
+- [x] One-step cancel, undo and refunds with the UK cooling-off deadline (PR 11)
+- [x] Erasure for subscribers
+- [ ] A hosted test-mode rehearsal against real Stripe test objects: buy, webhook, renewal (test clock), cancel, refund
+
+Settings and accounts (Ben):
+- [ ] Stripe test keys and webhook secret for the rehearsal, then live ones
+- [ ] Stripe: £99 yearly price, a £20 `once` coupon, email receipts on, and upcoming-renewal reminders on with the gap set to 15 days
+- [ ] Seller details at deploy: FRM Systems, 27 Ambleside Gardens, HA9 8TL, VAT line blank. ICO registration number and support email still to come.
+- [ ] Apply `kws_subscriptions.sql` then `kws_erasure.sql` before deploying the code
+
 Live keys, DNS, publishing, real emails and spending stay with Ben.

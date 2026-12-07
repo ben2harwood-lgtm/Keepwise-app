@@ -29,7 +29,9 @@ export async function eraseAccount(db: SupabaseClient, userId: string, subject: 
     proofs.push({ intent: row.id, provider_session });
   }
   const result = await db.rpc("kwe_erase_account", { subject, receipt_hash: receiptHash(receipt), terminal_proofs: proofs });
-  if (result.error) throw new Error(result.error.message.includes("payment_in_progress") ? "payment_in_progress" : "erasure_unavailable");
+  if (result.error) throw new Error(result.error.message.includes("payment_in_progress") ? "payment_in_progress"
+    // KW-S2: a membership that can still renew is ended first (cancel or refund on the account page).
+    : result.error.message.includes("subscription_live") ? "subscription_live" : "erasure_unavailable");
 }
 
 export const ERASURE_COOKIE = "kw_erasure_retry";

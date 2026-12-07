@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { AccessUser } from "../lib/access";
 import type { AccountPurchase } from "../lib/billing/account";
@@ -9,10 +9,14 @@ vi.mock("../lib/billing/account", async (original) => ({
   ...(await original<typeof import("../lib/billing/account")>()), accountPurchases: vi.fn(),
 }));
 vi.mock("../lib/billing/local", () => ({ localBillingUrl: vi.fn(), localBillingRequest: vi.fn() }));
+vi.mock("../lib/billing/membership-account", async (original) => ({
+  ...(await original<typeof import("../lib/billing/membership-account")>()), memberSubscription: vi.fn(async () => null),
+}));
 
 import { getAdultSession } from "../lib/auth/session";
 import { accountPurchases } from "../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../lib/billing/local";
+import { memberSubscription, type MemberSubscription } from "../lib/billing/membership-account";
 import AccountPage from "../app/account/page";
 import ReceiptPage from "../app/account/receipt/page";
 
@@ -70,4 +74,52 @@ it("labels a renewal receipt with its original purchase type and amount", async 
   const receipt = renderToStaticMarkup(await ReceiptPage({ searchParams: Promise.resolve({ purchase: purchase.id }) }));
   expect(receipt).toContain("Membership renewal · £49");
   expect(receipt).not.toContain("Household membership ·");
+});
+
+describe("KW-S2 auto-renewing membership on the account page", () => {
+  const sub = (over: Partial<MemberSubscription> = {}): MemberSubscription => ({
+    id: "s", intentId: "intent", providerSubscription: "sub_x", plan: "founding", status: "active", cancelAtPeriodEnd: false,
+    accessStarts: "2027-01-18T00:00:00Z", currentPeriodEnd: "2028-01-18T00:00:00Z", endedAt: null,
+    payments: [{ invoice: "in_1", paymentId: "pi_1", amountPence: 7900, renewal: false, paidAt: "2027-05-25T12:00:00Z",
+      periodEnd: "2028-01-18T00:00:00Z", refunded: false }], ...over });
+  it("shows the renewal date and price with a one-step cancel, and hides the duplicate one-off card", async () => {
+    vi.mocked(accountPurchases).mockResolvedValueOnce([purchase]);
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub());
+    const html = await account();
+    expect(html).toContain("It renews on 18 January 2028 at £99 a year unless you cancel.");
+    expect(html).toContain(">Cancel renewal</button>");
+    expect(html).not.toContain("Purchase reference: intent");
+    expect(html).toContain("until 1:00pm on 8 June 2027 (UK time)");
+    expect(html).toContain(">Refund this payment</button>");
+  });
+  it("after cancelling, offers undo and no cancel; after 14 days there is no refund button", async () => {
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ cancelAtPeriodEnd: true,
+      payments: [{ ...sub().payments[0], paidAt: "2027-05-01T12:00:00Z" }] }));
+    const html = await account();
+    expect(html).toContain("It ends on 18 January 2028.");
+    expect(html).toContain(">Keep my membership</button>");
+    expect(html).not.toContain(">Cancel renewal</button>");
+    expect(html).not.toContain(">Refund this payment</button>");
+  });
+  it("a renewal shows its last cooling-off day, not the midnight after it", async () => {
+    // Paid 11:30pm UK time on 30 May, so cooling-off runs 31 May to 13 June.
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ payments: [{ invoice: "in_r", paymentId: "pi_r", amountPence: 9900,
+      renewal: true, paidAt: "2027-05-30T22:30:00Z", periodEnd: "2028-05-30T00:00:00Z", refunded: false }] }));
+    const html = await account();
+    expect(html).toContain("until the end of 13 June 2027, the end of your 14-day cooling-off period after a renewal");
+  });
+  it("links the first receipt, and offers to finish a refund whose ending happened in time", async () => {
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ status: "canceled", endedAt: "2027-05-07T10:00:00Z",
+      payments: [{ ...sub().payments[0], paidAt: "2027-05-01T12:00:00Z" }] }));
+    const html = await account();
+    expect(html).toContain('href="/account/receipt?purchase=intent"');
+    expect(html).toContain(">Finish my refund</button>");
+  });
+  it("an ended membership offers nothing to change", async () => {
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ status: "canceled", endedAt: "2027-05-30T10:00:00Z",
+      payments: [{ ...sub().payments[0], refunded: true }] }));
+    const html = await account();
+    expect(html).toContain("Your membership has ended");
+    expect(html).not.toContain("<form action=\"/api/account/membership\"");
+  });
 });

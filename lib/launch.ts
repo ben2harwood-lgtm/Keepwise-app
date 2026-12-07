@@ -5,13 +5,13 @@
  */
 export const LAUNCH_PATHS = [
   "/", "/pricing", "/start", "/plan", "/checkout/system", "/sign-in", "/auth", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local",
-  "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/checklist", "/sample",
+  "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/checklist", "/sample",
   "/library/courses", "/library/tools", "/library/practice", "/library/platforms", "/library/household", "/library/whats-changing",
   "/emergency", "/first-hour", "/code-word", "/family-pact", "/terms", "/privacy", "/library", "/library/first-phone", "/library/first-phone/pack",
 ] as const;
 
 /** Listed paths that match themselves only, not what sits below them. */
-export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", "/family-pact"];
+export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", "/family-pact"];
 
 /** True for the listed paths and what sits below them, and for static files. */
 export function isLaunchPath(pathname: string): boolean {
