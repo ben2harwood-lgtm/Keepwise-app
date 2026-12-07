@@ -7,7 +7,7 @@
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, type AccountId } from "./catalogue";
-import { addDays, doneMarks, isActionKey, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
+import { addDays, doneMarks, isActionKey, isViewer, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
 export type Pillar = "spot" | "setup" | "grow";
 export type AnswerField = "checksWith" | "recovery" | "account";
@@ -67,10 +67,11 @@ const ACCOUNT_STEPS: Record<Exclude<AccountId, "none" | "unsure">, string[]> = {
   ],
 };
 
-function personActions(map: HouseholdMap, person: Person): Action[] {
-  const label = personPhrase(map, person);
+function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | null): Action[] {
+  const label = personPhrase(map, person, viewer);
   const Label = label[0].toUpperCase() + label.slice(1);
-  const you = person.role === "you";
+  // Whoever is looking at the map reads their own actions in the second person.
+  const you = isViewer(map, person, viewer);
   const who = you ? "you" : label;
   const their = you ? "your" : `${label}’s`;
   const people = [person.id];
@@ -257,7 +258,7 @@ function householdActions(map: HouseholdMap): Action[] {
  */
 const own = (record: object, key: string | undefined) => key !== undefined && Object.prototype.hasOwnProperty.call(record, key);
 
-export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<string, string>): string | null {
+export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<string, string>, viewer?: PersonId | null): string | null {
   const current = live?.get(key);
   if (current) return current;
   // Only the fixed grammar: a household kind, "<kind>:<person>" or "app:<person>:<app>" (isActionKey rejects the rest).
@@ -271,7 +272,7 @@ export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<st
   }
   const person = map.people.find((p) => p.id === id);
   if (!person) return null;
-  const who = personPhrase(map, person);
+  const who = personPhrase(map, person, viewer);
   const you = who === "you";
   const whose = you ? "your" : `${who}’s`;
   if (kind === "app") return own(APPS, app) ? (you ? `Go through your ${APPS[app as keyof typeof APPS].label} settings` : `Go through ${APPS[app as keyof typeof APPS].label} with ${who}`) : null;
@@ -294,8 +295,9 @@ export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<st
   return own(names, kind) ? names[kind] : null;
 }
 
-export function allActions(map: HouseholdMap): Action[] {
-  return [...householdActions(map), ...map.people.flatMap((person) => personActions(map, person))];
+/** `viewer` is the person on the map who is looking at it (household sharing); left out, it is the "you" entry. */
+export function allActions(map: HouseholdMap, viewer?: PersonId | null): Action[] {
+  return [...householdActions(map), ...map.people.flatMap((person) => personActions(map, person, viewer))];
 }
 
 /** `actions` is for tests that need a newer guidance version than the live one. */

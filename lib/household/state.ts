@@ -364,9 +364,27 @@ export function prune(map: HouseholdMap, liveKeys: ReadonlySet<string>): Househo
 
 export const ROLE_ORDER: Record<Role, number> = { you: 0, adult: 1, child: 2, older: 3 };
 
+/**
+ * Who is looking at the map. With household sharing, each adult's browser says which person on the map they are
+ * (lib/sync). A viewer counts only if it is an adult on the map other than the "you" entry; otherwise the "you"
+ * entry is the viewer, as on a map nobody shares.
+ */
+export function viewerOf(map: StoredMap, viewer?: PersonId | null): PersonId {
+  const valid = viewer && map.people.some((p) => p.id === viewer && p.role !== "you" && p.role !== "child");
+  return valid ? viewer : map.people.find((p) => p.role === "you")!.id;
+}
+/** Is this person the one looking at the map? */
+export const isViewer = (map: StoredMap, person: Person, viewer?: PersonId | null) => person.id === viewerOf(map, viewer);
+
+/** The "you" entry as another adult sees it: their partner, or the adult who made the map. */
+function makerLabel(map: StoredMap, viewer: PersonId): string {
+  return map.people.find((p) => p.id === viewer)?.relation === "partner" ? "Partner" : "Adult who made the map";
+}
+
 /** A label with no name in it: "You", "Partner", "Child 2, 11 to 12", "Grandparent". */
-export function personLabel(map: HouseholdMap, person: Person): string {
-  if (person.role === "you") return "You";
+export function personLabel(map: HouseholdMap, person: Person, viewer?: PersonId | null): string {
+  if (isViewer(map, person, viewer)) return "You";
+  if (person.role === "you") return makerLabel(map, viewerOf(map, viewer));
   if (person.role === "child") {
     const children = map.people.filter(({ role }) => role === "child");
     const n = children.findIndex(({ id }) => id === person.id) + 1;
@@ -395,9 +413,10 @@ export function confirmBand(map: HouseholdMap, id: PersonId, today: string): Hou
 }
 
 /** The same person as a phrase inside a sentence: "your partner", "your child", "Child 2", "the other adult". */
-export function personPhrase(map: HouseholdMap, person: Person): string {
-  const label = personLabel(map, person);
-  if (person.role === "you") return "you";
+export function personPhrase(map: HouseholdMap, person: Person, viewer?: PersonId | null): string {
+  const label = personLabel(map, person, viewer);
+  if (isViewer(map, person, viewer)) return "you";
+  if (person.role === "you") return label === "Partner" ? "your partner" : "the adult who made the map";
   if (person.role === "child") return label === "Your child" ? "your child" : label;
   const relation = person.relation ?? (person.role === "older" ? "other-relative" : "other-adult");
   const number = label.match(/ (\d+)$/)?.[0] ?? "";

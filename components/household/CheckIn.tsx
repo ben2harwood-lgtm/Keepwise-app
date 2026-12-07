@@ -4,14 +4,16 @@ import React, { useState } from "react";
 import { downloadCalendarReminder } from "../../features/calendar-reminders/download";
 import { AGE_BAND_LABELS } from "../../lib/household/catalogue";
 import { CHECK_IN_DAYS, bandsToConfirm, checkInState, rechecks, type Plan } from "../../lib/household/plan";
-import { addDays, confirmBand, finishCheckIn, personLabel, type HouseholdMap, type Person } from "../../lib/household/state";
+import { addDays, confirmBand, finishCheckIn, type HouseholdMap, type Person } from "../../lib/household/state";
 import { formatDay } from "./parts";
 import styles from "./household.module.css";
+import { useViewer } from "./viewer";
 
 /** Signature moment 6: the quarterly family check-in. Fifteen minutes: what changed, a recheck, a practice round, an AI-wise talk. */
 export function CheckIn({ map, plan, today, save, onEdit }: {
   map: HouseholdMap; plan: Plan; today: string; save: (next: HouseholdMap) => boolean; onEdit: (id: Person["id"]) => void;
 }) {
+  const { label } = useViewer(map);
   const state = checkInState(map, today);
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState("");
@@ -41,7 +43,7 @@ export function CheckIn({ map, plan, today, save, onEdit }: {
           <h3 className={styles.h3}>1. What’s changed?</h3>
           <p style={{ margin: 0 }}>A new phone, console, app or AI tool? Someone new to look out for? Update the map first: the plan follows it.</p>
           {bands.map((p) => <div key={p.id} className={styles.row}>
-            <span className={styles.rowLabel}>Is {personLabel(map, p)} still age {AGE_BAND_LABELS[p.ageBand!]}?</span>
+            <span className={styles.rowLabel}>Is {label(p)} still age {AGE_BAND_LABELS[p.ageBand!]}?</span>
             <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(confirmBand(map, p.id, today))}>Yes, still right</button>
             <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => onEdit(p.id)}>Change it</button>
           </div>)}

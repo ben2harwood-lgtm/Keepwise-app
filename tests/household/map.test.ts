@@ -5,7 +5,7 @@ import { getMemberSchema } from "../../lib/member/content";
 import { buildPlan } from "../../lib/household/plan";
 import {
   MAX_LOG, MAX_PEOPLE, addPerson, confirmBand, isActionKey, joinHousehold, logEntries, markDone, ownerMarks, personLabel, prune,
-  readHouseholdMap, readHouseholdMarks, removePerson, setLater, setOwner, splitHousehold, startMap, undoDone, updatePerson,
+  personPhrase, readHouseholdMap, readHouseholdMarks, removePerson, viewerOf, setLater, setOwner, splitHousehold, startMap, undoDone, updatePerson,
   type HouseholdMap,
 } from "../../lib/household/state";
 import { actionName, allActions } from "../../lib/household/plan";
@@ -318,5 +318,26 @@ describe("household record names", () => {
     expect(actionName(answered, "aiadult:p2")).toBe("Agree with your partner what never goes into an AI tool");
     expect(actionName(answered, "ai:p3")).toBe("Look at Child 1’s AI tools together");
     for (const kind of ["checks", "account", "recovery", "bank", "ai", "school", "console", "schooldev", "aiadult"]) expect(you(kind)).not.toMatch(/you’s|you checks|you has/);
+  });
+});
+
+describe("seen by another adult (household sharing)", () => {
+  it("reads the viewer as You and the map's maker by relation, and ignores a viewer who can't be one", () => {
+    const map = family();
+    const label = (viewer: string | null) => map.people.map((p) => personLabel(map, p, viewer as never));
+    expect(label(null)).toEqual(["You", "Partner", "Child 1", "Child 2", "Grandparent"]);
+    expect(label("p2")).toEqual(["Partner", "You", "Child 1", "Child 2", "Grandparent"]);
+    expect(label("p5")).toEqual(["Adult who made the map", "Partner", "Child 1", "Child 2", "You"]);
+    expect(personPhrase(map, map.people[0], "p5")).toBe("the adult who made the map");
+    for (const bad of ["p3", "p1", "p9"]) expect(viewerOf(map, bad as never)).toBe("p1");
+  });
+
+  it("words the viewer's own actions in the second person, with the same keys", () => {
+    const map = updatePerson(family(), "p2", { account: "google" });
+    const mine = allActions(map, "p2");
+    expect(mine.map((a) => a.key)).toEqual(allActions(map).map((a) => a.key));
+    expect(mine.find((a) => a.key === "checks:p2")!.title).toBe("Choose who you would check with");
+    expect(mine.find((a) => a.key === "checks:p1")!.title).toBe("Choose who your partner checks with");
+    expect(mine.find((a) => a.key === "recovery:p2")!.title).toMatch(/^Check how you would get back into your /);
   });
 });
