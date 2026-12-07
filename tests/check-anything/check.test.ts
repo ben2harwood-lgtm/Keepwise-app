@@ -233,6 +233,11 @@ describe("reader on: Neon's false-alarm review (7 Dec)", () => {
     "I'll pay the bill tomorrow",
     "I'm fine, thanks! Can you clear this up tonight?",
     "See you at half past 6. Can you clear it with Dad?",
+    "I'll enter the gate code when we arrive, ok?",
+    "Mum can you send me the WiFi password for the new router again",
+    "I paid £45 for the tickets. Can you clear it with Mum?",
+    "Payment of £45 was received. Can you clear it with Mum?",
+    "Never share your code. Enter it only on our website.",
   ])("does not warn: %s", (text) => {
     expect(on(text)).not.toBe("check-first");
   });
@@ -240,10 +245,24 @@ describe("reader on: Neon's false-alarm review (7 Dec)", () => {
     expect(on("Hey, can you transfer £20 to my account for the pizza?")).toBe("second-look");
   });
   it.each([
-    "Can I send £500 to your account and you forward it on? You can keep £50.",
-    "Please stay in tonight, I'll send a courier to collect the £2,000 cash for the investigation.",
+    "Can I send £500 to your account and you forward it on?",
+    "Please stay in tonight, I'll send a courier to collect the £2,000 cash.",
     "Mum, my landlord wants £480 today or I'm out. Can you send it across right now?",
   ])("still warns: %s", (text) => {
     expect(on(text)).toBe("check-first");
+  });
+});
+
+describe("reader and rules: Neon round 2 misses (7 Dec)", () => {
+  it.each([true, false])("still warns on asks after a prohibition, and on app installs (reader %s)", (reader) => {
+    const v = (text: string) => checkText(text, checkRelease, { today: "2026-12-07", mode: "preview", reader }).verdict;
+    expect(v("Don't share this with anyone, give me the 6 digits.")).toBe("check-first");
+    expect(v("Don't tell anyone, just send me the code.")).toBe("check-first");
+    expect(v("Don't pay the old invoice, transfer £500 here")).toBe("check-first");
+    expect(v("Please download the app I sent you.")).toBe("check-first");
+    expect(v("Please install the security app on your phone so we can check your account.")).toBe("check-first");
+  });
+  it("keeps a payee-change request when a money ask is plain", () => {
+    expect(checkText("Please pay £500 to our new payee", checkRelease, { today: "2026-12-07", mode: "preview", reader: true }).verdict).toBe("check-first");
   });
 });

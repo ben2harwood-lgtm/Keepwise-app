@@ -77,7 +77,10 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const incomplete = (textFailed && !onlyLinks) || linkCheck.truncated;
   // "I'll transfer the money tomorrow" is the writer acting, not asking.
   const requests = (presented?.requests ?? []).filter((request) => !SELF_SUBJECT.test(text.slice(Math.max(0, request.start - 30), request.start)));
-  const warningFound = (requests.length > 0 && !bareMoneyOnly)
+  // A plain money ask was demoted; only the request-engine findings on that same money ask go with it.
+  const demoted = bareMoneyOnly ? signals.find((signal) => signal.id === "asks-for-money") : undefined;
+  const liveRequests = demoted ? requests.filter((r) => r.end <= demoted.start || r.start >= demoted.end) : requests;
+  const warningFound = liveRequests.length > 0
     || links.some((link) => link.level === "warning")
     || signals.some((signal) => signal.level === "warning");
   // Two different softer cues together (say, an account threat and a reward) are how scams usually read.
@@ -132,11 +135,15 @@ function mergeSignals(rules: Signal[], structured: Signal[]): Signal[] {
  * "Can you transfer £20 for the pizza?" from a friend is a normal ask: with nothing else in the message (no
  * claimed sender, no pressure, no other cue or risky link) a money ask is worth a second look, not a warning.
  */
+const BUSINESS_PAYMENT = /\b(?:payee|invoice|supplier|account number|sort code|bank details|new account|new details)\b|\b(?:pay|transfer|send)\b[^.!?\n]{0,30}\b(?:here|below|via (?:this|the) link)\b/i;
+
 function weighBareMoneyAsk(text: string, signals: Signal[], links: LinkResult[]): Signal[] {
   if (!signals.length) return signals;
   const money = signals.find((signal) => signal.id === "asks-for-money" && signal.level === "warning");
   if (!money) return signals;
   const others = signals.filter((signal) => signal !== money && signal.id !== "asks-to-act");
   if (others.length || links.some((link) => link.level === "warning" || link.level === "check") || hasRiskContext(text)) return signals;
+  // Payees, invoices and "pay it here" are business payments, where changed details do the damage.
+  if (BUSINESS_PAYMENT.test(text)) return signals;
   return signals.map((signal) => (signal === money ? { ...signal, level: "check" } : signal));
 }

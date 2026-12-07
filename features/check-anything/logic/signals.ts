@@ -66,7 +66,7 @@ const PATTERNS: { id: Exclude<SignalId, "family-new-number">; level: SignalLevel
   { id: "asks-for-code", level: "warning", pattern: new RegExp(String.raw`\b(?:send|share|tell|give|read|forward|reply with|text|confirm|enter|provide|pass on|repeat)\b${near(40)}${CODE}|\b${CODE}${near(30)}\b(?:we|i) (?:just )?(?:sent|texted)|\bread (?:it|them) (?:back|out)\b|\bsent my ${CODE}|\b${CODE}${near(60)}\b(?:send|forward|pass|read|text|give) (?:it|them|that) (?:back|on|over|to me)|\b(?:code|number) (?:i'?ve |i have |we'?ve )?(?:just )?(?:sent|texted) (?:you|to you)${near(30)}\b(?:back|to me)\b|\bthe code [a-z]+ sends you\b`, "gi") },
   { id: "asks-for-details", level: "warning", pattern: new RegExp(String.raw`\b${ACT}\b${near(40)}${DETAILS}|\b(?:send|share) (?:me )?(?:a )?(?:pic|photo|picture) of your (?:bank )?card|\bconfirm (?:it'?s|that it'?s) you\b|\benter your (?:roblox |steam |apple |)?(?:username|password)|\b(?:with|using|by entering|by giving|by providing) (?:your |the )?(?:card|bank|account|banking|payment|billing|login|personal)(?: card)? (?:details|number|info(?:rmation)?)\b|\bhave your (?:bank |debit |credit )?(?:card|pin|card and pin|card details|bank details)(?: and (?:pin|card|details))? (?:ready|to hand|handy)\b|\b(?:send|give|tell) (?:us|me) your (?:policy|account|card|customer|reference) number\b`, "gi") },
   { id: "asks-to-log-in-or-pay-by-link", level: "warning", pattern: new RegExp(String.raw`\b(?:log ?in|sign ?in|login)\b(?! (?:through|via|in|using) (?:our|the|your) (?:app|official))${near(30)}(?:link|here|below|using|at|to (?:claim|secure|restore|unlock|increase|keep|confirm|verify))|\b(?:click|tap|open|visit|follow|go to|use)\b${near(25)}(?:link|here|below|website|page|url)${near(40)}\b(?:pay|claim|verify|confirm|update|log ?in|sign ?in|unlock|restore|reschedule|book|apply|renew|cancel|secure|submit|enter|fill in|receive)\b|\b(?:pay|claim|verify|confirm|update|unlock|restore|reschedule|renew|cancel|apply|book|appeal|upgrade|submit)\b${near(50)}\b(?:here|at|via|below|link|now:|today:)\s*(?::|https?:|www\.|[a-z0-9-]+\.[a-z]{2,})|\breply\b${near(20)}\b(?:then|and|to)\b${near(15)}\b(?:re-?open|open|receive|get|activate|enable)\b${near(20)}\b(?:link|message)\b|\bre-?open this (?:message|text)\b|\bclick the link to (?:receive|accept|get|claim)\b`, "gi") },
-  { id: "remote-access", level: "warning", pattern: /\b(?:anydesk|teamviewer|quick ?support|rustdesk|ultraviewer|logmein|supremo|screenconnect)\b|\b(?:share|sharing) (?:your |the )?screen\b|\b(?:fix|remove|repair) it remotely\b|\bfollow my instructions\b|\b(?:switch on|turn on|go to|sit at) your (?:computer|laptop|pc)\b|\b(?:connect|log ?in|get) (?:to|into|onto) (?:it|your (?:computer|laptop|pc|device|router))\b[^.!?\n]{0,30}\b(?:clean|fix|check|remove|stop|repair)|\b(?:download|install) (?:the |this |a |an )?(?:program|app|software|tool) (?:i|we) (?:tell|give|send)|\bwebsite i (?:give|send|tell)|\b(?:access|connect) to your (?:computer|laptop|pc|phone|device)\b|\b(?:download|install) (?:an |the |this |our )?(?:app|software|program)\b[^.!?\n]{0,40}\b(?:engineer|support|technician|help you|fix)/gi },
+  { id: "remote-access", level: "warning", pattern: /\b(?:anydesk|teamviewer|quick ?support|rustdesk|ultraviewer|logmein|supremo|screenconnect)\b|\b(?:share|sharing) (?:your |the )?screen\b|\b(?:fix|remove|repair) it remotely\b|\bfollow my instructions\b|\b(?:download|install|open) (?:the |this |a |an )?(?:[a-z]+ )?(?:app|software|program|tool) (?:i|we)(?:'ve| have)? (?:just )?(?:sent|texted|gave|emailed|send|text)\b|\b(?:download|install)\b[^.!?\n]{0,50}\bso (?:we|i) can (?:check|access|see|fix|connect|look)\b|\b(?:switch on|turn on|go to|sit at) your (?:computer|laptop|pc)\b|\b(?:connect|log ?in|get) (?:to|into|onto) (?:it|your (?:computer|laptop|pc|device|router))\b[^.!?\n]{0,30}\b(?:clean|fix|check|remove|stop|repair)|\b(?:download|install) (?:the |this |a |an )?(?:program|app|software|tool) (?:i|we) (?:tell|give|send)|\bwebsite i (?:give|send|tell)|\b(?:access|connect) to your (?:computer|laptop|pc|phone|device)\b|\b(?:download|install) (?:an |the |this |our )?(?:app|software|program)\b[^.!?\n]{0,40}\b(?:engineer|support|technician|help you|fix)/gi },
   { id: "safe-account", level: "warning", pattern: /\b(?:safe|secure|holding|protected) account\b|\bprotect your (?:money|savings|funds)\b|\bmove (?:your|the|all your) (?:money|savings|funds)\b|\bcourier\b[^.!?\n]{0,30}\b(?:collect|pick up|come)\b|\b(?:put|write|seal)\b[^.!?\n]{0,40}\byour pin\b|\bhand (?:over )?your (?:card|cash)\b|\bwithdraw [^.!?\n]{0,30}cash\b|\bsecure your (?:money|savings|funds|cash)\b|\b(?:new |protected |safe |secure )?account (?:in your name|we (?:give|provide|send))\b|\bto protect your (?:money|savings|funds)\b|\bcheck the (?:notes|cash) for\b/gi },
   { id: "changed-bank-details", level: "warning", pattern: /\b(?:bank|account|bank details|payment details)(?: has| have| is)? (?:changed|changing)\b|\b(?:our|my) (?:usual|old) (?:account|one|bank) (?:has|is|isn'?t)\b|\bnew (?:bank )?account(?: details)?\b|\b(?:to|into|in) the account (?:below|above|details below)\b|\bsort code:? ?\d{2}[- ]?\d{2}[- ]?\d{2}\b|\bnot the old ones?\b|\binstead of the (?:old|usual)\b/gi },
   { id: "call-a-mobile", level: "warning", pattern: new RegExp(String.raw`\b(?:call|ring|phone|contact|text|whatsapp)\b${near(40)}\+?(?:44\s?7|07)\d{3}\s?\d{3}\s?\d{3}\b|\b(?:call|ring|phone) (?:the|this) number (?:in|on|below|above|provided|given|we gave)\b(?! the back)`, "gi") },
@@ -86,6 +86,14 @@ const PATTERNS: { id: Exclude<SignalId, "family-new-number">; level: SignalLevel
   { id: "avoids-a-call", level: "check", pattern: /\bdon'?t (?:ring|call) me\b|\bcan'?t (?:take|answer) (?:calls|the phone)\b|\bmy (?:mic|microphone|speaker) (?:is )?(?:broken|not working)\b|\bcan'?t explain (?:now|right now|yet)\b/gi },
 ];
 
+// "I'll transfer £20 tonight" or "I'll enter the gate code when we arrive" is the writer acting, not an ask.
+const SELF_ASKS: SignalId[] = ["asks-for-money", "asks-for-code", "asks-for-details"];
+const WIFI_PASSWORD = /\b(?:wi-?fi|router|netflix|disney|spotify) (?:password|code)\b/i;
+function selfAction(text: string, start: number, matched: string): boolean {
+  if (/^send (?:a |the |our )?courier\b/i.test(matched)) return false;
+  return SELF_SUBJECT.test(text.slice(Math.max(0, start - 30), start));
+}
+
 export const SELF_SUBJECT = /(?<!\b(?:can|could|shall|may) )\b(?:i|we)(?:'ve|'m|'ll|'d| have| am| will| can| could| just| already| also)*\s+(?:just |already |also )?$/i;
 
 /** True only when a prohibition in the same clause governs the cue, as in "we will never ask for gift cards". */
@@ -102,11 +110,16 @@ export function findSignals(input: string): Signal[] {
   const text = input.replace(/[‘’ʼ]/g, "'");
   const signals: Signal[] = [];
   for (const { id, level, pattern } of PATTERNS) {
-    for (const match of text.matchAll(pattern)) {
-      const start = match.index ?? 0;
-      if (negated(text, start)) continue;
-      // "I'll transfer £20 tonight" or "I've just paid the bill" is the writer acting, not an ask.
-      if (id === "asks-for-money" && SELF_SUBJECT.test(text.slice(Math.max(0, start - 30), start))) continue;
+    // Try every start, so a prohibition earlier in the sentence ("Don't share this with anyone, give me the
+    // 6 digits") can't hide a later ask.
+    const scan = new RegExp(pattern.source, pattern.flags);
+    let match: RegExpExecArray | null;
+    while ((match = scan.exec(text))) {
+      const start = match.index;
+      if (negated(text, start) || (SELF_ASKS.includes(id) && selfAction(text, start, match[0])) || (id === "asks-for-code" && WIFI_PASSWORD.test(match[0]))) {
+        scan.lastIndex = start + 1;
+        continue;
+      }
       signals.push({ id, level, start, end: start + match[0].length });
       break; // one cue of each kind is enough to explain it
     }

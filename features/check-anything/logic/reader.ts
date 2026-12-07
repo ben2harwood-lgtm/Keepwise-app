@@ -37,7 +37,7 @@ const ASKS: { kind: AskKind; verb: RegExp; object: RegExp }[] = [
   {
     kind: "access",
     verb: words(String.raw`install|download|connect|remote|access|screen ?share|share (?:your|the) screen|log onto|log on to|let me (?:log|get|go) (?:on|in)|take control|switch on|follow my instructions|go to the website`),
-    object: words(String.raw`(?:app|software|program|tool) (?:i|we) (?:send|text|give|tell)|anydesk|teamviewer|pc|computer|laptop|device|screen|remotely|remote|it to clean|i give you|instructions|machine|router`),
+    object: words(String.raw`(?:app|software|program|tool) (?:i|we)(?:'ve| have)? (?:just )?(?:send|sent|text|texted|give|gave|tell|told|email|emailed)|(?:app|software|program|tool)[^.!?]{0,40}so (?:we|i) can (?:check|access|see|fix|connect|look|help)|security app|support app|anydesk|teamviewer|pc|computer|laptop|device|screen|remotely|remote|it to clean|i give you|instructions|machine|router`),
   },
   {
     kind: "sign-in",
@@ -67,7 +67,7 @@ const CONTEXT: { kind: ContextKind; pattern: RegExp }[] = [
   { kind: "reward", pattern: new RegExp(String.raw`£\s?\d[\d,]{3,} of bitcoin|\b(?:` + String.raw`won|winner|prize|earn|earning|you'?ll (?:see|get|make) £|million|release (?:the|your) funds|owed|entitled|refund|rebate|overcharged|free|award|voucher|pre-?approved|tripled|doubled|inheritance|estate|keep £\s?\d+|you can keep|top-up|grant|bonus|guaranteed|% a year|loyalty price|dormant|interest|(?:high|guaranteed|huge) returns|profit|make a lot|pays daily|signals|opportunity|nominated`+ String.raw`)\b`, "i") },
   { kind: "secrecy", pattern: words(String.raw`between us|don'?t tell|do not tell|not to mum|not to dad|not mum|sensitive matter|confidential|keep (?:your )?(?:phone )?line free|don'?t speak to anyone|do not speak to anyone|embarrassed to tell|keep (?:this|it) quiet`) },
   { kind: "story", pattern: words(String.raw`accident|stuck|stranded|stolen|trouble|embarrass(?:ed|ing)|abroad|wallet was stolen|lost my (?:purse|wallet|card)|card'?s been blocked|short this month|i'?m short|owe my|serving in|oil rig|can'?t access my money|leave papers|working abroad|moving abroad|can'?t meet|can'?t show you round|long story|bit awkward|awkward|crashed|in a jam|so sorry|playing up`) },
-  { kind: "odd-route", pattern: words(String.raw`gift ?cards?|itunes|vouchers? as payment|in [a-z]+ vouchers|bitcoin|btc|crypto|usdt|wallet|western union|moneygram|flatmate'?s account|friend'?s account|mate'?s account|cousin|send it on|my broker|courier will|courier|officer who'?ll call round|hand(?:ing)? it to|personal account|whatsapp|telegram`) },
+  { kind: "odd-route", pattern: words(String.raw`gift ?cards?|itunes|vouchers? as payment|in [a-z]+ vouchers|bitcoin|btc|crypto|usdt|wallet|western union|moneygram|flatmate'?s account|friend'?s account|mate'?s account|cousin|send it on|forward it on|pass it on|my broker|courier will|courier|officer who'?ll call round|hand(?:ing)? it to|personal account|whatsapp|telegram`) },
   { kind: "family", pattern: words(String.raw`mum|mam|mom|dad|nan|gran|grandma|grandad|auntie|uncle|son|daughter|sister|brother|bro|sis|it'?s me`) },
   { kind: "new-phone", pattern: words(String.raw`new phone|new mobile|new number|changed numbers|on [a-z]+'?s phone|ignore the number|using [a-z]+'?s phone|temporary (?:one|phone)|mates phone|mate'?s phone`) },
   { kind: "organisation", pattern: words(String.raw`bank|banking|hmrc|dvla|dwp|council|police|officer|unit|nhs|hospital|amazon|paypal|apple|netflix|sky|bt|royal mail|evri|dpd|dhl|tv licensing|post office|booking\.com|instagram|uber|british gas|water company|exchange|lottery|department|team|hr|payroll|it department|security|customer|valued customer|delivery|parcel company|microsoft|ticketmaster|customs|advisers|provider|o2|ee|vodafone|hsbc|lloyds|barclays|natwest|santander|halifax|nationwide`) },
@@ -93,6 +93,17 @@ export const SAFE_CALLBACK = /\bnumber on the back of your card\b|\bnumber (?:yo
 
 const GIVEN_PLACE = /\b(?:link|below|here|button)\b|\b[a-z0-9-]+\.(?:com|net|org|info|uk|io|app|xyz|top|online|site)\b|https?:/i;
 
+const NEGATION_WORD = /\b(?:never|don't|do not|won't|will not|must not|should not|not)\b/i;
+const RECEIVED = /\b(?:received|refunded|credited|paid (?:in|out|to you)|has been paid|was paid)\b/i;
+const WIFI = /\b(?:wi-?fi|router|netflix|disney|spotify) (?:password|code)\b/i;
+
+/** The text from a verb to the end of its clause. */
+function clauseFrom(sentence: string, at: number): string {
+  const rest = sentence.slice(at);
+  const stop = rest.search(/[,;:]|\b(?:but|however)\b/i);
+  return stop > 0 ? rest.slice(0, stop) : rest;
+}
+
 interface Ask { kind: AskKind; start: number; end: number }
 
 function findAsks(text: string): Ask[] {
@@ -104,7 +115,9 @@ function findAsks(text: string): Ask[] {
     const sentence = raw.trim();
     const start = (match.index ?? 0) + lead;
     const before = previous;
-    previous = sentence.replace(SELF_ACTION, " ");
+    // An amount the writer paid or a receipt ("Payment of £45 was received") is not owed to anyone.
+    previous = ALREADY_DONE.test(sentence) || SELF_ACTION.test(sentence) || RECEIVED.test(sentence) ? "" : sentence;
+    SELF_ACTION.lastIndex = 0;
     if (!sentence || ALREADY_DONE.test(sentence)) continue;
     const asking = REQUEST.test(sentence) || IMPERATIVE_START.test(sentence) || /\?\s*$/.test(sentence);
     if (!asking) continue;
@@ -112,12 +125,22 @@ function findAsks(text: string): Ask[] {
     const inSentence = new Set<AskKind>();
     for (const ask of ASKS) {
       if ((ask.kind === "act" || ask.kind === "favour") && inSentence.size) continue; // a named ask explains it better
-      const verb = new RegExp(ask.verb.source, "gi").exec(asked);
-      if (!verb) continue;
-      // "Please do not share this code": a prohibition in the same clause governs the ask.
-      if (negated(asked, verb.index)) continue;
+      // "Please do not share this code": a prohibition in the same clause governs the ask. Every verb is
+      // tried, so "Don't tell anyone, just send me the code" still finds the second, real ask; and where the
+      // sentence has a prohibition, the object must follow the free verb in its own clause.
+      const hasProhibition = NEGATION_WORD.test(asked);
+      let scope: string | null = null;
+      for (const verb of asked.matchAll(new RegExp(ask.verb.source, "gi"))) {
+        if (negated(asked, verb.index ?? 0)) continue;
+        scope = hasProhibition ? clauseFrom(asked, verb.index ?? 0) : asked;
+        break;
+      }
+      if (scope === null) continue;
       if (ask.kind === "contact" && SAFE_CALLBACK.test(asked)) continue;
-      const object = ask.object.test(asked) || (ask.kind === "money" && OWED.test(before) && FOLLOW_UP.test(asked));
+      if (ask.kind === "code" && WIFI.test(asked)) continue;
+      // The access object may name "the app I sent you", which the self-action filter blanks out.
+      const objectText = ask.kind === "access" ? (hasProhibition ? clauseFrom(sentence, 0) : sentence) : scope;
+      const object = ask.object.test(objectText) || (ask.kind === "money" && OWED.test(before) && FOLLOW_UP.test(scope));
       if (!object) continue;
       inSentence.add(ask.kind);
       if (!found.some((f) => f.kind === ask.kind)) found.push({ kind: ask.kind, start, end: start + sentence.length });
