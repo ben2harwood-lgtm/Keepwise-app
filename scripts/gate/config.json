@@ -18,7 +18,9 @@
   "dynamicSamples": {
     "/checkout/[tier]": ["/checkout/system"],
     "/apps/[slug]": ["/apps/roblox", "/apps/whatsapp"],
-    "/guides/[slug]": ["/guides/first-iphone", "/guides/first-android", "/guides/hi-mum-texts", "/guides/parcel-texts", "/guides/ai-and-schoolwork"],
+    "/guides/[slug]": ["/guides/first-iphone", "/guides/first-android", "/guides/hi-mum-texts", "/guides/parcel-texts", "/guides/ai-and-schoolwork", "/guides/roblox-chat-and-spending", "/guides/whatsapp-settings", "/guides/snapchat-family-center", "/guides/youtube-settings"],
+    "/course/[session]": ["/course/ai-writes-it-doesnt-know", "/course/a-source-can-exist", "/course/what-never-goes-in", "/course/ai-and-schoolwork", "/course/real-changed-or-cant-tell-yet", "/course/who-posted-it-first", "/course/the-code-on-your-phone", "/course/when-you-cant-tell", "/course/our-family-plan"],
+    "/course/[session]/paper": ["/course/ai-writes-it-doesnt-know/paper", "/course/a-source-can-exist/paper", "/course/what-never-goes-in/paper", "/course/ai-and-schoolwork/paper", "/course/real-changed-or-cant-tell-yet/paper", "/course/who-posted-it-first/paper", "/course/the-code-on-your-phone/paper", "/course/when-you-cant-tell/paper", "/course/our-family-plan/paper"],
     "/library/age/[band]": ["/library/age/11-12"],
     "/library/courses/[slug]": ["/library/courses/their-first-phone"],
     "/library/platforms/[slug]": ["/library/platforms/roblox"],
