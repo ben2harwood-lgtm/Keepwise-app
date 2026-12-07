@@ -52,8 +52,8 @@ good use."
 **Decide first:** for each, send it · change it first · don't send it.
 
 **The trail.** Reveal per card: 1 shares other people's words without asking them; change it to "how do I ask a friend
-if they're upset with me?". 2 can be asked without names or the school, and if something a teacher did worried you, tell a trusted adult: that's not a chatbot job. 3 is a face plus a uniform: skip it or use a
-photo with no school details, and check the app's settings. 4 is fine.
+if they're upset with me?". 2 can be asked without names or the school, and if something a teacher did worried you, tell a trusted adult: that's not a chatbot job. 3 is a face plus a uniform: skip it and make a
+made-up avatar from a description instead ("a girl with curly hair and a green hoodie"), with no photo at all. 4 is fine.
 
 **Name the move:** "Ask yourself: does the AI need this to help me? Usually it doesn't. Other people's names, photos and
 messages aren't ours to share."
@@ -65,13 +65,27 @@ Reveal: "The ask is the tell again. Use a nickname, skip the rest, and check wit
 
 ---
 
-## Route C: Hard cases (15 to 18)
+## Route C: Hard cases (15 to 18, teen leads, 20 minutes)
 
-As Route B, plus: a teen wants help with a personal statement and pastes their full CV with address, phone number and
-a reference's email. Reveal: strip contact details and other people's details; keep the parts the AI needs. Then the
-teen opens one AI app they use and finds, with the adult, where its history or training settings are.
+**Independent task (decide before any hint).** The teen wants AI help with a personal statement for college and has
+drafted this prompt (made up for practice):
+> "Improve my personal statement. I'm Jordan Ellis, 17, 14 Mill Lane, Hexley, phone 07700 900123. I've had anxiety since
+> my parents split up. My reference is Ms Okafor, okafor@hexleyschool.example. [statement pasted]"
 
-**Write it down (adds):** "The setting I checked, and what I chose: ____".
+**The teen's job:** rewrite the prompt so the AI can still help, and mark each removed item with why.
+
+| Item | Expected action | Why |
+| --- | --- | --- |
+| Name, address, phone | Remove | The AI doesn't need them to improve the writing |
+| Health and family details | Remove from the prompt; decide separately whether they belong in the statement at all | Sensitive, and it's your choice who knows |
+| Reference's name and email | Remove | Someone else's details |
+| The statement text | Keep, with names and places swapped for placeholders | This is what the AI needs |
+
+**Settings, on a sample screen.** Using a sample settings screen (not the teen's own app), find where chat history and
+"use my chats to improve the service" would be switched. The teen can skip this, and checks their own app later only if
+they want to, alone or with an adult they choose.
+
+**Write it down (adds):** "Before I paste anything into AI, I take out ____".
 
 ## Notes for reviewers
 

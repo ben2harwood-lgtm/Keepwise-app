@@ -58,13 +58,19 @@ deadline (1 hour), link from inside the message. Check in the game itself.
 
 ---
 
-## Route C: Hard cases (15 to 18)
+## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
 
-As Route B, plus: a job offer for "easy money": "Receive payments into your account and send them on; keep 10%."
-Reveal: the ask is the use of your bank account. "This is money muling. It can lead to a criminal record and a closed
-bank account. If you've already said yes, tell an adult or your bank now. Asking for help is the right move." (Facts to be checked against a dated official source before publishing.)
-Calibration case: a message from the teen's own bank app (inside the app, not a text) about a card payment they did
-make. Reveal: inside the real app is the right channel.
+**Independent task (decide before any hint).** Four messages. For each: write the ask in one sentence, then choose
+what to do and where to check.
+
+| Message | The ask | Expected | Where to check |
+| --- | --- | --- | --- |
+| "Earn £300 a week. Receive payments into your account and send them on; keep 10%." | Use of your bank account | Don't reply; if you already said yes, tell an adult or your bank now | Nowhere: this is money muling. It can lead to a criminal record and a closed bank account (to be checked against a dated official source before publishing) |
+| "Your account will be banned in 1 hour. Log in here to appeal." | Log in through their link | Leave it | Inside the game or app itself |
+| "Your parcel is held. Pay a £1.49 redelivery fee within 12 hours." | Pay | Leave it | The courier's own app, with the shop's tracking number |
+| A notification inside your bank's own app about a card payment you did make | Nothing | Genuine | It's already in the real app |
+
+**Coach the adult:** the teen shows the adult where the real delivery and bank apps are on the adult's phone.
 
 **Write it down (adds):** "If money has already moved, I call ____ first." (Expected: the bank, on the number on the
 card, or 159 where the bank takes part.)

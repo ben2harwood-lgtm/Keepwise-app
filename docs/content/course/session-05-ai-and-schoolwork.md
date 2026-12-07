@@ -36,14 +36,15 @@ work. So the rule is: try first, then ask the helper to explain, then do it ours
 
 **The case.** Five "rooms" where a teen wants to use AI to rewrite a paragraph:
 1. Revision practice nobody will mark.
-2. Homework the teacher said may use AI for ideas.
+2. Homework where the teacher said AI may be used for ideas.
 3. A marked assessment meant to show what you can do alone.
 4. A group project, where others' work is affected.
 5. Their own story, for fun.
 
 **Decide first:** for each room: yes · yes, and say what the tool did · ask first · no.
 
-**Reveal:** 1 and 5 yes; 2 yes, saying what it did; 3 no, unless the teacher says otherwise; 4 ask the group first.
+**Reveal:** 1 and 5 yes; 2 ask first: "Your teacher allowed ideas. Rewriting a paragraph is more than ideas, so ask
+before using AI to rewrite"; 3 no, unless the teacher says otherwise; 4 ask the group first.
 "Same action, different room, different rule."
 
 **Name the move:** "Find out the rule from the person in charge. Ask: 'For this task, may I use AI to do this one
@@ -59,18 +60,28 @@ the learning happened.
 
 ---
 
-## Route C: Hard cases (15 to 18)
+## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
 
-As Route B, then coursework (non-examination assessment, NEA) under JCQ rules (GCSE, A level and other JCQ qualifications):
+**The rules (coursework, also called non-examination assessment or NEA, under JCQ for GCSE, A level and other JCQ
+qualifications):**
 - Work submitted for assessment must be the student's own.
 - Where AI use is allowed, students must say which parts came from AI, name the tool and when it was used, and keep
   their prompts and the AI's answers.
 - JCQ treats AI misuse as malpractice; penalties can include losing marks or disqualification.
 - In Scotland, check your school's and exam body's rules.
 
-**Case:** "I'll write your coursework for you, £40, no one will know." Reveal: one tell, the ask, and a malpractice risk.
-**Case (calibration):** the teacher has said AI may be used to generate practice questions for revision. Reveal: fine,
-note it if asked.
+**Independent task (decide before any hint).** Four situations; for each the teen picks: fine · fine, and record it ·
+ask the teacher first · don't.
+
+| Situation | Expected | Why |
+| --- | --- | --- |
+| Using AI to make practice questions for revision, which the teacher has said is fine | Fine | Practice, allowed by the person in charge |
+| Asking AI to suggest a structure for coursework, where the teacher hasn't said anything about AI | Ask the teacher first | Assessed work; no permission yet |
+| The teacher allowed AI for research; you used it to find sources for coursework | Fine, and record it | Name the tool and date, keep prompts and answers |
+| "I'll write your coursework for you, £40, no one will know" | Don't | The work must be yours; it's malpractice |
+
+**Coach the adult:** the teen tells the adult what the school's rule is, or what question they'll ask the teacher
+tomorrow: "For [this task], may I use AI to [this one thing]?"
 
 **Write it down (adds):** "For coursework I will ____ before using AI, and I'll keep ____."
 

@@ -25,3 +25,36 @@ Age routes: A Together (8 to 11, co-play), B Alongside (12 to 14), C Hard cases 
 "wait", "check somewhere else", with no scores. Routes may reword the three answers for the age group; each maps to one of the three. Source material: Own Mind / Workings AI Learning Lab in
 `ben2harwood-lgtm/next-gen-learning-platform` (branch `integration/own-mind-reconciled-2026-08-21`) and the academy
 tracks in `content/academy/`.
+
+## For the adult running a session
+
+Read this once before session 1. It's shown again, briefly, at the start of every session.
+
+- **Anyone can stop or skip at any time.** Every case has a skip button and "We'll stop here" is always fine.
+- **If your child tells you something worrying** (about a person, a message, an image, or how they feel), say:
+  "Thank you for telling me. We can stop. Let's find someone who can help." Then stop the session. Don't ask for
+  details, don't ask to see images, and don't forward anything. Go to the [emergency signpost](/emergency) together
+  for the right service. You don't need to have the answer.
+- **Children need a trusted adult outside the home too.** Every route asks the child to name one: a teacher, a
+  relative, a family friend, or Childline (0800 1111, checked 7 Dec 2026 against childline.org.uk before publishing).
+  Don't ask who they chose if they'd rather not say.
+- **Some answers are private.** The family check word, the "who we ask" list and anything your child says about
+  worries are never saved to the shared progress view (see Progress and privacy below).
+- **Mistakes are part of it.** If your child chooses the risky option, use the retry; never tease or score.
+
+## Progress and privacy (requirements for the course player, Tier 2)
+
+The progress path and certificate are built by the course player, a separate Tier 2 job with a Codex review and the
+KW152 children's privacy assessment. These are the content team's requirements for it:
+
+1. **Progress shows only which sessions are done.** Ten steps, ticked when the family finishes. No scores, first
+   choices, times, streaks or rankings in the shared view.
+2. **Secrets and disclosures never enter progress or any record.** The check word is spoken only. Free-text fields
+   ("who we ask", worries) stay on the device and are never synced, sent to KeepWise, or used in analytics.
+3. **Show the child who can see a routine before it's saved:** "This will be on the family plan. [Names] can see it."
+   with an option to keep it on paper only.
+4. **The certificate is made on the device.** The names typed on it are not sent to KeepWise. This claim must be
+   verified against the built data flow, including analytics and error logging, before the certificate copy says it.
+   Until then the copy says nothing about where names go.
+5. **The 4-week rehearsal reminder is opt-in**, and the family chooses how it arrives.
+6. **Measurement data is separate and anonymous** (see `assessment.md`): only with consent, never linked to names.

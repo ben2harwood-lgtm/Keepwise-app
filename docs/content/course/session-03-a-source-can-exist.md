@@ -61,13 +61,30 @@ trained dog learned the names of over 1,000 toys." Reveal: narrow it to one trai
 
 ---
 
-## Route C: Hard cases (15 to 18)
+## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
 
-As Route B, then a coursework paragraph with three references. The teen rebuilds the paragraph: keep what's backed,
-narrow what's overstated, drop the reference that doesn't support anything, and write one sentence they could say to a
-teacher who asks "where's this from?"
+**Independent task (decide before any hint).** A coursework paragraph an AI drafted, with three references (all made up
+for practice):
+> "School uniform improves exam results [1]. A 2019 survey found most parents support uniform [2]. Uniform also reduces
+> bullying, according to Ofsted [3]."
+- [1] A summary of a study: "Pupils at schools that introduced uniform reported feeling more part of the school. Exam
+  results were not measured."
+- [2] A survey page: "Of 1,200 parents asked, 61% said they preferred their child's school to have a uniform."
+- [3] A news article about a school's Ofsted report that mentions the school's uniform and, separately, its anti-bullying
+  work, without linking them.
 
-**Write it down (adds):** "My check before a reference goes in my coursework: ____".
+**The teen's job:** rule on each reference (backs it · backs a narrower claim · doesn't back it), then rewrite the
+paragraph using only what the sources carry.
+
+| Claim | Expected ruling | Narrowed or dropped |
+| --- | --- | --- |
+| Uniform improves exam results [1] | Backs a narrower claim | "In one study, pupils reported feeling more part of the school after uniform was introduced." Results weren't measured |
+| Most parents support uniform [2] | Backs a narrower claim | "In one survey of 1,200 parents, 61% preferred uniform." (The year isn't given, so drop "2019") |
+| Uniform reduces bullying, per Ofsted [3] | Doesn't back it | Drop: the article mentions both but never links them |
+
+**Coach the adult:** the teen explains to the adult, in one sentence each, why [3] doesn't count.
+
+**Write it down:** "My check before a reference goes in my coursework: ____".
 
 **Tonight, off-screen (all routes):** open one link someone shared with you this week and find the sentence that backs it, or doesn't.
 

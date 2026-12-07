@@ -64,11 +64,20 @@ Defence line the teen writes: "It looked ____, but the trail showed ____, so I d
 
 ---
 
-## Route C: Hard cases (15 to 18)
+## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
 
-As Route B, plus: an audio clip transcript of a politician "admitting" something, shared by an account created this
-week, with a news outlet's logo pasted on. The teen checks whether that outlet's own site or account has it.
-Reveal: a logo can be pasted on; the outlet's own channel is the check.
+**Independent task (decide before any hint).** Three posts, each with a "trail" the teen can open (first post, other
+places it appears, who carries it). The teen rules: share · hold · it's genuine, and writes the line "It looked ____,
+but the trail showed ____, so I decided ____."
+
+| Post | Trail the teen can open | Expected | Why |
+| --- | --- | --- | --- |
+| Transcript of a politician "admitting" a scandal, from an account made this week, with a news outlet's logo pasted on | The outlet's own site and account don't have it | Hold | A logo can be pasted on; the outlet's own channel is the check |
+| A shaky phone video of a flood in a (made-up) town, with odd colours | The town council's account and a local paper posted the same video with the filmer's name, today | Genuine | It looked odd, but two independent sources carry it |
+| An "official" image announcing free train travel this weekend | Nothing on the train company's site | Hold | No trustworthy first source |
+
+**Coach the adult:** the adult picks one surprising post from their own feed (optional), and the teen walks them through
+the trail.
 
 **Write it down (adds):** "The two places I check before I believe a clip: ____".
 

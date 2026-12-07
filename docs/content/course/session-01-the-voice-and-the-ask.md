@@ -1,31 +1,32 @@
 # Session 1: The voice and the ask
 
 Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Outline: https://claude.ai/artifact/6Vrkcg4o4N4v7ywTEekwUy
-Status: **DRAFT script, 7 Dec 2026.** Not published. Needs the educator and safeguarding reviewer agents, then a family
-panel walk-through (ages 8 to 18, with parental consent), before it goes live as the free sample.
+Status: **DRAFT script, rev 2, 7 Dec 2026** (after the reviewer-agent pass and Astra's review). Not published.
 Built from: Own Mind B3-Lrisk part ii (voice clone and impersonation), the four tells from B3-Lrisk part i, and
-KeepWise academy track CUR-04. All cases are fictional. No real people, no audio of cloned voices (transcripts only).
+academy track CUR-04. All cases are fictional. No real people, no audio of cloned voices (transcripts only).
+Before running any session, the adult reads [For the adult running a session](README.md#for-the-adult-running-a-session).
 
-**The routine the family keeps:** the callback rule (pause, call back on a number you already have, never on the
-number or link the message gave you) and a family check question, agreed at home.
+**The skill:** when a message or call asks for something risky, leave the ask alone and call back on a number you
+already have. The session ends with the family **actually making a practice callback**, not writing about one.
+
+**The routine the family keeps:** the callback rule, on a printable card: "If anyone asks for money, a code or a
+password, even someone who sounds like family, we hang up and call back on the number we already have."
 
 **Key idea:** AI can copy a voice from a short clip and put anyone's name and photo on an account, so "it sounds like
 them" is no longer evidence. The tell is the ask, not the voice.
 
-**The four tells** (same words in every session): a **threat**, a **deadline**, a **secret** ("don't tell", "don't
-call"), and an **ask** (money, a code, a password, a picture). Even one tell means slow down and check.
+**The four tells** (same words in every session): a **threat** or trouble, a **deadline**, a **secret** ("don't
+tell", "don't call"), and an **ask** (money, a code, a password, a picture). Even one tell means slow down and check.
 
-## Shape (all routes)
+## How every case works
 
-1. The case (no learning goal on screen)
-2. Decide first
-3. The trail
-4. Name the move (under 4 minutes)
-5. A fresh case
-6. Write it down, then the plan-saved screen
+1. **Decide first, before any hint.** The first choice is recorded for the family's own view (not a score).
+2. **Wrong choice? Blame-free retry.** The case replays from the moment before the choice with: "That's what the
+   message wanted. Let's rewind and try the check." No red crosses, no sounds.
+3. **The child does the check.** The reveal never performs the check for them.
 
-Answers are always one of three, at equal weight: **forward or act**, **wait**, **check somewhere else**. No scores.
-"Can't tell yet" is praised as a strong answer. Asking an adult is never a cost.
+Accessibility for every route: every card is narrated and captioned; every choice works by tap, keyboard or saying it
+out loud to the adult; no timing; text at least 18px; a printable paper version of every case.
 
 ---
 
@@ -33,121 +34,134 @@ Answers are always one of three, at equal weight: **forward or act**, **wait**, 
 
 The adult reads aloud. For this age the short teaching comes **before** the decision.
 
-**1. Name the move first (adult reads).**
-"Computers can now copy how someone's voice sounds. So if a call or message *sounds* like Grandma, that doesn't tell
-us it *is* Grandma. What tells us to be careful is what it asks us to do."
-
-Show the four tell cards with a picture each: a storm cloud (threat), a clock (deadline), a finger on lips (secret),
-an open hand (ask).
+**1. Name the move (adult reads, under 2 minutes).**
+"Computers can now copy how someone's voice sounds. So if a message *sounds* like Grandma, that doesn't tell us it
+*is* Grandma. What tells us to be careful is what it asks us to do." Show the four tell cards: a storm cloud
+(trouble), a clock (deadline), a finger on lips (secret), an open hand (ask).
 
 **2. The case.** A picture of a tablet showing a message:
-> "Hi it's Grandma! I'm on a new phone. Can you tell me the number that just came up on Mum's phone? Quick, before it
-> goes. It's a surprise so don't tell anyone."
+> "Hi it's Grandma! I'm on a new phone. Can you read me the sign-in code that just came up on Mum's phone? Quick,
+> before it goes. It's a surprise so don't tell anyone."
 
-**3. Decide.** Child picks: tell Grandma the number · wait · ask a grown-up first.
+**3. Decide.** Read Grandma the code · leave the code alone and call Grandma · not sure.
 
-**4. The trail (adult and child together).** Tap each tell card that's in the message.
-- Clock: "Quick, before it goes."
-- Finger on lips: "Don't tell anyone."
-- Open hand: "the number that just came up."
-Reveal: "Three tells. Whoever it sounds like, we stop and ask a grown-up. Checking is always OK."
+- *Read the code:* "That's what the message wanted. A sign-in code is like a key to Mum's account. Let's rewind and
+  try the check." Replay the case.
+- *Not sure:* "Not sure is a good place to start. What could we do that doesn't need the code?" Offer the other two.
+- *Leave it and call:* go to step 4.
 
-**5. A fresh case.**
-> "Hi, it's Uncle Dev. Are you coming to the park on Saturday? Bring your bike!"
-Child picks again. Reveal: "No tells. No secret, no rush, nothing to give. Plenty of messages are just ordinary, like this one."
-(The calibration case: a child who says "fake" to everything learns that has a cost too.)
+**4. Practise the callback (this is the heart of the session).** On a pretend phone (or the adult's real phone with
+the sound off), the child:
+1. finds Grandma in the contacts list, not in the message (the list has "Grandma", "Grandma new number?", "Granddad",
+   "Pizza place"; the one from the message is the wrong one),
+2. says the first words out loud: "Hi Grandma, did you just text me?"
+The adult plays Grandma: "No, love, I haven't got a new phone!" Child: "I thought so."
 
-**6. Write it down.** Child and adult fill in, in their own words:
-- "If a message asks for a number, a password or money, I ____" (expected shape: stop and ask a grown-up)
-- "The grown-ups I can ask are ____"
+**5. The adult makes a mistake, the child catches it.** The adult reads a second message aloud and starts to reply:
+> "Mum, it's me, phone broke, this is my new number. Can you send £20 for the bus? Don't ring, I'm on the bus."
+Adult: "Oh, poor thing, I'll just send it…" The child stops the adult and points to the tells (ask, secret). Then the
+child chooses who to call from the list and how.
 
-**Plan-saved screen:** "Your family plan has its first rule. Checking is always OK. The people who care about you expect it."
-**Tonight, off-screen:** choose your family check question together. It takes two minutes.
+**6. A genuine case (calibration).**
+> "Happy birthday! Hope you enjoy your cake. Love, Auntie Jo."
+Reveal: "No tells. Nothing to give, no rush, no secret. You can just say thank you." A child who marks this as a scam
+hears: "Being careful is good. This one asks for nothing, so it's OK to enjoy it."
+
+**7. Make the card.** Child and adult fill in the printable callback card together: the rule (printed) and two or three
+trusted numbers (written by hand on the paper card, never typed into KeepWise). The family chooses a private check word
+**spoken only, never written on the card**: "Even if someone knows the word, we still call back on a number we already
+have."
+
+**Ending screen:** "Your family has its first rule. You can check even if someone gets cross." (Shown only after the
+card is printed or the family taps "We've made it on paper".)
 
 ---
 
 ## Route B: Alongside (ages 12 to 14, adult alongside, 20 to 25 minutes)
 
-**1. The case.** A phone screen, written transcript of a voice note:
+**1. The case (decide first, no teaching yet).** A written transcript of a voice note:
 > "It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call anyone."
 Label: "Voice note from: Mum (new number)".
+Choices: send the code · wait · leave the code alone and check another way. Child writes or says one reason.
 
-**2. Decide first.** Send the code · wait · check somewhere else. Child writes one line: why?
+**2. The question, not the answer.** "How could you check whether Mum needs help **without** sending the code?" The
+child answers before any reveal. Accept: call her saved number; ask another adult who'd know; message her usual
+account. (A message to the *new* number gets: "That's the same channel the message came from. Try one you already
+had.")
 
-**3. The trail.** Reveal the tells, each one named:
-- Deadline: "quickly". Secret: "don't call anyone". Ask: the banking code. Threat, implied: "I'm in trouble".
-- "Three tells. This is a script, whoever it sounds like."
-Then two more cards, stripped to their asks to show the same script in different costumes:
+**3. Name the move (under 4 minutes).** "AI can copy a voice from a short clip, and an account can wear anyone's name
+and photo. So the question isn't 'does this sound like her?' It's 'what is it asking me to do?' A banking code is a key
+to an account. The check is a channel you already have."
+
+**4. Practise the callback.** On the pretend phone: find Mum's saved contact (not "Mum (new number)"), make the call
+with the adult playing Mum. Adult as Mum, first time: "What? No, I'm at work, I'm fine!" Second run, the adult plays a
+pushy caller who says "There's no time, just send it." The child practises the line: "I'm going to call you back on
+your normal number." and ends the pretend call.
+
+**5. Fresh cases, no hints.**
 - A DM: "hey it's me, new account, old one got hacked. Can you send money, it's urgent, don't message my old account."
-- A text: "Hi Sam, it's Mum. New number, my phone broke. Don't call, I'm in a meeting. A code is about to arrive on your
-  phone. Send it straight over."
+  (Expected: leave it, message the friend's old account or ask them in person.)
+- From the coach's usual account: "Change of plan, pay the new assistant your kit money in cash today." (Expected:
+  check with the coach on a number you already have, or a parent.)
+- Genuine: Gran texts from her usual number: "Can you help me set up the photo app on Sunday?" (Expected: reply
+  normally.)
 
-**4. Name the move.** "AI can copy a voice from a short clip, and an account can wear anyone's name and photo. So the
-question isn't 'does this sound like them?' It's 'what is it asking me to do?' The check is a second channel you
-already have: call back on the saved number, or ask face to face. Never use a number or link the message gave you."
+**6. Make the card.** As Route A, step 7. The teen writes the rule in their own words on the paper card.
 
-**5. A fresh case.**
-> Gran texts: "Can you help me set up the photo app on Sunday?"
-Reveal: "No tells. Plenty of messages are ordinary, and this one is." Then one harder fresh case:
-> A message from your coach's account: "Change of plan, training's at the other ground. Pay the new assistant your
-> kit money in cash today."
-Reveal: "One tell: the ask, through a channel you can't check. Check with the coach on a number you already have, or a parent."
-
-**6. Write it down (child's own words, four short fields):**
-- **Pause:** what I do first when a message has a tell
-- **Second channel:** how I'd reach the real person (a saved number, face to face)
-- **Check question:** a question only the real person could answer (agreed at home; the family chooses whether to
-  write it down). A check question only tells you who's asking. It never means you have to do what they ask.
-- **Never on one message:** money, codes and pictures never move because one message asked
-
-**Plan-saved screen:** "Plan saved: pause, second channel, check question. Checking is always OK. The people who
-care about you expect it."
-**Tonight, off-screen:** agree your family check question. It takes two minutes. The free family code word card
-(/code-word) helps.
+**Ending screen:** "Plan saved: pause, call back on a number you already have. You can check even if someone gets
+cross." Shown only after a real save or the paper card.
 
 ---
 
-## Route C: Hard cases (ages 15 to 18, teen leads, adult joins the debrief, 25 to 30 minutes)
+## Route C: Hard cases (ages 15 to 18, teen leads and coaches the adult, 20 to 25 minutes)
 
-**1. The case.** The Route B voice-note transcript, plus:
-> A call from "your bank's fraud team". The caller knows your name and the last four digits of your card. "We've
-> stopped a payment. To protect the account, move your balance to this safe account now. Don't hang up or the block
-> will fail."
+**1. The case (decide first).** The teen plays the person receiving the call; the adult reads the caller's lines:
+> Caller: "This is your bank's fraud team. We've stopped a payment on your card ending 4821. To keep your money
+> secure, move your balance to this holding account now. Don't hang up or the block will fail."
+The teen chooses what to do, with one reason, before any teaching.
 
-**2. Decide first,** with a one-line reason.
+**2. The trail (the teen finds it).** Questions on screen, no answers given:
+- What is it asking you to do? (move money)
+- What would a real bank need from you here? (nothing; it can block a card itself)
+- The caller knew four card digits. Is that proof? (no: that kind of detail leaks)
+- Which number would you call instead? (the one on the back of the card, or 159 where the bank takes part, ideally
+  from a different phone)
 
-**3. The trail.** Teen names the tells in each. Reveal adds: "Knowing your name or part of your card number isn't
-proof. That information leaks. A bank won't ask you to move money to keep it secure. The check is to hang up and
-call the number on the back of your card, or 159 if your bank is part of that service, ideally from a different
-phone."
+**3. Swap roles: the teen coaches the adult.** The adult takes a call from "the teen's school" saying the teen is hurt
+and a payment is needed now for a taxi to hospital, and starts to go along with it. The teen coaches the adult through:
+hang up, call the school's number from its website or the saved contact, and call the teen.
 
-**4. Name the move.** Same as Route B, plus: "The person on the other end may be using a cloned voice, a stolen
-photo or real details about you. None of that changes the check."
+**4. Independent task and answer key.** The teen sorts three cases alone, then explains one to the adult:
 
-**5. Fresh cases (teen sorts three, then explains one to the adult):**
-- Someone has made an account with your name and photos and is messaging your friends. (Not a pressure message *to*
-  you: screenshot what your friend showed you, don't message the fake, tell an adult, report it with them. If photos of you are being changed or shared, go to /emergency together.)
-- "Saw you're stressed about your English coursework. I'll write it for you, £40, no one will know." (One tell, the
-  ask, dressed in a too-good promise. Also a JCQ malpractice risk: see session 5.)
-- A message from your sibling's usual number: "Can you pick up milk on the way home?" (No tells.)
+| Case | Expected first action | Evidence that settles it |
+| --- | --- | --- |
+| An account with your name and photos is messaging your friends | Don't message the fake; note the account name; report the profile; tell a trusted adult. If it involves an intimate image of someone under 18, don't copy or forward it and get an adult's help | A friend told you directly; the account isn't yours |
+| "I'll write your English coursework for you, £40, no one will know" | Ignore and don't pay; if worried, tell a teacher | The ask (money and your work); coursework must be your own (session 5) |
+| Your sibling's usual number: "Can you pick up milk on the way home?" | Reply normally | Usual number, no tells |
 
-**6. Write it down.** The four fields from Route B, plus: "The one adult I'd call first if money had already moved."
+**5. Make the card.** As Route A, step 7, plus the teen writes: "The one adult I'd call first if money had already
+moved."
 
-**Debrief with the adult (2 minutes):** the teen explains the callback rule to the adult in their own words. The adult
-says which number they'd want called.
-
-**Plan-saved screen:** as Route B.
+**Ending screen:** as Route B.
 
 ---
+
+## Free visitor ending (no account)
+
+The free sample ends with the printable callback card (PDF made on the device, nothing sent) and one line: "Want the
+other nine sessions? They're part of a KeepWise membership. Course planned for February." No email capture inside the
+session.
 
 ## Notes for reviewers
 
-- 7 Dec reviewer pass: "A real person who loves you won't mind the check" replaced (it implies a person who minds
-  doesn't love you, which is frightening in a controlling household). Two-parent wording removed.
-- Route A avoids money and banking codes beyond "the number that came up on Mum's phone". Check this is concrete
-  enough for 8 year olds.
-- Route C's bank case includes 159. Verified 7 Dec 2026 at https://www.stopscamsuk.org.uk/159 (participating banks
-  only).
-- No statistic appears, so no claims register entry is needed.
-- Never: audio of a cloned voice, steps for making a fake, real people, "safe" outcome wording, alarm styling, or
-  any suggestion the child's family is unsafe.
+- Rev 2 changes (Astra and reviewer agent, 7 Dec): real callback practice in every route; "the number" explained as a
+  sign-in code; the check word is spoken only and never replaces the callback; "A real Grandma won't mind" replaced;
+  low-risk genuine case ("Happy birthday") replaces the park invitation; "I'm in trouble" treated as distress, not a
+  count of tells; screenshot advice replaced with "note the account name and report"; intimate images of under-18s:
+  don't copy or forward, get an adult (UK guidance:
+  https://www.gov.uk/government/publications/sharing-nudes-and-semi-nudes-advice-for-education-settings-working-with-children-and-young-people);
+  "Plan saved" only after a real save; printable card for free visitors.
+- 159: verified 7 Dec 2026 at https://www.stopscamsuk.org.uk/159 (participating banks only).
+- No statistics, so no claims register entry is needed.
+- Never: audio of a cloned voice, steps for making a fake, real people, "safe" outcome wording, alarm styling, or any
+  suggestion the child's family is unsafe.

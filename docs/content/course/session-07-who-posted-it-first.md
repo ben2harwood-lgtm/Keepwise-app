@@ -48,13 +48,24 @@ also reported on its website. Reveal: fine to believe; still no need to forward.
 
 ---
 
-## Route C: Hard cases (15 to 18)
+## Route C: Hard cases (15 to 18, teen leads, 20 minutes)
 
-As Route B, plus a clip of a real interview with new subtitles that change what was said. The teen compares with the
-original source's own upload. Reveal: "Subtitles and captions are the easiest thing to change."
+**Independent task (decide before any hint).** A clip of a real-looking interview with subtitles saying a (made-up)
+head teacher "banned phones forever". Materials: the school's own upload of the full interview with its own captions;
+a search panel showing the clip's first appearance.
 
-**Write it down (adds):** "When I'm the one who shared something wrong, I ____." (Expected: delete, say so, share the
-correction.)
+The teen's job: find the first upload, compare what was said with the subtitles, and decide: share · correct · leave it.
+
+| Step | Expected |
+| --- | --- |
+| First upload | The school's own channel, two days earlier |
+| What was said | "Phones stay in lockers during lessons" |
+| Decision | Don't share the subtitled clip; if friends are sharing it, share the original or say what was really said |
+
+**Then the harder part:** the teen realises they shared a different wrong post last week (scripted). Expected: delete it,
+say so, share the correction. "Correcting yourself is what careful people do."
+
+**Write it down (adds):** "When I'm the one who shared something wrong, I ____."
 
 **Tonight, off-screen (all routes):** find the first upload of one video you've seen this week.
 

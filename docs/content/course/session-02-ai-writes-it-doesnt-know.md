@@ -33,8 +33,8 @@ And a bookshelf picture with about twenty book spines. "Sea Secrets Annual" isn'
 **Decide.** Put the fact on the class fact wall · wait · check it first.
 
 **The trail.** Child taps the sentence that really says the fact (Card 1). Then looks for "Sea Secrets Annual" on the
-shelf, and can't find it.
-Reveal: "The fact is true! The aquarium sheet says so. But the book the chatbot named doesn't exist. Card 2 is about an
+shelf, and doesn't find it there.
+Reveal: "The fact is true! The aquarium sheet says so. But we haven't found the book the chatbot named, so we can't use it as our source. Card 2 is about an
 octopus but doesn't say anything about hearts. So we keep the fact and use the real source."
 
 **Fresh case.**
@@ -66,6 +66,7 @@ Source pack:
 - Apollo: the source contradicts it (July 16 launch; July 20 is the Moon landing). Strike or correct.
 - Eiffel: the source supports it. Keep, with the footnote.
 - Diary: nothing reaches it. Hold, don't invent a source.
+The child does each ruling before the reveal; the reveal shows only which source line they used.
 A pushback card: "Apollo 11 is famous for July 20, so the launch date might be July 20."
 Reveal: "Famous isn't the same as right. July 20 is when they landed."
 
@@ -74,8 +75,9 @@ what a source backs, a correction for what a source contradicts, and 'not checke
 
 **Fresh case.** An AI summary: "The Great Fire of London started in 1666 in a bakery on Pudding Lane and destroyed
 St Paul's Cathedral, which was rebuilt by Isaac Newton." Source card from a museum: "Old St Paul's was destroyed in
-the fire. The new cathedral was designed by Sir Christopher Wren." Reveal: keep the date, bakery and St Paul's; correct
-the architect.
+the fire. The new cathedral was designed by Sir Christopher Wren." Reveal: the museum card backs "St Paul's was
+destroyed" and corrects the architect (Wren, not Newton). The date and the bakery aren't on the card, so they stay
+"not checked yet" until we find them somewhere we trust.
 
 **Write it down:** "When an AI gives me a fact for school, I ____ before I use it" · "If I can't find it anywhere, I
 ____".
@@ -85,17 +87,29 @@ ____".
 
 ---
 
-## Route C: Hard cases (15 to 18)
+## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
 
-As Route B, then one harder case: an AI answer for an essay that cites "Smith and Patel (2021), Journal of Teen
-Studies". The teen searches the library catalogue card provided: the journal exists, the article doesn't. Reveal:
-"A real journal name doesn't make a real article. Never cite anything you haven't opened yourself."
+**Independent task (decide before any hint).** An AI answer for an essay on social media and sleep:
+> "Teenagers who use phones after 10pm sleep two hours less (Smith and Patel, 2021, Journal of Teen Studies). The NHS
+> recommends 8 to 10 hours for teenagers. Blue light is the main cause of poor sleep in teens."
+Materials the teen can search: a mock library catalogue (the journal exists; no Smith and Patel 2021 article in it), and
+a mock health page that says only "Teenagers need plenty of sleep; a regular bedtime and screens out of the bedroom can
+help." (made up for practice).
 
-Debrief with the adult: the teen shows the adult how they'd check one AI-provided reference in under two minutes.
+**The teen's job:** for each sentence choose keep with a source · correct · hold as "not verified", and write the
+sentence they'd actually put in the essay.
 
-**Write it down (adds):** "My rule for citations from AI: ____".
+| Sentence | Expected ruling | Why (evidence the teen can see) |
+| --- | --- | --- |
+| "Sleep two hours less (Smith and Patel 2021)" | Hold, and don't cite | The journal exists but the article isn't in it. We haven't verified it, so we don't use it |
+| "The NHS recommends 8 to 10 hours" | Hold until checked on the real NHS page | The practice page doesn't say it; a figure needs the source in front of you |
+| "Blue light is the main cause" | Hold | Nothing provided supports "main cause" |
+| Teen's own sentence | e.g. "Guidance suggests a regular bedtime and keeping screens out of the bedroom." | Backed by the page provided |
 
----
+**Coach the adult:** the teen shows the adult how to check one AI-provided reference in under two minutes, on the
+adult's own example if they have one.
+
+**Write it down:** "My rule for citations from AI: ____".
 
 ## Notes for reviewers
 
