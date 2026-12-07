@@ -2448,6 +2448,21 @@ a.kw-home-area__link:hover {
   font-weight: 700;
 }
 
+.kw-home-more {
+  margin: var(--kw-space-5) 0 0;
+  font-size: var(--kw-text-body);
+  font-weight: 650;
+}
+
+.kw-home-more a {
+  color: var(--kw-color-accent);
+  text-decoration: none;
+}
+
+.kw-home-more a:hover {
+  text-decoration: underline;
+}
+
 /* ---------- The callback band ---------- */
 
 .kw-home-band {

@@ -6,7 +6,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { BuyBox } from "../components/BuyBox";
 import { brand } from "../lib/brand";
 import { offer } from "../lib/offer";
-import { salesShown } from "../lib/release";
+import { isFreeSitePath, salesShown } from "../lib/release";
 
 /*
  * Home: the front door, "family safety for the AI age" (plan of record: "KeepWise Ultimate: the 10/10 product").
@@ -72,17 +72,21 @@ const pillars: { n: string; title: string; body: string; items: [string, Status]
   },
 ];
 
-/** The nine areas ("Everything KeepWise covers"). A tile links only where a free page already exists. */
-const areas: { title: string; body: string; icon: keyof typeof icons; href?: string }[] = [
-  { title: "Scams, fraud and money", body: "“Hi Mum” texts, parcel scams, money mules, crypto and investment scams, in-game spending.", icon: "coin", href: "/code-word" },
-  { title: "AI", body: "Homework rules, chatbots and AI companions, image apps, deepfakes, questioning what AI tells you.", icon: "spark", href: "/family-pact" },
-  { title: "Apps, games and social media", body: "Roblox, Minecraft, Fortnite, TikTok, WhatsApp, YouTube, Discord and more: settings and what to talk about.", icon: "grid" },
-  { title: "Devices and home network", body: "Phones, tablets, consoles, school laptops, the router and parental controls.", icon: "device", href: "/checklist" },
-  { title: "Screen time, sleep and wellbeing", body: "Healthy habits, bedtime agreements, room-by-room rules and “is this normal?”", icon: "moon" },
-  { title: "Privacy and digital footprint", body: "What a photo gives away, who can see a profile, cleaning up old posts.", icon: "eye" },
-  { title: "Online harms", body: "Bullying, grooming, pressure to share images and harmful content, with what to say and who to call.", icon: "shield" },
-  { title: "Growing up online", body: "Age-by-age guidance from 5 to 18, independence step by step, conversation guides.", icon: "steps" },
-  { title: "When something happens", body: "The first hour after a scam, a hacked account, a lost phone or a worrying contact.", icon: "life", href: "/first-hour" },
+/**
+ * The nine areas ("Everything KeepWise covers"), in the order of lib/topics/areas.ts. Each tile opens its
+ * /topics page. On the free-only R0 site those pages are not served, so a tile falls back to the free tool
+ * for that area (`free`), or to no link.
+ */
+const areas: { slug: string; title: string; body: string; icon: keyof typeof icons; free?: string }[] = [
+  { slug: "scams-and-money", title: "Scams, fraud and money", body: "“Hi Mum” texts, parcel scams, money mules, crypto and investment scams, in-game spending.", icon: "coin", free: "/code-word" },
+  { slug: "ai", title: "AI", body: "Homework rules, chatbots and AI companions, image apps, deepfakes, questioning what AI tells you.", icon: "spark", free: "/family-pact" },
+  { slug: "apps-games-and-social", title: "Apps, games and social media", body: "Roblox, Minecraft, Fortnite, TikTok, WhatsApp, YouTube, Discord and more: settings and what to talk about.", icon: "grid" },
+  { slug: "devices-and-home", title: "Devices and home network", body: "Phones, tablets, consoles, school laptops, the router and parental controls.", icon: "device", free: "/checklist" },
+  { slug: "screen-time-and-wellbeing", title: "Screen time, sleep and wellbeing", body: "Healthy habits, bedtime agreements, room-by-room rules and “is this normal?”", icon: "moon" },
+  { slug: "privacy-and-footprint", title: "Privacy and digital footprint", body: "What a photo gives away, who can see a profile, cleaning up old posts.", icon: "eye" },
+  { slug: "online-harms", title: "Online harms", body: "Bullying, grooming, pressure to share images and harmful content, with what to say and who to call.", icon: "shield" },
+  { slug: "growing-up-online", title: "Growing up online", body: "Age-by-age guidance from 5 to 18, independence step by step, conversation guides.", icon: "steps" },
+  { slug: "when-something-happens", title: "When something happens", body: "The first hour after a scam, a hacked account, a lost phone or a worrying contact.", icon: "life", free: "/first-hour" },
 ];
 
 const icons = {
@@ -139,6 +143,12 @@ function FakeTextExample() {
   );
 }
 
+/** A link target only if this deployment serves it (R0 serves the free pages alone). */
+function served(path: string | undefined, sales: boolean): string | undefined {
+  if (!path) return undefined;
+  return sales || isFreeSitePath(path) ? path : undefined;
+}
+
 export default function HomePage() {
   const sales = salesShown();
   return (
@@ -171,7 +181,7 @@ export default function HomePage() {
             <h2 id="kw-doors-title" className="kw-home-kicker">Start where you are</h2>
             <div className="kw-home-doors">
               {doors.map((d) => (
-                <Link key={d.label} href={d.href} className={`kw-home-door kw-home-door--${d.tone}`}>
+                <Link key={d.label} href={d.href} prefetch={false} className={`kw-home-door kw-home-door--${d.tone}`}>
                   <span className="kw-home-door__label">{d.label}</span>
                   <span className="kw-home-door__title">{d.title}</span>
                   <span className="kw-home-door__body">{d.body}</span>
@@ -224,21 +234,27 @@ export default function HomePage() {
             </div>
             <ul className="kw-home-areas">
               {areas.map((a) => {
+                const href = served(`/topics/${a.slug}`, sales) ?? served(a.free, sales);
                 const inner = (
                   <>
                     <Icon name={a.icon} />
                     <span className="kw-home-area__title">{a.title}</span>
                     <span className="kw-home-area__body">{a.body}</span>
-                    {a.href && <span className="kw-home-area__go" aria-hidden="true">→</span>}
+                    {href && <span className="kw-home-area__go" aria-hidden="true">→</span>}
                   </>
                 );
                 return (
                   <li key={a.title} className="kw-home-area">
-                    {a.href ? <Link href={a.href} className="kw-home-area__link">{inner}</Link> : <div className="kw-home-area__link">{inner}</div>}
+                    {href ? <Link href={href} prefetch={false} className="kw-home-area__link">{inner}</Link> : <div className="kw-home-area__link">{inner}</div>}
                   </li>
                 );
               })}
             </ul>
+            {served("/everything-we-cover", sales) && (
+              <p className="kw-home-more">
+                <Link href="/everything-we-cover" prefetch={false}>Everything we cover, A to Z <span aria-hidden="true">→</span></Link>
+              </p>
+            )}
           </div>
         </section>
 
@@ -253,7 +269,7 @@ export default function HomePage() {
               Even if the voice sounds right. Even if they know the family code word. A real person will understand.
             </p>
             <p className="kw-home-band__actions">
-              <Link className="button kw-home-band__button" href="/code-word">Make your family&apos;s callback card, free</Link>
+              <Link className="button kw-home-band__button" href="/code-word" prefetch={false}>Make your family&apos;s callback card, free</Link>
             </p>
           </div>
         </section>
