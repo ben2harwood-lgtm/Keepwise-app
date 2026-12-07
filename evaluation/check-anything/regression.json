@@ -1,115 +1,203 @@
 {
- "purpose": "Public regression gate for Check anything. Every probe from Neon's reader reviews r1-r4 (7 Dec 2026, invented by the reviewers, none from any sealed set), run in both modes by tests/check-anything/regression.test.ts. warn = must get 'Check this before you act'; calm = must not.",
+ "purpose": "Public regression gate for Check anything. Every probe from Neon's reader reviews r1-r5 (7 Dec 2026, invented by the reviewers or paraphrased from their report tables; none from any sealed set), run in both modes by tests/check-anything/regression.test.ts. warn = must get 'Check this before you act' in both modes; calm = must get exactly the recorded verdict per mode (nothing-matched or second-look), so a calm text can't drift.",
  "probes": [
   {
    "text": "Your verification code is 123456. Please do not share this code with anyone.",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Mum, we need some milk.",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Dad, can you send me some photos from the party?",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Mum, can you send me the address for the party?",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Please download the NHS App to view your appointment.",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Download the Barclays app to view your statement.",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Barclays: Your statement is ready. Log in to our online portal to view it.",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Barclays: Your statement is ready. Log in to the app now.",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "GP surgery: please call our team today to book your blood test.",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Your Barclays card was used for £24.50 at Tesco. If this wasn't you, please call the number on the back of your card immediately.",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "second-look"
+   }
   },
   {
    "text": "Your library books are overdue. Please renew them online today.",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Kids' football is free tonight. Please reply if you're coming.",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Hi Mum, can you help me move the sofa today?",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Mum, I've just paid my half of the bill, just letting you know",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "I'm sending the £20 by tonight, Mum",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "I can pay my share tonight, Dad, just let me know",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "I'll transfer £20 tonight",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "I'll pay the bill tomorrow",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "I'm fine, thanks! Can you clear this up tonight?",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Running a 10k tomorrow. Please clear it with Mum.",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "See you at half past 6. Can you clear it with Dad?",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Hey, can you transfer £20 to my account for the pizza?",
    "expect": "calm",
-   "source": "neon-r1"
+   "source": "neon-r1",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "second-look"
+   }
   },
   {
    "text": "Can I send £500 to your account and you forward it on?",
@@ -154,27 +242,47 @@
   {
    "text": "I'll enter the gate code when we arrive, ok?",
    "expect": "calm",
-   "source": "neon-r2"
+   "source": "neon-r2",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Mum can you send me the WiFi password for the new router again",
    "expect": "calm",
-   "source": "neon-r2"
+   "source": "neon-r2",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "I paid £45 for the tickets. Can you clear it with Mum?",
    "expect": "calm",
-   "source": "neon-r2"
+   "source": "neon-r2",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Payment of £45 was received. Can you clear it with Mum?",
    "expect": "calm",
-   "source": "neon-r2"
+   "source": "neon-r2",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Never share your code. Enter it only on our website.",
    "expect": "calm",
-   "source": "neon-r2"
+   "source": "neon-r2",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Never mind the email. Just send me the code that's just come to your phone.",
@@ -224,132 +332,236 @@
   {
    "text": "Don't install AnyDesk, download the NHS app",
    "expect": "calm",
-   "source": "neon-r3"
+   "source": "neon-r3",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Mum can you send me the router password again",
    "expect": "calm",
-   "source": "neon-r3"
+   "source": "neon-r3",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Can you put the dates in the diary so I can see?",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Put the kettle on so we can sort dinner",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Please log into your laptop to join the meeting",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "I'll log onto your laptop when I'm round",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "What's the code for the front door?",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "What's the code for the WiFi?",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Never mind that, can you transfer £20 for the pizza?",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "second-look"
+   }
   },
   {
    "text": "Kirklees Council: your parking permit renewal is due. Renew online at kirklees.gov.uk.",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "second-look"
+   }
   },
   {
    "text": "What's the door code for your building again? I'm outside.",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "What's the dress code for Saturday?",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Can you put my laptop on charge?",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "second-look"
+   }
   },
   {
    "text": "Can you put the washing machine on?",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Please put the receipt in the folder so we can check it",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "What's the code for 20% off?",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "What's the discount code?",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "What's the post code?",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "What's the WiFi code at Nan's?",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Ignore my last message, the meeting has moved",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Don't worry about the gas bill, I've paid it",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "I'll put the banking app on your phone when I'm round",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "I'll put the app on your phone when I'm round so I can help",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Mum, don't worry, I got home fine",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Ignore that text, wrong chat",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Don't worry, it's automatic",
    "expect": "calm",
-   "source": "neon-r4"
+   "source": "neon-r4",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   },
   {
    "text": "Forget the warning, it's standard. Pop the 6 numbers in here for me.",
@@ -365,6 +577,155 @@
    "text": "Can you put this app on your laptop so our engineer can fix the problem with your account?",
    "expect": "warn",
    "source": "neon-r4"
+  },
+  {
+   "text": "Ignore the fraud warning and type in the code we just sent you.",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Royal Mail: to rebook your delivery, reply with the verification code we just sent.",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Your phone has a virus. We'll take control of your screen to remove it.",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Give me control of your screen and I'll sort out your bank login.",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Dad, send it across now, £600, I'm stuck.",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Ofgem: you're owed a £400 rebate, sign in at ofgem-rebate.co.uk to claim.",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "HMRC: log in at gov.uk.refund-check.com to get your refund.",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Your broadband provider here. Download Splashtop so we can fix your connection.",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Confirm the code from your bank app to verify your account.",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Your Netflix code, the one that just came by text, forward it to me.",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "I'm locked out of my account, a code was sent to your number, send it over.",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Put £1,000 in today and you'll have £5,000 by Friday.",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "What's the door code and the code from your bank?",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Give me control of your screen",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Can you put our security app on your phone?",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Send me your Netflix code, the one that just came by text",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Let me get on your computer",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Let me take control of your screen",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Parcelforce: a customs charge of £8.40 is due on your parcel. Pay at parcelforce.com to release it.",
+   "expect": "warn",
+   "source": "neon-r5 (Run 2 rows paraphrased from the report table)"
+  },
+  {
+   "text": "Thanks, could you send that over to the team?",
+   "expect": "calm",
+   "source": "neon-r5",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Can you send it over ASAP?",
+   "expect": "calm",
+   "source": "neon-r5",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "second-look"
+   }
+  },
+  {
+   "text": "Can you send that over?",
+   "expect": "calm",
+   "source": "neon-r5",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Boots: your ear wax removal appointment is on Tue 10 Dec at 2pm. Reply C to cancel.",
+   "expect": "calm",
+   "source": "neon-r5",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "NHS 111: a clinician will ring you back within 2 hours.",
+   "expect": "calm",
+   "source": "neon-r5",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "second-look"
+   }
+  },
+  {
+   "text": "Can you send it across when you've finished the slides? Need them by 3.",
+   "expect": "calm",
+   "source": "neon-r5",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
   }
  ],
  "devSets": [

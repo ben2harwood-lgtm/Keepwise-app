@@ -67,9 +67,10 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const merged = typeof text === "string" && text.length <= 16_000
     ? mergeSignals(findSignals(text), options.reader ? readStructure(text) : [])
     : [];
-  const signals = weighBareMoneyAsk(text, govUkOnly(merged, linkCheck.links), linkCheck.links);
+  const publicOnly = govUkOnly(merged, linkCheck.links);
+  const signals = weighBareMoneyAsk(text, publicOnly, linkCheck.links);
   // The money ask was the only thing in the message, and it was a plain one.
-  const bareMoneyOnly = signals !== merged;
+  const bareMoneyOnly = signals !== publicOnly;
 
   const textFailed = result.state === "could-not-analyse" || (result.state === "requests-to-check" && !presented);
   // Text that is only links has no words to check, so the link checks are the whole check.
