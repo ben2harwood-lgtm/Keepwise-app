@@ -86,6 +86,9 @@ describe("Check anything: links", () => {
   it("keeps explicit links to IP addresses written without dots (Codex review)", () => {
     expect(findLinks("Go to https://[2001:db8::1]/login now")).toHaveLength(1);
     expect(checkLink("https://[2001:db8::1]/login")?.findings).toContain("ip-address");
+    expect(findLinks("Visit https://[2001:db8::1]").map((l) => l.text)).toEqual(["https://[2001:db8::1]"]);
+    expect(findLinks("Visit https://[2001:db8::1].").map((l) => l.text)).toEqual(["https://[2001:db8::1]"]);
+    expect(findLinks("(see https://bit.ly/abc).").map((l) => l.text)).toEqual(["https://bit.ly/abc"]);
     expect(findLinks("Go to https://2130706433/ now")).toHaveLength(1);
     expect(checkLink("https://2130706433/")?.findings).toContain("ip-address");
   });

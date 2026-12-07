@@ -40,7 +40,7 @@ const DOT = "[.。．｡]";
 // Hosts may use international letters and the full-width dots browsers treat as ".", so read them whole.
 const LINK = new RegExp(String.raw`(?<![\p{L}\p{N}@._-])(?:https?:\/\/[^\s<>"'()]+|www${DOT}[^\s<>"'()]+|(?:${LABEL}${DOT})+(?:\p{L}{2,24}|xn--[a-z0-9-]{2,59})(?::\d{1,5})?(?:[/?#][^\s<>"'()]*)?)`, "giu");
 // Common words that look like domains in ordinary prose ("e.g", "i.e") are excluded by requiring a known shape.
-const TRAILING = /[.,!?;:'"\])]+$/u;
+const TRAILING = /^[.,!?;:'"\])]$/u;
 const FILE_LIKE = /\.(?:jpe?g|png|gif|pdf|docx?|xlsx?|txt|zip|mp[34]|mov|heic)$/i;
 
 const DIGIT_LOOKALIKES: Record<string, string> = { "0": "o", "1": "l", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "@": "a", "$": "s" };
@@ -109,6 +109,17 @@ function mentionedBrands(text: string): Brand[] {
   }));
 }
 
+/** Trims prose punctuation after a link, but keeps a "]" that closes an IPv6 host such as [2001:db8::1]. */
+function trimProse(value: string): string {
+  let end = value.length;
+  while (end > 0 && TRAILING.test(value[end - 1])) {
+    const head = value.slice(0, end);
+    if (value[end - 1] === "]" && head.split("[").length === head.split("]").length) break;
+    end -= 1;
+  }
+  return value.slice(0, end);
+}
+
 // "paypal.com@evil.example/login" or "paypal.com:443@evil.example": text before an @ posing as the host.
 const USER_INFO_TAIL = /^@[^\s<>"'()@]+?(?=[\s<>"'()]|$)/u;
 
@@ -132,7 +143,7 @@ export function findLinks(text: string): { start: number; end: number; text: str
         continue;
       }
     }
-    value = value.replace(TRAILING, "");
+    value = trimProse(value);
     // The dotted-host and file-name heuristics apply only to scheme-free text; explicit web addresses are
     // parsed as written, so dotless IP hosts such as https://[2001:db8::1]/ or https://2130706433/ are kept.
     if (!explicit) {
