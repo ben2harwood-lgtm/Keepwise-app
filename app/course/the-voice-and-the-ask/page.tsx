@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { SessionPlayer } from "../../../components/course/SessionPlayer";
+import { ROUTES } from "../../../components/course/session-01";
+import { SessionData, summaries } from "../../../components/course/SessionData";
 import styles from "../../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
@@ -37,7 +39,8 @@ export default function VoiceAndAskPage() {
         </section>
 
         <div className={`narrow ${styles.stack}`}>
-          <SessionPlayer />
+          <SessionData id="session-data" routes={ROUTES} />
+          <SessionPlayer sessionId="the-voice-and-the-ask" routes={summaries(ROUTES)} paperHref="/course/the-voice-and-the-ask/paper" dataId="session-data" />
 
           <section className={`kw-glass ${styles.panel}`} aria-labelledby="for-adults">
             <h2 id="for-adults" className={styles.panelTitle}>For the adult running it</h2>

@@ -36,7 +36,7 @@ good use."
 
 **Write it down:** our family's "never goes in" list, three to five things, in the child's words.
 
-**Plan-saved screen:** "Your never-goes-in list is saved."
+**Ending screen:** "Your never-goes-in list is on paper, in your words."
 **Tonight, off-screen:** stick the list near the computer or tablet.
 
 ---

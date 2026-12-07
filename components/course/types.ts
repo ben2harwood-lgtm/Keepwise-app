@@ -1,0 +1,40 @@
+/** Step data shared by every course session (Team 8). Every case is fictional. */
+
+export type Outcome = "next" | "retry" | "stay";
+
+export interface Option {
+  label: string;
+  outcome: Outcome;
+  feedback: string;
+}
+
+export interface Message {
+  from: string;
+  text: string;
+}
+
+export type Step =
+  | { kind: "read"; title: string; body: string[]; tells?: boolean; cards?: Message[] }
+  | { kind: "choice"; title: string; lead?: string; message?: Message; cards?: Message[]; options: Option[] }
+  | { kind: "contacts"; title: string; lead: string; contacts: Option[]; after?: string[] }
+  /** Say it out loud first, then reveal an example: the reveal never does the check for them. */
+  | { kind: "say"; title: string; prompt: string; example: string[] }
+  | { kind: "end"; title: string; body: string[]; links?: { label: string; href: string }[] };
+
+export interface Route {
+  id: "together" | "alongside" | "hard-cases";
+  name: string;
+  ages: string;
+  how: string;
+  steps: Step[];
+}
+
+/** Shorthands for writing session data: the right move, a rewind, and "think again". */
+export const RETRY = "That's what the trick wanted. Let's rewind and try the check.";
+export const ok = (label: string, feedback: string): Option => ({ label, outcome: "next", feedback });
+export const no = (label: string, feedback: string): Option => ({ label, outcome: "retry", feedback: `${RETRY} ${feedback}` });
+export const hmm = (label: string, feedback: string): Option => ({ label, outcome: "stay", feedback });
+
+export const TOGETHER = { id: "together", name: "Together", ages: "Ages 8 to 11" } as const;
+export const ALONGSIDE = { id: "alongside", name: "Alongside", ages: "Ages 12 to 14" } as const;
+export const HARD_CASES = { id: "hard-cases", name: "Hard cases", ages: "Ages 15 to 18" } as const;

@@ -365,3 +365,29 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+.cards {
+  display: grid;
+  gap: var(--kw-space-2);
+  max-width: 34rem;
+  margin: var(--kw-space-3) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: var(--kw-space-1);
+  padding: var(--kw-space-3) var(--kw-space-4);
+  border: 1px dashed var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text-strong);
+  line-height: var(--kw-leading-body);
+}
+
+.cardFrom {
+  color: var(--kw-color-highlight);
+  font-size: var(--kw-text-small);
+  font-weight: 700;
+}

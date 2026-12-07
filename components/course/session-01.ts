@@ -4,34 +4,9 @@
  * is stored or sent: the player keeps its state in memory only.
  */
 
-export type Outcome = "next" | "retry" | "stay";
+import type { Route, Step } from "./types";
 
-export interface Option {
-  label: string;
-  outcome: Outcome;
-  feedback: string;
-}
-
-export interface Message {
-  from: string;
-  text: string;
-}
-
-export type Step =
-  | { kind: "read"; title: string; body: string[]; tells?: boolean }
-  | { kind: "choice"; title: string; lead?: string; message?: Message; options: Option[] }
-  | { kind: "contacts"; title: string; lead: string; contacts: Option[]; after?: string[] }
-  /** Say it out loud first, then reveal an example: the reveal never does the check for them. */
-  | { kind: "say"; title: string; prompt: string; example: string[] }
-  | { kind: "end"; title: string; body: string[] };
-
-export interface Route {
-  id: "together" | "alongside" | "hard-cases";
-  name: string;
-  ages: string;
-  how: string;
-  steps: Step[];
-}
+export type { Option, Outcome, Message, Route, Step } from "./types";
 
 export const TELLS = [
   { name: "Trouble", note: "Someone says they're in trouble, or something bad will happen" },
@@ -49,6 +24,10 @@ const MAKE_CARD: Step = {
     "Your rule: pause, and call back on a number you already have. You can check even if someone gets cross.",
     "Print a blank card and write the rule and two or three trusted numbers on it by hand. Or fill one in on screen with the free card maker: what you type there stays on that page and isn't saved or sent.",
     "Choose a family check word out loud, and don't write it on the card. Even if someone knows the word, we still call back on a number we already have.",
+  ],
+  links: [
+    { label: "Print a blank card", href: "/course/the-voice-and-the-ask/paper#card" },
+    { label: "Fill one in on screen", href: "/code-word" },
   ],
 };
 

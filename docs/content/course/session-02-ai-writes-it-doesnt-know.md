@@ -44,7 +44,7 @@ Reveal: "The source corrects the chatbot. We use what the source says."
 
 **Write it down:** "Before I put an AI fact in my work, I ____" · "A good place to check is ____".
 
-**Plan-saved screen:** "Rule two: find it before you use it."
+**Ending screen:** "Rule two: find it before you use it."
 **Tonight, off-screen:** the grown-up asks a chatbot on their own account, while you watch, for a fact about your favourite animal, then find it in a book
 or on a trusted site.
 
@@ -82,7 +82,7 @@ destroyed" and corrects the architect (Wren, not Newton). The date and the baker
 **Write it down:** "When an AI gives me a fact for school, I ____ before I use it" · "If I can't find it anywhere, I
 ____".
 
-**Plan-saved screen:** "Find it before you use it."
+**Ending screen:** "Find it before you use it."
 **Tonight, off-screen:** show an adult one thing a chatbot got wrong, and where you found the right answer.
 
 ---

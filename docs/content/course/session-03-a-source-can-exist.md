@@ -31,7 +31,7 @@ The calendar card says "Sports day: this Friday." Reveal: "This one matches. Goo
 
 **Write it down:** "When something has a link, I ____".
 
-**Plan-saved screen:** "Check the source says what the answer says."
+**Ending screen:** "Check the source says what the answer says."
 
 ---
 

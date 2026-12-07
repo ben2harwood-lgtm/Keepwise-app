@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ROUTES, TELLS, type Option, type Route, type Step } from "./session-01";
+import { TELLS } from "./session-01";
+import type { Message, Option, Route, Step } from "./types";
 import { TrackSession } from "./TrackSession";
 import styles from "./SessionPlayer.module.css";
 
@@ -14,16 +15,15 @@ import styles from "./SessionPlayer.module.css";
 
 type Picked = { label: string; option: Option } | null;
 
-const PAPER = "/course/the-voice-and-the-ask/paper";
-
 /** Everything on a step, in reading order, for read aloud. */
 export function stepSpeech(step: Step, revealed: boolean, feedback?: string): string {
   const parts: string[] = [step.title];
   if (step.kind === "read" || step.kind === "end") parts.push(...step.body);
+  if ((step.kind === "read" || step.kind === "choice") && step.cards) parts.push(...step.cards.map((c) => `${c.from}: ${c.text}`));
   if (step.kind === "read" && step.tells) parts.push(...TELLS.map((t) => `${t.name}: ${t.note}.`));
   if (step.kind === "choice") {
     if (step.lead) parts.push(step.lead);
-    if (step.message) parts.push(`A made-up message from ${step.message.from}: ${step.message.text}`);
+    if (step.message) parts.push(`Made up. ${step.message.from}: ${step.message.text}`);
     parts.push("What do you do?", ...step.options.map((o) => `${o.label}.`));
   }
   if (step.kind === "contacts") parts.push(step.lead, "Contacts:", ...step.contacts.map((o) => `${o.label}.`));
@@ -32,7 +32,32 @@ export function stepSpeech(step: Step, revealed: boolean, feedback?: string): st
   return parts.join(" ");
 }
 
-export function SessionPlayer() {
+export type RouteSummary = Pick<Route, "id" | "name" | "ages" | "how">;
+
+/**
+ * The session's steps arrive as JSON in the page (see SessionData), not as props: React then doesn't parse and hydrate
+ * every step of all three routes at load, which kept the page inside the gate's blocking-time budget.
+ */
+function loadRoute(dataId: string, id: Route["id"]): Route | null {
+  try {
+    const all = JSON.parse(document.getElementById(dataId)?.textContent ?? "[]") as Route[];
+    return all.find((r) => r.id === id) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function SessionPlayer({
+  sessionId,
+  routes,
+  paperHref,
+  dataId,
+}: {
+  sessionId: string;
+  routes: readonly RouteSummary[];
+  paperHref: string;
+  dataId: string;
+}) {
   const [route, setRoute] = useState<Route | null>(null);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<Picked>(null);
@@ -61,9 +86,9 @@ export function SessionPlayer() {
     heading.current?.focus();
   }, [route, index, canSpeak]);
 
-  function chooseRoute(next: Route | null) {
+  function chooseRoute(next: RouteSummary | null) {
     started.current = true;
-    setRoute(next);
+    setRoute(next ? loadRoute(dataId, next.id) : null);
     setIndex(0);
     setPicked(null);
     setRevealed(false);
@@ -94,7 +119,7 @@ export function SessionPlayer() {
         </h2>
         <p className={styles.text}>Pick the route that fits the youngest person taking part. You can switch at any time.</p>
         <ul className={styles.routes}>
-          {ROUTES.map((option) => (
+          {routes.map((option) => (
             <li key={option.id}>
               <button type="button" className={styles.routeButton} onClick={() => chooseRoute(option)}>
                 <span className={styles.routeName}>{option.name}</span>
@@ -114,7 +139,7 @@ export function SessionPlayer() {
             <a href="/emergency">see what to do now</a>.
           </p>
           <p>
-            Prefer paper? <a href={PAPER}>Print the whole session</a>, with a blank callback card.
+            Prefer paper? <a href={paperHref}>Print the whole session</a>.
           </p>
         </div>
       </section>
@@ -165,15 +190,16 @@ export function SessionPlayer() {
 
       {step.kind === "end" && (
         <>
-          <div className={styles.actions}>
-            {/* Plain links keep next/link's router code out of this page's bundle (TBT budget). */}
-            <a className="button button-primary" href={`${PAPER}#card`}>
-              Print a blank card
-            </a>
-            <a className="button button-secondary" href="/code-word">
-              Fill one in on screen
-            </a>
-          </div>
+          {step.links && step.links.length > 0 && (
+            <div className={styles.actions}>
+              {/* Plain links keep next/link's router code out of this page's bundle (TBT budget). */}
+              {step.links.map((link, i) => (
+                <a key={link.href} className={`button ${i === 0 ? "button-primary" : "button-secondary"}`} href={link.href}>
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          )}
           <div className={styles.actions}>
             <button type="button" className={styles.textButton} onClick={() => chooseRoute(route)}>
               Play this route again
@@ -182,7 +208,7 @@ export function SessionPlayer() {
               Try another route
             </button>
           </div>
-          <TrackSession sessionId="the-voice-and-the-ask" />
+          <TrackSession sessionId={sessionId} />
         </>
       )}
     </section>
@@ -214,6 +240,7 @@ function StepBody({
             {line}
           </p>
         ))}
+        {step.kind === "read" && step.cards && <Cards cards={step.cards} />}
         {step.kind === "read" && step.tells && <Tells />}
         {step.kind === "read" && (
           <div className={styles.actions}>
@@ -270,12 +297,13 @@ function StepBody({
       {step.kind === "choice" && step.message && (
         <figure className={styles.message}>
           <figcaption className={styles.messageFrom}>
-            <span className={styles.srOnly}>Made-up message from </span>
+            <span className={styles.srOnly}>Made up: </span>
             {step.message.from}
           </figcaption>
           <blockquote className={styles.bubble}>{step.message.text}</blockquote>
         </figure>
       )}
+      {step.kind === "choice" && step.cards && <Cards cards={step.cards} />}
 
       <div
         ref={group}
@@ -330,6 +358,19 @@ function StepBody({
         )}
       </div>
     </>
+  );
+}
+
+function Cards({ cards }: { cards: Message[] }) {
+  return (
+    <ul className={styles.cards} aria-label="Made-up sources to check">
+      {cards.map((card) => (
+        <li key={card.from + card.text} className={styles.card}>
+          <span className={styles.cardFrom}>{card.from}</span>
+          <span>{card.text}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 

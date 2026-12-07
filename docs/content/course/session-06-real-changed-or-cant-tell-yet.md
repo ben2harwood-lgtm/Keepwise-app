@@ -38,7 +38,7 @@ it". 4 on the wall. 5 on the wall with the "made picture" sticker: it's made, an
 
 **Write it down:** "If I can't tell if a picture is real, I ____".
 
-**Plan-saved screen:** "Hold it, then check somewhere else."
+**Ending screen:** "Hold it, then check somewhere else."
 
 ---
 

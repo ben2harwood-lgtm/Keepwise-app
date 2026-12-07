@@ -2,14 +2,18 @@
 
 The flagship family course (FIN-FLAGSHIP). Outline and decisions: https://claude.ai/artifact/6Vrkcg4o4N4v7ywTEekwUy
 
-All scripts are **drafts**. Pages: `/course` (progress path and certificate; progress is opt-in and kept on the device
-only, in `lib/course/progress.ts`), `/course/the-voice-and-the-ask` (free sample; answers stay in memory) and
-`/course/the-voice-and-the-ask/paper` (every case, answers and a blank card). Step data: `components/course/session-01.ts`,
-kept in step with the script. It is not
-on the launch list, so it stays off the live site until Ben publishes it. Before any session goes live it needs the reviewer
-agents (safeguarding, educator, accessibility), the 10/10 content checks, and a family panel walk-through (ages 8 to
-18, with parental consent). Child-alone versions wait for the safeguarding review (G2) and the KW152 children's privacy
-assessment.
+All scripts are **drafts**. Pages (none on the launch list, so all stay off the live site until Ben publishes them):
+`/course` (progress path and certificate; progress is opt-in and kept on the device only, in `lib/course/progress.ts`),
+`/course/record` (paper record, nothing stored), `/course/the-voice-and-the-ask` (free sample) and
+`/course/<session>` for sessions 2 to 10, each with a `/paper` version (every case, answers for the adult). Answers stay
+in the player's memory. Step data: `components/course/session-01.ts` and `components/course/sessions/`, kept in step
+with the scripts.
+
+**Sign-off (decided by Ben, 7 Dec 2026):** Ben is the course's named educator and safeguarding lead and signs off each
+session. Family testing (ages 8 to 18, with parental consent and child assent) happens once the course is finished,
+against `assessment.md`. Before launch each session also passes the reviewer agents (safeguarding, educator,
+accessibility) and the 10/10 checks. Copy never says "expert reviewed". Child-alone versions wait for the safeguarding
+review (G2) and the KW152 children's privacy assessment.
 
 | # | Session | File |
 | --- | --- | --- |
