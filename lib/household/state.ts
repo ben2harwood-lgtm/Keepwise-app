@@ -304,7 +304,23 @@ export function addDays(day: string, days: number): string {
   return date.toISOString().slice(0, 10);
 }
 
+/** Record a finished check-in (once a day), keeping the most recent few. */
+export function finishCheckIn(map: HouseholdMap, today: string): HouseholdMap {
+  const earlier = map.checkIns.filter((day) => day < today);
+  return { ...map, checkIns: [...earlier, today].slice(-MAX_CHECK_INS) };
+}
+
 /** The adult says a child's age band is still right; it is asked again in a year. */
 export function confirmBand(map: HouseholdMap, id: PersonId, today: string): HouseholdMap {
   return { ...map, people: map.people.map((p) => p.id === id && p.role === "child" ? { ...p, bandOn: today } : p) };
+}
+
+/** The same person as a phrase inside a sentence: "your partner", "your child", "Child 2", "the other adult". */
+export function personPhrase(map: HouseholdMap, person: Person): string {
+  const label = personLabel(map, person);
+  if (person.role === "you") return "you";
+  if (person.role === "child") return label === "Your child" ? "your child" : label;
+  const relation = person.relation ?? (person.role === "older" ? "other-relative" : "other-adult");
+  const number = label.match(/ (\d+)$/)?.[0] ?? "";
+  return `${relation === "other-adult" ? "the" : "your"} ${RELATIONS[relation].replace(/^Another /, "other ").toLowerCase()}${number}`;
 }

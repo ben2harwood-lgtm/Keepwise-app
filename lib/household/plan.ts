@@ -7,7 +7,7 @@
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, type AccountId } from "./catalogue";
-import { addDays, doneMarks, laterMarks, personLabel, type HouseholdMap, type Person, type PersonId } from "./state";
+import { addDays, doneMarks, laterMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
 export type Pillar = "spot" | "setup" | "grow";
 export type AnswerField = "checksWith" | "recovery" | "account";
@@ -64,7 +64,8 @@ const ACCOUNT_STEPS: Record<Exclude<AccountId, "none" | "unsure">, string[]> = {
 };
 
 function personActions(map: HouseholdMap, person: Person): Action[] {
-  const label = personLabel(map, person);
+  const label = personPhrase(map, person);
+  const Label = label[0].toUpperCase() + label.slice(1);
   const you = person.role === "you";
   const who = you ? "you" : label;
   const their = you ? "your" : `${label}’s`;
@@ -138,7 +139,7 @@ function personActions(map: HouseholdMap, person: Person): Action[] {
       key: `pact:${person.id}`, v: 1, pillar: "grow", people, weight: hasAi ? 82 : 52, review: 180, minutes: 15,
       title: `Make the Family AI and Trust Pact with ${label}`,
       why: hasAi
-        ? `${label} already uses ${person.ai.length > 1 ? "AI tools" : AI_TOOLS[person.ai[0]]}. Five questions answered together set the rules in their words.`
+        ? `${Label} already uses ${person.ai.length > 1 ? "AI tools" : AI_TOOLS[person.ai[0]]}. Five questions answered together set the rules in their words.`
         : "It’s easier to agree the rules before AI tools arrive than after.",
       steps: ["Sit down together for fifteen minutes.", "Answer the five questions, letting them write some of the rules.", "Print it and put it somewhere you’ll both see it."],
       link: { href: "/family-pact", label: "Start the pact" },
@@ -282,4 +283,28 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
     done: planned.filter((a) => a.status === "done").length,
     total: planned.length,
   };
+}
+
+/* ---------- Keeping it current ---------- */
+
+/** About a quarter. The check-in is due this long after the last one, or after the map was made. */
+export const CHECK_IN_DAYS = 91;
+/** A child's age band is confirmed once a year. */
+export const BAND_DAYS = 365;
+
+export interface CheckInState { last: string | null; dueOn: string; due: boolean; count: number }
+
+export function checkInState(map: HouseholdMap, today: string): CheckInState {
+  const last = map.checkIns.at(-1) ?? null;
+  const dueOn = addDays(last ?? map.madeOn, CHECK_IN_DAYS);
+  return { last, dueOn, due: dueOn <= today, count: map.checkIns.length };
+}
+
+export function bandsToConfirm(map: HouseholdMap, today: string): Person[] {
+  return map.people.filter((p) => p.role === "child" && p.bandOn !== undefined && addDays(p.bandOn, BAND_DAYS) <= today);
+}
+
+/** Actions due another look: past their review date, or their guidance changed since they were done. */
+export function rechecks(plan: Plan): PlannedAction[] {
+  return plan.actions.filter((a) => a.status === "recheck" || a.status === "updated");
 }

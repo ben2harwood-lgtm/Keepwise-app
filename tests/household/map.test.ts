@@ -212,3 +212,33 @@ describe("household plan", () => {
     expect(pruned.marks).toEqual({});
   });
 });
+
+import { bandsToConfirm, checkInState, rechecks } from "../../lib/household/plan";
+import { finishCheckIn } from "../../lib/household/state";
+
+describe("keeping it current", () => {
+  it("makes the check-in due a quarter after the map was made, then a quarter after each check-in", () => {
+    const map = family();
+    expect(checkInState(map, "2027-03-07")).toMatchObject({ due: false, dueOn: "2027-03-08", last: null });
+    expect(checkInState(map, "2027-03-08").due).toBe(true);
+    const after = finishCheckIn(finishCheckIn(map, "2027-03-08"), "2027-03-08");
+    expect(after.checkIns).toEqual(["2027-03-08"]);
+    expect(checkInState(after, "2027-03-09")).toMatchObject({ due: false, dueOn: "2027-06-07", count: 1 });
+    let many = map;
+    for (let i = 0; i < 12; i++) many = finishCheckIn(many, `2028-0${1 + (i % 9)}-1${i % 10}`);
+    expect(roundTrip(many)).toEqual(many);
+  });
+
+  it("asks once a year whether a child's age band is still right", () => {
+    const map = family();
+    expect(bandsToConfirm(map, "2027-12-06")).toEqual([]);
+    expect(bandsToConfirm(map, "2027-12-07").map((p) => p.id)).toEqual(["p3", "p4"]);
+    expect(bandsToConfirm(confirmBand(map, "p3", "2027-12-07"), "2027-12-07").map((p) => p.id)).toEqual(["p4"]);
+    expect(confirmBand(map, "p2", "2027-12-07").people[1]).toEqual(map.people[1]);
+  });
+
+  it("lists rechecks for the check-in", () => {
+    const map = markDone(family(), "codeword", 1, today);
+    expect(rechecks(buildPlan(map, "2027-06-05")).map((a) => a.key)).toEqual(["codeword"]);
+  });
+});
