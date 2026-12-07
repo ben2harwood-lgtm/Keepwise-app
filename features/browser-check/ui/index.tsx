@@ -76,7 +76,6 @@ export default function BrowserCheckScreen() {
       load: browserImageLoader(),
       reference: serverReference(),
       online: () => navigator.onLine,
-      origin: window.location.origin,
       token: freshToken(),
     });
     if (run !== active.current) return;

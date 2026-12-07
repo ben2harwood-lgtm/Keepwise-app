@@ -46,6 +46,8 @@ export function GuidanceAudio({ media }: { media: GuidanceMedia }) {
             const player = audio.current;
             if (!player) return;
             setFailed(false);
+            // Only the local audio built into the page (lib/media-manifest.ts), never another site.
+            if (!media.audioUrl.startsWith("data:audio/")) return;
             player.src = media.audioUrl;
             player.load();
             player.focus();
