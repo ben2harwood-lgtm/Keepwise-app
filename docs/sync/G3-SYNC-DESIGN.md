@@ -207,6 +207,14 @@ stream with a hard 40 KB cap. The server never parses the record. All routes are
 
 ## 8a. Build notes (7 Dec)
 
+- **Must be done before public launch** (Neon review round 3, accepted for the members' preview only):
+  1. Check each public key is a valid P-256 point on the server (`crypto.createPublicKey`), not just its size.
+  2. Zero intermediate key buffers (ECDH bits, fingerprint input, copies) and drop raw keys before network calls.
+  3. Per-device signing keys for key links and rosters, to close the removed-member-plus-server collusion risk (§4a).
+  4. Offer a new recovery code after a key change.
+- Dev or preview databases made from an earlier draft of the migration must be reset (`recovery_check` and
+  `sync_user_calls` were added in review).
+
 - Browser picks the household and device ids at start (they are sealed into the record and the wrapped key).
 - Recovery: a signed-in adult who still has a device row in the household gets the recovery wrap
   (`kwsync_recovery`), unwraps it with the printed code and adds a new device (`kwsync_recover`). It shows in

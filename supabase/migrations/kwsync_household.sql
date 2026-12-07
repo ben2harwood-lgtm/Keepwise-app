@@ -6,6 +6,8 @@
 -- The kwsync_* entry points are security definer (fixed search_path), so the service role needs no table rights.
 -- Lock order in every function: users (key share), then sync_households, then sync_devices and sync_invites.
 -- Account erasure (kwe_erase_account) locks users first too, and its delete cascades to sync_devices.
+-- Changed during review (recovery_check, sync_user_calls): a dev or preview DB made from an earlier draft must be
+-- reset before applying this file. Sync is off the launch list, so no real household exists yet.
 begin;
 
 create table sync_households (
@@ -244,7 +246,7 @@ begin
   then raise exception 'sync_no_recovery'; end if;
   -- Proof of the printed code before anything is touched: a signed-in session alone is not enough.
   if p_proof is null or p_proof !~ '^[A-Za-z0-9+/]{43}=$'
-     or encode(sha256(decode(p_proof, 'base64')), 'hex') <> h.recovery_check then raise exception 'sync_wrong_code'; end if;
+     or encode(sha256(decode(p_proof, 'base64')), 'hex') is distinct from h.recovery_check then raise exception 'sync_wrong_code'; end if;
   if p_epoch <> h.epoch then raise exception 'sync_stale_epoch'; end if;
   if not kwsync_valid_wrap(p_wrapped) then raise exception 'sync_invalid'; end if;
   if (select count(*) from sync_devices where household_id = h.id) >= 12 then raise exception 'sync_household_full'; end if;

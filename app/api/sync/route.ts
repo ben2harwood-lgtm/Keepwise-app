@@ -12,23 +12,23 @@ import { MAX_SYNC_BODY_CHARS, SyncError, handleSync, readSyncRequest } from "../
 export const dynamic = "force-dynamic";
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: AUTH_HEADERS });
 
-/** Reads at most `limit` bytes; null if the body is longer, missing or not UTF-8. Never buffers more. */
-async function readCapped(request: Request, limit: number): Promise<string | null> {
+/** Reads at most `limit` bytes. "too_large" if longer; "invalid" if missing or not UTF-8. Never buffers more. */
+async function readCapped(request: Request, limit: number): Promise<{ text: string } | { error: "too_large" | "invalid" }> {
   const reader = request.body?.getReader();
-  if (!reader) return null;
+  if (!reader) return { error: "invalid" };
   const chunks: Uint8Array[] = [];
   let length = 0;
   while (true) {
     const result = await reader.read();
     if (result.done) break;
     length += result.value.byteLength;
-    if (length > limit) { await reader.cancel().catch(() => undefined); return null; }
+    if (length > limit) { await reader.cancel().catch(() => undefined); return { error: "too_large" }; }
     chunks.push(result.value);
   }
   const all = new Uint8Array(length);
   let offset = 0;
   for (const chunk of chunks) { all.set(chunk, offset); offset += chunk.byteLength; }
-  try { return new TextDecoder("utf-8", { fatal: true }).decode(all); } catch { return null; }
+  try { return { text: new TextDecoder("utf-8", { fatal: true }).decode(all) }; } catch { return { error: "invalid" }; }
 }
 
 export async function POST(request: Request) {
@@ -41,8 +41,9 @@ export async function POST(request: Request) {
   // Who is asking before reading the body, so an unsigned-in caller can't make the server hold anything.
   const session = await getAdultSession();
   if (session.status !== "authenticated") return reply({ error: "sign_in_required" }, 401);
-  const text = await readCapped(request, MAX_SYNC_BODY_CHARS);
-  if (text === null) return reply({ error: "too_large" }, 413);
+  const read = await readCapped(request, MAX_SYNC_BODY_CHARS);
+  if ("error" in read) return read.error === "too_large" ? reply({ error: "too_large" }, 413) : reply({ error: "invalid_request" }, 400);
+  const text = read.text;
   let parsed: unknown;
   try { parsed = JSON.parse(text); } catch { return reply({ error: "invalid_request" }, 400); }
   const body = readSyncRequest(parsed);

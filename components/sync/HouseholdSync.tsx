@@ -16,6 +16,8 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const [status, setStatus] = useState<SyncStatus | null>(null);
   const [failed, setFailed] = useState(false);
+  // Overlap notices are kept until dismissed: the next sync (often seconds later) must not wipe them.
+  const [notes, setNotes] = useState<string[]>([]);
   const running = useRef(false);
   const again = useRef(false);
 
@@ -29,7 +31,13 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
       try {
         if (!(await loadDevice())) { if (!stopped) setStatus({ kind: "off" }); return; }
         const next = await syncNow(schema);
-        if (!stopped) { setStatus(next); setFailed(false); }
+        if (!stopped) {
+          setStatus(next); setFailed(false);
+          if (next.kind === "synced" && next.notices.length) {
+            const added = next.notices.map(noticeText);
+            setNotes((old) => [...new Set([...old, ...added])]);
+          }
+        }
       } catch { if (!stopped) setFailed(true); }
       finally {
         running.current = false;
@@ -54,8 +62,10 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
   const adults = new Set(active.map((m) => m.adultId)).size;
   const browsers = active.length === 1 ? "1 browser" : `${active.length} browsers`;
   const waiting = status.kind === "synced" && status.members.some((m) => m.status === "pending");
-  const notes = status.kind === "synced" ? [...new Set(status.notices)].map(noticeText) : [];
-  return <>{notes.map((note) => <p key={note} className={styles.small} role="alert">{note}</p>)}<p className={styles.small} role="status" aria-live="polite">
+  return <>{notes.length > 0 && <div role="alert">
+    {notes.map((note) => <p key={note} className={styles.small}>{note}</p>)}
+    <button type="button" className={styles.linkButton} onClick={() => setNotes([])}>OK, hide this</button>
+  </div>}<p className={styles.small} role="status" aria-live="polite">
     {failed ? "Couldn’t reach the shared plan just now. Your changes are kept here and will be sent next time. "
       : status.kind === "synced" ? adults <= 1 ? `Sharing is on (${browsers}). No other adults have joined yet. Changes here are sent automatically. `
       : `Shared with ${adults === 2 ? "1 other adult" : `${adults - 1} other adults`} (${browsers} in all). Changes here are sent automatically. `
