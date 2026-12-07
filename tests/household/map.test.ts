@@ -303,5 +303,20 @@ describe("household record names", () => {
     expect(actionName(answered, "checks:p5")).toBe("Choose who your grandparent checks with");
     expect(actionName(answered, "app:p3:roblox")).toBe("Go through Roblox with Child 1");
     expect(actionName(answered, "pact:p9")).toBeNull();
+    // Unknown kinds or apps, extra segments and prototype names get no name.
+    for (const bad of ["nope", "nope:p1", "app:p3:nope", "app:p3:toString", "checks:p1:extra", "pact:p3:roblox", "toString", "constructor:p1", "app:p3:roblox:x"])
+      expect(actionName(answered, bad), bad).toBeNull();
+    // "You" reads naturally.
+    const you = (kind: string) => actionName(answered, `${kind}:p1`);
+    expect(you("checks")).toBe("Choose who you would check with");
+    expect(you("bank")).toBe("Set your bank-call rule");
+    expect(you("aiadult")).toBe("Decide what you never paste into an AI tool");
+    expect(you("ai")).toBe("Look at your AI tools together");
+    expect(you("console")).toBe("Check your console settings");
+    expect(you("school")).toBe("Check what your school allows for AI and homework");
+    expect(you("schooldev")).toBe("Understand your school device");
+    expect(actionName(answered, "aiadult:p2")).toBe("Agree with your partner what never goes into an AI tool");
+    expect(actionName(answered, "ai:p3")).toBe("Look at Child 1’s AI tools together");
+    for (const kind of ["checks", "account", "recovery", "bank", "ai", "school", "console", "schooldev", "aiadult"]) expect(you(kind)).not.toMatch(/you’s|you checks|you has/);
   });
 });

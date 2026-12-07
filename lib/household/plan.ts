@@ -7,7 +7,7 @@
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, type AccountId } from "./catalogue";
-import { addDays, doneMarks, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
+import { addDays, doneMarks, isActionKey, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
 export type Pillar = "spot" | "setup" | "grow";
 export type AnswerField = "checksWith" | "recovery" | "account";
@@ -255,35 +255,43 @@ function householdActions(map: HouseholdMap): Action[] {
  * A short name for any action key, worked out from the key alone, so the household record can name an action the
  * current plan no longer holds (answered, or its device or app since removed). The live title is used when there is one.
  */
+const own = (record: object, key: string | undefined) => key !== undefined && Object.prototype.hasOwnProperty.call(record, key);
+
 export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<string, string>): string | null {
   const current = live?.get(key);
   if (current) return current;
+  // Only the fixed grammar: a household kind, "<kind>:<person>" or "app:<person>:<app>" (isActionKey rejects the rest).
+  if (!isActionKey(key)) return null;
   const [kind, id, app] = key.split(":");
-  const household: Record<string, string> = {
-    codeword: "Agree a family code word and the callback rule", firsthour: "Read the first-hour steps once", router: "Check the home broadband router",
-  };
-  if (id === undefined) return household[kind] ?? null;
+  if (id === undefined) {
+    const household: Record<string, string> = {
+      codeword: "Agree a family code word and the callback rule", firsthour: "Read the first-hour steps once", router: "Check the home broadband router",
+    };
+    return own(household, kind) ? household[kind] : null;
+  }
   const person = map.people.find((p) => p.id === id);
   if (!person) return null;
   const who = personPhrase(map, person);
+  const you = who === "you";
+  const whose = you ? "your" : `${who}’s`;
+  if (kind === "app") return own(APPS, app) ? (you ? `Go through your ${APPS[app as keyof typeof APPS].label} settings` : `Go through ${APPS[app as keyof typeof APPS].label} with ${who}`) : null;
   const names: Record<string, string> = {
-    checks: `Choose who ${who} checks with`,
-    account: `Note which account ${who === "you" ? "your" : `${who}’s`} devices sign in with`,
-    recovery: `Check how ${who} would get back into ${who === "you" ? "your" : "their"} main account`,
-    bank: `Agree the bank-call rule${who === "you" ? "" : ` with ${who}`}`,
+    checks: you ? "Choose who you would check with" : `Choose who ${who} checks with`,
+    account: `Note which account ${whose} devices sign in with`,
+    recovery: `Check how ${who} would get back into ${you ? "your" : "their"} main account`,
+    bank: you ? "Set your bank-call rule" : `Agree the bank-call rule with ${who}`,
     calls: `Talk ${who} through calls that claim to be family`,
     firsthour: `Leave the first-hour steps with ${who}`,
     pact: `Make the Family AI and Trust Pact with ${who}`,
-    ai: `Look at ${who}’s AI tools together`,
-    school: `Check what ${who}’s school allows for AI and homework`,
+    ai: `Look at ${whose} AI tools together`,
+    school: `Check what ${whose} school allows for AI and homework`,
     phone: `Run the phone settings check with ${who}`,
     tablet: `Check the tablet settings with ${who}`,
-    console: `Check ${who}’s console settings`,
-    schooldev: `Understand ${who}’s school device`,
-    aiadult: `Agree what never goes into an AI tool`,
+    console: `Check ${whose} console settings`,
+    schooldev: `Understand ${whose} school device`,
+    aiadult: you ? "Decide what you never paste into an AI tool" : `Agree with ${who} what never goes into an AI tool`,
   };
-  if (kind === "app") return app && app in APPS ? `Go through ${APPS[app as keyof typeof APPS].label} with ${who}` : null;
-  return names[kind] ?? null;
+  return own(names, kind) ? names[kind] : null;
 }
 
 export function allActions(map: HouseholdMap): Action[] {
