@@ -2,7 +2,8 @@
 /**
  * 10/10 gate: privacy guard (Part A). Lists every place the app code
  *   - talks to the network: fetch, sendBeacon, WebSocket, EventSource, XMLHttpRequest, a <script>/<Script>/<iframe>/
- *     <img>/<link> loaded from another site (or from an address it can't resolve), a form or button that posts to a URL,
+ *     <img>/<link> loaded from another site (or from an address it can't resolve), the same loads made in code
+ *     (`new Image()` or an element's src/srcset/href set directly or via setAttribute), a form or button that posts to a URL,
  *     or a Supabase client (bound to its destination and to browser or server) or Stripe client;
  *   - keeps something in the browser or on the person: localStorage, sessionStorage (also through an alias typed
  *     Storage), cookies, IndexedDB, Cache Storage;
@@ -116,6 +117,47 @@ export function inventory(root = ROOT) {
     /** Next route handlers called directly (GET(req)) are not network calls. */
     const isLocalHandler = (call) => ts.isIdentifier(call.expression) && /^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|middleware)$/.test(call.expression.text);
 
+
+    /** One URL a tag or DOM element loads or posts to: listed by host, our own route, or as dynamic in this file. */
+    const addUrl = (tag, what, expr, at) => {
+      const v = values(expr);
+      if (!v) { items.push({ kind: "network", value: `<dynamic ${what} ${expr.getText(sf).replace(/\s+/g, " ").slice(0, 60)}> in ${file}`, what, at }); return; }
+      for (const url of v) {
+        const m = /^(?:https?:)?\/\/([^/]+)/.exec(url);
+        if (m && !m[1].includes("${")) items.push({ kind: "network", value: `https://${m[1]}`, what, at });
+        else if (url.startsWith("/") && !url.startsWith("//")) {
+          if (/^(form|button|input)$/.test(tag)) items.push({ kind: "network", value: url, what, at }); // our own route, still listed
+        } else if (!m && !url.includes("${") && !/^[a-z][a-z0-9+.-]*:/i.test(url)) {
+          // a relative path on our own site: nothing leaves it
+        } else if (!/^(data|blob|mailto|tel):/i.test(url)) {
+          // Unresolved host (e.g. `${endpoint}/script.js`) or another scheme: needs approval, scoped to this file.
+          items.push({ kind: "network", value: `<dynamic ${what} ${expr.getText(sf).replace(/\s+/g, " ").slice(0, 60)}> in ${file}`, what, at });
+        }
+      }
+    };
+    /** Elements that fetch when given a URL, by DOM type. */
+    const URL_ELEMENTS = { HTMLImageElement: "img", HTMLScriptElement: "script", HTMLIFrameElement: "iframe", HTMLSourceElement: "source", HTMLLinkElement: "link" };
+    const elementOf = (e) => {
+      const name = checker.typeToString(checker.getTypeAtLocation(e));
+      return URL_ELEMENTS[name] ?? (/^(Element|HTMLElement)$/.test(name) ? "element" : null);
+    };
+    /** `el.src = x`, `el.srcset = x`, `el.href = x` (link), or `el.setAttribute("src"|"srcset"|"href", x)` on an element that loads it. */
+    const isUrlWrite = (node) => {
+      if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isPropertyAccessExpression(node.left)) {
+        const prop = node.left.name.text;
+        const owner = elementOf(node.left.expression);
+        if (owner && owner !== "element" && (prop === "src" || prop === "srcset" || (prop === "href" && owner === "link"))) return { owner, expr: node.right, prop };
+      }
+      if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === "setAttribute") {
+        const [attr, value] = node.arguments;
+        const owner = elementOf(node.expression.expression);
+        if (owner && value && attr && ts.isStringLiteral(attr) && /^(src|srcset|href)$/.test(attr.text) && (attr.text !== "href" || owner === "link" || owner === "element")) {
+          return { owner, expr: value, prop: attr.text };
+        }
+      }
+      return null;
+    };
+
     const visit = (node) => {
       if (ts.isCallExpression(node)) {
         const callee = node.expression;
@@ -177,21 +219,13 @@ export function inventory(root = ROOT) {
           // A form or button bound to a server action (a function) posts to this app, not to a URL.
           const isFunction = checker.getTypeAtLocation(expr).getCallSignatures().length > 0;
           if (isFunction && /^(form|button|input)$/.test(tag)) continue;
-          const v = values(expr);
-          if (!v) { items.push({ kind: "network", value: `<dynamic ${what} ${expr.getText(sf).replace(/\s+/g, " ").slice(0, 60)}> in ${file}`, what, at }); continue; }
-          for (const url of v) {
-            const m = /^(?:https?:)?\/\/([^/]+)/.exec(url);
-            if (m && !m[1].includes("${")) items.push({ kind: "network", value: `https://${m[1]}`, what, at });
-            else if (url.startsWith("/") && !url.startsWith("//")) {
-              if (/^(form|button|input)$/.test(tag)) items.push({ kind: "network", value: url, what, at }); // our own route, still listed
-            } else if (!m && !url.includes("${") && !/^[a-z][a-z0-9+.-]*:/i.test(url)) {
-              // a relative path on our own site: nothing leaves it
-            } else if (!/^(data|blob|mailto|tel):/i.test(url)) {
-              // Unresolved host (e.g. `${endpoint}/script.js`) or another scheme: needs approval, scoped to this file.
-              items.push({ kind: "network", value: `<dynamic ${what} ${expr.getText(sf).replace(/\s+/g, " ").slice(0, 60)}> in ${file}`, what, at });
-            }
-          }
+          addUrl(tag, what, expr, at);
         }
+      }
+      // DOM writes the JSX check can't see: `image.src = url`, `new Image()` loads, `el.setAttribute("src", url)`.
+      const write = isUrlWrite(node);
+      if (write && !(ts.isStringLiteral(write.expr) && write.expr.text === "")) {
+        addUrl(write.owner, `<${write.owner} ${write.prop}> (DOM)`, write.expr, `${file}:${line(node)}`);
       }
       ts.forEachChild(node, visit);
     };

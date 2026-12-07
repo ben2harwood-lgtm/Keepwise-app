@@ -90,6 +90,34 @@ export function Probe({ endpoint }: { endpoint: string }) {
     expect(found.filter((f: string) => f.includes("act"))).toEqual([]); // a server action is not a URL
   });
 
+  it("catches images and scripts loaded in code, not just in JSX", () => {
+    const root = mkdtempSync(join(tmpdir(), "gate-privacy-dom-"));
+    copyFileSync(join(process.cwd(), "tsconfig.json"), join(root, "tsconfig.json"));
+    symlinkSync(join(process.cwd(), "node_modules"), join(root, "node_modules"));
+    writeFileSync(join(root, "next-env.d.ts"), '/// <reference types="next" />\n');
+    mkdirSync(join(root, "lib"));
+    writeFileSync(join(root, "lib", "loads.ts"), `export function loads(url: string) {
+  const image = new Image();
+  image.src = "https://pixel.example/p.gif";
+  image.src = url;
+  image.src = "";
+  const script = document.createElement("script");
+  script.src = "https://cdn.example/x.js";
+  document.createElement("iframe").setAttribute("src", "https://frame.example/");
+  const local = new Image();
+  local.src = "/icon.svg";
+  const plain = { src: "https://not-an-element.example/" };
+  plain.src = "https://still-not.example/";
+}
+`);
+    const found = inventory(root).map((i: { kind: string; value: string }) => `${i.kind} ${i.value}`);
+    expect(found).toContain("network https://pixel.example");
+    expect(found).toContain("network https://cdn.example");
+    expect(found).toContain("network https://frame.example");
+    expect(found.some((f: string) => f.startsWith("network <dynamic <img src> (DOM) url> in lib/loads.ts"))).toBe(true);
+    expect(found.filter((f: string) => /not-an-element|still-not|icon\.svg|<dynamic <img src> \(DOM\) "">/.test(f))).toEqual([]);
+  });
+
   it("fails anything not on the approved list and spots unused approvals", () => {
     const result = check(
       [{ kind: "localStorage", value: "new-key", what: "setItem", at: "x:1" }, { kind: "network", value: "/api/events", what: "fetch", at: "y:1" }],
