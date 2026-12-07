@@ -3,15 +3,55 @@ import { CATEGORIES, TEST_SITES, type Category } from "./sites";
 
 export const REFERENCE_FRESH_MS = 5 * 60_000;
 export const REFERENCE_TIMEOUT_MS = 4_000;
+/** The test logo is well under this; a bigger body isn't the image we expect. */
+export const REFERENCE_MAX_BYTES = 64 * 1024;
+
+/** Reads at most `limit` bytes; null if the body is longer. */
+async function boundedText(response: Response, limit: number): Promise<string | null> {
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.length;
+      if (size > limit) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+/** True only for a response a browser would decode as the SVG image: an SVG media type and an <svg> root. */
+export function looksLikeSvg(contentType: string | null, body: string): boolean {
+  const media = contentType?.split(";", 1)[0].trim().toLowerCase();
+  if (media !== "image/svg+xml") return false;
+  const start = body.replace(/^﻿/, "").replace(/^\s*(<\?xml[^>]*\?>\s*)?(<!--[\s\S]*?-->\s*)*/, "");
+  return /^<svg[\s>]/i.test(start) && /<\/svg>\s*$/i.test(body.trim());
+}
 
 /**
- * Server side: whether KeepWise can reach Cloudflare's published test images right now, so the browser set-up
- * check never reads an outage at the test site as a filter block. It takes no input and keeps nothing about the
- * caller. One answer is shared by every caller for five minutes, so the test sites get at most two requests in
- * each interval.
+ * Server side: whether KeepWise can fetch Cloudflare's published test images right now, as images, so the browser
+ * set-up check never reads an outage or an error page at the test site as a filter block. It takes no input and
+ * keeps nothing about the caller. One answer (and one refresh in flight) is shared by every caller for five
+ * minutes, so the test sites get at most two requests in each interval however many people run the check.
  */
 export function createReferenceCheck(fetcher: typeof fetch = fetch, now: () => number = Date.now) {
   let cached: { at: number; value: Record<Category, Reference> } | null = null;
+  let refreshing: Promise<Record<Category, Reference>> | null = null;
 
   async function reach(category: Category): Promise<Reference> {
     try {
@@ -21,18 +61,27 @@ export function createReferenceCheck(fetcher: typeof fetch = fetch, now: () => n
         redirect: "manual",
         signal: AbortSignal.timeout(REFERENCE_TIMEOUT_MS),
       });
-      await response.body?.cancel();
-      return response.ok ? "up" : "down";
+      if (!response.ok) {
+        await response.body?.cancel();
+        return "down";
+      }
+      const body = await boundedText(response, REFERENCE_MAX_BYTES);
+      return body !== null && looksLikeSvg(response.headers.get("content-type"), body) ? "up" : "down";
     } catch {
       return "unknown";
     }
   }
 
-  return async function reference(): Promise<Record<Category, Reference>> {
-    if (!cached || now() - cached.at > REFERENCE_FRESH_MS) {
-      const entries = await Promise.all(CATEGORIES.map(async (category) => [category, await reach(category)] as const));
-      cached = { at: now(), value: Object.fromEntries(entries) as Record<Category, Reference> };
-    }
-    return cached.value;
+  async function refresh(): Promise<Record<Category, Reference>> {
+    const entries = await Promise.all(CATEGORIES.map(async (category) => [category, await reach(category)] as const));
+    const value = Object.fromEntries(entries) as Record<Category, Reference>;
+    cached = { at: now(), value };
+    return value;
+  }
+
+  return function reference(): Promise<Record<Category, Reference>> {
+    if (cached && now() - cached.at <= REFERENCE_FRESH_MS) return Promise.resolve(cached.value);
+    refreshing ??= refresh().finally(() => { refreshing = null; });
+    return refreshing;
   };
 }

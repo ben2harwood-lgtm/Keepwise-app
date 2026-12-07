@@ -10,7 +10,7 @@ import {
 import {
   browserImageLoader, freshToken, parseReference, runBrowserCheck, serverReference, testImageUrl,
 } from "@/features/browser-check/logic/probe";
-import { REFERENCE_FRESH_MS, createReferenceCheck } from "@/features/browser-check/logic/reference";
+import { REFERENCE_FRESH_MS, REFERENCE_MAX_BYTES, createReferenceCheck, looksLikeSvg } from "@/features/browser-check/logic/reference";
 import { PROBE_BUDGET } from "@/features/browser-check/logic/sites";
 import { manifest } from "@/features/browser-check/manifest";
 import BrowserCheckScreen from "@/features/browser-check/ui";
@@ -266,10 +266,13 @@ describe("loading one image in the browser", () => {
   });
 });
 
+const svgBody = '<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><path d="M0 0"/></svg>\n';
+const svgResponse = () => new Response(svgBody, { headers: { "content-type": "image/svg+xml" } });
+
 describe("server reference", () => {
   it("shares one answer for five minutes and reads errors as unknown", async () => {
     let now = 0;
-    const fetcher = vi.fn(async (url: string) => url.includes("malware") ? new Response("svg") : new Response("gone", { status: 503 }));
+    const fetcher = vi.fn(async (url: string) => url.includes("malware") ? svgResponse() : new Response("gone", { status: 503 }));
     const reference = createReferenceCheck(fetcher as unknown as typeof fetch, () => now);
     expect(await reference()).toEqual({ malware: "up", adult: "down" });
     now = REFERENCE_FRESH_MS;
@@ -282,8 +285,33 @@ describe("server reference", () => {
     expect(await throwing()).toEqual({ malware: "unknown", adult: "unknown" });
   });
 
+  it("shares one refresh between callers who arrive together", async () => {
+    const fetcher = vi.fn(async () => svgResponse());
+    const reference = createReferenceCheck(fetcher as unknown as typeof fetch);
+    const answers = await Promise.all(Array.from({ length: 25 }, () => reference()));
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(new Set(answers.map((answer) => JSON.stringify(answer)))).toEqual(new Set(['{"malware":"up","adult":"up"}']));
+  });
+
+  it.each([
+    ["an HTML error page sent with 200", () => new Response("<html>oops</html>", { headers: { "content-type": "text/html" } })],
+    ["an empty 200", () => new Response("", { headers: { "content-type": "image/svg+xml" } })],
+    ["SVG type with a broken body", () => new Response("<svg xmlns='http://www.w3.org/2000/svg'", { headers: { "content-type": "image/svg+xml" } })],
+    ["a body larger than the logo could be", () => new Response(`<svg>${"x".repeat(REFERENCE_MAX_BYTES)}</svg>`, { headers: { "content-type": "image/svg+xml" } })],
+    ["a redirect", () => new Response(null, { status: 302, headers: { location: "https://example.com/" } })],
+  ])("never reports %s as up", async (_name, make) => {
+    const reference = createReferenceCheck((async () => make()) as unknown as typeof fetch);
+    expect(await reference()).toEqual({ malware: "down", adult: "down" });
+  });
+
+  it("recognises the SVG it expects", () => {
+    expect(looksLikeSvg("image/svg+xml; charset=utf-8", svgBody)).toBe(true);
+    expect(looksLikeSvg("text/plain", svgBody)).toBe(false);
+    expect(looksLikeSvg(null, svgBody)).toBe(false);
+  });
+
   it("only ever fetches the two published test images, without following redirects", async () => {
-    const fetcher = vi.fn(async () => new Response("svg"));
+    const fetcher = vi.fn(async () => svgResponse());
     await createReferenceCheck(fetcher as unknown as typeof fetch)();
     expect(fetcher.mock.calls.map((call) => (call as unknown[])[0]).sort()).toEqual([
       "https://malware.testcategory.com/static/gateway-logo.svg",
