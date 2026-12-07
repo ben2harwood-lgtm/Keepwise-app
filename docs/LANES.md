@@ -66,6 +66,6 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `ag/kw-ag-101-topic-areas` | AG Antigravity | Antigravity (Opus 5.5) | 1 | Topic area template and the nine area pages (`/topics/*`) |
 | `claude/project-thread-9re5ra` | Team 3 Household | Claude (Opus, cloud) | 2 | Keep it current: quarterly family check-in, yearly age-band check, calendar reminder (map, first run and this week merged in PR 26) |
 | `claude/project-thread-4d1yly` | Team 13 Store apps | Claude (Opus, cloud) | 2 | iPhone and Android apps: Capacitor shell, share-to-check, reminders, offline emergency page, CI builds |
-| `claude/project-thread-u8g203` | Team 9 Device checks | Claude (Opus, cloud) | 2 | Browser set-up check (Cloudflare family filter test sites, "in this browser on this network"), home network check (home Wi-Fi vs mobile data) and a dated router walkthrough, as a dark capability at `/library/x/browser-check`; spike record in `docs/device-checks/` |
+| `claude/project-thread-u8g203` | Team 9 Device checks | Claude (Opus, cloud) | 2 | Browser set-up check merged dark (PR 43). Now: privacy guard also lists images and scripts loaded in code (`new Image()`, `el.src =`, `setAttribute("src")`); `scripts/gate/privacy-guard.mjs` is Team 1's file, changed with the coordinator's OK because Team 1's thread has finished |
 
 Merged in the old repo before the move (all included in this repo's first commit): PRs 12, 14, 16–18, 20–22, 24.

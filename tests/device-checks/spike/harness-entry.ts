@@ -12,7 +12,6 @@ window.runSpike = async (reference) => {
     load: browserImageLoader(),
     reference: async () => reference,
     online: () => navigator.onLine,
-    origin: window.location.origin,
     token: Math.random().toString(16).slice(2),
   });
   return { observations, decision: classifyRun(observations, "cloudflare-family") };
