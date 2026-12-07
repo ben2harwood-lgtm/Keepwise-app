@@ -9,7 +9,8 @@ import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 export function middleware(request: NextRequest) {
   // The store apps never sell (lib/store-app.ts): buying routes don't exist for them, including Next's
   // client-side navigations, which come through here too.
-  if (isStoreApp(request.headers.get("user-agent")) && isStoreAppBlockedPath(request.nextUrl.pathname)) return notFound();
+  const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname);
+  if (storeAppPath && isStoreApp(request.headers.get("user-agent"))) return notFound();
   // R0 (lib/release.ts): only the free pages, whatever else is set.
   if (isFreeSiteOnly() && !isFreeSitePath(request.nextUrl.pathname)) return notFound();
   const study = isStudyBuild();
@@ -17,6 +18,8 @@ export function middleware(request: NextRequest) {
     const response = NextResponse.next();
     // The study build is for invited families only: never indexed.
     if (study) response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    // The same URL answers browsers and the store apps differently: caches must keep them apart.
+    if (storeAppPath) response.headers.set("Vary", "User-Agent");
     return response;
   }
   return notFound();

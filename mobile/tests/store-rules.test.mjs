@@ -60,6 +60,8 @@ test("both apps block the buying paths and Stripe, and load the same guard scrip
   assert.match(main, /addDocumentStartJavaScript/);
   assert.match(main, /public\/store-guard\.js/);
   assert.match(main, /setAllowFileAccess\(false\)/);
+  assert.match(main, /catch \(SecurityException/);
+  assert.match(read("android/app/src/main/AndroidManifest.xml"), /ACCESS_NETWORK_STATE/);
   assert.match(read("android/app/proguard-rules.pro"), /-keep class uk\.keepwise\.app\.\*\*/);
 });
 
@@ -70,6 +72,7 @@ test("the guard hides buy elements and membership prices, not money in guides", 
     assert.ok(guard.CSS.includes(sel), sel);
   }
   for (const price of ["£79 a year", "£9.99/mo", "£99 per year", "then £99/yr", "£9.99 a month"]) assert.match(price, guard.PRICE, price);
+  assert.ok(!guard.CSS.includes("[data-buy-box]"), "the free-check button lives in the buy box: hide only the buy link");
   for (const money of ["send £200 now", "lost £1,200 to a scam", "a £5 gift card", "£79"]) assert.doesNotMatch(money, guard.PRICE, money);
 });
 

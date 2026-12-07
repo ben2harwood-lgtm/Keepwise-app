@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var CSS = [
-    "[data-kw-buy]", "[data-buy]", "[data-buy-box]",
+    "[data-kw-buy]", "[data-buy]",
     'a[href^="/pricing"]', 'a[href^="/checkout"]', 'a[href^="/api/billing"]',
     'a[href*="keepwise.uk/pricing"]', 'a[href*="keepwise.uk/checkout"]',
     'a[href*="stripe.com"]', 'form[action*="/api/billing"]', 'form[action*="stripe.com"]'
@@ -32,8 +32,11 @@
     if (!root.classList.contains("kw-store-app")) root.classList.add("kw-store-app");
   }
 
+  // Members' own account pages keep their renewal terms visible (price and date of the next payment).
+  var keepPrices = /^\/account(\/|$)/.test(location.pathname);
+
   function hidePrices(node) {
-    if (!node) return;
+    if (!node || keepPrices) return;
     if (node.nodeType === 3) {
       if (PRICE.test(node.nodeValue || "") && node.parentElement) node.parentElement.style.setProperty("display", "none", "important");
       return;

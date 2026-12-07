@@ -76,10 +76,15 @@ public class MainActivity extends BridgeActivity {
     }
 
     private boolean isOnline() {
-        ConnectivityManager cm = getSystemService(ConnectivityManager.class);
-        if (cm == null) return true;
-        NetworkCapabilities caps = cm.getNetworkCapabilities(cm.getActiveNetwork());
-        return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+        try {
+            ConnectivityManager cm = getSystemService(ConnectivityManager.class);
+            if (cm == null) return true;
+            NetworkCapabilities caps = cm.getNetworkCapabilities(cm.getActiveNetwork());
+            return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+        } catch (SecurityException e) {
+            // Can't tell: try the checker; the web view shows its own offline page if it fails.
+            return true;
+        }
     }
 
     private String readAsset(String name) {

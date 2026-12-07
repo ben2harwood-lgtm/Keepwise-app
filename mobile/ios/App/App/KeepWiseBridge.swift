@@ -24,6 +24,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             DispatchQueue.main.async { self?.online = path.status == .satisfied }
         }
         pathMonitor.start(queue: DispatchQueue.global(qos: .utility))
+        online = pathMonitor.currentPath.status != .unsatisfied
         webView?.allowsBackForwardNavigationGestures = true
         // No prices or buy buttons inside the app: www/store-guard.js, before the page draws.
         if let guardURL = Bundle.main.url(forResource: "store-guard", withExtension: "js", subdirectory: "public"),

@@ -32,6 +32,7 @@ describe("store apps never reach the buying routes", () => {
   it("middleware leaves browsers and the app's other pages alone", () => {
     const browser = middleware(new NextRequest("https://keepwise.uk/pricing", { headers: { "user-agent": SAFARI_UA } }));
     expect(browser.status).not.toBe(404);
+    if (browser.status === 200) expect(browser.headers.get("vary")).toBe("User-Agent");
     const guide = middleware(new NextRequest("https://keepwise.uk/emergency", { headers: { "user-agent": APP_UA } }));
     expect(guide.status).not.toBe(404);
   });
