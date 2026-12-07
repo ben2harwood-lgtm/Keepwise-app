@@ -134,10 +134,10 @@ lets you download your email address and purchase details. You can complain to t
 
 **For children: the family course and the guides.** Accounts and memberships are for adults. You can use the family
 course and the guides without an account. This part is written for you.
-- We don't ask who you are. We never ask for your name, age, school, where you live, photos or messages.
+- We don't ask who you are, and we never collect your name, age, school, where you live, photos or messages.
 - When you play a session, your answers stay on the screen. They are gone when you close the page. We don't save them or send them anywhere.
 - If you press "Mark session finished on this device", this device remembers which sessions are done and on what day. Nothing else. "Forget progress on this device" wipes it.
-- Names typed on the certificate are only used to print it. We don't keep them. A printed or saved copy stays with your family.
+- The certificate has an optional box for names, if your family wants them printed on it. They stay on your screen and are only used to print it. We don't keep them or send them anywhere. A printed or saved copy stays with your family.
 - Read aloud only uses a voice that is built into your device. If your device doesn't have one, the button is hidden.
 - Like every website, the company that runs our site, [HOSTING PROVIDER], sees your device's internet address when a page opens. It uses this to keep the site running and to stop attacks. It doesn't tell us who you are.
 - You have the same rights over your information as adults do. To ask us anything about it, you or an adult you trust can email [EMAIL].
