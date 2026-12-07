@@ -54,3 +54,17 @@ export function getGuide(slug: string): Guide | undefined {
 export function guideArea(guide: Guide): TopicArea | undefined {
   return getArea(guide.areaSlug);
 }
+
+/** Free guides in a topic area, in guide order (used by the /topics area pages). */
+export function guidesForArea(areaSlug: string): Guide[] {
+  return getGuides().filter((g) => g.areaSlug === areaSlug);
+}
+
+/**
+ * The free guide for an /apps entry page: a guide that lists the platform in its frontmatter `platforms`.
+ * Set-up and AI guides come before scam guides, so WhatsApp opens its settings guide, not the "hi Mum" one.
+ */
+export function guideForPlatform(platformSlug: string): Guide | undefined {
+  const matches = getGuides().filter((g) => g.platforms.includes(platformSlug));
+  return matches.find((g) => g.kind !== "Scam guide") ?? matches[0];
+}
