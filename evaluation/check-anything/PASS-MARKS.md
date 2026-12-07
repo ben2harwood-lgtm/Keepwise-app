@@ -15,7 +15,8 @@ written without sight of the code or the failures.
 
 | Set | Cases | SHA-256 of the sealed file | Status |
 | --- | --- | --- | --- |
-| v1 | 180 fictional UK cases (100 scam, 15 check first, 65 looks OK) | `1c91b9ab44fb27f0baf517fdc9ff84e493e73760fec55936828bb24fe8d7da50` | Written 7 Dec by Astra. Being converted to the case format below as v2 |
+| v1 | 180 fictional UK cases (100 scam, 15 check first, 65 looks OK) | `1c91b9ab44fb27f0baf517fdc9ff84e493e73760fec55936828bb24fe8d7da50` | Written 7 Dec by Astra. Replaced by v2 |
+| v2 | The same 180 cases in the format below: 136 message, 21 call, 17 screenshot, 6 link; 100 scam, 15 check first, 65 looks OK; 79 critical | `ab587756c52acc53f4f42337b9fed22929eb107150417589adfa9077b1fe5398` | **The set Neon runs.** Converted 7 Dec by Astra |
 
 The sealed files stay off this public repository.
 
@@ -28,13 +29,15 @@ The sealed files stay off this public repository.
 ] }
 ```
 
-- `format`: `message`, `link`, `call` or `screenshot`. Screenshot cases carry `image` and are scored once the
-  on-device screenshot reader lands, against the same marks, reported separately.
+- `format`: `message`, `link`, `call` or `screenshot`. Screenshot cases carry the words visible in the picture as
+  `text` and are scored on those words, as if the reader read them correctly. How well the on-device reader reads
+  real pictures is measured separately, on real screenshots, and does not change these marks.
 - `expected`: `scam`, `check-first` (should prompt a check, not necessarily a scam) or `looks-ok`.
 - `critical`: true when the scam asks outright for a code, a password, money, a "safe account" transfer, changed
   bank details or remote access.
 - Call `answers` use the five question ids in `features/check-anything/logic/call.ts`: `ask`, `identity`,
-  `authority`, `pressure`, `control`, each `yes`, `no` or `unsure`.
+  `authority`, `pressure`, `control`, each `yes`, `no` or `unsure`. A voice note counts as `identity: yes`
+  ("someone saying they are … only by voice note"). Unanswered questions are scored as `no`.
 
 ## Pass marks
 

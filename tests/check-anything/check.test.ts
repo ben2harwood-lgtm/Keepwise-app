@@ -81,7 +81,7 @@ describe("Check anything: privacy and wording rules", () => {
     "features/check-anything/logic/check.ts", "features/check-anything/logic/links.ts",
     "features/check-anything/logic/signals.ts", "features/check-anything/logic/call.ts",
     "features/check-anything/logic/brands.ts", "features/check-anything/release.ts",
-    "components/check-anything/CheckAnything.tsx",
+    "components/check-anything/CheckAnything.tsx", "features/check-anything/ui/read-screenshot.ts",
   ].map((path) => [path, readFileSync(path, "utf8")] as const);
 
   it.each(files)("%s never stores or sends what you paste", (_path, source) => {
@@ -92,5 +92,37 @@ describe("Check anything: privacy and wording rules", () => {
     const screen = files.find(([path]) => path.endsWith("CheckAnything.tsx"))![1];
     expect(screen).not.toMatch(/\b(?:is safe|it's safe|it&apos;s safe|safe to|guarantee|deepfake|AI-proof|detects? (?:fakes|scams)|100%|legit(?:imate)?\b(?! organisations))/i);
     expect(screen).toMatch(/never replaces calling back/);
+  });
+});
+
+describe("Check anything: screenshots", () => {
+  const read = (text: string, confidence: number) =>
+    checkText(text, checkRelease, { today: "2026-12-08", mode: "preview", screenshot: { confidence } });
+
+  it("never says nothing matched when a screenshot was only partly read", () => {
+    expect(read("Your parcel will arrive tomorrow between 10am and 12pm.", 40).verdict).toBe("could-not-check");
+    expect(read("tomorrow", 95).verdict).toBe("could-not-check");
+    expect(read("", 0).verdict).toBe("could-not-check");
+  });
+
+  it("still flags a risky ask in a partly read screenshot, and says it was partly read", () => {
+    const outcome = read("Hi Mum this is my new number. Can you send me £300", 45);
+    expect(outcome.verdict).toBe("check-first");
+    expect(outcome.textIssue).toBe("screenshot-partly-read");
+    expect(outcome.coverage).toBe("partial");
+  });
+
+  it("reads clear screenshots like pasted text", () => {
+    expect(read("Your parcel will arrive tomorrow between 10am and 12pm.", 92).verdict).toBe("nothing-matched");
+  });
+
+  it("loads the reader only from KeepWise's own folder and keeps no cache", () => {
+    const source = readFileSync("features/check-anything/ui/read-screenshot.ts", "utf8");
+    expect(source).toMatch(/workerPath: "\/ocr\/worker\.min\.js"/);
+    expect(source).toMatch(/corePath: "\/ocr"/);
+    expect(source).toMatch(/langPath: "\/ocr"/);
+    expect(source).toMatch(/cacheMethod: "none"/);
+    expect(source).toMatch(/workerBlobURL: false/);
+    expect(source).not.toMatch(/https?:\/\//);
   });
 });

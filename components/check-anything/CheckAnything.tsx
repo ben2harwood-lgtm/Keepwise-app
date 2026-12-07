@@ -7,6 +7,7 @@ import { CALL_QUESTIONS, callVerdict, type Answer, type CallQuestionId } from "@
 import type { LinkResult } from "@/features/check-anything/logic/links";
 import type { SignalId } from "@/features/check-anything/logic/signals";
 import { checkMode, checkRelease } from "@/features/check-anything/release";
+import { readScreenshot, type ScreenshotRead } from "@/features/check-anything/ui/read-screenshot";
 import { MAX_INPUT_CHARACTERS } from "@/features/request-check/logic/analyse";
 import styles from "./check-anything.module.css";
 
@@ -16,7 +17,7 @@ import styles from "./check-anything.module.css";
  * when you leave it. No result says a message is genuine or safe.
  */
 
-type Mode = "message" | "call";
+type Mode = "message" | "screenshot" | "call";
 
 export const VERDICT_COPY: Record<Exclude<Verdict, "could-not-check">, { title: string; line: string }> = {
   "check-first": {
@@ -44,6 +45,14 @@ const TEXT_ISSUES: Record<string, string> = {
   "unsupported-language": "We can only read messages in English for now.",
   "unsupported-format": "Paste the words as plain text.",
   "insufficient-context": "Paste the part of the message that asks you to do something.",
+  "screenshot-partly-read": "We could only read part of the picture. Check the words above, or paste the message instead.",
+};
+
+const SCREENSHOT_ISSUES: Record<Exclude<ScreenshotRead["kind"], "read">, string> = {
+  "too-large": "That picture is too big. Try a screenshot of just the message.",
+  "unsupported-image": "Choose a PNG or JPEG screenshot.",
+  "unreadable-image": "We couldn't open that picture. Try taking the screenshot again.",
+  "reader-unavailable": "The reader didn't load. Check you're online for the first use, or paste the message instead.",
 };
 
 const LINK_COPY: Record<string, (link: LinkResult) => string> = {
@@ -78,10 +87,18 @@ export function CheckAnything() {
   const [outcome, setOutcome] = useState<CheckOutcome | null>(null);
   const [answers, setAnswers] = useState<Partial<Record<CallQuestionId, Answer>>>({});
   const [editorKey, setEditorKey] = useState(0);
+  const [reading, setReading] = useState<number | null>(null);
+  const [shot, setShot] = useState<{ confidence: number } | null>(null);
+  const [shotIssue, setShotIssue] = useState<string | null>(null);
+  const readRun = useRef({ cancelled: false });
   const id = useId();
   const resultHeading = useRef<HTMLHeadingElement>(null);
 
   const clearAll = useCallback(() => {
+    readRun.current.cancelled = true;
+    setReading(null);
+    setShot(null);
+    setShotIssue(null);
     setText("");
     setOutcome(null);
     setAnswers({});
@@ -105,11 +122,33 @@ export function CheckAnything() {
   }, [outcome]);
 
   function runCheck() {
-    if (!text.trim()) {
-      setOutcome(checkText("", checkRelease, { today: today(), mode: checkMode }));
+    setOutcome(checkText(text.trim() ? text : "", checkRelease, {
+      today: today(), mode: checkMode, ...(mode === "screenshot" && shot ? { screenshot: shot } : {}),
+    }));
+  }
+
+  async function chooseScreenshot(file: File | undefined) {
+    if (!file) return;
+    readRun.current.cancelled = true;
+    const run = { cancelled: false };
+    readRun.current = run;
+    setOutcome(null);
+    setShotIssue(null);
+    setShot(null);
+    setText("");
+    setReading(0);
+    const read = await readScreenshot(file, (fraction) => { if (!run.cancelled) setReading(fraction); }, run);
+    if (run.cancelled) return;
+    setReading(null);
+    if (read.kind !== "read") {
+      setShotIssue(SCREENSHOT_ISSUES[read.kind]);
       return;
     }
-    setOutcome(checkText(text, checkRelease, { today: today(), mode: checkMode }));
+    const words = read.qr ? `${read.text}\n\nQR code in the picture: ${read.qr}` : read.text;
+    setText(words);
+    setShot({ confidence: read.confidence });
+    setEditorKey((key) => key + 1);
+    setOutcome(checkText(words, checkRelease, { today: today(), mode: checkMode, screenshot: { confidence: read.confidence } }));
   }
 
   const call = callVerdict(answers);
@@ -125,7 +164,7 @@ export function CheckAnything() {
       </p>
 
       <div className={styles.modes} role="radiogroup" aria-label="What do you want to check?">
-        {([["message", "A message or link"], ["call", "A call or voice note"]] as const).map(([value, label]) => (
+        {([["message", "A message or link"], ["screenshot", "A screenshot"], ["call", "A call or voice note"]] as const).map(([value, label]) => (
           <label key={value} className={mode === value ? `${styles.mode} ${styles.modeOn}` : styles.mode}>
             <input type="radio" name={`${id}-mode`} value={value} checked={mode === value}
               onChange={() => { clearAll(); setMode(value); }} />
@@ -159,6 +198,37 @@ export function CheckAnything() {
             <button type="button" className="button button-primary" onClick={runCheck}>Check it</button>
             <button type="button" className="button button-secondary" onClick={clearAll} disabled={!text && !outcome}>Clear</button>
           </div>
+          {outcome && <MessageResult outcome={outcome} text={text} headingRef={resultHeading} />}
+        </section>
+      ) : mode === "screenshot" ? (
+        <section aria-labelledby={`${id}-shot`} className={styles.panel}>
+          <h2 id={`${id}-shot`} className={styles.h2}>Choose a screenshot</h2>
+          <p id={`${id}-shot-help`} className={styles.help}>
+            The picture stays on this device: we read the words here, then you can check them. The first time, this
+            downloads our reading tool (about 7 MB) from KeepWise.
+          </p>
+          <label htmlFor={`${id}-file`} className={styles.label}>Screenshot (PNG or JPEG)</label>
+          <input id={`${id}-file`} type="file" accept="image/png,image/jpeg" className={styles.file}
+            aria-describedby={`${id}-shot-help`}
+            onChange={(event) => { void chooseScreenshot(event.currentTarget.files?.[0]); event.currentTarget.value = ""; }} />
+          <p role="status" className={styles.help}>
+            {reading !== null ? `Reading the words on this device… ${Math.round(reading * 100)}%` : ""}
+          </p>
+          {shotIssue && <p role="alert">{shotIssue}</p>}
+          {shot && (
+            <>
+              <label htmlFor={`${id}-shot-text`} className={styles.label}>The words we read</label>
+              <p id={`${id}-shot-text-help`} className={styles.help}>Fix anything we read wrongly, then choose Check again.</p>
+              <textarea key={editorKey} id={`${id}-shot-text`} className={styles.textarea} value={text} rows={6}
+                maxLength={MAX_INPUT_CHARACTERS} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}
+                aria-describedby={`${id}-shot-text-help`}
+                onChange={(event) => { setText(event.currentTarget.value); setOutcome(null); }} />
+              <div className={styles.buttons}>
+                <button type="button" className="button button-primary" onClick={runCheck}>Check again</button>
+                <button type="button" className="button button-secondary" onClick={clearAll}>Clear</button>
+              </div>
+            </>
+          )}
           {outcome && <MessageResult outcome={outcome} text={text} headingRef={resultHeading} />}
         </section>
       ) : (
@@ -199,7 +269,7 @@ function MessageResult({ outcome, text, headingRef }: {
     <section className={`${styles.result} ${styles[outcome.verdict]}`} aria-live="polite" data-verdict={outcome.verdict}>
       <h2 ref={headingRef} tabIndex={-1} className={styles.verdict}>{copy.title}</h2>
       <p>{copy.line}</p>
-      {issue && outcome.verdict === "could-not-check" && <p>{issue}</p>}
+      {issue && (outcome.verdict === "could-not-check" || outcome.textIssue === "screenshot-partly-read") && <p>{issue}</p>}
 
       {(asks || outcome.links.length > 0 || outcome.signals.length > 0) && (
         <>

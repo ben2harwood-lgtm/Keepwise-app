@@ -41,7 +41,12 @@ export interface CheckOptions {
   today: string;
   /** "preview" accepts draft rules and guidance; the members' preview is labelled as such on screen. */
   mode: "published" | "preview";
+  /** Set when the text was read from a screenshot on this device: low confidence never gives "nothing matched". */
+  screenshot?: { confidence: number };
 }
+
+/** Below this average reading confidence (0 to 100), a screenshot counts as only partly read. */
+export const SCREENSHOT_MIN_CONFIDENCE = 60;
 
 let counter = 0;
 
@@ -70,14 +75,19 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   else if (textFailed && links.length === 0) verdict = "could-not-check";
   else verdict = "nothing-matched";
 
+  // KW155: a screenshot read only in part never gives "nothing matched".
+  const partlyRead = options.screenshot !== undefined
+    && (options.screenshot.confidence < SCREENSHOT_MIN_CONFIDENCE || text.trim().split(/\s+/).length < 4);
+  if (partlyRead && verdict === "nothing-matched") verdict = "could-not-check";
+
   return {
     verdict,
     requests,
     actions: presented?.actions ?? [],
     links,
     signals,
-    textIssue: textFailed ? (result.uncertaintyReasons[0] ?? "analysis-failed") : null,
-    coverage: textFailed ? (links.length ? "partial" : "none") : result.coverage === "complete" ? "complete" : "partial",
+    textIssue: partlyRead ? "screenshot-partly-read" : textFailed ? (result.uncertaintyReasons[0] ?? "analysis-failed") : null,
+    coverage: textFailed ? (links.length ? "partial" : "none") : partlyRead || result.coverage !== "complete" ? "partial" : "complete",
     versions: { rules: result.ruleVersion, guidance: result.contentVersion, engine: result.engineVersion },
   };
 }
