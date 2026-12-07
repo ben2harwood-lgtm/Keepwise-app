@@ -30,7 +30,7 @@ const script = outputFiles.find((f) => f.path.endsWith(".js")).text;
 const css = outputFiles.filter((f) => f.path.endsWith(".css")).map((f) => f.text).join("\n");
 const site = ["tokens", "brand", "globals"].map((f) => readFileSync(`${root}/app/${f}.css`, "utf8").replace(/@tailwind[^;]*;/g, "")).join("\n");
 const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-const html = `<!doctype html><html lang="en-GB"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Programmes</title>
+const html = `<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Programmes</title>
 <style>${site}\n${css}</style><body><main class="section"><div class="container narrow"><h1 class="page-title">Programmes</h1><div id="app"></div></div></main><script>${script}</script>`;
 
 const map = {
@@ -72,6 +72,10 @@ try {
 
     // With a map, from Child 1's card on the map.
     await page.evaluate((m) => localStorage.setItem("member:slices:v2", JSON.stringify({ "household-map": m })), map);
+    // Anything but a person id in the address is ignored.
+    await page.goto(`${origin}/?person=Sam%20Smith`);
+    await page.getByRole("heading", { name: "Start a programme", exact: true }).waitFor();
+    assert.equal(await page.getByText("Sam").count(), 0);
     await page.goto(`${origin}/?person=p3`);
     await page.getByRole("heading", { name: "Start a programme for your child" }).waitFor();
     const consoleCard = page.getByRole("article", { name: "A new games console" });

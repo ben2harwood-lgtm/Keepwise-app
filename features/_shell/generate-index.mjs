@@ -9,6 +9,7 @@ const CORE_SLICES = [
   ["household-map", "readHouseholdMap", "../../lib/household/state"],
   ["household-marks", "readHouseholdMarks", "../../lib/household/state"],
   ["household-programmes", "readProgrammes", "../../lib/programmes/state"],
+  ["academy-progress", "readAcademyProgress", "../../lib/academy/progress"],
 ];
 
 async function readIfPresent(url) {

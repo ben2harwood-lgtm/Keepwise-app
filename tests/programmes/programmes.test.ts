@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import { isLaunchPath } from "../../lib/launch";
 import { describe, expect, it } from "vitest";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { parseMember } from "../../lib/member/state";
@@ -7,7 +8,7 @@ import { AI_TOOLS, CONSOLES } from "../../lib/household/catalogue";
 import { startMap, updatePerson, type HouseholdMap, type Person } from "../../lib/household/state";
 import { NEW_DEVICES, PROGRAMMES, PROGRAMME_IDS, fitsPerson, type ProgrammeId } from "../../lib/programmes/catalogue";
 import {
-  EMPTY, MAX_PROGRAMMES_CHARS, MAX_RUNS, PROGRAMMES_SLICE, context, finish, forMap, markStep, readProgrammes, remove, start, viewRun,
+  EMPTY, MAX_PROGRAMMES_CHARS, MAX_RUNS, PROGRAMMES_SLICE, context, finish, forMap, markStep, pruneRuns, readProgrammes, remove, start, viewRun,
   type Run, type StoredProgrammes,
 } from "../../lib/programmes/state";
 
@@ -79,22 +80,62 @@ describe("programmes record", () => {
     expect(read({ ...ok, end: "2026-12-01" })).toBeNull();
     expect(read({ ...ok, on: "2026-02-30" })).toBeNull();
     expect(readProgrammes({ version: 1, runs: [ok, ok] })).toBeNull(); // two running for one person
-    expect(readProgrammes({ version: 1, runs: [{ ...ok, end: today }, ok] })).not.toBeNull();
+    expect(readProgrammes({ version: 1, runs: [{ ...ok, on: "2026-12-01", done: {}, end: today }, ok] })).not.toBeNull();
     expect(readProgrammes({ version: 2, runs: [] })).toBeNull();
     expect(readProgrammes({ version: 1, runs: [], extra: 1 })).toBeNull();
     expect(readProgrammes(JSON.parse('{"version":1,"runs":[{"p":"new-device","who":"p2","pick":"iphone","on":"2026-12-07","done":{"__proto__":"2026-12-07"}}]}'))).toBeNull();
   });
 
   it("fits the slice budget in the worst case: the most runs, longest values, every step done", () => {
-    const longest = PROGRAMME_IDS.reduce((a, b) => (PROGRAMMES[a].stepIds.join("").length > PROGRAMMES[b].stepIds.join("").length ? a : b));
-    const programme = PROGRAMMES[longest];
+    const size = (id: ProgrammeId) => PROGRAMMES[id].stepIds.join("").length + PROGRAMMES[id].stepIds.length * 16 + id.length;
+    const longest = [...PROGRAMME_IDS].sort((a, b) => size(b) - size(a))[0];
+    expect(longest).toBe("new-device");
     const runs: Run[] = Array.from({ length: MAX_RUNS }, (_, i) => ({
-      p: longest, who: `p${10 + i}` as Run["who"], ...(programme.pick ? { pick: "voice-assistant" } : {}), on: today,
-      done: Object.fromEntries(programme.stepIds.map((id) => [id, today])), end: "2026-12-31",
+      p: longest, who: `p${10 + i}` as Run["who"], pick: "android-tablet", on: today,
+      done: Object.fromEntries(PROGRAMMES[longest].stepIds.map((id) => [id, today])), end: "2026-12-31",
     }));
     const worst: StoredProgrammes = { version: 1, runs };
-    const size = JSON.stringify(worst).length;
-    expect(size).toBeLessThanOrEqual(MAX_PROGRAMMES_CHARS);
+    expect(JSON.stringify(worst).length).toBeLessThanOrEqual(MAX_PROGRAMMES_CHARS);
+    expect(readProgrammes(json(worst))).toEqual(worst);
+    // One run too many, or a record over the size cap, is rejected whole.
+    expect(readProgrammes({ version: 1, runs: [...runs, { ...runs[0], who: "p40" }] })).toBeNull();
+    expect(MAX_PROGRAMMES_CHARS).toBeLessThan(8000);
+  });
+
+  it("rejects a tampered slice through the member record, keeping the rest of the record", () => {
+    const schema = { ...getMemberSchema(), sliceReaders };
+    const bad = [
+      { version: 1, runs: [{ p: "new-device", who: "p2", pick: "iphone", on: today, done: {}, child: "Sam" }] },
+      { version: 1, runs: [{ p: "new-device", who: "p2", pick: "iphone", on: "2015-05-04", done: {}, birthday: "2015-05-04" }] },
+      { version: 0, runs: [] },
+      { version: 1, runs: [{ p: "first-ai-app", who: "p2", pick: "toString", on: today, done: {} }] },
+      { version: 1, runs: [{ p: "first-ai-app", who: "p2", pick: "__proto__", on: today, done: {} }] },
+    ];
+    for (const slice of bad) {
+      expect(readProgrammes(slice)).toBeNull();
+      const member = parseMember({ version: 2, lessons: {}, tools: {}, practice: {}, slices: { [PROGRAMMES_SLICE]: slice } }, schema);
+      expect(member === null || (member.version === 2 && member.slices[PROGRAMMES_SLICE] === undefined)).toBe(true);
+    }
+  });
+
+  it("never keeps two runs of the same programme, person and start day", () => {
+    const ok: Run = { p: "travel", who: "home", on: today, done: {} };
+    expect(readProgrammes({ version: 1, runs: [{ ...ok, end: today }, ok] })).toBeNull();
+    const map = family();
+    let stored = start(EMPTY, map, "travel", "home", undefined, today);
+    stored = finish(stored, stored.runs[0], today);
+    stored = start(stored, map, "travel", "home", undefined, today); // same day: carries on with the same run
+    expect(stored.runs).toHaveLength(1);
+    expect(stored.runs[0].end).toBeUndefined();
+    expect(readProgrammes(json(stored))).toEqual(stored);
+  });
+
+  it("refuses write dates that aren't days", () => {
+    const map = family();
+    expect(start(EMPTY, map, "travel", "home", undefined, "tomorrow")).toBe(EMPTY);
+    const stored = start(EMPTY, map, "travel", "home", undefined, today);
+    expect(markStep(stored, stored.runs[0], "backup", true, "2026-13-01")).toBe(stored);
+    expect(finish(stored, stored.runs[0], "")).toBe(stored);
   });
 
   it("keeps room by letting the oldest finished programme go, never a running one", () => {
@@ -112,11 +153,13 @@ describe("programmes record", () => {
     expect(start(full, map, "new-console", "p3", "xbox", today)).toBe(full);
   });
 
-  it("drops runs for people no longer on the map", () => {
+  it("drops runs for people no longer on the map, from view and from what is stored", () => {
     const map = family();
     const stored = start(start(EMPTY, map, "new-console", "p3", "xbox", today), map, "travel", "home", undefined, today);
     const smaller = { ...map, people: map.people.filter((p) => p.id !== "p3") };
     expect(forMap(stored, smaller).map((r) => r.p)).toEqual(["travel"]);
+    expect(pruneRuns(stored, smaller).runs.map((r) => r.p)).toEqual(["travel"]);
+    expect(pruneRuns(stored, map)).toBe(stored);
   });
 });
 
@@ -149,10 +192,11 @@ describe("programme steps", () => {
     }
   });
 
-  it("links only to pages and guides that exist", () => {
+  it("links only to pages and guides that exist and are on the launch list", () => {
     const routes = new Set<string>();
     for (const { id, person, pick } of cases) for (const step of PROGRAMMES[id].steps({ map, person, pick })) if (step.link) routes.add(step.link.href);
     for (const href of routes) {
+      expect(isLaunchPath(href), `${href} is switched off`).toBe(true);
       const [, section, kind, slug] = href.split("/");
       if (section === "library" && kind === "platforms" && slug) expect(existsSync(`content/platforms/${slug}.mdx`), href).toBe(true);
       else if (section === "library" && kind === "playbooks" && slug) expect(existsSync(`content/playbooks/${slug}.mdx`), href).toBe(true);

@@ -135,7 +135,7 @@ function newDevice(context: Context): ProgrammeStep[] {
   if (!basic) steps.push({
     id: "basics", phase: "day-one", pillar: "setup", minutes: 10,
     title: `Turn on a screen lock and automatic updates on the ${name}`,
-    why: "A screen lock keeps a lost device closed. Updates fix the weaknesses scammers and malware use.",
+    why: "A screen lock helps keep a lost device closed. Updates fix known weaknesses that malware and some scams use.",
     steps: [
       "Set a passcode, and fingerprint or face unlock if it has one.",
       "Turn on automatic updates in the device’s settings.",
@@ -316,7 +316,7 @@ function secondarySchool(context: Context): ProgrammeStep[] {
     title: "Set quiet hours for school nights",
     why: "Late messages from a big new chat are a common reason for tired mornings.",
     steps: ["Choose a time phones go quiet, and where they charge overnight.", "Agree a rule for the adults too."],
-    link: { href: "/library/playbooks/screen-time-sleep", label: "Open the sleep and screens guide" },
+    link: { href: "/guides/screen-time-agreement", label: "Open the screen time agreement guide" },
   }, {
     id: "school-ai", phase: "first-weeks", pillar: "grow", minutes: 10,
     title: "Find the school’s rules on AI for homework",
@@ -338,7 +338,7 @@ function secondarySchool(context: Context): ProgrammeStep[] {
       "Listen more than you talk. Agree one change if they want one.",
       "Look at the phone settings together again.",
     ],
-    link: { href: "/library/conversations", label: "Open the conversation library" },
+    link: { href: "/guides/growing-up-online", label: "Open the growing up online guide" },
   }];
 }
 
@@ -360,7 +360,7 @@ function relativeOnline(context: Context): ProgrammeStep[] {
     why: "Being locked out after a forgotten password is a common reason people stop using a device. A way back in that they chose helps.",
     steps: [
       "Set up their account with a recovery phone and email that they use.",
-      "If they’d like, add you as a recovery contact. It doesn’t let you see their account.",
+      "If they’d like, add you as an Apple Recovery Contact, which helps them get back in without letting you see their account. For other accounts, agree together whether your email or phone is used for recovery, since that can reset their password.",
       "Write the main account name on paper and keep it at home, not with the device.",
     ],
     link: { href: "/library/household", label: "Note it on the household map" },
@@ -376,7 +376,7 @@ function relativeOnline(context: Context): ProgrammeStep[] {
   }, {
     id: "numbers", phase: "day-one", pillar: "spot", minutes: 10,
     title: "Save the family’s numbers and leave the callback card",
-    why: "A voice can be copied from a short clip. Calling back on a saved number is the check that works.",
+    why: "Caller ID and voices can be faked. Hanging up and calling back on a saved number is the most reliable check.",
     steps: [
       "Save family numbers under names they recognise.",
       "Agree: if anyone asks for money or a code, hang up and call back on a saved number.",
@@ -417,7 +417,7 @@ function travel(): ProgrammeStep[] {
   return [{
     id: "backup", phase: "before", pillar: "setup", minutes: 15,
     title: "Back up everyone’s phone and check Find My or Find Hub",
-    why: "Phones get lost and broken more on trips. A recent backup and a way to find or erase it make that a nuisance, not a loss.",
+    why: "Phones are more easily lost or broken on trips. A recent backup, and a way to find or erase the device, help keep photos and contacts from being lost too.",
     steps: [
       "Run a backup on each phone the night before.",
       "Check Find My (Apple) or Find Hub (Android) is on.",
@@ -452,7 +452,7 @@ function travel(): ProgrammeStep[] {
   }, {
     id: "booking", phase: "before", pillar: "spot", minutes: 5,
     title: "Watch for booking and parcel texts",
-    why: "Fake booking changes and “missed delivery” texts rise around travel.",
+    why: "When you’re expecting travel emails or parcels, it’s easy to tap a fake booking change or “missed delivery” text by mistake.",
     steps: ["Check any booking change in the booking app or site itself, never through a link in a message."],
     link: { href: "/guides/parcel-texts", label: "Open the parcel texts guide" },
   }, {
@@ -485,7 +485,7 @@ function newConsole(context: Context): ProgrammeStep[] {
   return [{
     id: "child-account", phase: "before", pillar: "setup", minutes: 20,
     title: `Make a child account for the ${name} in your family group`,
-    why: "Family controls only work on a child account linked to yours. It’s much easier before the first game is played.",
+    why: "Most family controls, especially spending and chat limits, rely on a child account linked to yours. It’s much easier before the first game is played.",
     steps: [
       `Use ${tool}.`,
       "Give the account the real date of birth, so age settings apply.",
@@ -497,7 +497,7 @@ function newConsole(context: Context): ProgrammeStep[] {
     title: "Set spending to ask first",
     why: "In-game purchases are designed to be quick. A request to you slows them down.",
     steps: ["Don’t save a card to the child account, or set a monthly limit of zero.", "Agree how they can ask, and how often."],
-    link: { href: "/library/playbooks/gambling-loot-boxes", label: "Read about loot boxes" },
+    link: { href: "/library/platforms/game-consoles", label: "Open the game consoles guide" },
   }, {
     id: "chat", phase: "day-one", pillar: "setup", minutes: 10,
     title: `Choose who can chat and send friend requests to ${w.label}`,
@@ -568,7 +568,7 @@ export const PROGRAMMES: Record<ProgrammeId, Programme> = {
   "secondary-school": {
     id: "secondary-school", title: "Starting secondary school",
     lead: "Phone, group chats, the journey and school AI rules, from the summer to half-term.",
-    forWhom: "A child aged 10 to 12 on the map.",
+    forWhom: "A child in the 10 or under, or 11 to 12, age band on the map.",
     fits: (person) => person.role === "child" && (person.ageBand === "5-10" || person.ageBand === "11-12"),
     stepIds: ["phone-decision", "group-chat", "lost-phone", "quiet-hours", "school-ai", "school-device", "check-in"],
     steps: secondarySchool,

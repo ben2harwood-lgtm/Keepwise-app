@@ -12,7 +12,7 @@ import type { MemberSchema } from "../../lib/member/types";
 import { MARKS_SLICE, SLICE, isPersonId, joinHousehold, personLabel, readHouseholdMap, readHouseholdMarks, type HouseholdMap, type Person } from "../../lib/household/state";
 import { PHASES, PROGRAMMES, PROGRAMME_IDS, fitsPerson, type Phase, type ProgrammeId } from "../../lib/programmes/catalogue";
 import {
-  EMPTY, PROGRAMMES_SLICE, finish, forMap, markStep, readProgrammes, remove, start, viewRun,
+  EMPTY, MAX_RUNS, PROGRAMMES_SLICE, finish, forMap, markStep, pruneRuns, readProgrammes, remove, start, viewRun,
   type Run, type RunStep, type StoredProgrammes, type Who,
 } from "../../lib/programmes/state";
 import styles from "./programmes.module.css";
@@ -32,6 +32,7 @@ export function ProgrammesApp({ baseSchema }: { baseSchema: MemberSchema }) {
   const { state, ready, message, update } = useMember(schema);
   const [person, setPerson] = useState<Person["id"] | null>(null);
   const [started, setStarted] = useState<string | null>(null);
+  const [refused, setRefused] = useState(false);
   const today = todayLocal();
 
   // "?person=p2" from a person on the household map preselects them. Only a person id is read from the address.
@@ -45,15 +46,22 @@ export function ProgrammesApp({ baseSchema }: { baseSchema: MemberSchema }) {
   const map = stored && joinHousehold(stored, slices[MARKS_SLICE] === undefined ? null : readHouseholdMarks(slices[MARKS_SLICE]));
   const programmes = (slices[PROGRAMMES_SLICE] === undefined ? null : readProgrammes(slices[PROGRAMMES_SLICE])) ?? EMPTY;
 
+  /** Applies a change and stores it. Returns true only when something changed and was saved. */
   function save(change: (current: StoredProgrammes) => StoredProgrammes): boolean {
-    return update((member) => {
+    let changed = false;
+    const saved = update((member) => {
       if (member.version !== 2) return member;
-      const current = (member.slices[PROGRAMMES_SLICE] === undefined ? null : readProgrammes(member.slices[PROGRAMMES_SLICE])) ?? EMPTY;
+      const read = (member.slices[PROGRAMMES_SLICE] === undefined ? null : readProgrammes(member.slices[PROGRAMMES_SLICE])) ?? EMPTY;
+      const onMap = member.slices[SLICE] === undefined ? null : readHouseholdMap(member.slices[SLICE]);
+      const current = onMap ? pruneRuns(read, { ...onMap, marks: {} }) : read;
       const next = change(current);
+      changed = next !== current;
+      if (next === read) return member;
       const slices = { ...member.slices };
       if (next.runs.length) slices[PROGRAMMES_SLICE] = next; else delete slices[PROGRAMMES_SLICE];
       return { ...member, slices };
     });
+    return saved && changed;
   }
 
   if (!ready) return <div className={styles.root} aria-busy="true"><p className={styles.lede}>Guided plans for the moments that change a household’s setup, from the week before to a month after.</p></div>;
@@ -76,6 +84,7 @@ export function ProgrammesApp({ baseSchema }: { baseSchema: MemberSchema }) {
   return <div className={styles.root} data-programmes>
     <p className={styles.lede}>Guided plans for the moments that change a household’s setup, from the week before to a month after. Kept in this browser only. Nothing here is sent to KeepWise.</p>
     {started && <p className={styles.celebrate} role="status">Started. The first steps are below.</p>}
+    {refused && <p role="status">{`You have ${MAX_RUNS} programmes kept. Remove a finished one, or finish one that’s running, to start another.`}</p>}
 
     {running.length > 0 && <section aria-labelledby="running">
       <h2 id="running" className={styles.h2}>Running now</h2>
@@ -88,7 +97,9 @@ export function ProgrammesApp({ baseSchema }: { baseSchema: MemberSchema }) {
       <h2 id="start-one" className={styles.h2}>{focus ? `Start a programme for ${personLabel(map, focus).replace(/^Your /, "your ")}` : "Start a programme"}</h2>
       <ul className={styles.grid}>{PROGRAMME_IDS.map((id) => <li key={id}>
         <StartCard map={map} id={id} runs={running} preselect={person} onStart={(who, pick) => {
-          if (save((current) => start(current, map, id, who, pick, today))) setStarted(`${id}/${who}`);
+          const ok = save((current) => start(current, map, id, who, pick, today));
+          setStarted(ok ? `${id}/${who}` : null);
+          setRefused(!ok);
         }} />
       </li>)}</ul>
     </section>

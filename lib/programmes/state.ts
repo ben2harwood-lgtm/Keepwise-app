@@ -73,9 +73,11 @@ export function readProgrammes(value: unknown): StoredProgrammes | null {
     runs: list((entry) => readRun(entry) !== null, MAX_RUNS),
   });
   if (!stored) return null;
-  // At most one running programme of each kind for each person.
+  // At most one running programme of each kind for each person, and never two runs started the same day.
   const open = stored.runs.filter((run) => run.end === undefined).map((run) => `${run.p}/${run.who}`);
   if (new Set(open).size !== open.length) return null;
+  const ids = stored.runs.map((run) => `${run.p}/${run.who}/${run.on}`);
+  if (new Set(ids).size !== ids.length) return null;
   return JSON.stringify(stored).length <= MAX_PROGRAMMES_CHARS ? stored : null;
 }
 
@@ -86,6 +88,15 @@ export function forMap(stored: StoredProgrammes | null, map: HouseholdMap | null
   if (!stored || !map) return [];
   const ids = new Set<string>(map.people.map(({ id }) => id));
   return stored.runs.filter((run) => run.who === "home" || ids.has(run.who));
+}
+
+/**
+ * What gets stored: runs for people removed from the map are deleted, so they don't count towards the limit or
+ * re-attach to someone new who is given the same person id later.
+ */
+export function pruneRuns(stored: StoredProgrammes, map: HouseholdMap): StoredProgrammes {
+  const runs = forMap(stored, map);
+  return runs.length === stored.runs.length ? stored : { version: 1, runs };
 }
 
 export function context(map: HouseholdMap, run: Pick<Run, "who" | "pick">): Context {
@@ -120,6 +131,7 @@ export const EMPTY: StoredProgrammes = { version: 1, runs: [] };
 
 /** Start a programme. Returns the record unchanged when it can't be started (already running, or not a fit). */
 export function start(stored: StoredProgrammes, map: HouseholdMap, p: ProgrammeId, who: Who, pick: string | undefined, today: string): StoredProgrammes {
+  if (!validDay(today)) return stored;
   const programme = PROGRAMMES[p];
   if (programme.household ? who !== "home" : who === "home") return stored;
   if (who !== "home") {
@@ -145,7 +157,7 @@ export function start(stored: StoredProgrammes, map: HouseholdMap, p: ProgrammeI
 const sameRun = (a: Run, b: Pick<Run, "p" | "who" | "on">) => a.p === b.p && a.who === b.who && a.on === b.on;
 
 export function markStep(stored: StoredProgrammes, target: Run, stepId: string, done: boolean, today: string): StoredProgrammes {
-  if (!PROGRAMMES[target.p].stepIds.includes(stepId)) return stored;
+  if (!PROGRAMMES[target.p].stepIds.includes(stepId) || !validDay(today)) return stored;
   return {
     version: 1,
     runs: stored.runs.map((run) => {
@@ -159,6 +171,7 @@ export function markStep(stored: StoredProgrammes, target: Run, stepId: string, 
 
 /** Finish (or stop) a programme. It stays in the list as finished. */
 export function finish(stored: StoredProgrammes, target: Run, today: string): StoredProgrammes {
+  if (!validDay(today)) return stored;
   return { version: 1, runs: stored.runs.map((run) => sameRun(run, target) ? { ...run, end: today < run.on ? run.on : today } : run) };
 }
 
