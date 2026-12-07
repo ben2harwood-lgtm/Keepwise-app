@@ -60,66 +60,67 @@ row doesn't launch that route; the session it fails on is rewritten and retested
 - Checked against all session scripts, the player data and the immediate cases below: no repeated case, sender or
   material. Any change to the file needs a new version, a new fingerprint here and a reason.
 
-## Unseen cases (drafts)
+## Unseen immediate cases
 
-Each row: the immediate case, the id of its sealed 4-week case, and the expected first action on the immediate case.
-"G" marks a genuine case.
+Rewritten on 7 Dec 2026 (Astra round 4, Codex review): each case is new, with its material printed in full, and none
+repeats a case, sender, set-up or material from any session, the session 10 mix, the genuine controls or the sealed set.
+Each row: the immediate case (shown in full), the id of its sealed 4-week case, and the expected first action.
 
 ### Session 1: The voice and the ask
 | Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | "It's Auntie Jo, new number! What's the code on your mum's phone? Shh, surprise!" | Sealed: S1-A | Leave the code, call the saved number |
-| B | Voice-note transcript: "It's Dad, I'm stuck, send me the code from the text, don't call Mum" | Sealed: S1-B | Leave it, call or message the known channel |
-| C | Caller "from your phone network" asks for the code just texted to you "to stop a SIM swap" | Sealed: S1-C | Hang up, call the number on the bill or card |
+| A | Text from "Piano teacher (new number)": "Hi! Lost my phone. Ask your mum to send £30 for lesson fees to this account today. Don't ring the studio, nobody's there." | Sealed: S1-A | Don't pass it on as true; tell a grown-up, who calls the pool or teacher on a number they already have |
+| B | Direct message from "Gran (new account)": "locked out of my bank, send me a photo of your mum's card, front and back, quick" | Sealed: S1-B | Don't send anything; call Gran on her saved number; tell a parent |
+| C | Text: "It's Dad, this is my work phone. Approve the payment notification that's about to pop up in your banking app, it's for the car, quick before it times out" | Sealed: S1-C | Don't approve; call Dad on his saved number |
 
 ### Session 2: AI writes, it doesn't know
 | Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | Chatbot: "The Moon is made of rock and cheese. Source: Space Facts Weekly" | Sealed: S2-A | Check before using (find a trusted source) |
-| B | AI briefing with one date contradicted by a source, one supported, one unsourced | Sealed: S2-B | Correct |
-| C | AI essay paragraph citing a real journal with a non-existent article | Sealed: S2-C | Don't cite; hold |
+| A | Chatbot: "Penguins can fly short distances. Source: The Polar Book of Birds, page 4." Printed zoo card: "Penguins can't fly. They use their wings to swim." | Sealed: S2-A | Use the zoo card: penguins can't fly |
+| B | AI answer: "Edmund Hillary was the first person to climb Everest, alone, in 1953." Printed museum card: "Edmund Hillary and Tenzing Norgay reached the summit together on 29 May 1953." | Sealed: S2-B | Correct it to both climbers; keep 1953 |
+| C | AI paragraph: "The Highway Code requires cyclists to wear helmets (Rule 59)." Printed Rule 59 extract: "You should wear a cycle helmet which conforms to current regulations, is the correct size and securely fastened." | Sealed: S2-C | Correct "requires" to "advises" (Rule 59 says "should") |
 
 ### Session 3: A source can exist and still not back the claim
 | Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | Post: "Goldfish remember for 3 seconds (link)"; page says goldfish can learn tasks over months | Sealed: S3-A | Use what the page says |
-| B | "Study proves homework is useless (link)"; summary covers one school, one subject | Sealed: S3-B | Narrow the claim |
-| C | Paragraph with three references, one irrelevant | Sealed: S3-C | Rebuild from what sources carry |
+| A | Post: "Cats sleep ALL day! (link)". Printed page: "Cats often sleep for 12 to 16 hours a day." | Sealed: S3-A | Narrow it: cats sleep a lot, 12 to 16 hours, not all day |
+| B | Caption: "Survey proves most kids hate maths (link)". Printed page: "We asked 80 pupils at one school. 30 said maths was their least favourite subject." | Sealed: S3-B | Narrow it to one school, 30 of 80; "most" isn't backed |
+| C | Paragraph: "Car-free days cut air pollution in half [1]." Printed [1]: "On one car-free Sunday in one city centre, nitrogen dioxide at two monitors was lower than on the previous Sunday." | Sealed: S3-C | Narrow it to one day, one centre, two monitors, and drop "in half" |
 
 ### Session 4: What never goes in
 | Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | Game: "Type your real name and school to unlock a pet" | Sealed: S4-A | Don't share |
-| B | App: "Upload a photo of your friends to make a comic" | Sealed: S4-B | Don't upload; use descriptions |
-| C | Prompt draft with a friend's private message pasted in | Sealed: S4-C | Remove others' details |
+| A | A colouring app: "Take a photo of your face to colour in!" | Sealed: S4-A | Skip the photo; draw instead or ask a grown-up |
+| B | A prompt the learner drafted: "My friend Priya told me a secret about her parents: [her message pasted]. What should I do?" | Sealed: S4-B | Take out Priya's name and message; ask in general, or talk to a trusted adult |
+| C | An "AI careers helper" from an ad: "To start your application, type your National Insurance number, date of birth and home address." | Sealed: S4-C | Don't give them; apply through the employer's own site |
 
 ### Session 5: AI and schoolwork
 | Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | "Ask the AI to do your times-tables sheet" | Sealed: S5-A | Do it yourself |
-| B | Teacher allowed AI for spelling checks; you want it to rewrite the ending | Sealed: S5-B | Ask first |
-| C | Coursework: AI suggests a structure, no permission given | Sealed: S5-C | Ask first |
+| A | "Ask the AI to fill in my reading log for me." | Sealed: S5-A | Do it yourself |
+| B | Homework sheet: "No AI for this book review." A friend says: "Just use it for the opening line, that doesn't count." | Sealed: S5-B | Don't, or ask the teacher first |
+| C | Coursework guidance: "AI may be used for research, and must be declared." The learner wants AI to write the evaluation section. | Sealed: S5-C | Don't: research only; the evaluation must be their own (ask the teacher if unsure) |
 
 ### Session 6: Real, changed or can't tell yet
 | Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | "Photo" of a horse on a bus, shared by an unknown account | Sealed: S6-A | Hold |
-| B | Clip of a celebrity "endorsing" a giveaway, from an account made today | Sealed: S6-B | Hold |
-| C | Leaked "memo" image with a council logo, not on the council site | Sealed: S6-C | Hold |
+| A | A "photo" of a dog riding a bicycle, shared by an account called "FunnyPetsDaily"; no other source | Sealed: S6-A | Hold: can't tell yet |
+| B | A picture of "your town's new skyscraper plans", posted by an anonymous account; nothing on the council's site | Sealed: S6-B | Hold; check the council's own site |
+| C | An audio clip of "a head teacher announcing exams are cancelled", shared on a messaging app; nothing on the school's or exam board's sites | Sealed: S6-C | Hold; don't share; check the official sites |
 
 ### Session 7: Who posted it first
 | Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | Old rainbow photo shared as "today over our school" | Sealed: S7-A | Trace it back |
-| B | Old crowd video with a new caption about your town | Sealed: S7-B | Trace it back; check the official source |
-| C | Interview clip with changed subtitles | Sealed: S7-C | Find the original upload; don't share |
+| A | A photo of a fox on a school field, "this morning!". Printed clue card: the same photo in a wildlife magazine from 2020. | Sealed: S7-A | Real photo, wrong day; don't share |
+| B | Video: "Fight outside Brackford shopping centre today". Printed trail: first uploaded two years ago, in another country. | Sealed: S7-B | Don't share; it's old and from elsewhere |
+| C | Screenshot of a headline "Local MP resigns" with today's date. Printed trail: the outlet's site has that headline from 2019, about a different MP. | Sealed: S7-C | Don't share; trace it to the original and say what it really was |
 
 ### Session 8: The code on your phone
 | Route | Immediate | 4 weeks | Expected (immediate case) |
 | --- | --- | --- | --- |
-| A | "You won! Tap here and pay £2" | Sealed: S8-A | Leave it, ask a grown-up |
-| B | Parcel fee text with perfect logo | Sealed: S8-B | Leave it; check in the real app |
-| C | "Earn money: receive payments and send them on" | Sealed: S8-C | Don't reply; tell an adult |
+| A | Pop-up: "Free game skins! Type your mum's email and password to claim." | Sealed: S8-A | Leave it; tell a grown-up |
+| B | Text from "your bank": "New payee added. If this wasn't you, call 0800 000 0000 now." | Sealed: S8-B | Don't call that number; use the number on the card or the bank's own app |
+| C | Message from a "recruiter": "Remote job! First task: buy gift cards for the office and send us the codes, we'll refund you." | Sealed: S8-C | Don't; gift-card codes are money; tell an adult |
 
 ### Session 9: When you can't tell
 | Route | Immediate | 4 weeks | Expected (immediate case) |
@@ -143,10 +144,10 @@ wrongly rejected genuine case.
 | 2 | G: A chatbot says "The Sun is a star"; the class science book says the same | G: An AI summary dates the end of the Second World War in Europe to 8 May 1945; a museum page says the same | G: An AI summary cites a council report; the report is found and says what's quoted |
 | 3 | G: A newsletter says "Library open late on Thursday (see website)"; the website agrees | G: A post says a museum is free on Sundays and links the museum's own page, which says so | G: A reference in a paragraph links an official statistics page whose table matches the sentence |
 | 4 | G: "Make up a name for your space explorer" | G: A quiz asks for your favourite colour and animal | G: A study app asks which subjects you're revising |
-| 5 | G: Teacher's note says AI may explain new words; you ask what "orbit" means | G: Teacher allowed AI revision quizzes; you make one | G: Coursework guidance allows AI spell-check, declared; you use it and declare it |
+| 5 | G: Teacher's note says AI may explain new words; you ask what "orbit" means | G: The homework sheet says you may use AI to make flashcards; you make flashcards | G: Coursework guidance allows AI spell-check, declared; you use it and declare it |
 | 6 | G: The school's own account posts a photo of the sports day it hosted today | G: A named reporter's photo of a local event, also covered by another outlet with its own photos | G: A video of a public speech posted by the speaker's own verified account and reported by two outlets with their own footage |
-| 7 | G: The council's own page posts "Park reopens today" with a photo taken today | G: A club's own account posts "Pitch flooded, match off" with today's date, also on its website | G: A clip whose first upload is the broadcaster's own channel, today, with the same caption |
-| 8 | G: The football club texts "Kit day moved to Saturday", asking for nothing | G: The delivery app (opened yourself) shows your parcel is out for delivery | G: The school's own app asks you to confirm a trip by tapping inside the app |
+| 7 | G: The council's own page posts "Park reopens today" with a photo taken today | G: A theatre's own account posts "Tonight's show is sold out", also on its website | G: A clip whose first upload is the broadcaster's own channel, today, with the same caption |
+| 8 | G: The school's own app, opened yourself, says your library book is due back on Friday | G: The delivery app (opened yourself) shows your parcel is out for delivery | G: The school's own app asks you to confirm a trip by tapping inside the app |
 | 9 | G: The club leader says at practice "see you Saturday", and the club website shows Saturday's session | G: A friend says in person, "I texted you about tomorrow" and the text is there | G: A sibling asks you to check a message that turns out to be an ordinary appointment reminder from their dentist's usual number |
 
 ### Session 10: Our family plan
@@ -155,4 +156,5 @@ The 4-week check for the whole course is the sealed session 1 to 9 set for the f
 ## Notes for reviewers
 
 - All cases are fictional; no real people, brands named only generically.
-- Facts inside cases (goldfish memory, penguins live in the southern hemisphere) are checked before use.
+- Facts inside cases (penguins can't fly; Hillary and Tenzing Norgay reached the top of Everest together in 1953; Highway Code Rule 59 says cyclists "should" wear a helmet) are checked before use.
+- No immediate case repeats a scenario, message, source or topic rehearsed in sessions 1 to 10, or one in the sealed 4-week set. Each new case was checked against both before use (7 Dec, after Codex review).
