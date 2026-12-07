@@ -157,6 +157,17 @@ describe("kws_subscriptions", () => {
     expect(ok).toBe(false);
   });
 
+  it("erasure takes row locks in the same order as kws_apply_event: subscriptions, then the user", async () => {
+    const body = async (fn: string) => (await rows<{ d: string }>("select pg_get_functiondef($1::regprocedure) as d", [fn]))[0].d;
+    const lockAt = (src: string, table: string) => src.search(new RegExp(`from ${table}\\b[^;]*for update`));
+    const erase = await body("kwe_erase_account(uuid,text,jsonb)");
+    const apply = await body("kws_apply_event(jsonb,text)");
+    for (const src of [erase, apply]) {
+      expect(lockAt(src, "billing_subscriptions")).toBeGreaterThan(-1);
+      expect(lockAt(src, "billing_subscriptions")).toBeLessThan(lockAt(src, "users"));
+    }
+  });
+
   it("is service-only", async () => {
     for (const role of ["anon", "authenticated"]) {
       const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, 'billing_payments', 'select') as ok", [role]);

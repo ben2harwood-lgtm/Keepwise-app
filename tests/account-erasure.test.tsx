@@ -80,6 +80,15 @@ describe("adult account erasure", () => {
     expect(response.headers.get("location")).toContain("state=payment");
     expect(response.cookies.get(ERASURE_COOKIE)).toBeUndefined(); expect(provider).not.toHaveBeenCalled();
   });
+  it("holds a live membership, sends the adult to their account page, and sets no receipt", async () => {
+    rpc.mockResolvedValue({ error: { message: "subscription_live" } });
+    const response = await POST(request());
+    expect(response.headers.get("location")).toContain("state=membership");
+    expect(response.cookies.get(ERASURE_COOKIE)).toBeUndefined(); expect(provider).not.toHaveBeenCalled();
+    const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({ state: "membership" }) }));
+    expect(html).toContain("Nothing has been deleted"); expect(html).toContain('href="/account"');
+    expect(html).toContain("cancel your renewal");
+  });
   it("sends only an exactly bound terminal proof to the atomic erasure function", async () => {
     pending = [pendingIntent];
     const proof = vi.fn(async () => pendingIntent.session_id);

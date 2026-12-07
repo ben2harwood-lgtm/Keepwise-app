@@ -51,17 +51,21 @@ create function kwe_erase_account(subject uuid, receipt_hash text, terminal_proo
 -- this check. Fixed search_path, as for every function here.
 language plpgsql security definer set search_path = public, pg_temp as $$
 #variable_conflict use_variable
-declare u users;
+declare u users; uid uuid;
 begin
-  -- Same lock order as the core and kws_apply_event: the user row first.
-  select * into u from users where auth_subject = subject for update;
-  if found then
-    perform 1 from billing_subscriptions s where s.user_id = u.id for update;
-    if exists(select 1 from billing_subscriptions s where s.user_id = u.id and s.ended_at is null
+  -- Same lock order as kws_apply_event: subscription rows first, then the user row, so a
+  -- webhook and an erasure for the same member cannot deadlock. The id is read without a lock.
+  select id into uid from users where auth_subject = subject;
+  if uid is not null then
+    perform 1 from billing_subscriptions s where s.user_id = uid order by s.id for update;
+    select * into u from users where id = uid for update;
+    -- Re-check after both locks. A subscription bound meanwhile is 'incomplete', so it is live here;
+    -- one still uncommitted makes the user delete fail on its "on delete restrict" key.
+    if exists(select 1 from billing_subscriptions s where s.user_id = uid and s.ended_at is null
         and s.status in ('incomplete','trialing','active','past_due','unpaid','paused')) then
       raise exception 'subscription_live';
     end if;
-    update billing_subscriptions set user_id = null, auth_subject = null where user_id = u.id;
+    update billing_subscriptions set user_id = null, auth_subject = null where user_id = uid;
   end if;
   perform kwe_erase_account_core(subject, receipt_hash, terminal_proofs);
 end $$;
