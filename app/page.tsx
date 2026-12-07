@@ -345,7 +345,7 @@ export default function HomePage() {
 
         {/* 8. Price (hidden on the free-only R0 site) */}
         {sales && (
-          <section className="kw-home-section" aria-labelledby="kw-price-title">
+          <section className="kw-home-section" aria-labelledby="kw-price-title" data-kw-buy>
             <div className="container narrow">
               <div className="kw-glass kw-home-price">
                 <h2 id="kw-price-title" className="kw-home-h2">The price</h2>
