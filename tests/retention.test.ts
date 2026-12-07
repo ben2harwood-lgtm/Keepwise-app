@@ -1,0 +1,118 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { eraseLapsedMembers, retentionRunTime } from "../lib/billing/retention";
+import { receiptHash } from "../lib/account-erasure";
+
+const mocks = vi.hoisted(() => ({ db: null as unknown }));
+vi.mock("../lib/db", () => ({ getDb: () => mocks.db }));
+import { POST } from "../app/api/ops/retention/route";
+
+const row = (i: number) => ({ user_id: `u${String(i).padStart(4, "0")}`, auth_subject: `s${i}`, due: `2024-01-01T00:00:${String(i % 60).padStart(2, "0")}Z` });
+/** A fake database: `members` is the full lapsed list; kws_lapsed_members pages it by (ended, id). */
+function fakeDb(members: ReturnType<typeof row>[], opts: { pending?: string[]; refuse?: Record<string, string>; listError?: boolean } = {}) {
+  const calls: { fn: string; args: Record<string, unknown> }[] = [];
+  const rpc = vi.fn(async (fn: string, args: Record<string, unknown>) => {
+    calls.push({ fn, args });
+    if (fn === "kws_lapsed_members") {
+      if (opts.listError) return { data: null, error: { message: "boom" } };
+      const sorted = [...members].sort((a, b) => a.due.localeCompare(b.due) || a.user_id.localeCompare(b.user_id));
+      const after = args.after_due ? sorted.findIndex(m => m.due === args.after_due && m.user_id === args.after_id) + 1 : 0;
+      return { data: sorted.slice(after, after + (args.max_rows as number)), error: null };
+    }
+    if (fn === "kws_erase_lapsed") {
+      const reason = opts.refuse?.[args.subject as string];
+      return { data: null, error: reason ? { message: `P0001: ${reason}` } : null };
+    }
+    throw new Error(fn);
+  });
+  const not = vi.fn(() => ({ limit: async () => ({ data: (opts.pending ?? []).map(subject => ({ receipt_hash: `h-${subject}`, subject })), error: null }) }));
+  const cleared: string[] = [];
+  const update = vi.fn(() => ({ eq: async (_col: string, hash: string) => { cleared.push(hash); return { error: null }; } }));
+  const from = vi.fn(() => ({ select: () => ({ not }), update }));
+  return { db: { rpc, from } as unknown as SupabaseClient, calls, from, not, cleared };
+}
+const receipt = (s: string) => `r-${s}`.padEnd(8, "x");
+
+describe("retention run time", () => {
+  it("is a minute behind this server's clock, so it is never later than the database's time", () => {
+    expect(retentionRunTime(new Date("2030-02-28T12:00:00.000Z")).toISOString()).toBe("2030-02-28T11:59:00.000Z");
+  });
+});
+
+describe("eraseLapsedMembers", () => {
+  it("a dry run counts pending jobs and lapsed members and changes nothing", async () => {
+    const { db, calls } = fakeDb([row(1), row(2), row(3)], { pending: ["p1"] }); const finish = vi.fn();
+    const result = await eraseLapsedMembers(db, new Date("2029-03-15T00:00:00Z"), { dryRun: true, finish, receipt });
+    expect(calls[0]).toEqual({ fn: "kws_lapsed_members", args: { at: "2029-03-14T23:59:00.000Z", max_rows: 100 } });
+    expect(calls.some(c => c.fn === "kws_erase_lapsed")).toBe(false); expect(finish).not.toHaveBeenCalled();
+    expect(result).toMatchObject({ pending: 1, finished: 0, found: 3, erased: 0, held: [], dryRun: true });
+  });
+
+  it("erases through the locked re-check with the receipt's hash and the same cutoff, then finishes the provider step", async () => {
+    const { db, calls } = fakeDb([row(1), row(2)], { refuse: { s2: "not_lapsed" } });
+    const finish = vi.fn(async () => {});
+    const result = await eraseLapsedMembers(db, new Date("2029-03-15T00:00:00Z"), { dryRun: false, finish, receipt });
+    expect(calls).toContainEqual({ fn: "kws_erase_lapsed", args: { subject: "s1", receipt_hash: receiptHash(receipt("s1")), at: "2029-03-14T23:59:00.000Z" } });
+    expect(finish).toHaveBeenCalledTimes(1); expect(finish).toHaveBeenCalledWith(db, receipt("s1"));
+    expect(result).toMatchObject({ found: 2, erased: 1, held: [{ user: "u0002", reason: "not_lapsed" }] });
+  });
+
+  it("finishes a provider deletion that failed last time on the next run, by the stored job id (not a re-derived receipt)", async () => {
+    const first = fakeDb([row(1)]);
+    const failing = vi.fn(async () => { throw new Error("provider_deletion_pending"); });
+    const run1 = await eraseLapsedMembers(first.db, new Date(), { dryRun: false, finish: failing, receipt });
+    expect(run1).toMatchObject({ erased: 0, held: [{ user: "u0001", reason: "provider_deletion_pending" }] });
+    // The account row is gone now, so it is no longer listed; its job is still pending.
+    const second = fakeDb([], { pending: ["s1"] });
+    const removeProvider = vi.fn(async () => {}); const rederived = vi.fn(() => { throw new Error("key rotated"); });
+    const run2 = await eraseLapsedMembers(second.db, new Date(), { dryRun: false, removeProvider, receipt: rederived });
+    expect(second.from).toHaveBeenCalledWith("kwe_erasure_jobs"); expect(second.not).toHaveBeenCalledWith("subject", "is", null);
+    expect(removeProvider).toHaveBeenCalledWith(second.db, "s1"); expect(second.cleared).toEqual(["h-s1"]);
+    expect(rederived).not.toHaveBeenCalled(); expect(run2).toMatchObject({ pending: 1, finished: 1 });
+  });
+
+  it("pages past held accounts so they never block later ones, up to the run's cap", async () => {
+    const members = Array.from({ length: 250 }, (_, i) => row(i + 1));
+    const refuse = Object.fromEntries(members.slice(0, 120).map(m => [m.auth_subject, "payment_in_progress"]));
+    const { db, calls } = fakeDb(members, { refuse });
+    const result = await eraseLapsedMembers(db, new Date(), { dryRun: false, finish: async () => {}, receipt });
+    expect(result).toMatchObject({ found: 250, erased: 130 }); expect(result.held).toHaveLength(120);
+    expect(calls.filter(c => c.fn === "kws_lapsed_members")).toHaveLength(3);
+    const capped = await eraseLapsedMembers(fakeDb(members).db, new Date(), { dryRun: true, maxAccounts: 150 });
+    expect(capped.found).toBe(150);
+  });
+
+  it("fails closed when the listing fails", async () => {
+    await expect(eraseLapsedMembers(fakeDb([], { listError: true }).db, new Date(), { dryRun: true })).rejects.toThrow("retention_unavailable");
+  });
+});
+
+describe("POST /api/ops/retention", () => {
+  const SECRET = "x".repeat(40);
+  const call = (auth: string | null, body: unknown = { mode: "dry-run" }) => POST(new Request("https://app.example/api/ops/retention", {
+    method: "POST", headers: auth ? { authorization: auth } : {}, body: JSON.stringify(body) }));
+  afterEach(() => { vi.unstubAllEnvs(); });
+
+  it("is off without a long enough secret, and refuses a wrong one before touching the database", async () => {
+    const fake = fakeDb([row(1)]); mocks.db = fake.db;
+    vi.stubEnv("RETENTION_JOB_SECRET", "");
+    expect((await call(`Bearer ${SECRET}`)).status).toBe(404);
+    vi.stubEnv("RETENTION_JOB_SECRET", "short");
+    expect((await call("Bearer short")).status).toBe(404);
+    vi.stubEnv("RETENTION_JOB_SECRET", SECRET);
+    expect((await call(null)).status).toBe(404);
+    expect((await call(`Bearer ${SECRET}y`)).status).toBe(404);
+    expect((await call(`Basic ${SECRET}`)).status).toBe(404);
+    expect(fake.calls).toHaveLength(0);
+  });
+
+  it("needs an explicit mode, and a dry run reports counts without erasing", async () => {
+    vi.stubEnv("RETENTION_JOB_SECRET", SECRET);
+    const fake = fakeDb([row(1), row(2)]); mocks.db = fake.db;
+    expect((await call(`Bearer ${SECRET}`, {})).status).toBe(400);
+    const response = await call(`Bearer ${SECRET}`);
+    expect(response.status).toBe(200); expect(response.headers.get("cache-control")).toContain("no-store");
+    expect(await response.json()).toMatchObject({ found: 2, erased: 0, dryRun: true });
+    expect(fake.calls.every(c => c.fn === "kws_lapsed_members")).toBe(true);
+  });
+});
