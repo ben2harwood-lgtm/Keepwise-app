@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { getGuide, getGuides, guideArea } from "../../lib/guides";
+import { getGuide, getGuides, guideArea, guideForPlatform, guidesForArea } from "../../lib/guides";
+import { getPlatformEntries } from "../../lib/topics/platforms";
+import { AREAS } from "../../lib/topics/areas";
 import config from "../../scripts/gate/config.json";
 
 /** Public free guides (Team 8): every guide is dated, sourced, in a real area, and links only to pages that exist. */
@@ -44,5 +46,21 @@ describe("free guides", () => {
   it("gives the gate a sample for every guide", () => {
     const samples = (config.dynamicSamples as Record<string, string[]>)["/guides/[slug]"];
     expect(new Set(samples)).toEqual(new Set(guides.map((g) => `/guides/${g.slug}`)));
+  });
+
+  it("gives every /apps entry page a free guide", () => {
+    for (const entry of getPlatformEntries()) {
+      expect(guideForPlatform(entry.slug), entry.slug).toBeDefined();
+    }
+  });
+
+  it("gives every topic area at least one free guide", () => {
+    for (const area of AREAS) {
+      expect(guidesForArea(area.slug).length, area.slug).toBeGreaterThan(0);
+    }
+  });
+
+  it("opens the settings guide, not the scam guide, for WhatsApp", () => {
+    expect(guideForPlatform("whatsapp")?.slug).toBe("whatsapp-settings");
   });
 });
