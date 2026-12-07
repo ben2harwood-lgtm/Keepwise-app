@@ -2,7 +2,9 @@
 
 The flagship family course (FIN-FLAGSHIP). Outline and decisions: https://claude.ai/artifact/6Vrkcg4o4N4v7ywTEekwUy
 
-All scripts are **drafts**. Nothing here is published or routed. Before any session goes live it needs the reviewer
+All scripts are **drafts**. Only session 1 has a page: `/course/the-voice-and-the-ask` (free sample, played in memory
+only, nothing stored or sent; step data in `components/course/session-01.ts`, kept in step with the script). It is not
+on the launch list, so it stays off the live site until Ben publishes it. Before any session goes live it needs the reviewer
 agents (safeguarding, educator, accessibility), the 10/10 content checks, and a family panel walk-through (ages 8 to
 18, with parental consent). Child-alone versions wait for the safeguarding review (G2) and the KW152 children's privacy
 assessment.

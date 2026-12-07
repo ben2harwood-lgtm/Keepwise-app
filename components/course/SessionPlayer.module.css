@@ -1,0 +1,310 @@
+/*
+ * Course session player (Team 8). Liquid Glass tokens only. Reflows to 188 CSS px (375px at 200% zoom).
+ */
+
+.panel {
+  min-width: 0;
+  padding: clamp(var(--kw-space-4), 4vw, var(--kw-space-6));
+  overflow-wrap: anywhere;
+}
+
+.topline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-2) var(--kw-space-4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.progress {
+  margin: 0;
+  color: var(--kw-color-highlight);
+  font-size: var(--kw-text-small);
+  font-weight: 700;
+}
+
+.bar {
+  height: 6px;
+  margin: var(--kw-space-3) 0 var(--kw-space-5);
+  border-radius: var(--kw-radius-pill);
+  background: var(--kw-color-accent-tint);
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--kw-color-accent);
+  transition: width 200ms ease;
+}
+
+.stepTitle {
+  margin: 0 0 var(--kw-space-4);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-title-2);
+  line-height: var(--kw-leading-title);
+  letter-spacing: var(--kw-tracking-title);
+}
+
+.stepTitle:focus {
+  outline: none;
+}
+
+.stepTitle:focus-visible {
+  outline: 2px solid var(--kw-color-focus);
+  outline-offset: 4px;
+  border-radius: var(--kw-radius-xs);
+}
+
+.text {
+  max-width: var(--kw-measure-text);
+  margin: 0 0 var(--kw-space-3);
+  color: var(--kw-color-text);
+  font-size: var(--kw-text-body);
+  line-height: var(--kw-leading-body);
+}
+
+/* Route picker */
+
+.routes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--kw-space-3);
+  margin: var(--kw-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.routeButton {
+  display: grid;
+  gap: var(--kw-space-1);
+  width: 100%;
+  height: 100%;
+  padding: var(--kw-space-4);
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.routeButton:hover {
+  border-color: var(--kw-color-accent);
+}
+
+.routeName {
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-title-3);
+  font-weight: 700;
+}
+
+.routeAges {
+  color: var(--kw-color-highlight);
+  font-size: var(--kw-text-small);
+  font-weight: 700;
+}
+
+.routeHow {
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+  line-height: var(--kw-leading-body);
+}
+
+/* Made-up message */
+
+.message {
+  max-width: 34rem;
+  margin: var(--kw-space-4) 0;
+}
+
+.messageFrom {
+  margin-bottom: var(--kw-space-2);
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+  font-weight: 600;
+}
+
+.bubble {
+  margin: 0;
+  padding: var(--kw-space-3) var(--kw-space-4);
+  border-radius: var(--kw-radius-lg) var(--kw-radius-lg) var(--kw-radius-lg) var(--kw-radius-xs);
+  background: var(--kw-color-surface-sunken);
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-body);
+  line-height: var(--kw-leading-body);
+}
+
+/* Options and contacts */
+
+.options,
+.contacts {
+  display: grid;
+  gap: var(--kw-space-2);
+  max-width: 34rem;
+  margin: var(--kw-space-4) 0 0;
+}
+
+.option,
+.contact {
+  display: flex;
+  gap: var(--kw-space-3);
+  align-items: center;
+  min-height: 48px;
+  padding: var(--kw-space-3) var(--kw-space-4);
+  border: 1px solid var(--kw-color-border-strong);
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text-strong);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.option:hover:not(:disabled),
+.contact:hover:not(:disabled) {
+  border-color: var(--kw-color-accent);
+}
+
+.option[aria-pressed="true"],
+.contact[aria-pressed="true"] {
+  border-color: var(--kw-color-accent);
+  box-shadow: inset 0 0 0 1px var(--kw-color-accent);
+  background: var(--kw-color-accent-soft);
+}
+
+.option:disabled,
+.contact:disabled {
+  cursor: default;
+  color: var(--kw-color-text-muted);
+}
+
+.avatar {
+  display: inline-grid;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: var(--kw-radius-pill);
+  background: var(--kw-color-accent-tint);
+  color: var(--kw-color-accent);
+  font-weight: 700;
+}
+
+/* Feedback */
+
+.live:empty {
+  display: none;
+}
+
+.feedback {
+  max-width: 34rem;
+  margin: var(--kw-space-4) 0 0;
+  padding: var(--kw-space-4);
+  border-left: 4px solid var(--kw-color-accent);
+  border-radius: var(--kw-radius-sm);
+  background: var(--kw-color-accent-soft);
+  color: var(--kw-color-text-strong);
+  line-height: var(--kw-leading-body);
+}
+
+.feedback p {
+  margin: 0;
+}
+
+.next {
+  border-left-color: var(--kw-color-accent);
+}
+
+.stay {
+  border-left-color: var(--kw-color-info);
+  background: var(--kw-color-info-soft);
+}
+
+.retry {
+  border-left-color: var(--kw-color-caution);
+  background: var(--kw-color-caution-soft);
+}
+
+.after {
+  margin: var(--kw-space-3) 0 0;
+  padding-left: 1.25em;
+}
+
+.after li + li {
+  margin-top: var(--kw-space-2);
+}
+
+/* The four tells */
+
+.tells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--kw-space-3);
+  margin: var(--kw-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tell {
+  display: grid;
+  gap: var(--kw-space-1);
+  padding: var(--kw-space-3) var(--kw-space-4);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-color-surface);
+  font-size: var(--kw-text-small);
+  line-height: var(--kw-leading-body);
+}
+
+.tell strong {
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-body);
+}
+
+.tell span {
+  color: var(--kw-color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-3);
+  align-items: center;
+  margin-top: var(--kw-space-5);
+}
+
+.actions:empty {
+  display: none;
+}
+
+.textButton {
+  padding: var(--kw-space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--kw-color-link);
+  font: inherit;
+  font-size: var(--kw-text-small);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar span {
+    transition: none;
+  }
+}
