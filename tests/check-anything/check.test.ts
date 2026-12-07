@@ -42,7 +42,9 @@ describe("Check anything: messages", () => {
   });
 
   it("gives a second look, not a warning, for softer cues alone", () => {
-    expect(run("Final notice: act now at https://bit.ly/3xYz").verdict).toBe("second-look");
+    expect(run("Final notice: act now").verdict).toBe("second-look");
+    // Two different softer cues together (pressure and a shortened link) read as a warning.
+    expect(run("Final notice: act now at https://bit.ly/3xYz").verdict).toBe("check-first");
   });
 
   it("says it couldn't check, never 'nothing matched', when the text can't be read", () => {
@@ -57,7 +59,9 @@ describe("Check anything: messages", () => {
   });
 
   it("keeps a failed text check inconclusive even when a link looks ordinary (Codex review)", () => {
-    expect(run("send me £300 ".repeat(85) + " https://example.com").verdict).toBe("could-not-check");
+    expect(run("see you at the match on saturday ".repeat(260) + " https://example.com").verdict).toBe("could-not-check");
+    // A warning found on its own still wins over an incomplete check.
+    expect(run("send me £300 ".repeat(85) + " https://example.com").verdict).toBe("check-first");
   });
 
   it("does not let ten ordinary links hide an eleventh (Codex review)", () => {
@@ -151,5 +155,21 @@ describe("Check anything: screenshots", () => {
     expect(source).toMatch(/cacheMethod: "none"/);
     expect(source).toMatch(/workerBlobURL: false/);
     expect(source).not.toMatch(/https?:\/\//);
+  });
+});
+
+describe("broadened message cues (round 3)", () => {
+  const verdict = (text: string) => checkText(text, checkRelease, { today: "2026-12-07", mode: "preview" }).verdict;
+  it("treats police stories that ask for secrecy as check first", () => {
+    expect(verdict("This is DC Jones from the police. We need your help with an investigation. You must not discuss this with anyone.")).toBe("check-first");
+  });
+  it("treats a fraud line on a mobile number as check first", () => {
+    expect(verdict("Your bank: did you make a payment of £900? If not, ring our fraud line on 07700 900123.")).toBe("check-first");
+  });
+  it("does not warn about an ordinary closure notice", () => {
+    expect(verdict("Our office will be closed over Christmas from 24 Dec to 2 Jan.")).not.toBe("check-first");
+  });
+  it("does not treat a balance notice as an ask for money", () => {
+    expect(verdict("Payment received: £250 from J Smith. Your new balance is £1,032.")).not.toBe("check-first");
   });
 });

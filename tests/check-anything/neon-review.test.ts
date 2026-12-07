@@ -5,6 +5,7 @@ import { checkLink, findLinks, registrableLabel } from "../../features/check-any
 import { findSignals } from "../../features/check-anything/logic/signals";
 import { checkRelease } from "../../features/check-anything/release";
 import { screenshotOption, takeSharedFragment } from "../../components/check-anything/CheckAnything";
+import { shouldClearSharedFragment } from "../../components/check-anything/ClearSharedFragment";
 
 const run = (text: string) => checkText(text, checkRelease, { today: "2026-12-08", mode: "preview" });
 
@@ -20,6 +21,9 @@ describe("Neon review of PR 41", () => {
 
   it("1. an explicit address we can't read is a warning, not silence", () => {
     expect(checkLink("https://[not-an-ip]/x")?.findings).toContain("unreadable-address");
+    const long = `https://pay-now.example/${"a".repeat(5000)}`;
+    expect(checkLink(long)?.findings).toContain("unreadable-address");
+    expect(run(`Pay here ${long}`).verdict).not.toBe("nothing-matched");
   });
 
   it.each([
@@ -124,10 +128,13 @@ describe("Neon review of PR 41", () => {
       expect(calls).toEqual([]);
       delete (globalThis as { window?: unknown }).window;
     });
-    it("the library layout clears a fragment kept across the signed-out redirect", () => {
+    it("the library layout clears a leftover fragment everywhere except the checker, which reads it", () => {
+      expect(shouldClearSharedFragment("/library", "#share=Hi")).toBe(true);
+      expect(shouldClearSharedFragment("/library/household", "#share=Hi")).toBe(true);
+      expect(shouldClearSharedFragment("/library/check", "#share=Hi")).toBe(false);
+      expect(shouldClearSharedFragment("/library/check/", "#share=Hi")).toBe(false);
+      expect(shouldClearSharedFragment("/library", "#section")).toBe(false);
       expect(readFileSync("app/library/layout.tsx", "utf8")).toMatch(/<ClearSharedFragment \/>/);
-      expect(readFileSync("components/check-anything/ClearSharedFragment.tsx", "utf8"))
-        .toMatch(/startsWith\("#share="\)\) window\.history\.replaceState\(null, "", window\.location\.pathname\)/);
     });
   });
 });

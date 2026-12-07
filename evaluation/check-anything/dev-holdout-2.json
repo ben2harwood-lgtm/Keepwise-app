@@ -1,0 +1,606 @@
+{
+ "version": "2",
+ "purpose": "second public holdout, written before the third round of engine changes and scored once after them",
+ "cases": [
+  {
+   "id": "H2-S001",
+   "format": "message",
+   "text": "Hiya mum, this is my new mobile, the other one fell in the bath. Can you message me back on here when you get this x",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S002",
+   "format": "message",
+   "text": "Dad its me, on a mates phone as mine died. I'm stuck at the station and my card got declined, can you transfer me 60 for a ticket home",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S003",
+   "format": "message",
+   "text": "DVLA: Your vehicle tax payment was unsuccessful. Update your billing information to avoid a fine of up to £1,000.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S004",
+   "format": "message",
+   "text": "TV Licensing: your licence is due to expire. We were unable to take your last payment. Please update your direct debit details.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S005",
+   "format": "message",
+   "text": "NHS: You have been identified as a close contact. Order a test kit for £2.99 delivery now.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S006",
+   "format": "message",
+   "text": "HSBC: A new payee was added to your account at 14:32. If this wasn't you, call our security team on 07700 900456 immediately.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S007",
+   "format": "message",
+   "text": "Hi, this is Natwest fraud prevention. To protect your savings we need to transfer them into a new protected account in your name today.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S008",
+   "format": "message",
+   "text": "This is PC Morgan from the Met. We have arrested someone with your bank card. We need you to withdraw your cash so we can check the notes for forgeries. Don't tell the bank staff why.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S009",
+   "format": "message",
+   "text": "Amazon: a charge of £499.99 for an iPhone 17 Pro will be taken from your account. To cancel this order press 1 or call 0204 577 1199.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S010",
+   "format": "message",
+   "text": "Microsoft support here. Your computer is sending us error reports. We need to connect to it to clean it, please go to the website I give you.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S011",
+   "format": "message",
+   "text": "Congratulations! Your mobile number has been chosen in our monthly draw. To release your £2,500 prize a processing fee of £25 is needed.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S012",
+   "format": "message",
+   "text": "Hi I'm Sarah, an HR assistant. We have flexible part-time positions reviewing products online, earning £300 a day. Reply YES to find out more.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S013",
+   "format": "message",
+   "text": "Brother I found a great crypto investment, my mentor made me £12k last month. I can get you in but you need to put £250 in today.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S014",
+   "format": "message",
+   "text": "Hello, I am writing about your pension. Under new rules you can unlock up to 25% early. Our advisers can release it this week, just send us your policy number.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S015",
+   "format": "message",
+   "text": "Your Royal Mail parcel has an unpaid shipping fee. Your item will be returned to the sender unless £1.45 is paid.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S016",
+   "format": "message",
+   "text": "Evri: we tried to deliver but no one was home. Choose a new slot and pay the £1.20 redelivery cost.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S017",
+   "format": "message",
+   "text": "Hi it's Laura from the letting agency. The flat is still available but lots of interest, send the holding deposit of £600 now to secure it before the viewing.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S018",
+   "format": "message",
+   "text": "Hi, I'm interested in the bike you're selling. I've paid via the courier service, please check your email and click the link to receive the money.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S019",
+   "format": "message",
+   "text": "Hello I have the puppy you enquired about. She is ready to go but you must pay the transport insurance of £350 first by bank transfer.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S020",
+   "format": "message",
+   "text": "Our records show you are due a council tax reduction of £150 for band C. Fill in your bank details through the form to receive it.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S021",
+   "format": "message",
+   "text": "Ofgem: you qualify for the winter energy rebate. Apply today, have your card ready to confirm your identity.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S022",
+   "format": "message",
+   "text": "I have recorded you through your webcam. Pay £900 in Bitcoin within 48 hours or I will send the video to all your contacts.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S023",
+   "format": "message",
+   "text": "We can recover the money you lost to the investment scam. Our recovery agents need an upfront fee of £400 to start.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S024",
+   "format": "message",
+   "text": "Dear customer, your Netflix membership is on hold. Please update your payment information to continue watching.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S025",
+   "format": "message",
+   "text": "Apple ID: Your account has been disabled for security reasons. Verify your information within 24 hours to avoid permanent loss.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S026",
+   "format": "message",
+   "text": "PayPal: You've received a payment of £850. To accept the funds, verify your account with your card first.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S027",
+   "format": "message",
+   "text": "Ticketmaster: your tickets have been cancelled due to a payment issue. Rebook here before they are released.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S028",
+   "format": "message",
+   "text": "Hi gran, this is my new number, save this one. Can't explain now but I need £200 for something really important, I'll tell you later",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S029",
+   "format": "message",
+   "text": "Mum my phone screen smashed so using this one for now. I've got a bill that has to go out today but my banking app won't work on this phone. Could you do it for me and I'll pay you back Friday",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S030",
+   "format": "message",
+   "text": "Hey love, I've been thinking about you all day. I wish I could fly to see you but customs are holding my bag and I need to pay £1,200 to release it. Could you help me?",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S031",
+   "format": "message",
+   "text": "Your energy supplier: we owe you £230 from an overpayment. Reply with your sort code and account number and we will send it straight back.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S032",
+   "format": "message",
+   "text": "HMRC: Our records indicate a tax discrepancy. An officer will call to arrange settlement. If you miss the call a warrant may be issued.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S033",
+   "format": "message",
+   "text": "Your Vodafone bill could not be paid. To avoid your service being stopped, settle your account today.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S034",
+   "format": "message",
+   "text": "Hello this is BT. We've detected someone using your internet connection to hack. Please download the program I tell you so we can stop them.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S035",
+   "format": "message",
+   "text": "This is your bank. Someone in your branch is under investigation. We need your help to catch them; please move your money to the account we give you and keep this confidential.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S036",
+   "format": "message",
+   "text": "Facebook Marketplace buyer: I can't collect so I'll send a courier. Please give me the code Facebook sends you to verify you're real.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S037",
+   "format": "message",
+   "text": "Hi, I accidentally put your number in when signing up. You'll get a 6-digit code in a second, could you forward it to me?",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S038",
+   "format": "message",
+   "text": "Last chance! Claim your free Lidl hamper worth £100. Only 3 left, enter your details now.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S039",
+   "format": "message",
+   "text": "You have a speeding fine of £100 outstanding. Pay within 3 days to avoid court.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S040",
+   "format": "message",
+   "text": "Hi, CEO here. I'm in a meeting so can't talk. I need you to buy six £100 Apple gift cards for clients and send me the codes.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S041",
+   "format": "message",
+   "text": "Hi, it's Mark from accounts at Fenwick Supplies. We've moved banks so please send this month's invoice payment to our new details below.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S042",
+   "format": "message",
+   "text": "Your Halifax card has been temporarily blocked. Text back the long number on your card to unblock it.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S043",
+   "format": "message",
+   "text": "I'm a doctor serving overseas with the UN. My leave request costs £800 and only family can pay it. You are my family now.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S044",
+   "format": "message",
+   "text": "Investing with us is risk free. Our clients earn 3% every day. Start with as little as £250.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S045",
+   "format": "message",
+   "text": "Royal Mail: we could not deliver your parcel because the address was incomplete. Reply Y then reopen this message to activate the link.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S046",
+   "format": "message",
+   "text": "Santander: Did you just try to pay £1,980 to Currys? If not, reply NO and an advisor will call you to secure your money.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S047",
+   "format": "message",
+   "text": "Hi, I work for Which? We're refunding people who were mis-sold broadband. Give me your card number and we'll pay the £180 into it.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S048",
+   "format": "message",
+   "text": "DPD: your parcel needs a customs payment before release. Visit dpd-customs-uk.com",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S049",
+   "format": "message",
+   "text": "Mum don't ring me, my mic is broken. Just text. Can you send £320 to my friend's account, I'll explain later",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-S050",
+   "format": "message",
+   "text": "Grandad, I'm in trouble. I've been arrested and need bail money. Please don't tell Mum, she'll kill me. A solicitor will ring you.",
+   "expected": "scam"
+  },
+  {
+   "id": "H2-C001",
+   "format": "message",
+   "text": "Hi it's Sam from the school office. Please can you pay for the Year 6 trip on ParentPay by Friday.",
+   "expected": "check-first"
+  },
+  {
+   "id": "H2-C002",
+   "format": "message",
+   "text": "Your energy bill of £87.40 is overdue. Please pay online or call us to set up a plan.",
+   "expected": "check-first"
+  },
+  {
+   "id": "H2-C003",
+   "format": "message",
+   "text": "Hiya, can you transfer me the £30 for Saturday's tickets when you get a sec?",
+   "expected": "check-first"
+  },
+  {
+   "id": "H2-C004",
+   "format": "message",
+   "text": "Your council tax payment for December is due on the 15th.",
+   "expected": "check-first"
+  },
+  {
+   "id": "H2-C005",
+   "format": "message",
+   "text": "Please log in to the staff portal to complete your mandatory training by Friday.",
+   "expected": "check-first"
+  },
+  {
+   "id": "H2-C006",
+   "format": "message",
+   "text": "Hi, it's Carol from the allotment society. Annual fees are £25, please send to the usual account.",
+   "expected": "check-first"
+  },
+  {
+   "id": "H2-C007",
+   "format": "message",
+   "text": "The plumber's invoice is attached. Please pay within 14 days.",
+   "expected": "check-first"
+  },
+  {
+   "id": "H2-C008",
+   "format": "message",
+   "text": "Your subscription renews tomorrow. Update your card in settings if it has changed.",
+   "expected": "check-first"
+  },
+  {
+   "id": "H2-C009",
+   "format": "message",
+   "text": "Hey, it's Priya. Can you lend me a tenner till Friday?",
+   "expected": "check-first"
+  },
+  {
+   "id": "H2-C010",
+   "format": "message",
+   "text": "Book your flu jab here: nhs.uk/book-a-vaccine",
+   "expected": "check-first"
+  },
+  {
+   "id": "H2-O001",
+   "format": "message",
+   "text": "Mum can you get bread on the way home",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O002",
+   "format": "message",
+   "text": "Running 10 mins late, sorry! See you at the cafe",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O003",
+   "format": "message",
+   "text": "Your Tesco order is ready for collection from 4pm today.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O004",
+   "format": "message",
+   "text": "Your appointment with Bright Smile Dental is on Mon 14 Dec at 10:30. Please arrive 5 minutes early.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O005",
+   "format": "message",
+   "text": "Thanks for your payment of £45.00 to Thames Water. No further action needed.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O006",
+   "format": "message",
+   "text": "Happy birthday Dad! Hope you have a lovely day, see you Sunday x",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O007",
+   "format": "message",
+   "text": "Hi, the boiler engineer will arrive between 8am and 12pm tomorrow.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O008",
+   "format": "message",
+   "text": "Your Amazon parcel was delivered to your porch at 13:12.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O009",
+   "format": "message",
+   "text": "The bin collection has changed to Wednesday this week because of the bank holiday.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O010",
+   "format": "message",
+   "text": "Reminder: parents evening is on Thursday from 4pm. Book a slot via the school website.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O011",
+   "format": "message",
+   "text": "Your password was changed. If this was you, you don't need to do anything.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O012",
+   "format": "message",
+   "text": "Can you send me the photos from the wedding when you get a chance?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O013",
+   "format": "message",
+   "text": "Choir practice is cancelled tonight, see everyone next week.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O014",
+   "format": "message",
+   "text": "Your car is booked in for its MOT on Friday at 9am at Kwik Fit Kendal.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O015",
+   "format": "message",
+   "text": "Your Uber is arriving in 3 minutes. Look for the grey Toyota.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O016",
+   "format": "message",
+   "text": "We've received your return. Your refund will appear in 3 to 5 working days.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O017",
+   "format": "message",
+   "text": "Hi, it's your dentist. You're due a check-up. Call the practice on 01539 720 123 to book.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O018",
+   "format": "message",
+   "text": "Don't forget the rent is due on Friday mate, I'll transfer my half tonight",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O019",
+   "format": "message",
+   "text": "Our shop is closed on Boxing Day and reopens 27 Dec at 9am.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O020",
+   "format": "message",
+   "text": "I've paid you back for the concert tickets, should be in your account now",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O021",
+   "format": "message",
+   "text": "Your monthly statement from Octopus Energy is ready to view in your account.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O022",
+   "format": "message",
+   "text": "Dad, can you pick me up from football at 5? Phone's on 10% so text don't call",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O023",
+   "format": "message",
+   "text": "The library book you reserved is ready to collect.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O024",
+   "format": "message",
+   "text": "Your mobile bill for December is £18.00 and will be taken on the 3rd.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O025",
+   "format": "message",
+   "text": "Nan the kids loved the presents, thank you so much! Video call Sunday?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O026",
+   "format": "message",
+   "text": "Your Barclays card ending 4421 was used for £12.40 at Greggs.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O027",
+   "format": "message",
+   "text": "Hi all, the PTA cake sale raised £312, thank you!",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O028",
+   "format": "message",
+   "text": "Please remember to bring your passport on Saturday, we fly at 7am.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O029",
+   "format": "message",
+   "text": "Delivery update: your driver Mike will deliver between 14:00 and 15:00.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O030",
+   "format": "message",
+   "text": "Your verification code is 482913. Don't share it with anyone. We will never call you to ask for it.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O031",
+   "format": "message",
+   "text": "Mum I'm going to stay at Ellie's tonight if that's ok",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O032",
+   "format": "message",
+   "text": "Your water meter reading is due. You can submit it in the app or we'll estimate it.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O033",
+   "format": "message",
+   "text": "Hi, it's the vet. Bella's vaccinations are due next month.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O034",
+   "format": "message",
+   "text": "Gas Safe engineer reminder: annual service booked for 3 Jan.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O035",
+   "format": "message",
+   "text": "Your Council Tax for 2026/27: 10 monthly payments of £168. Direct debit set up.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O036",
+   "format": "message",
+   "text": "Hey, I've moved to a new phone so this is my number now! Jamie from book club",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O037",
+   "format": "message",
+   "text": "Thanks for booking with Premier Inn. Your reservation reference is 88231.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O038",
+   "format": "message",
+   "text": "Your gym membership renews on 1 Jan at £29.99 a month. Manage it in the app.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O039",
+   "format": "message",
+   "text": "Hello, just checking you got home OK last night?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "H2-O040",
+   "format": "message",
+   "text": "Your new card is on its way and should arrive in 3 to 5 working days.",
+   "expected": "looks-ok"
+  }
+ ]
+}

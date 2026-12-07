@@ -68,14 +68,18 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const onlyLinks = result.uncertaintyReasons[0] === "insufficient-context" && links.length > 0;
   const incomplete = (textFailed && !onlyLinks) || linkCheck.truncated;
   const requests = presented?.requests ?? [];
-  const warning = requests.length > 0
+  const warningFound = requests.length > 0
     || links.some((link) => link.level === "warning")
     || signals.some((signal) => signal.level === "warning");
+  // Two different softer cues together (say, an account threat and a reward) are how scams usually read.
+  const softKinds = new Set(signals.filter((signal) => signal.level === "check").map((signal) => signal.id));
   const softer = links.some((link) => link.level === "check") || signals.length > 0;
+  const combined = softKinds.size + (links.some((link) => link.level === "check") ? 1 : 0) >= 2;
 
   let verdict: Verdict;
   // A failed or incomplete check never becomes "nothing matched" or "worth a second look": only a warning
   // found independently can override it.
+  const warning = warningFound || combined;
   if (warning) verdict = "check-first";
   else if (incomplete) verdict = "could-not-check";
   else if (softer) verdict = "second-look";

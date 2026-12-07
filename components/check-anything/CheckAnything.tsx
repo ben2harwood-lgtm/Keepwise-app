@@ -81,6 +81,23 @@ const SIGNAL_COPY: Record<SignalId, string> = {
   secrecy: "Asks you to keep it quiet. Someone genuine won't mind you checking.",
   "parcel-fee": "Talks about a parcel or delivery fee, a common way in for scam texts.",
   "prize-or-refund": "Offers a prize, refund or payment, a common way in for scam messages.",
+  "asks-for-money": "Asks you to pay, send or move money.",
+  "asks-for-code": "Asks for a code, PIN or password. Nobody genuine needs you to pass one on.",
+  "asks-for-details": "Asks you to confirm or give card, bank, login or personal details.",
+  "asks-to-log-in-or-pay-by-link": "Asks you to log in, pay or confirm something through a link or website it gives you.",
+  "remote-access": "Asks you to let someone into your computer or phone, or to share your screen.",
+  "safe-account": "Talks about moving money to a \"safe account\" or handing over cash or cards. Banks and the police never ask for this.",
+  "changed-bank-details": "Says bank details have changed or gives new ones to pay into.",
+  "call-a-mobile": "Asks you to call a mobile number. Banks and big organisations don't ask you to call a mobile.",
+  "account-threat": "Warns that an account, card or service is in trouble, a common way to rush you.",
+  "too-good-to-be-true": "Offers money, a reward or easy earnings that sound too good to be true.",
+  "asks-to-click": "Asks you to tap a link, reply or call a number it gives. Use the website, app or number you already know instead.",
+  "moves-to-private-chat": "Asks to carry on in a private chat app, a common step in job and investment scams.",
+  "authority-story": "Says it's from the police, a fraud team or tech support. Hang up and contact them on a number you find yourself.",
+  "payment-alert": "Asks about a payment or charge you may not know about. Check it in your banking app or on the back of your card, not through this message.",
+  "job-offer": "Offers work out of the blue, a common start to job scams.",
+  "famous-name": "Uses a famous name or a \"mentor\" to sell an investment. Famous people don't endorse these.",
+  "avoids-a-call": "Tries to stop you calling. Calling them on the number you already have is the best check.",
 };
 
 export const SHARE_LIMIT = 4_000;
