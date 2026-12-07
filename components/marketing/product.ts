@@ -62,7 +62,7 @@ export const FEATURES: Feature[] = [
   { name: "Household map", what: "People, devices, accounts and AI tools in one picture, with which account unlocks which and who can help get back in.", pillar: "setup", access: "member", status: "now", href: "/library/household" },
   { name: "Next action", what: "One clear thing to do now, with the time it takes, and this week's plan.", pillar: "setup", access: "member", status: "now", href: "/library/household" },
   { name: "Programmes for life events", what: "First phone, new device, first AI app, starting secondary school, a relative going online, travel, a new console.", pillar: "setup", access: "member", status: "planned" },
-  { name: "Quarterly family check-in", what: "Fifteen minutes together: what changed, a recheck, one practice round, one AI-wise conversation.", pillar: "setup", access: "member", status: "planned" },
+  { name: "Quarterly family check-in", what: "Fifteen minutes together: what changed, a recheck, one practice round, one AI-wise conversation.", pillar: "setup", access: "member", status: "now", href: "/library/household" },
   { name: "Who does what", what: "Tasks shared between the adults, with agreements and a record of decisions.", pillar: "setup", access: "member", status: "planned" },
   { name: "Device checks", what: "A browser test, a home-network check and a Mac companion.", pillar: "setup", access: "member", status: "planned" },
   { name: "Sharing between adults", what: "Two or more adults on one plan, with encrypted sync.", pillar: "setup", access: "member", status: "planned" },
@@ -84,7 +84,7 @@ export const MOMENTS: { title: string; line: string; status: Status; href?: stri
   { title: "The first hour", line: "The calmest, clearest page for the worst hour of someone’s year. Free, with no account.", status: "now", href: "/first-hour" },
   { title: "Check a message", line: "Share a text or screenshot and see the request, the tells and the family’s own routine, in seconds.", status: "planned" },
   { title: "Your household, whole", line: "Three questions and the map draws itself: every person, device and AI tool, with the one thing to do first.", status: "now", href: "/library/household" },
-  { title: "The quarterly check-in", line: "Fifteen minutes that turn a one-off scare into a family habit.", status: "planned" },
+  { title: "The quarterly check-in", line: "Fifteen minutes that turn a one-off scare into a family habit.", status: "now", href: "/library/household" },
   { title: "AI, Fakes and What to Trust", line: "The course parents wish school taught, in sessions children want to finish.", status: "planned", when: "Course planned for February" },
 ];
 
