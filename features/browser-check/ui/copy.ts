@@ -46,6 +46,47 @@ export function unreadSites(decision: CheckDecision): string[] {
   });
 }
 
+const listed = (names: string[]) => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+
+/** What to do next. Every statement names the sites it is about, so one site's block never stands for another's. */
+export function nextSteps(decision: CheckDecision): string[] {
+  const categories = Object.keys(decision.sites) as Category[];
+  const named = (outcome: string) => categories.filter((category) => decision.sites[category].outcome === outcome).map((category) => siteNames[category]);
+  const blocked = named("blocked");
+  const reached = named("reached");
+  const unread = unreadSites(decision);
+  switch (decision.headline) {
+    case "block-observed":
+      return [
+        `Blocked in this browser on this network: ${listed(blocked)}.`,
+        ...reached.map((name) => `${name} loaded, so it isn't blocked here${decision.expectation === "cloudflare-security" && name === siteNames.adult ? " (a malware-only filter isn't meant to block it)" : ""}.`),
+        ...unread,
+        "To see where the filter sits, run the check again on the other network (home network check, below).",
+      ];
+    case "expected-block-absent": {
+      const addresses = decision.expectation === "other" ? null : filterAddresses[decision.expectation];
+      return [
+        ...(blocked.length ? [`Blocked here: ${listed(blocked)}. Not blocked: ${listed(reached)}.`] : []),
+        "If you set the filter up in the last few minutes, wait five minutes and run the check again.",
+        ...(addresses ? [`Check the filter addresses are ${addresses}.`] : []),
+        "A browser's own secure DNS setting, a VPN, or iCloud Private Relay in Safari can each go around a network filter. Check whether this browser uses one.",
+      ];
+    }
+    case "no-block-observed":
+      return [
+        "That doesn't show your filter is off: it may use its own list, which might not include these test sites.",
+        "Check the filter in its own app or account page.",
+      ];
+    case "could-not-verify":
+      return [
+        ...(blocked.length ? [`Blocked here: ${listed(blocked)}.`] : []),
+        ...(reached.length ? [`Loaded here: ${listed(reached)}.`] : []),
+        ...unread,
+        "Run the check again. If it keeps happening, try another network.",
+      ];
+  }
+}
+
 export const filterAddresses: Record<Exclude<Expectation, "other">, string> = {
   "cloudflare-family": "1.1.1.3 and 1.0.0.3",
   "cloudflare-security": "1.1.1.2 and 1.0.0.2",

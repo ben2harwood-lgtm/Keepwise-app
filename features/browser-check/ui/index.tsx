@@ -12,7 +12,7 @@ import {
   CATEGORIES, EXPECTATIONS, NETWORKS, SETUP_SOURCE, SOURCES_LAST_CHECKED, type Expectation, type NetworkLabel,
 } from "../logic/sites";
 import {
-  CHECK_NAME, comparisonText, dated, filterAddresses, headlines, networkPhrase, runSummary, siteObservation, unknownText, unreadSites,
+  CHECK_NAME, comparisonText, dated, headlines, networkPhrase, nextSteps, runSummary, siteObservation, unknownText,
 } from "./copy";
 import { PHONE_STEPS, ROUTER_STEPS, ROUTER_STEP_IDS, ROUTER_UNDO } from "./setup-steps";
 import styles from "./check.module.css";
@@ -195,32 +195,6 @@ export default function BrowserCheckScreen() {
       </details>
     </div>
   );
-}
-
-function nextSteps(decision: CheckDecision): string[] {
-  const unread = unreadSites(decision);
-  switch (decision.headline) {
-    case "block-observed":
-      return [
-        "This browser on this network is filtered for the test sites.",
-        "To see where the filter sits, run the check again on the other network (home network check, below).",
-      ];
-    case "expected-block-absent": {
-      const addresses = decision.expectation === "other" ? null : filterAddresses[decision.expectation];
-      return [
-        "If you set the filter up in the last few minutes, wait five minutes and run the check again.",
-        ...(addresses ? [`Check the filter addresses are ${addresses}.`] : []),
-        "A browser's own secure DNS setting, a VPN, or iCloud Private Relay in Safari can each go around a network filter. Check whether this browser uses one.",
-      ];
-    }
-    case "no-block-observed":
-      return [
-        "That doesn't show your filter is off: it may use its own list, which might not include these test sites.",
-        "Check the filter in its own app or account page.",
-      ];
-    case "could-not-verify":
-      return [...unread, "Run the check again. If it keeps happening, try another network."];
-  }
 }
 
 function CheckResult({ decision, run, headingId, onAgain }: {

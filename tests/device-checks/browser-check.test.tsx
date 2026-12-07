@@ -14,7 +14,7 @@ import { REFERENCE_FRESH_MS, REFERENCE_MAX_BYTES, createReferenceCheck, looksLik
 import { PROBE_BUDGET } from "@/features/browser-check/logic/sites";
 import { manifest } from "@/features/browser-check/manifest";
 import BrowserCheckScreen from "@/features/browser-check/ui";
-import { comparisonText, headlines } from "@/features/browser-check/ui/copy";
+import { comparisonText, headlines, nextSteps } from "@/features/browser-check/ui/copy";
 import { ROUTER_STEP_IDS } from "@/features/browser-check/ui/setup-steps";
 
 const loaded: Attempt = { result: "loaded", ms: 120 };
@@ -93,6 +93,31 @@ describe("browser set-up check: the headline", () => {
 function run(network: SavedRun["network"], at: string, malware: SavedRun["sites"]["malware"], adult: SavedRun["sites"]["adult"] = malware): SavedRun {
   return { at, network, browser: "Safari", expectation: "cloudflare-family", headline: "block-observed", sites: { malware, adult } };
 }
+
+describe("what to do next", () => {
+  it("names only the sites actually blocked", () => {
+    const partial = observe({ adult: [loaded, loaded] });
+    for (const expectation of ["cloudflare-security", "other"] as const) {
+      const steps = nextSteps(classifyRun(partial, expectation)).join(" ");
+      expect(steps).toContain("Blocked in this browser on this network: Cloudflare's malware test site.");
+      expect(steps).toContain("Cloudflare's adult-content test site loaded, so it isn't blocked here");
+      expect(steps).not.toMatch(/filtered for the test sites/);
+    }
+    expect(nextSteps(classifyRun(partial, "cloudflare-security")).join(" ")).toContain("a malware-only filter isn't meant to block it");
+    expect(nextSteps(classifyRun(observe(), "cloudflare-family"))[0])
+      .toBe("Blocked in this browser on this network: Cloudflare's malware test site and Cloudflare's adult-content test site.");
+  });
+
+  it("keeps an unread site's reason next to a block", () => {
+    const steps = nextSteps(classifyRun(observe({ adult: [timedOut, timedOut] }), "cloudflare-security")).join(" ");
+    expect(steps).toContain("Cloudflare's adult-content test site: The load didn't finish in time");
+  });
+
+  it("says which site was blocked when an expected block is absent", () => {
+    expect(nextSteps(classifyRun(observe({ adult: [loaded, loaded] }), "cloudflare-family"))[0])
+      .toBe("Blocked here: Cloudflare's malware test site. Not blocked: Cloudflare's adult-content test site.");
+  });
+});
 
 describe("home network check", () => {
   it("asks for the missing network first", () => {
