@@ -1,8 +1,9 @@
 /**
  * Team 12: the scheduled notices run (POST /api/ops/notices, once a day). For each kind of notice it
  * asks the database what is due, claims each send in the ledger, renders it, sends it through the
- * configured EmailSender, and records the outcome. A claimed send is never repeated; a failed one is
- * retried on a later run (up to 5 attempts in all).
+ * configured EmailSender, and records the outcome. A sent notice is never repeated. One the provider refused
+ * is retried on a later run (up to 5 attempts in all); one whose outcome is unknown is retried only inside
+ * the provider's 24-hour idempotency window, under the same key, so it can't go twice.
  *
  * Order matters: statutory notices (renewal reminders, the cooling-off notice) go first, so the daily
  * cap of the free sending plan is spent on them before any opt-in email.
@@ -33,6 +34,8 @@ export const DEFAULT_WINDOWS: NoticeWindows = { earlyDays: 30, lateDays: 7, mont
 /** Resend's free plan allows 100 a day; keep a margin for anything sent by hand. */
 export const DEFAULT_DAILY_CAP = 90;
 const LEASE_MINUTES = 15;
+/** Resend keeps an idempotency key for 24 hours; an attempt with an unknown outcome is retried only within 23. */
+const IDEMPOTENCY_WINDOW_HOURS = 23;
 
 export interface RunOptions {
   origin: string;
@@ -135,7 +138,8 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     const rendered = d.render();
     if (!rendered) { report.skipped.noUnsubscribeLink += 1; continue; }
     const [claimed] = await rpc<{ id: string }>(db, "kwn_claim",
-      { adult: d.userId, what: d.kind, send_key: d.key, at: new Date().toISOString(), lease_minutes: LEASE_MINUTES });
+      { adult: d.userId, what: d.kind, send_key: d.key, at: new Date().toISOString(), lease_minutes: LEASE_MINUTES,
+        window_hours: IDEMPOTENCY_WINDOW_HOURS });
     const claim = claimed?.id;
     if (!claim) { report.skipped.claimed += 1; continue; }
     budget -= 1;
@@ -143,16 +147,29 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     try {
       const result = await sender.send({ to: d.email, subject: rendered.subject, text: rendered.text, html: rendered.html,
         headers, idempotencyKey: claim });
-      await rpcValue(db, "kwn_finish", { send: claim, ok: true, provider: result.id, at: new Date().toISOString() });
+      await rpcValue(db, "kwn_finish", { send: claim, outcome: "sent", provider: result.id, at: new Date().toISOString() });
       report.sent[d.kind] += 1;
     } catch (error) {
-      await rpcValue(db, "kwn_finish", { send: claim, ok: false, provider: null, at: new Date().toISOString() });
+      await rpcValue(db, "kwn_finish", { send: claim, outcome: definitelyNotSent(error) ? "failed" : "unknown", provider: null,
+        at: new Date().toISOString() });
       report.failed[d.kind] += 1;
       // A provider-wide problem (key refused, rate limit) would fail every send: stop and retry next run.
       if (!(error instanceof SendFailed) || error.reason === "status_401" || error.reason === "status_403" || error.reason === "status_429") break;
     }
   }
   return report;
+}
+
+/**
+ * True only when the provider answered and refused, so the email certainly did not go: a 4xx (including
+ * 429), or a check we made before calling it. No answer, a timeout, a 5xx or an unreadable reply may
+ * hide a send that did happen, so those are "unknown".
+ */
+export function definitelyNotSent(error: unknown): boolean {
+  if (!(error instanceof SendFailed)) return false;
+  const status = /^status_(\d{3})$/.exec(error.reason);
+  if (status) return Number(status[1]) < 500;
+  return ["recipient", "subject", "header"].includes(error.reason);
 }
 
 /** RFC 8058 one-click unsubscribe headers for the opt-in emails. */

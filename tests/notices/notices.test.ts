@@ -5,7 +5,7 @@ import { readUnsubscribe, unsubscribeQuery, unsubscribeToken } from "../../lib/n
 import { ukQuarter, ukWeek, startOfUkDay } from "../../lib/notices/periods";
 import { coolingOffNotice, checkInReminder, radarEmail, renewalReminder } from "../../lib/notices/templates";
 import { radarIssueFor, validIssue } from "../../lib/notices/radar";
-import { runNotices } from "../../lib/notices/job";
+import { runNotices, definitelyNotSent } from "../../lib/notices/job";
 
 const SECRET = "s".repeat(40);
 const USER = "0b7e3c1a-9a4f-4c4e-8f6a-2d3e4f5a6b7c";
@@ -159,7 +159,7 @@ describe("notices job", () => {
     const report = await runNotices(db, sender, { ...options, cap: 2 });
     expect(sent.map((m) => m.to)).toEqual(["p1@example.test", "p2@example.test"]);
     expect(report.skipped.capped).toBe(1);
-    expect(calls.filter((c) => c.name === "kwn_finish").map((c) => c.args.ok)).toEqual([true, true]);
+    expect(calls.filter((c) => c.name === "kwn_finish").map((c) => c.args.outcome)).toEqual(["sent", "sent"]);
     expect(sent[0].idempotencyKey).toBe("claim-1");
   });
   it("stops the run when the provider refuses the key, and marks that send failed", async () => {
@@ -168,7 +168,23 @@ describe("notices job", () => {
     const report = await runNotices(db, sender, options);
     expect(report.failed.renewal_late).toBe(1);
     expect(calls.filter((c) => c.name === "kwn_claim")).toHaveLength(1);
-    expect(calls.find((c) => c.name === "kwn_finish")?.args.ok).toBe(false);
+    expect(calls.find((c) => c.name === "kwn_finish")?.args.outcome).toBe("failed");
+  });
+  it("records a lost answer as unknown, not failed, so it is only retried inside the idempotency window", async () => {
+    const { db, calls } = fakeDb({ renewals: [renewalRow(1)] });
+    const sender: EmailSender = { name: "resend", async send() { throw new SendFailed("network", true); } };
+    await runNotices(db, sender, options);
+    expect(calls.find((c) => c.name === "kwn_finish")?.args.outcome).toBe("unknown");
+    expect(calls.find((c) => c.name === "kwn_claim")?.args.window_hours).toBe(23);
+  });
+  it("only a provider refusal or our own pre-check counts as definitely not sent", () => {
+    expect(definitelyNotSent(new SendFailed("status_422", false))).toBe(true);
+    expect(definitelyNotSent(new SendFailed("status_429", true))).toBe(true);
+    expect(definitelyNotSent(new SendFailed("recipient", false))).toBe(true);
+    expect(definitelyNotSent(new SendFailed("status_503", true))).toBe(false);
+    expect(definitelyNotSent(new SendFailed("network", true))).toBe(false);
+    expect(definitelyNotSent(new SendFailed("no_id", false))).toBe(false);
+    expect(definitelyNotSent(new Error("boom"))).toBe(false);
   });
   it("sends no opt-in email without the unsubscribe secret, and no radar without an issue", async () => {
     const { db, calls } = fakeDb({ checkin: [{ user_id: USER, email: "c@example.test", key: `${USER}:2027-Q4` }] });

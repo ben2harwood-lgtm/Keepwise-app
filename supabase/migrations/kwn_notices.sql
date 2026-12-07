@@ -20,9 +20,15 @@ create table notice_sends (
   kind text not null check (kind in ('renewal_early','renewal_late','renewal_monthly','cooling_off','checkin','radar')),
   -- Subscription id and period, invoice id, or quarter / week: never personal data.
   key text not null check (key ~ '^[A-Za-z0-9_:.-]{1,160}$'),
-  state text not null check (state in ('claimed','sent','failed')),
+  -- failed: the provider answered and did not send, so a retry is always safe.
+  -- unknown: we can't tell whether it sent (no answer, timeout, crash); a retry is safe only inside the
+  -- provider's idempotency window, because the retry reuses this row's id as the idempotency key.
+  state text not null check (state in ('claimed','sent','failed','unknown')),
   attempts integer not null default 1 check (attempts between 1 and 10),
   claimed_at timestamptz not null,
+  first_claimed_at timestamptz not null,
+  -- Set once any attempt had an unknown outcome; from then on retries stay inside the window.
+  ambiguous boolean not null default false,
   sent_at timestamptz,
   provider_id text check (provider_id ~ '^[A-Za-z0-9_-]{1,120}$'),
   unique (kind, key),
@@ -132,31 +138,40 @@ language sql stable set search_path = public, pg_temp as $$
 $$;
 
 -- Claim one send before calling the email provider, so two runs never send the same notice.
--- A failed claim, or one left 'claimed' for more than lease_minutes, may be retried up to 5 times.
--- Returns one row with the ledger id (the provider's idempotency key) and the attempt number, or no row
--- when not claimable.
-create function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer)
+-- Retries (up to 5 attempts in all) reuse the row id as the provider's idempotency key:
+--   * after 'failed' (the provider answered and did not send): any later run;
+--   * after 'unknown', or a claim left 'claimed' for more than lease_minutes (a crashed run): only until
+--     window_hours after the first attempt, the provider's deduplication window. After that the row is
+--     left for a person to check, because a retry could send a second copy.
+-- Once an attempt was ambiguous, every later retry also stays inside the window.
+-- Returns one row with the ledger id and the attempt number, or no row when not claimable.
+create function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer)
 returns table (id uuid, attempt integer)
 language plpgsql set search_path = public, pg_temp as $$
 declare claimed uuid; tries integer;
 begin
-  insert into notice_sends (user_id, kind, key, state, claimed_at) values (adult, what, send_key, 'claimed', at)
+  insert into notice_sends (user_id, kind, key, state, claimed_at, first_claimed_at)
+    values (adult, what, send_key, 'claimed', at, at)
   on conflict (kind, key) do nothing returning notice_sends.id, notice_sends.attempts into claimed, tries;
   if claimed is null then
-    update notice_sends n set state = 'claimed', attempts = n.attempts + 1, claimed_at = at
+    update notice_sends n set state = 'claimed', attempts = n.attempts + 1, claimed_at = at,
+      ambiguous = n.ambiguous or n.state <> 'failed'
     where n.kind = what and n.key = send_key and n.user_id = adult and n.attempts < 5
-      and (n.state = 'failed' or (n.state = 'claimed' and n.claimed_at < at - make_interval(mins => lease_minutes)))
+      and (n.state in ('failed','unknown') or (n.state = 'claimed' and n.claimed_at < at - make_interval(mins => lease_minutes)))
+      and ((n.state = 'failed' and not n.ambiguous) or at < n.first_claimed_at + make_interval(hours => window_hours))
     returning n.id, n.attempts into claimed, tries;
   end if;
   if claimed is not null then id := claimed; attempt := tries; return next; end if;
 end $$;
 
--- Record the outcome of a claimed send.
-create function kwn_finish(send uuid, ok boolean, provider text, at timestamptz) returns void
+-- Record the outcome of a claimed send: 'sent', 'failed' (provider said no) or 'unknown'.
+create function kwn_finish(send uuid, outcome text, provider text, at timestamptz) returns void
 language plpgsql set search_path = public, pg_temp as $$
 begin
-  update notice_sends set state = case when ok then 'sent' else 'failed' end,
-    sent_at = case when ok then at end, provider_id = case when ok then provider end
+  if outcome not in ('sent','failed','unknown') then raise exception 'outcome'; end if;
+  update notice_sends set state = outcome,
+    sent_at = case when outcome = 'sent' then at end, provider_id = case when outcome = 'sent' then provider end,
+    ambiguous = ambiguous or outcome = 'unknown'
   where id = send and state = 'claimed';
   if not found then raise exception 'not_claimed'; end if;
 end $$;
@@ -166,10 +181,10 @@ grant select, insert, update on notice_choices, notice_sends to service_role;
 revoke all on function kwn_member_open(uuid,timestamptz), kwn_set_choices(uuid,boolean,boolean,timestamptz),
   kwn_unsubscribe(uuid,text,timestamptz), kwn_due_renewals(timestamptz,integer,integer,integer),
   kwn_due_cooling_off(timestamptz,integer), kwn_due_optin(timestamptz,text,timestamptz,text),
-  kwn_claim(uuid,text,text,timestamptz,integer), kwn_finish(uuid,boolean,text,timestamptz) from public, anon, authenticated;
+  kwn_claim(uuid,text,text,timestamptz,integer,integer), kwn_finish(uuid,text,text,timestamptz) from public, anon, authenticated;
 grant execute on function kwn_member_open(uuid,timestamptz), kwn_set_choices(uuid,boolean,boolean,timestamptz),
   kwn_unsubscribe(uuid,text,timestamptz), kwn_due_renewals(timestamptz,integer,integer,integer),
   kwn_due_cooling_off(timestamptz,integer), kwn_due_optin(timestamptz,text,timestamptz,text),
-  kwn_claim(uuid,text,text,timestamptz,integer), kwn_finish(uuid,boolean,text,timestamptz) to service_role;
+  kwn_claim(uuid,text,text,timestamptz,integer,integer), kwn_finish(uuid,text,text,timestamptz) to service_role;
 
 commit;

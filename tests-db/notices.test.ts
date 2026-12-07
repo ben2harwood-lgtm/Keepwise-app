@@ -54,7 +54,7 @@ const dueRenewals = (now = NOW.toISOString()) =>
   rows<{ user_id: string; kind: string; key: string }>("select * from kwn_due_renewals($1, 30, 7, 175)", [now]);
 const mine = <T extends { user_id: string }>(list: T[], user: string) => list.filter((r) => r.user_id === user);
 const claim = async (user: string, kind: string, key: string, when = NOW.toISOString()) =>
-  (await rows<{ id: string }>("select * from kwn_claim($1, $2, $3, $4, 15)", [user, kind, key, when]))[0]?.id ?? null;
+  (await rows<{ id: string }>("select * from kwn_claim($1, $2, $3, $4, 15, 23)", [user, kind, key, when]))[0]?.id ?? null;
 
 describe("kwn_notices", () => {
   it("yearly renewals: early reminder from 30 days, second from 7 days, none further out, cancelled, ended or past due", async () => {
@@ -76,15 +76,36 @@ describe("kwn_notices", () => {
     const first = await claim(u, d.kind, d.key);
     expect(first).toMatch(/^[0-9a-f-]{36}$/);
     expect(await claim(u, d.kind, d.key)).toBeNull();
-    await rows("select kwn_finish($1, false, null, $2)", [first, NOW.toISOString()]);
+    await rows("select kwn_finish($1, 'failed', null, $2)", [first, NOW.toISOString()]);
     const retry = await claim(u, d.kind, d.key);
     expect(retry).toBe(first);
     // Still claimed after the lease: a crashed run's claim may be taken again.
     expect(await claim(u, d.kind, d.key, at(0.02))).toBe(first);
-    await rows("select kwn_finish($1, true, 'msg_madeup1', $2)", [first, NOW.toISOString()]);
+    await rows("select kwn_finish($1, 'sent', 'msg_madeup1', $2)", [first, NOW.toISOString()]);
     expect(mine(await dueRenewals(), u)).toHaveLength(0);
     expect(await claim(u, d.kind, d.key, at(1))).toBeNull();
-    await expect(rows("select kwn_finish($1, true, 'msg_madeup2', $2)", [first, NOW.toISOString()])).rejects.toThrow(/not_claimed/);
+    await expect(rows("select kwn_finish($1, 'sent', 'msg_madeup2', $2)", [first, NOW.toISOString()])).rejects.toThrow(/not_claimed/);
+  });
+
+  it("an unknown outcome or a crashed run is retried only within 23 hours of the first attempt, and taints later retries", async () => {
+    const u = await adult(); const key = `test:${pid("k")}`;
+    const first = await claim(u, "checkin", key);
+    await rows("select kwn_finish($1, 'unknown', null, $2)", [first, NOW.toISOString()]);
+    expect(await claim(u, "checkin", key, at(0.5))).toBe(first);
+    // The provider then refused: still inside the window, because an earlier attempt may have gone.
+    await rows("select kwn_finish($1, 'failed', null, $2)", [first, at(0.5)]);
+    expect(await claim(u, "checkin", key, at(1.5))).toBeNull();
+    expect((await rows<{ state: string; ambiguous: boolean }>("select state, ambiguous from notice_sends where id = $1", [first]))[0])
+      .toEqual({ state: "failed", ambiguous: true });
+    // A crashed run's claim: retried after the lease, but not after the window.
+    const crashed = await claim(u, "radar", key);
+    expect(await claim(u, "radar", key, at(1))).toBeNull();
+    expect(crashed).not.toBeNull();
+    // A plain refusal with no unknown attempt before it may be retried any time.
+    const refused = await claim(u, "renewal_late", key);
+    await rows("select kwn_finish($1, 'failed', null, $2)", [refused, NOW.toISOString()]);
+    expect(await claim(u, "renewal_late", key, at(3))).toBe(refused);
+    await expect(rows("select kwn_finish($1, 'maybe', null, $2)", [refused, NOW.toISOString()])).rejects.toThrow(/outcome/);
   });
 
   it("stops retrying after 5 attempts", async () => {
@@ -92,7 +113,7 @@ describe("kwn_notices", () => {
     for (let i = 0; i < 5; i++) {
       const c = await claim(u, "checkin", key);
       expect(c).not.toBeNull();
-      await rows("select kwn_finish($1, false, null, $2)", [c, NOW.toISOString()]);
+      await rows("select kwn_finish($1, 'failed', null, $2)", [c, NOW.toISOString()]);
     }
     expect(await claim(u, "checkin", key)).toBeNull();
   });
@@ -102,7 +123,7 @@ describe("kwn_notices", () => {
     const [d] = mine(await dueRenewals(), u);
     expect(d.kind).toBe("renewal_monthly");
     const c = await claim(u, d.kind, d.key);
-    await rows("select kwn_finish($1, true, 'msg_madeup3', $2)", [c, NOW.toISOString()]);
+    await rows("select kwn_finish($1, 'sent', 'msg_madeup3', $2)", [c, NOW.toISOString()]);
     // Next month's renewal: not due again so soon.
     await rows("update billing_subscriptions set current_period_end = $2 where id = $1", [sub, at(33)]);
     expect(mine(await dueRenewals(at(30)), u)).toHaveLength(0);

@@ -29,10 +29,12 @@ Members whose renewal is cancelled, ended, past due or incomplete get no reminde
 `POST /api/ops/notices` with `Authorization: Bearer $NOTICES_JOB_SECRET` and `{"mode":"dry-run"}` (counts only)
 or `{"mode":"send"}`. Once a day is enough. Statutory notices go first; a run sends at most 90 emails (Resend's
 free plan allows 100 a day). Every send is claimed in `notice_sends` before the provider is called and the
-ledger id is the provider's `Idempotency-Key`, so a notice never goes twice. A failed send is retried by later
-runs, up to 5 attempts; a claim left by a crashed run is retried after 15 minutes (Resend's idempotency window
-is 24 hours, so a retry of a send that did reach Resend doesn't send again). A refused key or a rate limit
-stops the run.
+ledger id is the provider's `Idempotency-Key`, so a notice never goes twice. Retries, up to 5 attempts in all:
+a send the provider refused (`failed`, any 4xx) is retried by any later run. A send whose outcome is unknown (no
+answer, timeout, 5xx, or a run that crashed and left a claim older than 15 minutes) is retried only within 23
+hours of the first attempt, inside Resend's 24-hour idempotency window, so a retry of an email that did go is
+dropped by Resend. After that the row stays `unknown` or `claimed` for a person to check in the ledger, rather
+than risk a second copy. A refused key or a rate limit stops the run.
 
 No email address is stored by the notices tables: the job reads `users.email` at send time. Erasure deletes
 the `users` row and both tables cascade.
@@ -53,8 +55,9 @@ the `users` row and both tables cascade.
 4. Schedule a daily `POST /api/ops/notices` (Cloudflare Cron Trigger, free) at about 08:00 UK. Run
    `{"mode":"dry-run"}` once first and read the counts.
 5. Sign-in emails: in the sign-in provider's settings, set custom SMTP to `smtp.resend.com`, port 465, user
-   `resend`, password the API key, sender `hello@keepwise.uk`, and paste `sign-in-email.html` as the
-   magic-link/OTP template. This moves sign-in mail off the provider's shared, rate-limited sender.
+   `resend`, password the API key, sender `hello@keepwise.uk`, and paste `sign-in-email.html` into both the
+   "Magic link" and "Confirm sign up" templates (its link format is the one `/auth/callback` needs; see
+   `docs/launch/HOSTED_SETUP_NOTES.md` section 2). This moves sign-in mail off the provider's shared, rate-limited sender.
 6. Tell Team 2, who then state the reminder windows in the pre-contract information and switch off Stripe's
    own upcoming-renewal email (or keep it as a backup; it doesn't count as our reminder).
 7. Team 2 updates the privacy notice: the opt-in emails, Resend as the email sender, and that we keep a record of
