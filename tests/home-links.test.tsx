@@ -27,5 +27,14 @@ describe("home links", () => {
     const html = renderToStaticMarkup(HomePage());
     expect(new Set(links(html).filter((h) => h.startsWith("/topics/"))).size).toBe(9);
     expect(html).toContain('href="/everything-we-cover"');
+    expect(html).toContain('href="/guides"');
+  });
+});
+
+describe("home course wording", () => {
+  it("labels the flagship course as planned for February, with no review or outcome claims", () => {
+    const html = renderToStaticMarkup(HomePage());
+    expect(html).toContain("Course planned for February");
+    expect(html).not.toMatch(/expert[- ]reviewed/i);
   });
 });

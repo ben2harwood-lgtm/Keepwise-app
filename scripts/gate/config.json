@@ -20,14 +20,29 @@
     "/apps/[slug]": ["/apps/roblox", "/apps/whatsapp"],
     "/guides/[slug]": ["/guides/first-iphone", "/guides/first-android", "/guides/hi-mum-texts", "/guides/parcel-texts", "/guides/ai-and-schoolwork", "/guides/roblox-chat-and-spending", "/guides/whatsapp-settings", "/guides/snapchat-family-center", "/guides/youtube-settings"],
     "/course/[session]": ["/course/ai-writes-it-doesnt-know", "/course/a-source-can-exist", "/course/what-never-goes-in", "/course/ai-and-schoolwork", "/course/real-changed-or-cant-tell-yet", "/course/who-posted-it-first", "/course/the-code-on-your-phone", "/course/when-you-cant-tell", "/course/our-family-plan"],
-    "/course/[session]/paper": ["/course/ai-writes-it-doesnt-know/paper", "/course/a-source-can-exist/paper", "/course/what-never-goes-in/paper", "/course/ai-and-schoolwork/paper", "/course/real-changed-or-cant-tell-yet/paper", "/course/who-posted-it-first/paper", "/course/the-code-on-your-phone/paper", "/course/when-you-cant-tell/paper", "/course/our-family-plan/paper"]
+    "/course/[session]/paper": ["/course/ai-writes-it-doesnt-know/paper", "/course/a-source-can-exist/paper", "/course/what-never-goes-in/paper", "/course/ai-and-schoolwork/paper", "/course/real-changed-or-cant-tell-yet/paper", "/course/who-posted-it-first/paper", "/course/the-code-on-your-phone/paper", "/course/when-you-cant-tell/paper", "/course/our-family-plan/paper"],
+    "/library/age/[band]": ["/library/age/11-12"],
+    "/library/courses/[slug]": ["/library/courses/their-first-phone"],
+    "/library/platforms/[slug]": ["/library/platforms/roblox"],
+    "/library/playbooks/[slug]": ["/library/playbooks/ai-companions"],
+    "/library/practice/[slug]": ["/library/practice/phone-before-box"],
+    "/library/tools/[slug]": ["/library/tools/household-plan"],
+    "/library/x/[feature]": ["/library/x/ai-at-home"]
+  },
+  "member": {
+    "$comment": "Checked as the gate's made-up paid member (scripts/gate/member.mjs): the local test stack behind a TLS proxy, the real sign-in, a made-up payment. A route matches a prefix exactly or below it. {purchase} is that member's purchase id.",
+    "routes": ["/account", "/library"],
+    "query": { "/account/receipt": "?purchase={purchase}" }
   },
   "notYetGated": {
     "$comment": "A key ending in / skips only the pages below it.",
-    "/account": "Member screens need a signed-in member. A production-safe test member is a Tier 2 change to lib/access.ts (Team 2).",
-    "/library/": "Member library pages need a signed-in member (same follow-up as /account). The /library front page itself is gated.",
     "/admin": "Internal admin screen, not public.",
     "/skins": "Design prototypes, not public."
+  },
+  "gateSelfCheck": {
+    "$comment": "A change to the gate itself touches no page, so it checks these instead (no worse than base), to prove the gate still runs, member sign-in included.",
+    "files": [".github/workflows/gate.yml", "scripts/gate/**", "scripts/local-stack/**"],
+    "routes": ["/", "/account", "/account/receipt", "/library", "/library/courses/their-first-phone"]
   },
   "allRoutesWhenChanged": [
     "middleware.ts",
