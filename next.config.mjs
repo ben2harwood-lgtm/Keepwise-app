@@ -7,7 +7,7 @@ const baseConfig = {
   reactStrictMode: true,
   // R0 release card (lib/release.ts): inlined at build time so prerendered pages and middleware always agree.
   // Switching to or from the free-only site therefore needs a rebuild, never a runtime variable change.
-  env: { KEEPWISE_RELEASE: process.env.KEEPWISE_RELEASE ?? "" },
+  env: { KEEPWISE_RELEASE: process.env.KEEPWISE_RELEASE ?? "", KEEPWISE_STUDY: process.env.KEEPWISE_STUDY ?? "" },
   transpilePackages: ["next-mdx-remote"],
   // Next 16 no longer runs ESLint during `next build`; lint stays advisory.
 };

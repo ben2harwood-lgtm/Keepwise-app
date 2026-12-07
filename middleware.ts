@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { shouldServe } from "./lib/launch";
+import { isStudyBuild, shouldServe } from "./lib/launch";
 import { membershipAccessDays } from "./lib/membership";
 import { isFreeSiteOnly, isFreeSitePath } from "./lib/release";
 
@@ -8,7 +8,13 @@ import { isFreeSiteOnly, isFreeSitePath } from "./lib/release";
 export function middleware(request: NextRequest) {
   // R0 (lib/release.ts): only the free pages, whatever else is set.
   if (isFreeSiteOnly() && !isFreeSitePath(request.nextUrl.pathname)) return notFound();
-  if (shouldServe(request.nextUrl.pathname, process.env.LAUNCH_ALL, membershipAccessDays() !== null)) return NextResponse.next();
+  const study = isStudyBuild();
+  if (shouldServe(request.nextUrl.pathname, process.env.LAUNCH_ALL, membershipAccessDays() !== null, study)) {
+    const response = NextResponse.next();
+    // The study build is for invited families only: never indexed.
+    if (study) response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return response;
+  }
   return notFound();
 }
 
