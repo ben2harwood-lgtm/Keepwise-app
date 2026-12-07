@@ -1,0 +1,96 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { callVerdict } from "../../features/check-anything/logic/call";
+import { checkText } from "../../features/check-anything/logic/check";
+import { findSignals } from "../../features/check-anything/logic/signals";
+import { checkMode, checkRelease } from "../../features/check-anything/release";
+
+const run = (text: string) => checkText(text, checkRelease, { today: "2026-12-08", mode: "preview" });
+
+describe("Check anything: messages", () => {
+  it("runs as a labelled preview until the guidance is reviewed", () => {
+    expect(checkMode).toBe("preview");
+  });
+
+  it.each([
+    "Hi Mum, I've broken my phone so this is my new number. Can you pay this bill for me today? I'll pay you back",
+    "Hi Dad it's me, lost my phone. Can you send me £250? Need it right now x",
+    "Royal Mail: your parcel is on hold. Pay the redelivery fee at https://royalmail-redelivery.info",
+    "Your bank here. Please read out your security code so we can stop the payment.",
+    "We have updated our bank details. Please pay into our new account by Friday.",
+    "To fix your broadband, please install the remote-access app we send you.",
+    "Please pay the fine with Apple gift cards and send photos of the codes.",
+    "HMRC: you are due a tax refund. Claim at http://hmrc-refund-claim.com",
+  ])("asks you to check first: %s", (text) => {
+    expect(run(text).verdict).toBe("check-first");
+  });
+
+  it("highlights the exact words for a family impersonation", () => {
+    const text = "Hi Mum this is my new number. Can you send me £300? Don't tell Dad";
+    const outcome = run(text);
+    expect(outcome.requests.map((r) => r.quote)).toContain("send me £300");
+    expect(outcome.signals.map((s) => s.id)).toEqual(expect.arrayContaining(["family-new-number", "secrecy"]));
+  });
+
+  it.each([
+    "Your parcel will arrive tomorrow between 10am and 12pm.",
+    "Hi, are we still on for lunch on Sunday?",
+    "Never share your one-time code with anyone, even us.",
+    "Your appointment is confirmed for Tuesday at 3pm. Details at https://www.nhs.uk/nhs-app/",
+  ])("finds nothing to match in ordinary messages: %s", (text) => {
+    expect(run(text).verdict).toBe("nothing-matched");
+  });
+
+  it("gives a second look, not a warning, for softer cues alone", () => {
+    expect(run("Final notice: act now at https://bit.ly/3xYz").verdict).toBe("second-look");
+  });
+
+  it("says it couldn't check, never 'nothing matched', when the text can't be read", () => {
+    expect(run("").verdict).toBe("could-not-check");
+    expect(run("Привет, это мой новый номер").verdict).toBe("could-not-check");
+    expect(run("x".repeat(20_000)).verdict).toBe("could-not-check");
+  });
+
+  it("still reads links when the words can't be checked", () => {
+    const outcome = run("https://paypa1.com/login");
+    expect(outcome.verdict).toBe("check-first");
+  });
+
+  it("ignores warnings and negations", () => {
+    expect(findSignals("We will never ask you to pay with gift cards.")).toEqual([]);
+    expect(run("Don't send money to anyone who says they're from your bank.").verdict).toBe("nothing-matched");
+  });
+});
+
+describe("Check anything: calls and voice notes", () => {
+  it("needs a callback whenever money, codes or control come up", () => {
+    expect(callVerdict({ ask: "yes" })).toBe("check-first");
+    expect(callVerdict({ ask: "unsure" })).toBe("check-first");
+    expect(callVerdict({ control: "yes" })).toBe("check-first");
+  });
+  it("waits for all answers before saying nothing matched", () => {
+    expect(callVerdict({})).toBe("unanswered");
+    expect(callVerdict({ ask: "no", identity: "no" })).toBe("unanswered");
+    expect(callVerdict({ ask: "no", identity: "yes", authority: "no", pressure: "no", control: "no" })).toBe("second-look");
+    expect(callVerdict({ ask: "no", identity: "no", authority: "no", pressure: "no", control: "no" })).toBe("nothing-matched");
+  });
+});
+
+describe("Check anything: privacy and wording rules", () => {
+  const files = [
+    "features/check-anything/logic/check.ts", "features/check-anything/logic/links.ts",
+    "features/check-anything/logic/signals.ts", "features/check-anything/logic/call.ts",
+    "features/check-anything/logic/brands.ts", "features/check-anything/release.ts",
+    "components/check-anything/CheckAnything.tsx",
+  ].map((path) => [path, readFileSync(path, "utf8")] as const);
+
+  it.each(files)("%s never stores or sends what you paste", (_path, source) => {
+    expect(source).not.toMatch(/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|sessionStorage|indexedDB|document\.cookie|caches\.|console\.|history\.(?:push|replace)State|searchParams/);
+  });
+
+  it("never claims what the checker can't do", () => {
+    const screen = files.find(([path]) => path.endsWith("CheckAnything.tsx"))![1];
+    expect(screen).not.toMatch(/\b(?:is safe|it's safe|it&apos;s safe|safe to|guarantee|deepfake|AI-proof|detects? (?:fakes|scams)|100%|legit(?:imate)?\b(?! organisations))/i);
+    expect(screen).toMatch(/never replaces calling back/);
+  });
+});

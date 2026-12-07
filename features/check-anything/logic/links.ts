@@ -1,0 +1,171 @@
+import { explainAddress } from "../../link-and-qr/logic/address";
+import { BRANDS, isListedImitationException, isOfficialFor, isShortener, officialBrand, type Brand } from "./brands";
+
+/**
+ * Finds web addresses in pasted text and describes them from their text alone. Nothing is fetched,
+ * opened, resolved or sent: this module has no network access and the checks read only the characters.
+ */
+export const MAX_LINKS = 10;
+
+export type LinkLevel = "warning" | "check" | "official" | "unknown";
+
+export type LinkFinding =
+  | "brand-name-elsewhere" // uses an organisation's name but is not its address
+  | "brand-lookalike" // spelt to look like an organisation's address
+  | "user-info" // text before an @ can pose as the host
+  | "lookalike-characters" // mixed writing systems or international encoding
+  | "ip-address"
+  | "shortener"
+  | "mentioned-brand-elsewhere" // the message names an organisation, the link goes elsewhere
+  | "not-encrypted"
+  | "unusual-port"
+  | "official";
+
+export interface LinkResult {
+  /** The address as written in the text. */
+  text: string;
+  start: number;
+  end: number;
+  /** The host the address would actually go to, as a browser parses it. */
+  host: string;
+  level: LinkLevel;
+  findings: LinkFinding[];
+  /** The organisation named or imitated, when there is one. */
+  brand: string | null;
+}
+
+const LINK = /\b(?:https?:\/\/[^\s<>"'()]+|www\.[^\s<>"'()]+|(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,24}|xn--[a-z0-9-]{2,59})(?::\d{1,5})?(?:[/?#][^\s<>"'()]*)?)/giu;
+// Common words that look like domains in ordinary prose ("e.g", "i.e") are excluded by requiring a known shape.
+const TRAILING = /[.,!?;:'"\])]+$/u;
+const FILE_LIKE = /\.(?:jpe?g|png|gif|pdf|docx?|xlsx?|txt|zip|mp[34]|mov|heic)$/i;
+
+const DIGIT_LOOKALIKES: Record<string, string> = { "0": "o", "1": "l", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "@": "a", "$": "s" };
+
+function normaliseLabel(label: string): string {
+  return Array.from(label.toLowerCase(), (c) => DIGIT_LOOKALIKES[c] ?? c).join("").replace(/rn/g, "m").replace(/vv/g, "w");
+}
+
+/** Optimal string alignment distance, capped at 2 (enough for "one character off"). */
+function distance(a: string, b: string): number {
+  if (Math.abs(a.length - b.length) > 1) return 2;
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 0; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return Math.min(d[a.length][b.length], 2);
+}
+
+function hostParts(host: string): string[] {
+  return host.split(".").flatMap((label) => [label, ...label.split("-")]).filter(Boolean);
+}
+
+/** The organisation whose name appears inside the host, exactly or as a lookalike. */
+export function brandInHost(host: string): { brand: Brand; kind: "name" | "lookalike" } | null {
+  if (isListedImitationException(host)) return null;
+  const parts = hostParts(host);
+  const joined = host.replace(/[.-]/g, "");
+  for (const brand of BRANDS) {
+    if (isOfficialFor(host, brand)) continue;
+    for (const token of brand.tokens) {
+      if (token.includes(".")) {
+        if (host.includes(token)) return { brand, kind: "name" };
+        continue;
+      }
+      const plain = token.replace(/-/g, "");
+      const named = parts.some((part) => part === plain
+        || (plain.length >= 4 && part.startsWith(plain)) || (plain.length >= 6 && part.endsWith(plain)))
+        || (plain.length >= 6 && joined.includes(plain));
+      if (named) return { brand, kind: "name" };
+    }
+  }
+  for (const brand of BRANDS) {
+    if (isOfficialFor(host, brand)) continue;
+    for (const token of brand.tokens) {
+      const plain = token.replace(/[-.]/g, "");
+      if (plain.length < 5) continue;
+      for (const part of parts) {
+        const normal = normaliseLabel(part);
+        if (normal === plain || (part.length >= 5 && distance(normal, plain) === 1)) return { brand, kind: "lookalike" };
+      }
+    }
+  }
+  return null;
+}
+
+function mentionedBrands(text: string): Brand[] {
+  const lower = text.toLowerCase();
+  return BRANDS.filter((brand) => brand.mentions.some((mention) => {
+    const at = new RegExp(`(?<![\\p{L}\\p{N}])${mention.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u");
+    return at.test(lower);
+  }));
+}
+
+export function findLinks(text: string): { start: number; end: number; text: string }[] {
+  const found: { start: number; end: number; text: string }[] = [];
+  for (const match of text.matchAll(LINK)) {
+    let value = match[0];
+    const start = match.index ?? 0;
+    // Skip the domain part of an email address: we describe links, not addresses people write to.
+    if (start > 0 && text[start - 1] === "@") continue;
+    value = value.replace(TRAILING, "");
+    if (!value.includes(".") || FILE_LIKE.test(value) && !/^(?:https?:\/\/|www\.)/i.test(value)) continue;
+    if (/^\d+(?:\.\d+)*$/.test(value)) continue; // a plain number such as 12.50
+    found.push({ start, end: start + value.length, text: value });
+    if (found.length >= MAX_LINKS) break;
+  }
+  return found;
+}
+
+export function checkLink(address: string, messageText = ""): LinkResult | null {
+  const parsed = explainAddress(address);
+  if (parsed.kind !== "web") return null;
+  const host = parsed.host.replace(/\.$/, "");
+  const findings: LinkFinding[] = [];
+  let brand: string | null = null;
+
+  const inHost = brandInHost(host);
+  if (inHost) {
+    findings.push(inHost.kind === "name" ? "brand-name-elsewhere" : "brand-lookalike");
+    brand = inHost.brand.name;
+  }
+  if (parsed.notes.includes("user-info")) findings.push("user-info");
+  if (parsed.notes.includes("mixed-scripts") || parsed.notes.includes("international-host")) findings.push("lookalike-characters");
+  if (parsed.notes.includes("ip")) findings.push("ip-address");
+  if (isShortener(host)) findings.push("shortener");
+  const official = officialBrand(host);
+  if (!official && !inHost) {
+    const named = mentionedBrands(messageText).find((candidate) => !isOfficialFor(host, candidate));
+    if (named) {
+      findings.push("mentioned-brand-elsewhere");
+      brand = named.name;
+    }
+  }
+  if (parsed.scheme === "http") findings.push("not-encrypted");
+  if (parsed.notes.includes("non-standard-port")) findings.push("unusual-port");
+
+  const warning = findings.some((f) => f === "brand-name-elsewhere" || f === "brand-lookalike" || f === "user-info"
+    || f === "lookalike-characters" || f === "ip-address");
+  let level: LinkLevel;
+  if (warning) level = "warning";
+  else if (findings.length) level = "check";
+  else if (official) {
+    level = "official";
+    brand = official.name;
+    findings.push("official");
+  } else level = "unknown";
+  return { text: address, start: 0, end: address.length, host, level, findings, brand };
+}
+
+export function checkLinksInText(text: string): LinkResult[] {
+  const results: LinkResult[] = [];
+  for (const link of findLinks(text)) {
+    const checked = checkLink(link.text, text);
+    if (checked) results.push({ ...checked, start: link.start, end: link.end });
+  }
+  return results;
+}

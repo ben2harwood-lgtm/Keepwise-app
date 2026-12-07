@@ -1,0 +1,327 @@
+"use client";
+
+import React, { useCallback, useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { checkText, type CheckOutcome, type Verdict } from "@/features/check-anything/logic/check";
+import { CALL_QUESTIONS, callVerdict, type Answer, type CallQuestionId } from "@/features/check-anything/logic/call";
+import type { LinkResult } from "@/features/check-anything/logic/links";
+import type { SignalId } from "@/features/check-anything/logic/signals";
+import { checkMode, checkRelease } from "@/features/check-anything/release";
+import { MAX_INPUT_CHARACTERS } from "@/features/request-check/logic/analyse";
+import styles from "./check-anything.module.css";
+
+/**
+ * Check anything: a message, a link, or a call or voice note. Everything runs in this page's memory.
+ * Nothing typed or pasted is stored, sent, logged or put in the address bar, and the page clears itself
+ * when you leave it. No result says a message is genuine or safe.
+ */
+
+type Mode = "message" | "call";
+
+export const VERDICT_COPY: Record<Exclude<Verdict, "could-not-check">, { title: string; line: string }> = {
+  "check-first": {
+    title: "Check this before you act",
+    line: "This asks for something that scammers often ask for, or it has a warning sign. It might still be genuine. Don't use anything in the message: check another way first.",
+  },
+  "second-look": {
+    title: "Worth a second look",
+    line: "We noticed something worth checking. Before you do what it asks, check another way.",
+  },
+  "nothing-matched": {
+    title: "Nothing matched our checks",
+    line: "That doesn't mean it's genuine. Our checks can miss things. If it asks for money, codes or details, check another way first.",
+  },
+};
+
+const COULD_NOT_CHECK = {
+  title: "We couldn't check this",
+  line: "Check it another way, using the steps below.",
+};
+
+const TEXT_ISSUES: Record<string, string> = {
+  "empty-input": "Paste or type the message first.",
+  "input-too-long": "That's longer than we can check. Paste the part that asks you to do something.",
+  "unsupported-language": "We can only read messages in English for now.",
+  "unsupported-format": "Paste the words as plain text.",
+  "insufficient-context": "Paste the part of the message that asks you to do something.",
+};
+
+const LINK_COPY: Record<string, (link: LinkResult) => string> = {
+  "brand-name-elsewhere": (l) => `Uses the name ${l.brand}, but it isn't ${l.brand}'s own web address.`,
+  "brand-lookalike": (l) => `Spelt to look like ${l.brand}, but it isn't ${l.brand}'s own web address.`,
+  "user-info": () => "Has an @ sign before the real address. The words before it are there to mislead.",
+  "lookalike-characters": () => "Uses letters from other alphabets, which can make a fake address look real.",
+  "ip-address": () => "Goes to a number, not a named website. Organisations rarely send links like this.",
+  shortener: () => "Is a shortened link, so you can't see where it really goes.",
+  "mentioned-brand-elsewhere": (l) => `The message mentions ${l.brand}, but this link doesn't go to ${l.brand}'s own website.`,
+  "not-encrypted": () => "Isn't a secure (https) address.",
+  "unusual-port": () => "Uses an unusual technical setting (a port number).",
+  official: (l) => `This is ${l.brand}'s own web address. Scam messages sometimes link to real sites too, so if it asks you to do something, open the ${l.brand} app or type their website yourself.`,
+};
+
+const SIGNAL_COPY: Record<SignalId, string> = {
+  "gift-card-or-crypto": "Mentions gift cards or crypto. Genuine organisations don't ask to be paid this way.",
+  "family-new-number": "Sounds like someone you know on a new number. Call them on the number you've always had.",
+  pressure: "Tries to rush you. Taking a few minutes to check is always fine.",
+  secrecy: "Asks you to keep it quiet. Someone genuine won't mind you checking.",
+  "parcel-fee": "Talks about a parcel or delivery fee, a common way in for scam texts.",
+  "prize-or-refund": "Offers a prize, refund or payment, a common way in for scam messages.",
+};
+
+function today() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export function CheckAnything() {
+  const [mode, setMode] = useState<Mode>("message");
+  const [text, setText] = useState("");
+  const [outcome, setOutcome] = useState<CheckOutcome | null>(null);
+  const [answers, setAnswers] = useState<Partial<Record<CallQuestionId, Answer>>>({});
+  const [editorKey, setEditorKey] = useState(0);
+  const id = useId();
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+
+  const clearAll = useCallback(() => {
+    setText("");
+    setOutcome(null);
+    setAnswers({});
+    setEditorKey((key) => key + 1);
+  }, []);
+
+  useEffect(() => {
+    // Clear before the browser can keep the page in its back/forward cache.
+    const onHide = () => flushSync(clearAll);
+    const onShow = (event: PageTransitionEvent) => { if (event.persisted) onHide(); };
+    window.addEventListener("pagehide", onHide);
+    window.addEventListener("pageshow", onShow);
+    return () => {
+      window.removeEventListener("pagehide", onHide);
+      window.removeEventListener("pageshow", onShow);
+    };
+  }, [clearAll]);
+
+  useEffect(() => {
+    if (outcome) resultHeading.current?.focus();
+  }, [outcome]);
+
+  function runCheck() {
+    if (!text.trim()) {
+      setOutcome(checkText("", checkRelease, { today: today(), mode: checkMode }));
+      return;
+    }
+    setOutcome(checkText(text, checkRelease, { today: today(), mode: checkMode }));
+  }
+
+  const call = callVerdict(answers);
+
+  return (
+    <div className={styles.check}>
+      <p className={styles.lede}>
+        Paste a message or a link, or answer a few questions about a call. We&apos;ll point out the risky asks and what to do next.
+      </p>
+      <p className={styles.privacy}>
+        It all happens on this phone or computer. Nothing you paste is saved or sent anywhere, and it&apos;s cleared when you leave.
+        {checkMode === "preview" && <> <span className={styles.badge}>Preview</span></>}
+      </p>
+
+      <div className={styles.modes} role="radiogroup" aria-label="What do you want to check?">
+        {([["message", "A message or link"], ["call", "A call or voice note"]] as const).map(([value, label]) => (
+          <label key={value} className={mode === value ? `${styles.mode} ${styles.modeOn}` : styles.mode}>
+            <input type="radio" name={`${id}-mode`} value={value} checked={mode === value}
+              onChange={() => { clearAll(); setMode(value); }} />
+            {label}
+          </label>
+        ))}
+      </div>
+
+      {mode === "message" ? (
+        <section aria-labelledby={`${id}-message`} className={styles.panel}>
+          <h2 id={`${id}-message`} className={styles.h2}>Paste the message or link</h2>
+          <label htmlFor={`${id}-text`} className={styles.label}>Message or link</label>
+          <p id={`${id}-help`} className={styles.help}>
+            English only. You can take out names and account numbers first: the check still works.
+          </p>
+          <textarea
+            key={editorKey}
+            id={`${id}-text`}
+            className={styles.textarea}
+            value={text}
+            rows={6}
+            maxLength={MAX_INPUT_CHARACTERS}
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            aria-describedby={`${id}-help`}
+            onChange={(event) => { setText(event.currentTarget.value); setOutcome(null); }}
+          />
+          <div className={styles.buttons}>
+            <button type="button" className="button button-primary" onClick={runCheck}>Check it</button>
+            <button type="button" className="button button-secondary" onClick={clearAll} disabled={!text && !outcome}>Clear</button>
+          </div>
+          {outcome && <MessageResult outcome={outcome} text={text} headingRef={resultHeading} />}
+        </section>
+      ) : (
+        <section aria-labelledby={`${id}-call`} className={styles.panel}>
+          <h2 id={`${id}-call`} className={styles.h2}>About the call or voice note</h2>
+          <p className={styles.help}>Nothing is recorded or listened to. Answer what you can.</p>
+          {CALL_QUESTIONS.map((question) => (
+            <fieldset key={question.id} className={styles.question}>
+              <legend>{question.text}</legend>
+              <div className={styles.answers}>
+                {([["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]] as const).map(([value, label]) => (
+                  <label key={value} className={styles.answer}>
+                    <input type="radio" name={`${id}-${question.id}`} value={value} checked={answers[question.id] === value}
+                      onChange={() => setAnswers((previous) => ({ ...previous, [question.id]: value }))} />
+                    {label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          {call !== "unanswered" && <CallResult verdict={call} />}
+          <div className={styles.buttons}>
+            <button type="button" className="button button-secondary" onClick={clearAll} disabled={Object.keys(answers).length === 0}>Start again</button>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function MessageResult({ outcome, text, headingRef }: {
+  outcome: CheckOutcome; text: string; headingRef: React.Ref<HTMLHeadingElement>;
+}) {
+  const copy = outcome.verdict === "could-not-check" ? COULD_NOT_CHECK : VERDICT_COPY[outcome.verdict];
+  const issue = outcome.textIssue && TEXT_ISSUES[outcome.textIssue];
+  const asks = outcome.requests.length > 0;
+  return (
+    <section className={`${styles.result} ${styles[outcome.verdict]}`} aria-live="polite" data-verdict={outcome.verdict}>
+      <h2 ref={headingRef} tabIndex={-1} className={styles.verdict}>{copy.title}</h2>
+      <p>{copy.line}</p>
+      {issue && outcome.verdict === "could-not-check" && <p>{issue}</p>}
+
+      {(asks || outcome.links.length > 0 || outcome.signals.length > 0) && (
+        <>
+          <h3 className={styles.h3}>What we noticed</h3>
+          <ul className={styles.findings}>
+            {outcome.requests.map((request) => (
+              <li key={`r${request.start}`}>
+                <mark className={styles.mark}>{request.quote}</mark>
+                {request.explanations.map((explanation) => <span key={explanation} className={styles.why}>{explanation}</span>)}
+              </li>
+            ))}
+            {outcome.links.map((link) => (
+              <li key={`l${link.start}`}>
+                <span className={styles.link}>Link to <strong>{link.host}</strong></span>
+                {link.findings.length === 0
+                  ? <span className={styles.why}>We don&apos;t know who runs this website. We haven&apos;t opened it, and you don&apos;t need to.</span>
+                  : link.findings.map((finding) => <span key={finding} className={styles.why}>{LINK_COPY[finding](link)}</span>)}
+              </li>
+            ))}
+            {outcome.signals.map((signal) => (
+              <li key={`s${signal.id}`}>
+                <mark className={styles.mark}>{text.slice(signal.start, signal.end)}</mark>
+                <span className={styles.why}>{SIGNAL_COPY[signal.id]}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      <NextSteps actions={outcome.actions} family={outcome.signals.some((s) => s.id === "family-new-number")} />
+      <AskSomeone verdict={outcome.verdict} />
+      <ReportIt />
+      <p className={styles.limits}>
+        What this can&apos;t tell you: who sent it, or whether it&apos;s genuine. It reads only the words and the shape of links,
+        and can miss scams that don&apos;t match its checks. Rules {outcome.versions.rules}, guidance {outcome.versions.guidance}.
+      </p>
+    </section>
+  );
+}
+
+function NextSteps({ actions, family }: { actions: string[]; family: boolean }) {
+  return (
+    <>
+      <h3 className={styles.h3}>What to do now</h3>
+      <ol className={styles.steps}>
+        <li>Don&apos;t reply, call, or tap anything in the message.</li>
+        <li>Contact them a way you already trust: the number saved in your phone or on your card, or their app or a website you type yourself.</li>
+        <li className={family ? styles.stepStrong : undefined}>
+          If it says it&apos;s family or a friend, call them on the number you&apos;ve always had. A family code word helps, but it never replaces calling back.
+        </li>
+        {actions.map((action) => <li key={action}>{action}</li>)}
+      </ol>
+    </>
+  );
+}
+
+function CallResult({ verdict }: { verdict: Exclude<ReturnType<typeof callVerdict>, "unanswered"> }) {
+  const copy = VERDICT_COPY[verdict];
+  return (
+    <section className={`${styles.result} ${styles[verdict]}`} aria-live="polite" data-verdict={verdict}>
+      <h3 className={styles.verdict}>{copy.title}</h3>
+      <p>{verdict === "nothing-matched"
+        ? "Nothing you've told us matches the usual signs. If they ask for money or codes later, check another way first."
+        : "This sounds like the kind of call scammers make. It might still be genuine, so check another way before you do anything."}</p>
+      <h4 className={styles.h3}>What to do now</h4>
+      <ol className={styles.steps}>
+        <li>Hang up, or don&apos;t reply to the voice note. Someone genuine won&apos;t mind.</li>
+        <li>Call them back on a number you already have, not one they gave you. For your bank, call 159 or the number on your card.</li>
+        <li>If you can, use a different phone to call back.</li>
+        <li>A voice you know can be copied from a short clip. Hearing their voice isn&apos;t proof on its own.</li>
+        <li>Ask for your family code word if you have one. It helps, but it never replaces calling back.</li>
+        <li>Your bank and the police will never ask you to move money to a &quot;safe account&quot;.</li>
+      </ol>
+      <AskSomeone verdict={verdict} />
+      <p className={styles.limits}>Nothing was recorded or listened to. These questions can&apos;t tell who called or whether it was genuine.</p>
+    </section>
+  );
+}
+
+function AskSomeone({ verdict }: { verdict: Verdict }) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const note = verdict === "nothing-matched"
+    ? "Can you help me check something before I act? I've had a message and I'd like a second opinion. Can we talk?"
+    : "Can you help me check something before I act? I've had a message or call asking me to do something, and I want to check it another way first. Can we talk?";
+  const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+  return (
+    <div className={styles.ask}>
+      <h4 className={styles.h3}>Not sure? Ask someone before you act</h4>
+      <p>Asking is always the right move. Nobody is told unless you choose to send this yourself.</p>
+      {!open ? (
+        <button type="button" className="button button-secondary" onClick={() => setOpen(true)}>Write a note to someone I trust</button>
+      ) : (
+        <>
+          <p className={styles.help}>This is what they&apos;ll see. It doesn&apos;t include your message. It does tell them you&apos;re asking for help.</p>
+          <blockquote className={styles.note}>{note}</blockquote>
+          <div className={styles.buttons}>
+            {canShare && (
+              <button type="button" className="button button-primary" onClick={() => { navigator.share({ text: note }).catch(() => undefined); }}>
+                Choose who to send it to
+              </button>
+            )}
+            <button type="button" className="button button-secondary" onClick={() => {
+              navigator.clipboard?.writeText(note).then(() => setCopied(true), () => setCopied(false));
+            }}>Copy the note</button>
+          </div>
+          <p role="status" className={styles.help}>{copied ? "Copied. Paste it into a message to someone you trust." : ""}</p>
+        </>
+      )}
+    </div>
+  );
+}
+
+function ReportIt() {
+  return (
+    <>
+      <h3 className={styles.h3}>Report it (optional)</h3>
+      <ul className={styles.report}>
+        <li>Scam text: forward it to <strong>7726</strong>, free on most UK networks.</li>
+        <li>Scam email: forward it to <strong>report@phishing.gov.uk</strong>.</li>
+        <li>Already paid or shared details? Call your bank on <strong>159</strong> now, then see <a href="/first-hour">the first hour after a scam</a>.</li>
+      </ul>
+    </>
+  );
+}

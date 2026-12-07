@@ -1,0 +1,83 @@
+import type { ScamAnalysisResult } from "../../../contracts/scam-analysis";
+import { createRequestAnalyser } from "../../request-check/logic/analyse";
+import type { RequestCheckRelease } from "../../request-check/ui/release";
+import { presentMatches } from "../../request-check/ui/present-result";
+import { checkLinksInText, type LinkResult } from "./links";
+import { findSignals, type Signal } from "./signals";
+
+/**
+ * "Check anything" for message text and links. Runs entirely in the caller's memory: no storage, no network,
+ * no logging. Every outcome ends in the same independent check, because no result can say who sent a message.
+ *
+ * Verdicts, calm by design:
+ *  - "check-first": the text asks for a code, money, changed bank details, remote access or details through a
+ *    link, or a link or cue carries a warning sign. Copy: "Check this before you act".
+ *  - "second-look": only softer cues (a shortened link, pressure, a parcel fee). Copy: "Worth a second look".
+ *  - "nothing-matched": none of our checks matched. Copy never says genuine or safe.
+ *  - "could-not-check": the text could not be checked (empty, too long, not English) and had no links.
+ */
+export type Verdict = "check-first" | "second-look" | "nothing-matched" | "could-not-check";
+
+export interface RequestFinding {
+  start: number;
+  end: number;
+  quote: string;
+  explanations: string[];
+}
+
+export interface CheckOutcome {
+  verdict: Verdict;
+  requests: RequestFinding[];
+  actions: string[];
+  links: LinkResult[];
+  signals: Signal[];
+  /** Why the text part could not be checked, when it could not. */
+  textIssue: string | null;
+  coverage: "complete" | "partial" | "none";
+  versions: { rules: string; guidance: string; engine: string };
+}
+
+export interface CheckOptions {
+  today: string;
+  /** "preview" accepts draft rules and guidance; the members' preview is labelled as such on screen. */
+  mode: "published" | "preview";
+}
+
+let counter = 0;
+
+export function checkText(text: string, release: RequestCheckRelease, options: CheckOptions): CheckOutcome {
+  const analyse = createRequestAnalyser(release.rules, release.advice, options.mode === "preview" ? "development" : "published");
+  const runId = `check-${++counter}`;
+  const result: ScamAnalysisResult = analyse(text, { runId, today: options.today, language: "en" });
+  // The preview shows draft guidance; the published mode shows only published, reviewed guidance.
+  const shown: RequestCheckRelease = options.mode === "preview"
+    ? { ...release, advice: { ...release.advice, blocks: release.advice.blocks.map((block) => ({ ...block, status: "published" })) } }
+    : release;
+  const presented = result.state === "requests-to-check" ? presentMatches(text, result, shown) : null;
+  const links = typeof text === "string" && text.length <= 16_000 ? checkLinksInText(text) : [];
+  const signals = typeof text === "string" && text.length <= 16_000 ? findSignals(text) : [];
+
+  const textFailed = result.state === "could-not-analyse" || (result.state === "requests-to-check" && !presented);
+  const requests = presented?.requests ?? [];
+  const warning = requests.length > 0
+    || links.some((link) => link.level === "warning")
+    || signals.some((signal) => signal.level === "warning");
+  const softer = links.some((link) => link.level === "check") || signals.length > 0;
+
+  let verdict: Verdict;
+  if (warning) verdict = "check-first";
+  else if (softer) verdict = "second-look";
+  else if (textFailed && links.length === 0) verdict = "could-not-check";
+  else verdict = "nothing-matched";
+
+  return {
+    verdict,
+    requests,
+    actions: presented?.actions ?? [],
+    links,
+    signals,
+    textIssue: textFailed ? (result.uncertaintyReasons[0] ?? "analysis-failed") : null,
+    coverage: textFailed ? (links.length ? "partial" : "none") : result.coverage === "complete" ? "complete" : "partial",
+    versions: { rules: result.ruleVersion, guidance: result.contentVersion, engine: result.engineVersion },
+  };
+}
