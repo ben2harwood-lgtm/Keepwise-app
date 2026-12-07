@@ -13,7 +13,7 @@ describe("existing repository version observation without fabricated provenance"
     const result = observeContentVersions(date);
     const mdx = result.sources.filter(s => s.id.startsWith("content/"));
     expect(mdx).toHaveLength(allContent().length);
-    expect(mdx).toHaveLength(51);
+    expect(mdx).toHaveLength(56); // 51 library docs + 5 public guides (content/guides)
     for (const source of mdx) {
       const raw = fs.readFileSync(source.id, "utf8");
       expect(source.fileHash).toBe(sha(source.id));
@@ -21,6 +21,8 @@ describe("existing repository version observation without fabricated provenance"
       expect(source).toMatchObject({ version: null, review: "unknown", reviewedHash: null, publication: "unknown", eligible: false });
       if (source.id === "content/platforms/youtube.mdx" || source.id === "content/playbooks/screen-time-sleep.mdx") {
         expect(source.declaredUpdatedAt).toBe("2026-12-03");
+      } else if (source.id.startsWith("content/guides/")) {
+        expect(source.declaredUpdatedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       } else {
         expect(source.declaredUpdatedAt).toMatch(/^2026-06-2[01]$/);
       }

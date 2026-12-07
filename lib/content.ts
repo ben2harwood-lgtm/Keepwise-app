@@ -17,7 +17,9 @@ export type ContentType =
   | "module"
   | "ageband"
   | "conversation"
-  | "currency";
+  | "currency"
+  /** Public funnel guides under content/guides (Team 8), served at /guides/[slug]. */
+  | "guide";
 
 /** Canonical age bands (spec / `26` — five bands, 5–18). */
 export const AGE_BANDS = ["5-10", "11-12", "13-14", "15-16", "17-18"] as const;

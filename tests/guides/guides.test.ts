@@ -1,0 +1,48 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { getGuide, getGuides, guideArea } from "../../lib/guides";
+import config from "../../scripts/gate/config.json";
+
+/** Public free guides (Team 8): every guide is dated, sourced, in a real area, and links only to pages that exist. */
+const guides = getGuides();
+
+function routeExists(href: string): boolean {
+  const clean = href.split(/[?#]/)[0].replace(/\/$/, "");
+  if (clean.startsWith("/guides/")) return !!getGuide(clean.slice("/guides/".length));
+  const dir = path.join(process.cwd(), "app", clean);
+  return fs.existsSync(path.join(dir, "page.tsx"));
+}
+
+describe("free guides", () => {
+  it("has the five priority sale guides", () => {
+    for (const slug of ["first-iphone", "first-android", "hi-mum-texts", "parcel-texts", "ai-and-schoolwork"]) {
+      expect(getGuide(slug), slug).toBeDefined();
+    }
+  });
+
+  it("dates, sources and places every guide", () => {
+    for (const g of guides) {
+      expect(g.updatedAt, g.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(g.summary.length, g.slug).toBeGreaterThan(40);
+      expect(g.sourceLinks.length, g.slug).toBeGreaterThan(0);
+      for (const s of g.sourceLinks) expect(s.url, g.slug).toMatch(/^https:\/\//);
+      expect(guideArea(g), g.slug).toBeDefined();
+    }
+  });
+
+  it("links only to public pages that exist, never into the member library", () => {
+    for (const g of guides) {
+      const internal = [...g.body.matchAll(/\]\((\/[^)\s]*)\)/g)].map((m) => m[1]);
+      for (const href of internal) {
+        expect(href.startsWith("/library"), `${g.slug} → ${href}`).toBe(false);
+        expect(routeExists(href), `${g.slug} → ${href}`).toBe(true);
+      }
+    }
+  });
+
+  it("gives the gate a sample for every guide", () => {
+    const samples = (config.dynamicSamples as Record<string, string[]>)["/guides/[slug]"];
+    expect(new Set(samples)).toEqual(new Set(guides.map((g) => `/guides/${g.slug}`)));
+  });
+});

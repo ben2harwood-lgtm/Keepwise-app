@@ -1,0 +1,149 @@
+/*
+ * Public guides, /guides and /guides/[slug] (Team 8). Liquid Glass semantic tokens only
+ * (docs/design/DESIGN-SYSTEM.md). Reflows down to 188 CSS px (375px at 200% zoom) with no sideways scroll.
+ */
+
+.page {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hero {
+  padding-block: var(--kw-space-8) var(--kw-space-7);
+}
+
+.kicker {
+  margin: 0 0 var(--kw-space-3);
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+  font-weight: 600;
+}
+
+.kicker a {
+  color: var(--kw-color-link);
+}
+
+.title {
+  margin: 0;
+  max-width: 22ch;
+  color: var(--kw-color-text-strong);
+  font-family: var(--kw-font-display);
+  font-size: var(--kw-text-display);
+  line-height: var(--kw-leading-tight);
+  letter-spacing: var(--kw-tracking-display);
+}
+
+.lede {
+  max-width: var(--kw-measure);
+  margin: var(--kw-space-5) 0 0;
+  color: var(--kw-color-text);
+  font-size: var(--kw-text-body-lg);
+  line-height: var(--kw-leading-body);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-2);
+  margin: var(--kw-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meta li {
+  min-width: 0;
+  padding: var(--kw-space-1) var(--kw-space-3);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-pill);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+}
+
+.body {
+  display: grid;
+  gap: var(--kw-space-7);
+  padding-block: var(--kw-space-7) var(--kw-space-9);
+}
+
+.article {
+  min-width: 0;
+}
+
+.sources {
+  display: grid;
+  gap: var(--kw-space-3);
+  padding: clamp(var(--kw-space-4), 4vw, var(--kw-space-6));
+}
+
+.h2 {
+  margin: 0;
+  color: var(--kw-color-text-strong);
+  font-size: var(--kw-text-title-3);
+  line-height: var(--kw-leading-title);
+  letter-spacing: var(--kw-tracking-title);
+}
+
+.sourceList {
+  display: grid;
+  gap: var(--kw-space-2);
+  margin: 0;
+  padding-left: var(--kw-space-5);
+  color: var(--kw-color-text);
+  font-size: var(--kw-text-body);
+  line-height: var(--kw-leading-body);
+}
+
+.sourceList a,
+.back a,
+.cardLink {
+  color: var(--kw-color-link);
+}
+
+.note {
+  margin: 0;
+  max-width: var(--kw-measure-text);
+  color: var(--kw-color-text-muted);
+  font-size: var(--kw-text-small);
+  line-height: var(--kw-leading-body);
+}
+
+.back {
+  margin: 0;
+  font-size: var(--kw-text-body);
+}
+
+/* /guides index */
+
+.groups {
+  display: grid;
+  gap: var(--kw-space-7);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--kw-space-4);
+  margin: var(--kw-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: var(--kw-space-2);
+  min-width: 0;
+  padding: var(--kw-space-5);
+}
+
+.cardLink {
+  font-size: var(--kw-text-body-lg);
+  font-weight: 600;
+  line-height: var(--kw-leading-title);
+}
+
+.cardNote {
+  color: var(--kw-color-text);
+  font-size: var(--kw-text-body);
+  line-height: var(--kw-leading-body);
+}

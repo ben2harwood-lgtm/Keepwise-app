@@ -18,6 +18,7 @@
   "dynamicSamples": {
     "/checkout/[tier]": ["/checkout/system"],
     "/apps/[slug]": ["/apps/roblox", "/apps/whatsapp"],
+    "/guides/[slug]": ["/guides/first-iphone", "/guides/first-android", "/guides/hi-mum-texts", "/guides/parcel-texts", "/guides/ai-and-schoolwork"],
     "/library/age/[band]": ["/library/age/11-12"],
     "/library/courses/[slug]": ["/library/courses/their-first-phone"],
     "/library/platforms/[slug]": ["/library/platforms/roblox"],
