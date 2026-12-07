@@ -14,7 +14,7 @@ const verdict = (text: string, reader: boolean) => checkText(text, checkRelease,
 const both = (text: string) => ({ reader: verdict(text, true), rules: verdict(text, false) });
 
 const gate = JSON.parse(readFileSync(`${dir}regression.json`, "utf8"));
-for (const probe of gate.probes) if (probe.expect === "calm" && (all || !probe.verdict)) probe.verdict = both(probe.text);
+for (const probe of gate.probes) if (probe.expect !== "warn" && (all || !probe.verdict)) probe.verdict = both(probe.text);
 writeFileSync(`${dir}regression.json`, `${JSON.stringify(gate, null, 1)}\n`);
 
 const snapshot: Record<string, Record<string, { reader: string; rules: string }>> = {};

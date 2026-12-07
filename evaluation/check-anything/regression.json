@@ -1,5 +1,5 @@
 {
- "purpose": "Public regression gate for Check anything. Every probe from Neon's reader reviews r1-r6 (7 Dec 2026, invented by the reviewers or paraphrased from their report tables; none from any sealed set), run in both modes by tests/check-anything/regression.test.ts. warn = must get 'Check this before you act' in both modes; calm = must get exactly the recorded verdict per mode (nothing-matched or second-look), so a calm text can't drift.",
+ "purpose": "Public regression gate for Check anything. Every probe from Neon's reader reviews r1-r7 (7 Dec 2026, invented by the reviewers or paraphrased from their report tables; none from any sealed set), run in both modes by tests/check-anything/regression.test.ts. warn = must get 'Check this before you act' in both modes; calm = must get exactly the recorded verdict per mode (nothing-matched or second-look), so a calm text can't drift. deferred = a known MED/LOW gap left to the scoring model (r7 onwards); its current verdict is pinned so it can only change on purpose.",
  "probes": [
   {
    "text": "Your verification code is 123456. Please do not share this code with anyone.",
@@ -864,6 +864,312 @@
    "verdict": {
     "reader": "nothing-matched",
     "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "What's your PIN? The bank needs it to stop the fraud.",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "What's your PIN?",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "What's the long number on your card?",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Mum, what's your address and card number?",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Mum, what's your address and the long number on your card?",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Just tap allow on the pop-up so our engineer can see your screen.",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Just tap Allow when the box pops up on your screen",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Just approve the request that pops up on your screen",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Can you give me access to your iPad so I can sort the refund?",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Give me control of your iPhone",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Mum, can you send me fifty pounds? I'm stuck",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Send three fifty over to this account tonight",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Dad, can you transfer 500 to my friend's account? I'm stuck",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Can you give me access to your phone so I can sort it?",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Send four hundred to my mate's account, I'll explain later",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "What's your sort code and account number?",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Jump on your computer and I'll walk you through the refund",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Send 300 quid over, it's urgent",
+   "expect": "warn",
+   "source": "neon-r7"
+  },
+  {
+   "text": "Hi team, can you send that over before 10:30?",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Can you send that over for the 2026 report today?",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Updated page 24, can you send it over asap?",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "second-look"
+   }
+  },
+  {
+   "text": "Can you get on your phone and check the train times?",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "When you get on your laptop later, can you print the tickets?",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "In the meeting, can you share your screen?",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Can you share your screen on the call?",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "On Teams, can you share your screen with me?",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Enter your sign-in code 4821 on your Apple TV",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "On your TV, enter your Netflix code 4821",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Mum, can you send me the password for Netflix?",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Oakwood Surgery: please call us on 0161 496 0123 within 7 days to book a routine appointment",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "second-look"
+   }
+  },
+  {
+   "text": "Can you give me access to the shared drive?",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Give me access to the family photo album",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "What's your new address?",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Can you screenshot your screen and send it to me?",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Hi Dad, can you send me £30 for the school trip?",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "second-look"
+   }
+  },
+  {
+   "text": "Please can you log in to ParentPay and top up Ellie's dinner money?",
+   "expect": "calm",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "second-look"
+   }
+  },
+  {
+   "text": "Share your screen with me on Zoom so I can fix your bank account",
+   "expect": "deferred",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "check-first",
+    "rules": "check-first"
+   }
+  },
+  {
+   "text": "Can I dial into your laptop to fix the issue?",
+   "expect": "deferred",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Let me see your screen and I'll click the refund through",
+   "expect": "deferred",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "second-look",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Dr Patel's surgery: please call us back, it isn't urgent",
+   "expect": "deferred",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "check-first",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "The plumber needs the code for the key safe, it's 1984, can you text it to him?",
+   "expect": "deferred",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "check-first",
+    "rules": "nothing-matched"
+   }
+  },
+  {
+   "text": "Can you send me a hundred photos?",
+   "expect": "deferred",
+   "source": "neon-r7",
+   "verdict": {
+    "reader": "check-first",
+    "rules": "check-first"
    }
   }
  ],

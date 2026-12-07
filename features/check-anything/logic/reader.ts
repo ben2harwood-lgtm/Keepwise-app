@@ -7,7 +7,7 @@
  * An ask with any of 2 or 3 behind it is a warning; an ask or a single cue alone is worth a second look.
  * Everything runs on this device on the text alone. Nothing is stored or sent.
  */
-import { EVERYDAY_CODE, negated, ON_OWN_SCREEN, type Signal, type SignalId, type SignalLevel } from "./signals";
+import { EVERYDAY_CODE, meetingShare, negated, ON_OWN_SCREEN, type Signal, type SignalId, type SignalLevel } from "./signals";
 
 type AskKind = "money" | "code" | "details" | "access" | "sign-in" | "contact" | "favour" | "act";
 type ContextKind = "new-phone" | "hurry" | "threat" | "reward" | "secrecy" | "story" | "odd-route" | "family" | "organisation" | "stranger";
@@ -37,7 +37,7 @@ const ASKS: { kind: AskKind; verb: RegExp; object: RegExp }[] = [
   {
     kind: "access",
     verb: words(String.raw`put|install|download|connect|remote|access|screen ?share|share (?:your|the) screen|log onto|log on to|log into|let me (?:log|get|go) (?:on|in)|take control|give (?:me|us) control|control of your|switch on|follow my instructions|go to the website`),
-    object: words(String.raw`(?:app|software|program|tool) (?:i|we)(?:'ve| have)? (?:just )?(?:send|sent|text|texted|give|gave|tell|told|email|emailed)|(?:app|software|program|tool)[^.!?]{0,40}so (?:we|i) can (?:check|access|see|fix|connect|look|help)|security app|support app|anydesk|teamviewer|zoho assist|splashtop|quick ?support|pc|computer|laptop|device|screen|remotely|remote|it to clean|i give you|instructions|machine|router`),
+    object: words(String.raw`(?:app|software|program|tool) (?:i|we)(?:'ve| have)? (?:just )?(?:send|sent|text|texted|give|gave|tell|told|email|emailed)|(?:app|software|program|tool)[^.!?]{0,40}so (?:we|i) can (?:check|access|see|fix|connect|look|help)|security app|support app|anydesk|teamviewer|zoho assist|splashtop|quick ?support|pc|computer|laptop|device|screen|remotely|remote|it to clean|i give you|instructions|machine|router|ipad|iphone|macbook|mac|tablet`),
   },
   {
     kind: "sign-in",
@@ -119,7 +119,7 @@ function verbFits(kind: AskKind, verb: string, sentence: string): boolean {
     if (v === "put") return APP_NOUN.test(sentence) && (SOMEONE_ELSE.test(sentence) || /\b(?:security|support|protection|remote) app\b/i.test(sentence));
     if (v.startsWith("log")) return SOMEONE_ELSE.test(sentence);
     // "Share your screen in the meeting" is everyday; screen sharing needs someone else to be watching.
-    if (v.includes("screen")) return (/\bwith (?:me|us|him|her|them|our)\b/i.test(sentence) || SOMEONE_ELSE.test(sentence)) && !MEETING.test(sentence);
+    if (v.includes("screen")) return (/\bwith (?:me|us|him|her|them|our)\b/i.test(sentence) || SOMEONE_ELSE.test(sentence)) && !meetingShare(sentence);
   }
   if (kind === "code" && v.startsWith("what")) return SECURITY_CODE.test(sentence);
   if (kind === "code" && (v === "enter" || v === "type")) return !ON_OWN_SCREEN.test(sentence);
@@ -204,10 +204,14 @@ const ALWAYS_WARN: AskKind[] = ["code", "access"];
 const CONTEXTS = CONTEXT.map(({ kind, pattern }) => ({ kind, pattern: new RegExp(pattern.source, "gi") }));
 const PRESSURE: ContextKind[] = ["hurry", "threat", "reward", "secrecy", "story", "odd-route"];
 
+const ROUTINE = /\b(?:to book|routine|appointment|repeat prescription|check-?up|review)\b/i;
+const ROUTINE_DAYS = /\bwithin \d+ ?days?\b/gi;
 const NOT_URGENT = /\b(?:nothing urgent|not urgent|no rush|no hurry|no pressure)\b/gi;
 
 function findContexts(input: string) {
-  const text = input.replace(NOT_URGENT, (m) => " ".repeat(m.length));
+  // "Call within 7 days to book a routine appointment" is a GP's normal timescale, not a deadline.
+  const text = input.replace(NOT_URGENT, (m) => " ".repeat(m.length))
+    .replace(ROUTINE_DAYS, (m) => (ROUTINE.test(input) ? " ".repeat(m.length) : m));
   const contexts: { kind: ContextKind; start: number; end: number }[] = [];
   for (const { kind, pattern } of CONTEXTS) {
     pattern.lastIndex = 0;

@@ -3,7 +3,8 @@ import { createRequestAnalyser } from "../../request-check/logic/analyse";
 import type { RequestCheckRelease } from "../../request-check/ui/release";
 import { presentMatches } from "../../request-check/ui/present-result";
 import { checkLinksInText, type LinkResult } from "./links";
-import { hasRiskContext, MEETING, readStructure, SAFE_CALLBACK } from "./reader";
+import { hasRiskContext, readStructure, SAFE_CALLBACK } from "./reader";
+import { meetingShare, sentenceAround } from "./signals";
 import { EVERYDAY_CODE, findSignals, SELF_SUBJECT, type Signal } from "./signals";
 
 /**
@@ -81,7 +82,7 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const requests = (presented?.requests ?? []).filter((request) => !SELF_SUBJECT.test(text.slice(Math.max(0, request.start - 30), request.start))
     && !new RegExp(EVERYDAY_CODE.source, "i").test(text.slice(Math.max(0, request.start - 10), request.end + 25))
     // "Share your screen in the meeting so we can see the slides" is a work call, not remote access.
-    && !(/screen/i.test(text.slice(request.start, request.end)) && MEETING.test(text.slice(request.start, request.end + 60))));
+    && !(/screen/i.test(text.slice(request.start, request.end)) && meetingShare(sentenceAround(text, request.start))));
   // A plain money ask was demoted; only the request-engine findings on that same money ask go with it.
   const demoted = bareMoneyOnly ? signals.find((signal) => signal.id === "asks-for-money") : undefined;
   const liveRequests = demoted ? requests.filter((r) => r.end <= demoted.start || r.start >= demoted.end) : requests;
@@ -142,7 +143,7 @@ function mergeSignals(rules: Signal[], structured: Signal[]): Signal[] {
  */
 const BUSINESS_PAYMENT = /\b(?:payee|invoice|supplier|account number|sort code|bank details|new account|new details)\b|\b(?:pay|transfer|send)\b[^.!?\n]{0,30}\b(?:here|below|via (?:this|the) link)\b/i;
 
-const LARGE_SUM = /(?:[£$€]\s?(?:[1-9]\d{2,}|\d{1,3},\d{3})|\b(?:[1-9]\d{2,}|\d{1,3},\d{3})\s?(?:pounds|quid)\b|\b(?:hundred|grand|thousand)\b(?! (?:times|years|people|miles))|\b\d+\s?(?:k|grand)\b|\b[1-9]\d{2,}\b(?=[^.!?]{0,40}\b(?:stuck|urgent|now|asap|today)\b))/i;
+const LARGE_SUM = /(?:[£$€]\s?(?:[1-9]\d{2,}|\d{1,3},\d{3})|\b(?:[1-9]\d{2,}|\d{1,3},\d{3})\s?(?:pounds|quid)\b|\b(?:hundred|grand|thousand)\b(?! (?:times|years|people|miles))|\b\d+\s?(?:k|grand)\b|\bto (?:this|that|a|a new|another|an?(?: other)?|his|her|their|my (?:friend|mate|cousin|landlord|flatmate)'?s?) (?:new |other |safe |different )?(?:bank )?account\b)/i;
 function weighBareMoneyAsk(text: string, signals: Signal[], links: LinkResult[]): Signal[] {
   if (!signals.length) return signals;
   const money = signals.find((signal) => signal.id === "asks-for-money" && signal.level === "warning");

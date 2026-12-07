@@ -9,7 +9,7 @@ import { checkRelease } from "../../features/check-anything/release";
  */
 const dir = "evaluation/check-anything/";
 const gate = JSON.parse(readFileSync(`${dir}regression.json`, "utf8")) as {
-  probes: { text: string; expect: "warn" | "calm"; source: string; verdict?: { reader: string; rules: string } }[];
+  probes: { text: string; expect: "warn" | "calm" | "deferred"; source: string; verdict?: { reader: string; rules: string } }[];
   devSets: string[];
   devVerdicts: string;
 };
@@ -26,7 +26,7 @@ for (const reader of [true, false]) {
       if (expectation === "warn") expect(verdict(text)).toBe("check-first");
       else {
         // Calm texts must keep their exact verdict, so one can't drift from "nothing matched" to a nag.
-        expect(recorded, "calm probes record their verdict per mode").toBeDefined();
+        expect(recorded, "calm and deferred probes record their verdict per mode").toBeDefined();
         expect(verdict(text)).toBe(reader ? recorded!.reader : recorded!.rules);
       }
     });
