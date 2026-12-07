@@ -58,9 +58,32 @@ whose slices fail Team 3's strict readers, is rejected whole and never written l
    that device wrap `K` to the joiner's key and post it. A wrong or unchecked request is
    declined, and the pending device is deleted.
 
-A stolen or forwarded link alone gets nothing: it needs a member to approve, and the safety code
-stops a compromised server from swapping in its own key. Adding your own second device follows the
+5. **Check digits (both directions).** The approval writes the new device into the encrypted roster
+   (below) in the same transaction. The approver's screen then shows 8 digits from the household key's
+   fingerprint; the joiner's device shows 8 digits from the key it received and uses nothing until the
+   adult presses "They match". A server that wrapped a key of its own to the joiner cannot know the
+   approver's digits, so a swapped key is caught (1 in 10⁸ chance of a blind guess).
+
+A stolen or forwarded link alone gets nothing: it needs a member to approve, the join code stops a
+compromised server from swapping in its own device key, and the check digits stop it from handing the
+joiner a household key of its own. Adding your own second device follows the
 same steps (approve it from your first device).
+
+## 4a. Keys the server cannot swap (Codex review, PR 38)
+
+- **Each device keeps the verified key** for the current epoch (non-extractable `CryptoKey` in IndexedDB)
+  and its SHA-256 fingerprint. It never re-trusts the server's wrapped copy: before passing a key on (an
+  approval) it checks the unwrapped bytes against its fingerprint.
+- **Key links.** Every rotation stores `link_n = AES-GCM(K_(n-1), K_n)` (additional data: household,
+  epoch). A device accepts epoch n only by opening the chain of links from the last key it verified. A
+  server without an old key cannot make a valid link.
+- **Encrypted roster.** The record holds the list of approved devices (id + public key). Rotation wraps the
+  new key only to roster devices the server still lists as active with the same key. A server row that is
+  not on the roster gets nothing and is removed at the next sync. Approval and recovery add to the roster
+  in the same transaction as the server change (compare-and-swap).
+- Residual: a removed adult who still holds an old key and colludes with a compromised server could forge
+  a link for the epoch that removed them. Closing this needs per-device signing keys; recorded for the
+  independent cryptography review.
 
 ## 5. Syncing and conflicts
 
@@ -70,8 +93,12 @@ same steps (approve it from your first device).
   - **marks**: per action key; a side that changed since the base wins; if both changed, the later
     done day wins, then the later "until" day.
   - **people**: per person id, the same rule; if both changed one person, the other adult's
-    version is kept and the screen says so in one line.
-  - **shared, checkIns, log**: union, sorted, then trimmed to the slice limits.
+    version is kept and the screen says so in one line. A removal wins over an edit. Two adults who each
+    add someone from the same base get the same first free id; this browser's addition is moved to a
+    fresh id, with its marks, owner suffixes, links and log entries, before merging.
+  - **shared**: three-way set merge against the base, so an uncontested removal stays removed.
+  - **checkIns, log**: append-only: union, sorted by day, trimmed to the slice limits (log entries for
+    removed people are dropped).
   - The merged record must pass the strict readers or nothing is written.
 - Sync runs when the plan is opened, after each saved change, and on return to the tab. No
   background polling, no push notifications.
@@ -162,6 +189,10 @@ strict base64 and shape checks). The server never parses the record. All routes 
 - **Open dependency (Team 2, access):** joining needs only sign-in, but the household page needs library
   access today. Until access covers the adults of a member's household, each adult who wants to see the
   plan needs their own membership.
+- **Viewer identity (Codex review):** the map is written from its maker's point of view (one `you` entry).
+  Each device keeps a `viewer` person id (chosen on the sharing page, device-only, `lib/sync/viewer.ts`
+  `useViewer()`). Team 3 renders that person as "You" and the maker's entry by relation (their PR after
+  PR 36). Null keeps today's behaviour.
 - **Team 3 hooks:** `components/sync/HouseholdSync.tsx` (mount on the household page; one status line and
   a link) and a link to `/library/household/sharing`.
 

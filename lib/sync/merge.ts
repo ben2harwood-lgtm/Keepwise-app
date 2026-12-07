@@ -41,9 +41,45 @@ function personsIn(text: string): string[] {
   return (text.match(/(?<![A-Za-z0-9])p[1-9]\d?(?![A-Za-z0-9])/g) ?? []).filter(isPersonId);
 }
 
-export function mergeHousehold(base: SyncedHousehold | null, local: SyncedHousehold, remote: SyncedHousehold): Merged {
+const PERSON = (id: string) => new RegExp(`(?<![A-Za-z0-9])${id}(?![A-Za-z0-9])`, "g");
+/** Give one person a new id everywhere it appears: the person, links to them, mark keys and owners, log entries. */
+function renumber(value: SyncedHousehold, from: string, to: string): SyncedHousehold {
+  const swap = (text: string) => text.replace(PERSON(from), to);
+  const link = <T>(target: T) => (target === from ? to : target) as T;
+  const map = { ...value.map } as StoredMap & { log?: string[] };
+  map.people = value.map.people.map((person) => ({
+    ...person, id: link(person.id), recovery: link(person.recovery), checksWith: link(person.checksWith),
+  }));
+  if (Array.isArray(map.log)) map.log = map.log.map(swap);
+  const marks: Record<string, string> = {};
+  for (const [key, mark] of Object.entries(value.marks.marks)) marks[swap(key)] = swap(mark);
+  return { map, marks: { ...value.marks, marks } };
+}
+
+/**
+ * Two adults who each add someone from the same base both get the first free id (lib/household/state.ts
+ * nextPersonId). Those are different people: this browser's addition moves to a fresh id first.
+ */
+function separateAdditions(base: SyncedHousehold, local: SyncedHousehold, remote: SyncedHousehold): SyncedHousehold {
+  const taken = new Set<string>([...base.map.people, ...local.map.people, ...remote.map.people].map(({ id }) => id));
+  const inBase = new Set(base.map.people.map(({ id }) => id));
+  const theirs = new Map(remote.map.people.map((person) => [person.id, person]));
+  let out = local;
+  for (const person of local.map.people) {
+    const other = theirs.get(person.id);
+    if (inBase.has(person.id) || !other || same(other, person)) continue;
+    let n = 1;
+    while (taken.has(`p${n}`)) n += 1;
+    const to = `p${n}`; taken.add(to);
+    out = renumber(out, person.id, to);
+  }
+  return out;
+}
+
+export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHousehold, remote: SyncedHousehold): Merged {
   const notices = new Set<Notice>();
   const b = base ?? { map: { ...remote.map, people: [], shared: [], checkIns: [] }, marks: { version: 1, marks: {} } };
+  const local = base ? separateAdditions(base, mine, remote) : mine;
 
   // People: per id. A removal on either side wins over an edit (a person who left stays gone).
   const byId = (list: StoredMap["people"]) => new Map(list.map((person) => [person.id, person]));

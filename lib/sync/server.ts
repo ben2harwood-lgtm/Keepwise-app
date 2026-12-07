@@ -6,7 +6,7 @@
  */
 import { createHash, randomBytes } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { isPublicKey, isSealed, readRecoveryWrap, readWrapped } from "./crypto";
+import { isPublicKey, isSealed, readKeyLink, readRecoveryWrap, readWrapped } from "./crypto";
 
 export const MAX_SYNC_BODY_CHARS = 40_000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -20,12 +20,12 @@ export type SyncRequest =
   | { action: "create"; household: string; device: string; publicKey: string; wrapped: unknown; iv: string; ct: string; recovery: unknown }
   | { action: "state" | "invite" | "cancel-invites"; device: string }
   | { action: "recovery" }
-  | { action: "recover"; household: string; device: string; publicKey: string; epoch: number; wrapped: unknown }
+  | { action: "recover"; household: string; device: string; publicKey: string; epoch: number; wrapped: unknown; base: number; iv: string; ct: string }
   | { action: "put"; device: string; epoch: number; base: number; iv: string; ct: string }
   | { action: "join"; token: string; publicKey: string }
-  | { action: "approve"; device: string; target: string; epoch: number; wrapped: unknown }
+  | { action: "approve"; device: string; target: string; epoch: number; wrapped: unknown; base: number; iv: string; ct: string }
   | { action: "decline"; device: string; target: string }
-  | { action: "rotate"; device: string; remove: string[]; epoch: number; base: number; iv: string; ct: string; wraps: Record<string, unknown>; recovery: unknown }
+  | { action: "rotate"; device: string; remove: string[]; epoch: number; base: number; iv: string; ct: string; wraps: Record<string, unknown>; recovery: unknown; link: unknown }
   | { action: "leave"; device: string; everywhere: boolean };
 
 /** Strict reader: exact keys, exact shapes. Anything else is refused before the database is touched. */
@@ -41,8 +41,9 @@ export function readSyncRequest(value: unknown): SyncRequest | null {
     case "recovery":
       return exactKeys(body, ["action"]) ? body as SyncRequest : null;
     case "recover":
-      return exactKeys(body, ["action", "household", "device", "publicKey", "epoch", "wrapped"]) && isUuid(body.household) && isUuid(body.device)
-        && isPublicKey(body.publicKey) && isCount(body.epoch) && readWrapped(body.wrapped) ? body as SyncRequest : null;
+      return exactKeys(body, ["action", "household", "device", "publicKey", "epoch", "wrapped", "base", "iv", "ct"]) && isUuid(body.household)
+        && isUuid(body.device) && isPublicKey(body.publicKey) && isCount(body.epoch) && readWrapped(body.wrapped) && isCount(body.base) && sealed()
+        ? body as SyncRequest : null;
     case "state": case "invite": case "cancel-invites":
       return exactKeys(body, ["action", "device"]) && isUuid(body.device) ? body as SyncRequest : null;
     case "put":
@@ -52,12 +53,13 @@ export function readSyncRequest(value: unknown): SyncRequest | null {
       return exactKeys(body, ["action", "token", "publicKey"]) && typeof body.token === "string" && TOKEN.test(body.token)
         && isPublicKey(body.publicKey) ? body as SyncRequest : null;
     case "approve":
-      return exactKeys(body, ["action", "device", "target", "epoch", "wrapped"]) && isUuid(body.device) && isUuid(body.target)
-        && isCount(body.epoch) && readWrapped(body.wrapped) ? body as SyncRequest : null;
+      return exactKeys(body, ["action", "device", "target", "epoch", "wrapped", "base", "iv", "ct"]) && isUuid(body.device) && isUuid(body.target)
+        && isCount(body.epoch) && readWrapped(body.wrapped) && isCount(body.base) && sealed() ? body as SyncRequest : null;
     case "decline":
       return exactKeys(body, ["action", "device", "target"]) && isUuid(body.device) && isUuid(body.target) ? body as SyncRequest : null;
     case "rotate": {
-      if (!exactKeys(body, ["action", "device", "remove", "epoch", "base", "iv", "ct", "wraps", "recovery"])) return null;
+      if (!exactKeys(body, ["action", "device", "remove", "epoch", "base", "iv", "ct", "wraps", "recovery", "link"])) return null;
+      if (!readKeyLink(body.link)) return null;
       const { remove, wraps } = body;
       if (!isUuid(body.device) || !isCount(body.epoch) || !isCount(body.base) || !sealed()) return null;
       if (!Array.isArray(remove) || remove.length > 12 || !remove.every(isUuid) || new Set(remove).size !== remove.length) return null;
@@ -110,7 +112,8 @@ export async function handleSync(db: SupabaseClient, user: string, request: Sync
       return ok(await rpc(db, "kwsync_recovery", { p_user: user }));
     case "recover":
       return ok(await rpc(db, "kwsync_recover", { p_user: user, p_household: request.household, p_device: request.device,
-        p_public_key: request.publicKey, p_epoch: request.epoch, p_wrapped: request.wrapped }));
+        p_public_key: request.publicKey, p_epoch: request.epoch, p_wrapped: request.wrapped,
+        p_base_version: request.base, p_iv: request.iv, p_ciphertext: request.ct }));
     case "put":
       return ok(await rpc(db, "kwsync_put", { p_user: user, p_device: request.device, p_epoch: request.epoch,
         p_base_version: request.base, p_iv: request.iv, p_ciphertext: request.ct }));
@@ -125,14 +128,14 @@ export async function handleSync(db: SupabaseClient, user: string, request: Sync
     case "join":
       return ok(await rpc(db, "kwsync_join", { p_user: user, p_token_hash: tokenHash(request.token), p_public_key: request.publicKey }));
     case "approve":
-      await rpc(db, "kwsync_approve", { p_user: user, p_device: request.device, p_target: request.target, p_epoch: request.epoch, p_wrapped: request.wrapped });
-      return ok({});
+      return ok(await rpc(db, "kwsync_approve", { p_user: user, p_device: request.device, p_target: request.target, p_epoch: request.epoch,
+        p_wrapped: request.wrapped, p_base_version: request.base, p_iv: request.iv, p_ciphertext: request.ct }));
     case "decline":
       await rpc(db, "kwsync_decline", { p_user: user, p_device: request.device, p_target: request.target });
       return ok({});
     case "rotate":
       return ok(await rpc(db, "kwsync_rotate", { p_user: user, p_device: request.device, p_remove: request.remove, p_epoch: request.epoch,
-        p_base_version: request.base, p_iv: request.iv, p_ciphertext: request.ct, p_wraps: request.wraps, p_recovery: request.recovery }));
+        p_base_version: request.base, p_iv: request.iv, p_ciphertext: request.ct, p_wraps: request.wraps, p_recovery: request.recovery, p_link: request.link }));
     case "leave":
       await rpc(db, "kwsync_leave", { p_user: user, p_device: request.device, p_everywhere: request.everywhere });
       return ok({});

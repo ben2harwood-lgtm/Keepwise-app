@@ -54,3 +54,22 @@ describe("household merge", () => {
     expect(mergeHousehold(pack(base), broken, remote)).toEqual({ value: remote, notices: ["kept-theirs"] });
   });
 });
+
+describe("household merge: additions and shared things", () => {
+  it("keeps both people when two adults each add someone from the same base", async () => {
+    const { addPerson } = await import("../../lib/household/state");
+    const local = markDone(addPerson(base, "child", today, "5-10"), "phone:p5", 1, today);
+    const remote = addPerson(base, "older", today, "grandparent");
+    const { value } = mergeHousehold(pack(base), pack(local), pack(remote));
+    expect(value.map.people.map((p) => [p.id, p.role])).toEqual(expect.arrayContaining([["p5", "older"], ["p6", "child"]]));
+    expect(value.marks.marks["phone:p6"]).toBe(`${today}/1`);
+    expect(value.marks.marks["phone:p5"]).toBeUndefined();
+  });
+
+  it("keeps an uncontested removal of a shared thing", () => {
+    const withRouter = { ...base, shared: ["router"] } as HouseholdMap;
+    const local = { ...withRouter, shared: [] } as HouseholdMap;
+    const remote = markDone(withRouter, "codeword", 1, today);
+    expect(mergeHousehold(pack(withRouter), pack(local), pack(remote)).value.map.shared).toEqual([]);
+  });
+});

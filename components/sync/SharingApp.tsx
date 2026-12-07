@@ -9,9 +9,11 @@ import encodeQR from "qr";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import type { MemberSchema } from "../../lib/member/types";
 import {
-  SyncProblem, approveDevice, cancelInvites, codeFor, declineDevice, joinHousehold, leaveHousehold, makeInvite,
-  removeDevices, restoreWithCode, startHousehold, syncNow, type Member, type SyncStatus,
+  SyncProblem, approveDevice, cancelInvites, codeFor, confirmJoin, declineDevice, joinHousehold, leaveHousehold, makeInvite,
+  removeDevices, restoreWithCode, setViewer, startHousehold, syncNow, type Member, type SyncStatus,
 } from "../../lib/sync/client";
+import { RELATIONS } from "../../lib/household/catalogue";
+import { isPersonId, type PersonId } from "../../lib/household/state";
 import { HelpIfWorried } from "./HelpIfWorried";
 import styles from "./sharing.module.css";
 
@@ -27,6 +29,8 @@ const PROBLEMS: Record<string, string> = {
   request_changed: "That request changed. Nothing was approved. Check the code again.",
   sign_in_required: "Please sign in again.",
   rollback: "The shared plan looked older than the copy here, so nothing was changed. Try again later.",
+  key_unverified: "This browser couldn’t check the household’s new key, so it didn’t use it. Ask an adult in the household to remove this device, then join again.",
+  not_on_roster: "This device isn’t on the household’s own list of approved devices. Ask an adult to remove it, then join again.",
 };
 const say = (error: unknown) =>
   PROBLEMS[error instanceof SyncProblem ? error.message : ""] ?? "Sharing couldn’t be reached. Nothing in this browser was changed. Try again in a minute.";
@@ -47,6 +51,7 @@ export function SharingApp({ baseSchema, canStart }: { baseSchema: MemberSchema;
   const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
   const [invite, setInvite] = useState<{ link: string; expires: string } | null>(null);
   const [codes, setCodes] = useState<Record<string, string>>({});
+  const [approved, setApproved] = useState<{ adult: string; check: string } | null>(null);
 
   const refresh = useCallback(async () => {
     try { setStatus(await syncNow(schema)); } catch (error) { setMessage(say(error)); setStatus((s) => s ?? { kind: "off" }); }
@@ -134,6 +139,17 @@ export function SharingApp({ baseSchema, canStart }: { baseSchema: MemberSchema;
       </div>
     </section>}
 
+    {status.kind === "confirm" && <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="confirm-h">
+      <h2 id="confirm-h" className={styles.h2}>You’ve been let in. One last check</h2>
+      <p>The adult who said yes should see these numbers on their screen too:</p>
+      <p className={styles.code}>{status.check}</p>
+      <p className={styles.small}>Only carry on if they match. Nothing from the household is used on this browser until you do.</p>
+      <div className={styles.actions}>
+        <button type="button" className={button(true)} disabled={busy} onClick={() => act(() => confirmJoin(status.check), "You’re in. The household plan is now on this browser.")}>They match</button>
+        <button type="button" className={button()} disabled={busy} onClick={() => act(() => leaveHousehold(schema, false, false), "Stopped. Nothing was shared with this browser.")}>They don’t match</button>
+      </div>
+    </section>}
+
     {status.kind === "removed" && <section className={styles.glass} aria-labelledby="removed-h">
       <h2 id="removed-h" className={styles.h2}>This browser no longer shares a household plan</h2>
       <p>Someone in the household removed this device, or it was declined. The plan already here stays in this browser. New changes won’t reach it.</p>
@@ -164,10 +180,21 @@ export function SharingApp({ baseSchema, canStart }: { baseSchema: MemberSchema;
           <p className={styles.code}>{codes[member.id] ?? "…"}</p>
           <p className={styles.small}>Check in person, or on a call you start yourself. A message or email isn’t enough.</p>
           <div className={styles.actions}>
-            <button type="button" className={button(true)} disabled={busy || !codes[member.id]} onClick={() => act(() => approveDevice(member), "They can now see the plan.")}>Yes, the numbers match</button>
+            <button type="button" className={button(true)} disabled={busy || !codes[member.id]} onClick={() => act(async () => {
+              setApproved({ adult: member.adult, check: await approveDevice(member) });
+            })}>Yes, the numbers match</button>
             <button type="button" className={button()} disabled={busy} onClick={() => act(() => declineDevice(member.id), "Request declined.")}>No, decline</button>
           </div>
         </section>)}
+
+      {approved && <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="approved-h">
+        <h2 id="approved-h" className={styles.h2}>One last check with {approved.adult}</h2>
+        <p>Their screen should now show these numbers. If it shows anything else, remove them below and start again.</p>
+        <p className={styles.code}>{approved.check}</p>
+        <div className={styles.actions}><button type="button" className={button()} onClick={() => setApproved(null)}>They match</button></div>
+      </section>}
+
+      <ViewerChoice status={status} busy={busy} onChoose={(viewer) => act(() => setViewer(viewer), "Saved on this device.")} />
 
       <section className={styles.glass} aria-labelledby="who-h">
         <h2 id="who-h" className={styles.h2}>Who can see this plan</h2>
@@ -210,6 +237,24 @@ export function SharingApp({ baseSchema, canStart }: { baseSchema: MemberSchema;
     <HelpIfWorried />
     <p role="status" aria-live="polite" className={styles.small}>{message}</p>
   </div>;
+}
+
+/** Which person on the map this adult is: their own actions then read as “You”. Kept on this device only. */
+function ViewerChoice({ status, busy, onChoose }: { status: Extract<SyncStatus, { kind: "synced" }>; busy: boolean; onChoose: (viewer: PersonId | null) => void }) {
+  const adults = status.map.people.filter((person) => person.role === "adult" || person.role === "older");
+  if (!adults.length) return null;
+  return <section className={styles.glass} aria-labelledby="viewer-h">
+    <h2 id="viewer-h" className={styles.h2}>Which one is you on the map?</h2>
+    <p className={styles.small}>So the plan shows your own steps as yours. This is kept on this device only.</p>
+    <label htmlFor="viewer" className={styles.small}>I am</label>
+    <select id="viewer" className={styles.input} disabled={busy} value={status.viewer ?? ""}
+      onChange={(event) => onChoose(isPersonId(event.target.value) ? event.target.value : null)}>
+      <option value="">The person who made the map</option>
+      {adults.map((person) => <option key={person.id} value={person.id}>
+        {RELATIONS[person.relation ?? (person.role === "older" ? "other-relative" : "other-adult")]} ({person.id.slice(1)})
+      </option>)}
+    </select>
+  </section>;
 }
 
 /** Drawn here from the code’s grid, so nothing is fetched. */

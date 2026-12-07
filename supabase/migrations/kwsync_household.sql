@@ -18,6 +18,9 @@ create table sync_households (
   -- or was erased, so the next device to sync must rotate before writing.
   keyed_devices  integer not null default 1 check (keyed_devices >= 0),
   recovery_wrap  jsonb,
+  -- Epoch n's key sealed under epoch n-1's ({"2": {...}, "3": {...}}): devices accept a new key only when the
+  -- previous key opens its link, so the server cannot hand out a key of its own.
+  key_links      jsonb not null default '{}'::jsonb check (jsonb_typeof(key_links) = 'object'),
   created_at     timestamptz not null default now(),
   updated_at     timestamptz not null default now()
 );
@@ -103,6 +106,25 @@ language sql immutable set search_path = public, pg_temp as $$
       and w->>'ct' ~ '^[A-Za-z0-9+/]{64}$', false))
 $$;
 
+create function kwsync_valid_link(w jsonb) returns boolean
+language sql immutable set search_path = public, pg_temp as $$
+  select jsonb_typeof(w) = 'object'
+    and (select array_agg(k order by k) from jsonb_object_keys(w) k) = array['ct','iv','v']
+    and w->'v' = '1'::jsonb
+    and coalesce(w->>'iv' ~ '^[A-Za-z0-9+/]{16}$' and w->>'ct' ~ '^[A-Za-z0-9+/]{64}$', false)
+$$;
+
+/** Compare-and-swap of the record inside an already locked household. Null when it went ahead. */
+create function kwsync_cas(h sync_households, p_base_version bigint, p_iv text, p_ciphertext text) returns jsonb
+language plpgsql set search_path = public, pg_temp as $$
+begin
+  if p_base_version <> h.version then
+    return jsonb_build_object('ok', false, 'reason', 'clash', 'epoch', h.epoch, 'version', h.version);
+  end if;
+  update sync_households set version = version + 1, iv = p_iv, ciphertext = p_ciphertext, updated_at = now() where id = h.id;
+  return null;
+end $$;
+
 create function kwsync_in_other(p_user uuid, p_household uuid) returns boolean
 language sql stable set search_path = public, pg_temp as $$
   select exists(select 1 from sync_devices where user_id = p_user and household_id is distinct from p_household)
@@ -137,7 +159,7 @@ begin
   return jsonb_build_object(
     'status', 'active', 'household', h.id, 'epoch', h.epoch, 'version', h.version, 'iv', h.iv,
     'ciphertext', h.ciphertext, 'wrapped', d.wrapped_key, 'keyEpoch', d.key_epoch,
-    'hasRecovery', h.recovery_wrap is not null, 'rotate', active_count < h.keyed_devices,
+    'hasRecovery', h.recovery_wrap is not null, 'links', h.key_links, 'rotate', active_count < h.keyed_devices,
     'devices', coalesce((select jsonb_agg(jsonb_build_object(
         'id', x.id, 'status', x.status, 'mine', x.user_id = p_user, 'publicKey', x.public_key,
         'adult', left(u.email, 1) || '•••@' || split_part(u.email, '@', 2), 'adultId', md5(h.id::text || x.user_id::text),
@@ -156,13 +178,15 @@ begin
   select s.* into h from sync_households s where s.recovery_wrap is not null
     and exists(select 1 from sync_devices d where d.household_id = s.id and d.user_id = p_user and d.status = 'active');
   if not found then raise exception 'sync_no_recovery'; end if;
-  return jsonb_build_object('household', h.id, 'epoch', h.epoch, 'recovery', h.recovery_wrap);
+  return jsonb_build_object('household', h.id, 'epoch', h.epoch, 'recovery', h.recovery_wrap,
+    'version', h.version, 'iv', h.iv, 'ciphertext', h.ciphertext);
 end $$;
 
 /** Add this new device with the key it unwrapped from the printed code. It shows in the member list like any other. */
-create function kwsync_recover(p_user uuid, p_household uuid, p_device uuid, p_public_key text, p_epoch integer, p_wrapped jsonb)
+create function kwsync_recover(p_user uuid, p_household uuid, p_device uuid, p_public_key text, p_epoch integer, p_wrapped jsonb,
+  p_base_version bigint, p_iv text, p_ciphertext text)
 returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
-declare h sync_households;
+declare h sync_households; clash jsonb;
 begin
   perform kwsync_lock_user(p_user);
   select * into h from sync_households where id = p_household for update;
@@ -172,10 +196,12 @@ begin
   if p_epoch <> h.epoch then raise exception 'sync_stale_epoch'; end if;
   if not kwsync_valid_wrap(p_wrapped) then raise exception 'sync_invalid'; end if;
   if (select count(*) from sync_devices where household_id = h.id) >= 12 then raise exception 'sync_household_full'; end if;
+  clash := kwsync_cas(h, p_base_version, p_iv, p_ciphertext);
+  if clash is not null then return clash; end if;
   insert into sync_devices(id, household_id, user_id, public_key, status, wrapped_key, key_epoch)
     values (p_device, h.id, p_user, p_public_key, 'active', p_wrapped, h.epoch);
   update sync_households set keyed_devices = keyed_devices + 1 where id = h.id;
-  return jsonb_build_object('household', h.id, 'device', p_device);
+  return jsonb_build_object('ok', true, 'household', h.id, 'device', p_device, 'version', h.version + 1);
 end $$;
 
 /** Compare-and-swap write of the record. */
@@ -186,11 +212,10 @@ begin
   h := kwsync_active(p_user, p_device);
   select count(*) into active_count from sync_devices where household_id = h.id and status = 'active';
   if active_count < h.keyed_devices then return jsonb_build_object('ok', false, 'reason', 'rotate'); end if;
-  if p_epoch <> h.epoch or p_base_version <> h.version then
+  if p_epoch <> h.epoch then
     return jsonb_build_object('ok', false, 'reason', 'clash', 'epoch', h.epoch, 'version', h.version);
   end if;
-  update sync_households set version = version + 1, iv = p_iv, ciphertext = p_ciphertext, updated_at = now() where id = h.id;
-  return jsonb_build_object('ok', true, 'version', h.version + 1);
+  return coalesce(kwsync_cas(h, p_base_version, p_iv, p_ciphertext), jsonb_build_object('ok', true, 'version', h.version + 1));
 end $$;
 
 /** Store a hashed single-use invite. The token itself is shown once and never stored. */
@@ -235,17 +260,23 @@ begin
 end $$;
 
 /** A member approves a pending device by giving it the current key, wrapped to that device's public key. */
-create function kwsync_approve(p_user uuid, p_device uuid, p_target uuid, p_epoch integer, p_wrapped jsonb) returns void
+create function kwsync_approve(p_user uuid, p_device uuid, p_target uuid, p_epoch integer, p_wrapped jsonb,
+  p_base_version bigint, p_iv text, p_ciphertext text) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare h sync_households;
+declare h sync_households; clash jsonb;
 begin
+  -- The record written with the approval lists the new device in its encrypted roster, so both land together.
   h := kwsync_active(p_user, p_device);
   if p_epoch <> h.epoch then raise exception 'sync_stale_epoch'; end if;
   if not kwsync_valid_wrap(p_wrapped) then raise exception 'sync_invalid'; end if;
+  perform 1 from sync_devices where id = p_target and household_id = h.id and status = 'pending' for update;
+  if not found then raise exception 'sync_no_request'; end if;
+  clash := kwsync_cas(h, p_base_version, p_iv, p_ciphertext);
+  if clash is not null then return clash; end if;
   update sync_devices set status = 'active', wrapped_key = p_wrapped, key_epoch = h.epoch
     where id = p_target and household_id = h.id and status = 'pending';
-  if not found then raise exception 'sync_no_request'; end if;
   update sync_households set keyed_devices = keyed_devices + 1 where id = h.id;
+  return jsonb_build_object('ok', true, 'version', h.version + 1);
 end $$;
 
 create function kwsync_decline(p_user uuid, p_device uuid, p_target uuid) returns void
@@ -262,7 +293,7 @@ end $$;
  * the new key wrapped to exactly every remaining active device. Open invites are cancelled.
  */
 create function kwsync_rotate(p_user uuid, p_device uuid, p_remove uuid[], p_epoch integer, p_base_version bigint,
-  p_iv text, p_ciphertext text, p_wraps jsonb, p_recovery jsonb) returns jsonb
+  p_iv text, p_ciphertext text, p_wraps jsonb, p_recovery jsonb, p_link jsonb) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare h sync_households; remaining uuid[]; given uuid[]; k text;
 begin
@@ -273,7 +304,9 @@ begin
   if p_device = any(coalesce(p_remove, '{}')) then raise exception 'sync_invalid'; end if;
   if exists(select 1 from unnest(coalesce(p_remove, '{}')) r where not exists(
       select 1 from sync_devices d where d.id = r and d.household_id = h.id)) then raise exception 'sync_invalid'; end if;
-  if jsonb_typeof(p_wraps) <> 'object' or not kwsync_valid_recovery(p_recovery) then raise exception 'sync_invalid'; end if;
+  if jsonb_typeof(p_wraps) <> 'object' or not kwsync_valid_recovery(p_recovery) or not kwsync_valid_link(p_link) then
+    raise exception 'sync_invalid';
+  end if;
   for k in select jsonb_object_keys(p_wraps) loop
     if k !~ '^[0-9a-f-]{36}$' or not kwsync_valid_wrap(p_wraps->k) then raise exception 'sync_invalid'; end if;
   end loop;
@@ -285,7 +318,8 @@ begin
   update sync_devices d set wrapped_key = p_wraps->(d.id::text), key_epoch = p_epoch where d.household_id = h.id and d.status = 'active';
   delete from sync_invites where household_id = h.id;
   update sync_households set epoch = p_epoch, version = version + 1, iv = p_iv, ciphertext = p_ciphertext,
-    keyed_devices = array_length(remaining, 1), recovery_wrap = p_recovery, updated_at = now() where id = h.id;
+    keyed_devices = array_length(remaining, 1), recovery_wrap = p_recovery,
+    key_links = key_links || jsonb_build_object(p_epoch::text, p_link), updated_at = now() where id = h.id;
   return jsonb_build_object('ok', true, 'epoch', p_epoch, 'version', h.version + 1);
 end $$;
 
@@ -305,17 +339,17 @@ begin
 end $$;
 
 revoke all on function kwsync_drop_empty(), kwsync_lock_user(uuid), kwsync_active(uuid, uuid), kwsync_valid_wrap(jsonb),
-  kwsync_valid_recovery(jsonb), kwsync_in_other(uuid, uuid) from public, anon, authenticated, service_role;
+  kwsync_valid_recovery(jsonb), kwsync_valid_link(jsonb), kwsync_cas(sync_households, bigint, text, text), kwsync_in_other(uuid, uuid) from public, anon, authenticated, service_role;
 revoke all on function
-  kwsync_create(uuid, uuid, uuid, text, jsonb, text, text, jsonb), kwsync_state(uuid, uuid), kwsync_recovery(uuid), kwsync_recover(uuid, uuid, uuid, text, integer, jsonb),
+  kwsync_create(uuid, uuid, uuid, text, jsonb, text, text, jsonb), kwsync_state(uuid, uuid), kwsync_recovery(uuid), kwsync_recover(uuid, uuid, uuid, text, integer, jsonb, bigint, text, text),
   kwsync_put(uuid, uuid, integer, bigint, text, text), kwsync_invite(uuid, uuid, text), kwsync_cancel_invites(uuid, uuid),
-  kwsync_join(uuid, text, text), kwsync_approve(uuid, uuid, uuid, integer, jsonb), kwsync_decline(uuid, uuid, uuid),
-  kwsync_rotate(uuid, uuid, uuid[], integer, bigint, text, text, jsonb, jsonb), kwsync_leave(uuid, uuid, boolean)
+  kwsync_join(uuid, text, text), kwsync_approve(uuid, uuid, uuid, integer, jsonb, bigint, text, text), kwsync_decline(uuid, uuid, uuid),
+  kwsync_rotate(uuid, uuid, uuid[], integer, bigint, text, text, jsonb, jsonb, jsonb), kwsync_leave(uuid, uuid, boolean)
   from public, anon, authenticated;
 grant execute on function
-  kwsync_create(uuid, uuid, uuid, text, jsonb, text, text, jsonb), kwsync_state(uuid, uuid), kwsync_recovery(uuid), kwsync_recover(uuid, uuid, uuid, text, integer, jsonb),
+  kwsync_create(uuid, uuid, uuid, text, jsonb, text, text, jsonb), kwsync_state(uuid, uuid), kwsync_recovery(uuid), kwsync_recover(uuid, uuid, uuid, text, integer, jsonb, bigint, text, text),
   kwsync_put(uuid, uuid, integer, bigint, text, text), kwsync_invite(uuid, uuid, text), kwsync_cancel_invites(uuid, uuid),
-  kwsync_join(uuid, text, text), kwsync_approve(uuid, uuid, uuid, integer, jsonb), kwsync_decline(uuid, uuid, uuid),
-  kwsync_rotate(uuid, uuid, uuid[], integer, bigint, text, text, jsonb, jsonb), kwsync_leave(uuid, uuid, boolean)
+  kwsync_join(uuid, text, text), kwsync_approve(uuid, uuid, uuid, integer, jsonb, bigint, text, text), kwsync_decline(uuid, uuid, uuid),
+  kwsync_rotate(uuid, uuid, uuid[], integer, bigint, text, text, jsonb, jsonb, jsonb), kwsync_leave(uuid, uuid, boolean)
   to service_role;
 commit;

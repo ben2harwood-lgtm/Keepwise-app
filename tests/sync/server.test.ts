@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { makeDeviceKeys, makeHouseholdKey, sealRecord, importHouseholdKey, wrapForDevice } from "../../lib/sync/crypto";
+import { importHouseholdKey, makeDeviceKeys, makeHouseholdKey, sealKeyLink, sealRecord, wrapForDevice } from "../../lib/sync/crypto";
 import { SyncError, handleSync, readSyncRequest, tokenHash } from "../../lib/sync/server";
 
 const U = "6f1c3c9e-4d0b-4b8a-9d6e-2a7f1c0e5b11";
@@ -9,7 +9,8 @@ async function shapes() {
   const keys = await makeDeviceKeys(); const raw = makeHouseholdKey();
   const wrapped = await wrapForDevice(raw, keys.publicKey, { household: U, device: D, epoch: 1 });
   const sealed = await sealRecord(await importHouseholdKey(raw), { v: 1 }, { household: U, epoch: 1, version: 1 });
-  return { publicKey: keys.publicKey, wrapped, sealed };
+  const link = await sealKeyLink(await importHouseholdKey(makeHouseholdKey()), raw, U, 2);
+  return { publicKey: keys.publicKey, wrapped, sealed, link };
 }
 const fakeDb = (data: unknown, error: { message: string } | null = null) => {
   const rpc = vi.fn(async () => ({ data, error }));
@@ -18,7 +19,7 @@ const fakeDb = (data: unknown, error: { message: string } | null = null) => {
 
 describe("sync request reader", () => {
   it("accepts exact shapes only", async () => {
-    const { publicKey, wrapped, sealed } = await shapes();
+    const { publicKey, wrapped, sealed, link } = await shapes();
     expect(readSyncRequest({ action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: null })).not.toBeNull();
     expect(readSyncRequest({ action: "create", household: U, device: D, publicKey, wrapped, ...sealed, recovery: null, extra: 1 })).toBeNull();
     expect(readSyncRequest({ action: "put", device: D, epoch: 1, base: 1, ...sealed })).not.toBeNull();
@@ -26,8 +27,11 @@ describe("sync request reader", () => {
     expect(readSyncRequest({ action: "put", device: D, epoch: 1, base: 1, iv: sealed.iv, ct: sealed.ct.slice(4) })).toBeNull();
     expect(readSyncRequest({ action: "state", device: "not-a-uuid" })).toBeNull();
     expect(readSyncRequest({ action: "join", token: "short", publicKey })).toBeNull();
-    expect(readSyncRequest({ action: "rotate", device: D, remove: [D, D], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: null })).toBeNull();
-    expect(readSyncRequest({ action: "rotate", device: D, remove: [], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: null })).not.toBeNull();
+    expect(readSyncRequest({ action: "rotate", device: D, remove: [D, D], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: null, link })).toBeNull();
+    expect(readSyncRequest({ action: "rotate", device: D, remove: [], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: null, link })).not.toBeNull();
+    expect(readSyncRequest({ action: "rotate", device: D, remove: [], epoch: 2, base: 1, ...sealed, wraps: { [U]: wrapped }, recovery: null })).toBeNull();
+    expect(readSyncRequest({ action: "approve", device: D, target: U, epoch: 1, wrapped })).toBeNull();
+    expect(readSyncRequest({ action: "approve", device: D, target: U, epoch: 1, wrapped, base: 1, ...sealed })).not.toBeNull();
     expect(readSyncRequest({ action: "drop-tables" })).toBeNull();
     expect(readSyncRequest([])).toBeNull();
   });

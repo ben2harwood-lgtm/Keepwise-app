@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  checkDigits, keyFingerprint, openKeyLink, sameKey, sealKeyLink,
   RECORD_BYTES, SEALED_CT_CHARS, forget, fromBase64, isSealed, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode,
   normaliseRecoveryCode, openRecord, readWrapped, safetyCode, sealRecord, toBase64, unwrapForDevice, unwrapWithRecovery,
   importHouseholdKey, wrapForDevice, wrapForRecovery,
@@ -68,5 +69,24 @@ describe("sync crypto", () => {
     expect(fromBase64("QR==")).toBeNull();
     expect(fromBase64("QQ")).toBeNull();
     expect(fromBase64(" QQ==")).toBeNull();
+  });
+
+  it("links a new key to the old one so only a holder of the old key can make it", async () => {
+    const oldRaw = makeHouseholdKey(); const old = await importHouseholdKey(oldRaw);
+    const next = makeHouseholdKey();
+    const link = await sealKeyLink(old, next, H, 2);
+    expect(sameKey(await openKeyLink(old, link, H, 2), next)).toBe(true);
+    await expect(openKeyLink(await importHouseholdKey(makeHouseholdKey()), link, H, 2)).rejects.toThrow("key_unverified");
+    await expect(openKeyLink(old, link, H, 3)).rejects.toThrow("key_unverified");
+  });
+
+  it("gives eight check digits that differ for different keys", async () => {
+    const a = makeHouseholdKey(); const b = makeHouseholdKey();
+    const fa = await keyFingerprint(a, H, 1);
+    expect(fa).toMatch(/^[0-9a-f]{64}$/);
+    expect(checkDigits(fa)).toMatch(/^\d{4} \d{4}$/);
+    expect(await keyFingerprint(a, H, 1)).toBe(fa);
+    expect(await keyFingerprint(b, H, 1)).not.toBe(fa);
+    expect(await keyFingerprint(a, H, 2)).not.toBe(fa);
   });
 });
