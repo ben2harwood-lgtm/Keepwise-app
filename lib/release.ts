@@ -10,8 +10,11 @@
  */
 export const FREE_SITE_PATHS = [
   "/", "/start", "/plan", "/checklist", "/sample", "/emergency", "/terms", "/privacy",
-  "/code-word", "/family-pact", "/first-hour",
+  "/code-word", "/family-pact", "/first-hour", "/topics", "/everything-we-cover",
 ] as const;
+
+/** Free page families served with everything below them: the nine topic areas and the per-platform pages. */
+export const FREE_SITE_PREFIXES = ["/topics", "/apps"] as const;
 
 /** True when this deployment is the free-only R0 site. Reads the server environment. */
 export function isFreeSiteOnly(release: string | undefined = process.env.KEEPWISE_RELEASE): boolean {
@@ -23,9 +26,10 @@ export function salesShown(release: string | undefined = process.env.KEEPWISE_RE
   return !isFreeSiteOnly(release);
 }
 
-/** True for the free pages (exact match, trailing slash ignored) and root static files. */
+/** True for the free pages (exact match, trailing slash ignored), the free page families and root static files. */
 export function isFreeSitePath(pathname: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   if (/^\/[^/]+\.(ico|png|svg|txt|xml|webmanifest)$/.test(path)) return true;
+  if (FREE_SITE_PREFIXES.some((p) => path.startsWith(`${p}/`) && /^\/[a-z0-9/-]+$/.test(path))) return true;
   return (FREE_SITE_PATHS as readonly string[]).includes(path);
 }
