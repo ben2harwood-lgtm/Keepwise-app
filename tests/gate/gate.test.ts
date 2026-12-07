@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, symlinkSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, symlinkSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { lintCopy } from "../../scripts/gate/claims-lint.mjs";
@@ -90,32 +90,88 @@ export function Probe({ endpoint }: { endpoint: string }) {
     expect(found.filter((f: string) => f.includes("act"))).toEqual([]); // a server action is not a URL
   });
 
-  it("catches images and scripts loaded in code, not just in JSX", () => {
+  it("catches images, scripts and media loaded in code, not just in JSX (exact list)", () => {
     const root = mkdtempSync(join(tmpdir(), "gate-privacy-dom-"));
-    copyFileSync(join(process.cwd(), "tsconfig.json"), join(root, "tsconfig.json"));
-    symlinkSync(join(process.cwd(), "node_modules"), join(root, "node_modules"));
-    writeFileSync(join(root, "next-env.d.ts"), '/// <reference types="next" />\n');
-    mkdirSync(join(root, "lib"));
-    writeFileSync(join(root, "lib", "loads.ts"), `export function loads(url: string) {
+    try {
+      copyFileSync(join(process.cwd(), "tsconfig.json"), join(root, "tsconfig.json"));
+      symlinkSync(join(process.cwd(), "node_modules"), join(root, "node_modules"));
+      writeFileSync(join(root, "next-env.d.ts"), '/// <reference types="next" />\n');
+      mkdirSync(join(root, "lib"));
+      writeFileSync(join(root, "lib", "loads.ts"), `export function loads(url: string, attrVar: string, tagVar: string) {
   const image = new Image();
-  image.src = "https://pixel.example/p.gif";
+  image.src = "https://a-plain.example/p.gif";
   image.src = url;
   image.src = "";
-  const script = document.createElement("script");
-  script.src = "https://cdn.example/x.js";
-  document.createElement("iframe").setAttribute("src", "https://frame.example/");
+  image["src"] = "https://b-bracket.example/p.gif";
+  image.src += "https://c-append.example/p.gif";
+  image.src ||= "https://d-or.example/p.gif";
+  image.setAttribute("SRC", "https://e-upper.example/p.gif");
+  image.setAttribute(attrVar, "https://f-attrvar.example/p.gif");
+  const attr = "src";
+  image.setAttribute(attr, "https://g-attrconst.example/p.gif");
+  image.setAttributeNS(null, "src", "https://h-ns.example/p.gif");
+  Object.assign(new Image(), { src: "https://i-assign.example/p.gif", alt: "https://not-a-load.example/" });
+  (image as any).src = "https://j-any.example/p.gif";
+  image.srcset = "/icon.svg 1x, https://k-srcset.example/p.png 2x";
+  image.src = " https://l-space.example/p.gif";
+  image.src = "/\\\\m-backslash.example/p.gif";
+  image.src = "ht\\ttps://n-tab.example/p.gif";
+  const seg = "/o-template.example";
+  image.src = \`/\${seg}/p.gif\`;
+  document.querySelector("img")?.setAttribute("src", "https://p-nullable.example/p.gif");
+  function either(el: HTMLImageElement | HTMLScriptElement) { el.src = "https://q-union.example/x"; }
+  class Tracked extends Image {}
+  new Tracked().src = "https://r-subclass.example/p.gif";
+  document.createElement("script").src = "https://s-script.example/x.js";
+  document.createElement("iframe").setAttribute("src", "https://t-frame.example/");
+  const link = document.createElement("link");
+  link.href = "https://u-link.example/x.css";
+  const video = document.createElement("video");
+  video.poster = "https://v-poster.example/p.png";
+  new Audio("https://w-audio.example/a.mp3");
+  document.createElement(tagVar).setAttribute("src", "https://x-tagvar.example/p.gif");
   const local = new Image();
   local.src = "/icon.svg";
+  local.srcset = "small.png 1x, big.png 2x";
   const plain = { src: "https://not-an-element.example/" };
   plain.src = "https://still-not.example/";
+  const anchor = document.querySelector(".docs-link");
+  if (anchor) anchor.setAttribute("href", "https://navigation-only.example/");
+  document.createElement("a").href = "https://anchor-only.example/";
+  return either;
 }
 `);
-    const found = inventory(root).map((i: { kind: string; value: string }) => `${i.kind} ${i.value}`);
-    expect(found).toContain("network https://pixel.example");
-    expect(found).toContain("network https://cdn.example");
-    expect(found).toContain("network https://frame.example");
-    expect(found.some((f: string) => f.startsWith("network <dynamic <img src> (DOM) url> in lib/loads.ts"))).toBe(true);
-    expect(found.filter((f: string) => /not-an-element|still-not|icon\.svg|<dynamic <img src> \(DOM\) "">/.test(f))).toEqual([]);
+      const found = inventory(root).filter((i: { kind: string }) => i.kind === "network").map((i: { value: string }) => i.value).sort();
+      expect(found).toEqual([
+        "<dynamic <img src> (DOM) \"https://c-append.example/p.gif\"> in lib/loads.ts",
+        "<dynamic <img src> (DOM) url> in lib/loads.ts",
+        "<dynamic <img <dynamic>> (DOM) \"https://f-attrvar.example/p.gif\"> in lib/loads.ts",
+        "https://a-plain.example",
+        "https://b-bracket.example",
+        "https://d-or.example",
+        "https://e-upper.example",
+        "https://g-attrconst.example",
+        "https://h-ns.example",
+        "https://i-assign.example",
+        "https://j-any.example",
+        "https://k-srcset.example",
+        "https://l-space.example",
+        "https://m-backslash.example",
+        "https://n-tab.example",
+        "https://o-template.example",
+        "https://p-nullable.example",
+        "https://q-union.example",
+        "https://r-subclass.example",
+        "https://s-script.example",
+        "https://t-frame.example",
+        "https://u-link.example",
+        "https://v-poster.example",
+        "https://w-audio.example",
+        "https://x-tagvar.example",
+      ].sort());
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("fails anything not on the approved list and spots unused approvals", () => {

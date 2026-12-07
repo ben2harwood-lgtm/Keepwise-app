@@ -8,7 +8,7 @@ import {
   MAX_RUNS, addRun, browserName, parseHistory, parseRouterMarks, savedRun, type SavedRun,
 } from "@/features/browser-check/logic/history";
 import {
-  browserImageLoader, freshToken, parseReference, runBrowserCheck, serverReference, testImageUrl,
+  browserImageLoader, freshToken, parseReference, runBrowserCheck, serverReference,
 } from "@/features/browser-check/logic/probe";
 import { REFERENCE_FRESH_MS, REFERENCE_MAX_BYTES, REFERENCE_RETRY_MS, createReferenceCheck, looksLikeSvg } from "@/features/browser-check/logic/reference";
 import { PROBE_BUDGET } from "@/features/browser-check/logic/sites";
@@ -241,14 +241,13 @@ describe("running the check", () => {
     const pauses: number[] = [];
     const observations = await runBrowserCheck({
       pause: async (ms) => { pauses.push(ms); },
-      load: async (url) => { urls.push(url); return url.includes("testcategory") ? blockedFast : loaded; },
+      load: async (base, query) => { const url = `${base}?kw=${query}`; urls.push(url); return url.includes("testcategory") ? blockedFast : loaded; },
       reference: async () => ({ malware: "up", adult: "up" }),
       online: () => true,
-      origin: "https://keepwise.uk",
       token: "abc123",
     });
-    expect(urls.slice(0, 2)).toEqual(["https://keepwise.uk/icon.svg?kw=abc123-c0", "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg?kw=abc123-o0"]);
-    expect(urls.slice(-2)).toEqual(["https://keepwise.uk/icon.svg?kw=abc123-c1", "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg?kw=abc123-o1"]);
+    expect(urls.slice(0, 2)).toEqual(["/icon.svg?kw=abc123-c0", "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg?kw=abc123-o0"]);
+    expect(urls.slice(-2)).toEqual(["/icon.svg?kw=abc123-c1", "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg?kw=abc123-o1"]);
     expect(pauses).toEqual([PROBE_BUDGET.pauseMs, PROBE_BUDGET.pauseMs]);
     expect(urls.filter((url) => url.startsWith("https://malware.testcategory.com/"))).toEqual([
       "https://malware.testcategory.com/static/gateway-logo.svg?kw=abc123-0",
@@ -260,7 +259,6 @@ describe("running the check", () => {
 
   it("makes a random 16-character token", () => {
     expect(freshToken(() => new Uint8Array([0, 1, 2, 255, 16, 32, 64, 128]))).toBe("000102ff10204080");
-    expect(testImageUrl("adult", "t", 1)).toBe("https://nudity.testcategory.com/static/gateway-logo.svg?kw=t-1");
   });
 
   it("gives up on a stalled server reference and reads it as unknown", async () => {
@@ -316,20 +314,20 @@ describe("loading one image in the browser", () => {
   it("reports a load with its time and sends no referrer", async () => {
     const made = fakeImage((image) => image.onload?.());
     let clock = 100;
-    const attempt = await browserImageLoader(() => (clock += 40))("https://example.test/a.svg", 1_000);
+    const attempt = await browserImageLoader(() => (clock += 40))("/icon.svg", "t-1", 1_000);
     expect(attempt).toEqual({ result: "loaded", ms: 40 });
-    expect(made[0]).toMatchObject({ referrerPolicy: "no-referrer", decoding: "async" });
+    expect(made[0]).toMatchObject({ referrerPolicy: "no-referrer", decoding: "async", src: "/icon.svg?kw=t-1" });
   });
 
   it("reports a failure with its time", async () => {
     fakeImage((image) => image.onerror?.());
-    expect(await browserImageLoader(() => 5)("https://example.test/a.svg", 1_000)).toEqual({ result: "failed", ms: 0 });
+    expect(await browserImageLoader(() => 5)("/icon.svg", "t", 1_000)).toEqual({ result: "failed", ms: 0 });
   });
 
   it("gives up after the timeout and stops the load", async () => {
     vi.useFakeTimers();
     const made = fakeImage(() => undefined);
-    const pending = browserImageLoader(() => 0)("https://example.test/a.svg", 1_000);
+    const pending = browserImageLoader(() => 0)("/icon.svg", "t", 1_000);
     await vi.advanceTimersByTimeAsync(1_000);
     expect(await pending).toEqual({ result: "timed-out" });
     expect(made[0].src).toBe("");

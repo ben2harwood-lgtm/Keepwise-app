@@ -3,12 +3,15 @@
  * 10/10 gate: privacy guard (Part A). Lists every place the app code
  *   - talks to the network: fetch, sendBeacon, WebSocket, EventSource, XMLHttpRequest, a <script>/<Script>/<iframe>/
  *     <img>/<link> loaded from another site (or from an address it can't resolve), the same loads made in code
- *     (`new Image()` or an element's src/srcset/href set directly or via setAttribute), a form or button that posts to a URL,
+ *     (`new Image()`, `new Audio()`, an element's src/srcset/href/poster/data set directly, through el["src"],
+ *     compound assignment, setAttribute(NS) or Object.assign), a form or button that posts to a URL,
  *     or a Supabase client (bound to its destination and to browser or server) or Stripe client;
  *   - keeps something in the browser or on the person: localStorage, sessionStorage (also through an alias typed
  *     Storage), cookies, IndexedDB, Cache Storage;
  *   - sends an analytics event: track({ type }).
  * and fails when any of them isn't on the approved list, scripts/gate/privacy-allow.json.
+ * Not covered yet (follow-up): innerHTML/outerHTML/srcdoc and dangerouslySetInnerHTML, CSS url() and FontFace,
+ * workers and service workers, dynamic import(), and JSX <video>/<audio>/<source>/<embed>/<object>/srcSet.
  * String constants are resolved through TypeScript, so renaming a key's value is caught even when the call site
  * stays the same. A value the guard can't resolve is listed with its file, so moving it needs a fresh approval.
  *
@@ -51,10 +54,14 @@ export function inventory(root = ROOT) {
       if (!expr) return null;
       if (ts.isStringLiteral(expr) || ts.isNoSubstitutionTemplateLiteral(expr)) return [expr.text];
       if (ts.isTemplateExpression(expr)) {
-        return [expr.head.text + expr.templateSpans.map((s) => {
-          const v = values(s.expression);
-          return (v?.length === 1 ? v[0] : "${…}") + s.literal.text;
-        }).join("")];
+        // Every combination when each part has a few known values (a union of constants), else "${…}" for that part.
+        let out = [expr.head.text];
+        for (const span of expr.templateSpans) {
+          const v = values(span.expression);
+          const parts = v && v.length * out.length <= 32 ? v : ["${…}"];
+          out = out.flatMap((prefix) => parts.map((part) => prefix + part + span.literal.text));
+        }
+        return out;
       }
       const type = checker.getTypeAtLocation(expr);
       const parts = type.isUnion() ? type.types : [type];
@@ -118,44 +125,151 @@ export function inventory(root = ROOT) {
     const isLocalHandler = (call) => ts.isIdentifier(call.expression) && /^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|middleware)$/.test(call.expression.text);
 
 
+    /**
+     * How a browser reads a URL before fetching it: outer spaces and control characters trimmed, tabs and newlines
+     * removed anywhere, backslashes treated as slashes. So " //x", "/\x" and "ht\ttps://x" can't pass as local.
+     */
+    const browserUrl = (url) => url.replace(/^[\u0000- ]+|[\u0000- ]+$/g, "").replace(/[\t\n\r]/g, "").replace(/\\/g, "/");
     /** One URL a tag or DOM element loads or posts to: listed by host, our own route, or as dynamic in this file. */
-    const addUrl = (tag, what, expr, at) => {
+    const addUrl = (tag, what, expr, at, list = false) => {
+      const dynamic = () => items.push({ kind: "network", value: `<dynamic ${what} ${expr.getText(sf).replace(/\s+/g, " ").slice(0, 60)}> in ${file}`, what, at });
       const v = values(expr);
-      if (!v) { items.push({ kind: "network", value: `<dynamic ${what} ${expr.getText(sf).replace(/\s+/g, " ").slice(0, 60)}> in ${file}`, what, at }); return; }
-      for (const url of v) {
-        const m = /^(?:https?:)?\/\/([^/]+)/.exec(url);
-        if (m && !m[1].includes("${")) items.push({ kind: "network", value: `https://${m[1]}`, what, at });
-        else if (url.startsWith("/") && !url.startsWith("//")) {
+      if (!v) return dynamic();
+      // srcset-style lists: every candidate URL counts, not just the first.
+      const urls = list ? v.flatMap((entry) => entry.split(",").map((c) => c.trim().split(/\s+/)[0]).filter(Boolean)) : v;
+      for (const raw of urls) {
+        const url = browserUrl(raw);
+        const m = /^(?:https?:)?\/\/([^/?#]+)/i.exec(url);
+        if (m && !m[1].includes("${")) items.push({ kind: "network", value: `https://${m[1].toLowerCase()}`, what, at });
+        else if (url.startsWith("/") && !url.startsWith("//") && !url.startsWith("/${")) {
           if (/^(form|button|input)$/.test(tag)) items.push({ kind: "network", value: url, what, at }); // our own route, still listed
-        } else if (!m && !url.includes("${") && !/^[a-z][a-z0-9+.-]*:/i.test(url)) {
+        } else if (!m && !url.startsWith("${") && !url.includes("${") && !/^[a-z][a-z0-9+.-]*:/i.test(url)) {
           // a relative path on our own site: nothing leaves it
         } else if (!/^(data|blob|mailto|tel):/i.test(url)) {
           // Unresolved host (e.g. `${endpoint}/script.js`) or another scheme: needs approval, scoped to this file.
-          items.push({ kind: "network", value: `<dynamic ${what} ${expr.getText(sf).replace(/\s+/g, " ").slice(0, 60)}> in ${file}`, what, at });
+          dynamic();
         }
       }
     };
-    /** Elements that fetch when given a URL, by DOM type. */
-    const URL_ELEMENTS = { HTMLImageElement: "img", HTMLScriptElement: "script", HTMLIFrameElement: "iframe", HTMLSourceElement: "source", HTMLLinkElement: "link" };
+    /**
+     * DOM types that fetch when given a URL, and the properties/attributes that make them fetch. Matched through
+     * null, unions and subclasses (by walking base types). A plain Element/HTMLElement (createElement(variable),
+     * querySelector(".x")) can be anything, so src, srcset, poster and data count, but not href, which on an <a>
+     * only navigates.
+     */
+    const URL_ELEMENTS = {
+      HTMLImageElement: ["img", ["src", "srcset"]],
+      HTMLScriptElement: ["script", ["src"]],
+      HTMLIFrameElement: ["iframe", ["src"]],
+      HTMLSourceElement: ["source", ["src", "srcset"]],
+      HTMLLinkElement: ["link", ["href", "imagesrcset"]],
+      HTMLVideoElement: ["video", ["src", "poster"]],
+      HTMLMediaElement: ["media", ["src"]],
+      HTMLEmbedElement: ["embed", ["src"]],
+      HTMLObjectElement: ["object", ["data"]],
+      HTMLInputElement: ["input", ["src"]],
+      HTMLTrackElement: ["track", ["src"]],
+      SVGImageElement: ["svg image", ["href"]],
+      SVGFEImageElement: ["svg feImage", ["href"]],
+      Element: ["element", ["src", "srcset", "poster", "data"]],
+      HTMLElement: ["element", ["src", "srcset", "poster", "data"]],
+    };
+    const LIST_PROPS = new Set(["srcset", "imagesrcset"]);
+    /** [owner, props] for a receiver, or null. `any` receivers count as unknown elements with every URL property. */
     const elementOf = (e) => {
-      const name = checker.typeToString(checker.getTypeAtLocation(e));
-      return URL_ELEMENTS[name] ?? (/^(Element|HTMLElement)$/.test(name) ? "element" : null);
-    };
-    /** `el.src = x`, `el.srcset = x`, `el.href = x` (link), or `el.setAttribute("src"|"srcset"|"href", x)` on an element that loads it. */
-    const isUrlWrite = (node) => {
-      if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isPropertyAccessExpression(node.left)) {
-        const prop = node.left.name.text;
-        const owner = elementOf(node.left.expression);
-        if (owner && owner !== "element" && (prop === "src" || prop === "srcset" || (prop === "href" && owner === "link"))) return { owner, expr: node.right, prop };
-      }
-      if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === "setAttribute") {
-        const [attr, value] = node.arguments;
-        const owner = elementOf(node.expression.expression);
-        if (owner && value && attr && ts.isStringLiteral(attr) && /^(src|srcset|href)$/.test(attr.text) && (attr.text !== "href" || owner === "link" || owner === "element")) {
-          return { owner, expr: value, prop: attr.text };
+      const seen = new Set();
+      const find = (t) => {
+        if (!t || seen.has(t)) return null;
+        seen.add(t);
+        if (t.flags & ts.TypeFlags.Any) return ["unknown", ["src", "srcset", "poster", "data", "href"]];
+        if (t.isUnionOrIntersection()) {
+          const hits = t.types.map(find).filter(Boolean);
+          if (!hits.length) return null;
+          return [hits.map((h) => h[0]).join("|"), [...new Set(hits.flatMap((h) => h[1]))]];
         }
+        const name = t.getSymbol()?.getName() ?? t.aliasSymbol?.getName();
+        if (name && Object.hasOwn(URL_ELEMENTS, name)) {
+          // Prefer the most specific match: a subclass or HTMLVideoElement before HTMLMediaElement/HTMLElement.
+          return URL_ELEMENTS[name];
+        }
+        for (const base of t.getBaseTypes?.() ?? []) {
+          const hit = find(base);
+          if (hit) return hit;
+        }
+        // Classes extending a DOM type: walk the class's own heritage.
+        const decl = t.getSymbol()?.valueDeclaration ?? t.getSymbol()?.declarations?.[0];
+        if (decl && (ts.isClassDeclaration(decl) || ts.isClassExpression(decl))) {
+          for (const clause of decl.heritageClauses ?? []) for (const h of clause.types) {
+            const hit = find(checker.getTypeAtLocation(h));
+            if (hit) return hit;
+          }
+        }
+        return null;
+      };
+      return find(checker.getNonNullableType(checker.getTypeAtLocation(e)));
+    };
+    /** Name of a property access or element access (`el.src`, `el["src"]`), lower-cased, or null. */
+    const propName = (e) => {
+      if (ts.isPropertyAccessExpression(e)) return e.name.text.toLowerCase();
+      if (ts.isElementAccessExpression(e)) {
+        const v = values(e.argumentExpression);
+        return v?.length === 1 ? v[0].toLowerCase() : "<dynamic>";
       }
       return null;
+    };
+    const ASSIGN = new Set([ts.SyntaxKind.EqualsToken, ts.SyntaxKind.PlusEqualsToken, ts.SyntaxKind.BarBarEqualsToken,
+      ts.SyntaxKind.QuestionQuestionEqualsToken, ts.SyntaxKind.AmpersandAmpersandEqualsToken]);
+    const stripCasts = (e) => {
+      while (e && (ts.isParenthesizedExpression(e) || ts.isAsExpression(e) || ts.isNonNullExpression(e) || ts.isTypeAssertionExpression?.(e) || ts.isSatisfiesExpression?.(e))) e = e.expression;
+      return e;
+    };
+    /** Every URL write the JSX check can't see, as [{ owner, prop, expr, compound }]. */
+    const urlWrites = (node) => {
+      const out = [];
+      const consider = (receiver, prop, expr, compound = false) => {
+        const el = elementOf(receiver);
+        if (!el) return;
+        const [owner, props] = el;
+        if (prop === "<dynamic>" || props.includes(prop)) out.push({ owner, prop, expr, compound });
+      };
+      // el.src = x, el["src"] = x, el.src += x, el.src ||= x ...
+      if (ts.isBinaryExpression(node) && ASSIGN.has(node.operatorToken.kind)) {
+        const left = stripCasts(node.left);
+        const prop = (ts.isPropertyAccessExpression(left) || ts.isElementAccessExpression(left)) ? propName(left) : null;
+        if (prop) consider(left.expression, prop, node.right, node.operatorToken.kind === ts.SyntaxKind.PlusEqualsToken);
+      }
+      if (ts.isCallExpression(node)) {
+        const callee = stripCasts(node.expression);
+        const method = (ts.isPropertyAccessExpression(callee) || ts.isElementAccessExpression(callee)) ? propName(callee) : null;
+        // el.setAttribute(name, x), el.setAttributeNS(ns, name, x), el["setAttribute"](...)
+        if (method === "setattribute" || method === "setattributens") {
+          const args = node.arguments;
+          if (args.some((a) => ts.isSpreadElement(a))) {
+            consider(callee.expression, "<dynamic>", args[0]);
+          } else {
+            const [attr, value] = method === "setattributens" ? [args[1], args[2]] : [args[0], args[1]];
+            const names = values(attr);
+            if (value) for (const n of names ?? ["<dynamic>"]) consider(callee.expression, n === "<dynamic>" ? n : n.toLowerCase(), value);
+          }
+        }
+        // Object.assign(el, { src: x, ... })
+        if (ts.isPropertyAccessExpression(callee) && callee.name.text === "assign" && ts.isIdentifier(callee.expression) && callee.expression.text === "Object") {
+          const [target, ...sources] = node.arguments;
+          for (const source of sources) {
+            if (!ts.isObjectLiteralExpression(source)) { if (target && elementOf(target)) out.push({ owner: elementOf(target)[0], prop: "<dynamic>", expr: source }); continue; }
+            for (const p of source.properties) {
+              if (ts.isPropertyAssignment(p)) consider(target, (p.name.getText(sf).replace(/^["'`]|["'`]$/g, "")).toLowerCase(), p.initializer);
+              else if (ts.isShorthandPropertyAssignment(p)) consider(target, p.name.text.toLowerCase(), p.name);
+              else if (ts.isSpreadAssignment(p)) consider(target, "<dynamic>", p.expression);
+            }
+          }
+        }
+      }
+      // new Audio(url)
+      if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "Audio" && node.arguments?.[0]) {
+        out.push({ owner: "audio", prop: "src", expr: node.arguments[0] });
+      }
+      return out;
     };
 
     const visit = (node) => {
@@ -222,10 +336,14 @@ export function inventory(root = ROOT) {
           addUrl(tag, what, expr, at);
         }
       }
-      // DOM writes the JSX check can't see: `image.src = url`, `new Image()` loads, `el.setAttribute("src", url)`.
-      const write = isUrlWrite(node);
-      if (write && !(ts.isStringLiteral(write.expr) && write.expr.text === "")) {
-        addUrl(write.owner, `<${write.owner} ${write.prop}> (DOM)`, write.expr, `${file}:${line(node)}`);
+      // DOM writes the JSX check can't see: `image.src = url`, `new Image()` loads, setAttribute, Object.assign, new Audio.
+      for (const write of urlWrites(node)) {
+        const at = `${file}:${line(node)}`;
+        const what = `<${write.owner} ${write.prop}> (DOM)`;
+        if (ts.isStringLiteral(write.expr) && write.expr.text === "" && !write.compound) continue; // clearing loads nothing
+        // Appending to a URL (src += x) or an unknown property name can't be pinned down.
+        if (write.compound || write.prop === "<dynamic>") items.push({ kind: "network", value: `<dynamic ${what} ${write.expr.getText(sf).replace(/\s+/g, " ").slice(0, 60)}> in ${file}`, what, at });
+        else addUrl(write.owner, what, write.expr, at, LIST_PROPS.has(write.prop));
       }
       ts.forEachChild(node, visit);
     };
