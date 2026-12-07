@@ -12,6 +12,7 @@ describe("sitemap", () => {
     expect(paths.filter((p) => p.startsWith("/topics/"))).toHaveLength(9);
     expect(paths.some((p) => p.startsWith("/apps/"))).toBe(true);
     expect(paths).toContain("/everything-we-cover");
+    expect(paths.some((p) => p.startsWith("/guides/"))).toBe(true);
     expect(paths.some((p) => /^\/(account|library|checkout|sign-in|api)/.test(p))).toBe(false);
   });
 

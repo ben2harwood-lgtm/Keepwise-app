@@ -2449,6 +2449,9 @@ a.kw-home-area__link:hover {
 }
 
 .kw-home-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-3) var(--kw-space-6);
   margin: var(--kw-space-5) 0 0;
   font-size: var(--kw-text-body);
   font-weight: 650;

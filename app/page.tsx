@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "AI can fake a voice, a face and a text from someone you love. One household plan for what's real, what to check and who to call, from a child's first phone to a grandparent's landline.",
 };
 
-type Status = "now" | "planned";
+type Status = "now" | "planned" | "february";
 
 const doors = [
   {
@@ -69,7 +69,7 @@ const pillars: { n: string; title: string; body: string; items: [string, Status]
     n: "03",
     title: "Grow up AI-wise and online-wise",
     body: "Children and adults use AI and the internet well, question what they see, handle pressure, and live by rules the family agreed together.",
-    items: [["Family AI and Trust Pact", "now"], ["Family agreement and conversation openers", "now"], ["Course: AI, Fakes and What to Trust", "planned"]],
+    items: [["Family AI and Trust Pact", "now"], ["Family agreement and conversation openers", "now"], ["Course: AI, Fakes and What to Trust", "february"]],
   },
 ];
 
@@ -216,16 +216,17 @@ export default function HomePage() {
                   <p>{p.body}</p>
                   <ul>
                     {p.items.map(([item, status]) => (
-                      <li key={item} data-status={status}>
+                      <li key={item} data-status={status === "now" ? "now" : "planned"}>
                         {item}
                         {status === "planned" && <span className="kw-home-tag">Planned</span>}
+                        {status === "february" && <span className="kw-home-tag">Course planned for February</span>}
                       </li>
                     ))}
                   </ul>
                 </li>
               ))}
             </ol>
-            <p className="kw-home-note">Items marked Planned are being built and are not available yet.</p>
+            <p className="kw-home-note">Items marked Planned are being built and are not available yet. The course is planned for February.</p>
           </div>
         </section>
 
@@ -255,9 +256,10 @@ export default function HomePage() {
                 );
               })}
             </ul>
-            {served("/everything-we-cover", sales) && (
+            {(served("/guides", sales) || served("/everything-we-cover", sales)) && (
               <p className="kw-home-more">
-                <Link href="/everything-we-cover" prefetch={false}>Everything we cover, A to Z <span aria-hidden="true">→</span></Link>
+                {served("/guides", sales) && <Link href="/guides" prefetch={false}>Read the free guides <span aria-hidden="true">→</span></Link>}
+                {served("/everything-we-cover", sales) && <Link href="/everything-we-cover" prefetch={false}>Everything we cover, A to Z <span aria-hidden="true">→</span></Link>}
               </p>
             )}
           </div>

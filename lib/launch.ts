@@ -7,7 +7,7 @@ export const LAUNCH_PATHS = [
   "/", "/pricing", "/start", "/plan", "/checkout/system", "/sign-in", "/auth", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local",
   "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/checklist", "/sample",
   "/library/courses", "/library/tools", "/library/practice", "/library/platforms", "/library/household", "/library/whats-changing",
-  "/emergency", "/first-hour", "/code-word", "/family-pact", "/topics", "/apps", "/everything-we-cover", "/terms", "/privacy", "/library", "/library/first-phone", "/library/first-phone/pack",
+  "/emergency", "/first-hour", "/code-word", "/family-pact", "/topics", "/apps", "/everything-we-cover", "/guides", "/terms", "/privacy", "/library", "/library/first-phone", "/library/first-phone/pack",
 ] as const;
 
 /** Listed paths that match themselves only, not what sits below them. */
