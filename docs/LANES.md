@@ -62,6 +62,6 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/project-thread-wqy6md` | Team 6 Free tools | Claude | 2 | /code-word, /family-pact, /first-hour (PR 6) |
 | `claude/project-thread-hwznzz` | Team 8 Content | Claude (Opus, cloud) | 1 | Flagship course "AI, Fakes & What to Trust": session scripts in `docs/content/course/` (drafts, not published) a playable session 1 at `/course/the-voice-and-the-ask` plus its paper version, and the `/course` progress path and certificate (opt-in, device-only; Tier 2, Codex review). Not on the launch list. Five free guides merged in PR 19 |
 | `ag/kw-ag-101-topic-areas` | AG Antigravity | Antigravity (Opus 5.5) | 1 | Topic area template and the nine area pages (`/topics/*`) |
-| `claude/project-thread-9re5ra` | Team 3 Household | Claude (Opus, cloud) | 2 | Household map: three-question first run, the map (people, devices, apps, AI tools, recovery), this week's three actions and the whole plan, stored in the member record on this device only |
+| `claude/project-thread-9re5ra` | Team 3 Household | Claude (Opus, cloud) | 2 | Keep it current: quarterly family check-in, yearly age-band check, calendar reminder (map, first run and this week merged in PR 26) |
 
 Merged in the old repo before the move (all included in this repo's first commit): PRs 12, 14, 16–18, 20–22, 24.
