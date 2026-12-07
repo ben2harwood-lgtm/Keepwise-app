@@ -15,7 +15,7 @@ const baseConfig = {
 export default async function nextConfig(phase) {
   if (phase === "phase-production-build" || phase === "phase-development-server") {
     runContentCommand(["--compile"]);
-    await generateCapabilityIndex(undefined, process.env.LAUNCH_ALL === "1" || process.env.KEEPWISE_PREVIEW === "1");
+    await generateCapabilityIndex(undefined, process.env.LAUNCH_ALL === "1");
   }
   if (phase !== "phase-production-build") return baseConfig;
   const { published, excluded } = contentTrace();
