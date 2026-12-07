@@ -6,6 +6,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { BuyBox } from "../../components/BuyBox";
 import { FullOffer, Moments, WhyNow } from "../../components/marketing/Sections";
 import { servedPath } from "../../components/marketing/served";
+import { showStatus } from "../../components/marketing/product";
 import { brand } from "../../lib/brand";
 import { offer } from "../../lib/offer";
 import { salesShown } from "../../lib/release";
@@ -42,10 +43,10 @@ export default function WhatYouGetPage() {
 
         <section className="kw-home-section kw-home-section--tight" aria-label="The whole package, by pillar">
           <div className="container">
-            <p className="kw-home-note kw-mk-legend">
+            {showStatus() && <p className="kw-home-note kw-mk-legend">
               <span className="kw-mk-now">Available now</span> you can use today.{" "}
               <span className="kw-home-tag">Planned</span> is being built and is not available yet.
-            </p>
+            </p>}
             <FullOffer served={served} />
           </div>
         </section>

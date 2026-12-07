@@ -9,6 +9,7 @@ import { offer } from "../lib/offer";
 import { salesShown } from "../lib/release";
 import { servedPath } from "../components/marketing/served";
 import { FullOffer, Moments, WhyNow } from "../components/marketing/Sections";
+import { showStatus } from "../components/marketing/product";
 
 /*
  * Home: the front door, "family safety for the AI age" (plan of record: "KeepWise Ultimate: the 10/10 product").
@@ -217,17 +218,17 @@ export default function HomePage() {
                   <p>{p.body}</p>
                   <ul>
                     {p.items.map(([item, status]) => (
-                      <li key={item} data-status={status === "now" ? "now" : "planned"}>
+                      <li key={item} data-status={status === "now" || !showStatus() ? "now" : "planned"}>
                         {item}
-                        {status === "planned" && <span className="kw-home-tag">Planned</span>}
-                        {status === "february" && <span className="kw-home-tag">Course planned for February</span>}
+                        {showStatus() && status === "planned" && <span className="kw-home-tag">Planned</span>}
+                        {showStatus() && status === "february" && <span className="kw-home-tag">Course planned for February</span>}
                       </li>
                     ))}
                   </ul>
                 </li>
               ))}
             </ol>
-            <p className="kw-home-note">Items marked Planned are being built and are not available yet. The course is planned for February.</p>
+            {showStatus() && <p className="kw-home-note">Items marked Planned are being built and are not available yet. The course is planned for February.</p>}
           </div>
         </section>
 

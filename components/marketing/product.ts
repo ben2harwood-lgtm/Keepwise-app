@@ -88,5 +88,14 @@ export const MOMENTS: { title: string; line: string; status: Status; href?: stri
   { title: "AI, Fakes and What to Trust", line: "The course parents wish school taught, in sessions children want to finish.", status: "planned", when: "Course planned for February" },
 ];
 
+/**
+ * Ben's preview build (KEEPWISE_PREVIEW=1, see lib/preview.ts) shows the full product as it will be, with no
+ * status labels. Every public build keeps the labels on unbuilt features until they ship (CAP 3.1 and 3.7, CMA
+ * guidance): switch a feature to "now" here when it is live.
+ */
+export function showStatus(preview: string | undefined = process.env.KEEPWISE_PREVIEW): boolean {
+  return preview?.trim() !== "1";
+}
+
 export const tagFor = (f: { status: Status; when?: string }): string | null =>
   f.status === "now" ? null : f.when ?? "Planned";

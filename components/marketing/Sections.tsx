@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { FEATURES, MOMENTS, PILLARS, tagFor, type Feature, type Pillar } from "./product";
+import { FEATURES, MOMENTS, PILLARS, showStatus, tagFor, type Feature, type Pillar } from "./product";
 
 /*
  * Shared marketing sections (homepage, /what-you-get, /how-it-works). Team 7 (Style).
@@ -11,6 +11,7 @@ import { FEATURES, MOMENTS, PILLARS, tagFor, type Feature, type Pillar } from ".
 export type Served = (path: string | undefined) => string | undefined;
 
 export function Tag({ f }: { f: { status: "now" | "planned"; when?: string } }) {
+  if (!showStatus()) return null;
   const t = tagFor(f);
   return t ? <span className="kw-home-tag">{t}</span> : <span className="kw-mk-now">Available now</span>;
 }
@@ -53,7 +54,7 @@ export function Moments({ served }: { served: Served }) {
         <div className="kw-home-head">
           <p className="kw-home-label">What it feels like</p>
           <h2 id="kw-moments-title" className="kw-home-h2">Seven moments that turn worry into a family routine.</h2>
-          <p className="kw-home-sub">Three are free to use today. The rest are being built, and each is marked.</p>
+          {showStatus() && <p className="kw-home-sub">Three are free to use today. The rest are being built, and each is marked.</p>}
         </div>
         <ol className="kw-mk-moments">
           {MOMENTS.map((m, i) => {
@@ -67,7 +68,7 @@ export function Moments({ served }: { served: Served }) {
               </>
             );
             return (
-              <li key={m.title} className={`kw-mk-moment${m.status === "now" ? " kw-mk-moment--now" : ""}`}>
+              <li key={m.title} className={`kw-mk-moment${m.status === "now" || !showStatus() ? " kw-mk-moment--now" : ""}`}>
                 {href ? <Link href={href} prefetch={false} className="kw-mk-moment__inner">{body}</Link> : <div className="kw-mk-moment__inner">{body}</div>}
               </li>
             );
@@ -84,7 +85,7 @@ function FeatureList({ items, served }: { items: Feature[]; served: Served }) {
       {items.map((f) => {
         const href = f.status === "now" ? served(f.href) : undefined;
         return (
-          <li key={f.name} data-status={f.status}>
+          <li key={f.name} data-status={showStatus() ? f.status : "now"}>
             <span className="kw-mk-list__name">
               {href ? <Link href={href} prefetch={false}>{f.name}</Link> : f.name}
               <Tag f={f} />

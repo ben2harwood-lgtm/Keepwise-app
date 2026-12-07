@@ -5,6 +5,7 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { BuyBox } from "../../components/BuyBox";
 import { Moments, Tag } from "../../components/marketing/Sections";
+import { showStatus } from "../../components/marketing/product";
 import { servedPath } from "../../components/marketing/served";
 import { brand } from "../../lib/brand";
 import { offer } from "../../lib/offer";
@@ -96,7 +97,7 @@ export default function HowItWorksPage() {
                       {s.items.map((it) => {
                         const href = it.status === "now" ? served(it.href) : undefined;
                         return (
-                          <li key={it.name} data-status={it.status}>
+                          <li key={it.name} data-status={showStatus() ? it.status : "now"}>
                             <span className="kw-mk-list__name">
                               {href ? <Link href={href} prefetch={false}>{it.name}</Link> : it.name}
                               <Tag f={it} />
