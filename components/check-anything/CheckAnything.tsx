@@ -22,11 +22,11 @@ type Mode = "message" | "screenshot" | "call";
 export const VERDICT_COPY: Record<Exclude<Verdict, "could-not-check">, { title: string; line: string }> = {
   "check-first": {
     title: "Check this before you act",
-    line: "This asks for something that scammers often ask for, or it has a warning sign. It might still be genuine. Don't use anything in the message: check another way first.",
+    line: "This asks for something scammers often ask for, or it has a warning sign. It might still be genuine. Don't use anything in the message: check another way first.",
   },
   "second-look": {
     title: "Worth a second look",
-    line: "We noticed something worth checking. Before you do what it asks, check another way.",
+    line: "Something here is worth checking. Before you do what it asks, check another way.",
   },
   "nothing-matched": {
     title: "Nothing matched our checks",
@@ -311,7 +311,7 @@ function MessageResult({ outcome, text, headingRef }: {
 
       {(asks || outcome.links.length > 0 || outcome.signals.length > 0) && (
         <>
-          <h3 className={styles.h3}>What we noticed</h3>
+          <h3 className={styles.h3}>What the check found</h3>
           <ul className={styles.findings}>
             {outcome.requests.map((request) => (
               <li key={`r${request.start}`}>
