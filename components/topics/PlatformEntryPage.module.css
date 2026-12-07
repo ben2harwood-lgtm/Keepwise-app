@@ -140,3 +140,14 @@
   font-size: var(--kw-text-body);
   line-height: var(--kw-leading-body);
 }
+
+@media (max-width: 320px) {
+  .title {
+    font-size: var(--kw-text-title-1);
+  }
+
+  .aiAge,
+  .panel {
+    padding: var(--kw-space-3);
+  }
+}

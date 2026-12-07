@@ -3,11 +3,17 @@ import { requireLibraryAccess } from "../../../lib/guard";
 import { apps, pairings, steps } from "../../../lib/first-phone/facts";
 import { getCourses, getTools, getMemberSchema } from "../../../lib/member/content";
 import { MemberFrame } from "../../../lib/member/ui";
-import { MemberHousehold } from "../../../components/MemberHousehold";
+import { HouseholdApp } from "../../../components/household/HouseholdApp";
+import { HouseholdWithSlices } from "../../../features/household-data/ui/household-with-slices";
 export const metadata = { title: "Your household" };
 export default async function HouseholdPage() {
   await requireLibraryAccess();
+  const schema = getMemberSchema();
   const courses = getCourses().map(({ id, title, lessons }) => ({ id, title, lessons: lessons.map(({ title }) => ({ title })) }));
   const tools = getTools().map(({ id, title }) => ({ id, title }));
-  return <MemberFrame title="Your household"><MemberHousehold schema={getMemberSchema()} facts={{ apps, pairings, steps }} courses={courses} tools={tools} /></MemberFrame>;
+  return <MemberFrame title="Your household">
+    <HouseholdApp baseSchema={schema} />
+    <h2 style={{ marginTop: "var(--kw-space-8)" }}>Everything else saved in this browser</h2>
+    <HouseholdWithSlices schema={schema} facts={{ apps, pairings, steps }} courses={courses} tools={tools} />
+  </MemberFrame>;
 }

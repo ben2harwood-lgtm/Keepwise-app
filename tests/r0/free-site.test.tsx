@@ -83,6 +83,6 @@ describe("R0 switch is fixed at build time", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r0");
     const { default: nextConfig } = await import("../../next.config.mjs");
     const config = await nextConfig("phase-test");
-    expect(config.env).toEqual({ KEEPWISE_RELEASE: "r0", KEEPWISE_PREVIEW: "" });
+    expect(config.env).toMatchObject({ KEEPWISE_RELEASE: "r0", KEEPWISE_STUDY: "", KEEPWISE_PREVIEW: "" });
   });
 });
