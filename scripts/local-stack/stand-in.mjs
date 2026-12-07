@@ -18,7 +18,7 @@ import path from "node:path";
 const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs"];
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
 const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments"];
-const FUNCTIONS = ["kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window"];
+const FUNCTIONS = ["kws_lapsed_members", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window"];
 const NAME = /^[a-z_][a-z0-9_]*$/;
 const SESSION_SECONDS = 3600;
 

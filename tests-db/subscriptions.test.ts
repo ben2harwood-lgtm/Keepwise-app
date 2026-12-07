@@ -168,6 +168,64 @@ describe("kws_subscriptions", () => {
     }
   });
 
+  it("retention lists members whose membership ended over 24 months ago, and no one else", async () => {
+    const cutoff = new Date(Date.now() - 730 * 86_400_000).toISOString();
+    const lapsed = async () => (await rows<{ user_id: string; membership_ended: Date }>(
+      "select * from kws_lapsed_members($1::timestamptz, 500)", [cutoff])).map(r => r.user_id);
+    // An ended subscription, last paid period long ago.
+    const old = await adultWithIntent(); const oldSub = id("sub");
+    await bind(old.intent, oldSub, "2023-01-18T00:00:00Z", "2024-01-18T00:00:00Z");
+    await apply({ id: id("evt"), kind: "invoice_paid", subscription: oldSub, invoice: id("in"), paymentId: id("pi"), amountPence: 7900,
+      currency: "GBP", renewal: false, paidAt: "2023-01-18T00:00:00Z", periodEnd: "2024-01-18T00:00:00Z", occurredAt: ago(450) });
+    await apply({ id: id("evt"), kind: "subscription_state", subscription: oldSub, status: "canceled", periodEnd: "2024-01-18T00:00:00Z",
+      cancelAtPeriodEnd: false, endedAt: "2024-01-18T00:00:00Z", occurredAt: ago(449) });
+    // The same, but ended only a year ago.
+    const recent = await adultWithIntent(); const recentSub = id("sub");
+    await bind(recent.intent, recentSub, ago(800), ago(435));
+    await apply({ id: id("evt"), kind: "invoice_paid", subscription: recentSub, invoice: id("in"), paymentId: id("pi"), amountPence: 7900,
+      currency: "GBP", renewal: false, paidAt: ago(800), periodEnd: ago(365), occurredAt: ago(799) });
+    await apply({ id: id("evt"), kind: "subscription_state", subscription: recentSub, status: "canceled", periodEnd: ago(365),
+      cancelAtPeriodEnd: false, endedAt: ago(365), occurredAt: ago(364) });
+    // A live subscription whose first period started long ago.
+    const live = await adultWithIntent(); const liveSub = id("sub");
+    await bind(live.intent, liveSub, "2023-01-18T00:00:00Z", "2024-01-18T00:00:00Z");
+    await apply({ id: id("evt"), kind: "invoice_paid", subscription: liveSub, invoice: id("in"), paymentId: id("pi"), amountPence: 7900,
+      currency: "GBP", renewal: false, paidAt: "2023-01-18T00:00:00Z", periodEnd: "2024-01-18T00:00:00Z", occurredAt: ago(450) });
+    await apply({ id: id("evt"), kind: "subscription_state", subscription: liveSub, status: "past_due", periodEnd: "2024-01-18T00:00:00Z",
+      cancelAtPeriodEnd: false, endedAt: "", occurredAt: ago(449) });
+    // One-off memberships from before subscriptions: one lapsed, one refunded long ago, one current.
+    const oneOff = async (paidDaysAgo: number, refundedDaysAgo?: number) => {
+      const a = await adultWithIntent();
+      await stack.sql(`update billing_intents set paid_at = $2, period_start = $2, period_end = $2::timestamptz + interval '1 year',
+        payment_id = $3, refunded = $4, lifecycle_kind = case when $4 then 'refunded' else 'paid' end,
+        lifecycle_at = coalesce($5, $2) where id = $1`,
+        [a.intent, ago(paidDaysAgo), id("pi"), refundedDaysAgo !== undefined, refundedDaysAgo !== undefined ? ago(refundedDaysAgo) : null]);
+      return a.user;
+    };
+    const lapsedOneOff = await oneOff(1200);
+    const refundedOneOff = await oneOff(800, 790);
+    const currentOneOff = await oneOff(400);
+    const neverPaid = (await adultWithIntent()).user;
+    const listed = await lapsed();
+    expect(listed).toEqual(expect.arrayContaining([old.user, lapsedOneOff, refundedOneOff]));
+    for (const user of [recent.user, live.user, currentOneOff, neverPaid]) expect(listed).not.toContain(user);
+    // The listed member erases through the normal path; payment rows stay, unlinked.
+    const [{ auth_subject: subject }] = await rows<{ auth_subject: string }>("select auth_subject from users where id = $1", [old.user]);
+    await stack.sql("select kwe_erase_account($1::uuid, $2, '[]'::jsonb)", [subject, digest(randomUUID())]);
+    expect(await lapsed()).not.toContain(old.user);
+    expect(await rows("select 1 from billing_payments p join billing_subscriptions s on s.id = p.subscription_id where s.provider_subscription = $1",
+      [oldSub])).toHaveLength(1);
+  });
+
+  it("retention listing is service-only", async () => {
+    for (const role of ["anon", "authenticated"]) {
+      const [fn] = await rows<{ ok: boolean }>("select has_function_privilege($1, 'kws_lapsed_members(timestamptz,integer)', 'execute') as ok", [role]);
+      expect(fn.ok).toBe(false);
+    }
+    const [svc] = await rows<{ ok: boolean }>("select has_function_privilege('service_role', 'kws_lapsed_members(timestamptz,integer)', 'execute') as ok");
+    expect(svc.ok).toBe(true);
+  });
+
   it("is service-only", async () => {
     for (const role of ["anon", "authenticated"]) {
       const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, 'billing_payments', 'select') as ok", [role]);
