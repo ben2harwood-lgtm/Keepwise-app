@@ -54,7 +54,23 @@ export type HouseholdMap = {
 };
 
 export const isPersonId = (value: unknown): value is PersonId => typeof value === "string" && /^p(?:[1-9]|[1-9]\d)$/.test(value);
-export const isActionKey = (value: unknown): value is string => typeof value === "string" && /^[a-z0-9][a-z0-9:-]{0,47}$/.test(value);
+/** Household-wide action kinds, and kinds that belong to one person ("<kind>:<person>"). Keep in step with lib/household/plan.ts. */
+export const HOUSEHOLD_ACTIONS = ["codeword", "firsthour", "router"] as const;
+export const PERSON_ACTIONS = [
+  "checks", "account", "recovery", "bank", "calls", "firsthour", "pact", "ai", "school", "phone", "tablet", "console", "schooldev", "aiadult",
+] as const;
+/** Only the fixed action grammar: a household kind, "<kind>:<person>", or "app:<person>:<app>". Never free text. */
+export const isActionKey = (value: unknown): value is string => {
+  if (typeof value !== "string") return false;
+  const [kind, person, app, ...rest] = value.split(":");
+  if (rest.length) return false;
+  if (person === undefined) return (HOUSEHOLD_ACTIONS as readonly string[]).includes(kind);
+  if (!isPersonId(person)) return false;
+  if (kind === "app") return app !== undefined && Object.prototype.hasOwnProperty.call(APPS, app);
+  return app === undefined && (PERSON_ACTIONS as readonly string[]).includes(kind);
+};
+/** The person an action key belongs to, if any. */
+export const keyPerson = (key: string): PersonId | null => (key.split(":")[1] as PersonId | undefined) ?? null;
 const isLink = (value: unknown) => value === "self" || value === "outside" || value === "unsure" || isPersonId(value);
 
 function readPerson(value: unknown): Person | null {
@@ -101,6 +117,8 @@ export function readHouseholdMap(value: unknown): HouseholdMap | null {
   if (map.people.filter(({ role }) => role === "you").length !== 1) return null;
   // Links point at someone on the map.
   if (map.people.some(({ recovery, checksWith }) => [recovery, checksWith].some((link) => isPersonId(link) && !ids.includes(link)))) return null;
+  // Marks may only name people on the map.
+  if ([...map.done, ...map.later].some(({ key }) => { const p = keyPerson(key); return p !== null && !ids.includes(p); })) return null;
   if (new Set(map.done.map(({ key }) => key)).size !== map.done.length) return null;
   if (new Set(map.later.map(({ key }) => key)).size !== map.later.length) return null;
   if (map.checkIns.some((day, i) => i > 0 && day < map.checkIns[i - 1])) return null;
@@ -153,7 +171,7 @@ export function addPerson(map: HouseholdMap, role: Exclude<Role, "you">, today: 
 export function removePerson(map: HouseholdMap, id: PersonId): HouseholdMap {
   const target = map.people.find((person) => person.id === id);
   if (!target || target.role === "you") return map;
-  const mine = (key: string) => key.split(":").includes(id);
+  const mine = (key: string) => keyPerson(key) === id;
   return {
     ...map,
     people: map.people.filter((person) => person.id !== id).map((person) => ({

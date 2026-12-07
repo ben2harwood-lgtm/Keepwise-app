@@ -4,7 +4,7 @@ import { parseMember } from "../../lib/member/state";
 import { getMemberSchema } from "../../lib/member/content";
 import { buildPlan } from "../../lib/household/plan";
 import {
-  MAX_PEOPLE, addPerson, markDone, personLabel, prune, readHouseholdMap, removePerson, setLater, startMap, updatePerson,
+  MAX_PEOPLE, addPerson, isActionKey, markDone, personLabel, prune, readHouseholdMap, removePerson, setLater, startMap, updatePerson,
   type HouseholdMap,
 } from "../../lib/household/state";
 import { allActions } from "../../lib/household/plan";
@@ -48,6 +48,13 @@ describe("household map record", () => {
     expect(bad((m) => { m.people[1].role = "you"; })).toBeNull();
     expect(bad((m) => { m.people = []; })).toBeNull();
     expect(bad((m) => { m.done = [{ key: "Codeword!", day: today, v: 1 }]; })).toBeNull();
+    // Marks hold only the fixed action grammar, never free text such as a name or a number.
+    expect(bad((m) => { m.done = [{ key: "sam-smith:07700123456", day: today, v: 1 }]; })).toBeNull();
+    expect(bad((m) => { m.later = [{ key: "sam", until: today }]; })).toBeNull();
+    expect(bad((m) => { m.done = [{ key: "app:p3:myspace", day: today, v: 1 }]; })).toBeNull();
+    expect(bad((m) => { m.done = [{ key: "pact:p3:extra", day: today, v: 1 }]; })).toBeNull();
+    expect(bad((m) => { m.done = [{ key: "pact:p9", day: today, v: 1 }]; })).toBeNull();
+    expect(bad((m) => { m.done = [{ key: "app:p3:roblox", day: today, v: 1 }, { key: "codeword", day: today, v: 1 }]; })).not.toBeNull();
     expect(bad((m) => { m.checkIns = ["2026-12-07", "2026-01-01"]; })).toBeNull();
     expect(bad((m) => { m.extra = true; })).toBeNull();
     expect(bad((m) => { Object.setPrototypeOf(m, { polluted: true }); })).toBeNull();
@@ -98,6 +105,13 @@ describe("household plan", () => {
     expect(keys).not.toContain("school:p4");
     expect(keys).not.toContain("ai:p4");
     expect(new Set(keys).size).toBe(keys.length);
+    // Every key the plan makes is one the reader accepts, so done marks always restore.
+    let everything = startMap({ adults: ["partner"], children: ["13-14"], older: ["grandparent"] }, today);
+    for (const p of everything.people) everything = updatePerson(everything, p.id, {
+      devices: ["iphone", "ipad", "landline", "xbox", "school-device"], apps: ["roblox", "banking", "facebook"], ai: ["chatgpt"], account: "apple",
+    });
+    everything = { ...everything, shared: ["router"] };
+    for (const key of allActions(everything).map((a) => a.key)) expect(isActionKey(key), key).toBe(true);
   });
 
   it("never uses words the claims rules forbid", () => {
