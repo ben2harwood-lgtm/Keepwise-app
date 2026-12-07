@@ -59,7 +59,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/project-thread-h1k4gb` | Team 7 Style | Claude (Opus, cloud) | 1 | Homepage rebuilt for "family safety for the AI age": hero, three ways in, three pillars, nine-area grid, callback band. Home tokens (v2) in `app/tokens.css`, styles in the "Home" section of `app/brand.css` |
 | `claude/project-thread-pcihix` | Team 1 Gate | Claude (Opus, cloud) | 2 | Privacy guard for the 10/10 gate: approved list of network calls, cookies, storage keys and analytics events (`scripts/gate/privacy-guard.mjs`). Gate Part A merged in PR 7 |
 | `claude/project-thread-wqy6md` | Team 6 Free tools | Claude | 2 | /code-word, /family-pact, /first-hour (PR 6) |
-| `claude/project-thread-hwznzz` | Team 8 Content | Claude (Opus, cloud) | 1 | Five free guides at `/guides` for the 18 Dec sale, plus the Team 8 lane |
+| `claude/project-thread-hwznzz` | Team 8 Content | Claude (Opus, cloud) | 1 | Flagship course "AI, Fakes & What to Trust": session scripts in `docs/content/course/` (drafts, not published). Five free guides merged in PR 19 |
 | `ag/kw-ag-101-topic-areas` | AG Antigravity | Antigravity (Opus 5.5) | 1 | Topic area template and the nine area pages (`/topics/*`) |
 
 Merged in the old repo before the move (all included in this repo's first commit): PRs 12, 14, 16–18, 20–22, 24.
