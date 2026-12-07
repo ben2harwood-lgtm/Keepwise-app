@@ -97,7 +97,7 @@ try {
     // It is all in the member record in this browser, and survives a reload.
     const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")));
     assert.equal(saved["household-map"].people.length, 5);
-    assert.equal(saved["household-map"].done[0].key, "codeword");
+    assert.deepEqual(saved["household-map"].done[0].keys, ["codeword"]);
     assert.equal(JSON.stringify(saved).includes("name"), false);
     await page.reload();
     await page.getByRole("heading", { name: "Your household" }).first().waitFor();

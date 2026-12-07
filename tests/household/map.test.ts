@@ -47,14 +47,14 @@ describe("household map record", () => {
     expect(bad((m) => { m.people[1].recovery = "outside"; })).toBeNull();
     expect(bad((m) => { m.people[1].role = "you"; })).toBeNull();
     expect(bad((m) => { m.people = []; })).toBeNull();
-    expect(bad((m) => { m.done = [{ key: "Codeword!", day: today, v: 1 }]; })).toBeNull();
+    expect(bad((m) => { m.done = [{ day: today, v: 1, keys: ["Codeword!"] }]; })).toBeNull();
     // Marks hold only the fixed action grammar, never free text such as a name or a number.
-    expect(bad((m) => { m.done = [{ key: "sam-smith:07700123456", day: today, v: 1 }]; })).toBeNull();
-    expect(bad((m) => { m.later = [{ key: "sam", until: today }]; })).toBeNull();
-    expect(bad((m) => { m.done = [{ key: "app:p3:myspace", day: today, v: 1 }]; })).toBeNull();
-    expect(bad((m) => { m.done = [{ key: "pact:p3:extra", day: today, v: 1 }]; })).toBeNull();
-    expect(bad((m) => { m.done = [{ key: "pact:p9", day: today, v: 1 }]; })).toBeNull();
-    expect(bad((m) => { m.done = [{ key: "app:p3:roblox", day: today, v: 1 }, { key: "codeword", day: today, v: 1 }]; })).not.toBeNull();
+    expect(bad((m) => { m.done = [{ day: today, v: 1, keys: ["sam-smith:07700123456"] }]; })).toBeNull();
+    expect(bad((m) => { m.later = [{ until: today, keys: ["sam"] }]; })).toBeNull();
+    expect(bad((m) => { m.done = [{ day: today, v: 1, keys: ["app:p3:myspace"] }]; })).toBeNull();
+    expect(bad((m) => { m.done = [{ day: today, v: 1, keys: ["pact:p3:extra"] }]; })).toBeNull();
+    expect(bad((m) => { m.done = [{ day: today, v: 1, keys: ["pact:p9"] }]; })).toBeNull();
+    expect(bad((m) => { m.done = [{ day: today, v: 1, keys: ["app:p3:roblox", "codeword"] }]; })).not.toBeNull();
     expect(bad((m) => { m.checkIns = ["2026-12-07", "2026-01-01"]; })).toBeNull();
     expect(bad((m) => { m.extra = true; })).toBeNull();
     expect(bad((m) => { Object.setPrototypeOf(m, { polluted: true }); })).toBeNull();
@@ -143,8 +143,29 @@ describe("household plan", () => {
   });
 
   it("flags done actions whose guidance has since changed", () => {
-    const map = { ...family(), done: [{ key: "codeword", day: today, v: 0 }] };
+    const map = { ...family(), done: [{ day: today, v: 0, keys: ["codeword"] }] };
     expect(buildPlan(map, today).actions.find((a) => a.key === "codeword")!.status).toBe("updated");
+  });
+
+  it("keeps every done mark for the largest household, within the record's size", () => {
+    let map = startMap({ adults: [], children: ["13-14", "13-14", "13-14", "13-14", "13-14", "13-14", "13-14"], older: [] }, today);
+    const apps = ["whatsapp", "youtube", "tiktok", "instagram", "snapchat", "discord", "roblox", "minecraft", "fortnite", "steam", "twitch", "reddit", "banking"] as const;
+    for (const p of map.people) map = updatePerson(map, p.id, {
+      devices: ["iphone", "ipad", "xbox", "school-device"], apps: [...apps], ai: ["chatgpt", "gemini"], account: "apple", recovery: "unsure",
+    });
+    map = { ...map, shared: ["router"] };
+    const doable = allActions(map).filter((a) => !a.answer);
+    for (const [i, a] of doable.entries()) map = markDone(map, a.key, a.v, i % 2 ? today : "2026-12-08");
+    expect(doable.length).toBeGreaterThan(100);
+    expect(buildPlan(map, "2026-12-09").actions.filter((a) => !a.answer).every((a) => a.status === "done")).toBe(true);
+    expect(readHouseholdMap(JSON.parse(JSON.stringify(map)))).toEqual(map);
+  });
+
+  it("rejects a key marked done twice or split groups", () => {
+    const map = family();
+    expect(readHouseholdMap({ ...map, done: [{ day: today, v: 1, keys: ["codeword"] }, { day: "2026-12-08", v: 1, keys: ["codeword"] }] })).toBeNull();
+    expect(readHouseholdMap({ ...map, done: [{ day: today, v: 1, keys: ["codeword"] }, { day: today, v: 1, keys: ["router"] }] })).toBeNull();
+    expect(readHouseholdMap({ ...map, done: [{ day: today, v: 1, keys: [] }] })).toBeNull();
   });
 
   it("prunes marks for actions that no longer exist", () => {

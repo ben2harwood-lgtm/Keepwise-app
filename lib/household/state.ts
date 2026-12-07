@@ -15,11 +15,11 @@ import {
 
 export const SLICE = "household-map";
 export const MAX_PEOPLE = 8;
-export const MAX_DONE = 60;
-export const MAX_LATER = 30;
+/** Enough for every action the largest supported household can generate, so a mark is never evicted. */
+export const MAX_MARKS = 240;
 export const MAX_CHECK_INS = 8;
 /** The member slices record caps each slice at 8,000 characters (lib/member/state.ts); stay inside it. */
-export const MAX_MAP_CHARS = 7000;
+export const MAX_MAP_CHARS = 7800;
 
 export type PersonId = `p${number}`;
 /** Who can get this person back into their main account, or who they would call to check an urgent request. */
@@ -39,16 +39,19 @@ export type Person = {
   recovery: Link;
   checksWith: Link;
 };
+/** One action's done mark, as the plan reads it. Stored grouped by day and version to keep the record small. */
 export type Done = { key: string; day: string; v: number };
+export type DoneGroup = { day: string; v: number; keys: string[] };
 export type Later = { key: string; until: string };
+export type LaterGroup = { until: string; keys: string[] };
 
 export type HouseholdMap = {
   version: 1;
   madeOn: string;
   people: Person[];
   shared: SharedId[];
-  done: Done[];
-  later: Later[];
+  done: DoneGroup[];
+  later: LaterGroup[];
   /** Days a household check-in was finished, oldest first. */
   checkIns: string[];
 };
@@ -105,10 +108,10 @@ export function readHouseholdMap(value: unknown): HouseholdMap | null {
     madeOn: validDay,
     people: list((entry) => readPerson(entry) !== null, MAX_PEOPLE, 1),
     shared: uniqueTextList(oneOf(keys(SHARED)), keys(SHARED).length),
-    done: list((entry) => readRecord<Done>(entry, {
-      key: isActionKey, day: validDay, v: (v) => Number.isSafeInteger(v) && (v as number) >= 1 && (v as number) <= 99,
-    }) !== null, MAX_DONE),
-    later: list((entry) => readRecord<Later>(entry, { key: isActionKey, until: validDay }) !== null, MAX_LATER),
+    done: list((entry) => readRecord<DoneGroup>(entry, {
+      day: validDay, v: (v) => Number.isSafeInteger(v) && (v as number) >= 1 && (v as number) <= 99, keys: list(isActionKey, MAX_MARKS, 1),
+    }) !== null, MAX_MARKS),
+    later: list((entry) => readRecord<LaterGroup>(entry, { until: validDay, keys: list(isActionKey, MAX_MARKS, 1) }) !== null, MAX_MARKS),
     checkIns: list(validDay, MAX_CHECK_INS),
   });
   if (!map) return null;
@@ -118,9 +121,14 @@ export function readHouseholdMap(value: unknown): HouseholdMap | null {
   // Links point at someone on the map.
   if (map.people.some(({ recovery, checksWith }) => [recovery, checksWith].some((link) => isPersonId(link) && !ids.includes(link)))) return null;
   // Marks may only name people on the map.
-  if ([...map.done, ...map.later].some(({ key }) => { const p = keyPerson(key); return p !== null && !ids.includes(p); })) return null;
-  if (new Set(map.done.map(({ key }) => key)).size !== map.done.length) return null;
-  if (new Set(map.later.map(({ key }) => key)).size !== map.later.length) return null;
+  const doneKeys = map.done.flatMap(({ keys }) => keys);
+  const laterKeys = map.later.flatMap(({ keys }) => keys);
+  if ([...doneKeys, ...laterKeys].some((key) => { const p = keyPerson(key); return p !== null && !ids.includes(p); })) return null;
+  // Each action has at most one done mark and one later mark; groups are distinct.
+  if (new Set(doneKeys).size !== doneKeys.length || new Set(laterKeys).size !== laterKeys.length) return null;
+  if (doneKeys.length > MAX_MARKS || laterKeys.length > MAX_MARKS) return null;
+  if (new Set(map.done.map(({ day, v }) => `${day}/${v}`)).size !== map.done.length) return null;
+  if (new Set(map.later.map(({ until }) => until)).size !== map.later.length) return null;
   if (map.checkIns.some((day, i) => i > 0 && day < map.checkIns[i - 1])) return null;
   return JSON.stringify(map).length <= MAX_MAP_CHARS ? map : null;
 }
@@ -179,8 +187,8 @@ export function removePerson(map: HouseholdMap, id: PersonId): HouseholdMap {
       recovery: person.recovery === id ? "unsure" : person.recovery,
       checksWith: person.checksWith === id ? "unsure" : person.checksWith,
     })),
-    done: map.done.filter(({ key }) => !mine(key)),
-    later: map.later.filter(({ key }) => !mine(key)),
+    done: dropKeys(map.done, mine),
+    later: dropKeys(map.later, mine),
   };
 }
 
@@ -192,25 +200,47 @@ export function toggleIn<T extends string>(items: readonly T[], item: T): T[] {
   return items.includes(item) ? items.filter((entry) => entry !== item) : [...items, item];
 }
 
+function dropKeys<G extends { keys: string[] }>(groups: readonly G[], drop: (key: string) => boolean): G[] {
+  return groups.map((g) => ({ ...g, keys: g.keys.filter((k) => !drop(k)) })).filter((g) => g.keys.length > 0);
+}
+
+export function doneMarks(map: HouseholdMap): Done[] {
+  return map.done.flatMap(({ day, v, keys }) => keys.map((key) => ({ key, day, v })));
+}
+export function laterMarks(map: HouseholdMap): Later[] {
+  return map.later.flatMap(({ until, keys }) => keys.map((key) => ({ key, until })));
+}
+
+/** Mark an action done today. Marks are never evicted: the cap fits every action a full household can have. */
 export function markDone(map: HouseholdMap, key: string, v: number, today: string): HouseholdMap {
-  const done = [...map.done.filter((entry) => entry.key !== key), { key, day: today, v }];
-  return { ...map, done: done.slice(-MAX_DONE), later: map.later.filter((entry) => entry.key !== key) };
+  const done = dropKeys(map.done, (k) => k === key);
+  const group = done.find((g) => g.day === today && g.v === v);
+  return {
+    ...map,
+    done: group ? done.map((g) => g === group ? { ...g, keys: [...g.keys, key] } : g) : [...done, { day: today, v, keys: [key] }],
+    later: dropKeys(map.later, (k) => k === key),
+  };
 }
 
 export function undoDone(map: HouseholdMap, key: string): HouseholdMap {
-  return { ...map, done: map.done.filter((entry) => entry.key !== key) };
+  return { ...map, done: dropKeys(map.done, (k) => k === key) };
 }
 
-export function setLater(map: HouseholdMap, key: string, until: string | null): HouseholdMap {
-  const later = map.later.filter((entry) => entry.key !== key);
-  return { ...map, later: until ? [...later, { key, until }].slice(-MAX_LATER) : later };
+/** Set an action aside until a day (or bring it back with null). Past set-asides are dropped as new ones are made. */
+export function setLater(map: HouseholdMap, key: string, until: string | null, today?: string): HouseholdMap {
+  let later = dropKeys(map.later, (k) => k === key);
+  if (today) later = later.filter((g) => g.until > today);
+  if (!until) return { ...map, later };
+  const group = later.find((g) => g.until === until);
+  return { ...map, later: group ? later.map((g) => g === group ? { ...g, keys: [...g.keys, key] } : g) : [...later, { until, keys: [key] }] };
 }
 
 /** Drop done and later records for actions the plan no longer contains, so the record stays small. */
 export function prune(map: HouseholdMap, liveKeys: ReadonlySet<string>): HouseholdMap {
-  const done = map.done.filter(({ key }) => liveKeys.has(key));
-  const later = map.later.filter(({ key }) => liveKeys.has(key));
-  return done.length === map.done.length && later.length === map.later.length ? map : { ...map, done, later };
+  const done = dropKeys(map.done, (key) => !liveKeys.has(key));
+  const later = dropKeys(map.later, (key) => !liveKeys.has(key));
+  const count = (groups: readonly { keys: string[] }[]) => groups.reduce((n, g) => n + g.keys.length, 0);
+  return count(done) === count(map.done) && count(later) === count(map.later) ? map : { ...map, done, later };
 }
 
 export const ROLE_ORDER: Record<Role, number> = { you: 0, adult: 1, child: 2, older: 3 };

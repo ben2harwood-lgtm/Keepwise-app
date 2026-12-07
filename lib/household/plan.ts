@@ -7,7 +7,7 @@
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, type AccountId } from "./catalogue";
-import { addDays, personLabel, type HouseholdMap, type Person, type PersonId } from "./state";
+import { addDays, doneMarks, laterMarks, personLabel, type HouseholdMap, type Person, type PersonId } from "./state";
 
 export type Pillar = "spot" | "setup" | "grow";
 export type AnswerField = "checksWith" | "recovery" | "account";
@@ -251,9 +251,11 @@ export function allActions(map: HouseholdMap): Action[] {
 }
 
 export function buildPlan(map: HouseholdMap, today: string): Plan {
+  const dones = new Map(doneMarks(map).map((d) => [d.key, d]));
+  const laters = new Map(laterMarks(map).map((l) => [l.key, l]));
   const actions = allActions(map).map((action): PlannedAction => {
-    const done = map.done.find(({ key }) => key === action.key);
-    const later = map.later.find(({ key }) => key === action.key);
+    const done = dones.get(action.key);
+    const later = laters.get(action.key);
     const deferred = later && later.until > today ? later.until : undefined;
     if (done) {
       const reviewOn = addDays(done.day, action.review);

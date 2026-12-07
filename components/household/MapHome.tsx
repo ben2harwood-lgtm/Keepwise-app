@@ -147,7 +147,7 @@ function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: P
     <div className={`${styles.row} ${styles.noPrint}`}>
       {person ? <AnswerSelect map={map} person={person} field={action.answer!.field} save={save} />
         : <button type="button" className={`button button-primary ${styles.button}`} onClick={() => save(markDone(map, action.key, action.v, today))}>Mark done</button>}
-      <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(setLater(map, action.key, addDays(today, 7)))}>Not this week</button>
+      <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(setLater(map, action.key, addDays(today, 7), today))}>Not this week</button>
     </div>
   </article>;
 }
