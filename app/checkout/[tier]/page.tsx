@@ -79,7 +79,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
             <h1 className="page-title">{config.label} checkout</h1>
             <p className="page-lede" role={standing !== "none" || renewalNote || refused ? "status" : undefined}>{lede}</p>
             <div className="trust-rail">
-              <span className="chip chip-green">{config.price}</span>
+              <span className="chip chip-green" data-kw-buy>{config.price}</span>
               <span className="chip">Sign-in required</span>
               <span className="chip chip-copper">18+ parent/carer confirmation required</span>
             </div>
@@ -93,7 +93,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
               {standing === "refunded" && <RefundedHelp />}
               <p>
                 {standing === "member" ? <Link className="button button-primary" href="/library/first-phone">Go to your set-up steps</Link>
-                  : standing === "ended" ? <Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link>
+                  : standing === "ended" ? <Link className="button button-primary" href={RENEWAL_PATH} data-kw-buy>Renew the membership</Link>
                   : <Link className="button button-primary" href="/account">Go to your account</Link>}
                 {" "}<Link className="button button-secondary" href="/">Back to the home page</Link>
               </p>
@@ -122,12 +122,12 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 Do not collect child names, school details, screenshots, messages,
                 account handles or incident details in the payment flow.
               </p>
-              {available && <form action={local ? "/api/billing/local" : "/api/billing/checkout"} method="post">
+              {available && <form action={local ? "/api/billing/local" : "/api/billing/checkout"} method="post" data-kw-buy>
                 <input type="hidden" name={local ? "action" : "tier"} value={local ? "start" : params.tier} />
                 <button className="button button-primary" type="submit">{(local || billing?.mode === "test") ? "Continue to test checkout" : "Continue to checkout"}</button>
               </form>}
               <p style={{ marginTop: 24 }}>
-                <Link className="button button-primary" href="/pricing">
+                <Link className="button button-primary" href="/pricing" data-kw-buy>
                   Back to pricing
                 </Link>{" "}
                 <Link className="button button-secondary" href="/start">
