@@ -63,5 +63,5 @@ reader to check another way; "Nothing matched" on a scam is the harmful miss tha
 ## Candidates for sealed v3 (added 7 Dec, marks unchanged)
 
 - Rules candidate: commit 7c81d21, run as above.
-- Rules + structured reader candidate: the commit that adds `features/check-anything/logic/reader.ts`, run as
-  above (the reader is on by default there). `--rules-only` on that commit scores the phrase checks alone.
+- Rules + structured reader candidate: run with `--reader` (the page keeps the reader off until its review
+  passes). `--rules-only` scores the phrase checks alone.

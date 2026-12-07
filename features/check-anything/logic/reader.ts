@@ -7,7 +7,7 @@
  * An ask with any of 2 or 3 behind it is a warning; an ask or a single cue alone is worth a second look.
  * Everything runs on this device on the text alone. Nothing is stored or sent.
  */
-import type { Signal, SignalId, SignalLevel } from "./signals";
+import { negated, type Signal, type SignalId, type SignalLevel } from "./signals";
 
 type AskKind = "money" | "code" | "details" | "access" | "sign-in" | "contact" | "favour" | "act";
 type ContextKind = "new-phone" | "hurry" | "threat" | "reward" | "secrecy" | "story" | "odd-route" | "family" | "organisation" | "stranger";
@@ -15,14 +15,14 @@ type ContextKind = "new-phone" | "hurry" | "threat" | "reward" | "secrecy" | "st
 const words = (list: string) => new RegExp(String.raw`\b(?:${list})\b`, "i");
 
 // Someone is asking the reader to do something.
-const REQUEST = words(String.raw`must|have to|need to|required to|by (?:tonight|tomorrow|midnight|[a-z]+day)|before (?:midnight|tonight|[a-z]+day|\d)|if you (?:send|pay|transfer|let me|give)|let me|costs £|fee is|charge is|refundable|can you|could you|can u|could u|would you|will you|please|pls|plz|kindly|need you to|i need|we need|we'?ll need|i'?ll need|you need to|you must|you'?ll need|just|is required|is needed|are required|is payable|is due|due before|must be|to (?:receive|claim|release|restore|lift|keep|continue|accept|process|proceed|avoid|stop|unlock|arrange|confirm|secure|transfer|get|reactivate|unblock|cancel|dispute|start|find out|catch|clean)|unless|if not|if this wasn'?t you|if you did not|if you didn'?t|any chance|need £|need to pay|must be paid|can pay it|start with|reply|i'?ll tell you|failure to pay|is outstanding|outstanding|unless you|if you (?:want|wish)|want in|interested|so (?:we|i) can|so the money|in order to|help (?:me|us)|favour|minimum is|all that'?s needed|lend me|send me|give me|tell us|let us`);
+const REQUEST = words(String.raw`must|have to|need to|required to|by (?:tonight|tomorrow|midnight|[a-z]+day)|before (?:midnight|tonight|[a-z]+day|\d+(?:am|pm)?)|if you (?:send|pay|transfer|let me|give)|let me|costs £|fee is|charge is|refundable|can you|could you|can u|could u|would you|will you|please|pls|plz|kindly|need you to|i need|we need|we'?ll need|i'?ll need|you need to|you must|you'?ll need|just|is required|is needed|are required|is payable|is due|due before|must be|to (?:receive|claim|release|restore|lift|keep|continue|accept|process|proceed|avoid|stop|unlock|arrange|confirm|secure|transfer|get|reactivate|unblock|cancel|dispute|start|find out|catch|clean)|unless|if not|if this wasn'?t you|if you did not|if you didn'?t|any chance|need £|need to pay|must be paid|can pay it|start with|reply|i'?ll tell you|failure to pay|is outstanding|outstanding|unless you|if you (?:want|wish)|want in|interested|so (?:we|i) can|so the money|in order to|help (?:me|us)|favour|minimum is|all that'?s needed|lend me|send me|give me|tell us|let us`);
 const IMPERATIVE_START = /^(?:pay|send|transfer|confirm|verify|reconfirm|update|enter|re-?enter|provide|give|tell|read|click|tap|sign|log|complete|call|ring|press|contact|message|reply|install|download|appeal|lock|secure|settle|clear|order|apply|claim|book|choose|get|take|withdraw|move|open|follow|visit|share|forward|text|submit|keep|rebook|avoid|order|speak|message|lock|update|appeal|change|renew|top|checkout|review|act|invest|book)\b/i;
 
 const ASKS: { kind: AskKind; verb: RegExp; object: RegExp }[] = [
   {
     kind: "money",
     verb: words(String.raw`owe|owed|clear(?:ed)?|settled|pay|paying|payable|paid|send|sending|transfer|wire|lend|loan|put|sort|move|make (?:a|this|the) [a-z' ]{0,20}payment|need|needs|needed|required|outstanding|costs|start with|as little as|minimum|get [a-z£\d ]{0,12} over|cover|help (?:me |us )?(?:out )?with|settle|clear|deposit|invest|refund|contribution|top ?up|withdraw|taking out|take out|western union|moneygram`),
-    object: /[£$€]\s?\d|\b(?:\d+ ?(?:pounds|quid|grand|k)\b|money|cash|fees?|rent|deposit|payment|cost|charge|amount|sum|savings|funds|tenner|fiver|bill|invoice|balance|penalty|fine|it on|some|share|half|minimum|contribution|duty|account)\b/i,
+    object: /[£$€]\s?\d|\b(?:\d+ ?(?:pounds|quid|grand|k)\b|money|cash|fees?|rent|deposit|payment|cost|charge|amount|sum|savings|funds|tenner|fiver|bill|invoice|balance|penalty|minimum|contribution|duty|clearance|postage|shipping)\b/i,
   },
   {
     kind: "code",
@@ -37,12 +37,17 @@ const ASKS: { kind: AskKind; verb: RegExp; object: RegExp }[] = [
   {
     kind: "access",
     verb: words(String.raw`install|download|connect|remote|access|screen ?share|share (?:your|the) screen|log onto|log on to|let me (?:log|get|go) (?:on|in)|take control|switch on|follow my instructions|go to the website`),
-    object: words(String.raw`app|software|program|tool|pc|computer|laptop|device|phone|screen|remotely|remote|it to clean|i give you|instructions|machine|router`),
+    object: words(String.raw`(?:app|software|program|tool) (?:i|we) (?:send|text|give|tell)|anydesk|teamviewer|pc|computer|laptop|device|screen|remotely|remote|it to clean|i give you|instructions|machine|router`),
   },
   {
     kind: "sign-in",
     verb: words(String.raw`sign in|signing in|sign up|log in|logging in|login|click|tap|visit|go to|follow|complete|appeal|re-?verify|verification centre|new staff page|below|rebook|reply|settle it|keep|restore|accept|receive|submit|confirm`),
     object: /\b(?:link|below|here|page|centre|center|site|website|portal|email and password|within|button|now|to stop this|to keep it)\b|\b[a-z0-9-]+\.(?:com|net|org|info|uk|io|app|xyz|top|online|site)\b/i,
+  },
+  {
+    kind: "contact",
+    verb: words(String.raw`call|ring|phone|press \d|speak to|contact|message|whatsapp|keep your (?:phone|line) free|get in touch|will call you|will be in touch|reply|text back`),
+    object: /\b(?:agent|team|officer|me back|us|this number|on whatsapp|telegram|line|advisor|adviser|technician|shortly|here|back|on here|to get started|to start|to find out)\b|\d{3,}/i,
   },
   {
     kind: "favour",
@@ -54,17 +59,12 @@ const ASKS: { kind: AskKind; verb: RegExp; object: RegExp }[] = [
     verb: words(String.raw`apply|pay|renew|top up|sign|confirm|book|log in|complete|reply|replying|checkout|review|tap|click|call|email|fill in|return`),
     object: /\S/,
   },
-  {
-    kind: "contact",
-    verb: words(String.raw`call|ring|phone|press \d|speak to|contact|message|whatsapp|keep your (?:phone|line) free|get in touch|will call you|will be in touch|reply|text back`),
-    object: /\b(?:agent|team|officer|me back|us|this number|on whatsapp|telegram|line|advisor|adviser|technician|shortly|here|back|on here|to get started|to start|to find out)\b|\d{3,}/i,
-  },
 ];
 
 const CONTEXT: { kind: ContextKind; pattern: RegExp }[] = [
-  { kind: "hurry", pattern: words(String.raw`urgent(?:ly)?|tonight|today|now|right away|straight away|immediately|asap|quick(?:ly)?|fast|before midnight|within \d+ ?(?:hours?|minutes?|days?)|in \d+ ?(?:hours?|minutes?)|in (?:an|one) hour|this week|before (?:they|it|spaces|places)|in the next (?:few )?(?:\d+ )?(?:minutes?|hours?)|next few minutes|before midnight|by tonight|act fast|final|last chance|expires?|limited|deadline|spaces are limited`) },
+  { kind: "hurry", pattern: words(String.raw`urgent(?:ly)?|right away|straight away|immediately|asap|right now|before midnight|within \d+ ?(?:hours?|minutes?|days?)|in \d+ ?(?:hours?|minutes?)|in (?:an|one) hour|before (?:they|it|spaces|places)|in the next (?:few )?(?:\d+ )?(?:minutes?|hours?)|next few minutes|act fast|places close|offer ends|final (?:notice|warning|reminder|demand)|last chance|deadline|spaces are limited`) },
   { kind: "threat", pattern: words(String.raw`suspend(?:ed)?|restrict(?:ed|ion)?|limited|block(?:ed)?|frozen|freeze|(?:will be|has been|have been|been) cancell?ed|delet(?:e|ed)|revoked?|legal|proceedings|penalt(?:y|ies)|arrest(?:ed)?|warrant|court|on hold|lose|losing|lost|unpaid|outstanding|overdue|fraud|fraudulent|disconnection|seized|cutting off|cut off|expires?|expired|revoked|shut down|at risk|will attend|flagged|removed|will be lost|court summons|unusual activity|new device|hacked|compromised|infringement|exceeded|declined|didn'?t go through|problem with|used by a gang|gang|signed into|blocked a transaction`) },
-  { kind: "reward", pattern: words(String.raw`won|winner|prize|owed|entitled|refund|rebate|overcharged|free|award|voucher|pre-?approved|tripled|doubled|inheritance|estate|keep £\s?\d+|you can keep|top-up|grant|bonus|guaranteed|% a year|loyalty price|£\s?\d[\d,]{3,} of bitcoin|dormant|interest|(?:high|guaranteed|huge) returns|profit|make a lot|pays daily|signals|opportunity|nominated`) },
+  { kind: "reward", pattern: new RegExp(String.raw`£\s?\d[\d,]{3,} of bitcoin|\b(?:` + String.raw`won|winner|prize|earn|earning|you'?ll (?:see|get|make) £|million|release (?:the|your) funds|owed|entitled|refund|rebate|overcharged|free|award|voucher|pre-?approved|tripled|doubled|inheritance|estate|keep £\s?\d+|you can keep|top-up|grant|bonus|guaranteed|% a year|loyalty price|dormant|interest|(?:high|guaranteed|huge) returns|profit|make a lot|pays daily|signals|opportunity|nominated`+ String.raw`)\b`, "i") },
   { kind: "secrecy", pattern: words(String.raw`between us|don'?t tell|do not tell|not to mum|not to dad|not mum|sensitive matter|confidential|keep (?:your )?(?:phone )?line free|don'?t speak to anyone|do not speak to anyone|embarrassed to tell|keep (?:this|it) quiet`) },
   { kind: "story", pattern: words(String.raw`accident|stuck|stranded|stolen|trouble|embarrass(?:ed|ing)|abroad|wallet was stolen|lost my (?:purse|wallet|card)|card'?s been blocked|short this month|i'?m short|owe my|serving in|oil rig|can'?t access my money|leave papers|working abroad|moving abroad|can'?t meet|can'?t show you round|long story|bit awkward|awkward|crashed|in a jam|so sorry|playing up`) },
   { kind: "odd-route", pattern: words(String.raw`gift ?cards?|itunes|vouchers? as payment|in [a-z]+ vouchers|bitcoin|btc|crypto|usdt|wallet|western union|moneygram|flatmate'?s account|friend'?s account|mate'?s account|cousin|send it on|my broker|courier will|courier|officer who'?ll call round|hand(?:ing)? it to|personal account|whatsapp|telegram`) },
@@ -78,32 +78,49 @@ const CONTEXT: { kind: ContextKind; pattern: RegExp }[] = [
 const ALREADY_DONE = words(String.raw`was successful|has been processed|has been set up|was received|were received|no action needed|you don'?t need to do anything|has been dispatched|is on its way|has been updated|was updated successfully`);
 
 // A full stop inside "£1.50" or "example.com" doesn't end a sentence.
-const SELF_ACTION = /\b(?:i|we)(?:'ll| will|'ve| have| just| already)? (?:transfer(?:red)?|pay|paid|send|sent|put|cover|refund(?:ed)?)\b/gi;
+// Things the writer says they are doing themselves ("I've just paid my half", "I'm sending the £15 now").
+// Not inside a question ("Can I send £500 to your account…?") and not a courier being sent to you.
+const SELF_ACTION = /\b(?<!(?:can|could|shall|may) )(?:i|we)(?:'ve|'m|'ll|'d| have| am| will| can| could| would| just| already| also)*\s+(?:just |already |also )?(?:transfer(?:red|ring)?|pay(?:ing)?|paid|send(?:ing)?|sent|put(?:ting)?|cover(?:ed|ing)?|refund(?:ed|ing)?|enter(?:ed|ing)?|do(?:ing)?)\b(?! (?:a |the )?courier)/gi;
 
+// A full stop inside "£1.50" or "example.com" doesn't end a sentence.
 const SENTENCE = /(?:[^.!?\n]|[.!?](?=[^\s.!?]))+[.!?\n]*/g;
 
-function findAsks(text: string): { kind: AskKind; start: number; end: number }[] {
-  const found: { kind: AskKind; start: number; end: number }[] = [];
-  const money = ASKS.find((ask) => ask.kind === "money")!;
-  // "Your licence has an unpaid penalty. You must clear it before midnight": the amount can sit one sentence back.
-  const moneyInText = money.object.test(text.replace(SELF_ACTION, " "));
+// What makes an amount owed: a sum of money or a debt word. Used to read "clear it" one sentence on.
+const OWED = /[£$€]\s?\d|\b\d+ ?(?:pounds|quid)\b|\b(?:unpaid|outstanding|overdue|penalty|debt|arrears|fee|charge|fine of)\b/i;
+const FOLLOW_UP = /\b(?:clear|pay|paid|settle|send|transfer|wire|cover|sort)(?:ed)? (?:it|this|that|them|the amount)\b|\bthe amount\b|\bpay (?:now|immediately|today|online|here|by|using|via|at)\b/i;
+// A known number is the right way to call back, not a warning sign.
+export const SAFE_CALLBACK = /\bnumber on the back of your card\b|\bnumber (?:you|you'?ve) (?:already )?(?:know|trust|have)\b|\bofficial (?:app|website|number)\b/i;
+
+const GIVEN_PLACE = /\b(?:link|below|here|button)\b|\b[a-z0-9-]+\.(?:com|net|org|info|uk|io|app|xyz|top|online|site)\b|https?:/i;
+
+interface Ask { kind: AskKind; start: number; end: number }
+
+function findAsks(text: string): Ask[] {
+  const found: Ask[] = [];
+  let previous = "";
   for (const match of text.matchAll(SENTENCE)) {
-    const sentence = match[0];
-    const start = match.index ?? 0;
-    if (ALREADY_DONE.test(sentence)) continue;
-    const trimmed = sentence.replace(/^[\s,;:–-]+/, "");
-    const asking = REQUEST.test(sentence) || IMPERATIVE_START.test(trimmed) || /\?\s*$/.test(sentence);
+    const raw = match[0];
+    const lead = raw.length - raw.trimStart().length;
+    const sentence = raw.trim();
+    const start = (match.index ?? 0) + lead;
+    const before = previous;
+    previous = sentence.replace(SELF_ACTION, " ");
+    if (!sentence || ALREADY_DONE.test(sentence)) continue;
+    const asking = REQUEST.test(sentence) || IMPERATIVE_START.test(sentence) || /\?\s*$/.test(sentence);
     if (!asking) continue;
-    // "I'll transfer my half tonight" offers money; it doesn't ask for it.
-    const asked = sentence.replace(SELF_ACTION, " ");
+    const asked = sentence.replace(SELF_ACTION, (m) => " ".repeat(m.length));
     const inSentence = new Set<AskKind>();
     for (const ask of ASKS) {
-      if (ask.kind === "act" && inSentence.size) continue; // a named ask explains it better
-      const object = ask.object.test(asked) || (ask.kind === "money" && moneyInText && /\b(?:clear|pay|settle)(?:ed)? (?:it|this|that|the amount)\b|\bthe amount\b/i.test(asked));
-      if (ask.verb.test(asked) && object) inSentence.add(ask.kind);
-      if (ask.verb.test(asked) && object && !found.some((f) => f.kind === ask.kind)) {
-        found.push({ kind: ask.kind, start, end: start + sentence.trimEnd().length });
-      }
+      if ((ask.kind === "act" || ask.kind === "favour") && inSentence.size) continue; // a named ask explains it better
+      const verb = new RegExp(ask.verb.source, "gi").exec(asked);
+      if (!verb) continue;
+      // "Please do not share this code": a prohibition in the same clause governs the ask.
+      if (negated(asked, verb.index)) continue;
+      if (ask.kind === "contact" && SAFE_CALLBACK.test(asked)) continue;
+      const object = ask.object.test(asked) || (ask.kind === "money" && OWED.test(before) && FOLLOW_UP.test(asked));
+      if (!object) continue;
+      inSentence.add(ask.kind);
+      if (!found.some((f) => f.kind === ask.kind)) found.push({ kind: ask.kind, start, end: start + sentence.length });
     }
   }
   return found;
@@ -132,33 +149,61 @@ const CONTEXT_SIGNAL: Partial<Record<ContextKind, SignalId>> = {
 /** Asks that are never a normal thing to do for someone who got in touch with you. */
 const ALWAYS_WARN: AskKind[] = ["code", "access"];
 
+const CONTEXTS = CONTEXT.map(({ kind, pattern }) => ({ kind, pattern: new RegExp(pattern.source, "gi") }));
+const PRESSURE: ContextKind[] = ["hurry", "threat", "reward", "secrecy", "story", "odd-route"];
+
+function findContexts(text: string) {
+  const contexts: { kind: ContextKind; start: number; end: number }[] = [];
+  for (const { kind, pattern } of CONTEXTS) {
+    pattern.lastIndex = 0;
+    for (const match of text.matchAll(pattern)) {
+      if (negated(text, match.index ?? 0) && kind !== "secrecy") continue;
+      contexts.push({ kind, start: match.index ?? 0, end: (match.index ?? 0) + match[0].length });
+      break;
+    }
+  }
+  const pressure = contexts.filter((c) => PRESSURE.includes(c.kind));
+  const has = (kind: ContextKind) => contexts.some((c) => c.kind === kind);
+  // Plain "Mum" or "Dad" is who you'd expect to ask you things; family counts only with a new phone,
+  // a worrying story or secrecy.
+  const familyRisk = has("new-phone") || (has("family") && (has("story") || has("secrecy")));
+  const claimed = familyRisk || has("organisation") || has("stranger");
+  return { contexts, pressure, has, claimed };
+}
+
+/** True when the message has a claimed sender or pressure behind it (used to weigh a bare money ask). */
+export function hasRiskContext(input: string): boolean {
+  const { pressure, claimed } = findContexts(input.replace(/[‘’ʼ]/g, "'"));
+  return claimed || pressure.length > 0;
+}
+
 export function readStructure(input: string): Signal[] {
   const text = input.replace(/[‘’ʼ]/g, "'");
   const asks = findAsks(text);
-  const contexts: { kind: ContextKind; start: number; end: number }[] = [];
-  for (const { kind, pattern } of CONTEXT) {
-    const match = new RegExp(pattern.source, "gi").exec(text);
-    if (match) contexts.push({ kind, start: match.index, end: match.index + match[0].length });
-  }
-  const pressureKinds = contexts.filter((c) => ["hurry", "threat", "reward", "secrecy", "story", "odd-route"].includes(c.kind));
-  const who = contexts.filter((c) => ["family", "new-phone", "organisation", "stranger"].includes(c.kind));
-
+  const { pressure, has, claimed } = findContexts(text);
   const signals: Signal[] = [];
   for (const ask of asks) {
-    const backed = pressureKinds.length > 0 || who.length > 0;
-    // Asking someone to call or message, on its own, is ordinary; it needs pressure behind it to warn.
-    // A favour is ordinary between family, unless it comes from a new number or with a story or secrecy.
-    const level: SignalLevel = ask.kind === "favour"
-      ? (who.some((w) => w.kind === "new-phone") || (who.some((w) => w.kind === "family") && pressureKinds.some((p) => p.kind === "story" || p.kind === "secrecy")) ? "warning" : "check")
-      : ask.kind === "act" ? "check"
-      : ALWAYS_WARN.includes(ask.kind) || (ask.kind === "contact" ? pressureKinds.length > 0 || who.some((w) => w.kind === "new-phone") : backed)
-      ? "warning"
-      : "check";
+    let level: SignalLevel;
+    if (ask.kind === "act") level = "check";
+    // A favour is ordinary, unless it comes from a new number or with a story or secrecy.
+    else if (ask.kind === "favour") level = has("new-phone") || (has("family") && (has("story") || has("secrecy"))) ? "warning" : "check";
+    // Asking someone to call or message back is ordinary; it needs pressure or a new-phone story to warn.
+    else if (ask.kind === "contact") level = pressure.length > 0 || has("new-phone") ? "warning" : "check";
+    else if (ALWAYS_WARN.includes(ask.kind)) level = "warning";
+    // "Log in to the app to view your statement" is how banks write; a sign-in warns with pressure behind
+    // it or when the message gives the place to sign in.
+    else if (ask.kind === "sign-in") level = pressure.length > 0 || GIVEN_PLACE.test(text.slice(ask.start, ask.end)) ? "warning" : "check";
+    else level = claimed || pressure.length > 0 ? "warning" : "check";
     signals.push({ id: ASK_SIGNAL[ask.kind], level, start: ask.start, end: ask.end });
   }
-  // The reader explains pressure only when there is an ask; a cue on its own is left to the phrase checks.
-  if (!asks.length) return signals;
-  for (const context of pressureKinds) {
+  // The reader explains pressure only behind a real ask; a plain "please reply" or an ordinary favour
+  // doesn't unlock it, and a cue on its own is left to the phrase checks.
+  // A plain ask to act unlocks them only when two different kinds of pressure sit behind it
+  // ("expired" and "in the next 12 hours"), not one everyday word like "overdue".
+  const realAsk = signals.some((signal) => signal.id !== "asks-to-act" && !(signal.id === "asks-for-a-favour" && signal.level === "check"))
+    || (signals.length > 0 && new Set(pressure.map((p) => p.kind)).size >= 2);
+  if (!realAsk) return signals;
+  for (const context of pressure) {
     const id = CONTEXT_SIGNAL[context.kind];
     if (id) signals.push({ id, level: "check", start: context.start, end: context.end });
   }

@@ -3,8 +3,8 @@ import { createRequestAnalyser } from "../../request-check/logic/analyse";
 import type { RequestCheckRelease } from "../../request-check/ui/release";
 import { presentMatches } from "../../request-check/ui/present-result";
 import { checkLinksInText, type LinkResult } from "./links";
-import { readStructure } from "./reader";
-import { findSignals, type Signal } from "./signals";
+import { hasRiskContext, readStructure, SAFE_CALLBACK } from "./reader";
+import { findSignals, SELF_SUBJECT, type Signal } from "./signals";
 
 /**
  * "Check anything" for message text and links. Runs entirely in the caller's memory: no storage, no network,
@@ -64,21 +64,29 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const presented = result.state === "requests-to-check" ? presentMatches(text, result, shown) : null;
   const linkCheck = typeof text === "string" && text.length <= 16_000 ? checkLinksInText(text) : { links: [], truncated: false };
   const links = linkCheck.links;
-  const signals = typeof text === "string" && text.length <= 16_000
+  const merged = typeof text === "string" && text.length <= 16_000
     ? mergeSignals(findSignals(text), options.reader ? readStructure(text) : [])
     : [];
+  const signals = weighBareMoneyAsk(text, merged, linkCheck.links);
+  // The money ask was the only thing in the message, and it was a plain one.
+  const bareMoneyOnly = signals !== merged;
 
   const textFailed = result.state === "could-not-analyse" || (result.state === "requests-to-check" && !presented);
   // Text that is only links has no words to check, so the link checks are the whole check.
   const onlyLinks = result.uncertaintyReasons[0] === "insufficient-context" && links.length > 0;
   const incomplete = (textFailed && !onlyLinks) || linkCheck.truncated;
-  const requests = presented?.requests ?? [];
-  const warningFound = requests.length > 0
+  // "I'll transfer the money tomorrow" is the writer acting, not asking.
+  const requests = (presented?.requests ?? []).filter((request) => !SELF_SUBJECT.test(text.slice(Math.max(0, request.start - 30), request.start)));
+  const warningFound = (requests.length > 0 && !bareMoneyOnly)
     || links.some((link) => link.level === "warning")
     || signals.some((signal) => signal.level === "warning");
   // Two different softer cues together (say, an account threat and a reward) are how scams usually read.
   // A plain "please pay / reply / book" is ordinary on its own, so it never counts towards two cues.
-  const softKinds = new Set(signals.filter((signal) => signal.level === "check" && signal.id !== "asks-to-act").map((signal) => signal.id));
+  // "If this wasn't you, call the number on the back of your card immediately" is the genuine advice.
+  const safeCallback = typeof text === "string" && SAFE_CALLBACK.test(text);
+  const softKinds = new Set(signals
+    .filter((signal) => signal.level === "check" && signal.id !== "asks-to-act" && !(safeCallback && signal.id === "payment-alert"))
+    .map((signal) => signal.id));
   const softer = links.some((link) => link.level === "check") || signals.length > 0;
   const combined = softKinds.size + (links.some((link) => link.level === "check") ? 1 : 0) >= 2;
 
@@ -118,4 +126,17 @@ function mergeSignals(rules: Signal[], structured: Signal[]): Signal[] {
     else if (seen.level === "check" && signal.level === "warning") byId.set(signal.id, { ...seen, level: "warning" });
   }
   return [...byId.values()].sort((a, b) => a.start - b.start);
+}
+
+/**
+ * "Can you transfer £20 for the pizza?" from a friend is a normal ask: with nothing else in the message (no
+ * claimed sender, no pressure, no other cue or risky link) a money ask is worth a second look, not a warning.
+ */
+function weighBareMoneyAsk(text: string, signals: Signal[], links: LinkResult[]): Signal[] {
+  if (!signals.length) return signals;
+  const money = signals.find((signal) => signal.id === "asks-for-money" && signal.level === "warning");
+  if (!money) return signals;
+  const others = signals.filter((signal) => signal !== money && signal.id !== "asks-to-act");
+  if (others.length || links.some((link) => link.level === "warning" || link.level === "check") || hasRiskContext(text)) return signals;
+  return signals.map((signal) => (signal === money ? { ...signal, level: "check" } : signal));
 }

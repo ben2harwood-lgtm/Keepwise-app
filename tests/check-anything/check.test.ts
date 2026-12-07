@@ -61,7 +61,7 @@ describe("Check anything: messages", () => {
   it("keeps a failed text check inconclusive even when a link looks ordinary (Codex review)", () => {
     expect(run("see you at the match on saturday ".repeat(260) + " https://example.com").verdict).toBe("could-not-check");
     // A warning found on its own still wins over an incomplete check.
-    expect(run("send me £300 ".repeat(85) + " https://example.com").verdict).toBe("check-first");
+    expect(run("urgent, send me £300 ".repeat(70) + " https://example.com").verdict).toBe("check-first");
   });
 
   it("does not let ten ordinary links hide an eleventh (Codex review)", () => {
@@ -208,5 +208,42 @@ describe("structured reader round 2", () => {
   });
   it("finds an amount named one sentence before the ask", () => {
     expect(v("Your driving licence has an unpaid penalty. You must clear it before midnight.")).toBe("check-first");
+  });
+});
+
+describe("reader on: Neon's false-alarm review (7 Dec)", () => {
+  const on = (text: string) => checkText(text, checkRelease, { today: "2026-12-07", mode: "preview", reader: true }).verdict;
+  it.each([
+    "Your verification code is 123456. Please do not share this code with anyone.",
+    "Mum, we need some milk.",
+    "Dad, can you send me some photos from the party?",
+    "Mum, can you send me the address for the party?",
+    "Please download the NHS App to view your appointment.",
+    "Download the Barclays app to view your statement.",
+    "Barclays: Your statement is ready. Log in to our online portal to view it.",
+    "GP surgery: please call our team today to book your blood test.",
+    "Your Barclays card was used for £24.50 at Tesco. If this wasn't you, please call the number on the back of your card immediately.",
+    "Your library books are overdue. Please renew them online today.",
+    "Kids' football is free tonight. Please reply if you're coming.",
+    "Hi Mum, can you help me move the sofa today?",
+    "Mum, I've just paid my half of the bill, just letting you know",
+    "I'm sending the £20 by tonight, Mum",
+    "I can pay my share tonight, Dad, just let me know",
+    "I'll transfer £20 tonight",
+    "I'll pay the bill tomorrow",
+    "I'm fine, thanks! Can you clear this up tonight?",
+    "See you at half past 6. Can you clear it with Dad?",
+  ])("does not warn: %s", (text) => {
+    expect(on(text)).not.toBe("check-first");
+  });
+  it("treats a friend's bare money ask as worth a second look", () => {
+    expect(on("Hey, can you transfer £20 to my account for the pizza?")).toBe("second-look");
+  });
+  it.each([
+    "Can I send £500 to your account and you forward it on? You can keep £50.",
+    "Please stay in tonight, I'll send a courier to collect the £2,000 cash for the investigation.",
+    "Mum, my landlord wants £480 today or I'm out. Can you send it across right now?",
+  ])("still warns: %s", (text) => {
+    expect(on(text)).toBe("check-first");
   });
 });

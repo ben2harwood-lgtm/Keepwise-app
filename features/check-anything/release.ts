@@ -13,6 +13,7 @@ export const checkMode: "published" | "preview" =
 
 /**
  * Also read each message for who is asking, for what, and with what pressure (logic/reader.ts), on top of
- * the phrase checks. On by default; `evaluate.ts --rules-only` scores the phrase checks alone.
+ * the phrase checks. Off in the page until Neon's false-alarm findings (7 Dec) are fixed and re-reviewed;
+ * `evaluate.ts --reader` or `--rules-only` overrides this for scoring.
  */
-export const checkReader = true;
+export const checkReader = false;

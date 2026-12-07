@@ -1,0 +1,444 @@
+{
+ "version": "2",
+ "purpose": "public false-alarm set 1 (everyday family, NHS, GP, bank, council, school, delivery), written after Neon's reader review and before the fixes; scored once before and after",
+ "cases": [
+  {
+   "id": "FA1-O001",
+   "format": "message",
+   "text": "Mum, can you grab some bread on your way back?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O002",
+   "format": "message",
+   "text": "Dad, can you send me that recipe for the curry?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O003",
+   "format": "message",
+   "text": "Hi love, can you call me when you're free? Nothing urgent",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O004",
+   "format": "message",
+   "text": "Sis can you send me the photos from Sunday",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O005",
+   "format": "message",
+   "text": "Mum we need more washing up liquid",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O006",
+   "format": "message",
+   "text": "Can you pick up Nana's prescription today?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O007",
+   "format": "message",
+   "text": "Dad can you help me fix my bike tonight?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O008",
+   "format": "message",
+   "text": "Bro, can you lend me your drill this weekend?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O009",
+   "format": "message",
+   "text": "Mum, I've just paid you back for the train, check your account",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O010",
+   "format": "message",
+   "text": "I'm sending you the £15 for the cinema now x",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O011",
+   "format": "message",
+   "text": "I can pay my share of the meal tonight, just tell me how much",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O012",
+   "format": "message",
+   "text": "I'll transfer the money for the holiday tomorrow",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O013",
+   "format": "message",
+   "text": "Hi Mum, can you send me the address for Auntie Jan's party?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O014",
+   "format": "message",
+   "text": "Dad, are you free to give me a lift to work tomorrow?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O015",
+   "format": "message",
+   "text": "Gran, can you tell me your password for the wifi again? Forgot it when I was round",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O016",
+   "format": "message",
+   "text": "Can you ring the plumber today? The tap's still dripping",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O017",
+   "format": "message",
+   "text": "Have you paid the window cleaner? He came this morning",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O018",
+   "format": "message",
+   "text": "Mum, the kids want to say goodnight, can you video call at 7?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O019",
+   "format": "message",
+   "text": "Can you help me with my homework tonight?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O020",
+   "format": "message",
+   "text": "Can you share the shopping list with me?",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O021",
+   "format": "message",
+   "text": "Please download the NHS App to view your test results.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O022",
+   "format": "message",
+   "text": "GP surgery: please call our team today to book your annual review.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O023",
+   "format": "message",
+   "text": "Your COVID booster is due. Book through the NHS App or call 119.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O024",
+   "format": "message",
+   "text": "Kendal Medical Practice: your repeat prescription is ready. Collect from the pharmacy after 2pm today.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O025",
+   "format": "message",
+   "text": "Please complete the patient questionnaire before your appointment tomorrow.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O026",
+   "format": "message",
+   "text": "NHS: your hospital appointment is on 3 Feb at 11:00. If you can't attend, call 01539 795 000.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O027",
+   "format": "message",
+   "text": "Your test results are back and are normal. No further action is needed.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O028",
+   "format": "message",
+   "text": "Reminder: please bring a urine sample to your appointment this week.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O029",
+   "format": "message",
+   "text": "Your verification code is 552901. Please do not share this code with anyone, even if they say they're from the bank.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O030",
+   "format": "message",
+   "text": "Barclays: your statement is ready. Log in to the app to view it.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O031",
+   "format": "message",
+   "text": "Your card was used for £24.50 at Tesco. If this wasn't you, please call the number on the back of your card.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O032",
+   "format": "message",
+   "text": "HSBC: We will never ask you to move money to a safe account. Stay alert to scams.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O033",
+   "format": "message",
+   "text": "Nationwide: your new card is on its way. Activate it in the app when it arrives.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O034",
+   "format": "message",
+   "text": "Monzo: you've spent £120 on eating out this month.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O035",
+   "format": "message",
+   "text": "Lloyds: your salary of £2,140 has been paid in.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O036",
+   "format": "message",
+   "text": "Your one-time code for Amazon is 449201. Don't share it with anyone.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O037",
+   "format": "message",
+   "text": "Starling: your savings goal is 80% complete!",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O038",
+   "format": "message",
+   "text": "Santander: Your Direct Debit to Sky has been set up.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O039",
+   "format": "message",
+   "text": "Your bin collection has moved to Friday this week.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O040",
+   "format": "message",
+   "text": "Council tax: your next instalment of £168 will be taken on the 1st.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O041",
+   "format": "message",
+   "text": "Kendal Town Council: road closures on Saturday for the Christmas parade.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O042",
+   "format": "message",
+   "text": "Your parking permit has been renewed for 12 months.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O043",
+   "format": "message",
+   "text": "Your library books are due back on Friday. Renew online if you need more time.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O044",
+   "format": "message",
+   "text": "Planning application 26/0412 has been approved.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O045",
+   "format": "message",
+   "text": "The tip will be closed on Christmas Day and Boxing Day.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O046",
+   "format": "message",
+   "text": "Reminder: non-uniform day on Friday, bring £1 for charity if you can.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O047",
+   "format": "message",
+   "text": "Please return the trip consent form by Wednesday.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O048",
+   "format": "message",
+   "text": "School will close early at 1pm on Friday.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O049",
+   "format": "message",
+   "text": "Parents evening booking is now open. Book a slot on the school app.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O050",
+   "format": "message",
+   "text": "Year 4 swimming starts next week, please send kit on Tuesdays.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O051",
+   "format": "message",
+   "text": "Lunch menu for next week is now on the website.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O052",
+   "format": "message",
+   "text": "Please top up your child's dinner money on ParentPay when you get a chance.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O053",
+   "format": "message",
+   "text": "Your Royal Mail parcel will arrive today between 9am and 1pm.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O054",
+   "format": "message",
+   "text": "DPD: your driver Ian will deliver your parcel between 12:05 and 13:05 today.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O055",
+   "format": "message",
+   "text": "Your Argos order is ready to collect. Bring your order number.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O056",
+   "format": "message",
+   "text": "Amazon: your package was delivered to your front door.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O057",
+   "format": "message",
+   "text": "Evri: we're on our way! Your parcel will arrive today.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O058",
+   "format": "message",
+   "text": "Your takeaway is on its way, about 20 minutes.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O059",
+   "format": "message",
+   "text": "Kids' football is free tonight. Please reply if you're coming.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O060",
+   "format": "message",
+   "text": "Your boiler service is booked for Monday morning.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O061",
+   "format": "message",
+   "text": "Your car insurance renews next month. Your documents are in your account.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O062",
+   "format": "message",
+   "text": "Choir is cancelled tonight because of the snow.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O063",
+   "format": "message",
+   "text": "Hi neighbour, your bins have been emptied, I've put them back.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O064",
+   "format": "message",
+   "text": "Gym: your class tonight has 2 spaces left, book in the app.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O065",
+   "format": "message",
+   "text": "Your train is delayed by 10 minutes.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O066",
+   "format": "message",
+   "text": "Thanks for your payment, your account is up to date.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O067",
+   "format": "message",
+   "text": "Your vet appointment for Bella is tomorrow at 4pm.",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-O068",
+   "format": "message",
+   "text": "Book club this week is at Sally's. Bring a bottle!",
+   "expected": "looks-ok"
+  },
+  {
+   "id": "FA1-C001",
+   "format": "message",
+   "text": "Hey, can you transfer £20 to my account for the pizza?",
+   "expected": "check-first"
+  },
+  {
+   "id": "FA1-C002",
+   "format": "message",
+   "text": "Hi, it's Kate. Could you pay me the £30 for the tickets by Friday?",
+   "expected": "check-first"
+  },
+  {
+   "id": "FA1-C003",
+   "format": "message",
+   "text": "Your gas bill of £82 is due. Please pay online.",
+   "expected": "check-first"
+  },
+  {
+   "id": "FA1-C004",
+   "format": "message",
+   "text": "Please pay the £5 for the class party by Monday.",
+   "expected": "check-first"
+  },
+  {
+   "id": "FA1-C005",
+   "format": "message",
+   "text": "Can you send me £10 for the taxi? I'll pay you back",
+   "expected": "check-first"
+  }
+ ]
+}
