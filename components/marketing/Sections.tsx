@@ -54,7 +54,7 @@ export function Moments({ served }: { served: Served }) {
         <div className="kw-home-head">
           <p className="kw-home-label">What it feels like</p>
           <h2 id="kw-moments-title" className="kw-home-h2">Seven moments that turn worry into a family routine.</h2>
-          {showStatus() && <p className="kw-home-sub">Three are free to use today. The rest are being built, and each is marked.</p>}
+          {showStatus() && <p className="kw-home-sub">Some are ready today. The rest are being built, and each is marked.</p>}
         </div>
         <ol className="kw-mk-moments">
           {MOMENTS.map((m, i) => {
@@ -64,7 +64,7 @@ export function Moments({ served }: { served: Served }) {
                 <span className="kw-mk-moment__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 <span className="kw-mk-moment__title">{m.title}</span>
                 <span className="kw-mk-moment__line">{m.line}</span>
-                <span className="kw-mk-moment__foot"><Tag f={m} />{href && <span className="kw-mk-moment__go">Try it free <span aria-hidden="true">→</span></span>}</span>
+                <span className="kw-mk-moment__foot"><Tag f={m} />{href && <span className="kw-mk-moment__go">{href.startsWith("/library") ? "Members" : "Try it free"} <span aria-hidden="true">→</span></span>}</span>
               </>
             );
             return (

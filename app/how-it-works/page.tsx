@@ -36,7 +36,7 @@ const steps: Step[] = [
     body: "Membership turns advice from a dozen places into one plan for your household, with owners, dates and checks you run yourself.",
     items: [
       { name: "Step-by-step set-up and printable pack", status: "now" },
-      { name: "Household map of people, devices and AI tools", status: "planned" },
+      { name: "Household map of people, devices and AI tools", status: "now", href: "/library/household" },
       { name: "Programmes for life events", status: "planned" },
     ],
   },

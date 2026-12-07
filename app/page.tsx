@@ -65,7 +65,7 @@ const pillars: { n: string; title: string; body: string; items: [string, Status]
     n: "02",
     title: "Set up right and live well",
     body: "Each person, device, app, game and AI tool set up with care and rechecked on a schedule, with healthy habits around screens, sleep and privacy.",
-    items: [["First-phone plan", "now"], ["Step-by-step set-up for iPhone and Android", "now"], ["Household map", "planned"], ["Quarterly family check-in", "planned"]],
+    items: [["First-phone plan", "now"], ["Step-by-step set-up for iPhone and Android", "now"], ["Household map", "now"], ["Quarterly family check-in", "planned"]],
   },
   {
     n: "03",
