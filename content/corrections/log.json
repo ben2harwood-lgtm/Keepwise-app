@@ -1,0 +1,4 @@
+{
+  "$comment": "KW166 public correction log (Team 10 Trust and sources, docs/LANES.md). One entry per correction or withdrawal of PUBLISHED advice: what changed, why, when. Never delete an entry; a later fix gets its own entry. Fields: id COR-001.., page (path), title, action corrected|withdrawn, what, why, reportedOn, confirmedOn, fixedOn (YYYY-MM-DD). The promise on /trust: a wrong set-up step is fixed or withdrawn within 48 hours of confirmation. Changes made before a page was first published are drafts, not corrections, and are not logged here.",
+  "entries": []
+}

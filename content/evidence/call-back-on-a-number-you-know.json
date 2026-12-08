@@ -1,0 +1,34 @@
+{
+  "slug": "call-back-on-a-number-you-know",
+  "order": 1,
+  "advice": "Hang up and call back on a number you already have",
+  "answer": "When a call, voice note or message asks for money or details, end it and contact the person or organisation yourself, using a number you already had or one printed on their card or official website. A scammer can copy a voice, a caller ID or a logo. They can't answer a call you place to the real number.",
+  "label": "expert",
+  "labelNote": "Official fraud guidance from police and banks agrees on this step. We found no trial that measures how many losses it prevents.",
+  "evidence": [
+    {
+      "title": "Criminals use generative AI to facilitate financial fraud (alert I-120324-PSA)",
+      "publisher": "FBI Internet Crime Complaint Center",
+      "year": "2024",
+      "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+      "finding": "Advises verifying a caller's identity by hanging up and calling the phone number directly, because criminals use AI-generated voices of loved ones."
+    },
+    {
+      "title": "Take Five to Stop Fraud",
+      "publisher": "UK Finance",
+      "year": "2026",
+      "url": "https://www.takefive-stopfraud.org.uk/",
+      "finding": "The UK banking industry's campaign: stop and think before parting with money or information, and remember that only criminals will try to rush or panic you."
+    }
+  ],
+  "unknowns": [
+    "No published trial measures how often a callback stops a loss.",
+    "A callback doesn't help if the number you call was supplied by the scammer, which is why it must be one you already had."
+  ],
+  "usedIn": [
+    "/guides/hi-mum-texts",
+    "/code-word",
+    "/first-hour"
+  ],
+  "checkedOn": "2026-12-07"
+}
