@@ -22,6 +22,8 @@
     "/trust/evidence/[slug]": ["/trust/evidence/dont-trust-how-it-looks-or-sounds", "/trust/evidence/settings-help-talking-matters-more"],
     "/course/[session]": ["/course/ai-writes-it-doesnt-know", "/course/a-source-can-exist", "/course/what-never-goes-in", "/course/ai-and-schoolwork", "/course/real-changed-or-cant-tell-yet", "/course/who-posted-it-first", "/course/the-code-on-your-phone", "/course/when-you-cant-tell", "/course/our-family-plan"],
     "/course/[session]/paper": ["/course/ai-writes-it-doesnt-know/paper", "/course/a-source-can-exist/paper", "/course/what-never-goes-in/paper", "/course/ai-and-schoolwork/paper", "/course/real-changed-or-cant-tell-yet/paper", "/course/who-posted-it-first/paper", "/course/the-code-on-your-phone/paper", "/course/when-you-cant-tell/paper", "/course/our-family-plan/paper"],
+    "/library/academy/[track]": ["/library/academy/8-10", "/library/academy/adults"],
+    "/library/academy/[track]/[activity]": ["/library/academy/8-10/ask-before-you-tap", "/library/academy/15-16/easy-money"],
     "/library/age/[band]": ["/library/age/11-12"],
     "/library/courses/[slug]": ["/library/courses/their-first-phone"],
     "/library/platforms/[slug]": ["/library/platforms/roblox"],

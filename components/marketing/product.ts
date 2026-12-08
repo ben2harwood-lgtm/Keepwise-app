@@ -61,7 +61,7 @@ export const FEATURES: Feature[] = [
   { name: "Step-by-step set-up and printable pack", what: "Set-up for iPhone and Android with a check you run yourself, then a dated checklist, family agreement and conversation openers to print.", pillar: "setup", access: "member", status: "now" },
   { name: "Household map", what: "People, devices, accounts and AI tools in one picture, with which account unlocks which and who can help get back in.", pillar: "setup", access: "member", status: "now", href: "/library/household" },
   { name: "Next action", what: "One clear thing to do now, with the time it takes, and this week's plan.", pillar: "setup", access: "member", status: "now", href: "/library/household" },
-  { name: "Programmes for life events", what: "First phone, new device, first AI app, starting secondary school, a relative going online, travel, a new console.", pillar: "setup", access: "member", status: "planned" },
+  { name: "Programmes for life events", what: "Step-by-step plans for a new device, a first AI app, starting secondary school, a relative going online, travel and a new console.", pillar: "setup", access: "member", status: "now", href: "/library/programmes" },
   { name: "Quarterly family check-in", what: "Fifteen minutes together: what changed, a recheck, one practice round, one AI-wise conversation.", pillar: "setup", access: "member", status: "now", href: "/library/household" },
   { name: "Who does what", what: "Tasks shared between the adults, with agreements and a record of decisions.", pillar: "setup", access: "member", status: "planned" },
   { name: "Device checks", what: "A browser test, a home-network check and a Mac companion.", pillar: "setup", access: "member", status: "planned" },
@@ -74,7 +74,7 @@ export const FEATURES: Feature[] = [
   { name: "Online harms playbooks", what: "Bullying, grooming, pressure to share images and harmful content, each with what to say and who to call. Published only after a safeguarding review.", pillar: "grow", access: "free", status: "planned" },
   { name: "Pact kept current", what: "Your pact per child, revisited as they grow and as new AI tools arrive.", pillar: "grow", access: "member", status: "planned" },
   { name: "Course: AI, Fakes and What to Trust", what: "A family course in short sessions you do together: spot a fake, question an AI answer, keep the pact current.", pillar: "grow", access: "member", status: "planned", when: "Course planned for February" },
-  { name: "Age tracks and co-play sessions", what: "Simulations, missions and conversations matched to each child’s age.", pillar: "grow", access: "member", status: "planned" },
+  { name: "Age tracks and co-play sessions", what: "Practice rounds, missions and conversations matched to each child’s age, from 8 to 18, plus a track for adults.", pillar: "grow", access: "member", status: "now", href: "/library/academy" },
 ];
 
 /** The seven journeys that define KeepWise. */

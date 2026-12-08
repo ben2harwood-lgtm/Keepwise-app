@@ -1,0 +1,27 @@
+{
+  "appId": "uk.keepwise.app",
+  "appName": "KeepWise",
+  "webDir": "www",
+  "loggingBehavior": "none",
+  "server": {
+    "allowNavigation": [
+      "keepwise.uk",
+      "www.keepwise.uk"
+    ]
+  },
+  "ios": {
+    "limitsNavigationsToAppBoundDomains": true,
+    "appendUserAgent": "KeepWiseApp/1 (ios)"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "appendUserAgent": "KeepWiseApp/1 (android)"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_keepwise",
+      "iconColor": "#0F3B2E"
+    }
+  }
+}
