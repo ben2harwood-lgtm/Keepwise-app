@@ -4,6 +4,7 @@ import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { Mdx } from "../Mdx";
 import { ageBandLabel, checkedLabel } from "../topics/PlatformEntryPage";
+import { RecheckReminder } from "../notices/RecheckReminder";
 import { guideArea, type Guide } from "../../lib/guides";
 import styles from "./GuidePage.module.css";
 
@@ -62,6 +63,10 @@ export function GuidePage({ guide }: { guide: Guide }) {
               </p>
             </section>
           )}
+
+          <div className={`kw-glass ${styles.sources}`}>
+            <RecheckReminder title={guide.title} path={`/guides/${guide.slug}`} />
+          </div>
 
           <p className={styles.back}>
             <Link href="/guides">All free guides</Link>

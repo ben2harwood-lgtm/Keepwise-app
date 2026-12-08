@@ -1,0 +1,180 @@
+/**
+ * Team 12: the scheduled notices run (POST /api/ops/notices, once a day). For each kind of notice it
+ * asks the database what is due, claims each send in the ledger, renders it, sends it through the
+ * configured EmailSender, and records the outcome. A sent notice is never repeated. One the provider refused
+ * is retried on a later run (up to 5 attempts in all); one whose outcome is unknown is retried only inside
+ * the provider's 24-hour idempotency window, under the same key, so it can't go twice.
+ *
+ * Order matters: statutory notices (renewal reminders, the cooling-off notice) go first, so the daily
+ * cap of the free sending plan is spent on them before any opt-in email.
+ */
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { expectedPence } from "../billing/subscription-events";
+import { SendFailed, type EmailSender } from "./provider";
+import { checkInReminder, coolingOffNotice, radarEmail, renewalReminder, type Plan, type Rendered } from "./templates";
+import { unsubscribeQuery, type OptInKind } from "./tokens";
+import { ukQuarter, ukWeek } from "./periods";
+import { radarIssueFor } from "./radar";
+import type { RadarIssue } from "./templates";
+
+export type NoticeKind = "renewal_early" | "renewal_late" | "renewal_monthly" | "cooling_off" | "checkin" | "radar";
+
+export interface NoticeWindows {
+  /** Days before a yearly renewal that the early reminder may go. */
+  earlyDays: number;
+  /** Days before any renewal that the second (yearly) or only (monthly) reminder may go. */
+  lateDays: number;
+  /** A monthly plan gets a reminder at most once in this many days (six months). */
+  monthlyGapDays: number;
+  /** How many days after a renewal payment the cooling-off notice may still go. */
+  coolingOffWithinDays: number;
+}
+/** Agreed with Team 2 (7 Dec): stated in the pre-contract information as 30 and 7 days. */
+export const DEFAULT_WINDOWS: NoticeWindows = { earlyDays: 30, lateDays: 7, monthlyGapDays: 175, coolingOffWithinDays: 3 };
+/** Resend's free plan allows 100 a day; keep a margin for anything sent by hand. */
+export const DEFAULT_DAILY_CAP = 90;
+const LEASE_MINUTES = 15;
+/** Resend keeps an idempotency key for 24 hours; an attempt with an unknown outcome is retried only within 23. */
+const IDEMPOTENCY_WINDOW_HOURS = 23;
+
+export interface RunOptions {
+  origin: string;
+  now: Date;
+  dryRun: boolean;
+  windows?: NoticeWindows;
+  cap?: number;
+  env?: Record<string, string | undefined>;
+  radarIssues?: readonly RadarIssue[];
+}
+export interface RunReport {
+  dryRun: boolean;
+  due: Record<NoticeKind, number>;
+  sent: Record<NoticeKind, number>;
+  failed: Record<NoticeKind, number>;
+  skipped: { capped: number; claimed: number; noUnsubscribeLink: number; noRadarIssue: boolean };
+}
+
+interface Due { kind: NoticeKind; userId: string; email: string; key: string; render: () => Rendered | null; optIn?: OptInKind }
+
+const zero = (): Record<NoticeKind, number> =>
+  ({ renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, checkin: 0, radar: 0 });
+
+async function rpc<T>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T[]> {
+  const { data, error } = await db.rpc(name, args);
+  if (error) throw new Error(`notices_${name}`);
+  return (data ?? []) as T[];
+}
+
+async function rpcValue<T>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T | null> {
+  const { data, error } = await db.rpc(name, args);
+  if (error) throw new Error(`notices_${name}`);
+  return (data ?? null) as T | null;
+}
+
+const PLANS: readonly Plan[] = ["founding", "standard-year", "standard-month"];
+const plan = (value: string): Plan => {
+  if (!(PLANS as readonly string[]).includes(value)) throw new Error("notices_plan");
+  return value as Plan;
+};
+
+export async function runNotices(db: SupabaseClient, sender: EmailSender | null, options: RunOptions): Promise<RunReport> {
+  const { origin, now, dryRun } = options;
+  const w = options.windows ?? DEFAULT_WINDOWS;
+  const cap = options.cap ?? DEFAULT_DAILY_CAP;
+  const env = options.env ?? process.env;
+  const at = now.toISOString();
+  const report: RunReport = { dryRun, due: zero(), sent: zero(), failed: zero(),
+    skipped: { capped: 0, claimed: 0, noUnsubscribeLink: 0, noRadarIssue: false } };
+  const due: Due[] = [];
+
+  // 1. Renewal reminders (statutory; not a choice).
+  const renewals = await rpc<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string }>(db,
+    "kwn_due_renewals", { at, early_days: w.earlyDays, late_days: w.lateDays, monthly_gap_days: w.monthlyGapDays });
+  for (const r of renewals) {
+    const p = plan(r.plan);
+    const stage = r.kind === "renewal_early" ? "early" : r.kind === "renewal_late" ? "late" : "monthly";
+    due.push({ kind: r.kind, userId: r.user_id, email: r.email, key: r.key,
+      render: () => renewalReminder({ origin, plan: p, renewsAt: new Date(r.renews_at), pence: expectedPence(p, true), stage }) });
+  }
+  // 2. Renewal cooling-off notices (statutory).
+  const renewed = await rpc<{ user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; period_end: string; key: string }>(db,
+    "kwn_due_cooling_off", { at, within_days: w.coolingOffWithinDays });
+  for (const r of renewed) {
+    const p = plan(r.plan);
+    due.push({ kind: "cooling_off", userId: r.user_id, email: r.email, key: r.key,
+      render: () => coolingOffNotice({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, periodEnd: new Date(r.period_end) }) });
+  }
+  // 3. Opt-in: quarterly check-in reminder.
+  const quarter = ukQuarter(now);
+  const checkins = await rpc<{ user_id: string; email: string; key: string }>(db, "kwn_due_optin",
+    { at, what: "checkin", period_start: quarter.start.toISOString(), period_key: quarter.key });
+  for (const r of checkins) {
+    due.push({ kind: "checkin", optIn: "checkin", userId: r.user_id, email: r.email, key: r.key, render: () => {
+      const q = unsubscribeQuery(r.user_id, "checkin", env);
+      return q ? checkInReminder({ origin, unsubscribe: `${origin}/emails/unsubscribe?${q}` }) : null;
+    } });
+  }
+  // 4. Opt-in: weekly radar, only when this week's issue exists.
+  const week = ukWeek(now);
+  const issue = radarIssueFor(week.key, options.radarIssues);
+  if (!issue) report.skipped.noRadarIssue = true;
+  else {
+    const readers = await rpc<{ user_id: string; email: string; key: string }>(db, "kwn_due_optin",
+      { at, what: "radar", period_start: week.start.toISOString(), period_key: week.key });
+    for (const r of readers) {
+      due.push({ kind: "radar", optIn: "radar", userId: r.user_id, email: r.email, key: r.key, render: () => {
+        const q = unsubscribeQuery(r.user_id, "radar", env);
+        return q ? radarEmail({ origin, unsubscribe: `${origin}/emails/unsubscribe?${q}`, issue }) : null;
+      } });
+    }
+  }
+
+  for (const d of due) report.due[d.kind] += 1;
+  if (dryRun || !sender) return report;
+
+  let budget = cap;
+  for (const d of due) {
+    if (budget <= 0) { report.skipped.capped += 1; continue; }
+    const rendered = d.render();
+    if (!rendered) { report.skipped.noUnsubscribeLink += 1; continue; }
+    const [claimed] = await rpc<{ id: string }>(db, "kwn_claim",
+      { adult: d.userId, what: d.kind, send_key: d.key, at: new Date().toISOString(), lease_minutes: LEASE_MINUTES,
+        window_hours: IDEMPOTENCY_WINDOW_HOURS });
+    const claim = claimed?.id;
+    if (!claim) { report.skipped.claimed += 1; continue; }
+    budget -= 1;
+    const headers = d.optIn ? optInHeaders(origin, d.userId, d.optIn, env) : undefined;
+    try {
+      const result = await sender.send({ to: d.email, subject: rendered.subject, text: rendered.text, html: rendered.html,
+        headers, idempotencyKey: claim });
+      await rpcValue(db, "kwn_finish", { send: claim, outcome: "sent", provider: result.id, at: new Date().toISOString() });
+      report.sent[d.kind] += 1;
+    } catch (error) {
+      await rpcValue(db, "kwn_finish", { send: claim, outcome: definitelyNotSent(error) ? "failed" : "unknown", provider: null,
+        at: new Date().toISOString() });
+      report.failed[d.kind] += 1;
+      // A provider-wide problem (key refused, rate limit) would fail every send: stop and retry next run.
+      if (!(error instanceof SendFailed) || error.reason === "status_401" || error.reason === "status_403" || error.reason === "status_429") break;
+    }
+  }
+  return report;
+}
+
+/**
+ * True only when the provider answered and refused, so the email certainly did not go: a 4xx (including
+ * 429), or a check we made before calling it. No answer, a timeout, a 5xx or an unreadable reply may
+ * hide a send that did happen, so those are "unknown".
+ */
+export function definitelyNotSent(error: unknown): boolean {
+  if (!(error instanceof SendFailed)) return false;
+  const status = /^status_(\d{3})$/.exec(error.reason);
+  if (status) return Number(status[1]) < 500;
+  return ["recipient", "subject", "header"].includes(error.reason);
+}
+
+/** RFC 8058 one-click unsubscribe headers for the opt-in emails. */
+export function optInHeaders(origin: string, userId: string, kind: OptInKind, env: Record<string, string | undefined> = process.env): Record<string, string> | undefined {
+  const q = unsubscribeQuery(userId, kind, env);
+  if (!q) return undefined;
+  return { "List-Unsubscribe": `<${origin}/api/notices/unsubscribe?${q}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" };
+}

@@ -17,8 +17,11 @@ import path from "node:path";
 
 const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs"];
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
-const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments"];
+const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "notice_choices"];
 const FUNCTIONS = ["kws_lapsed_members", "kws_erase_lapsed", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window",
+  // Team 12 notices (supabase/migrations/kwn_notices.sql).
+  "kwn_set_choices", "kwn_unsubscribe", "kwn_due_renewals", "kwn_due_cooling_off", "kwn_due_optin", "kwn_claim", "kwn_finish",
+  // Team 4 sync (supabase/migrations/kwsync_household.sql).
   "kwsync_create", "kwsync_state", "kwsync_recovery", "kwsync_recover", "kwsync_put", "kwsync_invite", "kwsync_cancel_invites",
   "kwsync_join", "kwsync_approve", "kwsync_decline", "kwsync_rotate", "kwsync_leave"];
 const NAME = /^[a-z_][a-z0-9_]*$/;
