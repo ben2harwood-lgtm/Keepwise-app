@@ -1,0 +1,33 @@
+{
+  "slug": "stop-when-a-message-rushes-you",
+  "order": 4,
+  "advice": "When a message rushes you, stop before you act",
+  "answer": "Scams work by pushing you to act before you think: a fee due today, an account about to close, a child who needs money now. A genuine bank, delivery company or relative will still be there in ten minutes. Stopping gives you time to check another way.",
+  "label": "expert",
+  "labelNote": "The core advice of the UK banking industry's fraud campaign. We found no trial measuring how much pausing reduces losses.",
+  "evidence": [
+    {
+      "title": "Take Five to Stop Fraud",
+      "publisher": "UK Finance",
+      "year": "2026",
+      "url": "https://www.takefive-stopfraud.org.uk/",
+      "finding": "Advises taking a moment to stop and think before parting with money or information, and says it's fine to refuse or ignore requests because only criminals will try to rush or panic you."
+    },
+    {
+      "title": "Criminals use generative AI to facilitate financial fraud (alert I-120324-PSA)",
+      "publisher": "FBI Internet Crime Complaint Center",
+      "year": "2024",
+      "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+      "finding": "Describes AI-generated calls and messages built to create a sense of crisis, such as a relative in distress asking for immediate money."
+    }
+  ],
+  "unknowns": [
+    "How long a pause is enough, and whether the habit lasts weeks later. KeepWise's own family testing will measure this for the course."
+  ],
+  "usedIn": [
+    "/guides/parcel-texts",
+    "/guides/hi-mum-texts",
+    "/first-hour"
+  ],
+  "checkedOn": "2026-12-07"
+}

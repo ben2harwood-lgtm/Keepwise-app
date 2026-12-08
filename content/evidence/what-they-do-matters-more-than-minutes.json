@@ -1,0 +1,26 @@
+{
+  "slug": "what-they-do-matters-more-than-minutes",
+  "order": 7,
+  "advice": "Focus on what they do and when, more than total minutes",
+  "answer": "The link between total screen time and teenagers' wellbeing is real but very small on average. What children see, who they talk to, and whether screens push out sleep matter more than the raw number of minutes. So KeepWise helps families agree what and when, not just how long.",
+  "label": "mixed",
+  "labelNote": "Large studies agree the average link is small, but they can't rule out bigger effects for some children or some kinds of use.",
+  "evidence": [
+    {
+      "title": "The association between adolescent well-being and digital technology use",
+      "publisher": "Orben and Przybylski, Nature Human Behaviour",
+      "year": "2019",
+      "url": "https://www.oii.ox.ac.uk/technology-use-explains-at-most-0-4-of-adolescent-wellbeing/",
+      "finding": "Across three large surveys of over 300,000 adolescents and parents in the UK and US, technology use had a negative but tiny association with wellbeing. Sleep and eating breakfast were far more strongly linked."
+    }
+  ],
+  "unknowns": [
+    "Averages can hide children who are affected much more.",
+    "Survey data shows links, not cause and effect, and social media has changed since the data was collected."
+  ],
+  "usedIn": [
+    "/guides/screen-time-agreement",
+    "/family-pact"
+  ],
+  "checkedOn": "2026-12-07"
+}
