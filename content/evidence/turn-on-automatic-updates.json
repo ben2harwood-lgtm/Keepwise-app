@@ -1,0 +1,27 @@
+{
+  "slug": "turn-on-automatic-updates",
+  "order": 9,
+  "advice": "Turn on automatic updates for phones, consoles and the router",
+  "answer": "Updates fix security holes that attackers already know about. The UK's National Cyber Security Centre advises installing updates as soon as they arrive and turning on automatic updates wherever you can, so nobody has to remember.",
+  "label": "expert",
+  "labelNote": "Standard advice from the UK's national cyber security body. We found no family-level study measuring the result.",
+  "evidence": [
+    {
+      "title": "Top tips for staying secure online: install the latest software and app updates",
+      "publisher": "National Cyber Security Centre",
+      "year": "2026",
+      "url": "https://ncsc.gov.uk/collection/top-tips-for-staying-secure-online/install-the-latest-software-and-app-updates",
+      "finding": "Advises installing updates for devices and apps as soon as they're available, and turning on automatic updates where possible."
+    }
+  ],
+  "unknowns": [
+    "Older devices stop getting updates; check when a phone, console or router reaches the end of its support."
+  ],
+  "usedIn": [
+    "/guides/first-iphone",
+    "/guides/first-android",
+    "/guides/broadband-router",
+    "/guides/game-consoles"
+  ],
+  "checkedOn": "2026-12-08"
+}
