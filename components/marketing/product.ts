@@ -52,7 +52,7 @@ export const FEATURES: Feature[] = [
   { name: "Spot the fakes practice", what: "Short rounds of fictional messages, images and call transcripts. You decide, then see each tell explained.", pillar: "spot", access: "free", status: "planned" },
   { name: "Callback routine, kept current", what: "Code word, trusted numbers and callback rules for each person, updated as people and numbers change.", pillar: "spot", access: "member", status: "planned" },
   { name: "Scam radar for your household", what: "Weekly notices matched to your own devices, apps and people, plus corrections to any guide you used.", pillar: "spot", access: "member", status: "planned" },
-  { name: "Relative view", what: "A simple, large-type view for an older parent: trusted numbers and what to do if something feels wrong.", pillar: "spot", access: "member", status: "planned" },
+  { name: "Relative view", what: "A simple, large-type page for an older parent, on screen or printed for the fridge: what to do if something feels wrong, with space to write trusted numbers by hand.", pillar: "spot", access: "member", status: "now", href: "/library/household" },
 
   // Set up right and live well
   { name: "First-phone plan", what: "Answer a few questions and get a plan on screen at once: what to set up, check and agree, in order.", pillar: "setup", access: "free", status: "now", href: "/start" },
@@ -63,7 +63,7 @@ export const FEATURES: Feature[] = [
   { name: "Next action", what: "One clear thing to do now, with the time it takes, and this week's plan.", pillar: "setup", access: "member", status: "now", href: "/library/household" },
   { name: "Programmes for life events", what: "Step-by-step plans for a new device, a first AI app, starting secondary school, a relative going online, travel and a new console.", pillar: "setup", access: "member", status: "now", href: "/library/programmes" },
   { name: "Quarterly family check-in", what: "Fifteen minutes together: what changed, a recheck, one practice round, one AI-wise conversation.", pillar: "setup", access: "member", status: "now", href: "/library/household" },
-  { name: "Who does what", what: "Tasks shared between the adults, with agreements and a record of decisions.", pillar: "setup", access: "member", status: "planned" },
+  { name: "Who does what", what: "Tasks shared between the adults, with an owner for each and a record of what was done and decided.", pillar: "setup", access: "member", status: "now", href: "/library/household" },
   { name: "Device checks", what: "A browser test, a home-network check and a Mac companion.", pillar: "setup", access: "member", status: "planned" },
   { name: "Sharing between adults", what: "Two or more adults on one plan, with encrypted sync.", pillar: "setup", access: "member", status: "planned" },
 
