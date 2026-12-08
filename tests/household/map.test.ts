@@ -352,3 +352,38 @@ describe("person ids", () => {
     expect(nextPersonId(full)).toBe("p3");
   });
 });
+
+describe("corrections to guides you used", () => {
+  const fix = (page: string, fixedOn: string, action: "corrected" | "withdrawn" = "corrected") => ({
+    id: "COR-001", page, title: "Router guide", action, what: "Step 3 named the wrong menu.", why: "Provider changed it.",
+    reportedOn: fixedOn, confirmedOn: fixedOn, fixedOn,
+  });
+  const home = () => markDone({ ...family(), shared: ["router"] }, "router", 1, "2026-12-07");
+  const router = (corrections: ReturnType<typeof fix>[], day = "2026-12-20") =>
+    buildPlan(home(), day, undefined, corrections).actions.find((a) => a.key === "router")!;
+
+  it("brings a done action back when its guide is corrected after it was done", () => {
+    const a = router([fix("/library/platforms/broadband-router", "2026-12-10")]);
+    expect(a.status).toBe("updated");
+    expect(a.correction).toMatchObject({ id: "COR-001", action: "corrected", fixedOn: "2026-12-10" });
+  });
+
+  it("ignores corrections from before it was done, on the same day, in the future or to other pages", () => {
+    for (const c of [fix("/library/platforms/broadband-router", "2026-12-06"), fix("/library/platforms/broadband-router", "2026-12-07"),
+      fix("/library/platforms/broadband-router", "2026-12-25"), fix("/library/platforms/game-consoles", "2026-12-10")]) {
+      const a = router([c]);
+      expect(a.status, c.fixedOn + c.page).toBe("done");
+      expect(a.correction).toBeUndefined();
+    }
+  });
+
+  it("clears once done again, and still shows when set aside", () => {
+    const corrections = [fix("/library/platforms/broadband-router", "2026-12-10", "withdrawn")];
+    const again = markDone(home(), "router", 1, "2026-12-15");
+    expect(buildPlan(again, "2026-12-20", undefined, corrections).actions.find((a) => a.key === "router")!.status).toBe("done");
+    const later = setLater(home(), "router", "2026-12-27", "2026-12-20");
+    const a = buildPlan(later, "2026-12-20", undefined, corrections).actions.find((x) => x.key === "router")!;
+    expect(a.status).toBe("later");
+    expect(a.correction?.action).toBe("withdrawn");
+  });
+});

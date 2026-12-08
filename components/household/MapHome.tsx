@@ -171,10 +171,14 @@ function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: P
       <h3 className={styles.h3}>{action.title}</h3>
       <span className={styles.small}>
         {action.status === "recheck" && <span className={`${styles.tag} ${styles.tagDue}`}>Time to look again</span>}
-        {action.status === "updated" && <span className={`${styles.tag} ${styles.tagDue}`}>Guidance updated</span>}{" "}
+        {action.status === "updated" && <span className={`${styles.tag} ${styles.tagDue}`}>{action.correction ? (action.correction.action === "withdrawn" ? "Guide withdrawn" : "Guide corrected") : "Guidance updated"}</span>}{" "}
         About {action.minutes} min
       </span>
     </div>
+    {action.correction && <p style={{ margin: 0 }}>
+      <strong>Since you did this, we {action.correction.action === "withdrawn" ? "withdrew" : "corrected"} the guide</strong> ({formatDay(action.correction.fixedOn)}): {action.correction.what}{" "}
+      <NextLink href="/trust/corrections">See every correction</NextLink>
+    </p>}
     <p style={{ margin: 0 }}>{action.why}</p>
     <ol className={styles.steps}>{action.steps.map((s) => <li key={s}>{s}</li>)}</ol>
     {action.link && <p style={{ margin: 0 }}><a href={action.link.href}>{action.link.label}</a></p>}
@@ -218,7 +222,7 @@ function PlanList({ title, items, map, today, save, open }: { title: string; ite
           {a.status === "done" && `· marked done by you on ${formatDay(a.doneOn!)}, look again ${formatDay(a.reviewOn!)}`}
           {a.status === "later" && `· back on ${formatDay(a.laterUntil!)}`}
           {a.status === "recheck" && "· time to look again"}
-          {a.status === "updated" && "· guidance updated since you did it"}
+          {a.status === "updated" && (a.correction ? `· the guide was ${a.correction.action} since you did it` : "· guidance updated since you did it")}
           {a.answer && a.status === "open" && "· answer it on the map"}
           {ownerWords(map, a, viewing)}
         </span>

@@ -7,6 +7,7 @@
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
 import type { ProgrammeId } from "../programmes/catalogue";
+import { getCorrections, type Correction } from "../trust/corrections";
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, type AccountId } from "./catalogue";
 import { addDays, doneMarks, isActionKey, isViewer, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
@@ -38,6 +39,8 @@ export interface PlannedAction extends Action {
   status: Status; doneOn?: string; reviewOn?: string; laterUntil?: string;
   /** The adult who took it on, if anyone has. */
   owner?: PersonId;
+  /** The guide this action links to was corrected or withdrawn after it was done (public correction log, KW166). */
+  correction?: Pick<Correction, "id" | "title" | "action" | "what" | "fixedOn">;
 }
 
 export interface Plan {
@@ -304,7 +307,16 @@ export function allActions(map: HouseholdMap, viewer?: PersonId | null): Action[
 }
 
 /** `actions` is for tests that need a newer guidance version than the live one. */
-export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map)): Plan {
+/** The page a link points at, without any #section or ?query. */
+const pageOf = (href: string) => href.split(/[?#]/)[0];
+
+/**
+ * `actions` is for tests that need a newer guidance version than the live one; `corrections` is the public
+ * correction log (newest first), so a done action whose guide was corrected since comes back as "updated".
+ */
+export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map), corrections: readonly Correction[] = getCorrections()): Plan {
+  const correctionFor = (action: Action, doneOn: string) =>
+    action.link ? corrections.find((c) => c.page === pageOf(action.link!.href) && c.fixedOn > doneOn && c.fixedOn <= today) : undefined;
   const dones = new Map(doneMarks(map).map((d) => [d.key, d]));
   const laters = new Map(laterMarks(map).map((l) => [l.key, l]));
   const owned = new Map(ownerMarks(map).map((o) => [o.key, o.owner]));
@@ -318,10 +330,13 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
     const deferred = later && later.until > today ? later.until : undefined;
     if (done) {
       const reviewOn = addDays(done.day, action.review);
-      const status: Status = done.v < action.v ? "updated" : reviewOn <= today ? "recheck" : "done";
+      const fix = correctionFor(action, done.day);
+      const correction = fix && { id: fix.id, title: fix.title, action: fix.action, what: fix.what, fixedOn: fix.fixedOn };
+      const status: Status = done.v < action.v || correction ? "updated" : reviewOn <= today ? "recheck" : "done";
+      const why = correction ? { correction } : {};
       // "Not this week" on a recheck sets it aside without losing when it was last done.
-      if (status !== "done" && deferred) return { ...action, status: "later", doneOn: done.day, reviewOn, laterUntil: deferred };
-      return { ...action, status, doneOn: done.day, reviewOn };
+      if (status !== "done" && deferred) return { ...action, status: "later", doneOn: done.day, reviewOn, laterUntil: deferred, ...why };
+      return { ...action, status, doneOn: done.day, reviewOn, ...why };
     }
     if (deferred) return { ...action, status: "later", laterUntil: deferred };
     return { ...action, status: "open" };

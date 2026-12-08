@@ -53,7 +53,7 @@ export function CheckIn({ map, plan, today, save, onEdit }: {
           <h3 className={styles.h3}>2. Look again at one thing</h3>
           {again.length ? <>
             <p style={{ margin: 0 }}>These are due another look. Pick one.</p>
-            <ul className={styles.steps}>{again.map((a) => <li key={a.key}>{a.link ? <a href={a.link.href}>{a.title}</a> : a.title}{a.status === "updated" ? " (guidance updated)" : ""}</li>)}</ul>
+            <ul className={styles.steps}>{again.map((a) => <li key={a.key}>{a.link ? <a href={a.link.href}>{a.title}</a> : a.title}{a.status === "updated" ? (a.correction ? ` (guide ${a.correction.action})` : " (guidance updated)") : ""}</li>)}</ul>
           </> : <p style={{ margin: 0 }}>Nothing is due a recheck. Pick any action from this week instead.</p>}
         </li>
         <li className={styles.task}>
