@@ -24,6 +24,6 @@ export default function SamplePage() {
       <p><a href={step.source}>Maker’s instructions</a> · Last checked {step.lastChecked}</p>
     </article>)}
     {plan.laterStages.map(stage => <p key={stage.id}>{stage.title}{stage.date ? `: ${stage.date} (sample date)` : ""}</p>)}
-    <p><PrintButton /></p><p><Link href="/start">Make your own plan</Link>{salesShown() && <> · <Link href="/pricing">See the household membership</Link></>}</p>
+    <p><PrintButton /></p><p><Link href="/start">Make your own plan</Link>{salesShown() && <span data-kw-buy=""> · <Link href="/pricing">See the household membership</Link></span>}</p>
   </div></section></main><SiteFooter /></>;
 }
