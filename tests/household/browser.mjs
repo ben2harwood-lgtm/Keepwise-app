@@ -118,6 +118,7 @@ try {
     const codeword = week.getByRole("article").filter({ has: page.getByRole("heading", { name: "Agree a family code word and the callback rule" }) });
     await codeword.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
     await page.getByRole("region", { name: "Who does what" }).getByText("Partner: Agree a family code word and the callback rule").waitFor();
+    await page.getByRole("region", { name: "Who does what" }).getByRole("link", { name: "Share the plan with another adult" }).waitFor();
     await codeword.getByRole("button", { name: "Mark done" }).click();
     await page.getByRole("region", { name: "Your whole plan" }).getByText("Done", { exact: true }).waitFor();
     // The household record lists what was marked and decided, and says it isn't something KeepWise checked.

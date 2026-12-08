@@ -1,4 +1,5 @@
 "use client";
+import NextLink from "next/link";
 import React from "react";
 import { actionName, type Plan } from "../../lib/household/plan";
 import { logEntries, owners, type HouseholdMap, type LogEntry, type Person } from "../../lib/household/state";
@@ -18,6 +19,7 @@ export function WhoDoesWhat({ map, plan }: { map: HouseholdMap; plan: Plan }) {
   return <section className={styles.glass} aria-labelledby="who-does-what">
     <h2 id="who-does-what" className={styles.h2}>Who does what</h2>
     <p className={styles.muted}>Agree who takes each action, then pick their name on it. Everyone can still see the whole plan.</p>
+    <p className={styles.small}><NextLink href="/library/household/sharing">Share the plan with another adult</NextLink></p>
     <ul className={styles.list}>
       {team.map((person) => {
         const mine = open.filter((a) => a.owner === person.id);
