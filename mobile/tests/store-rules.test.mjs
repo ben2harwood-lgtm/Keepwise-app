@@ -95,3 +95,10 @@ test("iOS share hand-over: capped before writing, file in Caches, out of backups
   assert.match(inbox, /completeFileProtection/);
   assert.doesNotMatch(inbox, /UserDefaults/);
 });
+
+test("the share extension's Info.plist names its bundle (Xcode refuses to embed it otherwise)", () => {
+  const plist = read("ios/App/CheckThis/Info.plist");
+  for (const key of ["CFBundleIdentifier", "CFBundleExecutable", "CFBundlePackageType", "NSExtensionPointIdentifier"]) {
+    assert.match(plist, new RegExp(`<key>${key}</key>`), key);
+  }
+});
