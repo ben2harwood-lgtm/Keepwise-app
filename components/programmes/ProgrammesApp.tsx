@@ -64,14 +64,15 @@ export function ProgrammesApp({ baseSchema }: { baseSchema: MemberSchema }) {
     return saved && changed;
   }
 
-  if (!ready) return <div className={styles.root} aria-busy="true"><p className={styles.lede}>Guided plans for the moments that change a household’s setup, from the week before to a month after.</p></div>;
+  const lede = <p className={styles.lede}>Guided plans for the moments that change a household’s setup, from the week before to a month after. Kept in this browser only. Nothing here is sent to KeepWise.</p>;
 
-  if (!map) return <div className={styles.root}>
-    <p className={styles.lede}>Guided plans for the moments that change a household’s setup, from the week before to a month after.</p>
-    <section className={styles.glass} aria-labelledby="map-first">
-      <h2 id="map-first" className={styles.h2}>Start with your household map</h2>
+  // Until the browser record is read, hold the space the no-map panel takes so the page does not jump.
+  if (!ready || !map) return <div className={styles.root} aria-busy={!ready}>
+    {lede}
+    <section className={styles.glass} aria-labelledby={ready ? "map-first" : undefined} aria-hidden={!ready || undefined} style={ready ? undefined : { visibility: "hidden" }}>
+      <h2 id={ready ? "map-first" : undefined} className={styles.h2}>Start with your household map</h2>
       <p>Programmes are worked out from who is in your household and what they use. It takes about three minutes.</p>
-      <p><a className="button button-primary" href="/library/household">Make your household map</a></p>
+      <p><a className="button button-primary" href="/library/household" tabIndex={ready ? undefined : -1}>Make your household map</a></p>
     </section>
     <p role="status" aria-live="polite" className={styles.small}>{message}</p>
   </div>;
@@ -82,7 +83,7 @@ export function ProgrammesApp({ baseSchema }: { baseSchema: MemberSchema }) {
   const focus = person && map.people.find(({ id }) => id === person);
 
   return <div className={styles.root} data-programmes>
-    <p className={styles.lede}>Guided plans for the moments that change a household’s setup, from the week before to a month after. Kept in this browser only. Nothing here is sent to KeepWise.</p>
+    {lede}
     {started && <p className={styles.celebrate} role="status">Started. The first steps are below.</p>}
     {refused && <p role="status">{`You have ${MAX_RUNS} programmes kept. Remove a finished one, or finish one that’s running, to start another.`}</p>}
 
