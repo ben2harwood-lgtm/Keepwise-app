@@ -1,4 +1,5 @@
 "use client";
+import NextLink from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import {
   ACCOUNTS, AGE_BANDS, AGE_BAND_LABELS, AI_TOOLS, APPS, APP_LABELS, DEVICES, RELATIONS, RELATIONS_FOR, SHARED, keys,
@@ -177,6 +178,9 @@ function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: P
     <p style={{ margin: 0 }}>{action.why}</p>
     <ol className={styles.steps}>{action.steps.map((s) => <li key={s}>{s}</li>)}</ol>
     {action.link && <p style={{ margin: 0 }}><a href={action.link.href}>{action.link.label}</a></p>}
+    {action.programme && <p className={styles.noPrint} style={{ margin: 0 }}>
+      <NextLink href={`/library/programmes?person=${action.people[0]}`}>Or follow it step by step in Programmes</NextLink>
+    </p>}
     <div className={`${styles.row} ${styles.noPrint}`}>
       {owners(map).length > 1 && <OwnerSelect map={map} action={action} today={today} save={save} />}
       {person ? <AnswerSelect map={map} person={person} field={action.answer!.field} save={save} />
@@ -276,6 +280,9 @@ function PersonCard({ map, person, open, editing, onEdit, save, today }: {
     </div>}
     <div className={`${styles.row} ${styles.noPrint}`}>
       <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={editing} onClick={onEdit}>{editing ? "Done editing" : viewing.me(person) ? "Edit your details" : `Edit ${label}`}</button>
+      {!editing && <NextLink className={styles.small} href={`/library/programmes?person=${person.id}`}>
+        Start a programme{viewing.me(person) ? "" : <span className="visually-hidden"> for {label}</span>}
+      </NextLink>}
       {editing && person.role !== "you" && !viewing.me(person) && <button type="button" className={`button button-secondary ${styles.button}`}
         onClick={() => save(removePerson(map, person.id))}>Remove from the map</button>}
     </div>

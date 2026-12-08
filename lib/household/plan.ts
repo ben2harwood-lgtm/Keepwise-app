@@ -6,6 +6,7 @@
  * its guidance changes (its version goes up), so the plan keeps itself current. Copy rules: calm, specific,
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
+import type { ProgrammeId } from "../programmes/catalogue";
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, type AccountId } from "./catalogue";
 import { addDays, doneMarks, isActionKey, isViewer, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
@@ -28,6 +29,8 @@ export interface Action {
   link?: { href: string; label: string };
   /** Answer actions are finished by choosing an answer on the map, not by marking them done. */
   answer?: { person: PersonId; field: AnswerField };
+  /** A step-by-step programme that covers the same ground (Team 11, /library/programmes). */
+  programme?: ProgrammeId;
 }
 
 export type Status = "open" | "later" | "done" | "recheck" | "updated";
@@ -119,7 +122,7 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
 
   if (person.role === "older") {
     if (person.devices.some((d) => d === "landline" || d === "basic-phone" || PHONES.includes(d))) actions.push({
-      key: `calls:${person.id}`, v: 1, pillar: "spot", people, weight: 76, review: 180, minutes: 15,
+      key: `calls:${person.id}`, programme: "relative-online", v: 1, pillar: "spot", people, weight: 76, review: 180, minutes: 15,
       title: `Talk ${label} through calls that claim to be family`,
       why: "A voice can now be copied from a short clip. A family code word and a callback make a copied voice easy to check.",
       steps: [
@@ -150,7 +153,7 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
       link: { href: "/family-pact", label: "Start the pact" },
     });
     if (hasAi) actions.push({
-      key: `ai:${person.id}`, v: 1, pillar: "grow", people, weight: 66, review: 180, minutes: 15,
+      key: `ai:${person.id}`, programme: "first-ai-app", v: 1, pillar: "grow", people, weight: 66, review: 180, minutes: 15,
       title: `Look at ${label}’s AI tools together`,
       why: "Seeing how they use it tells you more than any setting.",
       steps: [
@@ -168,7 +171,7 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
       link: { href: "/guides/ai-and-schoolwork", label: "Open the AI and schoolwork guide" },
     });
     if (person.devices.some((d) => PHONES.includes(d))) actions.push({
-      key: `phone:${person.id}`, v: 1, pillar: "setup", people, weight: 70, review: 120, minutes: 30,
+      key: `phone:${person.id}`, programme: "new-device", v: 1, pillar: "setup", people, weight: 70, review: 120, minutes: 30,
       title: `Run the phone settings check with ${label}`,
       why: "Settings can change after updates. A check with them there takes half an hour.",
       steps: ["Open the walkthrough with the phone in hand.", "Go through each setting together, ticking as you go."],
@@ -176,7 +179,7 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     });
     const tablet = person.devices.find((d) => d === "ipad" || d === "android-tablet");
     if (tablet && !person.devices.some((d) => PHONES.includes(d))) actions.push({
-      key: `tablet:${person.id}`, v: 1, pillar: "setup", people, weight: 56, review: 180, minutes: 20,
+      key: `tablet:${person.id}`, programme: "new-device", v: 1, pillar: "setup", people, weight: 56, review: 180, minutes: 20,
       title: `Check the ${DEVICES[tablet]} settings with ${label}`,
       why: "A tablet uses the same family controls as a phone.",
       steps: ["Open the guide with the tablet in hand.", "Check content limits, purchases and who can contact them."],
@@ -185,14 +188,14 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
         : { href: "/library/platforms/google-family-link", label: "Open the Family Link guide" },
     });
     if (person.devices.some((d) => CONSOLES.includes(d))) actions.push({
-      key: `console:${person.id}`, v: 1, pillar: "setup", people, weight: 46, review: 180, minutes: 15,
+      key: `console:${person.id}`, programme: "new-console", v: 1, pillar: "setup", people, weight: 46, review: 180, minutes: 15,
       title: `Check ${label}’s console settings`,
       why: "Consoles have their own chat, purchase and play-time settings, separate from the phone.",
       steps: ["Open the guide next to the console.", "Check chat, spending and friend requests."],
       link: { href: "/library/platforms/game-consoles", label: "Open the game consoles guide" },
     });
     if (person.devices.includes("school-device")) actions.push({
-      key: `schooldev:${person.id}`, v: 1, pillar: "setup", people, weight: 30, review: 365, minutes: 10,
+      key: `schooldev:${person.id}`, ...(person.ageBand === "5-10" || person.ageBand === "11-12" ? { programme: "secondary-school" as const } : {}), v: 1, pillar: "setup", people, weight: 30, review: 365, minutes: 10,
       title: `Understand ${label}’s school device`,
       why: "The school manages it, so some settings are theirs, not yours.",
       steps: ["Read what the school can and can’t see.", "Agree when it’s used at home."],
@@ -211,7 +214,7 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     }
   } else if (person.ai.length > 0) {
     actions.push({
-      key: `aiadult:${person.id}`, v: 1, pillar: "grow", people, weight: 32, review: 365, minutes: 5,
+      key: `aiadult:${person.id}`, programme: "first-ai-app", v: 1, pillar: "grow", people, weight: 32, review: 365, minutes: 5,
       title: you ? "Decide what you never paste into an AI tool" : `Agree with ${label} what never goes into an AI tool`,
       why: "Chat tools can keep what you type. Some things are better kept out.",
       steps: ["Bank details, passwords and codes stay out.", "So do other people’s personal details and photos of children."],

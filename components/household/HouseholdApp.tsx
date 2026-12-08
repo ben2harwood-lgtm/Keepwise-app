@@ -8,8 +8,8 @@ import { sliceReaders } from "../../features/_shell/generated-state";
 import { todayLocal } from "../../lib/first-phone/progress";
 import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
-import { allActions } from "../../lib/household/plan";
-import { MARKS_SLICE, SLICE, joinHousehold, prune, readHouseholdMap, readHouseholdMarks, splitHousehold, type HouseholdMap } from "../../lib/household/state";
+import { MARKS_SLICE, SLICE, joinHousehold, readHouseholdMap, readHouseholdMarks, type HouseholdMap } from "../../lib/household/state";
+import { storeHousehold } from "../../lib/household/store";
 import { FirstRun } from "./FirstRun";
 import { MapHome } from "./MapHome";
 import styles from "./household.module.css";
@@ -26,15 +26,7 @@ export function HouseholdApp({ baseSchema }: { baseSchema: MemberSchema }) {
   function save(next: HouseholdMap | null): boolean {
     return update((member) => {
       if (member.version !== 2) return member;
-      const slices = { ...member.slices };
-      if (next) {
-        const [map, marks] = splitHousehold(prune(next, new Set(allActions(next).map(({ key }) => key))));
-        slices[SLICE] = map;
-        if (Object.keys(marks.marks).length) slices[MARKS_SLICE] = marks; else delete slices[MARKS_SLICE];
-      } else {
-        delete slices[SLICE];
-        delete slices[MARKS_SLICE];
-      }
+      const slices = storeHousehold(member.slices, next);
       return { ...member, slices };
     });
   }
