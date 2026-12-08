@@ -18,6 +18,6 @@ describe("privacy notice: household sharing", () => {
     const html = renderToStaticMarkup(<Page />);
     expect(html).toContain('id="household-sharing"');
     for (const words of ["we cannot read it", "public key", "24 hours", "partly hidden", "deleting your account removes those browsers",
-      "a household with no browsers left is deleted"]) expect(html).toContain(words);
+      "no approved browsers left is deleted", "before anyone approves you", "removing an adult"]) expect(html).toContain(words);
   });
 });

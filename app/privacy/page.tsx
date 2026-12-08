@@ -39,15 +39,15 @@ export default function PrivacyPage() {
             </section>
             {syncLive() && <section id="household-sharing">
               <h2>If you share your household plan.</h2>
-              <p>Sharing is optional. If you share your plan with other adults in your household, the plan is the one thing that leaves your device. It is locked on your device before it is sent, so we cannot read it, and it is padded to a fixed size so its length gives nothing away. We store:</p>
+              <p>Sharing is optional. If you share your plan with other adults in your household, only the plan, locked on your device, and the keys needed to share it are sent. Because it is locked before it is sent, we cannot read it, and it is padded to a fixed size so its length gives nothing away. We store:</p>
               <ul>
-                <li>the locked household plan, and numbers that say which version and which key it uses;</li>
+                <li>the locked household plan, numbers that say which version and which key it uses, and a check that links each new household key to the one before it (a locked fingerprint, not the key);</li>
                 <li>for each browser that joins: its public key, the household key locked so that only that browser can open it, whether it is waiting or approved, the date it was added, and which account it belongs to;</li>
                 <li>if you make one, a recovery copy of the household key, locked with your printed recovery code, and a check value for that code. We cannot open either;</li>
                 <li>invitations, kept only as a scrambled code that stops working after 24 hours;</li>
                 <li>a count of your recent sharing requests, to stop misuse.</li>
               </ul>
-              <p>The other adults in your household see your email address partly hidden (its first letter and the part after the @), and each browser's join date and short code. Your browser keeps its own key and the last copy it shared, in this site's storage on your device. We hold this to give you the sharing you asked for (contract). Leaving the household, removing a browser or deleting your account removes those browsers at once, and a household with no browsers left is deleted. Other adults keep the copy already on their own devices.</p>
+              <p>The other adults in your household see your email address partly hidden (its first letter and the part after the @), and each browser's join date and short code. They see these from the moment you ask to join, before anyone approves you. Your browser keeps its own key, the last copy it shared and which person on the household map you are, in this site's storage on your device. We hold this to give you the sharing you asked for (contract). Leaving the household, removing a browser, removing an adult or deleting your account removes those browsers at once. A household with no approved browsers left is deleted, along with any browsers still waiting to join. Other adults keep the copy already on their own devices.</p>
             </section>}
             <section>
               <h2>What we never collect about a child.</h2>
