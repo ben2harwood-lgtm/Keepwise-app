@@ -142,7 +142,7 @@ export function FirstPhonePlanView({
         ) : notice ? (
           notice
         ) : (
-          <BuyBox withFree={false} sales={sales} />
+          <div data-kw-buy=""><BuyBox withFree={false} sales={sales} /></div>
         )}
       </section>
 
