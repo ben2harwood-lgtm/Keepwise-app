@@ -27,6 +27,6 @@ export default function ChecklistPage() {
     <p>If the phone arrives next week, pick one thing you can do now.</p>
     {sections.map(section => <section key={section.title}><h2>{section.title}</h2><ol>{section.items.map(item => <li key={item}>{item}</li>)}</ol></section>)}
     <p><PrintButton /></p><p><Link href="/sample">Try a fictional sample plan</Link> or <Link href="/start">make your own plan</Link>.</p>
-    {salesShown() && <p><Link href="/pricing">See the household membership</Link></p>}
+    {salesShown() && <p data-kw-buy=""><Link href="/pricing">See the household membership</Link></p>}
   </div></section></main><SiteFooter /></>;
 }

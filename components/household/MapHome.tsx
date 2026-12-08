@@ -9,6 +9,7 @@ import {
   addDays, addPerson, confirmBand, markDone, nextPersonId, personLabel, removePerson, setLater, toggleIn, undoDone, updatePerson,
   type HouseholdMap, type Link, type Person,
 } from "../../lib/household/state";
+import { CheckIn } from "./CheckIn";
 import { Chips, formatDay } from "./parts";
 import styles from "./household.module.css";
 
@@ -57,6 +58,11 @@ export function MapHome({ map, today, justMade, save }: { map: HouseholdMap; tod
           <ActionCard map={map} action={action} today={today} save={(next) => act(action, next)} />
         </li>)}</ol>}
     </section>
+
+    <CheckIn map={map} plan={plan} today={today} save={save} onEdit={(id) => {
+      setEditing(id);
+      requestAnimationFrame(() => document.getElementById("the-map")?.scrollIntoView());
+    }} />
 
     <section aria-labelledby="the-map">
       <h2 id="the-map" className={styles.h2}>The map</h2>

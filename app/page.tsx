@@ -65,7 +65,7 @@ const pillars: { n: string; title: string; body: string; items: [string, Status]
     n: "02",
     title: "Set up right and live well",
     body: "Each person, device, app, game and AI tool set up with care and rechecked on a schedule, with healthy habits around screens, sleep and privacy.",
-    items: [["First-phone plan", "now"], ["Step-by-step set-up for iPhone and Android", "now"], ["Household map", "now"], ["Quarterly family check-in", "planned"]],
+    items: [["First-phone plan", "now"], ["Step-by-step set-up for iPhone and Android", "now"], ["Household map", "now"], ["Quarterly family check-in", "now"]],
   },
   {
     n: "03",
@@ -345,7 +345,7 @@ export default function HomePage() {
 
         {/* 8. Price (hidden on the free-only R0 site) */}
         {sales && (
-          <section className="kw-home-section" aria-labelledby="kw-price-title">
+          <section className="kw-home-section" aria-labelledby="kw-price-title" data-kw-buy>
             <div className="container narrow">
               <div className="kw-glass kw-home-price">
                 <h2 id="kw-price-title" className="kw-home-h2">The price</h2>
