@@ -1,0 +1,26 @@
+{
+  "slug": "code-word-never-replaces-the-callback",
+  "order": 2,
+  "advice": "Agree a family code word, but never let it replace the callback",
+  "answer": "A word only your family knows gives you a quick question to ask when a call sounds like someone you love. It's a check, not a pass: a word can be overheard, guessed or shared. If anything about the call is wrong, hang up and call back on the number you already have, even if the caller knows the word.",
+  "label": "expert",
+  "labelNote": "Recommended by the FBI for AI voice scams. We found no study of how well family code words work in practice.",
+  "evidence": [
+    {
+      "title": "Criminals use generative AI to facilitate financial fraud (alert I-120324-PSA)",
+      "publisher": "FBI Internet Crime Complaint Center",
+      "year": "2024",
+      "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+      "finding": "Advises families to create a secret word or phrase to verify each other's identity, alongside hanging up and calling back."
+    }
+  ],
+  "unknowns": [
+    "No study yet measures how often a code word stops a cloned-voice scam.",
+    "How long a code word stays private once a family has used it."
+  ],
+  "usedIn": [
+    "/code-word",
+    "/family-pact"
+  ],
+  "checkedOn": "2026-12-07"
+}
