@@ -272,6 +272,35 @@ describe("KW-S2 auto-renewing membership access", () => {
     const ended = (await resolveAdultSession(token(), withWindow("2025-10-01T00:00:00Z", "2026-10-30T00:00:00Z"), NOW)).user!;
     expect(ended.isCurrent).toBe(false); expect(hasLibraryAccess(ended)).toBe(false);
   });
+  it("an adult with no membership of their own uses the household's window, marked as shared", async () => {
+    const { hasLibraryAccess } = await import("../lib/access");
+    const deps = io();
+    vi.mocked(deps.accessRows).mockResolvedValue({ purchases: [], subscriptions: [], membership: null,
+      household: { access_starts: "2026-10-01T00:00:00Z", access_ends: "2027-10-01T00:00:00Z" } });
+    const user = (await resolveAdultSession(token(), deps, NOW)).user!;
+    expect(user).toMatchObject({ hasPaidPurchase: true, isCurrent: true, viaHousehold: true, accessEndsAt: "2027-10-01T00:00:00.000Z" });
+    expect(hasLibraryAccess(user)).toBe(true);
+  });
+  it("an adult's own window, even an ended one, always wins over the household's", async () => {
+    const { hasLibraryAccess } = await import("../lib/access");
+    const deps = io();
+    vi.mocked(deps.accessRows).mockResolvedValue({ purchases: [], subscriptions: [],
+      membership: { access_starts: "2025-10-01T00:00:00Z", access_ends: "2026-10-30T00:00:00Z" },
+      household: { access_starts: "2026-10-01T00:00:00Z", access_ends: "2027-10-01T00:00:00Z" } });
+    const user = (await resolveAdultSession(token(), deps, NOW)).user!;
+    expect(user.viaHousehold).toBeUndefined(); expect(hasLibraryAccess(user)).toBe(false);
+  });
+  it("an ended household window gives no access, and an unreadable one is ignored", async () => {
+    const { hasLibraryAccess } = await import("../lib/access");
+    const at = (household: { access_starts: string; access_ends: string }) => {
+      const deps = io(); vi.mocked(deps.accessRows).mockResolvedValue({ purchases: [], subscriptions: [], membership: null, household });
+      return resolveAdultSession(token(), deps, NOW);
+    };
+    const ended = (await at({ access_starts: "2025-10-01T00:00:00Z", access_ends: "2026-10-30T00:00:00Z" })).user!;
+    expect(hasLibraryAccess(ended)).toBe(false);
+    const junk = (await at({ access_starts: "nope", access_ends: "2027-10-01T00:00:00Z" })).user!;
+    expect(junk.hasPaidPurchase).toBe(false); expect(junk.viaHousehold).toBeUndefined();
+  });
   it("an unreadable window is ignored rather than trusted", async () => {
     const user = (await resolveAdultSession(token(), withWindow("not a date", "2027-10-01T00:00:00Z"), NOW)).user!;
     expect(user.hasPaidPurchase).toBe(false);

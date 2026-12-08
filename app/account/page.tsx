@@ -88,7 +88,12 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const local = Boolean(localBillingUrl());
   const endsAt = session.user.accessEndsAt;
   let accessNote: string | null = null;
-  if (session.user.hasPaidPurchase && !membership) {
+  if (session.user.viaHousehold) {
+    // Shared through the household: the paying adult's renewal, cancel and refund controls are theirs alone.
+    accessNote = endsAt && accessOpen(endsAt)
+      ? `Your library access comes from a membership in your household. It runs until ${endDateWords(endsAt)} unless that membership ends sooner. Leaving the household ends it.`
+      : "Your library access came from a membership in your household, and it has ended.";
+  } else if (session.user.hasPaidPurchase && !membership) {
     if (endsAt == null) accessNote = "Your library access has no set end date.";
     // The session uses the Unix epoch to deny access when the payment time cannot be read.
     else if (!(Date.parse(endsAt) > 0)) accessNote = "We could not confirm the end date for your library access.";
@@ -102,7 +107,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {(unavailable || searchParams?.result === "held") && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
     <p><Link href="/library">Open your membership</Link></p>
     {membership && <Membership sub={membership} />}
-    {!unavailable && !membership && purchases.length === 0 && <p>No purchase is recorded.<span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span></p>}
+    {!unavailable && !membership && purchases.length === 0 && !session.user.viaHousehold && <p>No purchase is recorded.<span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span></p>}
     {await Promise.all(purchases.map(async purchase => {
       let status = purchase.refunded ? "confirmed" : "none";
       let refundUnavailable = false;

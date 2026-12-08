@@ -25,6 +25,8 @@ export interface AccessUser {
   accessEndsAt?: string | null;
   /** KW-S2: when an auto-renewing membership's access opens (founding: 18 Jan 2027). Absent: already open. */
   accessStartsAt?: string | null;
+  /** KW-S2: access comes from another adult's membership in the same approved sync household, not their own. */
+  viaHousehold?: boolean;
 }
 
 /** Access has started: no start time, or the start is not in the future. */

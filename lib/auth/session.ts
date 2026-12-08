@@ -21,7 +21,9 @@ export interface SessionIo {
   findAdult(subject: string): Promise<AdultIdentity | null>;
   accessRows(userId: string): Promise<{ purchases: PurchaseAccessRow[]; subscriptions: SubscriptionAccessRow[]; renewals?: RenewalAccessRow[];
     /** KW-S2: the auto-renewing membership's access window (kws_access_window), when one exists. */
-    membership?: { access_starts: string; access_ends: string } | null }>;
+    membership?: { access_starts: string; access_ends: string } | null;
+    /** The whole-household window (kws_household_window): another adult's membership, shared through an approved sync household. */
+    household?: { access_starts: string; access_ends: string } | null }>;
 }
 export interface IdentityStore {
   find(subject: string): Promise<AdultIdentity | null>;
@@ -136,12 +138,19 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
         s.current_period_end !== null && Date.parse(s.current_period_end) > now));
     // KW-S2: an auto-renewing membership carries its own window: open from access_starts (18 Jan 2027
     // for founding) to the latest unrefunded paid period, closed on refund or end. It takes precedence.
-    const window = rows.membership;
-    if (window && Number.isFinite(Date.parse(window.access_starts)) && Number.isFinite(Date.parse(window.access_ends))) {
+    const valid = (w: { access_starts: string; access_ends: string } | null | undefined) =>
+      !!w && Number.isFinite(Date.parse(w.access_starts)) && Number.isFinite(Date.parse(w.access_ends));
+    const own = valid(rows.membership) ? rows.membership! : null;
+    // The membership covers the whole household: with no window or purchase of their own, an adult in a member's
+    // approved sync household uses that member's window (an own window, even an ended one, always comes first).
+    const shared = !own && !hasPaidPurchase && valid(rows.household) ? rows.household! : null;
+    const window = own ?? shared;
+    if (window) {
       const open = Date.parse(window.access_starts) <= now && Date.parse(window.access_ends) > now;
       return { status: "authenticated", expiresAt: expiry, user: {
         id: adult.id, email: verified.email, isAdmin: adult.is_admin === true, hasPaidPurchase: true, isCurrent: open,
         accessStartsAt: new Date(window.access_starts).toISOString(), accessEndsAt: new Date(window.access_ends).toISOString(),
+        ...(shared ? { viaHousehold: true } : {}),
       } };
     }
     return { status: "authenticated", expiresAt: expiry, user: {
@@ -165,16 +174,21 @@ export async function getAdultSession(): Promise<AdultSession> {
       findAdult: store.find,
       async accessRows(userId) {
         const ends = membershipAccessDays() !== null;
-        const [purchases, subscriptions, renewals, membership] = await Promise.all([
+        const [purchases, subscriptions, renewals, membership, household] = await Promise.all([
           db.from("purchases").select(ends ? "user_id,tier,status,updates_until,purchased_at" : "user_id,tier,status,updates_until").eq("user_id", userId).eq("tier", "system").eq("status", "paid"),
           db.from("subscriptions").select("user_id,status,current_period_end").eq("user_id", userId),
           ends ? db.from("billing_intents").select("user_id,paid_at,refunded").eq("user_id", userId).eq("tier", "stay-current") : null,
           db.rpc("kws_access_window", { adult: userId }),
+          db.rpc("kws_household_window", { adult: userId }),
         ]);
         if (purchases.error || subscriptions.error || renewals?.error || membership.error) throw new Error("access_unavailable");
         const windowRows = (membership.data ?? []) as { access_starts: string; access_ends: string }[];
+        // Sync is a separate migration: if the household function is missing or fails, the adult simply has no
+        // household window (their own access is unaffected).
+        const householdRows = household.error ? [] : (household.data ?? []) as { access_starts: string; access_ends: string }[];
         return { purchases: (purchases.data ?? []) as unknown as PurchaseAccessRow[], subscriptions: subscriptions.data ?? [],
-          ...(renewals ? { renewals: (renewals.data ?? []) as RenewalAccessRow[] } : {}), membership: windowRows[0] ?? null };
+          ...(renewals ? { renewals: (renewals.data ?? []) as RenewalAccessRow[] } : {}), membership: windowRows[0] ?? null,
+          household: householdRows[0] ?? null };
       },
     });
   } catch { return { status: "unavailable", user: null }; }
