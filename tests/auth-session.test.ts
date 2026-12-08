@@ -278,17 +278,27 @@ describe("KW-S2 auto-renewing membership access", () => {
     vi.mocked(deps.accessRows).mockResolvedValue({ purchases: [], subscriptions: [], membership: null,
       household: { access_starts: "2026-10-01T00:00:00Z", access_ends: "2027-10-01T00:00:00Z" } });
     const user = (await resolveAdultSession(token(), deps, NOW)).user!;
-    expect(user).toMatchObject({ hasPaidPurchase: true, isCurrent: true, viaHousehold: true, accessEndsAt: "2027-10-01T00:00:00.000Z" });
+    // Not their own payment: they can still buy, and are never told to renew someone else's membership.
+    expect(user).toMatchObject({ hasPaidPurchase: false, isCurrent: true, viaHousehold: true, accessEndsAt: "2027-10-01T00:00:00.000Z" });
     expect(hasLibraryAccess(user)).toBe(true);
+    const { purchaseStanding } = await import("../lib/billing/standing");
+    expect(await purchaseStanding(user, null)).toBe("none");
   });
-  it("an adult's own window, even an ended one, always wins over the household's", async () => {
+  it("an open household window covers an adult whose own membership ended; an open own window always wins", async () => {
     const { hasLibraryAccess } = await import("../lib/access");
-    const deps = io();
-    vi.mocked(deps.accessRows).mockResolvedValue({ purchases: [], subscriptions: [],
-      membership: { access_starts: "2025-10-01T00:00:00Z", access_ends: "2026-10-30T00:00:00Z" },
-      household: { access_starts: "2026-10-01T00:00:00Z", access_ends: "2027-10-01T00:00:00Z" } });
-    const user = (await resolveAdultSession(token(), deps, NOW)).user!;
-    expect(user.viaHousehold).toBeUndefined(); expect(hasLibraryAccess(user)).toBe(false);
+    const at = (membership: { access_starts: string; access_ends: string }, household: { access_starts: string; access_ends: string }) => {
+      const deps = io(); vi.mocked(deps.accessRows).mockResolvedValue({ purchases: [], subscriptions: [], membership, household });
+      return resolveAdultSession(token(), deps, NOW);
+    };
+    const ended = { access_starts: "2025-10-01T00:00:00Z", access_ends: "2026-10-30T00:00:00Z" };
+    const open = { access_starts: "2026-10-01T00:00:00Z", access_ends: "2027-10-01T00:00:00Z" };
+    const covered = (await at(ended, open)).user!;
+    expect(covered).toMatchObject({ viaHousehold: true, hasPaidPurchase: true }); expect(hasLibraryAccess(covered)).toBe(true);
+    const ownOpen = (await at({ access_starts: "2026-09-01T00:00:00Z", access_ends: "2027-11-01T00:00:00Z" }, open)).user!;
+    expect(ownOpen.viaHousehold).toBeUndefined(); expect(ownOpen.accessEndsAt).toBe("2027-11-01T00:00:00.000Z");
+    // Both ended: the adult sees their own standing, not the household's.
+    const bothEnded = (await at(ended, { access_starts: "2025-01-01T00:00:00Z", access_ends: "2026-01-01T00:00:00Z" })).user!;
+    expect(bothEnded.viaHousehold).toBeUndefined(); expect(hasLibraryAccess(bothEnded)).toBe(false);
   });
   it("an ended household window gives no access, and an unreadable one is ignored", async () => {
     const { hasLibraryAccess } = await import("../lib/access");

@@ -140,15 +140,25 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
     // for founding) to the latest unrefunded paid period, closed on refund or end. It takes precedence.
     const valid = (w: { access_starts: string; access_ends: string } | null | undefined) =>
       !!w && Number.isFinite(Date.parse(w.access_starts)) && Number.isFinite(Date.parse(w.access_ends));
+    const isOpen = (w: { access_starts: string; access_ends: string }) => Date.parse(w.access_starts) <= now && Date.parse(w.access_ends) > now;
     const own = valid(rows.membership) ? rows.membership! : null;
-    // The membership covers the whole household: with no window or purchase of their own, an adult in a member's
-    // approved sync household uses that member's window (an own window, even an ended one, always comes first).
-    const shared = !own && !hasPaidPurchase && valid(rows.household) ? rows.household! : null;
-    const window = own ?? shared;
+    const household = valid(rows.household) ? rows.household! : null;
+    // A one-off purchase of their own that is still open (no own window): it keeps its own rules below.
+    const ownPurchaseOpen = !own && hasPaidPurchase && accessOpen(accessEndsAt, now);
+    // The membership covers the whole household. An open own window always wins; otherwise an OPEN household window
+    // (another adult's membership, shared through an approved sync household) is used; otherwise the adult's own
+    // window, even an ended one, so they see their own standing; a household window that has not opened or has
+    // ended is shown only to an adult with nothing of their own.
+    let window: { access_starts: string; access_ends: string } | null = null; let shared = false;
+    if (own && isOpen(own)) window = own;
+    else if (household && isOpen(household) && !ownPurchaseOpen) { window = household; shared = true; }
+    else if (own) window = own;
+    else if (household && !hasPaidPurchase) { window = household; shared = true; }
     if (window) {
-      const open = Date.parse(window.access_starts) <= now && Date.parse(window.access_ends) > now;
       return { status: "authenticated", expiresAt: expiry, user: {
-        id: adult.id, email: verified.email, isAdmin: adult.is_admin === true, hasPaidPurchase: true, isCurrent: open,
+        id: adult.id, email: verified.email, isAdmin: adult.is_admin === true,
+        // Paid means THEIR OWN payment: a household member who never paid can still buy, and is never told to renew.
+        hasPaidPurchase: shared ? Boolean(own) || hasPaidPurchase : true, isCurrent: isOpen(window),
         accessStartsAt: new Date(window.access_starts).toISOString(), accessEndsAt: new Date(window.access_ends).toISOString(),
         ...(shared ? { viaHousehold: true } : {}),
       } };
@@ -183,9 +193,11 @@ export async function getAdultSession(): Promise<AdultSession> {
         ]);
         if (purchases.error || subscriptions.error || renewals?.error || membership.error) throw new Error("access_unavailable");
         const windowRows = (membership.data ?? []) as { access_starts: string; access_ends: string }[];
-        // Sync is a separate migration: if the household function is missing or fails, the adult simply has no
-        // household window (their own access is unaffected).
-        const householdRows = household.error ? [] : (household.data ?? []) as { access_starts: string; access_ends: string }[];
+        // Sync is a separate migration: only a missing household function means "no household window". Any other
+        // failure makes the session unavailable rather than quietly locking a household member out.
+        const missing = household.error && ["PGRST202", "42883"].includes(String(household.error.code ?? ""));
+        if (household.error && !missing) throw new Error("access_unavailable");
+        const householdRows = missing ? [] : (household.data ?? []) as { access_starts: string; access_ends: string }[];
         return { purchases: (purchases.data ?? []) as unknown as PurchaseAccessRow[], subscriptions: subscriptions.data ?? [],
           ...(renewals ? { renewals: (renewals.data ?? []) as RenewalAccessRow[] } : {}), membership: windowRows[0] ?? null,
           household: householdRows[0] ?? null };

@@ -11,12 +11,14 @@ begin;
 create function kws_household_window(adult uuid) returns table(access_starts timestamptz, access_ends timestamptz)
 language sql stable security definer set search_path = public, pg_temp as $$
   select w.access_starts, w.access_ends
-  from sync_devices mine
-  join sync_devices theirs on theirs.household_id = mine.household_id and theirs.status = 'active'
-    and theirs.user_id <> adult
-  cross join lateral kws_access_window(theirs.user_id) w
-  where mine.user_id = adult and mine.status = 'active'
-  order by w.access_ends desc, w.access_starts asc
+  from (select distinct theirs.user_id
+        from sync_devices mine
+        join sync_devices theirs on theirs.household_id = mine.household_id and theirs.status = 'active'
+          and theirs.user_id <> adult
+        where mine.user_id = adult and mine.status = 'active') co
+  cross join lateral kws_access_window(co.user_id) w
+  -- An open window first (so a founding window that has not started never hides one that is open now), then the latest end.
+  order by (w.access_starts <= now() and w.access_ends > now()) desc, w.access_ends desc, w.access_starts asc
   limit 1
 $$;
 

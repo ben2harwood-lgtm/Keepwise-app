@@ -51,7 +51,7 @@ function previewUnlocked(): boolean {
 export function hasLibraryAccess(user: AccessUser | null | undefined): boolean {
   if (previewUnlocked()) return true;
   if (!user) return false;
-  return user.hasPaidPurchase && accessStarted(user) && accessOpen(user.accessEndsAt);
+  return (user.hasPaidPurchase || user.viaHousehold === true) && accessStarted(user) && accessOpen(user.accessEndsAt);
 }
 
 /** "Current" entitlement: briefings/alerts/refreshed content (spec §6). */
@@ -60,7 +60,7 @@ export function hasCurrentEntitlement(
 ): boolean {
   if (previewUnlocked()) return true;
   if (!user) return false;
-  return user.hasPaidPurchase && user.isCurrent && accessStarted(user) && accessOpen(user.accessEndsAt);
+  return (user.hasPaidPurchase || user.viaHousehold === true) && user.isCurrent && accessStarted(user) && accessOpen(user.accessEndsAt);
 }
 
 /**

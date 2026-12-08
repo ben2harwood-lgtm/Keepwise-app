@@ -3,7 +3,7 @@
  * An adult in a member's approved sync household gets that member's access window, and nothing else does.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { randomBytes, randomUUID } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { createServer, type AddressInfo } from "node:net";
 import path from "node:path";
 import { startStack } from "../scripts/local-stack/stack.mjs";
@@ -31,14 +31,14 @@ async function adult() {
   return (await rows<{ id: string }>("insert into users (email, auth_subject) values ($1, $2) returning id",
     [`h-${subject}@example.test`, subject]))[0].id;
 }
-/** A paid auto-renewing membership for this adult, open from `starts` until `ends` (refunded closes it). */
-async function member(user: string, starts: string, ends: string, refunded = false) {
+/** A paid auto-renewing membership for this adult, open from `starts` until `ends` (refunded closes it; endedAt cuts it short). */
+async function member(user: string, starts: string, ends: string, refunded = false, endedAt: string | null = null) {
   const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
     period_start, period_end, session_id) select id, auth_subject, 'system', 'price_madeup', 7900, $2::timestamptz, $2::timestamptz + interval '1 year', $3
     from users where id = $1 returning id`, [user, starts, id("cs_test")]);
   const [sub] = await rows<{ id: string }>(`insert into billing_subscriptions(user_id, intent_id, provider_subscription, plan, status,
-    access_starts, current_period_end, status_at) values ($1, $2, $3, 'founding', 'trialing', $4, $5, now()) returning id`,
-    [user, intent.id, id("sub"), starts, ends]);
+    access_starts, current_period_end, ended_at, status_at) values ($1, $2, $3, 'founding', $6, $4, $5, $7, now()) returning id`,
+    [user, intent.id, id("sub"), starts, ends, endedAt ? "canceled" : "trialing", endedAt]);
   await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end,
     refunded, refunded_at) values ($1, $2, $3, 7900, 'GBP', false, $4::timestamptz - interval '1 day', $5, $6, case when $6 then now() end)`,
     [id("in"), sub.id, id("pi"), starts, ends, refunded]);
@@ -97,5 +97,43 @@ describe("kws_household_window", () => {
     }
     const [svc] = await rows<{ ok: boolean }>("select has_function_privilege('service_role', 'kws_household_window(uuid)', 'execute') as ok");
     expect(svc.ok).toBe(true);
+  });
+
+  it("an open window wins over a later one that has not started yet", async () => {
+    const founding = await adult(); const current = await adult(); const joiner = await adult();
+    const later = new Date(Date.now() + 40 * 86400e3).toISOString(); const laterEnd = new Date(Date.now() + 400 * 86400e3).toISOString();
+    const begun = new Date(Date.now() - 10 * 86400e3).toISOString(); const end = new Date(Date.now() + 300 * 86400e3).toISOString();
+    await member(founding, later, laterEnd); await member(current, begun, end);
+    const h = await home();
+    for (const u of [founding, current, joiner]) await device(h, u);
+    expect(await windowOf(joiner)).toEqual([[new Date(begun).toISOString(), new Date(end).toISOString()]]);
+  });
+
+  it("an ended membership shares only its ended window, and erasing a co-member or removing one of two browsers is handled", async () => {
+    const payer = await adult(); const joiner = await adult(); const other = await adult();
+    await member(payer, "2025-01-18T00:00:00Z", "2026-01-18T00:00:00Z", false, "2025-06-01T00:00:00Z");
+    const h = await home();
+    await device(h, payer); const first = await device(h, joiner); await device(h, joiner); await device(h, other);
+    expect(await windowOf(joiner)).toEqual([["2025-01-18T00:00:00.000Z", "2025-06-01T00:00:00.000Z"]]);
+    await rows("delete from sync_devices where id = $1", [first]); // one of the joiner's two browsers goes
+    expect(await windowOf(joiner)).toHaveLength(1);
+    // Erasing an adult with no membership (the real erasure path) removes only their browsers.
+    const [{ auth_subject }] = await rows<{ auth_subject: string }>("select auth_subject from users where id = $1", [other]);
+    await rows("select kwe_erase_account($1::uuid, $2, '[]'::jsonb)", [auth_subject, createHash("sha256").update(randomUUID()).digest("hex")]);
+    expect(await rows("select 1 from sync_devices where user_id = $1", [other])).toEqual([]);
+    expect(await windowOf(joiner)).toHaveLength(1);
+    expect(await rows("select * from kws_household_window(null)")).toEqual([]);
+  });
+
+  it("runs for the service role through the data API and is refused to anon", async () => {
+    const payer = await adult(); const joiner = await adult();
+    await member(payer, "2027-01-18T00:00:00Z", "2028-01-18T00:00:00Z");
+    const h = await home(); await device(h, payer); await device(h, joiner);
+    const call = (key: string) => fetch(`${stack.env.SUPABASE_URL}/rest/v1/rpc/kws_household_window`, { method: "POST",
+      headers: { apikey: key, authorization: `Bearer ${key}`, "content-type": "application/json" }, body: JSON.stringify({ adult: joiner }) });
+    const ok = await call(stack.env.SUPABASE_SERVICE_ROLE_KEY);
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toEqual([{ access_starts: expect.stringContaining("2027-01-18"), access_ends: expect.stringContaining("2028-01-18") }]);
+    expect((await call(stack.env.SUPABASE_ANON_KEY)).status).not.toBe(200);
   });
 });

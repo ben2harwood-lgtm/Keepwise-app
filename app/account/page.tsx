@@ -107,7 +107,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {(unavailable || searchParams?.result === "held") && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
     <p><Link href="/library">Open your membership</Link></p>
     {membership && <Membership sub={membership} />}
-    {!unavailable && !membership && purchases.length === 0 && !session.user.viaHousehold && <p>No purchase is recorded.<span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span></p>}
+    {!unavailable && !membership && purchases.length === 0 && !(session.user.viaHousehold && endsAt && accessOpen(endsAt)) && <p>No purchase is recorded.<span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span></p>}
     {await Promise.all(purchases.map(async purchase => {
       let status = purchase.refunded ? "confirmed" : "none";
       let refundUnavailable = false;
