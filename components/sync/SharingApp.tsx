@@ -110,9 +110,11 @@ function StopReport({ result, onRetry, busy }: { result: StopResult; onRetry: ()
 export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: MemberSchema; canStart: boolean; signedIn: boolean }) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const [enrolled, setEnrolled] = useState<boolean | null>(null);
-  const [status, setStatus] = useState<SyncStatus | null>(null);
+  // Starts as "not sharing" (most browsers), so the page doesn't jump once this browser is checked. Buttons stay
+  // disabled until then.
+  const [status, setStatus] = useState<SyncStatus | null>({ kind: "off" });
   const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(true);
   const [token, setToken] = useState<string | null>(null);
   const [recovery, setRecovery] = useState(false);
   const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
@@ -134,7 +136,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
     // The invite token travels in the link’s #fragment, which browsers never send to a server.
     const match = /^#join=([A-Za-z0-9_-]{43})$/.exec(window.location.hash);
     if (match) setToken(match[1]);
-    void look();
+    void look().finally(() => setBusy(false));
   }, [look]);
   useEffect(() => {
     if (status?.kind !== "synced") return;
@@ -162,7 +164,6 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
     <div className={styles.topBar}><QuickExit /></div>
     {stopped && <StopReport result={stopped} busy={busy} onRetry={retry} />}
     {!signedIn && <p>Please <a href="/sign-in?next=/library/household/sharing">sign in</a> to start, join or manage sharing. If someone sent you an invite link, open it again once you’re signed in.</p>}
-    {enrolled === null && <p className={styles.lede} aria-busy="true">Checking this browser…</p>}
 
     {status?.kind === "off" && signedIn && !stopped && <>
       {token ? <section className={styles.glass} aria-labelledby="join-h">
