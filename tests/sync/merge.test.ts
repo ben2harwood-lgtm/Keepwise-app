@@ -1,0 +1,75 @@
+import { describe, expect, it } from "vitest";
+import { mergeHousehold, type SyncedHousehold } from "../../lib/sync/merge";
+import { markDone, removePerson, splitHousehold, startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
+
+const today = "2026-12-07";
+const pack = (map: HouseholdMap): SyncedHousehold => { const [m, marks] = splitHousehold(map); return { map: m, marks }; };
+const base = startMap({ adults: ["partner"], children: ["11-12"], older: ["grandparent"] }, today);
+
+describe("household merge", () => {
+  it("takes each side's separate changes", () => {
+    const local = markDone(base, "codeword", 1, today);
+    const remote = updatePerson(base, "p2", { devices: ["iphone"] });
+    const { value, notices } = mergeHousehold(pack(base), pack(local), pack(remote));
+    expect(value.marks.marks.codeword).toBe(`${today}/1`);
+    expect(value.map.people.find((p) => p.id === "p2")?.devices).toEqual(["iphone"]);
+    expect(notices).toEqual([]);
+  });
+
+  it("keeps the later done mark when both marked the same action", () => {
+    const local = markDone(base, "router", 1, "2026-12-08");
+    const remote = markDone(base, "router", 1, "2026-12-06");
+    expect(mergeHousehold(pack(base), pack(local), pack(remote)).value.marks.marks.router).toBe("2026-12-08/1");
+    expect(mergeHousehold(pack(base), pack(remote), pack(local)).value.marks.marks.router).toBe("2026-12-08/1");
+  });
+
+  it("keeps the other adult's version of a person both edited, and says so", () => {
+    const local = updatePerson(base, "p2", { account: "google" });
+    const remote = updatePerson(base, "p2", { account: "apple" });
+    const merged = mergeHousehold(pack(base), pack(local), pack(remote));
+    expect(merged.value.map.people.find((p) => p.id === "p2")?.account).toBe(remote.people[1].account);
+    expect(merged.notices).toContain("person-kept-theirs");
+  });
+
+  it("lets a removal win over an edit, and drops that person's marks and links", () => {
+    const withMarks = markDone(updatePerson(base, "p3", { devices: [] }), "calls:p4", 1, today);
+    const local = removePerson(withMarks, "p4");
+    const remote = updatePerson(withMarks, "p4", { checksWith: "p2" });
+    const linked = updatePerson(remote, "p2", { checksWith: "p4" });
+    const { value } = mergeHousehold(pack(withMarks), pack(local), pack(linked));
+    expect(value.map.people.some((p) => p.id === "p4")).toBe(false);
+    expect(value.marks.marks["calls:p4"]).toBeUndefined();
+    expect(value.map.people.find((p) => p.id === "p2")?.checksWith).toBe("unsure");
+  });
+
+  it("unions check-ins, and works with no base on first join", () => {
+    const local = { ...base, checkIns: ["2026-12-01"] };
+    const remote = { ...base, checkIns: ["2026-12-03"] };
+    expect(mergeHousehold(null, pack(local), pack(remote)).value.map.checkIns).toEqual(["2026-12-01", "2026-12-03"]);
+  });
+
+  it("keeps the other record whole if the merge would not pass the readers", () => {
+    const remote = pack(base);
+    const broken = { ...pack(base), map: { ...pack(base).map, people: [] } } as SyncedHousehold;
+    expect(mergeHousehold(pack(base), broken, remote)).toEqual({ value: remote, notices: ["kept-theirs"] });
+  });
+});
+
+describe("household merge: additions and shared things", () => {
+  it("keeps both people when two adults each add someone from the same base", async () => {
+    const { addPerson } = await import("../../lib/household/state");
+    const local = markDone(addPerson(base, "child", today, "5-10"), "phone:p5", 1, today);
+    const remote = addPerson(base, "older", today, "grandparent");
+    const { value } = mergeHousehold(pack(base), pack(local), pack(remote));
+    expect(value.map.people.map((p) => [p.id, p.role])).toEqual(expect.arrayContaining([["p5", "older"], ["p6", "child"]]));
+    expect(value.marks.marks["phone:p6"]).toBe(`${today}/1`);
+    expect(value.marks.marks["phone:p5"]).toBeUndefined();
+  });
+
+  it("keeps an uncontested removal of a shared thing", () => {
+    const withRouter = { ...base, shared: ["router"] } as HouseholdMap;
+    const local = { ...withRouter, shared: [] } as HouseholdMap;
+    const remote = markDone(withRouter, "codeword", 1, today);
+    expect(mergeHousehold(pack(withRouter), pack(local), pack(remote)).value.map.shared).toEqual([]);
+  });
+});

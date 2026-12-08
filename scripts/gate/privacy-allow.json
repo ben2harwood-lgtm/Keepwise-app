@@ -14,6 +14,7 @@
     "/api/notices/choices": "Member email choices form (/library/emails) posts to our own route: two opt-in ticks, nothing else.",
     "/api/notices/unsubscribe": "Stop-an-email page posts the signed unsubscribe link back to our own route (RFC 8058 one-click endpoint).",
     "/api/schools": "Schools enquiry form posts to our own API.",
+    "/api/sync": "End-to-end encrypted household sync (G3-SYNC, lib/sync/client.ts): our own route. Carries only public keys, wrapped keys and fixed-size ciphertext made in this browser; the server never sees a household key or the plan.",
     "/api/set-up-check/reference": "Browser set-up check (features/browser-check): asks our own server whether Cloudflare's test images are reachable, so an outage isn't read as a filter block. Sends nothing; credentials omitted.",
     "/auth/code": "Sign-in code form (our own route).",
     "/auth/delete-account": "Account deletion form (our own route).",
@@ -73,5 +74,8 @@
     "props.startingPoint": "Which starting point was picked (a fixed list).",
     "props.selectedTools": "Which tool types were ticked (a fixed list).",
     "props.step": "Step number in the start check."
+  },
+  "indexedDB": {
+    "keepwise-sync": "This device's sync record (lib/sync/client.ts): its non-extractable private key, household and device ids, the last seen version, and the last synced copy of the household plan for merging. Only after the adult turns sharing on; \"Stop sharing on this browser\" deletes it."
   }
 }
