@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
-import { legal, legalReady, privacyChecked, privacyNoticeReady } from "../../lib/legal";
+import { legal, legalReady, privacyChecked, privacyNoticeReady, syncLive } from "../../lib/legal";
 
 export const metadata: Metadata = { title: "Privacy notice, in plain English" };
 
@@ -37,6 +37,18 @@ export default function PrivacyPage() {
               <h2>What stays on your device.</h2>
               <p>Your answers to the questions (age band, phones and apps), your plan, your progress in the library, which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to us and we cannot see them. Clearing this site's data in your browser removes them.</p>
             </section>
+            {syncLive() && <section id="household-sharing">
+              <h2>If you share your household plan.</h2>
+              <p>Sharing is optional. If you share your plan with other adults in your household, the plan is the one thing that leaves your device. It is locked on your device before it is sent, so we cannot read it, and it is padded to a fixed size so its length gives nothing away. We store:</p>
+              <ul>
+                <li>the locked household plan, and numbers that say which version and which key it uses;</li>
+                <li>for each browser that joins: its public key, the household key locked so that only that browser can open it, whether it is waiting or approved, the date it was added, and which account it belongs to;</li>
+                <li>if you make one, a recovery copy of the household key, locked with your printed recovery code, and a check value for that code. We cannot open either;</li>
+                <li>invitations, kept only as a scrambled code that stops working after 24 hours;</li>
+                <li>a count of your recent sharing requests, to stop misuse.</li>
+              </ul>
+              <p>The other adults in your household see your email address partly hidden (its first letter and the part after the @), and each browser's join date and short code. Your browser keeps its own key and the last copy it shared, in this site's storage on your device. We hold this to give you the sharing you asked for (contract). Leaving the household, removing a browser or deleting your account removes those browsers at once, and a household with no browsers left is deleted. Other adults keep the copy already on their own devices.</p>
+            </section>}
             <section>
               <h2>What we never collect about a child.</h2>
               <p>A child's name, date of birth, school, photos, messages or account names. The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them.</p>
