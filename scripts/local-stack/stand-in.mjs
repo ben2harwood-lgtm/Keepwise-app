@@ -18,7 +18,7 @@ import path from "node:path";
 const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs"];
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
 const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments"];
-const FUNCTIONS = ["kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window"];
+const FUNCTIONS = ["kws_lapsed_members", "kws_erase_lapsed", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window"];
 const NAME = /^[a-z_][a-z0-9_]*$/;
 const SESSION_SECONDS = 3600;
 
@@ -191,18 +191,20 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
   }
 
   async function readRows(table, request, url) {
-    const where = []; const values = [];
+    const where = []; const values = []; let limit = "";
     for (const [key, value] of url.searchParams) {
       if (key === "select") continue;
+      if (key === "limit" && /^[1-9]\d{0,3}$/.test(value)) { limit = ` limit ${value}`; continue; }
       if (!NAME.test(key)) throw notHandled(`the filter ${key}=${value}`);
       if (value === "is.null") { where.push(`"${key}" is null`); continue; }
+      if (value === "not.is.null") { where.push(`"${key}" is not null`); continue; }
       if (!value.startsWith("eq.")) throw notHandled(`the filter ${key}=${value}`);
       values.push(value.slice(3));
       where.push(`"${key}" = $${values.length}`);
     }
     const result = await asRole(apiRole(request),
       `select coalesce(json_agg(row_to_json(t)), '[]')::text as body from (select ${columnList(url.searchParams.get("select"), "select")}
-         from public."${table}"${where.length ? ` where ${where.join(" and ")}` : ""}) t`, values);
+         from public."${table}"${where.length ? ` where ${where.join(" and ")}` : ""}${limit}) t`, values);
     return rowsReply(200, JSON.parse(result.rows[0].body), request);
   }
 
@@ -242,10 +244,20 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
     const args = await readJson(request);
     const given = Object.keys(args).sort().join(",");
     const candidates = (await sql(
-      `select (p.proargnames)[1:p.pronargs] as names, p.prorettype::regtype::text as returns, p.proretset as many,
+      `select (p.proargnames)[1:p.pronargs] as names, p.pronargdefaults as defaults, p.prorettype::regtype::text as returns, p.proretset as many,
          (select array_agg(format_type(a.type, null) order by a.position) from unnest(p.proargtypes::oid[]) with ordinality as a(type, position)) as types
        from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = $1`, [name])).rows;
-    const fn = candidates.find((candidate) => [...(candidate.names ?? [])].sort().join(",") === given);
+    // Like PostgREST: arguments with defaults may be left out (only trailing ones have defaults).
+    const fits = (candidate) => {
+      const names = [...(candidate.names ?? [])]; const keys = Object.keys(args);
+      const required = names.slice(0, names.length - (candidate.defaults ?? 0));
+      return keys.every((key) => names.includes(key)) && required.every((name) => keys.includes(name));
+    };
+    const found = candidates.find((candidate) => [...(candidate.names ?? [])].sort().join(",") === given) ?? candidates.find(fits);
+    const fn = found && { ...found, ...(() => {
+      const keep = found.names.map((arg, i) => [arg, found.types[i]]).filter(([arg]) => arg in args);
+      return { names: keep.map(([arg]) => arg), types: keep.map(([, type]) => type) };
+    })() };
     if (!fn) throw new Reply(404, { code: "PGRST202", message: `Could not find the function public.${name}(${given}) in the schema cache`, details: null, hint: null });
     const values = fn.names.map((arg, i) => args[arg] === null ? null : fn.types[i].startsWith("json") ? JSON.stringify(args[arg]) : String(args[arg]));
     const call = `public."${name}"(${fn.names.map((arg, i) => `"${arg}" := $${i + 1}::${fn.types[i]}`).join(", ")})`;

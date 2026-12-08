@@ -1,0 +1,81 @@
+/**
+ * KW-S2 retention: erase accounts 24 months after an auto-renewing membership ended, as the privacy notice says.
+ * The rule and its re-check live in SQL (kws_retention.sql). Payment records are kept, as for self-service
+ * deletion. Sends no email.
+ */
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { deleteProviderUser, erasureReceipt, finishErasure, receiptHash } from "../account-erasure";
+
+const PAGE = 100;
+
+/**
+ * The run time passed to the database: a minute behind this server's clock, so a small clock difference can never
+ * make it later than the database's own time (which the database refuses). Each membership is due at its own end
+ * plus 24 calendar months, inclusive; the database does that comparison (kws_retention.sql).
+ */
+export function retentionRunTime(now: Date): Date {
+  return new Date(now.getTime() - 60_000);
+}
+
+export type RetentionResult = { at: string; pending: number; finished: number; found: number; erased: number;
+  held: { user: string; reason: string }[]; dryRun: boolean };
+
+type Row = { user_id: string; auth_subject: string; due: string };
+type Steps = {
+  finish?: (db: SupabaseClient, receipt: string) => Promise<void>;
+  receipt?: (subject: string) => string;
+  /** Deletes the sign-in account for a pending job found by its stored receipt hash. */
+  removeProvider?: (db: SupabaseClient, subject: string) => Promise<void>;
+};
+
+/** Finish one stored erasure job by its own id (the receipt hash), so a rotated signing key cannot strand it. */
+async function finishStoredJob(db: SupabaseClient, job: { receipt_hash: string; subject: string },
+  removeProvider: (db: SupabaseClient, subject: string) => Promise<void>): Promise<void> {
+  await removeProvider(db, job.subject);
+  const done = await db.from("kwe_erasure_jobs").update({ subject: null }).eq("receipt_hash", job.receipt_hash);
+  if (done.error) throw new Error("erasure_unavailable");
+}
+
+/**
+ * One run. First finishes erasures whose provider deletion did not complete last time (their account rows are
+ * gone, so the listing cannot find them again). Then pages through every lapsed member, `maxAccounts` at most,
+ * so accounts that are held (for example a checkout still open) never stop later ones.
+ */
+export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
+  options: { dryRun: boolean; maxAccounts?: number } & Steps): Promise<RetentionResult> {
+  const { dryRun, maxAccounts = 1000, finish = (d, r) => finishErasure(d, r), receipt = erasureReceipt,
+    removeProvider = deleteProviderUser } = options;
+  const jobs = await db.from("kwe_erasure_jobs").select("receipt_hash,subject").not("subject", "is", null).limit(maxAccounts);
+  if (jobs.error || !Array.isArray(jobs.data)) throw new Error("retention_unavailable");
+  const pending = jobs.data as { receipt_hash: string; subject: string }[];
+  let finished = 0;
+  if (!dryRun) for (const job of pending) {
+    try { await finishStoredJob(db, job, removeProvider); finished += 1; } catch { /* stays pending for the next run */ }
+  }
+
+  const at = retentionRunTime(now).toISOString();
+  const result: RetentionResult = { at, pending: pending.length, finished, found: 0, erased: 0, held: [], dryRun };
+  let after: { due: string; id: string } | null = null;
+  while (result.found < maxAccounts) {
+    const listed = await db.rpc("kws_lapsed_members", { at, max_rows: Math.min(PAGE, maxAccounts - result.found),
+      ...(after ? { after_due: after.due, after_id: after.id } : {}) });
+    if (listed.error || !Array.isArray(listed.data)) throw new Error("retention_unavailable");
+    const rows = listed.data as Row[];
+    result.found += rows.length;
+    if (!dryRun) for (const row of rows) {
+      try {
+        const key = receipt(row.auth_subject);
+        const erased = await db.rpc("kws_erase_lapsed", { subject: row.auth_subject, receipt_hash: receiptHash(key), at });
+        if (erased.error) throw new Error(/not_lapsed|payment_in_progress|subscription_live|cutoff_not_allowed/.exec(erased.error.message)?.[0] ?? "erasure_unavailable");
+        await finish(db, key);
+        result.erased += 1;
+      } catch (error) {
+        result.held.push({ user: row.user_id, reason: error instanceof Error ? error.message : "erasure_unavailable" });
+      }
+    }
+    if (rows.length < PAGE) break;
+    const last = rows[rows.length - 1];
+    after = { due: last.due, id: last.user_id };
+  }
+  return result;
+}

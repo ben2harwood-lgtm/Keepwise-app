@@ -3,11 +3,13 @@
  * supabase/migrations/kws_subscriptions.sql, on real PostgreSQL built from the real SQL files.
  * Made-up ids only; no payment provider is contacted.
  */
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createHash, randomUUID } from "node:crypto";
 import { createServer, type AddressInfo } from "node:net";
 import path from "node:path";
 import { startStack } from "../scripts/local-stack/stack.mjs";
+import { createClient } from "@supabase/supabase-js";
+
 
 let stack: Awaited<ReturnType<typeof startStack>>;
 const freePort = () => new Promise<number>((resolve, reject) => {
@@ -31,8 +33,7 @@ async function rows<T = Record<string, unknown>>(sql: string, args: unknown[] = 
 }
 
 /** A made-up adult with a bound founding checkout intent. */
-async function adultWithIntent() {
-  const subject = randomUUID();
+async function adultWithIntent(subject: string = randomUUID()) {
   const [user] = await rows<{ id: string }>("insert into users (email, auth_subject) values ($1, $2) returning id", [`s-${subject}@example.test`, subject]);
   const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
     period_start, period_end, session_id) values ($1, $2, 'system', 'price_madeup', 7900, now(), now() + interval '1 year', $3) returning id`,
@@ -165,6 +166,173 @@ describe("kws_subscriptions", () => {
     for (const src of [erase, apply]) {
       expect(lockAt(src, "billing_subscriptions")).toBeGreaterThan(-1);
       expect(lockAt(src, "billing_subscriptions")).toBeLessThan(lockAt(src, "users"));
+    }
+  });
+
+  it("retention: only paid auto-renewing memberships, each due on its own end + 24 months, re-checked under lock", async () => {
+    const AT = "2026-01-01T00:00:00.000Z"; // fixed run time: a membership is due when it ended on or before 1 Jan 2024
+    const listedAt = async (at: string) => (await rows<{ user_id: string }>("select * from kws_lapsed_members($1::timestamptz, 500)", [at]))
+      .map(r => r.user_id);
+    const lapsed = () => listedAt(AT);
+    /** A made-up one-off intent of the stay-current kind for this adult (bound to nothing unless bound later). */
+    const extraIntent = async (user: string, start: string, paid: boolean) => (await rows<{ id: string }>(`insert into billing_intents(user_id,
+      auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id, paid_at, payment_id)
+      select id, auth_subject, 'stay-current', 'price_madeup', 2900, $2::timestamptz, $2::timestamptz + interval '1 year', $3,
+        case when $4 then $2::timestamptz end, case when $4 then $5 end from users where id = $1 returning id`,
+      [user, start, id("cs_test"), paid, id("pi")]))[0].id;
+    /** A paid (unless told otherwise) auto-renewing membership on this intent, then a final state. */
+    const subscribe = async (intent: string, opts: { paid?: boolean; refunded?: boolean; status?: string; endedAt?: string }) => {
+      const sub = id("sub"); const pi = id("pi"); const invoice = id("in");
+      await bind(intent, sub, "2023-01-18T00:00:00Z", "2024-01-18T00:00:00Z");
+      if (opts.paid !== false) await apply({ id: id("evt"), kind: "invoice_paid", subscription: sub, invoice, paymentId: pi,
+        amountPence: 7900, currency: "GBP", renewal: false, paidAt: "2023-01-18T00:00:00Z", periodEnd: "2024-01-18T00:00:00Z", occurredAt: ago(450) });
+      if (opts.refunded) await apply({ id: id("evt"), kind: "invoice_refunded", subscription: sub, invoice, paymentId: pi, occurredAt: ago(449) });
+      await apply({ id: id("evt"), kind: "subscription_state", subscription: sub, status: opts.status ?? "canceled",
+        periodEnd: "2024-01-18T00:00:00Z", cancelAtPeriodEnd: false, endedAt: opts.endedAt ?? "", occurredAt: ago(448) });
+      return sub;
+    };
+    const member = async (opts: Parameters<typeof subscribe>[1], subject?: string) => {
+      const a = await adultWithIntent(subject); return { ...a, sub: await subscribe(a.intent, opts) };
+    };
+
+    const atAnniversary = await member({ endedAt: "2024-01-01T00:00:00Z" });
+    const older = await member({ endedAt: "2023-06-01T00:00:00Z" });
+    const refundedAndEnded = await member({ refunded: true, endedAt: "2023-02-01T00:00:00Z" });
+    const secondLate = await member({ endedAt: "2024-01-01T00:00:01Z" });
+    const endedToday = await member({ endedAt: ago(1) });
+    const pastDue = await member({ status: "past_due" });
+    const neverPaid = await member({ paid: false, endedAt: "2023-02-01T00:00:00Z" });
+    const staleLive = await member({ endedAt: "2023-02-01T00:00:00Z" });
+    await stack.sql("update billing_subscriptions set status = 'past_due' where provider_subscription = $1", [staleLive.sub]);
+    // One-off (pre-subscription) memberships never count, alone or next to an ended subscription.
+    const oneOff = await adultWithIntent();
+    await stack.sql(`update billing_intents set paid_at = '2022-01-01', period_start = '2022-01-01', period_end = '2023-01-01',
+      payment_id = $2 where id = $1`, [oneOff.intent, id("pi")]);
+    const withRenewal = await member({ endedAt: "2023-02-01T00:00:00Z" });
+    await extraIntent(withRenewal.user, "2023-03-01T00:00:00Z", true);
+    const withPurchase = await member({ endedAt: "2023-02-01T00:00:00Z" });
+    await stack.sql("insert into purchases(user_id, tier, status, purchased_at) values ($1, 'system', 'paid', '2023-03-01')", [withPurchase.user]);
+    const withLegacySub = await member({ endedAt: "2023-02-01T00:00:00Z" });
+    await stack.sql("insert into subscriptions(user_id, status, current_period_end) values ($1, 'canceled', '2023-03-01')", [withLegacySub.user]);
+    // Two subscriptions: the later end decides.
+    const twoOld = await member({ endedAt: "2023-02-01T00:00:00Z" });
+    await subscribe(await extraIntent(twoOld.user, "2023-03-01T00:00:00Z", false), { endedAt: "2023-09-01T00:00:00Z" });
+    const twoMixed = await member({ endedAt: "2023-02-01T00:00:00Z" });
+    await subscribe(await extraIntent(twoMixed.user, "2023-03-01T00:00:00Z", false), { endedAt: ago(100) });
+    const noBilling = (await adultWithIntent()).user;
+
+    const listed = await lapsed();
+    expect(listed).toEqual(expect.arrayContaining([atAnniversary.user, older.user, refundedAndEnded.user, twoOld.user]));
+    for (const user of [secondLate.user, endedToday.user, pastDue.user, neverPaid.user, staleLive.user, oneOff.user, withRenewal.user,
+      withPurchase.user, withLegacySub.user, twoMixed.user, noBilling]) expect(listed).not.toContain(user);
+
+    // Each end's own anniversary, inclusive, never early (2024 is a leap year).
+    const lateOn28 = await member({ endedAt: "2024-02-28T23:00:00Z" });
+    const on29 = await member({ endedAt: "2024-02-29T10:00:00Z" });
+    expect(await listedAt("2026-02-28T12:00:00Z")).not.toContain(lateOn28.user);
+    expect(await listedAt("2026-02-28T22:59:59Z")).not.toContain(lateOn28.user);
+    expect(await listedAt("2026-02-28T23:00:00Z")).toContain(lateOn28.user);
+    expect(await listedAt("2026-02-28T09:59:59Z")).not.toContain(on29.user);
+    expect(await listedAt("2026-02-28T10:00:00Z")).toContain(on29.user);
+    // Two subscriptions ending either side of midnight on 28/29 Feb 2024: the latest anniversary decides (28 Feb 2026 23:00 UTC),
+    // not the latest end + 24 months (which clamps to 28 Feb 2026 10:00), in either order.
+    const leapPair = async (first: string, second: string) => {
+      const m = await member({ endedAt: first });
+      await subscribe(await extraIntent(m.user, "2023-03-01T00:00:00Z", false), { endedAt: second });
+      return m;
+    };
+    const pairA = await leapPair("2024-02-28T23:00:00Z", "2024-02-29T10:00:00Z");
+    const pairB = await leapPair("2024-02-29T10:00:00Z", "2024-02-28T23:00:00Z");
+    for (const pair of [pairA, pairB]) {
+      expect(await listedAt("2026-02-28T10:00:00Z")).not.toContain(pair.user);
+      expect(await listedAt("2026-02-28T22:59:59Z")).not.toContain(pair.user);
+      expect(await listedAt("2026-02-28T23:00:00Z")).toContain(pair.user);
+    }
+    // The anniversary is taken in UTC whatever the caller's session time zone (in Tokyo, 28 Feb 23:00 UTC is already 29 Feb).
+    for (const [user, due] of [[lateOn28.user, "2026-02-28T23:00:00Z"], [on29.user, "2026-02-28T10:00:00Z"], [pairA.user, "2026-02-28T23:00:00Z"]]) {
+      await stack.sql(`do $$ begin set local timezone = 'Asia/Tokyo';
+        if kws_membership_due('${user}'::uuid) is distinct from '${due}'::timestamptz then raise exception 'wrong_due'; end if;
+        if not exists (select 1 from kws_lapsed_members('2026-03-01 08:00', 500) where user_id = '${user}'::uuid
+          and due = '${due}'::timestamptz) then raise exception 'not_listed'; end if; end $$`);
+    }
+
+    // No run time, or one later than the database's clock, is refused by both functions.
+    await expect(rows("select * from kws_lapsed_members(null, 10)")).rejects.toThrow(/cutoff_not_allowed/);
+    await expect(rows("select * from kws_lapsed_members(now() + interval '1 hour', 10)")).rejects.toThrow(/cutoff_not_allowed/);
+    const subjectOf = async (user: string) => (await rows<{ auth_subject: string }>("select auth_subject from users where id = $1", [user]))[0].auth_subject;
+    await expect(stack.sql("select kws_erase_lapsed($1::uuid, $2, null)", [await subjectOf(endedToday.user), digest(randomUUID())])).rejects.toThrow(/cutoff_not_allowed/);
+    await expect(stack.sql("select kws_erase_lapsed($1::uuid, $2, now() + interval '1 hour')", [await subjectOf(endedToday.user), digest(randomUUID())])).rejects.toThrow(/cutoff_not_allowed/);
+    // Direct erasure: refused one second before the deadline, allowed exactly at it.
+    const eraseAt = async (user: string, at: string) =>
+      stack.sql("select kws_erase_lapsed($1::uuid, $2, $3::timestamptz)", [await subjectOf(user), digest(randomUUID()), at]);
+    for (const [user, before, at] of [[lateOn28.user, "2026-02-28T22:59:59Z", "2026-02-28T23:00:00Z"],
+      [on29.user, "2026-02-28T09:59:59Z", "2026-02-28T10:00:00Z"], [pairA.user, "2026-02-28T22:59:59Z", "2026-02-28T23:00:00Z"],
+      [pairB.user, "2026-02-28T22:59:59Z", "2026-02-28T23:00:00Z"]]) {
+      await expect(eraseAt(user, before)).rejects.toThrow(/not_lapsed/);
+      expect(await rows("select 1 from users where id = $1", [user])).toHaveLength(1);
+      await eraseAt(user, at);
+      expect(await rows("select 1 from users where id = $1", [user])).toHaveLength(0);
+    }
+
+    // The cursor continues after the last row it returned.
+    const ordered = await rows<{ user_id: string; due: Date }>("select * from kws_lapsed_members($1::timestamptz, 500)", [AT]);
+    const rest = await rows<{ user_id: string }>("select * from kws_lapsed_members($1::timestamptz, 500, $2, $3)", [AT, ordered[0].due, ordered[0].user_id]);
+    expect(rest.map(r => r.user_id)).toEqual(ordered.slice(1).map(r => r.user_id));
+
+    const eraseLapsed = async (user: string) => stack.sql("select kws_erase_lapsed($1::uuid, $2, $3::timestamptz)", [await subjectOf(user), digest(randomUUID()), AT]);
+    // Listed, then something changes before its turn: the locked re-check refuses.
+    await stack.sql("update billing_subscriptions set ended_at = null, status = 'active' where provider_subscription = $1", [older.sub]);
+    await expect(eraseLapsed(older.user)).rejects.toThrow(/not_lapsed/);
+    await extraIntent(refundedAndEnded.user, "2025-01-01T00:00:00Z", true); // a one-off renewal completes after listing
+    await expect(eraseLapsed(refundedAndEnded.user)).rejects.toThrow(/not_lapsed/);
+    await expect(eraseLapsed(secondLate.user)).rejects.toThrow(/not_lapsed/);
+    for (const user of [older.user, refundedAndEnded.user, secondLate.user]) expect(await rows("select 1 from users where id = $1", [user])).toHaveLength(1);
+    // A due member erases; the payment row stays, unlinked.
+    await eraseLapsed(atAnniversary.user);
+    expect(await rows("select 1 from users where id = $1", [atAnniversary.user])).toHaveLength(0);
+    expect(await rows(`select s.user_id from billing_payments p join billing_subscriptions s on s.id = p.subscription_id
+      where s.provider_subscription = $1`, [atAnniversary.sub])).toEqual([{ user_id: null }]);
+    expect(await lapsed()).not.toContain(atAnniversary.user);
+
+    // The real route, authorised, as the service role through the data API, for an adult with a real sign-in account.
+    const [{ id: authId }] = await rows<{ id: string }>("insert into auth.users (email) values ($1) returning id", [`r-${randomUUID()}@example.test`]);
+    const signedUp = await member({ endedAt: "2023-02-01T00:00:00Z" }, authId);
+    const secret = "s".repeat(40);
+    Object.assign(process.env, { SUPABASE_URL: stack.env.SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY: stack.env.SUPABASE_SERVICE_ROLE_KEY,
+      SUPABASE_ANON_KEY: stack.env.SUPABASE_ANON_KEY, RETENTION_JOB_SECRET: secret });
+    const { POST } = await import("../app/api/ops/retention/route");
+    const call = (mode: string, auth = `Bearer ${secret}`) => POST(new Request("http://localhost/api/ops/retention",
+      { method: "POST", headers: { authorization: auth }, body: JSON.stringify({ mode }) }));
+    expect((await call("erase", "Bearer wrong")).status).toBe(404);
+    // Freeze the route's clock (Date only) so which fixtures are due never drifts with the real date.
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-01T00:00:00Z") });
+    try {
+    const dry = await (await call("dry-run")).json() as { found: number; erased: number };
+    expect(dry.found).toBeGreaterThanOrEqual(2); expect(dry.erased).toBe(0);
+    const run = await (await call("erase")).json() as { found: number; erased: number; held: unknown[] };
+    expect(run.erased).toBe(dry.found); expect(run.held).toEqual([]);
+    expect(await rows("select 1 from users where id = $1", [signedUp.user])).toHaveLength(0);
+    expect(await rows("select 1 from auth.users where id = $1", [authId])).toHaveLength(0);
+    for (const user of [endedToday.user, pastDue.user, staleLive.user, oneOff.user, withRenewal.user, withPurchase.user, withLegacySub.user,
+      twoMixed.user, neverPaid.user, older.user, refundedAndEnded.user]) expect(await rows("select 1 from users where id = $1", [user])).toHaveLength(1);
+    expect(await rows("select 1 from kwe_erasure_jobs where subject is not null")).toEqual([]);
+    } finally { vi.useRealTimers(); }
+  });
+
+  it("retention functions are service-only", async () => {
+    for (const fn of ["kws_lapsed_members(timestamptz,integer,timestamptz,uuid)", "kws_erase_lapsed(uuid,text,timestamptz)"]) {
+      for (const role of ["anon", "authenticated"]) {
+        const [r] = await rows<{ ok: boolean }>("select has_function_privilege($1, $2, 'execute') as ok", [role, fn]);
+        expect(r.ok).toBe(false);
+      }
+      const [svc] = await rows<{ ok: boolean }>("select has_function_privilege('service_role', $1, 'execute') as ok", [fn]);
+      expect(svc.ok).toBe(true);
+    }
+    for (const helper of ["kws_membership_due(uuid)"]) {
+      const [svc] = await rows<{ ok: boolean }>("select has_function_privilege('service_role', $1, 'execute') as ok", [helper]);
+      expect(svc.ok).toBe(true);
+      const [anon] = await rows<{ ok: boolean }>("select has_function_privilege('anon', $1, 'execute') as ok", [helper]);
+      expect(anon.ok).toBe(false);
     }
   });
 
