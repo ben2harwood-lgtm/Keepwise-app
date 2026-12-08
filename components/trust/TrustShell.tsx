@@ -11,6 +11,7 @@ export const TRUST_PAGES = [
   { href: "/trust/freshness", label: "When each guide was checked" },
   { href: "/trust/corrections", label: "Correction log" },
   { href: "/trust/people", label: "Who is behind KeepWise" },
+  { href: "/trust/report", label: "Transparency report" },
 ] as const;
 
 export type TrustHref = (typeof TRUST_PAGES)[number]["href"];
