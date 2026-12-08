@@ -126,6 +126,32 @@ export function takeSharedFragment(): string | null {
   return readSharedText(hash);
 }
 
+export const SHARE_IMAGE_EVENT = "kw:share-image";
+export const SHARE_IMAGE_MAX_BYTES = 4 * 1024 * 1024;
+
+/**
+ * A screenshot shared from the phone apps arrives in memory as a data URL on a "kw:share-image" event (never in
+ * the address). Only PNG or JPEG up to 4 MB, whose stated type matches the data URL, becomes a file to read.
+ */
+export function sharedImageFile(detail: unknown): File | null {
+  if (!detail || typeof detail !== "object") return null;
+  const { type, dataUrl } = detail as { type?: unknown; dataUrl?: unknown };
+  if ((type !== "image/jpeg" && type !== "image/png") || typeof dataUrl !== "string") return null;
+  const prefix = `data:${type};base64,`;
+  if (!dataUrl.startsWith(prefix)) return null;
+  const encoded = dataUrl.slice(prefix.length);
+  if (encoded.length > Math.ceil(SHARE_IMAGE_MAX_BYTES / 3) * 4) return null;
+  try {
+    const binary = atob(encoded);
+    if (!binary.length || binary.length > SHARE_IMAGE_MAX_BYTES) return null;
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new File([bytes], type === "image/png" ? "shared.png" : "shared.jpg", { type });
+  } catch {
+    return null;
+  }
+}
+
 /** The screenshot reading confidence applies only to the words as read; once the person edits them, it doesn't. */
 export function screenshotOption(mode: string, shot: { confidence: number } | null, edited: boolean) {
   return mode === "screenshot" && shot && !edited ? { screenshot: shot } : {};
@@ -196,6 +222,26 @@ export function CheckAnything() {
     return () => window.removeEventListener("hashchange", take);
   }, [clearAll]);
 
+  // Screenshot sharing from the phone apps: the app opens /library/check#share-image, waits for the ready flag,
+  // then hands the picture over in memory. The page reads it on this device and shows the result.
+  const chooseLatest = useRef<(file: File) => void>(() => undefined);
+  useEffect(() => {
+    const receive = (event: Event) => {
+      if (window.location.hash === "#share-image") window.history.replaceState(null, "", window.location.pathname);
+      const file = sharedImageFile((event as CustomEvent).detail);
+      clearAll();
+      setMode("screenshot");
+      if (file) chooseLatest.current(file);
+      else setShotIssue(SCREENSHOT_ISSUES["unsupported-image"]);
+    };
+    window.addEventListener(SHARE_IMAGE_EVENT, receive);
+    (window as { __kwShareImageReady?: boolean }).__kwShareImageReady = true;
+    return () => {
+      window.removeEventListener(SHARE_IMAGE_EVENT, receive);
+      (window as { __kwShareImageReady?: boolean }).__kwShareImageReady = false;
+    };
+  }, [clearAll]);
+
   function runCheck() {
     setOutcome(checkText(text.trim() ? text : "", checkRelease, {
       today: today(), mode: checkMode, reader: checkReader, ...screenshotOption(mode, shot, shotEdited),
@@ -227,6 +273,7 @@ export function CheckAnything() {
     setOutcome(checkText(words, checkRelease, { today: today(), mode: checkMode, reader: checkReader, screenshot: { confidence: read.confidence } }));
   }
 
+  chooseLatest.current = (file) => { void chooseScreenshot(file); };
   const call = callVerdict(answers);
 
   return (
