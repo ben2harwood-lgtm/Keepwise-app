@@ -1,0 +1,27 @@
+{
+  "slug": "make-it-easy-to-tell-you",
+  "order": 11,
+  "advice": "Make it easy for children to tell you when something goes wrong online",
+  "answer": "Many children who have a bad experience online tell nobody, often because they think it isn't serious enough, don't know where to report, or feel ashamed. Children are more likely to tell when parents have already said it's fine to bring up anything uncomfortable. So say it early and often, and react calmly when they do.",
+  "label": "mixed",
+  "labelNote": "A large national survey supports it, but it shows links rather than proving that encouragement causes children to tell.",
+  "evidence": [
+    {
+      "title": "Who knows, who helps: the online experiences of children in Australia",
+      "publisher": "eSafety Commissioner (Australia)",
+      "year": "2026",
+      "url": "https://esafety.gov.au/research/the-online-experiences-of-children-in-australia/who-knows-who-helps",
+      "finding": "In a national survey of 3,454 children aged 10 to 17 and their parents, fewer than half of children who had a harmful experience online told anyone. Many parents didn't know. Children were more likely to tell when their parents encouraged them to talk about uncomfortable online situations."
+    }
+  ],
+  "unknowns": [
+    "The survey is from Australia; UK children may differ.",
+    "Which ways of encouraging children work best at different ages."
+  ],
+  "usedIn": [
+    "/guides/cyberbullying",
+    "/guides/growing-up-online",
+    "/family-pact"
+  ],
+  "checkedOn": "2026-12-08"
+}
