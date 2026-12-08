@@ -12,6 +12,7 @@ import TrustPage from "../../app/trust/page";
 import CorrectionsPage from "../../app/trust/corrections/page";
 import FreshnessPage from "../../app/trust/freshness/page";
 import PeoplePage from "../../app/trust/people/page";
+import ReportPage from "../../app/trust/report/page";
 import EvidenceLibrary from "../../app/trust/evidence/page";
 import EvidenceCardRoute from "../../app/trust/evidence/[slug]/page";
 import { checkCard, getEvidenceCards, cardsForPage } from "../../lib/trust/evidence";
@@ -81,7 +82,7 @@ describe("correction log", () => {
 
 describe("trust centre pages", () => {
   const pages: [string, () => React.ReactElement][] = [
-    ["/trust", TrustPage], ["/trust/corrections", CorrectionsPage], ["/trust/freshness", FreshnessPage], ["/trust/people", PeoplePage], ["/trust/evidence", EvidenceLibrary],
+    ["/trust", TrustPage], ["/trust/corrections", CorrectionsPage], ["/trust/freshness", FreshnessPage], ["/trust/people", PeoplePage], ["/trust/evidence", EvidenceLibrary], ["/trust/report", ReportPage],
   ];
 
   it("has a page for every sub-navigation link", () => {
