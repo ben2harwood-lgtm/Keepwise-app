@@ -17,7 +17,8 @@ permissions:
 
 concurrency:
   group: mobile-${{ github.ref }}
-  cancel-in-progress: true
+  # Not cancelled on a new push: the base moves often and the iOS build is the slow one.
+  cancel-in-progress: false
 
 defaults:
   run:
