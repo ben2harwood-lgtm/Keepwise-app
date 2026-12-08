@@ -102,3 +102,19 @@ test("the share extension's Info.plist names its bundle (Xcode refuses to embed 
     assert.match(plist, new RegExp(`<key>${key}</key>`), key);
   }
 });
+
+test("screenshot sharing: images go to the checker in memory, never in the URL", () => {
+  const manifest = read("android/app/src/main/AndroidManifest.xml");
+  assert.match(manifest, /android:mimeType="image\/\*"/);
+  const java = read("android/app/src/main/java/uk/keepwise/app/ShareImage.java");
+  const swift = read("ios/App/CheckThis/SharedInbox.swift");
+  for (const native of [java, swift]) {
+    assert.match(native, /#?share-image/);
+    assert.match(native, /kw:share-image/);
+    assert.match(native, /__kwShareImageReady/);
+    assert.match(native, /2000/);
+  }
+  assert.match(swift, /enum SharedImageInbox[\s\S]*isExcludedFromBackup = true[\s\S]*completeFileProtection|completeFileProtection[\s\S]*isExcludedFromBackup = true/);
+  assert.match(read("ios/App/CheckThis/Info.plist"), /NSExtensionActivationSupportsImageWithMaxCount/);
+  assert.doesNotMatch(read("android/app/src/main/java/uk/keepwise/app/MainActivity.java"), /share-image=|#share-image\?/);
+});

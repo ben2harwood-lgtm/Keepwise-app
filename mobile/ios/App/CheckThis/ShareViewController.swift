@@ -1,5 +1,6 @@
 import UIKit
 import UniformTypeIdentifiers
+import ImageIO
 
 /// "Check with KeepWise" in the share sheet. Takes the shared text or link, leaves it in the app group
 /// for the app, and opens the app on the scam checker. Nothing is sent anywhere from here.
@@ -33,9 +34,17 @@ final class ShareViewController: UIViewController {
 
     @MainActor
     private func handOver() async {
+        if let jpeg = await sharedImage() {
+            SharedImageInbox.put(jpeg)
+            if let url = URL(string: "keepwise://check") { openApp(url) }
+            label.text = "Open KeepWise to see the check."
+            try? await Task.sleep(nanoseconds: 600_000_000)
+            extensionContext?.completeRequest(returningItems: nil)
+            return
+        }
         let text = await sharedText()
         guard let text, !text.isEmpty else {
-            label.text = "KeepWise can check text and links. Screenshots are coming soon."
+            label.text = "KeepWise can check text, links and screenshots."
             try? await Task.sleep(nanoseconds: 1_800_000_000)
             extensionContext?.completeRequest(returningItems: nil)
             return
@@ -47,7 +56,23 @@ final class ShareViewController: UIViewController {
         extensionContext?.completeRequest(returningItems: nil)
     }
 
-    /// Plain text first, then a web link. Images are left for a later version.
+    /// The first shared image, shrunk on the phone. Read from a file where the sharing app offers one.
+    private func sharedImage() async -> Data? {
+        let items = (extensionContext?.inputItems as? [NSExtensionItem]) ?? []
+        for item in items {
+            for provider in item.attachments ?? [] where provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
+                guard let loaded = try? await provider.loadItem(forTypeIdentifier: UTType.image.identifier) else { continue }
+                var source: CGImageSource?
+                if let url = loaded as? URL { source = CGImageSourceCreateWithURL(url as CFURL, nil) }
+                else if let data = loaded as? Data { source = CGImageSourceCreateWithData(data as CFData, nil) }
+                else if let image = loaded as? UIImage, let data = image.pngData() { source = CGImageSourceCreateWithData(data as CFData, nil) }
+                if let source, let jpeg = SharedImageInbox.shrink(source) { return jpeg }
+            }
+        }
+        return nil
+    }
+
+    /// Plain text first, then a web link.
     private func sharedText() async -> String? {
         let items = (extensionContext?.inputItems as? [NSExtensionItem]) ?? []
         var parts: [String] = []

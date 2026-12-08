@@ -1,4 +1,6 @@
 import Foundation
+import ImageIO
+import CoreGraphics
 
 /// The hand-over point between the share extension and the app. Built into both targets.
 /// One small file in the app group's Caches folder: capped at 4,000 UTF-16 units before it is written,
@@ -59,5 +61,74 @@ enum SharedInbox {
               let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
               let modified = attrs[.modificationDate] as? Date else { return }
         if Date().timeIntervalSince(modified) > maxAge { try? FileManager.default.removeItem(at: url) }
+    }
+}
+
+/// A shared screenshot waiting for the app: one JPEG in the app group's Caches folder, shrunk on the phone to a
+/// longest side of 2,000 px and at most 4 MB, excluded from backups, file protection on, read once, gone after
+/// 10 minutes. The app hands it to the checker page in memory (agreed with Team 5), never in a URL.
+enum SharedImageInbox {
+    static let maxSide: CGFloat = 2000
+    static let maxBytes = 4 * 1024 * 1024
+    static let quality: CGFloat = 0.85
+
+    private static var fileURL: URL? {
+        guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SharedInbox.group) else { return nil }
+        let caches = container.appendingPathComponent("Library/Caches", isDirectory: true)
+        try? FileManager.default.createDirectory(at: caches, withIntermediateDirectories: true)
+        return caches.appendingPathComponent("share-image.jpg")
+    }
+
+    /// Shrinks without decoding the full image (ImageIO thumbnail), so big photos fit in the extension's memory.
+    static func shrink(_ source: CGImageSource) -> Data? {
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxSide,
+        ]
+        guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+        let data = NSMutableData()
+        guard let dest = CGImageDestinationCreateWithData(data, "public.jpeg" as CFString, 1, nil) else { return nil }
+        CGImageDestinationAddImage(dest, image, [kCGImageDestinationLossyCompressionQuality: quality] as CFDictionary)
+        guard CGImageDestinationFinalize(dest), data.length > 0, data.length <= maxBytes else { return nil }
+        return data as Data
+    }
+
+    static func put(_ jpeg: Data) {
+        guard jpeg.count <= maxBytes, var url = fileURL else { return }
+        do {
+            try jpeg.write(to: url, options: [.atomic, .completeFileProtection])
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try url.setResourceValues(values)
+        } catch {
+            try? FileManager.default.removeItem(at: url)
+        }
+    }
+
+    static func take() -> Data? {
+        guard let url = fileURL else { return nil }
+        defer { try? FileManager.default.removeItem(at: url) }
+        guard let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
+              let modified = attrs[.modificationDate] as? Date,
+              Date().timeIntervalSince(modified) <= SharedInbox.maxAge,
+              let data = try? Data(contentsOf: url), data.count <= maxBytes else { return nil }
+        return data
+    }
+
+    static func dropIfStale() {
+        guard let url = fileURL,
+              let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
+              let modified = attrs[.modificationDate] as? Date else { return }
+        if Date().timeIntervalSince(modified) > SharedInbox.maxAge { try? FileManager.default.removeItem(at: url) }
+    }
+
+    /// The script that hands the image to the checker page, retrying until it says it is ready (up to 10 s).
+    static func handOverScript(_ jpeg: Data) -> String {
+        "(function(d){var n=0;function go(){"
+            + "if(location.pathname!=='/library/check')return;"
+            + "if(window.__kwShareImageReady){window.dispatchEvent(new CustomEvent('kw:share-image',{detail:d}));return;}"
+            + "if(++n<20)setTimeout(go,500);}go();})({type:'image/jpeg',dataUrl:'data:image/jpeg;base64,"
+            + jpeg.base64EncodedString() + "'});"
     }
 }

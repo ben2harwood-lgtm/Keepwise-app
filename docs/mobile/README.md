@@ -17,9 +17,18 @@ What the apps do that the website can't (App Store rule 4.2, "minimum functional
 | Family check-in reminder (off, monthly, every 3 months) as a local notification, no server | yes | yes | `www/app.js`, `www/logic.js` |
 | Emergency contacts that work with no connection, with tap-to-call | yes | yes | `www/emergency.html` |
 | Home screen that opens instantly and offline | yes | yes | `www/index.html` |
+| Share a screenshot or photo into the checker | `CheckThis` accepts one image | `SEND image/*` | `SharedImageInbox`, `ShareImage.java` |
 
-Planned next: share a screenshot into the checker (needs an in-memory hand-over agreed with Team 5, not a URL),
-Face ID / fingerprint lock for the household plan, widgets.
+Planned next: Face ID / fingerprint lock for the household plan, widgets.
+
+## The share-a-screenshot contract (proposed to Team 5, 8 Dec)
+
+The app shrinks the image on the phone (longest side 2,000 px, JPEG 0.85, at most 4 MB), opens
+`/library/check#share-image` (no data in the URL), and when that page has loaded runs
+`window.dispatchEvent(new CustomEvent("kw:share-image", { detail: { type, dataUrl } }))`, retrying every 500 ms for
+up to 10 s until the page sets `window.__kwShareImageReady = true`. Android keeps the image in memory only; iOS
+keeps it for at most 10 minutes in one file in the app group's Caches folder (excluded from backup, file
+protection on, deleted once read). The checker reads it with its own on-device OCR.
 
 ## The share-to-check contract (agreed with Team 5, PR 41)
 

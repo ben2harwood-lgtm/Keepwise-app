@@ -10,6 +10,9 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private let pathMonitor = NWPathMonitor()
     private var online = true
     private var ready = false
+    /// A screenshot waiting for the checker page to finish loading, in memory only.
+    private var pendingImageScript: String?
+    private var loadingObserver: NSKeyValueObservation?
 
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
@@ -20,6 +23,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         super.viewDidLoad()
         KeepWiseBridgeViewController.current = self
         SharedInbox.dropIfStale()
+        SharedImageInbox.dropIfStale()
         pathMonitor.pathUpdateHandler = { [weak self] path in
             DispatchQueue.main.async { self?.online = path.status == .satisfied }
         }
@@ -31,6 +35,13 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
            let source = try? String(contentsOf: guardURL, encoding: .utf8) {
             let script = WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true)
             webView?.configuration.userContentController.addUserScript(script)
+        }
+        // Hand a shared screenshot over once the checker page has loaded.
+        loadingObserver = webView?.observe(\.isLoading, options: [.new]) { [weak self] webView, _ in
+            guard let self, !webView.isLoading, let script = self.pendingImageScript,
+                  webView.url?.path == "/library/check", webView.url?.fragment == "share-image" else { return }
+            self.pendingImageScript = nil
+            webView.evaluateJavaScript(script, completionHandler: nil)
         }
     }
 
@@ -44,17 +55,33 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// Waits until the web view exists, so a share is never read and then lost.
     func openPendingShare() {
         guard ready, let webView else { return }
+        if let jpeg = SharedImageInbox.take(),
+           let site = Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String,
+           let url = URL(string: site + "/library/check#share-image") {
+            if online {
+                pendingImageScript = SharedImageInbox.handOverScript(jpeg)
+                webView.load(URLRequest(url: url))
+            } else {
+                loadOfflineNote(webView)
+            }
+            return
+        }
         guard let text = SharedInbox.take(),
               let site = Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String,
               let url = ShareLink.checkURL(site: site, text: text) else { return }
         if online {
             webView.load(URLRequest(url: url))
-        } else if let home = bridge?.config.appStartServerURL {
-            // Offline: show the home screen's offline note instead of an error page holding the text.
-            var parts = URLComponents(url: home.appendingPathComponent("index.html"), resolvingAgainstBaseURL: false)
-            parts?.fragment = "offline-share"
-            if let target = parts?.url { webView.load(URLRequest(url: target)) }
+        } else {
+            loadOfflineNote(webView)
         }
+    }
+
+    /// Offline: show the home screen's offline note instead of an error page holding what was shared.
+    private func loadOfflineNote(_ webView: WKWebView) {
+        guard let home = bridge?.config.appStartServerURL else { return }
+        var parts = URLComponents(url: home.appendingPathComponent("index.html"), resolvingAgainstBaseURL: false)
+        parts?.fragment = "offline-share"
+        if let target = parts?.url { webView.load(URLRequest(url: target)) }
     }
 }
 
