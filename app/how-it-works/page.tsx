@@ -37,7 +37,7 @@ const steps: Step[] = [
     items: [
       { name: "Step-by-step set-up and printable pack", status: "now" },
       { name: "Household map of people, devices and AI tools", status: "now", href: "/library/household" },
-      { name: "Programmes for life events", status: "planned" },
+      { name: "Programmes for life events", status: "now", href: "/library/programmes" },
     ],
   },
   {
