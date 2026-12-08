@@ -58,7 +58,9 @@ jobs:
   browser:
     name: Axe, Lighthouse, screenshots
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # Every route runs when shared code, config or data changes (about 27 s a route, base and change). 60 minutes
+    # stopped being enough as routes grew (8 Dec), so allow 3 hours rather than drop coverage. Public repo: free minutes.
+    timeout-minutes: 180
     permissions:
       contents: read
       pull-requests: write
