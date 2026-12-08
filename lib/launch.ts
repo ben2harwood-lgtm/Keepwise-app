@@ -8,10 +8,11 @@ export const LAUNCH_PATHS = [
   "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/ops/retention", "/checklist", "/sample",
   "/library/courses", "/library/check", "/library/tools", "/library/practice", "/library/platforms", "/library/household", "/library/whats-changing",
   "/emergency", "/first-hour", "/code-word", "/family-pact", "/topics", "/apps", "/everything-we-cover", "/guides", "/what-you-get", "/how-it-works", "/terms", "/privacy", "/library", "/library/first-phone", "/library/first-phone/pack",
+  "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/ops/notices",
 ] as const;
 
 /** Listed paths that match themselves only, not what sits below them. */
-export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/ops/retention", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", "/family-pact", "/everything-we-cover", "/what-you-get", "/how-it-works"];
+export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/ops/retention", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", "/family-pact", "/everything-we-cover", "/what-you-get", "/how-it-works", "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/ops/notices"];
 
 /** The on-device screenshot reader's own files, served from public/ocr. Listed by name, nothing else under /ocr. */
 export const OCR_ASSETS: readonly string[] = [
