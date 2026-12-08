@@ -4,7 +4,7 @@ import React from "react";
 import { actionName, type Plan } from "../../lib/household/plan";
 import { logEntries, owners, type HouseholdMap, type LogEntry, type Person } from "../../lib/household/state";
 import { formatDay } from "./parts";
-import { useViewer } from "./viewer";
+import { usePageFlags, useViewer } from "./viewer";
 import styles from "./household.module.css";
 
 const notDone = (status: string) => status !== "done";
@@ -12,14 +12,18 @@ const notDone = (status: string) => status !== "done";
 /** Who does what: each adult's share of the plan. Only shown when there is more than one adult to share it. */
 export function WhoDoesWhat({ map, plan }: { map: HouseholdMap; plan: Plan }) {
   const { label } = useViewer(map);
+  const { syncOn, shared } = usePageFlags();
   const team = owners(map);
-  if (team.length < 2) return null;
+  // Sharing is offered only where it is switched on; a one-adult map still gets the link, to add another adult.
+  const share = syncOn && <p className={styles.small}><NextLink className={styles.tapLink} href="/library/household/sharing">
+    {shared ? "Sharing: who can see the plan" : "Share the plan with another adult"}</NextLink></p>;
+  if (team.length < 2) return share ? <section aria-label="Sharing the plan">{share}</section> : null;
   const open = plan.actions.filter((a) => notDone(a.status));
   const undecided = open.filter((a) => !a.owner || !team.some((p) => p.id === a.owner));
   return <section className={styles.glass} aria-labelledby="who-does-what">
     <h2 id="who-does-what" className={styles.h2}>Who does what</h2>
     <p className={styles.muted}>Agree who takes each action, then pick their name on it. Everyone can still see the whole plan.</p>
-    <p className={styles.small}><NextLink href="/library/household/sharing">Share the plan with another adult</NextLink></p>
+    {share}
     <ul className={styles.list}>
       {team.map((person) => {
         const mine = open.filter((a) => a.owner === person.id);
@@ -39,6 +43,7 @@ export function WhoDoesWhat({ map, plan }: { map: HouseholdMap; plan: Plan }) {
  */
 export function HouseholdRecord({ map, plan }: { map: HouseholdMap; plan: Plan }) {
   const { label, viewer } = useViewer(map);
+  const { shared } = usePageFlags();
   const titles = new Map(plan.actions.map((a) => [a.key, a.title]));
   const rows: { day: string; text: string }[] = [
     ...logEntries(map).flatMap((entry) => {
@@ -52,7 +57,9 @@ export function HouseholdRecord({ map, plan }: { map: HouseholdMap; plan: Plan }
   const ordered = rows.map((row, i) => ({ ...row, i })).sort((a, b) => b.day.localeCompare(a.day) || b.i - a.i);
   return <section aria-labelledby="household-record">
     <h2 id="household-record" className={styles.h2}>Your household record</h2>
-    <p className={styles.muted}>What you’ve marked done and decided here, newest first. It records what you marked, not anything KeepWise has checked on your devices.</p>
+    <p className={styles.muted}>{shared
+      ? "What was marked done and decided on the shared plan, newest first. It doesn’t say which adult marked it. It records what was marked, not anything KeepWise has checked on your devices."
+      : "What you’ve marked done and decided here, newest first. It records what you marked, not anything KeepWise has checked on your devices."}</p>
     {ordered.length === 0 ? <p>Nothing marked yet. When you mark an action done or agree who’s doing it, it shows here.</p>
       : <details className={styles.glass}>
         <summary><strong>Recent entries</strong> ({ordered.length})</summary>

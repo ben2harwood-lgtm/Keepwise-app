@@ -13,7 +13,9 @@
  */
 import { readMember, updateMember } from "../member/browser";
 import type { MemberSchema } from "../member/types";
-import { MARKS_SLICE, SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, type PersonId } from "../household/state";
+import { MARKS_SLICE, SLICE, isPersonId, joinHousehold as joinMap, readHouseholdMap, readHouseholdMarks, type PersonId } from "../household/state";
+import { storeHousehold } from "../household/store";
+import { PROGRAMMES_SLICE } from "../programmes/state";
 import {
   checkDigits, forget, importHouseholdKey, isPublicKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode,
   openRecord, recoveryCheck, recoveryProof, safetyCode, sealKeyLink, verifyKeyLink, sealRecord, unwrapForDevice, unwrapWithRecovery,
@@ -110,10 +112,19 @@ function readLocal(schema: MemberSchema): SyncedHousehold | null {
   const marks = member.slices[MARKS_SLICE] === undefined ? { version: 1 as const, marks: {} } : readHouseholdMarks(member.slices[MARKS_SLICE]);
   return marks ? { map, marks } : null;
 }
-function writeLocal(schema: MemberSchema, value: SyncedHousehold): void {
+/**
+ * `replace` is the first sync after joining: the household's plan replaces this browser's, so programme progress
+ * kept here (keyed by person ids on the old map) is dropped rather than attached to different people. Otherwise
+ * progress for people another adult removed is dropped (lib/household/store.ts).
+ */
+function writeLocal(schema: MemberSchema, value: SyncedHousehold, replace: boolean): void {
   updateMember(schema, (member) => {
     if (member.version !== 2) throw new Error("Not opted in");
-    const slices = { ...member.slices, [SLICE]: value.map } as typeof member.slices;
+    const current = { ...member.slices };
+    if (replace) delete current[PROGRAMMES_SLICE];
+    const joined = joinMap(value.map, value.marks);
+    const stored = storeHousehold(current, joined);
+    const slices = { ...stored, [SLICE]: value.map } as typeof member.slices;
     if (Object.keys(value.marks.marks).length) slices[MARKS_SLICE] = value.marks; else delete slices[MARKS_SLICE];
     return { ...member, slices };
   });
@@ -325,12 +336,15 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     const remote = await openContents(key, me.household, state);
     if (!remote.roster.some(({ d, k }) => d === me.device && k === me.publicKey)) throw new SyncProblem("not_on_roster");
     const local = readLocal(schema);
+    // The plan was cleared in this browser while it still shares: never write the shared plan back over that.
+    // The household page offers Stop sharing (which can also clear the plan) instead.
+    if (me.base !== null && local === null) throw new SyncProblem("cleared_here");
     // First sync after joining: the household's plan replaces this browser's (the join screen said so).
     const { value, notices } = me.base === null || local === null
       ? { value: remote.household, notices: [] as Notice[] } : mergeHousehold(me.base, local, remote.household);
     // This browser's plan is written only after the server took the change, so a failed send never leaves a
     // half-merged copy that the next merge would mistake for local edits.
-    const keepLocal = () => { if (local === null || plain(value) !== plain(local)) writeLocal(schema, value); };
+    const keepLocal = () => { if (local === null || plain(value) !== plain(local)) writeLocal(schema, value, me.base === null); };
 
     const rogue = rogueDevices(state, remote.roster);
     if (state.rotate || rogue.length) {
@@ -429,7 +443,7 @@ export async function stopSharing(schema: MemberSchema, everywhere: boolean, cle
     try {
       updateMember(schema, (member) => {
         if (member.version !== 2) return member;
-        const slices = { ...member.slices }; delete slices[SLICE]; delete slices[MARKS_SLICE];
+        const slices = { ...member.slices }; delete slices[SLICE]; delete slices[MARKS_SLICE]; delete slices[PROGRAMMES_SLICE];
         return { ...member, slices };
       });
       plan = "cleared";

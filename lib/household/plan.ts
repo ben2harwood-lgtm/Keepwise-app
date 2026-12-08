@@ -126,9 +126,13 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
   if (person.role === "older") {
     if (person.devices.some((d) => d === "landline" || d === "basic-phone" || PHONES.includes(d))) actions.push({
       key: `calls:${person.id}`, programme: "relative-online", v: 1, pillar: "spot", people, weight: 76, review: 180, minutes: 15,
-      title: `Talk ${label} through calls that claim to be family`,
+      title: you ? "Get ready for calls that claim to be family" : `Talk ${label} through calls that claim to be family`,
       why: "A voice can now be copied from a short clip. A family code word and a callback make a copied voice easy to check.",
-      steps: [
+      steps: you ? [
+        "Know that a call can sound like a family member and still be someone else.",
+        "If a family member calls asking for money, hang up and call them back on the number you already have.",
+        "Keep the code word card by the phone.",
+      ] : [
         "Explain that a call can sound like a family member and still be someone else.",
         "Agree: if a family member calls asking for money, hang up and call them back on the number you already have.",
         "Give them the code word card to keep by the phone.",
@@ -137,9 +141,10 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     });
     actions.push({
       key: `firsthour:${person.id}`, v: 1, pillar: "spot", people, weight: 58, review: 365, minutes: 5,
-      title: `Leave the first-hour steps with ${label}`,
+      title: you ? "Keep the first-hour steps to hand" : `Leave the first-hour steps with ${label}`,
       why: "If something does go wrong, the first hour matters most. A printed page means no searching.",
-      steps: ["Print the first-hour page, or save it on their phone’s home screen.", "Show them where it is."],
+      steps: you ? ["Print the first-hour page, or save it on your phone’s home screen.", "Keep it where you’ll find it."]
+        : ["Print the first-hour page, or save it on their phone’s home screen.", "Show them where it is."],
       link: { href: "/first-hour", label: "Open the first-hour steps" },
     });
   }
@@ -287,8 +292,8 @@ export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<st
     account: `Note which account ${whose} devices sign in with`,
     recovery: `Check how ${who} would get back into ${you ? "your" : "their"} main account`,
     bank: you ? "Set your bank-call rule" : `Agree the bank-call rule with ${who}`,
-    calls: `Talk ${who} through calls that claim to be family`,
-    firsthour: `Leave the first-hour steps with ${who}`,
+    calls: you ? "Get ready for calls that claim to be family" : `Talk ${who} through calls that claim to be family`,
+    firsthour: you ? "Keep the first-hour steps to hand" : `Leave the first-hour steps with ${who}`,
     pact: `Make the Family AI and Trust Pact with ${who}`,
     ai: `Look at ${whose} AI tools together`,
     school: `Check what ${whose} school allows for AI and homework`,
@@ -317,6 +322,10 @@ const pageOf = (href: string) => href.split(/[?#]/)[0];
 export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map), corrections: readonly Correction[] = getCorrections()): Plan {
   const correctionFor = (action: Action, doneOn: string) =>
     action.link ? corrections.find((c) => c.page === pageOf(action.link!.href) && c.fixedOn > doneOn && c.fixedOn <= today) : undefined;
+  // A withdrawn guide is flagged on every action that links to it, done or not, so nobody is sent to it.
+  const withdrawnFor = (action: Action) =>
+    action.link ? corrections.find((c) => c.page === pageOf(action.link!.href) && c.action === "withdrawn" && c.fixedOn <= today) : undefined;
+  const note = (fix: Correction | undefined) => fix && { correction: { id: fix.id, title: fix.title, action: fix.action, what: fix.what, fixedOn: fix.fixedOn } };
   const dones = new Map(doneMarks(map).map((d) => [d.key, d]));
   const laters = new Map(laterMarks(map).map((l) => [l.key, l]));
   const owned = new Map(ownerMarks(map).map((o) => [o.key, o.owner]));
@@ -328,18 +337,18 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
     const done = dones.get(action.key);
     const later = laters.get(action.key);
     const deferred = later && later.until > today ? later.until : undefined;
+    const withdrawn = note(withdrawnFor(action)) ?? {};
     if (done) {
       const reviewOn = addDays(done.day, action.review);
       const fix = correctionFor(action, done.day);
-      const correction = fix && { id: fix.id, title: fix.title, action: fix.action, what: fix.what, fixedOn: fix.fixedOn };
-      const status: Status = done.v < action.v || correction ? "updated" : reviewOn <= today ? "recheck" : "done";
-      const why = correction ? { correction } : {};
+      const status: Status = done.v < action.v || fix ? "updated" : reviewOn <= today ? "recheck" : "done";
+      const why = note(fix) ?? withdrawn;
       // "Not this week" on a recheck sets it aside without losing when it was last done.
       if (status !== "done" && deferred) return { ...action, status: "later", doneOn: done.day, reviewOn, laterUntil: deferred, ...why };
       return { ...action, status, doneOn: done.day, reviewOn, ...why };
     }
-    if (deferred) return { ...action, status: "later", laterUntil: deferred };
-    return { ...action, status: "open" };
+    if (deferred) return { ...action, status: "later", laterUntil: deferred, ...withdrawn };
+    return { ...action, status: "open", ...withdrawn };
   }
   const due = (action: PlannedAction) => action.status === "open" || action.status === "recheck" || action.status === "updated";
   const rank = (action: PlannedAction) => action.weight + (action.status === "open" ? 0 : 3);

@@ -12,7 +12,7 @@ import {
 } from "../../lib/household/state";
 import { CheckIn } from "./CheckIn";
 import { RelativeView } from "./RelativeView";
-import { useViewer } from "./viewer";
+import { usePageFlags, useViewer } from "./viewer";
 import { Chips, formatDay } from "./parts";
 import { HouseholdRecord, WhoDoesWhat } from "./WhoDoesWhat";
 import styles from "./household.module.css";
@@ -20,8 +20,9 @@ import styles from "./household.module.css";
 type Save = (next: HouseholdMap | null) => boolean;
 type Apply = (next: HouseholdMap) => unknown;
 
-export function MapHome({ map, today, justMade, save }: { map: HouseholdMap; today: string; justMade: boolean; save: Save }) {
-  const { viewer, label, phrase } = useViewer(map);
+export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdMap; today: string; justMade: boolean; save: Save; clear: () => void | Promise<void> }) {
+  const { viewer, label, phrase, me } = useViewer(map);
+  const { shared } = usePageFlags();
   const plan = buildPlan(map, today, allActions(map, viewer));
   const [editing, setEditing] = useState<Person["id"] | null>(null);
   const [firstDone, setFirstDone] = useState(false);
@@ -56,7 +57,9 @@ export function MapHome({ map, today, justMade, save }: { map: HouseholdMap; tod
         <li><strong>{ai}</strong> AI {ai === 1 ? "tool" : "tools"}</li>
         <li><strong>{plan.done}/{plan.total}</strong> actions done</li>
       </ul>
-      <p className={styles.small} style={{ marginBottom: 0 }}>Kept in this browser only. Nothing on this page is sent to KeepWise.</p>
+      <p className={styles.small} style={{ marginBottom: 0 }}>{shared
+        ? <>Shared with the adults in your household. Changes here are sent to them, end-to-end encrypted, so KeepWise can’t read them. <NextLink href="/library/household/sharing">Sharing</NextLink></>
+        : "Kept in this browser only. Nothing on this page is sent to KeepWise."}</p>
     </section>
 
     {showFirst && <section className={styles.glass} aria-labelledby="first-action">
@@ -115,7 +118,7 @@ export function MapHome({ map, today, justMade, save }: { map: HouseholdMap; tod
       <h2 id="relative-views" className={styles.h2}>Large-type view</h2>
       <p className={styles.muted}>A simple page for an older relative: what to do if something feels wrong, and who they check with. Show it on their tablet or print it for the fridge.</p>
       <div className={styles.row}>{olderPeople.map((p) => <button key={p.id} type="button" className={`button button-secondary ${styles.button}`}
-        onClick={() => { setRelative(p.id); window.scrollTo(0, 0); }}>Open the view for {phrase(p)}</button>)}</div>
+        onClick={() => { setRelative(p.id); window.scrollTo(0, 0); }}>{me(p) ? "Open your large-type view" : `Open the view for ${phrase(p)}`}</button>)}</div>
     </section>}
 
     <section aria-labelledby="whole-plan">
@@ -131,8 +134,10 @@ export function MapHome({ map, today, justMade, save }: { map: HouseholdMap; tod
       <h2 id="clear-map" className={styles.h3}>Start again</h2>
       {!clearing ? <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearing(true)}>Clear the map from this browser</button>
         : <div className={styles.row}>
-          <span>This removes the map and its done marks from this browser. Download your household first if you want a copy.</span>
-          <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { save(null); setClearing(false); }}>Clear the map</button>
+          <span>{shared
+            ? "This browser shares the plan, so clearing it here also stops sharing on this browser. The other adults keep their copy. It removes the map, its done marks and programme progress from this browser."
+            : "This removes the map, its done marks and programme progress from this browser. Download your household first if you want a copy."}</span>
+          <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { setClearing(false); void clear(); }}>{shared ? "Stop sharing here and clear the map" : "Clear the map"}</button>
           <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearing(false)}>Keep it</button>
         </div>}
     </section>
@@ -164,6 +169,22 @@ function AnswerSelect({ map, person, field, save }: { map: HouseholdMap; person:
   </label>;
 }
 
+function CorrectionNote({ action, inline }: { action: PlannedAction; inline?: boolean }) {
+  const { corrections } = usePageFlags();
+  const c = action.correction;
+  if (!c) return null;
+  const since = action.status === "updated" || (action.doneOn !== undefined && action.doneOn < c.fixedOn);
+  const Tag = inline ? "span" : "p";
+  return <Tag style={{ margin: 0, display: "block" }}>
+    <strong>{c.action === "withdrawn"
+      ? since ? "Since you did this, we withdrew the guide" : "We withdrew the guide for this"
+      : "Since you did this, we corrected the guide"}</strong> ({formatDay(c.fixedOn)}): {c.what}
+    {c.action === "withdrawn" && " Don’t follow the old guide."}
+    {corrections && <>{" "}<NextLink href="/trust/corrections">See every correction<span className="visually-hidden"> (to {action.title})</span></NextLink></>}
+  </Tag>;
+}
+const withdrawn = (action: PlannedAction) => action.correction?.action === "withdrawn";
+
 function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: PlannedAction; today: string; save: Apply }) {
   const person = action.answer && map.people.find((p) => p.id === action.answer!.person);
   return <article className={styles.task}>
@@ -171,19 +192,17 @@ function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: P
       <h3 className={styles.h3}>{action.title}</h3>
       <span className={styles.small}>
         {action.status === "recheck" && <span className={`${styles.tag} ${styles.tagDue}`}>Time to look again</span>}
-        {action.status === "updated" && <span className={`${styles.tag} ${styles.tagDue}`}>{action.correction ? (action.correction.action === "withdrawn" ? "Guide withdrawn" : "Guide corrected") : "Guidance updated"}</span>}{" "}
+        {action.correction ? <span className={`${styles.tag} ${styles.tagDue}`}>{withdrawn(action) ? "Guide withdrawn" : "Guide corrected"}</span>
+          : action.status === "updated" && <span className={`${styles.tag} ${styles.tagDue}`}>Guidance updated</span>}{" "}
         About {action.minutes} min
       </span>
     </div>
-    {action.correction && <p style={{ margin: 0 }}>
-      <strong>Since you did this, we {action.correction.action === "withdrawn" ? "withdrew" : "corrected"} the guide</strong> ({formatDay(action.correction.fixedOn)}): {action.correction.what}{" "}
-      <NextLink href="/trust/corrections">See every correction</NextLink>
-    </p>}
+    <CorrectionNote action={action} />
     <p style={{ margin: 0 }}>{action.why}</p>
     <ol className={styles.steps}>{action.steps.map((s) => <li key={s}>{s}</li>)}</ol>
-    {action.link && <p style={{ margin: 0 }}><a href={action.link.href}>{action.link.label}</a></p>}
+    {action.link && !withdrawn(action) && <p style={{ margin: 0 }}><a href={action.link.href}>{action.link.label}</a></p>}
     {action.programme && <p className={styles.noPrint} style={{ margin: 0 }}>
-      <NextLink href={`/library/programmes?person=${action.people[0]}`}>Or follow it step by step in Programmes</NextLink>
+      <NextLink href={`/library/programmes?person=${action.people[0]}`}>Or follow it step by step in Programmes<span className="visually-hidden"> ({action.title})</span></NextLink>
     </p>}
     <div className={`${styles.row} ${styles.noPrint}`}>
       {owners(map).length > 1 && <OwnerSelect map={map} action={action} today={today} save={save} />}
@@ -217,15 +236,16 @@ function PlanList({ title, items, map, today, save, open }: { title: string; ite
   return <details className={styles.glass} open={open} style={{ marginTop: "var(--kw-space-3)" }}>
     <summary><strong>{title}</strong> ({items.length})</summary>
     <ul className={styles.list}>{items.map((a) => <li key={a.key}>
-      <span>{a.link ? <a href={a.link.href}>{a.title}</a> : a.title}{" "}
+      <span>{a.link && !withdrawn(a) ? <a href={a.link.href}>{a.title}</a> : a.title}{" "}
         <span className={styles.muted}>
-          {a.status === "done" && `· marked done by you on ${formatDay(a.doneOn!)}, look again ${formatDay(a.reviewOn!)}`}
+          {a.status === "done" && `· marked done on ${formatDay(a.doneOn!)}, look again ${formatDay(a.reviewOn!)}`}
           {a.status === "later" && `· back on ${formatDay(a.laterUntil!)}`}
           {a.status === "recheck" && "· time to look again"}
-          {a.status === "updated" && (a.correction ? `· the guide was ${a.correction.action} since you did it` : "· guidance updated since you did it")}
+          {a.status === "updated" && !a.correction && "· guidance updated since you did it"}
           {a.answer && a.status === "open" && "· answer it on the map"}
           {ownerWords(map, a, viewing)}
         </span>
+        {a.correction && <CorrectionNote action={a} inline />}
       </span>
       <span className={styles.noPrint}>
         {a.status === "done" && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(undoDone(map, a.key))}>Undo</button>}
@@ -284,7 +304,7 @@ function PersonCard({ map, person, open, editing, onEdit, save, today }: {
     </div>}
     <div className={`${styles.row} ${styles.noPrint}`}>
       <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={editing} onClick={onEdit}>{editing ? "Done editing" : viewing.me(person) ? "Edit your details" : `Edit ${label}`}</button>
-      {!editing && <NextLink className={styles.small} href={`/library/programmes?person=${person.id}`}>
+      {!editing && <NextLink className={`${styles.small} ${styles.tapLink}`} href={`/library/programmes?person=${person.id}`}>
         Start a programme{viewing.me(person) ? "" : <span className="visually-hidden"> for {label}</span>}
       </NextLink>}
       {editing && person.role !== "you" && !viewing.me(person) && <button type="button" className={`button button-secondary ${styles.button}`}

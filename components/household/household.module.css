@@ -105,3 +105,6 @@
   :global(body):has(.relative) .relative * { visibility: visible; }
   .relative { position: absolute; inset: 0; max-width: none; color: inherit; }
 }
+
+/* A text link beside 44px buttons gets the same tap target. */
+.tapLink { display: inline-flex; align-items: center; min-height: 44px; }

@@ -27,7 +27,7 @@ const { outputFiles } = await build({
     const baseSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: [] };
     // As on /library/household: the map, then the download, restore and clear controls for the whole member record.
     createRoot(document.querySelector("main")).render(React.createElement(React.Fragment, null,
-      React.createElement(HouseholdApp, { baseSchema }),
+      React.createElement(HouseholdApp, { baseSchema, syncOn: true }),
       React.createElement(HouseholdWithSlices, { schema: baseSchema, facts: { apps, pairings, steps }, courses: [], tools: [] })));
   ` },
 });

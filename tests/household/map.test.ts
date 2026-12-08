@@ -386,4 +386,37 @@ describe("corrections to guides you used", () => {
     expect(a.status).toBe("later");
     expect(a.correction?.action).toBe("withdrawn");
   });
+
+  it("flags a withdrawn guide on actions not done yet, and after doing it again, so nobody is sent to it", () => {
+    const corrections = [fix("/library/platforms/broadband-router", "2026-12-10", "withdrawn")];
+    const open = buildPlan({ ...family(), shared: ["router"] }, "2026-12-20", undefined, corrections).actions.find((a) => a.key === "router")!;
+    expect(open.status).toBe("open");
+    expect(open.correction?.action).toBe("withdrawn");
+    const again = buildPlan(markDone(home(), "router", 1, "2026-12-15"), "2026-12-20", undefined, corrections).actions.find((a) => a.key === "router")!;
+    expect(again.correction?.action).toBe("withdrawn");
+    // A correction (not a withdrawal) says nothing on an action not done yet: the guide is right now.
+    const fixed = buildPlan({ ...family(), shared: ["router"] }, "2026-12-20", undefined, [fix("/library/platforms/broadband-router", "2026-12-10")]);
+    expect(fixed.actions.find((a) => a.key === "router")!.correction).toBeUndefined();
+  });
+
+  it("matches the guide page without any #section or ?query", () => {
+    const a = router([{ ...fix("/library/platforms/broadband-router", "2026-12-10"), id: "COR-002" }, fix("/library/platforms/game-consoles", "2026-12-11")]);
+    expect(a.correction?.id).toBe("COR-002");
+  });
+});
+
+describe("an older relative viewing the shared map", () => {
+  it("reads their own actions in the second person", () => {
+    const mine = allActions(family(), "p5").filter((a) => a.key.endsWith(":p5"));
+    const text = JSON.stringify(mine.map(({ title, steps }) => ({ title, steps })));
+    expect(text).not.toMatch(/you through|with you\b|their phone|Give them|Show them|you’s|you checks|you has/);
+    expect(mine.find((a) => a.key === "calls:p5")!.title).toBe("Get ready for calls that claim to be family");
+    expect(mine.find((a) => a.key === "firsthour:p5")!.title).toBe("Keep the first-hour steps to hand");
+  });
+
+  it("names logged actions the same way", () => {
+    expect(actionName(family(), "calls:p5", undefined, "p5")).toBe("Get ready for calls that claim to be family");
+    expect(actionName(family(), "firsthour:p5", undefined, "p5")).toBe("Keep the first-hour steps to hand");
+    expect(actionName(family(), "calls:p5")).toMatch(/^Talk .+ through calls/);
+  });
 });

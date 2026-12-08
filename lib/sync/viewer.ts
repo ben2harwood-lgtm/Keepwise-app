@@ -17,3 +17,24 @@ export function useViewer(): PersonId | null {
   }, []);
   return viewer;
 }
+
+/**
+ * Whether this browser shares the household plan now, and as which person. Only looks (opens IndexedDB) when
+ * sharing is switched on for the site, so a visit with sync dark leaves nothing behind. Also rechecks when the
+ * tab comes back, since sharing may have been stopped or the viewer changed in another tab.
+ */
+export function useSharingHere(enabled: boolean): { shared: boolean; viewer: PersonId | null } {
+  const [here, setHere] = useState<{ shared: boolean; viewer: PersonId | null }>({ shared: false, viewer: null });
+  useEffect(() => {
+    if (!enabled) { setHere({ shared: false, viewer: null }); return; }
+    let live = true;
+    const load = () => {
+      loadDevice().then((me) => { if (live) setHere({ shared: !!me, viewer: me?.key ? me.viewer : null }); })
+        .catch(() => { if (live) setHere({ shared: false, viewer: null }); });
+    };
+    const visible = () => { if (document.visibilityState === "visible") load(); };
+    load(); window.addEventListener(VIEWER_EVENT, load); document.addEventListener("visibilitychange", visible);
+    return () => { live = false; window.removeEventListener(VIEWER_EVENT, load); document.removeEventListener("visibilitychange", visible); };
+  }, [enabled]);
+  return here;
+}
