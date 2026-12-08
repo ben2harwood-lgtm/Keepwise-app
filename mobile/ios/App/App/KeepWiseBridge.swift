@@ -13,6 +13,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// A screenshot waiting for the checker page to finish loading, in memory only.
     private var pendingImageScript: String?
     private var loadingObserver: NSKeyValueObservation?
+    private var site: String? { Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String }
 
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
@@ -36,11 +37,12 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             let script = WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true)
             webView?.configuration.userContentController.addUserScript(script)
         }
-        // Hand a shared screenshot over once the checker page has loaded.
+        // Hand a shared screenshot over once the checker page has loaded. Whatever finished loading, the waiting
+        // picture is used once or dropped: only the checker on our own site, opened with #share-image, gets it.
         loadingObserver = webView?.observe(\.isLoading, options: [.new]) { [weak self] webView, _ in
-            guard let self, !webView.isLoading, let script = self.pendingImageScript,
-                  webView.url?.path == "/library/check", webView.url?.fragment == "share-image" else { return }
+            guard let self, !webView.isLoading, let script = self.pendingImageScript else { return }
             self.pendingImageScript = nil
+            guard let site = self.site, CheckerPage.matches(webView.url, site: site, needFragment: true) else { return }
             webView.evaluateJavaScript(script, completionHandler: nil)
         }
     }
@@ -51,37 +53,78 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         openPendingShare()
     }
 
-    /// Text waiting from the "Check with KeepWise" share extension, if any. Read once, then removed.
-    /// Waits until the web view exists, so a share is never read and then lost.
+    /// A picture or text waiting from the "Check with KeepWise" share extension, if any. Read once, then removed.
+    /// Waits until the web view exists, so a share is never read and then lost. Called on every return to the
+    /// app, so it only changes anything when a new share is actually waiting.
     func openPendingShare() {
-        guard ready, let webView else { return }
-        if let jpeg = SharedImageInbox.take(),
-           let site = Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String,
-           let url = URL(string: site + "/library/check#share-image") {
-            if online {
-                pendingImageScript = SharedImageInbox.handOverScript(jpeg)
-                webView.load(URLRequest(url: url))
+        SharedInbox.dropIfStale()
+        SharedImageInbox.dropIfStale()
+        guard ready, let webView, let site else { return }
+        if let jpeg = SharedImageInbox.take() {
+            pendingImageScript = nil
+            guard online else { loadHomeNote(webView, "offline-share"); return }
+            guard let script = CheckerPage.handOverScript(jpeg, site: site),
+                  let url = URL(string: site + "/library/check#share-image") else {
+                loadHomeNote(webView, "share-failed")
+                return
+            }
+            // Already on the checker: changing only the #fragment wouldn't reload the page, so hand it over directly.
+            if !webView.isLoading, CheckerPage.matches(webView.url, site: site, needFragment: false) {
+                webView.evaluateJavaScript(script, completionHandler: nil)
             } else {
-                loadOfflineNote(webView)
+                pendingImageScript = script
+                webView.load(URLRequest(url: url))
             }
             return
         }
-        guard let text = SharedInbox.take(),
-              let site = Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String,
-              let url = ShareLink.checkURL(site: site, text: text) else { return }
+        guard let text = SharedInbox.take(), let url = ShareLink.checkURL(site: site, text: text) else { return }
+        pendingImageScript = nil
         if online {
             webView.load(URLRequest(url: url))
         } else {
-            loadOfflineNote(webView)
+            loadHomeNote(webView, "offline-share")
         }
     }
 
-    /// Offline: show the home screen's offline note instead of an error page holding what was shared.
-    private func loadOfflineNote(_ webView: WKWebView) {
+    /// The bundled home screen with one of its notes showing (#offline-share, #share-failed), instead of an error
+    /// page holding what was shared.
+    private func loadHomeNote(_ webView: WKWebView, _ note: String) {
         guard let home = bridge?.config.appStartServerURL else { return }
         var parts = URLComponents(url: home.appendingPathComponent("index.html"), resolvingAgainstBaseURL: false)
-        parts?.fragment = "offline-share"
+        parts?.fragment = note
         if let target = parts?.url { webView.load(URLRequest(url: target)) }
+    }
+}
+
+/// The scam checker on the app's own site, and the script that hands it a shared picture (www/share-handover.js).
+/// Mirrors ShareImage.java (unit-tested there).
+enum CheckerPage {
+    static let path = "/library/check"
+
+    /// "https://host" for the site the app was built for, or nil if it isn't a plain https origin.
+    static func origin(_ site: String) -> String? {
+        guard let url = URL(string: site), url.scheme?.lowercased() == "https", url.port == nil,
+              let host = url.host?.lowercased(), !host.isEmpty,
+              host.allSatisfy({ ("a"..."z").contains($0) || ("0"..."9").contains($0) || $0 == "." || $0 == "-" }) else { return nil }
+        return "https://" + host
+    }
+
+    static func matches(_ url: URL?, site: String, needFragment: Bool) -> Bool {
+        guard let url, let expected = origin(site), url.scheme?.lowercased() == "https", url.port == nil,
+              let host = url.host?.lowercased(), "https://" + host == expected,
+              let parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              parts.percentEncodedPath == path else { return false }
+        return !needFragment || parts.percentEncodedFragment == "share-image"
+    }
+
+    static func handOverScript(_ jpeg: Data, site: String) -> String? {
+        guard !jpeg.isEmpty, jpeg.count <= SharedImageInbox.maxBytes, let origin = origin(site),
+              let file = Bundle.main.url(forResource: "share-handover", withExtension: "js", subdirectory: "public"),
+              let template = try? String(contentsOf: file, encoding: .utf8),
+              template.contains("__KW_ORIGIN__"), template.contains("__KW_JPEG__") else { return nil }
+        // Base64 is only [A-Za-z0-9+/=] and the origin only [a-z0-9.:/-], so neither can break out of the quotes.
+        return template.replacingOccurrences(of: "__KW_ORIGIN__", with: origin)
+            .replacingOccurrences(of: "__KW_JPEG__", with: jpeg.base64EncodedString())
     }
 }
 

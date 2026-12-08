@@ -3,7 +3,7 @@
 Status: drafts, 8 Dec 2026. Not submitted. Ben approves the wording before the first submission. The copy follows
 the content rules: no "safe", "protected" or "guarantee", no claim to detect fakes or scams. It also leaves out
 prices, memberships and buying, because Apple doesn't allow app metadata to point to purchases made outside the app
-(rule 3.1.3). Checked by `mobile/tests/listing.test.mjs` against the gate's never-claims.
+(rule 3.1.3). Checked by `tests/mobile/listing.test.ts` against the gate's never-claims.
 
 ## Both stores
 
@@ -52,8 +52,8 @@ prices, memberships and buying, because Apple doesn't allow app metadata to poin
 
 ## Screenshots
 
-Made by `mobile/store/shots.cjs` from the app's own screens. Copies are in the project files under
-`store-apps/screenshots/`.
+Made by `mobile/store/shots.cjs` from the app's own screens and saved in `mobile/store/screenshots/` (copies are in
+the project files under `store-apps/screenshots/`).
 
 | File | Store | Size |
 | --- | --- | --- |

@@ -34,42 +34,91 @@ final class ShareViewController: UIViewController {
 
     @MainActor
     private func handOver() async {
-        if let jpeg = await sharedImage() {
-            SharedImageInbox.put(jpeg)
-            if let url = URL(string: "keepwise://check") { openApp(url) }
-            label.text = "Open KeepWise to see the check."
-            try? await Task.sleep(nanoseconds: 600_000_000)
-            extensionContext?.completeRequest(returningItems: nil)
+        let offeredImage = hasImage()
+        if offeredImage, let jpeg = await sharedImage() {
+            await finish(saved: SharedImageInbox.put(jpeg))
             return
         }
+        // No picture, or one we couldn't read: fall back to any text or link that came with it.
         let text = await sharedText()
-        guard let text, !text.isEmpty else {
-            label.text = "KeepWise can check text, links and screenshots."
-            try? await Task.sleep(nanoseconds: 1_800_000_000)
-            extensionContext?.completeRequest(returningItems: nil)
+        if let text, !text.isEmpty {
+            await finish(saved: SharedInbox.put(text))
             return
         }
-        SharedInbox.put(text)
-        if let url = URL(string: "keepwise://check") { openApp(url) }
-        label.text = "Open KeepWise to see the check."
-        try? await Task.sleep(nanoseconds: 600_000_000)
+        label.text = offeredImage
+            ? "KeepWise couldn't read that picture, and it wasn't kept. Try sharing a screenshot instead."
+            : "KeepWise can check text, links and screenshots."
+        try? await Task.sleep(nanoseconds: 2_400_000_000)
         extensionContext?.completeRequest(returningItems: nil)
     }
 
-    /// The first shared image, shrunk on the phone. Read from a file where the sharing app offers one.
+    @MainActor
+    private func finish(saved: Bool) async {
+        if saved {
+            if let url = URL(string: "keepwise://check") { openApp(url) }
+            label.text = "Open KeepWise to see the check."
+            try? await Task.sleep(nanoseconds: 600_000_000)
+        } else {
+            label.text = "KeepWise couldn't save that for checking. Please try again."
+            try? await Task.sleep(nanoseconds: 2_400_000_000)
+        }
+        extensionContext?.completeRequest(returningItems: nil)
+    }
+
+    private func hasImage() -> Bool {
+        let items = (extensionContext?.inputItems as? [NSExtensionItem]) ?? []
+        return items.contains { item in
+            (item.attachments ?? []).contains { $0.hasItemConformingToTypeIdentifier(UTType.image.identifier) }
+        }
+    }
+
+    /// The first shared image, shrunk on the phone. Read from a file where the sharing app offers one, so the full
+    /// picture is never decoded in the extension's small memory.
     private func sharedImage() async -> Data? {
         let items = (extensionContext?.inputItems as? [NSExtensionItem]) ?? []
         for item in items {
             for provider in item.attachments ?? [] where provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
+                if let jpeg = await shrinkFileRepresentation(provider) { return jpeg }
                 guard let loaded = try? await provider.loadItem(forTypeIdentifier: UTType.image.identifier) else { continue }
-                var source: CGImageSource?
-                if let url = loaded as? URL { source = CGImageSourceCreateWithURL(url as CFURL, nil) }
-                else if let data = loaded as? Data { source = CGImageSourceCreateWithData(data as CFData, nil) }
-                else if let image = loaded as? UIImage, let data = image.pngData() { source = CGImageSourceCreateWithData(data as CFData, nil) }
-                if let source, let jpeg = SharedImageInbox.shrink(source) { return jpeg }
+                if let url = loaded as? URL, url.isFileURL {
+                    let scoped = url.startAccessingSecurityScopedResource()
+                    let jpeg = SharedImageInbox.shrink(url: url)
+                    if scoped { url.stopAccessingSecurityScopedResource() }
+                    if let jpeg { return jpeg }
+                } else if let data = loaded as? Data, let jpeg = SharedImageInbox.shrink(data: data) {
+                    return jpeg
+                } else if let image = loaded as? UIImage, let jpeg = Self.shrink(image) {
+                    return jpeg
+                }
             }
         }
         return nil
+    }
+
+    /// The system's copy of the file is only there during the callback, so it is shrunk inside it.
+    private func shrinkFileRepresentation(_ provider: NSItemProvider) async -> Data? {
+        await withCheckedContinuation { (done: CheckedContinuation<Data?, Never>) in
+            _ = provider.loadFileRepresentation(forTypeIdentifier: UTType.image.identifier) { url, _ in
+                done.resume(returning: url.flatMap { SharedImageInbox.shrink(url: $0) })
+            }
+        }
+    }
+
+    /// Some apps (the screenshot editor) hand over a UIImage. Draw it straight to the small size, which also turns
+    /// it upright, instead of re-encoding the full picture.
+    private static func shrink(_ image: UIImage) -> Data? {
+        let size = image.size
+        let longest = max(size.width, size.height)
+        guard longest > 0 else { return nil }
+        let scale = min(1, SharedImageInbox.maxSide / longest)
+        let target = CGSize(width: max(1, (size.width * scale).rounded()), height: max(1, (size.height * scale).rounded()))
+        let format = UIGraphicsImageRendererFormat.default()
+        format.scale = 1
+        let drawn = UIGraphicsImageRenderer(size: target, format: format).image { _ in
+            image.draw(in: CGRect(origin: .zero, size: target))
+        }
+        guard let cgImage = drawn.cgImage else { return nil }
+        return SharedImageInbox.encode(cgImage)
     }
 
     /// Plain text first, then a web link.

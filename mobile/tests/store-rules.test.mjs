@@ -107,14 +107,34 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   const manifest = read("android/app/src/main/AndroidManifest.xml");
   assert.match(manifest, /android:mimeType="image\/\*"/);
   const java = read("android/app/src/main/java/uk/keepwise/app/ShareImage.java");
-  const swift = read("ios/App/CheckThis/SharedInbox.swift");
-  for (const native of [java, swift]) {
-    assert.match(native, /#?share-image/);
-    assert.match(native, /kw:share-image/);
-    assert.match(native, /__kwShareImageReady/);
-    assert.match(native, /2000/);
+  const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  const bridge = read("ios/App/App/KeepWiseBridge.swift");
+  const inbox = read("ios/App/CheckThis/SharedInbox.swift");
+  // Both apps run the one hand-over script, filled in with the site's origin.
+  assert.match(main, /readAssetOrNull\("public\/share-handover\.js"\)/);
+  assert.match(bridge, /forResource: "share-handover", withExtension: "js", subdirectory: "public"/);
+  for (const native of [java, bridge]) {
+    assert.match(native, /__KW_ORIGIN__|ORIGIN_PLACEHOLDER/);
+    assert.match(native, /__KW_JPEG__|JPEG_PLACEHOLDER/);
   }
-  assert.match(swift, /enum SharedImageInbox[\s\S]*isExcludedFromBackup = true[\s\S]*completeFileProtection|completeFileProtection[\s\S]*isExcludedFromBackup = true/);
+  assert.match(java, /MAX_SIDE = 2000/);
+  assert.match(inbox, /maxSide: CGFloat = 2000/);
+  // The picture is only ever handed to the checker page on our own site, and dropped after any other page load.
+  assert.match(main, /pendingImageScript = null;\s*if \(script != null && ShareImage\.isCheckerPage\(view\.getUrl\(\), [^)]*\), true\)\)/);
+  assert.match(bridge, /self\.pendingImageScript = nil\s*guard let site = self\.site, CheckerPage\.matches\(webView\.url, site: site, needFragment: true\)/);
+  // iOS: the waiting picture file has file protection and is kept out of backups (checked inside SharedImageInbox).
+  const imageInbox = inbox.slice(inbox.indexOf("enum SharedImageInbox"));
+  assert.ok(imageInbox.length > 0 && inbox.includes("enum SharedImageInbox"));
+  const put = imageInbox.slice(imageInbox.indexOf("static func put"), imageInbox.indexOf("static func take"));
+  assert.match(put, /\.completeFileProtection/);
+  assert.match(put, /isExcludedFromBackup = true/);
+  assert.match(imageInbox, /kCGImageSourceShouldCache: false/);
+  // Android reads only content:// pictures from other apps, off the main thread, turned upright.
+  assert.match(main, /ShareImage\.isReadableUri\(/);
+  assert.match(main, /shareWorker\.execute\(/);
+  assert.match(main, /TAG_ORIENTATION/);
   assert.match(read("ios/App/CheckThis/Info.plist"), /NSExtensionActivationSupportsImageWithMaxCount/);
-  assert.doesNotMatch(read("android/app/src/main/java/uk/keepwise/app/MainActivity.java"), /share-image=|#share-image\?/);
+  assert.match(read("ios/App/CheckThis/ShareViewController.swift"), /loadFileRepresentation\(forTypeIdentifier: UTType\.image\.identifier\)/);
+  assert.doesNotMatch(read("ios/App/CheckThis/ShareViewController.swift"), /pngData\(\)/);
+  assert.doesNotMatch(main, /share-image=|#share-image\?/);
 });

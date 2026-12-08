@@ -29,18 +29,27 @@ enum SharedInbox {
         return clean.isEmpty ? nil : clean
     }
 
-    static func put(_ text: String) {
-        guard let clean = clean(text), var url = fileURL else { return }
+    /// Saves the text for the app; false if it couldn't be saved. Replaces any picture still waiting.
+    @discardableResult
+    static func put(_ text: String) -> Bool {
+        guard let clean = clean(text), var url = fileURL else { return false }
         let record: [String: Any] = ["text": clean, "at": Date().timeIntervalSince1970]
-        guard let data = try? JSONSerialization.data(withJSONObject: record) else { return }
+        guard let data = try? JSONSerialization.data(withJSONObject: record) else { return false }
+        SharedImageInbox.discard()
         do {
             try data.write(to: url, options: [.atomic, .completeFileProtection])
             var values = URLResourceValues()
             values.isExcludedFromBackup = true
             try url.setResourceValues(values)
+            return true
         } catch {
             try? FileManager.default.removeItem(at: url)
+            return false
         }
+    }
+
+    static func discard() {
+        if let url = fileURL { try? FileManager.default.removeItem(at: url) }
     }
 
     /// The waiting text, if fresh. Always deletes the file.
@@ -65,28 +74,50 @@ enum SharedInbox {
 }
 
 /// A shared screenshot waiting for the app: one JPEG in the app group's Caches folder, shrunk on the phone to a
-/// longest side of 2,000 px and at most 4 MB, excluded from backups, file protection on, read once, gone after
-/// 10 minutes. The app hands it to the checker page in memory (agreed with Team 5), never in a URL.
+/// longest side of 2,000 px and at most 4 MB, excluded from backups, file protection on, read once. A picture older
+/// than 10 minutes is never handed over, and is deleted the next time KeepWise starts or comes forward.
+/// The app hands it to the checker page in memory (agreed with Team 5), never in a URL.
 enum SharedImageInbox {
     static let maxSide: CGFloat = 2000
     static let maxBytes = 4 * 1024 * 1024
     static let quality: CGFloat = 0.85
+    private static let name = "share-image.jpg"
+    private static let claimedPrefix = "share-image-claimed-"
 
-    private static var fileURL: URL? {
+    private static var caches: URL? {
         guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SharedInbox.group) else { return nil }
         let caches = container.appendingPathComponent("Library/Caches", isDirectory: true)
         try? FileManager.default.createDirectory(at: caches, withIntermediateDirectories: true)
-        return caches.appendingPathComponent("share-image.jpg")
+        return caches
     }
 
-    /// Shrinks without decoding the full image (ImageIO thumbnail), so big photos fit in the extension's memory.
+    private static var fileURL: URL? { caches?.appendingPathComponent(name) }
+
+    /// Reads only what the thumbnail needs and never caches the full decoded image, so big photos fit in the
+    /// extension's memory. Turns camera photos upright (EXIF orientation).
     static func shrink(_ source: CGImageSource) -> Data? {
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,
             kCGImageSourceThumbnailMaxPixelSize: maxSide,
+            kCGImageSourceShouldCache: false,
         ]
         guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+        return encode(image)
+    }
+
+    static func shrink(url: URL) -> Data? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary) else { return nil }
+        return shrink(source)
+    }
+
+    static func shrink(data: Data) -> Data? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary) else { return nil }
+        return shrink(source)
+    }
+
+    /// JPEG at the agreed quality; nil if empty or over 4 MB.
+    static func encode(_ image: CGImage) -> Data? {
         let data = NSMutableData()
         guard let dest = CGImageDestinationCreateWithData(data, "public.jpeg" as CFString, 1, nil) else { return nil }
         CGImageDestinationAddImage(dest, image, [kCGImageDestinationLossyCompressionQuality: quality] as CFDictionary)
@@ -94,41 +125,51 @@ enum SharedImageInbox {
         return data as Data
     }
 
-    static func put(_ jpeg: Data) {
-        guard jpeg.count <= maxBytes, var url = fileURL else { return }
+    /// Saves the picture for the app; false if it couldn't be saved. Replaces any text still waiting.
+    @discardableResult
+    static func put(_ jpeg: Data) -> Bool {
+        guard !jpeg.isEmpty, jpeg.count <= maxBytes, var url = fileURL else { return false }
+        SharedInbox.discard()
         do {
             try jpeg.write(to: url, options: [.atomic, .completeFileProtection])
             var values = URLResourceValues()
             values.isExcludedFromBackup = true
             try url.setResourceValues(values)
+            return true
         } catch {
             try? FileManager.default.removeItem(at: url)
+            return false
         }
     }
 
+    /// The waiting picture, if fresh. Claims the file first (renames it), so a newer share written meanwhile is
+    /// never deleted by mistake, then always deletes the claimed copy.
     static func take() -> Data? {
-        guard let url = fileURL else { return nil }
-        defer { try? FileManager.default.removeItem(at: url) }
-        guard let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
+        guard let url = fileURL, let dir = caches else { return nil }
+        let claimed = dir.appendingPathComponent(claimedPrefix + UUID().uuidString + ".jpg")
+        guard (try? FileManager.default.moveItem(at: url, to: claimed)) != nil else { return nil }
+        defer { try? FileManager.default.removeItem(at: claimed) }
+        guard let attrs = try? FileManager.default.attributesOfItem(atPath: claimed.path),
               let modified = attrs[.modificationDate] as? Date,
               Date().timeIntervalSince(modified) <= SharedInbox.maxAge,
-              let data = try? Data(contentsOf: url), data.count <= maxBytes else { return nil }
+              let data = try? Data(contentsOf: claimed), !data.isEmpty, data.count <= maxBytes else { return nil }
         return data
     }
 
+    static func discard() {
+        if let url = fileURL { try? FileManager.default.removeItem(at: url) }
+    }
+
+    /// At launch: removes a stale picture without opening it, and any claimed copy left by a crash.
     static func dropIfStale() {
+        guard let dir = caches else { return }
+        let files = (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []
+        for file in files where file.lastPathComponent.hasPrefix(claimedPrefix) {
+            try? FileManager.default.removeItem(at: file)
+        }
         guard let url = fileURL,
               let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
               let modified = attrs[.modificationDate] as? Date else { return }
         if Date().timeIntervalSince(modified) > SharedInbox.maxAge { try? FileManager.default.removeItem(at: url) }
-    }
-
-    /// The script that hands the image to the checker page, retrying until it says it is ready (up to 10 s).
-    static func handOverScript(_ jpeg: Data) -> String {
-        "(function(d){var n=0;function go(){"
-            + "if(location.pathname!=='/library/check')return;"
-            + "if(window.__kwShareImageReady){window.dispatchEvent(new CustomEvent('kw:share-image',{detail:d}));return;}"
-            + "if(++n<20)setTimeout(go,500);}go();})({type:'image/jpeg',dataUrl:'data:image/jpeg;base64,"
-            + jpeg.base64EncodedString() + "'});"
     }
 }
