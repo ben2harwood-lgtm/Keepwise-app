@@ -13,9 +13,8 @@
  */
 import { readMember, updateMember } from "../member/browser";
 import type { MemberSchema } from "../member/types";
-import { MARKS_SLICE, SLICE, isPersonId, joinHousehold as joinMap, readHouseholdMap, readHouseholdMarks, type PersonId } from "../household/state";
-import { storeHousehold } from "../household/store";
-import { PROGRAMMES_SLICE } from "../programmes/state";
+import { MARKS_SLICE, SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, type PersonId } from "../household/state";
+import { EMPTY, PROGRAMMES_SLICE, readProgrammes, withoutPerson } from "../programmes/state";
 import {
   checkDigits, forget, importHouseholdKey, isPublicKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode,
   openRecord, recoveryCheck, recoveryProof, safetyCode, sealKeyLink, verifyKeyLink, sealRecord, unwrapForDevice, unwrapWithRecovery,
@@ -91,6 +90,18 @@ async function updateDevice(record: DeviceRecord): Promise<void> {
 }
 /** Goes up each time sharing is stopped in this tab: a sync that started before a stop writes nothing after it. */
 let stops = 0;
+/**
+ * True when this browser shares the household plan. Used before replacing the plan wholesale (restoring a file),
+ * which would otherwise be merged as edits and could remove people for every adult. Doesn't create the database.
+ */
+export async function isSharingHere(): Promise<boolean> {
+  if (typeof indexedDB === "undefined") return false;
+  if (typeof indexedDB.databases === "function") {
+    const dbs = await indexedDB.databases().catch(() => null);
+    if (dbs && !dbs.some(({ name }) => name === DB)) return false;
+  }
+  return !!(await loadDevice().catch(() => undefined));
+}
 /** Forget sharing on this browser: the key pair, keys and the last synced copy. The household plan itself stays. */
 export function forgetDevice(): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -149,11 +160,15 @@ function readLocal(schema: MemberSchema): SyncedHousehold | null {
 function writeLocal(schema: MemberSchema, value: SyncedHousehold, replace: boolean): void {
   updateMember(schema, (member) => {
     if (member.version !== 2) throw new Error("Not opted in");
-    const current = { ...member.slices };
-    if (replace) delete current[PROGRAMMES_SLICE];
-    const joined = joinMap(value.map, value.marks);
-    const stored = storeHousehold(current, joined);
-    const slices = { ...stored, [SLICE]: value.map } as typeof member.slices;
+    const slices = { ...member.slices, [SLICE]: value.map } as typeof member.slices;
+    // Kept small on purpose (no plan or content imports here): the same rule as lib/household/store.ts.
+    const before = member.slices[SLICE] === undefined ? null : readHouseholdMap(member.slices[SLICE]);
+    const gone = (before?.people ?? []).map(({ id }) => id).filter((id) => !value.map.people.some((p) => p.id === id));
+    if (replace) delete slices[PROGRAMMES_SLICE];
+    else if (gone.length && slices[PROGRAMMES_SLICE] !== undefined) {
+      const runs = gone.reduce(withoutPerson, readProgrammes(slices[PROGRAMMES_SLICE]) ?? EMPTY);
+      if (runs.runs.length) slices[PROGRAMMES_SLICE] = runs; else delete slices[PROGRAMMES_SLICE];
+    }
     if (Object.keys(value.marks.marks).length) slices[MARKS_SLICE] = value.marks; else delete slices[MARKS_SLICE];
     return { ...member, slices };
   });

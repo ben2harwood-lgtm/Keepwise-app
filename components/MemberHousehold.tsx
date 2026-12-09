@@ -31,6 +31,13 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
   const slices = backup.version === 2 ? Object.keys(backup.member.slices) : [];
   const pendingSlices = pendingBackup?.version === 2 ? Object.keys(pendingBackup.member.slices) : [];
   const progress = backup.progress;
+  /** A shared household plan is never replaced from a file: the next sync would read it as edits for every adult. */
+  async function refusedWhileSharing(): Promise<boolean> {
+    const { isSharingHere } = await import("../lib/sync/client");
+    if (!await isSharingHere().catch(() => true)) return false;
+    setMessage("This browser shares the household plan, so a file can’t replace it here. Stop sharing on the Sharing page first. Nothing was changed.");
+    return true;
+  }
   function applyBackup(incoming: MemberBackup) {
     restoreBackup(incoming, schema);
     setBackup(incoming);
@@ -101,7 +108,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
             if (schema.sliceReaders) {
               setPendingBackup(parsed);
               setMessage("Download ready to preview.");
-            } else applyBackup(parsed);
+            } else if (!await refusedWhileSharing()) applyBackup(parsed);
           } catch { if (sequence === selection.current) setMessage("Could not restore the file. Check that browser storage is available."); }
         }} />
       </label>
@@ -111,7 +118,8 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
         <p>{Object.keys(pendingBackup.member.lessons).length} lesson records, {Object.keys(pendingBackup.member.tools).length} saved sheets and {Object.keys(pendingBackup.progress.completed).length} dated step records.</p>
         <p>{pendingSlices.length > 0 ? `This download includes choices for ${pendingSlices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.` : "No choices from additional tools."}</p>
         <p>Restoring replaces this browser’s household choices and progress.</p>
-        <button type="button" style={memberButton} className="button button-primary" onClick={() => {
+        <button type="button" style={memberButton} className="button button-primary" onClick={async () => {
+          if (await refusedWhileSharing()) return;
           try { applyBackup(pendingBackup); }
           catch { setMessage("Could not restore the file. Check that browser storage is available."); }
         }}>Replace saved choices</button>{" "}

@@ -7,7 +7,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { getMemberSchema } from "../../lib/member/content";
 import { SLICE } from "../../lib/household/state";
-import { startMap, splitHousehold } from "../../lib/household/state";
+import { addPerson, startMap, splitHousehold } from "../../lib/household/state";
+import { importHouseholdKey, makeDeviceKeys, makeHouseholdKey, sealRecord } from "../../lib/sync/crypto";
 
 const store = new Map<string, string>();
 const fakeWindow = {
@@ -31,7 +32,7 @@ function putRecord(value: unknown): Promise<void> {
     };
   });
 }
-const fetchSpy = vi.fn(async () => { throw new Error("no network in this test"); });
+const fetchSpy = vi.fn(async (_url?: unknown, _init?: { body?: string }): Promise<Response> => { throw new Error("no network in this test"); });
 
 beforeEach(() => {
   store.clear();
@@ -69,6 +70,36 @@ describe("a plan cleared while this browser shares", () => {
     expect(member.version === 2 && Object.keys(member.slices)).toEqual([]);
     // A late write (as from a sync that was in flight) is refused rather than recreating the keys.
     await expect(setViewer("p2")).rejects.toThrow("not_sharing");
+    expect(await loadDevice()).toBeUndefined();
+  });
+
+  it("a sync that was waiting on the network when sharing stopped writes nothing afterwards", async () => {
+    const { contents, loadDevice, stopSharing, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const base = { map: stored, marks: { version: 1 as const, marks: {} } };
+    // Another adult added someone, so a sync that finished would write a different map here.
+    const [theirs] = splitHousehold(addPerson(map, "adult", "2026-12-09"));
+    const remote = { map: theirs, marks: { version: 1 as const, marks: {} } };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const sealed = await sealRecord(key, contents(remote, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    await putRecord(record({ key, base, device, publicKey: keys.publicKey, privateKey: keys.privateKey }));
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored } }) as never);
+    let release: () => void = () => undefined;
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}");
+      if (body.action === "leave") throw new Error("offline");
+      await new Promise<void>((r) => { release = r; });
+      return new Response(JSON.stringify({ status: "active", household: "h1", epoch: 1, version: 2, iv: sealed.iv, ciphertext: sealed.ct,
+        wrapped: null, keyEpoch: 1, hasRecovery: false, rotate: false, devices: [], links: {} }), { status: 200 });
+    });
+    const syncing = syncNow(schema);
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1));
+    await stopSharing(schema, false, false);
+    release();
+    await expect(syncing).rejects.toThrow("not_sharing");
+    const member = readMember(schema);
+    expect(member.version === 2 && member.slices[SLICE]).toEqual(stored);
     expect(await loadDevice()).toBeUndefined();
   });
 });
