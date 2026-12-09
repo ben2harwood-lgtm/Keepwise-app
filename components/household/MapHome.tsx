@@ -199,7 +199,7 @@ function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: P
     </div>
     <CorrectionNote action={action} />
     <p style={{ margin: 0 }}>{action.why}</p>
-    <ol className={styles.steps}>{action.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+    {!withdrawn(action) && <ol className={styles.steps}>{action.steps.map((s) => <li key={s}>{s}</li>)}</ol>}
     {action.link && !withdrawn(action) && <p style={{ margin: 0 }}><a href={action.link.href}>{action.link.label}</a></p>}
     {action.programme && <p className={styles.noPrint} style={{ margin: 0 }}>
       <NextLink href={`/library/programmes?person=${action.people[0]}`}>Or follow it step by step in Programmes<span className="visually-hidden"> ({action.title})</span></NextLink>
@@ -207,7 +207,7 @@ function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: P
     <div className={`${styles.row} ${styles.noPrint}`}>
       {owners(map).length > 1 && <OwnerSelect map={map} action={action} today={today} save={save} />}
       {person ? <AnswerSelect map={map} person={person} field={action.answer!.field} save={save} />
-        : <button type="button" className={`button button-primary ${styles.button}`} onClick={() => save(markDone(map, action.key, action.v, today))}>Mark done</button>}
+        : !withdrawn(action) && <button type="button" className={`button button-primary ${styles.button}`} onClick={() => save(markDone(map, action.key, action.v, today))}>Mark done</button>}
       <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(setLater(map, action.key, addDays(today, 7), today))}>Not this week</button>
     </div>
   </article>;
@@ -250,7 +250,7 @@ function PlanList({ title, items, map, today, save, open }: { title: string; ite
       <span className={styles.noPrint}>
         {a.status === "done" && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(undoDone(map, a.key))}>Undo</button>}
         {a.status === "later" && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(setLater(map, a.key, null))}>Bring back</button>}
-        {(a.status === "open" || a.status === "recheck" || a.status === "updated") && !a.answer &&
+        {(a.status === "open" || a.status === "recheck" || a.status === "updated") && !a.answer && !withdrawn(a) &&
           <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(markDone(map, a.key, a.v, today))}>Mark done</button>}
       </span>
     </li>)}</ul>

@@ -23,14 +23,15 @@ export function useViewer(): PersonId | null {
  * sharing is switched on for the site, so a visit with sync dark leaves nothing behind. Also rechecks when the
  * tab comes back, since sharing may have been stopped or the viewer changed in another tab.
  */
-export function useSharingHere(enabled: boolean): { shared: boolean; viewer: PersonId | null } {
-  const [here, setHere] = useState<{ shared: boolean; viewer: PersonId | null }>({ shared: false, viewer: null });
+type Here = { shared: boolean; viewer: PersonId | null; loaded: boolean };
+export function useSharingHere(enabled: boolean): Here {
+  const [here, setHere] = useState<Here>({ shared: false, viewer: null, loaded: !enabled });
   useEffect(() => {
-    if (!enabled) { setHere({ shared: false, viewer: null }); return; }
+    if (!enabled) { setHere({ shared: false, viewer: null, loaded: true }); return; }
     let live = true;
     const load = () => {
-      loadDevice().then((me) => { if (live) setHere({ shared: !!me, viewer: me?.key ? me.viewer : null }); })
-        .catch(() => { if (live) setHere({ shared: false, viewer: null }); });
+      loadDevice().then((me) => { if (live) setHere({ shared: !!me, viewer: me?.key ? me.viewer : null, loaded: true }); })
+        .catch(() => { if (live) setHere({ shared: false, viewer: null, loaded: true }); });
     };
     const visible = () => { if (document.visibilityState === "visible") load(); };
     load(); window.addEventListener(VIEWER_EVENT, load); document.addEventListener("visibilitychange", visible);

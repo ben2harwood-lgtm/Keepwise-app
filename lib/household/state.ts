@@ -233,8 +233,11 @@ export function startMap(draft: Draft, today: string): HouseholdMap {
 }
 
 /**
- * A new person gets the next id above the highest in use, so a removed person's id isn't handed straight to someone
- * else (other slices and synced copies key progress by person id). Freed ids are reused only once p99 is taken.
+ * A new person gets the next id above the highest in use, so removing someone in the middle never hands their id
+ * to someone else (other slices and synced copies key progress by person id). Known limit: removing the person with
+ * the highest id and then adding someone reuses that id (and sync's separateAdditions still allocates from p1);
+ * fixing it needs a stored counter in the map slice, agreed with sync (Team 4). Freed ids below the highest are
+ * reused only once p99 is taken.
  */
 export function nextPersonId(map: HouseholdMap): PersonId | null {
   if (map.people.length >= MAX_PEOPLE) return null;

@@ -8,7 +8,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { MEMBER_CHANGE_EVENT } from "../../lib/member/change-event";
 import type { MemberSchema } from "../../lib/member/types";
-import { SyncProblem, loadDevice, syncNow, type SyncStatus } from "../../lib/sync/client";
+import { SyncProblem, VIEWER_EVENT, loadDevice, syncNow, type SyncStatus } from "../../lib/sync/client";
 import { noticeText } from "./notices";
 import styles from "./sharing.module.css";
 
@@ -62,11 +62,15 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
     const soon = () => { clearTimeout(timer); timer = setTimeout(() => { void run(); }, 1500); };
     const visible = () => { if (document.visibilityState === "visible") void run(); };
     void run();
+    // Sharing stopped or changed (this tab): recheck at once, so the line never claims sharing after a stop.
+    const changed = () => { void run(); };
     window.addEventListener(MEMBER_CHANGE_EVENT, soon);
+    window.addEventListener(VIEWER_EVENT, changed);
     document.addEventListener("visibilitychange", visible);
     return () => {
       stopped = true; clearTimeout(timer);
       window.removeEventListener(MEMBER_CHANGE_EVENT, soon);
+      window.removeEventListener(VIEWER_EVENT, changed);
       document.removeEventListener("visibilitychange", visible);
     };
   }, [enabled, schema]);

@@ -400,8 +400,12 @@ describe("corrections to guides you used", () => {
   });
 
   it("matches the guide page without any #section or ?query", () => {
-    const a = router([{ ...fix("/library/platforms/broadband-router", "2026-12-10"), id: "COR-002" }, fix("/library/platforms/game-consoles", "2026-12-11")]);
-    expect(a.correction?.id).toBe("COR-002");
+    const corrections = [fix("/library/platforms/game-consoles", "2026-12-11"), { ...fix("/library/platforms/broadband-router", "2026-12-10"), id: "COR-002" }];
+    for (const href of ["/library/platforms/broadband-router#step-3", "/library/platforms/broadband-router?from=plan"]) {
+      const actions = allActions(home()).map((a) => a.key === "router" ? { ...a, link: { ...a.link!, href } } : a);
+      const a = buildPlan(home(), "2026-12-20", actions, corrections).actions.find((x) => x.key === "router")!;
+      expect(a.correction?.id, href).toBe("COR-002");
+    }
   });
 });
 

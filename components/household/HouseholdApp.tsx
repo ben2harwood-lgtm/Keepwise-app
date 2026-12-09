@@ -11,7 +11,7 @@ import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { MARKS_SLICE, SLICE, joinHousehold, readHouseholdMap, readHouseholdMarks, type HouseholdMap } from "../../lib/household/state";
 import { storeHousehold } from "../../lib/household/store";
-import { stopSharing } from "../../lib/sync/client";
+import { retryLeave, stopSharing } from "../../lib/sync/client";
 import { useSharingHere } from "../../lib/sync/viewer";
 import { FirstRun } from "./FirstRun";
 import { ViewerProvider } from "./viewer";
@@ -23,8 +23,10 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false }
   const { state, ready, message, update } = useMember(schema);
   const [justMade, setJustMade] = useState(false);
   // With household sharing on, whether this browser shares and which person on the map its adult is (null: "you").
-  const { shared, viewer } = useSharingHere(syncOn);
+  const { shared, viewer, loaded } = useSharingHere(syncOn);
   const [cleared, setCleared] = useState<string | null>(null);
+  // A browser that stopped sharing but couldn't tell the household (offline): its id, to try again.
+  const [unlisted, setUnlisted] = useState<string | null>(null);
   const slices = state.version === 2 ? state.slices : {};
   const stored = slices[SLICE] === undefined ? null : readHouseholdMap(slices[SLICE]);
   const map = stored && joinHousehold(stored, slices[MARKS_SLICE] === undefined ? null : readHouseholdMarks(slices[MARKS_SLICE]));
@@ -43,12 +45,23 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false }
    * Clear the map from this browser. While it shares the plan, clearing alone would be undone by the next sync,
    * so sharing stops on this browser first (the other adults keep their copy) and the plan is cleared with it.
    */
-  async function clear(): Promise<void> {
+  async function clear(clearPlan = true): Promise<void> {
     if (!shared) { save(null); return; }
-    const result = await stopSharing(schema, false, true);
-    setCleared(result.local === "done" && result.plan === "cleared"
-      ? `Cleared from this browser, and this browser stopped sharing the plan.${result.server === "done" ? "" : " The household will see it leave next time this browser is online."} Other adults keep their copy.`
-      : "Couldn’t clear everything. Open Sharing and use Stop sharing, with “also remove the household plan from this browser”.");
+    const result = await stopSharing(schema, false, clearPlan);
+    if (result.local !== "done") {
+      setCleared("Couldn’t stop sharing on this browser, so nothing was cleared and nothing will be sent. Close other KeepWise tabs, then open Sharing and use Stop sharing.");
+      return;
+    }
+    const what = result.plan === "cleared" ? "Cleared from this browser, and this browser stopped sharing the plan." : "This browser stopped sharing the plan.";
+    if (result.server === "done") { setUnlisted(null); setCleared(`${what} Other adults keep their copy.`); return; }
+    // Said plainly, as on the Sharing page: the keys are gone, but the household list still shows this browser.
+    setUnlisted(result.device ?? null);
+    setCleared(`${what} It can’t read anything new, but the household list couldn’t be reached, so other adults still see this browser listed until you try again or they remove it.`);
+  }
+  async function retry(): Promise<void> {
+    if (!unlisted) return;
+    if (await retryLeave(unlisted, false) === "done") { setUnlisted(null); setCleared("Done. This browser is off the household list."); }
+    else setCleared("Still couldn’t reach the household list. Try again when you’re online, or ask another adult to remove this browser.");
   }
 
   return <div className={styles.root} data-household>
@@ -57,11 +70,21 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false }
     {ready && map ? <ViewerProvider viewer={viewer} flags={{ syncOn, shared, corrections }}>
       <MapHome map={map} today={todayLocal()} justMade={justMade} save={save} clear={clear} />
     </ViewerProvider>
-      : <div aria-busy={!ready}>
-        <FirstRun today={todayLocal()} onDone={(made) => { if (ready && save(made)) setJustMade(true); }} />
+      : ready && shared ? <section className={styles.glass} aria-labelledby="cleared-here">
+        {/* Never the first questions while this browser still shares: a new map would be merged over everyone's. */}
+        <h2 id="cleared-here" className={styles.h2}>The plan was cleared in this browser</h2>
+        <p>This browser still shares the household plan, so nothing is sent or brought back until you choose. The other adults keep their copy.</p>
+        <div className={styles.row}>
+          <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { void clear(false); }}>Stop sharing on this browser</button>
+          <a className={`button button-secondary ${styles.button}`} href="/library/household/sharing">Open Sharing</a>
+        </div>
+      </section>
+      : <div aria-busy={!ready || !loaded}>
+        <FirstRun today={todayLocal()} onDone={(made) => { if (ready && loaded && !shared && save(made)) setJustMade(true); }} />
       </div>}
     <p role="status" aria-live="polite" className={styles.small}>
       {cleared ?? (shared && message === "Saved in this browser only." ? "Saved. Sharing is on, so it’s sent to the shared plan." : message)}
     </p>
+    {unlisted && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { void retry(); }}>Try again to take this browser off the list</button>}
   </div>;
 }
