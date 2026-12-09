@@ -31,6 +31,18 @@ describe("privacy notice: household sharing", () => {
       "stays on our server and on their devices", "while offline", "no approved browsers left is deleted",
       "part of our contract", "legitimate interest", "use the member library", "The one exception is the household plan",
       "the locked household plan and the sharing details above", "We cannot read or export a shared household plan",
+      "you can finish removing it from our server once you are online and signed in, or remove it from another browser",
+      "when a new invitation is made after it has expired or been used", "no longer records who made it",
+      "joins a member's household without paying, the reasons are set out under household sharing above",
     ]) expect(html).toContain(words.replace(/'/g, "&#x27;"));
+    expect(html).not.toContain("our server copy is updated the next time");
+  });
+  it("states the retention rule for household cover and for accounts with no membership of their own, on or off", async () => {
+    const { default: Page } = await import("../app/privacy/page");
+    const html = renderToStaticMarkup(<Page />).replace(/&#x27;/g, "'");
+    expect(html).toContain("never while a membership, your own or your household's, covers you");
+    expect(html).toContain("after a household membership that covered you ends if that is later");
+    expect(html).toContain("24 months after the latest of when it was made, its last sign-in and the end of any household membership that covered it");
+    expect(html).not.toContain("membership you paid for (contract). To keep payment records the tax rules require (legal obligation). To keep the site secure (legitimate interests). For an adult");
   });
 });
