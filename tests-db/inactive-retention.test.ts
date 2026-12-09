@@ -56,7 +56,13 @@ async function household(...users: string[]) {
     values ($1, $2, $3, 'active', '{"v":1}'::jsonb, 1)`, [h.id, u, b64(91)]);
 }
 const listed = async () => (await rows<{ user_id: string }>("select * from kws_lapsed_members($1::timestamptz, 500)", [AT])).map(r => r.user_id);
-const erase = (subject: string) => stack.sql("select kws_erase_lapsed($1::uuid, $2, $3::timestamptz)", [subject, digest(), AT]);
+const erase = (subject: string, proofs: unknown[] = []) =>
+  stack.sql("select kws_erase_lapsed($1::uuid, $2, $3::timestamptz, $4::jsonb)", [subject, digest(), AT, JSON.stringify(proofs)]);
+/** An ended auto-renewing membership of their own: paid, then cancelled `endedDaysAgo` days ago. */
+async function endedMember(user: string, startedDaysAgo: number, endedDaysAgo: number) {
+  await member(user, ago(startedDaysAgo), ago(endedDaysAgo));
+  await rows("update billing_subscriptions set status = 'canceled', ended_at = $2 where user_id = $1", [user, ago(endedDaysAgo)]);
+}
 
 describe("retention for accounts with no membership of their own", () => {
   it("lists a free account 24 months after its last sign-in, not before, and re-checks a sign-in under lock", async () => {
@@ -104,12 +110,57 @@ describe("retention for accounts with no membership of their own", () => {
       from users where id = $1`, [abandoned.id, id("cs_test")]);
     const list = await listed();
     expect(list).not.toContain(paidOneOff.id); expect(list).not.toContain(withPurchase.id); expect(list).toContain(abandoned.id);
+    // Erasure needs the server's proof that the abandoned checkout ended; without it the account is held, with it erased.
+    await expect(erase(abandoned.subject)).rejects.toThrow(/payment_in_progress/);
+    const [intent] = await rows<{ id: string; session_id: string }>("select id, session_id from billing_intents where user_id = $1", [abandoned.id]);
+    await expect(erase(abandoned.subject, [{ intent: intent.id, provider_session: "cs_test_wrong" }])).rejects.toThrow(/payment_in_progress/);
+    await erase(abandoned.subject, [{ intent: intent.id, provider_session: intent.session_id }]);
+    expect(await rows("select 1 from users where id = $1", [abandoned.id])).toEqual([]);
+    // The payment record itself is kept, without the adult.
+    expect(await rows<{ user_id: string | null }>("select user_id from billing_intents where id = $1", [intent.id])).toEqual([{ user_id: null }]);
+  });
+
+  it("keeps a former payer while a partner's household membership covers them, and counts 24 months from its end", async () => {
+    // Paid in year 1, ended about 25 months ago; the partner's membership still covers the household.
+    const former = await adult(1300, 1); const partner = await adult(1300, 1);
+    await endedMember(former.id, 1130, 765);
+    await member(partner.id, ago(30), new Date(Date.now() + 300 * 86400e3).toISOString());
+    await household(former.id, partner.id);
+    expect(await listed()).not.toContain(former.id);
+    await expect(erase(former.subject)).rejects.toThrow(/not_lapsed/);
+    // Both ended: their own end is 25 months ago, but the household cover ended only 40 days ago, so not yet due.
+    const formerB = await adult(1300, 800); const partnerB = await adult(1300, 1);
+    await endedMember(formerB.id, 1130, 765); await endedMember(partnerB.id, 400, 40);
+    await household(formerB.id, partnerB.id);
+    const [{ due }] = await rows<{ due: Date }>("select kws_account_due($1, $2::timestamptz) as due", [formerB.id, AT]);
+    expect(new Date(due).getTime()).toBeGreaterThan(Date.now() + 600 * 86400e3);
+    expect(await listed()).not.toContain(formerB.id);
+    // With no household, the former payer is due on their own membership's 24-month anniversary as before.
+    const alone = await adult(1300, 1); await endedMember(alone.id, 1130, 765);
+    expect(await listed()).toContain(alone.id);
   });
 
   it("is service-only", async () => {
-    for (const role of ["anon", "authenticated"]) {
-      const [r] = await rows<{ ok: boolean }>("select has_function_privilege($1, 'kws_inactive_due(uuid,timestamptz)', 'execute') as ok", [role]);
+    for (const fn of ["kws_inactive_due(uuid,timestamptz)", "kws_account_due(uuid,timestamptz)"]) for (const role of ["anon", "authenticated"]) {
+      const [r] = await rows<{ ok: boolean }>("select has_function_privilege($1, $2, 'execute') as ok", [role, fn]);
       expect(r.ok).toBe(false);
     }
+  });
+
+  it("lists and erases for the service role through the data API, and refuses anon", async () => {
+    const idle = await adult(900, 760);
+    const call = (fn: string, key: string, body: unknown) => fetch(`${stack.env.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: "POST",
+      headers: { apikey: key, authorization: `Bearer ${key}`, "content-type": "application/json" }, body: JSON.stringify(body) });
+    const listing = { at: AT, max_rows: 500 };
+    expect((await call("kws_lapsed_members", stack.env.SUPABASE_ANON_KEY, listing)).status).not.toBe(200);
+    const ok = await call("kws_lapsed_members", stack.env.SUPABASE_SERVICE_ROLE_KEY, listing);
+    expect(ok.status).toBe(200);
+    expect((await ok.json() as { user_id: string }[]).map(r => r.user_id)).toContain(idle.id);
+    const eraseBody = { subject: idle.subject, receipt_hash: digest(), at: AT, terminal_proofs: [] };
+    expect((await call("kws_erase_lapsed", stack.env.SUPABASE_ANON_KEY, eraseBody)).status).not.toBe(200);
+    expect(await rows("select 1 from users where id = $1", [idle.id])).toHaveLength(1);
+    const erased = await call("kws_erase_lapsed", stack.env.SUPABASE_SERVICE_ROLE_KEY, eraseBody);
+    expect(erased.status).toBeLessThan(300);
+    expect(await rows("select 1 from users where id = $1", [idle.id])).toEqual([]);
   });
 });

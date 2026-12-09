@@ -27,6 +27,16 @@ export interface AccessUser {
   accessStartsAt?: string | null;
   /** KW-S2: access comes from another adult's membership in the same approved sync household, not their own. */
   viaHousehold?: boolean;
+  /**
+   * KW-S2: with viaHousehold, when the adult's OWN membership ends (absent: they have none). accessEndsAt is the
+   * household's, which their own billing standing and renewal must never borrow.
+   */
+  ownAccessEndsAt?: string | null;
+}
+
+/** When the adult's own membership ends, for their own billing standing and renewal (never a co-member's date). */
+export function ownEndsAt(user: AccessUser): string | null {
+  return user.viaHousehold ? user.ownAccessEndsAt ?? null : user.accessEndsAt ?? null;
 }
 
 /** Access has started: no start time, or the start is not in the future. */

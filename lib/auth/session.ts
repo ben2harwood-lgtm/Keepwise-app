@@ -160,7 +160,8 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
         // Paid means THEIR OWN payment: a household member who never paid can still buy, and is never told to renew.
         hasPaidPurchase: shared ? Boolean(own) || hasPaidPurchase : true, isCurrent: isOpen(window),
         accessStartsAt: new Date(window.access_starts).toISOString(), accessEndsAt: new Date(window.access_ends).toISOString(),
-        ...(shared ? { viaHousehold: true } : {}),
+        ...(shared ? { viaHousehold: true, ...(own ? { ownAccessEndsAt: new Date(own.access_ends).toISOString() }
+          : hasPaidPurchase ? { ownAccessEndsAt: accessEndsAt } : {}) } : {}),
       } };
     }
     return { status: "authenticated", expiresAt: expiry, user: {

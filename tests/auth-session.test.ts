@@ -293,7 +293,16 @@ describe("KW-S2 auto-renewing membership access", () => {
     const ended = { access_starts: "2025-10-01T00:00:00Z", access_ends: "2026-10-30T00:00:00Z" };
     const open = { access_starts: "2026-10-01T00:00:00Z", access_ends: "2027-10-01T00:00:00Z" };
     const covered = (await at(ended, open)).user!;
-    expect(covered).toMatchObject({ viaHousehold: true, hasPaidPurchase: true }); expect(hasLibraryAccess(covered)).toBe(true);
+    expect(covered).toMatchObject({ viaHousehold: true, hasPaidPurchase: true, ownAccessEndsAt: "2026-10-30T00:00:00.000Z" });
+    expect(hasLibraryAccess(covered)).toBe(true);
+    // Their own billing standing reads their own ended membership, never the partner's later end date.
+    const { purchaseStanding } = await import("../lib/billing/standing");
+    expect(await purchaseStanding(covered, null)).toBe("ended");
+    const { ownEndsAt } = await import("../lib/access");
+    expect(ownEndsAt(covered)).toBe("2026-10-30T00:00:00.000Z");
+    // A paid membership that has not started yet (founding) while a partner's is open: still a member.
+    const waiting = (await at({ access_starts: "2027-01-18T00:00:00Z", access_ends: "2028-01-18T00:00:00Z" }, open)).user!;
+    expect(waiting.viaHousehold).toBe(true); expect(await purchaseStanding(waiting, null)).toBe("member");
     const ownOpen = (await at({ access_starts: "2026-09-01T00:00:00Z", access_ends: "2027-11-01T00:00:00Z" }, open)).user!;
     expect(ownOpen.viaHousehold).toBeUndefined(); expect(ownOpen.accessEndsAt).toBe("2027-11-01T00:00:00.000Z");
     // Both ended: the adult sees their own standing, not the household's.
