@@ -631,4 +631,13 @@ describe("a plan cleared while this browser shares", () => {
     expect((await loadDevice())?.device).toBe("newer");
     expect(sent).toContain("leave:d9");
   });
+  it("clearing drops the copy of the plan kept from an unanswered send", async () => {
+    const { loadDevice, markClearedHere } = await import("../../lib/sync/client");
+    const empty = { version: 1 as const, marks: {} };
+    await putRecord(record({ key: {}, sent: { map: stored, marks: empty } }));
+    expect(await markClearedHere()).toBe("marked");
+    const now = await loadDevice();
+    expect(now?.sent ?? null).toBeNull();
+    expect(now?.base ?? null).toBeNull();
+  });
 });

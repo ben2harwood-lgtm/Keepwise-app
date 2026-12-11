@@ -110,7 +110,7 @@ export async function updateDevice(device: string, patch: Partial<Omit<DeviceRec
           : Math.max(current.version, patch.version ?? current.version);
         // Once cleared, the record keeps no readable copy and nothing pending.
         const cleared = current.cleared || patch.cleared;
-        store.put({ ...current, ...patch, version, cleared, ...(cleared ? { base: null, pending: null } : {}) }, ME);
+        store.put({ ...current, ...patch, version, cleared, ...(cleared ? { base: null, pending: null, sent: null } : {}) }, ME);
       };
       tx.oncomplete = () => resolve();
       tx.onabort = () => reject(refused ? new SyncProblem(refused) : tx.error); tx.onerror = () => reject(tx.error);
@@ -519,7 +519,7 @@ async function sharingStill(gen: number, device: string): Promise<void> {
 /** Record a clear: nothing is merged or sent again, and the last synced copy (readable) is dropped from the record. */
 /** Mark this browser's record cleared, and tell open screens (the map's sharing banner reads it). */
 async function markCleared(device: string): Promise<void> {
-  await updateDevice(device, { cleared: true, base: null, pending: null });
+  await updateDevice(device, { cleared: true, base: null, pending: null, sent: null });
   if (typeof window !== "undefined") window.dispatchEvent(new Event(VIEWER_EVENT));
 }
 
