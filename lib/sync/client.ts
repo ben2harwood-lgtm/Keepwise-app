@@ -412,7 +412,12 @@ export type SyncStatus =
   | { kind: "confirm"; check: string }
   | { kind: "removed" }
   | { kind: "synced"; household: string; members: Member[]; hasRecovery: boolean; notices: Notice[]; viewer: PersonId | null; viewerChosen: boolean;
-      map: SyncedHousehold["map"]; device: string; checkedAt: string };
+      map: SyncedHousehold["map"]; device: string; checkedAt: string;
+      /**
+       * False when only looked at (peekNow) and this browser hasn't brought the household's plan in yet (a joiner just
+       * confirmed): a person can't be chosen until it has (setViewer: not_ready). Missing means true.
+       */
+      planHere?: boolean };
 
 /**
  * Look only: what the server and the shared record say now, with nothing written to the server or to this
@@ -429,7 +434,7 @@ export async function peekNow(): Promise<SyncStatus> {
   const { me, key } = await currentKey(stored, state);
   const remote = await openContents(key, me.household, state);
   return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices: [], viewer: me.viewer, viewerChosen: me.viewerChosen !== false,
-    map: remote.household.map, device: me.device, checkedAt: new Date().toISOString() };
+    map: remote.household.map, device: me.device, checkedAt: new Date().toISOString(), planHere: me.base !== null };
 }
 
 /**

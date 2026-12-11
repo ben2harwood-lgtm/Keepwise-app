@@ -351,7 +351,13 @@ function AdultRemoval({ members, busy, onRemove }: { members: Member[]; busy: bo
 }
 
 /** Which person on the map this adult is: their own steps then read as “You”. Kept on this browser only. */
-function ViewerChoice({ status, busy, onChoose }: { status: Extract<SyncStatus, { kind: "synced" }>; busy: boolean; onChoose: (viewer: PersonId | null) => void }) {
+export function ViewerChoice({ status, busy, onChoose }: { status: Extract<SyncStatus, { kind: "synced" }>; busy: boolean; onChoose: (viewer: PersonId | null) => void }) {
+  // Just joined: the household's plan comes in on the household page's first sync, and only then can a person be
+  // chosen (Codex, PR 76). Send the adult there rather than offer a choice that can't be saved yet.
+  if (status.planHere === false) return <section className={styles.glass} aria-labelledby="viewer-h">
+    <h2 id="viewer-h" className={styles.h2}>Which one is you on the map?</h2>
+    <p className={styles.small}>The household’s plan hasn’t come into this browser yet. Open <a href="/library/household">your household</a>: the plan arrives there, and it asks which person you are before showing the map.</p>
+  </section>;
   const adults = status.map.people.filter((person) => person.role === "adult" || person.role === "older");
   // Chosen, but that person was taken off the map since: choose again (Astra, PR 76 r6).
   const stands = status.viewerChosen && viewerStands(status.map, status.viewer);
