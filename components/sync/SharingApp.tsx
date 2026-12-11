@@ -18,7 +18,8 @@ import { isPersonId, type PersonId } from "../../lib/household/state";
 import { deviceCode } from "../../lib/sync/crypto";
 import {
   SyncProblem, approveDevice, cancelInvites, codeFor, confirmJoin, declineDevice, joinHousehold, loadDevice, makeInvite, peekNow,
-  removeFromHousehold, restoreWithCode, retryLeave, setViewer, startHousehold, stopSharing, syncNow, type Member, type StopResult, type SyncStatus,
+  removeFromHousehold, restoreWithCode, retryLeave, setViewer, sharingState, startHousehold, stopSharing, syncNow, type Member, type SharingState,
+  type StopResult, type SyncStatus,
 } from "../../lib/sync/client";
 import { HelpIfWorried, QuickExit } from "./HelpIfWorried";
 import { noticeText } from "./notices";
@@ -97,11 +98,14 @@ function StopReport({ result, onRetry, busy }: { result: StopResult; onRetry: ()
   return <section className={styles.glass} role="status" aria-labelledby="stopped-h">
     <h2 id="stopped-h" className={styles.h2}>What happened</h2>
     <ul className={styles.points}>
-      <li>This browser: {result.local === "done" ? "stopped. Its sharing keys are deleted." : "still shares: its keys couldn’t be deleted, perhaps because another KeepWise tab is open. Close other KeepWise tabs and press Stop sharing again below."}</li>
+      <li>This browser: {result.local === "done" ? "stopped. Its sharing keys are deleted."
+        : result.server === "done" ? "its sharing keys couldn’t be deleted, perhaps because another KeepWise tab is open. It is off the household list, so it gets nothing new, but the old keys are still stored here. Close other KeepWise tabs and press Stop sharing again below."
+        : "still shares: its keys couldn’t be deleted, perhaps because another KeepWise tab is open. Close other KeepWise tabs and press Stop sharing again below."}</li>
       <li>The household list: {result.server === "done" ? (result.everywhere ? "you and all your browsers have been taken off it." : "this browser has been taken off it.")
         : result.server === "not-needed" ? "nothing to change."
         : result.everywhere ? "couldn’t be reached. Your other browsers are still connected and can still see and change the plan, and the other adults still see them listed. Try again when you’re online and signed in, or stop sharing on each of them."
-        : "couldn’t be reached, so the other adults still see this browser listed until you try again or someone removes it. It can’t read anything new."}</li>
+        : result.local === "done" ? "couldn’t be reached, so the other adults still see this browser listed until you try again or someone removes it. It can’t read anything new."
+        : "couldn’t be reached either, so this browser is still in the household and can still read and change the plan."}</li>
       <li>The plan on this browser: {result.plan === "cleared" ? "removed." : result.plan === "kept" ? "kept here." : "couldn’t be removed. Use Household to clear it."}</li>
     </ul>
     {unreached && result.device && <div className={styles.actions}>
@@ -178,7 +182,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
         <WhatIsShared />
         <div className={styles.actions}>
           <button type="button" className={button(true)} disabled={busy} onClick={() => act(async () => {
-            await joinHousehold(token);
+            await joinHousehold(token, schema);
             history.replaceState(null, "", window.location.pathname);
             setToken(null);
           })}>Ask to join</button>
@@ -209,7 +213,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
         {!canStart && <p className={styles.small}>{PROBLEMS.membership_required}</p>}
         <details className={styles.details}>
           <summary>Lost every browser? Use a recovery code</summary>
-          <RestoreForm busy={busy} onRestore={(code) => act(() => restoreWithCode(code), "This browser is back in your household. It shows in the list for everyone.")} />
+          <RestoreForm busy={busy} onRestore={(code) => act(() => restoreWithCode(code, schema), "This browser is back in your household. It shows in the list for everyone.")} />
         </details>
       </section>}
     </>}
@@ -382,4 +386,34 @@ function RestoreForm({ busy, onRestore }: { busy: boolean; onRestore: (code: str
     <input id="rc" className={styles.input} autoComplete="off" spellCheck={false} value={code} onChange={(event) => setCode(event.target.value)} />
     <div className={styles.actions}><button type="submit" className={`button button-secondary ${styles.button}`} disabled={busy || code.length < 20}>Use recovery code</button></div>
   </form>;
+}
+
+/**
+ * Sharing switched off for the site: a browser that joined earlier (a test) still holds keys and a record, so it is
+ * never told its plan only stays here; it gets the Stop control, which needs no network or sign-in.
+ */
+export function SharingOff({ baseSchema }: { baseSchema: MemberSchema }) {
+  const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
+  const [state, setState] = useState<"checking" | SharingState>("checking");
+  const [stopped, setStopped] = useState<StopResult | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { void sharingState().then(setState, () => setState("unknown")); }, []);
+  const retry = () => {
+    if (!stopped?.device) return;
+    setBusy(true);
+    void retryLeave(stopped.device, stopped.everywhere).then((server) => setStopped({ ...stopped, server })).finally(() => setBusy(false));
+  };
+  return <div className={styles.root}>
+    <div className={styles.topBar}><QuickExit /></div>
+    <p>Sharing the plan between adults is being tested and isn’t switched on yet.</p>
+    {stopped && <StopReport result={stopped} busy={busy} onRetry={retry} />}
+    {state === "checking" && <p role="status">Checking this browser…</p>}
+    {state === "private" && !stopped && <p>Your plan stays in this browser.</p>}
+    {(state === "shared" || state === "unknown") && !(stopped?.local === "done") && <>
+      <p>{state === "shared" ? "This browser still has sharing keys from earlier, so it may still be in a shared household. Stop sharing here to delete them."
+        : "We couldn’t check whether this browser still shares, so we can’t say the plan stays only here. If it joined a household before, stop sharing here."}</p>
+      <StopHere schema={schema} onDone={(result) => { setStopped(result); if (result.local === "done") setState("private"); }} />
+    </>}
+    <HelpIfWorried />
+  </div>;
 }

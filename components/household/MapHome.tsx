@@ -58,7 +58,7 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
         <li><strong>{plan.done}/{plan.total}</strong> actions done</li>
       </ul>
       <p className={styles.small} style={{ marginBottom: 0 }}>{shared
-        ? <>Shared with the adults in your household. Changes here are sent to them, end-to-end encrypted, so KeepWise can’t read them. <NextLink href="/library/household/sharing">Sharing</NextLink></>
+        ? <>Set up to share with the adults in your household. Changes here are sent end-to-end encrypted, so KeepWise can’t read them, while this browser is still in the household (the Sharing page shows the last check). <NextLink href="/library/household/sharing">Sharing</NextLink></>
         : sharing === "private" ? "Kept in this browser only. Nothing on this page is sent to KeepWise."
         : sharing === "checking" ? "Checking whether this browser shares the plan…"
         : sharing === "paused" ? <>Sharing is paused on this browser because the plan was being cleared here. Nothing is sent. <NextLink href="/library/household/sharing">Finish on the Sharing page</NextLink></>

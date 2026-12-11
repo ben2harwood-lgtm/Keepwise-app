@@ -51,7 +51,7 @@ describe("household merge", () => {
   it("keeps the other record whole if the merge would not pass the readers", () => {
     const remote = pack(base);
     const broken = { ...pack(base), map: { ...pack(base).map, people: [] } } as SyncedHousehold;
-    expect(mergeHousehold(pack(base), broken, remote)).toEqual({ value: remote, notices: ["kept-theirs"] });
+    expect(mergeHousehold(pack(base), broken, remote)).toEqual({ value: remote, notices: ["kept-theirs"], renames: [] });
   });
 });
 

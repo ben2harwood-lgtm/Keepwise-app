@@ -9,7 +9,8 @@ import { readHouseholdMap, readHouseholdMarks, isPersonId, MAX_CHECK_INS, type S
 
 export interface SyncedHousehold { map: StoredMap; marks: StoredMarks }
 export type Notice = "person-kept-theirs" | "kept-theirs";
-export interface Merged { value: SyncedHousehold; notices: Notice[] }
+/** `renames` lists this browser's own additions that moved to a fresh id (from, to), in order. */
+export interface Merged { value: SyncedHousehold; notices: Notice[]; renames: Array<[string, string]> }
 
 export const MAX_LOG = 20;
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -60,11 +61,12 @@ function renumber(value: SyncedHousehold, from: string, to: string): SyncedHouse
  * Two adults who each add someone from the same base both get the first free id (lib/household/state.ts
  * nextPersonId). Those are different people: this browser's addition moves to a fresh id first.
  */
-function separateAdditions(base: SyncedHousehold, local: SyncedHousehold, remote: SyncedHousehold): SyncedHousehold {
+function separateAdditions(base: SyncedHousehold, local: SyncedHousehold, remote: SyncedHousehold): { value: SyncedHousehold; renames: Array<[string, string]> } {
   const taken = new Set<string>([...base.map.people, ...local.map.people, ...remote.map.people].map(({ id }) => id));
   const inBase = new Set(base.map.people.map(({ id }) => id));
   const theirs = new Map(remote.map.people.map((person) => [person.id, person]));
   let out = local;
+  const renames: Array<[string, string]> = [];
   for (const person of local.map.people) {
     const other = theirs.get(person.id);
     if (inBase.has(person.id) || !other || same(other, person)) continue;
@@ -72,14 +74,21 @@ function separateAdditions(base: SyncedHousehold, local: SyncedHousehold, remote
     while (taken.has(`p${n}`)) n += 1;
     const to = `p${n}`; taken.add(to);
     out = renumber(out, person.id, to);
+    renames.push([person.id, to]);
   }
-  return out;
+  return { value: out, renames };
+}
+
+/** Apply renames from a merge to this browser's own copy (each target id is checked free by the caller). */
+export function renumberAll(value: SyncedHousehold, renames: ReadonlyArray<readonly [string, string]>): SyncedHousehold {
+  return renames.reduce((out, [from, to]) => renumber(out, from, to), value);
 }
 
 export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHousehold, remote: SyncedHousehold): Merged {
   const notices = new Set<Notice>();
   const b = base ?? { map: { ...remote.map, people: [], shared: [], checkIns: [] }, marks: { version: 1, marks: {} } };
-  const local = base ? separateAdditions(base, mine, remote) : mine;
+  const separated = base ? separateAdditions(base, mine, remote) : { value: mine, renames: [] as Array<[string, string]> };
+  const local = separated.value; const renames = separated.renames;
 
   // People: per id. A removal on either side wins over an edit (a person who left stays gone).
   const byId = (list: StoredMap["people"]) => new Map(list.map((person) => [person.id, person]));
@@ -137,6 +146,6 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
 
   const readMap = readHouseholdMap(map);
   const readMarks = readHouseholdMarks({ version: 1, marks });
-  if (!readMap || !readMarks) return { value: remote, notices: ["kept-theirs"] };
-  return { value: { map: readMap, marks: readMarks }, notices: [...notices] };
+  if (!readMap || !readMarks) return { value: remote, notices: ["kept-theirs"], renames: [] };
+  return { value: { map: readMap, marks: readMarks }, notices: [...notices], renames };
 }
