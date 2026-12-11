@@ -109,7 +109,7 @@ governed by the law of England and Wales. [Confirm if the seller is based elsewh
 
 **What stays on your device.** Your answers to the questions (age band, phones and apps), your first-phone plan, your progress in
 the library, which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to
-us and we cannot see them. Clearing this site's data in your browser removes them.
+us and we cannot see them. Clearing this site's data in your browser removes what is kept there.
 
 **What we never collect about a child.** A child's name, date of birth, school, photos, messages or account names. The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them.
 

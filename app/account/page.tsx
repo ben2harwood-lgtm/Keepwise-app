@@ -12,6 +12,8 @@ import { accessOpen, endDateWords } from "../../lib/membership";
 import { gbp, gbpPence } from "../../lib/pricing";
 import { memberSubscription, renewalState, nextRenewalPence, paymentRefund, type MemberSubscription } from "../../lib/billing/membership-account";
 import { BrowserPrivacy } from "./BrowserPrivacy";
+import { syncDisclosed } from "../../lib/sync/switch";
+import { householdBrowsers } from "../../lib/sync/leave";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
 const date = (value: string) => new Date(value).toISOString().slice(0, 10);
@@ -26,6 +28,7 @@ function refundDeadline(right: "commercial" | "cooling-off", until: Date): strin
 const RESULTS: Record<string, string> = {
   cancelled: "Done. Your membership will not renew. It stays open until the end of the period you have paid for, and you can undo this until then.",
   resumed: "Done. Your membership will renew as before.",
+  left: "Done. This account has left every shared household and its browsers are no longer listed on our server. The other adults keep their copy of the shared plan. The plan and keys stay on each of your browsers until you stop sharing or clear this site's data there.",
   refunded: "Done. Your refund is on its way to the card you paid with and your membership has ended. Refunds usually take 5 to 10 working days to arrive.",
 };
 
@@ -85,6 +88,9 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     if (membership) purchases = purchases.filter((p) => p.id !== membership!.intentId);
   }
   catch { unavailable = true; }
+  // Any browser of this adult still registered in a shared household: always leavable, live or paused.
+  let browsers = 0;
+  if (syncDisclosed()) { const db = getDb(); if (db) browsers = await householdBrowsers(db, session.user.id).catch(() => 0); }
   const local = Boolean(localBillingUrl());
   const endsAt = session.user.accessEndsAt;
   let accessNote: string | null = null;
@@ -139,6 +145,12 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {accessNote && <>
       <h2>Renewal and expiry</h2>
       <p>{accessNote}</p>
+    </>}
+    {browsers > 0 && <>
+      <h2>Shared household</h2>
+      <p>This account has {browsers === 1 ? "a browser" : `${browsers} browsers`} in a shared household plan. You can leave from here at any time, even without the browser you joined with. Nobody is emailed, but the other adults will see that you left, and they keep their copy of the shared plan.</p>
+      <form action="/api/account/household" method="post"><input type="hidden" name="action" value="leave" />
+        <button className="button button-secondary" type="submit">Leave shared households</button></form>
     </>}
     <h2>Privacy controls</h2>
     <p><a href="/api/account/export">Download account and purchase details</a>. This contains your email and purchase records only.</p>

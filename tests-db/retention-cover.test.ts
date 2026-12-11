@@ -1,0 +1,176 @@
+/**
+ * KW-S2 retention follow-up (`npm run test:db`): kws_retention_cover.sql.
+ * Household cover is remembered when it ends (removal, refund, payer deletion), and the final erase check
+ * serialises with a sign-in, a co-member's renewal and a household approval (two real connections).
+ */
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { createServer, type AddressInfo } from "node:net";
+import path from "node:path";
+import { startStack } from "../scripts/local-stack/stack.mjs";
+
+let stack: Awaited<ReturnType<typeof startStack>>;
+const freePort = () => new Promise<number>((resolve, reject) => {
+  const probe = createServer().once("error", reject).listen(0, "127.0.0.1", () => {
+    const { port } = probe.address() as AddressInfo; probe.close(() => resolve(port));
+  });
+});
+beforeAll(async () => {
+  stack = await startStack({ dir: path.join(process.cwd(), ".local-stack", "cover"), pgPort: await freePort(), apiPort: 0,
+    appUrl: "http://localhost:3996", reset: false });
+});
+afterAll(async () => { await stack?.stop(); });
+
+async function rows<T = Record<string, unknown>>(sql: string, args: unknown[] = []): Promise<T[]> {
+  const result = await stack.sql(sql, args);
+  return (Array.isArray(result) ? result : result.rows) as T[];
+}
+const b64 = (n: number) => randomBytes(n).toString("base64");
+const id = (prefix: string) => `${prefix}_${randomUUID().replace(/-/g, "")}`;
+const digest = () => createHash("sha256").update(randomUUID()).digest("hex");
+const DAY = 86400e3;
+const ago = (days: number) => new Date(Date.now() - days * DAY).toISOString();
+const ahead = (days: number) => new Date(Date.now() + days * DAY).toISOString();
+const AT = () => new Date(Date.now() - 60e3).toISOString();
+
+async function adult(madeDaysAgo: number, signedInDaysAgo: number | null) {
+  const subject = randomUUID();
+  await rows("insert into auth.users (id, email, created_at, last_sign_in_at) values ($1, $2, $3, $4)",
+    [subject, `c-${subject}@example.test`, ago(madeDaysAgo), signedInDaysAgo === null ? null : ago(signedInDaysAgo)]);
+  const [u] = await rows<{ id: string }>("insert into users (email, auth_subject, created_at) values ($1, $2, $3) returning id",
+    [`c-${subject}@example.test`, subject, ago(madeDaysAgo)]);
+  return { id: u.id, subject };
+}
+async function member(user: string, starts: string, ends: string) {
+  const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
+    period_start, period_end, session_id) select id, auth_subject, 'system', 'price_madeup', 7900, $2::timestamptz,
+    $2::timestamptz + interval '1 year', $3 from users where id = $1 returning id`, [user, starts, id("cs_test")]);
+  const [sub] = await rows<{ id: string }>(`insert into billing_subscriptions(user_id, intent_id, provider_subscription, plan, status,
+    access_starts, current_period_end, status_at) values ($1, $2, $3, 'founding', 'active', $4, $5, now()) returning id`,
+    [user, intent.id, id("sub"), starts, ends]);
+  await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
+    values ($1, $2, $3, 7900, 'GBP', false, $4::timestamptz - interval '1 day', $5)`, [id("in"), sub.id, id("pi"), starts, ends]);
+  return sub.id;
+}
+async function household(...users: string[]) {
+  const [h] = await rows<{ id: string }>("insert into sync_households(iv, ciphertext) values ($1, $2) returning id", [b64(12), b64(24 * 1024 + 16)]);
+  for (const u of users) await rows(`insert into sync_devices(household_id, user_id, public_key, status, wrapped_key, key_epoch)
+    values ($1, $2, $3, 'active', '{"v":1}'::jsonb, 1)`, [h.id, u, b64(91)]);
+  return h.id;
+}
+const dueOf = async (user: string) => (await rows<{ due: Date | null }>("select kws_account_due($1, $2::timestamptz) as due", [user, AT()]))[0].due;
+const listed = async () => (await rows<{ user_id: string }>("select * from kws_lapsed_members($1::timestamptz, 500)", [AT()])).map(r => r.user_id);
+const erase = (subject: string) => stack.sql("select kws_erase_lapsed($1::uuid, $2, $3::timestamptz, '[]'::jsonb)", [subject, digest(), AT()]);
+const later = (due: Date | null, days: number) => due !== null && new Date(due).getTime() > Date.now() + days * DAY;
+
+describe("household cover is remembered when it ends", () => {
+  it("removal from a paying household: kept 24 months from the removal, not from the old sign-in", async () => {
+    const payer = await adult(900, 1); const joiner = await adult(900, 800);
+    await member(payer.id, ago(30), ahead(300));
+    await household(payer.id, joiner.id);
+    await rows("delete from sync_devices where user_id = $1", [joiner.id]);
+    expect(later(await dueOf(joiner.id), 700)).toBe(true);
+    expect(await listed()).not.toContain(joiner.id);
+    await expect(erase(joiner.subject)).rejects.toThrow(/not_lapsed/);
+  });
+
+  it("a refund that ends the payer's window", async () => {
+    const payer = await adult(900, 1); const joiner = await adult(900, 800);
+    const sub = await member(payer.id, ago(30), ahead(300));
+    await household(payer.id, joiner.id);
+    await rows("update billing_payments set refunded = true, refunded_at = now() where subscription_id = $1", [sub]);
+    expect(await rows("select 1 from kws_household_window($1)", [joiner.id])).toEqual([]);
+    expect(later(await dueOf(joiner.id), 700)).toBe(true);
+    expect(await listed()).not.toContain(joiner.id);
+  });
+
+  it("the payer's deletion", async () => {
+    const payer = await adult(900, 1); const joiner = await adult(900, 800);
+    await member(payer.id, ago(30), ahead(300));
+    await rows("update billing_subscriptions set status = 'canceled', ended_at = now() where user_id = $1", [payer.id]);
+    await household(payer.id, joiner.id);
+    await rows("update billing_intents set retired_at = now() where user_id = $1", [payer.id]);
+    await rows("select kwe_erase_account($1::uuid, $2, '[]'::jsonb)", [payer.subject, digest()]);
+    expect(await rows("select 1 from users where id = $1", [payer.id])).toEqual([]);
+    expect(later(await dueOf(joiner.id), 700)).toBe(true);
+    expect(await listed()).not.toContain(joiner.id);
+  });
+
+  it("a cover that expired long ago does not extend anything, and only a date is kept", async () => {
+    const payer = await adult(1500, 1); const joiner = await adult(1500, 1400);
+    await member(payer.id, ago(1300), ago(800));
+    await household(payer.id, joiner.id);
+    await rows("delete from sync_devices where user_id = $1", [joiner.id]);
+    expect(await listed()).toContain(joiner.id);
+    const cols = await rows<{ column_name: string }>("select column_name from information_schema.columns where table_name = 'kws_cover_seen' order by 1");
+    expect(cols.map(c => c.column_name)).toEqual(["cover_ends", "user_id"]);
+    for (const role of ["anon", "authenticated", "service_role"]) {
+      const [r] = await rows<{ ok: boolean }>("select has_table_privilege($1, 'kws_cover_seen', 'select') as ok", [role]);
+      expect(r.ok).toBe(false);
+    }
+  });
+});
+
+describe("the final erase check waits for events that would stop it", () => {
+  const connect = () => stack.connect();
+  const settle = () => new Promise(r => setTimeout(r, 300));
+
+  it("a sign-in in flight: erasure waits, then sees it and refuses", async () => {
+    const idle = await adult(900, 760);
+    expect(await listed()).toContain(idle.id);
+    const other = await connect();
+    try {
+      await other.query("begin");
+      await other.query("update auth.users set last_sign_in_at = now() where id = $1", [idle.subject]);
+      let done = false;
+      const attempt = erase(idle.subject).then(() => "erased", (e: Error) => e.message).finally(() => { done = true; });
+      await settle();
+      expect(done).toBe(false);
+      await other.query("commit");
+      expect(await attempt).toMatch(/not_lapsed/);
+      expect(await rows("select 1 from users where id = $1", [idle.id])).toHaveLength(1);
+    } finally { await other.end(); }
+  });
+
+  it("a co-member's renewal in flight: erasure waits, then sees the new cover and refuses", async () => {
+    const payer = await adult(1500, 1); const joiner = await adult(1500, 800);
+    const sub = await member(payer.id, ago(1300), ago(760));
+    await household(payer.id, joiner.id);
+    expect(await listed()).toContain(joiner.id);
+    const other = await connect();
+    try {
+      await other.query("begin");
+      await other.query("select 1 from billing_subscriptions where id = $1 for update", [sub]);
+      await other.query("select 1 from users where id = $1 for update", [payer.id]);
+      await other.query(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
+        values ($1, $2, $3, 9900, 'GBP', true, now(), $4)`, [id("in"), sub, id("pi"), ahead(365)]);
+      let done = false;
+      const attempt = erase(joiner.subject).then(() => "erased", (e: Error) => e.message).finally(() => { done = true; });
+      await settle();
+      expect(done).toBe(false);
+      await other.query("commit");
+      expect(await attempt).toMatch(/not_lapsed/);
+      expect(await rows("select 1 from users where id = $1", [joiner.id])).toHaveLength(1);
+    } finally { await other.end(); }
+  });
+
+  it("an approval into a paying household in flight: erasure waits, then refuses", async () => {
+    const payer = await adult(900, 1); const idle = await adult(900, 760);
+    await member(payer.id, ago(30), ahead(300));
+    const hid = await household(payer.id);
+    await rows(`insert into sync_devices(household_id, user_id, public_key, status, wrapped_key, key_epoch)
+      values ($1, $2, $3, 'pending', null, null)`, [hid, idle.id, b64(91)]);
+    expect(await listed()).toContain(idle.id);
+    const other = await connect();
+    try {
+      await other.query("begin");
+      await other.query(`update sync_devices set status = 'active', wrapped_key = '{"v":1}'::jsonb, key_epoch = 1 where user_id = $1`, [idle.id]);
+      let done = false;
+      const attempt = erase(idle.subject).then(() => "erased", (e: Error) => e.message).finally(() => { done = true; });
+      await settle();
+      expect(done).toBe(false);
+      await other.query("commit");
+      expect(await attempt).toMatch(/not_lapsed/);
+    } finally { await other.end(); }
+  });
+});
