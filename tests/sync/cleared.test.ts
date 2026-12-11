@@ -318,4 +318,18 @@ describe("a plan cleared while this browser shares", () => {
       expect(writes).not.toHaveBeenCalled();
     } finally { fakeWindow.localStorage.setItem = setItem; }
   });
+  it("joining drops old programme progress even when the household's plan matches the one here", async () => {
+    const { contents, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const sealed = await sealRecord(key, contents({ map: stored, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    await putRecord(record({ key, base: null, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 0 }));
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored, "household-marks": empty, "household-programmes": { version: 1, runs: [] } } }) as never);
+    fetchSpy.mockImplementation(async () => activeState(sealed));
+    await syncNow(schema);
+    const member = readMember(schema);
+    expect(member.version === 2 && "household-programmes" in member.slices).toBe(false);
+  });
 });

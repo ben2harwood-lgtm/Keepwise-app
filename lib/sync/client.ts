@@ -429,7 +429,9 @@ async function finishPending(schema: MemberSchema, device: string, gen: number):
   // Write only when the plan here would change: a write fires the member change event, which schedules
   // another sync, so an unchanged write would keep an idle household syncing forever.
   const differs = (next: SyncedHousehold) => now === null || plain(next) !== plain(now);
-  if (pending.replace || pending.from === null) { if (differs(pending.to)) writeLocal(schema, pending.to, true); }
+  // A replacement (first sync after joining) happens once and always writes: it also drops programme progress
+  // that names the old household's people, even when the plan itself is the same.
+  if (pending.replace || pending.from === null) writeLocal(schema, pending.to, true);
   else if (now === null) { await markCleared(device); throw new SyncProblem("cleared_here"); }
   else if (plain(now) === plain(pending.from)) { if (differs(pending.to)) writeLocal(schema, pending.to, false); }
   else {
