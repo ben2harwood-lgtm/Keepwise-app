@@ -6,7 +6,7 @@ import { membershipAccessDays } from "../membership";
 import { isPreviewSite } from "../preview";
 import { offer, gbpPence } from "../pricing";
 import { STRIPE_API_VERSION } from "./stripe-api-version.mjs";
-import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest,
+import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest, endRefundedSubscription,
   persistSubscriptionEvent, completeSubscriptionCheckout } from "./subscription-events";
 export const BILLING_KINDS = ["paid", "refunded", "failed", "abandoned", "canceled", "reactivated"] as const;
 export interface BillingEvent {
@@ -448,6 +448,9 @@ export async function receiveStripeEvent(request: Request, config: StripeConfig,
     const subscriptionRefund = await subscriptionRefundProjection(event, config, fetcher);
     if (subscriptionRefund) {
       await persistSubscriptionEvent(db, subscriptionRefund, subscriptionEventDigest(event));
+      // Recorded first, then the subscription ends: a failure here answers 503, Stripe retries, and the record is
+      // the same event again (no-op).
+      await endRefundedSubscription(subscriptionRefund, config, fetcher);
       return new Response(null, { status: 204, headers });
     }
     const projection = await nativeProjection(event, config, db, fetcher);

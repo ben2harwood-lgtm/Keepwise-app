@@ -182,6 +182,24 @@ export async function subscriptionRefundProjection(event: Record<string, unknown
     occurredAt: timestamp(Math.max(...refunds.map((r) => Number(r.created)))), subscription, invoice: invoiceId, paymentId };
 }
 
+/**
+ * A refund always ends the membership (terms s6), however it was made: the account's "Refund this payment" ends the
+ * subscription first (lib/billing/membership-account.ts refundAndEnd), and a refund made another way (in Stripe's
+ * dashboard, or the hosted rehearsal's direct refund) is caught here, after it is recorded, so no renewal can be
+ * charged to a household whose access the refund closed (Astra, PR 78 round 5). Safe to repeat: an ended
+ * subscription is left alone; the same marker as refundAndEnd.
+ */
+export async function endRefundedSubscription(refund: InvoiceRefunded, config: StripeConfig, fetcher: typeof fetch = fetch): Promise<void> {
+  const id = providerId(refund.subscription, "sub");
+  const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${id}`, undefined, undefined, fetcher), "subscription", config);
+  if (sub.id !== id) throw new Error("stripe_subscription");
+  if (sub.status === "canceled" || sub.status === "incomplete_expired") return;
+  const query = new URLSearchParams({ "cancellation_details[comment]": `kws-refund:${refund.paymentId}` });
+  const ended = modeObject(await stripeRequest(config, `/v1/subscriptions/${id}?${query}`, undefined, undefined, fetcher, "DELETE"),
+    "subscription", config);
+  if (ended.id !== id || ended.status !== "canceled") throw new Error("stripe_subscription");
+}
+
 /** Projects one of SUBSCRIPTION_EVENT_TYPES. Null means "verified, nothing to record". */
 export async function subscriptionProjection(event: Record<string, unknown>, config: StripeConfig, db: SupabaseClient,
   fetcher: typeof fetch = fetch): Promise<SubscriptionEvent | null> {

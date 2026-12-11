@@ -78,19 +78,36 @@ function addMonths(isoDay: string, months: number): string {
 }
 
 /**
- * When the 14 days to cancel this payment end, with the extension the law gives when the buyer was not sent the
- * cancellation information (Consumer Contracts Regulations 2013 reg 31; the same shape for a missed post-renewal
- * notice): sent on time, the end of the 14th UK day after the payment day (commercialRefundEnds); sent later, the
- * end of the 14th UK day after the day it was sent, if that is later; never sent, 12 months after the ordinary end.
+ * The two ends of the period to cancel a payment, for the account and every notice alike (Astra, PR 78 round 5):
+ * - statutory: the law's own end. On time (the cancellation information sent by the payment day): the end of the 14th
+ *   UK day after the payment day. Sent late but within 12 months of that end: 14 days after the day it was received
+ *   for a first purchase (Consumer Contracts Regulations 2013 reg 31(2)), and for a renewal the correction day counts
+ *   as day 1, so 13 days after it (the 2026 Regulations, SI 2026/1275, reg 6). Never sent, or sent after those 12
+ *   months: 12 months after the ordinary end.
+ * - promised: KeepWise's own promise, never earlier: 14 days counted from the day after (sending or payment), run to
+ *   the end of the next working day (commercialRefundEnds), with the same 12-month rule.
  */
-export function cancelEnds(period: Pick<PaidPeriod, "paidAt" | "cancelInfoAt">): Date {
-  const ordinary = commercialRefundEnds(period.paidAt);
-  const lastDay = ukDate(new Date(ordinary.getTime() - 1));
-  const longest = endOfUkDay(workingDayFrom(addMonths(lastDay, 12)));
+export function cancelDeadlines(period: { paidAt: Date; cancelInfoAt: Date | null; renewal?: boolean }): { statutory: Date; promised: Date } {
+  const paidDay = ukDate(period.paidAt);
+  const statOrdinaryDay = addDays(paidDay, COMMERCIAL_REFUND_DAYS);
+  const statLongestDay = addMonths(statOrdinaryDay, 12);
+  const promisedOrdinary = commercialRefundEnds(period.paidAt);
+  const promisedLongest = endOfUkDay(workingDayFrom(addMonths(ukDate(new Date(promisedOrdinary.getTime() - 1)), 12)));
+  const latest = (...dates: Date[]) => new Date(Math.max(...dates.map((d) => d.getTime())));
+  const longest = { statutory: endOfUkDay(statLongestDay), promised: latest(promisedLongest, endOfUkDay(statLongestDay)) };
   if (!period.cancelInfoAt) return longest;
-  if (ukDate(period.cancelInfoAt) <= ukDate(period.paidAt)) return ordinary;
-  const late = endOfUkDay(workingDayFrom(addDays(ukDate(period.cancelInfoAt), COMMERCIAL_REFUND_DAYS)));
-  return new Date(Math.min(longest.getTime(), Math.max(ordinary.getTime(), late.getTime())));
+  const infoDay = ukDate(period.cancelInfoAt);
+  if (infoDay <= paidDay) return { statutory: endOfUkDay(statOrdinaryDay), promised: promisedOrdinary };
+  if (infoDay > statLongestDay) return longest;
+  const statutory = endOfUkDay(addDays(infoDay, period.renewal ? COMMERCIAL_REFUND_DAYS - 1 : COMMERCIAL_REFUND_DAYS));
+  const late = endOfUkDay(workingDayFrom(addDays(infoDay, COMMERCIAL_REFUND_DAYS)));
+  const stat = latest(endOfUkDay(statOrdinaryDay), statutory);
+  return { statutory: stat, promised: latest(promisedOrdinary, late, stat) };
+}
+
+/** When the 14 days to cancel this payment end, as the account honours them: KeepWise's promise (cancelDeadlines). */
+export function cancelEnds(period: { paidAt: Date; cancelInfoAt: Date | null; renewal?: boolean }): Date {
+  return cancelDeadlines(period).promised;
 }
 
 export type RefundRight = "commercial" | null;

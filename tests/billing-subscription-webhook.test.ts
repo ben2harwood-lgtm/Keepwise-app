@@ -43,9 +43,12 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
       : { error: { message: "no rows" }, data: null }),
   })) })) }));
   const db = { from, rpc } as unknown as SupabaseClient;
-  const fetcher = vi.fn(async (input: string | URL | Request) => {
+  const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
     const path = new URL(String(input)).pathname;
     if (path === "/v1/invoices/in_fixture") return Response.json(invoice);
+    if (path === "/v1/subscriptions/sub_fixture" && init?.method === "DELETE") {
+      subscription.status = "canceled"; return Response.json(subscription);
+    }
     if (path === "/v1/subscriptions/sub_fixture") return Response.json(subscription);
     if (path === "/v1/payment_intents/pi_sub") return Response.json(payment);
     if (path === "/v1/charges/ch_sub") return Response.json(charge);
@@ -159,6 +162,23 @@ describe("KW-S2 subscription webhooks", () => {
         invoice: "in_fixture", paymentId: "pi_sub",
       }, digest: expect.stringMatching(/^[a-f0-9]{64}$/) });
     }
+  });
+  it("a refund made outside the account (Stripe dashboard, rehearsal) also ends the subscription, after it is recorded (Astra round 5)", async () => {
+    const f = fixture(); Object.assign(f.charge, { refunded: true, amount_refunded: 7900 });
+    expect((await POST(signed(notification("charge.refunded", { object: "charge", id: "ch_sub", livemode: false })))).status).toBe(204);
+    const ends = f.fetcher.mock.calls.filter(([, init]) => init?.method === "DELETE");
+    expect(ends).toHaveLength(1);
+    expect(String(ends[0][0])).toContain("/v1/subscriptions/sub_fixture?cancellation_details%5Bcomment%5D=kws-refund%3Api_sub");
+    expect(f.rpc.mock.invocationCallOrder[0]).toBeLessThan(f.fetcher.mock.invocationCallOrder[f.fetcher.mock.calls.indexOf(ends[0])]);
+    // Repeated (Stripe retries, or the account already ended it): an ended subscription is left alone.
+    expect((await POST(signed(notification("charge.refunded", { object: "charge", id: "ch_sub", livemode: false })))).status).toBe(204);
+    expect(f.fetcher.mock.calls.filter(([, init]) => init?.method === "DELETE")).toHaveLength(1);
+  });
+  it("if ending the subscription fails, the webhook answers 503 so Stripe retries", async () => {
+    const f = fixture(); Object.assign(f.charge, { refunded: true, amount_refunded: 7900 });
+    const real = f.fetcher.getMockImplementation()!;
+    f.fetcher.mockImplementation(async (input, init) => init?.method === "DELETE" ? new Response("{}", { status: 500 }) : real(input, init));
+    expect((await POST(signed(notification("charge.refunded", { object: "charge", id: "ch_sub", livemode: false })))).status).toBe(503);
   });
   it("holds a partial or pending refund of a subscription payment", async () => {
     const f = fixture(); Object.assign(f.charge, { refunded: false, amount_refunded: 2000 });
