@@ -287,11 +287,15 @@ describe("reader and rules: Neon round 3 misses (7 Dec)", () => {
 describe("Codex review 11 Dec", () => {
   const run = (text: string, reader: boolean) => checkText(text, checkRelease, { today: "2026-12-11", mode: "preview", reader });
   it.each([true, false])("never certifies the official-looking part of an escaped or hidden host (reader %s)", (reader) => {
-    for (const text of ["Visit paypal.com%2eevil.example/login", "Visit paypal.com​.evil.example/login", "Visit paypal.com_evil.example/login", "paypal.com_evil.example", "Visit paypal.com~evil.example"]) {
+    for (const text of ["Visit paypal.com%2eevil.example/login", "Visit paypal.com​.evil.example/login", "Visit paypal.com_evil.example/login", "paypal.com_evil.example", "Visit paypal.com~evil.example", "Visit paypal.com💳.evil.example/login", "paypal.com★evil.example"]) {
       const outcome = run(text, reader);
       expect(outcome.verdict).toBe("check-first");
       expect(outcome.links.some((link) => link.level === "official")).toBe(false);
     }
+  });
+  it.each([true, false])("leaves ordinary emoji after a link alone (reader %s)", (reader) => {
+    expect(run("Results are on nhs.uk/111 👍", reader).links.map((link) => link.findings)).toEqual([["official"]]);
+    expect(run("check paypal.com😊 for the receipt", reader).links.map((link) => link.host)).toEqual(["paypal.com"]);
   });
   it.each([true, false])("rejects a very long paste quickly, without the model's calm scan (reader %s)", (reader) => {
     const started = Date.now();
