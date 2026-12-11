@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ukBankHolidays, cancelEnds, coolingOffEnds, workingDayFrom, commercialRefundEnds, endOfUkDay, foundingAccessStart, foundingFirstRenewal, foundingFirstRenewalDay, refundRight, ukDate } from "../lib/billing/subscription";
+import { ukBankHolidays, cancelDeadlines, cancelEnds, coolingOffEnds, workingDayFrom, commercialRefundEnds, endOfUkDay, foundingAccessStart, foundingFirstRenewal, foundingFirstRenewalDay, refundRight, ukDate } from "../lib/billing/subscription";
 
 const at = (iso: string) => new Date(iso);
 
@@ -102,9 +102,10 @@ describe("the period to cancel runs on when the cancellation details are late (C
     // 10 December is later than 17 December.
     expect(cancelEnds({ paidAt, cancelInfoAt: at("2026-12-10T09:00:00Z") }).toISOString()).toBe("2026-12-25T00:00:00.000Z");
   });
-  it("never sent: 12 months after the ordinary end, and a late send can't go past that", () => {
+  it("never sent: 12 months after the ordinary end; sent on the last day of those 12 months, the full 14 days after it (reg 31(2))", () => {
     expect(cancelEnds({ paidAt, cancelInfoAt: null }).toISOString()).toBe("2027-12-18T00:00:00.000Z");
-    expect(cancelEnds({ paidAt, cancelInfoAt: at("2027-12-17T12:00:00Z") }).toISOString()).toBe("2027-12-18T00:00:00.000Z");
+    expect(cancelEnds({ paidAt, cancelInfoAt: at("2027-12-17T12:00:00Z") }).toISOString()).toBe("2028-01-01T00:00:00.000Z");
+    expect(cancelEnds({ paidAt, cancelInfoAt: at("2027-12-18T12:00:00Z") }).toISOString()).toBe("2027-12-18T00:00:00.000Z"); // after: nothing added
     expect(refundRight({ paidAt, renewal: false, refunded: false, cancelInfoAt: null }, at("2027-06-01T12:00:00Z"))).toBe("commercial");
   });
 });
@@ -144,5 +145,38 @@ describe("a last day on a weekend or bank holiday runs to the next working day (
   });
   it("the 12-month extension also moves off a weekend: 4 December 2026 with no details sent runs to Monday 20 December 2027", () => {
     expect(cancelEnds({ paidAt: at("2026-12-04T10:00:00Z"), cancelInfoAt: null }).toISOString()).toBe("2027-12-21T00:00:00.000Z");
+  });
+});
+
+describe("the law's end and our promise, from one function for the account and every email (Astra, PR 78 round 5)", () => {
+  const end = (d: Date) => d.toISOString();
+  it("a first purchase confirmed late: 14 days after the day received (CCR reg 31(2))", () => {
+    const d = cancelDeadlines({ paidAt: at("2026-12-11T10:00:00Z"), cancelInfoAt: at("2026-12-30T10:00:00Z") });
+    expect(end(d.statutory)).toBe("2027-01-14T00:00:00.000Z"); // end of 13 January
+    expect(end(d.promised)).toBe("2027-01-14T00:00:00.000Z");
+  });
+  it("a renewal corrected late: the correction day is day 1 in law (7 February); our promise runs a day longer (8 February)", () => {
+    const d = cancelDeadlines({ paidAt: at("2028-01-05T10:00:00Z"), cancelInfoAt: at("2028-01-25T10:00:00Z"), renewal: true });
+    expect(end(d.statutory)).toBe("2028-02-08T00:00:00.000Z");
+    expect(end(d.promised)).toBe("2028-02-09T00:00:00.000Z");
+  });
+  it("a correction after the 12-month window adds nothing: both end 12 months after the ordinary end, as the account does", () => {
+    const period = { paidAt: at("2028-01-05T10:00:00Z"), cancelInfoAt: at("2029-01-23T10:00:00Z"), renewal: true };
+    const d = cancelDeadlines(period);
+    expect(end(d.statutory)).toBe("2029-01-20T00:00:00.000Z"); // end of 19 January 2029
+    expect(end(d.promised)).toBe("2029-01-20T00:00:00.000Z");
+    expect(end(cancelEnds(period))).toBe(end(d.promised));
+  });
+  it("sent within the 12 months, even on the last day: the full period after it, past the 12-month mark", () => {
+    const d = cancelDeadlines({ paidAt: at("2028-01-05T10:00:00Z"), cancelInfoAt: at("2029-01-19T10:00:00Z"), renewal: true });
+    expect(end(d.statutory)).toBe("2029-02-02T00:00:00.000Z"); // end of 1 February 2029
+  });
+  it("never sent: 12 months after the ordinary end; on time: the ordinary end; the promise is never earlier than the law", () => {
+    const never = cancelDeadlines({ paidAt: at("2026-12-04T10:00:00Z"), cancelInfoAt: null });
+    expect(end(never.statutory)).toBe("2027-12-19T00:00:00.000Z"); // end of Saturday 18 December 2027
+    expect(end(never.promised)).toBe("2027-12-21T00:00:00.000Z"); // to the end of Monday 20 December
+    const onTime = cancelDeadlines({ paidAt: at("2026-12-18T10:00:00Z"), cancelInfoAt: at("2026-12-18T10:01:00Z") });
+    expect(end(onTime.statutory)).toBe("2027-01-02T00:00:00.000Z"); // end of 1 January
+    expect(end(onTime.promised)).toBe("2027-01-06T00:00:00.000Z"); // end of Tuesday 5 January
   });
 });

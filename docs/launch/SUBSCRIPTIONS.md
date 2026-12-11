@@ -172,6 +172,12 @@ Settings and accounts (Ben):
   - for Cloudflare, Stripe, and the database and sign-in provider: where data goes outside the UK, and which safeguard applies to each (UK adequacy, including the UK Extension to the Data Privacy Framework, or the UK Addendum)
   - account retention: the retention job is live and scheduled. Payment records: a plan to remove them after six years.
 
+Live-charging holds (Astra, PR 78+79 round 5: safe to hold until go-live, block switching live charging on):
+
+- [ ] "End now" for a `past_due` membership: today "Cancel renewal" only stops future renewals at period end, and Stripe can still collect an invoice already due. Before live charging, the account action, its success message and the notices must match what happens to that invoice.
+- [ ] Hosted Stripe test-clock journeys for a December and a January contract with real email delivery: purchase, confirmation, both reminders, a failed collection, cancellation and refund. Align the notices runbook during that rehearsal.
+- A refund made outside the account (Stripe's dashboard) ends the subscription too: the webhook ends it after recording the refund (`endRefundedSubscription`), so a refund always ends the membership, as terms s6 says.
+
 Live keys, DNS, publishing, real emails and spending stay with Ben.
 - [ ] Test checkout, reminders and cancellation for a purchase before 1 Jan 2027 and one after (the DMCC subscription rules apply from 1 Jan 2027) in Stripe test mode before switching live.
 - [ ] Apply `kws_start_now.sql`, then check a test checkout leaves a `kws_start_requests` row (the buyer's tick to start straight away, CCR 2013 reg 36). Checkout refuses to continue without it.
