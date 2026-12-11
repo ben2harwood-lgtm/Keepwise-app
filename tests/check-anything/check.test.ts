@@ -297,6 +297,10 @@ describe("Codex review 11 Dec", () => {
     expect(run("Results are on nhs.uk/111 👍", reader).links.map((link) => link.findings)).toEqual([["official"]]);
     expect(run("check paypal.com😊 for the receipt", reader).links.map((link) => link.host)).toEqual(["paypal.com"]);
   });
+  it.each([true, false])("keeps the floor for a received code asked for next to the WiFi code (reader %s)", (reader) => {
+    expect(run("Can I have the code you just received and the WiFi code?", reader).verdict).not.toBe("nothing-matched");
+    expect(run("Can I have the wifi code I got from the landlord?", reader).verdict).toBe("nothing-matched");
+  });
   it.each([true, false])("rejects a very long paste quickly, without the model's calm scan (reader %s)", (reader) => {
     const started = Date.now();
     const outcome = checkText("I will pay my share. ".repeat(4000), checkRelease, { today: "2026-12-11", mode: "preview", reader, model: modelFor(reader) });

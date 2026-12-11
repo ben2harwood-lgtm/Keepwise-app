@@ -275,7 +275,10 @@ function askFloor(input: string): Signal | null {
     if (skippedAsk(text, start)) continue;
     // "Can I have the WiFi code?", "What's your code for the front door?": an ordinary code, not one someone was sent.
     // Only the code-request wordings are set aside, not a plain "send" or "pay" in the same sentence.
-    if (CODE_REQUEST.test(match[0]) && new RegExp(EVERYDAY_CODE.source, "i").test(sentenceAround(text, start))) continue;
+    // A code someone else sent ("the code you just received") is never everyday, even next to the WiFi code (Codex
+    // review, d6e8d99).
+    const received = /(?:sent|texted|got|received|get)$/i.test(match[0]) && !/\b(?:i|we) ?(?:(?:just|have|has|'ve|already|only) ?)*\w+$/i.test(match[0]);
+    if (!received && CODE_REQUEST.test(match[0]) && new RegExp(EVERYDAY_CODE.source, "i").test(sentenceAround(text, start))) continue;
     return { id: "asks-to-act", level: "check", start, end: start + match[0].length };
   }
   return null;
