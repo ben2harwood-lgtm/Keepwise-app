@@ -121,18 +121,30 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   assert.match(inbox, /maxSide: CGFloat = 2000/);
   // The picture is only ever handed to the checker page on our own site, and dropped after any other page load.
   assert.match(main, /String script = takePendingImage\(\);\s*if \(script != null && ShareImage\.isCheckerPage\(view\.getUrl\(\), [^)]*\), true\)\)/);
-  assert.match(bridge, /guard let script = self\.takePendingImage\(\) else \{[\s\S]{0,200}loadHomeNote\(webView, "share-failed"\)[\s\S]{0,80}guard let site = self\.site, CheckerPage\.matches\(webView\.url, site: site, needFragment: true\)/);
+  assert.match(bridge, /guard let script = self\.takePendingImage\(\) else \{[\s\S]{0,200}loadHomeNote\(webView, "share-failed"\)[\s\S]{0,300}guard let site = self\.site, CheckerPage\.matches\(webView\.url, site: site, needFragment: true\)/);
   // A picture that misses its deadline is reported, not dropped silently.
   assert.match(main, /else if \(waiting && script == null\) \{[\s\S]{0,150}showHomeNote\("share-failed"\)/);
   assert.match(main, /public void onResume\(\) \{[\s\S]{0,300}showHomeNote\("share-failed"\)/);
   // iOS: the deadline runs from when the picture was shared, and old pictures aren't picked up at all.
-  assert.match(bridge, /image\.sharedAt\.addingTimeInterval\(SharedImageInbox\.maxAge\)/);
+  assert.match(bridge, /newest\.at\.addingTimeInterval\(SharedImageInbox\.maxAge\)/);
+  // iOS: every saved share carries the request that produced it, and only the newest request's share is taken or
+  // delivered, including on the page-load path.
+  assert.match(inbox, /try \(tag \+ jpeg\)\.write\(to: url, options: \[\.atomic, \.completeFileProtection\]\)/);
+  assert.match(bridge, /guard let newest = ShareRequest\.current\(\), newest\.id == request else \{ return \}/);
+  assert.match(bridge, /guard let request = self\.pendingRequestTaken, ShareRequest\.current\(\)\?\.id == request else \{ return \}/);
+  assert.match(bridge, /guard ShareRequest\.current\(\)\?\.id == shared\.request else \{ return \}/);
+  // An unusable (too old) picture is reported, not dropped silently.
+  assert.match(bridge, /case \.unusable\?:[\s\S]{0,120}loadHomeNote\(webView, "share-failed"\)/);
+  // Android: the stall timer starts before the provider is asked, and the open itself can be cancelled.
+  assert.match(main, /shareTimer\.schedule\(cancel::cancel[\s\S]{0,200}openAssetFileDescriptor\(uri, "r", cancel\)/);
+  // The home box doesn't cut a long paste itself (logic.js cuts it and adds &cut=1).
+  assert.doesNotMatch(read("www/index.html"), /<textarea[^>]*maxlength/);
   assert.match(inbox, /static let maxAge: TimeInterval = 2 \* 60/);
   // iOS: a share request only saves its result while it is the newest request.
   assert.equal((read("ios/App/CheckThis/ShareViewController.swift").match(/guard ShareRequest\.isCurrent\(request\) else/g) || []).length, 2);
   // Android: a stalled provider is cut off, and at most three reads run at once.
   assert.match(main, /new ThreadPoolExecutor\(0, 3, /);
-  assert.match(main, /shareTimer\.schedule\(\(\) -> \{\s*try \{ in\.close\(\); \}/);
+  assert.match(main, /cancel\.setOnCancelListener\(\(\) -> \{[\s\S]{0,120}in\.close\(\)/);
   // A waiting picture has a deadline from when it was shared, and is dropped (not delivered) once it passes,
   // including when the app comes back from the background.
   assert.match(main, /boolean inTime = SystemClock\.elapsedRealtime\(\) <= pendingImageExpires;/);

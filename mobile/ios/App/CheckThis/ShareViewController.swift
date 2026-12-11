@@ -50,14 +50,14 @@ final class ShareViewController: UIViewController {
         if offeredImage, let jpeg = await sharedImage() {
             // A newer share started while this one was reading: it wins, and this result is dropped.
             guard ShareRequest.isCurrent(request) else { extensionContext?.completeRequest(returningItems: nil); return }
-            await finish(saved: SharedImageInbox.put(jpeg))
+            await finish(saved: SharedImageInbox.put(jpeg, request: request))
             return
         }
         // No picture, or one we couldn't read: fall back to any text or link that came with it.
         let text = await sharedText()
         if let text, !text.isEmpty {
             guard ShareRequest.isCurrent(request) else { extensionContext?.completeRequest(returningItems: nil); return }
-            await finish(saved: SharedInbox.put(text))
+            await finish(saved: SharedInbox.put(text, request: request))
             return
         }
         label.text = offeredImage

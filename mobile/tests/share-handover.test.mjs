@@ -127,8 +127,8 @@ test("a new share of any kind stops a picture the page is still waiting for (bot
   assert.equal(swiftString("cancelScript"), CANCEL);
   // Android runs it on every new share; iOS whenever it takes a new share from the extension.
   assert.match(main, /shareGeneration\+\+;[\s\S]{0,300}evaluateJavascript\(ShareImage\.CANCEL_SCRIPT/);
-  // iOS: on a newer share request (even one that failed), and on taking a new picture or text.
-  assert.equal((swift.match(/cancelWaitingHandOver\(webView\)/g) || []).length, 3);
+  // iOS: on a newer share request (even one that failed), and on taking a new picture (usable or not) or text.
+  assert.equal((swift.match(/cancelWaitingHandOver\(webView\)/g) || []).length, 4);
   assert.match(swift, /if let started = ShareRequest\.startedAt\(\), started > lastShareRequest \{\s*lastShareRequest = started\s*cancelWaitingHandOver\(webView\)/);
 
   const p = page({ ready: false });

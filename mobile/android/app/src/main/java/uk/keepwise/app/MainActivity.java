@@ -9,7 +9,9 @@ import android.media.ExifInterface;
 import android.net.Uri;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
+import android.content.res.AssetFileDescriptor;
 import android.os.Bundle;
+import android.os.CancellationSignal;
 import android.os.SystemClock;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -33,6 +35,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.SynchronousQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 
 public class MainActivity extends BridgeActivity {
     private String storeGuard = "";
@@ -49,6 +52,8 @@ public class MainActivity extends BridgeActivity {
         new ThreadPoolExecutor(0, 3, 30, TimeUnit.SECONDS, new SynchronousQueue<>());
     private final ScheduledExecutorService shareTimer = Executors.newSingleThreadScheduledExecutor();
     private Future<?> shareRead = null;
+    /** Cancels the provider call of the read in progress, so a newer share frees its worker straight away. */
+    private volatile CancellationSignal shareCancel = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -135,6 +140,8 @@ public class MainActivity extends BridgeActivity {
         shareGeneration++;
         pendingImageScript = null;
         if (shareRead != null) shareRead.cancel(true);
+        CancellationSignal stalled = shareCancel;
+        if (stalled != null) stalled.cancel();
         shareRead = null;
         if (bridge != null) bridge.getWebView().post(() -> bridge.getWebView().evaluateJavascript(ShareImage.CANCEL_SCRIPT, null));
         boolean image = ShareImage.isImage(intent.getType());
@@ -276,24 +283,34 @@ public class MainActivity extends BridgeActivity {
 
     /** The whole picture as one stable input, or null if it is bigger than any real photo or the read is cancelled. */
     private byte[] readCapped(Uri uri) throws Exception {
-        try (InputStream in = getContentResolver().openInputStream(uri); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            if (in == null) return null;
-            // A provider that stalls (a cloud photo that never downloads) is cut off: closing the stream ends the read.
-            ScheduledFuture<?> watchdog = shareTimer.schedule(() -> {
-                try { in.close(); } catch (Exception ignored) { }
-            }, ShareImage.READ_TIMEOUT_MS, TimeUnit.MILLISECONDS);
-            try {
+        // A provider that stalls (a cloud photo that never downloads) is cut off after READ_TIMEOUT_MS, counted from
+        // before the provider is even asked, or as soon as a newer share arrives: the open is cancellable, and
+        // closing the stream ends a stalled read.
+        final AtomicReference<InputStream> open = new AtomicReference<>();
+        final CancellationSignal cancel = new CancellationSignal();
+        cancel.setOnCancelListener(() -> {
+            InputStream in = open.get();
+            if (in != null) try { in.close(); } catch (Exception ignored) { }
+        });
+        shareCancel = cancel;
+        ScheduledFuture<?> watchdog = shareTimer.schedule(cancel::cancel, ShareImage.READ_TIMEOUT_MS, TimeUnit.MILLISECONDS);
+        try (AssetFileDescriptor afd = getContentResolver().openAssetFileDescriptor(uri, "r", cancel)) {
+            if (afd == null || cancel.isCanceled()) return null;
+            try (InputStream in = afd.createInputStream(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                open.set(in);
+                if (cancel.isCanceled()) return null;
                 byte[] buf = new byte[64 * 1024];
                 int n;
                 while ((n = in.read(buf)) > 0) {
-                    if (Thread.currentThread().isInterrupted() || watchdog.isDone()) return null;
+                    if (Thread.currentThread().isInterrupted() || cancel.isCanceled()) return null;
                     if (out.size() + n > ShareImage.MAX_INPUT_BYTES) return null;
                     out.write(buf, 0, n);
                 }
-                return out.size() > 0 && !watchdog.isDone() ? out.toByteArray() : null;
-            } finally {
-                watchdog.cancel(false);
+                return out.size() > 0 && !cancel.isCanceled() ? out.toByteArray() : null;
             }
+        } finally {
+            watchdog.cancel(false);
+            if (shareCancel == cancel) shareCancel = null;
         }
     }
 

@@ -14,6 +14,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private var pendingImageScript: String?
     /// When the waiting picture stops being deliverable (counted from when it was taken from the share extension).
     private var pendingImageExpires = Date.distantPast
+    /// The share request the waiting picture belongs to: it is delivered only while that is still the newest.
+    private var pendingImageRequest: String?
     /// The newest share request the app has already acted on (ShareRequest).
     private var lastShareRequest = Date.distantPast
     private var loadingObserver: NSKeyValueObservation?
@@ -52,6 +54,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
                 self.loadHomeNote(webView, "share-failed")
                 return
             }
+            // A newer share request started since (even one that failed): this picture is never delivered.
+            guard let request = self.pendingRequestTaken, ShareRequest.current()?.id == request else { return }
             guard let site = self.site, CheckerPage.matches(webView.url, site: site, needFragment: true) else { return }
             webView.evaluateJavaScript(script, completionHandler: nil)
         }
@@ -80,16 +84,23 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             lastShareRequest = started
             cancelWaitingHandOver(webView)
         }
-        if let image = SharedImageInbox.take() {
-            let jpeg = image.jpeg
+        switch SharedImageInbox.take() {
+        case .unusable?:
+            cancelWaitingHandOver(webView)
+            loadHomeNote(webView, "share-failed")
+            return
+        case .fresh(let jpeg, let request)?:
             cancelWaitingHandOver(webView)
             // Until the checker is live on the release site, say so instead of opening a page that isn't there.
             guard checkerLive else { loadHomeNote(webView, "checker-soon"); return }
+            // Only the newest request's picture; the clock runs from when that request started, before the
+            // extension read anything.
+            guard let newest = ShareRequest.current(), newest.id == request else { return }
             guard online else { loadHomeNote(webView, "offline-share"); return }
-            // The clock runs from when the picture was shared, not from when the app picked it up.
             let expires = min(Date().addingTimeInterval(CheckerPage.deliveryWindow),
-                              image.sharedAt.addingTimeInterval(SharedImageInbox.maxAge))
-            guard let script = CheckerPage.handOverScript(jpeg, site: site, deadline: expires),
+                              newest.at.addingTimeInterval(SharedImageInbox.maxAge))
+            guard Date() < expires,
+                  let script = CheckerPage.handOverScript(jpeg, site: site, deadline: expires),
                   let url = URL(string: site + "/library/check#share-image") else {
                 loadHomeNote(webView, "share-failed")
                 return
@@ -100,12 +111,16 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             } else {
                 pendingImageScript = script
                 pendingImageExpires = expires
+                pendingImageRequest = request
                 webView.load(URLRequest(url: url))
             }
             return
+        case nil:
+            break
         }
         guard let shared = SharedInbox.take() else { return }
         cancelWaitingHandOver(webView)
+        guard ShareRequest.current()?.id == shared.request else { return }
         guard checkerLive else { loadHomeNote(webView, "checker-soon"); return }
         guard let url = ShareLink.checkURL(site: site, text: shared.text, cut: shared.cut) else { return }
         if online {
@@ -119,15 +134,20 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private func takePendingImage() -> String? {
         let script = pendingImageScript
         let inTime = Date() <= pendingImageExpires
+        pendingRequestTaken = pendingImageRequest
         pendingImageScript = nil
         pendingImageExpires = .distantPast
+        pendingImageRequest = nil
         return inTime ? script : nil
     }
+    /// The request of the picture takePendingImage() last returned.
+    private var pendingRequestTaken: String?
 
     /// A new share replaces any picture still waiting, in the app or already in the page.
     private func cancelWaitingHandOver(_ webView: WKWebView) {
         pendingImageScript = nil
         pendingImageExpires = .distantPast
+        pendingImageRequest = nil
         webView.evaluateJavaScript(CheckerPage.cancelScript, completionHandler: nil)
     }
 
