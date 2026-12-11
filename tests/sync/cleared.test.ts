@@ -533,7 +533,8 @@ describe("a plan cleared while this browser shares", () => {
     const child = theirs.people.at(-1)!;
     // The download was written here, then clearing `pending` failed; the adult then set the child's action aside.
     await putRecord(record({ key, base: { map: theirs, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2,
-      pending: { from: null, to: { map: theirs, marks: empty }, replace: true } }));
+      pending: { from: null, to: { map: theirs, marks: empty }, replace: true, id: "w1" } }));
+    store.set("keepwise:sync-applied", "w1");
     updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: theirs, "household-marks": { version: 1, marks: { [`checks:${child.id}`]: ">2026-12-16" } } } }) as never);
     const sealed = await sealRecord(key, contents({ map: theirs, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
     fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
@@ -571,5 +572,48 @@ describe("a plan cleared while this browser shares", () => {
     await expect(restoreWithCode(code)).rejects.toThrow("cleared_here");
     expect(await loadDevice()).toBeUndefined();
     expect(sent.filter((a) => a === "leave")).toHaveLength(1);
+  });
+  it("an ordinary result already written isn't applied again over a later edit to an existing person", async () => {
+    const { contents, loadDevice, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const withPhone = { ...stored, people: stored.people.map((p) => (p.role === "adult" ? { ...p, devices: ["iphone"] } : p)) } as typeof stored;
+    const withAndroid = { ...stored, people: stored.people.map((p) => (p.role === "adult" ? { ...p, devices: ["android-phone"] } : p)) } as typeof stored;
+    await putRecord(record({ key, base: { map: withPhone, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2,
+      pending: { from: { map: stored, marks: empty }, to: { map: withPhone, marks: empty }, replace: false, id: "w2" } }));
+    store.set("keepwise:sync-applied", "w2");
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: withAndroid } }) as never); // edited after the write
+    const sealed = await sealRecord(key, contents({ map: withPhone, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}");
+      if (body.action === "put") return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
+      return activeState(sealed);
+    });
+    await syncNow(schema);
+    const member = readMember(schema);
+    const adult = member.version === 2 ? (member.slices[SLICE] as typeof stored).people.find((p) => p.role === "adult") : undefined;
+    expect(adult?.devices).toEqual(["android-phone"]);
+    expect((await loadDevice())?.pending ?? null).toBeNull();
+  });
+
+  it("a first download not yet written replaces the old map even if it was edited meanwhile", async () => {
+    const { contents, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const [theirs] = splitHousehold(addPerson(map, "older", "2026-12-09"));
+    const edited = { ...stored, shared: ["router"] } as typeof stored;
+    await putRecord(record({ key, base: { map: theirs, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2,
+      pending: { from: { map: stored, marks: empty }, to: { map: theirs, marks: empty }, replace: true, id: "w3" } }));
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: edited, "household-programmes": { version: 1, runs: [] } } }) as never);
+    const sealed = await sealRecord(key, contents({ map: theirs, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    fetchSpy.mockImplementation(async () => activeState(sealed));
+    await syncNow(schema);
+    const member = readMember(schema);
+    expect(member.version === 2 && (member.slices[SLICE] as typeof stored).people.length).toBe(theirs.people.length);
+    expect(member.version === 2 && "household-programmes" in member.slices).toBe(false);
   });
 });

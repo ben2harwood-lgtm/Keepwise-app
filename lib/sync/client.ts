@@ -44,7 +44,7 @@ export interface DeviceRecord {
    * merge was made, `to` the accepted value (the new base). Finished before anything else, so a failed local write
    * never leaves the base ahead of the plan here (which the next merge would read as deletions or new people).
    */
-  pending?: { from: SyncedHousehold | null; to: SyncedHousehold; replace: boolean } | null;
+  pending?: { from: SyncedHousehold | null; to: SyncedHousehold; replace: boolean; id?: string } | null;
 }
 const DB = "keepwise-sync";
 const STORE = "device";
@@ -505,33 +505,47 @@ async function markCleared(device: string): Promise<void> {
  * from `from`) are kept, merged onto the result; the base stays the accepted value, so the next sync sends them.
  * A plan cleared meanwhile is recorded as cleared, never overwritten.
  */
+/**
+ * Which pending write was last applied to this browser's plan: set in the same step as that write (no wait in
+ * between), so if clearing `pending` from the sync record then fails, the retry knows the write is done and never
+ * applies it again over edits made since. Holds only a random id.
+ */
+const APPLIED = "keepwise:sync-applied";
+const appliedId = () => { try { return window.localStorage.getItem(APPLIED); } catch { return null; } };
+const markApplied = (id: string | undefined) => { if (id) try { window.localStorage.setItem(APPLIED, id); } catch { /* then a retry may apply it again */ } };
+const pendingId = () => `${Date.now().toString(36)}.${Math.random().toString(36).slice(2, 10)}`;
+
 async function finishPending(schema: MemberSchema, device: string, gen: number): Promise<void> {
   await sharingStill(gen, device);
   const pending = (await loadDevice())?.pending;
   if (!pending) return;
+  // The plan was cleared here meanwhile: never written back.
+  if (!pending.replace && pending.from !== null && readLocal(schema) === null) { await markCleared(device); throw new SyncProblem("cleared_here"); }
+  if (!pending.id || appliedId() !== pending.id) applyPending(schema, pending);
+  try { await updateDevice(device, { pending: null }, { pending }); }
+  catch (problem) {
+    // Another tab stored a newer result after this one was read: leave it pending, the next pass finishes it.
+    if (!(problem instanceof SyncProblem && problem.message === "stale")) throw problem;
+  }
+}
+
+/** Write a pending result into this browser's plan and record it as applied, with nothing awaited in between. */
+function applyPending(schema: MemberSchema, pending: NonNullable<DeviceRecord["pending"]>): void {
   const now = readLocal(schema);
   // Write only when the plan here would change: a write fires the member change event, which schedules
   // another sync, so an unchanged write would keep an idle household syncing forever.
   const differs = (next: SyncedHousehold) => now === null || plain(next) !== plain(now);
   // A replacement (first sync after joining) happens once and always writes: it also drops programme progress
   // that names the old household's people, even when the plan itself is the same.
-  if (pending.replace || pending.from === null) {
-    // Changed here since the merge read it: the replacement was already written and then edited (a failed
-    // record update brought it back), so it is not written again over those edits.
-    const written = now !== null && (pending.from === null || plain(now) !== plain(pending.from));
-    if (!written) writeLocal(schema, pending.to, true);
-  }
-  else if (now === null) { await markCleared(device); throw new SyncProblem("cleared_here"); }
+  // Not applied yet (the applied id says so), so the replacement is written even if the old map was edited since.
+  if (pending.replace || pending.from === null) writeLocal(schema, pending.to, true);
+  else if (now === null) return;
   else if (plain(now) === plain(pending.from)) { if (differs(pending.to)) writeLocal(schema, pending.to, false); }
   else {
     const kept = mergeHousehold(pending.from, now, pending.to).value;
     if (differs(kept)) writeLocal(schema, kept, false);
   }
-  try { await updateDevice(device, { pending: null }, { pending }); }
-  catch (problem) {
-    // Another tab stored a newer result after this one was read: leave it pending, the next pass finishes it.
-    if (!(problem instanceof SyncProblem && problem.message === "stale")) throw problem;
-  }
+  markApplied(pending.id);
 }
 
 /**
@@ -583,8 +597,11 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     // (refused if a newer version is already stored), and the write is finished from that record. This browser's
     // plan is never written before the server took the change.
     // False when another tab already stored a newer version: then this result is dropped and the sync starts again.
+    const id = pendingId();
+    // Nothing changes in this browser's plan (an idle sync): no pending write, so nothing is written here at all.
+    const nothingToWrite = !replace && local !== null && plain(local) === plain(value);
     const accept = async (patch: Partial<DeviceRecord>): Promise<boolean> => {
-      try { await updateDevice(me.device, { ...patch, base: value, pending: { from: local, to: value, replace } }, { base: me.base, pending: null }); }
+      try { await updateDevice(me.device, { ...patch, base: value, pending: nothingToWrite ? null : { from: local, to: value, replace, id } }, { base: me.base, pending: null }); }
       catch (error) { if (error instanceof SyncProblem && error.message === "stale") return false; throw error; }
       await finishPending(schema, me.device, gen);
       return true;
@@ -593,7 +610,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     const rogue = rogueDevices(state, remote.roster);
     if (state.rotate || rogue.length) {
       await stillSharing();
-      if (!await rotate(me, state, key, value, remote.roster, rogue, [], value, stillSharing, { from: local, to: value, replace })) continue;
+      if (!await rotate(me, state, key, value, remote.roster, rogue, [], value, stillSharing, { from: local, to: value, replace, id })) continue;
       await finishPending(schema, me.device, gen);
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
         hasRecovery: false, notices, viewer: me.viewer, map: value.map, device: me.device, checkedAt: new Date().toISOString() };

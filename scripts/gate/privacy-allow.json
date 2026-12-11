@@ -42,6 +42,7 @@
   "localStorage": {
     "<dynamic key> in lib/member/browser.ts (could be: first-phone:choices:v1, keepwise:first-phone:v1, member:choices:v1, member:slices:v2)": "replaceEntries writes the member keys built in memberEntries; every storage key constant in this file is listed, so a new one changes this entry and needs approval.",
     "first-phone:choices:v1": "First-phone answers kept on the device only (CLM-001).",
+    "keepwise:sync-applied": "lib/sync/client.ts: the random id of the last shared-plan result written into this browser's plan, so a retry never writes it again over later edits. No personal data.",
     "keepwise:sync-stop": "lib/sync/client.ts: a time and random number changed when sharing is stopped or the household plan is cleared in any tab, so a join, start or recovery still in flight keeps no keys afterwards. No personal data.",
     "keepwise:course:v1": "Family course progress kept on the device only (lib/course/progress.ts): which sessions are finished and the day, nothing else. Written only when the family presses \"Mark this session finished\"; \"Forget progress\" removes it.",
     "keepwise:first-phone:v1": "Walkthrough ticks and dates kept on the device only.",
