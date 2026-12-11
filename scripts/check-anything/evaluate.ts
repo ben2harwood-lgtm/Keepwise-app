@@ -34,17 +34,18 @@ export const MARKS = {
   looksOkCheckFirst: 0.15, // M4
 } as const;
 
-export function verdictFor(item: Case, today: string, reader = checkReader, model: ScamModel | undefined = checkModel): string {
+export function verdictFor(item: Case, today: string, reader = checkReader, model: ScamModel | null = checkModel ?? null): string {
   if (item.format === "call") {
     const answers = item.answers ?? {};
     const full = Object.fromEntries(CALL_QUESTIONS.map(({ id }) => [id, answers[id] ?? "no"])) as Record<CallQuestionId, Answer>;
     return callVerdict(full);
   }
   if (item.format === "screenshot" && typeof item.text !== "string") return "not-run";
-  return checkText(item.text ?? "", checkRelease, { today, mode: checkMode, reader, model }).verdict;
+  return checkText(item.text ?? "", checkRelease, { today, mode: checkMode, reader, model: model ?? undefined }).verdict;
 }
 
-export function score(cases: Case[], today: string, reader = checkReader, model: ScamModel | undefined = checkModel) {
+// null means "no model": undefined would fall back to the default, which is the shipped model.
+export function score(cases: Case[], today: string, reader = checkReader, model: ScamModel | null = checkModel ?? null) {
   const rows = cases.map((item) => ({ ...item, verdict: verdictFor(item, today, reader, model) }));
   const run = rows.filter((row) => row.verdict !== "not-run");
   const of = (expected: Expected) => run.filter((row) => row.expected === expected);
@@ -102,7 +103,7 @@ if (casePath) {
   const file = JSON.parse(raw.toString("utf8")) as { cases: Case[] };
   const reader = args.includes("--reader") ? true : args.includes("--rules-only") ? false : checkReader;
   const modelPath = flagValue("--model");
-  const model = args.includes("--no-model") ? undefined : modelPath ? JSON.parse(readFileSync(modelPath, "utf8")) as ScamModel : checkModel;
+  const model = args.includes("--no-model") ? null : modelPath ? JSON.parse(readFileSync(modelPath, "utf8")) as ScamModel : checkModel ?? null;
   const { result, pass, failures, notRun, rows, problems: issues } = score(file.cases, today, reader, model);
   const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
   console.log(`Case file sha256 ${createHash("sha256").update(raw).digest("hex")}`);

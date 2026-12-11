@@ -36,3 +36,12 @@ describe("Check anything: the scorer refuses incomplete runs (Astra review 11 De
     expect(found).toContain('no "looks-ok" cases');
   });
 });
+
+describe("Check anything: scoring without the model (v4 runner report)", () => {
+  it("--no-model really turns the model off", () => {
+    const cases: Case[] = [{ id: "m", format: "message", text: "Lovely weather for the barbecue tomorrow", expected: "looks-ok" }];
+    const always = { version: "t", trainedOn: "t", weights: { bias: 50 }, thresholds: { none: 0.9, strict: 0.9, warn: 0.9, soft: 0.5 } };
+    expect(score(cases, "2026-12-11", false, always).rows[0].verdict).toBe("check-first");
+    expect(score(cases, "2026-12-11", false, null).rows[0].verdict).toBe("nothing-matched");
+  });
+});
