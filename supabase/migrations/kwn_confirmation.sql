@@ -76,10 +76,10 @@ $$;
 drop function kwn_due_cooling_off(timestamptz, integer);
 create function kwn_due_cooling_off(at timestamptz, within_days integer)
 returns table (user_id uuid, email text, subscription_id uuid, plan text, invoice_id text, amount_pence integer,
-  paid_at timestamptz, period_end timestamptz, key text, contract_made timestamptz)
+  paid_at timestamptz, period_end timestamptz, key text, contract_made timestamptz, cancel_info_at timestamptz)
 language sql stable set search_path = public, pg_temp as $$
   select s.user_id, u.email, s.id, s.plan, p.invoice_id, p.amount_pence, p.paid_at, p.period_end, p.invoice_id,
-    kwn_contract_made(s.id)
+    kwn_contract_made(s.id), p.cancel_info_at
   from billing_payments p join billing_subscriptions s on s.id = p.subscription_id join users u on u.id = s.user_id
   where p.renewal and not p.refunded and p.paid_at <= at and p.paid_at > at - make_interval(days => within_days)
     and s.ended_at is null and u.email is not null
@@ -94,10 +94,11 @@ $$;
 -- the wording they saw, never today's.
 create function kwn_due_confirmations(at timestamptz)
 returns table (user_id uuid, email text, subscription_id uuid, plan text, invoice_id text, amount_pence integer,
-  paid_at timestamptz, renews_at timestamptz, key text, refunded boolean, start_wording text, start_requested_at timestamptz)
+  paid_at timestamptz, renews_at timestamptz, key text, refunded boolean, start_wording text, start_requested_at timestamptz,
+  cancel_info_at timestamptz)
 language sql stable set search_path = public, pg_temp as $$
   select s.user_id, u.email, s.id, s.plan, p.invoice_id, p.amount_pence, p.paid_at, p.period_end, p.invoice_id,
-    p.refunded, r.wording, r.requested_at
+    p.refunded, r.wording, r.requested_at, p.cancel_info_at
   from billing_payments p join billing_subscriptions s on s.id = p.subscription_id join users u on u.id = s.user_id
     left join lateral kwn_start_request(s.intent_id, p.paid_at) r on true
   where not p.renewal and p.paid_at <= at and u.email is not null
@@ -110,9 +111,9 @@ $$;
 -- waits; saving that copy, or the email being sent, opens the membership.
 create function kwn_waiting_confirmation(adult uuid)
 returns table (subscription_id uuid, plan text, invoice_id text, amount_pence integer, paid_at timestamptz,
-  renews_at timestamptz, start_wording text, start_requested_at timestamptz)
+  renews_at timestamptz, start_wording text, start_requested_at timestamptz, cancel_info_at timestamptz)
 language sql stable set search_path = public, pg_temp as $$
-  select s.id, s.plan, p.invoice_id, p.amount_pence, p.paid_at, p.period_end, r.wording, r.requested_at
+  select s.id, s.plan, p.invoice_id, p.amount_pence, p.paid_at, p.period_end, r.wording, r.requested_at, p.cancel_info_at
   from billing_subscriptions s join billing_payments p on p.subscription_id = s.id and not p.renewal and not p.refunded
     left join lateral kwn_start_request(s.intent_id, p.paid_at) r on true
   where s.user_id = adult and s.ended_at is null and not kwn_confirmation_given(p.invoice_id)

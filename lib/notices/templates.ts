@@ -8,7 +8,7 @@
  */
 import { gbpPence } from "../pricing";
 import { legal, syncLive } from "../legal";
-import { commercialRefundEnds } from "../billing/subscription";
+import { cancelEnds } from "../billing/subscription";
 import { offer } from "../offer";
 
 export type Plan = "founding" | "standard-year" | "standard-month";
@@ -74,7 +74,11 @@ export function renewalReminder(f: RenewalFacts): Rendered {
   ], footer(reminderReason(f.contractMade)));
 }
 
-export interface CoolingOffFacts { origin: string; plan: Plan; paidAt: Date; pence: number; periodEnd: Date; contractMade: Date }
+export interface CoolingOffFacts {
+  origin: string; plan: Plan; paidAt: Date; pence: number; periodEnd: Date; contractMade: Date;
+  /** When this notice reaches the buyer (an earlier send if one is on record); a late one moves the last day (cancelEnds). */
+  deliveredAt: Date;
+}
 
 /**
  * The renewal cooling-off notice, sent on the day a renewal is paid, as a separate email. For contracts
@@ -90,7 +94,7 @@ function statutoryCoolingOff(f: CoolingOffFacts): boolean {
 }
 
 export function coolingOffNotice(f: CoolingOffFacts): Rendered {
-  const paid = ukDay(f.paidAt); const ends = commercialRefundEnds(f.paidAt);
+  const paid = ukDay(f.paidAt); const ends = cancelEnds({ paidAt: f.paidAt, cancelInfoAt: f.deliveredAt });
   const lastDay = ukDay(new Date(ends.getTime() - 1)); const price = gbpPence(f.pence);
   return render(`Your KeepWise membership has renewed: you can cancel until ${lastDay}`, "Your membership has renewed", [
     { p: `Your KeepWise household membership renewed on ${paid} and ${price} was paid. It continues until ${ukDay(f.periodEnd)}.` },
@@ -110,6 +114,8 @@ export interface ConfirmationFacts {
   origin: string; plan: Plan; paidAt: Date; pence: number; renewsAt: Date; renewalPence: number;
   /** The start-straight-away request recorded at checkout: which wording version, and when. Null if none is on file. */
   startRequest: { wording: string; at: Date } | null;
+  /** When this confirmation reaches the buyer (an earlier delivery if one is on record); a late one moves the last day (cancelEnds). */
+  deliveredAt: Date;
   /** True when this payment has already been refunded (the confirmation is then the buyer's record). */
   refunded?: boolean;
 }
@@ -137,7 +143,7 @@ export const MEMBERSHIP_INCLUDES = "One membership for your household, for 12 mo
  */
 export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   const paid = ukDay(f.paidAt); const price = gbpPence(f.pence);
-  const lastDay = ukDay(new Date(commercialRefundEnds(f.paidAt).getTime() - 1));
+  const lastDay = ukDay(new Date(cancelEnds({ paidAt: f.paidAt, cancelInfoAt: f.deliveredAt }).getTime() - 1));
   const renews = ukDay(f.renewsAt); const renewal = gbpPence(f.renewalPence);
   const monthly = f.plan === "standard-month"; const every = monthly ? "month" : "year";
   const first = monthly ? "your first month" : "your first year";

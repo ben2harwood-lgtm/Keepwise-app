@@ -107,13 +107,14 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
         contractMade: new Date(r.contract_made) }) });
   }
   // 2. Renewal cooling-off notices (statutory).
-  const renewed = await rpc<{ user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; period_end: string; key: string; contract_made: string }>(db,
-    "kwn_due_cooling_off", { at, within_days: w.coolingOffWithinDays });
+  const renewed = await rpc<{ user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; period_end: string; key: string; contract_made: string;
+    cancel_info_at: string | null }>(db, "kwn_due_cooling_off", { at, within_days: w.coolingOffWithinDays });
   for (const r of renewed) {
     const p = plan(r.plan);
     due.push({ kind: "cooling_off", userId: r.user_id, email: r.email, key: r.key,
       render: () => coolingOffNotice({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, periodEnd: new Date(r.period_end),
-        contractMade: new Date(r.contract_made) }) });
+        contractMade: new Date(r.contract_made),
+        deliveredAt: r.cancel_info_at ? new Date(r.cancel_info_at) : new Date() }) });
   }
   // 3. Opt-in: quarterly check-in reminder.
   const quarter = ukQuarter(now);
@@ -145,10 +146,12 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
 
 /** The confirmation for one first payment, from a kwn_due_confirmations or kwn_waiting_confirmation row. */
 export function confirmationFor(origin: string, r: { plan: string; amount_pence: number; paid_at: string; renews_at: string;
-  refunded?: boolean; start_wording: string | null; start_requested_at: string | null }): Rendered {
+  refunded?: boolean; start_wording: string | null; start_requested_at: string | null; cancel_info_at?: string | null }): Rendered {
   const p = plan(r.plan);
   return purchaseConfirmation({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, renewsAt: new Date(r.renews_at),
     renewalPence: expectedPence(p, true), refunded: r.refunded === true,
+    // Rendered just before it is sent or shown, so "now" is when it reaches the buyer unless it already has.
+    deliveredAt: r.cancel_info_at ? new Date(r.cancel_info_at) : new Date(),
     startRequest: r.start_wording && r.start_requested_at ? { wording: r.start_wording, at: new Date(r.start_requested_at) } : null });
 }
 
