@@ -12,7 +12,7 @@
       "claims": [
         {
           "id": "dsit-small-link",
-          "statement": "Across many studies, teenagers who spend more time on social media report somewhat poorer mental health on average. The link is small, and other things in their lives, such as family circumstances, could explain part of it.",
+          "statement": "Across many studies, teenagers who spend more time on social media report slightly poorer mental health on average. The link is small but consistent. Other things in their lives, such as family circumstances, could explain part of it.",
           "question": "Is time on social media linked with teenagers' mental health?",
           "population": "Children and adolescents in the studies reviewed",
           "geography": "Mostly international studies",
@@ -104,7 +104,8 @@
           "ben": null
         }
       ],
-      "method": "A panel of 14 UK academics reviewed existing systematic reviews and studies, rated their quality and set out what research is still needed."
+      "method": "A panel of 14 UK academics reviewed existing systematic reviews and studies, rated their quality and set out what research is still needed.",
+      "lastSearch": "not stated"
     },
     {
       "id": "sullivan-pilot-2026",
@@ -117,7 +118,7 @@
       "claims": [
         {
           "id": "sullivan-pilot-result",
-          "statement": "A small UK pilot trial randomly assigned 82 young people aged 13 to 18 either to give up their smartphone and social media for a period or to carry on as usual. Any early changes were tentative and had faded by the two-month follow-up. Because it tested phones and social media together, it can't show the effect of social media alone.",
+          "statement": "A small UK pilot trial randomly assigned 82 young people aged 13 to 18 to one of two 21-day breaks from their smartphone and social media, or to carry on as usual. Tentative improvements weren't maintained at the two-month follow-up. Because it tested phones and social media together, it can't show the effect of social media alone.",
           "question": "Does taking a break help?",
           "population": "82 adolescents aged 13 to 18",
           "geography": "UK",
@@ -177,7 +178,7 @@
         },
         {
           "id": "scot-longitudinal",
-          "statement": "Studies that follow the same young people over time often found weaker links than one-off surveys.",
+          "statement": "The review gives examples of studies that follow the same young people over time finding weaker links than one-off surveys.",
           "question": "Does the link hold up over time?",
           "population": "Children and young people in longitudinal studies",
           "geography": "Mostly international studies",
@@ -193,7 +194,8 @@
             {
               "by": "astra",
               "on": "2026-12-11",
-              "result": "matches"
+              "result": "corrected",
+              "note": "Examples, not a general rule."
             }
           ],
           "ben": null
@@ -262,27 +264,53 @@
       "title": "Children's online experiences: research report",
       "publisher": "Ofcom",
       "published": "2026-05-21",
-      "url": "https://www.ofcom.org.uk/online-safety/protecting-children/childrens-online-experiences-research-report",
+      "url": "https://www.ofcom.org.uk/siteassets/resources/documents/online-safety/research-statistics-and-data/protecting-children/childrens-online-experiences-research-report.pdf?v=418198",
       "kind": "survey",
       "where": "UK",
       "claims": [
         {
           "id": "ofcom-harmful-recall",
-          "statement": "In Ofcom's survey, 73% of 11 to 17-year-olds in secondary school or above remembered seeing at least one listed type of harmful content online in the previous four weeks. Personalised feeds were the route they mentioned most often, at 35%.",
+          "statement": "In the second wave of Ofcom's survey, 73% of 11 to 17-year-olds in secondary school or above remembered seeing at least one listed type of harmful content online in the previous four weeks.",
           "question": "How many teenagers see harmful content?",
           "population": "11 to 17-year-olds in secondary education or above",
           "geography": "UK",
-          "period": "Four weeks before each survey",
+          "period": "Four weeks before wave 2 of the survey (report published May 2026)",
           "denominator": "Eligible 11 to 17-year-olds surveyed",
           "unit": "Per cent recalling at least one listed type",
-          "locator": "Research report, exposure section",
-          "sourceVersion": "Published 21 May 2026",
+          "locator": "Research report, page 18",
+          "sourceVersion": "Research report published 21 May 2026",
           "checks": [
             {
               "by": "claude",
               "on": "2026-12-11",
               "result": "corrected",
-              "note": "Our first draft said 'mostly via personalised feeds'; the 35% was the most common route, not most exposure."
+              "note": "Split from the feed figure, which has a different denominator."
+            },
+            {
+              "by": "astra",
+              "on": "2026-12-11",
+              "result": "matches"
+            }
+          ],
+          "ben": null
+        },
+        {
+          "id": "ofcom-harm-feed",
+          "statement": "Of those who remembered seeing harmful content, 35% said the particular harm they were asked about came up while they were scrolling their feed.",
+          "question": "Where do they come across it?",
+          "population": "11 to 17-year-olds who recalled seeing harmful content",
+          "geography": "UK",
+          "period": "Wave 2 of the survey (report published May 2026)",
+          "denominator": "Those recalling exposure, about the particular harm asked about",
+          "unit": "Per cent",
+          "locator": "Research report, page 25",
+          "sourceVersion": "Research report published 21 May 2026",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-11",
+              "result": "corrected",
+              "note": "Our first draft gave it the same denominator as the 73%."
             },
             {
               "by": "astra",
@@ -306,7 +334,7 @@
       "claims": [
         {
           "id": "eystag-two-to-five",
-          "statement": "For children aged 2 to 5, the panel recommends no more than an hour of screen time a day, ideally in short chunks of 30 minutes or less, with as little solo use as possible.",
+          "statement": "For children aged 2 to 5, the panel recommends no more than an hour of screen time a day, ideally in sessions of 30 minutes or less, with as little solo use as possible.",
           "question": "How much screen time for 2 to 5-year-olds?",
           "population": "Children aged 2 to 5",
           "geography": "England",
@@ -329,7 +357,7 @@
         },
         {
           "id": "eystag-under-two",
-          "statement": "For children under 2, the panel recommends avoiding screens except for shared activities with a parent that support bonding and learning, such as video calls with family.",
+          "statement": "For children under 2, the panel recommends avoiding screens except shared activities that encourage bonding, interaction and conversation, such as video calls with family.",
           "question": "What about babies and toddlers?",
           "population": "Children under 2",
           "geography": "England",
@@ -375,7 +403,7 @@
         },
         {
           "id": "eystag-weak-studies",
-          "statement": "Most of the studies behind the panel's review were one-off surveys, which can't show cause and effect.",
+          "statement": "Most of the studies behind the panel's review were cross-sectional: they looked at children at one point in time, which can't show cause and effect.",
           "question": "How strong is the research?",
           "population": "Studies in the reviews the panel used",
           "geography": "International",
@@ -415,7 +443,8 @@
           "ben": null
         }
       ],
-      "method": "An expert panel reviewed existing research reviews, then made recommendations using that evidence plus its own precautionary judgement."
+      "method": "An expert panel reviewed existing research reviews, then made recommendations using that evidence plus its own precautionary judgement.",
+      "lastSearch": "not stated"
     },
     {
       "id": "dfe-under-5s-guidance-2026",
@@ -428,7 +457,7 @@
       "claims": [
         {
           "id": "dfe-u5-meals-bed",
-          "statement": "The government's advice for families in England is to avoid screens at mealtimes and in the hour before bed, to choose slow-paced content, to avoid fast, social-media-style videos and AI toys or tools for young children, and to watch together and talk about it.",
+          "statement": "The government's advice for families in England is to try to keep screen time to no more than one hour a day for 2 to 5-year-olds, to avoid screens at mealtimes and in the hour before bed, to choose slow-paced content, to avoid fast, social-media-style videos and AI toys or tools for young children, and to watch together and talk about it.",
           "question": "What else does the advice say?",
           "population": "Children under 5",
           "geography": "England",
@@ -466,9 +495,9 @@
     {
       "id": "livingstone-stoilova-controls-2023",
       "title": "Do parental control tools fulfil family expectations for child protection? A rapid evidence review",
-      "publisher": "Journal of Children and Media (Livingstone and Stoilova, LSE)",
-      "published": "2023-09",
-      "url": "https://researchonline.lse.ac.uk/id/eprint/120219",
+      "publisher": "Journal of Children and Media (Stoilova, Bulger and Livingstone, LSE)",
+      "published": "2023-10-29",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/17482798.2023.2265512",
       "kind": "research-review",
       "where": "International studies",
       "claims": [
@@ -478,27 +507,33 @@
           "question": "Do parental controls work?",
           "population": "Families in the 40 studies",
           "geography": "International",
-          "period": "Studies up to 2023",
+          "period": "Studies found by a search on 29 March 2021",
           "locator": "Abstract",
-          "sourceVersion": "Accepted manuscript, September 2023",
+          "sourceVersion": "Published online 29 October 2023",
           "checks": [
             {
               "by": "claude",
               "on": "2026-12-11",
               "result": "matches"
+            },
+            {
+              "by": "astra",
+              "on": "2026-12-11",
+              "result": "corrected",
+              "note": "Authors and dates corrected."
             }
           ],
           "ben": null
         },
         {
           "id": "controls-not-alone",
-          "statement": "The review found little support for parental controls as a stand-alone answer. Families valued them more when they were part of a wider approach that included talking and the parent-child relationship.",
+          "statement": "The review found little support for parental controls as a stand-alone answer. Parents valued them more when they were combined with conversation and the wider parent-child relationship.",
           "question": "How should controls be used?",
           "population": "Families in the 40 studies",
           "geography": "International",
-          "period": "Studies up to 2023",
+          "period": "Studies found by a search on 29 March 2021",
           "locator": "Abstract and conclusions",
-          "sourceVersion": "Accepted manuscript, September 2023",
+          "sourceVersion": "Published online 29 October 2023",
           "checks": [
             {
               "by": "claude",
@@ -509,7 +544,8 @@
           "ben": null
         }
       ],
-      "method": "A rapid evidence review: 1,656 articles screened from five databases, 40 studies coded in full."
+      "method": "A rapid evidence review: a database search on 29 March 2021 returned 1,656 articles, and 40 studies were coded in full.",
+      "lastSearch": "2021-03"
     },
     {
       "id": "zgambo-parent-interventions-2025",
@@ -522,11 +558,11 @@
       "claims": [
         {
           "id": "zgambo-knowledge",
-          "statement": "A review of 11 studies of programmes for parents found that parents' knowledge and skills about online safety usually improved afterwards.",
+          "statement": "A review of 11 studies of programmes for parents found that, in the six that measured it, parents' online-safety knowledge or skills improved.",
           "question": "Do parent programmes change what parents know?",
           "population": "Parents in 11 studies",
           "geography": "International",
-          "period": "Studies up to the review's search",
+          "period": "Studies found by a search ending August 2024",
           "locator": "Results",
           "sourceVersion": "JMIR Pediatr Parent 2025;8:e70745",
           "checks": [
@@ -541,15 +577,16 @@
               "result": "matches"
             }
           ],
-          "ben": null
+          "ben": null,
+          "denominator": "The six studies that measured parents' knowledge or skills"
         },
         {
           "id": "zgambo-screen-time",
-          "statement": "In the five randomised trials, children's screen time went down after their parents took part, by a moderate amount on average, but results varied a lot from trial to trial.",
+          "statement": "Pooling five randomised trials, children's screen time was lower in families whose parents took part than in comparison families, by a moderate amount on average, but results varied a lot between trials.",
           "question": "Do parent programmes reduce screen time?",
           "population": "Children of parents in five randomised trials",
           "geography": "International",
-          "period": "Trial follow-up periods",
+          "period": "Studies found by a search ending August 2024",
           "unit": "Standardised effect size (Hedges' g -0.47, 95% confidence interval -0.85 to -0.08), not minutes",
           "locator": "Tables 5 and 6, figure 2",
           "sourceVersion": "JMIR Pediatr Parent 2025;8:e70745",
@@ -569,11 +606,11 @@
         },
         {
           "id": "zgambo-bullying",
-          "statement": "The studies that measured cyberbullying found no clear change in it.",
+          "statement": "The particular cyberbullying incident and victimisation measures studied showed no clear change, although some measures of parents' awareness of cyberbullying improved.",
           "question": "Do parent programmes reduce cyberbullying?",
           "population": "Children in the studies that measured it",
           "geography": "International",
-          "period": "Trial follow-up periods",
+          "period": "Studies found by a search ending August 2024",
           "locator": "Results, cyberbullying outcomes",
           "sourceVersion": "JMIR Pediatr Parent 2025;8:e70745",
           "checks": [
@@ -592,7 +629,8 @@
           "ben": null
         }
       ],
-      "method": "A systematic review of 11 studies of programmes for parents, eight of them combined in a meta-analysis."
+      "method": "A systematic review of 11 studies of programmes for parents, eight of them combined in a meta-analysis.",
+      "lastSearch": "2024-08"
     },
     {
       "id": "ofcom-ai-chatbots-2026",
@@ -667,12 +705,12 @@
       "claims": [
         {
           "id": "ofcom-happy",
-          "statement": "In the same research, 71% of 8 to 17-year-olds who use social media or messaging apps said they feel happy on them all or most of the time.",
+          "statement": "In a separate Ofcom survey, 71% of 8 to 17-year-olds who use social media, messaging or calling apps said they feel happy on them all or most of the time.",
           "question": "How do children feel online?",
-          "population": "8 to 17-year-old users of social media or messaging",
+          "population": "8 to 17-year-old users of social media, messaging or calling apps",
           "geography": "UK",
-          "period": "2026 survey",
-          "denominator": "8 to 17-year-old users",
+          "period": "Fieldwork 19 November 2025 to 22 February 2026",
+          "denominator": "8 to 17-year-old users of these apps",
           "unit": "Per cent",
           "locator": "Children and Parents: Media Use and Attitudes 2025/26, page 53",
           "sourceVersion": "Published May 2026",
@@ -696,10 +734,10 @@
           "question": "How many children treat AI as company?",
           "population": "AI users aged 8 to 17",
           "geography": "UK",
-          "period": "2026 survey",
+          "period": "Fieldwork 19 November 2025 to 22 February 2026",
           "denominator": "AI users aged 8 to 17 (not all children)",
           "unit": "Per cent",
-          "locator": "Full report, AI section",
+          "locator": "Full report, pages 28 to 29",
           "sourceVersion": "Report published May 2026",
           "discrepancy": "Ofcom's 21 May 2026 news summary dropped 'who use AI'. We follow the full report.",
           "checks": [
@@ -719,13 +757,13 @@
         },
         {
           "id": "ofcom-ai-image-test",
-          "statement": "About half of teenagers felt confident they could recognise AI-made content, but a quarter of those confident teenagers couldn't pick out an AI-made image in Ofcom's test.",
+          "statement": "52% of 13 to 17-year-olds said they felt confident recognising AI-made content, but a quarter of those confident teenagers couldn't identify the particular AI-made image in Ofcom's test.",
           "question": "Can teenagers spot AI-made images?",
-          "population": "Teenagers who said they were confident, answering one image exercise",
+          "population": "13 to 17-year-olds; the test applies to confident teenagers and one image",
           "geography": "UK",
-          "period": "2026 survey",
+          "period": "Fieldwork 19 November 2025 to 22 February 2026",
           "denominator": "Confident teenagers who did the exercise",
-          "locator": "Full report, news literacy section",
+          "locator": "Full report, pages 28 to 29",
           "sourceVersion": "Report published May 2026",
           "checks": [
             {
@@ -756,7 +794,7 @@
       "claims": [
         {
           "id": "esafety-assistant-companion",
-          "statement": "In an Australian survey of 1,950 children aged 10 to 17, 78% had used an AI assistant but 8% had used an AI companion app, which is a different kind of product built for ongoing conversation.",
+          "statement": "In an Australian survey of 1,950 children aged 10 to 17, 78% had used an AI assistant and 8% an AI companion app. The regulator notes that the two kinds of product increasingly overlap.",
           "question": "Are assistants and companions the same thing?",
           "population": "1,950 Australians aged 10 to 17",
           "geography": "Australia",
@@ -795,7 +833,7 @@
       "claims": [
         {
           "id": "dfe-genai-standards",
-          "statement": "England's Department for Education sets standards for AI tools sold to schools and colleges. In January 2026 it added standards on cognitive development, emotional and social development, mental health and manipulation. They are expectations for suppliers, not a rating of apps used at home.",
+          "statement": "England's Department for Education sets standards for companies that make or supply generative AI tools for schools and colleges. In January 2026 it added standards on cognitive development, emotional and social development, mental health and manipulation. These standards don't rate apps used at home.",
           "question": "Are there rules for AI tools children use at school?",
           "population": "Edtech developers and suppliers to schools and colleges",
           "geography": "England",
@@ -831,7 +869,7 @@
       "claims": [
         {
           "id": "ons-fraud-total",
-          "statement": "The Crime Survey for England and Wales estimates about 4.5 million fraud incidents in the year to June 2026, up 11% on the year before.",
+          "statement": "The Crime Survey for England and Wales estimates about 4.5 million fraud incidents among people aged 16 and over in the year to June 2026, up 11% on the year before.",
           "question": "How much fraud is there?",
           "population": "Household residents aged 16 and over",
           "geography": "England and Wales",
@@ -979,18 +1017,24 @@
         },
         {
           "id": "ukf-app-online",
-          "statement": "Two-thirds (66%) of these \"tricked into paying\" scams started online, but they made up 32% of the money lost. Scams that started by phone call or text were 17% of cases but 28% of losses.",
+          "statement": "Among the cases where banks recorded how the scam started, 66% of \"tricked into paying\" cases started online and made up 32% of the money lost. Cases that started by phone call or text were 17% of those cases and 28% of the losses.",
           "question": "Where do scams start?",
           "population": "Authorised push payment cases reported by member firms",
           "geography": "UK",
           "period": "Calendar year 2025",
-          "denominator": "All APP cases (for case shares) and all APP losses (for loss shares)",
+          "denominator": "A subset of anonymised APP cases with origination data (not all cases)",
           "unit": "Per cent",
-          "locator": "Press release, where APP scams start",
+          "locator": "Annual Fraud Report 2026, origination methodology, pages 34 to 35",
           "sourceVersion": "Published 15 June 2026",
           "checks": [
             {
               "by": "claude",
+              "on": "2026-12-11",
+              "result": "corrected",
+              "note": "Denominator narrowed to the subset with origination data."
+            },
+            {
+              "by": "astra",
               "on": "2026-12-11",
               "result": "matches"
             }
@@ -1049,16 +1093,16 @@
       "claims": [
         {
           "id": "psr-value-returned",
-          "statement": "Since the refund rules began on 7 October 2024, 89% of the money in eligible \"tricked into paying\" scam claims (£392.5 million) has been paid back, up to 30 June 2026. In April to June 2026 alone it was 92%.",
+          "statement": "Between 7 October 2024, when the refund rules began, and 30 June 2026, firms paid back £392.5 million: 89% of the value of reimbursable, closed claims for scams made by UK Faster Payments where people were tricked into paying. In April to June 2026 alone it was 92%.",
           "question": "Do people get their money back?",
           "population": "Closed, reimbursable APP scam claims on Faster Payments in scope of the rules",
           "geography": "UK",
           "period": "7 October 2024 to 30 June 2026",
           "denominator": "Value of reimbursable closed claims in scope (excludes transfers within the same firm)",
           "unit": "Per cent of money, not of people",
-          "locator": "Dashboard, Reimbursement section and data notes 3 to 7",
+          "locator": "Dashboard: opening assessment, Reimbursement section, scope notes 3 to 7 and Chart 1 calculation",
           "sourceVersion": "Dashboard updated 11 December 2026",
-          "discrepancy": "Our reader saw the 30 July 2026 version (88% over 18 months). The page was replaced on 11 December 2026; confirm the new figures on the live page before approval.",
+          "discrepancy": "Our own reader first returned the 30 July version (88% over 18 months). Astra confirmed the 11 December figures on the served page.",
           "checks": [
             {
               "by": "claude",
@@ -1069,14 +1113,15 @@
             {
               "by": "astra",
               "on": "2026-12-11",
-              "result": "matches"
+              "result": "matches",
+              "note": "Found in the opening assessment, first bullet."
             }
           ],
           "ben": null
         },
         {
           "id": "psr-caution-rejected",
-          "statement": "About 2% of claims in April to June 2026 (around 1,400) were turned down because the bank judged the customer hadn't taken enough care.",
+          "statement": "About 2% of claims in April to June 2026 (around 1,400) were turned down under the rules' exception for customers judged grossly negligent. That is a high bar, and there is extra protection for vulnerable customers.",
           "question": "How often are claims refused for lack of care?",
           "population": "APP scam claims closed in the quarter",
           "geography": "UK",
@@ -1089,8 +1134,7 @@
             {
               "by": "claude",
               "on": "2026-12-11",
-              "result": "not-opened",
-              "note": "Reader returned the earlier July version."
+              "result": "not-opened"
             },
             {
               "by": "astra",
@@ -1109,9 +1153,33 @@
       "publisher": "Payment Systems Regulator",
       "published": "2024-10-07",
       "url": "https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/",
-      "kind": "law",
+      "kind": "official-advice",
       "where": "UK",
-      "claims": [],
+      "claims": [
+        {
+          "id": "psr-report-time",
+          "statement": "The refund rules cover eligible UK Faster Payments and CHAPS transfers. The regulator says to report to your bank as soon as possible, and claims can be made up to 13 months after the last payment.",
+          "question": "Is it too late to claim?",
+          "population": "Victims of authorised push payment scams",
+          "geography": "UK",
+          "period": "Rules in force since 7 October 2024",
+          "locator": "Consumer protections page",
+          "sourceVersion": "Checked 11 December 2026",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-11",
+              "result": "not-opened"
+            },
+            {
+              "by": "astra",
+              "on": "2026-12-11",
+              "result": "matches"
+            }
+          ],
+          "ben": null
+        }
+      ],
       "method": "The regulator's explanation of who can claim a refund, the limits and the exceptions."
     },
     {
@@ -1120,7 +1188,7 @@
       "publisher": "Home Office",
       "published": "2026-03-09",
       "url": "https://www.gov.uk/government/publications/fraud-strategy-2026-to-2029",
-      "kind": "official-advice",
+      "kind": "policy",
       "where": "UK",
       "claims": [
         {
@@ -1155,11 +1223,11 @@
       "claims": [
         {
           "id": "burton-risk-factors",
-          "statement": "A UK-led review of 52 sources linked older people's risk of online financial crime to things like isolation, health problems that affect thinking or mood, having savings, and less confidence with online security, as well as how convincing the scam is.",
+          "statement": "A UK-led review of 52 sources suggests possible reasons some older people are caught out by online financial crime: isolation, health problems that affect thinking or mood, valuable assets that may attract scammers, less confidence with online security, and how convincing the scam is. It explains likely mechanisms; it doesn't prove each one.",
           "question": "Why are some older people targeted or caught out?",
           "population": "Older internet users in the sources reviewed",
           "geography": "International",
-          "period": "Sources up to the review's search (published 2022)",
+          "period": "Sources up to the review's search in July 2021",
           "locator": "Abstract, results",
           "sourceVersion": "Exp Gerontol 2022;159:111678",
           "checks": [
@@ -1167,17 +1235,23 @@
               "by": "claude",
               "on": "2026-12-11",
               "result": "matches"
+            },
+            {
+              "by": "astra",
+              "on": "2026-12-11",
+              "result": "corrected",
+              "note": "Assets may increase targeting; not shown to make deception more likely."
             }
           ],
           "ben": null
         },
         {
           "id": "burton-only-awareness",
-          "statement": "The only kind of help that had been tested in trials was teaching older people awareness and skills. Other ideas, such as support from the people around them, hadn't been tested.",
+          "statement": "Up to its search in July 2021, the only kind of help that had been tested in trials was teaching older people awareness and skills.",
           "question": "What has been tested?",
           "population": "Interventions in the sources reviewed",
           "geography": "International",
-          "period": "Sources up to the review's search (published 2022)",
+          "period": "Sources up to the review's search in July 2021",
           "locator": "Abstract, conclusions",
           "sourceVersion": "Exp Gerontol 2022;159:111678",
           "checks": [
@@ -1190,7 +1264,8 @@
           "ben": null
         }
       ],
-      "method": "A realist review of 52 sources, refined with input from experts and stakeholders."
+      "method": "A realist review of 52 sources, refined with input from experts and stakeholders.",
+      "lastSearch": "2021-07"
     },
     {
       "id": "age-uk-scams-programme-2024",
@@ -1199,14 +1274,14 @@
       "published": "2024-04",
       "url": "https://ageuk.org.uk/siteassets/documents/services/reports/scams-prevention--and-support-programme-report---empowering-older-people-in-a-fraud-epidemic.pdf",
       "kind": "charity-report",
-      "where": "England",
+      "where": "England and Wales",
       "claims": [
         {
           "id": "ageuk-call-blockers",
-          "statement": "In Age UK's programme, call-blocking units blocked 99% of suspected scam calls on the lines where they were active (141 units at the end of the first phase). That tells us about calls blocked on those lines, not about money saved.",
+          "statement": "In Age UK's programme, call-blocking units blocked 99% of suspected scam calls on the participating lines where they were active (141 units at the end of the first phase). That tells us about suspected scam calls on those lines, not about money saved.",
           "question": "Do call blockers help?",
           "population": "Older people's phone lines with an active unit",
-          "geography": "England (Age UK programme areas)",
+          "geography": "England and Wales (Age UK programme areas)",
           "period": "January 2022 to December 2023",
           "denominator": "Suspected scam calls on active units",
           "unit": "Per cent of calls",
@@ -1228,10 +1303,10 @@
         },
         {
           "id": "ageuk-self-report",
-          "statement": "Most people who went to the programme's talks said afterwards that they felt more knowledgeable. That was measured by the charity that ran the programme, by asking people, so it shows how they felt rather than whether they lost less money.",
+          "statement": "Of the people who answered the question after the programme's talks, 97% said they felt more knowledgeable about reducing their chance of being scammed. The charity that ran the programme measured this by asking people, so it shows how they felt, not whether they lost less money.",
           "question": "Do scam talks help?",
           "population": "Talk and advice-session participants",
-          "geography": "England (Age UK programme areas)",
+          "geography": "England and Wales (Age UK programme areas)",
           "period": "January 2022 to December 2023",
           "locator": "Programme outcomes section",
           "sourceVersion": "Report dated April 2024",
@@ -1239,7 +1314,8 @@
             {
               "by": "claude",
               "on": "2026-12-11",
-              "result": "matches"
+              "result": "corrected",
+              "note": "Denominator is respondents, not all attendees."
             },
             {
               "by": "astra",
@@ -1247,7 +1323,8 @@
               "result": "matches"
             }
           ],
-          "ben": null
+          "ben": null,
+          "denominator": "Respondents to the post-talk question, not all attendees"
         }
       ],
       "method": "An evaluation of the charity's own programme, using participant surveys, device records, interviews and a poll."
@@ -1257,13 +1334,13 @@
       "title": "Spot the Scam (randomised study of older adults and fraudulent emails)",
       "publisher": "Experimental Aging Research (Alberts and colleagues)",
       "published": "2026-03",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41772760/",
+      "url": "https://doi.org/10.1080/0361073X.2026.2635903",
       "kind": "study",
       "where": "Not UK",
       "claims": [
         {
           "id": "alberts-cautious-not-better",
-          "statement": "In a randomised study outside the UK, older adults who had scam-awareness training became more cautious about all emails, but got no better at telling genuine emails from fraudulent ones.",
+          "statement": "In a randomised email experiment outside the UK with younger and older adults, people who had scam-awareness training became more likely to label messages as scams, but got no better at telling genuine emails from fraudulent ones.",
           "question": "Does training make people better at spotting scams?",
           "population": "Older adults in the study",
           "geography": "Not UK",
@@ -1333,7 +1410,7 @@
       "claims": [
         {
           "id": "ncsc-email-first",
-          "statement": "The advice starts with your email account, because it can be used to reset your other accounts. Secure it first, then apply the same steps to your other important accounts.",
+          "statement": "The advice starts with your email account, because it's often used to recover your other important accounts. Secure it first, then apply the same steps to your other important accounts.",
           "question": "Which account first?",
           "population": "Members of the public",
           "geography": "UK",
@@ -1396,7 +1473,7 @@
           "population": "Providers of covered services",
           "geography": "UK",
           "period": "Status as at 11 December 2026",
-          "locator": "Draft regulations 1, 3 to 5 and 10; Parliament's instrument timeline",
+          "locator": "Draft regulations 1 and 3 to 5; Parliament's instrument timeline",
           "sourceVersion": "Draft laid 8 December 2026",
           "checks": [
             {
@@ -1415,7 +1492,7 @@
         },
         {
           "id": "u16-on-providers",
-          "statement": "The duty falls on the companies that run the services, not on parents or children. Whether a service is covered depends on its main purpose and design, so messaging, gaming, education and health services are among those expected to be outside it.",
+          "statement": "The duty would fall on the companies that run the services, not on parents or children. It concerns normal use of an account, and keeps access needed to manage your personal data. Whether a service is covered depends on its main purpose and design, so messaging, gaming, education and health services are among those expected to be outside it.",
           "question": "Who has to do what?",
           "population": "Providers of services",
           "geography": "UK",
@@ -1435,6 +1512,30 @@
             }
           ],
           "ben": null
+        },
+        {
+          "id": "u16-notify",
+          "statement": "If approved, services with more than one million average monthly UK users that assess themselves as covered must notify Ofcom by 29 April 2027.",
+          "question": "Which services must tell Ofcom?",
+          "population": "Services above one million average monthly active UK users",
+          "geography": "UK",
+          "period": "As drafted",
+          "locator": "Draft regulation 9 (transitional provision)",
+          "sourceVersion": "Draft laid 8 December 2026",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-11",
+              "result": "corrected",
+              "note": "Our first draft applied this to all covered services."
+            },
+            {
+              "by": "astra",
+              "on": "2026-12-11",
+              "result": "matches"
+            }
+          ],
+          "ben": null
         }
       ],
       "method": "Draft secondary legislation under the Online Safety Act, laid before Parliament for approval."
@@ -1445,12 +1546,12 @@
       "publisher": "Department for Science, Innovation and Technology",
       "published": "2026-12-07",
       "url": "https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027",
-      "kind": "official-advice",
+      "kind": "policy",
       "where": "UK",
       "claims": [
         {
           "id": "u16-expected-services",
-          "statement": "The government expects services such as YouTube, X, Facebook, Instagram, Snapchat, TikTok, Reddit, Threads, Twitch, Discord and Pinterest to be covered. Ofcom is due to publish its list of large covered services by 7 May 2027, and smaller services can be covered too.",
+          "statement": "The government expects services such as YouTube, X, Facebook, Instagram, Snapchat, TikTok, Reddit, Threads, Twitch, Discord and Pinterest to be covered. If the rules are approved, Ofcom is due to publish an initial list of large covered services by 7 May 2027 and keep it updated. Smaller services can be covered too.",
           "question": "Which apps?",
           "population": "Named services (government expectation, not a final list)",
           "geography": "UK",
@@ -1474,7 +1575,7 @@
         },
         {
           "id": "u16-further-measures",
-          "statement": "The government also plans further rules, due by May 2027: limits on contact from strangers and on livestreaming for under-16s, and overnight curfews and autoplay switched off by default for 16 and 17-year-olds. These are plans, not law yet.",
+          "statement": "The government intends to lay further regulations no later than May 2027: limits on contact from strangers and on livestreaming for under-16s, unless a service can show it manages them safely, and overnight curfews and autoplay switched off by default for 16 and 17-year-olds. No start date has been set for these.",
           "question": "What else is coming?",
           "population": "Children and services with these features",
           "geography": "UK",
@@ -1490,7 +1591,8 @@
             {
               "by": "astra",
               "on": "2026-12-11",
-              "result": "matches"
+              "result": "corrected",
+              "note": "Intends to lay, not in force by May; safe-management exception."
             }
           ],
           "ben": null
@@ -1515,12 +1617,12 @@
       "publisher": "Ofcom",
       "published": "2025-04-24",
       "url": "https://www.ofcom.org.uk/online-safety/protecting-children/new-rules-for-a-safer-generation-of-children-online",
-      "kind": "law",
+      "kind": "official-advice",
       "where": "UK",
       "claims": [
         {
           "id": "codes-in-force",
-          "statement": "Since 25 July 2025, online services likely to be used by children have had to follow Ofcom's children's codes. The measures include filtering harmful content out of children's feeds, strong age checks on the riskiest services, easier reporting and a named person accountable for children's safety.",
+          "statement": "Since 25 July 2025, services likely to be used by children have had child-safety duties covering harmful content. They can meet those duties with Ofcom's code measures or with other effective measures. The code measures include filtering harmful content from feeds on services whose recommendations carry medium or high risk, age checks where the codes require them, easier reporting and a named person accountable for children's safety.",
           "question": "What do apps already have to do?",
           "population": "Services in scope of the Online Safety Act likely to be accessed by children",
           "geography": "UK",
@@ -1530,6 +1632,12 @@
           "checks": [
             {
               "by": "claude",
+              "on": "2026-12-11",
+              "result": "corrected",
+              "note": "Duties can be met with code measures or other effective measures; scope varies by service."
+            },
+            {
+              "by": "astra",
               "on": "2026-12-11",
               "result": "matches"
             }
@@ -1567,7 +1675,54 @@
           "ben": null
         }
       ],
-      "method": "A statutory code of practice on how online services treat children's personal data, in force since September 2021 after a transition year."
+      "method": "A statutory code of practice on how online services treat children's personal data. In force since 2 September 2020; services had until 2 September 2021 to conform."
+    },
+    {
+      "id": "report-fraud-routes",
+      "title": "Reporting a fraud",
+      "publisher": "Report Fraud (police service)",
+      "published": "2025-12-04",
+      "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
+      "kind": "official-advice",
+      "where": "England, Wales and Northern Ireland",
+      "method": "The national police reporting service's guidance on how to report fraud.",
+      "claims": [
+        {
+          "id": "report-fraud-where",
+          "statement": "In England, Wales and Northern Ireland, report fraud to Report Fraud. In Scotland, report it to Police Scotland on 101.",
+          "question": "Where do I report it?",
+          "population": "Fraud victims",
+          "geography": "UK, by nation",
+          "period": "Current service, which replaced Action Fraud on 4 December 2025",
+          "locator": "Reporting a fraud",
+          "sourceVersion": "Checked 11 December 2026",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-07",
+              "result": "matches",
+              "note": "Checked by our content team for the scam guides."
+            },
+            {
+              "by": "astra",
+              "on": "2026-12-11",
+              "result": "matches"
+            }
+          ],
+          "ben": null
+        }
+      ]
+    },
+    {
+      "id": "parliament-u16-timeline",
+      "title": "Statutory instrument timeline: draft Online Safety (Restriction on Access to Services by Children Under 16) Regulations 2027",
+      "publisher": "UK Parliament",
+      "published": "2026-12-08",
+      "url": "https://statutoryinstruments.parliament.uk/instrument/z5Gku103/timeline/k4HP9bwQ",
+      "kind": "law",
+      "where": "UK",
+      "method": "Parliament's record of each step for the draft regulations: laying, debates and votes.",
+      "claims": []
     }
   ]
 }

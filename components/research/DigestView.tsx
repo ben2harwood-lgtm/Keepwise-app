@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { checkedLabel } from "../topics/PlatformEntryPage";
 import {
-  CERTAINTY, KIND_NAMES, LEGAL_STATUS, SHELVES, checkedLine, digestSources, getClaim, reviewFor,
+  CERTAINTY, KIND_NAMES, LEGAL_STATUS, SHELVES, benCheckedAll, checkedLine, digestSources, getClaim, reviewFor,
   type Answer, type Digest, type Part, type Source,
 } from "../../lib/research/library";
 import trust from "../trust/Trust.module.css";
@@ -25,12 +25,14 @@ export function AnswerChip({ answer }: { answer: Pick<Answer, "certainty" | "kin
 export function StatusLine({ digest, today }: { digest: Digest; today: string }) {
   const review = reviewFor(digest, today);
   const approval = digest.approval.status === "approved"
-    ? digest.approval.claimsCheckedByBen
+    ? benCheckedAll(digest)
       ? <>Ben, KeepWise&rsquo;s founder, checked the sources and approved this summary on {checkedLabel(digest.approval.on)}.</>
       : <>Approved for publication by Ben, KeepWise&rsquo;s founder, on {checkedLabel(digest.approval.on)}.</>
-    : <>Draft: drafted with AI and read against the sources by a second AI model. Not yet approved by a person.</>;
+    : <>Draft: an AI-drafted summary. The notes beside each figure show the AI source checks we recorded. Not yet approved by a person.</>;
   const state = review.state === "being-rechecked"
-    ? <>Being rechecked{review.recheck ? <> since {checkedLabel(review.recheck.raisedOn)}, because a source changed</> : null}. Until we finish, read the sources themselves.</>
+    ? <>Being rechecked since {checkedLabel(digest.recheckStarted ?? digest.checkedOn)}. Until we finish, read the sources themselves.</>
+    : review.state === "source-changed"
+      ? <>A source changed on {checkedLabel(review.recheck!.raisedOn)} and we haven&rsquo;t rechecked yet. Read the sources themselves before relying on this.</>
     : review.state === "review-overdue"
       ? <>Review overdue: this was due for a recheck by {checkedLabel(review.reviewBy)}. Read the sources themselves before relying on it.</>
       : <>Checked {checkedLabel(digest.checkedOn)}. Next review by {checkedLabel(review.reviewBy)} ({review.reason}).</>;
@@ -56,7 +58,7 @@ function ClaimItem({ id }: { id: string }) {
       <p className={trust.note}>
         <Cite source={source} />. {claim.geography}; {claim.period.charAt(0).toLowerCase() + claim.period.slice(1)}.{" "}
         {claim.denominator ? <>Measured against: {claim.denominator.charAt(0).toLowerCase() + claim.denominator.slice(1)}. </> : null}
-        {checkedLine(claim)}
+        Where in the source: {claim.locator}. {checkedLine(claim)}
       </p>
     </li>
   );
@@ -86,7 +88,7 @@ function SourceNote({ source }: { source: Source }) {
           <dt>What it is</dt><dd>{KIND_NAMES[source.kind]}</dd>
           <dt>Where</dt><dd>{source.where}</dd>
           <dt>What they did</dt><dd>{source.method}</dd>
-          {source.lastSearch && <><dt>Research up to</dt><dd>{dateLabel(source.lastSearch)}</dd></>}
+          {source.lastSearch && <><dt>Search ended</dt><dd>{source.lastSearch === "not stated" ? "Not stated in the source" : dateLabel(source.lastSearch)}</dd></>}
           {source.nextRelease && <><dt>Next release</dt><dd>{dateLabel(source.nextRelease)}</dd></>}
           <dt>Original</dt><dd><a href={source.url} rel="noopener noreferrer">Read the original</a></dd>
         </dl>
@@ -143,7 +145,7 @@ export function DigestView({ digest, today }: { digest: Digest; today: string })
               </tbody>
             </table>
           </div>
-          <p className={trust.note}>Status as at {checkedLabel(digest.checkedOn)}. We recheck at each step, not only on a schedule.</p>
+          <p className={trust.note}>Status as at {checkedLabel(digest.checkedOn)}. We aim to recheck at each step listed under dates we&rsquo;re watching.</p>
         </section>
       )}
 
@@ -191,8 +193,8 @@ export function DigestView({ digest, today }: { digest: Digest; today: string })
         <h2 id="sources-title" className={trust.h2}>Sources</h2>
         <ul className={trust.questions}>{[...byId.values()].map((s) => <SourceNote key={s.id} source={s} />)}</ul>
         <p className={trust.note}>
-          Shelf: {shelf?.name}. Every figure above is copied as its source states it, with who was counted and when. A
-          figure from one source can&rsquo;t be added to or compared with a figure from another unless we say so.
+          Shelf: {shelf?.name}. Figures are given with who was counted and when, as recorded in our claim register. A figure
+          from one source can&rsquo;t be added to or compared with a figure from another unless we say so.
         </p>
       </section>
     </>

@@ -18,12 +18,13 @@ import { getRechecks, type Recheck } from "../trust/rechecks";
 
 /** What a source is. Shown to readers as a plain description, never as a strength rating. */
 export type SourceKind =
-  | "research-review" | "study" | "official-advice" | "statistics" | "industry-figures" | "survey" | "charity-report" | "law";
+  | "research-review" | "study" | "official-advice" | "policy" | "statistics" | "industry-figures" | "survey" | "charity-report" | "law";
 
 export const KIND_NAMES: Record<SourceKind, string> = {
   "research-review": "Research review",
   study: "Single study",
   "official-advice": "Official advice",
+  policy: "Government policy",
   statistics: "Official statistics",
   "industry-figures": "Industry figures",
   survey: "Survey",
@@ -36,7 +37,7 @@ export type Certainty = "strong" | "mixed" | "limited";
 
 export const CERTAINTY: Record<Certainty, { name: string; meaning: string }> = {
   strong: { name: LABELS.strong.name, meaning: "We're confident in this particular finding." },
-  mixed: { name: LABELS.mixed.name, meaning: "Relevant studies found different results, or only show a link, not cause and effect." },
+  mixed: { name: LABELS.mixed.name, meaning: "Relevant studies found different results." },
   limited: { name: "Limited evidence", meaning: "The research available can't answer this question reliably yet." },
 };
 
@@ -108,6 +109,17 @@ export type ShelfId = (typeof SHELVES)[number]["id"];
 export const G2_CLEARED = ["Cyberbullying", "Online challenges", "Livestreaming", "Doxxing"] as const;
 
 /**
+ * What each cleared topic may cover on a public page, and what stays held. A digest that touches one of these stays
+ * inside its limits, and so does every page a digest links to (checked in tests/research).
+ */
+export const G2_CLEARANCE_LIMITS: Record<(typeof G2_CLEARED)[number], string> = {
+  Cyberbullying: "How common it is, how to respond, keeping evidence and getting help. Not sexual bullying or image-based abuse.",
+  "Online challenges": "Recognising risky challenges and talking about them. No descriptions of methods or of self-harm.",
+  Livestreaming: "Settings, who can watch and comment, and the proposed under-16 limits. No exploitation scenarios.",
+  Doxxing: "What personal details reveal and how to limit them. No stalking or harassment playbooks.",
+};
+
+/**
  * Words that open a held (G2) topic. No digest, link or change note may use them until the safeguarding review
  * clears the topic; the tests enforce it.
  */
@@ -159,9 +171,12 @@ export interface Digest {
   checkedOn: string;
   events: { date: string; what: string; sourceId?: string }[];
   watchEvents?: string[];
+  /** Extra sources shown under Sources that no claim cites (for example a page we check by hand). */
+  alsoSources?: string[];
   /** Set (YYYY-MM-DD) when a person has actually started rechecking. */
   recheckStarted: string | null;
-  approval: { status: "draft" } | { status: "approved"; on: string; claimsCheckedByBen: boolean };
+  /** "Ben checked the sources" is never stored here: it is worked out from his check on every claim (benCheckedAll). */
+  approval: { status: "draft" } | { status: "approved"; on: string };
 }
 
 const DIGESTS = path.join(process.cwd(), "content", "research", "digests");
@@ -217,6 +232,7 @@ export function digestSources(d: Digest): Source[] {
   for (const c of digestClaimIds(d)) { const hit = getClaim(c); if (hit) ids.add(hit.source.id); }
   for (const l of d.legal ?? []) ids.add(l.sourceId);
   for (const e of d.events) if (e.sourceId) ids.add(e.sourceId);
+  for (const s of d.alsoSources ?? []) ids.add(s);
   const idx = sourceIndex();
   return [...ids].map((i) => idx.get(i)).filter((s): s is Source => Boolean(s));
 }
@@ -236,7 +252,7 @@ export function windowFor(d: Pick<Digest, "shelf" | "underpinsGuides">, today: s
   return days;
 }
 
-export type ReviewState = "checked" | "review-overdue" | "being-rechecked";
+export type ReviewState = "checked" | "review-overdue" | "source-changed" | "being-rechecked";
 
 export interface Review {
   state: ReviewState;
@@ -247,7 +263,8 @@ export interface Review {
 
 /**
  * Where a digest stands on `today`. Review by = the earlier of (checked on + window) and the next known event after
- * it was checked. "Being rechecked" only when a person has started, or the source watcher flagged one of its sources.
+ * it was checked. "Source changed" when the source watcher flagged one of its sources and nobody has started yet;
+ * "being rechecked" only once a person has started (recheckStarted).
  */
 export function reviewFor(d: Digest, today: string, rechecks: Recheck[] = getRechecks()): Review {
   const byWindow = addDays(d.checkedOn, windowFor(d, d.checkedOn));
@@ -258,7 +275,8 @@ export function reviewFor(d: Digest, today: string, rechecks: Recheck[] = getRec
   const reason = nextEvent && nextEvent < byWindow ? "the day after the next known release or legal step" : `${windowFor(d, d.checkedOn)} days after we last checked`;
   const urls = new Set(digestSources(d).map((s) => s.url));
   const recheck = rechecks.filter((r) => urls.has(r.url)).sort((a, b) => a.raisedOn.localeCompare(b.raisedOn))[0];
-  if (d.recheckStarted || recheck) return { state: "being-rechecked", reviewBy, reason, recheck };
+  if (d.recheckStarted) return { state: "being-rechecked", reviewBy, reason, recheck };
+  if (recheck) return { state: "source-changed", reviewBy, reason, recheck };
   if (today > reviewBy) return { state: "review-overdue", reviewBy, reason };
   return { state: "checked", reviewBy, reason };
 }
@@ -277,6 +295,7 @@ export function checkLibrary(digests = getDigests(), sources = getSources()): st
     if (!(s.kind in KIND_NAMES)) p.push(`${s.id}: unknown kind ${s.kind}`);
     if (!DAY.test(s.published)) p.push(`${s.id}: published must be a date`);
     for (const f of ["title", "publisher", "where", "method"] as const) if (!s[f] || s[f].trim().length < 2) p.push(`${s.id}: ${f} is required`);
+    if (s.kind === "research-review" && !s.lastSearch) p.push(`${s.id}: a research review must say when its search ended (or "not stated")`);
     if (s.kind === "industry-figures" && !/industry|bank/i.test(`${s.publisher} ${s.method}`)) p.push(`${s.id}: industry figures must say whose figures they are`);
     for (const c of s.claims) {
       if (claimIds.has(c.id)) p.push(`${c.id}: duplicate claim id`);
@@ -322,10 +341,16 @@ export function checkLibrary(digests = getDigests(), sources = getSources()): st
   return p;
 }
 
+/** True only when Ben has checked every claim the digest shows against its source. */
+export function benCheckedAll(d: Digest): boolean {
+  const ids = digestClaimIds(d);
+  return ids.length > 0 && ids.every((id) => Boolean(getClaim(id)?.claim.ben));
+}
+
 /** Plain words for how a claim was checked. Honest about what a second AI model can and can't do. */
 export function checkedLine(c: Claim): string {
   if (c.ben) return `Ben checked this against the source on ${c.ben.on}.`;
   const opened = c.checks.filter((k) => k.result !== "not-opened");
   const models = opened.length > 1 ? "two AI models" : "one AI model";
-  return `Read against the original by ${models}; not yet checked by a person.`;
+  return `AI source check recorded by ${models}; not yet checked by a person.`;
 }

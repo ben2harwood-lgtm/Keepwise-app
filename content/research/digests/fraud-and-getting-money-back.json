@@ -3,13 +3,13 @@
   "order": 5,
   "shelf": "scams-and-fraud",
   "question": "How common is fraud, and do people get their money back?",
-  "appliesTo": "Adults. The survey figures cover England and Wales; Scotland has its own survey, and bank figures and refund rules cover the UK.",
+  "appliesTo": "The survey figures cover people aged 16 and over in England and Wales, and exclude Northern Ireland; Scotland has its own survey with different definitions. Bank figures and refund rules cover the UK.",
   "answers": [
     {
       "heading": "How common is fraud?",
       "kind": "statistics",
       "why": "A national survey estimate. It counts incidents; it doesn't explain causes.",
-      "text": "Very common, and rising. Fraud is now one of the most common crimes people experience in England and Wales.",
+      "text": "The survey estimates more fraud than the year before, driven by bank and credit account fraud.",
       "claims": [
         "ons-fraud-total",
         "ons-bank-fraud"
@@ -19,7 +19,7 @@
       "heading": "How much money is lost?",
       "kind": "industry-figures",
       "why": "Figures reported by UK Finance member banks and payment firms.",
-      "text": "Banks reported more than a billion pounds lost in 2025, and losses kept rising in the first half of 2026. Scams where people are tricked into paying are growing fastest.",
+      "text": "Banks reported more than a billion pounds lost in 2025, and losses rose again in the first half of 2026. Losses to scams where people are tricked into paying rose, while losses to unauthorised fraud fell.",
       "claims": [
         "ukf-total-2025",
         "ukf-app-2025",
@@ -30,15 +30,16 @@
       "heading": "If I'm tricked into paying, will I get it back?",
       "kind": "statistics",
       "why": "Regulator data on money returned under the refund rules.",
-      "text": "Most of the money in eligible claims has been paid back since the refund rules began. That's a share of money, not a promise that every person gets a refund.",
+      "text": "Most of the money in eligible claims has been paid back since the refund rules began. That's a share of money, not of people, so it can't tell you your own chance of a refund.",
       "claims": [
         "psr-value-returned",
-        "psr-caution-rejected"
+        "psr-caution-rejected",
+        "psr-report-time"
       ]
     }
   ],
   "uncertainty": "The refund figure counts money, not people, and only eligible claims. It can't tell you your own chance of getting money back.",
-  "implication": "If you've paid a scammer, contact your bank straight away using the number on your card, and report it. Scams that start with a phone call or text are fewer than those that start online, but each one tends to cost more, so calling back on a number you already have is a strong habit.",
+  "implication": "If you've paid a scammer, contact your bank now using the number on your card, even if some time has passed, and report it.",
   "evidence": [
     {
       "claims": [
@@ -58,7 +59,13 @@
     {
       "claims": [
         "psr-value-returned",
-        "psr-caution-rejected"
+        "psr-caution-rejected",
+        "psr-report-time"
+      ]
+    },
+    {
+      "claims": [
+        "report-fraud-where"
       ]
     },
     {
@@ -81,10 +88,10 @@
     ]
   },
   "wedDo": {
-    "text": "Stop when a message rushes you, hang up and call back on a number you already have, and call your bank at once if money has gone.",
-    "why": "Refunds depend on acting quickly, and scams that start by phone or text tend to cost more per case."
+    "text": "Stop when a message rushes you, hang up and call back on a number you already have, and call your bank as soon as you can if money has gone.",
+    "why": "The regulator says to report as soon as possible, and you can still claim if time has passed."
   },
-  "changeMind": "Evidence that warnings or payment delays at banks cut real losses, which would change what we tell families to ask their bank for.",
+  "changeMind": "Evidence that warnings or payment delays at banks cut real losses, which would change what we suggest families ask their bank for.",
   "links": [
     {
       "href": "/first-hour",

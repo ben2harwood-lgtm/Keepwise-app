@@ -5,22 +5,70 @@
   "question": "How much screen time is right for under-5s?",
   "appliesTo": "Children under 5. This is advice for families in England; families in Wales have their own government advice, linked below.",
   "answers": [
-    { "heading": "What does official advice in England say?", "kind": "official-advice", "why": "Government advice based on an expert panel's report.", "text": "Under 2s: avoid screens except things you do together, like video calls with family. Ages 2 to 5: no more than about an hour a day, ideally in short chunks, and not at meals or in the hour before bed.", "claims": ["eystag-under-two", "eystag-two-to-five", "dfe-u5-meals-bed"] },
-    { "heading": "Is an hour a proven safe limit?", "certainty": "limited", "why": "Most of the research is one-off surveys, and the panel found no clear point where harm starts.", "text": "No. The panel says its limit is a practical, precautionary judgement, not a line drawn from research.", "claims": ["eystag-no-threshold", "eystag-weak-studies"] }
+    {
+      "heading": "What does official advice in England say?",
+      "kind": "official-advice",
+      "why": "Government advice based on an expert panel's report.",
+      "text": "Under 2s: avoid screens except shared activities that encourage bonding, interaction and conversation, such as video calls with family. Ages 2 to 5: try to keep it to no more than one hour a day, ideally in sessions of 30 minutes or less, and not at meals or in the hour before bed. These limits don't apply to screen-based assistive technology used by children with SEND.",
+      "claims": [
+        "eystag-under-two",
+        "eystag-two-to-five",
+        "dfe-u5-meals-bed",
+        "eystag-send"
+      ]
+    },
+    {
+      "heading": "Is an hour a proven safe limit?",
+      "certainty": "limited",
+      "why": "Most of the research is cross-sectional, and the panel found no clear point where harm starts.",
+      "text": "No. The panel says its limit is a practical, precautionary judgement, not a line drawn from research.",
+      "claims": [
+        "eystag-no-threshold",
+        "eystag-weak-studies"
+      ]
+    }
   ],
   "uncertainty": "Research can't yet say how much screen time causes harm, or at what age. The advice is a sensible precaution, not a proven threshold.",
-  "implication": "Use screens with your child where you can, keep them away from meals and bedtime, and don't treat a video call with grandparents the same as solo scrolling. Assistive technology for children with SEND is outside the limits.",
+  "implication": "Use screens with your child where you can, keep them away from meals and bedtime, and remember a video call with grandparents is a shared activity, not solo use.",
   "evidence": [
-    { "claims": ["eystag-two-to-five", "eystag-under-two", "eystag-no-threshold", "eystag-weak-studies", "eystag-send"] },
-    { "claims": ["dfe-u5-meals-bed"] }
+    {
+      "claims": [
+        "eystag-two-to-five",
+        "eystag-under-two",
+        "eystag-no-threshold",
+        "eystag-weak-studies",
+        "eystag-send"
+      ]
+    },
+    {
+      "claims": [
+        "dfe-u5-meals-bed"
+      ]
+    }
   ],
-  "official": { "text": "The advice in England comes from the Department for Education and the Department of Health and Social Care. The Welsh Government publishes its own advice for families in Wales.", "claims": ["dfe-u5-meals-bed"], "links": [{ "href": "https://www.gov.wales/parenting-give-it-time/balancing-screen-time", "label": "Welsh Government: balancing screen time" }] },
-  "wedDo": { "text": "Follow the official advice as a guide, put shared use first, and protect mealtimes and the hour before bed.", "why": "Those are the parts of the advice that families find easiest to keep, and they don't depend on an exact number of minutes." },
+  "official": {
+    "text": "The advice in England comes from the Department for Education and the Department of Health and Social Care. The Welsh Government publishes its own advice for families in Wales.",
+    "claims": [
+      "dfe-u5-meals-bed"
+    ],
+    "links": [
+      {
+        "href": "https://www.gov.wales/parenting-give-it-time/balancing-screen-time",
+        "label": "Welsh Government: balancing screen time"
+      }
+    ]
+  },
+  "wedDo": {
+    "text": "Follow the official advice as a guide, put shared use first, and protect mealtimes and the hour before bed.",
+    "why": "These routines are concrete, and they don't depend on counting exact minutes."
+  },
   "changeMind": "Studies that follow young children over time and show a clear level of use where harm starts, or none.",
   "links": [],
   "underpinsGuides": false,
   "checkedOn": "2026-12-11",
   "events": [],
   "recheckStarted": null,
-  "approval": { "status": "draft" }
+  "approval": {
+    "status": "draft"
+  }
 }

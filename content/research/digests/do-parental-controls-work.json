@@ -5,24 +5,61 @@
   "question": "Do parental controls and parenting programmes work?",
   "appliesTo": "Parents of children and teenagers. The research is international.",
   "answers": [
-    { "heading": "Do parental control tools work?", "certainty": "mixed", "why": "Studies found benefits, harms and no effect, depending on the family and how the tools were used.", "text": "Sometimes. They work best as part of a wider approach that includes talking, and poorly on their own.", "claims": ["controls-mixed", "controls-not-alone"] },
-    { "heading": "Do programmes for parents help?", "certainty": "mixed", "why": "A few trials, with results that varied a lot, and different effects on different outcomes.", "text": "They tend to improve what parents know and can cut children's screen time. The studies that measured cyberbullying didn't find a clear change in it.", "claims": ["zgambo-knowledge", "zgambo-screen-time", "zgambo-bullying"] }
+    {
+      "heading": "Do parental control tools work?",
+      "certainty": "mixed",
+      "why": "Studies found benefits, harms and no effect, depending on the family and how the tools were used.",
+      "text": "Results varied. The review found little support for controls on their own, and parents valued them more when combined with conversation.",
+      "claims": [
+        "controls-mixed",
+        "controls-not-alone"
+      ]
+    },
+    {
+      "heading": "Do programmes for parents help?",
+      "certainty": "mixed",
+      "why": "A few trials, with results that varied a lot, and different effects on different outcomes.",
+      "text": "In the studies that measured it, parents' knowledge or skills improved, and children's screen time was lower than in comparison families. The particular cyberbullying measures studied didn't show a clear change.",
+      "claims": [
+        "zgambo-knowledge",
+        "zgambo-screen-time",
+        "zgambo-bullying"
+      ]
+    }
   ],
-  "uncertainty": "Less screen time isn't the same as fewer harmful experiences. Few studies measure what matters most, such as bullying or unwanted contact.",
-  "implication": "Set up the controls on each device and app, then talk about why, and keep talking. Settings help most when your child knows they can come to you.",
+  "uncertainty": "Less screen time isn't the same as fewer harmful experiences. Few studies measure outcomes such as bullying or unwanted contact.",
+  "implication": "Set up the controls on each device and app, explain why, and keep talking, so your child knows they can come to you.",
   "evidence": [
-    { "claims": ["controls-mixed", "controls-not-alone"] },
-    { "claims": ["zgambo-knowledge", "zgambo-screen-time", "zgambo-bullying"] }
+    {
+      "claims": [
+        "controls-mixed",
+        "controls-not-alone"
+      ]
+    },
+    {
+      "claims": [
+        "zgambo-knowledge",
+        "zgambo-screen-time",
+        "zgambo-bullying"
+      ]
+    }
   ],
-  "wedDo": { "text": "Use the controls on every device and app together with your child, and make it easy for them to tell you when something goes wrong.", "why": "The research supports controls as one part of a wider approach, not as a stand-alone fix." },
+  "wedDo": {
+    "text": "Use the controls on every device and app together with your child, and make it easy for them to tell you when something goes wrong.",
+    "why": "Parents in the research valued controls more as part of a wider approach, and the review found little support for controls on their own."
+  },
   "changeMind": "Trials that measure harmful experiences, not just minutes, and compare controls with and without regular family conversations.",
   "links": [
-    { "href": "/trust/evidence/settings-help-talking-matters-more", "label": "Why we advise: settings help, talking matters more" },
-    { "href": "/trust/evidence/use-family-tools-together", "label": "Why we advise: use family tools together" }
+    {
+      "href": "/trust/evidence/use-family-tools-together",
+      "label": "Trust centre card on using family tools together"
+    }
   ],
   "underpinsGuides": true,
   "checkedOn": "2026-12-11",
   "events": [],
   "recheckStarted": null,
-  "approval": { "status": "draft" }
+  "approval": {
+    "status": "draft"
+  }
 }

@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { FIGURES, NEVER } from "../../scripts/gate/claims-lint.mjs";
 import {
-  G2_HELD_TERMS, SHELVES, checkLibrary, checkedLine, digestClaimIds, getClaim, getDigests, getSources, reviewFor, windowFor,
+  G2_CLEARANCE_LIMITS, G2_CLEARED, G2_HELD_TERMS, SHELVES, benCheckedAll, checkLibrary, checkedLine, digestClaimIds, getClaim, getDigests, getSources, reviewFor, windowFor,
   type Digest,
 } from "../../lib/research/library";
 import { getGuides } from "../../lib/guides";
@@ -81,8 +81,39 @@ describe("library data", () => {
 
   it("says plainly how each claim was checked, and never that a person checked it until one has", () => {
     const { claim } = getClaim("ons-fraud-total")!;
-    expect(checkedLine(claim)).toBe("Read against the original by two AI models; not yet checked by a person.");
+    expect(checkedLine(claim)).toBe("AI source check recorded by two AI models; not yet checked by a person.");
     expect(checkedLine({ ...claim, ben: { on: "2026-12-12", passage: "about 4.5 million fraud incidents" } })).toContain("Ben checked this");
+  });
+});
+
+describe("safeguarding and checking promises", () => {
+  it("records the limits of each cleared topic", () => {
+    for (const t of G2_CLEARED) expect(G2_CLEARANCE_LIMITS[t].length).toBeGreaterThan(20);
+  });
+
+  it("links only to pages that stay inside the safeguarding hold", () => {
+    for (const d of getDigests()) {
+      const hrefs = [...d.links.map((l) => l.href), ...(d.official?.links ?? []).map((l) => l.href)];
+      for (const href of hrefs) {
+        let file = "";
+        if (href.startsWith("/trust/evidence/")) file = `content/evidence/${href.slice(16)}.json`;
+        else if (href.startsWith("/guides/")) file = `content/guides/${href.slice(8)}.mdx`;
+        else continue;
+        const text = fs.readFileSync(path.join(process.cwd(), file), "utf8");
+        for (const re of G2_HELD_TERMS) expect(re.test(text), `${d.slug} links to ${href}, which mentions ${re}`).toBe(false);
+      }
+    }
+  });
+
+  it("never claims Ben checked the sources unless he checked every claim", () => {
+    const d = { ...getDigests()[0], approval: { status: "approved" as const, on: "2026-12-20" } };
+    expect(benCheckedAll(d)).toBe(false);
+    const html = renderToStaticMarkup(<ResearchLibrary />);
+    expect(html).not.toMatch(/every source|each week|weekly/i);
+  });
+
+  it("requires every research review to say when its search ended", () => {
+    for (const s of getSources().filter((x) => x.kind === "research-review")) expect(s.lastSearch, s.id).toBeTruthy();
   });
 });
 
@@ -109,12 +140,20 @@ describe("review dates", () => {
     expect(reviewFor(law, "2026-12-11", []).reviewBy).toBe("2027-01-10");
   });
 
-  it("says being rechecked only when a person started or a source changed", () => {
+  it("tells a changed source apart from a recheck a person has started", () => {
     const d = digest({ recheckStarted: null });
     expect(reviewFor(d, d.checkedOn, []).state).toBe("checked");
-    expect(reviewFor({ ...d, recheckStarted: "2026-12-12" }, d.checkedOn, []).state).toBe("being-rechecked");
     const url = getClaim(digestClaimIds(d)[0])!.source.url;
-    expect(reviewFor(d, d.checkedOn, [{ url, raisedOn: "2026-12-12", bits: 12, pages: [], reason: "changed" }]).state).toBe("being-rechecked");
+    const flag = [{ url, raisedOn: "2026-12-12", bits: 12, pages: [], reason: "changed" }];
+    expect(reviewFor(d, d.checkedOn, flag).state).toBe("source-changed");
+    expect(reviewFor({ ...d, recheckStarted: "2026-12-13" }, d.checkedOn, flag).state).toBe("being-rechecked");
+  });
+
+  it("shows the changed-source and overdue states on the served page", async () => {
+    const { StatusLine } = await import("../../components/research/DigestView");
+    const d = digest({ recheckStarted: null, events: [] });
+    expect(renderToStaticMarkup(<StatusLine digest={d} today="2099-01-01" />)).toContain("Review overdue");
+    expect(renderToStaticMarkup(<StatusLine digest={{ ...d, recheckStarted: "2026-12-13" }} today={d.checkedOn} />)).toContain("Being rechecked since");
   });
 });
 
@@ -144,6 +183,7 @@ describe("pages", () => {
     for (const d of getDigests()) {
       const html = renderToStaticMarkup(await DigestRoute({ params: Promise.resolve({ slug: d.slug }) }));
       expect(html, d.slug).toContain("Not yet approved by a person");
+      expect(html).toContain("Where in the source:");
       expect(html).toContain("s view, not a finding from the sources");
       for (const id of digestClaimIds(d)) expect(html).toContain(`#src-${getClaim(id)!.source.id}`);
       expect(deadLinks(html), d.slug).toEqual([]);

@@ -8,8 +8,8 @@
     {
       "heading": "What applies today?",
       "kind": "law",
-      "why": "Ofcom's children's codes under the Online Safety Act, in force since July 2025, and the ICO's Children's code.",
-      "text": "Services likely to be used by children must already filter harmful content from children's feeds, use strong age checks on the riskiest services and make reporting easier.",
+      "why": "Child-safety duties under the Online Safety Act, met with Ofcom's code measures or other effective measures, and the ICO's Children's code.",
+      "text": "Services likely to be used by children have had child-safety duties since July 2025. What that looks like depends on the service and its risks, so you won't see identical controls everywhere.",
       "claims": [
         "codes-in-force",
         "ico-code-dates"
@@ -27,8 +27,8 @@
       ]
     }
   ],
-  "uncertainty": "Parliament hasn't voted yet, Ofcom's guidance is still out for consultation, and the final list of services isn't due until May 2027.",
-  "implication": "Nothing changes for your family today. Keep using each app's own teen settings, and we'll update this page at each step: the vote, Ofcom's guidance, the list of services and the start date.",
+  "uncertainty": "Parliament hasn't voted yet, Ofcom's guidance is still out for consultation, and the initial list of large services isn't due until May 2027.",
+  "implication": "This draft changes nothing for your family today. Keep using each app's own teen settings. We'll update this page at each step: the vote, Ofcom's guidance, the list of services and the start date.",
   "legal": [
     {
       "measure": "Ofcom's Protection of Children Codes",
@@ -63,7 +63,7 @@
       "territory": "UK",
       "affects": "Services with these features",
       "date": "2027-05",
-      "dateMeaning": "Government says regulations by",
+      "dateMeaning": "Government intends to lay regulations by",
       "sourceId": "dsit-under-16-announcement-2026"
     }
   ],
@@ -78,6 +78,7 @@
       "claims": [
         "u16-draft-status",
         "u16-on-providers",
+        "u16-notify",
         "u16-expected-services",
         "u16-further-measures"
       ]
@@ -89,6 +90,10 @@
       {
         "href": "https://www.ofcom.org.uk/online-safety/protecting-children/consultation-guidance-for-social-media-services-on-new-duties-to-raise-the-user-age-to-16",
         "label": "Ofcom consultation on the age-16 duties"
+      },
+      {
+        "href": "https://statutoryinstruments.parliament.uk/instrument/z5Gku103/timeline/k4HP9bwQ",
+        "label": "Parliament: where the draft regulations stand"
       }
     ]
   },
@@ -124,12 +129,12 @@
     },
     {
       "date": "2027-04-29",
-      "what": "Covered services must tell Ofcom they're in scope (if approved)",
-      "sourceId": "dsit-under-16-announcement-2026"
+      "what": "Services with more than one million average monthly UK users that assess themselves as covered must notify Ofcom (if approved)",
+      "sourceId": "draft-under-16-regulations-2027"
     },
     {
       "date": "2027-05-07",
-      "what": "Ofcom publishes its list of large covered services (if approved)",
+      "what": "Ofcom publishes its initial list of large covered services, then keeps it updated (if approved)",
       "sourceId": "dsit-under-16-announcement-2026"
     },
     {
@@ -139,13 +144,17 @@
     }
   ],
   "watchEvents": [
-    "A vote in either House of Parliament",
+    "A vote in either House of Parliament (we check Parliament's timeline by hand)",
     "The regulations being made",
     "Ofcom's final guidance",
-    "Ofcom's list of services"
+    "Changes to Ofcom's list of services"
   ],
   "recheckStarted": null,
   "approval": {
     "status": "draft"
-  }
+  },
+  "alsoSources": [
+    "parliament-u16-timeline",
+    "ofcom-under-16-consultation-2026"
+  ]
 }

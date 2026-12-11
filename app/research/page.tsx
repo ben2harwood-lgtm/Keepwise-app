@@ -5,7 +5,6 @@ import { ResearchShell } from "../../components/research/ResearchShell";
 import { AnswerChip } from "../../components/research/DigestView";
 import { checkedLabel } from "../../components/topics/PlatformEntryPage";
 import { CERTAINTY, G2_CLEARED, KIND_NAMES, LEGAL_STATUS, SHELVES, getChanges, getDigests, getSources, reviewFor, type Certainty, type LegalStatus, type SourceKind } from "../../lib/research/library";
-import { CORRECTION_PROMISE_HOURS } from "../../lib/trust/corrections";
 import { legal } from "../../lib/legal";
 import trust from "../../components/trust/Trust.module.css";
 import styles from "../../components/research/Research.module.css";
@@ -17,7 +16,7 @@ export const metadata: Metadata = {
   description: LEDE,
 };
 
-const REVIEW_WORDS = { checked: "Checked", "review-overdue": "Review overdue", "being-rechecked": "Being rechecked" } as const;
+const REVIEW_WORDS = { checked: "Checked", "review-overdue": "Review overdue", "source-changed": "Source changed", "being-rechecked": "Being rechecked" } as const;
 
 /** /research: the research library home (docs/research/DESIGN.md). Data: content/research/. */
 export default function ResearchLibrary() {
@@ -29,8 +28,7 @@ export default function ResearchLibrary() {
     <ResearchShell title="Research library" lede={LEDE}>
       {drafts > 0 && (
         <p className={`kw-glass ${styles.status}`} role="note">
-          Draft library. Summaries marked draft were drafted with AI and read against the sources by a second AI model, and
-          haven&rsquo;t yet been approved by a person.
+          Draft library. These are AI-drafted summaries that haven&rsquo;t yet been approved by a person.
         </p>
       )}
 
@@ -76,24 +74,23 @@ export default function ResearchLibrary() {
         <h2 id="how-title" className={trust.h2}>How we choose and check</h2>
         <div className={trust.prose}>
           <p>
-            We summarise selected studies, official advice and statistics about family life online. Each summary explains
-            what the source found, who it applies to and what remains uncertain, with a link to the original and the date we
-            checked it.
+            We summarise selected studies, official advice, statistics and law about family life online. Each summary
+            explains what the source found, who it applies to and what remains uncertain, with a link to the original.
           </p>
           <p>
-            We look first for reviews that bring many studies together, then official UK advice and national statistics.
-            Single studies, industry figures and charity reports fill gaps, and we say which is which. We include research
-            that doesn&rsquo;t support our own advice.
+            We pick sources to fit the question. For what a rule says, we go to the rule itself. For how common something
+            is, we use the best survey or official figures. For whether something works, we look for trials and reviews of
+            several studies. We say what kind of source each one is, and we include research that doesn&rsquo;t support our
+            own advice.
           </p>
           <p>
-            We use AI to draft summaries and a second AI model to read each figure and finding against the original and flag
-            possible errors. A second model can miss a mistake the first one made, so we show who checked each item. A
-            summary says it was approved by Ben, KeepWise&rsquo;s founder, only once he has approved it, and says he checked
-            the sources only when he has.
+            These are AI-drafted summaries. The notes beside each figure and finding show the AI source checks we recorded
+            and where in the source to look. A second AI model can miss a mistake the first one made. Ben, KeepWise&rsquo;s
+            founder, has not yet approved these drafts; a summary will say when he has.
           </p>
           <p>
             Each summary has a review date: a set number of days after we last checked it, or sooner when we know a new
-            release, vote or start date is coming. Our source watcher looks at every source each week and flags changes.
+            release, consultation deadline or legal step is coming. When a review date passes, the summary says so.
           </p>
         </div>
       </section>
@@ -127,9 +124,8 @@ export default function ResearchLibrary() {
         <div className={trust.prose}>
           <p>
             {email ? <>Email <a href={`mailto:${email}`}>{email}</a></> : <>Tell us through the contact details on our <Link href="/privacy">privacy page</Link></>}{" "}
-            with the page and what you saw. While we check a reported figure, its summary shows that it&rsquo;s being rechecked.
-            If it&rsquo;s wrong, we fix or withdraw it within {CORRECTION_PROMISE_HOURS} hours of confirming the mistake, and
-            record what changed in the <Link href="/trust/corrections">correction log</Link>.
+            with the page and what you saw. Once we start checking, the summary says it&rsquo;s being rechecked. If it&rsquo;s
+            wrong, we correct or withdraw it and record what changed in the <Link href="/trust/corrections">correction log</Link>.
           </p>
         </div>
       </section>

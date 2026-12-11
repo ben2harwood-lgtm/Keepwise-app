@@ -3,13 +3,13 @@
   "order": 6,
   "shelf": "older-relatives",
   "question": "What helps older relatives avoid scams?",
-  "appliesTo": "Older adults and the family members who help them. The research is UK-led but draws on international studies.",
+  "appliesTo": "Older adults and the family members who help them. The review is UK-led and draws on international studies; the Age UK programme ran in England and Wales.",
   "answers": [
     {
       "heading": "What makes some older people more likely to be caught out?",
       "certainty": "limited",
-      "why": "One review of mixed sources; it describes likely reasons rather than testing them.",
-      "text": "Being isolated, health problems that affect thinking or mood, having savings, less confidence with online security and simply how convincing the scam is.",
+      "why": "One review explains likely mechanisms; it doesn't test them.",
+      "text": "The research suggests possible reasons, such as isolation, health problems that affect thinking or mood, valuable assets that may attract scammers, less confidence with online security, and how convincing the scam is.",
       "claims": [
         "burton-risk-factors"
       ]
@@ -17,8 +17,8 @@
     {
       "heading": "What actually prevents losses?",
       "certainty": "limited",
-      "why": "Few trials, and most measure confidence or calls blocked rather than money saved.",
-      "text": "We don't know yet. Call blockers stop most scam calls on the lines that have them, and training makes people more careful, but neither has been shown to cut money lost.",
+      "why": "The studies here measure calls blocked, confidence or caution, not money lost.",
+      "text": "These studies didn't establish a reduction in money lost. Call blockers stopped nearly all suspected scam calls on the participating lines where they were active, and training made people more cautious without making them better at telling real from fake.",
       "claims": [
         "burton-only-awareness",
         "ageuk-call-blockers",
@@ -26,8 +26,8 @@
       ]
     }
   ],
-  "uncertainty": "No good study yet shows which kind of help reduces the money older people lose to scams.",
-  "implication": "Practical steps that don't depend on spotting a scam, such as a call blocker, a family code word and an agreed person to call before paying anyone, are worth setting up together.",
+  "uncertainty": "The studies we found don't show which kind of help reduces the money older people lose to scams.",
+  "implication": "Set up practical steps together, such as a call blocker and an agreed person to call before paying anyone.",
   "evidence": [
     {
       "claims": [
@@ -48,8 +48,8 @@
     }
   ],
   "wedDo": {
-    "text": "Set up a family code word and a call-back habit with older relatives, and agree who they'll call before paying anyone.",
-    "why": "These steps work even when a scam is convincing, which training alone doesn't seem to fix."
+    "text": "Agree a call-back habit and a person they'll call before paying anyone. A family code word can help, but it should never on its own be the reason to pay.",
+    "why": "This is KeepWise's suggestion. These steps don't rely on spotting the scam, but the studies here didn't test them."
   },
   "changeMind": "A trial that measures money lost, not just confidence or calls blocked.",
   "links": [
