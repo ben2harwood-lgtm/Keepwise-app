@@ -89,7 +89,9 @@ const SENTENCE = /(?:[^.!?\n]|[.!?](?=[^\s.!?]))+[.!?\n]*/g;
 const OWED = /[£$€]\s?\d|\b\d+ ?(?:pounds|quid)\b|\b(?:unpaid|outstanding|overdue|penalty|debt|arrears|fee|charge|fine of)\b/i;
 const FOLLOW_UP = /\b(?:clear|pay|paid|settle|send|transfer|wire|cover|sort)(?:ed)? (?:it|this|that|them|the amount)\b|\bthe amount\b|\bpay (?:now|immediately|today|online|here|by|using|via|at)\b/i;
 // A known number is the right way to call back, not a warning sign.
-export const SAFE_CALLBACK = /\bnumber on the back of your card\b|\bnumber (?:you|you'?ve) (?:already )?(?:know|trust|have)\b|\bofficial (?:app|website|number)\b/i;
+// A channel the person reaches by themselves. "Our official website" is the sender's own claim, so it doesn't count
+// (Codex review, 67fed3a).
+export const SAFE_CALLBACK = /\bnumber on the back of your card\b|\bnumber (?:you|you'?ve) (?:already )?(?:know|trust|have)\b|\b(?:the|your|their|its|[a-z]+'s) (?:own )?official (?:app|website|number)\b/i;
 
 const GIVEN_PLACE = /\b(?:link|below|here|button)\b|\b[a-z0-9-]+\.(?:com|net|org|info|uk|io|app|xyz|top|online|site)\b|https?:/i;
 

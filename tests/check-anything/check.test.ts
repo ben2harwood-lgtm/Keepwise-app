@@ -301,6 +301,13 @@ describe("Codex review 11 Dec", () => {
     expect(run("Can I have the code you just received and the WiFi code?", reader).verdict).not.toBe("nothing-matched");
     expect(run("Can I have the wifi code I got from the landlord?", reader).verdict).toBe("nothing-matched");
   });
+  it.each([true, false])("doesn't take the sender's own 'official website' as a safe callback (reader %s)", (reader) => {
+    const base = "heating allowance accepted Amount: £205 Security step: type the login you normally use for your bank";
+    for (const tail of [" Continue", " on our official website Continue", " on the official website Continue"]) {
+      const outcome = checkText(base + tail, checkRelease, { today: "2026-12-11", mode: "preview", reader, model: modelFor(reader) });
+      expect(outcome.verdict).toBe("check-first");
+    }
+  });
   it.each([true, false])("rejects a very long paste quickly, without the model's calm scan (reader %s)", (reader) => {
     const started = Date.now();
     for (const text of ["I will pay my share. ".repeat(4000), "I will pay ".repeat(32000)]) {
