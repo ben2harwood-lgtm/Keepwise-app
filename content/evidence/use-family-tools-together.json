@@ -1,0 +1,36 @@
+{
+  "slug": "use-family-tools-together",
+  "order": 14,
+  "advice": "Set up an app's family tools together with your child, not in secret",
+  "answer": "Family tools in apps like Snapchat, TikTok and Instagram work best as a shared agreement. Studies of parental control apps find that tighter, more controlling monitoring isn't linked with fewer problems for teenagers, and can come with more. Set the tools up with your child, explain what you can and can't see, and keep talking.",
+  "label": "mixed",
+  "labelNote": "Survey research points this way, but it shows links, not cause and effect.",
+  "evidence": [
+    {
+      "title": "A matter of control or safety? Examining parental use of technical monitoring apps on teens' mobile devices",
+      "publisher": "Ghosh, Wisniewski and others, CHI conference",
+      "year": "2018",
+      "url": "https://pure.psu.edu/en/publications/a-matter-of-control-or-safety-examining-parental-use-of-technical/",
+      "finding": "In a survey of 215 parents and their teenagers aged 13 to 17, more parental control was associated with more, not fewer, online risks. The authors recommend tools that support engaged rather than restrictive parenting."
+    },
+    {
+      "title": "Maximizing opportunities and minimizing risks for children online: the role of digital skills in emerging strategies of parental mediation",
+      "publisher": "Livingstone, Helsper and others, Journal of Communication",
+      "year": "2017",
+      "url": "https://researchonline.lse.ac.uk/id/eprint/68612",
+      "finding": "Across 6,400 parents in eight European countries, enabling mediation (talking, sharing and guiding) went with more online opportunities for children, while restriction went with fewer risks but fewer opportunities."
+    }
+  ],
+  "unknowns": [
+    "Families who already face more problems may use more controls, which would explain part of the link.",
+    "Today's built-in family tools are newer than the apps these studies looked at."
+  ],
+  "usedIn": [
+    "/guides/snapchat-family-center",
+    "/guides/tiktok-family-pairing",
+    "/guides/instagram-teen-accounts",
+    "/guides/discord-family-center",
+    "/guides/youtube-settings"
+  ],
+  "checkedOn": "2026-12-11"
+}
