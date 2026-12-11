@@ -70,3 +70,17 @@ describe("the shipped scoring model", () => {
     expect(run("See you at 6 for tea", never, { partOfMessage: true }).verdict).toBe("could-not-check");
   });
 });
+
+describe("the scoring model: Codex review of 5ac8b95", () => {
+  const always: ScamModel = { version: "t", trainedOn: "t", weights: { bias: 50 }, thresholds: { none: 0.9, strict: 0.9, warn: 0.9, soft: 0.5 } };
+  it("never scores text the engine couldn't read, even next to a link", () => {
+    const outcome = run("[redacted: bank login verify payment] https://example.com", always);
+    expect(outcome.signals.map((s) => s.id)).not.toContain("reads-like-scam");
+  });
+  it("a disclaimer or a WiFi password can't shelter a different request", () => {
+    const ask = "heating allowance accepted\nAmount: £205\nSecurity step: type the login you normally use for your bank\nContinue";
+    expect(run(`${ask} We will never ask for your password.`, always).verdict).toBe("check-first");
+    expect(run("Mum can you send me the WiFi password? Also pay £300 to the new account today.", always).verdict).toBe("check-first");
+    expect(run("Your bank will never ask you to move money to a safe account. If someone does, hang up and call 159.", always).verdict).not.toBe("check-first");
+  });
+});
