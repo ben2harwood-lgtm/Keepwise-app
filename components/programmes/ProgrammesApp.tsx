@@ -1,0 +1,228 @@
+"use client";
+/**
+ * Household programmes (Team 11): start a guided plan for a life event, then work through it step by step.
+ * Reads the household map (Team 3) and never changes it. What is kept: which programme, for which person on the map,
+ * one fixed choice, the start day and the days steps were done, in this browser only (lib/programmes/state.ts).
+ */
+import React, { useEffect, useMemo, useState } from "react";
+import { sliceReaders } from "../../features/_shell/generated-state";
+import { todayLocal } from "../../lib/first-phone/progress";
+import { useMember } from "../../lib/member/browser";
+import type { MemberSchema } from "../../lib/member/types";
+import { MARKS_SLICE, SLICE, isPersonId, joinHousehold, personLabel, readHouseholdMap, readHouseholdMarks, type HouseholdMap, type Person } from "../../lib/household/state";
+import { PHASES, PROGRAMMES, PROGRAMME_IDS, fitsPerson, type Phase, type ProgrammeId } from "../../lib/programmes/catalogue";
+import {
+  EMPTY, MAX_RUNS, PROGRAMMES_SLICE, finish, forMap, markStep, pruneRuns, readProgrammes, remove, start, viewRun,
+  type Run, type RunStep, type StoredProgrammes, type Who,
+} from "../../lib/programmes/state";
+import styles from "./programmes.module.css";
+
+function formatDay(day: string): string {
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+}
+
+const whoLabel = (map: HouseholdMap, who: Who) => {
+  if (who === "home") return "The whole household";
+  const person = map.people.find(({ id }) => id === who);
+  return person ? personLabel(map, person) : "";
+};
+
+export function ProgrammesApp({ baseSchema }: { baseSchema: MemberSchema }) {
+  const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
+  const { state, ready, message, update } = useMember(schema);
+  const [person, setPerson] = useState<Person["id"] | null>(null);
+  const [started, setStarted] = useState<string | null>(null);
+  const [refused, setRefused] = useState(false);
+  const today = todayLocal();
+
+  // "?person=p2" from a person on the household map preselects them. Only a person id is read from the address.
+  useEffect(() => {
+    const value = new URLSearchParams(window.location.search).get("person");
+    if (isPersonId(value)) setPerson(value);
+  }, []);
+
+  const slices = state.version === 2 ? state.slices : {};
+  const stored = slices[SLICE] === undefined ? null : readHouseholdMap(slices[SLICE]);
+  const map = stored && joinHousehold(stored, slices[MARKS_SLICE] === undefined ? null : readHouseholdMarks(slices[MARKS_SLICE]));
+  const programmes = (slices[PROGRAMMES_SLICE] === undefined ? null : readProgrammes(slices[PROGRAMMES_SLICE])) ?? EMPTY;
+
+  /** Applies a change and stores it. Returns true only when something changed and was saved. */
+  function save(change: (current: StoredProgrammes) => StoredProgrammes): boolean {
+    let changed = false;
+    const saved = update((member) => {
+      if (member.version !== 2) return member;
+      const read = (member.slices[PROGRAMMES_SLICE] === undefined ? null : readProgrammes(member.slices[PROGRAMMES_SLICE])) ?? EMPTY;
+      const onMap = member.slices[SLICE] === undefined ? null : readHouseholdMap(member.slices[SLICE]);
+      const current = onMap ? pruneRuns(read, { ...onMap, marks: {} }) : read;
+      const next = change(current);
+      changed = next !== current;
+      if (next === read) return member;
+      const slices = { ...member.slices };
+      if (next.runs.length) slices[PROGRAMMES_SLICE] = next; else delete slices[PROGRAMMES_SLICE];
+      return { ...member, slices };
+    });
+    return saved && changed;
+  }
+
+  const lede = <p className={styles.lede}>Guided plans for the moments that change a household’s setup, from the week before to a month after. Kept in this browser only. Nothing here is sent to KeepWise.</p>;
+
+  // Until the browser record is read, hold the space the no-map panel takes so the page does not jump.
+  if (!ready || !map) return <div className={styles.root} aria-busy={!ready}>
+    {lede}
+    <section className={styles.glass} aria-labelledby={ready ? "map-first" : undefined} aria-hidden={!ready || undefined} style={ready ? undefined : { visibility: "hidden" }}>
+      <h2 id={ready ? "map-first" : undefined} className={styles.h2}>Start with your household map</h2>
+      <p>Programmes are worked out from who is in your household and what they use. It takes about three minutes.</p>
+      <p><a className="button button-primary" href="/library/household" tabIndex={ready ? undefined : -1}>Make your household map</a></p>
+    </section>
+    <p role="status" aria-live="polite" className={styles.small}>{message}</p>
+  </div>;
+
+  const runs = forMap(programmes, map);
+  const running = runs.filter((run) => run.end === undefined);
+  const finished = runs.filter((run) => run.end !== undefined);
+  const focus = person && map.people.find(({ id }) => id === person);
+
+  return <div className={styles.root} data-programmes>
+    {lede}
+    {started && <p className={styles.celebrate} role="status">Started. The first steps are below.</p>}
+    {refused && <p role="status">{`You have ${MAX_RUNS} programmes kept. Remove a finished one, or finish one that’s running, to start another.`}</p>}
+
+    {running.length > 0 && <section aria-labelledby="running">
+      <h2 id="running" className={styles.h2}>Running now</h2>
+      <ul className={styles.list}>{running.map((run) => <li key={`${run.p}/${run.who}/${run.on}`}>
+        <RunCard map={map} run={run} today={today} save={save} open={started === `${run.p}/${run.who}`} />
+      </li>)}</ul>
+    </section>}
+
+    <section aria-labelledby="start-one">
+      <h2 id="start-one" className={styles.h2}>{focus ? `Start a programme for ${personLabel(map, focus).replace(/^Your /, "your ")}` : "Start a programme"}</h2>
+      <ul className={styles.grid}>{PROGRAMME_IDS.map((id) => <li key={id}>
+        <StartCard map={map} id={id} runs={running} preselect={person} onStart={(who, pick) => {
+          const ok = save((current) => start(current, map, id, who, pick, today));
+          setStarted(ok ? `${id}/${who}` : null);
+          setRefused(!ok);
+        }} />
+      </li>)}</ul>
+    </section>
+
+    {finished.length > 0 && <section aria-labelledby="finished">
+      <h2 id="finished" className={styles.h2}>Finished</h2>
+      <ul className={styles.list}>{finished.map((run) => {
+        const view = viewRun(map, run, today);
+        return <li key={`${run.p}/${run.who}/${run.on}`} className={styles.row}>
+          <span>{PROGRAMMES[run.p].title}, {whoLabel(map, run.who)}: {view.done} of {view.total} steps, finished {formatDay(run.end!)}.</span>
+          <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save((c) => remove(c, run))}>Remove</button>
+        </li>;
+      })}</ul>
+    </section>}
+    <p role="status" aria-live="polite" className={styles.small}>{message}</p>
+  </div>;
+}
+
+function StartCard({ map, id, runs, preselect, onStart }: {
+  map: HouseholdMap; id: ProgrammeId; runs: Run[]; preselect: Person["id"] | null; onStart: (who: Who, pick: string | undefined) => void;
+}) {
+  const programme = PROGRAMMES[id];
+  const busy = (who: Who) => runs.some((run) => run.p === id && run.who === who);
+  const people = programme.household ? [] : map.people.filter((p) => fitsPerson(programme, p) && !busy(p.id));
+  const initial = people.find((p) => p.id === preselect)?.id ?? people[0]?.id;
+  const [who, setWho] = useState<Person["id"] | undefined>(initial);
+  useEffect(() => { setWho(initial); }, [initial]);
+  const chosen = people.find((p) => p.id === who);
+  const options = chosen && programme.pick ? programme.pick.options(chosen) : {};
+  const optionKeys = Object.keys(options);
+  const [pick, setPick] = useState<string | undefined>(optionKeys[0]);
+  useEffect(() => { setPick(optionKeys[0]); }, [who, optionKeys[0]]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const unavailable = programme.household ? busy("home") : people.length === 0;
+  return <article className={`${styles.glass} ${styles.card}`} aria-labelledby={`start-${id}`}>
+    <h3 id={`start-${id}`} className={styles.h3}>{programme.title}</h3>
+    <p className={styles.muted} style={{ margin: 0 }}>{programme.lead}</p>
+    {unavailable
+      ? <p className={styles.small} style={{ margin: 0 }}>{programme.household ? "Running now."
+        : map.people.some((p) => fitsPerson(programme, p)) ? "Running for everyone it fits."
+          : <>For {programme.forWhom.charAt(0).toLowerCase() + programme.forWhom.slice(1)} <a href="/library/household">Add them on the household map.</a></>}</p>
+      : <>
+        {!programme.household && <label className={styles.field}>
+          <span className={styles.small}>Who is it for?</span>
+          <select className={styles.select} value={who} onChange={(e) => setWho(e.target.value as Person["id"])}>
+            {people.map((p) => <option key={p.id} value={p.id}>{personLabel(map, p)}</option>)}
+          </select>
+        </label>}
+        {programme.pick && <label className={styles.field}>
+          <span className={styles.small}>{programme.pick.question}</span>
+          <select className={styles.select} value={pick} onChange={(e) => setPick(e.target.value)}>
+            {optionKeys.map((key) => <option key={key} value={key}>{options[key as keyof typeof options]}</option>)}
+          </select>
+        </label>}
+        <p style={{ margin: 0 }}><button type="button" className={`button button-primary ${styles.button}`}
+          onClick={() => onStart(programme.household ? "home" : who!, programme.pick ? pick : undefined)}>
+          Start this programme
+        </button></p>
+      </>}
+  </article>;
+}
+
+function RunCard({ map, run, today, save, open }: {
+  map: HouseholdMap; run: Run; today: string; save: (change: (c: StoredProgrammes) => StoredProgrammes) => boolean; open: boolean;
+}) {
+  const view = viewRun(map, run, today);
+  const programme = PROGRAMMES[run.p];
+  const [confirmStop, setConfirmStop] = useState(false);
+  const pct = view.total ? Math.round((view.done / view.total) * 100) : 0;
+  const phases = (Object.keys(PHASES) as Phase[]).filter((phase) => view.steps.some((s) => s.phase === phase));
+  const headingId = `run-${run.p}-${run.who}`;
+  return <article className={`${styles.glass} ${styles.card}`} aria-labelledby={headingId}>
+    <div className={styles.head}>
+      <h3 id={headingId} className={styles.h3}>{programme.title}</h3>
+      <span className={styles.tag}>{whoLabel(map, run.who)}</span>
+    </div>
+    <p className={styles.small} style={{ margin: 0 }}>Started {formatDay(run.on)}. {view.done} of {view.total} steps done.</p>
+    <div className={styles.meter} role="img" aria-label={`${view.done} of ${view.total} steps done`}><span style={{ width: `${pct}%` }} /></div>
+    {view.next
+      ? <>
+        <p style={{ margin: 0 }}><strong>Next:</strong> {view.next.title}{view.next.status === "soon" ? `, from ${formatDay(view.next.from)}` : ""}.</p>
+        {view.next.status === "now" && <StepCard step={view.next} onToggle={(done) => save((c) => markStep(c, run, view.next!.id, done, today))} />}
+      </>
+      : <p className={styles.celebrate} style={{ margin: 0 }}>Every step is done.</p>}
+    <details open={open}>
+      <summary className={styles.summary}>All {view.total} steps</summary>
+      {phases.map((phase) => <div key={phase}>
+        <h4 className={styles.h4}>{PHASES[phase].label}</h4>
+        <ul className={styles.list}>{view.steps.filter((s) => s.phase === phase).map((step) => <li key={step.id}>
+          <StepCard step={step} onToggle={(done) => save((c) => markStep(c, run, step.id, done, today))} />
+        </li>)}</ul>
+      </div>)}
+    </details>
+    <div className={styles.row}>
+      {view.next === null || confirmStop
+        ? <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save((c) => finish(c, run, today))}>
+          {view.next === null ? "Mark the programme finished" : "Yes, finish it now"}
+        </button>
+        : <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setConfirmStop(true)}>Finish early</button>}
+    </div>
+  </article>;
+}
+
+function StepCard({ step, onToggle }: { step: RunStep; onToggle: (done: boolean) => void }) {
+  const done = step.status === "done";
+  return <div className={`${styles.step} ${done ? styles.stepDone : ""}`}>
+    <div className={styles.head}>
+      <strong>{step.title}</strong>
+      <span className={`${styles.tag} ${done ? styles.tagDone : step.status === "soon" ? styles.tagSoon : ""}`}>
+        {done ? `Done ${formatDay(step.doneOn!)}` : step.status === "soon" ? `From ${formatDay(step.from)}` : `About ${step.minutes} min`}
+      </span>
+    </div>
+    {!done && <>
+      <p className={styles.muted} style={{ margin: 0 }}>{step.why}</p>
+      <ol className={styles.steps}>{step.steps.map((line, i) => <li key={i}>{line}</li>)}</ol>
+      {step.link && <p style={{ margin: 0 }}><a href={step.link.href}>{step.link.label}</a></p>}
+    </>}
+    <p style={{ margin: 0 }}>
+      <button type="button" className={`button ${done ? "button-secondary" : "button-primary"} ${styles.button}`} onClick={() => onToggle(!done)}
+        aria-label={done ? `Undo: ${step.title}` : `Mark done: ${step.title}`}>
+        {done ? "Undo" : "Mark done"}
+      </button>
+    </p>
+  </div>;
+}

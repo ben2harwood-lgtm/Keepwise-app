@@ -1,0 +1,35 @@
+{
+  "slug": "dont-trust-how-it-looks-or-sounds",
+  "order": 3,
+  "advice": "Don't judge a video, photo or voice by how real it looks or sounds",
+  "answer": "People are poor at telling AI fakes from real recordings, and most of us think we're better at it than we are. So KeepWise never teaches visual clues as proof. Check where something came from and confirm it another way, such as calling back on a number you already have.",
+  "label": "strong",
+  "labelNote": "Several controlled experiments, with consistent results.",
+  "evidence": [
+    {
+      "title": "Fooled twice: People cannot detect deepfakes but think they can",
+      "publisher": "Köbis, Doležalová and Soraperra, iScience",
+      "year": "2021",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8602050",
+      "finding": "In a pre-registered experiment with 210 people, accuracy at spotting deepfake videos was only slightly above chance. People overrated their own ability, leaned towards calling fakes real, and neither warnings nor cash rewards improved their accuracy."
+    },
+    {
+      "title": "AI-synthesized faces are indistinguishable from real faces and more trustworthy",
+      "publisher": "Nightingale and Farid, PNAS",
+      "year": "2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8872790",
+      "finding": "People picked out AI-made faces at about chance level. Training with feedback helped only a little, and the AI-made faces were rated as more trustworthy than real ones."
+    }
+  ],
+  "unknowns": [
+    "Most studies use still faces or short videos in a lab, not a live call from someone you love.",
+    "Cloned voices have been studied less than faces and video.",
+    "Fakes keep improving, so results from older tools may understate the problem."
+  ],
+  "usedIn": [
+    "/guides/what-a-photo-gives-away",
+    "/guides/ai-chatbots",
+    "/course"
+  ],
+  "checkedOn": "2026-12-07"
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "settings-help-talking-matters-more",
+  "order": 6,
+  "advice": "Use filters and settings, but keep talking: they don't work alone",
+  "answer": "Settings and filters lower some risks, but studies find they stop less than parents expect and can block useful information too. Children whose parents talk with them about what they do online get more out of the internet. Do both: set things up, then keep talking.",
+  "label": "mixed",
+  "labelNote": "Studies point different ways depending on the child, the risk and the setting.",
+  "evidence": [
+    {
+      "title": "Internet filtering and adolescent exposure to online sexual material",
+      "publisher": "Przybylski and Nash, Cyberpsychology, Behavior, and Social Networking",
+      "year": "2018",
+      "url": "https://www.oii.ox.ac.uk/parental-controls-ineffective-at-preventing-teens-from-seeing-pornography-new-research-finds/",
+      "finding": "In European and UK survey data, home internet filtering made no meaningful difference to whether teenagers saw sexual content. The authors call for experimental studies."
+    },
+    {
+      "title": "Maximizing opportunities and minimizing risks for children online: the role of digital skills in emerging strategies of parental mediation",
+      "publisher": "Livingstone, Helsper and others, Journal of Communication",
+      "year": "2017",
+      "url": "https://researchonline.lse.ac.uk/id/eprint/68612",
+      "finding": "Across 6,400 parents in eight European countries, restricting went with fewer online risks but fewer opportunities. Enabling, which means talking, sharing and guiding, went with more opportunities and also some more risk."
+    }
+  ],
+  "unknowns": [
+    "Both studies are surveys, so they show links, not cause and effect.",
+    "Today's built-in phone and app settings are newer than the tools these studies looked at."
+  ],
+  "usedIn": [
+    "/guides/first-iphone",
+    "/guides/first-android",
+    "/guides/broadband-router",
+    "/family-pact"
+  ],
+  "checkedOn": "2026-12-07"
+}
