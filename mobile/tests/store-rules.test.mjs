@@ -124,11 +124,22 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   const pendingJava = read("android/app/src/main/java/uk/keepwise/app/PendingShare.java");
   assert.match(pendingJava, /ShareImage\.isCheckerPage\(url, site, true\)/);
   assert.match(main, /switch \(pending\.pageFinished\(view\.getUrl\(\), getString\(R\.string\.keepwise_site\), SystemClock\.elapsedRealtime\(\)\)\) \{\s*case DELIVER: view\.evaluateJavascript\(pending\.deliveredScript\(\), null\)/);
-  assert.match(bridge, /switch self\.delivery\.pageFinished\(url: webView\.url, site: site, newestRequest: ShareRequest\.current\(\)\?\.id, now: Date\(\)\) \{\s*case \.deliver\(let script\): webView\.evaluateJavaScript\(script/);
-  assert.match(bridge, /guard CheckerPage\.matches\(url, site: site, needFragment: true\) else \{ return \.dropped \}/);
+  assert.match(bridge, /self\.act\(on: self\.delivery\.pageFinished\(url: webView\.url, site: site, newestRequest: ShareRequest\.current\(\)\?\.id, now: Date\(\)\), webView\)/);
+  assert.match(bridge, /guard let owner = request, owner == newestRequest,\s*CheckerPage\.matches\(url, site: site, needFragment: true\) else \{ cancel\(\); return \.dropped \}/);
+  // iOS keeps the picture in the app until the checker says it is ready, then re-checks the request, page and
+  // deadline at that moment (Astra B3): no picture ever waits inside the page.
+  assert.match(bridge, /delivery\.wait\(jpeg: jpeg, expires: expires, request: request\)/);
+  assert.match(bridge, /self\.delivery\.tick\(pageReady: \(result as\? Bool\) == true, url: webView\.url, site: site,\s*newestRequest: ShareRequest\.current\(\)\?\.id, now: Date\(\)\)/);
+  assert.match(bridge, /CheckerPage\.handOverScript\(jpeg, site: site, deadline: Date\(\)\.addingTimeInterval\(0\.25\)\)/);
+  assert.equal((bridge.match(/evaluateJavaScript\(script/g) || []).length, 1);
+  // A request marker that can't be written removes the old one, so no earlier request stays newest.
+  assert.match(inbox, /\} catch \{\s*try\? FileManager\.default\.removeItem\(at: url\)\s*\}\s*return id/);
+  // An old picture is reported, never swept silently before take().
+  assert.match(bridge, /let image = SharedImageInbox\.take\(\)\s*SharedImageInbox\.dropIfStale\(\)/);
+  assert.equal((bridge.match(/SharedImageInbox\.dropIfStale\(\)/g) || []).length, 1);
   // A picture that misses its deadline is reported, not dropped silently.
   assert.match(main, /case FAILED: showHomeNote\("share-failed"\)/);
-  assert.match(bridge, /case \.failed: self\.loadHomeNote\(webView, "share-failed"\)/);
+  assert.match(bridge, /case \.failed: stopPolling\(\); loadHomeNote\(webView, "share-failed"\)/);
   assert.match(main, /public void onResume\(\) \{[\s\S]{0,300}showHomeNote\("share-failed"\)/);
   // iOS: the deadline runs from when the picture was shared, and old pictures aren't picked up at all.
   assert.match(bridge, /ShareDelivery\.deadline\(requestStarted: newest\.at, now: Date\(\)\)/);
@@ -137,7 +148,7 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   // delivered, including on the page-load path.
   assert.match(inbox, /try \(tag \+ jpeg\)\.write\(to: url, options: \[\.atomic, \.completeFileProtection\]\)/);
   assert.match(bridge, /guard let newest = ShareRequest\.current\(\), newest\.id == request else \{ return \}/);
-  assert.match(bridge, /guard let owner, owner == newestRequest else \{ return \.dropped \}/);
+  assert.match(bridge, /guard let owner = request, owner == newestRequest,\s*CheckerPage\.matches\(url, site: site, needFragment: false\) else \{ cancel\(\); return \.dropped \}/);
   assert.match(bridge, /guard ShareRequest\.current\(\)\?\.id == shared\.request else \{ return \}/);
   // An unusable (too old) picture is reported, not dropped silently.
   assert.match(bridge, /case \.unusable\?:[\s\S]{0,120}loadHomeNote\(webView, "share-failed"\)/);
@@ -157,8 +168,8 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   // including when the app comes back from the background.
   assert.match(pendingJava, /if \(now > deadline\) return Outcome\.FAILED;/);
   assert.match(main, /public void onResume\(\) \{[\s\S]{0,300}pending\.resumed\(SystemClock\.elapsedRealtime\(\)\) == PendingShare\.Outcome\.FAILED/);
-  assert.match(bridge, /if now > deadline \{ return \.failed \}/);
-  assert.match(bridge, /func openPendingShare\(\) \{[\s\S]{0,400}if delivery\.resumed\(now: Date\(\)\) == \.failed \{ loadHomeNote\(webView, "share-failed"\) \}/);
+  assert.match(bridge, /if now > expires \{ cancel\(\); return \.failed \}/);
+  assert.match(bridge, /func openPendingShare\(\) \{[\s\S]{0,400}if delivery\.resumed\(now: Date\(\)\) == \.failed \{ stopPolling\(\); loadHomeNote\(webView, "share-failed"\) \}/);
   // Android: user-qualified authorities refused, and our own provider refused by owner, not by name.
   assert.match(main, /ownsProvider\(stream\.getAuthority\(\)\)/);
   assert.match(main, /resolveContentProvider\(authority, 0\)[\s\S]{0,80}getPackageName\(\)\.equals\(info\.packageName\)/);

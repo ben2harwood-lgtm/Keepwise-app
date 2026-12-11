@@ -28,6 +28,13 @@ The app shrinks the image on the phone (longest side 2,000 px, turned upright, J
 script dispatches `window.dispatchEvent(new CustomEvent("kw:share-image", { detail: { type, dataUrl } }))` once the
 page sets `window.__kwShareImageReady = true`, checking every 500 ms.
 
+On iPhone the picture never waits inside the page: the app asks the page every 250 ms whether
+`__kwShareImageReady === true`, and at the moment it says yes the app checks again that the picture's share request
+is still the newest (a newer request, even one that failed in the share sheet, drops it), that the page is still the
+checker and that the deadline hasn't passed, and only then runs the script, with a deadline a quarter of a second
+away so it dispatches at once or gives up (`ShareDelivery` in `KeepWiseBridge.swift`, unit-tested in AppTests).
+Android runs the script at page load; a newer share reaches the same process at once and runs the cancel script.
+
 - **Right page only:** only `https://<the app's own site>/library/check` gets it. The apps check scheme, host, path
   and `#share-image` before running the script, and the script checks `location.origin` and the path again. After
   any other page load (a redirect, an error, a different page) the waiting picture is dropped.

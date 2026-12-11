@@ -145,3 +145,14 @@ final class SharedInboxTests: XCTestCase {
         XCTAssertNil(SharedImageInbox.shrink(data: Data("not a picture".utf8)))
     }
 }
+
+extension SharedInboxTests {
+    /// Astra B1: an old picture is reported as unusable by take(), and the later sweep only clears crash leftovers.
+    func testSweepAfterTakeLeavesNothingAndReportsFirst() throws {
+        SharedImageInbox.put(Data([1, 2, 3]), request: "r1")
+        try age("share-image.jpg", by: 11 * 60)
+        guard case .unusable? = SharedImageInbox.take() else { return XCTFail("an 11-minute-old picture must be reported") }
+        SharedImageInbox.dropIfStale()
+        XCTAssertEqual(files(), [])
+    }
+}

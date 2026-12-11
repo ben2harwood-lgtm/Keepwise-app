@@ -130,13 +130,20 @@ enum ShareRequest {
     private static var fileURL: URL? { ShareStore.directory?.appendingPathComponent("share-request") }
 
     /// Starts a new request and returns its id. Holds no shared content: an id and a time only.
+    /// If the new marker can't be written, the old one is removed instead, so no earlier request stays "newest": the
+    /// app then delivers nothing it was still waiting on (ShareDelivery needs the newest request to match).
+    @discardableResult
     static func begin() -> String {
         let id = UUID().uuidString
-        if var url = fileURL, let data = "\(id)\n\(Date().timeIntervalSince1970)".data(using: .utf8) {
-            try? data.write(to: url, options: [.atomic])
+        guard var url = fileURL else { return id }
+        do {
+            guard let data = "\(id)\n\(Date().timeIntervalSince1970)".data(using: .utf8) else { throw CocoaError(.fileWriteUnknown) }
+            try data.write(to: url, options: [.atomic])
             var values = URLResourceValues()
             values.isExcludedFromBackup = true
             try? url.setResourceValues(values)
+        } catch {
+            try? FileManager.default.removeItem(at: url)
         }
         return id
     }
