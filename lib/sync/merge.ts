@@ -94,7 +94,12 @@ export function renumberAll(value: SyncedHousehold, renames: ReadonlyArray<reado
   return renames.reduce((out, [from, to]) => renumber(out, from, to), value);
 }
 
-export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHousehold, remote: SyncedHousehold): Merged {
+/**
+ * `sent` is what this browser last sent without hearing back (lost answer or failed save): for a tagged person on
+ * both sides but missing from the base, their copy there is the common ancestor, so later edits on either side
+ * are told apart.
+ */
+export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHousehold, remote: SyncedHousehold, sent?: SyncedHousehold | null): Merged {
   const notices = new Set<Notice>();
   const b = base ?? { map: { ...remote.map, people: [], shared: [], checkIns: [] }, marks: { version: 1, marks: {} } };
   const separated = base ? separateAdditions(base, mine, remote) : { value: mine, renames: [] as Array<[string, string]> };
@@ -107,11 +112,13 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
   for (const id of new Set([...rp.keys(), ...lp.keys()])) {
     const inBase = bp.has(id);
     if (inBase && (!lp.has(id) || !rp.has(id))) continue;
-    // The same tagged person on both sides but not in the base: the base here lagged (a write finished after the
-    // last base was stored), so this browser's copy holds the newest edits it knows; keep it.
+    // The same tagged person on both sides but not in the base (this browser's base lagged behind a send): the
+    // copy last sent is their common ancestor. With no such copy, nothing says which is newer: this browser's
+    // copy is kept only when the other side still matches it, otherwise theirs, with a notice.
     const l = lp.get(id); const r = rp.get(id);
-    if (!inBase && l && r && l.k !== undefined && l.k === r.k) { people.push(l); continue; }
-    const merged = three(bp.get(id), l, r);
+    const ancestor = !inBase && l && r && l.k !== undefined && l.k === r.k
+      ? sent?.map.people.find((person) => person.k === l.k) : undefined;
+    const merged = three(ancestor ? { ...ancestor, id } : bp.get(id), l, r);
     if (merged.clash) notices.add("person-kept-theirs");
     if (merged.value) people.push(merged.value);
   }

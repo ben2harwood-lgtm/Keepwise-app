@@ -45,6 +45,8 @@ export interface DeviceRecord {
    * never leaves the base ahead of the plan here (which the next merge would read as deletions or new people).
    */
   pending?: { from: SyncedHousehold | null; to: SyncedHousehold; replace: boolean; id?: string } | null;
+  /** The plan this browser last sent and hasn't had confirmed yet (the next merge's ancestor for new people). */
+  sent?: SyncedHousehold | null;
 }
 const DB = "keepwise-sync";
 const STORE = "device";
@@ -604,7 +606,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     if (me.base !== null && local === null) { await markCleared(me.device); throw new SyncProblem("cleared_here"); }
     // First sync after joining: the household's plan replaces this browser's (the join screen said so).
     const replace = me.base === null || local === null;
-    const { value, notices, renames } = replace ? { value: remote.household, notices: [] as Notice[], renames: [] } : mergeHousehold(me.base!, local!, remote.household);
+    const { value, notices, renames } = replace ? { value: remote.household, notices: [] as Notice[], renames: [] } : mergeHousehold(me.base!, local!, remote.household, me.sent ?? null);
     // This browser's own additions that clash with someone else's id move to a fresh id here first, then the merge
     // runs again from that copy (so the plan sent and the plan kept here name each person the same way).
     // Only when no other tab has moved the base on since it was read (it writes the base before the plan here, so
@@ -619,10 +621,14 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     // plan is never written before the server took the change.
     // False when another tab already stored a newer version: then this result is dropped and the sync starts again.
     const id = pendingId();
+    const remember = async (sending: SyncedHousehold): Promise<boolean> => {
+      try { await updateDevice(me.device, { sent: sending }, { base: me.base, pending: null }); return true; }
+      catch (error) { if (error instanceof SyncProblem && error.message === "stale") return false; throw error; }
+    };
     // Nothing changes in this browser's plan (an idle sync): no pending write, so nothing is written here at all.
     const nothingToWrite = !replace && local !== null && plain(local) === plain(value);
     const accept = async (patch: Partial<DeviceRecord>): Promise<boolean> => {
-      try { await updateDevice(me.device, { ...patch, base: value, pending: nothingToWrite ? null : { from: local, to: value, replace, id } }, { base: me.base, pending: null }); }
+      try { await updateDevice(me.device, { ...patch, base: value, pending: nothingToWrite ? null : { from: local, to: value, replace, id }, sent: null }, { base: me.base, pending: null }); }
       catch (error) { if (error instanceof SyncProblem && error.message === "stale") return false; throw error; }
       await finishPending(schema, me.device, gen);
       return true;
@@ -631,6 +637,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     const rogue = rogueDevices(state, remote.roster);
     if (state.rotate || rogue.length) {
       await stillSharing();
+      if (!await remember(value)) continue;
       if (!await rotate(me, state, key, value, remote.roster, rogue, [], value, stillSharing, { from: local, to: value, replace, id })) continue;
       await finishPending(schema, me.device, gen);
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
@@ -640,6 +647,8 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     if (plain(value) !== plain(remote.household)) {
       const sealed = await sealRecord(key, contents(value, remote.roster), { household: me.household, epoch: state.epoch, version: version + 1 });
       await stillSharing();
+      // Remembered before it leaves, so a lost answer still leaves a common ancestor for the next merge.
+      if (!await remember(value)) continue;
       const put = await api<{ ok: boolean; version?: number }>({ action: "put", device: me.device, epoch: state.epoch, base: version, ...sealed });
       if (!put.ok) continue;
       version = put.version!;
@@ -681,7 +690,7 @@ async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, valu
       epoch, base: state.version, ...sealed, wraps, recovery: null, link });
     if (!result.ok) return false;
     const keyed = { key: next, fp: await keyFingerprint(raw, me.household, epoch), epoch, version: result.version! };
-    try { await updateDevice(me.device, { ...keyed, base, ...(pending ? { pending } : {}) }, { base: me.base, pending: null }); }
+    try { await updateDevice(me.device, { ...keyed, base, sent: null, ...(pending ? { pending } : {}) }, { base: me.base, pending: null }); }
     catch (problem) {
       if (!(problem instanceof SyncProblem && problem.message === "stale")) throw problem;
       // Another tab moved this browser's base on meanwhile: keep the new key (the server has changed it) but not

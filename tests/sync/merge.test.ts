@@ -82,4 +82,20 @@ describe("household merge: additions and shared things", () => {
     const { value } = mergeHousehold({ map: base, marks: empty }, { map: a, marks: empty }, { map: b, marks: empty });
     expect(value.map.people.filter((p) => p.role === "child")).toHaveLength(2);
   });
+  it("a person sent without an answer keeps whichever side edited them since (the sent copy is the ancestor)", async () => {
+    const { addPerson, splitHousehold, startMap } = await import("../../lib/household/state");
+    const start = startMap({ adults: ["partner"], children: [], older: [] }, "2026-12-09");
+    const [base] = splitHousehold(start);
+    const [sentMap] = splitHousehold(addPerson(start, "child", "2026-12-09"));
+    const child = sentMap.people.at(-1)!;
+    const edit = (devices: string[]) => ({ ...sentMap, people: sentMap.people.map((p) => (p.id === child.id ? { ...p, devices } : p)) }) as typeof sentMap;
+    const empty = { version: 1 as const, marks: {} };
+    const pack = (map: typeof sentMap) => ({ map, marks: empty });
+    // Another adult edited the child after the send landed; this browser didn't: theirs is kept.
+    const theirs = mergeHousehold(pack(base), pack(sentMap), pack(edit(["iphone"])), pack(sentMap)).value;
+    expect(theirs.map.people.find((p) => p.id === child.id)?.devices).toEqual(["iphone"]);
+    // This browser edited the child since; the other side didn't: this browser's edit is kept.
+    const mine = mergeHousehold(pack(base), pack(edit(["android-phone"])), pack(sentMap), pack(sentMap)).value;
+    expect(mine.map.people.find((p) => p.id === child.id)?.devices).toEqual(["android-phone"]);
+  });
 });
