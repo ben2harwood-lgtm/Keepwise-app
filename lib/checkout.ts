@@ -1,5 +1,5 @@
 import { pricing, gbp, gbpPence, offer } from "./pricing";
-import { foundingFirstRenewalDay, startOfUkDay, ukDate } from "./billing/subscription";
+import { DMCC_SUBSCRIPTIONS_START, foundingFirstRenewalDay, startOfUkDay, ukDate } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ownEndsAt, type AccessUser } from "./access";
 import { membershipAccessDays, renewalOpen } from "./membership";
@@ -153,7 +153,7 @@ export function foundingKeyInfo(now = new Date()): string[] {
 }
 
 /** The day the DMCC subscription contract rules start for new contracts (UK calendar). */
-export const DMCC_SUBSCRIPTIONS_START = "2027-01-01";
+export { DMCC_SUBSCRIPTIONS_START };
 export const RENEWAL_COOLING_OFF_LINE = "Your legal right after each renewal: you can also cancel within 14 days after each yearly renewal (to the end of the 14th day after the renewal day) without giving a reason. Under that right a refund can be reduced for the days you have used, but our promise above means you get the whole renewal payment back.";
 
 /** The express request to start during the cancellation period (CCR 2013 reg 36), ticked before every checkout. */
