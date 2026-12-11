@@ -312,3 +312,28 @@ describe("safety floor (after sealed v3)", () => {
     }
   });
 });
+
+describe("throwaway scam site addresses", () => {
+  it("flags scam-style words and cheap endings, and warns when both appear", async () => {
+    const { checkLink } = await import("../../features/check-anything/logic/links");
+    expect(checkLink("https://parcel-redelivery.top/pay")?.level).toBe("warning");
+    expect(checkLink("https://secure-refund-claim.co.uk")?.findings).toContain("risky-host-words");
+    expect(checkLink("https://mybakery.shop")?.findings).toContain("cheap-domain-ending");
+    expect(checkLink("https://www.gov.uk/check-mot-history")?.findings).not.toContain("risky-host-words");
+    expect(checkLink("https://www.freeview.co.uk")?.findings ?? []).not.toContain("risky-host-words");
+  });
+});
+
+describe("asks and threats aimed at children and teens", () => {
+  const run = (text: string, reader: boolean) => checkText(text, checkRelease, { today: "2026-12-11", mode: "preview", reader }).verdict;
+  it.each([true, false])("warns on intimate image asks, image threats and free game currency (reader %s)", (reader) => {
+    for (const text of ["send me a pic of you in bed, it's our secret", "I've got your pics. Pay or I'll send them to all your friends", "Claim free Robux here before it ends", "Free Nitro giveaway, just log in"]) {
+      expect(run(text, reader)).toBe("check-first");
+    }
+  });
+  it.each([true, false])("leaves ordinary photo asks and game talk alone (reader %s)", (reader) => {
+    for (const text of ["Dad, can you send me some photos from the party?", "Never send nudes to anyone online.", "I bought a new skin in Fortnite"]) {
+      expect(run(text, reader)).not.toBe("check-first");
+    }
+  });
+});

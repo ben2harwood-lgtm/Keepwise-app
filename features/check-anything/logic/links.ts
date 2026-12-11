@@ -23,6 +23,8 @@ export type LinkFinding =
   | "mentioned-brand-elsewhere" // the message names an organisation, the link goes elsewhere
   | "not-encrypted"
   | "unusual-port"
+  | "risky-host-words" // the address itself is built from words scam sites favour ("secure-refund-claim")
+  | "cheap-domain-ending" // an ending that costs pennies and is common on throwaway scam sites
   | "official";
 
 export interface LinkResult {
@@ -185,6 +187,10 @@ export function findLinks(text: string): { start: number; end: number; text: str
   return found;
 }
 
+const RISKY_HOST_WORDS = /(?:^|[.-])(?:verify|verification|secure|security|login|signin|update|account|refund|rebate|claim|redeliver(?:y)?|reschedule|delivery|parcel|track(?:ing)?|payment|billing|unlock|suspend(?:ed)?|confirm|wallet|reward|prize|bonus|giveaway|free|gift|support|helpdesk|recover(?:y)?|fine|penalty|toll)(?=$|[.-]|\d)/i;
+const CHEAP_ENDING = /\.(?:top|xyz|icu|live|shop|click|online|site|info|cyou|buzz|rest|sbs|cfd|monster|lol|vip|win|bond|cc|ws|pw|tk|ml|ga|cf|gq|support|help|life|work|link|club|fun|space|store)$/i;
+const PUBLIC_HOST = /(?:^|\.)(?:gov\.uk|nhs\.uk|police\.uk|parliament\.uk|mod\.uk|sch\.uk|ac\.uk)$/i;
+
 export function checkLink(address: string, messageText = ""): LinkResult | null {
   // Browsers ignore some invisible characters and read "\" as "/" in web addresses, so a link can hide behind
   // them. Read the address as a browser would, and say that it was disguised.
@@ -231,11 +237,19 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
   }
   if (parsed.scheme === "http") findings.push("not-encrypted");
   if (parsed.notes.includes("non-standard-port")) findings.push("unusual-port");
+  // Throwaway scam sites often combine words like "verify", "refund" or "redelivery" in the name, or use
+  // endings that cost pennies to register. Either is worth a check; both together are a warning.
+  const ownSite = official !== null || ownSiteOfNamed || PUBLIC_HOST.test(host);
+  const riskyWords = !ownSite && RISKY_HOST_WORDS.test(host.replace(/\.[^.]+$/, ""));
+  const cheapEnding = !ownSite && CHEAP_ENDING.test(host);
+  if (riskyWords) findings.push("risky-host-words");
+  if (cheapEnding) findings.push("cheap-domain-ending");
 
   const warning = findings.some((f) => f === "brand-name-elsewhere" || f === "brand-lookalike" || f === "user-info"
     || f === "lookalike-characters" || f === "ip-address" || f === "hidden-characters" || f === "unreadable-address")
     // Naming one organisation but linking to a page anyone can make, or to another firm's site, is a warning sign.
-    || (findings.includes("mentioned-brand-elsewhere") && (userHosted || official !== null));
+    || (findings.includes("mentioned-brand-elsewhere") && (userHosted || official !== null))
+    || (findings.includes("risky-host-words") && findings.includes("cheap-domain-ending"));
   let level: LinkLevel;
   if (warning) level = "warning";
   else if (findings.length) level = "check";
