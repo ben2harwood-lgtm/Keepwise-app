@@ -1,0 +1,49 @@
+---
+title: "\"Nudify\" and AI image apps: what to say to your child"
+type: guide
+slug: nudify-apps
+kind: "AI guide"
+area: ai
+summary: "About 10 minutes, talking. Some AI apps turn an ordinary photo into a fake nude. Make sure your child knows that making or sharing one of anyone under 18 is a crime, that it causes real harm, and that they can always tell you."
+ageBands: ["11-12","13-14","15-16","17-18"]
+platforms: ["ai-chatbots"]
+topics: ["ai","images","online-harms","relationships"]
+order: 36
+updatedAt: "2026-12-11"
+sources: ["Childline","Internet Watch Foundation"]
+sourceLinks:
+  - title: "Childline: Report Remove"
+    url: "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/"
+  - title: "Internet Watch Foundation: under-18s reporting faked or manipulated imagery"
+    url: "https://iwf.org.uk/news-media/news/hundreds-of-british-under-18s-reporting-nude-or-sexual-imagery-of-themselves-say-its-faked-or-manipulated/"
+---
+
+"Nudify" apps and some AI image tools can take an ordinary photo, like a school picture or a holiday snap, and make a fake nude from it. They're advertised on social media and passed around in group chats, sometimes as a joke. For the person in the picture, it isn't a joke.
+
+## 1. Say the law plainly
+
+In the UK, any sexual image of someone under 18 is illegal to make, keep or share, and that includes fakes made with AI. It doesn't matter if it was "just a joke" or if it was deleted afterwards. Making a sexually explicit fake of an adult without their consent is also a crime in England and Wales.
+
+Say this calmly, as a fact, not a threat. Children who know the line are more likely to stay away from it, and to tell you when others cross it.
+
+## 2. Talk about the person in the picture
+
+Ask: "How would it feel if someone did this with your photo?" A fake can be copied, shared and used to bully or blackmail. The harm is real even though the picture isn't.
+
+## 3. Agree what to do if it comes up
+
+- If someone sends a fake image, **don't forward it**, not even to show a friend. Come and tell us.
+- If someone asks your child to use one of these apps, or to send a photo of a classmate, they can say no and come to us.
+- If your child has already made or shared one, tell them you'd rather know. You'll work out the next step together.
+
+## 4. Settings that help
+
+Approve new apps before they're installed, using Screen Time, Family Link or Family Safety. Many of these tools are websites, so your [broadband router](/guides/broadband-router) filter helps too. Settings won't catch every app, so the conversation matters most.
+
+## What this does and doesn't do
+
+Talking about it in advance doesn't stop someone else using a photo of your child. It does mean your child knows it isn't their fault, and that they can come to you.
+
+## If something has already happened
+
+If a fake image of your child exists, see [when someone makes a fake picture of your child](/guides/deepfake-of-your-child), or go to the [emergency signpost](/emergency).

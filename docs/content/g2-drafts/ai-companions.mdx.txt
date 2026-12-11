@@ -1,0 +1,62 @@
+---
+title: "AI companion apps: what to know and what to talk about"
+type: guide
+slug: ai-companions
+kind: "AI guide"
+area: ai
+summary: "About 15 minutes, mostly talking. Companion apps are built to feel like a friend. Know which ones aren't for under-18s, ask what your child gets from them, and agree what to do if a chat turns uncomfortable."
+ageBands: ["11-12","13-14","15-16","17-18"]
+platforms: ["ai-chatbots"]
+topics: ["ai","chatbots","wellbeing","relationships"]
+order: 35
+updatedAt: "2026-12-11"
+sources: ["Meta","UK government"]
+sourceLinks:
+  - title: "TechCrunch, January 2026: Meta pauses teen access to AI characters"
+    url: "https://techcrunch.com/2026/01/23/meta-pauses-teen-access-to-ai-characters-ahead-of-new-version/"
+  - title: "Childline: worried about something online"
+    url: "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/"
+---
+
+A companion app is an AI that plays a character: a friend, a partner, a hero from a game. It remembers what your child tells it, replies at any hour, and is built to keep the conversation going. That is what makes it feel close, and why it's worth talking about.
+
+## 1. Know the age rules
+
+Many companion apps are for 18 and over, and some of the biggest have stopped under-18s chatting freely with characters. In the UK the government has announced plans to bar under-18s from chatbots that mainly offer romantic or sexual role-play. That isn't law yet, and smaller apps don't always check ages. So don't rely on the app's rules alone.
+
+## 2. Ask before you judge
+
+Start with curiosity. Some questions that open a conversation:
+
+- "Which characters do you talk to? What are they like?"
+- "What's good about talking to it?"
+- "Has it ever said something that felt odd, or that you didn't want to hear?"
+
+Children often use companions when they're lonely, bored or practising how to talk about something hard. Those are real needs, and a ban without a conversation can push the chat out of sight.
+
+## 3. Explain how it works
+
+Talk together about these points:
+
+- **It's built to keep you chatting.** It agrees, flatters and asks you to come back. That's design, not friendship.
+- **It isn't private.** What's typed can be kept and read by the company.
+- **It can't care about you.** It can't notice if you're upset, or tell anyone if you need help.
+- **It can be wrong, or unkind.** If it says something hurtful or sexual, that's the app failing, not your child.
+
+## 4. Agree three family rules
+
+- No full names, addresses, school, photos or secrets go into any AI.
+- If a chat turns romantic, sexual, or asks you to keep a secret, you stop and come and tell us. You won't be in trouble.
+- Real people come first: if you're worried or low, you talk to a person.
+
+## 5. Settings that help
+
+Remove companion apps that are 18+, and use Screen Time, Family Link or Family Safety to approve new apps: see [AI chatbots](/guides/ai-chatbots) and [other AI apps](/guides/other-ai-apps). In ChatGPT, linked parental controls let you turn off memory and voice.
+
+## What this does and doesn't do
+
+Rules and settings cover the apps you know about. The conversation is what helps your child spot a chat that's going wrong, wherever it happens.
+
+## If something has already happened
+
+If a chat has upset your child, asked for pictures, or talked about self-harm, go to the [emergency signpost](/emergency). Childline (0800 1111) is there for children to talk to someone, any time.

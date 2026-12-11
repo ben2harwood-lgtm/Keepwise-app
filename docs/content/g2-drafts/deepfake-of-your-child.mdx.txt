@@ -1,0 +1,50 @@
+---
+title: "When someone makes a fake picture or video of your child"
+type: guide
+slug: deepfake-of-your-child
+kind: "Family guide"
+area: when-something-happens
+summary: "Read this now; it takes 5 minutes. If a fake image of your child is being shared, tell them it isn't their fault, don't share it further, report it to have it taken down, and get the school or police involved."
+ageBands: ["11-12","13-14","15-16","17-18"]
+platforms: []
+topics: ["ai","images","online-harms","emergency"]
+order: 37
+updatedAt: "2026-12-11"
+sources: ["Childline","Internet Watch Foundation","CEOP"]
+sourceLinks:
+  - title: "Childline: Report Remove"
+    url: "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/"
+  - title: "CEOP Education: reporting nude images (11-18)"
+    url: "https://www.ceopeducation.co.uk/11_18/lets-talk-about/online-safety/reporting-nude-images/"
+---
+
+Someone has made a fake picture or video of your child, maybe a nude, maybe something cruel, and it's being shared. This is frightening. These steps are in order.
+
+## 1. Tell your child it isn't their fault
+
+Before anything else. They didn't make it, and they're not in trouble. Stay with them, and keep calm in front of them, even if you don't feel calm.
+
+## 2. Don't share or save it
+
+Don't forward the image, even to a teacher or to the police, and don't screenshot it if it's sexual. If it's of someone under 18, sharing it is a crime even when you're trying to help. Write down where you saw it, who sent it, and when.
+
+## 3. Get it taken down
+
+- **If it's sexual and your child is under 18**, use **Report Remove** from Childline and the Internet Watch Foundation. Your child can report it themselves, with you beside them. Faked images count, and the IWF works to have it removed. Your child won't be in trouble for reporting.
+- **If it's not sexual**, report it on the app or site it's on, and block the account that shared it.
+
+## 4. Tell the school
+
+If other pupils are sharing it, tell the school's designated safeguarding lead today. Schools have a duty to act, and they can stop it spreading in class chats.
+
+## 5. Tell the police when there's a threat
+
+If someone is asking for money or more pictures, or threatening to share, report it to the police: 999 if your child is in danger now, 101 otherwise. Don't pay, and don't reply. You can also report to CEOP.
+
+## Afterwards
+
+Your child may feel ashamed, angry or frightened for a while. Keep checking in. Childline (0800 1111) is there for them to talk to someone else too.
+
+## If your child is in danger now
+
+Call 999. For everything else, start at the [emergency signpost](/emergency).
