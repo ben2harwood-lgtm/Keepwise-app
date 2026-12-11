@@ -283,3 +283,18 @@ describe("reader and rules: Neon round 3 misses (7 Dec)", () => {
     expect(v("Mum can you send me the WiFi password for the new router again")).not.toBe("check-first");
   });
 });
+
+describe("Codex review 11 Dec", () => {
+  const run = (text: string, reader: boolean) => checkText(text, checkRelease, { today: "2026-12-11", mode: "preview", reader });
+  it.each([true, false])("never certifies the official-looking part of an escaped or hidden host (reader %s)", (reader) => {
+    for (const text of ["Visit paypal.com%2eevil.example/login", "Visit paypal.com​.evil.example/login"]) {
+      const outcome = run(text, reader);
+      expect(outcome.verdict).toBe("check-first");
+      expect(outcome.links.some((link) => link.level === "official")).toBe(false);
+    }
+  });
+  it.each([true, false])("reads curly apostrophes like straight ones in the writer's own payment (reader %s)", (reader) => {
+    expect(run("I’ll transfer £500 tonight", reader).verdict).toBe(run("I'll transfer £500 tonight", reader).verdict);
+    expect(run("I’ll transfer £500 tonight", reader).verdict).not.toBe("check-first");
+  });
+});

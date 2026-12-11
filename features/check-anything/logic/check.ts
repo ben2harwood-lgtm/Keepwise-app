@@ -79,7 +79,7 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const incomplete = (textFailed && !onlyLinks) || linkCheck.truncated;
   // "I'll transfer the money tomorrow" is the writer acting, not asking.
   // A WiFi password or door code between family ("tell me your password for the wifi") is not a security code.
-  const requests = (presented?.requests ?? []).filter((request) => !SELF_SUBJECT.test(text.slice(Math.max(0, request.start - 30), request.start))
+  const requests = (presented?.requests ?? []).filter((request) => !SELF_SUBJECT.test(text.slice(Math.max(0, request.start - 30), request.start).replace(/[‘’ʼ]/g, "'"))
     && !new RegExp(EVERYDAY_CODE.source, "i").test(text.slice(Math.max(0, request.start - 10), request.end + 25))
     // "Share your screen in the meeting so we can see the slides" is a work call, not remote access.
     && !(/screen/i.test(text.slice(request.start, request.end)) && meetingShare(sentenceAround(text, request.start))));
