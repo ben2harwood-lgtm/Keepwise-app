@@ -113,3 +113,14 @@ node scripts/icons.mjs           # redraw icons and splash from the KeepWise mar
 CI (`.github/workflows/mobile.yml`) runs the tests, builds a debug APK (downloadable from the run for testing on an
 Android phone) and an unsigned iPhone simulator build with Xcode 26 on GitHub's free macOS runner. Signed builds and
 store uploads: `docs/mobile/RELEASE.md`.
+
+Native unit tests (CI runs both; free runners, no emulator needed):
+
+- Android: `cd mobile/android && ./gradlew testDebugUnitTest`. Plain JUnit for the pure rules (ShareImage, ShareLink,
+  StoreRules, PendingShare) and Robolectric for the picture reader (ShareReader: stalled or cancelled providers, the
+  40 MB cap, shrinking to 2,000 px, EXIF turning). Robolectric runs real Android classes on the JVM, so these cover
+  what instrumented tests would without paying for an emulator.
+- iPhone: the `AppTests` scheme (`xcodebuild -scheme AppTests test` on a simulator). ShareDelivery (who gets a shared
+  picture, when, once), CheckerPage and ShareLink, the share inboxes and requests (a temporary folder stands in for
+  the app group via `ShareStore.directoryOverride`), and shrinking in pixels. `scripts/add-app-tests.rb` made the
+  target; add new test files to it in Xcode or re-create it.

@@ -62,4 +62,5 @@ follow-up PR once the accounts exist, and needs Ben's OK because it holds signin
 - [ ] Reminder fires (set the phone clock forward) and opens the household plan
 - [ ] Airplane mode: home and emergency pages work, links say "You're offline"
 - [ ] `npm test` green; offline page matches `app/emergency/page.tsx`
+- [ ] Native unit tests green in CI (Android JUnit + Robolectric, iPhone AppTests)
 - [ ] Screenshots: 6.9" iPhone and 13" iPad (iOS); phone + 7"/10" tablet (Play)

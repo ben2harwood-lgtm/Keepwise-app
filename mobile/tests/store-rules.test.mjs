@@ -120,23 +120,31 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   assert.match(java, /MAX_SIDE = 2000/);
   assert.match(inbox, /maxSide: CGFloat = 2000/);
   // The picture is only ever handed to the checker page on our own site, and dropped after any other page load.
-  assert.match(main, /String script = takePendingImage\(\);\s*if \(script != null && ShareImage\.isCheckerPage\(view\.getUrl\(\), [^)]*\), true\)\)/);
-  assert.match(bridge, /guard let script = self\.takePendingImage\(\) else \{[\s\S]{0,200}loadHomeNote\(webView, "share-failed"\)[\s\S]{0,300}guard let site = self\.site, CheckerPage\.matches\(webView\.url, site: site, needFragment: true\)/);
+  // (The rules themselves are unit-tested: PendingShareTest.java and AppTests/ShareDeliveryTests.swift.)
+  const pendingJava = read("android/app/src/main/java/uk/keepwise/app/PendingShare.java");
+  assert.match(pendingJava, /ShareImage\.isCheckerPage\(url, site, true\)/);
+  assert.match(main, /switch \(pending\.pageFinished\(view\.getUrl\(\), getString\(R\.string\.keepwise_site\), SystemClock\.elapsedRealtime\(\)\)\) \{\s*case DELIVER: view\.evaluateJavascript\(pending\.deliveredScript\(\), null\)/);
+  assert.match(bridge, /switch self\.delivery\.pageFinished\(url: webView\.url, site: site, newestRequest: ShareRequest\.current\(\)\?\.id, now: Date\(\)\) \{\s*case \.deliver\(let script\): webView\.evaluateJavaScript\(script/);
+  assert.match(bridge, /guard CheckerPage\.matches\(url, site: site, needFragment: true\) else \{ return \.dropped \}/);
   // A picture that misses its deadline is reported, not dropped silently.
-  assert.match(main, /else if \(waiting && script == null\) \{[\s\S]{0,150}showHomeNote\("share-failed"\)/);
+  assert.match(main, /case FAILED: showHomeNote\("share-failed"\)/);
+  assert.match(bridge, /case \.failed: self\.loadHomeNote\(webView, "share-failed"\)/);
   assert.match(main, /public void onResume\(\) \{[\s\S]{0,300}showHomeNote\("share-failed"\)/);
   // iOS: the deadline runs from when the picture was shared, and old pictures aren't picked up at all.
-  assert.match(bridge, /newest\.at\.addingTimeInterval\(SharedImageInbox\.maxAge\)/);
+  assert.match(bridge, /ShareDelivery\.deadline\(requestStarted: newest\.at, now: Date\(\)\)/);
+  assert.match(bridge, /requestStarted\.addingTimeInterval\(SharedImageInbox\.maxAge\)/);
   // iOS: every saved share carries the request that produced it, and only the newest request's share is taken or
   // delivered, including on the page-load path.
   assert.match(inbox, /try \(tag \+ jpeg\)\.write\(to: url, options: \[\.atomic, \.completeFileProtection\]\)/);
   assert.match(bridge, /guard let newest = ShareRequest\.current\(\), newest\.id == request else \{ return \}/);
-  assert.match(bridge, /guard let request = self\.pendingRequestTaken, ShareRequest\.current\(\)\?\.id == request else \{ return \}/);
+  assert.match(bridge, /guard let owner, owner == newestRequest else \{ return \.dropped \}/);
   assert.match(bridge, /guard ShareRequest\.current\(\)\?\.id == shared\.request else \{ return \}/);
   // An unusable (too old) picture is reported, not dropped silently.
   assert.match(bridge, /case \.unusable\?:[\s\S]{0,120}loadHomeNote\(webView, "share-failed"\)/);
   // Android: the stall timer starts before the provider is asked, and the open itself can be cancelled.
-  assert.match(main, /shareTimer\.schedule\(cancel::cancel[\s\S]{0,200}openAssetFileDescriptor\(uri, "r", cancel\)/);
+  const reader = read("android/app/src/main/java/uk/keepwise/app/ShareReader.java");
+  assert.match(reader, /timer\.schedule\(cancel::cancel[\s\S]{0,120}opener\.open\(cancel\)/);
+  assert.match(main, /openAssetFileDescriptor\(uri, "r", signal\)/);
   // The home box doesn't cut a long paste itself (logic.js cuts it and adds &cut=1).
   assert.doesNotMatch(read("www/index.html"), /<textarea[^>]*maxlength/);
   assert.match(inbox, /static let maxAge: TimeInterval = 2 \* 60/);
@@ -144,19 +152,19 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   assert.equal((read("ios/App/CheckThis/ShareViewController.swift").match(/guard ShareRequest\.isCurrent\(request\) else/g) || []).length, 2);
   // Android: a stalled provider is cut off, and at most three reads run at once.
   assert.match(main, /new ThreadPoolExecutor\(0, 3, /);
-  assert.match(main, /cancel\.setOnCancelListener\(\(\) -> \{[\s\S]{0,120}in\.close\(\)/);
+  assert.match(reader, /cancel\.setOnCancelListener\(\(\) -> \{[\s\S]{0,120}in\.close\(\)/);
   // A waiting picture has a deadline from when it was shared, and is dropped (not delivered) once it passes,
   // including when the app comes back from the background.
-  assert.match(main, /boolean inTime = SystemClock\.elapsedRealtime\(\) <= pendingImageExpires;/);
-  assert.match(main, /public void onResume\(\) \{[\s\S]{0,300}takePendingImage\(\)/);
-  assert.match(bridge, /let inTime = Date\(\) <= pendingImageExpires/);
-  assert.match(bridge, /func openPendingShare\(\) \{[\s\S]{0,400}Date\(\) > pendingImageExpires \{\s*_ = takePendingImage\(\)\s*loadHomeNote\(webView, "share-failed"\)/);
+  assert.match(pendingJava, /if \(now > deadline\) return Outcome\.FAILED;/);
+  assert.match(main, /public void onResume\(\) \{[\s\S]{0,300}pending\.resumed\(SystemClock\.elapsedRealtime\(\)\) == PendingShare\.Outcome\.FAILED/);
+  assert.match(bridge, /if now > deadline \{ return \.failed \}/);
+  assert.match(bridge, /func openPendingShare\(\) \{[\s\S]{0,400}if delivery\.resumed\(now: Date\(\)\) == \.failed \{ loadHomeNote\(webView, "share-failed"\) \}/);
   // Android: user-qualified authorities refused, and our own provider refused by owner, not by name.
   assert.match(main, /ownsProvider\(stream\.getAuthority\(\)\)/);
   assert.match(main, /resolveContentProvider\(authority, 0\)[\s\S]{0,80}getPackageName\(\)\.equals\(info\.packageName\)/);
   // Android reads the picture once, capped, so what was measured is what is decoded.
-  assert.match(main, /decodeByteArray\(input, 0, input\.length, bounds\)/);
-  assert.doesNotMatch(main, /decodeStream\(/);
+  assert.match(reader, /decodeByteArray\(input, 0, input\.length, bounds\)/);
+  assert.doesNotMatch(reader + main, /decodeStream\(/);
   // iOS: a new share request clears anything an earlier one left, before it can fail.
   const ext = read("ios/App/CheckThis/ShareViewController.swift");
   assert.match(ext, /private func handOver\(\) async \{[\s\S]{0,300}SharedImageInbox\.discard\(\)\s*SharedInbox\.discard\(\)\s*let request = ShareRequest\.begin\(\)/);
@@ -171,7 +179,7 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   assert.match(main, /ShareImage\.isReadableUri\(/);
   assert.match(main, /shareRead = shareWorker\.submit\(/);
   assert.match(main, /if \(shareRead != null\) shareRead\.cancel\(true\);/);
-  assert.match(main, /TAG_ORIENTATION/);
+  assert.match(reader, /TAG_ORIENTATION/);
   assert.match(read("ios/App/CheckThis/Info.plist"), /NSExtensionActivationSupportsImageWithMaxCount/);
   assert.match(read("ios/App/CheckThis/ShareViewController.swift"), /loadFileRepresentation\(forTypeIdentifier: UTType\.image\.identifier\)/);
   assert.doesNotMatch(read("ios/App/CheckThis/ShareViewController.swift"), /pngData\(\)/);
@@ -192,4 +200,16 @@ test("until the checker is live on the release site, shares and the home check s
   const gate = ext.indexOf('forInfoDictionaryKey: "KWCheckerLive"');
   assert.ok(gate > 0 && gate < ext.indexOf("await sharedImage()") && gate < ext.indexOf("await sharedText()"));
   assert.match(read("www/index.html"), /id="checker-soon-note"/);
+});
+
+test("native unit tests are wired into the projects and CI", () => {
+  const pbx = read("ios/App/App.xcodeproj/project.pbxproj");
+  assert.match(pbx, /TEST_HOST = "\$\(BUILT_PRODUCTS_DIR\)\/App\.app\/\$\(BUNDLE_EXECUTABLE_FOLDER_PATH\)\/App"/);
+  for (const f of ["ShareDeliveryTests.swift", "SharedInboxTests.swift"]) assert.match(pbx, new RegExp(f.replace(".", "\\.") + " in Sources"));
+  assert.match(read("ios/App/App.xcodeproj/xcshareddata/xcschemes/AppTests.xcscheme"), /AppTests\.xctest/);
+  assert.match(read("ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme"), /App\.app/);
+  assert.match(read("android/app/build.gradle"), /testImplementation "org\.robolectric:robolectric:/);
+  const ci = read("../.github/workflows/mobile.yml");
+  assert.match(ci, /-scheme AppTests[\s\S]{0,200} test /);
+  assert.match(ci, /testDebugUnitTest/);
 });

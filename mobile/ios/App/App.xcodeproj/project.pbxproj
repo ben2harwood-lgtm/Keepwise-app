@@ -18,14 +18,24 @@
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
 		51FD6EC9D3E4A635B1D84F71 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 42C7EC4C2961136F038B394C /* Foundation.framework */; };
+		57B06DA9EAAA1ED7A8AFC867 /* ShareDeliveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D7461F7D63871A921ADD0C /* ShareDeliveryTests.swift */; };
 		6CE6E5563C2B5DE5B02701D5 /* KeepWiseBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 013E0ABDFFA30AC93EEF302F /* KeepWiseBridge.swift */; };
+		75027DDDCD81F072ED454339 /* SharedInboxTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BB1CDCA2826D72F8508D252 /* SharedInboxTests.swift */; };
 		824A5EDD2E7D2FCDE9C43B0A /* CheckThis.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E80D2F009C4AA26F828CE955 /* CheckThis.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		9575E845302683A8004C1ED7 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E844302683A6004C1ED7 /* App.swift */; };
 		9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E846302683BC004C1ED7 /* CapacitorView.swift */; };
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
+		F821287056E08C19348E6441 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 42C7EC4C2961136F038B394C /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		41D291560A6BB33D4D29D1E9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 504EC3031FED79650016851F;
+			remoteInfo = App;
+		};
 		F1C30C0C0F7317ECDBDA5637 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
@@ -52,6 +62,7 @@
 /* Begin PBXFileReference section */
 		013E0ABDFFA30AC93EEF302F /* KeepWiseBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeepWiseBridge.swift; sourceTree = "<group>"; };
 		027D96B9760A8CE59FD02446 /* App.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		1BB1CDCA2826D72F8508D252 /* SharedInboxTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharedInboxTests.swift; sourceTree = "<group>"; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
 		42C7EC4C2961136F038B394C /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
@@ -67,11 +78,21 @@
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		9BBD75D94572C5D630B2270A /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		BDB1F419A8FE0D5533063977 /* SharedInbox.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharedInbox.swift; sourceTree = "<group>"; };
+		D73CF7210434780FF1DB1BB3 /* AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E5D7461F7D63871A921ADD0C /* ShareDeliveryTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareDeliveryTests.swift; sourceTree = "<group>"; };
 		E80D2F009C4AA26F828CE955 /* CheckThis.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CheckThis.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F37FA5EBD003D7D3904753D7 /* CheckThis.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = CheckThis.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		19B92567D1B54AAC5FB855DC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F821287056E08C19348E6441 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		504EC3011FED79650016851F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -103,6 +124,16 @@
 			path = CheckThis;
 			sourceTree = "<group>";
 		};
+		0FEA842974D301B2014A3AFF /* AppTests */ = {
+			isa = PBXGroup;
+			children = (
+				E5D7461F7D63871A921ADD0C /* ShareDeliveryTests.swift */,
+				1BB1CDCA2826D72F8508D252 /* SharedInboxTests.swift */,
+			);
+			name = AppTests;
+			path = AppTests;
+			sourceTree = "<group>";
+		};
 		4CD6BDE5A2A8A515F73049EA /* iOS */ = {
 			isa = PBXGroup;
 			children = (
@@ -118,6 +149,7 @@
 				504EC3051FED79650016851F /* Products */,
 				75F3EDA020A1384F34CA65FD /* Frameworks */,
 				02CCE991830A7E5AA7C17DAF /* CheckThis */,
+				0FEA842974D301B2014A3AFF /* AppTests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -126,6 +158,7 @@
 			children = (
 				504EC3041FED79650016851F /* App.app */,
 				E80D2F009C4AA26F828CE955 /* CheckThis.appex */,
+				D73CF7210434780FF1DB1BB3 /* AppTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -182,6 +215,24 @@
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
 		};
+		5BFC360392F33379E80BD863 /* AppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4784D6D25E4DAACA1B03C356 /* Build configuration list for PBXNativeTarget "AppTests" */;
+			buildPhases = (
+				954578C97501A08271FC82CC /* Sources */,
+				19B92567D1B54AAC5FB855DC /* Frameworks */,
+				0EA58DB936FF9D33BCB7E8EA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6A27EC4B1A97842516390C1D /* PBXTargetDependency */,
+			);
+			name = AppTests;
+			productName = AppTests;
+			productReference = D73CF7210434780FF1DB1BB3 /* AppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		A318BB46C39907BCF2264583 /* CheckThis */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 9AAF928F021B4DB17332BE47 /* Build configuration list for PBXNativeTarget "CheckThis" */;
@@ -233,11 +284,19 @@
 			targets = (
 				504EC3031FED79650016851F /* App */,
 				A318BB46C39907BCF2264583 /* CheckThis */,
+				5BFC360392F33379E80BD863 /* AppTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		0EA58DB936FF9D33BCB7E8EA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		453EA9342813B8A9799D9B5D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -273,6 +332,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		954578C97501A08271FC82CC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				57B06DA9EAAA1ED7A8AFC867 /* ShareDeliveryTests.swift in Sources */,
+				75027DDDCD81F072ED454339 /* SharedInboxTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C7987ED7837C4A48B9607535 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -285,6 +353,12 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		6A27EC4B1A97842516390C1D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = App;
+			target = 504EC3031FED79650016851F /* App */;
+			targetProxy = 41D291560A6BB33D4D29D1E9 /* PBXContainerItemProxy */;
+		};
 		7B8B6A47D7900FA29A85F946 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = CheckThis;
@@ -305,6 +379,25 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		3617C3E4B79EF0162D0C9A03 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.keepwise.app.AppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/App";
+			};
+			name = Debug;
+		};
 		504EC3141FED79650016851F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -458,6 +551,26 @@
 			};
 			name = Release;
 		};
+		9306F1B587E65C5D89C49AA5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.keepwise.app.AppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/App";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		C01672D9FC1F58B0B81014BC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -512,6 +625,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		4784D6D25E4DAACA1B03C356 /* Build configuration list for PBXNativeTarget "AppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9306F1B587E65C5D89C49AA5 /* Release */,
+				3617C3E4B79EF0162D0C9A03 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		504EC2FF1FED79650016851F /* Build configuration list for PBXProject "App" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
