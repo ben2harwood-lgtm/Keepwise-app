@@ -33,7 +33,8 @@ export function useSharingHere(enabled: boolean): Here {
       loadDevice().then((me) => { if (live) setHere({ shared: !!me, viewer: me?.key ? me.viewer : null, loaded: true }); })
         .catch(() => { if (live) setHere({ shared: false, viewer: null, loaded: true, unknown: true }); });
     };
-    const visible = () => { if (document.visibilityState === "visible") load(); };
+    // Back in the tab: the answer may have changed in another tab, so it is unknown until read again.
+    const visible = () => { if (document.visibilityState === "visible") { setHere((h) => ({ ...h, loaded: false })); load(); } };
     load(); window.addEventListener(VIEWER_EVENT, load); document.addEventListener("visibilitychange", visible);
     return () => { live = false; window.removeEventListener(VIEWER_EVENT, load); document.removeEventListener("visibilitychange", visible); };
   }, [enabled]);

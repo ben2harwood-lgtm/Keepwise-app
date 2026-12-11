@@ -188,6 +188,37 @@ describe("the final erase check waits for events that would stop it", () => {
     expect(await rows("select 1 from kws_cover_seen where user_id = $1", [j.id])).toHaveLength(0);
   });
 
+  it("a cover note in flight never leaves a row behind for an account deleted meanwhile", async () => {
+    const a = await adult(900, 1); const j = await adult(900, 1);
+    await member(a.id, ago(30), ahead(300));
+    const hid = await household(a.id, j.id);
+    const noter = await connect();
+    try {
+      await noter.query("begin");
+      await noter.query("select kws_note_cover_in($1)", [hid]); // holds the shared cover locks, row for j written
+      let done = false;
+      const deleting = stack.sql("delete from users where id = $1", [j.id]).finally(() => { done = true; });
+      await settle();
+      expect(done).toBe(false); // the deletion waits for the note
+      await noter.query("commit");
+      await deleting;
+      expect(await rows("select 1 from kws_cover_seen where user_id = $1", [j.id])).toHaveLength(0);
+    } finally { await noter.end(); }
+  });
+
+  it("a co-member's one-off payment made after the job's cutoff still stops the erasure", async () => {
+    const payer = await adult(1500, 1); const joiner = await adult(1500, 800);
+    await household(payer.id, joiner.id);
+    const cutoff = new Date(Date.now() - 120e3).toISOString();
+    expect((await rows<{ user_id: string }>("select * from kws_lapsed_members($1::timestamptz, 500)", [cutoff])).map(r => r.user_id)).toContain(joiner.id);
+    await rows(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id, paid_at, payment_id)
+      select id, auth_subject, 'system', 'price_madeup', 7900, now() - interval '30 seconds', now() - interval '30 seconds' + interval '1 year', $2,
+        now() - interval '30 seconds', $3 from users where id = $1`, [payer.id, id("cs_test"), id("pi")]);
+    await expect(stack.sql("select kws_erase_lapsed($1::uuid, $2, $3::timestamptz, '[]'::jsonb)", [joiner.subject, digest(), cutoff]))
+      .rejects.toThrow(/not_lapsed/);
+    expect(await rows("select 1 from users where id = $1", [joiner.id])).toHaveLength(1);
+  });
+
   it("a sign-in in flight: erasure waits, then sees it and refuses", async () => {
     const idle = await adult(900, 760);
     expect(await listed()).toContain(idle.id);

@@ -131,8 +131,10 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
 
   /** Look only. Never sends this browser's edits. */
   const look = useCallback(async () => {
-    const me = await loadDevice().catch(() => undefined);
-    setEnrolled(!!me);
+    // A failed read is not "not sharing": keep the Stop panel (its "Leave on all my browsers" is account-wide).
+    let unreadable = false;
+    const me = await loadDevice().catch(() => { unreadable = true; return undefined; });
+    setEnrolled(!!me || unreadable);
     if (!signedIn) { setStatus(me ? null : { kind: "off" }); return; }
     try { setStatus(await peekNow()); } catch (error) { setMessage(say(error)); setStatus(null); }
   }, [signedIn]);

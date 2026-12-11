@@ -69,7 +69,9 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
         : "Nothing was cleared, and this browser still shares the plan: its keys couldn’t be deleted and the household list couldn’t be reached, so it may still read and send changes. Close other KeepWise tabs and try again, or use “Leave shared households” on your account page.");
       return;
     }
-    const what = result.plan === "cleared" ? "Cleared from this browser, and this browser stopped sharing the plan." : "This browser stopped sharing the plan.";
+    const what = result.plan === "cleared" ? "Cleared from this browser, and this browser stopped sharing the plan."
+      : result.plan === "failed" ? "This browser stopped sharing the plan, but the map couldn’t be removed from it and can still be read here. Use Clear the map again, or clear this site’s data in your browser."
+      : "This browser stopped sharing the plan.";
     if (result.server === "done") { setUnlisted(null); setCleared(`${what} Other adults keep their copy.`); return; }
     // Said plainly, as on the Sharing page: the keys are gone, but the household list still shows this browser.
     setUnlisted(result.device ?? null);
@@ -84,7 +86,13 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
   return <div className={styles.root} data-household>
     {/* Until this browser's record is read, the first question shows (most visitors start there), so the page
         paints its main content at once (LCP) and nothing below moves when it loads (CLS). */}
-    {ready && map ? <ViewerProvider viewer={viewer} flags={{ syncOn, shared, pausedHere, unknownHere, corrections }}>
+    {ready && map && unknownHere ? <section className={styles.glass} aria-labelledby="checking-here" aria-busy={!loaded}>
+        {/* Who "you" are on a shared map, and whether edits are sent, depend on this browser's sharing record:
+            nothing is shown to edit until it is read. */}
+        <h2 id="checking-here" className={styles.h2}>{loaded ? "We couldn’t open this browser’s sharing details" : "Checking this browser’s sharing…"}</h2>
+        {loaded && <p>Your household is still here, but it can’t be shown or changed until we know whether this browser shares it, and as which person. Reload to try again, or open <a href="/library/household/sharing">Sharing</a>.</p>}
+      </section>
+      : ready && map ? <ViewerProvider viewer={viewer} flags={{ syncOn, shared, pausedHere, unknownHere, corrections }}>
       <MapHome map={map} today={todayLocal()} justMade={justMade} save={save} clear={clear} />
     </ViewerProvider>
       : ready && (shared || pausedHere || (unknownHere && loaded)) ? <section className={styles.glass} aria-labelledby="cleared-here">

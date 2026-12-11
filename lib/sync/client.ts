@@ -95,7 +95,8 @@ let stops = 0;
  * which would otherwise be merged as edits and could remove people for every adult. Doesn't create the database.
  */
 export async function isSharingHere(): Promise<boolean> {
-  if (typeof indexedDB === "undefined") return false;
+  // No storage API here: we can't tell whether this browser once joined, so that is "unknown" (an error), not "no".
+  if (typeof indexedDB === "undefined") throw new Error("sync_unreadable");
   if (typeof indexedDB.databases === "function") {
     const dbs = await indexedDB.databases().catch(() => null);
     if (dbs && !dbs.some(({ name }) => name === DB)) return false;
