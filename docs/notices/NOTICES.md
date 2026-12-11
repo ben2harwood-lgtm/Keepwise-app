@@ -67,6 +67,12 @@ the `users` row and both tables cascade.
    - `NOTICES_SENDER=resend`
    - `NOTICES_FROM=KeepWise <hello@keepwise.uk>` and `NOTICES_REPLY_TO=hello@keepwise.uk`
    - `RESEND_API_KEY` (secret)
+   - `RESEND_WEBHOOK_SECRET` (secret, `whsec_...`): in Resend, add a webhook to
+     `https://keepwise.uk/api/notices/events` for the events `email.delivered` and `email.bounced`, and copy
+     its signing secret here. Required: without it the sender stays off, because a notice counts as given
+     only when Resend reports it delivered. Delivery opens a new member's library (with the purchase
+     confirmation) and starts their 14 days to cancel; a bounce sends the notice again; an email accepted
+     but not reported delivered within 24 hours is sent again.
    - `NOTICES_TOKEN_SECRET` (secret, 32+ random characters; signs the unsubscribe links. Changing it breaks
      links already sent)
    - `NOTICES_JOB_SECRET` (secret, 32+ random characters)

@@ -8,6 +8,8 @@
  *   NOTICES_FROM     e.g. "KeepWise <hello@keepwise.uk>"  (the address must be on a domain verified with the provider)
  *   NOTICES_REPLY_TO optional reply address
  *   RESEND_API_KEY   the provider key (resend only)
+ *   RESEND_WEBHOOK_SECRET  the signing secret of the provider's delivery webhook (resend only, "whsec_...").
+ *                    Required: a notice counts as given only once the provider reports it delivered.
  *   NOTICES_OUTBOX   folder for outbox files (outbox only; default .local-stack/notices-outbox)
  */
 export interface EmailMessage {
@@ -20,7 +22,8 @@ export interface EmailMessage {
   /** Our ledger id: the provider uses it so a retried request never sends twice. */
   idempotencyKey: string;
 }
-export interface SendResult { id: string }
+/** The provider's id for the email. delivered: true only when handing it over is delivery (the outbox). */
+export interface SendResult { id: string; delivered?: boolean }
 export interface EmailSender {
   readonly name: "resend" | "outbox";
   send(message: EmailMessage): Promise<SendResult>;
@@ -33,6 +36,7 @@ export class SendFailed extends Error {
 
 const FROM = /^[^<>\r\n]{0,80}<[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}>$|^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i;
 const HEADER_SAFE = /^[\x20-\x7e]*$/;
+export const WEBHOOK_SECRET = /^whsec_[A-Za-z0-9+/]{20,}={0,2}$/;
 
 /** Plain address from "Name <a@b>" or "a@b". */
 export function bareAddress(from: string): string {
@@ -41,7 +45,7 @@ export function bareAddress(from: string): string {
 }
 
 export function senderSettings(env: Record<string, string | undefined> = process.env):
-  { kind: "resend"; from: string; replyTo?: string; apiKey: string } | { kind: "outbox"; from: string; replyTo?: string; dir: string } | null {
+  { kind: "resend"; from: string; replyTo?: string; apiKey: string; webhookSecret: string } | { kind: "outbox"; from: string; replyTo?: string; dir: string } | null {
   const kind = env.NOTICES_SENDER?.trim();
   const from = env.NOTICES_FROM?.trim() ?? "";
   const replyTo = env.NOTICES_REPLY_TO?.trim() || undefined;
@@ -49,7 +53,10 @@ export function senderSettings(env: Record<string, string | undefined> = process
   if (replyTo && !/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i.test(replyTo)) return null;
   if (kind === "resend") {
     const apiKey = env.RESEND_API_KEY?.trim() ?? "";
-    return /^re_[A-Za-z0-9_]{8,}$/.test(apiKey) ? { kind, from, replyTo, apiKey } : null;
+    // Without delivery events nothing could ever count as delivered, so the sender stays off.
+    const webhookSecret = env.RESEND_WEBHOOK_SECRET?.trim() ?? "";
+    return /^re_[A-Za-z0-9_]{8,}$/.test(apiKey) && WEBHOOK_SECRET.test(webhookSecret)
+      ? { kind, from, replyTo, apiKey, webhookSecret } : null;
   }
   // Files on disk are for a developer's machine only.
   if (kind === "outbox" && env.NODE_ENV !== "production") {
@@ -103,7 +110,7 @@ export function outboxSender(settings: { from: string; dir: string }): EmailSend
       const id = `outbox_${message.idempotencyKey.replace(/[^A-Za-z0-9_-]/g, "")}`;
       await writeFile(path.join(settings.dir, `${new Date().toISOString().replace(/[:.]/g, "-")}-${id}.json`),
         JSON.stringify({ from: settings.from, ...message }, null, 2), "utf8");
-      return { id };
+      return { id, delivered: true };
     },
   };
 }

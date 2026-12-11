@@ -119,6 +119,14 @@ export interface CoolingOffFacts {
 }
 
 /**
+ * The deadlines in an email count from the day it reaches the member, which the provider reports later
+ * (kwn_delivery_event): the account then uses that day. Said in every deadline email so a delayed delivery
+ * never leaves the member with a shorter date than the account honours.
+ */
+const laterArrival = (sentAt: Date) =>
+  `If this email reaches you after ${ukDay(sentAt)}, your time to cancel runs from the day it arrives, and your account page shows the exact last day.`;
+
+/**
  * The s266 notice is the law's only for contracts from 1 Jan 2027 and for renewals into a period of 12
  * months or more (yearly plans; our monthly plan has no free or discounted trial). Otherwise it is our promise.
  */
@@ -150,8 +158,8 @@ export function coolingOffNotice(f: CoolingOffFacts): Rendered {
   ];
   if (late) body.push({ p: `We should have sent you this notice on ${renewed}. Because it reaches you later, your time to cancel is extended.` });
   body.push(statutory
-    ? { p: `You have a cooling-off period to cancel this renewal without giving a reason. ${late ? `Under the law it now ends at the end of ${lawDay} (UK time)${dayOne ? ", counting today as the first day" : ""}.${lawDay === promiseDay ? "" : ` Our own promise gives you until the end of ${promiseDay}.`}` : `It started on ${renewed} and ends at the end of ${promiseDay} (UK time).`}`, strong: true }
-    : { p: `We promise you 14 days to change your mind after every renewal, without giving a reason. ${late ? `Because this notice is late, they run until the end of ${promiseDay} (UK time).` : `They started on ${renewed} and end at the end of ${promiseDay} (UK time).`}`, strong: true });
+    ? { p: `You have a cooling-off period to cancel this renewal without giving a reason. ${late ? `Under the law it now ends at the end of ${lawDay} (UK time)${dayOne ? ", counting today as the first day" : ""}.${lawDay === promiseDay ? "" : ` Our own promise gives you until the end of ${promiseDay}.`}` : `It started on ${renewed} and ends at the end of ${lawDay} (UK time).${lawDay === promiseDay ? "" : ` Our own promise gives you until the end of ${promiseDay}.`}`} ${laterArrival(f.deliveredAt)}`, strong: true }
+    : { p: `We promise you 14 days to change your mind after every renewal, without giving a reason. ${late ? `Because this notice is late, they run until the end of ${promiseDay} (UK time).` : `They started on ${renewed} and end at the end of ${promiseDay} (UK time).`} ${laterArrival(f.deliveredAt)}`, strong: true });
   body.push(
     { p: f.paidAt ? "To cancel, open your account page and choose \"Refund this payment\" next to this renewal. It takes one step." : "To cancel, open your account page and choose \"Cancel renewal\"." },
     { link: `${f.origin}/account`, label: "Open your account" },
@@ -175,11 +183,6 @@ export interface ConfirmationFacts {
   deliveredAt: Date;
   /** True when this payment has already been refunded (the confirmation is then the buyer's record). */
   refunded?: boolean;
-  /**
-   * Where the membership stands now, from its real end and collection state (kwn_membership_state), so a
-   * refunded record says only what is true. Missing means it still renews.
-   */
-  membership?: { state: "renews" | "ending" | "ended" | "collecting"; until: Date | null };
 }
 
 /**
@@ -232,7 +235,6 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   const renewalRight = !monthly && underDmcc(f.paidAt)
     ? " Because you bought on or after 1 January 2027, the law also gives you a right to cancel within 14 days after each yearly renewal (to the end of the 14th day after the renewal day) without giving a reason. Under that right a refund can be reduced for the days you have used, but our promise gives you the whole renewal payment back."
     : "";
-  const standing = f.membership ?? { state: "renews" as const, until: null };
   const body: Block[] = [
     { p: f.refunded
       ? `You paid ${price}${perMonth(f.pence)} on ${paid} for ${first} of the KeepWise household membership.`
@@ -241,17 +243,14 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   if (f.refunded) {
     // The buyer's record: the outcome first, then the contract as it stood when they paid, in the past tense.
     body.push(
-      { p: `We have since refunded this payment in full. ${{
-        ended: "Your membership has ended and will not renew, so nothing more will be taken.",
-        ending: `Your membership stays open until ${standing.until ? ukDay(standing.until) : renews} and will not renew, so no renewal will be charged.`,
-        collecting: "A renewal payment for your membership is still being collected from your card. If it is taken and you don't want it, choose \"Refund this payment\" next to it on your account page within 14 days of the day it is taken, and you get it all back.",
-        renews: `Your membership is still set to renew on ${renews} at ${renewal} unless you cancel it. To stop it, cancel from your account page, or tell us by email or post (below).`,
-      }[standing.state]}`, strong: true },
+      // A refund ends the membership at once (Team 2: the subscription is cancelled, and any renewal taken
+      // while that goes through is refunded too), and the library closes with it.
+      { p: "We have since refunded this payment in full, and your membership ended when we did: it no longer opens the library and it will not renew. If a renewal payment was taken while the refund was going through, we refund that too.", strong: true },
       { p: "The contract as it stood when you paid, for your records:", strong: true },
       { p: `What you bought: ${includes}` },
       storage,
       notThis,
-      { p: `Renewal: it was to renew automatically on ${renews} at ${renewal}${perMonth(f.renewalPence)}, and then every ${every} at that price, unless cancelled. ${reminders.replace("We email you", "We were to email you")}` },
+      { p: `Renewal: it was to renew automatically on ${renews} at ${renewal}${perMonth(f.renewalPence)}, and then every ${every} at that price, unless cancelled. ${reminders.replace("We email you", "We were to email you")} If we changed the renewal price, we were to tell you before the next renewal, in time to cancel.` },
       ...request,
       { p: `Your right to cancel: you could cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time), for a full refund, by choosing "Refund this payment" on your account page, or by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}.` },
       { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise membership. Ordered on: ${paid}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },
@@ -275,7 +274,7 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
       ? [{ p: `We should have sent you this confirmation when you paid. It reaches you more than 12 months late, so your time to cancel this payment ended at the end of ${lastDay} (UK time). We are sorry. If you think you should have your money back, email ${legal.supportEmail}.`, strong: true }]
       : [
         ...(late ? [{ p: `This confirmation reached you after the day you paid, so your 14 days to cancel run from ${ukDay(f.deliveredAt)}, the day we sent it.` }] : []),
-        { p: `${acknowledged ? "Our own promise still applies: you" : "You"} can still cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time). If you cancel in that time, we refund the whole ${price}, with nothing taken off for the days you have used it, to the card you paid with, and your membership ends straight away. Refunds usually take 5 to 10 working days to arrive.`, strong: true },
+        { p: `${acknowledged ? "Our own promise still applies: you" : "You"} can still cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time). ${laterArrival(f.deliveredAt)} If you cancel in that time, we refund the whole ${price}, with nothing taken off for the days you have used it, to the card you paid with, and your membership ends straight away. Refunds usually take 5 to 10 working days to arrive.`, strong: true },
         { p: `How to cancel: choose "Refund this payment" next to this payment on your account page, or tell us clearly that you want to cancel, by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}. You only need to send your message before the 14 days end. You can use the form below, but you don't have to.` },
       ]),
     { link: `${f.origin}/account`, label: "Open your account" },

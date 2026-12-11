@@ -12,18 +12,46 @@ import { ConfirmationGate } from "../../components/notices/ConfirmationGate";
 import { renderToStaticMarkup } from "react-dom/server";
 import { radarIssueFor, validIssue } from "../../lib/notices/radar";
 import { runNotices, definitelyNotSent, nearUkMidnight } from "../../lib/notices/job";
+import { deliveryEvent, verifyEvent } from "../../lib/notices/events";
+import { createHmac } from "node:crypto";
 
 const SECRET = "s".repeat(40);
 const USER = "0b7e3c1a-9a4f-4c4e-8f6a-2d3e4f5a6b7c";
 const msg = (over: Partial<EmailMessage> = {}): EmailMessage =>
   ({ to: "parent@example.test", subject: "Hello", text: "t", html: "<p>t</p>", idempotencyKey: "k1", ...over });
 
+const WEBHOOK = `whsec_${Buffer.from("a made-up signing key, 32 bytes!").toString("base64")}`;
+
+describe("delivery events", () => {
+  const body = JSON.stringify({ type: "email.delivered", created_at: "2027-01-05T10:00:03.000Z", data: { email_id: "em_madeup1" } });
+  const sign = (b: string, id = "msg_1", ts = "1799143203") => `v1,${createHmac("sha256", Buffer.from(WEBHOOK.slice(6), "base64")).update(`${id}.${ts}.${b}`).digest("base64")}`;
+  const now = new Date(1799143203 * 1000);
+  it("accepts only a body signed with the webhook secret, within 5 minutes", () => {
+    expect(verifyEvent(WEBHOOK, { id: "msg_1", timestamp: "1799143203", signature: sign(body) }, body, now)).toBe(true);
+    expect(verifyEvent(WEBHOOK, { id: "msg_1", timestamp: "1799143203", signature: `v1,bad ${sign(body)}` }, body, now)).toBe(true);
+    expect(verifyEvent(WEBHOOK, { id: "msg_1", timestamp: "1799143203", signature: sign(body) }, body.replace("delivered", "bounced"), now)).toBe(false);
+    expect(verifyEvent(WEBHOOK, { id: "msg_2", timestamp: "1799143203", signature: sign(body) }, body, now)).toBe(false);
+    expect(verifyEvent(WEBHOOK, { id: "msg_1", timestamp: "1799143203", signature: sign(body) }, body, new Date(now.getTime() + 6 * 60_000))).toBe(false);
+    expect(verifyEvent(WEBHOOK, { id: "msg_1", timestamp: "1799143203", signature: null }, body, now)).toBe(false);
+  });
+  it("reads delivered and bounced events, and ignores the rest", () => {
+    expect(deliveryEvent(body)).toEqual({ providerId: "em_madeup1", event: "delivered", at: new Date("2027-01-05T10:00:03.000Z") });
+    expect(deliveryEvent(body.replace("email.delivered", "email.bounced"))?.event).toBe("bounced");
+    for (const type of ["email.sent", "email.delivery_delayed", "email.opened"]) expect(deliveryEvent(body.replace("email.delivered", type))).toBeNull();
+    expect(deliveryEvent(body.replace("em_madeup1", "bad id"))).toBeNull();
+    expect(deliveryEvent("not json")).toBeNull();
+  });
+});
+
 describe("sender settings", () => {
   it("is off unless a sender, a valid from address and its key are all set", () => {
     expect(senderSettings({})).toBeNull();
     expect(senderSettings({ NOTICES_SENDER: "resend", NOTICES_FROM: "KeepWise <hello@keepwise.uk>" })).toBeNull();
     expect(senderSettings({ NOTICES_SENDER: "resend", NOTICES_FROM: "not an address", RESEND_API_KEY: "re_abcdefgh123" })).toBeNull();
-    expect(senderSettings({ NOTICES_SENDER: "resend", NOTICES_FROM: "KeepWise <hello@keepwise.uk>", RESEND_API_KEY: "re_abcdefgh123" }))
+    // Without the delivery webhook's secret nothing could count as delivered, so the sender stays off.
+    expect(senderSettings({ NOTICES_SENDER: "resend", NOTICES_FROM: "KeepWise <hello@keepwise.uk>", RESEND_API_KEY: "re_abcdefgh123" })).toBeNull();
+    expect(senderSettings({ NOTICES_SENDER: "resend", NOTICES_FROM: "KeepWise <hello@keepwise.uk>", RESEND_API_KEY: "re_abcdefgh123",
+      RESEND_WEBHOOK_SECRET: WEBHOOK }))
       .toMatchObject({ kind: "resend", from: "KeepWise <hello@keepwise.uk>" });
     expect(senderSettings({ NOTICES_SENDER: "smtp", NOTICES_FROM: "hello@keepwise.uk" })).toBeNull();
   });
@@ -32,7 +60,7 @@ describe("sender settings", () => {
     expect(senderSettings({ NOTICES_SENDER: "outbox", NOTICES_FROM: "hello@keepwise.uk", NODE_ENV: "development" })?.kind).toBe("outbox");
   });
   it("opt-in emails need both a sender and the unsubscribe secret", () => {
-    const base = { NOTICES_SENDER: "resend", NOTICES_FROM: "hello@keepwise.uk", RESEND_API_KEY: "re_abcdefgh123" };
+    const base = { NOTICES_SENDER: "resend", NOTICES_FROM: "hello@keepwise.uk", RESEND_API_KEY: "re_abcdefgh123", RESEND_WEBHOOK_SECRET: WEBHOOK };
     expect(optInEmailsReady(base)).toBe(false);
     expect(optInEmailsReady({ ...base, NOTICES_TOKEN_SECRET: SECRET })).toBe(true);
   });
@@ -126,6 +154,14 @@ describe("email words", () => {
       deliveredAt: new Date("2028-03-01T10:00:00Z"), pence: 7900, renewsAt: new Date("2028-01-05T10:00:00Z"), renewalPence: 9900, startRequest: null });
     expect(r.text).toContain("more than 12 months late, so your time to cancel this payment ended");
     expect(r.text).not.toContain("can still cancel within 14 days");
+  });
+  it("an on-time renewal notice gives the law's end and, separately, our longer promise", () => {
+    const r = coolingOffNotice({ origin: "https://keepwise.uk", plan: "founding", renewedAt: new Date("2028-01-08T10:00:00Z"),
+      paidAt: new Date("2028-01-08T10:00:00Z"), deliveredAt: new Date("2028-01-08T10:05:00Z"), pence: 9900,
+      periodEnd: new Date("2029-01-08T10:00:00Z"), contractMade: new Date("2027-01-08T10:00:00Z") });
+    expect(r.text).toContain("It started on 8 January 2028 and ends at the end of 22 January 2028 (UK time). Our own promise gives you until the end of 24 January 2028.");
+    // Delivery can be later than sending: the account then follows the day it arrives.
+    expect(r.text).toContain("If this email reaches you after 8 January 2028, your time to cancel runs from the day it arrives, and your account page shows the exact last day.");
   });
   it("the renewal notice goes from the renewal date, before the card charge has gone through", () => {
     const r = coolingOffNotice({ origin: "https://keepwise.uk", plan: "founding", renewedAt: new Date("2028-01-05T10:00:00Z"),
@@ -229,28 +265,15 @@ describe("purchase confirmation and contracts made before 2027", () => {
   it("a refunded buyer still gets an accurate record; monthly plans promise only what the monthly reminders do", () => {
     const refunded = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2027-03-01T10:00:00Z"), deliveredAt: new Date("2027-03-01T10:00:00Z"),
       pence: 7900, renewsAt: new Date("2028-03-01T10:00:00Z"), renewalPence: 9900, startRequest: null, refunded: true });
-    // Refunded straight through Stripe, the subscription can still renew: the record must not promise otherwise.
-    expect(refunded.text).toContain("We have since refunded this payment in full. Your membership is still set to renew on 1 March 2028 at £99");
+    // A refund ends the membership at once (Team 2 cancels the subscription and refunds any renewal taken meanwhile).
+    expect(refunded.text).toContain("We have since refunded this payment in full, and your membership ended when we did: it no longer opens the library and it will not renew.");
+    expect(refunded.text).not.toMatch(/stays open|still set to renew/);
     expect(refunded.text).toContain("The contract as it stood when you paid");
     expect(refunded.text).toContain("it was to renew automatically on 1 March 2028");
+    // The price-change term, as in the ordinary confirmation.
+    expect(refunded.text).toContain("If we changed the renewal price, we were to tell you before the next renewal, in time to cancel.");
     expect(refunded.text).toContain("Model cancellation form");
     expect(refunded.text).not.toMatch(/renews automatically on|Cancel any time/);
-    const ended = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2027-03-01T10:00:00Z"),
-      deliveredAt: new Date("2027-03-01T10:00:00Z"), pence: 7900, renewsAt: new Date("2028-03-01T10:00:00Z"), renewalPence: 9900,
-      startRequest: null, refunded: true, membership: { state: "ended", until: null } });
-    expect(ended.text).toContain("Your membership has ended and will not renew, so nothing more will be taken.");
-    // Set to stop at its period end but still open: never "has ended".
-    const ending = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2027-03-01T10:00:00Z"),
-      deliveredAt: new Date("2027-03-01T10:00:00Z"), pence: 7900, renewsAt: new Date("2028-03-01T10:00:00Z"), renewalPence: 9900,
-      startRequest: null, refunded: true, membership: { state: "ending", until: new Date("2028-03-01T10:00:00Z") } });
-    expect(ending.text).toContain("Your membership stays open until 1 March 2028 and will not renew");
-    expect(ending.text).not.toContain("has ended");
-    // A renewal still being collected: money may yet be taken, so never "nothing more will be taken".
-    const collecting = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2027-03-01T10:00:00Z"),
-      deliveredAt: new Date("2027-03-01T10:00:00Z"), pence: 7900, renewsAt: new Date("2028-03-01T10:00:00Z"), renewalPence: 9900,
-      startRequest: null, refunded: true, membership: { state: "collecting", until: null } });
-    expect(collecting.text).toContain("still being collected");
-    expect(collecting.text).not.toContain("nothing more will be taken");
     // The record keeps the same contract information as the ordinary confirmation (Sch 2 (v)-(w)), and the
     // January statutory renewal right.
     const january = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2027-01-05T10:00:00Z"),
