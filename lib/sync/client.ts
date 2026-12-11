@@ -492,11 +492,10 @@ export async function stopSharing(schema: MemberSchema, everywhere: boolean, cle
   stops += 1;
   const me = await loadDevice().catch(() => undefined);
   let local: StopResult["local"] = "done";
-  try { await forgetDevice(); } catch {
-    local = "failed";
-    // Keys still here (another tab holds the database): at least make sure this browser never merges or sends again.
-    if (me) await updateDevice({ ...me, cleared: true }).catch(() => undefined);
-  }
+  // Blocked (another tab holds the database open): the deletion stays queued and finishes once that tab lets go.
+  // Nothing here opens the database again, since that open would wait behind the deletion and this would never
+  // return; the stop counter already keeps this tab's syncs from writing, and the plan is left as it is.
+  try { await forgetDevice(); } catch { local = "failed"; }
   window.dispatchEvent(new Event(VIEWER_EVENT));
   let plan: StopResult["plan"] = "kept";
   // The plan is cleared only once this browser has really stopped sharing.
