@@ -61,6 +61,7 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
         ? <>Shared with the adults in your household. Changes here are sent to them, end-to-end encrypted, so KeepWise can’t read them. <NextLink href="/library/household/sharing">Sharing</NextLink></>
         : sharing === "private" ? "Kept in this browser only. Nothing on this page is sent to KeepWise."
         : sharing === "checking" ? "Checking whether this browser shares the plan…"
+        : sharing === "paused" ? <>Sharing is paused on this browser because the plan was being cleared here. Nothing is sent. <NextLink href="/library/household/sharing">Finish on the Sharing page</NextLink></>
         : <>Couldn’t check whether this browser shares the plan. <NextLink href="/library/household/sharing">Sharing</NextLink></>}</p>
     </section>
 
@@ -136,7 +137,7 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
       <h2 id="clear-map" className={styles.h3}>Start again</h2>
       {!clearing ? <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearing(true)}>Clear the map from this browser</button>
         : <div className={styles.row}>
-          {shared ? <div>
+          {shared || sharing === "paused" ? <div>
             <p style={{ marginTop: 0 }}>This browser shares the plan, so clearing it here also stops sharing on this browser:</p>
             <ul className={styles.steps}>
               <li>Its keys are deleted first, so it can’t read or send anything new.</li>
@@ -145,7 +146,7 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
             </ul>
           </div>
             : <span>This removes the map, its done marks and programme progress from this browser. Download your household first if you want a copy.</span>}
-          <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { setClearing(false); void clear(); }}>{shared ? "Stop sharing here and clear the map" : "Clear the map"}</button>
+          <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { setClearing(false); void clear(); }}>{shared || sharing === "paused" ? "Stop sharing here and clear the map" : "Clear the map"}</button>
           <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearing(false)}>Keep it</button>
         </div>}
     </section>

@@ -61,8 +61,8 @@ export function HouseholdRecord({ map, plan }: { map: HouseholdMap; plan: Plan }
   return <section aria-labelledby="household-record">
     <h2 id="household-record" className={styles.h2}>Your household record</h2>
     <p className={styles.muted}>{shared
-      ? "What was marked done and decided on the shared plan, newest first. It doesn’t say which adult marked it. It records what was marked, not anything KeepWise has checked on your devices."
-      : "What you’ve marked done and decided here, newest first. It records what you marked, not anything KeepWise has checked on your devices."}</p>
+      ? "What was marked done and decided on the shared plan, newest day first (the order within a day isn’t kept). It doesn’t say which adult marked it. It records what was marked, not anything KeepWise has checked on your devices."
+      : "What you’ve marked done and decided here, newest day first (the order within a day isn’t kept). It records what you marked, not anything KeepWise has checked on your devices."}</p>
     {ordered.length === 0 ? <p>Nothing marked yet. When you mark an action done or agree who’s doing it, it shows here.</p>
       : <details className={styles.glass}>
         <summary><strong>Recent entries</strong> ({ordered.length})</summary>

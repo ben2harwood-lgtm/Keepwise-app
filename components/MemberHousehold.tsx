@@ -94,12 +94,17 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
           selection.current += 1;
           // Recorded in this browser's sharing record first, so a shared plan cleared here is never merged or sent.
           const { markClearedHere } = await import("../lib/sync/client");
-          if (await markClearedHere().catch(() => "unknown" as const) === "unknown") {
+          const marked = await markClearedHere().catch(() => "unknown" as const);
+          if (marked === "unknown") {
             setMessage("Couldn’t check whether this browser shares the household plan, so nothing was cleared. Try again, or open the Sharing page.");
             return;
           }
           try { const empty = emptyBackup(schema); restoreBackup(empty, schema); setBackup(empty); setPendingBackup(null); setReady(true); setMessage("Saved household choices cleared from this browser."); }
-          catch { setMessage("Could not clear the saved choices. Browser storage is unavailable."); }
+          catch {
+            setMessage(marked === "marked"
+              ? "Could not clear the saved choices: browser storage is unavailable. Sharing is paused on this browser, so nothing is sent. To finish, open the Sharing page and use Stop sharing."
+              : "Could not clear the saved choices. Browser storage is unavailable.");
+          }
         }}>Clear saved household choices</button>
       </div>
       <label style={{ display: "block", marginTop: "1rem" }}>{schema.sliceReaders ? "Household JSON file to preview" : "Household JSON file (replaces saved choices)"}

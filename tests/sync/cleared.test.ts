@@ -177,9 +177,9 @@ describe("a plan cleared while this browser shares", () => {
     status: "active", household: "h1", epoch: 1, version: 2, iv: sealed.iv, ciphertext: sealed.ct,
     wrapped: null, keyEpoch: 1, hasRecovery: false, rotate: false, devices: [], links: {}, ...extra }), { status: 200 });
 
-  it("keeps the old merge base when the plan can't be written after a key change", async () => {
+  it("keeps the unfinished write when the plan can't be written after a key change, and a retry finishes it once", async () => {
     const { contents, loadDevice, syncNow } = await import("../../lib/sync/client");
-    const { updateMember } = await import("../../lib/member/browser");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
     const key = await importHouseholdKey(makeHouseholdKey());
     const empty = { version: 1 as const, marks: {} };
     const base = { map: stored, marks: empty };
@@ -203,8 +203,19 @@ describe("a plan cleared while this browser shares", () => {
       await expect(syncNow(schema)).rejects.toThrow();
       const after = await loadDevice();
       expect(after?.epoch).toBe(2);
-      // The base is still the old one, so the person missing here is never read as a deletion next time.
-      expect(after?.base?.map.people.length).toBe(stored.people.length);
+      // The write is remembered: from = the plan here, to = the merged plan the key change sent.
+      expect(after?.pending?.from?.map.people.length).toBe(stored.people.length);
+      expect(after?.pending?.to.map.people.length).toBe(theirs.people.length);
+      // Storage works again; the next sync finishes the write before any network call, without adding the person twice.
+      fakeWindow.localStorage.setItem = setItem;
+      fetchSpy.mockReset();
+      fetchSpy.mockImplementation(async () => { throw new Error("offline"); });
+      await expect(syncNow(schema)).rejects.toThrow();
+      const member = readMember(schema);
+      const here = member.version === 2 ? (member.slices[SLICE] as typeof stored) : null;
+      expect(here?.people.length).toBe(theirs.people.length);
+      expect(new Set(here?.people.map((p) => p.id)).size).toBe(theirs.people.length);
+      expect((await loadDevice())?.pending ?? null).toBeNull();
     } finally { fakeWindow.localStorage.setItem = setItem; }
   });
 
@@ -250,5 +261,43 @@ describe("a plan cleared while this browser shares", () => {
     const now = await loadDevice();
     expect(now?.cleared).toBe(true);
     expect(now?.viewer).toBeNull();
+  });
+  it("a clear made in another tab stops a sync that was waiting on a valid answer", async () => {
+    const { contents, loadDevice, syncNow } = await import("../../lib/sync/client");
+    const { updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const [theirs] = splitHousehold(addPerson(map, "adult", "2026-12-09"));
+    const sealed = await sealRecord(key, contents({ map: theirs, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    const live = record({ key, base: { map: stored, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey });
+    await putRecord(live);
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored } }) as never);
+    let release: () => void = () => undefined;
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}");
+      if (body.action === "put" || body.action === "rotate") return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
+      await new Promise<void>((r) => { release = r; });
+      return activeState(sealed);
+    });
+    const syncing = syncNow(schema);
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1));
+    // Another tab clears: it writes the record directly, so this tab's own stop counter never moves.
+    await putRecord({ ...live, cleared: true, base: null });
+    release();
+    await expect(syncing).rejects.toThrow("cleared_here");
+    const sent = fetchSpy.mock.calls.map(([, init]) => JSON.parse((init as { body?: string })?.body ?? "{}").action);
+    expect(sent).not.toContain("put");
+    expect((await loadDevice())?.cleared).toBe(true);
+  });
+
+  it("an older answer can't move the record back", async () => {
+    const { loadDevice, updateDevice } = await import("../../lib/sync/client");
+    await putRecord(record({ key: {}, epoch: 2, version: 5 }));
+    await expect(updateDevice("d1", { epoch: 1, version: 9 })).rejects.toThrow("stale");
+    await expect(updateDevice("d1", { epoch: 2, version: 4 })).rejects.toThrow("stale");
+    await expect(updateDevice("d2", { version: 6 })).rejects.toThrow("not_sharing");
+    const now = await loadDevice();
+    expect([now?.epoch, now?.version]).toEqual([2, 5]);
   });
 });

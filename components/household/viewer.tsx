@@ -10,7 +10,7 @@ export interface PageFlags {
   /** This browser is sharing the plan now, so saved changes are sent (end-to-end encrypted) to the shared plan. */
   shared: boolean;
   /** Whether this browser shares: "checking" and "unknown" are never treated as private. */
-  sharing?: "checking" | "private" | "shared" | "unknown";
+  sharing?: "checking" | "private" | "shared" | "paused" | "unknown";
   /** The public correction log (/trust/corrections) is served, so it can be linked. */
   corrections: boolean;
 }

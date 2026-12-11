@@ -34,6 +34,12 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false }
 
   /** Store a new map, dropping marks for actions that no longer apply. Returns true once saved. */
   function save(next: HouseholdMap | null): boolean {
+    // Not until it's known whether this browser shares: an edit then could be sent where it was meant to stay here.
+    if (sharing === "checking" || sharing === "unknown") {
+      setCleared(sharing === "checking" ? "One moment: checking whether this browser shares the plan. Nothing was changed."
+        : "Couldn’t check whether this browser shares the plan, so nothing was changed. Reload the page, or open Sharing.");
+      return false;
+    }
     setCleared(null);
     return update((member) => {
       if (member.version !== 2) return member;
@@ -51,7 +57,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false }
       setCleared("Couldn’t check whether this browser shares the plan, so nothing was cleared. Try again, or open the Sharing page.");
       return;
     }
-    if (!shared) {
+    if (sharing === "private") {
       // Recorded in any old sharing record first (also with sharing switched off), so a refill is never merged later.
       if (await markClearedHere().catch(() => "unknown" as const) === "unknown") {
         setCleared("Couldn’t check whether this browser shares the plan, so nothing was cleared. Try again, or open the Sharing page.");
@@ -80,10 +86,16 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false }
         <p>This browser may share a household plan, so a new map can’t be made here until that’s known. Reload the page, or open Sharing.</p>
         <a className={`button button-secondary ${styles.button}`} href="/library/household/sharing">Open Sharing</a>
       </section>
-      : ready && shared ? <section className={styles.glass} aria-labelledby="cleared-here">
+      : ready && (shared || sharing === "paused") ? <section className={styles.glass} aria-labelledby="cleared-here">
         {/* Never the first questions while this browser still shares: a new map would be merged over everyone's. */}
         <h2 id="cleared-here" className={styles.h2}>The plan was cleared in this browser</h2>
-        <p>This browser still shares the household plan, so nothing is sent or brought back until you choose. The other adults keep their copy.</p>
+        <p>This browser is still set up to share the household plan, so nothing is sent or brought back until you choose. The other adults keep their copy.</p>
+        <p style={{ marginBottom: 0 }}>If you stop sharing on this browser:</p>
+        <ul className={styles.steps}>
+          <li>Its keys are deleted first, so it can’t read or send anything new.</li>
+          <li>No one is emailed, but the other adults will see this browser leave the household list the next time their screen checks, which can be straight away.</li>
+          <li>The shared plan, its history and other adults’ copies stay.</li>
+        </ul>
         <div className={styles.row}>
           <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { void clear(false); }}>Stop sharing on this browser</button>
           <a className={`button button-secondary ${styles.button}`} href="/library/household/sharing">Open Sharing</a>
@@ -94,7 +106,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false }
       </div>}
     <p role="status" aria-live="polite" className={styles.small}>
       {cleared ?? (sharing !== "private" && message === "Saved in this browser only."
-        ? shared ? "Saved here. Sharing is on, so it will be sent to the shared plan." : "Saved here." : message)}
+        ? shared ? "Saved here. While sharing works, it’s sent to the shared plan." : sharing === "paused" ? "Saved here only: sharing is paused on this browser." : "Saved here." : message)}
     </p>
     {unlisted && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { void retry(); }}>Try again to take this browser off the list</button>}
   </div>;
@@ -102,9 +114,12 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false }
 
 /** What stopping did, each part said separately and never claimed when it didn't happen (as on the Sharing page). */
 function stopReport(result: StopResult, clearPlan: boolean): string {
-  if (result.local !== "done") return "This browser still shares: its keys couldn’t be deleted, perhaps because another KeepWise tab is open. Nothing was cleared. Close other KeepWise tabs, then open Sharing and use Stop sharing.";
-  const plan = !clearPlan ? "The plan stays in this browser." : result.plan === "cleared" ? "The plan is removed from this browser." : "The plan couldn’t be removed from this browser: use “Clear saved household choices” below.";
-  const list = result.server === "done" ? "This browser is off the household list, so other adults may see it leave straight away. Their copies of the plan stay."
-    : "The household list couldn’t be reached, so other adults still see this browser listed until you try again or they remove it. Their copies of the plan stay.";
-  return `This browser stopped sharing: its keys are deleted, so it can’t read or send anything new. ${plan} ${list}`;
+  const keys = result.local === "done" ? "This browser stopped sharing: its keys are deleted, so it can’t read or send anything new."
+    : "This browser’s keys couldn’t be deleted, perhaps because another KeepWise tab is open, so it still holds them. Close other KeepWise tabs, then open Sharing and use Stop sharing again.";
+  const plan = !clearPlan ? "The plan stays in this browser." : result.plan === "cleared" ? "The plan is removed from this browser."
+    : result.local === "done" ? "The plan couldn’t be removed from this browser: use “Clear saved household choices” below." : "The plan was kept in this browser.";
+  const list = result.server === "done" ? "This browser is off the household list, so other adults may see it leave straight away."
+    : result.server === "failed" ? "The household list couldn’t be reached, so other adults still see this browser listed until you try again or they remove it."
+    : "";
+  return `${keys} ${plan} ${list} Other adults’ copies of the plan stay.`.replace(/ +/g, " ");
 }

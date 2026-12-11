@@ -39,6 +39,12 @@ export interface DeviceRecord {
    * base must never be merged against a new map, which would read as everyone removed) until sharing is stopped.
    */
   cleared?: boolean;
+  /**
+   * A result the server accepted that this browser's plan doesn't hold yet: `from` is the plan as read when the
+   * merge was made, `to` the accepted value (the new base). Finished before anything else, so a failed local write
+   * never leaves the base ahead of the plan here (which the next merge would read as deletions or new people).
+   */
+  pending?: { from: SyncedHousehold | null; to: SyncedHousehold; replace: boolean } | null;
 }
 const DB = "keepwise-sync";
 const STORE = "device";
@@ -73,23 +79,29 @@ const saveDevice = (record: DeviceRecord) => inStore<unknown>("readwrite", (stor
  * record is gone or is another device's (sharing was stopped meanwhile), so a request still in flight can never
  * bring stopped sharing back. A clear is never undone here, and the epoch and version never go backwards.
  */
-async function updateDevice(device: string, patch: Partial<Omit<DeviceRecord, "device" | "household">>): Promise<void> {
+export async function updateDevice(device: string, patch: Partial<Omit<DeviceRecord, "device" | "household">>): Promise<void> {
   const db = await openDb();
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, "readwrite");
       const store = tx.objectStore(STORE);
       const read = store.get(ME);
-      let refused = false;
+      let refused: "" | "not_sharing" | "stale" = "";
       read.onsuccess = () => {
         const current = read.result as DeviceRecord | undefined;
-        if (current?.device !== device || (patch.epoch !== undefined && patch.epoch < current.epoch)) { refused = true; tx.abort(); return; }
+        const sameEpoch = patch.epoch === undefined || patch.epoch === current?.epoch;
+        // A result older than what another tab already stored is refused (its base and plan would undo newer changes).
+        const stale = !!current && sameEpoch && patch.version !== undefined && patch.version < current.version;
+        if (current?.device !== device) { refused = "not_sharing"; tx.abort(); return; }
+        if ((patch.epoch !== undefined && patch.epoch < current.epoch) || stale) { refused = "stale"; tx.abort(); return; }
         const version = patch.epoch !== undefined && patch.epoch > current.epoch ? patch.version ?? current.version
           : Math.max(current.version, patch.version ?? current.version);
-        store.put({ ...current, ...patch, version, cleared: current.cleared || patch.cleared }, ME);
+        // Once cleared, the record keeps no readable copy and nothing pending.
+        const cleared = current.cleared || patch.cleared;
+        store.put({ ...current, ...patch, version, cleared, ...(cleared ? { base: null, pending: null } : {}) }, ME);
       };
       tx.oncomplete = () => resolve();
-      tx.onabort = () => reject(refused ? new SyncProblem("not_sharing") : tx.error); tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(refused ? new SyncProblem(refused) : tx.error); tx.onerror = () => reject(tx.error);
     });
   } finally { db.close(); }
 }
@@ -102,7 +114,8 @@ let stops = 0;
  */
 export type SharingState = "private" | "shared" | "unknown";
 export async function sharingState(): Promise<SharingState> {
-  if (typeof indexedDB === "undefined") return "private";
+  // No IndexedDB here (some private modes): a record made earlier can't be checked, so this is not "private".
+  if (typeof indexedDB === "undefined") return "unknown";
   if (typeof indexedDB.databases === "function") {
     const dbs = await indexedDB.databases().catch(() => null);
     if (dbs && !dbs.some(({ name }) => name === DB)) return "private";
@@ -125,7 +138,7 @@ export async function markClearedHere(): Promise<"private" | "marked" | "unknown
   try {
     const me = await loadDevice();
     if (!me) return "private";
-    await updateDevice(me.device, { cleared: true });
+    await markCleared(me.device);
     return "marked";
   } catch { return "unknown"; }
 }
@@ -296,8 +309,10 @@ const activeRoster = (state: ActiveState, roster: RosterEntry[]) => roster.filte
  * same change. Returns the eight check digits the joiner's screen must also show.
  */
 export async function approveDevice(target: Member): Promise<string> {
+  const gen = stops;
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const stored = await loadDevice(); if (!stored) throw new SyncProblem("not_sharing");
+    const ready = () => sharingStill(gen, stored.device);
     const state = await activeState(stored);
     const pending = state.devices.find((device) => device.id === target.id && device.status === "pending");
     if (!pending || pending.publicKey !== target.publicKey) throw new SyncProblem("request_changed");
@@ -306,7 +321,7 @@ export async function approveDevice(target: Member): Promise<string> {
     // Someone left, or the server lists a browser that isn't on the roster: change the key first, so the new
     // browser never gets a key someone who left still holds. The shared record is used as is.
     const rogue = rogueDevices(state, now.roster);
-    if (state.rotate || rogue.length) { await rotate(me, state, key, now.household, now.roster, rogue, [], me.base); continue; }
+    if (state.rotate || rogue.length) { await rotate(me, state, key, now.household, now.roster, rogue, [], me.base, ready); continue; }
     // Only browsers the server still has, so a stale roster can't grow past the limit.
     const roster = [...activeRoster(state, now.roster).filter(({ d }) => d !== pending.id), { d: pending.id, k: pending.publicKey }];
     if (roster.length > 12) throw new SyncProblem("household_full");
@@ -314,6 +329,7 @@ export async function approveDevice(target: Member): Promise<string> {
     try {
       const wrapped = await wrapForDevice(raw, pending.publicKey, { household: me.household, device: pending.id, epoch: state.epoch });
       const sealed = await sealRecord(key, contents(now.household, roster), { household: me.household, epoch: state.epoch, version: state.version + 1 });
+      await ready();
       const result = await api<{ ok: boolean; version?: number }>({ action: "approve", device: me.device, target: pending.id, epoch: state.epoch, wrapped, base: state.version, ...sealed });
       if (!result.ok) continue;
       await updateDevice(me.device, { version: result.version! });
@@ -390,6 +406,36 @@ export async function peekNow(): Promise<SyncStatus> {
     map: remote.household.map, device: me.device, checkedAt: new Date().toISOString() };
 }
 
+/** Sharing still on for this sync: same tab generation, same device record, not cleared (in any tab). */
+async function sharingStill(gen: number, device: string): Promise<void> {
+  if (gen !== stops) throw new SyncProblem("not_sharing");
+  const now = await loadDevice();
+  if (now?.device !== device) throw new SyncProblem("not_sharing");
+  if (now.cleared) throw new SyncProblem("cleared_here");
+}
+/** Record a clear: nothing is merged or sent again, and the last synced copy (readable) is dropped from the record. */
+const markCleared = (device: string) => updateDevice(device, { cleared: true, base: null, pending: null });
+
+/**
+ * Write an accepted result into this browser's plan. Edits saved here since the merge was made (the plan differs
+ * from `from`) are kept, merged onto the result; the base stays the accepted value, so the next sync sends them.
+ * A plan cleared meanwhile is recorded as cleared, never overwritten.
+ */
+async function finishPending(schema: MemberSchema, device: string, gen: number): Promise<void> {
+  await sharingStill(gen, device);
+  const pending = (await loadDevice())?.pending;
+  if (!pending) return;
+  const now = readLocal(schema);
+  if (pending.replace || pending.from === null) writeLocal(schema, pending.to, true);
+  else if (now === null) { await markCleared(device); throw new SyncProblem("cleared_here"); }
+  else if (plain(now) === plain(pending.from)) writeLocal(schema, pending.to, false);
+  else {
+    const kept = mergeHousehold(pending.from, now, pending.to).value;
+    if (plain(kept) !== plain(now)) writeLocal(schema, kept, false);
+  }
+  await updateDevice(device, { pending: null });
+}
+
 /**
  * Bring this browser and the household record together: decrypt, merge, write locally, send if changed,
  * and rotate first if someone left or the server lists a device that is not on the roster.
@@ -403,8 +449,9 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     // shared plan back over that, and never merge a new map against the old base, which would read as everyone
     // removed. Checked before anything is fetched. Only Stop sharing (or joining again) ends this.
     if (stored.cleared) throw new SyncProblem("cleared_here");
+    if (stored.pending) { await finishPending(schema, stored.device, gen); continue; }
     if (stored.base !== null && readLocal(schema) === null) {
-      await updateDevice(stored.device, { cleared: true });
+      await markCleared(stored.device);
       throw new SyncProblem("cleared_here");
     }
     const state = await api<ServerState>({ action: "state", device: stored.device });
@@ -416,44 +463,31 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     const { me, key } = await currentKey(stored, state);
     const remote = await openContents(key, me.household, state);
     if (!remote.roster.some(({ d, k }) => d === me.device && k === me.publicKey)) throw new SyncProblem("not_on_roster");
-    // Sharing may have stopped while the request was waiting: then nothing is read from this browser's plan or sent.
-    // Checked again right before anything leaves this browser, since a stopped browser's plan is private.
-    const stillSharing = async () => {
-      if (gen !== stops || (await loadDevice())?.device !== me.device) throw new SyncProblem("not_sharing");
-    };
+    // Sharing may have stopped (here, or cleared in another tab) while the request was waiting: then nothing is read
+    // from this browser's plan or sent. Checked again right before anything leaves this browser.
+    const stillSharing = () => sharingStill(gen, me.device);
     await stillSharing();
     const local = readLocal(schema);
-    if (me.base !== null && local === null) { await updateDevice(me.device, { cleared: true }); throw new SyncProblem("cleared_here"); }
+    if (me.base !== null && local === null) { await markCleared(me.device); throw new SyncProblem("cleared_here"); }
     // First sync after joining: the household's plan replaces this browser's (the join screen said so).
-    const { value, notices } = me.base === null || local === null
-      ? { value: remote.household, notices: [] as Notice[] } : mergeHousehold(me.base, local, remote.household);
-    // This browser's plan is written only after the server took the change, so a failed send never leaves a
-    // half-merged copy that the next merge would mistake for local edits.
-    // Nothing is written once sharing was stopped meanwhile (in this tab, or the record is gone or replaced).
-    // Edits saved here while the request was in flight are kept: merged onto the result, with the result as the
-    // new base, so the next sync sends them.
-    const keepLocal = async () => {
-      await stillSharing();
-      const now = readLocal(schema);
-      if (local !== null && me.base !== null) {
-        if (now === null) { await updateDevice(me.device, { cleared: true }); throw new SyncProblem("cleared_here"); }
-        if (plain(now) !== plain(local)) {
-          const kept = mergeHousehold(local, now, value).value;
-          if (plain(kept) !== plain(now)) writeLocal(schema, kept, false);
-          return;
-        }
-      }
-      if (local === null || me.base === null || plain(value) !== plain(local)) writeLocal(schema, value, me.base === null);
+    const replace = me.base === null || local === null;
+    const { value, notices } = replace ? { value: remote.household, notices: [] as Notice[] } : mergeHousehold(me.base!, local!, remote.household);
+    // Once the server holds `value`, it becomes the base together with a pending local write, in one record update
+    // (refused if a newer version is already stored), and the write is finished from that record. This browser's
+    // plan is never written before the server took the change.
+    // False when another tab already stored a newer version: then this result is dropped and the sync starts again.
+    const accept = async (patch: Partial<DeviceRecord>): Promise<boolean> => {
+      try { await updateDevice(me.device, { ...patch, base: value, pending: { from: local, to: value, replace } }); }
+      catch (error) { if (error instanceof SyncProblem && error.message === "stale") return false; throw error; }
+      await finishPending(schema, me.device, gen);
+      return true;
     };
 
     const rogue = rogueDevices(state, remote.roster);
     if (state.rotate || rogue.length) {
       await stillSharing();
-      // The new base is saved only after this browser's plan holds the merged value: if writing it here fails, the
-      // old base stays, so the next sync never reads people missing here as deletions.
-      if (!await rotate(me, state, key, value, remote.roster, rogue, [], me.base, stillSharing)) continue;
-      await keepLocal();
-      await updateDevice(me.device, { base: value });
+      if (!await rotate(me, state, key, value, remote.roster, rogue, [], value, stillSharing, { from: local, to: value, replace })) continue;
+      await finishPending(schema, me.device, gen);
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
         hasRecovery: false, notices, viewer: me.viewer, map: value.map, device: me.device, checkedAt: new Date().toISOString() };
     }
@@ -465,8 +499,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
       if (!put.ok) continue;
       version = put.version!;
     }
-    await keepLocal();
-    await updateDevice(me.device, { version, base: value });
+    if (!await accept({ version, epoch: me.epoch })) continue;
     return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, viewer: me.viewer,
       map: value.map, device: me.device, checkedAt: new Date().toISOString() };
   }
@@ -483,7 +516,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
  * not later read as local reverts).
  */
 async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, value: SyncedHousehold, roster: RosterEntry[], remove: string[],
-  removeAdults: string[], base: SyncedHousehold | null, ready?: () => Promise<void>): Promise<boolean> {
+  removeAdults: string[], base: SyncedHousehold | null, ready?: () => Promise<void>, pending?: DeviceRecord["pending"]): Promise<boolean> {
   const gone = (device: Member) => remove.includes(device.id) || removeAdults.includes(device.adultId);
   const active = state.devices.filter((device) => device.status === "active" && !gone(device));
   const keep = roster.filter(({ d, k }) => active.some((device) => device.id === d && device.publicKey === k));
@@ -502,7 +535,8 @@ async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, valu
     const result = await api<{ ok: boolean; version?: number }>({ action: "rotate", device: me.device, remove: removeIds, removeAdults,
       epoch, base: state.version, ...sealed, wraps, recovery: null, link });
     if (!result.ok) return false;
-    await updateDevice(me.device, { key: next, fp: await keyFingerprint(raw, me.household, epoch), epoch, version: result.version!, base });
+    await updateDevice(me.device, { key: next, fp: await keyFingerprint(raw, me.household, epoch), epoch, version: result.version!, base,
+      ...(pending ? { pending } : {}) });
     return true;
   } finally { forget(raw); }
 }
@@ -513,14 +547,16 @@ async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, valu
  * server, so nothing private from this browser is sent first.
  */
 export async function removeFromHousehold(target: { devices?: string[]; adult?: string }): Promise<void> {
+  const gen = stops;
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const stored = await loadDevice(); if (!stored) throw new SyncProblem("not_sharing");
+    const ready = () => sharingStill(gen, stored.device);
     const state = await activeState(stored);
     const mine = state.devices.find((device) => device.id === stored.device);
     if (target.devices?.includes(stored.device) || (target.adult && mine?.adultId === target.adult)) throw new SyncProblem("use_leave");
     const { me, key } = await currentKey(stored, state);
     const now = await openContents(key, me.household, state);
-    if (await rotate(me, state, key, now.household, now.roster, target.devices ?? [], target.adult ? [target.adult] : [], me.base)) return;
+    if (await rotate(me, state, key, now.household, now.roster, target.devices ?? [], target.adult ? [target.adult] : [], me.base, ready)) return;
   }
   throw new SyncProblem("busy");
 }
@@ -597,6 +633,7 @@ export async function restoreWithCode(code: string): Promise<void> {
     const state = await activeState(me);
     const now = await openContents(key, me.household, state);
     const rogue = rogueDevices(state, now.roster);
-    if (state.rotate || rogue.length) await rotate(me, state, key, now.household, now.roster, rogue, [], null);
+    const gen = stops;
+    if (state.rotate || rogue.length) await rotate(me, state, key, now.household, now.roster, rogue, [], null, () => sharingStill(gen, me.device));
   } catch { /* The next sync rotates. */ }
 }
