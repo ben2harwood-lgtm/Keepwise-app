@@ -157,13 +157,17 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   return send(db, sender, due, report, { origin, env, cap, dryRun });
 }
 
+const membershipState = (v: string | null | undefined) =>
+  v === "ended" || v === "ending" || v === "collecting" ? v : "renews" as const;
+
 /** The confirmation for one first payment, from a kwn_due_confirmations or kwn_waiting_confirmation row. */
 export function confirmationFor(origin: string, r: { plan: string; amount_pence: number; paid_at: string; renews_at: string;
-  refunded?: boolean; start_wording: string | null; start_requested_at: string | null; cancel_info_at?: string | null },
+  refunded?: boolean; membership?: string | null; membership_until?: string | null; start_wording: string | null; start_requested_at: string | null; cancel_info_at?: string | null },
   basis = new Date()): Rendered {
   const p = plan(r.plan);
   return purchaseConfirmation({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, renewsAt: new Date(r.renews_at),
     renewalPence: expectedPence(p, true), refunded: r.refunded === true,
+    membership: { state: membershipState(r.membership), until: r.membership_until ? new Date(r.membership_until) : null },
     // basis: when this send (or on-screen copy) counts as reaching the buyer, unless an earlier one already has.
     deliveredAt: r.cancel_info_at ? new Date(r.cancel_info_at) : basis,
     startRequest: r.start_wording && r.start_requested_at ? { wording: r.start_wording, at: new Date(r.start_requested_at) } : null });

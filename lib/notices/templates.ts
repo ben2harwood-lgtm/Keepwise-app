@@ -183,6 +183,11 @@ export interface ConfirmationFacts {
   deliveredAt: Date;
   /** True when this payment has already been refunded (the confirmation is then the buyer's record). */
   refunded?: boolean;
+  /**
+   * Where the membership stands now (kwn_membership_state), so a confirmation sent or downloaded later never
+   * says it renews after the buyer has cancelled renewal or it has ended. Missing means it renews.
+   */
+  membership?: { state: "renews" | "ending" | "ended" | "collecting"; until: Date | null };
 }
 
 /**
@@ -260,6 +265,12 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
     return render("Your KeepWise membership: your record of purchase", "Your membership record", body,
       footer("We send this so you have a record of your purchase and its refund. Please keep it."));
   }
+  const standing = f.membership?.state === "ended"
+    ? "Since then your membership has ended, so it no longer opens the library and it will not renew."
+    : f.membership?.state === "ending"
+      ? `Since then you have cancelled automatic renewal: your membership stays open until ${ukDay(f.membership.until ?? f.renewsAt)} and will not renew.`
+      : null;
+  if (standing) body.push({ p: `${standing} The rest of this email is your contract as it was when you paid.`, strong: true });
   body.push(
     { p: `What you have bought: ${includes}` },
     storage,

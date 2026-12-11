@@ -301,6 +301,15 @@ describe("purchase confirmation and contracts made before 2027", () => {
     expect(r.text).toMatch(/until the end of [45] January 2027 \(UK time\)/);
     expect(r.text).toContain("This confirmation reached you after the day you paid, so your 14 days to cancel run from 20 December 2026");
   });
+  it("a confirmation sent or downloaded later states where the membership stands now", () => {
+    const base = { origin: "https://keepwise.uk", plan: "founding" as const, paidAt: new Date("2027-01-05T10:00:00Z"),
+      deliveredAt: new Date("2027-01-05T10:00:00Z"), pence: 7900, renewsAt: new Date("2028-01-05T10:00:00Z"), renewalPence: 9900, startRequest: null };
+    const ending = purchaseConfirmation({ ...base, membership: { state: "ending", until: new Date("2028-01-05T10:00:00Z") } });
+    expect(ending.text).toContain("Since then you have cancelled automatic renewal: your membership stays open until 5 January 2028 and will not renew.");
+    const ended = purchaseConfirmation({ ...base, membership: { state: "ended", until: null } });
+    expect(ended.text).toContain("Since then your membership has ended, so it no longer opens the library and it will not renew.");
+    expect(purchaseConfirmation(base).text).not.toContain("Since then");
+  });
   it("a January 2027 buyer's confirmation also states the statutory right after each yearly renewal", () => {
     const r = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2027-01-05T10:00:00Z"),
       deliveredAt: new Date("2027-01-05T10:00:00Z"), pence: 7900, renewsAt: new Date("2028-01-05T10:00:00Z"), renewalPence: 9900, startRequest: null });
