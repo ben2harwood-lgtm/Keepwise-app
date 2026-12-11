@@ -246,8 +246,8 @@ describe("running the check", () => {
       online: () => true,
       token: "abc123",
     });
-    expect(urls.slice(0, 2)).toEqual(["/icon.svg?kw=abc123-c0", "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg?kw=abc123-o0"]);
-    expect(urls.slice(-2)).toEqual(["/icon.svg?kw=abc123-c1", "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg?kw=abc123-o1"]);
+    expect(urls.slice(0, 2)).toEqual(["/icon.svg?kw=abc123-c0", "https://check.keepwise.online/control.svg?kw=abc123-o0"]);
+    expect(urls.slice(-2)).toEqual(["/icon.svg?kw=abc123-c1", "https://check.keepwise.online/control.svg?kw=abc123-o1"]);
     expect(pauses).toEqual([PROBE_BUDGET.pauseMs, PROBE_BUDGET.pauseMs]);
     expect(urls.filter((url) => url.startsWith("https://malware.testcategory.com/"))).toEqual([
       "https://malware.testcategory.com/static/gateway-logo.svg?kw=abc123-0",
@@ -325,9 +325,9 @@ describe("loading one image in the browser", () => {
     expect(made).toHaveLength(0);
     expect([...PROBE_BASES].sort()).toEqual([
       "/icon.svg",
+      "https://check.keepwise.online/control.svg",
       "https://malware.testcategory.com/static/gateway-logo.svg",
       "https://nudity.testcategory.com/static/gateway-logo.svg",
-      "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg",
     ]);
   });
 
@@ -438,7 +438,7 @@ describe("browser set-up check screen", () => {
   it("explains what is loaded before anything runs, and uses the agreed result words", () => {
     const html = renderToStaticMarkup(<BrowserCheckScreen />);
     expect(html).toContain("Start the set-up check");
-    expect(html).toContain("Cloudflare and Wikimedia see your connection&#x27;s address");
+    expect(html).toContain("Cloudflare sees your connection&#x27;s address");
     expect(html).toContain("Nothing about your household is sent");
     expect(html).toContain("Home network check");
     expect(html).toContain("Set the filter up");
