@@ -155,7 +155,9 @@ begin
     update notice_sends n set state = 'claimed', attempts = n.attempts + 1, claimed_at = at,
       ambiguous = n.ambiguous or n.state <> 'failed',
       -- Keep the words while an earlier try may have gone and the provider still knows its key; otherwise start afresh.
-      basis_at = case when (n.state = 'failed' and not n.ambiguous) or at >= n.first_claimed_at + make_interval(hours => window_hours)
+      -- The window is the current key's, so it runs from the current basis, not the first try.
+      basis_at = case when (n.state = 'failed' and not n.ambiguous)
+          or at >= coalesce(n.basis_at, n.first_claimed_at) + make_interval(hours => window_hours)
         then at else coalesce(n.basis_at, n.first_claimed_at) end
     where n.kind = what and n.key = send_key and n.user_id = adult and n.attempts < (case when confirmation then 20 else 5 end)
       and ((n.state in ('failed','unknown')

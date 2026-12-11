@@ -145,6 +145,11 @@ describe("kwn_notices", () => {
     await rows("select kwn_finish($1, 'unknown', null, $2)", [await id(), at(0.5)]);
     // Past the provider's window: new words, new key.
     expect(await basis(at(1.5))).toBe(new Date(at(1.5)).toISOString());
+    // That new key's own window: an unknown outcome at 1.5 days keeps the 1.5-day basis for the next 23 hours.
+    await rows("select kwn_finish($1, 'unknown', null, $2)", [await id(), at(1.5)]);
+    expect(await basis(at(1.75))).toBe(new Date(at(1.5)).toISOString());
+    await rows("select kwn_finish($1, 'unknown', null, $2)", [await id(), at(1.75)]);
+    expect(await basis(at(2.6))).toBe(new Date(at(2.6)).toISOString());
     // A definite refusal of a send that never went at all starts afresh too.
     const v = await adult(); const key2 = `in_${pid("c")}`;
     const first = await claim(v, "purchase_confirmation", key2);
