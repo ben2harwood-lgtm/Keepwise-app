@@ -107,7 +107,8 @@ function StopReport({ result, onRetry, busy }: { result: StopResult; onRetry: ()
         : result.server === "not-needed" ? "nothing to change."
         : result.server === "unknown" ? "not asked, because this browser’s sharing record couldn’t be read. If it was in a household, the other adults may still see it listed until one of them removes it."
         : result.everywhere ? "not confirmed: the request failed or its answer was lost. Your other browsers may still be connected and able to see and change the plan, and the other adults may still see them listed. Try again when you’re online and signed in, or stop sharing on each of them."
-        : result.local !== "failed" ? "not confirmed: the request failed or its answer was lost, so the other adults may still see this browser listed until you try again or someone removes it. It can’t read anything new."
+        : result.local === "done" ? "not confirmed: the request failed or its answer was lost, so the other adults may still see this browser listed until you try again or someone removes it. It can’t read anything new."
+        : result.local === "unconfirmed" ? "not confirmed: the request failed or its answer was lost, so the other adults may still see this browser listed. Until you close your other KeepWise tabs and stop sharing again, one of them could still be in the household."
         : "not confirmed either, so this browser may still be in the household and able to read and change the plan."}</li>
       {result.othersTold === false && result.local !== "unconfirmed" && <li>Other tabs: browser storage couldn’t record the stop for other KeepWise tabs. Close any other KeepWise tabs now, in case one of them is joining or recovering.</li>}
       <li>The plan on this browser: {result.plan === "cleared" ? "removed." : result.plan === "kept" ? "kept here." : "couldn’t be removed. Use Household to clear it."}</li>
