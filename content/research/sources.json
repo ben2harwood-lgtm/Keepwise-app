@@ -107,7 +107,7 @@
       "method": "A panel of 14 UK academics reviewed existing systematic reviews and studies, rated their quality and set out what research is still needed.",
       "lastSearch": "2025-01-01",
       "appraisal": {
-        "overlap": "An umbrella of existing reviews; we haven't recorded how far they share studies.",
+        "overlap": "Not measured by us. Reviews in an umbrella can include the same studies, so we don't treat several reviews agreeing as extra evidence; the certainty labels rest on the panel's own quality ratings and study designs.",
         "bias": "The panel rated one of seven systematic reviews high quality and most primary studies low quality.",
         "precision": "Associations were small.",
         "followUp": "Mostly one-off studies plus some longitudinal ones; no experiments in healthy teenagers found."
@@ -464,7 +464,7 @@
       "method": "An expert panel reviewed existing research reviews, then made recommendations using that evidence plus its own precautionary judgement.",
       "lastSearch": "2026-01-22",
       "appraisal": {
-        "overlap": "A review of systematic reviews; we haven't recorded overlap between them.",
+        "overlap": "Not measured by us. The reviews it draws on can include the same studies, so we don't count agreement between them as extra evidence; the labels rest on study design and the group's own judgement.",
         "bias": "Rapid, not exhaustive; most underlying studies were cross-sectional.",
         "precision": "No clear threshold for harm was found.",
         "followUp": "Little long-term evidence; the limits are a precautionary judgement."
@@ -1181,7 +1181,7 @@
       "claims": [
         {
           "id": "psr-value-returned",
-          "statement": "Between 7 October 2024, when the refund rules began, and 30 June 2026, firms paid back £392.5 million: 89% of the value of reimbursable, closed claims for scams made by UK Faster Payments where people were tricked into paying. In April to June 2026 alone it was 92%.",
+          "statement": "Between 7 October 2024, when the refund rules began, and 30 June 2026, firms paid back £392.5 million: 89% of the value of reimbursable, closed claims for scams made by UK Faster Payments where people were tricked into paying.",
           "question": "Do people get their money back?",
           "population": "Closed, reimbursable APP scam claims on Faster Payments in scope of the rules",
           "geography": "UK",
@@ -1202,7 +1202,34 @@
               "by": "astra",
               "on": "2026-12-11",
               "result": "matches",
-              "note": "Found in the opening assessment, first bullet."
+              "note": "Found in the opening assessment, first bullet. Round 5 reconfirmed on the live dashboard that £392.5m and 89% are cumulative."
+            }
+          ],
+          "ben": null
+        },
+        {
+          "id": "psr-value-returned-quarter",
+          "statement": "In April to June 2026 alone, firms paid back 92% of the value of reimbursable, closed claims in scope.",
+          "question": "Do people get their money back now?",
+          "population": "Closed, reimbursable APP scam claims on Faster Payments in scope of the rules",
+          "geography": "UK",
+          "period": "April to June 2026",
+          "denominator": "Value of reimbursable closed claims in scope (excludes transfers within the same firm)",
+          "unit": "Per cent of money, not of people",
+          "locator": "Dashboard: opening assessment, Reimbursement section, quarterly figure",
+          "sourceVersion": "Dashboard updated 11 December 2026",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-11",
+              "result": "not-opened",
+              "note": "Reader returned the earlier July version."
+            },
+            {
+              "by": "astra",
+              "on": "2026-12-11",
+              "result": "matches",
+              "note": "Round 5 reconfirmed on the live dashboard that 92% applies to April to June 2026 alone."
             }
           ],
           "ben": null
@@ -1460,7 +1487,7 @@
       "appraisal": {
         "overlap": "Single study.",
         "bias": "Randomised experiment using test emails, not real scams.",
-        "precision": "Not recorded by us.",
+        "precision": "Not assessed by us: we haven't recorded the effect sizes or their intervals. We use only the direction of the result (no better at telling genuine from fraudulent emails), not its size, and rate it Limited.",
         "followUp": "Measured classification of emails, not money lost."
       }
     },

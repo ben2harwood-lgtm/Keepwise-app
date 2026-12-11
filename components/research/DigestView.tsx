@@ -31,11 +31,11 @@ export function StatusLine({ digest, today }: { digest: Digest; today: string })
       : <>Approved for publication by Ben, KeepWise&rsquo;s founder, on {checkedLabel(digest.approval.on)}.</>
     : <>Draft: an AI-drafted summary. Under &ldquo;What the sources say&rdquo;, each registered claim has a source locator and a note about its recorded AI check. Not yet approved by a person.</>;
   const state = review.state === "being-rechecked"
-    ? <>Being rechecked since {checkedLabel(digest.recheckStarted ?? digest.checkedOn)}. Until we finish, read the sources themselves.</>
+    ? <>Checked {checkedLabel(digest.checkedOn)}; review was due by {checkedLabel(review.reviewBy)}. Being rechecked since {checkedLabel(digest.recheckStarted ?? digest.checkedOn)}. Until we finish, read the sources themselves.</>
     : review.state === "source-changed"
-      ? <>A source changed on {checkedLabel(review.recheck!.raisedOn)} and we haven&rsquo;t rechecked yet. Read the sources themselves before relying on this.</>
+      ? <>Checked {checkedLabel(digest.checkedOn)}; review was due by {checkedLabel(review.reviewBy)}. A source changed on {checkedLabel(review.recheck!.raisedOn)} and we haven&rsquo;t rechecked yet. Read the sources themselves before relying on this.</>
     : review.state === "review-overdue"
-      ? <>Review overdue: this was due for a recheck by {checkedLabel(review.reviewBy)}. Read the sources themselves before relying on it.</>
+      ? <>Checked {checkedLabel(digest.checkedOn)}. Review overdue: this was due for a recheck by {checkedLabel(review.reviewBy)}. Read the sources themselves before relying on it.</>
       : <>Checked {checkedLabel(digest.checkedOn)}. Review due by {checkedLabel(review.reviewBy)} ({review.reason}). If that date has passed, read the sources themselves before relying on this.</>;
   return (
     <p className={`kw-glass ${styles.status}`} role="note">

@@ -16,7 +16,11 @@ export function isOverdue(reviewBy: string, now: Date): boolean {
 export function OverdueNotice({ reviewBy, short = false }: { reviewBy: string; short?: boolean }) {
   const [overdue, setOverdue] = useState(false);
   useEffect(() => {
-    setOverdue(isOverdue(reviewBy, new Date()));
+    const check = () => setOverdue(isOverdue(reviewBy, new Date()));
+    check();
+    // A tab left open across the deadline updates when the reader comes back to it.
+    document.addEventListener("visibilitychange", check);
+    return () => document.removeEventListener("visibilitychange", check);
   }, [reviewBy]);
   if (!overdue) return null;
   return short

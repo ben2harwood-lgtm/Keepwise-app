@@ -3,7 +3,7 @@
 Owner: thread "Build the KeepWise research library". Route: `/research` (not on the launch list; publishing is Ben's
 call). Rev 1 was reviewed by a second AI model (Astra) on 11 Dec 2026: PASS WITH FIXES, 7 must-fixes. Rev 2 responded
 to them. Astra's re-check of the build (11 Dec, `3b3f989`) was a FAIL: fixes 1 to 5 and 7 only partly met, 6 not met.
-Rev 2.1 responded to that re-check; round 3 (`2503b44`) was a FAIL, closer. Rev 2.2 responded to round 3; round 4 (`dcf8b8f`) was a FAIL, close. Rev 2.3 responds to round 4 (freshness promise and the Q8 deadline, see below; Q7 remaining-password advice, split chatbot figures, appraisal records). Whether each fix is now met is for the next review to say, not this document.
+Rev 2.1 responded to that re-check; round 3 (`2503b44`) was a FAIL, closer. Rev 2.2 responded to round 3; round 4 (`dcf8b8f`) was a FAIL, close. Round 5 (`220a8d3`) was PASS WITH NOTES; rev 2.4 tidies its notes (split cumulative and quarterly refund claims, overlap and precision records, dates on every status). Rev 2.3 responded to round 4 (freshness promise and the Q8 deadline, see below; Q7 remaining-password advice, split chatbot figures, appraisal records). Whether each fix is now met is for the next review to say, not this document.
 
 ## Known gaps after rev 2.1 (honest list)
 
@@ -22,6 +22,8 @@ Rev 2.1 responded to that re-check; round 3 (`2503b44`) was a FAIL, closer. Rev 
   deadline, with no rebuild). Without JavaScript, the printed due date and "read the sources themselves" still
   stand. Pages promise only that. A wrong device clock could hide or show the notice early; the printed date covers it.
 - **Model-check records** keep result, date and note, not the passage or the exact wording reviewed.
+- **Overlap and precision not measured.** DSIT and EYSTAG overlap, and Alberts precision, are recorded as "not measured by us" with how that limits the label; we don't count agreeing reviews as extra evidence.
+- **Watcher and linked documents.** If only the URL of a document a source page links to changes (a replacement PDF), both watcher fingerprints stay the same (Team 10 told). Parliamentary steps are checked by hand.
 - **Linked destinations.** `/first-hour` was unlinked from the fraud digest pending a safeguarding decision (it covers intimate images of under-18s). `/emergency` stays linked from the held-shelf note as the safety signpost.
 - **Comprehension test and Ben's approval** are still to do before publication.
 - **Overlapping studies.** Reviews drawing on the same studies are not yet flagged automatically.

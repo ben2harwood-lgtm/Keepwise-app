@@ -33,6 +33,7 @@
       "text": "Most of the money in eligible claims has been paid back since the refund rules began. That's a share of money, not of people, so it can't tell you your own chance of a refund.",
       "claims": [
         "psr-value-returned",
+        "psr-value-returned-quarter",
         "psr-caution-rejected",
         "psr-report-time"
       ]
@@ -59,6 +60,7 @@
     {
       "claims": [
         "psr-value-returned",
+        "psr-value-returned-quarter",
         "psr-caution-rejected",
         "psr-report-time"
       ]

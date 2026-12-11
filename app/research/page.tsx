@@ -60,7 +60,7 @@ export default function ResearchLibrary() {
                       <span className={trust.labelLine}>{d.answers.map((a) => <AnswerChip key={a.heading} answer={a} />)}</span>
                       <span className={trust.note}>
                         {d.approval.status === "approved" ? "Approved" : "Draft"} ·{" "}
-                        {review.state === "checked" ? <>Checked <time dateTime={d.checkedOn}>{checkedLabel(d.checkedOn)}</time>, review due by <time dateTime={review.reviewBy}>{checkedLabel(review.reviewBy)}</time><OverdueNotice reviewBy={review.reviewBy} short /></> : REVIEW_WORDS[review.state]}
+                        {review.state === "checked" ? <>Checked <time dateTime={d.checkedOn}>{checkedLabel(d.checkedOn)}</time>, review due by <time dateTime={review.reviewBy}>{checkedLabel(review.reviewBy)}</time><OverdueNotice reviewBy={review.reviewBy} short /></> : <>{REVIEW_WORDS[review.state]}. Checked <time dateTime={d.checkedOn}>{checkedLabel(d.checkedOn)}</time>, review due by <time dateTime={review.reviewBy}>{checkedLabel(review.reviewBy)}</time></>}
                       </span>
                     </li>
                   );
