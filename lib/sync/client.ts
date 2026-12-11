@@ -509,7 +509,8 @@ export interface StopResult {
  */
 export async function stopSharing(schema: MemberSchema, everywhere: boolean, clearPlan: boolean): Promise<StopResult> {
   stops += 1;
-  const me = await loadDevice().catch(() => undefined);
+  let lookupFailed = false;
+  const me = await loadDevice().catch(() => { lookupFailed = true; return undefined; });
   let local: StopResult["local"] = "done";
   // Blocked (another tab holds the database open): the deletion stays queued and finishes once that tab lets go.
   // Nothing here opens the database again, since that open would wait behind the deletion and this would never
@@ -528,8 +529,11 @@ export async function stopSharing(schema: MemberSchema, everywhere: boolean, cle
       plan = "cleared";
     } catch { plan = "failed"; }
   }
-  const server: StopResult["server"] = me ? await retryLeave(me.device, everywhere) : "not-needed";
-  return { local, server, plan, everywhere, device: me?.device };
+  // Leaving everywhere is account-wide on the server, so it is always asked, even if this browser's record couldn't
+  // be read (the id is then only a placeholder). One browser alone, unread, is reported as not done, never "nothing to change".
+  const device = me?.device ?? (everywhere ? crypto.randomUUID() : undefined);
+  const server: StopResult["server"] = device ? await retryLeave(device, everywhere) : lookupFailed ? "failed" : "not-needed";
+  return { local, server, plan, everywhere, device };
 }
 /** Ask the server to drop this browser (or all of this adult's browsers). Needs only the id and a sign-in. */
 export async function retryLeave(device: string, everywhere: boolean): Promise<"done" | "failed"> {

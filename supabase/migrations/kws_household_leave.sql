@@ -4,15 +4,17 @@
 begin;
 
 -- How many of this adult's browsers are registered in a shared household (waiting or approved).
-create function kws_household_browsers(adult uuid) returns integer
+-- Answers {"browsers": n} (jsonb, like the kwsync_* calls).
+create function kws_household_browsers(adult uuid) returns jsonb
 language sql stable security definer set search_path = public, pg_temp as $$
-  select count(*)::integer from sync_devices where user_id = adult
+  select jsonb_build_object('browsers', count(*)::integer) from sync_devices where user_id = adult
 $$;
 
 -- Leave every household. Takes the adult's row first (the lock a join takes, so no join can land meanwhile), then
 -- each household in turn (the same order as kwsync_leave) and removes every browser of this adult in it. Repeats
 -- until none are left, then checks: it never reports success while any browser of this adult is still listed.
-create function kws_leave_households(adult uuid) returns integer
+-- Answers {"left": n}, the number of households left.
+create function kws_leave_households(adult uuid) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare hid uuid; n integer := 0;
 begin
@@ -27,7 +29,7 @@ begin
     hid := null;
   end loop;
   if exists(select 1 from sync_devices where user_id = adult) then raise exception 'leave_incomplete'; end if;
-  return n;
+  return jsonb_build_object('left', n);
 end $$;
 
 revoke all on function kws_household_browsers(uuid), kws_leave_households(uuid) from public, anon, authenticated;

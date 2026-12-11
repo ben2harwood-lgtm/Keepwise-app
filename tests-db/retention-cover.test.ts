@@ -89,6 +89,33 @@ describe("household cover is remembered when it ends", () => {
     await expect(erase(joiner.subject)).rejects.toThrow(/not_lapsed/);
   });
 
+  it("the same payer's next subscription (not started yet) never hides the one that ended yesterday", async () => {
+    const payer = await adult(900, 1); const joiner = await adult(900, 800);
+    await member(payer.id, ago(366), ago(1));
+    await rows("update billing_intents set retired_at = now() where user_id = $1", [payer.id]); // a new checkout retires the old one
+    await member(payer.id, ahead(30), ahead(395));
+    await household(payer.id, joiner.id);
+    const [{ cover }] = await rows<{ cover: Date | null }>("select kws_household_cover($1, now()) as cover", [joiner.id]);
+    expect(cover && Math.abs(new Date(cover).getTime() - Date.now() + DAY) < 2 * 60e3).toBe(true);
+    await rows("delete from sync_devices where user_id = $1", [joiner.id]);
+    expect(later(await dueOf(joiner.id), 700)).toBe(true);
+    expect(await listed()).not.toContain(joiner.id);
+  });
+
+  it("a legacy one-off payer's household covers the joiner too, while open and for 24 months after leaving", async () => {
+    const payer = await adult(900, 1); const joiner = await adult(900, 800);
+    await rows(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id, paid_at, payment_id)
+      select id, auth_subject, 'system', 'price_madeup', 7900, now() - interval '100 days', now() - interval '100 days' + interval '1 year', $2,
+        now() - interval '100 days', $3 from users where id = $1`, [payer.id, id("cs_test"), id("pi")]);
+    await household(payer.id, joiner.id);
+    expect(await dueOf(joiner.id)).toBeNull();
+    expect(await listed()).not.toContain(joiner.id);
+    await rows("delete from sync_devices where user_id = $1", [joiner.id]);
+    expect(later(await dueOf(joiner.id), 700)).toBe(true);
+    expect(await listed()).not.toContain(joiner.id);
+    await expect(erase(joiner.subject)).rejects.toThrow(/not_lapsed/);
+  });
+
   it("a refund that ends the payer's window", async () => {
     const payer = await adult(900, 1); const joiner = await adult(900, 800);
     const sub = await member(payer.id, ago(30), ahead(300));
@@ -196,10 +223,10 @@ describe("leaving every shared household from the account page", () => {
     const one = await household(a.id, b.id); const two = await household(a.id, c.id);
     await rows(`insert into sync_devices(household_id, user_id, public_key, status, wrapped_key, key_epoch)
       values ($1, $2, $3, 'active', '{"v":1}'::jsonb, 1)`, [one, a.id, b64(91)]);
-    expect((await rows<{ n: number }>("select kws_household_browsers($1) as n", [a.id]))[0].n).toBe(3);
-    expect((await rows<{ n: number }>("select kws_leave_households($1) as n", [a.id]))[0].n).toBe(2);
-    expect((await rows<{ n: number }>("select kws_household_browsers($1) as n", [a.id]))[0].n).toBe(0);
+    expect((await rows<{ n: number }>("select (kws_household_browsers($1)->>'browsers')::int as n", [a.id]))[0].n).toBe(3);
+    expect((await rows<{ n: number }>("select (kws_leave_households($1)->>'left')::int as n", [a.id]))[0].n).toBe(2);
+    expect((await rows<{ n: number }>("select (kws_household_browsers($1)->>'browsers')::int as n", [a.id]))[0].n).toBe(0);
     expect((await rows("select 1 from sync_devices where household_id = any($1::uuid[]) and user_id <> $2", [[one, two], a.id])).length).toBe(2);
-    expect((await rows<{ n: number }>("select kws_leave_households($1) as n", [a.id]))[0].n).toBe(0);
+    expect((await rows<{ n: number }>("select (kws_leave_households($1)->>'left')::int as n", [a.id]))[0].n).toBe(0);
   });
 });

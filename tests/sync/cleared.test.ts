@@ -59,6 +59,20 @@ describe("a plan cleared while this browser shares", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  it("leave on all my browsers always asks the server (account-wide), even with no record of this browser", async () => {
+    const { stopSharing } = await import("../../lib/sync/client");
+    fetchSpy.mockClear();
+    fetchSpy.mockImplementationOnce(async () => new Response("{}", { status: 200, headers: { "content-type": "application/json" } }));
+    const result = await stopSharing(schema, true, false);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(String(fetchSpy.mock.calls[0][1]?.body))).toMatchObject({ action: "leave", everywhere: true });
+    expect(result).toMatchObject({ server: "done", everywhere: true });
+    // One browser alone with no record: nothing to ask, and nothing is claimed.
+    fetchSpy.mockClear();
+    expect((await stopSharing(schema, false, false)).server).toBe("not-needed");
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
   it("stop sharing clears the plan and programmes, and nothing can write the record back afterwards", async () => {
     const { loadDevice, setViewer, stopSharing } = await import("../../lib/sync/client");
     const { readMember, updateMember } = await import("../../lib/member/browser");

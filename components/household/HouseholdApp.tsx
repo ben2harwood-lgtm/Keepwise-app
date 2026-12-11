@@ -26,7 +26,9 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
   // While sharing is paused, still look, so a browser that joined can be told its changes would be sent on resume.
   const here = useSharingHere(syncOn || syncPaused);
   const shared = syncOn && here.shared; const viewer = syncOn ? here.viewer : null; const loaded = here.loaded;
-  const pausedHere = syncPaused && here.shared;
+  // Paused, and this browser is still in a household (or we couldn't tell): its changes would be sent if sharing resumes.
+  const pausedHere = syncPaused && (here.shared || !!here.unknown);
+  const unknownHere = syncOn && !!here.unknown;
   const [cleared, setCleared] = useState<string | null>(null);
   // A browser that stopped sharing but couldn't tell the household (offline): its id, to try again.
   const [unlisted, setUnlisted] = useState<string | null>(null);
@@ -49,7 +51,9 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
    * so sharing stops on this browser first (the other adults keep their copy) and the plan is cleared with it.
    */
   async function clear(clearPlan = true): Promise<void> {
-    if (!shared) { save(null); return; }
+    // Paused but still in a household: clearing alone would let a replacement map overwrite everyone's plan on resume,
+    // so this browser leaves first (allowed while paused), exactly as when sharing is on.
+    if (!shared && !pausedHere && !unknownHere) { save(null); return; }
     const result = await stopSharing(schema, false, clearPlan);
     if (result.local !== "done") {
       setCleared("Couldn’t stop sharing on this browser, so nothing was cleared and nothing will be sent. Close other KeepWise tabs, then open Sharing and use Stop sharing.");
@@ -70,23 +74,29 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
   return <div className={styles.root} data-household>
     {/* Until this browser's record is read, the first question shows (most visitors start there), so the page
         paints its main content at once (LCP) and nothing below moves when it loads (CLS). */}
-    {ready && map ? <ViewerProvider viewer={viewer} flags={{ syncOn, shared, pausedHere, corrections }}>
+    {ready && map ? <ViewerProvider viewer={viewer} flags={{ syncOn, shared, pausedHere, unknownHere, corrections }}>
       <MapHome map={map} today={todayLocal()} justMade={justMade} save={save} clear={clear} />
     </ViewerProvider>
-      : ready && shared ? <section className={styles.glass} aria-labelledby="cleared-here">
+      : ready && (shared || pausedHere || unknownHere) ? <section className={styles.glass} aria-labelledby="cleared-here">
         {/* Never the first questions while this browser still shares: a new map would be merged over everyone's. */}
         <h2 id="cleared-here" className={styles.h2}>The plan was cleared in this browser</h2>
-        <p>This browser still shares the household plan, so nothing is sent or brought back until you choose. The other adults keep their copy.</p>
+        <p>{shared ? "This browser still shares the household plan, so nothing is sent or brought back until you choose."
+          : pausedHere ? "Sharing is paused, but this browser is still in a shared household. Stop sharing here before you start a new map, or it would replace everyone’s plan if sharing comes back on."
+          : "We couldn’t check whether this browser shares the household plan. Stop sharing here before you start a new map."} The other adults keep their copy.</p>
         <div className={styles.row}>
           <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { void clear(false); }}>Stop sharing on this browser</button>
           <a className={`button button-secondary ${styles.button}`} href="/library/household/sharing">Open Sharing</a>
         </div>
       </section>
       : <div aria-busy={!ready || !loaded}>
-        <FirstRun today={todayLocal()} onDone={(made) => { if (ready && loaded && !shared && save(made)) setJustMade(true); }} />
+        <FirstRun today={todayLocal()} onDone={(made) => { if (ready && loaded && !shared && !pausedHere && !unknownHere && save(made)) setJustMade(true); }} />
       </div>}
     <p role="status" aria-live="polite" className={styles.small}>
-      {cleared ?? (shared && message === "Saved in this browser only." ? "Saved. Sharing is on, so it’s sent to the shared plan." : message)}
+      {cleared ?? (message !== "Saved in this browser only." ? message
+        : shared ? "Saved. Sharing is on, so it’s sent to the shared plan."
+        : pausedHere ? "Saved in this browser. Sharing is paused, but this browser is still in a shared household: if sharing comes back on, this change is sent to the other adults. Leave first if you don’t want that."
+        : unknownHere ? "Saved in this browser. We couldn’t check whether this browser shares the plan, so this change may be sent to the shared plan."
+        : message)}
     </p>
     {unlisted && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { void retry(); }}>Try again to take this browser off the list</button>}
   </div>;

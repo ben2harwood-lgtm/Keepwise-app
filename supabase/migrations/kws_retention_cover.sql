@@ -5,7 +5,7 @@
 --    date is kept: never who paid or which household it was. Accounts are then kept 24 months after that date.
 -- 2. The final check before deletion takes the locks a new sign-in, a co-member's renewal or a household approval
 --    would need, so none of them can be in flight while it decides.
--- Rollback: re-apply kws_inactive_retention.sql's kws_account_due and kws_erase_lapsed; drop the three triggers;
+-- Rollback: re-apply kws_inactive_retention.sql's kws_account_due and kws_erase_lapsed; drop the five triggers;
 --   drop function kws_household_cover(uuid, timestamptz), kws_note_cover_in(uuid), kws_note_cover_of(uuid), and the trigger functions; drop table kws_cover_seen.
 begin;
 
@@ -22,14 +22,32 @@ revoke all on kws_cover_seen from public, anon, authenticated, service_role;
 -- can pick a window that has not started yet and hide one that ended yesterday). Null when none had started.
 create function kws_household_cover(adult uuid, at timestamptz) returns timestamptz
 language sql stable security definer set search_path = public, pg_temp set timezone = 'UTC' as $$
-  select max(least(w.access_ends, at))
+  -- Every subscription of every co-member, with the same window rule as kws_access_window (open from access_starts
+  -- to the latest unrefunded paid period end, cut short when it ended; only with a paid, unrefunded first payment),
+  -- but per subscription, so neither a second payer nor the same payer's next subscription can hide this one.
+  select max(least(w.ends, at))
   from (select distinct theirs.user_id
         from sync_devices mine
         join sync_devices theirs on theirs.household_id = mine.household_id and theirs.status = 'active'
           and theirs.user_id <> adult
         where mine.user_id = adult and mine.status = 'active') co
-  cross join lateral kws_access_window(co.user_id) w
-  where w.access_starts <= at
+  join lateral (
+    select s.access_starts as starts, least(max(p.period_end), coalesce(s.ended_at, 'infinity'::timestamptz)) as ends
+    from billing_subscriptions s
+    join billing_payments p on p.subscription_id = s.id and not p.refunded
+    where s.user_id = co.user_id
+      and exists(select 1 from billing_payments f where f.subscription_id = s.id and not f.renewal and not f.refunded)
+    group by s.id, s.access_starts, s.ended_at
+    -- Legacy one-off memberships (a paid, unrefunded checkout with no subscription, or a paid purchase) count as
+    -- cover too, so their joiners are protected the same way, even though household access reads subscriptions only.
+    union all
+    select i.period_start, i.period_end from billing_intents i
+    where i.user_id = co.user_id and i.paid_at is not null and not i.refunded
+      and not exists(select 1 from billing_subscriptions b where b.intent_id = i.id)
+    union all
+    select p.purchased_at, coalesce(p.updates_until, p.purchased_at + interval '1 year') from purchases p
+    where p.user_id = co.user_id and p.status = 'paid' and p.purchased_at is not null) w on true
+  where w.starts <= at
 $$;
 
 -- Note the current cover of every approved adult in one household (before a change that may end it). An adult whose
@@ -83,6 +101,18 @@ end $$;
 create trigger kws_cover_payment before update or delete on billing_payments
   for each row execute function kws_cover_payment_trg();
 
+-- Legacy one-off memberships: a refund or deletion of the checkout or purchase ends its cover too.
+create function kws_cover_owner_trg() returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  perform kws_note_cover_of(old.user_id);
+  return case when tg_op = 'DELETE' then old else new end;
+end $$;
+create trigger kws_cover_intent before update or delete on billing_intents
+  for each row execute function kws_cover_owner_trg();
+create trigger kws_cover_purchase before update or delete on purchases
+  for each row execute function kws_cover_owner_trg();
+
 -- When any account is due for deletion, or null. Never while a household membership covers the adult. Otherwise
 -- the latest of: their own rule (kws_membership_due or kws_inactive_due), 24 months after their last sign-in, and
 -- 24 months after household cover ended (noted above, or an ended cover still visible). Each anniversary on its own.
@@ -91,6 +121,7 @@ language sql stable security definer set search_path = public, pg_temp set timez
   select case
     when adult is null or at is null then null
     when exists(select 1 from kws_household_window(adult) w where w.access_ends > at) then null
+    when kws_household_cover(adult, at) >= at then null
     else (select case when d.own is null then null else greatest(d.own,
             (select ((a.last_sign_in_at at time zone 'UTC') + interval '24 months') at time zone 'UTC'
              from users u join auth.users a on a.id = u.auth_subject where u.id = adult),
@@ -133,5 +164,5 @@ end $$;
 select kws_note_cover_in(h.id) from sync_households h;
 
 revoke all on function kws_household_cover(uuid, timestamptz), kws_note_cover_in(uuid), kws_note_cover_of(uuid), kws_cover_device_trg(),
-  kws_cover_subscription_trg(), kws_cover_payment_trg() from public, anon, authenticated, service_role;
+  kws_cover_subscription_trg(), kws_cover_payment_trg(), kws_cover_owner_trg() from public, anon, authenticated, service_role;
 commit;

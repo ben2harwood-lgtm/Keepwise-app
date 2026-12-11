@@ -7,13 +7,15 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 /** How many of this adult's browsers are registered in any shared household (waiting or approved). */
 export async function householdBrowsers(db: SupabaseClient, user: string): Promise<number> {
   const result = await db.rpc("kws_household_browsers", { adult: user });
-  if (result.error || typeof result.data !== "number") throw new Error("sync_unavailable");
-  return result.data;
+  const n = (result.data as { browsers?: unknown } | null)?.browsers;
+  if (result.error || typeof n !== "number") throw new Error("sync_unavailable");
+  return n;
 }
 
 /** Leaves every household this adult is in. Returns how many it left. */
 export async function leaveAllHouseholds(db: SupabaseClient, user: string): Promise<number> {
   const result = await db.rpc("kws_leave_households", { adult: user });
-  if (result.error || typeof result.data !== "number") throw new Error("sync_unavailable");
-  return result.data;
+  const n = (result.data as { left?: unknown } | null)?.left;
+  if (result.error || typeof n !== "number") throw new Error("sync_unavailable");
+  return n;
 }

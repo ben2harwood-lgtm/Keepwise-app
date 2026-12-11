@@ -22,7 +22,7 @@ type Apply = (next: HouseholdMap) => unknown;
 
 export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdMap; today: string; justMade: boolean; save: Save; clear: () => void | Promise<void> }) {
   const { viewer, label, phrase, me } = useViewer(map);
-  const { shared, pausedHere } = usePageFlags();
+  const { shared, pausedHere, unknownHere } = usePageFlags();
   const plan = buildPlan(map, today, allActions(map, viewer));
   const [editing, setEditing] = useState<Person["id"] | null>(null);
   const [firstDone, setFirstDone] = useState(false);
@@ -61,7 +61,9 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
         ? <>Shared with the adults in your household. Changes here are sent to them, end-to-end encrypted, so KeepWise can’t read them. <NextLink href="/library/household/sharing">Sharing</NextLink></>
         : pausedHere
           ? <>Household sharing is paused, so nothing is sent now. This browser is still in a shared household: if sharing comes back on, changes you make here will be sent to the other adults. To stop that, use “Leave shared households” on <NextLink href="/account">your account page</NextLink>.</>
-          : "Kept in this browser only. Nothing on this page is sent to KeepWise."}</p>
+          : unknownHere
+            ? <>We couldn’t check whether this browser shares the household plan, so changes here may be sent to the other adults. <NextLink href="/library/household/sharing">Sharing</NextLink></>
+            : "Kept in this browser only. Nothing on this page is sent to KeepWise."}</p>
     </section>
 
     {showFirst && <section className={styles.glass} aria-labelledby="first-action">

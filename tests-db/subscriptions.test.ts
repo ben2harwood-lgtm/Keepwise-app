@@ -299,7 +299,7 @@ describe("kws_subscriptions", () => {
     const signedUp = await member({ endedAt: "2023-02-01T00:00:00Z" }, authId);
     const secret = "s".repeat(40);
     Object.assign(process.env, { SUPABASE_URL: stack.env.SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY: stack.env.SUPABASE_SERVICE_ROLE_KEY,
-      SUPABASE_ANON_KEY: stack.env.SUPABASE_ANON_KEY, RETENTION_JOB_SECRET: secret });
+      SUPABASE_ANON_KEY: stack.env.SUPABASE_ANON_KEY, RETENTION_JOB_SECRET: secret, RETENTION_ERASE: "1" });
     const { POST } = await import("../app/api/ops/retention/route");
     const call = (mode: string, auth = `Bearer ${secret}`) => POST(new Request("http://localhost/api/ops/retention",
       { method: "POST", headers: { authorization: auth }, body: JSON.stringify({ mode }) }));
