@@ -102,4 +102,44 @@ describe("a plan cleared while this browser shares", () => {
     expect(member.version === 2 && member.slices[SLICE]).toEqual(stored);
     expect(await loadDevice()).toBeUndefined();
   });
+
+  it("keeps an edit saved here while a sync was sending", async () => {
+    const { contents, loadDevice, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const { readHouseholdMap } = await import("../../lib/household/state");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} };
+    const base = { map: stored, marks: empty };
+    const [theirs] = splitHousehold(addPerson(map, "adult", "2026-12-09")); // another adult added someone
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const sealed = await sealRecord(key, contents({ map: theirs, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    await putRecord(record({ key, base, device, publicKey: keys.publicKey, privateKey: keys.privateKey }));
+    const setShared = (shared: string[]) => updateMember(schema, (m) => {
+      const slices = m.version === 2 ? m.slices : {};
+      const current = (slices[SLICE] ?? stored) as typeof stored;
+      return { ...m, version: 2, slices: { ...slices, [SLICE]: { ...current, shared } } } as never;
+    });
+    setShared(["router"]); // edited here before the sync
+    let release: () => void = () => undefined;
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}");
+      if (body.action === "put") {
+        await new Promise<void>((r) => { release = r; });
+        return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ status: "active", household: "h1", epoch: 1, version: 2, iv: sealed.iv, ciphertext: sealed.ct,
+        wrapped: null, keyEpoch: 1, hasRecovery: false, rotate: false, devices: [], links: {} }), { status: 200 });
+    });
+    const syncing = syncNow(schema);
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2));
+    setShared(["router", "smart-tv"]); // saved while the put is in flight
+    release();
+    await syncing;
+    const member = readMember(schema);
+    const now = member.version === 2 ? readHouseholdMap(member.slices[SLICE]) : null;
+    expect(now?.shared).toEqual(["router", "smart-tv"]);
+    expect(now?.people.length).toBe(stored.people.length + 1);
+    // The base is what the server holds, so the next sync sends the newer edit.
+    expect((await loadDevice())?.base?.map.shared).toEqual(["router"]);
+  });
 });

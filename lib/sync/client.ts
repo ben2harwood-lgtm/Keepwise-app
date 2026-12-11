@@ -396,8 +396,19 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     // This browser's plan is written only after the server took the change, so a failed send never leaves a
     // half-merged copy that the next merge would mistake for local edits.
     // Nothing is written once sharing was stopped meanwhile (in this tab, or the record is gone or replaced).
+    // Edits saved here while the request was in flight are kept: merged onto the result, with the result as the
+    // new base, so the next sync sends them.
     const keepLocal = async () => {
       if (gen !== stops || (await loadDevice())?.device !== me.device) throw new SyncProblem("not_sharing");
+      const now = readLocal(schema);
+      if (local !== null && me.base !== null) {
+        if (now === null) { await updateDevice({ ...me, cleared: true }); throw new SyncProblem("cleared_here"); }
+        if (plain(now) !== plain(local)) {
+          const kept = mergeHousehold(local, now, value).value;
+          if (plain(kept) !== plain(now)) writeLocal(schema, kept, false);
+          return;
+        }
+      }
       if (local === null || me.base === null || plain(value) !== plain(local)) writeLocal(schema, value, me.base === null);
     };
 
