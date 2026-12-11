@@ -156,6 +156,8 @@ async function run(settings, authOnly) {
     check(await page.locator("[data-member-home]").count() === 0, "a return marker alone opened the member library");
     await page.goto(`${settings.appUrl}/checkout/system`);
     requireTest(isTestCheckoutPage(await page.locator("body").innerText()), "checkout lacks the test-mode line");
+    // The buyer's express request to start straight away: required before checkout continues (CCR 2013 reg 36).
+    await page.locator("[data-start-now]").check();
     await Promise.all([
       page.waitForURL(url => url.origin !== settings.appUrl),
       page.getByRole("button", { name: "Continue to test checkout", exact: true }).click(),
