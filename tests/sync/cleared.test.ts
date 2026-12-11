@@ -616,4 +616,19 @@ describe("a plan cleared while this browser shares", () => {
     expect(member.version === 2 && (member.slices[SLICE] as typeof stored).people.length).toBe(theirs.people.length);
     expect(member.version === 2 && "household-programmes" in member.slices).toBe(false);
   });
+  it("a cancelled enrolment never removes a newer one another tab made meanwhile", async () => {
+    const { loadDevice, joinHousehold } = await import("../../lib/sync/client");
+    const sent: string[] = [];
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}"); sent.push(`${body.action}:${body.device ?? ""}`);
+      if (body.action === "leave") return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      // Another tab stopped sharing and joined again while this join was out.
+      store.set("keepwise:sync-stop", "other-tab");
+      await putRecord(record({ device: "newer", key: {} }));
+      return new Response(JSON.stringify({ household: "h1", device: "d9" }), { status: 200 });
+    });
+    await expect(joinHousehold("t".repeat(43))).rejects.toThrow("cleared_here");
+    expect((await loadDevice())?.device).toBe("newer");
+    expect(sent).toContain("leave:d9");
+  });
 });

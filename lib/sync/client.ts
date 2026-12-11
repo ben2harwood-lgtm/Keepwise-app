@@ -331,15 +331,36 @@ async function openContents(key: CryptoKey, household: string, state: { epoch: n
  * cleared (in any tab) since it began. Then the server is asked to drop the new browser and nothing is kept, so it
  * can't read anything. Checked again after saving, for a stop that landed while the record was written.
  */
-const deleteRecord = () => inStore<unknown>("readwrite", (store) => store.delete(ME));
+/** One transaction: read the stored record and, if `ok` allows, write or delete. False when `ok` refused. */
+async function swapRecord(ok: (current: DeviceRecord | undefined) => boolean, next: DeviceRecord | null): Promise<boolean> {
+  const db = await openDb();
+  try {
+    return await new Promise<boolean>((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite"); const store = tx.objectStore(STORE);
+      let done = false;
+      const read = store.get(ME);
+      read.onsuccess = () => {
+        if (!ok(read.result as DeviceRecord | undefined)) return;
+        done = true;
+        if (next) store.put(next, ME); else store.delete(ME);
+      };
+      tx.oncomplete = () => resolve(done); tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error);
+    });
+  } finally { db.close(); }
+}
 async function saveEnrolment(record: DeviceRecord, start: Start): Promise<void> {
   const undo = async () => {
-    await deleteRecord().catch(() => undefined);
+    // Only this enrolment's own record is removed: another tab may have stopped and enrolled again meanwhile.
+    await swapRecord((current) => current?.device === record.device, null).catch(() => false);
     await retryLeave(record.device, false);
     throw new SyncProblem("cleared_here");
   };
   if (interrupted(start)) await undo();
-  await saveDevice(record);
+  // Never over another live enrolment (one made in another tab meanwhile); a paused (cleared) one is replaced.
+  if (!await swapRecord((current) => !current || current.cleared === true || current.device === record.device, record)) {
+    await retryLeave(record.device, false);
+    throw new SyncProblem("busy");
+  }
   if (interrupted(start)) await undo();
 }
 
