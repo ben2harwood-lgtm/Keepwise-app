@@ -150,5 +150,9 @@ Settings and accounts (Ben):
 - [ ] Seller details at deploy: FRM Systems, 27 Ambleside Gardens, HA9 8TL, VAT line blank. ICO registration number and support email still to come.
 - [ ] Apply `kws_subscriptions.sql`, then `kws_erasure.sql`, then `kws_retention.sql`, before deploying the code
 - [ ] Set `RETENTION_JOB_SECRET` and schedule a monthly `POST /api/ops/retention`: a dry run first, then `erase` (go-live step, Ben)
+- [ ] Privacy notice checks, recorded in `lib/privacy-verification.ts` by a reviewed PR (no setting can skip it; a test refuses a part-filled record). Until then the notice says it is a draft, and its retention and transfer lines say "provisional":
+  - Cloudflare: request logging, Logpush and other exports are off in the live dashboard, and Cloudflare's retention terms for request data match the notice
+  - for Cloudflare, Stripe, and the database and sign-in provider: where data goes outside the UK, and which safeguard applies to each (UK adequacy, including the UK Extension to the Data Privacy Framework, or the UK Addendum)
+  - account retention: the retention job is live and scheduled. Payment records: a plan to remove them after six years.
 
 Live keys, DNS, publishing, real emails and spending stay with Ben.

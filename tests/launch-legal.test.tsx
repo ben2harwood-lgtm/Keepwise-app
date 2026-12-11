@@ -4,6 +4,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { SiteHeader } from "../components/SiteHeader";
 
+const verified = vi.hoisted(() => ({ value: true }));
+vi.mock("../lib/privacy-verification", async (original) => ({
+  ...await original<typeof import("../lib/privacy-verification")>(),
+  verificationComplete: () => verified.value,
+}));
+
 vi.mock("react", async (original) => ({
   ...await original<typeof import("react")>(),
   useEffect: (effect: () => void) => effect(),
@@ -14,6 +20,7 @@ const text = (html: string) => html.replace(/<[^>]*>/g, " ")
 const fixture = () => {
   vi.stubEnv("NEXT_PUBLIC_LEGAL_NAME", "Fixture Seller Ltd");
   vi.stubEnv("NEXT_PUBLIC_LEGAL_ADDRESS", "1 Example Street, Test Town");
+  verified.value = true;
   vi.stubEnv("NEXT_PUBLIC_SUPPORT_EMAIL", "support@fixture.example");
   vi.stubEnv("NEXT_PUBLIC_ICO_NUMBER", "FIXTURE-ICO");
   vi.stubEnv("NEXT_PUBLIC_VAT_LINE", "Fixture VAT wording");
@@ -70,15 +77,45 @@ describe("launch legal settings and copy", () => {
     }
   });
 
-  it("uses generic provider names and omits optional VAT without blocking readiness", async () => {
+  it("names Cloudflare by default, uses generic names for the other providers, and omits optional VAT without blocking readiness", async () => {
     fixture();
     for (const key of ["NEXT_PUBLIC_VAT_LINE", "NEXT_PUBLIC_HOSTING_PROVIDER", "NEXT_PUBLIC_DATA_PROVIDER", "NEXT_PUBLIC_EMAIL_SENDER"]) vi.stubEnv(key, "");
     const { legal, canSell } = await import("../lib/legal");
     expect(canSell()).toBe(true); expect(legal.vatLine).toBe("");
     const Page = (await import("../app/privacy/page")).default;
     const html = text(renderToStaticMarkup(Page()));
-    for (const name of ["our hosting provider", "our database and sign-in provider", "our email sender"]) expect(html).toContain(name);
+    for (const name of ["Cloudflare", "our database and sign-in provider", "our email sender"]) expect(html).toContain(name);
     expect(html).not.toMatch(/visits|counted|TO CONFIRM|\[Confirm/);
+  });
+
+  it("has a section written for children, linkable at #children, that matches what the course and guides do", async () => {
+    fixture();
+    const Page = (await import("../app/privacy/page")).default;
+    const html = renderToStaticMarkup(Page());
+    expect(html).toContain('id="children"');
+    const kids = text(html.split('id="children"')[1].split("</section>")[0]);
+    for (const phrase of ["without an account", "We don't save them or send them anywhere", "Forget progress on this device",
+      "Cloudflare", "same rights over your information", "Childline for free on 0800 1111"]) expect(kids).toContain(phrase);
+    expect(text(html)).not.toContain("is for adults. We do not knowingly collect");
+    expect(kids).toContain("You can leave the certificate blank"); expect(text(html)).not.toMatch(/never ask for/);
+  });
+
+  it("keeps the notice in draft, and marks retention and transfers provisional, until the provider checks are done", async () => {
+    fixture(); verified.value = false;
+    const Page = (await import("../app/privacy/page")).default;
+    const html = text(renderToStaticMarkup(Page()));
+    expect(html).toContain("Draft. These terms are not yet in force.");
+    expect(html).toContain("provisional until we have checked them with each provider");
+    expect(html.match(/Provisional until checked:/g)).toHaveLength(2);
+    verified.value = true; vi.resetModules();
+    const checked = text(renderToStaticMarkup((await import("../app/privacy/page")).default()));
+    expect(checked).not.toMatch(/Draft\.|[Pp]rovisional/);
+  });
+
+  it("keeps the privacy notice in draft while the ICO number alone is missing", async () => {
+    fixture(); verified.value = true; vi.stubEnv("NEXT_PUBLIC_ICO_NUMBER", "");
+    const html = text(renderToStaticMarkup((await import("../app/privacy/page")).default()));
+    expect(html).toContain("Draft. These terms are not yet in force."); expect(html).not.toMatch(/[Pp]rovisional/);
   });
 
   it("hides checkout's payment form even with test credentials when seller details are missing", async () => {

@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { CoursePath } from "../../components/course/CoursePath";
@@ -29,6 +30,7 @@ export default function CoursePage() {
               <li>15 to 30 minutes a session</li>
               <li>Progress kept on your device only if you choose</li>
               <li>A family certificate once all ten sessions are finished</li>
+              <li><Link href="/privacy#children">What happens to your information, for children</Link></li>
             </ul>
           </div>
         </section>
