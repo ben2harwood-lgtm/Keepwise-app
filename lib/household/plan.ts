@@ -7,7 +7,7 @@
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, type AccountId } from "./catalogue";
-import { addDays, doneMarks, laterMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
+import { addDays, doneMarks, isActionKey, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
 export type Pillar = "spot" | "setup" | "grow";
 export type AnswerField = "checksWith" | "recovery" | "account";
@@ -31,7 +31,11 @@ export interface Action {
 }
 
 export type Status = "open" | "later" | "done" | "recheck" | "updated";
-export interface PlannedAction extends Action { status: Status; doneOn?: string; reviewOn?: string; laterUntil?: string }
+export interface PlannedAction extends Action {
+  status: Status; doneOn?: string; reviewOn?: string; laterUntil?: string;
+  /** The adult who took it on, if anyone has. */
+  owner?: PersonId;
+}
 
 export interface Plan {
   actions: PlannedAction[];
@@ -247,6 +251,49 @@ function householdActions(map: HouseholdMap): Action[] {
   return actions;
 }
 
+/**
+ * A short name for any action key, worked out from the key alone, so the household record can name an action the
+ * current plan no longer holds (answered, or its device or app since removed). The live title is used when there is one.
+ */
+const own = (record: object, key: string | undefined) => key !== undefined && Object.prototype.hasOwnProperty.call(record, key);
+
+export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<string, string>): string | null {
+  const current = live?.get(key);
+  if (current) return current;
+  // Only the fixed grammar: a household kind, "<kind>:<person>" or "app:<person>:<app>" (isActionKey rejects the rest).
+  if (!isActionKey(key)) return null;
+  const [kind, id, app] = key.split(":");
+  if (id === undefined) {
+    const household: Record<string, string> = {
+      codeword: "Agree a family code word and the callback rule", firsthour: "Read the first-hour steps once", router: "Check the home broadband router",
+    };
+    return own(household, kind) ? household[kind] : null;
+  }
+  const person = map.people.find((p) => p.id === id);
+  if (!person) return null;
+  const who = personPhrase(map, person);
+  const you = who === "you";
+  const whose = you ? "your" : `${who}’s`;
+  if (kind === "app") return own(APPS, app) ? (you ? `Go through your ${APPS[app as keyof typeof APPS].label} settings` : `Go through ${APPS[app as keyof typeof APPS].label} with ${who}`) : null;
+  const names: Record<string, string> = {
+    checks: you ? "Choose who you would check with" : `Choose who ${who} checks with`,
+    account: `Note which account ${whose} devices sign in with`,
+    recovery: `Check how ${who} would get back into ${you ? "your" : "their"} main account`,
+    bank: you ? "Set your bank-call rule" : `Agree the bank-call rule with ${who}`,
+    calls: `Talk ${who} through calls that claim to be family`,
+    firsthour: `Leave the first-hour steps with ${who}`,
+    pact: `Make the Family AI and Trust Pact with ${who}`,
+    ai: `Look at ${whose} AI tools together`,
+    school: `Check what ${whose} school allows for AI and homework`,
+    phone: `Run the phone settings check with ${who}`,
+    tablet: `Check the tablet settings with ${who}`,
+    console: `Check ${whose} console settings`,
+    schooldev: `Understand ${whose} school device`,
+    aiadult: you ? "Decide what you never paste into an AI tool" : `Agree with ${who} what never goes into an AI tool`,
+  };
+  return own(names, kind) ? names[kind] : null;
+}
+
 export function allActions(map: HouseholdMap): Action[] {
   return [...householdActions(map), ...map.people.flatMap((person) => personActions(map, person))];
 }
@@ -255,7 +302,12 @@ export function allActions(map: HouseholdMap): Action[] {
 export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map)): Plan {
   const dones = new Map(doneMarks(map).map((d) => [d.key, d]));
   const laters = new Map(laterMarks(map).map((l) => [l.key, l]));
+  const owned = new Map(ownerMarks(map).map((o) => [o.key, o.owner]));
   const planned = actions.map((action): PlannedAction => {
+    const owner = owned.get(action.key);
+    return owner ? { ...plan(action), owner } : plan(action);
+  });
+  function plan(action: Action): PlannedAction {
     const done = dones.get(action.key);
     const later = laters.get(action.key);
     const deferred = later && later.until > today ? later.until : undefined;
@@ -268,7 +320,7 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
     }
     if (deferred) return { ...action, status: "later", laterUntil: deferred };
     return { ...action, status: "open" };
-  });
+  }
   const due = (action: PlannedAction) => action.status === "open" || action.status === "recheck" || action.status === "updated";
   const rank = (action: PlannedAction) => action.weight + (action.status === "open" ? 0 : 3);
   // One action of each kind first (a code word, a pact, an app check...), so the week isn’t three of the same.
