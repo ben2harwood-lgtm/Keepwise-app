@@ -8,14 +8,18 @@
   var EVERY = { monthly: 1, quarterly: 3 };
 
   /** The scam checker URL for some shared text. The text goes in the fragment, so it never reaches the server. */
+  // A share longer than MAX_SHARE is cut, and the link says so ("&cut=1", agreed with Team 5) so the checker never
+  // reads a cut message as "nothing matched".
   function checkUrl(site, text) {
-    var clean = String(text || "").replace(/\u0000/g, "").trim().slice(0, MAX_SHARE);
+    var whole = String(text || "").replace(/\u0000/g, "").trim();
+    var cut = whole.length > MAX_SHARE;
+    var clean = whole.slice(0, MAX_SHARE);
     // Don't cut an emoji (a surrogate pair) in half: encodeURIComponent throws on a lone half.
     var last = clean.charCodeAt(clean.length - 1);
     if (last >= 0xd800 && last <= 0xdbff) clean = clean.slice(0, -1);
     clean = clean.replace(/[\ud800-\udbff](?![\udc00-\udfff])|(^|[^\ud800-\udbff])[\udc00-\udfff]/g, "$1");
     if (!clean) return null;
-    return site + "/library/check#share=" + encodeURIComponent(clean);
+    return site + "/library/check#share=" + encodeURIComponent(clean) + (cut ? "&cut=1" : "");
   }
 
   /** A path on the KeepWise site. Only same-site paths that start with one slash. */

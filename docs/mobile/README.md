@@ -57,7 +57,9 @@ page sets `window.__kwShareImageReady = true`, checking every 500 ms.
 ## The share-to-check contract (agreed with Team 5, PR 41)
 
 The app opens `https://keepwise.uk/library/check#share=<encodeURIComponent(text)>`. The text is in the fragment, so
-it never reaches the server or its logs. Cut at 4,000 UTF-16 units. The checker fills the box without running the
+it never reaches the server or its logs. Cut at 4,000 UTF-16 units; a cut share adds `&cut=1` after the encoded text
+(`#share=<encoded>&cut=1`), so the checker asks for the full message instead of answering "nothing matched" (PR 41,
+7d427e5). Screenshots are always sent as `image/jpeg` with JPEG bytes (the checker accepts PNG and JPEG only). The checker fills the box without running the
 check, then clears the address. iOS hands the text from the extension to the app through the app group
 `group.uk.keepwise.app` (one item, read once, dropped after 10 minutes).
 

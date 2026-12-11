@@ -18,6 +18,11 @@ enum SharedInbox {
         return caches.appendingPathComponent("share-inbox.json")
     }
 
+    /// True when the text is longer than the agreed length, so the checker is told it was cut.
+    static func isCut(_ text: String) -> Bool {
+        text.replacingOccurrences(of: "\u{0}", with: "").trimmingCharacters(in: .whitespacesAndNewlines).utf16.count > maxShare
+    }
+
     /// Cuts to the agreed length without splitting an emoji, and drops nulls.
     static func clean(_ text: String) -> String? {
         var clean = text.replacingOccurrences(of: "\u{0}", with: "").trimmingCharacters(in: .whitespacesAndNewlines)
@@ -33,7 +38,7 @@ enum SharedInbox {
     @discardableResult
     static func put(_ text: String) -> Bool {
         guard let clean = clean(text), var url = fileURL else { return false }
-        let record: [String: Any] = ["text": clean, "at": Date().timeIntervalSince1970]
+        let record: [String: Any] = ["text": clean, "cut": isCut(text), "at": Date().timeIntervalSince1970]
         guard let data = try? JSONSerialization.data(withJSONObject: record) else { return false }
         SharedImageInbox.discard()
         do {
@@ -54,15 +59,16 @@ enum SharedInbox {
 
     /// The waiting text, if fresh. Claims the file first (renames it), so a newer share written meanwhile is never
     /// deleted by mistake, then always deletes the claimed copy.
-    static func take() -> String? {
+    static func take() -> (text: String, cut: Bool)? {
         guard let url = fileURL, let claimed = claim(url) else { return nil }
         defer { try? FileManager.default.removeItem(at: claimed) }
         guard let data = try? Data(contentsOf: claimed),
               let record = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let text = record["text"] as? String,
               let at = record["at"] as? Double,
-              Date().timeIntervalSince1970 - at <= maxAge else { return nil }
-        return clean(text)
+              Date().timeIntervalSince1970 - at <= maxAge,
+              let clean = clean(text) else { return nil }
+        return (clean, (record["cut"] as? Bool) ?? false)
     }
 
     /// Removes a stale item without opening it. Claims it first, so a fresh share the extension writes at the same

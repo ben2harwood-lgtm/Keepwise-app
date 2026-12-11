@@ -86,10 +86,10 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             }
             return
         }
-        guard let text = SharedInbox.take() else { return }
+        guard let shared = SharedInbox.take() else { return }
         cancelWaitingHandOver(webView)
         guard checkerLive else { loadHomeNote(webView, "checker-soon"); return }
-        guard let url = ShareLink.checkURL(site: site, text: text) else { return }
+        guard let url = ShareLink.checkURL(site: site, text: shared.text, cut: shared.cut) else { return }
         if online {
             webView.load(URLRequest(url: url))
         } else {
@@ -165,13 +165,16 @@ enum CheckerPage {
 
 /// Builds the scam checker link for shared text. Mirrors www/logic.js checkUrl().
 enum ShareLink {
-    static func checkURL(site: String, text: String) -> URL? {
+    /// A share longer than 4,000 units is cut (in the extension, before it is saved), and the link says so
+    /// ("&cut=1", agreed with Team 5) so the checker never reads a cut message as "nothing matched".
+    static func checkURL(site: String, text: String, cut: Bool = false) -> URL? {
+        let cut = cut || SharedInbox.isCut(text)
         guard let clean = SharedInbox.clean(text) else { return nil }
         // Same characters left alone as JavaScript's encodeURIComponent.
         var allowed = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789")
         allowed.insert(charactersIn: "-_.!~*'()")
         guard let encoded = clean.addingPercentEncoding(withAllowedCharacters: allowed) else { return nil }
-        return URL(string: site + "/library/check#share=" + encoded)
+        return URL(string: site + "/library/check#share=" + encoded + (cut ? "&cut=1" : ""))
     }
 }
 
