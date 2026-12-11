@@ -7,7 +7,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { getMemberSchema } from "../../lib/member/content";
 import { SLICE } from "../../lib/household/state";
-import { addPerson, startMap, splitHousehold } from "../../lib/household/state";
+import { addPerson, startMap as untaggedStart, splitHousehold, tagEveryone } from "../../lib/household/state";
+// Shared plans always tag everyone (lib/sync/client.ts readContents), as startHousehold does.
+const startMap = (...args: Parameters<typeof untaggedStart>) => { const m = untaggedStart(...args); return { ...m, people: tagEveryone(m).people }; };
 import { importHouseholdKey, makeDeviceKeys, makeHouseholdKey, sealRecord } from "../../lib/sync/crypto";
 
 const store = new Map<string, string>();
@@ -678,6 +680,7 @@ describe("a plan cleared while this browser shares", () => {
   it("starting sharing gives everyone a tag first, in the plan sent and the plan kept here", async () => {
     const { startHousehold } = await import("../../lib/sync/client");
     const { readMember, updateMember } = await import("../../lib/member/browser");
+    const [stored] = splitHousehold(untaggedStart({ adults: ["partner"], children: [], older: [] }, "2026-12-09"));
     updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored } }) as never);
     expect(stored.people.some((p) => p.k === undefined)).toBe(true);
     fetchSpy.mockImplementation(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
@@ -733,5 +736,188 @@ describe("a plan cleared while this browser shares", () => {
     });
     await expect(syncNow(schema)).rejects.toThrow("never reached");
     expect((await loadDevice())?.sent?.map.shared).toEqual(first.shared);
+  });
+
+  it("a shared record is refused unless every person has their own tag", async () => {
+    const { contents, readContents } = await import("../../lib/sync/client");
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const roster = [{ d: crypto.randomUUID(), k: (await makeDeviceKeys()).publicKey }];
+    const [untagged] = splitHousehold(untaggedStart({ adults: ["partner"], children: ["5-10"], older: [] }, "2026-12-09"));
+    expect(readContents(contents({ map: stored, marks: empty }, roster))).not.toBeNull();
+    expect(readContents(contents({ map: untagged, marks: empty }, roster))).toBeNull();
+    const twins = { ...stored, people: stored.people.map((p) => ({ ...p, k: "aaaaaaaa" })) };
+    expect(readContents(contents({ map: twins, marks: empty }, roster))).toBeNull();
+  });
+
+  it("someone added here without a tag (an older page) is tagged here before the plan is sent", async () => {
+    const { contents, syncNow } = await import("../../lib/sync/client");
+    const { openRecord } = await import("../../lib/sync/crypto");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const [withChild] = splitHousehold(addPerson(map, "child", "2026-12-09"));
+    const child = withChild.people.at(-1)!;
+    const mine = { ...withChild, people: withChild.people.map((p) => { if (p.id !== child.id) return p; const { k: _k, ...rest } = p; return rest; }) };
+    await putRecord(record({ key, base: { map: stored, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2 }));
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: mine } }) as never);
+    const sealed = await sealRecord(key, contents({ map: stored, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    let put: { iv: string; ct: string } | null = null;
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}");
+      if (body.action === "put") { put = body; return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 }); }
+      return activeState(sealed);
+    });
+    await syncNow(schema);
+    const member = readMember(schema);
+    const people = member.version === 2 ? (member.slices[SLICE] as typeof stored).people : [];
+    expect(people.every((p) => typeof p.k === "string")).toBe(true);
+    expect(put).not.toBeNull();
+    const sent = await openRecord(key, put!, { household: "h1", epoch: 1, version: 3 }) as { map: typeof stored };
+    expect(sent.map.people.map((p) => p.k)).toEqual(people.map((p) => p.k));
+    expect(sent.map.people.length).toBe(withChild.people.length);
+  });
+
+  it("a child another adult put in place of a removed child doesn't take over the old child's programme progress", async () => {
+    const { contents, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const [mine] = splitHousehold(addPerson(map, "child", "2026-12-09"));
+    const id = mine.people.at(-1)!.id;
+    // Same id, a different child (their own tag).
+    const theirs = { ...mine, people: mine.people.map((p) => (p.id === id ? { ...p, k: "zzzzzzzz" } : p)) };
+    await putRecord(record({ key, base: { map: mine, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2 }));
+    const run = { p: "new-device", who: id, pick: "iphone", on: "2026-12-09", done: {} };
+    const kept = { p: "new-device", who: "p1", pick: "iphone", on: "2026-12-09", done: {} };
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: mine, "household-programmes": { version: 1, runs: [run, kept] } } }) as never);
+    const sealed = await sealRecord(key, contents({ map: theirs, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 3 });
+    fetchSpy.mockImplementation(async () => activeState(sealed, { version: 3 }));
+    await syncNow(schema);
+    const member = readMember(schema);
+    const runs = member.version === 2 ? (member.slices["household-programmes"] as { runs: { who: string }[] }).runs : [];
+    expect(runs.map(({ who }) => who)).toEqual(["p1"]);
+    expect(member.version === 2 && (member.slices[SLICE] as typeof stored).people.find((p) => p.id === id)?.k).toBe("zzzzzzzz");
+  });
+
+  it("Stop isn't reported as done when the other tabs can't be told, and the plan isn't cleared on that claim", async () => {
+    const { stopSharing } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    await putRecord(record());
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored } }) as never);
+    const setItem = fakeWindow.localStorage.setItem;
+    fakeWindow.localStorage.setItem = (k: string, v: string) => { if (k === "keepwise:sync-stop") throw new Error("quota"); setItem(k, v); };
+    try {
+      const result = await stopSharing(schema, false, true);
+      expect(result).toMatchObject({ local: "unconfirmed", othersTold: false, plan: "kept" });
+      const member = readMember(schema);
+      expect(member.version === 2 && member.slices[SLICE]).toEqual(stored);
+    } finally { fakeWindow.localStorage.setItem = setItem; }
+  });
+
+  it("opening Sharing after Clear fetches and opens nothing", async () => {
+    const { peekNow } = await import("../../lib/sync/client");
+    await putRecord(record({ cleared: true, base: null }));
+    await expect(peekNow()).rejects.toThrow("cleared_here");
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("an older unfinished write with no id is never replayed over a later edit; the plans are merged again", async () => {
+    const { contents, loadDevice, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const [theirs] = splitHousehold(addPerson(map, "child", "2026-12-09"));
+    const child = theirs.people.at(-1)!;
+    // Written here already (by an older page, no id), then the adult set the child's action aside.
+    await putRecord(record({ key, base: { map: theirs, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2,
+      pending: { from: { map: stored, marks: empty }, to: { map: theirs, marks: empty }, replace: false } }));
+    const deferral = { [`checks:${child.id}`]: ">2026-12-16" };
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: theirs, "household-marks": { version: 1, marks: deferral } } }) as never);
+    const sealed = await sealRecord(key, contents({ map: theirs, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    const actions: string[] = [];
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}"); actions.push(body.action);
+      if (body.action === "put") return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
+      return activeState(sealed);
+    });
+    await syncNow(schema);
+    const member = readMember(schema);
+    expect(member.version === 2 && (member.slices["household-marks"] as { marks: Record<string, string> }).marks).toEqual(deferral);
+    expect(member.version === 2 && (member.slices[SLICE] as typeof stored).people.length).toBe(theirs.people.length);
+    expect(actions).toContain("put");
+    expect((await loadDevice())?.pending ?? null).toBeNull();
+  });
+
+  it("an older first download with no id, already written here, isn't written again over a later deferral", async () => {
+    const { contents, loadDevice, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const [theirs] = splitHousehold(addPerson(map, "child", "2026-12-09"));
+    const child = theirs.people.at(-1)!;
+    await putRecord(record({ key, base: { map: theirs, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2,
+      pending: { from: null, to: { map: theirs, marks: empty }, replace: true } }));
+    const deferral = { [`checks:${child.id}`]: ">2026-12-16" };
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: theirs, "household-marks": { version: 1, marks: deferral } } }) as never);
+    const sealed = await sealRecord(key, contents({ map: theirs, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    const actions: string[] = [];
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}"); actions.push(body.action);
+      if (body.action === "put") return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
+      return activeState(sealed);
+    });
+    await syncNow(schema);
+    const member = readMember(schema);
+    expect(member.version === 2 && (member.slices["household-marks"] as { marks: Record<string, string> }).marks).toEqual(deferral);
+    expect(actions).toContain("put");
+    expect((await loadDevice())?.pending ?? null).toBeNull();
+  });
+
+  it("an older first download with no id, not yet written, still replaces the map made before joining", async () => {
+    const { contents, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const [theirs] = splitHousehold(addPerson(map, "child", "2026-12-09"));
+    const [before] = splitHousehold(startMap({ adults: [], children: ["13-14"], older: [] }, "2026-12-09"));
+    await putRecord(record({ key, base: { map: theirs, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2,
+      pending: { from: null, to: { map: theirs, marks: empty }, replace: true } }));
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: before } }) as never);
+    const sealed = await sealRecord(key, contents({ map: theirs, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    fetchSpy.mockImplementation(async () => activeState(sealed));
+    await syncNow(schema);
+    const member = readMember(schema);
+    expect(member.version === 2 && member.slices[SLICE]).toEqual(theirs);
+  });
+
+  it("a first download that can't be removed again after another tab's Clear says so", async () => {
+    const { contents, syncNow } = await import("../../lib/sync/client");
+    const { updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const live = record({ key, base: null, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 0 });
+    await putRecord(live);
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: {} }) as never);
+    const sealed = await sealRecord(key, contents({ map: stored, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    fetchSpy.mockImplementation(async () => activeState(sealed));
+    const setItem = fakeWindow.localStorage.setItem; let written = false;
+    fakeWindow.localStorage.setItem = (k: string, v: string) => {
+      if (written && k === "member:slices:v2") throw new Error("quota");
+      setItem(k, v);
+      if (k === "member:slices:v2" && v.includes("household-map") && !written) {
+        written = true; store.set("keepwise:sync-stop", "other-tab"); cleared = putRecord({ ...live, cleared: true });
+      }
+    };
+    const removeItem = fakeWindow.localStorage.removeItem;
+    fakeWindow.localStorage.removeItem = (k: string) => { if (written && k === "member:slices:v2") throw new Error("quota"); removeItem(k); };
+    let cleared: Promise<void> | null = null;
+    try { await expect(syncNow(schema)).rejects.toThrow("clear_incomplete"); await cleared; }
+    finally { fakeWindow.localStorage.setItem = setItem; fakeWindow.localStorage.removeItem = removeItem; }
   });
 });

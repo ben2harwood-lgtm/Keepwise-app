@@ -44,6 +44,7 @@ const PROBLEMS: Record<string, string> = {
   not_on_roster: "This browser isn’t on the household’s own list of approved browsers. Ask an adult to remove it, then join again.",
   use_leave: "To take this browser or your own account out, use Stop sharing below.",
   cleared_here: "The plan was cleared in this browser, so nothing is sent or brought back. Stop sharing below to finish, or join again later.",
+  clear_incomplete: "The plan was cleared in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Use Clear saved household choices on the Household page again, then stop sharing below.",
   wrong_household: "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing below, then join again.",
   not_sharing: "Sharing was stopped on this browser, so nothing was sent.",
 };
@@ -99,15 +100,16 @@ function StopReport({ result, onRetry, busy }: { result: StopResult; onRetry: ()
     <h2 id="stopped-h" className={styles.h2}>What happened</h2>
     <ul className={styles.points}>
       <li>This browser: {result.local === "done" ? "stopped. Its sharing keys are deleted."
+        : result.local === "unconfirmed" ? "not confirmed. This tab’s sharing keys are deleted, but browser storage couldn’t tell your other KeepWise tabs, so one that is joining or recovering could still save new keys. Close every other KeepWise tab and press Stop sharing again below."
         : result.server === "done" ? "its sharing keys couldn’t be deleted, perhaps because another KeepWise tab is open. It is off the household list, so it gets nothing new, but the old keys are still stored here. Close other KeepWise tabs and press Stop sharing again below."
         : "still shares: its keys couldn’t be deleted, perhaps because another KeepWise tab is open. Close other KeepWise tabs and press Stop sharing again below."}</li>
       <li>The household list: {result.server === "done" ? (result.everywhere ? "you and all your browsers have been taken off it." : "this browser has been taken off it.")
         : result.server === "not-needed" ? "nothing to change."
         : result.server === "unknown" ? "not asked, because this browser’s sharing record couldn’t be read. If it was in a household, the other adults may still see it listed until one of them removes it."
         : result.everywhere ? "not confirmed: the request failed or its answer was lost. Your other browsers may still be connected and able to see and change the plan, and the other adults may still see them listed. Try again when you’re online and signed in, or stop sharing on each of them."
-        : result.local === "done" ? "not confirmed: the request failed or its answer was lost, so the other adults may still see this browser listed until you try again or someone removes it. It can’t read anything new."
+        : result.local !== "failed" ? "not confirmed: the request failed or its answer was lost, so the other adults may still see this browser listed until you try again or someone removes it. It can’t read anything new."
         : "not confirmed either, so this browser may still be in the household and able to read and change the plan."}</li>
-      {result.othersTold === false && <li>Other tabs: browser storage couldn’t record the stop for other KeepWise tabs. Close any other KeepWise tabs now, in case one of them is joining or recovering.</li>}
+      {result.othersTold === false && result.local !== "unconfirmed" && <li>Other tabs: browser storage couldn’t record the stop for other KeepWise tabs. Close any other KeepWise tabs now, in case one of them is joining or recovering.</li>}
       <li>The plan on this browser: {result.plan === "cleared" ? "removed." : result.plan === "kept" ? "kept here." : "couldn’t be removed. Use Household to clear it."}</li>
     </ul>
     {unreached && result.device && <div className={styles.actions}>

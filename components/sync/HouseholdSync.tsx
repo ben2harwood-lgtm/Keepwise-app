@@ -18,6 +18,7 @@ import styles from "./sharing.module.css";
  */
 const LASTING: Record<string, string> = {
   cleared_here: "You cleared the plan in this browser, but this browser still shares it, so nothing was sent or brought back. To keep it cleared here, stop sharing on this browser. ",
+  clear_incomplete: "You cleared the plan in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Clear it again, then stop sharing on this browser. ",
   sign_in_required: "Please sign in again to keep sharing. Changes stay in this browser until you do. ",
   key_unverified: "This browser couldn’t check the household’s new key, so it stopped sending changes. Ask an adult in the household to remove this browser, then join again. ",
   not_on_roster: "This browser isn’t on the household’s list of approved browsers, so it stopped sending changes. Ask an adult to remove it, then join again. ",

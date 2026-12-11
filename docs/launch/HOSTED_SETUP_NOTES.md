@@ -18,8 +18,9 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 11. `supabase/migrations/kws_retention.sql` (24-month deletion job; off until its secret is set)
 12. `supabase/migrations/kwn_notices.sql` (renewal reminders and email choices)
 13. `supabase/migrations/kwsync_household.sql` (encrypted household sync)
-14. `supabase/migrations/kws_household_access.sql` (household members share the membership)
-15. `supabase/migrations/kws_inactive_retention.sql` (retention: last sign-in rule, never while household cover is open)
+14. `supabase/migrations/kwsync_leave_everywhere.sql` (sync: "Leave on all my browsers" works even after this browser was removed; replaces `kwsync_leave` from file 13)
+15. `supabase/migrations/kws_household_access.sql` (household members share the membership)
+16. `supabase/migrations/kws_inactive_retention.sql` (retention: last sign-in rule, never while household cover is open)
 
 - Files 2 to 6 cannot be run twice; a second run stops with an error and changes nothing.
 - Files 3 to 5 name the hosted service's roles `anon`, `authenticated` and `service_role`. They exist on the hosted service.
