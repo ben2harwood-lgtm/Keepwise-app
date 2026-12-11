@@ -8,6 +8,7 @@ import type { LinkResult } from "@/features/check-anything/logic/links";
 import type { SignalId } from "@/features/check-anything/logic/signals";
 import { checkMode, checkReader, checkRelease } from "@/features/check-anything/release";
 import { readScreenshot, type ScreenshotRead } from "@/features/check-anything/ui/read-screenshot";
+import { clearShareMarker, SHARE_IMAGE_EVENT, sharedImage } from "@/features/check-anything/ui/share-image";
 import { MAX_INPUT_CHARACTERS } from "@/features/request-check/logic/analyse";
 import styles from "./check-anything.module.css";
 
@@ -46,6 +47,7 @@ const TEXT_ISSUES: Record<string, string> = {
   "unsupported-format": "Paste the words as plain text.",
   "insufficient-context": "Paste the part of the message that asks you to do something.",
   "too-many-links": "There were too many links to check them all. Paste the part that asks you to do something.",
+  "shared-text-cut": "Only the first part of this message arrived from the app. Copy the whole message and paste it in the box to check all of it.",
   "match-limit-reached": "There was too much to check at once. Paste the part that asks you to do something.",
   "analysis-timeout": "The check took too long. Paste the part that asks you to do something.",
   "screenshot-partly-read": "We could only read part of the picture. Check the words above, or paste the message instead.",
@@ -112,50 +114,38 @@ const SIGNAL_COPY: Record<SignalId, string> = {
 
 export const SHARE_LIMIT = 4_000;
 
-/** Reads "#share=<encoded text>" from the phone apps' share sheet. Anything else, or bad encoding, is ignored. */
-export function readSharedText(hash: string): string | null {
+/**
+ * Reads "#share=<encoded text>" from the phone apps' share sheet. The app marks a message it had to shorten with
+ * a trailing "&cut=1"; text longer than the limit is also cut. Either way the result says so (cut: true), so the
+ * page never presents part of a message as the whole. Anything else, or bad encoding, is ignored.
+ */
+export function readSharedText(hash: string): { text: string; cut: boolean } | null {
   if (!hash.startsWith("#share=")) return null;
+  let body = hash.slice("#share=".length);
+  let cut = false;
+  if (body.endsWith("&cut=1")) {
+    cut = true;
+    body = body.slice(0, -"&cut=1".length);
+  }
   try {
-    const text = decodeURIComponent(hash.slice("#share=".length)).slice(0, SHARE_LIMIT);
-    return text.trim() ? text : null;
+    const full = decodeURIComponent(body);
+    if (full.length > SHARE_LIMIT) cut = true;
+    const text = full.slice(0, SHARE_LIMIT);
+    return text.trim() ? { text, cut } : null;
   } catch {
     return null;
   }
 }
 
-/** Clears any "#share=" fragment from the address bar and returns its text, or null if there is none to use. */
-export function takeSharedFragment(): string | null {
+/** Clears any "#share=" fragment from the address bar (keeping the query and history state) and returns its text. */
+export function takeSharedFragment(): { text: string; cut: boolean } | null {
   const hash = window.location.hash;
   if (!hash.startsWith("#share=")) return null;
-  window.history.replaceState(null, "", window.location.pathname);
+  window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
   return readSharedText(hash);
 }
 
-export const SHARE_IMAGE_EVENT = "kw:share-image";
-export const SHARE_IMAGE_MAX_BYTES = 4 * 1024 * 1024;
-
-/**
- * A screenshot shared from the phone apps arrives in memory as a data URL on a "kw:share-image" event (never in
- * the address). Only PNG or JPEG up to 4 MB, whose stated type matches the data URL, becomes a file to read.
- */
-export function sharedImageFile(detail: unknown): File | null {
-  if (!detail || typeof detail !== "object") return null;
-  const { type, dataUrl } = detail as { type?: unknown; dataUrl?: unknown };
-  if ((type !== "image/jpeg" && type !== "image/png") || typeof dataUrl !== "string") return null;
-  const prefix = `data:${type};base64,`;
-  if (!dataUrl.startsWith(prefix)) return null;
-  const encoded = dataUrl.slice(prefix.length);
-  if (encoded.length > Math.ceil(SHARE_IMAGE_MAX_BYTES / 3) * 4) return null;
-  try {
-    const binary = atob(encoded);
-    if (!binary.length || binary.length > SHARE_IMAGE_MAX_BYTES) return null;
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-    return new File([bytes], type === "image/png" ? "shared.png" : "shared.jpg", { type });
-  } catch {
-    return null;
-  }
-}
+export { SHARE_IMAGE_EVENT } from "@/features/check-anything/ui/share-image";
 
 /** The screenshot reading confidence applies only to the words as read; once the person edits them, it doesn't. */
 export function screenshotOption(mode: string, shot: { confidence: number } | null, edited: boolean) {
@@ -175,6 +165,8 @@ export function CheckAnything() {
   const [reading, setReading] = useState<number | null>(null);
   const [shot, setShot] = useState<{ confidence: number } | null>(null);
   const [shotIssue, setShotIssue] = useState<string | null>(null);
+  // Set when the phone app could only share the first part of a message.
+  const [sharedCut, setSharedCut] = useState(false);
   const [shotEdited, setShotEdited] = useState(false);
   const readRun = useRef({ cancelled: false });
   const id = useId();
@@ -219,7 +211,8 @@ export function CheckAnything() {
       if (shared === null) return;
       clearAll();
       setMode("message");
-      setText(shared);
+      setText(shared.text);
+      setSharedCut(shared.cut);
       setEditorKey((key) => key + 1);
     };
     take();
@@ -227,29 +220,42 @@ export function CheckAnything() {
     return () => window.removeEventListener("hashchange", take);
   }, [clearAll]);
 
-  // Screenshot sharing from the phone apps: the app opens /library/check#share-image, waits for the ready flag,
-  // then hands the picture over in memory. The page reads it on this device and shows the result.
-  const chooseLatest = useRef<(file: File) => void>(() => undefined);
+  // Screenshot sharing from the phone apps. Anything on the page could send this event, so a valid picture is
+  // only offered: nothing is cleared or read until the person taps "Read the shared screenshot". A newer share
+  // replaces an older offer; an invalid one changes nothing.
+  const [offeredShare, setOfferedShare] = useState<File | null>(null);
   useEffect(() => {
     const receive = (event: Event) => {
-      if (window.location.hash === "#share-image") window.history.replaceState(null, "", window.location.pathname);
-      const file = sharedImageFile((event as CustomEvent).detail);
-      clearAll();
-      setMode("screenshot");
-      if (file) chooseLatest.current(file);
-      else setShotIssue(SCREENSHOT_ISSUES["unsupported-image"]);
+      const shared = sharedImage((event as CustomEvent).detail);
+      if (!shared) return;
+      clearShareMarker(window);
+      setOfferedShare(shared.file);
     };
+    // Leaving the page (or it going into the back-forward cache) stops any reading in progress.
+    const leave = () => { readRun.current.cancelled = true; setOfferedShare(null); };
     window.addEventListener(SHARE_IMAGE_EVENT, receive);
+    window.addEventListener("pagehide", leave);
     (window as { __kwShareImageReady?: boolean }).__kwShareImageReady = true;
     return () => {
-      window.removeEventListener(SHARE_IMAGE_EVENT, receive);
       (window as { __kwShareImageReady?: boolean }).__kwShareImageReady = false;
+      window.removeEventListener(SHARE_IMAGE_EVENT, receive);
+      window.removeEventListener("pagehide", leave);
     };
-  }, [clearAll]);
+  }, []);
+
+  function readOfferedShare() {
+    if (!offeredShare) return;
+    const file = offeredShare;
+    setOfferedShare(null);
+    clearAll();
+    setMode("screenshot");
+    void chooseScreenshot(file);
+  }
 
   function runCheck() {
     setOutcome(checkText(text.trim() ? text : "", checkRelease, {
       today: today(), mode: checkMode, reader: checkReader, ...screenshotOption(mode, shot, shotEdited),
+      ...(sharedCut && mode === "message" ? { partOfMessage: true } : {}),
     }));
   }
 
@@ -278,7 +284,6 @@ export function CheckAnything() {
     setOutcome(checkText(words, checkRelease, { today: today(), mode: checkMode, reader: checkReader, screenshot: { confidence: read.confidence } }));
   }
 
-  chooseLatest.current = (file) => { void chooseScreenshot(file); };
   const call = callVerdict(answers);
 
   return (
@@ -290,6 +295,14 @@ export function CheckAnything() {
         It all happens on this phone or computer. Nothing you paste is saved or sent anywhere, and it&apos;s cleared when you leave.
         {checkMode === "preview" && <> <span className={styles.badge}>Preview</span></>}
       </p>
+
+      {offeredShare && (
+        <div className={styles.shareOffer} role="status">
+          <p>A screenshot was shared from the KeepWise app. It stays on this device.</p>
+          <button type="button" className="button button-primary" onClick={readOfferedShare}>Read the shared screenshot</button>{" "}
+          <button type="button" className="button" onClick={() => setOfferedShare(null)}>Not now</button>
+        </div>
+      )}
 
       <div className={styles.modes} role="radiogroup" aria-label="What do you want to check?">
         {([["message", "A message or link"], ["screenshot", "A screenshot"], ["call", "A call or voice note"]] as const).map(([value, label]) => (
@@ -320,8 +333,9 @@ export function CheckAnything() {
             autoCapitalize="off"
             spellCheck={false}
             aria-describedby={`${id}-help`}
-            onChange={(event) => { setText(event.currentTarget.value); setOutcome(null); }}
+            onChange={(event) => { setText(event.currentTarget.value); setSharedCut(false); setOutcome(null); }}
           />
+          {sharedCut && <p role="note">Only the first part of this message arrived from the app. Paste the whole message here to check all of it.</p>}
           <div className={styles.buttons}>
             <button type="button" className="button button-primary" onClick={runCheck}>Check it</button>
             <button type="button" className="button button-secondary" onClick={clearAll} disabled={!text && !outcome}>Clear</button>

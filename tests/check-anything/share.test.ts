@@ -4,7 +4,7 @@ import { readSharedText, SHARE_LIMIT } from "../../components/check-anything/Che
 describe("Check anything: share-to-check from the phone apps", () => {
   it("reads text shared as #share=", () => {
     const text = "Hi Mum, new number. Can you send me £300? https://pay-now.example";
-    expect(readSharedText(`#share=${encodeURIComponent(text)}`)).toBe(text);
+    expect(readSharedText(`#share=${encodeURIComponent(text)}`)).toEqual({ text, cut: false });
   });
   it("ignores anything else, empty text and bad encoding", () => {
     expect(readSharedText("")).toBeNull();
@@ -12,37 +12,65 @@ describe("Check anything: share-to-check from the phone apps", () => {
     expect(readSharedText("#share=")).toBeNull();
     expect(readSharedText("#share=%E0%A4%A")).toBeNull();
   });
-  it("cuts long shares to the agreed limit", () => {
-    expect(readSharedText(`#share=${"a".repeat(SHARE_LIMIT + 50)}`)).toHaveLength(SHARE_LIMIT);
+  it("cuts long shares to the agreed limit and says so, as does the app's &cut=1 mark", () => {
+    const long = readSharedText(`#share=${"a".repeat(SHARE_LIMIT + 50)}`);
+    expect(long?.text).toHaveLength(SHARE_LIMIT);
+    expect(long?.cut).toBe(true);
+    expect(readSharedText(`#share=${encodeURIComponent("Hi Mum & Dad")}&cut=1`)).toEqual({ text: "Hi Mum & Dad", cut: true });
   });
 });
 
 import { readFileSync } from "node:fs";
-import { SHARE_IMAGE_EVENT, SHARE_IMAGE_MAX_BYTES, sharedImageFile } from "../../components/check-anything/CheckAnything";
+import { clearShareMarker, SHARE_IMAGE_EVENT, SHARE_IMAGE_MAX_BYTES, sharedImage } from "../../features/check-anything/ui/share-image";
+
+/** A minimal PNG header (signature + IHDR) of the given size. */
+function png(width: number, height: number): string {
+  const b = Buffer.alloc(33);
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(b, 0);
+  b.writeUInt32BE(13, 8); b.write("IHDR", 12, "ascii"); b.writeUInt32BE(width, 16); b.writeUInt32BE(height, 20);
+  return b.toString("base64");
+}
+/** A minimal JPEG: SOI, an SOF0 frame header with the given size, EOI. */
+function jpeg(width: number, height: number): string {
+  const sof = Buffer.from([0xff, 0xc0, 0x00, 0x11, 0x08, (height >> 8) & 255, height & 255, (width >> 8) & 255, width & 255, 3, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1]);
+  return Buffer.concat([Buffer.from([0xff, 0xd8]), sof, Buffer.from([0xff, 0xd9])]).toString("base64");
+}
 
 describe("Check anything: screenshot sharing from the phone apps", () => {
-  const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]).toString("base64");
-  it("turns a shared JPEG or PNG data URL into a file, in memory", async () => {
-    const file = sharedImageFile({ type: "image/jpeg", dataUrl: `data:image/jpeg;base64,${jpeg}` });
-    expect(file?.type).toBe("image/jpeg");
-    expect([...new Uint8Array(await file!.arrayBuffer())].slice(0, 3)).toEqual([0xff, 0xd8, 0xff]);
-    expect(sharedImageFile({ type: "image/png", dataUrl: `data:image/png;base64,${jpeg}` })?.type).toBe("image/png");
+  it("accepts a PNG or JPEG whose declared type, prefix and bytes agree", () => {
+    const p = sharedImage({ type: "image/png", dataUrl: `data:image/png;base64,${png(1170, 2532)}` });
+    expect(p?.file.type).toBe("image/png");
+    expect([p?.width, p?.height]).toEqual([1170, 2532]);
+    expect(sharedImage({ type: "image/jpeg", dataUrl: `data:image/jpeg;base64,${jpeg(1200, 2000)}` })?.file.type).toBe("image/jpeg");
   });
-  it("refuses other types, mismatched or bad data, and anything over 4 MB", () => {
-    expect(sharedImageFile(null)).toBeNull();
-    expect(sharedImageFile({ type: "image/gif", dataUrl: `data:image/gif;base64,${jpeg}` })).toBeNull();
-    expect(sharedImageFile({ type: "image/png", dataUrl: `data:image/jpeg;base64,${jpeg}` })).toBeNull();
-    expect(sharedImageFile({ type: "image/jpeg", dataUrl: "https://example.com/a.jpg" })).toBeNull();
-    expect(sharedImageFile({ type: "image/jpeg", dataUrl: "data:image/jpeg;base64,%%%" })).toBeNull();
-    expect(sharedImageFile({ type: "image/jpeg", dataUrl: "data:image/jpeg;base64," })).toBeNull();
+  it("rejects a mismatch either way, other types, bad data, oversize files and oversize pictures", () => {
+    expect(sharedImage({ type: "image/jpeg", dataUrl: `data:image/jpeg;base64,${png(10, 10)}` })).toBeNull();
+    expect(sharedImage({ type: "image/png", dataUrl: `data:image/png;base64,${jpeg(10, 10)}` })).toBeNull();
+    expect(sharedImage({ type: "image/png", dataUrl: `data:image/jpeg;base64,${jpeg(10, 10)}` })).toBeNull();
+    expect(sharedImage({ type: "image/gif", dataUrl: `data:image/gif;base64,${png(10, 10)}` })).toBeNull();
+    expect(sharedImage(null)).toBeNull();
+    expect(sharedImage({ type: "image/jpeg", dataUrl: "data:image/jpeg;base64,%%%" })).toBeNull();
+    expect(sharedImage({ type: "image/jpeg", dataUrl: "data:image/jpeg;base64," })).toBeNull();
+    expect(sharedImage({ type: "image/png", dataUrl: `data:image/png;base64,${png(9000, 100)}` })).toBeNull();
+    expect(sharedImage({ type: "image/png", dataUrl: `data:image/png;base64,${png(8000, 8000)}` })).toBeNull();
     const big = Buffer.alloc(SHARE_IMAGE_MAX_BYTES + 3).toString("base64");
-    expect(sharedImageFile({ type: "image/jpeg", dataUrl: `data:image/jpeg;base64,${big}` })).toBeNull();
+    expect(sharedImage({ type: "image/jpeg", dataUrl: `data:image/jpeg;base64,${big}` })).toBeNull();
   });
-  it("keeps the agreed contract with the apps: event name, ready flag, #share-image cleared", () => {
+  it("clears only the #share-image marker and keeps the query and history state", () => {
+    const calls: unknown[][] = [];
+    const win = { location: { hash: "#share-image", pathname: "/library/check", search: "?from=app" }, history: { state: { key: "k" }, replaceState: (...args: unknown[]) => calls.push(args) } };
+    clearShareMarker(win as never);
+    expect(calls).toEqual([[{ key: "k" }, "", "/library/check?from=app"]]);
+    clearShareMarker({ ...win, location: { ...win.location, hash: "#other" } } as never);
+    expect(calls).toHaveLength(1);
+  });
+  it("only offers a share: nothing is cleared or read until the person taps", () => {
     const source = readFileSync("components/check-anything/CheckAnything.tsx", "utf8");
     expect(SHARE_IMAGE_EVENT).toBe("kw:share-image");
-    expect(source).toContain("__kwShareImageReady = true");
-    expect(source).toContain('window.location.hash === "#share-image"');
+    const receive = source.slice(source.indexOf("const receive = (event: Event) =>"), source.indexOf("// Leaving the page"));
+    expect(receive).toContain("if (!shared) return;");
+    expect(receive).not.toMatch(/clearAll|chooseScreenshot|setMode/);
+    expect(source).toContain('addEventListener("pagehide", leave)');
     expect(source).not.toMatch(/fetch\(|localStorage|sessionStorage|indexedDB/);
   });
 });

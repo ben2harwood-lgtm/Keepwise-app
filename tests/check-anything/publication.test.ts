@@ -17,13 +17,24 @@ describe("Check anything: members only", () => {
 
 describe("Check anything: the screenshot reader is served on the normal deployment (Codex review)", () => {
   it("lets every copied reader file through the launch gate, and nothing else under /ocr", async () => {
-    const { shouldServe, OCR_ASSETS } = await import("../../lib/launch");
+    const { shouldServe, OCR_ASSETS, CHECKER_OPEN } = await import("../../lib/launch");
     const copied = readFileSync("scripts/check-anything/copy-ocr.mjs", "utf8");
     const names = [...copied.matchAll(/"([^"/]+\.(?:js|gz|md))"\]/g)].map((m) => `/ocr/${m[1]}`);
     expect(names.length).toBeGreaterThanOrEqual(5);
     expect([...OCR_ASSETS].sort()).toEqual([...names].sort());
-    for (const path of names) expect(shouldServe(path, undefined)).toBe(true);
+    for (const path of names) expect(shouldServe(path, undefined)).toBe(CHECKER_OPEN);
+    for (const path of names) expect(shouldServe(path, "1")).toBe(true);
     expect(shouldServe("/ocr/other.js", undefined)).toBe(false);
-    expect(shouldServe("/library/check", undefined)).toBe(true);
+    expect(shouldServe("/library/check", undefined)).toBe(CHECKER_OPEN);
+    expect(shouldServe("/library/check", "1")).toBe(true);
+  });
+});
+
+describe("Check anything: closed until a fresh sealed run passes (Astra review 11 Dec, B1)", () => {
+  it("is off the launch list while sealed v3 stands failed", async () => {
+    const { shouldServe, CHECKER_OPEN } = await import("../../lib/launch");
+    expect(CHECKER_OPEN).toBe(false);
+    for (const p of ["/library/check", "/library/check/", "/library/check/x"]) expect(shouldServe(p, undefined)).toBe(false);
+    expect(shouldServe("/library/tools", undefined)).toBe(true);
   });
 });

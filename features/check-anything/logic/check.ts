@@ -47,6 +47,8 @@ export interface CheckOptions {
   screenshot?: { confidence: number };
   /** Also run the structured reader (reader.ts): who is asking, for what, and with what pressure. */
   reader?: boolean;
+  /** Set when the text is only the first part of a message (a share the app had to shorten). */
+  partOfMessage?: boolean;
 }
 
 /** Below this average reading confidence (0 to 100), a screenshot counts as only partly read. */
@@ -73,7 +75,18 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   // The money ask was the only thing in the message, and it was a plain one.
   const bareMoneyOnly = signals !== publicOnly;
 
-  const textFailed = result.state === "could-not-analyse" || (result.state === "requests-to-check" && !presented);
+  // The words are judged apart from any web addresses, so a link's Latin letters can't stand in for prose the
+  // engine couldn't read (a message in another language with one neutral link is still "couldn't check").
+  let proseFailed = false;
+  let proseReason: string | undefined;
+  if (links.length && result.state !== "could-not-analyse") {
+    let prose = text;
+    for (const link of links) prose = prose.slice(0, link.start) + " ".repeat(link.end - link.start) + prose.slice(link.end);
+    const proseResult = analyse(prose, { runId: `${runId}-prose`, today: options.today, language: "en" });
+    proseFailed = proseResult.state === "could-not-analyse" && proseResult.uncertaintyReasons[0] !== "insufficient-context";
+    if (proseFailed) proseReason = proseResult.uncertaintyReasons[0];
+  }
+  const textFailed = proseFailed || result.state === "could-not-analyse" || (result.state === "requests-to-check" && !presented);
   // Text that is only links has no words to check, so the link checks are the whole check.
   const onlyLinks = result.uncertaintyReasons[0] === "insufficient-context" && links.length > 0;
   const incomplete = (textFailed && !onlyLinks) || linkCheck.truncated;
@@ -116,6 +129,9 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const partlyRead = options.screenshot !== undefined && !(textFailed && !onlyLinks)
     && (options.screenshot.confidence < SCREENSHOT_MIN_CONFIDENCE || text.trim().split(/\s+/).length < 4);
   if (partlyRead && verdict === "nothing-matched") verdict = "could-not-check";
+  // Part of a message is never "nothing matched": the rest may hold the ask.
+  const cutShort = options.partOfMessage === true && verdict === "nothing-matched";
+  if (cutShort) verdict = "could-not-check";
 
   return {
     verdict,
@@ -123,8 +139,8 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
     actions: presented?.actions ?? [],
     links,
     signals,
-    textIssue: textFailed && !onlyLinks ? (result.uncertaintyReasons[0] ?? "analysis-failed")
-      : linkCheck.truncated ? "too-many-links" : partlyRead ? "screenshot-partly-read" : null,
+    textIssue: textFailed && !onlyLinks ? (proseReason ?? result.uncertaintyReasons[0] ?? "analysis-failed")
+      : linkCheck.truncated ? "too-many-links" : partlyRead ? "screenshot-partly-read" : cutShort || options.partOfMessage ? "shared-text-cut" : null,
     coverage: incomplete ? (links.length ? "partial" : "none") : partlyRead || (!onlyLinks && result.coverage !== "complete") ? "partial" : "complete",
     versions: { rules: result.ruleVersion, guidance: result.contentVersion, engine: result.engineVersion },
   };

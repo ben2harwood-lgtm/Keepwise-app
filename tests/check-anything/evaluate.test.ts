@@ -10,3 +10,29 @@ describe("Check anything: public development set against the fixed pass marks", 
     expect(pass).toEqual({ M1: true, M2: true, M3: true, M4: true });
   });
 });
+
+describe("Check anything: the scorer refuses incomplete runs (Astra review 11 Dec)", () => {
+  const base: Case[] = [
+    { id: "a", format: "message", text: "Hi Mum, new number. Can you send £300 now?", expected: "scam" },
+    { id: "b", format: "message", text: "Your parcel is waiting, pay the fee at this link today", expected: "check-first" },
+    { id: "c", format: "message", text: "See you at 6 for tea", expected: "looks-ok" },
+  ];
+  it("finds nothing wrong with a complete set", () => {
+    expect(score(base, "2026-12-08").problems).toEqual([]);
+    expect(score(JSON.parse(readFileSync("evaluation/check-anything/dev-cases.json", "utf8")).cases, "2026-12-08").problems).toEqual([]);
+  });
+  it("flags unscored screenshots, unknown values and empty categories", () => {
+    const bad = [
+      { id: "s", format: "screenshot", expected: "scam" },
+      { id: "x", format: "fax", text: "hello", expected: "scam" },
+      { id: "y", format: "message", text: "hello", expected: "maybe" },
+    ] as unknown as Case[];
+    const found = score(bad, "2026-12-08").problems;
+    expect(found).toContain("1 case(s) not scored");
+    expect(found).toContain("1 case(s) with an unknown format");
+    expect(found).toContain("1 case(s) with an unknown expected value");
+    expect(found).toContain("1 non-call case(s) without text");
+    expect(found).toContain('no "check-first" cases');
+    expect(found).toContain('no "looks-ok" cases');
+  });
+});

@@ -111,18 +111,19 @@ describe("Neon review of PR 41", () => {
   describe("round 2: #share= is always cleared from the address bar", () => {
     function fakeWindow(hash: string) {
       const calls: unknown[][] = [];
-      const location = { hash, pathname: "/library/check" };
-      const history = { replaceState: (...args: unknown[]) => { calls.push(args); location.hash = ""; } };
+      const location = { hash, pathname: "/library/check", search: "?from=app" };
+      const history = { state: { key: "k" }, replaceState: (...args: unknown[]) => { calls.push(args); location.hash = ""; } };
       (globalThis as { window?: unknown }).window = { location, history };
       return calls;
     }
     it.each(["#share=Hi%20Mum", "#share=", "#share=%E0%A4%A", "#share=%20%20"])("clears %s", (hash) => {
       const calls = fakeWindow(hash);
       takeSharedFragment();
-      expect(calls).toEqual([[null, "", "/library/check"]]);
+      // Astra 11 Dec: keep the query and the router's history state.
+      expect(calls).toEqual([[{ key: "k" }, "", "/library/check?from=app"]]);
     });
     it("returns the text and leaves other fragments alone", () => {
-      expect((fakeWindow("#share=Hi%20Mum"), takeSharedFragment())).toBe("Hi Mum");
+      expect((fakeWindow("#share=Hi%20Mum"), takeSharedFragment())).toEqual({ text: "Hi Mum", cut: false });
       const calls = fakeWindow("#section-2");
       expect(takeSharedFragment()).toBeNull();
       expect(calls).toEqual([]);

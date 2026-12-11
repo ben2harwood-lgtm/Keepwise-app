@@ -113,9 +113,9 @@ describe("Check anything: privacy and wording rules", () => {
 
   it.each(files)("%s never stores or sends what you paste", (_path, source) => {
     expect(source).not.toMatch(/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|sessionStorage|indexedDB|document\.cookie|caches\.|console\.|history\.pushState|searchParams/);
-    // The only address change allowed is clearing a shared fragment back to the bare path.
+    // The only address change allowed is clearing a shared fragment back to the path and query, keeping the state.
     for (const call of source.matchAll(/history\.replaceState\(([^)]*)\)/g)) {
-      expect(call[1]).toBe('null, "", window.location.pathname');
+      expect(call[1]).toMatch(/^(?:window\.history\.state|win\.history\.state), "", `\$\{(?:window|win)\.location\.pathname\}\$\{(?:window|win)\.location\.search\}`$/);
     }
   });
 
@@ -335,5 +335,19 @@ describe("asks and threats aimed at children and teens", () => {
     for (const text of ["Dad, can you send me some photos from the party?", "Never send nudes to anyone online.", "I bought a new skin in Fortnite"]) {
       expect(run(text, reader)).not.toBe("check-first");
     }
+  });
+});
+
+describe("Astra review 11 Dec", () => {
+  const run = (text: string, reader: boolean, extra = {}) => checkText(text, checkRelease, { today: "2026-12-11", mode: "preview", reader, ...extra });
+  it.each([true, false])("a neutral link can't stand in for words the engine couldn't read (reader %s)", (reader) => {
+    const outcome = run("Здравствуйте, пожалуйста, подтвердите свой аккаунт сегодня https://example.com/info", reader);
+    expect(outcome.verdict).toBe("could-not-check");
+    expect(outcome.textIssue).toBe("unsupported-language");
+  });
+  it.each([true, false])("part of a shared message is never 'nothing matched' (reader %s)", (reader) => {
+    const outcome = run("Hi, hope you're well.", reader, { partOfMessage: true });
+    expect(outcome.verdict).toBe("could-not-check");
+    expect(outcome.textIssue).toBe("shared-text-cut");
   });
 });

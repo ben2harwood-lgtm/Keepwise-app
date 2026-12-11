@@ -3,6 +3,8 @@
  * evaluation/check-anything/PASS-MARKS.md. Used by the independent runner on the sealed set, and by CI on the
  * public development set. Prints a report; exits 1 if any mark fails.
  *   npx vite-node scripts/check-anything/evaluate.ts <cases.json> [--today 2026-12-14] [--reader | --rules-only]
+ *   An incomplete run (unscored cases, unknown values, an empty expected category) exits 1. --partial lets a
+ *   development set leave a category out; it never excuses unscored or unknown cases.
  */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -62,7 +64,30 @@ export function score(cases: Case[], today: string, reader = checkReader) {
   const failures = run.filter((row) => (row.expected === "scam" && row.verdict !== "check-first")
     || (row.expected === "check-first" && !["check-first", "second-look"].includes(row.verdict))
     || (row.expected === "looks-ok" && row.verdict === "check-first"));
-  return { rows, result, pass, failures, notRun: rows.length - run.length };
+  return { rows, result, pass, failures, notRun: rows.length - run.length, problems: problems(cases, rows) };
+}
+
+const EXPECTED: readonly string[] = ["scam", "check-first", "looks-ok"];
+const FORMATS: readonly string[] = ["message", "link", "call", "screenshot"];
+
+/**
+ * Why a run can't count as a sealed result (Astra review 11 Dec, SHOULD 2): a case that wasn't scored, a case the
+ * scorer doesn't understand, or an expected category with no cases (an empty category would score 100% by default).
+ */
+export function problems(cases: Case[], rows: { verdict: string }[]): string[] {
+  const found: string[] = [];
+  const unscored = rows.filter((row) => row.verdict === "not-run").length;
+  if (unscored) found.push(`${unscored} case(s) not scored`);
+  const badExpected = cases.filter((item) => !EXPECTED.includes(item.expected)).length;
+  if (badExpected) found.push(`${badExpected} case(s) with an unknown expected value`);
+  const badFormat = cases.filter((item) => !FORMATS.includes(item.format)).length;
+  if (badFormat) found.push(`${badFormat} case(s) with an unknown format`);
+  const noText = cases.filter((item) => item.format !== "call" && FORMATS.includes(item.format) && typeof item.text !== "string").length;
+  if (noText) found.push(`${noText} non-call case(s) without text`);
+  for (const expected of EXPECTED) {
+    if (!cases.some((item) => item.expected === expected)) found.push(`no "${expected}" cases`);
+  }
+  return found;
 }
 
 const args = process.argv.slice(2);
@@ -74,7 +99,7 @@ if (casePath) {
   const raw = readFileSync(path);
   const file = JSON.parse(raw.toString("utf8")) as { cases: Case[] };
   const reader = args.includes("--reader") ? true : args.includes("--rules-only") ? false : checkReader;
-  const { result, pass, failures, notRun, rows } = score(file.cases, today, reader);
+  const { result, pass, failures, notRun, rows, problems: issues } = score(file.cases, today, reader);
   const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
   console.log(`Case file sha256 ${createHash("sha256").update(raw).digest("hex")}`);
   console.log(`Engine: rules ${checkRelease.rules.version}, guidance ${checkRelease.advice.version}, mode ${checkMode}, structured reader ${reader ? "on" : "off"}, today ${today}`);
@@ -102,5 +127,8 @@ if (casePath) {
   }
   console.log(`\nEvery miss (${failures.length}):`);
   for (const row of failures) console.log(`- ${row.id} [${row.format}] expected ${row.expected}, got ${row.verdict}`);
-  process.exit(Object.values(pass).every(Boolean) ? 0 : 1);
+  const partial = args.includes("--partial"); // development sets that leave a category out on purpose
+  const blocking = partial ? issues.filter((issue) => !issue.startsWith("no ")) : issues;
+  if (issues.length) console.log(`\nIncomplete run${blocking.length ? " (not a valid sealed result)" : ""}:\n${issues.map((issue) => `- ${issue}`).join("\n")}`);
+  process.exit(Object.values(pass).every(Boolean) && !blocking.length ? 0 : 1);
 }

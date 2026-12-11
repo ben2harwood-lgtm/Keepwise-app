@@ -67,7 +67,16 @@ export async function readScreenshot(file: File, onProgress: (fraction: number) 
         },
       });
       if (signal.cancelled) return { kind: "unreadable-image" };
-      const { data } = await worker.recognize(ocrCanvas);
+      // Cleared, replaced or left: stop the reading at once rather than letting it run to the end.
+      const live = worker;
+      const stop = setInterval(() => { if (signal.cancelled) void live.terminate().catch(() => undefined); }, 200);
+      let data: Awaited<ReturnType<typeof live.recognize>>["data"];
+      try {
+        ({ data } = await live.recognize(ocrCanvas));
+      } finally {
+        clearInterval(stop);
+      }
+      if (signal.cancelled) return { kind: "unreadable-image" };
       const text = data.text.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
       return { kind: "read", text, confidence: Math.round(data.confidence), qr: qr?.kind === "decoded" ? qr.payload : null };
     } catch {

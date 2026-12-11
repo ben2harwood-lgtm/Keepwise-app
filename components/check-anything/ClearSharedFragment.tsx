@@ -14,7 +14,7 @@ export function shouldClearSharedFragment(pathname: string, hash: string): boole
 export function ClearSharedFragment() {
   useEffect(() => {
     if (shouldClearSharedFragment(window.location.pathname, window.location.hash)) {
-      window.history.replaceState(null, "", window.location.pathname);
+      window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
     }
   }, []);
   return null;
