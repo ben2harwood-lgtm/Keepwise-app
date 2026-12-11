@@ -1,6 +1,6 @@
 import { pricing, gbp, gbpPence, offer, FOUNDING_ACCESS_START, dateWords, refundTimingLine } from "./pricing";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { AccessUser } from "./access";
+import { ownEndsAt, type AccessUser } from "./access";
 import { membershipAccessDays, renewalOpen } from "./membership";
 
 export const CHECKOUT_TIERS = ["system", "stay-current"] as const;
@@ -38,7 +38,7 @@ export async function prepareCheckout(tier: CheckoutTier, io: CheckoutIo): Promi
   if (!adult || (tier === "stay-current" && !adult.hasPaidPurchase) ||
       (tier === "system" && adult.hasPaidPurchase)) throw new Error("checkout_denied");
   // KW-A8D: with MEMBERSHIP_ACCESS_DAYS set, renewal opens only once access has ended or is within the window.
-  if (tier === "stay-current" && membershipAccessDays() !== null && !renewalOpen(adult.accessEndsAt)) throw new Error("checkout_denied");
+  if (tier === "stay-current" && membershipAccessDays() !== null && !renewalOpen(ownEndsAt(adult))) throw new Error("checkout_denied");
   const intent = await io.createIntent(adult.id, tier);
   if (intent.tier !== tier || intent.amountPence !== checkoutConfig(tier).amountPence || intent.currency !== "GBP") {
     throw new Error("checkout_binding");

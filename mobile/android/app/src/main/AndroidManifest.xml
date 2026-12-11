@@ -28,7 +28,7 @@
 
         </activity>
 
-        <!-- "Check with KeepWise" in the share sheet: text and links only (screenshots come later). -->
+        <!-- "Check with KeepWise" in the share sheet: text, links and screenshots. -->
         <activity-alias
             android:name=".CheckThis"
             android:targetActivity=".MainActivity"
@@ -38,6 +38,11 @@
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
             </intent-filter>
         </activity-alias>
 

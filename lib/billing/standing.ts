@@ -4,7 +4,7 @@
  * provider lookups; any doubt answers "none", and the checkout route still refuses a duplicate itself.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { AccessUser } from "../access";
+import { ownEndsAt, type AccessUser } from "../access";
 import { getDb } from "../db";
 import { stripeConfig, stripeRequest } from "./fulfilment";
 import { accessOpen } from "../membership";
@@ -18,7 +18,7 @@ export type Standing = "member" | "ended" | "refunded" | "confirming" | "pending
 export async function purchaseStanding(adult: AccessUser | null, db: SupabaseClient | null = getDb(),
   fetcher: typeof fetch = fetch): Promise<Standing> {
   if (!adult) return "none";
-  if (adult.hasPaidPurchase) return accessOpen(adult.accessEndsAt) ? "member" : "ended";
+  if (adult.hasPaidPurchase) return accessOpen(ownEndsAt(adult)) ? "member" : "ended";
   if (!db) return "none";
   try {
     const rows = await db.from("billing_intents").select("id,session_id,refunded,retired_at,paid_at")

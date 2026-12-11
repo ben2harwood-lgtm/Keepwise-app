@@ -5,7 +5,7 @@ export function MemberFrame({ title, children }: { title: string; children: Reac
   return <main className="section"><div className="container narrow" style={{ minWidth: 0, overflowWrap: "anywhere" }}>
     <nav aria-label="Member library" className="no-print" style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginBottom: "2rem" }}>
       {[["/library", "Family dashboard"], ["/library/household", "Household"], ["/library/courses", "Courses"], ["/library/tools", "Tools"],
-        ["/library/practice", "Practice"], ["/library/platforms", "App guides"], ["/library/whats-changing", "What's changing"]].map(([href, label]) =>
+        ["/library/practice", "Practice"], ["/library/platforms", "App guides"], ["/library/whats-changing", "What's changing"], ["/library/programmes", "Programmes"], ["/library/academy", "Academy"], ["/library/emails", "Emails"]].map(([href, label]) =>
         <a key={href} href={href}>{label}</a>)}
     </nav>
     <h1 className="page-title">{title}</h1>{children}

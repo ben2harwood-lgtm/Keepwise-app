@@ -9,7 +9,7 @@ import { POST } from "../app/api/ops/retention/route";
 
 const row = (i: number) => ({ user_id: `u${String(i).padStart(4, "0")}`, auth_subject: `s${i}`, due: `2024-01-01T00:00:${String(i % 60).padStart(2, "0")}Z` });
 /** A fake database: `members` is the full lapsed list; kws_lapsed_members pages it by (ended, id). */
-function fakeDb(members: ReturnType<typeof row>[], opts: { pending?: string[]; refuse?: Record<string, string>; listError?: boolean } = {}) {
+function fakeDb(members: ReturnType<typeof row>[], opts: { pending?: string[]; refuse?: Record<string, string>; listError?: boolean; unpaid?: Record<string, unknown[]> } = {}) {
   const calls: { fn: string; args: Record<string, unknown> }[] = [];
   const rpc = vi.fn(async (fn: string, args: Record<string, unknown>) => {
     calls.push({ fn, args });
@@ -28,7 +28,10 @@ function fakeDb(members: ReturnType<typeof row>[], opts: { pending?: string[]; r
   const not = vi.fn(() => ({ limit: async () => ({ data: (opts.pending ?? []).map(subject => ({ receipt_hash: `h-${subject}`, subject })), error: null }) }));
   const cleared: string[] = [];
   const update = vi.fn(() => ({ eq: async (_col: string, hash: string) => { cleared.push(hash); return { error: null }; } }));
-  const from = vi.fn(() => ({ select: () => ({ not }), update }));
+  // billing_intents: the unpaid checkouts read for terminal proofs (none unless `unpaid` names the user).
+  const intents = (user: string) => { const chain = { eq: (col: string, v: string) => { if (col === "user_id") user = v; return chain; },
+    is: () => chain, then: (ok: (r: unknown) => unknown) => ok({ data: opts.unpaid?.[user] ?? [], error: null }) }; return chain; };
+  const from = vi.fn((table: string) => table === "billing_intents" ? { select: () => intents("") } : { select: () => ({ not }), update });
   return { db: { rpc, from } as unknown as SupabaseClient, calls, from, not, cleared };
 }
 const receipt = (s: string) => `r-${s}`.padEnd(8, "x");
@@ -52,7 +55,7 @@ describe("eraseLapsedMembers", () => {
     const { db, calls } = fakeDb([row(1), row(2)], { refuse: { s2: "not_lapsed" } });
     const finish = vi.fn(async () => {});
     const result = await eraseLapsedMembers(db, new Date("2029-03-15T00:00:00Z"), { dryRun: false, finish, receipt });
-    expect(calls).toContainEqual({ fn: "kws_erase_lapsed", args: { subject: "s1", receipt_hash: receiptHash(receipt("s1")), at: "2029-03-14T23:59:00.000Z" } });
+    expect(calls).toContainEqual({ fn: "kws_erase_lapsed", args: { subject: "s1", receipt_hash: receiptHash(receipt("s1")), at: "2029-03-14T23:59:00.000Z", terminal_proofs: [] } });
     expect(finish).toHaveBeenCalledTimes(1); expect(finish).toHaveBeenCalledWith(db, receipt("s1"));
     expect(result).toMatchObject({ found: 2, erased: 1, held: [{ user: "u0002", reason: "not_lapsed" }] });
   });
@@ -80,6 +83,29 @@ describe("eraseLapsedMembers", () => {
     expect(calls.filter(c => c.fn === "kws_lapsed_members")).toHaveLength(3);
     const capped = await eraseLapsedMembers(fakeDb(members).db, new Date(), { dryRun: true, maxAccounts: 150 });
     expect(capped.found).toBe(150);
+  });
+
+  it("passes read-only proofs that abandoned checkouts have ended, and holds an account whose checkout may still be paid", async () => {
+    const { db, calls } = fakeDb([row(1), row(2)]);
+    const proofs = vi.fn(async (_db: SupabaseClient, user: string) => {
+      if (user === "u0002") throw new Error("payment_in_progress");
+      return [{ intent: "i1", provider_session: "cs_test_1" }];
+    });
+    const result = await eraseLapsedMembers(db, new Date("2029-03-15T00:00:00Z"), { dryRun: false, finish: async () => {}, receipt, proofs });
+    expect(proofs).toHaveBeenCalledWith(db, "u0001");
+    expect(calls).toContainEqual({ fn: "kws_erase_lapsed", args: expect.objectContaining({ subject: "s1",
+      terminal_proofs: [{ intent: "i1", provider_session: "cs_test_1" }] }) });
+    expect(calls.some(c => c.fn === "kws_erase_lapsed" && c.args.subject === "s2")).toBe(false);
+    expect(result).toMatchObject({ erased: 1, held: [{ user: "u0002", reason: "payment_in_progress" }] });
+  });
+
+  it("by default reads the adult's unpaid checkouts and holds the account when no provider proof is possible", async () => {
+    const { db, calls } = fakeDb([row(1)], { unpaid: { u0001: [{ id: "i1", session_id: "cs_test_1" }] } });
+    vi.stubEnv("STRIPE_SECRET_KEY", "");
+    const result = await eraseLapsedMembers(db, new Date(), { dryRun: false, finish: async () => {}, receipt });
+    vi.unstubAllEnvs();
+    expect(calls.some(c => c.fn === "kws_erase_lapsed")).toBe(false);
+    expect(result).toMatchObject({ erased: 0, held: [{ user: "u0001", reason: "payment_in_progress" }] });
   });
 
   it("fails closed when the listing fails", async () => {

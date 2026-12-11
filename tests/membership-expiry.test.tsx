@@ -131,6 +131,13 @@ describe("KW-A8D renewal checkout", () => {
     // A first purchase is still refused to a past member, and renewal to someone who never paid.
     await expect(prepareCheckout("system", io({ ...member, accessEndsAt: new Date(Date.now() - DAY).toISOString() }))).rejects.toThrow("checkout_denied");
     await expect(prepareCheckout("stay-current", io({ ...member, hasPaidPurchase: false, accessEndsAt: null }))).rejects.toThrow("checkout_denied");
+    // Household access: renewal reads the adult's OWN end date, never the household's later one.
+    const covered = io({ ...member, viaHousehold: true, accessEndsAt: new Date(Date.now() + 200 * DAY).toISOString(),
+      ownAccessEndsAt: new Date(Date.now() - 10 * DAY).toISOString() });
+    expect(await prepareCheckout("stay-current", covered)).toContain("https://checkout.stripe.com/");
+    const ownFar = io({ ...member, viaHousehold: true, accessEndsAt: new Date(Date.now() + 5 * DAY).toISOString(),
+      ownAccessEndsAt: new Date(Date.now() + 90 * DAY).toISOString() });
+    await expect(prepareCheckout("stay-current", ownFar)).rejects.toThrow("checkout_denied");
   });
 
   it("with the setting on, the renewal intent comes from kwa8d_create_renewal at the membership price", async () => {

@@ -72,6 +72,9 @@ export default function GuidesIndex() {
             Something has already happened? Go to <Link href="/first-hour">the first hour after a scam</Link> or
             the <Link href="/emergency">emergency signpost</Link>.
           </p>
+          <p className={styles.back}>
+            You don't need an account to read the guides. <Link href="/privacy#children">What happens to your information, for children</Link>.
+          </p>
         </div>
       </main>
       <SiteFooter />

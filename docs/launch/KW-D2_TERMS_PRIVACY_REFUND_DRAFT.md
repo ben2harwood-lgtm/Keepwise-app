@@ -96,20 +96,22 @@ governed by the law of England and Wales. [Confirm if the seller is based elsewh
 
 ## Privacy notice, in plain English
 
-**Who is responsible.** [LEGAL NAME], [ADDRESS], [EMAIL]. ICO registration: [ICO NUMBER].
+**Who is responsible.** [LEGAL NAME], [ADDRESS]. ICO registration: [ICO NUMBER]. For anything about your information, email [EMAIL].
 
 **What we hold about you (the adult).**
 - Your email address, so you can sign in.
 - When your account was made and when you last signed in.
-- Your purchase: the amount, the date, the payment provider's reference and whether it was refunded.
+- Your purchase and membership: each payment's amount and date, the payment provider's reference, whether it was refunded, your renewal date and whether renewal is switched off.
 - That you ticked "I am an adult signing in to my own account".
-- Ordinary technical records our hosting keeps for security, such as the time of a request and the address it came from.
+- Ordinary technical details [HOSTING PROVIDER] handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks. We have not switched on request logs or log exports in our site's configuration.
 
-**What stays on your device.** Your answers to the questions (age band, phones and apps), your plan, your progress in
-the library and anything you note in the household planner are kept in your browser on your device. They are not sent to
+**What we get from Stripe.** When a payment is made or refunded, Stripe tells us the amount, the date and its reference. When your membership changes, for example when renewal is switched off or the membership ends, Stripe tells us the new status and the dates. Stripe holds your card details; we never see them.
+
+**What stays on your device.** Your answers to the questions (age band, phones and apps), your first-phone plan, your progress in
+the library, which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to
 us and we cannot see them. Clearing this site's data in your browser removes them.
 
-**What we never ask for or hold.** A child's name, date of birth, school, photos, messages or account names.
+**What we never collect about a child.** A child's name, date of birth, school, photos, messages or account names. The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them.
 
 **Emails we send.** Sign-in codes and, rarely, a message about an important change to your account, our terms or this notice. Your payment receipt is emailed by Stripe. We send no marketing emails.
 
@@ -122,19 +124,33 @@ tax rules require (legal obligation). To keep the site secure (legitimate intere
 
 **Who else handles it for us.** Stripe (payments). [HOSTING PROVIDER] (runs the site). [DATABASE AND SIGN-IN PROVIDER]
 (holds your account and sends the sign-in email, through [EMAIL SENDER]). Some of these companies process data outside
-the UK under the standard safeguards. [Confirm each provider's name and location once Ben has chosen them.]
+the UK, including in the United States. Where they do, we rely on UK adequacy regulations (for example the UK Extension
+to the EU-US Data Privacy Framework, for companies signed up to it) or on the UK International Data Transfer Addendum to the
+standard contractual clauses. Email [EMAIL] for details or a copy. [Confirm each provider's name and location once Ben has chosen them.]
 
-**How long we keep it.** Your account: until you ask us to delete it, or 24 months after your membership ends. Payment
-records: six years, as tax rules require, even if you delete your account. [Confirm periods.]
+**How long we keep it.** Your account: until you ask us to delete it, which you can do at any time. We plan to also delete
+accounts automatically, but never while a membership, your own or your household's, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. That is not running yet, and we will update this notice when it
+is. Payment records: our policy is to keep them for six years, as tax rules require, even if you delete your account. Technical details of a request: [HOSTING PROVIDER] keeps
+them for as long as it needs them to deliver pages and stop attacks. If we ever switch on request logs, we will update this notice first and keep them for no more than 7 days.
 
-**Your rights.** You can ask to see, correct or delete what we hold, and to object to how we use it. Your account page
+**Your rights.** You can ask to see, correct or delete what we hold, to restrict or object to how we use it, and to get a copy
+to take elsewhere. Your account page
 lets you download your email address and purchase details. You can complain to the Information Commissioner's Office
 (ico.org.uk) if you are unhappy with how we handle it. Email [EMAIL].
 
-**Children.** [NAME] is for adults. We do not knowingly collect any child's personal data.
+**For children: the family course and the guides.** Accounts and memberships are for adults. You can use the family
+course and the guides without an account. This part is written for you.
+- We don't ask who you are, and we never collect your name, age, school, where you live, photos or messages.
+- When you play a session, your answers stay on the screen. They are gone when you close the page. We don't save them or send them anywhere.
+- If you press "Mark session finished on this device", this device remembers which sessions are done and on what day. Nothing else. "Forget progress on this device" wipes it.
+- You can leave the certificate blank. If you type names, they stay on this page. We don't keep them or send them anywhere. Anyone with access to the PDF or printer may see them.
+- Read aloud only uses a voice that is built into your device. If your device doesn't have one, the button is hidden.
+- Like every website, the company that runs our site, [HOSTING PROVIDER], sees your device's internet address when a page opens. It uses this to send you the page and to stop attacks. We have not switched on request logs in our site's settings.
+- You have the same rights over your information as adults do. To ask us anything about it, you or an adult you trust can email [EMAIL].
+- If something in a session worries you, stop and tell an adult you trust. You can also talk to Childline for free on 0800 1111.
 
 **Changes to this notice.** If we change what we hold or why, we will update this page before the change happens. If we
-want to use your information for anything new, we will email you before we start.
+want to use your information for anything new, we will also email everyone with an account before we start.
 
 ## Before this is published
 
@@ -146,3 +162,4 @@ want to use your information for anything new, we will email you before we start
 6. Stripe's email receipts must be switched on for the live account, because the site itself sends no receipt.
 7. Stripe's upcoming-renewal email must be on and set to `RENEWAL_REMINDER_DAYS` (lib/checkout.ts, 15 days), which the checkout's key information promises.
 8. Live checkout stays shut (`SUBSCRIPTION_BILLING_READY` in lib/checkout.ts) until subscription billing, one-step cancel and the reminders exist.
+9. The privacy notice stays marked draft, with its retention and transfer lines marked provisional, until the provider checks in docs/launch/SUBSCRIPTIONS.md are recorded in `lib/privacy-verification.ts` by a reviewed PR.

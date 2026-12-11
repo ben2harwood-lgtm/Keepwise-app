@@ -1,0 +1,28 @@
+{
+  "slug": "limit-in-game-spending",
+  "order": 13,
+  "advice": "Set a spending limit, or ask-to-buy, on games and consoles",
+  "answer": "Games sell items, currency and random-reward loot boxes, and the spending adds up quickly. Among teenagers, more spending on loot boxes goes with more signs of problem gambling. A spending limit or purchase approval on the console or app store stops surprise bills and gives you a reason to talk about it.",
+  "label": "mixed",
+  "labelNote": "Survey studies repeatedly find the link, but they can't show which comes first.",
+  "evidence": [
+    {
+      "title": "Adolescents and loot boxes: links with problem gambling and motivations for purchase",
+      "publisher": "Zendle, Meyer and Over, Royal Society Open Science",
+      "year": "2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6599795",
+      "finding": "In a survey of 1,155 gamers aged 16 to 18, those who spent more on loot boxes had more severe problem gambling scores, a stronger link than found in adults. The authors stress the study is correlational and its volunteers came from online gaming forums."
+    }
+  ],
+  "unknowns": [
+    "Whether loot boxes lead to gambling problems or attract people who already have them.",
+    "Spending limits haven't been tested in a trial; they are a practical step, not a proven fix."
+  ],
+  "usedIn": [
+    "/guides/roblox-chat-and-spending",
+    "/guides/fortnite-settings",
+    "/guides/game-consoles",
+    "/guides/steam-families"
+  ],
+  "checkedOn": "2026-12-11"
+}

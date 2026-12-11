@@ -1,0 +1,109 @@
+package uk.keepwise.app;
+
+import java.net.URI;
+import java.util.Base64;
+import java.util.Locale;
+import java.util.regex.Pattern;
+
+/**
+ * A shared screenshot for the scam checker, handed over in memory (agreed with Team 5): the app opens
+ * /library/check#share-image, then runs www/share-handover.js, which dispatches a "kw:share-image" event with the
+ * image once the page says it is ready. Never in the URL, never written to disk. Plain Java for unit tests.
+ */
+final class ShareImage {
+    static final int MAX_SIDE = 2000;
+    static final int MAX_BYTES = 4 * 1024 * 1024;
+    static final int JPEG_QUALITY = 85;
+    /** Refused before decoding: bigger than any real camera or screenshot, and a sign of a decompression bomb. */
+    static final int MAX_DIMENSION = 25_000;
+    static final long MAX_PIXELS = 100_000_000L;
+    static final String CHECK_PATH = "/library/check";
+    static final String FRAGMENT = "share-image";
+    static final String ORIGIN_PLACEHOLDER = "__KW_ORIGIN__";
+    static final String JPEG_PLACEHOLDER = "__KW_JPEG__";
+    /** Stops a hand-over still waiting in the page (www/share-handover.js), so an older picture never arrives late. */
+    static final String CANCEL_SCRIPT = "if(window.__kwShareImageTimer){clearTimeout(window.__kwShareImageTimer);window.__kwShareImageTimer=0;}";
+    private static final Pattern HOST = Pattern.compile("[a-z0-9.-]+");
+
+    private ShareImage() {}
+
+    static String checkUrl(String site) {
+        return site + CHECK_PATH + "#" + FRAGMENT;
+    }
+
+    static boolean isImage(String type) {
+        if (type == null) return false;
+        return type.split(";", 2)[0].trim().toLowerCase(Locale.ROOT).startsWith("image/");
+    }
+
+    /** "https://host" for the site the app was built for, or null if it isn't a plain https origin. */
+    static String origin(String site) {
+        try {
+            URI uri = new URI(site);
+            String host = uri.getHost();
+            if (!"https".equalsIgnoreCase(uri.getScheme()) || host == null || uri.getPort() != -1) return null;
+            host = host.toLowerCase(Locale.ROOT);
+            return HOST.matcher(host).matches() ? "https://" + host : null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+     * True only for the scam checker on the app's own site, over https. With needFragment, also requires the
+     * #share-image the app opened it with (so a redirect elsewhere, or a different page, never gets the image).
+     */
+    static boolean isCheckerPage(String url, String site, boolean needFragment) {
+        String expected = origin(site);
+        if (url == null || expected == null) return false;
+        try {
+            URI uri = new URI(url);
+            if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null || uri.getPort() != -1) return false;
+            if (!expected.equals("https://" + uri.getHost().toLowerCase(Locale.ROOT))) return false;
+            if (!CHECK_PATH.equals(uri.getRawPath())) return false;
+            return !needFragment || FRAGMENT.equals(uri.getRawFragment());
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * Only content:// images from another app. Refuses file:// paths and our own provider, so another app can't use
+     * KeepWise to read KeepWise's files.
+     */
+    static boolean isReadableUri(String scheme, String authority, String ownPackage) {
+        if (!"content".equals(scheme) || authority == null || authority.isEmpty()) return false;
+        String a = authority.toLowerCase(Locale.ROOT);
+        String own = ownPackage.toLowerCase(Locale.ROOT);
+        return !a.equals(own) && !a.startsWith(own + ".");
+    }
+
+    static boolean withinLimits(int width, int height) {
+        return width > 0 && height > 0 && width <= MAX_DIMENSION && height <= MAX_DIMENSION
+            && (long) width * height <= MAX_PIXELS;
+    }
+
+    /** Power-of-two sample size so the decoded bitmap's longest side is close to, but not under, MAX_SIDE. */
+    static int sampleSize(int width, int height) {
+        int longest = Math.max(width, height);
+        int sample = 1;
+        while (longest / (sample * 2) >= MAX_SIDE) sample *= 2;
+        return sample;
+    }
+
+    /** Scale that brings the longest side down to MAX_SIDE (never up). */
+    static float scaleFor(int width, int height) {
+        int longest = Math.max(width, height);
+        return longest > MAX_SIDE ? (float) MAX_SIDE / longest : 1f;
+    }
+
+    /** www/share-handover.js filled in for this image and site, or null if anything is off. */
+    static String handOverScript(String template, String site, byte[] jpeg) {
+        String origin = origin(site);
+        if (template == null || origin == null || jpeg == null || jpeg.length == 0 || jpeg.length > MAX_BYTES) return null;
+        if (!template.contains(ORIGIN_PLACEHOLDER) || !template.contains(JPEG_PLACEHOLDER)) return null;
+        // Base64 is only [A-Za-z0-9+/=] and the origin only [a-z0-9.:/-], so neither can break out of the quotes.
+        return template.replace(ORIGIN_PLACEHOLDER, origin)
+            .replace(JPEG_PLACEHOLDER, Base64.getEncoder().encodeToString(jpeg));
+    }
+}

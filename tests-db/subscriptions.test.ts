@@ -320,7 +320,7 @@ describe("kws_subscriptions", () => {
   });
 
   it("retention functions are service-only", async () => {
-    for (const fn of ["kws_lapsed_members(timestamptz,integer,timestamptz,uuid)", "kws_erase_lapsed(uuid,text,timestamptz)"]) {
+    for (const fn of ["kws_lapsed_members(timestamptz,integer,timestamptz,uuid)", "kws_erase_lapsed(uuid,text,timestamptz,jsonb)"]) {
       for (const role of ["anon", "authenticated"]) {
         const [r] = await rows<{ ok: boolean }>("select has_function_privilege($1, $2, 'execute') as ok", [role, fn]);
         expect(r.ok).toBe(false);

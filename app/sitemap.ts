@@ -4,6 +4,8 @@ import { salesShown, isFreeSitePath } from "../lib/release";
 import { AREAS } from "../lib/topics/areas";
 import { getPlatformEntries } from "../lib/topics/platforms";
 import { getGuides } from "../lib/guides";
+import { getEvidenceCards } from "../lib/trust/evidence";
+import { TRUST_PAGES } from "../components/trust/TrustShell";
 
 /**
  * Sitemap of the public pages a search engine should find. Only pages this deployment serves: on the free-only
@@ -20,6 +22,8 @@ export function sitemapPaths(sales: boolean = salesShown()): string[] {
     ...AREAS.map((a) => `/topics/${a.slug}`),
     ...getGuides().map((g) => `/guides/${g.slug}`),
     ...getPlatformEntries().map((p) => `/apps/${p.slug}`),
+    ...TRUST_PAGES.map((p) => p.href),
+    ...getEvidenceCards().map((c) => `/trust/evidence/${c.slug}`),
     ...(sales ? ["/pricing"] : []),
   ];
   return paths.filter((p) => sales || isFreeSitePath(p));

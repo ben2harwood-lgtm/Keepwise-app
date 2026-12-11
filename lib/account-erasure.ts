@@ -5,18 +5,26 @@ import type { CheckoutIntent } from "./checkout";
 import { nativeTerminalUnpaid, stripeConfig } from "./billing/fulfilment";
 import { appOrigin } from "./auth/policy";
 
-/** Read-only proof first; SQL rechecks and retires under the billing user lock. */
-export async function eraseAccount(db: SupabaseClient, userId: string, subject: string, receipt: string,
-  terminalUnpaid: (intent: CheckoutIntent) => Promise<string> = async intent => {
-    const config = stripeConfig(); const origin = appOrigin();
-    if (!config || !origin) throw new Error("payment_in_progress");
-    return nativeTerminalUnpaid(config, origin)(intent);
-  }): Promise<void> {
+export type TerminalProof = { intent: string; provider_session: string };
+type TerminalUnpaid = (intent: CheckoutIntent) => Promise<string>;
+const nativeTerminal: TerminalUnpaid = async intent => {
+  const config = stripeConfig(); const origin = appOrigin();
+  if (!config || !origin) throw new Error("payment_in_progress");
+  return nativeTerminalUnpaid(config, origin)(intent);
+};
+
+/**
+ * Read-only provider proof that each of the adult's unpaid, unretired checkouts has ended (expired, or a cancelled
+ * payment), so erasure may retire them. Throws payment_in_progress when any checkout may still be paid. SQL
+ * rechecks and retires under the billing user lock.
+ */
+export async function terminalProofs(db: SupabaseClient, userId: string,
+  terminalUnpaid: TerminalUnpaid = nativeTerminal): Promise<TerminalProof[]> {
   const pending = await db.from("billing_intents")
     .select("id,tier,amount_pence,currency,price_id,session_id,created_at,provider_context")
     .eq("user_id", userId).is("paid_at", null).eq("refunded", false).is("retired_at", null);
   if (pending.error || !pending.data) throw new Error("payment_in_progress");
-  const proofs: { intent: string; provider_session: string }[] = [];
+  const proofs: TerminalProof[] = [];
   for (const row of pending.data) {
     if (!row.session_id) throw new Error("payment_in_progress");
     let provider_session: string;
@@ -28,6 +36,13 @@ export async function eraseAccount(db: SupabaseClient, userId: string, subject: 
     if (provider_session !== row.session_id) throw new Error("payment_in_progress");
     proofs.push({ intent: row.id, provider_session });
   }
+  return proofs;
+}
+
+/** Read-only proof first; SQL rechecks and retires under the billing user lock. */
+export async function eraseAccount(db: SupabaseClient, userId: string, subject: string, receipt: string,
+  terminalUnpaid: TerminalUnpaid = nativeTerminal): Promise<void> {
+  const proofs = await terminalProofs(db, userId, terminalUnpaid);
   const result = await db.rpc("kwe_erase_account", { subject, receipt_hash: receiptHash(receipt), terminal_proofs: proofs });
   if (result.error) throw new Error(result.error.message.includes("payment_in_progress") ? "payment_in_progress"
     // KW-S2: a membership that can still renew is ended first (cancel or refund on the account page).

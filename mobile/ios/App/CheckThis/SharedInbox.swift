@@ -1,4 +1,6 @@
 import Foundation
+import ImageIO
+import CoreGraphics
 
 /// The hand-over point between the share extension and the app. Built into both targets.
 /// One small file in the app group's Caches folder: capped at 4,000 UTF-16 units before it is written,
@@ -27,25 +29,35 @@ enum SharedInbox {
         return clean.isEmpty ? nil : clean
     }
 
-    static func put(_ text: String) {
-        guard let clean = clean(text), var url = fileURL else { return }
+    /// Saves the text for the app; false if it couldn't be saved. Replaces any picture still waiting.
+    @discardableResult
+    static func put(_ text: String) -> Bool {
+        guard let clean = clean(text), var url = fileURL else { return false }
         let record: [String: Any] = ["text": clean, "at": Date().timeIntervalSince1970]
-        guard let data = try? JSONSerialization.data(withJSONObject: record) else { return }
+        guard let data = try? JSONSerialization.data(withJSONObject: record) else { return false }
+        SharedImageInbox.discard()
         do {
             try data.write(to: url, options: [.atomic, .completeFileProtection])
             var values = URLResourceValues()
             values.isExcludedFromBackup = true
             try url.setResourceValues(values)
+            return true
         } catch {
             try? FileManager.default.removeItem(at: url)
+            return false
         }
     }
 
-    /// The waiting text, if fresh. Always deletes the file.
+    static func discard() {
+        if let url = fileURL { try? FileManager.default.removeItem(at: url) }
+    }
+
+    /// The waiting text, if fresh. Claims the file first (renames it), so a newer share written meanwhile is never
+    /// deleted by mistake, then always deletes the claimed copy.
     static func take() -> String? {
-        guard let url = fileURL else { return nil }
-        defer { try? FileManager.default.removeItem(at: url) }
-        guard let data = try? Data(contentsOf: url),
+        guard let url = fileURL, let claimed = claim(url) else { return nil }
+        defer { try? FileManager.default.removeItem(at: claimed) }
+        guard let data = try? Data(contentsOf: claimed),
               let record = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let text = record["text"] as? String,
               let at = record["at"] as? Double,
@@ -53,11 +65,129 @@ enum SharedInbox {
         return clean(text)
     }
 
-    /// Called at launch: removes a stale item without opening it.
+    /// Removes a stale item without opening it. Claims it first, so a fresh share the extension writes at the same
+    /// moment is never deleted on the old file's timestamp; a fresh claimed item is put back unless a newer one
+    /// arrived meanwhile.
     static func dropIfStale() {
-        guard let url = fileURL,
-              let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
-              let modified = attrs[.modificationDate] as? Date else { return }
-        if Date().timeIntervalSince(modified) > maxAge { try? FileManager.default.removeItem(at: url) }
+        guard let url = fileURL else { return }
+        dropIfStale(url)
+    }
+
+    static let claimedPrefix = "claimed-"
+
+    /// Moves the item aside under a unique name; nil if there is none. The extension only ever writes the
+    /// original name, so whatever it writes after this is left alone.
+    static func claim(_ url: URL) -> URL? {
+        let claimed = url.deletingLastPathComponent()
+            .appendingPathComponent(claimedPrefix + UUID().uuidString + "-" + url.lastPathComponent)
+        return (try? FileManager.default.moveItem(at: url, to: claimed)) != nil ? claimed : nil
+    }
+
+    static func isFresh(_ url: URL) -> Bool {
+        guard let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
+              let modified = attrs[.modificationDate] as? Date else { return false }
+        return Date().timeIntervalSince(modified) <= maxAge
+    }
+
+    static func dropIfStale(_ url: URL) {
+        // Leftovers from a crash between claiming and deleting.
+        let dir = url.deletingLastPathComponent()
+        let files = (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []
+        for file in files where file.lastPathComponent.hasPrefix(claimedPrefix) && file.lastPathComponent.hasSuffix("-" + url.lastPathComponent) {
+            try? FileManager.default.removeItem(at: file)
+        }
+        guard FileManager.default.fileExists(atPath: url.path), !isFresh(url), let claimed = claim(url) else { return }
+        // moveItem never overwrites: if a newer share landed meanwhile, it wins and the claimed copy goes.
+        if isFresh(claimed), (try? FileManager.default.moveItem(at: claimed, to: url)) != nil { return }
+        try? FileManager.default.removeItem(at: claimed)
+    }
+}
+
+/// A shared screenshot waiting for the app: one JPEG in the app group's Caches folder, shrunk on the phone to a
+/// longest side of 2,000 px and at most 4 MB, excluded from backups, file protection on, read once. A picture older
+/// than 10 minutes is never handed over, and is deleted the next time KeepWise starts or comes forward.
+/// The app hands it to the checker page in memory (agreed with Team 5), never in a URL.
+enum SharedImageInbox {
+    static let maxSide: CGFloat = 2000
+    static let maxBytes = 4 * 1024 * 1024
+    static let quality: CGFloat = 0.85
+    private static let name = "share-image.jpg"
+
+    private static var caches: URL? {
+        guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SharedInbox.group) else { return nil }
+        let caches = container.appendingPathComponent("Library/Caches", isDirectory: true)
+        try? FileManager.default.createDirectory(at: caches, withIntermediateDirectories: true)
+        return caches
+    }
+
+    private static var fileURL: URL? { caches?.appendingPathComponent(name) }
+
+    /// Reads only what the thumbnail needs and never caches the full decoded image, so big photos fit in the
+    /// extension's memory. Turns camera photos upright (EXIF orientation).
+    static func shrink(_ source: CGImageSource) -> Data? {
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxSide,
+            kCGImageSourceShouldCache: false,
+        ]
+        guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+        return encode(image)
+    }
+
+    static func shrink(url: URL) -> Data? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary) else { return nil }
+        return shrink(source)
+    }
+
+    static func shrink(data: Data) -> Data? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary) else { return nil }
+        return shrink(source)
+    }
+
+    /// JPEG at the agreed quality; nil if empty or over 4 MB.
+    static func encode(_ image: CGImage) -> Data? {
+        let data = NSMutableData()
+        guard let dest = CGImageDestinationCreateWithData(data, "public.jpeg" as CFString, 1, nil) else { return nil }
+        CGImageDestinationAddImage(dest, image, [kCGImageDestinationLossyCompressionQuality: quality] as CFDictionary)
+        guard CGImageDestinationFinalize(dest), data.length > 0, data.length <= maxBytes else { return nil }
+        return data as Data
+    }
+
+    /// Saves the picture for the app; false if it couldn't be saved. Replaces any text still waiting.
+    @discardableResult
+    static func put(_ jpeg: Data) -> Bool {
+        guard !jpeg.isEmpty, jpeg.count <= maxBytes, var url = fileURL else { return false }
+        SharedInbox.discard()
+        do {
+            try jpeg.write(to: url, options: [.atomic, .completeFileProtection])
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try url.setResourceValues(values)
+            return true
+        } catch {
+            try? FileManager.default.removeItem(at: url)
+            return false
+        }
+    }
+
+    /// The waiting picture, if fresh. Claims the file first (renames it), so a newer share written meanwhile is
+    /// never deleted by mistake, then always deletes the claimed copy.
+    static func take() -> Data? {
+        guard let url = fileURL, let claimed = SharedInbox.claim(url) else { return nil }
+        defer { try? FileManager.default.removeItem(at: claimed) }
+        guard SharedInbox.isFresh(claimed),
+              let data = try? Data(contentsOf: claimed), !data.isEmpty, data.count <= maxBytes else { return nil }
+        return data
+    }
+
+    static func discard() {
+        if let url = fileURL { try? FileManager.default.removeItem(at: url) }
+    }
+
+    /// Removes a stale picture without opening it, safely alongside the extension (see SharedInbox.dropIfStale).
+    static func dropIfStale() {
+        guard let url = fileURL else { return }
+        SharedInbox.dropIfStale(url)
     }
 }

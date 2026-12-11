@@ -12,6 +12,14 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 5. `supabase/migrations/kwa8b_billing_mode.sql` (KW-A8B)
 6. `supabase/migrations/kwa8d_membership_renewal.sql` (KW-A8D: abandoned renewals can be retired; renewal before the end)
 7. `supabase/migrations/kwa8e_account_data_api_grants.sql` (explicit server-account and billing table access for fresh projects)
+8. `supabase/migrations/kwe_account_erasure.sql` (account deletion)
+9. `supabase/migrations/kws_subscriptions.sql` (auto-renewing memberships; apply before the code that reads `kws_access_window`)
+10. `supabase/migrations/kws_erasure.sql` (deletion refused while a membership can renew)
+11. `supabase/migrations/kws_retention.sql` (24-month deletion job; off until its secret is set)
+12. `supabase/migrations/kwn_notices.sql` (renewal reminders and email choices)
+13. `supabase/migrations/kwsync_household.sql` (encrypted household sync)
+14. `supabase/migrations/kws_household_access.sql` (household members share the membership)
+15. `supabase/migrations/kws_inactive_retention.sql` (retention: last sign-in rule, never while household cover is open)
 
 - Files 2 to 6 cannot be run twice; a second run stops with an error and changes nothing.
 - Files 3 to 5 name the hosted service's roles `anon`, `authenticated` and `service_role`. They exist on the hosted service.
@@ -69,7 +77,7 @@ The email must link to that address with two things added, exactly:
 | `NEXT_PUBLIC_LEGAL_ADDRESS` | Seller contact address. |
 | `NEXT_PUBLIC_ICO_NUMBER` | ICO registration, if applicable. |
 | `NEXT_PUBLIC_VAT_LINE` | Optional VAT wording; omitted when empty. |
-| `NEXT_PUBLIC_HOSTING_PROVIDER` | Privacy notice hosting name; defaults to our hosting provider. |
+| `NEXT_PUBLIC_HOSTING_PROVIDER` | Privacy notice hosting name; defaults to Cloudflare (Ben's choice); set it only to override. |
 | `NEXT_PUBLIC_DATA_PROVIDER` | Privacy notice database/sign-in name; defaults to our database and sign-in provider. |
 | `NEXT_PUBLIC_EMAIL_SENDER` | Privacy notice sender name; defaults to our email sender. |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Page-count analytics; disabled while /api/events is outside the launch list. |
