@@ -161,4 +161,11 @@ Settings and accounts (Ben):
   - for Cloudflare, Stripe, and the database and sign-in provider: where data goes outside the UK, and which safeguard applies to each (UK adequacy, including the UK Extension to the Data Privacy Framework, or the UK Addendum)
   - account retention: the retention job is live and scheduled. Payment records: a plan to remove them after six years.
 
+Household sharing holds (Astra, PR 76 round 7: merged with sharing switched off at launch):
+
+- [ ] BLOCKS switching sharing on (`SYNC_LIVE`): edits or backup restores while a start is pending must never be sent under "kept in this browser only" wording (a recovery-contact edit was reproduced), and a reused adult identity (a recycled person id) must never show a relative as "You". Follow-up PR.
+- [ ] BLOCKS serving `/api/sync` at all: `kws_retention_cover.sql` applied first (its install step notes current cover; cover lost before it cannot be known).
+- [ ] BLOCKS claiming full retention coverage: abandoned auth-only sign-ups (an email kept too long) and legacy one-off cover with an end date (a joiner kept too long). Follow-up PR.
+- Safe follow-ups: archived-price proofs for bound checkouts, founding future-window wording, date-dependent test fixtures.
+
 Live keys, DNS, publishing, real emails and spending stay with Ben.
