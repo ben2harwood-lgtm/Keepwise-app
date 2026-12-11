@@ -148,6 +148,17 @@ describe("kwsync", () => {
     expect(state.hasRecovery).toBe(false);
   });
 
+  it("Leave on all my browsers removes the adult's other browsers even when this one was already removed", async () => {
+    const h = await household(); const j = await joined(h);
+    await call("kwsync_approve", [h.owner, h.device, j.device, 1, wrap(), ...await version(h), ...record()]);
+    const second = await joined(h, j.user);
+    await call("kwsync_leave", [j.user, j.device, false]);
+    expect(await rows("select 1 from sync_devices where id = $1", [second.device])).toHaveLength(1);
+    await call("kwsync_leave", [j.user, j.device, true]);
+    expect(await rows("select 1 from sync_devices where user_id = $1", [j.user])).toHaveLength(0);
+    expect(await call("kwsync_state", [h.owner, h.device])).toMatchObject({ status: "active" });
+  });
+
   it("deletes a household whose last approved browser left, with any browser still asking to join", async () => {
     const h = await household(); const j = await joined(h);
     await call("kwsync_leave", [h.owner, h.device, true]);

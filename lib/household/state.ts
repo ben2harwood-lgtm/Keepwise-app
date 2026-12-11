@@ -131,6 +131,19 @@ function readPerson(value: unknown): Person | null {
   return person;
 }
 
+/**
+ * Sharing's own note in the member record: the id of the last shared-plan result written into this browser's plan.
+ * Written in the same storage write as the plan, so a retry knows that write is done. No personal data.
+ */
+export const SYNC_SLICE = "household-sync";
+export type StoredSync = { version: 1; applied: string };
+export function readHouseholdSync(value: unknown): StoredSync | null {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
+  const entry = value as Record<string, unknown>;
+  if (Object.keys(entry).sort().join() !== "applied,version" || entry.version !== 1) return null;
+  return typeof entry.applied === "string" && /^[a-z0-9.]{1,40}$/.test(entry.applied) ? { version: 1, applied: entry.applied } : null;
+}
+
 /** The slice reader registered for the member record. Returns the canonical map or null. */
 export function readHouseholdMap(value: unknown): StoredMap | null {
   const map = readRecord<StoredMap>(value, {
@@ -264,6 +277,12 @@ export function nextPersonId(map: HouseholdMap): PersonId | null {
     if (!map.people.some((person) => person.id === id)) return id;
   }
   return null;
+}
+
+/** Everyone gets a tag (people from the first questions have none), so a shared plan never has untagged people. */
+export function tagEveryone(map: StoredMap): StoredMap {
+  return map.people.every((person) => person.k !== undefined) ? map
+    : { ...map, people: map.people.map((person) => (person.k === undefined ? { ...person, k: personTag() } : person)) };
 }
 
 /** Eight random lowercase letters and digits (WebCrypto). */

@@ -122,5 +122,6 @@ function stopReport(result: StopResult, clearPlan: boolean): string {
     : result.server === "failed" ? "We couldn’t confirm that this browser is off the household list (the request failed or its answer was lost), so other adults may still see it listed until you try again or they remove it."
     : result.server === "unknown" ? "This browser’s sharing record couldn’t be read, so we couldn’t ask for it to be taken off the household list. If it was in a household, other adults may still see it listed until one of them removes it."
     : "";
-  return `${keys} ${plan} ${list} Other adults’ copies of the plan stay.`.replace(/ +/g, " ");
+  const tabs = result.othersTold === false ? "Browser storage couldn’t record the stop for other KeepWise tabs: close any other KeepWise tabs now, in case one of them is joining or recovering." : "";
+  return `${keys} ${tabs} ${plan} ${list} Other adults’ copies of the plan stay.`.replace(/ +/g, " ");
 }

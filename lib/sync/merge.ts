@@ -99,10 +99,34 @@ export function renumberAll(value: SyncedHousehold, renames: ReadonlyArray<reado
  * both sides but missing from the base, their copy there is the common ancestor, so later edits on either side
  * are told apart.
  */
+function moveReplaced(base: SyncedHousehold, mine: SyncedHousehold, remote: SyncedHousehold) {
+  const tag = (value: SyncedHousehold, id: string) => value.map.people.find((person) => person.id === id)?.k;
+  const taken = new Set<string>([...base.map.people, ...mine.map.people, ...remote.map.people].map(({ id }) => id));
+  const fresh = () => { let n = 1; while (taken.has(`p${n}`) && n < 99) n += 1; const id = `p${n}`; taken.add(id); return id; };
+  for (const person of base.map.people) {
+    if (person.k === undefined) continue;
+    const mineK = tag(mine, person.id); const theirsK = tag(remote, person.id);
+    const mineReplaced = mineK !== undefined && mineK !== person.k;
+    const theirsReplaced = theirsK !== undefined && theirsK !== person.k;
+    if (!mineReplaced && !theirsReplaced) continue;
+    const ghost = fresh();
+    base = renumber(base, person.id, ghost);
+    if (!mineReplaced && mineK !== undefined) mine = renumber(mine, person.id, ghost);
+    if (!theirsReplaced && theirsK !== undefined) remote = renumber(remote, person.id, ghost);
+  }
+  return { base, mine, remote };
+}
+
 export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHousehold, remote: SyncedHousehold, sent?: SyncedHousehold | null): Merged {
   const notices = new Set<Notice>();
-  const b = base ?? { map: { ...remote.map, people: [], shared: [], checkIns: [] }, marks: { version: 1, marks: {} } };
-  const separated = base ? separateAdditions(base, mine, remote) : { value: mine, renames: [] as Array<[string, string]> };
+  let b = base ?? { map: { ...remote.map, people: [], shared: [], checkIns: [] }, marks: { version: 1, marks: {} } };
+  // A tagged person whose id now holds someone with a different tag on one side was removed there, and a new
+  // person was given the id. The old person moves to an unused id in the base and on the side that still has
+  // them, so the merge sees a removal (their marks and history go with them) and the new person as an addition:
+  // nothing done for one child is ever recorded against another.
+  const theirs = remote;
+  ({ base: b, mine, remote } = moveReplaced(b, mine, remote));
+  const separated = base ? separateAdditions(b, mine, remote) : { value: mine, renames: [] as Array<[string, string]> };
   const local = separated.value; const renames = separated.renames;
 
   // People: per id. A removal on either side wins over an edit (a person who left stays gone).
@@ -167,6 +191,6 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
 
   const readMap = readHouseholdMap(map);
   const readMarks = readHouseholdMarks({ version: 1, marks });
-  if (!readMap || !readMarks) return { value: remote, notices: ["kept-theirs"], renames: [] };
+  if (!readMap || !readMarks) return { value: theirs, notices: ["kept-theirs"], renames: [] };
   return { value: { map: readMap, marks: readMarks }, notices: [...notices], renames };
 }

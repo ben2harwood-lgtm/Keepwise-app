@@ -534,8 +534,7 @@ describe("a plan cleared while this browser shares", () => {
     // The download was written here, then clearing `pending` failed; the adult then set the child's action aside.
     await putRecord(record({ key, base: { map: theirs, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2,
       pending: { from: null, to: { map: theirs, marks: empty }, replace: true, id: "w1" } }));
-    store.set("keepwise:sync-applied", "w1");
-    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: theirs, "household-marks": { version: 1, marks: { [`checks:${child.id}`]: ">2026-12-16" } } } }) as never);
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: theirs, "household-marks": { version: 1, marks: { [`checks:${child.id}`]: ">2026-12-16" } }, "household-sync": { version: 1, applied: "w1" } } }) as never);
     const sealed = await sealRecord(key, contents({ map: theirs, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
     fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
       const body = JSON.parse(init?.body ?? "{}");
@@ -583,8 +582,7 @@ describe("a plan cleared while this browser shares", () => {
     const withAndroid = { ...stored, people: stored.people.map((p) => (p.role === "adult" ? { ...p, devices: ["android-phone"] } : p)) } as typeof stored;
     await putRecord(record({ key, base: { map: withPhone, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2,
       pending: { from: { map: stored, marks: empty }, to: { map: withPhone, marks: empty }, replace: false, id: "w2" } }));
-    store.set("keepwise:sync-applied", "w2");
-    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: withAndroid } }) as never); // edited after the write
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: withAndroid, "household-sync": { version: 1, applied: "w2" } } }) as never); // edited after the write
     const sealed = await sealRecord(key, contents({ map: withPhone, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
     fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
       const body = JSON.parse(init?.body ?? "{}");
@@ -639,5 +637,74 @@ describe("a plan cleared while this browser shares", () => {
     const now = await loadDevice();
     expect(now?.sent ?? null).toBeNull();
     expect(now?.base ?? null).toBeNull();
+  });
+  it("a first download written just after another tab's Clear finished is removed again, never kept", async () => {
+    const { contents, loadDevice, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const live = record({ key, base: null, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 0 });
+    await putRecord(live);
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: {} }) as never);
+    const sealed = await sealRecord(key, contents({ map: stored, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    fetchSpy.mockImplementation(async () => activeState(sealed));
+    // The other tab's Clear lands as this tab writes the download: its mark first, then the record, then the plan.
+    const setItem = fakeWindow.localStorage.setItem; let once = true; let cleared: Promise<void> | null = null;
+    fakeWindow.localStorage.setItem = (k: string, v: string) => {
+      setItem(k, v);
+      if (once && k === "member:slices:v2" && v.includes("household-map")) {
+        once = false; store.set("keepwise:sync-stop", "other-tab");
+        cleared = putRecord({ ...live, cleared: true });
+      }
+    };
+    try {
+      await expect(syncNow(schema)).rejects.toThrow(/cleared_here|not_sharing/);
+      await cleared;
+      const member = readMember(schema);
+      expect(member.version === 2 && member.slices[SLICE]).toBeFalsy();
+      expect((await loadDevice())?.cleared).toBe(true);
+    } finally { fakeWindow.localStorage.setItem = setItem; }
+  });
+
+  it("Clear refuses when it can't tell this browser's other tabs", async () => {
+    const { markClearedHere } = await import("../../lib/sync/client");
+    const setItem = fakeWindow.localStorage.setItem;
+    fakeWindow.localStorage.setItem = () => { throw new Error("quota"); };
+    try { expect(await markClearedHere()).toBe("unknown"); }
+    finally { fakeWindow.localStorage.setItem = setItem; }
+  });
+
+  it("starting sharing gives everyone a tag first, in the plan sent and the plan kept here", async () => {
+    const { startHousehold } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored } }) as never);
+    expect(stored.people.some((p) => p.k === undefined)).toBe(true);
+    fetchSpy.mockImplementation(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    await startHousehold(schema, false);
+    const member = readMember(schema);
+    const people = member.version === 2 ? (member.slices[SLICE] as typeof stored).people : [];
+    expect(people.length).toBe(stored.people.length);
+    expect(people.every((p) => typeof p.k === "string")).toBe(true);
+  });
+  it("a person moved to a fresh id while a pending result is finished takes their programme progress along", async () => {
+    const { loadDevice, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const [mine] = splitHousehold(addPerson(map, "child", "2026-12-09"));
+    const [theirs] = splitHousehold(addPerson(map, "older", "2026-12-09"));
+    const id = mine.people.at(-1)!.id;
+    await putRecord(record({ key: {}, base: { map: theirs, marks: empty }, version: 2,
+      pending: { from: { map: stored, marks: empty }, to: { map: theirs, marks: empty }, replace: false, id: "w5" } }));
+    const run = { p: "new-device", who: id, pick: "iphone", on: "2026-12-09", done: {} };
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: mine, "household-programmes": { version: 1, runs: [run] } } }) as never);
+    await expect(syncNow(schema)).rejects.toThrow();
+    const member = readMember(schema);
+    const people = member.version === 2 ? (member.slices[SLICE] as typeof stored).people : [];
+    const child = people.find((p) => p.role === "child")!;
+    expect(child.id).not.toBe(id);
+    const runs = member.version === 2 ? (member.slices["household-programmes"] as { runs: Array<{ who: string }> }).runs : [];
+    expect(runs.map((r) => r.who)).toEqual([child.id]);
+    expect((await loadDevice())?.pending ?? null).toBeNull();
   });
 });
