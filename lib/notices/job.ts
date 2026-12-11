@@ -3,7 +3,9 @@
  * asks the database what is due, claims each send in the ledger, renders it, sends it through the
  * configured EmailSender, and records the outcome. A sent notice is never repeated. One the provider refused
  * is retried on a later run (up to 5 attempts in all); one whose outcome is unknown is retried only inside
- * the provider's 24-hour idempotency window, under the same key, so it can't go twice.
+ * the provider's 24-hour idempotency window, under the same key, so it can't go twice. The purchase
+ * confirmation and the renewal notice are required by law, so they are never given up on: they retry
+ * without a cap, and past the window under a new key (a second copy does no harm, a missing one does).
  *
  * Order matters: statutory notices (renewal reminders, the cooling-off notice) go first, so the daily
  * cap of the free sending plan is spent on them before any opt-in email.
@@ -26,11 +28,11 @@ export interface NoticeWindows {
   lateDays: number;
   /** A monthly plan gets a reminder at most once in this many days (six months). */
   monthlyGapDays: number;
-  /** How many days after a renewal payment the cooling-off notice may still go. */
+  /** How many days after a renewal its notice stays due if not yet sent (a late one states the extension). */
   coolingOffWithinDays: number;
 }
 /** Agreed with Team 2 (7 Dec): stated in the pre-contract information as 30 and 7 days. */
-export const DEFAULT_WINDOWS: NoticeWindows = { earlyDays: 30, lateDays: 7, monthlyGapDays: 175, coolingOffWithinDays: 3 };
+export const DEFAULT_WINDOWS: NoticeWindows = { earlyDays: 30, lateDays: 7, monthlyGapDays: 175, coolingOffWithinDays: 400 };
 /** Resend's free plan allows 100 a day; keep a margin for anything sent by hand. */
 export const DEFAULT_DAILY_CAP = 90;
 const LEASE_MINUTES = 15;
@@ -97,23 +99,26 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   if (options.only === "confirmations") return send(db, sender, due, report, { origin, env, cap, dryRun });
 
   // 1. Renewal reminders (statutory for contracts from 1 Jan 2027, our promise before; not a choice).
-  const renewals = await rpc<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string; contract_made: string }>(db,
+  const renewals = await rpc<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string; contract_made: string;
+    last_paid_pence: number | null; last_paid_at: string | null }>(db,
     "kwn_due_renewals", { at, early_days: w.earlyDays, late_days: w.lateDays, monthly_gap_days: w.monthlyGapDays });
   for (const r of renewals) {
     const p = plan(r.plan);
     const stage = r.kind === "renewal_early" ? "early" : r.kind === "renewal_late" ? "late" : "monthly";
     due.push({ kind: r.kind, userId: r.user_id, email: r.email, key: r.key,
       render: () => renewalReminder({ origin, plan: p, renewsAt: new Date(r.renews_at), pence: expectedPence(p, true), stage,
-        contractMade: new Date(r.contract_made) }) });
+        contractMade: new Date(r.contract_made),
+        lastPaid: r.last_paid_pence && r.last_paid_at ? { pence: r.last_paid_pence, at: new Date(r.last_paid_at) } : null }) });
   }
-  // 2. Renewal cooling-off notices (statutory).
-  const renewed = await rpc<{ user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; period_end: string; key: string; contract_made: string;
-    cancel_info_at: string | null }>(db, "kwn_due_cooling_off", { at, within_days: w.coolingOffWithinDays });
+  // 2. Renewal cooling-off notices, from the renewal date (statutory for yearly contracts from 1 Jan 2027).
+  const renewed = await rpc<{ user_id: string; email: string; plan: string; renewed_at: string; period_end: string; amount_pence: number | null;
+    paid_at: string | null; key: string; contract_made: string; cancel_info_at: string | null }>(db, "kwn_due_cooling_off",
+    { at, within_days: w.coolingOffWithinDays });
   for (const r of renewed) {
     const p = plan(r.plan);
     due.push({ kind: "cooling_off", userId: r.user_id, email: r.email, key: r.key,
-      render: (basis) => coolingOffNotice({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, periodEnd: new Date(r.period_end),
-        contractMade: new Date(r.contract_made),
+      render: (basis) => coolingOffNotice({ origin, plan: p, renewedAt: new Date(r.renewed_at), pence: r.amount_pence ?? expectedPence(p, true),
+        paidAt: r.paid_at ? new Date(r.paid_at) : null, periodEnd: new Date(r.period_end), contractMade: new Date(r.contract_made),
         deliveredAt: r.cancel_info_at ? new Date(r.cancel_info_at) : basis }) });
   }
   // 3. Opt-in: quarterly check-in reminder.
@@ -146,11 +151,11 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
 
 /** The confirmation for one first payment, from a kwn_due_confirmations or kwn_waiting_confirmation row. */
 export function confirmationFor(origin: string, r: { plan: string; amount_pence: number; paid_at: string; renews_at: string;
-  refunded?: boolean; start_wording: string | null; start_requested_at: string | null; cancel_info_at?: string | null },
+  refunded?: boolean; renews?: boolean; start_wording: string | null; start_requested_at: string | null; cancel_info_at?: string | null },
   basis = new Date()): Rendered {
   const p = plan(r.plan);
   return purchaseConfirmation({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, renewsAt: new Date(r.renews_at),
-    renewalPence: expectedPence(p, true), refunded: r.refunded === true,
+    renewalPence: expectedPence(p, true), refunded: r.refunded === true, stillRenews: r.renews !== false,
     // basis: when this send (or on-screen copy) counts as reaching the buyer, unless an earlier one already has.
     deliveredAt: r.cancel_info_at ? new Date(r.cancel_info_at) : basis,
     startRequest: r.start_wording && r.start_requested_at ? { wording: r.start_wording, at: new Date(r.start_requested_at) } : null });

@@ -38,7 +38,11 @@ a send the provider refused (`failed`, any 4xx) is retried by any later run. A s
 answer, timeout, 5xx, or a run that crashed and left a claim older than 15 minutes) is retried only within 23
 hours of the first attempt, inside Resend's 24-hour idempotency window, so a retry of an email that did go is
 dropped by Resend. After that the row stays `unknown` or `claimed` for a person to check in the ledger, rather
-than risk a second copy. A refused key or a rate limit stops the run.
+than risk a second copy. The two notices the law requires, the purchase confirmation and the renewal notice
+(`cooling_off`), are the exception: they have no attempt cap, and past the 23 hours they are retried under a new
+key with freshly worked-out words, because a second copy does no harm and a missing one does. A renewal notice
+stays due from the renewal date until it is sent; a late one states the later cancellation deadline. A refused
+key or a rate limit stops the run.
 
 No email address is stored by the notices tables: the job reads `users.email` at send time. Erasure deletes
 the `users` row and both tables cascade.

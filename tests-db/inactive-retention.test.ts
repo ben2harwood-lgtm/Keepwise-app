@@ -55,7 +55,7 @@ async function member(user: string, starts: string, ends: string) {
   from billing_payments p join billing_subscriptions s on s.id = p.subscription_id where not p.renewal and s.user_id is not null
   on conflict (kind, key) do nothing;
 insert into kws_start_requests(intent_id, requested_at, wording)
-  select s.intent_id, p.paid_at - interval '1 minute', '2026-12-11.2'
+  select s.intent_id, p.paid_at - interval '1 minute', case when (p.paid_at at time zone 'Europe/London')::date < date '2027-01-01' then '2026-12-11.2' else '2027-01-01.1' end
   from billing_payments p join billing_subscriptions s on s.id = p.subscription_id where not p.renewal and s.intent_id is not null
     and not exists (select 1 from kws_start_requests r where r.intent_id = s.intent_id and r.requested_at <= p.paid_at)`);
 }
