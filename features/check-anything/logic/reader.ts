@@ -91,7 +91,7 @@ const FOLLOW_UP = /\b(?:clear|pay|paid|settle|send|transfer|wire|cover|sort)(?:e
 // A known number is the right way to call back, not a warning sign.
 // A channel the person reaches by themselves. "Our official website" is the sender's own claim, so it doesn't count
 // (Codex review, 67fed3a).
-export const SAFE_CALLBACK = /\bnumber on (?:the back of )?your (?:bank |debit |credit )?card\b|\bnumber (?:you|you'?ve) (?:already )?(?:know|trust|have)\b|\b(?:the|your|their|its|[a-z]+'s) (?:own )?official (?:app|website|number)\b/i;
+export const SAFE_CALLBACK = /\bnumber on the back of your card\b|\bnumber (?:you|you'?ve) (?:already )?(?:know|trust|have)\b|\b(?:the|your|their|its|[a-z]+'s) (?:own )?official (?:app|website|number)\b/i;
 
 const GIVEN_PLACE = /\b(?:link|below|here|button)\b|\b[a-z0-9-]+\.(?:com|net|org|info|uk|io|app|xyz|top|online|site)\b|https?:/i;
 
