@@ -8,6 +8,10 @@ alter table notice_sends add constraint notice_sends_kind_check
     'purchase_confirmation_copy'));
 alter table notice_sends drop constraint notice_sends_attempts_check;
 alter table notice_sends add constraint notice_sends_attempts_check check (attempts between 1 and 20);
+-- When the current try counts as reaching the member: the email's words (such as the last day to cancel)
+-- are worked out from it, so a retry inside the provider's window sends the same words (lib/notices/job.ts).
+alter table notice_sends add column basis_at timestamptz;
+update notice_sends set basis_at = first_claimed_at where basis_at is null;
 
 -- When the contract was made: the first payment, or the subscription record if that is missing.
 -- Contracts made before 1 Jan 2027 fall outside the DMCC subscription rules, so their renewal emails
@@ -138,42 +142,49 @@ end $$;
 -- (each payment's webhook asks for a quick run) can't use up the tries. Purchase confirmations get 20
 -- tries and are retried even after the provider's 24-hour deduplication window: a second copy of a
 -- confirmation does no harm, a missing one breaks the law. Other notices keep 5 tries and the window rule.
-create or replace function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer)
-returns table (id uuid, attempt integer)
+drop function kwn_claim(uuid, text, text, timestamptz, integer, integer);
+create function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer)
+returns table (id uuid, attempt integer, basis_at timestamptz)
 language plpgsql set search_path = public, pg_temp as $$
-declare claimed uuid; tries integer; confirmation boolean := what = 'purchase_confirmation';
+declare claimed uuid; tries integer; basis timestamptz; confirmation boolean := what = 'purchase_confirmation';
 begin
-  insert into notice_sends (user_id, kind, key, state, claimed_at, first_claimed_at)
-    values (adult, what, send_key, 'claimed', at, at)
-  on conflict (kind, key) do nothing returning notice_sends.id, notice_sends.attempts into claimed, tries;
+  insert into notice_sends (user_id, kind, key, state, claimed_at, first_claimed_at, basis_at)
+    values (adult, what, send_key, 'claimed', at, at, at)
+  on conflict (kind, key) do nothing returning notice_sends.id, notice_sends.attempts, notice_sends.basis_at into claimed, tries, basis;
   if claimed is null then
     update notice_sends n set state = 'claimed', attempts = n.attempts + 1, claimed_at = at,
-      ambiguous = n.ambiguous or n.state <> 'failed'
+      ambiguous = n.ambiguous or n.state <> 'failed',
+      -- Keep the words while an earlier try may have gone and the provider still knows its key; otherwise start afresh.
+      basis_at = case when (n.state = 'failed' and not n.ambiguous) or at >= n.first_claimed_at + make_interval(hours => window_hours)
+        then at else coalesce(n.basis_at, n.first_claimed_at) end
     where n.kind = what and n.key = send_key and n.user_id = adult and n.attempts < (case when confirmation then 20 else 5 end)
       and ((n.state in ('failed','unknown')
             and n.claimed_at <= at - least(make_interval(mins => 5 * power(2, least(n.attempts, 10) - 1)::integer), interval '6 hours'))
         or (n.state = 'claimed' and n.claimed_at < at - make_interval(mins => lease_minutes)))
       and (confirmation or (n.state = 'failed' and not n.ambiguous) or at < n.first_claimed_at + make_interval(hours => window_hours))
-    returning n.id, n.attempts into claimed, tries;
+    returning n.id, n.attempts, n.basis_at into claimed, tries, basis;
   end if;
-  if claimed is not null then id := claimed; attempt := tries; return next; end if;
+  if claimed is not null then id := claimed; attempt := tries; basis_at := basis; return next; end if;
 end $$;
+revoke all on function kwn_claim(uuid,text,text,timestamptz,integer,integer) from public, anon, authenticated;
+grant execute on function kwn_claim(uuid,text,text,timestamptz,integer,integer) to service_role;
 
 -- kwn_finish, now also noting when a payment's cancellation information reached the buyer (Team 2's
 -- billing_payments.cancel_info_at, kws_start_now.sql): the purchase confirmation for a first payment, the
 -- renewal notice for a renewal. In the same step as the send is recorded, so it is never missed.
 create or replace function kwn_finish(send uuid, outcome text, provider text, at timestamptz) returns void
 language plpgsql set search_path = public, pg_temp as $$
-declare what text; send_key text;
+declare what text; send_key text; basis timestamptz;
 begin
   if outcome not in ('sent','failed','unknown') then raise exception 'outcome'; end if;
   update notice_sends set state = outcome,
     sent_at = case when outcome = 'sent' then at end, provider_id = case when outcome = 'sent' then provider end,
     ambiguous = ambiguous or outcome = 'unknown'
-  where id = send and state = 'claimed' returning kind, key into what, send_key;
+  where id = send and state = 'claimed' returning kind, key, coalesce(basis_at, at) into what, send_key, basis;
   if not found then raise exception 'not_claimed'; end if;
   if outcome = 'sent' and what in ('purchase_confirmation', 'cooling_off') then
-    update billing_payments set cancel_info_at = coalesce(cancel_info_at, at) where invoice_id = send_key;
+    -- The time the email's words were worked out from, so the account and the email name the same last day.
+    update billing_payments set cancel_info_at = coalesce(cancel_info_at, least(basis, at)) where invoice_id = send_key;
   end if;
 end $$;
 

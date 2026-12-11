@@ -228,7 +228,7 @@ function fakeDb(due: { renewals?: unknown[]; cooling?: unknown[]; checkin?: unkn
     if (name === "kwn_due_renewals") return { data: due.renewals ?? [], error: null };
     if (name === "kwn_due_cooling_off") return { data: due.cooling ?? [], error: null };
     if (name === "kwn_due_optin") return { data: (args.what === "checkin" ? due.checkin : due.radar) ?? [], error: null };
-    if (name === "kwn_claim") return { data: [{ id: `claim-${++ids}`, attempt: 1 }], error: null };
+    if (name === "kwn_claim") return { data: [{ id: `claim-${++ids}`, attempt: 1, basis_at: "2027-12-20T07:00:00Z" }], error: null };
     if (name === "kwn_finish") return { data: null, error: null };
     return { data: null, error: { message: "unknown" } };
   } };
@@ -250,6 +250,8 @@ describe("notices job", () => {
     expect(report.sent.purchase_confirmation).toBe(1);
     expect(calls.some((c) => c.name === "kwn_due_renewals")).toBe(false);
     expect(sent[0].text).toContain(START_NOW_LABEL);
+    // The ledger's basis sets the words and the key, so a retry in the provider's window repeats both exactly.
+    expect(sent[0].idempotencyKey).toBe(`claim-1:${Date.parse("2027-12-20T07:00:00Z")}`);
   });
   const options = { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: { NOTICES_TOKEN_SECRET: SECRET } };
   it("a dry run counts and sends nothing", async () => {
@@ -268,7 +270,7 @@ describe("notices job", () => {
     expect(sent.map((m) => m.to)).toEqual(["p1@example.test", "p2@example.test"]);
     expect(report.skipped.capped).toBe(1);
     expect(calls.filter((c) => c.name === "kwn_finish").map((c) => c.args.outcome)).toEqual(["sent", "sent"]);
-    expect(sent[0].idempotencyKey).toBe("claim-1");
+    expect(sent[0].idempotencyKey).toBe(`claim-1:${Date.parse("2027-12-20T07:00:00Z")}`);
   });
   it("stops the run when the provider refuses the key, and marks that send failed", async () => {
     const { db, calls } = fakeDb({ renewals: [renewalRow(1), renewalRow(2)] });

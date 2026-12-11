@@ -56,7 +56,7 @@ export interface RunReport {
   skipped: { capped: number; claimed: number; noUnsubscribeLink: number; noRadarIssue: boolean };
 }
 
-interface Due { kind: NoticeKind; userId: string; email: string; key: string; render: () => Rendered | null; optIn?: OptInKind }
+interface Due { kind: NoticeKind; userId: string; email: string; key: string; render: (basis: Date) => Rendered | null; optIn?: OptInKind }
 
 const zero = (): Record<NoticeKind, number> =>
   ({ purchase_confirmation: 0, renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, checkin: 0, radar: 0 });
@@ -93,7 +93,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   const bought = await rpc<{ user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; renews_at: string;
     key: string; refunded: boolean; start_wording: string | null; start_requested_at: string | null }>(db, "kwn_due_confirmations", { at });
   for (const r of bought) due.push({ kind: "purchase_confirmation", userId: r.user_id, email: r.email, key: r.key,
-    render: () => confirmationFor(origin, r) });
+    render: (basis) => confirmationFor(origin, r, basis) });
   if (options.only === "confirmations") return send(db, sender, due, report, { origin, env, cap, dryRun });
 
   // 1. Renewal reminders (statutory for contracts from 1 Jan 2027, our promise before; not a choice).
@@ -112,9 +112,9 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   for (const r of renewed) {
     const p = plan(r.plan);
     due.push({ kind: "cooling_off", userId: r.user_id, email: r.email, key: r.key,
-      render: () => coolingOffNotice({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, periodEnd: new Date(r.period_end),
+      render: (basis) => coolingOffNotice({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, periodEnd: new Date(r.period_end),
         contractMade: new Date(r.contract_made),
-        deliveredAt: r.cancel_info_at ? new Date(r.cancel_info_at) : new Date() }) });
+        deliveredAt: r.cancel_info_at ? new Date(r.cancel_info_at) : basis }) });
   }
   // 3. Opt-in: quarterly check-in reminder.
   const quarter = ukQuarter(now);
@@ -146,12 +146,13 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
 
 /** The confirmation for one first payment, from a kwn_due_confirmations or kwn_waiting_confirmation row. */
 export function confirmationFor(origin: string, r: { plan: string; amount_pence: number; paid_at: string; renews_at: string;
-  refunded?: boolean; start_wording: string | null; start_requested_at: string | null; cancel_info_at?: string | null }): Rendered {
+  refunded?: boolean; start_wording: string | null; start_requested_at: string | null; cancel_info_at?: string | null },
+  basis = new Date()): Rendered {
   const p = plan(r.plan);
   return purchaseConfirmation({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, renewsAt: new Date(r.renews_at),
     renewalPence: expectedPence(p, true), refunded: r.refunded === true,
-    // Rendered just before it is sent or shown, so "now" is when it reaches the buyer unless it already has.
-    deliveredAt: r.cancel_info_at ? new Date(r.cancel_info_at) : new Date(),
+    // basis: when this send (or on-screen copy) counts as reaching the buyer, unless an earlier one already has.
+    deliveredAt: r.cancel_info_at ? new Date(r.cancel_info_at) : basis,
     startRequest: r.start_wording && r.start_requested_at ? { wording: r.start_wording, at: new Date(r.start_requested_at) } : null });
 }
 
@@ -164,18 +165,22 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
   let budget = cap;
   for (const d of due) {
     if (budget <= 0) { report.skipped.capped += 1; continue; }
-    const rendered = d.render();
-    if (!rendered) { report.skipped.noUnsubscribeLink += 1; continue; }
-    const [claimed] = await rpc<{ id: string }>(db, "kwn_claim",
+    if (!d.render(new Date())) { report.skipped.noUnsubscribeLink += 1; continue; }
+    const [claimed] = await rpc<{ id: string; basis_at: string }>(db, "kwn_claim",
       { adult: d.userId, what: d.kind, send_key: d.key, at: new Date().toISOString(), lease_minutes: LEASE_MINUTES,
         window_hours: IDEMPOTENCY_WINDOW_HOURS });
     const claim = claimed?.id;
     if (!claim) { report.skipped.claimed += 1; continue; }
     budget -= 1;
+    // The ledger's basis stays the same while an earlier try may have gone (an unknown outcome inside the
+    // provider's window), so the retry sends the same words under the same key and the provider dedupes it.
+    // A new basis (nothing went, or the window has passed) gets a new key.
+    const basis = new Date(claimed.basis_at ?? Date.now());
+    const rendered = d.render(basis)!;
     const headers = d.optIn ? optInHeaders(origin, d.userId, d.optIn, env) : undefined;
     try {
       const result = await sender.send({ to: d.email, subject: rendered.subject, text: rendered.text, html: rendered.html,
-        headers, idempotencyKey: claim });
+        headers, idempotencyKey: `${claim}:${basis.getTime()}` });
       await rpcValue(db, "kwn_finish", { send: claim, outcome: "sent", provider: result.id, at: new Date().toISOString() });
       report.sent[d.kind] += 1;
     } catch (error) {

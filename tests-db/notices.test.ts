@@ -134,6 +134,24 @@ describe("kwn_notices", () => {
     await rows("select kwn_finish($1, 'failed', null, $2)", [first, at(21)]);
     expect(await claim(u, "purchase_confirmation", key, at(30))).toBeNull();
   });
+  it("a retry keeps the email's words while an earlier try may have gone, and starts afresh when nothing went", async () => {
+    const u = await adult(); const key = `in_${pid("b")}`;
+    const basis = async (when: string) => (await rows<{ basis_at: Date | null }>("select * from kwn_claim($1, 'purchase_confirmation', $2, $3, 15, 23)",
+      [u, key, when]))[0]?.basis_at?.toISOString() ?? null;
+    const id = async () => (await rows<{ id: string }>("select id from notice_sends where key = $1", [key]))[0].id;
+    expect(await basis(NOW.toISOString())).toBe(NOW.toISOString());
+    await rows("select kwn_finish($1, 'unknown', null, $2)", [await id(), NOW.toISOString()]);
+    expect(await basis(at(0.5))).toBe(NOW.toISOString());
+    await rows("select kwn_finish($1, 'unknown', null, $2)", [await id(), at(0.5)]);
+    // Past the provider's window: new words, new key.
+    expect(await basis(at(1.5))).toBe(new Date(at(1.5)).toISOString());
+    // A definite refusal of a send that never went at all starts afresh too.
+    const v = await adult(); const key2 = `in_${pid("c")}`;
+    const first = await claim(v, "purchase_confirmation", key2);
+    await rows("select kwn_finish($1, 'failed', null, $2)", [first, NOW.toISOString()]);
+    expect((await rows<{ basis_at: Date }>("select * from kwn_claim($1, 'purchase_confirmation', $2, $3, 15, 23)", [v, key2, at(0.5)]))[0]
+      .basis_at.toISOString()).toBe(new Date(at(0.5)).toISOString());
+  });
   it("stops retrying after 5 attempts", async () => {
     const u = await adult(); const key = `test:${pid("k")}`;
     for (let i = 0; i < 5; i++) {
