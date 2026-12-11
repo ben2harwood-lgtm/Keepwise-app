@@ -143,11 +143,13 @@ describe("email words", () => {
     expect(r.text).toContain("We should have sent you this notice on 5 January 2028");
     expect(r.text).toContain("Under the law it now ends at the end of 7 February 2028 (UK time), counting today as the first day. Our own promise gives you until the end of 8 February 2028.");
   });
-  it("a renewal notice late by almost 12 months still runs the full period from the day it arrives (reg 31(2)); past 12 months the job skips it", () => {
+  it("a renewal notice corrected after the 12-month window gives the law's fixed end (reg 6(3)(b)) and our longer promise", () => {
     const r = coolingOffNotice({ origin: "https://keepwise.uk", plan: "founding", renewedAt: new Date("2028-01-05T10:00:00Z"),
       paidAt: new Date("2028-01-05T10:00:00Z"), deliveredAt: new Date("2029-01-10T09:00:00Z"), pence: 9900,
       periodEnd: new Date("2029-01-04T10:00:00Z"), contractMade: new Date("2027-01-05T10:00:00Z") });
-    expect(r.text).toContain("Under the law it now ends at the end of 23 January 2029 (UK time), counting today as the first day.");
+    // Renewed 5 Jan 2028: the correction window ran 6 Jan 2028 to 5 Jan 2029, so a 10 Jan 2029 notice gets 18 Jan.
+    expect(r.text).toContain("Under the law it now ends at the end of 18 January 2029 (UK time). Our own promise gives you until the end of 19 January 2029.");
+    expect(r.text).not.toContain("counting today as the first day");
   });
   it("a confirmation more than 12 months late says the time to cancel has ended, and offers no refund", () => {
     const r = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2027-01-05T10:00:00Z"),
