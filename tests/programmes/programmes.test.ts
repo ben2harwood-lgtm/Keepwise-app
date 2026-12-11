@@ -242,16 +242,36 @@ describe("programme steps", () => {
 });
 
 describe("programmes on a shared plan", () => {
-  it("speak to the adult reading them (viewer contract with Team 4)", () => {
+  const steps = (map: HouseholdMap, id: ProgrammeId, who: string, pick: string | undefined, viewer: string | null) =>
+    PROGRAMMES[id].steps(context(map, { who: who as never, pick }, viewer as never));
+  const find = (list: { id: string; title: string; why: string; steps: string[] }[], stepId: string) => list.find((s) => s.id === stepId)!;
+
+  it("say \"you\" to the adult reading, and call the maker \"your partner\" when the partner reads", () => {
     const map = family();
-    const partner = map.people.find((p) => p.relation === "partner")!;
-    const stored = start(EMPTY, map, "new-device", partner.id, "iphone", today);
-    expect(stored.runs).toHaveLength(1);
-    const text = (viewer?: string | null) => JSON.stringify(viewRun(map, stored.runs[0], today, viewer as never).steps);
-    expect(text()).toContain("your partner");
-    expect(text(partner.id)).not.toContain("your partner");
-    expect(context(map, stored.runs[0], partner.id).viewer).toBe(partner.id);
+    const partner = map.people.find((p) => p.relation === "partner")!.id;
+    expect(partner).toBe("p2");
+    // A first-AI-app run for the maker, read by the partner.
+    expect(find(steps(map, "first-ai-app", "p1", "chatgpt", partner), "check-answer").steps[0]).toBe("Pick something ChatGPT told your partner this week.");
+    expect(find(steps(map, "first-ai-app", "p1", "chatgpt", null), "check-answer").steps[0]).toBe("Pick something ChatGPT told you this week.");
+    // A new-device run for the partner, read by the partner, and by the maker.
+    expect(find(steps(map, "new-device", partner, "iphone", partner), "practice").title).toBe("Go through a made-up scam text");
+    expect(find(steps(map, "new-device", partner, "iphone", null), "practice").title).toBe("Go through a made-up scam text with your partner");
+    expect(find(steps(map, "new-device", "p1", "iphone", partner), "practice").title).toBe("Go through a made-up scam text with your partner");
     // A child id is never a viewer: the map's "you" entry reads it, exactly as unshared.
-    expect(text("p3")).toBe(text());
+    expect(JSON.stringify(steps(map, "new-device", partner, "iphone", "p3"))).toBe(JSON.stringify(steps(map, "new-device", partner, "iphone", null)));
+    expect(context(map, { who: "p1", pick: undefined }, partner).viewer).toBe(partner);
+  });
+
+  it("give a relative going online who reads it themselves a version written to them, same steps", () => {
+    const map = family();
+    const relative = map.people.find((p) => p.role === "older")!.id;
+    const own = steps(map, "relative-online", relative, undefined, relative);
+    const helper = steps(map, "relative-online", relative, undefined, null);
+    expect(own.map((s) => s.id)).toEqual(helper.map((s) => s.id)); // marks keep working whoever reads
+    expect(find(own, "ask-first").title).toBe("Decide what you want to be able to do");
+    expect(find(own, "recovery").steps[1]).toMatch(/^If you’d like, add someone you trust as an Apple Recovery Contact, which helps you get back in without letting them see your account\./);
+    expect(find(helper, "ask-first").title).toMatch(/^Ask your .+ what they want to be able to do$/);
+    expect(find(helper, "recovery").steps[1]).toMatch(/^If they’d like, add you as an Apple Recovery Contact/);
+    for (const step of own) for (const text of [step.title, step.why, ...step.steps]) expect(text).not.toMatch(/\bAsk you\b|\badd you\b|\bwith you\b/);
   });
 });

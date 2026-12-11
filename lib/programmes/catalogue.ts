@@ -8,7 +8,7 @@
  */
 import { AI_TOOLS, CONSOLES, DEVICES, PHONES, type AiToolId, type DeviceId } from "../household/catalogue";
 import type { Pillar } from "../household/plan";
-import { personPhrase, type HouseholdMap, type Person, type PersonId } from "../household/state";
+import { isViewer, personPhrase, type HouseholdMap, type Person, type PersonId } from "../household/state";
 
 export const PROGRAMME_IDS = ["new-device", "first-ai-app", "secondary-school", "relative-online", "travel", "new-console"] as const;
 export type ProgrammeId = (typeof PROGRAMME_IDS)[number];
@@ -77,12 +77,14 @@ const google = (d?: string) => d === "android-phone" || d === "android-tablet" |
 function words(context: Context) {
   const person = context.person;
   const label = person ? personPhrase(context.map, person, context.viewer) : "everyone";
-  const you = person?.role === "you";
+  // "self": the person this run is for is the adult reading it (the map's "you" entry, or the viewer on a shared plan).
+  const self = !!person && isViewer(context.map, person, context.viewer);
   return {
     label,
-    with: you ? "" : ` with ${label}`,
-    their: you ? "your" : `${label}’s`,
-    them: you ? "you" : label,
+    self,
+    with: self ? "" : ` with ${label}`,
+    their: self ? "your" : `${label}’s`,
+    them: self ? "you" : label,
   };
 }
 
@@ -164,9 +166,9 @@ function newDevice(context: Context): ProgrammeStep[] {
   steps.push({
     id: "numbers", phase: "day-one", pillar: "spot", minutes: 10,
     title: `Save the family’s numbers on the ${name}`,
-    why: "The callback rule only works if the real numbers are already saved, under names they recognise.",
+    why: `The callback rule only works if the real numbers are already saved, under names ${w.self ? "you" : "they"} recognise.`,
     steps: [
-      "Save the numbers of the people they’d check with, under names they’d recognise.",
+      w.self ? "Save the numbers of the people you’d check with, under names you’d recognise." : "Save the numbers of the people they’d check with, under names they’d recognise.",
       "Agree the rule: an urgent request for money, codes or a picture waits until you’ve called back on a saved number.",
       older ? "Put the callback card by the phone too." : "Make the callback card if you haven’t yet.",
     ],
@@ -177,7 +179,11 @@ function newDevice(context: Context): ProgrammeStep[] {
     id: "readable", phase: "day-one", pillar: "setup", minutes: 15,
     title: "Make it easy to read and use",
     why: "If the screen is hard to read, people tap things they didn’t mean to, and warnings get missed.",
-    steps: [
+    steps: w.self ? [
+      "Turn up the text size in the display or accessibility settings.",
+      "Put the apps you’ll use most on the first screen, and move the rest off it.",
+      "If it helps, ask someone in the household to sit with you while you do each step yourself.",
+    ] : [
       "Turn up the text size in the display or accessibility settings.",
       "Put the apps they’ll use most on the first screen, and move the rest off it.",
       "Let them do each step themselves while you watch, rather than doing it for them.",
@@ -190,7 +196,7 @@ function newDevice(context: Context): ProgrammeStep[] {
     why: "The first week is when apps get added in a hurry. A look now catches the ones nobody chose.",
     steps: child
       ? [`Ask ${w.label} to show you what they’ve added.`, "For each app with chat, check who can message them, using its guide.", "Add any new rule to your family pact."]
-      : ["Go through the apps together.", "Delete any you don’t recognise or won’t use.", "Check none was installed from a link in a message."],
+      : [w.self ? "Go through your apps." : "Go through the apps together.", "Delete any you don’t recognise or won’t use.", "Check none was installed from a link in a message."],
     link: child ? { href: "/library/platforms", label: "Find an app’s guide" } : undefined,
   });
 
@@ -198,7 +204,9 @@ function newDevice(context: Context): ProgrammeStep[] {
     id: "practice", phase: "first-weeks", pillar: "spot", minutes: 10,
     title: child ? `Try a made-up “hi Mum” text with ${w.label}` : `Go through a made-up scam text${w.with}`,
     why: "A new number or a new phone is exactly the story these texts use. Seeing one first makes the real one easier to spot.",
-    steps: ["Read the guide together.", "Ask: who could we call back to check, on a number we already have?"],
+    steps: w.self
+      ? ["Read the guide.", "Ask yourself: who could you call back to check, on a number you already have?"]
+      : ["Read the guide together.", "Ask: who could we call back to check, on a number we already have?"],
     link: { href: "/guides/hi-mum-texts", label: "Open the “hi Mum” texts guide" },
   });
 
@@ -208,7 +216,7 @@ function newDevice(context: Context): ProgrammeStep[] {
     why: "Updates and new apps change settings. A short look after a month catches what moved.",
     steps: child
       ? ["Go through the family controls again, together.", "Ask what’s been good and what’s been annoying. Adjust one setting if it helps."]
-      : ["Check updates are still on and the screen lock is set.", "Ask if anything has been confusing or worrying."],
+      : ["Check updates are still on and the screen lock is set.", w.self ? "If anything has been confusing or worrying, talk it through with someone in the household." : "Ask if anything has been confusing or worrying."],
     link: child ? controlsLink(device) : undefined,
   });
   return steps;
@@ -232,10 +240,10 @@ function firstAiApp(context: Context): ProgrammeStep[] {
     link: { href: "/library/platforms/ai-chatbots", label: "Open the AI chatbots guide" },
   }, {
     id: "together", phase: "day-one", pillar: "grow", minutes: 15,
-    title: child ? `Use ${tool} together for the first time` : `Try ${tool} together once`,
+    title: child ? `Use ${tool} together for the first time` : w.self ? `Try ${tool} once, carefully` : `Try ${tool} together once`,
     why: "Seeing how it answers, and how often it sounds sure when it’s wrong, is the best introduction.",
     steps: [
-      "Ask it something you both already know the answer to, and see how it does.",
+      w.self ? "Ask it something you already know the answer to, and see how it does." : "Ask it something you both already know the answer to, and see how it does.",
       "Ask it something it can’t know, like what’s in your fridge, and see what it says.",
       "Notice that it sounds just as confident either way.",
     ],
@@ -348,6 +356,7 @@ function secondarySchool(context: Context): ProgrammeStep[] {
 
 function relativeOnline(context: Context): ProgrammeStep[] {
   const w = words(context);
+  if (w.self) return relativeOnlineSelf();
   return [{
     id: "ask-first", phase: "before", pillar: "setup", minutes: 10,
     title: `Ask ${w.label} what they want to be able to do`,
@@ -408,6 +417,76 @@ function relativeOnline(context: Context): ProgrammeStep[] {
       "Ask what’s been easy and what’s been confusing.",
       "Check updates are on and nothing unexpected has been installed.",
       "Print the large-type page for them if it would help.",
+    ],
+    link: { href: "/library/household", label: "Open the household map" },
+  }];
+}
+
+/**
+ * The same programme, same step ids, when the person going online is the adult reading it (a shared plan).
+ * Written to them, with whoever helps them named as the helper, never as "you".
+ */
+function relativeOnlineSelf(): ProgrammeStep[] {
+  return [{
+    id: "ask-first", phase: "before", pillar: "setup", minutes: 10,
+    title: "Decide what you want to be able to do",
+    why: "Video calls with grandchildren, or the bank app? Starting from what you want keeps it your device.",
+    steps: [
+      "Pick the two or three things that matter most to you.",
+      "If someone in the household is helping, ask them to show you, and do each step yourself.",
+    ],
+  }, {
+    id: "recovery", phase: "before", pillar: "setup", minutes: 15,
+    title: "Choose how you’d get back in if you’re locked out",
+    why: "Being locked out after a forgotten password is a common reason people stop using a device. A way back in that you chose helps.",
+    steps: [
+      "Set up your account with a recovery phone and email that you use.",
+      "If you’d like, add someone you trust as an Apple Recovery Contact, which helps you get back in without letting them see your account. For other accounts, think carefully before using someone else’s email or phone for recovery, since that can reset your password.",
+      "Write the main account name on paper and keep it at home, not with the device.",
+    ],
+    link: { href: "/library/household", label: "Note it on the household map" },
+  }, {
+    id: "readable", phase: "day-one", pillar: "setup", minutes: 15,
+    title: "Make the device easy to read and use",
+    why: "Bigger text and fewer icons mean fewer taps on the wrong thing.",
+    steps: [
+      "Turn up the text size in the display or accessibility settings.",
+      "Put your two or three apps on the first screen.",
+      "Turn on automatic updates and a screen lock.",
+    ],
+  }, {
+    id: "numbers", phase: "day-one", pillar: "spot", minutes: 10,
+    title: "Save the family’s numbers and keep the callback card",
+    why: "Caller ID and voices can be faked. Hanging up and calling back on a saved number is the most reliable check.",
+    steps: [
+      "Save family numbers under names you recognise.",
+      "Keep to the rule: if anyone asks for money or a code, hang up and call back on a saved number.",
+      "Keep the card by the phone.",
+    ],
+    link: { href: "/code-word", label: "Make the callback card" },
+  }, {
+    id: "bank-rule", phase: "day-one", pillar: "spot", minutes: 5,
+    title: "Know the bank-call rule",
+    why: "Calls that claim to be the bank or the police are a common way people are talked into moving money.",
+    steps: [
+      "A bank or the police will never ask you to move money to a “safe account”.",
+      "If a call says it’s the bank, hang up and call the number on the back of the card, or 159, which connects you to many UK banks.",
+    ],
+    link: { href: "/first-hour", label: "Open the first-hour steps" },
+  }, {
+    id: "practice", phase: "first-weeks", pillar: "spot", minutes: 15,
+    title: "Look at a made-up scam message",
+    why: "Seeing a fake parcel or “new number” text first makes a real one easier to spot.",
+    steps: ["Read the guide.", "Ask yourself: what would you do? Who would you call?"],
+    link: { href: "/guides/parcel-texts", label: "Open the parcel texts guide" },
+  }, {
+    id: "follow-up", phase: "later", pillar: "setup", minutes: 20,
+    title: "Look back after a month",
+    why: "By now you’ll have questions. Getting them answered keeps you using it with confidence.",
+    steps: [
+      "Note what’s been easy and what’s been confusing, and ask someone in the household about it.",
+      "Check updates are on and nothing unexpected has been installed.",
+      "Print the large-type page if it would help.",
     ],
     link: { href: "/library/household", label: "Open the household map" },
   }];

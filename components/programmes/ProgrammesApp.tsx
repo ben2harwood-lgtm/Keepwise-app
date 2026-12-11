@@ -30,9 +30,11 @@ const whoLabel = (map: HouseholdMap, who: Who, viewer: PersonId | null) => {
 
 export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: MemberSchema; syncOn?: boolean }) {
   // On a shared plan, the adult reading this page is "you" (Team 4's viewer contract); null means the map's "you" entry.
-  const { viewer } = useSharingHere(syncOn);
+  const { viewer, loaded } = useSharingHere(syncOn);
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
-  const { state, ready, message, update } = useMember(schema);
+  const { state, ready: memberReady, message, update } = useMember(schema);
+  // Hold person labels until the shared-plan viewer is known, so a partner never briefly sees the maker as "You".
+  const ready = memberReady && loaded;
   const [person, setPerson] = useState<Person["id"] | null>(null);
   const [started, setStarted] = useState<string | null>(null);
   const [refused, setRefused] = useState(false);

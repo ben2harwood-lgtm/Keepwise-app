@@ -23,7 +23,9 @@ const { outputFiles } = await build({
     import { createRoot } from "react-dom/client";
     import { ProgrammesApp } from "./components/programmes/ProgrammesApp";
     const baseSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: [] };
-    createRoot(document.querySelector("#app")).render(React.createElement(ProgrammesApp, { baseSchema }));
+    // ?sync=1 stands in for a site where household sharing is switched on.
+    const syncOn = new URLSearchParams(location.search).has("sync");
+    createRoot(document.querySelector("#app")).render(React.createElement(ProgrammesApp, { baseSchema, syncOn }));
   ` },
 });
 const script = outputFiles.find((f) => f.path.endsWith(".js")).text;
@@ -43,6 +45,13 @@ const map = {
   ],
 };
 
+// Counts IndexedDB opens, so the walk can show a sync-off visit never opens one.
+const countOpens = () => {
+  window.__idbOpens = 0;
+  const open = IDBFactory.prototype.open;
+  IDBFactory.prototype.open = function (...args) { window.__idbOpens++; return open.apply(this, args); };
+};
+
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : {});
 try {
   for (const [name, viewport, scheme] of [["phone", { width: 375, height: 800 }, "light"], ["desktop", { width: 1280, height: 900 }, "dark"]]) {
@@ -51,6 +60,7 @@ try {
     await context.route("**/*", (route) => route.request().url().startsWith(`${origin}/`)
       ? route.fulfill({ contentType: "text/html", body: html })
       : (outside.push(route.request().url()), route.abort()));
+    await context.addInitScript(countOpens);
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -68,6 +78,7 @@ try {
     await page.goto(`${origin}/`);
     await page.getByRole("heading", { name: "Start with your household map" }).waitFor();
     assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0, "a fresh browser stores nothing");
+    assert.equal(await page.evaluate(() => window.__idbOpens), 0, "with sharing off, IndexedDB is never opened");
     await axe("no map");
     await shot("0-no-map");
 
@@ -118,10 +129,50 @@ try {
     await axe("finished");
     await shot("3-finished");
 
+    assert.equal(await page.evaluate(() => window.__idbOpens), 0, "with sharing off, IndexedDB is never opened");
     assert.deepEqual(outside, []);
     assert.deepEqual(errors, []);
     await context.close();
     console.log(`programmes walk passed at ${name} (${scheme})`);
+  }
+
+  // A shared plan, read on the partner's browser: the partner is "you" and the maker is "Partner".
+  {
+    const context = await browser.newContext({ viewport: { width: 375, height: 800 } });
+    await context.route("**/*", (route) => route.request().url().startsWith(`${origin}/`)
+      ? route.fulfill({ contentType: "text/html", body: html }) : route.abort());
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(`${origin}/`);
+    await page.evaluate(async (m) => {
+      localStorage.setItem("member:slices:v2", JSON.stringify({ "household-map": m }));
+      await new Promise((resolve, reject) => {
+        const request = indexedDB.open("keepwise-sync", 1);
+        request.onupgradeneeded = () => { request.result.createObjectStore("device"); };
+        request.onsuccess = () => {
+          const tx = request.result.transaction("device", "readwrite");
+          // A fictional record: only "key" (present) and "viewer" matter to the page.
+          tx.objectStore("device").put({ household: "h", device: "d", publicKey: "", epoch: 1, version: 1, base: null, key: "present", viewer: "p2" }, "me");
+          tx.oncomplete = () => { request.result.close(); resolve(); };
+          tx.onerror = () => reject(tx.error);
+        };
+        request.onerror = () => reject(request.error);
+      });
+    }, map);
+    await page.goto(`${origin}/?sync=1&person=p2`);
+    await page.getByRole("heading", { name: "Start a programme for you" }).waitFor();
+    const relative = page.getByRole("article", { name: "A relative going online" });
+    assert.deepEqual(await relative.getByLabel("Who is it for?").locator("option").allTextContents(), ["You", "Grandparent"]);
+    const deviceOptions = await page.getByRole("article", { name: "A new phone, tablet or computer" }).getByLabel("Who is it for?").locator("option").allTextContents();
+    assert.ok(deviceOptions.includes("Partner") && deviceOptions.includes("You"), `new-device options ${deviceOptions}`);
+    await relative.getByRole("button", { name: "Start this programme" }).click();
+    const run = page.getByRole("region", { name: "Running now" }).getByRole("article", { name: "A relative going online" });
+    await run.getByText("Decide what you want to be able to do").first().waitFor();
+    assert.equal(await run.getByText("You", { exact: true }).count(), 1, "the run is labelled You for the partner");
+    assert.deepEqual(errors, []);
+    await context.close();
+    console.log("programmes walk passed on a shared plan (partner reading)");
   }
 } finally {
   await browser.close();
