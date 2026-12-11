@@ -34,6 +34,10 @@ final class ShareViewController: UIViewController {
 
     @MainActor
     private func handOver() async {
+        // A new share replaces whatever an earlier one left waiting, even if this one then fails, so the app can
+        // never open someone's earlier screenshot or text by mistake. Only this request's result is saved.
+        SharedImageInbox.discard()
+        SharedInbox.discard()
         let offeredImage = hasImage()
         if offeredImage, let jpeg = await sharedImage() {
             await finish(saved: SharedImageInbox.put(jpeg))
@@ -105,9 +109,10 @@ final class ShareViewController: UIViewController {
     }
 
     /// Some apps (the screenshot editor) hand over a UIImage. Draw it straight to the small size, which also turns
-    /// it upright, instead of re-encoding the full picture.
+    /// it upright, instead of re-encoding the full picture. Sized in pixels (points × scale), so a Retina
+    /// screenshot keeps its small text for the checker's OCR.
     private static func shrink(_ image: UIImage) -> Data? {
-        let size = image.size
+        let size = CGSize(width: image.size.width * image.scale, height: image.size.height * image.scale)
         let longest = max(size.width, size.height)
         guard longest > 0 else { return nil }
         let scale = min(1, SharedImageInbox.maxSide / longest)
@@ -115,7 +120,7 @@ final class ShareViewController: UIViewController {
         let format = UIGraphicsImageRendererFormat.default()
         format.scale = 1
         let drawn = UIGraphicsImageRenderer(size: target, format: format).image { _ in
-            image.draw(in: CGRect(origin: .zero, size: target))
+            image.draw(in: CGRect(origin: .zero, size: target))  // renderer scale is 1, so points here are pixels
         }
         guard let cgImage = drawn.cgImage else { return nil }
         return SharedImageInbox.encode(cgImage)

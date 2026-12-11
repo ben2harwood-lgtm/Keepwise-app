@@ -12,8 +12,12 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private var ready = false
     /// A screenshot waiting for the checker page to finish loading, in memory only.
     private var pendingImageScript: String?
+    /// When the waiting picture stops being deliverable (counted from when it was taken from the share extension).
+    private var pendingImageExpires = Date.distantPast
     private var loadingObserver: NSKeyValueObservation?
     private var site: String? { Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String }
+    /// Written by scripts/configure.mjs: true only once /library/check is live on the release site.
+    private var checkerLive: Bool { (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) ?? false }
 
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
@@ -40,8 +44,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // Hand a shared screenshot over once the checker page has loaded. Whatever finished loading, the waiting
         // picture is used once or dropped: only the checker on our own site, opened with #share-image, gets it.
         loadingObserver = webView?.observe(\.isLoading, options: [.new]) { [weak self] webView, _ in
-            guard let self, !webView.isLoading, let script = self.pendingImageScript else { return }
-            self.pendingImageScript = nil
+            guard let self, !webView.isLoading, let script = self.takePendingImage() else { return }
             guard let site = self.site, CheckerPage.matches(webView.url, site: site, needFragment: true) else { return }
             webView.evaluateJavaScript(script, completionHandler: nil)
         }
@@ -59,11 +62,16 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     func openPendingShare() {
         SharedInbox.dropIfStale()
         SharedImageInbox.dropIfStale()
+        // Back from the background: a picture that missed its deadline is dropped, never delivered late.
+        if pendingImageScript != nil, Date() > pendingImageExpires { _ = takePendingImage() }
         guard ready, let webView, let site else { return }
         if let jpeg = SharedImageInbox.take() {
             cancelWaitingHandOver(webView)
+            // Until the checker is live on the release site, say so instead of opening a page that isn't there.
+            guard checkerLive else { loadHomeNote(webView, "checker-soon"); return }
             guard online else { loadHomeNote(webView, "offline-share"); return }
-            guard let script = CheckerPage.handOverScript(jpeg, site: site),
+            let expires = Date().addingTimeInterval(CheckerPage.deliveryWindow)
+            guard let script = CheckerPage.handOverScript(jpeg, site: site, deadline: expires),
                   let url = URL(string: site + "/library/check#share-image") else {
                 loadHomeNote(webView, "share-failed")
                 return
@@ -73,12 +81,14 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
                 webView.evaluateJavaScript(script, completionHandler: nil)
             } else {
                 pendingImageScript = script
+                pendingImageExpires = expires
                 webView.load(URLRequest(url: url))
             }
             return
         }
         guard let text = SharedInbox.take() else { return }
         cancelWaitingHandOver(webView)
+        guard checkerLive else { loadHomeNote(webView, "checker-soon"); return }
         guard let url = ShareLink.checkURL(site: site, text: text) else { return }
         if online {
             webView.load(URLRequest(url: url))
@@ -87,9 +97,19 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         }
     }
 
+    /// The waiting picture if it is still in time; either way nothing is left waiting.
+    private func takePendingImage() -> String? {
+        let script = pendingImageScript
+        let inTime = Date() <= pendingImageExpires
+        pendingImageScript = nil
+        pendingImageExpires = .distantPast
+        return inTime ? script : nil
+    }
+
     /// A new share replaces any picture still waiting, in the app or already in the page.
     private func cancelWaitingHandOver(_ webView: WKWebView) {
         pendingImageScript = nil
+        pendingImageExpires = .distantPast
         webView.evaluateJavaScript(CheckerPage.cancelScript, completionHandler: nil)
     }
 
@@ -107,8 +127,11 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
 /// Mirrors ShareImage.java (unit-tested there).
 enum CheckerPage {
     static let path = "/library/check"
+    /// A shared picture must reach the checker within this time of being taken from the extension, or it is dropped.
+    static let deliveryWindow: TimeInterval = 30
     /// Stops a hand-over still waiting in the page (www/share-handover.js). Same as ShareImage.CANCEL_SCRIPT.
     static let cancelScript = "if(window.__kwShareImageTimer){clearTimeout(window.__kwShareImageTimer);window.__kwShareImageTimer=0;}"
+        + "if(window.__kwShareImageCancel){window.__kwShareImageCancel();window.__kwShareImageCancel=null;}"
 
     /// "https://host" for the site the app was built for, or nil if it isn't a plain https origin.
     static func origin(_ site: String) -> String? {
@@ -126,13 +149,16 @@ enum CheckerPage {
         return !needFragment || parts.percentEncodedFragment == "share-image"
     }
 
-    static func handOverScript(_ jpeg: Data, site: String) -> String? {
-        guard !jpeg.isEmpty, jpeg.count <= SharedImageInbox.maxBytes, let origin = origin(site),
+    static func handOverScript(_ jpeg: Data, site: String, deadline: Date) -> String? {
+        let deadlineMs = Int64((deadline.timeIntervalSince1970 * 1000).rounded())
+        guard !jpeg.isEmpty, jpeg.count <= SharedImageInbox.maxBytes, deadlineMs > 0, let origin = origin(site),
               let file = Bundle.main.url(forResource: "share-handover", withExtension: "js", subdirectory: "public"),
               let template = try? String(contentsOf: file, encoding: .utf8),
-              template.contains("__KW_ORIGIN__"), template.contains("__KW_JPEG__") else { return nil }
-        // Base64 is only [A-Za-z0-9+/=] and the origin only [a-z0-9.:/-], so neither can break out of the quotes.
+              template.contains("__KW_ORIGIN__"), template.contains("__KW_JPEG__"), template.contains("__KW_DEADLINE__") else { return nil }
+        // Base64 is only [A-Za-z0-9+/=], the origin only [a-z0-9.:/-] and the deadline only digits, so none can break
+        // out of its place in the script.
         return template.replacingOccurrences(of: "__KW_ORIGIN__", with: origin)
+            .replacingOccurrences(of: "__KW_DEADLINE__", with: String(deadlineMs))
             .replacingOccurrences(of: "__KW_JPEG__", with: jpeg.base64EncodedString())
     }
 }

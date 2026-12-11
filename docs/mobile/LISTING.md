@@ -5,6 +5,12 @@ the content rules: no "safe", "protected" or "guarantee", no claim to detect fak
 prices, memberships and buying, because Apple doesn't allow app metadata to point to purchases made outside the app
 (rule 3.1.3). Checked by `tests/mobile/listing.test.ts` against the gate's never-claims.
 
+**Hold:** the share-to-check lines (promotional text, "CHECK SOMETHING BEFORE YOU ACT", the short description and
+What's New) describe the scam checker at `/library/check`, which isn't live yet (Team 5 PR 41). Don't submit them until
+the checker is live on keepwise.uk and the app is built with `--checker-live` (RELEASE.md). If the apps go first,
+use the emergency, check-in and code word lines only. Before submission, open the support, privacy and deletion
+links below on the live site and confirm each one loads.
+
 ## Both stores
 
 - **Name:** KeepWise
@@ -46,9 +52,11 @@ prices, memberships and buying, because Apple doesn't allow app metadata to poin
 
 - **Short description (80 max):** Check a suspicious message, link or screenshot before you reply.
 - **Full description:** same as the App Store description above.
-- **Data safety:** the app itself collects nothing and shares nothing. Signing in on keepwise.uk inside the app uses
-  the website's account (email address), which is covered by the privacy policy. Data is encrypted in transit.
-  Users can ask for deletion at keepwise.uk/account/delete.
+- **Data safety:** the app's own screens (home, emergency page, reminders) collect nothing and share nothing. A
+  shared message or screenshot is checked on the phone by the website's checker and isn't sent to KeepWise. Signing
+  in inside the app is the website's sign-in: it sends the adult's email address to KeepWise's sign-in service to
+  email a code, and the account is covered by the privacy policy. Data is encrypted in transit. Users can delete
+  their account from the account page once signed in, or by emailing support.
 
 ## Screenshots
 

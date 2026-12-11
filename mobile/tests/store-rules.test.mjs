@@ -111,7 +111,7 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   const bridge = read("ios/App/App/KeepWiseBridge.swift");
   const inbox = read("ios/App/CheckThis/SharedInbox.swift");
   // Both apps run the one hand-over script, filled in with the site's origin.
-  assert.match(main, /readAssetOrNull\("public\/share-handover\.js"\)/);
+  assert.match(main, /handOverTemplate = readAsset\("public\/share-handover\.js"\)/);
   assert.match(bridge, /forResource: "share-handover", withExtension: "js", subdirectory: "public"/);
   for (const native of [java, bridge]) {
     assert.match(native, /__KW_ORIGIN__|ORIGIN_PLACEHOLDER/);
@@ -120,8 +120,23 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   assert.match(java, /MAX_SIDE = 2000/);
   assert.match(inbox, /maxSide: CGFloat = 2000/);
   // The picture is only ever handed to the checker page on our own site, and dropped after any other page load.
-  assert.match(main, /pendingImageScript = null;\s*if \(script != null && ShareImage\.isCheckerPage\(view\.getUrl\(\), [^)]*\), true\)\)/);
-  assert.match(bridge, /self\.pendingImageScript = nil\s*guard let site = self\.site, CheckerPage\.matches\(webView\.url, site: site, needFragment: true\)/);
+  assert.match(main, /String script = takePendingImage\(\);\s*if \(script != null && ShareImage\.isCheckerPage\(view\.getUrl\(\), [^)]*\), true\)\)/);
+  assert.match(bridge, /let script = self\.takePendingImage\(\) else \{ return \}\s*guard let site = self\.site, CheckerPage\.matches\(webView\.url, site: site, needFragment: true\)/);
+  // A waiting picture has a deadline from when it was shared, and is dropped (not delivered) once it passes,
+  // including when the app comes back from the background.
+  assert.match(main, /boolean inTime = SystemClock\.elapsedRealtime\(\) <= pendingImageExpires;/);
+  assert.match(main, /public void onResume\(\) \{[\s\S]{0,300}takePendingImage\(\)/);
+  assert.match(bridge, /let inTime = Date\(\) <= pendingImageExpires/);
+  assert.match(bridge, /func openPendingShare\(\) \{[\s\S]{0,400}Date\(\) > pendingImageExpires \{ _ = takePendingImage\(\) \}/);
+  // Android: user-qualified authorities refused, and our own provider refused by owner, not by name.
+  assert.match(main, /ownsProvider\(stream\.getAuthority\(\)\)/);
+  assert.match(main, /resolveContentProvider\(authority, 0\)[\s\S]{0,80}getPackageName\(\)\.equals\(info\.packageName\)/);
+  // Android reads the picture once, capped, so what was measured is what is decoded.
+  assert.match(main, /decodeByteArray\(input, 0, input\.length, bounds\)/);
+  assert.doesNotMatch(main, /decodeStream\(/);
+  // iOS: a new share request clears anything an earlier one left, before it can fail.
+  const ext = read("ios/App/CheckThis/ShareViewController.swift");
+  assert.match(ext, /private func handOver\(\) async \{[\s\S]{0,300}SharedImageInbox\.discard\(\)\s*SharedInbox\.discard\(\)\s*let offeredImage/);
   // iOS: the waiting picture file has file protection and is kept out of backups (checked inside SharedImageInbox).
   const imageInbox = inbox.slice(inbox.indexOf("enum SharedImageInbox"));
   assert.ok(imageInbox.length > 0 && inbox.includes("enum SharedImageInbox"));
@@ -131,10 +146,21 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   assert.match(imageInbox, /kCGImageSourceShouldCache: false/);
   // Android reads only content:// pictures from other apps, off the main thread, turned upright.
   assert.match(main, /ShareImage\.isReadableUri\(/);
-  assert.match(main, /shareWorker\.execute\(/);
+  assert.match(main, /shareRead = shareWorker\.submit\(/);
+  assert.match(main, /if \(shareRead != null\) shareRead\.cancel\(true\);/);
   assert.match(main, /TAG_ORIENTATION/);
   assert.match(read("ios/App/CheckThis/Info.plist"), /NSExtensionActivationSupportsImageWithMaxCount/);
   assert.match(read("ios/App/CheckThis/ShareViewController.swift"), /loadFileRepresentation\(forTypeIdentifier: UTType\.image\.identifier\)/);
   assert.doesNotMatch(read("ios/App/CheckThis/ShareViewController.swift"), /pngData\(\)/);
   assert.doesNotMatch(main, /share-image=|#share-image\?/);
+});
+
+test("until the checker is live on the release site, shares and the home check say 'opens soon' instead of a missing page", async () => {
+  assert.match(read("www/site.js"), /window\.KW_CHECKER_LIVE = false;/);
+  assert.match(read("android/app/src/main/res/values/strings.xml"), /name="keepwise_checker_live"[^>]*>false</);
+  assert.match(read("ios/App/App/Info.plist"), /<key>KWCheckerLive<\/key>\s*<false\/>/);
+  assert.match(read("android/app/src/main/java/uk/keepwise/app/MainActivity.java"), /if \(!Boolean\.parseBoolean\(getString\(R\.string\.keepwise_checker_live\)\)\)[\s\S]{0,300}showHomeNote\("checker-soon"\)/);
+  assert.equal((read("ios/App/App/KeepWiseBridge.swift").match(/guard checkerLive else \{ loadHomeNote\(webView, "checker-soon"\); return \}/g) || []).length, 2);
+  assert.match(read("www/app.js"), /if \(window\.KW_CHECKER_LIVE !== true\)/);
+  assert.match(read("www/index.html"), /id="checker-soon-note"/);
 });

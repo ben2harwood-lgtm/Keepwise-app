@@ -49,6 +49,14 @@ follow-up PR once the accounts exist, and needs Ben's OK because it holds signin
 
 ## Checks before each submission
 
+- [ ] `/library/check` (the scam checker, Team 5 PR 41, with its `kw:share-image` listener) is live and on the launch
+      list of the site the build points at. Only then configure with `node scripts/configure.mjs https://keepwise.uk
+      --checker-live`. Until then the apps say "checking opens soon" for every share, and the listing must not
+      claim share-to-check (see LISTING.md).
+- [ ] Share a screenshot on a real iPhone and Android phone: it reaches the checker; a second share while the
+      checker is open replaces the first; turning the phone off for a minute mid-share shows "couldn't check the
+      picture" and never the old picture; a share that can't be read shows the home-screen note
+
 - [ ] Every buy element on the site carries `data-kw-buy` (walk the app signed out and signed in: no £, no buy button)
 - [ ] Share from Messages, WhatsApp, Mail and Safari on a real iPhone and Android phone opens the checker with the text
 - [ ] Reminder fires (set the phone clock forward) and opens the household plan

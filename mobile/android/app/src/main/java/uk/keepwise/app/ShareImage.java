@@ -21,8 +21,14 @@ final class ShareImage {
     static final String FRAGMENT = "share-image";
     static final String ORIGIN_PLACEHOLDER = "__KW_ORIGIN__";
     static final String JPEG_PLACEHOLDER = "__KW_JPEG__";
+    static final String DEADLINE_PLACEHOLDER = "__KW_DEADLINE__";
+    /** A shared picture must reach the checker within this time of being shared, or it is dropped. */
+    static final long DELIVERY_WINDOW_MS = 30_000L;
+    /** The most we read from the sharing app before giving up (bigger than any real photo). */
+    static final int MAX_INPUT_BYTES = 40 * 1024 * 1024;
     /** Stops a hand-over still waiting in the page (www/share-handover.js), so an older picture never arrives late. */
-    static final String CANCEL_SCRIPT = "if(window.__kwShareImageTimer){clearTimeout(window.__kwShareImageTimer);window.__kwShareImageTimer=0;}";
+    static final String CANCEL_SCRIPT = "if(window.__kwShareImageTimer){clearTimeout(window.__kwShareImageTimer);window.__kwShareImageTimer=0;}"
+        + "if(window.__kwShareImageCancel){window.__kwShareImageCancel();window.__kwShareImageCancel=null;}";
     private static final Pattern HOST = Pattern.compile("[a-z0-9.-]+");
 
     private ShareImage() {}
@@ -69,10 +75,13 @@ final class ShareImage {
 
     /**
      * Only content:// images from another app. Refuses file:// paths and our own provider, so another app can't use
-     * KeepWise to read KeepWise's files.
+     * KeepWise to read KeepWise's files. Refuses user-qualified authorities ("0@provider"), which Android resolves to
+     * the provider after the "@" and which would otherwise slip past the name check. MainActivity also checks which
+     * app actually owns the provider before opening anything.
      */
     static boolean isReadableUri(String scheme, String authority, String ownPackage) {
         if (!"content".equals(scheme) || authority == null || authority.isEmpty()) return false;
+        if (authority.indexOf('@') >= 0 || authority.indexOf(';') >= 0) return false;
         String a = authority.toLowerCase(Locale.ROOT);
         String own = ownPackage.toLowerCase(Locale.ROOT);
         return !a.equals(own) && !a.startsWith(own + ".");
@@ -98,12 +107,15 @@ final class ShareImage {
     }
 
     /** www/share-handover.js filled in for this image and site, or null if anything is off. */
-    static String handOverScript(String template, String site, byte[] jpeg) {
+    static String handOverScript(String template, String site, byte[] jpeg, long deadlineEpochMs) {
         String origin = origin(site);
         if (template == null || origin == null || jpeg == null || jpeg.length == 0 || jpeg.length > MAX_BYTES) return null;
-        if (!template.contains(ORIGIN_PLACEHOLDER) || !template.contains(JPEG_PLACEHOLDER)) return null;
-        // Base64 is only [A-Za-z0-9+/=] and the origin only [a-z0-9.:/-], so neither can break out of the quotes.
+        if (deadlineEpochMs <= 0) return null;
+        if (!template.contains(ORIGIN_PLACEHOLDER) || !template.contains(JPEG_PLACEHOLDER) || !template.contains(DEADLINE_PLACEHOLDER)) return null;
+        // Base64 is only [A-Za-z0-9+/=], the origin only [a-z0-9.:/-] and the deadline only digits, so none can break
+        // out of its place in the script.
         return template.replace(ORIGIN_PLACEHOLDER, origin)
+            .replace(DEADLINE_PLACEHOLDER, Long.toString(deadlineEpochMs))
             .replace(JPEG_PLACEHOLDER, Base64.getEncoder().encodeToString(jpeg));
     }
 }

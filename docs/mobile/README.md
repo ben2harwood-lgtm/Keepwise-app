@@ -25,20 +25,32 @@ Planned next: Face ID / fingerprint lock for the household plan, widgets.
 
 The app shrinks the image on the phone (longest side 2,000 px, turned upright, JPEG 0.85, at most 4 MB), opens
 `/library/check#share-image` (no data in the URL), and once that page has loaded runs `www/share-handover.js`. That
-script dispatches `window.dispatchEvent(new CustomEvent("kw:share-image", { detail: { type, dataUrl } }))`, trying
-straight away and then every 500 ms, 20 more times (10 s), until the page sets `window.__kwShareImageReady = true`.
+script dispatches `window.dispatchEvent(new CustomEvent("kw:share-image", { detail: { type, dataUrl } }))` once the
+page sets `window.__kwShareImageReady = true`, checking every 500 ms.
 
-- Only `https://<the app's own site>/library/check` gets it: the apps check scheme, host, path and `#share-image`
-  before running the script, and the script checks `location.origin` and the path again. After any other page load
-  (a redirect, an error, a different page) the waiting picture is dropped.
-- If the checker is already open, the app runs the script straight away (a `#` change alone doesn't reload the
-  page). A newer share cancels an older one still waiting, so only one picture arrives.
-- The page must set `__kwShareImageReady = true` only after its listener is attached, and set it back to `false`
-  when the checker unmounts.
-- Android keeps the picture in memory only, reads only `content://` pictures from other apps, and does the work off
-  the main thread. iOS keeps it in one file in the app group's Caches folder (excluded from backup, file
-  protection on, deleted once read). A picture older than 10 minutes is never handed over, and is deleted the next
-  time KeepWise starts or comes forward. If KeepWise is never opened, iOS may clear it with other caches.
+- **Right page only:** only `https://<the app's own site>/library/check` gets it. The apps check scheme, host, path
+  and `#share-image` before running the script, and the script checks `location.origin` and the path again. After
+  any other page load (a redirect, an error, a different page) the waiting picture is dropped.
+- **Deadlines in real time:** each picture gets a deadline 30 seconds after the app takes it from the share sheet.
+  The apps drop a waiting picture once its deadline passes (also when they come back from the background), and the
+  script gives up after 10 seconds or at the deadline, measured by the clock rather than by counting timers, so a
+  paused web view or a sleeping phone never delivers an old picture late. On giving up, the checker page shows
+  "KeepWise couldn't check the picture you shared, and it wasn't kept".
+- **Newest share wins:** any new share (text or picture) cancels a picture still waiting, in the app and in the
+  page. If the checker is already open, the app runs the script straight away (a `#` change alone doesn't reload).
+  On iOS a new share request clears whatever an earlier one left in the app group before it starts, so a failed
+  share can never let an earlier picture through.
+- The page must set `__kwShareImageReady = true` only after its listener is attached, and back to `false` when the
+  checker unmounts (PR 41 does both).
+- **Android** keeps the picture in memory only. It reads only `content://` pictures from other apps (no
+  user-qualified authorities; never a provider KeepWise owns, checked by owner), reads each picture once with a
+  40 MB cap, and does the work off the main thread; a newer share cancels an older read. **iOS** keeps it in one
+  file in the app group's Caches folder (excluded from backup, file protection on, claimed by rename and deleted once
+  read). A picture older than 10 minutes is never handed over, and is deleted the next time KeepWise starts or comes
+  forward. If KeepWise is never opened, iOS may clear it with other caches.
+- **Not live yet:** until `/library/check` is live on the release site, builds are configured without
+  `--checker-live` and every share (and the home screen's check box) shows "checking opens soon" instead of opening
+  a page that isn't there. See RELEASE.md.
 - If the picture can't be read, the app shows a note on its home screen ("KeepWise couldn't read that picture")
   rather than failing silently. The checker reads the picture with its own on-device OCR.
 
