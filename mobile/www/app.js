@@ -26,10 +26,19 @@
     });
   });
 
+  // Until the checker is live on the site this build points at, the check box isn't offered at all, so nobody pastes
+  // a private message into a box that can't check it.
+  var checkerLive = window.KW_CHECKER_LIVE === true;
+  if (!checkerLive) {
+    document.getElementById("check-form").hidden = true;
+    document.getElementById("check-intro").hidden = true;
+    document.getElementById("checker-off-note").hidden = false;
+  }
+
   document.getElementById("check-form").addEventListener("submit", function (event) {
     event.preventDefault();
-    // Until the checker is live on the site this build points at, say so instead of opening a missing page.
-    if (window.KW_CHECKER_LIVE !== true) {
+    if (!checkerLive) {
+      document.getElementById("check-text").value = "";
       window.location.hash = "#checker-soon";
       return;
     }

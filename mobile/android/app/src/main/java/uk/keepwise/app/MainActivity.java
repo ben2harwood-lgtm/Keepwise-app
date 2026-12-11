@@ -25,9 +25,14 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.SynchronousQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 public class MainActivity extends BridgeActivity {
     private String storeGuard = "";
@@ -38,8 +43,11 @@ public class MainActivity extends BridgeActivity {
     /** Each share gets a number, so a slow picture never lands after a newer share. Main thread only. */
     private int shareGeneration = 0;
     /** Pictures are read and shrunk here, off the main thread (a cloud photo can take a while). A newer share
-     *  cancels the older read rather than waiting behind it. */
-    private final ExecutorService shareWorker = Executors.newCachedThreadPool();
+     *  cancels the older read rather than waiting behind it. At most three reads at once; a stalled provider is cut
+     *  off after READ_TIMEOUT_MS by closing its stream, so stalled reads can't pile up. */
+    private final ThreadPoolExecutor shareWorker =
+        new ThreadPoolExecutor(0, 3, 30, TimeUnit.SECONDS, new SynchronousQueue<>());
+    private final ScheduledExecutorService shareTimer = Executors.newSingleThreadScheduledExecutor();
     private Future<?> shareRead = null;
 
     @Override
@@ -70,9 +78,13 @@ public class MainActivity extends BridgeActivity {
                 // Whatever page finished, the waiting picture is used once or dropped: only the checker on our own
                 // site, opened with #share-image, before the picture's deadline, gets it. A redirect, an error, a
                 // different page or a late load drops it.
+                boolean waiting = pendingImageScript != null;
                 String script = takePendingImage();
                 if (script != null && ShareImage.isCheckerPage(view.getUrl(), getString(R.string.keepwise_site), true)) {
                     view.evaluateJavascript(script, null);
+                } else if (waiting && script == null) {
+                    // Too late: say the picture wasn't checked rather than dropping it silently.
+                    showHomeNote("share-failed");
                 }
             }
         });
@@ -84,12 +96,16 @@ public class MainActivity extends BridgeActivity {
     public void onResume() {
         super.onResume();
         // Back from the background: a picture that missed its deadline is dropped, never delivered late.
-        if (pendingImageScript != null && SystemClock.elapsedRealtime() > pendingImageExpires) takePendingImage();
+        if (pendingImageScript != null && SystemClock.elapsedRealtime() > pendingImageExpires) {
+            takePendingImage();
+            if (bridge != null) showHomeNote("share-failed");
+        }
     }
 
     @Override
     public void onDestroy() {
         shareWorker.shutdownNow();
+        shareTimer.shutdownNow();
         super.onDestroy();
     }
 
@@ -168,12 +184,17 @@ public class MainActivity extends BridgeActivity {
         // The clock starts when the picture is shared, not when the page loads.
         final long sharedAt = SystemClock.elapsedRealtime();
         final long deadline = System.currentTimeMillis() + ShareImage.DELIVERY_WINDOW_MS;
-        shareRead = shareWorker.submit(() -> {
-            byte[] jpeg = shrink(stream);
-            if (Thread.currentThread().isInterrupted()) return;
-            String script = ShareImage.handOverScript(template, site, jpeg, deadline);
-            runOnUiThread(() -> deliverImage(generation, site, script, sharedAt + ShareImage.DELIVERY_WINDOW_MS));
-        });
+        try {
+            shareRead = shareWorker.submit(() -> {
+                byte[] jpeg = shrink(stream);
+                if (Thread.currentThread().isInterrupted()) return;
+                String script = ShareImage.handOverScript(template, site, jpeg, deadline);
+                runOnUiThread(() -> deliverImage(generation, site, script, sharedAt + ShareImage.DELIVERY_WINDOW_MS));
+            });
+        } catch (RejectedExecutionException e) {
+            // Three reads already stuck on slow providers: say so rather than queue behind them.
+            showHomeNote("share-failed");
+        }
     }
 
     /**
@@ -257,14 +278,22 @@ public class MainActivity extends BridgeActivity {
     private byte[] readCapped(Uri uri) throws Exception {
         try (InputStream in = getContentResolver().openInputStream(uri); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             if (in == null) return null;
-            byte[] buf = new byte[64 * 1024];
-            int n;
-            while ((n = in.read(buf)) > 0) {
-                if (Thread.currentThread().isInterrupted()) return null;
-                if (out.size() + n > ShareImage.MAX_INPUT_BYTES) return null;
-                out.write(buf, 0, n);
+            // A provider that stalls (a cloud photo that never downloads) is cut off: closing the stream ends the read.
+            ScheduledFuture<?> watchdog = shareTimer.schedule(() -> {
+                try { in.close(); } catch (Exception ignored) { }
+            }, ShareImage.READ_TIMEOUT_MS, TimeUnit.MILLISECONDS);
+            try {
+                byte[] buf = new byte[64 * 1024];
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                    if (Thread.currentThread().isInterrupted() || watchdog.isDone()) return null;
+                    if (out.size() + n > ShareImage.MAX_INPUT_BYTES) return null;
+                    out.write(buf, 0, n);
+                }
+                return out.size() > 0 && !watchdog.isDone() ? out.toByteArray() : null;
+            } finally {
+                watchdog.cancel(false);
             }
-            return out.size() > 0 ? out.toByteArray() : null;
         }
     }
 

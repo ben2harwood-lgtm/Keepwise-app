@@ -22,10 +22,14 @@ final class ShareImage {
     static final String ORIGIN_PLACEHOLDER = "__KW_ORIGIN__";
     static final String JPEG_PLACEHOLDER = "__KW_JPEG__";
     static final String DEADLINE_PLACEHOLDER = "__KW_DEADLINE__";
+    static final String ID_PLACEHOLDER = "__KW_ID__";
+    private static final Pattern SHARE_ID = Pattern.compile("[A-Za-z0-9_-]{8,128}");
     /** A shared picture must reach the checker within this time of being shared, or it is dropped. */
     static final long DELIVERY_WINDOW_MS = 30_000L;
     /** The most we read from the sharing app before giving up (bigger than any real photo). */
     static final int MAX_INPUT_BYTES = 40 * 1024 * 1024;
+    /** A sharing app that hasn't handed over the whole picture by then is cut off (a cloud photo that never loads). */
+    static final long READ_TIMEOUT_MS = 15_000L;
     /** Stops a hand-over still waiting in the page (www/share-handover.js), so an older picture never arrives late. */
     static final String CANCEL_SCRIPT = "if(window.__kwShareImageTimer){clearTimeout(window.__kwShareImageTimer);window.__kwShareImageTimer=0;}"
         + "if(window.__kwShareImageCancel){window.__kwShareImageCancel();window.__kwShareImageCancel=null;}";
@@ -107,15 +111,26 @@ final class ShareImage {
     }
 
     /** www/share-handover.js filled in for this image and site, or null if anything is off. */
+    /** A one-use id for one share (the checker offers each id once). */
+    static String newShareId() {
+        return java.util.UUID.randomUUID().toString();
+    }
+
     static String handOverScript(String template, String site, byte[] jpeg, long deadlineEpochMs) {
+        return handOverScript(template, site, jpeg, deadlineEpochMs, newShareId());
+    }
+
+    static String handOverScript(String template, String site, byte[] jpeg, long deadlineEpochMs, String shareId) {
         String origin = origin(site);
         if (template == null || origin == null || jpeg == null || jpeg.length == 0 || jpeg.length > MAX_BYTES) return null;
-        if (deadlineEpochMs <= 0) return null;
-        if (!template.contains(ORIGIN_PLACEHOLDER) || !template.contains(JPEG_PLACEHOLDER) || !template.contains(DEADLINE_PLACEHOLDER)) return null;
-        // Base64 is only [A-Za-z0-9+/=], the origin only [a-z0-9.:/-] and the deadline only digits, so none can break
-        // out of its place in the script.
+        if (deadlineEpochMs <= 0 || shareId == null || !SHARE_ID.matcher(shareId).matches()) return null;
+        if (!template.contains(ORIGIN_PLACEHOLDER) || !template.contains(JPEG_PLACEHOLDER) || !template.contains(DEADLINE_PLACEHOLDER)
+            || !template.contains(ID_PLACEHOLDER)) return null;
+        // Base64 is only [A-Za-z0-9+/=], the origin only [a-z0-9.:/-], the deadline only digits and the id only
+        // [A-Za-z0-9_-], so none can break out of its place in the script.
         return template.replace(ORIGIN_PLACEHOLDER, origin)
             .replace(DEADLINE_PLACEHOLDER, Long.toString(deadlineEpochMs))
+            .replace(ID_PLACEHOLDER, shareId)
             .replace(JPEG_PLACEHOLDER, Base64.getEncoder().encodeToString(jpeg));
     }
 }

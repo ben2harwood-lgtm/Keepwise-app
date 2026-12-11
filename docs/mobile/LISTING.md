@@ -55,8 +55,9 @@ links below on the live site and confirm each one loads.
 - **Data safety:** the app's own screens (home, emergency page, reminders) collect nothing and share nothing. A
   shared message or screenshot is checked on the phone by the website's checker and isn't sent to KeepWise. Signing
   in inside the app is the website's sign-in: it sends the adult's email address to KeepWise's sign-in service to
-  email a code, and the account is covered by the privacy policy. Data is encrypted in transit. Users can delete
-  their account from the account page once signed in, or by emailing support.
+  email a code, and the account is covered by the privacy policy. Data is encrypted in transit. Users can ask for
+  their account to be deleted by emailing support (the account page gives the address). Before submission, confirm
+  that address works and that this wording still matches the account page.
 
 ## Screenshots
 

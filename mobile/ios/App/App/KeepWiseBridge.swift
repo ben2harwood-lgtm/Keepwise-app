@@ -14,6 +14,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private var pendingImageScript: String?
     /// When the waiting picture stops being deliverable (counted from when it was taken from the share extension).
     private var pendingImageExpires = Date.distantPast
+    /// The newest share request the app has already acted on (ShareRequest).
+    private var lastShareRequest = Date.distantPast
     private var loadingObserver: NSKeyValueObservation?
     private var site: String? { Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String }
     /// Written by scripts/configure.mjs: true only once /library/check is live on the release site.
@@ -44,7 +46,12 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // Hand a shared screenshot over once the checker page has loaded. Whatever finished loading, the waiting
         // picture is used once or dropped: only the checker on our own site, opened with #share-image, gets it.
         loadingObserver = webView?.observe(\.isLoading, options: [.new]) { [weak self] webView, _ in
-            guard let self, !webView.isLoading, let script = self.takePendingImage() else { return }
+            guard let self, !webView.isLoading, self.pendingImageScript != nil else { return }
+            guard let script = self.takePendingImage() else {
+                // Too late: say the picture wasn't checked rather than dropping it silently.
+                self.loadHomeNote(webView, "share-failed")
+                return
+            }
             guard let site = self.site, CheckerPage.matches(webView.url, site: site, needFragment: true) else { return }
             webView.evaluateJavaScript(script, completionHandler: nil)
         }
@@ -63,14 +70,25 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         SharedInbox.dropIfStale()
         SharedImageInbox.dropIfStale()
         // Back from the background: a picture that missed its deadline is dropped, never delivered late.
-        if pendingImageScript != nil, Date() > pendingImageExpires { _ = takePendingImage() }
         guard ready, let webView, let site else { return }
-        if let jpeg = SharedImageInbox.take() {
+        if pendingImageScript != nil, Date() > pendingImageExpires {
+            _ = takePendingImage()
+            loadHomeNote(webView, "share-failed")
+        }
+        // A newer share request started (even one that failed): nothing older may be delivered.
+        if let started = ShareRequest.startedAt(), started > lastShareRequest {
+            lastShareRequest = started
+            cancelWaitingHandOver(webView)
+        }
+        if let image = SharedImageInbox.take() {
+            let jpeg = image.jpeg
             cancelWaitingHandOver(webView)
             // Until the checker is live on the release site, say so instead of opening a page that isn't there.
             guard checkerLive else { loadHomeNote(webView, "checker-soon"); return }
             guard online else { loadHomeNote(webView, "offline-share"); return }
-            let expires = Date().addingTimeInterval(CheckerPage.deliveryWindow)
+            // The clock runs from when the picture was shared, not from when the app picked it up.
+            let expires = min(Date().addingTimeInterval(CheckerPage.deliveryWindow),
+                              image.sharedAt.addingTimeInterval(SharedImageInbox.maxAge))
             guard let script = CheckerPage.handOverScript(jpeg, site: site, deadline: expires),
                   let url = URL(string: site + "/library/check#share-image") else {
                 loadHomeNote(webView, "share-failed")
@@ -154,11 +172,15 @@ enum CheckerPage {
         guard !jpeg.isEmpty, jpeg.count <= SharedImageInbox.maxBytes, deadlineMs > 0, let origin = origin(site),
               let file = Bundle.main.url(forResource: "share-handover", withExtension: "js", subdirectory: "public"),
               let template = try? String(contentsOf: file, encoding: .utf8),
-              template.contains("__KW_ORIGIN__"), template.contains("__KW_JPEG__"), template.contains("__KW_DEADLINE__") else { return nil }
+              template.contains("__KW_ORIGIN__"), template.contains("__KW_JPEG__"), template.contains("__KW_DEADLINE__"),
+              template.contains("__KW_ID__") else { return nil }
+        // A one-use id for this share (the checker offers each id once); a UUID is [A-F0-9-] only.
+        let shareId = UUID().uuidString
         // Base64 is only [A-Za-z0-9+/=], the origin only [a-z0-9.:/-] and the deadline only digits, so none can break
         // out of its place in the script.
         return template.replacingOccurrences(of: "__KW_ORIGIN__", with: origin)
             .replacingOccurrences(of: "__KW_DEADLINE__", with: String(deadlineMs))
+            .replacingOccurrences(of: "__KW_ID__", with: shareId)
             .replacingOccurrences(of: "__KW_JPEG__", with: jpeg.base64EncodedString())
     }
 }

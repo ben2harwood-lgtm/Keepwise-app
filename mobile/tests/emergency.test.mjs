@@ -45,3 +45,8 @@ test("on a school concern, the police come before the school", () => {
   const school = offline.slice(offline.indexOf("A concern connected to school"));
   assert.ok(school.indexOf("police") < school.indexOf("safeguarding or child-protection lead"));
 });
+
+test("the blackmail card's 999 threshold covers anyone, not only children", () => {
+  const card = offline.slice(offline.indexOf("Sextortion or blackmail in progress"));
+  assert.match(card.slice(0, 600), /If anyone is in immediate danger, call <a href="tel:999">999<\/a> now/);
+});

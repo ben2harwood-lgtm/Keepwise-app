@@ -109,6 +109,42 @@ enum SharedInbox {
     }
 }
 
+/// The newest share request. The extension starts one (a fresh id) before it reads anything, and saves its result
+/// only while it is still the newest; the app cancels any picture it is still waiting to deliver whenever a newer
+/// request has started, even one that then failed. So a failed share can never let an earlier picture through.
+enum ShareRequest {
+    private static var fileURL: URL? {
+        guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SharedInbox.group) else { return nil }
+        let caches = container.appendingPathComponent("Library/Caches", isDirectory: true)
+        try? FileManager.default.createDirectory(at: caches, withIntermediateDirectories: true)
+        return caches.appendingPathComponent("share-request")
+    }
+
+    /// Starts a new request and returns its id. Holds no shared content: an id and a time only.
+    static func begin() -> String {
+        let id = UUID().uuidString
+        if var url = fileURL, let data = "\(id)\n\(Date().timeIntervalSince1970)".data(using: .utf8) {
+            try? data.write(to: url, options: [.atomic])
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try? url.setResourceValues(values)
+        }
+        return id
+    }
+
+    private static func read() -> (id: String, at: Date)? {
+        guard let url = fileURL, let text = try? String(contentsOf: url, encoding: .utf8) else { return nil }
+        let parts = text.split(separator: "\n")
+        guard parts.count == 2, let seconds = Double(parts[1]) else { return nil }
+        return (String(parts[0]), Date(timeIntervalSince1970: seconds))
+    }
+
+    static func isCurrent(_ id: String) -> Bool { read()?.id == id }
+
+    /// When the newest request started, if any.
+    static func startedAt() -> Date? { read()?.at }
+}
+
 /// A shared screenshot waiting for the app: one JPEG in the app group's Caches folder, shrunk on the phone to a
 /// longest side of 2,000 px and at most 4 MB, excluded from backups, file protection on, read once. A picture older
 /// than 10 minutes is never handed over, and is deleted the next time KeepWise starts or comes forward.
@@ -117,6 +153,8 @@ enum SharedImageInbox {
     static let maxSide: CGFloat = 2000
     static let maxBytes = 4 * 1024 * 1024
     static let quality: CGFloat = 0.85
+    /// A picture must be picked up within this time of being shared (the extension opens the app straight away).
+    static let maxAge: TimeInterval = 2 * 60
     private static let name = "share-image.jpg"
 
     private static var caches: URL? {
@@ -179,12 +217,14 @@ enum SharedImageInbox {
 
     /// The waiting picture, if fresh. Claims the file first (renames it), so a newer share written meanwhile is
     /// never deleted by mistake, then always deletes the claimed copy.
-    static func take() -> Data? {
+    static func take() -> (jpeg: Data, sharedAt: Date)? {
         guard let url = fileURL, let claimed = SharedInbox.claim(url) else { return nil }
         defer { try? FileManager.default.removeItem(at: claimed) }
-        guard SharedInbox.isFresh(claimed),
+        guard let attrs = try? FileManager.default.attributesOfItem(atPath: claimed.path),
+              let written = attrs[.modificationDate] as? Date,
+              Date().timeIntervalSince(written) <= maxAge,
               let data = try? Data(contentsOf: claimed), !data.isEmpty, data.count <= maxBytes else { return nil }
-        return data
+        return (data, written)
     }
 
     static func discard() {

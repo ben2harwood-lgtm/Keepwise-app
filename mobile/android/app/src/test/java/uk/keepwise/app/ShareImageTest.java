@@ -100,6 +100,13 @@ public class ShareImageTest {
         assertFalse(script.contains(ShareImage.ORIGIN_PLACEHOLDER));
         assertFalse(script.contains(ShareImage.JPEG_PLACEHOLDER));
         assertFalse(script.contains(ShareImage.DEADLINE_PLACEHOLDER));
+        assertFalse(script.contains(ShareImage.ID_PLACEHOLDER));
+        assertTrue(script.contains("id: \""));
+        // A fresh id for every share.
+        assertFalse(ShareImage.newShareId().equals(ShareImage.newShareId()));
+        assertTrue(ShareImage.handOverScript(template(), SITE, JPEG, DEADLINE, "fixed-id-123").contains("id: \"fixed-id-123\""));
+        assertNull(ShareImage.handOverScript(template(), SITE, JPEG, DEADLINE, "short"));
+        assertNull(ShareImage.handOverScript(template(), SITE, JPEG, DEADLINE, "bad'id\"quote"));
         assertTrue(script.contains("\"https://keepwise.uk\", 1800000030000, {"));
     }
 

@@ -13,8 +13,9 @@ const javaString = (name) => [...java.matchAll(new RegExp(`${name} = ([\\s\\S]*?
 const swiftString = (name) => swift.match(new RegExp(`static let ${name} = ([\\s\\S]*?)\\n\\n|static let ${name} = ([\\s\\S]*?)\\n    ///`))[0].match(/"([^"]*)"/g).map((s) => s.slice(1, -1)).join("");
 const CANCEL = javaString("CANCEL_SCRIPT");
 const START = 1_800_000_000_000;
-const fill = (jpeg, { origin = "https://keepwise.uk", deadline = START + 30_000 } = {}) =>
-  template.replace("__KW_ORIGIN__", origin).replace("__KW_DEADLINE__", String(deadline)).replace("__KW_JPEG__", jpeg);
+let ids = 0;
+const fill = (jpeg, { origin = "https://keepwise.uk", deadline = START + 30_000, id = `share-id-${++ids}` } = {}) =>
+  template.replace("__KW_ORIGIN__", origin).replace("__KW_DEADLINE__", String(deadline)).replace("__KW_JPEG__", jpeg).replace("__KW_ID__", id);
 
 function page({ origin = "https://keepwise.uk", pathname = "/library/check", ready = true } = {}) {
   const events = [];
@@ -51,6 +52,7 @@ test("hands the picture to a ready checker page, once", () => {
   assert.deepEqual(p.delivered(), ["AAAA"]);
   assert.equal(p.events[0].type, "kw:share-image");
   assert.equal(p.events[0].detail.type, "image/jpeg");
+  assert.match(p.events[0].detail.id, /^[A-Za-z0-9_-]{8,128}$/);
   for (let i = 0; i < 5; i++) p.tick();
   assert.equal(p.events.length, 1);
 });
@@ -125,7 +127,9 @@ test("a new share of any kind stops a picture the page is still waiting for (bot
   assert.equal(swiftString("cancelScript"), CANCEL);
   // Android runs it on every new share; iOS whenever it takes a new share from the extension.
   assert.match(main, /shareGeneration\+\+;[\s\S]{0,300}evaluateJavascript\(ShareImage\.CANCEL_SCRIPT/);
-  assert.equal((swift.match(/cancelWaitingHandOver\(webView\)/g) || []).length, 2);
+  // iOS: on a newer share request (even one that failed), and on taking a new picture or text.
+  assert.equal((swift.match(/cancelWaitingHandOver\(webView\)/g) || []).length, 3);
+  assert.match(swift, /if let started = ShareRequest\.startedAt\(\), started > lastShareRequest \{\s*lastShareRequest = started\s*cancelWaitingHandOver\(webView\)/);
 
   const p = page({ ready: false });
   p.run(fill("OLD1"));
@@ -142,4 +146,16 @@ test("both apps fill in the deadline the same way: shared time plus 30 seconds",
   assert.match(swift, /deliveryWindow: TimeInterval = 30\b/);
   assert.match(java, /replace\(DEADLINE_PLACEHOLDER, Long\.toString\(deadlineEpochMs\)\)/);
   assert.match(swift, /replacingOccurrences\(of: "__KW_DEADLINE__", with: String\(deadlineMs\)\)/);
+});
+
+test("every delivery carries a fresh one-use id, filled in by both apps", () => {
+  const p = page({ ready: false });
+  p.run(fill("AAAA", { id: "first-share-0001" }));
+  p.run(fill("BBBB", { id: "second-share-0002" }));
+  p.window.__kwShareImageReady = true;
+  p.tick();
+  assert.deepEqual(p.events.map((e) => e.detail.id), ["second-share-0002"]);
+  assert.match(java, /\.replace\(ID_PLACEHOLDER, shareId\)/);
+  assert.match(java, /handOverScript\(template, site, jpeg, deadlineEpochMs, newShareId\(\)\)/);
+  assert.match(swift, /let shareId = UUID\(\)\.uuidString[\s\S]{0,400}replacingOccurrences\(of: "__KW_ID__", with: shareId\)/);
 });

@@ -31,26 +31,32 @@ page sets `window.__kwShareImageReady = true`, checking every 500 ms.
 - **Right page only:** only `https://<the app's own site>/library/check` gets it. The apps check scheme, host, path
   and `#share-image` before running the script, and the script checks `location.origin` and the path again. After
   any other page load (a redirect, an error, a different page) the waiting picture is dropped.
-- **Deadlines in real time:** each picture gets a deadline 30 seconds after the app takes it from the share sheet.
+- **One-use id:** every delivery is `{ type: "image/jpeg", dataUrl, id }` with a fresh UUID, so the checker offers
+  each picture once and ignores re-sends (PR 41, a401026).
+- **Deadlines in real time:** each picture gets a deadline 30 seconds after the app takes it from the share sheet
+  (on iOS also never more than 2 minutes after it was shared).
   The apps drop a waiting picture once its deadline passes (also when they come back from the background), and the
   script gives up after 10 seconds or at the deadline, measured by the clock rather than by counting timers, so a
   paused web view or a sleeping phone never delivers an old picture late. On giving up, the checker page shows
-  "KeepWise couldn't check the picture you shared, and it wasn't kept".
+  "KeepWise couldn't check the picture you shared, and it wasn't kept"; if the app drops an expired picture itself,
+  it shows the same message on its home screen.
 - **Newest share wins:** any new share (text or picture) cancels a picture still waiting, in the app and in the
   page. If the checker is already open, the app runs the script straight away (a `#` change alone doesn't reload).
-  On iOS a new share request clears whatever an earlier one left in the app group before it starts, so a failed
-  share can never let an earlier picture through.
+  On iOS each share request records a fresh request id before it reads anything and saves its result only while it
+  is still the newest; the app cancels anything it is still waiting to deliver whenever a newer request has started,
+  even one that then failed. So a failed share can never let an earlier picture through.
 - The page must set `__kwShareImageReady = true` only after its listener is attached, and back to `false` when the
   checker unmounts (PR 41 does both).
 - **Android** keeps the picture in memory only. It reads only `content://` pictures from other apps (no
   user-qualified authorities; never a provider KeepWise owns, checked by owner), reads each picture once with a
   40 MB cap, and does the work off the main thread; a newer share cancels an older read. **iOS** keeps it in one
   file in the app group's Caches folder (excluded from backup, file protection on, claimed by rename and deleted once
-  read). A picture older than 10 minutes is never handed over, and is deleted the next time KeepWise starts or comes
-  forward. If KeepWise is never opened, iOS may clear it with other caches.
+  read). A picture older than 2 minutes (text: 10 minutes) is never handed over, and is deleted the next time
+  KeepWise starts or comes forward. If KeepWise is never opened, iOS may clear it with other caches.
 - **Not live yet:** until `/library/check` is live on the release site, builds are configured without
-  `--checker-live` and every share (and the home screen's check box) shows "checking opens soon" instead of opening
-  a page that isn't there. See RELEASE.md.
+  `--checker-live`. Then nothing navigates to the checker: the iOS share extension says "opens soon" before it reads
+  or saves anything, Android drops the share before reading it, and the home screen hides its check box. No
+  shippable build may have the flag on until the checker is live. See RELEASE.md.
 - If the picture can't be read, the app shows a note on its home screen ("KeepWise couldn't read that picture")
   rather than failing silently. The checker reads the picture with its own on-device OCR.
 

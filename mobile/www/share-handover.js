@@ -1,5 +1,6 @@
 // Hands a shared screenshot to the scam checker in memory (contract with Team 5, docs/mobile/README.md).
-// The app fills in the three placeholders, then runs this in the page. Only the checker page on the KeepWise site the
+// Each delivery carries a one-use id (new for every share), so the page offers a picture once and ignores re-sends.
+// The app fills in the four placeholders, then runs this in the page. Only the checker page on the KeepWise site the
 // app was built for gets the image, and only before the deadline the app set when the picture was shared; a newer
 // share cancels an older one still waiting. Waiting is measured in real time, so a phone that was asleep or a web
 // view that was paused never delivers an old picture late. If the checker never gets ready (or isn't there), the
@@ -37,4 +38,4 @@
   }
   window.__kwShareImageCancel = function () { detail = null; };
   go();
-})("__KW_ORIGIN__", __KW_DEADLINE__, { type: "image/jpeg", dataUrl: "data:image/jpeg;base64,__KW_JPEG__" });
+})("__KW_ORIGIN__", __KW_DEADLINE__, { type: "image/jpeg", dataUrl: "data:image/jpeg;base64,__KW_JPEG__", id: "__KW_ID__" });

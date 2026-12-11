@@ -38,14 +38,25 @@ final class ShareViewController: UIViewController {
         // never open someone's earlier screenshot or text by mistake. Only this request's result is saved.
         SharedImageInbox.discard()
         SharedInbox.discard()
+        let request = ShareRequest.begin()
+        // Until the checker is live, nothing is read or saved: say so straight away.
+        guard (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) == true else {
+            label.text = "Checking shared messages and screenshots in KeepWise opens soon. Nothing you shared was saved."
+            try? await Task.sleep(nanoseconds: 2_400_000_000)
+            extensionContext?.completeRequest(returningItems: nil)
+            return
+        }
         let offeredImage = hasImage()
         if offeredImage, let jpeg = await sharedImage() {
+            // A newer share started while this one was reading: it wins, and this result is dropped.
+            guard ShareRequest.isCurrent(request) else { extensionContext?.completeRequest(returningItems: nil); return }
             await finish(saved: SharedImageInbox.put(jpeg))
             return
         }
         // No picture, or one we couldn't read: fall back to any text or link that came with it.
         let text = await sharedText()
         if let text, !text.isEmpty {
+            guard ShareRequest.isCurrent(request) else { extensionContext?.completeRequest(returningItems: nil); return }
             await finish(saved: SharedInbox.put(text))
             return
         }

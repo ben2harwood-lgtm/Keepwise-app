@@ -20,7 +20,7 @@ describe("store listing drafts", () => {
   });
 
   it("include the whole of fields that run over several lines", () => {
-    expect(storeText).toContain("or by emailing support.");
+    expect(storeText).toContain("deleted by emailing support");
     expect(storeText).toContain("mature or suggestive themes");
   });
 

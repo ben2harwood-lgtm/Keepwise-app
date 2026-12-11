@@ -30,7 +30,11 @@ export function configure(site = PRODUCTION, { checkerLive = false } = {}) {
   const pattern = /<key>WKAppBoundDomains<\/key>\s*<array>[\s\S]*?<\/array>/;
   const next = pattern.test(plist) ? plist.replace(pattern, bound) : plist.replace(/<dict>\n/, `<dict>\n\t${bound}\n`);
   const withSite = next.replace(/(<key>KWSite<\/key>\s*<string>)[^<]*(<\/string>)/, `$1${origin}$2`);
-  writeFileSync(plistPath, withSite.replace(/(<key>KWCheckerLive<\/key>\s*)<(true|false)\/>/, `$1<${checkerLive}/>`));
+  const live = (text) => text.replace(/(<key>KWCheckerLive<\/key>\s*)<(true|false)\/>/, `$1<${checkerLive}/>`);
+  writeFileSync(plistPath, live(withSite));
+  // The share extension checks it too, before it reads or saves anything.
+  const extPlistPath = join(root, "ios/App/CheckThis/Info.plist");
+  writeFileSync(extPlistPath, live(readFileSync(extPlistPath, "utf8")));
   // Android reads the site for shared text from a string resource.
   const stringsPath = join(root, "android/app/src/main/res/values/strings.xml");
   const strings = readFileSync(stringsPath, "utf8");
