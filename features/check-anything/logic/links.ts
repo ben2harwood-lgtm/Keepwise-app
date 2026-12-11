@@ -163,7 +163,13 @@ export function findLinks(text: string): { start: number; end: number; text: str
     let value = match[0];
     const start = match.index;
     const explicit = /^https?:\/\//i.test(value);
-    if (!explicit && text[match.index + value.length] === "@") {
+    // "paypal.com:password@other.example/login": anything after a colon up to an "@" is user-info, so the address
+    // really goes to the host after the "@" (Codex review, afb05de). Read the whole authority.
+    const userInfo = explicit ? null : /^:[^\s<>"'()/?#@]*@[^\s<>"'()]+/u.exec(text.slice(start + value.length));
+    if (userInfo) {
+      value += userInfo[0];
+      LINK.lastIndex = start + value.length;
+    } else if (!explicit && text[match.index + value.length] === "@") {
       const tail = USER_INFO_TAIL.exec(text.slice(match.index + value.length))?.[0] ?? "";
       // A port before the @, or a path after the next host, means a disguised link. Otherwise it is an email
       // address, which we do not describe: neither part is a link.
