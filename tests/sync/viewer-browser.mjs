@@ -23,9 +23,11 @@ const { outputFiles } = await build({
     import React from "react";
     import { createRoot } from "react-dom/client";
     import { HouseholdApp } from "./components/household/HouseholdApp";
-    import { joinHousehold } from "./lib/sync/client";
+    import { joinHousehold, startHousehold } from "./lib/sync/client";
     window.__join = () => joinHousehold("fictional-invite-token");
     const baseSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: [] };
+    window.__start = () => startHousehold({ ...baseSchema, sliceReaders }, false).then(() => "started", (e) => String(e));
+    import { sliceReaders } from "./features/_shell/generated-state";
     if (!location.hash.includes("blank")) createRoot(document.querySelector("main")).render(React.createElement(HouseholdApp, { baseSchema, syncOn: true }));
   ` },
 });
@@ -101,10 +103,58 @@ try {
   }));
   assert.deepEqual(record, { viewer: "p2", viewerChosen: true });
 
+  // Another adult takes the partner off the map (here, the synced plan arrives without them). The choice no longer
+  // stands, so the map isn't shown with the maker as "You": this adult chooses again, and can say they aren't on it.
+  await first.evaluate((m) => localStorage.setItem("member:slices:v2", JSON.stringify({ "household-map": { ...m, people: [{ ...m.people[0], checksWith: "unsure" }] }, "household-marks": { version: 1, marks: {} } })), map);
+  await first.reload();
+  await first.getByText("The person you chose is no longer on the household map.", { exact: false }).waitFor({ timeout: 5000 });
+  assert.equal(await first.getByRole("button", { name: "Mark done" }).count(), 0);
+  assert.equal(await first.getByText("You", { exact: true }).count(), 0);
+  await first.getByLabel("I am").selectOption("outside");
+  await first.getByRole("heading", { name: "Which one is you on the map?" }).waitFor({ state: "detached" });
+  assert.equal(await first.getByText("You", { exact: true }).count(), 0, "nobody reads as You for an adult not on the map");
+  assert.ok(await first.getByText("Adult who made the map", { exact: false }).count() > 0);
+
   assert.deepEqual(outside, []);
   assert.deepEqual(errors, []);
   await context.close();
-  console.log("viewer walk passed: another window's join is seen at once, and a joined browser chooses its person first");
+
+  // Starting to share, with no BroadcastChannel (Astra, PR 76 round 6): window 2 starts sharing and the server's
+  // reply is held. Window 1 stops promising local-only before window 2 reads the plan, so nothing made under that
+  // promise is sent; once the reply lands, window 1 shows the shared map.
+  const starting = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await starting.addInitScript(() => { delete window.BroadcastChannel; });
+  let release; const held = new Promise((resolve) => { release = resolve; }); const startCalls = [];
+  await starting.route("**/*", async (route) => {
+    const url = route.request().url();
+    if (url === `${origin}/` || url === `${origin}/#blank`) return route.fulfill({ contentType: "text/html", body: html });
+    if (url === `${origin}/api/sync`) {
+      const body = JSON.parse(route.request().postData() ?? "{}"); startCalls.push(body.action);
+      if (body.action === "create") { await held; return route.fulfill({ contentType: "application/json", body: JSON.stringify({ ok: true }) }); }
+      return route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "sync_unavailable" }) });
+    }
+    outside.push(url); return route.abort();
+  });
+  const one = await starting.newPage(); one.on("pageerror", (e) => errors.push(e.message));
+  await one.goto(`${origin}/#blank`);
+  await one.evaluate((m) => localStorage.setItem("member:slices:v2", JSON.stringify({ "household-map": m, "household-marks": { version: 1, marks: {} } })), map);
+  await one.goto(`${origin}/`);
+  await one.getByText("Kept in this browser only.").waitFor();
+  assert.equal(await one.evaluate(() => typeof BroadcastChannel), "undefined");
+  const two = await starting.newPage(); two.on("pageerror", (e) => errors.push(e.message));
+  await two.goto(`${origin}/#blank`);
+  const started = two.evaluate(() => window.__start());
+  await one.getByRole("heading", { name: "Sharing is being set up in another window" }).waitFor({ timeout: 5000 });
+  assert.equal(await one.getByText("Kept in this browser only.").count(), 0);
+  assert.equal(await one.getByRole("button", { name: "Mark done" }).count(), 0, "nothing to edit while sharing starts");
+  release();
+  assert.equal(await started, "started");
+  assert.deepEqual(startCalls, ["create"]);
+  await one.getByText("Shared with the adults in your household.", { exact: false }).waitFor({ timeout: 20000 });
+  assert.deepEqual(outside, []);
+  assert.deepEqual(errors, []);
+  await starting.close();
+  console.log("viewer walk passed: another window's join is seen at once, a joined browser chooses its person first and again if they are removed, and starting to share stops local-only edits in every window first");
 } finally {
   await browser.close();
 }

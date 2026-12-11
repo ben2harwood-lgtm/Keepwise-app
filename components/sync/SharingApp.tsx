@@ -14,7 +14,7 @@ import encodeQR from "qr";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import type { MemberSchema } from "../../lib/member/types";
 import { RELATIONS } from "../../lib/household/catalogue";
-import { isPersonId, type PersonId } from "../../lib/household/state";
+import { OUTSIDE_VIEWER, isPersonId, viewerStands, type PersonId } from "../../lib/household/state";
 import { deviceCode } from "../../lib/sync/crypto";
 import {
   SyncProblem, approveDevice, cancelInvites, codeFor, confirmJoin, declineDevice, joinHousehold, loadDevice, makeInvite, peekNow,
@@ -353,15 +353,18 @@ function AdultRemoval({ members, busy, onRemove }: { members: Member[]; busy: bo
 /** Which person on the map this adult is: their own steps then read as “You”. Kept on this browser only. */
 function ViewerChoice({ status, busy, onChoose }: { status: Extract<SyncStatus, { kind: "synced" }>; busy: boolean; onChoose: (viewer: PersonId | null) => void }) {
   const adults = status.map.people.filter((person) => person.role === "adult" || person.role === "older");
-  if (!adults.length && status.viewerChosen) return null;
+  // Chosen, but that person was taken off the map since: choose again (Astra, PR 76 r6).
+  const stands = status.viewerChosen && viewerStands(status.map, status.viewer);
+  const value = !stands ? "" : status.viewer === null ? "maker" : status.viewer === OUTSIDE_VIEWER ? "outside" : status.viewer;
   return <section className={styles.glass} aria-labelledby="viewer-h">
     <h2 id="viewer-h" className={styles.h2}>Which one is you on the map?</h2>
-    <p className={styles.small}>So the plan shows your own steps as yours. This is kept on this browser only.</p>
+    <p className={styles.small}>{status.viewerChosen && !stands ? "The person you chose is no longer on the household map. Choose again, so" : "So"} the plan shows your own steps as yours. This is kept on this browser only.</p>
     <label htmlFor="viewer" className={styles.small}>I am</label>
-    <select id="viewer" className={styles.input} disabled={busy} value={status.viewerChosen ? status.viewer ?? "maker" : ""}
-      onChange={(event) => { if (event.target.value) onChoose(isPersonId(event.target.value) ? event.target.value : null); }}>
-      {!status.viewerChosen && <option value="" disabled>Choose…</option>}
+    <select id="viewer" className={styles.input} disabled={busy} value={value}
+      onChange={(event) => { const v = event.target.value; if (v) onChoose(v === "outside" ? OUTSIDE_VIEWER : isPersonId(v) ? v : null); }}>
+      {!stands && <option value="" disabled>Choose…</option>}
       <option value="maker">The person who made the map</option>
+      <option value="outside">I’m not on this map</option>
       {adults.map((person) => <option key={person.id} value={person.id}>
         {RELATIONS[person.relation ?? (person.role === "older" ? "other-relative" : "other-adult")]} ({person.id.slice(1)})
       </option>)}

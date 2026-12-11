@@ -348,6 +348,31 @@ describe("the final erase check waits for events that would stop it", () => {
     expect(await rows("select 1 from sync_devices where user_id = $1", [other.id])).toHaveLength(0);
   });
 
+  it("a co-member's first subscription checkout binding while the erasure waits: users before the checkout, no deadlock", async () => {
+    const payer = await adult(1500, 1); const joiner = await adult(1500, 800);
+    await household(payer.id, joiner.id);
+    const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
+      period_start, period_end, session_id) select id, auth_subject, 'system', 'price_madeup', 7900, now(), now() + interval '1 year', $2
+      from users where id = $1 returning id`, [payer.id, id("cs_test")]);
+    const holding = await connect(); const binding = await connect();
+    try {
+      await holding.query("begin");
+      await holding.query("select 1 from users where id = $1 for update", [payer.id]); // a webhook holds the payer for a moment
+      const erasure = erase(joiner.subject).then(() => "erased", (e: Error) => e.message);
+      await settle(); // the erasure took the subscriptions and waits for the payer's users row
+      await binding.query("begin");
+      const bound = binding.query("select kws_bind_subscription($1::uuid, $2, 'founding', now(), now() + interval '1 year', now())",
+        [intent.id, id("sub")]).then(() => binding.query("commit")).then(() => "bound", (e: Error) => e.message);
+      await settle();
+      // Before the fix the binder held the checkout and waited for the payer's row, which the erasure got next while
+      // it waited for that checkout: PostgreSQL aborted one of them (a paid membership left unrecorded).
+      await holding.query("commit");
+      const [erased, bind] = await Promise.all([erasure, bound]);
+      expect(bind).toBe("bound");
+      expect(erased).not.toMatch(/deadlock/);
+    } finally { await holding.end(); await binding.end(); }
+  });
+
   it("a sign-in in flight: erasure waits, then sees it and refuses", async () => {
     const idle = await adult(900, 760);
     expect(await listed()).toContain(idle.id);

@@ -5,7 +5,8 @@
 --    date is kept: never who paid or which household it was. Accounts are then kept 24 months after that date.
 -- 2. The final check before deletion takes the locks a new sign-in, a co-member's renewal or a household approval
 --    would need, so none of them can be in flight while it decides.
--- Rollback: re-apply kws_inactive_retention.sql's kws_account_due and kws_erase_lapsed; drop the six triggers;
+-- Rollback: re-apply kws_inactive_retention.sql's kws_account_due and kws_erase_lapsed, and kws_subscriptions.sql's
+--   kws_bind_subscription; drop the six triggers;
 --   drop function kws_household_cover(uuid, timestamptz), kws_note_cover_in(uuid, uuid), kws_note_cover_of(uuid), and the trigger functions; drop table kws_cover_seen.
 begin;
 
@@ -253,6 +254,33 @@ begin
 end $$;
 revoke all on function kwe_erase_account(uuid, text, jsonb) from public, anon, authenticated;
 grant execute on function kwe_erase_account(uuid, text, jsonb) to service_role;
+
+-- Binding a paid first subscription takes the buyer's users row (key share, as the new subscription's foreign key
+-- needs) before their checkout intent: the order erasure and kw005_apply_event use (users, then intents). Taking the
+-- intent first let an erasure holding the users row wait for the intent while this waited for the users row, and
+-- PostgreSQL aborted one of them, leaving an already-paid membership unrecorded (Astra, PR 76 round 6). The user id
+-- is read without a lock: erasure clears it, and the bind then refuses under the intent lock.
+create or replace function kws_bind_subscription(intent uuid, provider_subscription text, plan text,
+  access_starts timestamptz, period_end timestamptz, observed_at timestamptz) returns billing_subscriptions
+language plpgsql set search_path = public, pg_temp as $$
+declare i billing_intents; s billing_subscriptions;
+begin
+  perform 1 from users where id = (select b.user_id from billing_intents b where b.id = intent) for key share;
+  select * into strict i from billing_intents where id = intent for update;
+  if i.user_id is null or i.refunded or i.retired_at is not null or i.session_id is null then raise exception 'intent_unbindable'; end if;
+  select * into s from billing_subscriptions where intent_id = i.id or billing_subscriptions.provider_subscription = kws_bind_subscription.provider_subscription;
+  if found then
+    if s.intent_id <> i.id or s.provider_subscription <> kws_bind_subscription.provider_subscription or s.plan <> kws_bind_subscription.plan then
+      raise exception 'subscription_conflict';
+    end if;
+    return s;
+  end if;
+  insert into billing_subscriptions(user_id, auth_subject, intent_id, provider_subscription, plan, status,
+    access_starts, current_period_end, status_at)
+    values (i.user_id, i.auth_subject, i.id, provider_subscription, plan, 'incomplete', access_starts, period_end, observed_at)
+    returning * into s;
+  return s;
+end $$;
 
 -- On install, note the cover everyone has now. Cover lost before this file is applied cannot be known: apply it
 -- before household sharing is ever served (docs/launch/SUBSCRIPTIONS.md go-live checklist).

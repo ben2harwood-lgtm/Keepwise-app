@@ -13,7 +13,7 @@
  */
 import { readMember, updateMember } from "../member/browser";
 import type { MemberSchema } from "../member/types";
-import { MARKS_SLICE, SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, type PersonId } from "../household/state";
+import { MARKS_SLICE, OUTSIDE_VIEWER, SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, type PersonId } from "../household/state";
 import { EMPTY, PROGRAMMES_SLICE, readProgrammes, withoutPerson } from "../programmes/state";
 import {
   checkDigits, forget, importHouseholdKey, isPublicKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode,
@@ -32,7 +32,10 @@ export interface DeviceRecord {
   base: SyncedHousehold | null;
   /** The verified key for `epoch` (non-extractable) and its fingerprint. Absent until a joiner confirms. */
   key?: CryptoKey; fp?: string;
-  /** Which person on the map this adult is. Null means the map's "you" entry (whoever made it). */
+  /**
+   * Which person on the map this adult is. Null means the map's "you" entry (whoever made it); OUTSIDE_VIEWER means
+   * they said they aren't on the map, so nobody reads as "You".
+   */
   viewer: PersonId | null;
   /**
    * False until the adult says which person they are: a browser that joined or recovered must choose before the
@@ -57,6 +60,40 @@ function announce(): void {
   if (typeof window !== "undefined") window.dispatchEvent(new Event(VIEWER_EVENT));
 }
 
+/**
+ * A note every window of this browser can read at once (and is told of by the "storage" event, even without
+ * BroadcastChannel): this browser is starting to share the household plan, or shares it. A window that still
+ * says "kept in this browser only" checks it before saving any change, so nothing made under that promise is sent
+ * (lib/sync/viewer.ts, components/household/HouseholdApp.tsx). The sharing record itself stays in IndexedDB.
+ */
+export const SHARING_HINT = "keepwise:sync-here:v1";
+/** A start that never finished (the tab closed mid-way) stops holding other windows after this long. */
+export const STALE_START_MS = 10 * 60_000;
+export type SharingHint = { state: "starting" | "shared"; at: number };
+export function sharingHint(now = Date.now()): SharingHint | null {
+  try {
+    const value = JSON.parse(window.localStorage.getItem(SHARING_HINT) ?? "null") as SharingHint | null;
+    if (!value || (value.state !== "starting" && value.state !== "shared") || typeof value.at !== "number") return null;
+    return value.state === "starting" && now - value.at > STALE_START_MS ? null : value;
+  } catch { return null; }
+}
+function setHint(state: SharingHint["state"]): void {
+  try { window.localStorage.setItem(SHARING_HINT, JSON.stringify({ state, at: Date.now() })); } catch { /* storage blocked */ }
+}
+function clearHint(): void {
+  try { window.localStorage.removeItem(SHARING_HINT); } catch { /* storage blocked */ }
+}
+/**
+ * A "shares" note left behind with no sharing record (site data partly cleared): forgotten, but only when the read
+ * that found no record began after the note was written, since saveDevice writes the note after the record.
+ */
+export function forgetStaleHint(readBegan: number): void {
+  const hint = sharingHint();
+  if (hint?.state === "shared" && hint.at < readBegan) clearHint();
+}
+/** Ask every sharing view in this window to look again now. */
+export const recheckSharing = () => { if (typeof window !== "undefined") window.dispatchEvent(new Event(VIEWER_EVENT)); };
+
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(DB, 1);
@@ -79,7 +116,7 @@ async function inStore<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore
 export const loadDevice = () => inStore<DeviceRecord | undefined>("readonly", (store) => store.get(ME));
 /** A new sharing record for this browser (starting, joining, recovering). */
 const saveDevice = async (record: DeviceRecord) => {
-  await inStore<unknown>("readwrite", (store) => store.put(record, ME)); announce();
+  await inStore<unknown>("readwrite", (store) => store.put(record, ME)); setHint("shared"); announce();
 };
 /**
  * Change this browser's existing record. Refused when the record is gone or is another device's (sharing was
@@ -126,7 +163,7 @@ export function forgetDevice(): Promise<void> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.deleteDatabase(DB);
     // "blocked" means another tab still has it open: report failure rather than claim it is gone.
-    request.onsuccess = () => { announce(); resolve(); }; request.onerror = () => reject(request.error); request.onblocked = () => reject(new Error("blocked"));
+    request.onsuccess = () => { clearHint(); announce(); resolve(); }; request.onerror = () => reject(request.error); request.onblocked = () => reject(new Error("blocked"));
   });
 }
 
@@ -249,6 +286,19 @@ async function openContents(key: CryptoKey, household: string, state: { epoch: n
 
 /** Start sharing this browser's household plan. A printed recovery code is optional. */
 export async function startHousehold(schema: MemberSchema, withRecovery: boolean): Promise<{ recoveryCode: string | null }> {
+  // Other windows are told before the plan is read, so from this moment none of them saves a change under "kept in
+  // this browser only": anything sent later was made after they knew (Astra, PR 76 round 6).
+  setHint("starting"); announce();
+  let saved = false;
+  try {
+    const result = await startWith(schema, withRecovery);
+    saved = true;
+    return result;
+  } finally {
+    if (!saved && !(await loadDevice().catch(() => undefined))) { clearHint(); announce(); }
+  }
+}
+async function startWith(schema: MemberSchema, withRecovery: boolean): Promise<{ recoveryCode: string | null }> {
   const local = readLocal(schema);
   if (!local) throw new SyncProblem("no_plan");
   const household = crypto.randomUUID(); const device = crypto.randomUUID();
@@ -348,7 +398,7 @@ export async function cancelInvites(): Promise<void> {
 /** Which person on the map this adult is. Kept on this device only. */
 export async function setViewer(viewer: PersonId | null): Promise<void> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
-  if (viewer !== null && !isPersonId(viewer)) throw new SyncProblem("invalid");
+  if (viewer !== null && viewer !== OUTSIDE_VIEWER && !isPersonId(viewer)) throw new SyncProblem("invalid");
   // Only once the household's own plan is here: a person on an older map in this browser may be someone else there.
   if (!me.key || me.base === null) throw new SyncProblem("not_ready");
   await updateDevice({ ...me, viewer, viewerChosen: true });

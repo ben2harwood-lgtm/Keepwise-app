@@ -9,10 +9,10 @@ import { sliceReaders } from "../../features/_shell/generated-state";
 import { todayLocal } from "../../lib/first-phone/progress";
 import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
-import { MARKS_SLICE, SLICE, isPersonId, joinHousehold, readHouseholdMap, readHouseholdMarks, type HouseholdMap } from "../../lib/household/state";
+import { MARKS_SLICE, OUTSIDE_VIEWER, SLICE, isPersonId, joinHousehold, readHouseholdMap, readHouseholdMarks, viewerStands, type HouseholdMap } from "../../lib/household/state";
 import { RELATIONS } from "../../lib/household/catalogue";
 import { storeHousehold } from "../../lib/household/store";
-import { retryLeave, setViewer, stopSharing } from "../../lib/sync/client";
+import { recheckSharing, retryLeave, setViewer, sharingHint, stopSharing } from "../../lib/sync/client";
 import { useSharingHere } from "../../lib/sync/viewer";
 import { FirstRun } from "./FirstRun";
 import { ViewerProvider } from "./viewer";
@@ -39,10 +39,13 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
   // Joined, but the household's plan hasn't arrived: the map here may be an older one, so nothing is shown to edit or
   // choose from until it has (a person on the old map may be someone else in the household).
   const waitingHere = unchosen && !!here.waiting;
+  // Another window of this browser is starting to share the plan: nothing here is local-only any more, and the
+  // plan it is reading must not change under it, so nothing is shown to edit until it finishes (Astra, PR 76 r6).
+  const startingHere = (syncOn || syncPaused) && here.loaded && !here.unknown && !here.shared && !!here.starting;
   const [choosing, setChoosing] = useState<string | null>(null);
   async function choose(value: string): Promise<void> {
-    if (value !== "maker" && !isPersonId(value)) return;
-    try { await setViewer(value === "maker" ? null : value); setChoosing(null); }
+    if (value !== "maker" && value !== "outside" && !isPersonId(value)) return;
+    try { await setViewer(value === "maker" ? null : value === "outside" ? OUTSIDE_VIEWER : value); setChoosing(null); }
     catch { setChoosing("That couldn’t be saved. Reload and try again, or choose on the Sharing page."); }
   }
   const [cleared, setCleared] = useState<string | null>(null);
@@ -51,9 +54,20 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
   const slices = state.version === 2 ? state.slices : {};
   const stored = slices[SLICE] === undefined ? null : readHouseholdMap(slices[SLICE]);
   const map = stored && joinHousehold(stored, slices[MARKS_SLICE] === undefined ? null : readHouseholdMarks(slices[MARKS_SLICE]));
+  // The person this adult chose was taken off the map (another adult can remove them): choose again, or the map's
+  // maker would read as "You" and changes meant for this adult would land on them (Astra, PR 76 r6).
+  const viewerGone = (syncOn || syncPaused) && here.loaded && !here.unknown && here.shared && !here.unchosen && !here.waiting &&
+    !!map && !viewerStands(map, here.viewer);
 
   /** Store a new map, dropping marks for actions that no longer apply. Returns true once saved. */
   function save(next: HouseholdMap | null): boolean {
+    // This page still says "kept in this browser only", but another window has started sharing: look again, and
+    // keep nothing made under that promise (it would be sent).
+    if ((syncOn || syncPaused) && !here.shared && sharingHint() !== null) {
+      recheckSharing();
+      setCleared("This change wasn’t saved: this browser has started sharing the household plan in another window, so changes here are now sent to the other adults. Check the map, then make the change again.");
+      return false;
+    }
     setCleared(null);
     return update((member) => {
       if (member.version !== 2) return member;
@@ -99,7 +113,11 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
   return <div className={styles.root} data-household>
     {/* Until this browser's record is read, the first question shows (most visitors start there), so the page
         paints its main content at once (LCP) and nothing below moves when it loads (CLS). */}
-    {ready && map && unknownHere ? <section className={styles.glass} aria-labelledby="checking-here" aria-busy={!loaded}>
+    {ready && startingHere ? <section className={styles.glass} aria-labelledby="starting-here">
+        <h2 id="starting-here" className={styles.h2}>Sharing is being set up in another window</h2>
+        <p>This browser is starting to share the household plan with the other adults. Nothing here can be changed until that finishes; this page updates by itself. If it doesn’t, open <a href="/library/household/sharing">Sharing</a>.</p>
+      </section>
+      : ready && map && unknownHere ? <section className={styles.glass} aria-labelledby="checking-here" aria-busy={!loaded}>
         {/* Who "you" are on a shared map, and whether edits are sent, depend on this browser's sharing record:
             nothing is shown to edit until it is read. */}
         <h2 id="checking-here" className={styles.h2}>{loaded ? "We couldn’t open this browser’s sharing details" : "Checking this browser’s sharing…"}</h2>
@@ -109,13 +127,14 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
         <h2 id="waiting-here" className={styles.h2}>Waiting for the household plan</h2>
         <p>This browser has asked to join a shared household plan. Once an adult in the household lets it in and you’ve checked the numbers on the <a href="/library/household/sharing">Sharing</a> page, the plan arrives here and you choose which person you are. Until then, nothing here can be changed.</p>
       </section>
-      : ready && map && unchosen ? <section className={styles.glass} aria-labelledby="choose-you">
+      : ready && map && (unchosen || viewerGone) ? <section className={styles.glass} aria-labelledby="choose-you">
         <h2 id="choose-you" className={styles.h2}>Which one is you on the map?</h2>
-        <p>This browser has just joined the household plan. Choose which person you are, so the plan shows your own steps as yours and nobody else’s details read as “You”. This is kept on this browser only.</p>
+        <p>{viewerGone ? "The person you chose is no longer on the household map. Choose again" : "This browser has just joined the household plan. Choose which person you are"}, so the plan shows your own steps as yours and nobody else’s details read as “You”. This is kept on this browser only.</p>
         <label htmlFor="choose-you-select" className={styles.small}>I am</label>{" "}
-        <select id="choose-you-select" className={styles.select} defaultValue="" onChange={(e) => { void choose(e.target.value); }}>
+        <select id="choose-you-select" key={viewerGone ? "again" : "first"} className={styles.select} defaultValue="" onChange={(e) => { void choose(e.target.value); }}>
           <option value="" disabled>Choose…</option>
           <option value="maker">The person who made the map</option>
+          <option value="outside">I’m not on this map</option>
           {map.people.filter((p) => p.role === "adult" || p.role === "older").map((p) => <option key={p.id} value={p.id}>
             {RELATIONS[p.relation ?? (p.role === "older" ? "other-relative" : "other-adult")]} ({p.id.slice(1)})
           </option>)}
