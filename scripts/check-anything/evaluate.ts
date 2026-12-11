@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { callVerdict, CALL_QUESTIONS, type Answer, type CallQuestionId } from "../../features/check-anything/logic/call";
 import { checkText } from "../../features/check-anything/logic/check";
-import { checkMode, checkModel, checkReader, checkRelease } from "../../features/check-anything/release";
+import { checkMode, checkReader, checkRelease, modelFor } from "../../features/check-anything/release";
 import type { ScamModel } from "../../features/check-anything/model/score";
 
 export type Expected = "scam" | "check-first" | "looks-ok";
@@ -34,18 +34,18 @@ export const MARKS = {
   looksOkCheckFirst: 0.15, // M4
 } as const;
 
-export function verdictFor(item: Case, today: string, reader = checkReader, model: ScamModel | null = checkModel ?? null): string {
+export function verdictFor(item: Case, today: string, reader = checkReader, model: ScamModel | null | "shipped" = "shipped"): string {
   if (item.format === "call") {
     const answers = item.answers ?? {};
     const full = Object.fromEntries(CALL_QUESTIONS.map(({ id }) => [id, answers[id] ?? "no"])) as Record<CallQuestionId, Answer>;
     return callVerdict(full);
   }
   if (item.format === "screenshot" && typeof item.text !== "string") return "not-run";
-  return checkText(item.text ?? "", checkRelease, { today, mode: checkMode, reader, model: model ?? undefined }).verdict;
+  return checkText(item.text ?? "", checkRelease, { today, mode: checkMode, reader, model: model === "shipped" ? modelFor(reader) : model ?? undefined }).verdict;
 }
 
-// null means "no model": undefined would fall back to the default, which is the shipped model.
-export function score(cases: Case[], today: string, reader = checkReader, model: ScamModel | null = checkModel ?? null) {
+// null means "no model"; "shipped" means the model trained for that reader setting.
+export function score(cases: Case[], today: string, reader = checkReader, model: ScamModel | null | "shipped" = "shipped") {
   const rows = cases.map((item) => ({ ...item, verdict: verdictFor(item, today, reader, model) }));
   const run = rows.filter((row) => row.verdict !== "not-run");
   const of = (expected: Expected) => run.filter((row) => row.expected === expected);
@@ -103,7 +103,7 @@ if (casePath) {
   const file = JSON.parse(raw.toString("utf8")) as { cases: Case[] };
   const reader = args.includes("--reader") ? true : args.includes("--rules-only") ? false : checkReader;
   const modelPath = flagValue("--model");
-  const model = args.includes("--no-model") ? null : modelPath ? JSON.parse(readFileSync(modelPath, "utf8")) as ScamModel : checkModel ?? null;
+  const model = args.includes("--no-model") ? null : modelPath ? JSON.parse(readFileSync(modelPath, "utf8")) as ScamModel : modelFor(reader);
   const { result, pass, failures, notRun, rows, problems: issues } = score(file.cases, today, reader, model);
   const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
   console.log(`Case file sha256 ${createHash("sha256").update(raw).digest("hex")}`);

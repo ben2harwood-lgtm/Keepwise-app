@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { checkText } from "../../features/check-anything/logic/check";
-import { checkModel, checkRelease } from "../../features/check-anything/release";
+import { checkRelease, modelFor } from "../../features/check-anything/release";
 
 /**
  * The regression gate: every probe from the reader reviews plus the public development sets, in both modes
@@ -19,7 +19,7 @@ const knownRulesMisses = new Set<string>(JSON.parse(readFileSync(`${dir}regressi
 
 for (const reader of [true, false]) {
   const mode = reader ? "reader on" : "rules only";
-  const verdict = (text: string) => checkText(text, checkRelease, { today: "2026-12-07", mode: "preview", reader, model: checkModel }).verdict;
+  const verdict = (text: string) => checkText(text, checkRelease, { today: "2026-12-07", mode: "preview", reader, model: modelFor(reader) }).verdict;
 
   describe(`regression gate (${mode})`, () => {
     it.each(gate.probes.map((p) => [p.expect, p.source, p.text, p.verdict] as const))("%s [%s]: %s", (expectation, _source, text, recorded) => {

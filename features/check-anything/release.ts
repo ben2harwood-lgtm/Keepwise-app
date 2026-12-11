@@ -1,6 +1,7 @@
 import type { RequestCheckRelease } from "../request-check/ui/release";
 import type { ScamModel } from "./model/score";
-import { scamModel } from "./model/weights.generated";
+import { scamModelReader } from "./model/weights-reader.generated";
+import { scamModelRules } from "./model/weights-rules.generated";
 import { publishedRelease } from "./publication.generated";
 
 /**
@@ -24,4 +25,7 @@ export const checkReader = false;
  * The trained scoring model (model/), trained only on training-only sets (evaluation/check-anything/model/corpus/).
  * It can only raise a verdict and never overrules a deliberate calm rule. `evaluate.ts --no-model` scores without it.
  */
-export const checkModel: ScamModel | undefined = scamModel;
+export function modelFor(reader: boolean): ScamModel {
+  return reader ? scamModelReader : scamModelRules;
+}
+export const checkModel: ScamModel | undefined = modelFor(checkReader);

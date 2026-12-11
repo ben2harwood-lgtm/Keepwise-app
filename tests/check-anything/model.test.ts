@@ -25,17 +25,24 @@ describe("scoring model scaffold", () => {
 import { readFileSync } from "node:fs";
 import { checkText } from "../../features/check-anything/logic/check";
 import { checkModel, checkRelease } from "../../features/check-anything/release";
-import { scamModel } from "../../features/check-anything/model/weights.generated";
+import { scamModelReader } from "../../features/check-anything/model/weights-reader.generated";
+import { scamModelRules } from "../../features/check-anything/model/weights-rules.generated";
+import { checkReader, modelFor } from "../../features/check-anything/release";
 
 const run = (text: string, model: ScamModel | undefined = checkModel, extra = {}) =>
   checkText(text, checkRelease, { today: "2026-12-11", mode: "preview", reader: false, model, ...extra });
 
 describe("the shipped scoring model", () => {
   it("is trained only on training-only sets, with ordered thresholds", () => {
-    expect(checkModel).toBe(scamModel);
-    expect(scamModel.trainedOn).toMatch(/training-only/);
-    expect(Object.keys(scamModel.weights).length).toBeGreaterThan(100);
-    const t = scamModel.thresholds;
+    expect(checkModel).toBe(modelFor(checkReader));
+    expect(modelFor(true)).toBe(scamModelReader);
+    expect(modelFor(false)).toBe(scamModelRules);
+    expect(scamModelReader.trainedOn).toMatch(/training-only items, structured reader on/);
+    expect(scamModelRules.trainedOn).toMatch(/training-only items, structured reader off/);
+    // The phrase-checks-only model never sees a feature only the structured reader produces.
+    expect(Object.keys(scamModelRules.weights).filter((k) => k.startsWith("cue:odd-payment-route"))).toEqual([]);
+    for (const m of [scamModelReader, scamModelRules]) expect(Object.keys(m.weights).length).toBeGreaterThan(100);
+    const t = scamModelRules.thresholds;
     expect(t.none).toBeGreaterThanOrEqual(t.strict);
     expect(t.strict).toBeGreaterThanOrEqual(t.warn);
     expect(t.warn).toBeGreaterThanOrEqual(t.soft);
