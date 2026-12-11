@@ -186,3 +186,16 @@ describe("a plan cleared while this browser shares", () => {
     expect(sent).not.toContain("rotate");
   });
 });
+
+describe("choosing which person you are (Codex, PR 76)", () => {
+  it("is refused until the household's own plan has arrived, and allowed after", async () => {
+    const { loadDevice, setViewer } = await import("../../lib/sync/client");
+    await putRecord(record({ key: undefined, base: null, viewerChosen: false }));
+    await expect(setViewer("p2" as never)).rejects.toThrow("not_ready");
+    expect((await loadDevice())?.viewerChosen).toBe(false);
+    await putRecord(record({ key: {}, viewerChosen: false }));
+    await setViewer("p2" as never);
+    expect(await loadDevice()).toMatchObject({ viewer: "p2", viewerChosen: true });
+  });
+});
+

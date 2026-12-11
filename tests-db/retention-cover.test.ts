@@ -246,6 +246,30 @@ describe("the final erase check waits for events that would stop it", () => {
     expect(await rows("select 1 from kws_cover_seen where user_id = $1", [joiner.id])).toHaveLength(0);
   });
 
+  it("one statement removing two adults' browsers while a third adult's billing changes: no lock upgrade, no deadlock", async () => {
+    const people = [await adult(900, 1), await adult(900, 1), await adult(900, 1)].sort((x, y) => x.id < y.id ? -1 : 1);
+    const [b, c, a] = people; // ids: b < c < a
+    const subC = await member(c.id, ago(30), ahead(300));
+    const hid = await household(a.id, b.id, c.id);
+    const [devA] = await rows<{ id: string }>("select id from sync_devices where user_id = $1", [a.id]);
+    const [devB] = await rows<{ id: string }>("select id from sync_devices where user_id = $1", [b.id]);
+    const rotating = await connect(); const billing = await connect();
+    try {
+      await rotating.query("begin");
+      await rotating.query("select 1 from sync_households where id = $1 for update", [hid]);
+      await rotating.query("delete from sync_devices where id = $1", [devA.id]); // A removed first
+      await billing.query("begin");
+      const upd = billing.query("update billing_subscriptions set status_at = now() where id = $1", [subC]).then(() => billing.query("commit"));
+      await settle();
+      // Then B, in the same transaction (as kwsync_rotate's one DELETE does row by row). Before the fix this asked for
+      // B exclusively while the billing change held B shared and waited for this transaction: a deadlock.
+      await rotating.query("delete from sync_devices where id = $1", [devB.id]);
+      await rotating.query("commit");
+      await upd;
+    } finally { await rotating.end(); await billing.end(); }
+    expect(await rows("select 1 from sync_devices where household_id = $1", [hid])).toHaveLength(1);
+  });
+
   it("a cover note in flight never leaves a row behind for an account deleted meanwhile", async () => {
     const a = await adult(900, 1); const j = await adult(900, 1);
     await member(a.id, ago(30), ahead(300));

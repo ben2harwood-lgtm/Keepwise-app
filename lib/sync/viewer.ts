@@ -36,14 +36,17 @@ export const RECHECK_MS = 15_000;
  */
 type Here = { shared: boolean; viewer: PersonId | null; loaded: boolean; unknown?: boolean;
   /** Shares, but its adult hasn't said yet which person on the map they are (a browser that joined or recovered). */
-  unchosen?: boolean };
+  unchosen?: boolean;
+  /** Shares, but the household's plan hasn't arrived yet (joined, not yet approved, confirmed or synced once). */
+  waiting?: boolean };
 export function useSharingHere(enabled: boolean): Here {
   const [here, setHere] = useState<Here>({ shared: false, viewer: null, loaded: !enabled });
   useEffect(() => {
     if (!enabled) { setHere({ shared: false, viewer: null, loaded: true }); return; }
     let live = true;
     const load = () => {
-      loadDevice().then((me) => { if (live) setHere({ shared: !!me, viewer: me?.key ? me.viewer : null, loaded: true, unchosen: !!me && me.viewerChosen === false }); })
+      loadDevice().then((me) => { if (live) setHere({ shared: !!me, viewer: me?.key ? me.viewer : null, loaded: true, unchosen: !!me && me.viewerChosen === false,
+        waiting: !!me && (!me.key || me.base === null) }); })
         .catch(() => { if (live) setHere({ shared: false, viewer: null, loaded: true, unknown: true }); });
     };
     // The answer may have changed in another tab or window: unknown until read again, so nothing is shown to edit

@@ -349,6 +349,8 @@ export async function cancelInvites(): Promise<void> {
 export async function setViewer(viewer: PersonId | null): Promise<void> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
   if (viewer !== null && !isPersonId(viewer)) throw new SyncProblem("invalid");
+  // Only once the household's own plan is here: a person on an older map in this browser may be someone else there.
+  if (!me.key || me.base === null) throw new SyncProblem("not_ready");
   await updateDevice({ ...me, viewer, viewerChosen: true });
 }
 

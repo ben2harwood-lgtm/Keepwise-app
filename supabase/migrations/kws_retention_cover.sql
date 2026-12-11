@@ -125,7 +125,11 @@ end $$;
 create function kws_cover_device_trg() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
 begin
-  if old.status = 'active' then perform kws_note_cover_in(old.household_id, old.user_id); end if;
+  -- Every adult's lock shared, the removed adult's too: one statement can remove several adults' browsers (rotate),
+  -- and taking each removed adult exclusively in turn would upgrade a lock the row before took shared. Nothing in a
+  -- removal needs an exclusive lock: account deletion takes its own (kws_cover_forget_trg) before the cascade, and
+  -- erasure's billing change before that.
+  if old.status = 'active' then perform kws_note_cover_in(old.household_id); end if;
   return old;
 end $$;
 create trigger kws_cover_device before delete on sync_devices for each row execute function kws_cover_device_trg();

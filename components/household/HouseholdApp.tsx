@@ -36,6 +36,9 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
   // This browser joined (or recovered) and its adult hasn't said yet which person they are: until they do, the map
   // isn't shown, or the adult who made it would read as "You" and their details could be changed by mistake.
   const unchosen = (syncOn || syncPaused) && here.loaded && !here.unknown && here.shared && !!here.unchosen;
+  // Joined, but the household's plan hasn't arrived: the map here may be an older one, so nothing is shown to edit or
+  // choose from until it has (a person on the old map may be someone else in the household).
+  const waitingHere = unchosen && !!here.waiting;
   const [choosing, setChoosing] = useState<string | null>(null);
   async function choose(value: string): Promise<void> {
     if (value !== "maker" && !isPersonId(value)) return;
@@ -101,6 +104,10 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
             nothing is shown to edit until it is read. */}
         <h2 id="checking-here" className={styles.h2}>{loaded ? "We couldn’t open this browser’s sharing details" : "Checking this browser’s sharing…"}</h2>
         {loaded && <p>Your household is still here, but it can’t be shown or changed until we know whether this browser shares it, and as which person. Reload to try again, or open <a href="/library/household/sharing">Sharing</a>.</p>}
+      </section>
+      : ready && waitingHere ? <section className={styles.glass} aria-labelledby="waiting-here">
+        <h2 id="waiting-here" className={styles.h2}>Waiting for the household plan</h2>
+        <p>This browser has asked to join a shared household plan. Once an adult in the household lets it in and you’ve checked the numbers on the <a href="/library/household/sharing">Sharing</a> page, the plan arrives here and you choose which person you are. Until then, nothing here can be changed.</p>
       </section>
       : ready && map && unchosen ? <section className={styles.glass} aria-labelledby="choose-you">
         <h2 id="choose-you" className={styles.h2}>Which one is you on the map?</h2>

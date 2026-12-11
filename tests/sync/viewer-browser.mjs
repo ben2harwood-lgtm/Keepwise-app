@@ -66,10 +66,27 @@ try {
   await second.evaluate(() => window.__join());
   assert.deepEqual(calls, ["join"]);
 
-  // Window 1 learns at once: it no longer promises local-only, and it asks which person this adult is before
-  // showing anything to edit.
-  await first.getByRole("heading", { name: "Which one is you on the map?" }).waitFor({ timeout: 5000 });
+  // Window 1 learns at once: it no longer promises local-only, and while the household's plan hasn't arrived it
+  // shows nothing to edit and nothing to choose from (a person on this older map may be someone else there).
+  await first.getByRole("heading", { name: "Waiting for the household plan" }).waitFor({ timeout: 5000 });
   assert.equal(await first.getByText("Kept in this browser only.").count(), 0);
+  assert.equal(await first.getByRole("button", { name: "Mark done" }).count(), 0);
+  assert.equal(await first.getByLabel("I am").count(), 0);
+
+  // The household lets it in, the numbers are checked and the first sync brings the plan (simulated in the record:
+  // a key and a synced copy), announced as the real code does. Now it asks which person this adult is.
+  await second.evaluate((m) => new Promise((resolve, reject) => {
+    crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]).then((key) => {
+      const open = indexedDB.open("keepwise-sync", 1);
+      open.onsuccess = () => {
+        const tx = open.result.transaction("device", "readwrite"); const store = tx.objectStore("device"); const get = store.get("me");
+        get.onsuccess = () => store.put({ ...get.result, key, epoch: 1, version: 1, base: { map: m, marks: { version: 1, marks: {} } } }, "me");
+        tx.oncomplete = () => { open.result.close(); const c = new BroadcastChannel("keepwise-sync-record"); c.postMessage("changed"); c.close(); resolve(); };
+        tx.onerror = () => reject(tx.error);
+      };
+    });
+  }), map);
+  await first.getByRole("heading", { name: "Which one is you on the map?" }).waitFor({ timeout: 5000 });
   assert.equal(await first.getByRole("button", { name: "Mark done" }).count(), 0, "no map to edit until a person is chosen");
   assert.equal(await first.getByText("You", { exact: true }).count(), 0);
 
