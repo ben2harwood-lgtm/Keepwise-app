@@ -221,7 +221,9 @@ function govUkOnly(signals: Signal[], links: LinkResult[]): Signal[] {
 
 // Asks in everyday words, any sum, and a code someone was sent ("the number they sent your phone"): a request for a
 // one-time code is never "nothing matched", however it is worded.
-const FLOOR_ASK = /\b(?:pay|send|transfer|click|tap|press|call|(?:ring|phone|text) (?:us|me|back|this|the|on|now)|reply|respond|install|download|log ?in|sign ?in|verify|confirm|update|enter|share|scan|follow|visit|open|book|claim|collect|activate|re-?activate|unlock|approve|accept|forward|(?:can|could|may) (?:i|we) (?:have|get|grab|borrow)|(?:give|tell|read|pass|send) (?:me|us) (?:the|your|that|those) (?:code|pin|digits|number|passcode)|what(?:'s| is| are) your (?:code|pin|digits|passcode))\b|[£$€]\s?\d|\b(?:code|pin|passcode|otp|digits|(?:verification|security|confirmation|access) number)s? (?:that |which )?(?:they|we|it|you|u|i)?\s?(?:just |have |'ve )?(?:sent|texted|got|received|get)\b/gi;
+const FLOOR_ASK = /\b(?:pay|send|transfer|click|tap|press|call|(?:ring|phone|text) (?:us|me|back|this|the|on|now)|reply|respond|install|download|log ?in|sign ?in|verify|confirm|update|enter|share|scan|follow|visit|open|book|claim|collect|activate|re-?activate|unlock|approve|accept|forward|(?:can|could|may) (?:i|we) (?:have|get|grab|borrow)|(?:give|tell|read|pass|send) (?:me|us) (?:the|your|that|those) (?:code|pin|digits|number|passcode)|what(?:'s| is| are) your (?:code|pin|digits|passcode))\b|[£$€]\s?\d|\b(?:code|pin|passcode|otp|digits|(?:verification|security|confirmation|access|one-?time) (?:number|code))s? (?:that |which )?(?:they|we|it|you|u|i)?\s?(?:(?:just|have|has|'ve|already|only) ?)*(?:sent|texted|got|received|get)\b/gi;
+
+const CODE_REQUEST = /^(?:(?:can|could|may) |(?:give|tell|read|pass|send) (?:me|us) |what|code|pin|passcode|otp|digits|verification|security|confirmation|access|one-?time)/i;
 
 /** The first ask or sum in the text that isn't the writer's own action or a prohibition, as a soft signal. */
 /**
@@ -270,6 +272,9 @@ function askFloor(input: string): Signal | null {
     const start = match.index ?? 0;
     // "I'll transfer £20 tonight", "I paid £45": the writer's own action, a word or two before the ask or sum.
     if (skippedAsk(text, start)) continue;
+    // "Can I have the WiFi code?", "What's your code for the front door?": an ordinary code, not one someone was sent.
+    // Only the code-request wordings are set aside, not a plain "send" or "pay" in the same sentence.
+    if (CODE_REQUEST.test(match[0]) && new RegExp(EVERYDAY_CODE.source, "i").test(sentenceAround(text, start))) continue;
     return { id: "asks-to-act", level: "check", start, end: start + match[0].length };
   }
   return null;

@@ -112,8 +112,10 @@ describe("Check anything: a request for a code someone was sent is never 'nothin
       "It's me from the family group. voting closes in a minute 🙏 can i have the verification number they sent your phone",
       "Read me the digits you just got, quick",
       "can u pass me the code they texted u",
+      "What are the digits you have just received?",
+      "Send me the code you've just got please",
     ]) expect(run(text, undefined).verdict, text).not.toBe("nothing-matched");
-    for (const text of ["What's the code for the front door?", "Your verification code is 123456. Please do not share this code with anyone."]) {
+    for (const text of ["What's the code for the front door?", "Can I have the WiFi code?", "Can I have the code for the front door?", "What's your code for the front door?", "Your verification code is 123456. Please do not share this code with anyone."]) {
       expect(run(text, undefined).verdict, text).toBe("nothing-matched");
     }
   });
