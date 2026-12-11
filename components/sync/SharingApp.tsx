@@ -231,7 +231,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       <p className={styles.code}>{status.check}</p>
       <p className={styles.small}>Only carry on if they match. Nothing from the household is used on this browser until you do.</p>
       <div className={styles.actions}>
-        <button type="button" className={button(true)} disabled={busy} onClick={() => act(() => confirmJoin(status.check), "You’re in. Open Household to see the shared plan.")}>They match</button>
+        <button type="button" className={button(true)} disabled={busy} onClick={() => act(() => confirmJoin(status.check), "You’re in. Choose below which person you are on the map, then open Household to see the shared plan.")}>They match</button>
       </div>
       <p className={styles.small}>If they don’t match, use Stop sharing below.</p>
     </section>}
@@ -353,14 +353,15 @@ function AdultRemoval({ members, busy, onRemove }: { members: Member[]; busy: bo
 /** Which person on the map this adult is: their own steps then read as “You”. Kept on this browser only. */
 function ViewerChoice({ status, busy, onChoose }: { status: Extract<SyncStatus, { kind: "synced" }>; busy: boolean; onChoose: (viewer: PersonId | null) => void }) {
   const adults = status.map.people.filter((person) => person.role === "adult" || person.role === "older");
-  if (!adults.length) return null;
+  if (!adults.length && status.viewerChosen) return null;
   return <section className={styles.glass} aria-labelledby="viewer-h">
     <h2 id="viewer-h" className={styles.h2}>Which one is you on the map?</h2>
     <p className={styles.small}>So the plan shows your own steps as yours. This is kept on this browser only.</p>
     <label htmlFor="viewer" className={styles.small}>I am</label>
-    <select id="viewer" className={styles.input} disabled={busy} value={status.viewer ?? ""}
-      onChange={(event) => onChoose(isPersonId(event.target.value) ? event.target.value : null)}>
-      <option value="">The person who made the map</option>
+    <select id="viewer" className={styles.input} disabled={busy} value={status.viewerChosen ? status.viewer ?? "maker" : ""}
+      onChange={(event) => { if (event.target.value) onChoose(isPersonId(event.target.value) ? event.target.value : null); }}>
+      {!status.viewerChosen && <option value="" disabled>Choose…</option>}
+      <option value="maker">The person who made the map</option>
       {adults.map((person) => <option key={person.id} value={person.id}>
         {RELATIONS[person.relation ?? (person.role === "older" ? "other-relative" : "other-adult")]} ({person.id.slice(1)})
       </option>)}

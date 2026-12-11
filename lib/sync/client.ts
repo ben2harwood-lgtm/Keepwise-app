@@ -35,6 +35,12 @@ export interface DeviceRecord {
   /** Which person on the map this adult is. Null means the map's "you" entry (whoever made it). */
   viewer: PersonId | null;
   /**
+   * False until the adult says which person they are: a browser that joined or recovered must choose before the
+   * map is shown, or it would read as the map's "you" entry (the adult who made it). True for the browser that made
+   * the map, and once chosen. (Sharing has never been served live, so every record carries it.)
+   */
+  viewerChosen?: boolean;
+  /**
    * The plan was cleared in this browser while it still shared. From then on nothing is merged or sent (an old
    * base must never be merged against a new map, which would read as everyone removed) until sharing is stopped.
    */
@@ -44,6 +50,12 @@ const DB = "keepwise-sync";
 const STORE = "device";
 const ME = "me";
 export const VIEWER_EVENT = "keepwise:sync-viewer";
+/** Other tabs and windows of this browser are told when this browser starts, changes or stops sharing. */
+export const RECORD_CHANNEL = "keepwise-sync-record";
+function announce(): void {
+  try { const channel = new BroadcastChannel(RECORD_CHANNEL); channel.postMessage("changed"); channel.close(); } catch { /* none here */ }
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(VIEWER_EVENT));
+}
 
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -66,7 +78,9 @@ async function inStore<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore
 }
 export const loadDevice = () => inStore<DeviceRecord | undefined>("readonly", (store) => store.get(ME));
 /** A new sharing record for this browser (starting, joining, recovering). */
-const saveDevice = (record: DeviceRecord) => inStore<unknown>("readwrite", (store) => store.put(record, ME));
+const saveDevice = async (record: DeviceRecord) => {
+  await inStore<unknown>("readwrite", (store) => store.put(record, ME)); announce();
+};
 /**
  * Change this browser's existing record. Refused when the record is gone or is another device's (sharing was
  * stopped meanwhile, in this tab or another), so a request still in flight can never bring stopped sharing back.
@@ -78,12 +92,15 @@ async function updateDevice(record: DeviceRecord): Promise<void> {
       const tx = db.transaction(STORE, "readwrite");
       const store = tx.objectStore(STORE);
       const read = store.get(ME);
-      let refused = false;
+      let refused = false; let changed = false;
       read.onsuccess = () => {
-        if ((read.result as DeviceRecord | undefined)?.device !== record.device) { refused = true; tx.abort(); return; }
+        const was = read.result as DeviceRecord | undefined;
+        if (was?.device !== record.device) { refused = true; tx.abort(); return; }
+        // What other tabs show depends on these: tell them (not on every sync's version or base update).
+        changed = was.viewer !== record.viewer || was.viewerChosen !== record.viewerChosen || !!was.key !== !!record.key || !!was.cleared !== !!record.cleared;
         store.put(record, ME);
       };
-      tx.oncomplete = () => resolve();
+      tx.oncomplete = () => { if (changed) announce(); resolve(); };
       tx.onabort = () => reject(refused ? new SyncProblem("not_sharing") : tx.error); tx.onerror = () => reject(tx.error);
     });
   } finally { db.close(); }
@@ -109,7 +126,7 @@ export function forgetDevice(): Promise<void> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.deleteDatabase(DB);
     // "blocked" means another tab still has it open: report failure rather than claim it is gone.
-    request.onsuccess = () => resolve(); request.onerror = () => reject(request.error); request.onblocked = () => reject(new Error("blocked"));
+    request.onsuccess = () => { announce(); resolve(); }; request.onerror = () => reject(request.error); request.onblocked = () => reject(new Error("blocked"));
   });
 }
 
@@ -244,7 +261,7 @@ export async function startHousehold(schema: MemberSchema, withRecovery: boolean
     const recovery = recoveryCode ? await wrapForRecovery(raw, recoveryCode, household, 1) : null;
     const check = recoveryCode && recovery ? await recoveryCheck(await recoveryProof(recoveryCode, recovery, household, 1)) : null;
     await api({ action: "create", household, device, publicKey: keys.publicKey, wrapped, ...sealed, recovery, recoveryCheck: check });
-    await saveDevice({ household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: 1, version: 1, base: local, key, fp, viewer: null });
+    await saveDevice({ household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: 1, version: 1, base: local, key, fp, viewer: null, viewerChosen: true });
     return { recoveryCode };
   } finally { forget(raw); }
 }
@@ -254,7 +271,7 @@ export async function joinHousehold(token: string): Promise<string> {
   const keys = await makeDeviceKeys();
   const joined = await api<{ household: string; device: string }>({ action: "join", token, publicKey: keys.publicKey });
   await saveDevice({ household: joined.household, device: joined.device, privateKey: keys.privateKey, publicKey: keys.publicKey,
-    epoch: 0, version: 0, base: null, viewer: null });
+    epoch: 0, version: 0, base: null, viewer: null, viewerChosen: false });
   return safetyCode(joined.household, keys.publicKey);
 }
 
@@ -332,8 +349,7 @@ export async function cancelInvites(): Promise<void> {
 export async function setViewer(viewer: PersonId | null): Promise<void> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
   if (viewer !== null && !isPersonId(viewer)) throw new SyncProblem("invalid");
-  await updateDevice({ ...me, viewer });
-  window.dispatchEvent(new Event(VIEWER_EVENT));
+  await updateDevice({ ...me, viewer, viewerChosen: true });
 }
 
 /* ---------- Syncing ---------- */
@@ -343,7 +359,7 @@ export type SyncStatus =
   | { kind: "pending"; code: string }
   | { kind: "confirm"; check: string }
   | { kind: "removed" }
-  | { kind: "synced"; household: string; members: Member[]; hasRecovery: boolean; notices: Notice[]; viewer: PersonId | null;
+  | { kind: "synced"; household: string; members: Member[]; hasRecovery: boolean; notices: Notice[]; viewer: PersonId | null; viewerChosen: boolean;
       map: SyncedHousehold["map"]; device: string; checkedAt: string };
 
 /**
@@ -360,7 +376,7 @@ export async function peekNow(): Promise<SyncStatus> {
   if (!stored.key) return { kind: "confirm", check: await joinerCheck(stored, state) };
   const { me, key } = await currentKey(stored, state);
   const remote = await openContents(key, me.household, state);
-  return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices: [], viewer: me.viewer,
+  return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices: [], viewer: me.viewer, viewerChosen: me.viewerChosen !== false,
     map: remote.household.map, device: me.device, checkedAt: new Date().toISOString() };
 }
 
@@ -426,7 +442,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
       if (!await rotate(me, state, key, value, remote.roster, rogue, [], value)) continue;
       await keepLocal();
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
-        hasRecovery: false, notices, viewer: me.viewer, map: value.map, device: me.device, checkedAt: new Date().toISOString() };
+        hasRecovery: false, notices, viewer: me.viewer, viewerChosen: me.viewerChosen !== false, map: value.map, device: me.device, checkedAt: new Date().toISOString() };
     }
     let version = state.version;
     if (plain(value) !== plain(remote.household)) {
@@ -438,7 +454,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     }
     await keepLocal();
     await updateDevice({ ...me, version, base: value });
-    return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, viewer: me.viewer,
+    return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, viewer: me.viewer, viewerChosen: me.viewerChosen !== false,
       map: value.map, device: me.device, checkedAt: new Date().toISOString() };
   }
   throw new SyncProblem("busy");
@@ -562,7 +578,7 @@ export async function restoreWithCode(code: string): Promise<void> {
       epoch: found.epoch, wrapped, base: found.version, ...sealed, proof });
     if (!result.ok) throw new SyncProblem("busy");
     me = { household: found.household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: found.epoch,
-      version: result.version!, base: null, key, fp: await keyFingerprint(raw, found.household, found.epoch), viewer: null };
+      version: result.version!, base: null, key, fp: await keyFingerprint(raw, found.household, found.epoch), viewer: null, viewerChosen: false };
     await saveDevice(me);
   } finally { forget(raw); }
   // If someone left since the last key change, change it now, before this browser does anything else.

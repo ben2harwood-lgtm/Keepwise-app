@@ -70,16 +70,20 @@ $$;
 -- started yet never covered anyone, so it is not noted.
 create function kws_note_cover_in(hid uuid, p_owner uuid default null) returns void
 language plpgsql security definer set search_path = public, pg_temp set timezone = 'UTC' as $$
+declare t timestamptz;
 begin
   perform case when m.user_id = p_owner then pg_advisory_xact_lock(kws_cover_lock_key(m.user_id))
                else pg_advisory_xact_lock_shared(kws_cover_lock_key(m.user_id)) end
   from (select user_id from sync_devices where household_id = hid and status = 'active'
         union select p_owner where p_owner is not null
         order by 1) m;
+  -- The time after the locks, not the transaction's start (now() stands still while it waits): cover that started
+  -- while this waited is noted too.
+  t := clock_timestamp();
   -- A new statement, so it sees any account deletion that finished while it waited for the locks above.
   insert into kws_cover_seen(user_id, cover_ends)
   select c.user_id, c.ends
-  from (select m.user_id, kws_household_cover(m.user_id, now()) as ends
+  from (select m.user_id, kws_household_cover(m.user_id, t) as ends
         from (select distinct d.user_id from sync_devices d join users u on u.id = d.user_id
               where d.household_id = hid and d.status = 'active') m) c
   where c.ends is not null
@@ -185,7 +189,7 @@ create or replace function kws_erase_lapsed(subject uuid, receipt_hash text, at 
     terminal_proofs jsonb default '[]'::jsonb) returns void
 language plpgsql security definer set search_path = public, pg_temp set timezone = 'UTC' as $$
 #variable_conflict use_variable
-declare uid uuid; due timestamptz; people uuid[];
+declare uid uuid; due timestamptz; people uuid[]; t timestamptz;
 begin
   if at is null or at > now() then raise exception 'cutoff_not_allowed'; end if;
   select id into uid from users where auth_subject = subject;
@@ -206,14 +210,45 @@ begin
   perform 1 from sync_devices where user_id = uid order by id for update;
   due := kws_account_due(uid, at);
   if due is null or due > at then raise exception 'not_lapsed'; end if;
-  -- `at` is the job's cutoff, a little in the past. Cover that started since then (a co-member who just paid) is
-  -- checked against now, under the locks above.
-  if kws_household_cover(uid, now()) >= now()
-     or exists(select 1 from kws_household_window(uid) w where w.access_ends > now()) then
+  -- `at` is the job's cutoff, a little in the past. Cover that started since then (a co-member who just paid, even
+  -- while this waited for the locks above) is checked against the time now, after the locks. now() is the
+  -- transaction's start and stands still while it waits, so it would miss a purchase made during the wait.
+  t := clock_timestamp();
+  if kws_household_cover(uid, t) >= t
+     or exists(select 1 from kws_household_window(uid) w where w.access_ends > t) then
     raise exception 'not_lapsed';
   end if;
   perform kwe_erase_account(subject, receipt_hash, coalesce(terminal_proofs, '[]'::jsonb));
 end $$;
+
+-- Self-service account deletion (kws_erasure.sql), with the adult's households locked before its first billing
+-- change. That change's cover trigger takes cover locks, and a browser removal (leave, rotate, decline) takes its
+-- household first and the cover locks after: one order, households then cover locks, so they cannot deadlock.
+create or replace function kwe_erase_account(subject uuid, receipt_hash text, terminal_proofs jsonb default '[]'::jsonb) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+#variable_conflict use_variable
+declare u users; uid uuid;
+begin
+  -- Same lock order as kws_apply_event: subscription rows first, then the user row, so a
+  -- webhook and an erasure for the same member cannot deadlock. The id is read without a lock.
+  select id into uid from users where auth_subject = subject;
+  if uid is not null then
+    perform 1 from billing_subscriptions s where s.user_id = uid order by s.id for update;
+    select * into u from users where id = uid for update;
+    perform 1 from sync_households where id in (select household_id from sync_devices where user_id = uid)
+      order by id for update;
+    -- Re-check after both locks. A subscription bound meanwhile is 'incomplete', so it is live here;
+    -- one still uncommitted makes the user delete fail on its "on delete restrict" key.
+    if exists(select 1 from billing_subscriptions s where s.user_id = uid and s.ended_at is null
+        and s.status in ('incomplete','trialing','active','past_due','unpaid','paused')) then
+      raise exception 'subscription_live';
+    end if;
+    update billing_subscriptions set user_id = null, auth_subject = null where user_id = uid;
+  end if;
+  perform kwe_erase_account_core(subject, receipt_hash, terminal_proofs);
+end $$;
+revoke all on function kwe_erase_account(uuid, text, jsonb) from public, anon, authenticated;
+grant execute on function kwe_erase_account(uuid, text, jsonb) to service_role;
 
 -- On install, note the cover everyone has now. Cover lost before this file is applied cannot be known: apply it
 -- before household sharing is ever served (docs/launch/SUBSCRIPTIONS.md go-live checklist).

@@ -277,6 +277,53 @@ describe("the final erase check waits for events that would stop it", () => {
     expect(await rows("select 1 from users where id = $1", [joiner.id])).toHaveLength(1);
   });
 
+  it("a one-off payment that lands while the erasure waits for its locks still stops it (clock time, not now())", async () => {
+    const payer = await adult(1500, 1); const joiner = await adult(1500, 800);
+    await household(payer.id, joiner.id);
+    expect(await listed()).toContain(joiner.id);
+    const paying = await connect();
+    try {
+      await paying.query("begin");
+      await paying.query("select 1 from users where id = $1 for update", [payer.id]); // as the payment webhook holds it
+      let done = false;
+      const attempt = erase(joiner.subject).then(() => "erased", (e: Error) => e.message).finally(() => { done = true; });
+      await settle();
+      expect(done).toBe(false); // the erasure started, and waits
+      // Paid after the erasure's transaction began (so after its now()), committed while it waits.
+      await paying.query(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id, paid_at, payment_id)
+        select id, auth_subject, 'system', 'price_madeup', 7900, clock_timestamp(), clock_timestamp() + interval '1 year', $2,
+          clock_timestamp(), $3 from users where id = $1`, [payer.id, id("cs_test"), id("pi")]);
+      await paying.query("commit");
+      expect(await attempt).toMatch(/not_lapsed/);
+      expect(await rows("select 1 from users where id = $1", [joiner.id])).toHaveLength(1);
+    } finally { await paying.end(); }
+  });
+
+  it("a former payer's self-service deletion while a co-member leaves: households first, no deadlock", async () => {
+    const payer = await adult(900, 1); const other = await adult(900, 1);
+    await member(payer.id, ago(400), ago(30));
+    await rows("update billing_subscriptions set status = 'canceled', ended_at = now() - interval '30 days' where user_id = $1", [payer.id]);
+    await rows("update billing_intents set retired_at = now() where user_id = $1", [payer.id]);
+    const hid = await household(payer.id, other.id);
+    const leaving = await connect(); const deleting = await connect();
+    try {
+      // As kws_leave_households: the household row first, then (on delete) the browsers' cover notes.
+      await leaving.query("begin");
+      await leaving.query("select 1 from sync_households where id = $1 for update", [hid]);
+      await deleting.query("begin");
+      const del = deleting.query("select kwe_erase_account($1::uuid, $2, '[]'::jsonb)", [payer.subject, digest()])
+        .then(() => deleting.query("commit"));
+      await settle();
+      // Before the fix the deletion had already detached the subscription (taking the cover locks) and waited for
+      // the household here, while this delete's cover note waited for those locks: a deadlock.
+      await leaving.query("delete from sync_devices where household_id = $1 and user_id = $2", [hid, other.id]);
+      await leaving.query("commit");
+      await del;
+    } finally { await leaving.end(); await deleting.end(); }
+    expect(await rows("select 1 from users where id = $1", [payer.id])).toHaveLength(0);
+    expect(await rows("select 1 from sync_devices where user_id = $1", [other.id])).toHaveLength(0);
+  });
+
   it("a sign-in in flight: erasure waits, then sees it and refuses", async () => {
     const idle = await adult(900, 760);
     expect(await listed()).toContain(idle.id);

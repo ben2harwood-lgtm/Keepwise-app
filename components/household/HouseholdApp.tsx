@@ -9,9 +9,10 @@ import { sliceReaders } from "../../features/_shell/generated-state";
 import { todayLocal } from "../../lib/first-phone/progress";
 import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
-import { MARKS_SLICE, SLICE, joinHousehold, readHouseholdMap, readHouseholdMarks, type HouseholdMap } from "../../lib/household/state";
+import { MARKS_SLICE, SLICE, isPersonId, joinHousehold, readHouseholdMap, readHouseholdMarks, type HouseholdMap } from "../../lib/household/state";
+import { RELATIONS } from "../../lib/household/catalogue";
 import { storeHousehold } from "../../lib/household/store";
-import { retryLeave, stopSharing } from "../../lib/sync/client";
+import { retryLeave, setViewer, stopSharing } from "../../lib/sync/client";
 import { useSharingHere } from "../../lib/sync/viewer";
 import { FirstRun } from "./FirstRun";
 import { ViewerProvider } from "./viewer";
@@ -32,6 +33,15 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
   // Sharing is on or paused and we can't confirm yet (still checking, or the check failed) whether this browser shares:
   // never promise local-only, and never accept a replacement map.
   const unknownHere = (syncOn || syncPaused) && (!here.loaded || !!here.unknown);
+  // This browser joined (or recovered) and its adult hasn't said yet which person they are: until they do, the map
+  // isn't shown, or the adult who made it would read as "You" and their details could be changed by mistake.
+  const unchosen = (syncOn || syncPaused) && here.loaded && !here.unknown && here.shared && !!here.unchosen;
+  const [choosing, setChoosing] = useState<string | null>(null);
+  async function choose(value: string): Promise<void> {
+    if (value !== "maker" && !isPersonId(value)) return;
+    try { await setViewer(value === "maker" ? null : value); setChoosing(null); }
+    catch { setChoosing("That couldn’t be saved. Reload and try again, or choose on the Sharing page."); }
+  }
   const [cleared, setCleared] = useState<string | null>(null);
   // A browser that stopped sharing but couldn't tell the household (offline): its id, to try again.
   const [unlisted, setUnlisted] = useState<string | null>(null);
@@ -91,6 +101,19 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
             nothing is shown to edit until it is read. */}
         <h2 id="checking-here" className={styles.h2}>{loaded ? "We couldn’t open this browser’s sharing details" : "Checking this browser’s sharing…"}</h2>
         {loaded && <p>Your household is still here, but it can’t be shown or changed until we know whether this browser shares it, and as which person. Reload to try again, or open <a href="/library/household/sharing">Sharing</a>.</p>}
+      </section>
+      : ready && map && unchosen ? <section className={styles.glass} aria-labelledby="choose-you">
+        <h2 id="choose-you" className={styles.h2}>Which one is you on the map?</h2>
+        <p>This browser has just joined the household plan. Choose which person you are, so the plan shows your own steps as yours and nobody else’s details read as “You”. This is kept on this browser only.</p>
+        <label htmlFor="choose-you-select" className={styles.small}>I am</label>{" "}
+        <select id="choose-you-select" className={styles.select} defaultValue="" onChange={(e) => { void choose(e.target.value); }}>
+          <option value="" disabled>Choose…</option>
+          <option value="maker">The person who made the map</option>
+          {map.people.filter((p) => p.role === "adult" || p.role === "older").map((p) => <option key={p.id} value={p.id}>
+            {RELATIONS[p.relation ?? (p.role === "older" ? "other-relative" : "other-adult")]} ({p.id.slice(1)})
+          </option>)}
+        </select>
+        {choosing && <p role="alert">{choosing}</p>}
       </section>
       : ready && map ? <ViewerProvider viewer={viewer} flags={{ syncOn, shared, pausedHere, unknownHere, corrections }}>
       <MapHome map={map} today={todayLocal()} justMade={justMade} save={save} clear={clear} />
