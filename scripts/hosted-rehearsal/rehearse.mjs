@@ -62,10 +62,12 @@ async function sessionPayment(session, key) {
     check(response.ok, "Stripe subscription payment lookup failed");
     return response.json();
   };
+  // The checkout's own first invoice, never the subscription's latest: once the founding renewal date is moved
+  // (trial_end), a £0 update invoice becomes the latest one.
+  requireTest(typeof session.invoice === "string" && /^in_[A-Za-z0-9]+$/.test(session.invoice), "Stripe did not name the checkout's first invoice");
   const subscription = await get(`subscriptions/${session.subscription}`);
-  requireTest(subscription?.object === "subscription" && subscription.livemode === false && typeof subscription.latest_invoice === "string" &&
-    /^in_[A-Za-z0-9]+$/.test(subscription.latest_invoice), "Stripe subscription is not confirmed test mode");
-  const payments = await get(`invoice_payments?invoice=${subscription.latest_invoice}&limit=2`);
+  requireTest(subscription?.object === "subscription" && subscription.livemode === false, "Stripe subscription is not confirmed test mode");
+  const payments = await get(`invoice_payments?invoice=${session.invoice}&limit=2`);
   const paidOnes = Array.isArray(payments?.data) ? payments.data.filter(p => p?.status === "paid") : [];
   requireTest(paidOnes.length === 1 && paidOnes[0].payment?.type === "payment_intent", "Stripe did not confirm one paid first invoice");
   return paidOnes[0].payment.payment_intent;
@@ -192,6 +194,11 @@ async function run(settings, authOnly) {
     // No form input until all four test-mode checks, including this fresh lookup, pass.
     const open = await stripeSession(sessionId, settings.key);
     requireTest(open.status === "open", "Stripe session is not open");
+    // A founding subscription: Stripe's own page must show the renewal summary before anything is paid.
+    if (open.mode === "subscription") {
+      check((await page.locator("body").innerText()).includes("It renews automatically at £99 a year, 365 days after the day you pay"),
+        "Stripe's page did not show the renewal summary");
+    }
     const form = await stripePaymentForm(page);
     requireTest(isTestStripeCheckout(page.url()) === sessionId, "the Stripe test session changed before card entry");
     await stripeField(form, "Email", "email").fill("keepwise-checkout@example.com");

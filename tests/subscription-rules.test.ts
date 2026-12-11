@@ -136,6 +136,7 @@ describe("a last day on a weekend or bank holiday runs to the next working day (
       "2027-05-03", "2027-05-31", "2027-07-12", "2027-08-02", "2027-08-30", "2027-11-30", "2027-12-27", "2027-12-28"]);
     expect([...ukBankHolidays(2026)]).toEqual(expect.arrayContaining(["2026-01-02", "2026-07-13", "2026-08-03", "2026-11-30", "2026-12-28"]));
     expect([...ukBankHolidays(2028)]).toEqual(expect.arrayContaining(["2028-01-03", "2028-01-04"])); // 1 Jan a Saturday
+    expect(ukBankHolidays(2026).has("2026-06-15")).toBe(true); // Scotland's one-off (Astra round 4)
     for (let year = 2026; year < 2060; year++) expect(ukBankHolidays(year).size).toBeGreaterThanOrEqual(13);
   });
   it("an 18 December 2026 payment runs past New Year and Scotland's 4 January, to the end of Tuesday 5 January", () => {

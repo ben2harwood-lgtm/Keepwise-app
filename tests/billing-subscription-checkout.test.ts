@@ -111,7 +111,7 @@ describe("KW-S2 founding subscription checkout", () => {
       "allowed_payment_method_types[0]": "card",
       success_url: "https://keepwise.test/library?checkout=returned", cancel_url: "https://keepwise.test/checkout/system",
       // Astra round 3: the renewal summary on Stripe's own page, fixed from the checkout's creation.
-      "custom_text[submit][message]": renewalSummary(new Date(f.intent.createdAt)) });
+      "custom_text[submit][message]": renewalSummary() });
   });
   it.each([
     ["a one-off price", (f: ReturnType<typeof fixture>) => Object.assign(f.price, { type: "one_time", recurring: null })],
