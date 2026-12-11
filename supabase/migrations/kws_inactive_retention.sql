@@ -1,18 +1,28 @@
 -- KW-S2 retention for accounts with no membership of their own (free sign-ups and household members who never paid).
 -- Without this they would be kept until the adult asked us to delete them. Apply after kws_household_access.sql.
--- Rule: deleted 24 months after the latest of when the account was made, when the adult last signed in and when a
--- household membership that covered them ended, and never while a household membership covers them. Adults with any membership of their own keep the membership rule
--- (kws_membership_due, kws_retention.sql), with two household changes: never while a household membership covers
--- them, and not before 24 months after a household membership that covered them ended (kws_account_due).
--- kws_erase_lapsed also takes read-only terminal proofs for unpaid checkouts, as self-service erasure does, so an
--- abandoned checkout does not hold an account for ever.
+-- Rule (kws_account_due): never while a household membership covers the adult. Otherwise 24 months after the latest
+-- of when the account was made and when the adult last signed in, and, for an adult with a membership of their own,
+-- not before their membership rule (kws_membership_due, kws_retention.sql) allows. Each anniversary is worked out on
+-- its own. kws_erase_lapsed also takes read-only terminal proofs for unpaid checkouts, as self-service erasure does,
+-- so an abandoned checkout does not hold an account for ever.
 -- Rollback: drop function kws_erase_lapsed(uuid, text, timestamptz, jsonb); re-apply kws_retention.sql's
 -- kws_lapsed_members and kws_erase_lapsed; drop function kws_account_due(uuid, timestamptz); drop function
--- kws_inactive_due(uuid, timestamptz).
+-- kws_inactive_due(uuid, timestamptz); drop function kws_seen_due(uuid).
 begin;
 
+-- The latest 24-month anniversary of when the account was made and when the adult last signed in, each worked out
+-- on its own (UTC calendar months), so no deadline is ever earlier than any one of them. A sign-in is the only
+-- way to use an account (sessions last about an hour), so this is "24 months after the account was last used".
+-- security definer: it reads auth.users, which the service role cannot read directly.
+create function kws_seen_due(adult uuid) returns timestamptz
+language sql stable security definer set search_path = public, pg_temp set timezone = 'UTC' as $$
+  select greatest(((u.created_at at time zone 'UTC') + interval '24 months') at time zone 'UTC',
+                  ((a.created_at at time zone 'UTC') + interval '24 months') at time zone 'UTC',
+                  ((a.last_sign_in_at at time zone 'UTC') + interval '24 months') at time zone 'UTC')
+  from users u left join auth.users a on a.id = u.auth_subject where u.id = adult
+$$;
+
 -- When an account with no membership of its own is due for deletion, or null when this rule does not apply.
--- security definer: it reads auth.users (last sign-in) and the household window, which the service role cannot read directly.
 create function kws_inactive_due(adult uuid, at timestamptz) returns timestamptz
 language sql stable security definer set search_path = public, pg_temp set timezone = 'UTC' as $$
   select case
@@ -21,27 +31,23 @@ language sql stable security definer set search_path = public, pg_temp set timez
     when exists(select 1 from subscriptions l where l.user_id = adult or l.billing_user_id = adult) then null
     when exists(select 1 from billing_subscriptions s where s.user_id = adult) then null
     when exists(select 1 from billing_intents i where i.user_id = adult and (i.paid_at is not null or i.refunded)) then null
-    -- Covered by a household membership that is open or not yet started: kept.
-    when exists(select 1 from kws_household_window(adult) w where w.access_ends > at) then null
-    -- The latest of: account made, last sign-in, and the end of a household membership that covered them (while
-    -- they are still in that household; leaving needs a sign-in, so the sign-in time covers it after that).
-    else (select ((greatest(u.created_at, a.created_at, a.last_sign_in_at,
-                    (select max(w.access_ends) from kws_household_window(adult) w)) at time zone 'UTC') + interval '24 months') at time zone 'UTC'
-          from users u left join auth.users a on a.id = u.auth_subject where u.id = adult)
+    else kws_seen_due(adult)
   end
 $$;
 
--- When any account is due for deletion, or null: never while a household membership covers the adult (open or not
--- yet started), and never before 24 months after one that covered them ended, whichever of the two rules applies.
--- So a former payer now living on a partner's membership is kept for as long as that membership covers them.
+-- When any account is due for deletion, or null. Never while a household membership covers the adult (open or not
+-- yet started). Otherwise the later of their own rule (membership end + 24 months, or the inactive rule) and 24
+-- months after they last signed in. Household cover is not remembered once it ends (a removal, a refund or the
+-- payer's deletion can drop it at once), so the deadline never depends on it: an adult who used a household
+-- membership signed in to do so, and that sign-in keeps the account for 24 months.
 create function kws_account_due(adult uuid, at timestamptz) returns timestamptz
 language sql stable security definer set search_path = public, pg_temp set timezone = 'UTC' as $$
   select case
     when adult is null or at is null then null
     when exists(select 1 from kws_household_window(adult) w where w.access_ends > at) then null
     else (select case when d.own is null then null else greatest(d.own,
-            (select ((max(w.access_ends) at time zone 'UTC') + interval '24 months') at time zone 'UTC'
-             from kws_household_window(adult) w)) end
+            (select ((a.last_sign_in_at at time zone 'UTC') + interval '24 months') at time zone 'UTC'
+             from users u join auth.users a on a.id = u.auth_subject where u.id = adult)) end
           from (select coalesce(kws_membership_due(adult), kws_inactive_due(adult, at)) as own) d)
   end
 $$;
@@ -89,7 +95,7 @@ end $$;
 revoke all on function kws_erase_lapsed(uuid, text, timestamptz, jsonb) from public, anon, authenticated;
 grant execute on function kws_erase_lapsed(uuid, text, timestamptz, jsonb) to service_role;
 
-revoke all on function kws_inactive_due(uuid, timestamptz), kws_account_due(uuid, timestamptz) from public, anon, authenticated;
+revoke all on function kws_seen_due(uuid), kws_inactive_due(uuid, timestamptz), kws_account_due(uuid, timestamptz) from public, anon, authenticated;
 -- kws_lapsed_members runs with the caller's rights, so the service role also needs the helpers.
-grant execute on function kws_inactive_due(uuid, timestamptz), kws_account_due(uuid, timestamptz) to service_role;
+grant execute on function kws_seen_due(uuid), kws_inactive_due(uuid, timestamptz), kws_account_due(uuid, timestamptz) to service_role;
 commit;

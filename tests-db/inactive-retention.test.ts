@@ -81,20 +81,23 @@ describe("retention for accounts with no membership of their own", () => {
     expect(await rows("select 1 from users where id = $1", [idle.id])).toEqual([]);
   });
 
-  it("never lists a household member while a membership covers them, and does once it has ended", async () => {
+  it("never lists a household member while a membership covers them; after it ends, 24 months run from the last sign-in", async () => {
     const payer = await adult(900, 1); const covered = await adult(900, 800);
     const endedPayer = await adult(1300, 1); const uncovered = await adult(1300, 800);
-    const recentEnd = await adult(1300, 1); const graced = await adult(1300, 800);
+    const recentEnd = await adult(1300, 1); const user = await adult(1300, 40);
     await member(payer.id, ago(30), new Date(Date.now() + 300 * 86400e3).toISOString());
     await member(endedPayer.id, ago(1200), ago(760));
     await member(recentEnd.id, ago(400), ago(35));
-    await household(payer.id, covered.id); await household(endedPayer.id, uncovered.id); await household(recentEnd.id, graced.id);
+    await household(payer.id, covered.id); await household(endedPayer.id, uncovered.id); await household(recentEnd.id, user.id);
     const list = await listed();
     expect(list).not.toContain(covered.id); expect(list).toContain(uncovered.id);
-    // Household access ended 35 days ago: 24 months run from then, not from the old sign-in.
-    expect(list).not.toContain(graced.id);
-    for (const u of [payer.id, endedPayer.id, recentEnd.id]) expect(list).not.toContain(u); // the membership rule applies to them
+    // Used the household membership (signed in 40 days ago): kept 24 months from that sign-in.
+    expect(list).not.toContain(user.id);
+    for (const u of [payer.id, endedPayer.id, recentEnd.id]) expect(list).not.toContain(u); // they signed in yesterday
     await expect(erase(covered.subject)).rejects.toThrow(/not_lapsed/);
+    // Removed from a paying household without signing in for over 24 months: due at once (cover is not remembered).
+    await rows("delete from sync_devices where user_id = $1", [covered.id]);
+    expect(await listed()).toContain(covered.id);
   });
 
   it("leaves adults with any membership or payment of their own to the membership rule", async () => {
@@ -120,28 +123,39 @@ describe("retention for accounts with no membership of their own", () => {
     expect(await rows<{ user_id: string | null }>("select user_id from billing_intents where id = $1", [intent.id])).toEqual([{ user_id: null }]);
   });
 
-  it("keeps a former payer while a partner's household membership covers them, and counts 24 months from its end", async () => {
-    // Paid in year 1, ended about 25 months ago; the partner's membership still covers the household.
-    const former = await adult(1300, 1); const partner = await adult(1300, 1);
+  it("keeps a former payer while a partner's household membership covers them, then 24 months from their last sign-in", async () => {
+    // Paid in year 1, ended about 25 months ago, has not signed in for 26 months; the partner's membership covers them.
+    const former = await adult(1300, 800); const partner = await adult(1300, 1);
     await endedMember(former.id, 1130, 765);
     await member(partner.id, ago(30), new Date(Date.now() + 300 * 86400e3).toISOString());
     await household(former.id, partner.id);
     expect(await listed()).not.toContain(former.id);
     await expect(erase(former.subject)).rejects.toThrow(/not_lapsed/);
-    // Both ended: their own end is 25 months ago, but the household cover ended only 40 days ago, so not yet due.
-    const formerB = await adult(1300, 800); const partnerB = await adult(1300, 1);
+    // Cover ended (the partner's membership ended 40 days ago) but they used it, signing in 40 days ago: not yet due.
+    const formerB = await adult(1300, 40); const partnerB = await adult(1300, 1);
     await endedMember(formerB.id, 1130, 765); await endedMember(partnerB.id, 400, 40);
     await household(formerB.id, partnerB.id);
     const [{ due }] = await rows<{ due: Date }>("select kws_account_due($1, $2::timestamptz) as due", [formerB.id, AT]);
     expect(new Date(due).getTime()).toBeGreaterThan(Date.now() + 600 * 86400e3);
     expect(await listed()).not.toContain(formerB.id);
-    // With no household, the former payer is due on their own membership's 24-month anniversary as before.
-    const alone = await adult(1300, 1); await endedMember(alone.id, 1130, 765);
-    expect(await listed()).toContain(alone.id);
+    // With no household and no sign-in since, the former payer is due on their own membership's anniversary as before;
+    // one who signed in since is kept 24 months from that sign-in.
+    const alone = await adult(1300, 770); await endedMember(alone.id, 1130, 765);
+    const back = await adult(1300, 5); await endedMember(back.id, 1130, 765);
+    const list = await listed();
+    expect(list).toContain(alone.id); expect(list).not.toContain(back.id);
+  });
+
+  it("works each anniversary out on its own, so a leap day never brings the date forward", async () => {
+    const u = await adult(10, 5);
+    await rows("update users set created_at = '2024-02-28T23:00:00Z' where id = $1", [u.id]);
+    await rows("update auth.users set created_at = '2024-02-28T23:00:00Z', last_sign_in_at = '2024-02-29T01:00:00Z' where id = $1", [u.subject]);
+    const [{ due }] = await rows<{ due: Date }>("select kws_seen_due($1) as due", [u.id]);
+    expect(new Date(due).toISOString()).toBe("2026-02-28T23:00:00.000Z");
   });
 
   it("is service-only", async () => {
-    for (const fn of ["kws_inactive_due(uuid,timestamptz)", "kws_account_due(uuid,timestamptz)"]) for (const role of ["anon", "authenticated"]) {
+    for (const fn of ["kws_seen_due(uuid)", "kws_inactive_due(uuid,timestamptz)", "kws_account_due(uuid,timestamptz)"]) for (const role of ["anon", "authenticated"]) {
       const [r] = await rows<{ ok: boolean }>("select has_function_privilege($1, $2, 'execute') as ok", [role, fn]);
       expect(r.ok).toBe(false);
     }
