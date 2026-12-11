@@ -52,11 +52,12 @@ enum SharedInbox {
         if let url = fileURL { try? FileManager.default.removeItem(at: url) }
     }
 
-    /// The waiting text, if fresh. Always deletes the file.
+    /// The waiting text, if fresh. Claims the file first (renames it), so a newer share written meanwhile is never
+    /// deleted by mistake, then always deletes the claimed copy.
     static func take() -> String? {
-        guard let url = fileURL else { return nil }
-        defer { try? FileManager.default.removeItem(at: url) }
-        guard let data = try? Data(contentsOf: url),
+        guard let url = fileURL, let claimed = claim(url) else { return nil }
+        defer { try? FileManager.default.removeItem(at: claimed) }
+        guard let data = try? Data(contentsOf: claimed),
               let record = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let text = record["text"] as? String,
               let at = record["at"] as? Double,
@@ -64,12 +65,41 @@ enum SharedInbox {
         return clean(text)
     }
 
-    /// Called at launch: removes a stale item without opening it.
+    /// Removes a stale item without opening it. Claims it first, so a fresh share the extension writes at the same
+    /// moment is never deleted on the old file's timestamp; a fresh claimed item is put back unless a newer one
+    /// arrived meanwhile.
     static func dropIfStale() {
-        guard let url = fileURL,
-              let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
-              let modified = attrs[.modificationDate] as? Date else { return }
-        if Date().timeIntervalSince(modified) > maxAge { try? FileManager.default.removeItem(at: url) }
+        guard let url = fileURL else { return }
+        dropIfStale(url)
+    }
+
+    static let claimedPrefix = "claimed-"
+
+    /// Moves the item aside under a unique name; nil if there is none. The extension only ever writes the
+    /// original name, so whatever it writes after this is left alone.
+    static func claim(_ url: URL) -> URL? {
+        let claimed = url.deletingLastPathComponent()
+            .appendingPathComponent(claimedPrefix + UUID().uuidString + "-" + url.lastPathComponent)
+        return (try? FileManager.default.moveItem(at: url, to: claimed)) != nil ? claimed : nil
+    }
+
+    static func isFresh(_ url: URL) -> Bool {
+        guard let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
+              let modified = attrs[.modificationDate] as? Date else { return false }
+        return Date().timeIntervalSince(modified) <= maxAge
+    }
+
+    static func dropIfStale(_ url: URL) {
+        // Leftovers from a crash between claiming and deleting.
+        let dir = url.deletingLastPathComponent()
+        let files = (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []
+        for file in files where file.lastPathComponent.hasPrefix(claimedPrefix) && file.lastPathComponent.hasSuffix("-" + url.lastPathComponent) {
+            try? FileManager.default.removeItem(at: file)
+        }
+        guard FileManager.default.fileExists(atPath: url.path), !isFresh(url), let claimed = claim(url) else { return }
+        // moveItem never overwrites: if a newer share landed meanwhile, it wins and the claimed copy goes.
+        if isFresh(claimed), (try? FileManager.default.moveItem(at: claimed, to: url)) != nil { return }
+        try? FileManager.default.removeItem(at: claimed)
     }
 }
 
@@ -82,7 +112,6 @@ enum SharedImageInbox {
     static let maxBytes = 4 * 1024 * 1024
     static let quality: CGFloat = 0.85
     private static let name = "share-image.jpg"
-    private static let claimedPrefix = "share-image-claimed-"
 
     private static var caches: URL? {
         guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SharedInbox.group) else { return nil }
@@ -145,13 +174,9 @@ enum SharedImageInbox {
     /// The waiting picture, if fresh. Claims the file first (renames it), so a newer share written meanwhile is
     /// never deleted by mistake, then always deletes the claimed copy.
     static func take() -> Data? {
-        guard let url = fileURL, let dir = caches else { return nil }
-        let claimed = dir.appendingPathComponent(claimedPrefix + UUID().uuidString + ".jpg")
-        guard (try? FileManager.default.moveItem(at: url, to: claimed)) != nil else { return nil }
+        guard let url = fileURL, let claimed = SharedInbox.claim(url) else { return nil }
         defer { try? FileManager.default.removeItem(at: claimed) }
-        guard let attrs = try? FileManager.default.attributesOfItem(atPath: claimed.path),
-              let modified = attrs[.modificationDate] as? Date,
-              Date().timeIntervalSince(modified) <= SharedInbox.maxAge,
+        guard SharedInbox.isFresh(claimed),
               let data = try? Data(contentsOf: claimed), !data.isEmpty, data.count <= maxBytes else { return nil }
         return data
     }
@@ -160,16 +185,9 @@ enum SharedImageInbox {
         if let url = fileURL { try? FileManager.default.removeItem(at: url) }
     }
 
-    /// At launch: removes a stale picture without opening it, and any claimed copy left by a crash.
+    /// Removes a stale picture without opening it, safely alongside the extension (see SharedInbox.dropIfStale).
     static func dropIfStale() {
-        guard let dir = caches else { return }
-        let files = (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []
-        for file in files where file.lastPathComponent.hasPrefix(claimedPrefix) {
-            try? FileManager.default.removeItem(at: file)
-        }
-        guard let url = fileURL,
-              let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
-              let modified = attrs[.modificationDate] as? Date else { return }
-        if Date().timeIntervalSince(modified) > SharedInbox.maxAge { try? FileManager.default.removeItem(at: url) }
+        guard let url = fileURL else { return }
+        SharedInbox.dropIfStale(url)
     }
 }

@@ -61,7 +61,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         SharedImageInbox.dropIfStale()
         guard ready, let webView, let site else { return }
         if let jpeg = SharedImageInbox.take() {
-            pendingImageScript = nil
+            cancelWaitingHandOver(webView)
             guard online else { loadHomeNote(webView, "offline-share"); return }
             guard let script = CheckerPage.handOverScript(jpeg, site: site),
                   let url = URL(string: site + "/library/check#share-image") else {
@@ -77,13 +77,20 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             }
             return
         }
-        guard let text = SharedInbox.take(), let url = ShareLink.checkURL(site: site, text: text) else { return }
-        pendingImageScript = nil
+        guard let text = SharedInbox.take() else { return }
+        cancelWaitingHandOver(webView)
+        guard let url = ShareLink.checkURL(site: site, text: text) else { return }
         if online {
             webView.load(URLRequest(url: url))
         } else {
             loadHomeNote(webView, "offline-share")
         }
+    }
+
+    /// A new share replaces any picture still waiting, in the app or already in the page.
+    private func cancelWaitingHandOver(_ webView: WKWebView) {
+        pendingImageScript = nil
+        webView.evaluateJavaScript(CheckerPage.cancelScript, completionHandler: nil)
     }
 
     /// The bundled home screen with one of its notes showing (#offline-share, #share-failed), instead of an error
@@ -100,6 +107,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
 /// Mirrors ShareImage.java (unit-tested there).
 enum CheckerPage {
     static let path = "/library/check"
+    /// Stops a hand-over still waiting in the page (www/share-handover.js). Same as ShareImage.CANCEL_SCRIPT.
+    static let cancelScript = "if(window.__kwShareImageTimer){clearTimeout(window.__kwShareImageTimer);window.__kwShareImageTimer=0;}"
 
     /// "https://host" for the site the app was built for, or nil if it isn't a plain https origin.
     static func origin(_ site: String) -> String? {

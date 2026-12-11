@@ -80,3 +80,23 @@ test("a newer share cancels an older one still waiting, so only one picture arri
   p.tick();
   assert.equal(p.events.length, 1);
 });
+
+test("a new share stops a picture the page is still waiting for (both apps' cancel script)", () => {
+  const java = readFileSync(new URL("../android/app/src/main/java/uk/keepwise/app/ShareImage.java", import.meta.url), "utf8");
+  const swift = readFileSync(new URL("../ios/App/App/KeepWiseBridge.swift", import.meta.url), "utf8");
+  const cancel = java.match(/CANCEL_SCRIPT = "([^"]+)"/)[1];
+  assert.equal(swift.match(/static let cancelScript = "([^"]+)"/)[1], cancel);
+  // Android runs it on every new share; iOS whenever it takes a new share from the extension.
+  const main = readFileSync(new URL("../android/app/src/main/java/uk/keepwise/app/MainActivity.java", import.meta.url), "utf8");
+  assert.match(main, /shareGeneration\+\+;[\s\S]{0,200}evaluateJavascript\(ShareImage\.CANCEL_SCRIPT/);
+  assert.equal((swift.match(/cancelWaitingHandOver\(webView\)/g) || []).length, 2);
+
+  const p = page({ ready: false });
+  p.run(fill("https://keepwise.uk"));
+  p.run(cancel);
+  p.window.__kwShareImageReady = true;
+  for (let i = 0; i < 25; i++) p.tick();
+  assert.equal(p.events.length, 0);
+  // Harmless on a page with nothing waiting.
+  page().run(cancel);
+});

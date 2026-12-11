@@ -94,6 +94,8 @@ public class MainActivity extends BridgeActivity {
         // A new share replaces anything still waiting.
         shareGeneration++;
         pendingImageScript = null;
+        // ...including a picture the page is still waiting to receive.
+        if (bridge != null) bridge.getWebView().post(() -> bridge.getWebView().evaluateJavascript(ShareImage.CANCEL_SCRIPT, null));
         if (ShareImage.isImage(intent.getType())) {
             openSharedImage(intent);
             return;

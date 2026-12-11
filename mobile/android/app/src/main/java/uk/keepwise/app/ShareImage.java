@@ -21,6 +21,8 @@ final class ShareImage {
     static final String FRAGMENT = "share-image";
     static final String ORIGIN_PLACEHOLDER = "__KW_ORIGIN__";
     static final String JPEG_PLACEHOLDER = "__KW_JPEG__";
+    /** Stops a hand-over still waiting in the page (www/share-handover.js), so an older picture never arrives late. */
+    static final String CANCEL_SCRIPT = "if(window.__kwShareImageTimer){clearTimeout(window.__kwShareImageTimer);window.__kwShareImageTimer=0;}";
     private static final Pattern HOST = Pattern.compile("[a-z0-9.-]+");
 
     private ShareImage() {}
