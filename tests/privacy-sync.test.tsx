@@ -44,16 +44,23 @@ describe("privacy notice: household sharing", () => {
     ]) expect(html).toContain(words.replace(/'/g, "&#x27;"));
     expect(html).not.toContain("our server copy is updated the next time");
   });
-  it("matches the API in preview, paused and R0 builds, for both legal pages", async () => {
+  it("matches the API in default, preview, study, paused and R0 builds, for both legal pages", async () => {
     const cases: Array<[Record<string, string>, boolean, boolean]> = [
+      [{}, false, false],
       [{ LAUNCH_ALL: "1", KEEPWISE_PREVIEW: "1" }, false, false],
+      [{ SYNC_PAUSED: "1", KEEPWISE_PREVIEW: "1" }, false, false],
       [{ LAUNCH_ALL: "1", KEEPWISE_RELEASE: "r0" }, false, false],
+      [{ SYNC_PAUSED: "1", KEEPWISE_RELEASE: "r0" }, false, false],
+      [{ KEEPWISE_STUDY: "1" }, false, false],
+      [{ KEEPWISE_STUDY: "1", LAUNCH_ALL: "1" }, true, false],
       [{ SYNC_PAUSED: "1" }, true, true],
       [{ LAUNCH_ALL: "1" }, true, false],
     ];
+    const SWITCHES = ["LAUNCH_ALL", "KEEPWISE_PREVIEW", "KEEPWISE_RELEASE", "KEEPWISE_STUDY", "SYNC_PAUSED"];
     for (const [env, shown, paused] of cases) {
       vi.resetModules(); vi.unstubAllEnvs();
-      for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v);
+      // Every switch is set explicitly, so nothing in the runner's environment leaks in.
+      for (const k of SWITCHES) vi.stubEnv(k, env[k] ?? "");
       const { default: Privacy } = await import("../app/privacy/page");
       const { default: Terms } = await import("../app/terms/page");
       const privacy = renderToStaticMarkup(<Privacy />);
@@ -63,11 +70,21 @@ describe("privacy notice: household sharing", () => {
       expect(terms.includes("unless you choose to share your household plan"), JSON.stringify(env)).toBe(shown);
     }
   });
-  it("says the retention job is not running until its secret is set, and monthly once it is", async () => {
+  it("says automatic deletion is not running until erasing is switched on (secret AND RETENTION_ERASE=1), as rendered", async () => {
     const { retentionRunning } = await import("../lib/legal");
-    expect(retentionRunning(undefined)).toBe(false);
-    expect(retentionRunning("short")).toBe(false);
-    expect(retentionRunning("x".repeat(32))).toBe(true);
+    expect(retentionRunning(undefined, "1")).toBe(false);
+    expect(retentionRunning("short", "1")).toBe(false);
+    expect(retentionRunning("x".repeat(32), undefined)).toBe(false);
+    expect(retentionRunning("x".repeat(32), "1")).toBe(true);
+    for (const [erase, running] of [["", false], ["1", true]] as const) {
+      vi.resetModules(); vi.unstubAllEnvs();
+      vi.stubEnv("RETENTION_JOB_SECRET", "x".repeat(32)); vi.stubEnv("RETENTION_ERASE", erase);
+      const { default: Page } = await import("../app/privacy/page");
+      const html = renderToStaticMarkup(<Page />);
+      expect(html.includes("This runs automatically once a month."), erase).toBe(running);
+      expect(html.includes("That is not running yet"), erase).toBe(!running);
+      expect(html).toContain("we keep the date it ended and wait at least 24 months from then too");
+    }
   });
   it("states the retention rule (household cover, last sign-in, accounts with no membership of their own), on or off", async () => {
     const { default: Page } = await import("../app/privacy/page");

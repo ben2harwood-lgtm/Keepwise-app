@@ -18,12 +18,15 @@ import { ViewerProvider } from "./viewer";
 import { MapHome } from "./MapHome";
 import styles from "./household.module.css";
 
-export function HouseholdApp({ baseSchema, syncOn = false, corrections = false }: { baseSchema: MemberSchema; syncOn?: boolean; corrections?: boolean }) {
+export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, corrections = false }: { baseSchema: MemberSchema; syncOn?: boolean; syncPaused?: boolean; corrections?: boolean }) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const { state, ready, message, update } = useMember(schema);
   const [justMade, setJustMade] = useState(false);
   // With household sharing on, whether this browser shares and which person on the map its adult is (null: "you").
-  const { shared, viewer, loaded } = useSharingHere(syncOn);
+  // While sharing is paused, still look, so a browser that joined can be told its changes would be sent on resume.
+  const here = useSharingHere(syncOn || syncPaused);
+  const shared = syncOn && here.shared; const viewer = syncOn ? here.viewer : null; const loaded = here.loaded;
+  const pausedHere = syncPaused && here.shared;
   const [cleared, setCleared] = useState<string | null>(null);
   // A browser that stopped sharing but couldn't tell the household (offline): its id, to try again.
   const [unlisted, setUnlisted] = useState<string | null>(null);
@@ -67,7 +70,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false }
   return <div className={styles.root} data-household>
     {/* Until this browser's record is read, the first question shows (most visitors start there), so the page
         paints its main content at once (LCP) and nothing below moves when it loads (CLS). */}
-    {ready && map ? <ViewerProvider viewer={viewer} flags={{ syncOn, shared, corrections }}>
+    {ready && map ? <ViewerProvider viewer={viewer} flags={{ syncOn, shared, pausedHere, corrections }}>
       <MapHome map={map} today={todayLocal()} justMade={justMade} save={save} clear={clear} />
     </ViewerProvider>
       : ready && shared ? <section className={styles.glass} aria-labelledby="cleared-here">

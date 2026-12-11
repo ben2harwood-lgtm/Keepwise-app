@@ -9,6 +9,8 @@ export interface PageFlags {
   syncOn: boolean;
   /** This browser is sharing the plan now, so saved changes are sent (end-to-end encrypted) to the shared plan. */
   shared: boolean;
+  /** Sharing is paused, but this browser is still in a shared household: changes made now are sent if it resumes. */
+  pausedHere?: boolean;
   /** The public correction log (/trust/corrections) is served, so it can be linked. */
   corrections: boolean;
 }

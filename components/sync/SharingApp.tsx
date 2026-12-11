@@ -77,13 +77,13 @@ function StopHere({ schema, onDone }: { schema: MemberSchema; onDone: (result: S
   return <section className={styles.glass} aria-labelledby="stop-h">
     <h2 id="stop-h" className={styles.h2}>Stop sharing</h2>
     <ul className={styles.points}>
-      <li>This works straight away on this browser, even offline or signed out: its keys are deleted first, so it can’t read or send anything new.</li>
+      <li>This browser tries to delete its sharing keys first, even offline or signed out, and the next screen tells you whether that worked. Once they are deleted it can’t read or send anything new. Another open KeepWise tab can stop the delete.</li>
       <li>No one is emailed. The other adults will see this browser (or your account) leave the list the next time their screen checks, which can be straight away.</li>
       <li>Your entry on the plan, its history and recovery details stay on the shared plan, and in other people’s browsers and any screenshots. Leaving doesn’t take back what they’ve already seen.</li>
     </ul>
     <label className={styles.check}>
       <input type="checkbox" checked={clear} onChange={(event) => setClear(event.target.checked)} />
-      <span>Also remove the household plan from this browser (only this browser)</span>
+      <span>Also remove the household plan from this browser (only this browser). Without this, the plan as it is now stays readable here.</span>
     </label>
     <div className={styles.actions}>
       <button type="button" className={`button button-primary ${styles.button}`} disabled={busy} onClick={() => stop(false)}>Stop sharing on this browser</button>
@@ -101,7 +101,8 @@ function StopReport({ result, onRetry, busy }: { result: StopResult; onRetry: ()
       <li>The household list: {result.server === "done" ? (result.everywhere ? "you and all your browsers have been taken off it." : "this browser has been taken off it.")
         : result.server === "not-needed" ? "nothing to change."
         : result.everywhere ? "couldn’t be reached. Your other browsers are still connected and can still see and change the plan, and the other adults still see them listed. Try again when you’re online and signed in, or stop sharing on each of them."
-        : "couldn’t be reached, so the other adults still see this browser listed until you try again or someone removes it. It can’t read anything new."}</li>
+        : result.local === "done" ? "couldn’t be reached, so the other adults still see this browser listed until you try again or someone removes it. It can’t read anything new."
+        : "couldn’t be reached either, so this browser is still listed and still has its keys: it may still read and send changes. Close other KeepWise tabs, then press Stop sharing again; or use “Leave shared households” on your account page from any browser."}</li>
       <li>The plan on this browser: {result.plan === "cleared" ? "removed." : result.plan === "kept" ? "kept here." : "couldn’t be removed. Use Household to clear it."}</li>
     </ul>
     {unreached && result.device && <div className={styles.actions}>

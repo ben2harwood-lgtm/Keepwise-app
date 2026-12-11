@@ -39,9 +39,10 @@ export function canSell(): boolean {
 
 /** Household sharing is described on the legal pages while it is live or paused (lib/sync/switch.ts). */
 export function syncLive(): boolean { return syncDisclosed(); }
-/** Automatic deletion is switched on: the retention job's secret is set (app/api/ops/retention/route.ts). */
-export function retentionRunning(secret: string | undefined = process.env.RETENTION_JOB_SECRET): boolean {
-  return (secret ?? "").length >= 32;
+/** Automatic deletion is switched on: the job secret is set AND RETENTION_ERASE=1 (set only with the monthly erase schedule). */
+export function retentionRunning(secret: string | undefined = process.env.RETENTION_JOB_SECRET,
+  erase: string | undefined = process.env.RETENTION_ERASE): boolean {
+  return (secret ?? "").length >= 32 && erase === "1";
 }
 /** Sharing is actually on (not paused): for wording that only holds while it runs. */
 export function sharingOn(): boolean { return sharingLive(); }

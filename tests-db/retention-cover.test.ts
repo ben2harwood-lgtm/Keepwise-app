@@ -74,6 +74,21 @@ describe("household cover is remembered when it ends", () => {
     await expect(erase(joiner.subject)).rejects.toThrow(/not_lapsed/);
   });
 
+  it("cover that ended yesterday is remembered even when another payer's window starts next month", async () => {
+    const ended = await adult(900, 1); const future = await adult(900, 1); const joiner = await adult(900, 800);
+    await member(ended.id, ago(366), ago(1));
+    await member(future.id, ahead(30), ahead(395));
+    await household(ended.id, future.id, joiner.id);
+    const [{ cover }] = await rows<{ cover: Date | null }>("select kws_household_cover($1, now()) as cover", [joiner.id]);
+    expect(cover && Math.abs(new Date(cover).getTime() - Date.now() + DAY) < 2 * 60e3).toBe(true);
+    await rows("delete from sync_devices where user_id = $1", [joiner.id]);
+    const [seen] = await rows<{ cover_ends: Date }>("select cover_ends from kws_cover_seen where user_id = $1", [joiner.id]);
+    expect(seen).toBeDefined();
+    expect(later(await dueOf(joiner.id), 700)).toBe(true);
+    expect(await listed()).not.toContain(joiner.id);
+    await expect(erase(joiner.subject)).rejects.toThrow(/not_lapsed/);
+  });
+
   it("a refund that ends the payer's window", async () => {
     const payer = await adult(900, 1); const joiner = await adult(900, 800);
     const sub = await member(payer.id, ago(30), ahead(300));
@@ -172,5 +187,19 @@ describe("the final erase check waits for events that would stop it", () => {
       await other.query("commit");
       expect(await attempt).toMatch(/not_lapsed/);
     } finally { await other.end(); }
+  });
+});
+
+describe("leaving every shared household from the account page", () => {
+  it("removes every browser of the adult in every household, and only then reports how many it left", async () => {
+    const a = await adult(10, 1); const b = await adult(10, 1); const c = await adult(10, 1);
+    const one = await household(a.id, b.id); const two = await household(a.id, c.id);
+    await rows(`insert into sync_devices(household_id, user_id, public_key, status, wrapped_key, key_epoch)
+      values ($1, $2, $3, 'active', '{"v":1}'::jsonb, 1)`, [one, a.id, b64(91)]);
+    expect((await rows<{ n: number }>("select kws_household_browsers($1) as n", [a.id]))[0].n).toBe(3);
+    expect((await rows<{ n: number }>("select kws_leave_households($1) as n", [a.id]))[0].n).toBe(2);
+    expect((await rows<{ n: number }>("select kws_household_browsers($1) as n", [a.id]))[0].n).toBe(0);
+    expect((await rows("select 1 from sync_devices where household_id = any($1::uuid[]) and user_id <> $2", [[one, two], a.id])).length).toBe(2);
+    expect((await rows<{ n: number }>("select kws_leave_households($1) as n", [a.id]))[0].n).toBe(0);
   });
 });

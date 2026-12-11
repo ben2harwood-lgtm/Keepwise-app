@@ -9,15 +9,24 @@ language sql stable security definer set search_path = public, pg_temp as $$
   select count(*)::integer from sync_devices where user_id = adult
 $$;
 
--- Leave every household: the same call as the sharing screen's "leave everywhere", once per household.
+-- Leave every household. Takes the adult's row first (the lock a join takes, so no join can land meanwhile), then
+-- each household in turn (the same order as kwsync_leave) and removes every browser of this adult in it. Repeats
+-- until none are left, then checks: it never reports success while any browser of this adult is still listed.
 create function kws_leave_households(adult uuid) returns integer
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare d record; n integer := 0;
+declare hid uuid; n integer := 0;
 begin
-  for d in select distinct on (household_id) id from sync_devices where user_id = adult order by household_id, id loop
-    perform kwsync_leave(adult, d.id, true);
+  perform kwsync_lock_user_alone(adult);
+  loop
+    select household_id into hid from sync_devices where user_id = adult order by household_id limit 1;
+    exit when hid is null;
+    perform 1 from sync_households where id = hid for update;
+    delete from sync_devices where household_id = hid and user_id = adult;
     n := n + 1;
+    if n > 100 then raise exception 'leave_incomplete'; end if;
+    hid := null;
   end loop;
+  if exists(select 1 from sync_devices where user_id = adult) then raise exception 'leave_incomplete'; end if;
   return n;
 end $$;
 

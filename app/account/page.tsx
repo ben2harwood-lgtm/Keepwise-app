@@ -28,7 +28,7 @@ function refundDeadline(right: "commercial" | "cooling-off", until: Date): strin
 const RESULTS: Record<string, string> = {
   cancelled: "Done. Your membership will not renew. It stays open until the end of the period you have paid for, and you can undo this until then.",
   resumed: "Done. Your membership will renew as before.",
-  left: "Done. This account has left every shared household and its browsers are no longer listed on our server. The other adults keep their copy of the shared plan. The plan and keys stay on each of your browsers until you stop sharing or clear this site's data there.",
+  left: "Done. This account has left every shared household and its browsers are no longer listed on our server. The other adults keep their copy of the shared plan. The plan and keys stay on each of your browsers until you stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site's data there.",
   refunded: "Done. Your refund is on its way to the card you paid with and your membership has ended. Refunds usually take 5 to 10 working days to arrive.",
 };
 
@@ -90,7 +90,9 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   catch { unavailable = true; }
   // Any browser of this adult still registered in a shared household: always leavable, live or paused.
   let browsers = 0;
-  if (syncDisclosed()) { const db = getDb(); if (db) browsers = await householdBrowsers(db, session.user.id).catch(() => 0); }
+  if (syncDisclosed()) { const db = getDb(); if (db) browsers = await householdBrowsers(db, session.user.id).catch(() => -1); }
+  // "Left" is only confirmed when the server shows no browsers left for this account now.
+  const leftUnconfirmed = searchParams?.result === "left" && browsers !== 0;
   const local = Boolean(localBillingUrl());
   const endsAt = session.user.accessEndsAt;
   let accessNote: string | null = null;
@@ -109,8 +111,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   }
   return <><SiteHeader /><main><section className="section"><div className="container narrow">
     <h1 className="page-title">Your account</h1><p>Signed in as {session.user.email}.</p>
-    {searchParams?.result && RESULTS[searchParams.result] && <p role="status">{RESULTS[searchParams.result]}</p>}
-    {(unavailable || searchParams?.result === "held") && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
+    {searchParams?.result && RESULTS[searchParams.result] && !leftUnconfirmed && <p role="status">{RESULTS[searchParams.result]}</p>}
+    {(unavailable || searchParams?.result === "held" || leftUnconfirmed) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
     <p><Link href="/library">Open your membership</Link></p>
     <p><Link href="/library/emails">Choose your emails</Link></p>
     {membership && <Membership sub={membership} />}

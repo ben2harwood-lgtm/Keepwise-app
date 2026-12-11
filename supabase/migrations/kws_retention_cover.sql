@@ -6,7 +6,7 @@
 -- 2. The final check before deletion takes the locks a new sign-in, a co-member's renewal or a household approval
 --    would need, so none of them can be in flight while it decides.
 -- Rollback: re-apply kws_inactive_retention.sql's kws_account_due and kws_erase_lapsed; drop the three triggers;
---   drop function kws_note_cover_in(uuid), kws_note_cover_of(uuid), and the trigger functions; drop table kws_cover_seen.
+--   drop function kws_household_cover(uuid, timestamptz), kws_note_cover_in(uuid), kws_note_cover_of(uuid), and the trigger functions; drop table kws_cover_seen.
 begin;
 
 -- Until when a household membership is known to have covered this adult (never later than when it was noted).
@@ -17,17 +17,32 @@ create table kws_cover_seen (
 alter table kws_cover_seen enable row level security;
 revoke all on kws_cover_seen from public, anon, authenticated, service_role;
 
+-- Until when a household membership that had actually started covered this adult, up to `at`: the latest such
+-- end among every co-member's window, worked out on its own (not kws_household_window's single display choice, which
+-- can pick a window that has not started yet and hide one that ended yesterday). Null when none had started.
+create function kws_household_cover(adult uuid, at timestamptz) returns timestamptz
+language sql stable security definer set search_path = public, pg_temp set timezone = 'UTC' as $$
+  select max(least(w.access_ends, at))
+  from (select distinct theirs.user_id
+        from sync_devices mine
+        join sync_devices theirs on theirs.household_id = mine.household_id and theirs.status = 'active'
+          and theirs.user_id <> adult
+        where mine.user_id = adult and mine.status = 'active') co
+  cross join lateral kws_access_window(co.user_id) w
+  where w.access_starts <= at
+$$;
+
 -- Note the current cover of every approved adult in one household (before a change that may end it). An adult whose
 -- account row is already gone (their own deletion cascading to their browsers) is skipped. A cover that has not
 -- started yet never covered anyone, so it is not noted.
 create function kws_note_cover_in(hid uuid) returns void
 language sql security definer set search_path = public, pg_temp set timezone = 'UTC' as $$
   insert into kws_cover_seen(user_id, cover_ends)
-  select m.user_id, least(w.access_ends, now())
-  from (select distinct d.user_id from sync_devices d join users u on u.id = d.user_id
-        where d.household_id = hid and d.status = 'active') m
-  cross join lateral kws_household_window(m.user_id) w
-  where w.access_starts <= now()
+  select c.user_id, c.ends
+  from (select m.user_id, kws_household_cover(m.user_id, now()) as ends
+        from (select distinct d.user_id from sync_devices d join users u on u.id = d.user_id
+              where d.household_id = hid and d.status = 'active') m) c
+  where c.ends is not null
   on conflict (user_id) do update set cover_ends = greatest(kws_cover_seen.cover_ends, excluded.cover_ends)
 $$;
 
@@ -81,8 +96,7 @@ language sql stable security definer set search_path = public, pg_temp set timez
              from users u join auth.users a on a.id = u.auth_subject where u.id = adult),
             (select ((c.cover_ends at time zone 'UTC') + interval '24 months') at time zone 'UTC'
              from kws_cover_seen c where c.user_id = adult),
-            (select ((max(w.access_ends) at time zone 'UTC') + interval '24 months') at time zone 'UTC'
-             from kws_household_window(adult) w where w.access_starts <= at)) end
+            ((kws_household_cover(adult, at) at time zone 'UTC') + interval '24 months') at time zone 'UTC') end
           from (select coalesce(kws_membership_due(adult), kws_inactive_due(adult, at)) as own) d)
   end
 $$;
@@ -114,6 +128,10 @@ begin
   perform kwe_erase_account(subject, receipt_hash, coalesce(terminal_proofs, '[]'::jsonb));
 end $$;
 
-revoke all on function kws_note_cover_in(uuid), kws_note_cover_of(uuid), kws_cover_device_trg(),
+-- On install, note the cover everyone has now. Cover lost before this file is applied cannot be known: apply it
+-- before household sharing is ever served (docs/launch/SUBSCRIPTIONS.md go-live checklist).
+select kws_note_cover_in(h.id) from sync_households h;
+
+revoke all on function kws_household_cover(uuid, timestamptz), kws_note_cover_in(uuid), kws_note_cover_of(uuid), kws_cover_device_trg(),
   kws_cover_subscription_trg(), kws_cover_payment_trg() from public, anon, authenticated, service_role;
 commit;
