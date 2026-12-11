@@ -137,15 +137,12 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   // The scoring model reads the whole message, for scams worded in ways no single rule catches.
   // The model reads words, so it needs words the engine read: not a link-only message (Codex review, 5ac8b95).
   const wordsRead = !textFailed;
-  // A deliberate calm rule (a plain small money ask, a family streaming or WiFi password, a work screen share, the
-  // writer's own payment, the genuine bank advice) is a decision, not a gap: the model can't overrule it to a warning.
-  // Each one counts only when every ask in the message is the calm kind, so a disclaimer or a WiFi password can't
-  // shelter a different request in the same message.
-  const places = [...signals, ...requests].map((item) => item.start);
-  const everydayCode = new RegExp(EVERYDAY_CODE.source, "i");
-  const calmRule = requests.length < found.length || safeCallback || onlyScamAdvice(text, links.length > 0, places)
-    || (!links.length && everydayCode.test(text) && everyAskIn(text, places, (sentence) => everydayCode.test(sentence)))
-    || writerOwnAction(text);
+  // A deliberate calm rule (a family streaming or WiFi password, a work screen share, the writer's own payment, the
+  // genuine bank advice or callback) is a decision, not a gap: the model can't overrule it to a warning. It counts
+  // only when every ask, sum and cue in the message is one of those, so an ordinary sentence can't shelter a
+  // different request in the same message (Codex review rounds on 5ac8b95 and 1959d85).
+  const calmRule = calmMessage(text, links, [...signals, ...requests].map((item) => item.start),
+    found.filter((request) => !requests.includes(request)).map((request) => [request.start, request.end] as const));
   if (options.model && wordsRead && verdict !== "check-first" && typeof text === "string" && text.length <= 16_000) {
     const score = scoreFeatures(options.model, featuresFor(text, { signals, links, requests }));
     // A bare ask (only the floor, or a plain money ask the rules calmed), or nothing found at all, needs the higher bar.
@@ -232,32 +229,28 @@ const FLOOR_ASK = /\b(?:pay|send|transfer|click|tap|press|call|(?:ring|phone|tex
 /** "Your bank will never ask you to move money": a warning about scams, not one. */
 const SCAM_ADVICE = /\b(?:will|would|do(?:es)?|shall) (?:never|not) (?:ask|call|text|email|message|contact)\b|\bnever (?:asks?|calls?|texts?) (?:you )?(?:to|for)\b/i;
 /**
- * The whole message is scam advice: no links, and every ask or sum sits in an advice sentence ("we will never
- * ask for your password") or the "if someone does, hang up and call 159" that follows one. A disclaimer tacked
- * onto a real request ("type your bank login. We will never ask for your password.") doesn't count.
+ * True when every ask, sum and cue in the message sits somewhere calm: a request the rules set aside, a family
+ * WiFi or streaming password, the genuine "call the number on the back of your card", scam advice ("we will never
+ * ask for your password", and the "if someone does, hang up and call 159" after it), or the writer's own payment
+ * ("I'm sending the £20 tonight"). A risky link, or any one ask elsewhere ("type your bank login"), ends it.
  */
-function onlyScamAdvice(input: string, hasLinks: boolean, found: number[]): boolean {
-  if (hasLinks || !SCAM_ADVICE.test(input)) return false;
-  return everyAskIn(input, found, (sentence) => SCAM_ADVICE.test(sentence) || /^\W*if (?:someone|anyone|they|it|you get|you're|you are)\b/i.test(sentence));
-}
-
-/** Every ask or sum (the floor's words plus what the rules found) sits in a sentence that passes the test. */
-function everyAskIn(input: string, found: number[], test: (sentence: string) => boolean): boolean {
+function calmMessage(input: string, links: LinkResult[], found: number[], filtered: (readonly [number, number])[]): boolean {
+  if (links.some((link) => link.level === "warning" || link.level === "check")) return false;
   const text = input.replace(/[‘’ʼ]/g, "'");
-  const places = [...[...text.matchAll(FLOOR_ASK)].map((match) => match.index ?? 0), ...found];
-  return places.every((at) => test(sentenceAround(text, at)));
+  const places = [...[...text.matchAll(FLOOR_ASK)].map((match) => match.index ?? 0), ...found, ...filtered.map(([start]) => start)];
+  const everydayCode = new RegExp(EVERYDAY_CODE.source, "i");
+  const advice = !links.length && SCAM_ADVICE.test(text);
+  return places.length > 0 && places.every((at) => {
+    const sentence = sentenceAround(text, at);
+    return filtered.some(([start, end]) => at >= start && at < end)
+      || (!links.length && everydayCode.test(sentence))
+      || SAFE_CALLBACK.test(sentence)
+      || (advice && (SCAM_ADVICE.test(sentence) || /^\W*if (?:someone|anyone|they|it|you get|you're|you are)\b/i.test(sentence)))
+      || skippedAsk(text, at) || (WRITER_PAYS.test(sentence) && !/\b(?:you|your|yours|u|ur)\b/i.test(sentence));
+  });
 }
 
 const WRITER_PAYS = /^\W*(?:i|we)(?:'m|'ll|'ve| am| will| can| have| just| already)* (?:send(?:ing)?|sent|pay(?:ing)?|paid|transfer(?:ring|red)?|put(?:ting)?)\b/i;
-function writerOwnAction(input: string): boolean {
-  const text = input.replace(/[‘’ʼ]/g, "'");
-  const matches = [...text.matchAll(FLOOR_ASK)];
-  return matches.length > 0 && matches.every((match) => {
-    const start = match.index ?? 0;
-    const sentence = sentenceAround(text, start);
-    return skippedAsk(text, start) || (WRITER_PAYS.test(sentence) && !/\b(?:you|your|yours|u|ur)\b/i.test(sentence));
-  });
-}
 
 function skippedAsk(text: string, start: number): boolean {
   // Only the same sentence counts ("i do. send the voucher" is not the writer sending), and only a prohibition a

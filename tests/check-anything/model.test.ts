@@ -84,3 +84,13 @@ describe("the scoring model: Codex review of 5ac8b95", () => {
     expect(run("Your bank will never ask you to move money to a safe account. If someone does, hang up and call 159.", always).verdict).not.toBe("check-first");
   });
 });
+
+describe("the scoring model: Codex review of 1959d85", () => {
+  const always: ScamModel = { version: "t", trainedOn: "t", weights: { bias: 50 }, thresholds: { none: 0.9, strict: 0.9, warn: 0.9, soft: 0.5 } };
+  it("a set-aside request can't shelter a different ask", () => {
+    const ask = "heating allowance accepted\nAmount: £205\nSecurity step: type the login you normally use for your bank\nContinue";
+    expect(run(`${ask}\nI'll transfer £500 tonight`, always).verdict).toBe("check-first");
+    expect(run("I'll transfer £500 tonight", always).verdict).not.toBe("check-first");
+    expect(run("If this wasn't you, call the number on the back of your card. Also send £300 to the new account today.", always).verdict).toBe("check-first");
+  });
+});
