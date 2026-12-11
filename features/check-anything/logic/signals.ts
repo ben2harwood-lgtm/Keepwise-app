@@ -21,6 +21,8 @@ export type SignalId =
   | "asks-for-images"
   | "image-threat"
   | "game-freebie"
+  // The trained scoring model (model/score.ts): the whole message reads like scams it learned from
+  | "reads-like-scam"
   // Stories that often come before an ask (check level)
   | "account-threat"
   | "too-good-to-be-true"

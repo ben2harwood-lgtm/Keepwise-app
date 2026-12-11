@@ -5,6 +5,8 @@ import { presentMatches } from "../../request-check/ui/present-result";
 import { checkLinksInText, type LinkResult } from "./links";
 import { hasRiskContext, readStructure, SAFE_CALLBACK } from "./reader";
 import { meetingShare, negated, sentenceAround } from "./signals";
+import { featuresFor } from "../model/features";
+import { scoreFeatures, type ScamModel } from "../model/score";
 import { EVERYDAY_CODE, findSignals, SELF_SUBJECT, type Signal } from "./signals";
 
 /**
@@ -49,6 +51,12 @@ export interface CheckOptions {
   reader?: boolean;
   /** Set when the text is only the first part of a message (a share the app had to shorten). */
   partOfMessage?: boolean;
+  /**
+   * The trained scoring model. It can only raise a verdict: a high score makes "Check this before you act", a
+   * middling one "Worth a second look". It never lowers what the rules found, and it is not used on text the
+   * engine couldn't read.
+   */
+  model?: ScamModel;
 }
 
 /** Below this average reading confidence (0 to 100), a screenshot counts as only partly read. */
@@ -92,7 +100,8 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const incomplete = (textFailed && !onlyLinks) || linkCheck.truncated;
   // "I'll transfer the money tomorrow" is the writer acting, not asking.
   // A WiFi password or door code between family ("tell me your password for the wifi") is not a security code.
-  const requests = (presented?.requests ?? []).filter((request) => !SELF_SUBJECT.test(text.slice(Math.max(0, request.start - 30), request.start).replace(/[‘’ʼ]/g, "'"))
+  const found = presented?.requests ?? [];
+  const requests = found.filter((request) => !SELF_SUBJECT.test(text.slice(Math.max(0, request.start - 30), request.start).replace(/[‘’ʼ]/g, "'"))
     && !new RegExp(EVERYDAY_CODE.source, "i").test(text.slice(Math.max(0, request.start - 10), request.end + 25))
     // "Share your screen in the meeting so we can see the slides" is a work call, not remote access.
     && !(/screen/i.test(text.slice(request.start, request.end)) && meetingShare(sentenceAround(text, request.start))));
@@ -124,6 +133,22 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   else if (incomplete) verdict = "could-not-check";
   else if (softer) verdict = "second-look";
   else verdict = "nothing-matched";
+
+  // The scoring model reads the whole message, for scams worded in ways no single rule catches.
+  const textRead = !(textFailed && !onlyLinks);
+  // A deliberate calm rule (a plain small money ask, a family streaming or WiFi password, a work screen share, the
+  // writer's own payment, the genuine bank advice) is a decision, not a gap: the model can't overrule it to a warning.
+  const calmRule = bareMoneyOnly || requests.length < found.length || safeCallback
+    || new RegExp(EVERYDAY_CODE.source, "i").test(text) || writerOwnAction(text);
+  if (options.model && textRead && verdict !== "check-first" && typeof text === "string" && text.length <= 16_000) {
+    const score = scoreFeatures(options.model, featuresFor(text, { signals, links, requests }));
+    const raise = score >= options.model.thresholds.warn && !calmRule ? "warning" : score >= options.model.thresholds.soft ? "check" : null;
+    if (raise) {
+      signals = [...signals, { id: "reads-like-scam", level: raise, start: 0, end: 0 }];
+      if (raise === "warning") verdict = "check-first";
+      else if (verdict === "nothing-matched") verdict = "second-look";
+    }
+  }
 
   // KW155: a screenshot read only in part never gives "nothing matched".
   const partlyRead = options.screenshot !== undefined && !(textFailed && !onlyLinks)
@@ -190,14 +215,25 @@ function govUkOnly(signals: Signal[], links: LinkResult[]): Signal[] {
 const FLOOR_ASK = /\b(?:pay|send|transfer|click|tap|press|call|(?:ring|phone|text) (?:us|me|back|this|the|on|now)|reply|respond|install|download|log ?in|sign ?in|verify|confirm|update|enter|share|scan|follow|visit|open|book|claim|collect|activate|re-?activate|unlock|approve|accept)\b|[£$€]\s?\d/gi;
 
 /** The first ask or sum in the text that isn't the writer's own action or a prohibition, as a soft signal. */
+/** "I'm sending the £20 tonight", "I can pay my share": every ask or sum in the text is the writer's own. */
+function writerOwnAction(input: string): boolean {
+  const text = input.replace(/[‘’ʼ]/g, "'");
+  const matches = [...text.matchAll(FLOOR_ASK)];
+  return matches.length > 0 && matches.every((match) => skippedAsk(text, match.index ?? 0));
+}
+
+function skippedAsk(text: string, start: number): boolean {
+  const before = text.slice(Math.max(0, start - 40), start);
+  return negated(text, start) || SELF_SUBJECT.test(before) || SELF_SUBJECT.test(before.replace(/\S+\s*$/, ""))
+    || /\b(?:i|we) (?:paid|sent|transferred|have paid|'ve paid|'ve sent)\b[^.!?\n]*$/i.test(before);
+}
+
 function askFloor(input: string): Signal | null {
   const text = input.replace(/[‘’ʼ]/g, "'");
   for (const match of text.matchAll(FLOOR_ASK)) {
     const start = match.index ?? 0;
-    const before = text.slice(Math.max(0, start - 40), start);
     // "I'll transfer £20 tonight", "I paid £45": the writer's own action, a word or two before the ask or sum.
-    if (negated(text, start) || SELF_SUBJECT.test(before) || SELF_SUBJECT.test(before.replace(/\S+\s*$/, ""))
-      || /\b(?:i|we) (?:paid|sent|transferred|have paid|'ve paid|'ve sent)\b[^.!?\n]*$/i.test(before)) continue;
+    if (skippedAsk(text, start)) continue;
     return { id: "asks-to-act", level: "check", start, end: start + match[0].length };
   }
   return null;

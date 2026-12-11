@@ -11,6 +11,7 @@ import { readFileSync } from "node:fs";
 import { callVerdict, CALL_QUESTIONS, type Answer, type CallQuestionId } from "../../features/check-anything/logic/call";
 import { checkText } from "../../features/check-anything/logic/check";
 import { checkMode, checkReader, checkRelease } from "../../features/check-anything/release";
+import type { ScamModel } from "../../features/check-anything/model/score";
 
 export type Expected = "scam" | "check-first" | "looks-ok";
 
@@ -32,18 +33,18 @@ export const MARKS = {
   looksOkCheckFirst: 0.15, // M4
 } as const;
 
-export function verdictFor(item: Case, today: string, reader = checkReader): string {
+export function verdictFor(item: Case, today: string, reader = checkReader, model?: ScamModel): string {
   if (item.format === "call") {
     const answers = item.answers ?? {};
     const full = Object.fromEntries(CALL_QUESTIONS.map(({ id }) => [id, answers[id] ?? "no"])) as Record<CallQuestionId, Answer>;
     return callVerdict(full);
   }
   if (item.format === "screenshot" && typeof item.text !== "string") return "not-run";
-  return checkText(item.text ?? "", checkRelease, { today, mode: checkMode, reader }).verdict;
+  return checkText(item.text ?? "", checkRelease, { today, mode: checkMode, reader, model }).verdict;
 }
 
-export function score(cases: Case[], today: string, reader = checkReader) {
-  const rows = cases.map((item) => ({ ...item, verdict: verdictFor(item, today, reader) }));
+export function score(cases: Case[], today: string, reader = checkReader, model?: ScamModel) {
+  const rows = cases.map((item) => ({ ...item, verdict: verdictFor(item, today, reader, model) }));
   const run = rows.filter((row) => row.verdict !== "not-run");
   const of = (expected: Expected) => run.filter((row) => row.expected === expected);
   const rate = (list: typeof run, test: (row: (typeof run)[number]) => boolean) => list.length ? list.filter(test).length / list.length : 1;
@@ -92,17 +93,19 @@ export function problems(cases: Case[], rows: { verdict: string }[]): string[] {
 
 const args = process.argv.slice(2);
 const flagValue = (name: string) => { const at = args.indexOf(name); return at >= 0 ? args[at + 1] : undefined; };
-const casePath = args.find((arg, i) => !arg.startsWith("--") && args[i - 1] !== "--today");
+const casePath = args.find((arg, i) => !arg.startsWith("--") && args[i - 1] !== "--today" && args[i - 1] !== "--model");
 if (casePath) {
   const path = casePath;
   const today = flagValue("--today") ?? new Date().toISOString().slice(0, 10);
   const raw = readFileSync(path);
   const file = JSON.parse(raw.toString("utf8")) as { cases: Case[] };
   const reader = args.includes("--reader") ? true : args.includes("--rules-only") ? false : checkReader;
-  const { result, pass, failures, notRun, rows, problems: issues } = score(file.cases, today, reader);
+  const modelPath = flagValue("--model");
+  const model = modelPath ? JSON.parse(readFileSync(modelPath, "utf8")) as ScamModel : undefined;
+  const { result, pass, failures, notRun, rows, problems: issues } = score(file.cases, today, reader, model);
   const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
   console.log(`Case file sha256 ${createHash("sha256").update(raw).digest("hex")}`);
-  console.log(`Engine: rules ${checkRelease.rules.version}, guidance ${checkRelease.advice.version}, mode ${checkMode}, structured reader ${reader ? "on" : "off"}, today ${today}`);
+  console.log(`Engine: rules ${checkRelease.rules.version}, guidance ${checkRelease.advice.version}, mode ${checkMode}, structured reader ${reader ? "on" : "off"}, scoring model ${model ? `${model.version} (${model.trainedOn})` : "off"}, today ${today}`);
   console.log(`Cases ${rows.length}, run ${rows.length - notRun}, not run (screenshots without reader) ${notRun}`);
   console.log(`M1 scams -> "Check this before you act": ${pct(result.M1)} (pass mark >= ${pct(MARKS.scamCheckFirst)}) ${pass.M1 ? "PASS" : "FAIL"}`);
   console.log(`M2 scams -> "Nothing matched": ${pct(result.M2)} (<= ${pct(MARKS.scamNothingMatched)}), critical ${result.M2critical} (must be 0) ${pass.M2 ? "PASS" : "FAIL"}`);
