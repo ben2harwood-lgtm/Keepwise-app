@@ -79,6 +79,8 @@ public class ShareImageTest {
         assertTrue(ShareImage.isCheckerPage("https://keepwise.uk/library/check", SITE, false));
         assertFalse(ShareImage.isCheckerPage("https://keepwise.uk/library/check", SITE, true));
         assertFalse(ShareImage.isCheckerPage("https://keepwise.uk/sign-in#share-image", SITE, true));
+        assertFalse(ShareImage.isCheckerPage("https://user@keepwise.uk/library/check#share-image", SITE, true));
+        assertNull(ShareImage.origin("https://user@keepwise.uk"));
         assertFalse(ShareImage.isCheckerPage("http://keepwise.uk/library/check#share-image", SITE, true));
         assertFalse(ShareImage.isCheckerPage("https://evil.example/library/check#share-image", SITE, true));
         assertFalse(ShareImage.isCheckerPage("https://keepwise.uk.evil.example/library/check#share-image", SITE, true));

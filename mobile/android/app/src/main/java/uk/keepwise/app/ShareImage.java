@@ -51,7 +51,8 @@ final class ShareImage {
         try {
             URI uri = new URI(site);
             String host = uri.getHost();
-            if (!"https".equalsIgnoreCase(uri.getScheme()) || host == null || uri.getPort() != -1) return null;
+            if (!"https".equalsIgnoreCase(uri.getScheme()) || host == null || uri.getPort() != -1
+                || uri.getRawUserInfo() != null) return null;
             host = host.toLowerCase(Locale.ROOT);
             return HOST.matcher(host).matches() ? "https://" + host : null;
         } catch (Exception e) {
@@ -68,7 +69,8 @@ final class ShareImage {
         if (url == null || expected == null) return false;
         try {
             URI uri = new URI(url);
-            if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null || uri.getPort() != -1) return false;
+            if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null || uri.getPort() != -1
+                || uri.getRawUserInfo() != null) return false;
             if (!expected.equals("https://" + uri.getHost().toLowerCase(Locale.ROOT))) return false;
             if (!CHECK_PATH.equals(uri.getRawPath())) return false;
             return !needFragment || FRAGMENT.equals(uri.getRawFragment());

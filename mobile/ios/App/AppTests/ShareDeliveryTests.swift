@@ -54,7 +54,7 @@ final class ShareDeliveryTests: XCTestCase {
     func testAnyOtherPageDropsIt() {
         for other in ["https://keepwise.uk/library/check", "https://keepwise.uk/", "https://evil.example/library/check#share-image",
                       "http://keepwise.uk/library/check#share-image", "https://keepwise.uk:8443/library/check#share-image",
-                      "https://keepwise.uk/library/check/x#share-image"] {
+                      "https://keepwise.uk/library/check/x#share-image", "https://user@keepwise.uk/library/check#share-image"] {
             var d = waiting()
             XCTAssertEqual(d.pageFinished(url: URL(string: other), site: site, newestRequest: "r1", now: at(1)), .dropped, other)
             XCTAssertFalse(d.isWaiting)

@@ -89,6 +89,7 @@ final class SharedInboxTests: XCTestCase {
     }
 
     func testUntaggedPictureIsUnusable() throws {
+        _ = try XCTUnwrap(ShareStore.directory)  // makes the temporary folder
         FileManager.default.createFile(atPath: dir.appendingPathComponent("share-image.jpg").path, contents: Data([0xFF, 0xD8]))
         guard case .unusable? = SharedImageInbox.take() else { return XCTFail("expected unusable") }
     }

@@ -282,7 +282,7 @@ enum CheckerPage {
 
     /// "https://host" for the site the app was built for, or nil if it isn't a plain https origin.
     static func origin(_ site: String) -> String? {
-        guard let url = URL(string: site), url.scheme?.lowercased() == "https", url.port == nil,
+        guard let url = URL(string: site), url.scheme?.lowercased() == "https", url.port == nil, url.user == nil, url.password == nil,
               let host = url.host?.lowercased(), !host.isEmpty,
               host.allSatisfy({ ("a"..."z").contains($0) || ("0"..."9").contains($0) || $0 == "." || $0 == "-" }) else { return nil }
         return "https://" + host
@@ -290,6 +290,7 @@ enum CheckerPage {
 
     static func matches(_ url: URL?, site: String, needFragment: Bool) -> Bool {
         guard let url, let expected = origin(site), url.scheme?.lowercased() == "https", url.port == nil,
+              url.user == nil, url.password == nil,
               let host = url.host?.lowercased(), "https://" + host == expected,
               let parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
               parts.percentEncodedPath == path else { return false }
