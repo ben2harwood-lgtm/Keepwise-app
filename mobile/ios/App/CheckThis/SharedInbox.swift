@@ -203,10 +203,10 @@ enum SharedImageInbox {
     }
 
     /// Saves the picture for the app; false if it couldn't be saved. Replaces any text still waiting.
-    @discardableResult
     /// The saved file starts with the request id that produced it, so the app can tell whose picture it is.
     private static let header = "KWREQ1:"
 
+    @discardableResult
     static func put(_ jpeg: Data, request: String) -> Bool {
         guard !jpeg.isEmpty, jpeg.count <= maxBytes, var url = fileURL,
               let tag = (header + request + "\n").data(using: .utf8) else { return false }
