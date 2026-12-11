@@ -4,7 +4,7 @@ import type { RequestCheckRelease } from "../../request-check/ui/release";
 import { presentMatches } from "../../request-check/ui/present-result";
 import { checkLinksInText, type LinkResult } from "./links";
 import { hasRiskContext, readStructure, SAFE_CALLBACK } from "./reader";
-import { meetingShare, sentenceAround } from "./signals";
+import { meetingShare, negated, sentenceAround } from "./signals";
 import { EVERYDAY_CODE, findSignals, SELF_SUBJECT, type Signal } from "./signals";
 
 /**
@@ -69,7 +69,7 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
     ? mergeSignals(findSignals(text), options.reader ? readStructure(text) : [])
     : [];
   const publicOnly = govUkOnly(merged, linkCheck.links);
-  const signals = weighBareMoneyAsk(text, publicOnly, linkCheck.links);
+  let signals = weighBareMoneyAsk(text, publicOnly, linkCheck.links);
   // The money ask was the only thing in the message, and it was a plain one.
   const bareMoneyOnly = signals !== publicOnly;
 
@@ -96,7 +96,11 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const softKinds = new Set(signals
     .filter((signal) => signal.level === "check" && signal.id !== "asks-to-act" && !(safeCallback && signal.id === "payment-alert"))
     .map((signal) => signal.id));
-  const softer = links.some((link) => link.level === "check") || signals.length > 0;
+  // The safety floor: a message that asks for anything (pay, click, call back, reply, sign in…), mentions a sum
+  // or links to a site we can't vouch for is never "nothing matched". It is at most "worth a second look".
+  const floor = signals.length ? null : askFloor(text);
+  if (floor) signals = [...signals, floor];
+  const softer = links.some((link) => link.level === "check" || link.level === "unknown") || signals.length > 0;
   const combined = softKinds.size + (links.some((link) => link.level === "check") ? 1 : 0) >= 2;
 
   let verdict: Verdict;
@@ -165,4 +169,20 @@ const PUBLIC_SUFFIX = /(?:^|\.)(?:gov\.uk|nhs\.uk|police\.uk|parliament\.uk|mod\
 function govUkOnly(signals: Signal[], links: LinkResult[]): Signal[] {
   if (!links.length || !links.every((link) => link.host && PUBLIC_SUFFIX.test(link.host) && link.level !== "warning")) return signals;
   return signals.map((signal) => (signal.id === "asks-to-log-in-or-pay-by-link" ? { ...signal, level: "check" } : signal));
+}
+
+const FLOOR_ASK = /\b(?:pay|send|transfer|click|tap|press|call|(?:ring|phone|text) (?:us|me|back|this|the|on|now)|reply|respond|install|download|log ?in|sign ?in|verify|confirm|update|enter|share|scan|follow|visit|open|book|claim|collect|activate|re-?activate|unlock|approve|accept)\b|[£$€]\s?\d/gi;
+
+/** The first ask or sum in the text that isn't the writer's own action or a prohibition, as a soft signal. */
+function askFloor(input: string): Signal | null {
+  const text = input.replace(/[‘’ʼ]/g, "'");
+  for (const match of text.matchAll(FLOOR_ASK)) {
+    const start = match.index ?? 0;
+    const before = text.slice(Math.max(0, start - 40), start);
+    // "I'll transfer £20 tonight", "I paid £45": the writer's own action, a word or two before the ask or sum.
+    if (negated(text, start) || SELF_SUBJECT.test(before) || SELF_SUBJECT.test(before.replace(/\S+\s*$/, ""))
+      || /\b(?:i|we) (?:paid|sent|transferred|have paid|'ve paid|'ve sent)\b[^.!?\n]*$/i.test(before)) continue;
+    return { id: "asks-to-act", level: "check", start, end: start + match[0].length };
+  }
+  return null;
 }

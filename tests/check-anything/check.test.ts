@@ -298,3 +298,17 @@ describe("Codex review 11 Dec", () => {
     expect(run("I’ll transfer £500 tonight", reader).verdict).not.toBe("check-first");
   });
 });
+
+describe("safety floor (after sealed v3)", () => {
+  const run = (text: string, reader: boolean) => checkText(text, checkRelease, { today: "2026-12-11", mode: "preview", reader }).verdict;
+  it.each([true, false])("a message that asks for something, names a sum or links elsewhere is never 'nothing matched' (reader %s)", (reader) => {
+    for (const text of ["Please call us about your account.", "Reply YES to confirm.", "There is £3.20 to pay.", "See https://unknown-site.example/info"]) {
+      expect(run(text, reader)).not.toBe("nothing-matched");
+    }
+  });
+  it.each([true, false])("the writer's own actions, prohibitions and plain news stay 'nothing matched' (reader %s)", (reader) => {
+    for (const text of ["I'll transfer £20 tonight", "I paid £45 for the tickets", "Never share your code with anyone.", "Your library books are due back on Friday"]) {
+      expect(run(text, reader)).toBe("nothing-matched");
+    }
+  });
+});
