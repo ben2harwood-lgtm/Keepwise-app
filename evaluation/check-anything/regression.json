@@ -559,8 +559,8 @@
    "expect": "calm",
    "source": "neon-r4",
    "verdict": {
-    "reader": "second-look",
-    "rules": "second-look"
+    "reader": "nothing-matched",
+    "rules": "nothing-matched"
    }
   },
   {

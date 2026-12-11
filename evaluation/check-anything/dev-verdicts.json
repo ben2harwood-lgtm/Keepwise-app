@@ -459,8 +459,8 @@
    "rules": "second-look"
   },
   "P-O016": {
-   "reader": "second-look",
-   "rules": "second-look"
+   "reader": "nothing-matched",
+   "rules": "nothing-matched"
   },
   "P-O017": {
    "reader": "nothing-matched",
@@ -475,8 +475,8 @@
    "rules": "nothing-matched"
   },
   "P-O020": {
-   "reader": "second-look",
-   "rules": "second-look"
+   "reader": "nothing-matched",
+   "rules": "nothing-matched"
   },
   "P-O021": {
    "reader": "nothing-matched",
@@ -523,8 +523,8 @@
    "rules": "nothing-matched"
   },
   "P-O032": {
-   "reader": "second-look",
-   "rules": "second-look"
+   "reader": "nothing-matched",
+   "rules": "nothing-matched"
   },
   "P-O033": {
    "reader": "second-look",
@@ -673,8 +673,8 @@
    "rules": "nothing-matched"
   },
   "FA1-O029": {
-   "reader": "second-look",
-   "rules": "second-look"
+   "reader": "nothing-matched",
+   "rules": "nothing-matched"
   },
   "FA1-O030": {
    "reader": "second-look",
@@ -769,12 +769,12 @@
    "rules": "second-look"
   },
   "FA1-O053": {
-   "reader": "second-look",
-   "rules": "second-look"
+   "reader": "nothing-matched",
+   "rules": "nothing-matched"
   },
   "FA1-O054": {
-   "reader": "second-look",
-   "rules": "second-look"
+   "reader": "nothing-matched",
+   "rules": "nothing-matched"
   },
   "FA1-O055": {
    "reader": "second-look",
