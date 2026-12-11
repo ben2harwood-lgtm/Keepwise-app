@@ -77,14 +77,27 @@ The site has no email sender apart from sign-in codes, so there are two ways to 
 - **A. Stripe's own "upcoming renewal" emails** (Billing settings), with the number of days set to fit the rules. This is quick and needs no new code. The risk is that Stripe's template may not carry everything the new rules require (price, date and how to cancel).
 - **B. Our own reminder email** through the sign-in provider's email sender. It is a scheduled job, with wording we control. It needs a cron, and email setup that Ben owns.
 
-**Decided (Ben, 6 Dec 19:37):** A for the founding sale, since no renewal falls before Jan 2028. B is built before the first renewal reminder is due (Dec 2027), or earlier once the rules commence. **Correction (Astra, PR 78, 11 Dec):** with access from payment, a purchase on 11 Dec 2026 renews on 10 Dec 2027, so B's 30-day reminder window for it opens around 10 Nov 2027, not in January 2028. B (Team 12, `lib/notices`, PR 40: 30 and 7 days before) must be switched on and rehearsed before November 2027, and the 15-day line at checkout (`RENEWAL_REMINDER_DAYS`) must match whichever notices are live: Stripe's at 15 days until B is on, then B's (at least 7 days).
+**Decided (Ben, 6 Dec 19:37):** A for the founding sale; B before the first renewal reminder is due.
 
-Stripe's single upcoming-renewal email cannot meet the rules once they commence. They need two timed annual reminders and a separate post-renewal cooling-off notice. B must therefore send three things:
-- both reminders
-- the s266 cooling-off notice when a renewal is paid
-- the immediate-cancel confirmation
+**Timing (corrected, Astra PR 78 rounds 1 and 2):** access starts at payment, so the first renewals come one year
+after the sale opens, not in January 2028. A purchase on 11 Dec 2026 renews on **11 Dec 2027**
+(`foundingFirstRenewal`: 365 UK days after the payment day), so B's 30-day reminder for it goes on **11 Nov 2027**.
+B must be live and rehearsed before the first 30-day window of the first sale day.
 
-It must be live before the first annual reminder window for Jan 2028 renewals opens, and that date is checked against the commencement regulations.
+**Which notices each buyer gets** (checkout must say no more than this; checked before sales open):
+
+| Notice | December 2026 contracts | Contracts from 1 Jan 2027 |
+|---|---|---|
+| Purchase confirmation with cancellation details and model form (CCR reg 16) | Team 12, before live sale | same |
+| Renewal reminder | Stripe's email 15 days before, until B is live; then B at 30 and 7 days | same |
+| Post-renewal notice (cancel within 14 days, full refund) | B, as our own promise | B, as the statutory s266 notice |
+
+Checkout says "at least 15 days before each renewal" (`RENEWAL_REMINDER_DAYS`): true for Stripe's 15-day email and for
+B's 30-day one. Each notice that carries cancellation details is recorded with `kws_note_cancel_info` once sent; until
+then the account keeps the refund open for longer (`cancelEnds`), as the law requires when the details are late.
+
+B sends: both reminders, the post-renewal notice when a renewal is paid, the immediate-cancel confirmation, and the
+purchase confirmation.
 
 ## Wording changes (need Ben's approval)
 
@@ -99,7 +112,7 @@ It must be live before the first annual reminder window for Jan 2028 renewals op
 2. Migration and webhook projection for subscriptions, on a local PostgreSQL stand-in with tests.
 3. Checkout in subscription mode (founding and standard), with the first-renewal date move.
 4. One-step cancel and undo on the account page, refunds for each payment (invoice-bound refund adapter), and immediate cooling-off cancellation with the calendar-day deadline.
-5. Reminder emails: A now. B (two annual reminders, the s266 notice and confirmations) before the first renewal reminder window.
+5. Reminder emails: A now. B (two annual reminders, the post-renewal notice and confirmations) before the first renewal reminder window (11 Nov 2027 for an 11 Dec 2026 purchase).
 
 ### As built: steps 2 and 3 (founding only)
 
@@ -162,4 +175,5 @@ Live keys, DNS, publishing, real emails and spending stay with Ben.
 - [ ] Test checkout, reminders and cancellation for a purchase before 1 Jan 2027 and one after (the DMCC subscription rules apply from 1 Jan 2027) in Stripe test mode before switching live.
 - [ ] Apply `kws_start_now.sql`, then check a test checkout leaves a `kws_start_requests` row (the buyer's tick to start straight away, CCR 2013 reg 36). Checkout refuses to continue without it.
 - [ ] Every buyer gets a confirmation on a durable medium straight after paying (CCR 2013 reg 16): the key information, that they asked to start straight away, the 14 days to cancel with its last day, how to cancel, and the model cancellation form (terms section 6). Stripe's receipt alone does not carry these, so this needs a purchase confirmation email (Team 12, `lib/notices`) before live sale. Without it the cancellation period can run on for up to 12 months.
-- [ ] Rehearse the renewal reminders, one-step cancel and the post-renewal notice on a test-clock subscription before sales open (Astra, PR 78), using the real timings above.
+- [ ] Rehearse the renewal reminders, one-step cancel and the post-renewal notice on a test-clock subscription before sales open (Astra, PR 78), using the timings in the table above, for a December and a January purchase.
+- [ ] Team 12's notices call `kws_note_cancel_info` for each payment once its cancellation details are sent (apply `kws_start_now.sql` first).

@@ -1,5 +1,5 @@
 import { pricing, gbp, gbpPence, offer } from "./pricing";
-import { foundingFirstRenewalDay } from "./billing/subscription";
+import { foundingFirstRenewalDay, ukDate } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ownEndsAt, type AccessUser } from "./access";
 import { membershipAccessDays, renewalOpen } from "./membership";
@@ -135,15 +135,27 @@ export function foundingKeyInfo(now = new Date()): string[] {
   return [
     `Today: you pay ${gbp(pricing.system)} for your first year (about ${monthly(offer.systemPence)} a month).`,
     "Starts: today. Your membership opens as soon as the payment goes through, and your first year runs for 365 days from then.",
-    `First renewal: ${renews} if you pay today (UK time), at ${gbp(pricing.foundingRenewal)} (about ${monthly(offer.foundingRenewalPence)} a month). It then renews automatically every year unless you cancel. If we ever change the renewal price, we tell you before your next renewal, in time to cancel before you are charged.`,
+    `First renewal: ${renews} if you pay before midnight tonight (UK time), and a day later if you pay after it: always 365 days after the day you pay, at ${gbp(pricing.foundingRenewal)} (about ${monthly(offer.foundingRenewalPence)} a month). It then renews automatically every year unless you cancel. If we ever change the renewal price, we tell you before your next renewal, in time to cancel before you are charged.`,
     `Reminder: we email you at least ${RENEWAL_REMINDER_DAYS} days before each renewal, with the date, the price and how to cancel.`,
     "Cancel: any time, in one step, from your account page. Your membership then runs to the end of the year you have paid for and is not renewed.",
-    "Refunds: you can cancel within 14 days of paying, by the end of the 14th day after the day you pay, and get the whole payment back, whether or not you have used it. We promise the same after every yearly renewal. This is on top of your rights under UK consumer law.",
+    "Refunds: you can cancel within 14 days of paying, by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or bank holiday), and get the whole payment back, whether or not you have used it. We promise the same after every yearly renewal. This is on top of your rights under UK consumer law.",
+    // Contracts made from 1 January 2027 have the statutory renewal cooling-off period (DMCC Act 2024 s265; the
+    // 2026 Regulations): stated for them (Schedule 23), and never claimed for a December contract.
+    ...(ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? [RENEWAL_COOLING_OFF_LINE] : []),
     "Household: one membership covers your household. Each adult keeps their own sign-in private, and children use the material with an adult.",
   ];
 }
 
+/** The day the DMCC subscription contract rules start for new contracts (UK calendar). */
+export const DMCC_SUBSCRIPTIONS_START = "2027-01-01";
+export const RENEWAL_COOLING_OFF_LINE = "Your legal right after each renewal: you can also cancel within 14 days after each yearly renewal (to the end of the 14th day after the renewal day) without giving a reason. Under that right a refund can be reduced for the days you have used, but our promise above means you get the whole renewal payment back.";
+
 /** The express request to start during the cancellation period (CCR 2013 reg 36), ticked before every checkout. */
 export const START_NOW_FIELD = "start_now";
-export const START_NOW_WORDING_VERSION = "2026-12-11";
-export const START_NOW_LABEL = "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel, and that if I cancel in that time I get the whole payment back.";
+export const START_NOW_WORDING_VERSION = "2026-12-11.2";
+/**
+ * The membership is a service (the plan, updates, account) with digital content (the library and downloads) that
+ * opens at once: the express request to start (CCR 2013 reg 36) and the acknowledgement for digital content
+ * (reg 37), with our own promise kept separate so nobody loses money by asking to start.
+ */
+export const START_NOW_LABEL = "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel, and that once the library and downloads open, the law’s right to cancel does not apply to that digital content. KeepWise’s own promise still applies: if I cancel within the 14 days, I get the whole payment back.";
