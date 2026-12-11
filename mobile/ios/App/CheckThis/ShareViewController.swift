@@ -102,7 +102,7 @@ final class ShareViewController: UIViewController {
                     if let jpeg { return jpeg }
                 } else if let data = loaded as? Data, let jpeg = SharedImageInbox.shrink(data: data) {
                     return jpeg
-                } else if let image = loaded as? UIImage, let jpeg = Self.shrink(image) {
+                } else if let image = loaded as? UIImage, let jpeg = SharedImageInbox.shrink(image: image) {
                     return jpeg
                 }
             }
@@ -117,24 +117,6 @@ final class ShareViewController: UIViewController {
                 done.resume(returning: url.flatMap { SharedImageInbox.shrink(url: $0) })
             }
         }
-    }
-
-    /// Some apps (the screenshot editor) hand over a UIImage. Draw it straight to the small size, which also turns
-    /// it upright, instead of re-encoding the full picture. Sized in pixels (points × scale), so a Retina
-    /// screenshot keeps its small text for the checker's OCR.
-    private static func shrink(_ image: UIImage) -> Data? {
-        let size = CGSize(width: image.size.width * image.scale, height: image.size.height * image.scale)
-        let longest = max(size.width, size.height)
-        guard longest > 0 else { return nil }
-        let scale = min(1, SharedImageInbox.maxSide / longest)
-        let target = CGSize(width: max(1, (size.width * scale).rounded()), height: max(1, (size.height * scale).rounded()))
-        let format = UIGraphicsImageRendererFormat.default()
-        format.scale = 1
-        let drawn = UIGraphicsImageRenderer(size: target, format: format).image { _ in
-            image.draw(in: CGRect(origin: .zero, size: target))  // renderer scale is 1, so points here are pixels
-        }
-        guard let cgImage = drawn.cgImage else { return nil }
-        return SharedImageInbox.encode(cgImage)
     }
 
     /// Plain text first, then a web link.

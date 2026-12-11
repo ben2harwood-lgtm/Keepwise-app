@@ -1,6 +1,24 @@
 import Foundation
 import ImageIO
 import CoreGraphics
+import UIKit
+
+/// Where shares wait between the extension and the app: the app group's Caches folder.
+enum ShareStore {
+    /// Tests point this at a temporary folder (an unsigned test build has no app group).
+    static var directoryOverride: URL?
+
+    static var directory: URL? {
+        if let directoryOverride {
+            try? FileManager.default.createDirectory(at: directoryOverride, withIntermediateDirectories: true)
+            return directoryOverride
+        }
+        guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SharedInbox.group) else { return nil }
+        let caches = container.appendingPathComponent("Library/Caches", isDirectory: true)
+        try? FileManager.default.createDirectory(at: caches, withIntermediateDirectories: true)
+        return caches
+    }
+}
 
 /// The hand-over point between the share extension and the app. Built into both targets.
 /// One small file in the app group's Caches folder: capped at 4,000 UTF-16 units before it is written,
@@ -11,12 +29,7 @@ enum SharedInbox {
     static let maxShare = 4000
     static let maxAge: TimeInterval = 10 * 60
 
-    private static var fileURL: URL? {
-        guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) else { return nil }
-        let caches = container.appendingPathComponent("Library/Caches", isDirectory: true)
-        try? FileManager.default.createDirectory(at: caches, withIntermediateDirectories: true)
-        return caches.appendingPathComponent("share-inbox.json")
-    }
+    private static var fileURL: URL? { ShareStore.directory?.appendingPathComponent("share-inbox.json") }
 
     /// True when the text is longer than the agreed length, so the checker is told it was cut.
     static func isCut(_ text: String) -> Bool {
@@ -114,12 +127,7 @@ enum SharedInbox {
 /// only while it is still the newest; the app cancels any picture it is still waiting to deliver whenever a newer
 /// request has started, even one that then failed. So a failed share can never let an earlier picture through.
 enum ShareRequest {
-    private static var fileURL: URL? {
-        guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SharedInbox.group) else { return nil }
-        let caches = container.appendingPathComponent("Library/Caches", isDirectory: true)
-        try? FileManager.default.createDirectory(at: caches, withIntermediateDirectories: true)
-        return caches.appendingPathComponent("share-request")
-    }
+    private static var fileURL: URL? { ShareStore.directory?.appendingPathComponent("share-request") }
 
     /// Starts a new request and returns its id. Holds no shared content: an id and a time only.
     static func begin() -> String {
@@ -161,14 +169,7 @@ enum SharedImageInbox {
     static let maxAge: TimeInterval = 2 * 60
     private static let name = "share-image.jpg"
 
-    private static var caches: URL? {
-        guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SharedInbox.group) else { return nil }
-        let caches = container.appendingPathComponent("Library/Caches", isDirectory: true)
-        try? FileManager.default.createDirectory(at: caches, withIntermediateDirectories: true)
-        return caches
-    }
-
-    private static var fileURL: URL? { caches?.appendingPathComponent(name) }
+    private static var fileURL: URL? { ShareStore.directory?.appendingPathComponent(name) }
 
     /// Reads only what the thumbnail needs and never caches the full decoded image, so big photos fit in the
     /// extension's memory. Turns camera photos upright (EXIF orientation).
@@ -191,6 +192,24 @@ enum SharedImageInbox {
     static func shrink(data: Data) -> Data? {
         guard let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary) else { return nil }
         return shrink(source)
+    }
+
+    /// Some apps (the screenshot editor) hand over a UIImage. Draw it straight to the small size, which also turns
+    /// it upright, instead of re-encoding the full picture. Sized in pixels (points × scale), so a Retina
+    /// screenshot keeps its small text for the checker's OCR.
+    static func shrink(image: UIImage) -> Data? {
+        let size = CGSize(width: image.size.width * image.scale, height: image.size.height * image.scale)
+        let longest = max(size.width, size.height)
+        guard longest > 0 else { return nil }
+        let scale = min(1, maxSide / longest)
+        let target = CGSize(width: max(1, (size.width * scale).rounded()), height: max(1, (size.height * scale).rounded()))
+        let format = UIGraphicsImageRendererFormat.default()
+        format.scale = 1
+        let drawn = UIGraphicsImageRenderer(size: target, format: format).image { _ in
+            image.draw(in: CGRect(origin: .zero, size: target))  // renderer scale is 1, so points here are pixels
+        }
+        guard let cgImage = drawn.cgImage else { return nil }
+        return encode(cgImage)
     }
 
     /// JPEG at the agreed quality; nil if empty or over 4 MB.
