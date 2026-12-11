@@ -212,6 +212,9 @@ stream with a hard 40 KB cap. The server never parses the record. All routes are
   2. Zero intermediate key buffers (ECDH bits, fingerprint input, copies) and drop raw keys before network calls.
   3. Per-device signing keys for key links and rosters, to close the removed-member-plus-server collusion risk (§4a).
   4. Offer a new recovery code after a key change.
+- **Must be done before sync is switched on** (Astra PR 74 round 6, issue #81): tag every legacy person (shared
+  records and each browser's base, sent and pending copies) or prove none exist, and keep removal and rotation
+  working on an untagged record so access can always be revoked; fix the named holds listed in #81.
 - Dev or preview databases made from an earlier draft of the migration must be reset (`recovery_check` and
   `sync_user_calls` were added in review).
 
