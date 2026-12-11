@@ -1,11 +1,12 @@
 /**
  * Team 12: "Save your confirmation". Gives the signed-in buyer their purchase confirmation as a file to
- * keep (a durable medium) and records that it was given, which opens the membership (lib/notices/waiting.ts).
+ * keep (a durable medium). While the membership waits for it, this records that it was given, which opens
+ * the membership (lib/notices/waiting.ts); afterwards, and for refunded payments, it gives the same copy again.
  */
 import { getAdultSession } from "../../../../lib/auth/session";
 import { AUTH_HEADERS, appOrigin, readAuthForm, sameOriginPost } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
-import { confirmationSaved, waitingConfirmation } from "../../../../lib/notices/waiting";
+import { confirmationSaved, purchaseCopy, waitingConfirmation } from "../../../../lib/notices/waiting";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 const back = (result: string) => new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: `/library?confirmation=${result}` } });
@@ -23,9 +24,16 @@ export async function POST(request: Request): Promise<Response> {
     const db = getDb(); const origin = appOrigin();
     if (!db || !origin) return back("held");
     const waiting = await waitingConfirmation(db, session.user.id, origin);
-    if (!waiting || waiting.invoice !== invoice) return back("done");
-    if (!(await confirmationSaved(db, session.user.id, invoice))) return back("held");
-    return new Response(waiting.rendered.html, { status: 200, headers: { ...AUTH_HEADERS, "Content-Type": "text/html; charset=utf-8",
+    let copy = waiting && waiting.invoice === invoice ? waiting : null;
+    if (copy) {
+      // Saving the copy gives the confirmation and opens the membership; the file is the copy itself.
+      if (!(await confirmationSaved(db, session.user.id, invoice))) return back("held");
+    } else {
+      // Already given (or refunded): the same copy, any time, so an interrupted download can be fetched again.
+      copy = await purchaseCopy(db, session.user.id, origin, invoice);
+      if (!copy) return back("done");
+    }
+    return new Response(copy.rendered.html, { status: 200, headers: { ...AUTH_HEADERS, "Content-Type": "text/html; charset=utf-8",
       "Content-Disposition": `attachment; filename="keepwise-confirmation-${invoice}.html"` } });
   } catch { return back("held"); }
 }

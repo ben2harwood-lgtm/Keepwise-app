@@ -145,7 +145,9 @@ describe("purchase confirmation and contracts made before 2027", () => {
     expect(r.text).toContain("not monitoring software, not emergency help");
     expect(r.text).toMatch(/Complaints: if something is wrong, email .+ and tell us what happened/);
     expect(r.text).toContain(`What you have bought: ${MEMBERSHIP_INCLUDES}`);
-    expect(r.text).toContain("30 days and again 7 days before each renewal");
+    expect(r.text).toContain("about 30 days and again about 7 days before each renewal");
+    expect(r.text).not.toContain("reached you after the day you paid");
+    expect(r.text).not.toContain("the law also gives you a right to cancel within 14 days after each yearly renewal");
     expect(r.html).not.toMatch(/<img|utm_/);
   });
   it("quotes the wording the buyer ticked, never a later one, and claims no request that isn't on file", () => {
@@ -169,17 +171,26 @@ describe("purchase confirmation and contracts made before 2027", () => {
   it("a refunded buyer still gets an accurate record; monthly plans promise only what the monthly reminders do", () => {
     const refunded = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2027-03-01T10:00:00Z"), deliveredAt: new Date("2027-03-01T10:00:00Z"),
       pence: 7900, renewsAt: new Date("2028-03-01T10:00:00Z"), renewalPence: 9900, startRequest: null, refunded: true });
-    expect(refunded.text).toContain("We have since refunded this payment in full, so this membership has ended.");
+    expect(refunded.text).toContain("We have since refunded this payment in full, and the membership has ended. It will not renew");
+    expect(refunded.text).not.toMatch(/renews automatically|Cancel any time|Model cancellation form/);
     const monthly = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "standard-month", paidAt: new Date("2027-03-01T10:00:00Z"), deliveredAt: new Date("2027-03-01T10:00:00Z"),
       pence: 999, renewsAt: new Date("2027-04-01T10:00:00Z"), renewalPence: 999, startRequest: null });
-    expect(monthly.text).toContain("at least 7 days before a renewal, and at least once every six months");
-    expect(monthly.text).not.toMatch(/30 days|about £/);
+    expect(monthly.text).toContain("in the 7 days before a renewal, at least once every six months");
+    expect(monthly.text).not.toMatch(/30 days|about £|12 months/);
   });
   it("a confirmation that reaches the buyer late gives the later last day the account allows (cancelEnds)", () => {
     const r = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2026-12-11T15:30:00Z"),
       deliveredAt: new Date("2026-12-20T10:00:00Z"), pence: 7900, renewsAt: new Date("2027-12-11T15:30:00Z"), renewalPence: 9900, startRequest: null });
-    // 14 days from 20 Dec is Sunday 3 Jan 2027, so the next working day.
-    expect(r.text).toContain("until the end of 4 January 2027 (UK time)");
+    // 14 days from 20 Dec is Sunday 3 Jan 2027, then the next working day (4 Jan is a Scottish bank holiday,
+    // which PR 78 counts once it lands; the email follows cancelEnds either way).
+    expect(r.text).toMatch(/until the end of [45] January 2027 \(UK time\)/);
+    expect(r.text).toContain("This confirmation reached you after the day you paid, so your 14 days to cancel run from 20 December 2026");
+  });
+  it("a January 2027 buyer's confirmation also states the statutory right after each yearly renewal", () => {
+    const r = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2027-01-05T10:00:00Z"),
+      deliveredAt: new Date("2027-01-05T10:00:00Z"), pence: 7900, renewsAt: new Date("2028-01-05T10:00:00Z"), renewalPence: 9900, startRequest: null });
+    expect(r.text).toContain("Because you bought on or after 1 January 2027, the law also gives you a right to cancel within 14 days after each yearly renewal");
+    expect(r.text).toContain("our promise gives you the whole renewal payment back");
   });
   it("the last day follows the UK calendar: a payment late on a UK evening in summer counts from that UK day", () => {
     const r = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2027-06-30T23:30:00Z"), deliveredAt: new Date("2027-06-30T23:30:00Z"),

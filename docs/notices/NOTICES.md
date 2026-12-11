@@ -9,7 +9,7 @@ What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, rout
 | --- | --- | --- | --- |
 | Sign-in code | Anyone signing in | No (they asked for it) | Sent by the sign-in provider from its own template (`sign-in-email.html` here) |
 | Purchase confirmation | Every buyer, straight after the first payment (the webhook asks for it; a 15-minute run retries; it stays due until sent, even after a refund) | No | CCR 2013 reg 16: what the membership is (terms s2), prices, the request to start straight away in the words the buyer ticked, the 14-day cancellation period with its last day, how to cancel, the model cancellation form, limits and complaints. The membership opens only once it has been sent, or the buyer has saved the copy the library shows while it waits (reg 16(4)(b)). Without it the cancellation period can run for up to 12 months |
-| Renewal reminder, early | Yearly members, on the UK day 30 days before renewal (or the next run) | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
+| Renewal reminder, early | Yearly members, on the UK day 30 days before renewal (or the next run); the emails say "about 30 days" | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
 | Renewal reminder, second | Yearly members, on the UK day 7 days before renewal (or the next run) | No, while the membership renews | DMCC Act 2024 s259 |
 | Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, at most once in about six months (175 days) | No, while the membership renews | DMCC Act 2024 s259 (at least every six months) |
 | Renewal cooling-off notice | Anyone whose renewal payment was just recorded (within 3 days) | No | DMCC Act 2024 s266 for yearly contracts made from 1 Jan 2027 (a separate notice on the first day of the cooling-off period); our own promise for earlier contracts and monthly renewals, and the email says so |
@@ -67,8 +67,10 @@ the `users` row and both tables cascade.
 4. Schedule a daily `POST /api/ops/notices` (Cloudflare Cron Trigger, free) at about 08:00 UK. Run
    `{"mode":"dry-run"}` once first and read the counts. Also schedule `{"mode":"send","only":"confirmations"}`
    every 15 minutes: it retries any purchase confirmation the webhook's quick send missed (waiting 5 minutes,
-   then longer, between tries, for up to 20 tries). `due.purchase_confirmation` in the daily run's answer counts
-   confirmations not yet sent; above zero for a day means look at the sender.
+   then longer, up to 6 hours, between tries, and never giving up). `due.purchase_confirmation` in the daily
+   run's answer counts confirmations not yet sent; above zero for a day means look at the sender. Once the sender
+   works again, the next run sends them; nothing needs resetting. Buyers can always download their confirmation
+   (the waiting screen, `/library/emails`, or the refunded view of `/library`).
 5. Sign-in emails: in the sign-in provider's settings, set custom SMTP to `smtp.resend.com`, port 465, user
    `resend`, password the API key, sender `hello@keepwise.uk`, and paste `sign-in-email.html` into both the
    "Magic link" and "Confirm sign up" templates (its link format is the one `/auth/callback` needs; see

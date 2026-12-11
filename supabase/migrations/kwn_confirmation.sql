@@ -7,7 +7,7 @@ alter table notice_sends add constraint notice_sends_kind_check
   check (kind in ('renewal_early','renewal_late','renewal_monthly','cooling_off','checkin','radar','purchase_confirmation',
     'purchase_confirmation_copy'));
 alter table notice_sends drop constraint notice_sends_attempts_check;
-alter table notice_sends add constraint notice_sends_attempts_check check (attempts between 1 and 20);
+alter table notice_sends add constraint notice_sends_attempts_check check (attempts between 1 and 1000);
 -- When the current try counts as reaching the member: the email's words (such as the last day to cancel)
 -- are worked out from it, so a retry inside the provider's window sends the same words (lib/notices/job.ts).
 alter table notice_sends add column basis_at timestamptz;
@@ -124,6 +124,19 @@ language sql stable set search_path = public, pg_temp as $$
   order by p.paid_at desc limit 1;
 $$;
 
+-- A first payment of this adult's, for downloading its confirmation again at any time (refunded ones too):
+-- the named invoice, or the latest when invoice is null.
+create function kwn_purchase_copy(adult uuid, invoice text)
+returns table (invoice_id text, plan text, amount_pence integer, paid_at timestamptz, renews_at timestamptz,
+  start_wording text, start_requested_at timestamptz, cancel_info_at timestamptz, refunded boolean)
+language sql stable set search_path = public, pg_temp as $$
+  select p.invoice_id, s.plan, p.amount_pence, p.paid_at, p.period_end, r.wording, r.requested_at, p.cancel_info_at, p.refunded
+  from billing_subscriptions s join billing_payments p on p.subscription_id = s.id and not p.renewal
+    left join lateral kwn_start_request(s.intent_id, p.paid_at) r on true
+  where s.user_id = adult and (invoice is null or p.invoice_id = invoice)
+  order by p.paid_at desc limit 1;
+$$;
+
 -- Records that the buyer saved the on-screen copy of their confirmation (a durable medium they keep).
 create function kwn_confirmation_saved(adult uuid, invoice text, at timestamptz) returns boolean
 language plpgsql set search_path = public, pg_temp as $$
@@ -139,9 +152,10 @@ end $$;
 
 -- kwn_claim, now with a pause between tries: a failed or unknown send is tried again only once
 -- 5 minutes x 2^(tries - 1) have passed (at most 6 hours), so a burst of runs during a provider outage
--- (each payment's webhook asks for a quick run) can't use up the tries. Purchase confirmations get 20
--- tries and are retried even after the provider's 24-hour deduplication window: a second copy of a
--- confirmation does no harm, a missing one breaks the law. Other notices keep 5 tries and the window rule.
+-- (each payment's webhook asks for a quick run) can't use up the tries. Purchase confirmations are
+-- retried until they go (every 6 hours at most once the pauses have grown), even after the provider's
+-- 24-hour deduplication window: a second copy does no harm, a missing one breaks the law. Other notices
+-- keep 5 tries and the window rule.
 drop function kwn_claim(uuid, text, text, timestamptz, integer, integer);
 create function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer)
 returns table (id uuid, attempt integer, basis_at timestamptz)
@@ -152,14 +166,14 @@ begin
     values (adult, what, send_key, 'claimed', at, at, at)
   on conflict (kind, key) do nothing returning notice_sends.id, notice_sends.attempts, notice_sends.basis_at into claimed, tries, basis;
   if claimed is null then
-    update notice_sends n set state = 'claimed', attempts = n.attempts + 1, claimed_at = at,
+    update notice_sends n set state = 'claimed', attempts = least(n.attempts + 1, 1000), claimed_at = at,
       ambiguous = n.ambiguous or n.state <> 'failed',
       -- Keep the words while an earlier try may have gone and the provider still knows its key; otherwise start afresh.
       -- The window is the current key's, so it runs from the current basis, not the first try.
       basis_at = case when (n.state = 'failed' and not n.ambiguous)
           or at >= coalesce(n.basis_at, n.first_claimed_at) + make_interval(hours => window_hours)
         then at else coalesce(n.basis_at, n.first_claimed_at) end
-    where n.kind = what and n.key = send_key and n.user_id = adult and n.attempts < (case when confirmation then 20 else 5 end)
+    where n.kind = what and n.key = send_key and n.user_id = adult and (confirmation or n.attempts < 5)
       and ((n.state in ('failed','unknown')
             and n.claimed_at <= at - least(make_interval(mins => 5 * power(2, least(n.attempts, 10) - 1)::integer), interval '6 hours'))
         or (n.state = 'claimed' and n.claimed_at < at - make_interval(mins => lease_minutes)))
@@ -191,7 +205,7 @@ begin
 end $$;
 
 -- Access to a membership opens only once its first payment's confirmation has been given (CCR 2013
--- reg 16(4)(b)). Same as kws_subscriptions.sql otherwise; kws_household_window reads this, so a
+-- reg 16(4)(b)) and the buyer's start-straight-away request from before that payment is on file. Same as kws_subscriptions.sql otherwise; kws_household_window reads this, so a
 -- household shares nothing before then either.
 create or replace function kws_access_window(adult uuid) returns table(access_starts timestamptz, access_ends timestamptz)
 language sql stable set search_path = public, pg_temp as $$
@@ -201,7 +215,9 @@ language sql stable set search_path = public, pg_temp as $$
   join billing_payments p on p.subscription_id = s.id and not p.refunded
   where s.user_id = adult
     and exists(select 1 from billing_payments f where f.subscription_id = s.id and not f.renewal and not f.refunded
-      and kwn_confirmation_given(f.invoice_id))
+      and kwn_confirmation_given(f.invoice_id)
+      -- and the buyer's request to start straight away, ticked before that payment (CCR regs 36 and 37)
+      and exists(select 1 from kwn_start_request(s.intent_id, f.paid_at)))
   group by s.id, s.access_starts, s.ended_at
   order by 2 desc
   limit 1
@@ -211,11 +227,13 @@ revoke all on function kwn_start_request(uuid,timestamptz) from public, anon, au
 grant execute on function kwn_start_request(uuid,timestamptz) to service_role;
 revoke all on function kwn_contract_made(uuid), kwn_days_before(timestamptz,timestamptz), kwn_confirmation_given(text),
   kwn_due_renewals(timestamptz,integer,integer,integer), kwn_due_cooling_off(timestamptz,integer),
-  kwn_due_confirmations(timestamptz), kwn_waiting_confirmation(uuid), kwn_confirmation_saved(uuid,text,timestamptz)
+  kwn_due_confirmations(timestamptz), kwn_waiting_confirmation(uuid), kwn_confirmation_saved(uuid,text,timestamptz),
+  kwn_purchase_copy(uuid,text)
   from public, anon, authenticated;
 grant execute on function kwn_contract_made(uuid), kwn_days_before(timestamptz,timestamptz), kwn_confirmation_given(text),
   kwn_due_renewals(timestamptz,integer,integer,integer), kwn_due_cooling_off(timestamptz,integer),
-  kwn_due_confirmations(timestamptz), kwn_waiting_confirmation(uuid), kwn_confirmation_saved(uuid,text,timestamptz)
+  kwn_due_confirmations(timestamptz), kwn_waiting_confirmation(uuid), kwn_confirmation_saved(uuid,text,timestamptz),
+  kwn_purchase_copy(uuid,text)
   to service_role;
 
 commit;

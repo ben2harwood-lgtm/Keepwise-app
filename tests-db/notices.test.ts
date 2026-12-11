@@ -122,17 +122,21 @@ describe("kwn_notices", () => {
     expect(await claim(u, "renewal_late", key, mins(15))).toBe(first);
     expect((await rows<{ attempts: number }>("select attempts from notice_sends where id = $1", [first]))[0].attempts).toBe(3);
   });
-  it("a purchase confirmation keeps trying after the 23-hour window and for 20 tries: a second copy does no harm, a missing one does", async () => {
+  it("a purchase confirmation keeps trying past the 23-hour window and never runs out of tries: a second copy does no harm, a missing one does", async () => {
     const u = await adult(); const key = `in_${pid("x")}`;
     const first = await claim(u, "purchase_confirmation", key);
     await rows("select kwn_finish($1, 'unknown', null, $2)", [first, NOW.toISOString()]);
     expect(await claim(u, "purchase_confirmation", key, at(1.5))).toBe(first);
-    for (let i = 2; i < 20; i++) {
+    for (let i = 2; i < 40; i++) {
       await rows("select kwn_finish($1, 'failed', null, $2)", [first, at(i)]);
       expect(await claim(u, "purchase_confirmation", key, at(i + 1))).toBe(first);
     }
-    await rows("select kwn_finish($1, 'failed', null, $2)", [first, at(21)]);
-    expect(await claim(u, "purchase_confirmation", key, at(30))).toBeNull();
+    // Pauses top out at 6 hours.
+    await rows("select kwn_finish($1, 'failed', null, $2)", [first, at(40)]);
+    expect(await claim(u, "purchase_confirmation", key, at(41))).toBe(first);
+    await rows("select kwn_finish($1, 'failed', null, $2)", [first, at(41)]);
+    expect(await claim(u, "purchase_confirmation", key, at(41.2))).toBeNull();
+    expect(await claim(u, "purchase_confirmation", key, at(41.26))).toBe(first);
   });
   it("a retry keeps the email's words while an earlier try may have gone, and starts afresh when nothing went", async () => {
     const u = await adult(); const key = `in_${pid("b")}`;
@@ -274,11 +278,13 @@ describe("kwn_notices", () => {
   it("access opens only once the confirmation is given: the email sent, or the buyer's saved copy (CCR reg 16(4)(b))", async () => {
     const win = async (who: string) => rows<{ access_starts: Date }>("select * from kws_access_window($1)", [who]);
     const waiting = async (who: string) => rows<{ invoice_id: string }>("select * from kwn_waiting_confirmation($1)", [who]);
-    const paid = async (who: string) => {
+    const paid = async (who: string, withRequest = true) => {
       const sub = await subscription(who, { status: "active", renewsInDays: 360, startsInDays: 0 });
       const [p] = await rows<{ invoice_id: string }>(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence,
         currency, renewal, paid_at, period_end) values ($1, $2, $3, 7900, 'GBP', false, $4, $5) returning invoice_id`,
         [pid("in"), sub, pid("pi"), NOW.toISOString(), at(360)]);
+      if (withRequest) await rows(`insert into kws_start_requests(intent_id, requested_at, wording)
+        select intent_id, $2, '2026-12-11.2' from billing_subscriptions where id = $1`, [sub, at(-0.001)]);
       return p.invoice_id;
     };
     const byEmail = await adult(); const inv1 = await paid(byEmail);
@@ -300,8 +306,18 @@ describe("kwn_notices", () => {
     expect(await win(bySaving)).toHaveLength(1);
     expect((await rows<{ cancel_info_at: Date | null }>("select cancel_info_at from billing_payments where invoice_id = $1", [inv2]))[0]
       .cancel_info_at).not.toBeNull();
+    // No start-straight-away request on file before the payment: nothing opens, even with the confirmation given.
+    const noRequest = await adult(); const inv3 = await paid(noRequest, false);
+    await rows("select kwn_confirmation_saved($1, $2, $3)", [noRequest, inv3, NOW.toISOString()]);
+    expect(await win(noRequest)).toHaveLength(0);
+    // The copy can be downloaded again at any time, refunded payments included.
+    await rows("update billing_payments set refunded = true, refunded_at = $2 where invoice_id = $1", [inv2, at(1)]);
+    const [copy] = await rows<{ invoice_id: string; refunded: boolean; cancel_info_at: Date }>("select * from kwn_purchase_copy($1, null)", [bySaving]);
+    expect([copy.invoice_id, copy.refunded, copy.cancel_info_at !== null]).toEqual([inv2, true, true]);
+    expect(await rows("select * from kwn_purchase_copy($1, $2)", [other, inv2])).toHaveLength(0);
     // A saved copy opens access, and the email is still sent.
     expect(mine(await rows<{ user_id: string }>("select * from kwn_due_confirmations($1)", [NOW.toISOString()]), bySaving)).toHaveLength(1);
+    expect(await win(bySaving)).toHaveLength(0); // refunded above
   });
 
   it("a founder who paid on 11 Dec 2026 gets both reminders in Nov and Dec 2027, marked as made before the DMCC rules", async () => {
@@ -331,7 +347,8 @@ describe("kwn_notices", () => {
         expect(grant.ok).toBe(false);
       }
       for (const sig of ["kwn_due_renewals(timestamptz,integer,integer,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
-        "kwn_waiting_confirmation(uuid)", "kwn_confirmation_saved(uuid,text,timestamptz)", "kwn_confirmation_given(text)"]) {
+        "kwn_waiting_confirmation(uuid)", "kwn_confirmation_saved(uuid,text,timestamptz)", "kwn_confirmation_given(text)",
+        "kwn_purchase_copy(uuid,text)", "kwn_start_request(uuid,timestamptz)"]) {
         const [fn] = await rows<{ ok: boolean }>("select has_function_privilege($1, $2, 'execute') as ok", [role, sig]);
         expect(fn.ok).toBe(false);
       }

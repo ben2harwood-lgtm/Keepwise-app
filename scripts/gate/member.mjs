@@ -155,6 +155,10 @@ async function pay(out, server) {
       select s.user_id, 'purchase_confirmation_copy', p.invoice_id, 'sent', 1, now(), now(), now(), 'gate'
       from billing_payments p join billing_subscriptions s on s.id = p.subscription_id where s.user_id = $1 and not p.renewal
       on conflict (kind, key) do nothing`, [user.id]);
+    await db.query(`insert into kws_start_requests(intent_id, requested_at, wording)
+  select s.intent_id, p.paid_at - interval '1 minute', '2026-12-11.2'
+  from billing_payments p join billing_subscriptions s on s.id = p.subscription_id where s.user_id = $1 and not p.renewal and s.intent_id is not null
+    and not exists (select 1 from kws_start_requests r where r.intent_id = s.intent_id and r.requested_at <= p.paid_at)`, [user.id]);
     const window = await one("select access_starts, access_ends from kws_access_window($1)", [user.id]);
     if (!window) throw new Error("test member: the made-up membership did not open access");
     // The receipt page takes the membership's checkout intent id (app/account/page.tsx links it; browser.mjs

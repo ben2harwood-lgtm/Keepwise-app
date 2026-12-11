@@ -28,3 +28,13 @@ export function ConfirmationGate({ waiting }: { waiting: WaitingConfirmation }) 
     </main>
   );
 }
+
+/** A button to download a purchase confirmation again (members, and refunded buyers' records). */
+export function ConfirmationDownload({ invoice, label = "Download your purchase confirmation" }: { invoice: string; label?: string }) {
+  return (
+    <form method="post" action="/api/notices/confirmation">
+      <input type="hidden" name="invoice" value={invoice} />
+      <p><button className="button" type="submit">{label}</button></p>
+    </form>
+  );
+}
