@@ -43,6 +43,21 @@ export function sharedImage(detail: unknown): SharedImage | null {
   return { file: new File([bytes], type === "image/png" ? "shared.png" : "shared.jpg", { type }), width: image.width, height: image.height };
 }
 
+/**
+ * One-use deliveries (Astra review 2, blocker 2): the key the page remembers for a delivery, so the same share can't
+ * be offered twice. The apps send a one-use id ({ id }) with each share; without one, the picture's own contents
+ * stand in for it. Null when the detail has no usable picture data.
+ */
+export function shareImageKey(detail: unknown): string | null {
+  if (!detail || typeof detail !== "object") return null;
+  const { id, dataUrl } = detail as { id?: unknown; dataUrl?: unknown };
+  if (typeof id === "string" && /^[A-Za-z0-9_-]{8,128}$/.test(id)) return `id:${id}`;
+  if (typeof dataUrl !== "string") return null;
+  let hash = 0x811c9dc5; // FNV-1a over the whole data URL
+  for (let i = 0; i < dataUrl.length; i++) hash = Math.imul(hash ^ dataUrl.charCodeAt(i), 0x01000193);
+  return `data:${dataUrl.length}:${(hash >>> 0).toString(16)}`;
+}
+
 /** Removes the "#share-image" marker, keeping the query string and the router's history state. */
 export function clearShareMarker(win: Pick<Window, "location" | "history">): void {
   if (win.location.hash !== "#share-image") return;

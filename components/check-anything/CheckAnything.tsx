@@ -8,7 +8,7 @@ import type { LinkResult } from "@/features/check-anything/logic/links";
 import type { SignalId } from "@/features/check-anything/logic/signals";
 import { checkMode, checkReader, checkRelease } from "@/features/check-anything/release";
 import { readScreenshot, type ScreenshotRead } from "@/features/check-anything/ui/read-screenshot";
-import { clearShareMarker, SHARE_IMAGE_EVENT, sharedImage } from "@/features/check-anything/ui/share-image";
+import { clearShareMarker, SHARE_IMAGE_EVENT, shareImageKey, sharedImage } from "@/features/check-anything/ui/share-image";
 import { MAX_INPUT_CHARACTERS } from "@/features/request-check/logic/analyse";
 import styles from "./check-anything.module.css";
 
@@ -129,7 +129,7 @@ export function readSharedText(hash: string): { text: string; cut: boolean } | n
   }
   try {
     const full = decodeURIComponent(body);
-    if (full.length > SHARE_LIMIT) cut = true;
+    if (full.length >= SHARE_LIMIT) cut = true; // older app builds cap at exactly SHARE_LIMIT without &cut=1
     const text = full.slice(0, SHARE_LIMIT);
     return text.trim() ? { text, cut } : null;
   } catch {
@@ -222,12 +222,18 @@ export function CheckAnything() {
 
   // Screenshot sharing from the phone apps. Anything on the page could send this event, so a valid picture is
   // only offered: nothing is cleared or read until the person taps "Read the shared screenshot". A newer share
-  // replaces an older offer; an invalid one changes nothing.
+  // replaces an older offer; an invalid one changes nothing. Each delivery is offered once: a repeat of one already
+  // offered (same one-use id, or the same picture) is ignored, whether it was read or dismissed.
   const [offeredShare, setOfferedShare] = useState<File | null>(null);
+  const handledShares = useRef(new Set<string>());
   useEffect(() => {
     const receive = (event: Event) => {
-      const shared = sharedImage((event as CustomEvent).detail);
+      const detail = (event as CustomEvent).detail;
+      const key = shareImageKey(detail);
+      if (!key || handledShares.current.has(key)) return;
+      const shared = sharedImage(detail);
       if (!shared) return;
+      handledShares.current.add(key);
       clearShareMarker(window);
       setOfferedShare(shared.file);
     };

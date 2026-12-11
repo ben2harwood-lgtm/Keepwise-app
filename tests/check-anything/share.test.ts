@@ -16,12 +16,15 @@ describe("Check anything: share-to-check from the phone apps", () => {
     const long = readSharedText(`#share=${"a".repeat(SHARE_LIMIT + 50)}`);
     expect(long?.text).toHaveLength(SHARE_LIMIT);
     expect(long?.cut).toBe(true);
+    // Older app builds cut at exactly the limit without &cut=1 (Astra review 2, blocker 4).
+    expect(readSharedText(`#share=${"b".repeat(SHARE_LIMIT)}`)?.cut).toBe(true);
+    expect(readSharedText(`#share=${"b".repeat(SHARE_LIMIT - 1)}`)?.cut).toBe(false);
     expect(readSharedText(`#share=${encodeURIComponent("Hi Mum & Dad")}&cut=1`)).toEqual({ text: "Hi Mum & Dad", cut: true });
   });
 });
 
 import { readFileSync } from "node:fs";
-import { clearShareMarker, SHARE_IMAGE_EVENT, SHARE_IMAGE_MAX_BYTES, sharedImage } from "../../features/check-anything/ui/share-image";
+import { clearShareMarker, SHARE_IMAGE_EVENT, SHARE_IMAGE_MAX_BYTES, shareImageKey, sharedImage } from "../../features/check-anything/ui/share-image";
 
 /** A minimal PNG header (signature + IHDR) of the given size. */
 function png(width: number, height: number): string {
@@ -72,5 +75,16 @@ describe("Check anything: screenshot sharing from the phone apps", () => {
     expect(receive).not.toMatch(/clearAll|chooseScreenshot|setMode/);
     expect(source).toContain('addEventListener("pagehide", leave)');
     expect(source).not.toMatch(/fetch\(|localStorage|sessionStorage|indexedDB/);
+  });
+  it("offers each delivery once (Astra review 2, blocker 2)", () => {
+    const dataUrl = `data:image/png;base64,${png(10, 10)}`;
+    expect(shareImageKey({ type: "image/png", dataUrl, id: "share-0001-abcd" })).toBe("id:share-0001-abcd");
+    expect(shareImageKey({ type: "image/png", dataUrl })).toBe(shareImageKey({ type: "image/png", dataUrl, id: "no" }));
+    expect(shareImageKey({ type: "image/png", dataUrl })).not.toBe(shareImageKey({ type: "image/png", dataUrl: `data:image/png;base64,${png(11, 10)}` }));
+    expect(shareImageKey(null)).toBeNull();
+    expect(shareImageKey({ type: "image/png" })).toBeNull();
+    const source = readFileSync("components/check-anything/CheckAnything.tsx", "utf8");
+    const receive = source.slice(source.indexOf("const receive = (event: Event) =>"), source.indexOf("// Leaving the page"));
+    expect(receive).toMatch(/if \(!key \|\| handledShares\.current\.has\(key\)\) return;[\s\S]*handledShares\.current\.add\(key\);[\s\S]*setOfferedShare/);
   });
 });
