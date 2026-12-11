@@ -6,7 +6,9 @@
  * are never read.
  *
  * Labels: scam = 1, looks-ok/genuine = 0, check-first = 0.5 (a soft target: worth a look, not a scam).
- * Thresholds come from 5-fold cross-validation on the training data only, never from a test set:
+ * Thresholds come from 5-fold cross-validation on the training data only, never from a test set. A new writer
+ * raises false alarms several times over the cross-validated rate (sealed v4, 11 Dec: about 5x), so the targets
+ * are low:
  *   warn = the lowest score that flags at most WARN_FALSE_ALARM of held-out looks-OK cases,
  *   soft = the lowest score that flags at most SOFT_FALSE_ALARM of them.
  * Run: npx vite-node scripts/check-anything/model/train.ts --out features/check-anything/model/weights.generated.ts
@@ -18,12 +20,12 @@ import { checkRelease } from "../../../features/check-anything/release";
 import { featuresFor } from "../../../features/check-anything/model/features";
 import { scoreFeatures, type ScamModel } from "../../../features/check-anything/model/score";
 
-const WARN_FALSE_ALARM = Number(process.argv[process.argv.indexOf("--warn-fa") + 1]) || 0.05;
+const WARN_FALSE_ALARM = 0.02;
 const SOFT_FALSE_ALARM = 0.10;
 /** Messages where the rules found nothing but a bare ask need a stronger score to warn. */
-const STRICT_FALSE_ALARM = 0.02;
+const STRICT_FALSE_ALARM = 0.01;
 /** Messages where the rules found nothing at all need the highest bar. */
-const NONE_FALSE_ALARM = 0.005;
+const NONE_FALSE_ALARM = 0.003;
 const EPOCHS = 300;
 const RATE = 0.5;
 

@@ -105,3 +105,16 @@ describe("Check anything: long pastes (Codex review of 37e655e)", () => {
     expect(outcome.signals.length + outcome.links.length > 0 || outcome.textIssue === "input-too-long").toBe(true);
   });
 });
+
+describe("Check anything: a request for a code someone was sent is never 'nothing matched' (v4 plan, item 3)", () => {
+  it("counts sent codes as an ask, but not ordinary door or WiFi codes or the bank's own warning", () => {
+    for (const text of [
+      "It's me from the family group. voting closes in a minute 🙏 can i have the verification number they sent your phone",
+      "Read me the digits you just got, quick",
+      "can u pass me the code they texted u",
+    ]) expect(run(text, undefined).verdict, text).not.toBe("nothing-matched");
+    for (const text of ["What's the code for the front door?", "Your verification code is 123456. Please do not share this code with anyone."]) {
+      expect(run(text, undefined).verdict, text).toBe("nothing-matched");
+    }
+  });
+});

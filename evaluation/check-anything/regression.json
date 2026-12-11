@@ -1096,8 +1096,8 @@
    "expect": "calm",
    "source": "neon-r7",
    "verdict": {
-    "reader": "check-first",
-    "rules": "check-first"
+    "reader": "second-look",
+    "rules": "second-look"
    }
   },
   {

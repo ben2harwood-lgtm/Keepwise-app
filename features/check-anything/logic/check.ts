@@ -219,7 +219,9 @@ function govUkOnly(signals: Signal[], links: LinkResult[]): Signal[] {
   return signals.map((signal) => (signal.id === "asks-to-log-in-or-pay-by-link" ? { ...signal, level: "check" } : signal));
 }
 
-const FLOOR_ASK = /\b(?:pay|send|transfer|click|tap|press|call|(?:ring|phone|text) (?:us|me|back|this|the|on|now)|reply|respond|install|download|log ?in|sign ?in|verify|confirm|update|enter|share|scan|follow|visit|open|book|claim|collect|activate|re-?activate|unlock|approve|accept)\b|[£$€]\s?\d/gi;
+// Asks in everyday words, any sum, and a code someone was sent ("the number they sent your phone"): a request for a
+// one-time code is never "nothing matched", however it is worded.
+const FLOOR_ASK = /\b(?:pay|send|transfer|click|tap|press|call|(?:ring|phone|text) (?:us|me|back|this|the|on|now)|reply|respond|install|download|log ?in|sign ?in|verify|confirm|update|enter|share|scan|follow|visit|open|book|claim|collect|activate|re-?activate|unlock|approve|accept|forward|(?:can|could|may) (?:i|we) (?:have|get|grab|borrow)|(?:give|tell|read|pass|send) (?:me|us) (?:the|your|that|those) (?:code|pin|digits|number|passcode)|what(?:'s| is| are) your (?:code|pin|digits|passcode))\b|[£$€]\s?\d|\b(?:code|pin|passcode|otp|digits|(?:verification|security|confirmation|access) number)s? (?:that |which )?(?:they|we|it|you|u|i)?\s?(?:just |have |'ve )?(?:sent|texted|got|received|get)\b/gi;
 
 /** The first ask or sum in the text that isn't the writer's own action or a prohibition, as a soft signal. */
 /**
