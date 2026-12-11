@@ -73,6 +73,20 @@ describe("watch run", () => {
     expect(s.get("https://example.gov.uk/scam-texts")).toEqual(["/guides/parcel-texts"]);
   });
 
+  it("includes research library sources, skipping withdrawn ones and unsafe ids", () => {
+    const root = sandbox();
+    fs.mkdirSync(path.join(root, "content", "research"), { recursive: true });
+    fs.writeFileSync(path.join(root, "content/research/sources.json"), JSON.stringify({ sources: [
+      { id: "ofcom-2026", url: "https://example.gov.uk/scam-texts" },
+      { id: "old", url: "https://example.org/old", status: "withdrawn" },
+      { id: "bad id\"", url: "https://example.org/x" },
+      { id: "local", url: "http://127.0.0.1/" },
+    ] }));
+    const s = collectSources(root);
+    expect([...s.keys()]).toEqual(["https://example.gov.uk/scam-texts"]);
+    expect(s.get("https://example.gov.uk/scam-texts")).toEqual(["/guides/parcel-texts", "/research#src-ofcom-2026"]);
+  });
+
   it("covers every real guide, evidence card and source record link", () => {
     const s = collectSources();
     expect(s.size).toBeGreaterThan(200);

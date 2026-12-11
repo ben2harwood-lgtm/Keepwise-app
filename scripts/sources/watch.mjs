@@ -124,6 +124,14 @@ export function collectSources(root = ROOT) {
       if (rec.status !== "withdrawn") add(rec.url, `source:${rec.id ?? relative(root, f)}`);
     } catch { /* not a source record */ }
   }
+  // Research library sources (content/research/sources.json, owned by the research library lane).
+  const research = join(root, "content", "research", "sources.json");
+  if (existsSync(research)) {
+    for (const s of JSON.parse(readFileSync(research, "utf8")).sources ?? []) {
+      if (s?.status === "withdrawn" || !/^[a-z0-9-]+$/i.test(String(s?.id ?? ""))) continue;
+      add(s.url, `/research#src-${s.id}`);
+    }
+  }
   return new Map([...map].sort(([a], [b]) => a.localeCompare(b)).map(([u, s]) => [u, [...s].sort()]));
 }
 
