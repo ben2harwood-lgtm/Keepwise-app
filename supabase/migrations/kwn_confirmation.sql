@@ -28,6 +28,18 @@ create index notice_deliveries_send on notice_deliveries(send_id);
 alter table notice_deliveries enable row level security;
 revoke all on notice_deliveries from public, anon, authenticated;
 grant select, insert, update on notice_deliveries to service_role;
+-- A delivery event can arrive before the send is recorded (a fast delivery racing our database write). It
+-- waits here and is applied when kwn_finish records that provider id; unmatched ones go after 7 days.
+create table notice_events_waiting (
+  provider_id text not null check (provider_id ~ '^[A-Za-z0-9_-]{1,120}$'),
+  event text not null check (event in ('delivered', 'bounced')),
+  at timestamptz not null,
+  received_at timestamptz not null default now(),
+  primary key (provider_id, event)
+);
+alter table notice_events_waiting enable row level security;
+revoke all on notice_events_waiting from public, anon, authenticated;
+grant select, insert, delete on notice_events_waiting to service_role;
 
 -- A required notice is done once delivered, or while an accepted email may still arrive (24 hours). An
 -- accepted email with no delivery after that is sent again; a bounce reopens it at once (kwn_delivery_event).
@@ -305,6 +317,10 @@ begin
   -- Accepted by the provider only: delivery (and with it cancel_info_at) comes from kwn_delivery_event.
   if outcome = 'sent' then
     insert into notice_deliveries (provider_id, send_id, accepted_at) values (provider, send, at) on conflict (provider_id) do nothing;
+    -- Events that arrived first: delivered before bounced, as the provider sends them.
+    perform kwn_delivery_event(w.provider_id, w.event, w.at) from notice_events_waiting w
+      where w.provider_id = provider order by (w.event = 'bounced');
+    delete from notice_events_waiting where provider_id = provider;
   end if;
 end $$;
 
@@ -319,7 +335,12 @@ begin
   if event not in ('delivered', 'bounced') then raise exception 'event'; end if;
   select d.send_id, n.kind, n.key into send, what, send_key from notice_deliveries d join notice_sends n on n.id = d.send_id
     where d.provider_id = provider;
-  if not found then return false; end if;
+  if not found then
+    -- Not recorded yet (or not ours): keep it for kwn_finish, for a week.
+    delete from notice_events_waiting where received_at < now() - interval '7 days';
+    insert into notice_events_waiting (provider_id, event, at) values (provider, event, at) on conflict do nothing;
+    return false;
+  end if;
   if event = 'delivered' then
     update notice_deliveries set delivered_at = coalesce(delivered_at, at) where provider_id = provider;
     update notice_sends set delivered_at = least(coalesce(delivered_at, at), at) where id = send;

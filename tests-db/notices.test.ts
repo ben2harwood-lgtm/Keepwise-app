@@ -303,6 +303,17 @@ describe("kwn_notices", () => {
       .cancel_info_at.toISOString()).toBe(new Date(at(1.03)).toISOString());
     // An id we never sent is ignored.
     expect((await rows<{ ok: boolean }>("select kwn_delivery_event($1, 'delivered', $2) as ok", [pid("em"), at(1.05)]))[0].ok).toBe(false);
+    // A delivery event that beats our own record of the send waits for it, and then counts.
+    const v = await adult(); const subV = await subscription(v, { status: "active", renewsInDays: 360 });
+    const [q] = await rows<{ invoice_id: string }>(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence,
+      currency, renewal, paid_at, period_end) values ($1, $2, $3, 7900, 'GBP', false, $4, $5) returning invoice_id`,
+      [pid("in"), subV, pid("pi"), at(-0.5), at(360)]);
+    const fast = pid("em"); const c = await claim(v, "purchase_confirmation", q.invoice_id);
+    expect((await rows<{ ok: boolean }>("select kwn_delivery_event($1, 'delivered', $2) as ok", [fast, at(0.0001)]))[0].ok).toBe(false);
+    await rows("select kwn_finish($1, 'sent', $3, $2)", [c, at(0.0002), fast]);
+    expect((await rows<{ delivered_at: Date | null }>("select delivered_at from notice_sends where id = $1", [c]))[0].delivered_at?.toISOString())
+      .toBe(new Date(at(0.0001)).toISOString());
+    expect(await rows("select 1 from notice_events_waiting where provider_id = $1", [fast])).toHaveLength(0);
   });
 
   it("opt-in emails go only to members who opted in before the period began, while their membership is open", async () => {
@@ -469,7 +480,7 @@ describe("kwn_notices", () => {
 
   it("is service-only", async () => {
     for (const role of ["anon", "authenticated"]) {
-      for (const table of ["notice_choices", "notice_sends", "notice_deliveries"]) {
+      for (const table of ["notice_choices", "notice_sends", "notice_deliveries", "notice_events_waiting"]) {
         const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, $2, 'select') as ok", [role, table]);
         expect(grant.ok).toBe(false);
       }

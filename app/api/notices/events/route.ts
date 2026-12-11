@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   const db = getDb();
   if (!db) return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   const result = await db.rpc("kwn_delivery_event", { provider: event.providerId, event: event.event, at: event.at.toISOString() });
-  // A failure asks the provider to try again later; an unknown id (someone else's email) is simply ignored.
+  // A failure asks the provider to try again later. An id not recorded yet waits for its send (kwn_finish).
   if (result.error) return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   return Response.json({ ok: true }, { headers: AUTH_HEADERS });
 }
