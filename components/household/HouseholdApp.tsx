@@ -54,21 +54,19 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
    * so sharing stops on this browser first (the other adults keep their copy) and the plan is cleared with it.
    */
   async function clear(clearPlan = true): Promise<void> {
-    // Paused, or not confirmed either way: clearing alone would let a replacement map overwrite everyone's plan on
-    // resume, and leaving here would be seen by the other adults without having been offered. Nothing is changed:
-    // the adult leaves first, from Sharing or the account page, where what happens is shown step by step.
-    if (pausedHere || unknownHere) {
-      setCleared(pausedHere
-        ? "Nothing was cleared. This browser is still in a shared household (sharing is paused). Leave first from Sharing or “Leave shared households” on your account page, then clear the map."
-        : "Nothing was cleared. We couldn’t confirm whether this browser shares the household plan. Reload and try again, or stop sharing on the Sharing page first.");
+    // Not confirmed either way: clearing alone could let a replacement map overwrite everyone's plan later, and we
+    // can't say what leaving would do. Nothing is changed. (Paused but enrolled goes on below: the confirmation said
+    // this browser leaves the household list, and each step is reported, as on the Sharing page.)
+    if (unknownHere) {
+      setCleared("Nothing was cleared. We couldn’t confirm whether this browser shares the household plan. Reload and try again, or stop sharing on the Sharing page first.");
       return;
     }
-    if (!shared) { save(null); return; }
+    if (!shared && !pausedHere) { save(null); return; }
     const result = await stopSharing(schema, false, clearPlan);
     if (result.local !== "done") {
       setCleared(result.server === "done"
-        ? "Nothing was cleared. This browser was taken off the household list, but its sharing keys couldn’t be deleted, perhaps because another KeepWise tab is open. Close other KeepWise tabs, then open Sharing and use Stop sharing."
-        : "Nothing was cleared, and this browser still shares the plan: its keys couldn’t be deleted and the household list couldn’t be reached, so it may still read and send changes. Close other KeepWise tabs, then open Sharing and use Stop sharing, or use “Leave shared households” on your account page.");
+        ? "Nothing was cleared. This browser was taken off the household list, but its sharing keys couldn’t be deleted, perhaps because another KeepWise tab is open. Close other KeepWise tabs, then try again."
+        : "Nothing was cleared, and this browser still shares the plan: its keys couldn’t be deleted and the household list couldn’t be reached, so it may still read and send changes. Close other KeepWise tabs and try again, or use “Leave shared households” on your account page.");
       return;
     }
     const what = result.plan === "cleared" ? "Cleared from this browser, and this browser stopped sharing the plan." : "This browser stopped sharing the plan.";
@@ -93,10 +91,10 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
         {/* Never the first questions while this browser still shares: a new map would be merged over everyone's. */}
         <h2 id="cleared-here" className={styles.h2}>{shared || pausedHere ? "The plan was cleared in this browser" : "Can’t start a map yet"}</h2>
         <p>{shared ? "This browser still shares the household plan, so nothing is sent or brought back until you choose."
-          : pausedHere ? "Sharing is paused, but this browser is still in a shared household. Leave first, from Sharing or “Leave shared households” on your account page, before you start a new map, or it would replace everyone’s plan if sharing comes back on."
+          : pausedHere ? "Sharing is paused, but this browser is still in a shared household. Leave first, before you start a new map, or it would replace everyone’s plan if sharing comes back on. Leaving deletes this browser’s sharing keys and takes it off the household list; the other adults will see it go."
           : "We couldn’t check whether this browser shares the household plan. Reload to try again, or stop sharing on the Sharing page before you start a new map."}{shared || pausedHere ? " The other adults keep their copy." : ""}</p>
         <div className={styles.row}>
-          {shared && <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { void clear(false); }}>Stop sharing on this browser</button>}
+          {(shared || pausedHere) && <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { void clear(false); }}>{shared ? "Stop sharing on this browser" : "Leave the household on this browser"}</button>}
           <a className={`button button-secondary ${styles.button}`} href="/library/household/sharing">Open Sharing</a>
         </div>
       </section>

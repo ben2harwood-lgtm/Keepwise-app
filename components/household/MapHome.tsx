@@ -140,8 +140,10 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
         : <div className={styles.row}>
           <span>{shared
             ? "This browser shares the plan, so clearing it here also stops sharing on this browser. The other adults keep their copy. It removes the map, its done marks and programme progress from this browser."
-            : "This removes the map, its done marks and programme progress from this browser. Download your household first if you want a copy."}</span>
-          <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { setClearing(false); void clear(); }}>{shared ? "Stop sharing here and clear the map" : "Clear the map"}</button>
+            : pausedHere
+              ? "Sharing is paused, but this browser is still in a shared household. Clearing here also deletes this browser’s sharing keys and takes it off the household list, and the other adults will see it leave. They keep their copy. It removes the map, its done marks and programme progress from this browser."
+              : "This removes the map, its done marks and programme progress from this browser. Download your household first if you want a copy."}</span>
+          <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { setClearing(false); void clear(); }}>{shared ? "Stop sharing here and clear the map" : pausedHere ? "Leave the household here and clear the map" : "Clear the map"}</button>
           <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearing(false)}>Keep it</button>
         </div>}
     </section>
