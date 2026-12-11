@@ -8,7 +8,7 @@
  */
 import { AI_TOOLS, CONSOLES, DEVICES, PHONES, type AiToolId, type DeviceId } from "../household/catalogue";
 import type { Pillar } from "../household/plan";
-import { personPhrase, type HouseholdMap, type Person } from "../household/state";
+import { personPhrase, type HouseholdMap, type Person, type PersonId } from "../household/state";
 
 export const PROGRAMME_IDS = ["new-device", "first-ai-app", "secondary-school", "relative-online", "travel", "new-console"] as const;
 export type ProgrammeId = (typeof PROGRAMME_IDS)[number];
@@ -46,6 +46,8 @@ export interface Context {
   /** Absent for a whole-household programme. */
   person?: Person;
   pick?: string;
+  /** Who is reading, on a shared plan (null or absent: the map's "you" entry), so the steps say "you" to the right adult. */
+  viewer?: PersonId | null;
 }
 
 export interface Programme {
@@ -74,7 +76,7 @@ const google = (d?: string) => d === "android-phone" || d === "android-tablet" |
 /** "you", "your child", "your grandparent": the map's own words for a person, never a name. */
 function words(context: Context) {
   const person = context.person;
-  const label = person ? personPhrase(context.map, person) : "everyone";
+  const label = person ? personPhrase(context.map, person, context.viewer) : "everyone";
   const you = person?.role === "you";
   return {
     label,

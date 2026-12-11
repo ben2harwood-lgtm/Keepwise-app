@@ -240,3 +240,18 @@ describe("programme steps", () => {
     expect(ai.map((s) => s.id)).toContain("school");
   });
 });
+
+describe("programmes on a shared plan", () => {
+  it("speak to the adult reading them (viewer contract with Team 4)", () => {
+    const map = family();
+    const partner = map.people.find((p) => p.relation === "partner")!;
+    const stored = start(EMPTY, map, "new-device", partner.id, "iphone", today);
+    expect(stored.runs).toHaveLength(1);
+    const text = (viewer?: string | null) => JSON.stringify(viewRun(map, stored.runs[0], today, viewer as never).steps);
+    expect(text()).toContain("your partner");
+    expect(text(partner.id)).not.toContain("your partner");
+    expect(context(map, stored.runs[0], partner.id).viewer).toBe(partner.id);
+    // A child id is never a viewer: the map's "you" entry reads it, exactly as unshared.
+    expect(text("p3")).toBe(text());
+  });
+});
