@@ -120,7 +120,9 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
     .map((signal) => signal.id));
   // The safety floor: a message that asks for anything (pay, click, call back, reply, sign in…), mentions a sum
   // or links to a site we can't vouch for is never "nothing matched". It is at most "worth a second look".
-  const floor = signals.length ? null : askFloor(text);
+  // Text too long for the analyser is never read, so the floor doesn't scan it either (Codex review, 4e00113).
+  const tooLong = result.uncertaintyReasons[0] === "input-too-long" || proseReason === "input-too-long";
+  const floor = signals.length || tooLong ? null : askFloor(text);
   if (floor) signals = [...signals, floor];
   const softer = links.some((link) => link.level === "check" || link.level === "unknown") || signals.length > 0;
   const combined = softKinds.size + (links.some((link) => link.level === "check") ? 1 : 0) >= 2;

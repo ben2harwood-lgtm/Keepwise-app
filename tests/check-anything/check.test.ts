@@ -303,8 +303,10 @@ describe("Codex review 11 Dec", () => {
   });
   it.each([true, false])("rejects a very long paste quickly, without the model's calm scan (reader %s)", (reader) => {
     const started = Date.now();
-    const outcome = checkText("I will pay my share. ".repeat(4000), checkRelease, { today: "2026-12-11", mode: "preview", reader, model: modelFor(reader) });
-    expect(outcome.verdict).toBe("could-not-check");
+    for (const text of ["I will pay my share. ".repeat(4000), "I will pay ".repeat(32000)]) {
+      const outcome = checkText(text, checkRelease, { today: "2026-12-11", mode: "preview", reader, model: modelFor(reader) });
+      expect(outcome.verdict).toBe("could-not-check");
+    }
     expect(Date.now() - started).toBeLessThan(2000);
   });
   it.each([true, false])("reads curly apostrophes like straight ones in the writer's own payment (reader %s)", (reader) => {
