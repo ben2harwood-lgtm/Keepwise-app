@@ -145,6 +145,9 @@ function trimProse(value: string): string {
 const USER_INFO_TAIL = /^@[^\s<>"'()@]+?(?=[\s<>"'()]|$)/u;
 
 const HOST_BREAKER = /^[%\\\p{Cf}\p{M}\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]$/u;
+// "paypal.com_evil.example": a browser reads characters such as "_" or "~" as part of the host, so a host that
+// runs on through one of them is not the official-looking part before it.
+const HOST_JOINER = /^[_~!$&*+=][^\s<>"'()]/u;
 
 export function findLinks(text: string): { start: number; end: number; text: string }[] & { truncated?: boolean } {
   const found: { start: number; end: number; text: string }[] & { truncated?: boolean } = [];
@@ -168,7 +171,7 @@ export function findLinks(text: string): { start: number; end: number; text: str
     }
     // "paypal.com%2eevil.example" or "paypal.com\u200b.evil.example": an escape or invisible character right
     // after the matched host would end the match at the official-looking part. Read the whole run instead.
-    if (!explicit && HOST_BREAKER.test(text[start + value.length] ?? "")) {
+    if (!explicit && (HOST_BREAKER.test(text[start + value.length] ?? "") || HOST_JOINER.test(text.slice(start + value.length, start + value.length + 2)))) {
       value = /^[^\s<>"'()]+/u.exec(text.slice(start))?.[0] ?? value;
       LINK.lastIndex = start + value.length;
     }
@@ -196,7 +199,7 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
   // Browsers ignore some invisible characters and read "\" as "/" in web addresses, so a link can hide behind
   // them. Read the address as a browser would, and say that it was disguised.
   // A percent escape in the host part ("paypal.com%2eevil.example") hides where the address really goes.
-  const hidden = /^(?:https?:\/\/)?[^/?#]*[%\p{M}]/iu.test(address) || /[\p{Cf}\\]/u.test(address) || /[\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]/u.test(address);
+  const hidden = /^(?:https?:\/\/)?[^/?#]*[%\p{M}]/iu.test(address) || /^(?!https?:\/\/)[^/?#]*[_~!$&*+=]/iu.test(address) || /[\p{Cf}\\]/u.test(address) || /[\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]/u.test(address);
   const cleaned = address.replace(/[\p{Cf}\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]/gu, "").replace(/\\/g, "/");
   const explicit = /^https?:\/\//i.test(cleaned);
   // Read scheme-free text as a browser would after "https://", so "host:port@other" is not mistaken for a scheme.
