@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BANK_HOLIDAYS_EW, cancelEnds, coolingOffEnds, workingDayFrom, commercialRefundEnds, endOfUkDay, foundingAccessStart, foundingFirstRenewal, foundingFirstRenewalDay, refundRight, ukDate } from "../lib/billing/subscription";
+import { ukBankHolidays, cancelEnds, coolingOffEnds, workingDayFrom, commercialRefundEnds, endOfUkDay, foundingAccessStart, foundingFirstRenewal, foundingFirstRenewalDay, refundRight, ukDate } from "../lib/billing/subscription";
 
 const at = (iso: string) => new Date(iso);
 
@@ -11,9 +11,10 @@ describe("founding first year (Ben, 11 Dec: charge on the day access starts)", (
   it("a December payment's 14-day refund window covers days of open access", () => {
     const paid = at("2026-12-18T10:00:00Z");
     expect(refundRight({ paidAt: paid, renewal: false, refunded: false, cancelInfoAt: paid }, at("2026-12-31T10:00:00Z"))).toBe("commercial");
-    // Paid 18 Dec: the 14th day is 1 January 2027, a bank holiday, then a weekend: it runs to the end of Mon 4 Jan.
-    expect(refundRight({ paidAt: paid, renewal: false, refunded: false, cancelInfoAt: paid }, at("2027-01-04T23:59:00Z"))).toBe("commercial");
-    expect(refundRight({ paidAt: paid, renewal: false, refunded: false, cancelInfoAt: paid }, at("2027-01-05T00:00:00Z"))).toBeNull();
+    // Paid 18 Dec: the 14th day is 1 January 2027, a bank holiday, then a weekend and Scotland's Mon 4 Jan: it runs
+    // to the end of Tue 5 Jan.
+    expect(refundRight({ paidAt: paid, renewal: false, refunded: false, cancelInfoAt: paid }, at("2027-01-05T23:59:00Z"))).toBe("commercial");
+    expect(refundRight({ paidAt: paid, renewal: false, refunded: false, cancelInfoAt: paid }, at("2027-01-06T00:00:00Z"))).toBeNull();
     expect(foundingAccessStart(paid).getTime()).toBeLessThanOrEqual(paid.getTime());
   });
   it("runs from the payment for later buyers, 365 UK days on, at the same UK clock time", () => {
@@ -124,12 +125,23 @@ describe("a last day on a weekend or bank holiday runs to the next working day (
       at("2026-12-28T18:00:00Z"))).toBe("commercial");
   });
   it("weekends and Easter move on; a working day stays", () => {
-    expect(workingDayFrom("2027-01-02")).toBe("2027-01-04"); // Saturday
+    expect(workingDayFrom("2027-01-02")).toBe("2027-01-05"); // Saturday, Sunday, Scotland's substitute 2 January
     expect(workingDayFrom("2027-03-26")).toBe("2027-03-30"); // Good Friday, weekend, Easter Monday
     expect(workingDayFrom("2027-06-15")).toBe("2027-06-15");
   });
-  it("the bank holiday list reaches at least a year past today, so no deadline is cut short", () => {
-    const last = BANK_HOLIDAYS_EW[BANK_HOLIDAYS_EW.length - 1];
-    expect(Date.parse(`${last}T00:00:00Z`) - Date.now()).toBeGreaterThan(400 * 86_400_000);
+  it("counts bank holidays in every UK nation, by rule, so the dates never run out (Astra round 3)", () => {
+    // gov.uk/bank-holidays: Scotland's 2 January (substitute Mon 4 Jan 2027), St Andrew's Day, NI's St Patrick's
+    // Day and Battle of the Boyne (substitute Mon 13 July 2026), and both August Mondays.
+    expect([...ukBankHolidays(2027)].sort()).toEqual(["2027-01-01", "2027-01-04", "2027-03-17", "2027-03-26", "2027-03-29",
+      "2027-05-03", "2027-05-31", "2027-07-12", "2027-08-02", "2027-08-30", "2027-11-30", "2027-12-27", "2027-12-28"]);
+    expect([...ukBankHolidays(2026)]).toEqual(expect.arrayContaining(["2026-01-02", "2026-07-13", "2026-08-03", "2026-11-30", "2026-12-28"]));
+    expect([...ukBankHolidays(2028)]).toEqual(expect.arrayContaining(["2028-01-03", "2028-01-04"])); // 1 Jan a Saturday
+    for (let year = 2026; year < 2060; year++) expect(ukBankHolidays(year).size).toBeGreaterThanOrEqual(13);
+  });
+  it("an 18 December 2026 payment runs past New Year and Scotland's 4 January, to the end of Tuesday 5 January", () => {
+    expect(commercialRefundEnds(at("2026-12-18T10:00:00Z")).toISOString()).toBe("2027-01-06T00:00:00.000Z");
+  });
+  it("the 12-month extension also moves off a weekend: 4 December 2026 with no details sent runs to Monday 20 December 2027", () => {
+    expect(cancelEnds({ paidAt: at("2026-12-04T10:00:00Z"), cancelInfoAt: null }).toISOString()).toBe("2027-12-21T00:00:00.000Z");
   });
 });

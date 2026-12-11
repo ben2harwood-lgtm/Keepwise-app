@@ -6,7 +6,7 @@ import { SiteFooter } from "../../../components/SiteFooter";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { canSell } from "../../../lib/legal";
 import { brand } from "../../../lib/brand";
-import { checkoutConfig, foundingKeyInfo, isCheckoutTier, liveCheckoutAllowed, START_NOW_FIELD, START_NOW_LABEL } from "../../../lib/checkout";
+import { checkoutConfig, foundingKeyInfo, isCheckoutTier, liveCheckoutAllowed, START_NOW_FIELD, startNowWording, checkoutOpenNow } from "../../../lib/checkout";
 
 import { localBillingUrl } from "../../../lib/billing/local";
 import { getAdultSession } from "../../../lib/auth/session";
@@ -60,6 +60,10 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
   const available = ready && standing === "none" && !renewalNote;
   const refused = searchParams?.refused === "1";
   const startMissing = searchParams?.refused === "start";
+  const wordingChanged = searchParams?.refused === "changed";
+  // One reading of the clock for the key information and the tick, so the page shows one set of words.
+  const now = new Date();
+  const startNow = startNowWording(now);
   const renewalStart = endsAt && available ? (accessOpen(endsAt)
     ? `Your membership runs until ${endDateWords(endsAt)}. The new period starts on that date.`
     : `Your membership ended on ${endDateWords(endsAt)}. The new period starts when you pay.`) : null;
@@ -67,6 +71,9 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
     : renewalNote ? renewalNote
     // A refusal while the sale is closed is not a passing fault, so it does not say to try again (KW-STAGE-END N3).
     : startMissing && ready ? "Nothing was charged. To continue, tick the box to say you want your membership to start straight away."
+    : wordingChanged && ready ? (checkoutOpenNow(now)
+      ? "Nothing was charged. The words below changed since this page opened. Please read them and tick the box again."
+      : "Nothing was charged. Checkout pauses for the last few minutes of 31 December while the new year’s terms start. Please come back after midnight.")
     : refused && ready ? "We could not start checkout just now. Nothing was charged. Please try again in a few minutes."
     : refused ? "Checkout is not open yet, so nothing was charged. It opens when the details below are ready."
     : available ? ((local || billing?.mode === "test") ? "Test mode. No real money is taken." : "Continue to payment for your household membership.")
@@ -80,7 +87,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
           <div className="container narrow">
             <p className="eyebrow">Checkout setup</p>
             <h1 className="page-title">{config.label} checkout</h1>
-            <p className="page-lede" role={standing !== "none" || renewalNote || refused || startMissing ? "status" : undefined}>{lede}</p>
+            <p className="page-lede" role={standing !== "none" || renewalNote || refused || startMissing || wordingChanged ? "status" : undefined}>{lede}</p>
             <div className="trust-rail">
               <span className="chip chip-green" data-kw-buy>{config.price}</span>
               <span className="chip">Sign-in required</span>
@@ -108,7 +115,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 <p>{offer.refund}</p>
                 {params.tier === "system" && <section data-key-info aria-labelledby="key-info-heading">
                   <h3 id="key-info-heading">Key information before you pay</h3>
-                  <ul>{foundingKeyInfo().map(line => <li key={line}>{line}</li>)}</ul>
+                  <ul>{foundingKeyInfo(now).map(line => <li key={line}>{line}</li>)}</ul>
                 </section>}
                 <p className="fine">{offer.boundary}. If you have a current concern, contact{" "}
                   {concernLinks.map((link, index) => <span key={link.href}>
@@ -125,10 +132,11 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 Do not collect child names, school details, screenshots, messages,
                 account handles or incident details in the payment flow.
               </p>
-              {available && <form action={local ? "/api/billing/local" : "/api/billing/checkout"} method="post" data-kw-buy>
+              {available && !checkoutOpenNow(now) && <p data-checkout-paused>Checkout pauses for the last few minutes of 31 December while the new year’s terms start. Please come back after midnight. Nothing has been charged.</p>}
+              {available && checkoutOpenNow(now) && <form action={local ? "/api/billing/local" : "/api/billing/checkout"} method="post" data-kw-buy>
                 <input type="hidden" name={local ? "action" : "tier"} value={local ? "start" : params.tier} />
                 <p className="start-now">
-                  <label><input type="checkbox" name={START_NOW_FIELD} value="yes" required data-start-now />{" "}{START_NOW_LABEL}</label>
+                  <label><input type="checkbox" name={START_NOW_FIELD} value={startNow.version} required data-start-now />{" "}{startNow.label}</label>
                 </p>
                 <button className="button button-primary" type="submit">{(local || billing?.mode === "test") ? "Continue to test checkout" : "Continue to checkout"}</button>
               </form>}

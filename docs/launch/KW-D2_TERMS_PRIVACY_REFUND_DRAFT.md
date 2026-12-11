@@ -23,8 +23,11 @@ solicitor reads this before the first sale is Ben's call; the July rule said one
 
 Choice made here: the refund applies even after the parent has used the site, so nothing is ever taken off for use.
 Because the membership opens at once, inside the cancellation period, checkout asks the buyer to tick that they want it
-to start straight away (Consumer Contracts Regulations 2013, reg 36) and acknowledge that the statutory right to
-cancel does not apply to the digital content once it opens (reg 37), and records that tick with the checkout. Our own
+to start straight away (Consumer Contracts Regulations 2013, reg 36). Before 1 January 2027 the tick also acknowledges
+that the statutory right to cancel does not apply to the digital content once it opens (reg 37). From 1 January 2027 it
+does not: the 2026 Regulations (SI 2026/1275, reg 7) allow that waiver only for a subscription that is digital content
+alone, and the membership mixes a service with content. The box posts the version of the words it showed
+(`startNowWording` in lib/checkout.ts), checkout refuses any other, and the tick is recorded with the checkout. Our own
 full-refund promise stays, so nobody loses money by asking to start. Refunds are one step from the account page.
 
 ## Terms, in plain English
@@ -53,10 +56,12 @@ and is not renewed.
 
 **6. Cancelling and refunds.** You can cancel within 14 days without giving any reason. The 14 days end at the end of
 the 14th day after the day you pay, UK time, or at the end of the next working day if that day is a weekend or a bank
-holiday in England and Wales: if you pay on 3 December 2026, you can cancel until the end of 17 December; if you pay on
-11 December 2026, until the end of 29 December. At checkout you ask us to start your membership straight away, so it
-opens during those 14 days, and you acknowledge that once the library and downloads open, the law's right to cancel does
-not apply to that digital content. Our own promise still applies: if you cancel in time, we refund the whole payment,
+holiday anywhere in the UK: if you pay on 3 December 2026, you can cancel until the end of 17 December; if you pay on
+11 December 2026, until the end of 29 December; if you pay on 18 December 2026, until the end of 5 January 2027. At
+checkout you ask us to start your membership straight away, so it opens during those 14 days. If you buy before 1
+January 2027, you also acknowledge that once the library and downloads open, the law's right to cancel does not apply to
+that digital content. If you buy on or after 1 January 2027, you keep your legal right to cancel within the 14 days for
+the whole membership. Either way, our own promise applies: if you cancel in time, we refund the whole payment,
 with nothing taken off for the days you have used it, and your membership ends straight away. To cancel, choose "Refund
 this payment" next to the payment on your account page, or tell us clearly that you want to cancel, by email to [EMAIL]
 or by post to [LEGAL NAME], [ADDRESS]. You can use the model cancellation form below, but you don't have to. You only
@@ -178,6 +183,6 @@ want to use your information for anything new, we will also email everyone with 
 4. The text promises 12 months, so the live site must run with `MEMBERSHIP_ACCESS_DAYS=365` (lib/membership.ts). Unset, access never ends, which is more than the terms say but not less.
 5. Self-service account deletion (`/account/delete`) is not on the launch list yet, so until it is, a deletion request is handled from an email to [EMAIL].
 6. Stripe's email receipts must be switched on for the live account, because the site itself sends no receipt.
-7. Stripe's upcoming-renewal email must be on and set to `RENEWAL_REMINDER_DAYS` (lib/checkout.ts, 15 days), which the checkout's key information promises.
+7. The checkout's key information promises renewal reminders about 30 and again about 7 days before each yearly renewal (`RENEWAL_REMINDER_LINE` in lib/checkout.ts), sent by lib/notices; they must be live before the first renewals (December 2027). Stripe's upcoming-renewal email stays on as a backup.
 8. Live checkout stays shut (`SUBSCRIPTION_BILLING_READY` in lib/checkout.ts) until subscription billing, one-step cancel and the reminders exist.
 9. The privacy notice stays marked draft, with its retention and transfer lines marked provisional, until the provider checks in docs/launch/SUBSCRIPTIONS.md are recorded in `lib/privacy-verification.ts` by a reviewed PR.

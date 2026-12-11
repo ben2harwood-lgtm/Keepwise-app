@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { checkoutConfig, prepareCheckout, databaseCheckoutIo, START_NOW_WORDING_VERSION, type CheckoutIo, type CheckoutIntent } from "../lib/checkout";
+import { checkoutConfig, prepareCheckout, databaseCheckoutIo, startNowWording, checkoutOpenNow, checkoutSessionExpiry, START_NOW_DECEMBER, START_NOW_JANUARY, type CheckoutIo, type CheckoutIntent } from "../lib/checkout";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { offer, pricing } from "../lib/pricing";
 import { POST } from "../app/api/billing/checkout/route";
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 import { getDb } from "../lib/db";
-import { nativeCheckoutSession, nativeTerminalUnpaid, checkoutContext, stripeConfig } from "../lib/billing/fulfilment";
+import { nativeCheckoutSession, nativeTerminalUnpaid, checkoutContext, stripeConfig, renewalSummary } from "../lib/billing/fulfilment";
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult" } })) }));
 import { getAdultSession } from "../lib/auth/session";
 // Seller details are read once at import; these route tests open the sale gate unless a test closes it.
@@ -133,7 +133,7 @@ function nativeEnv() {
   vi.stubEnv("APP_URL", "https://keepwise.test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
   vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_system"); vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40)); vi.stubEnv("NODE_ENV", "test");
 }
-function nativePost(tier = "system", extra = "&start_now=yes") {
+function nativePost(tier = "system", extra = `&start_now=${startNowWording().version}`) {
   return new Request("https://keepwise.test/api/billing/checkout", { method: "POST", body: `tier=${tier}${extra}`, headers: {
     origin: "https://keepwise.test", "content-type": "application/x-www-form-urlencoded",
   } });
@@ -150,7 +150,7 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     // The express request is on file before Stripe is reached.
     expect(f.actions.indexOf("kws_note_start_now")).toBeGreaterThan(-1);
     expect(f.actions.indexOf("kws_note_start_now")).toBeLessThan(f.actions.indexOf("create-provider-session"));
-    expect(f.rpc).toHaveBeenCalledWith("kws_note_start_now", { intent: INTENT_ID, wording: START_NOW_WORDING_VERSION });
+    expect(f.rpc).toHaveBeenCalledWith("kws_note_start_now", { intent: INTENT_ID, wording: startNowWording().version });
     expect(f.rpc).toHaveBeenCalledWith("kwa8b_create_intent", { context_digest: f.intent.providerContext, subject: "subject", package: "system", provider_price: "price_system", amount: 7900 });
     const create = f.fetcher.mock.calls.find(([, init]) => init?.method === "POST")!;
     expect(new Headers(create[1]?.headers).get("Idempotency-Key")).toBe(INTENT_ID);
@@ -430,6 +430,39 @@ describe("KW-A9 rehearsal repairs at the checkout route", () => {
     const body = new URLSearchParams(String(create[1]?.body));
     expect(body.getAll("allowed_payment_method_types[0]")).toEqual(["card"]);
     expect([...body.keys()].filter(key => /^(?:allowed_)?payment_method_types(?:\[|$)/.test(key))).toEqual(["allowed_payment_method_types[0]"]);
+  });
+  it("Astra round 3: the tick must carry the words shown now; older words or none go back to the page, before any write", async () => {
+    nativeEnv(); const f = nativeFixture(); vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
+    expect((await POST(nativePost("system", ""))).headers.get("location")).toBe("/checkout/system?refused=start");
+    expect((await POST(nativePost("system", "&start_now=yes"))).headers.get("location")).toBe("/checkout/system?refused=start");
+    const other = [START_NOW_DECEMBER.version, START_NOW_JANUARY.version].find(v => v !== startNowWording().version)!;
+    expect((await POST(nativePost("system", `&start_now=${other}`))).headers.get("location")).toBe("/checkout/system?refused=changed");
+    expect(f.rpc).not.toHaveBeenCalled(); expect(f.fetcher).not.toHaveBeenCalled();
+    await expect(prepareCheckout("system", f.db as never, other)).rejects.toThrow("checkout_wording");
+  });
+  it("Astra round 3: 31 December checkouts close at UK midnight, and the last 45 minutes refuse", () => {
+    expect(startNowWording(new Date("2026-12-31T23:59:59Z")).version).toBe(START_NOW_DECEMBER.version);
+    expect(startNowWording(new Date("2027-01-01T00:00:00Z")).version).toBe(START_NOW_JANUARY.version);
+    expect(checkoutOpenNow(new Date("2026-12-31T23:14:00Z"))).toBe(true);
+    expect(checkoutOpenNow(new Date("2026-12-31T23:16:00Z"))).toBe(false);
+    expect(checkoutOpenNow(new Date("2027-01-01T00:00:00Z"))).toBe(true);
+    expect(checkoutSessionExpiry(new Date("2026-12-31T12:00:00Z"))).toBe(Date.parse("2027-01-01T00:00:00Z") / 1000);
+    expect(checkoutSessionExpiry(new Date("2026-12-30T23:00:00Z"))).toBe(null); // Stripe's 24 hours end before midnight
+    expect(checkoutSessionExpiry(new Date("2027-01-01T00:00:00Z"))).toBe(null);
+  });
+  it("Astra round 3: a checkout made on 31 December asks Stripe to close it at UK midnight", async () => {
+    nativeEnv(); const f = nativeFixture();
+    f.intent.createdAt = f.row.created_at = new Date("2026-12-31T12:00:00Z").toISOString();
+    vi.useFakeTimers({ now: new Date("2026-12-31T12:00:05Z"), toFake: ["Date"] });
+    try {
+      vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
+      expect((await POST(nativePost())).status).toBe(303);
+      const create = f.fetcher.mock.calls.find(([, init]) => init?.method === "POST")!;
+      expect(new URLSearchParams(String(create[1]?.body)).get("expires_at")).toBe(String(Date.parse("2027-01-01T00:00:00Z") / 1000));
+    } finally { vi.useRealTimers(); }
+  });
+  it("Astra round 3: Stripe's page carries the founding renewal summary", () => {
+    expect(renewalSummary(new Date("2026-12-18T10:00:00Z"))).toBe("Your membership starts as soon as you pay. It renews automatically at £99 a year, 365 days after the day you pay (18 December 2027 if you pay today, UK time), unless you cancel. We email you about 30 days and again about 7 days before. Cancel any time from your account page; cancel within 14 days of paying for a full refund.");
   });
   function delayed(paymentStatus: string, extra: Record<string, unknown> = {}) {
     nativeEnv(); const f = nativeFixture();

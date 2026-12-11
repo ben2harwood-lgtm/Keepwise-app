@@ -92,8 +92,9 @@ B must be live and rehearsed before the first 30-day window of the first sale da
 | Renewal reminder | Stripe's email 15 days before, until B is live; then B at 30 and 7 days | same |
 | Post-renewal notice (cancel within 14 days, full refund) | B, as our own promise | B, as the statutory s266 notice |
 
-Checkout says "at least 15 days before each renewal" (`RENEWAL_REMINDER_DAYS`): true for Stripe's 15-day email and for
-B's 30-day one. Each notice that carries cancellation details is recorded with `kws_note_cancel_info` once sent; until
+Checkout says "about 30 days and again about 7 days before each yearly renewal" (`RENEWAL_REMINDER_LINE`), the same
+words as the purchase confirmation: B sends both, and must be live before the first renewals (December 2027). Stripe's
+15-day email stays on as a backup. Each notice that carries cancellation details is recorded with `kws_note_cancel_info` once sent; until
 then the account keeps the refund open for longer (`cancelEnds`), as the law requires when the details are late.
 
 B sends: both reminders, the post-renewal notice when a renewal is paid, the immediate-cancel confirmation, and the
