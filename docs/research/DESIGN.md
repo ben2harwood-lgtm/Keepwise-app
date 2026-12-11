@@ -3,18 +3,24 @@
 Owner: thread "Build the KeepWise research library". Route: `/research` (not on the launch list; publishing is Ben's
 call). Rev 1 was reviewed by a second AI model (Astra) on 11 Dec 2026: PASS WITH FIXES, 7 must-fixes. Rev 2 responded
 to them. Astra's re-check of the build (11 Dec, `3b3f989`) was a FAIL: fixes 1 to 5 and 7 only partly met, 6 not met.
-Rev 2.1 responded to that re-check; round 3 (`2503b44`) was a FAIL, closer. Rev 2.2 responded to round 3; round 4 (`dcf8b8f`) was a FAIL, close. Rev 2.3 responds to round 4 (freshness promise, Q7 remaining-password advice, split chatbot figures, appraisal records). Whether each fix is now met is for the next review to say, not this document.
+Rev 2.1 responded to that re-check; round 3 (`2503b44`) was a FAIL, closer. Rev 2.2 responded to round 3; round 4 (`dcf8b8f`) was a FAIL, close. Rev 2.3 responds to round 4 (freshness promise and the Q8 deadline, see below; Q7 remaining-password advice, split chatbot figures, appraisal records). Whether each fix is now met is for the next review to say, not this document.
 
 ## Known gaps after rev 2.1 (honest list)
 
-- **Source watcher coverage.** Research source URLs are not yet collected by `scripts/sources/watch.mjs` (Team 10's
-  file; change requested). The watcher also strips digits before comparing, so a figures-only change can pass unseen
-  (reported to Team 10). Public pages therefore make no weekly-watch claim; review dates are the safeguard.
+- **Source watcher coverage.** Closed by Team 10's PR 73: `scripts/sources/watch.mjs` now collects every URL in
+  `content/research/sources.json` and keeps a separate figures hash, so a figures-only change raises a recheck. A
+  raised recheck shows on the digest as "source changed". Public pages still make no weekly-watch claim until the
+  workflow has run on the default branch; review dates remain the safeguard.
 - **Check passages.** Model checks record result, date and notes, and every claim shows the reader its locator. The
   source passage is required for Ben's check (`ben.passage`) but not yet stored for model checks.
 - **Free-text assertions.** Tests stop figures appearing outside registered claims, but can't judge every comparative
   word. Short answers are written to restate their linked claims; reviewers check the rest.
-- **Served-page freshness.** Pages are built at deploy time, and the Workers Static Assets cache can't revalidate, so the "review overdue" label only appears after a rebuild. Pages therefore promise only what they always show: the checked date, the review-due date, and "if that date has passed, read the sources themselves". No automatic-overdue promise.
+- **Served-page freshness (Q8 deadline).** Pages are built at deploy time and the Workers Static Assets cache can't
+  revalidate, so the server-rendered status can't change by itself. Fix: `components/research/OverdueNotice.tsx`, a
+  small client check, compares the reader's own clock with the review-due date after load and shows "Review overdue"
+  on the digest and its home card once the date has passed (so Q8 reads overdue from 11 Jan 2027 on a 10 Jan
+  deadline, with no rebuild). Without JavaScript, the printed due date and "read the sources themselves" still
+  stand. Pages promise only that. A wrong device clock could hide or show the notice early; the printed date covers it.
 - **Model-check records** keep result, date and note, not the passage or the exact wording reviewed.
 - **Linked destinations.** `/first-hour` was unlinked from the fraud digest pending a safeguarding decision (it covers intimate images of under-18s). `/emergency` stays linked from the held-shelf note as the safety signpost.
 - **Comprehension test and Ben's approval** are still to do before publication.

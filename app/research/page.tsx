@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ResearchShell } from "../../components/research/ResearchShell";
 import { AnswerChip } from "../../components/research/DigestView";
 import { checkedLabel } from "../../components/topics/PlatformEntryPage";
+import { OverdueNotice } from "../../components/research/OverdueNotice";
 import { CERTAINTY, G2_CLEARED, KIND_NAMES, LEGAL_STATUS, SHELVES, getChanges, getDigests, getSources, reviewFor, type Certainty, type LegalStatus, type SourceKind } from "../../lib/research/library";
 import { legal } from "../../lib/legal";
 import trust from "../../components/trust/Trust.module.css";
@@ -59,7 +60,7 @@ export default function ResearchLibrary() {
                       <span className={trust.labelLine}>{d.answers.map((a) => <AnswerChip key={a.heading} answer={a} />)}</span>
                       <span className={trust.note}>
                         {d.approval.status === "approved" ? "Approved" : "Draft"} ·{" "}
-                        {review.state === "checked" ? <>Checked <time dateTime={d.checkedOn}>{checkedLabel(d.checkedOn)}</time>, review due by <time dateTime={review.reviewBy}>{checkedLabel(review.reviewBy)}</time></> : REVIEW_WORDS[review.state]}
+                        {review.state === "checked" ? <>Checked <time dateTime={d.checkedOn}>{checkedLabel(d.checkedOn)}</time>, review due by <time dateTime={review.reviewBy}>{checkedLabel(review.reviewBy)}</time><OverdueNotice reviewBy={review.reviewBy} short /></> : REVIEW_WORDS[review.state]}
                       </span>
                     </li>
                   );

@@ -7,6 +7,7 @@ import {
 } from "../../lib/research/library";
 import trust from "../trust/Trust.module.css";
 import styles from "./Research.module.css";
+import { OverdueNotice } from "./OverdueNotice";
 
 /** A month-only date ("2026-05") reads as "May 2026". */
 export function dateLabel(d: string): string {
@@ -38,7 +39,7 @@ export function StatusLine({ digest, today }: { digest: Digest; today: string })
       : <>Checked {checkedLabel(digest.checkedOn)}. Review due by {checkedLabel(review.reviewBy)} ({review.reason}). If that date has passed, read the sources themselves before relying on this.</>;
   return (
     <p className={`kw-glass ${styles.status}`} role="note">
-      {approval} {state}
+      {approval} {state}{review.state === "checked" && <OverdueNotice reviewBy={review.reviewBy} />}
     </p>
   );
 }

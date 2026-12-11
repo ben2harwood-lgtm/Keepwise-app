@@ -11,6 +11,8 @@ import {
 import { getGuides } from "../../lib/guides";
 import { getEvidenceCards } from "../../lib/trust/evidence";
 import ResearchLibrary from "../../app/research/page";
+import { isOverdue } from "../../components/research/OverdueNotice";
+import { DigestView } from "../../components/research/DigestView";
 import DigestRoute from "../../app/research/[slug]/page";
 import config from "../../scripts/gate/config.json";
 
@@ -199,5 +201,17 @@ describe("pages", () => {
     const samples = (config.dynamicSamples as Record<string, string[]>)["/research/[slug]"];
     expect(samples?.length).toBeGreaterThan(0);
     for (const s of samples) expect(getDigests().some((d) => `/research/${d.slug}` === s)).toBe(true);
+  });
+
+  it("the served page flags the Q8 deadline on the reader's clock, with no rebuild", () => {
+    const q8 = getDigests().find((d) => d.slug === "children-and-the-law-online")!;
+    const review = reviewFor(q8, "2026-12-11");
+    expect(review.reviewBy).toBe("2027-01-10");
+    expect(isOverdue(review.reviewBy, new Date("2027-01-10T12:00:00"))).toBe(false);
+    expect(isOverdue(review.reviewBy, new Date("2027-01-11T09:00:00"))).toBe(true);
+    // The static build (rendered "today") carries the client check beside every checked status.
+    const html = renderToStaticMarkup(<DigestView digest={q8} today="2026-12-11" />);
+    expect(html).toContain("Review due by");
+    expect(html).not.toContain("data-overdue");
   });
 });
