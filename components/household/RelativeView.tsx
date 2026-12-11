@@ -5,10 +5,13 @@
  * names and numbers on the printout by hand, and the code word stays between the family.
  */
 import React, { useEffect, useRef } from "react";
-import { personLabel, personPhrase, type HouseholdMap, type Person } from "../../lib/household/state";
+import type { HouseholdMap, Person } from "../../lib/household/state";
+import { useViewer } from "./viewer";
 import styles from "./household.module.css";
 
 export function RelativeView({ map, person, onClose }: { map: HouseholdMap; person: Person; onClose: () => void }) {
+  const { label, phrase, me } = useViewer(map);
+  const mine = me(person);
   const top = useRef<HTMLHeadingElement>(null);
   useEffect(() => { top.current?.focus(); }, []);
   const helper = map.people.find((p) => p.id === person.checksWith);
@@ -18,8 +21,10 @@ export function RelativeView({ map, person, onClose }: { map: HouseholdMap; pers
       <button type="button" className={`button button-primary ${styles.button}`} onClick={() => window.print()}>Print it</button>
     </div>
     <p className={`${styles.muted} ${styles.noPrint}`}>
-      Large-type view for {personPhrase(map, person)}. Show it on their tablet or print it for the fridge.
-      {helper ? ` On your map, they check with ${personPhrase(map, helper)}.` : " On your map, who they check with isn’t decided yet."}
+      {mine ? "Your large-type view. Keep it on your tablet or print it for the fridge."
+        : `Large-type view for ${phrase(person)}. Show it on their tablet or print it for the fridge.`}
+      {mine ? helper ? ` On the map, you check with ${phrase(helper)}.` : " On the map, who you check with isn’t decided yet."
+        : helper ? ` On your map, they check with ${phrase(helper)}.` : " On your map, who they check with isn’t decided yet."}
       {" "}Write names and numbers on the printout by hand. Nothing here is saved.
     </p>
     <h2 id="relative-title" ref={top} tabIndex={-1} className={styles.relativeTitle}>If a call, text or message feels wrong</h2>
@@ -36,6 +41,6 @@ export function RelativeView({ map, person, onClose }: { map: HouseholdMap; pers
     <p className={styles.relativeLine}>Worried about your bank? Call <strong>159</strong>.</p>
     <p className={styles.relativeLine}>Report a scam: Report Fraud on <strong>0300 123 2040</strong>, or Police Scotland on <strong>101</strong> in Scotland.</p>
     <p className={styles.relativeLine}>In danger right now? Call <strong>999</strong>.</p>
-    <p className={`${styles.relativeLine} ${styles.muted}`}>For {personLabel(map, person)}. No one in this family gets told off for checking.</p>
+    <p className={`${styles.relativeLine} ${styles.muted}`}>{mine ? "" : `For ${label(person)}. `}No one in this family gets told off for checking.</p>
   </section>;
 }
