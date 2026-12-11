@@ -37,10 +37,11 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
       <h2>Emails we always send</h2>
       <ul>
         <li>Sign-in codes, when you ask for one.</li>
+        <li>A confirmation straight after you buy, with your 14 days to cancel and how to do it.</li>
         <li>Two reminders before a yearly membership renews, 30 days and 7 days before, with the date, the price and how to cancel. A monthly membership gets one at least every six months.</li>
         <li>A note on the day your membership renews, saying you have 14 days to cancel and get that payment back.</li>
       </ul>
-      <p>The law requires the renewal emails, so they can’t be turned off while your membership renews. <a href="/account">Cancel or manage your membership</a>.</p>
+      <p>We always send the renewal emails, so they can’t be turned off while your membership renews. For memberships bought from 1 January 2027 the law requires them too. <a href="/account">Cancel or manage your membership</a>.</p>
     </article>
   </MemberFrame>;
 }

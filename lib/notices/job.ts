@@ -11,13 +11,13 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { expectedPence } from "../billing/subscription-events";
 import { SendFailed, type EmailSender } from "./provider";
-import { checkInReminder, coolingOffNotice, radarEmail, renewalReminder, type Plan, type Rendered } from "./templates";
+import { checkInReminder, coolingOffNotice, purchaseConfirmation, radarEmail, renewalReminder, type Plan, type Rendered } from "./templates";
 import { unsubscribeQuery, type OptInKind } from "./tokens";
 import { ukQuarter, ukWeek } from "./periods";
 import { radarIssueFor } from "./radar";
 import type { RadarIssue } from "./templates";
 
-export type NoticeKind = "renewal_early" | "renewal_late" | "renewal_monthly" | "cooling_off" | "checkin" | "radar";
+export type NoticeKind = "purchase_confirmation" | "renewal_early" | "renewal_late" | "renewal_monthly" | "cooling_off" | "checkin" | "radar";
 
 export interface NoticeWindows {
   /** Days before a yearly renewal that the early reminder may go. */
@@ -28,9 +28,11 @@ export interface NoticeWindows {
   monthlyGapDays: number;
   /** How many days after a renewal payment the cooling-off notice may still go. */
   coolingOffWithinDays: number;
+  /** How many days after a first payment the purchase confirmation may still go (the backstop; it is meant to go at once). */
+  confirmationWithinDays: number;
 }
 /** Agreed with Team 2 (7 Dec): stated in the pre-contract information as 30 and 7 days. */
-export const DEFAULT_WINDOWS: NoticeWindows = { earlyDays: 30, lateDays: 7, monthlyGapDays: 175, coolingOffWithinDays: 3 };
+export const DEFAULT_WINDOWS: NoticeWindows = { earlyDays: 30, lateDays: 7, monthlyGapDays: 175, coolingOffWithinDays: 3, confirmationWithinDays: 14 };
 /** Resend's free plan allows 100 a day; keep a margin for anything sent by hand. */
 export const DEFAULT_DAILY_CAP = 90;
 const LEASE_MINUTES = 15;
@@ -45,6 +47,8 @@ export interface RunOptions {
   cap?: number;
   env?: Record<string, string | undefined>;
   radarIssues?: readonly RadarIssue[];
+  /** "confirmations": only purchase confirmations (the quick run straight after a payment). Default: everything. */
+  only?: "confirmations";
 }
 export interface RunReport {
   dryRun: boolean;
@@ -57,7 +61,7 @@ export interface RunReport {
 interface Due { kind: NoticeKind; userId: string; email: string; key: string; render: () => Rendered | null; optIn?: OptInKind }
 
 const zero = (): Record<NoticeKind, number> =>
-  ({ renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, checkin: 0, radar: 0 });
+  ({ purchase_confirmation: 0, renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, checkin: 0, radar: 0 });
 
 async function rpc<T>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T[]> {
   const { data, error } = await db.rpc(name, args);
@@ -87,22 +91,35 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     skipped: { capped: 0, claimed: 0, noUnsubscribeLink: 0, noRadarIssue: false } };
   const due: Due[] = [];
 
-  // 1. Renewal reminders (statutory; not a choice).
-  const renewals = await rpc<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string }>(db,
+  // 0. Purchase confirmations (CCR reg 16; not a choice), first: they are due at once.
+  const bought = await rpc<{ user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; renews_at: string; key: string }>(db,
+    "kwn_due_confirmations", { at, within_days: w.confirmationWithinDays });
+  for (const r of bought) {
+    const p = plan(r.plan);
+    due.push({ kind: "purchase_confirmation", userId: r.user_id, email: r.email, key: r.key,
+      render: () => purchaseConfirmation({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence,
+        renewsAt: new Date(r.renews_at), renewalPence: expectedPence(p, true) }) });
+  }
+  if (options.only === "confirmations") return send(db, sender, due, report, { origin, env, cap, dryRun });
+
+  // 1. Renewal reminders (statutory for contracts from 1 Jan 2027, our promise before; not a choice).
+  const renewals = await rpc<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string; contract_made: string }>(db,
     "kwn_due_renewals", { at, early_days: w.earlyDays, late_days: w.lateDays, monthly_gap_days: w.monthlyGapDays });
   for (const r of renewals) {
     const p = plan(r.plan);
     const stage = r.kind === "renewal_early" ? "early" : r.kind === "renewal_late" ? "late" : "monthly";
     due.push({ kind: r.kind, userId: r.user_id, email: r.email, key: r.key,
-      render: () => renewalReminder({ origin, plan: p, renewsAt: new Date(r.renews_at), pence: expectedPence(p, true), stage }) });
+      render: () => renewalReminder({ origin, plan: p, renewsAt: new Date(r.renews_at), pence: expectedPence(p, true), stage,
+        contractMade: new Date(r.contract_made) }) });
   }
   // 2. Renewal cooling-off notices (statutory).
-  const renewed = await rpc<{ user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; period_end: string; key: string }>(db,
+  const renewed = await rpc<{ user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; period_end: string; key: string; contract_made: string }>(db,
     "kwn_due_cooling_off", { at, within_days: w.coolingOffWithinDays });
   for (const r of renewed) {
     const p = plan(r.plan);
     due.push({ kind: "cooling_off", userId: r.user_id, email: r.email, key: r.key,
-      render: () => coolingOffNotice({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, periodEnd: new Date(r.period_end) }) });
+      render: () => coolingOffNotice({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, periodEnd: new Date(r.period_end),
+        contractMade: new Date(r.contract_made) }) });
   }
   // 3. Opt-in: quarterly check-in reminder.
   const quarter = ukQuarter(now);
@@ -129,6 +146,12 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     }
   }
 
+  return send(db, sender, due, report, { origin, env, cap, dryRun });
+}
+
+async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], report: RunReport,
+  o: { origin: string; env: Record<string, string | undefined>; cap: number; dryRun: boolean }): Promise<RunReport> {
+  const { origin, env, cap, dryRun } = o;
   for (const d of due) report.due[d.kind] += 1;
   if (dryRun || !sender) return report;
 

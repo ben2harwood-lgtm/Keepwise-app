@@ -1,13 +1,14 @@
 # KeepWise notices and email (Team 12)
 
 What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, routes under `app/api/notices/**`,
-`app/api/ops/notices`, pages `/library/emails` and `/emails/unsubscribe`, tables in `supabase/migrations/kwn_notices.sql`.
+`app/api/ops/notices`, pages `/library/emails` and `/emails/unsubscribe`, tables in `supabase/migrations/kwn_notices.sql` and `kwn_confirmation.sql`.
 
 ## What we send
 
 | Email | Who gets it | Can they turn it off? | Why |
 | --- | --- | --- | --- |
 | Sign-in code | Anyone signing in | No (they asked for it) | Sent by the sign-in provider from its own template (`sign-in-email.html` here) |
+| Purchase confirmation | Every buyer, straight after the first payment (the webhook asks for it; the daily run is a 14-day backstop) | No | CCR 2013 reg 16: key information, the request to start straight away, the 14-day cancellation period with its last day, how to cancel, the model cancellation form. Without it the cancellation period can run for up to 12 months |
 | Renewal reminder, early | Yearly members, from 30 days before renewal | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
 | Renewal reminder, second | Yearly members, from 7 days before renewal | No, while the membership renews | DMCC Act 2024 s259 |
 | Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, at most once in about six months (175 days) | No, while the membership renews | DMCC Act 2024 s259 (at least every six months) |
@@ -17,7 +18,10 @@ What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, rout
 
 Rules: no marketing; no household content in any email (the plan stays on the family's device); no tracking
 pixels or tracked links; statutory facts (date, price, how often, how to cancel) come first and stand out.
-The subscription rules apply to contracts made on or after 1 January 2027 (DBT draft guidance). The windows
+The subscription rules apply to contracts made on or after 1 January 2027 (DBT draft guidance). For a
+membership bought before then (December 2026 founders) the renewal reminders and the 14 days after a renewal
+are our own promise (terms s6), and their emails say so instead of "the law requires it"
+(`underDmcc` in `lib/notices/templates.ts`, contract date from `kwn_contract_made`). The windows
 (30 and 7 days, six months) must match the key pre-contract information: Team 2 states them in
 `lib/offer.ts` and terms section 5 when this sender is switched on.
 
@@ -38,6 +42,14 @@ than risk a second copy. A refused key or a rate limit stops the run.
 
 No email address is stored by the notices tables: the job reads `users.email` at send time. Erasure deletes
 the `users` row and both tables cascade.
+
+## Deadlines that must not slip
+
+- **Before the sale opens:** the sender must be on, because every purchase needs its confirmation email at once.
+  `confirmationsOn()` in `lib/notices/after-payment.ts` is the check Team 2's ready gate can use.
+- **Before 10 Nov 2027:** the daily run must be scheduled and rehearsed (dry run, then a test-mode purchase with
+  a shortened window). A founder who paid on 11 Dec 2026 renews on 11 Dec 2027, so the 30-day reminder is due
+  from 11 Nov 2027 and the 7-day one from 4 Dec 2027.
 
 ## Switching it on (Ben's steps, all free)
 

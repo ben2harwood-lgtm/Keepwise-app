@@ -189,14 +189,54 @@ describe("kwn_notices", () => {
     expect(cols).toHaveLength(0);
   });
 
+  it("purchase confirmations: due for a first payment in the last 14 days, once, not for a renewal or a refunded one", async () => {
+    const u = await adult(); const sub = await subscription(u, { status: "active", renewsInDays: 360 });
+    const pay = (renewal: boolean, paidDaysAgo: number, refunded = false) => rows<{ invoice_id: string }>(`insert into billing_payments(invoice_id,
+      subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end, refunded, refunded_at)
+      values ($1, $2, $3, 7900, 'GBP', $4, $5, $6, $7, $8) returning invoice_id`,
+      [pid("in"), sub, pid("pi"), renewal, at(-paidDaysAgo), at(360), refunded, refunded ? NOW.toISOString() : null]);
+    const [first] = await pay(false, 0.01);
+    await pay(true, 0.01);
+    const due = async () => mine(await rows<{ user_id: string; key: string; renews_at: Date }>("select * from kwn_due_confirmations($1, 14)", [NOW.toISOString()]), u);
+    expect((await due()).map((r) => r.key)).toEqual([first.invoice_id]);
+    const c = await claim(u, "purchase_confirmation", first.invoice_id);
+    await rows("select kwn_finish($1, 'sent', 'msg_madeupc', $2)", [c, NOW.toISOString()]);
+    expect(await due()).toHaveLength(0);
+    const v = await adult(); const subV = await subscription(v, { status: "active", renewsInDays: 360 });
+    await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end,
+      refunded, refunded_at) values ($1, $2, $3, 7900, 'GBP', false, $4, $5, true, $4)`, [pid("in"), subV, pid("pi"), at(-1), at(360)]);
+    expect(mine(await rows<{ user_id: string }>("select * from kwn_due_confirmations($1, 14)", [NOW.toISOString()]), v)).toHaveLength(0);
+  });
+
+  it("a founder who paid on 11 Dec 2026 gets both reminders in Nov and Dec 2027, marked as made before the DMCC rules", async () => {
+    const u = await adult();
+    const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
+      period_start, period_end, session_id) select $1, auth_subject, 'system', 'price_madeup', 7900, now(), now() + interval '1 year', $2
+      from users where id = $1 returning id`, [u, pid("cs_test")]);
+    const [sub] = await rows<{ id: string }>(`insert into billing_subscriptions(user_id, intent_id, provider_subscription, plan, status,
+      access_starts, current_period_end, status_at) values ($1, $2, $3, 'founding', 'trialing', '2026-12-11T15:30:00Z', '2027-12-11T15:30:00Z',
+      '2026-12-11T15:30:00Z') returning id`, [u, intent.id, pid("sub")]);
+    await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
+      values ($1, $2, $3, 7900, 'GBP', false, '2026-12-11T15:30:00Z', '2027-12-11T15:30:00Z')`, [pid("in"), sub.id, pid("pi")]);
+    const dueAt = async (when: string) => mine(await rows<{ user_id: string; kind: string; contract_made: Date }>(
+      "select * from kwn_due_renewals($1, 30, 7, 175)", [when]), u);
+    expect(await dueAt("2027-11-10T09:00:00Z")).toHaveLength(0);
+    const early = await dueAt("2027-11-11T16:00:00Z");
+    expect(early.map((r) => r.kind)).toEqual(["renewal_early"]);
+    expect(early[0].contract_made.toISOString()).toBe("2026-12-11T15:30:00.000Z");
+    expect((await dueAt("2027-12-04T16:00:00Z")).map((r) => r.kind)).toEqual(["renewal_late"]);
+  });
+
   it("is service-only", async () => {
     for (const role of ["anon", "authenticated"]) {
       for (const table of ["notice_choices", "notice_sends"]) {
         const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, $2, 'select') as ok", [role, table]);
         expect(grant.ok).toBe(false);
       }
-      const [fn] = await rows<{ ok: boolean }>("select has_function_privilege($1, 'kwn_due_renewals(timestamptz,integer,integer,integer)', 'execute') as ok", [role]);
-      expect(fn.ok).toBe(false);
+      for (const sig of ["kwn_due_renewals(timestamptz,integer,integer,integer)", "kwn_due_confirmations(timestamptz,integer)", "kwn_contract_made(uuid)"]) {
+        const [fn] = await rows<{ ok: boolean }>("select has_function_privilege($1, $2, 'execute') as ok", [role, sig]);
+        expect(fn.ok).toBe(false);
+      }
     }
   });
 

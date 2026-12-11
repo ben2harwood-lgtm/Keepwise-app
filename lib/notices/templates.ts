@@ -8,7 +8,9 @@
  */
 import { gbpPence } from "../pricing";
 import { legal } from "../legal";
-import { coolingOffEnds } from "../billing/subscription";
+import { commercialRefundEnds, coolingOffEnds } from "../billing/subscription";
+import { offer } from "../offer";
+import { RENEWAL_REMINDER_DAYS, START_NOW_LABEL } from "../checkout";
 
 export type Plan = "founding" | "standard-year" | "standard-month";
 export interface Rendered { subject: string; text: string; html: string }
@@ -44,9 +46,19 @@ function render(subject: string, heading: string, body: Block[], foot: Block[]):
   return { subject, text, html };
 }
 
-const STATUTORY = "We send this email because your membership renews automatically. The law requires it, so it can't be turned off while your membership renews.";
+/**
+ * The DMCC Act 2024 subscription rules (reminders, the renewal cooling-off right and its notice) cover
+ * contracts made on or after 1 January 2027 (00:00 UK, which is 00:00 UTC in January). For a membership
+ * bought before then, the same emails are our own promise, and the words must not claim a legal duty.
+ */
+export const DMCC_SUBSCRIPTIONS_FROM = new Date("2027-01-01T00:00:00Z");
+export const underDmcc = (contractMade: Date) => contractMade.getTime() >= DMCC_SUBSCRIPTIONS_FROM.getTime();
 
-export interface RenewalFacts { origin: string; plan: Plan; renewsAt: Date; pence: number; stage: "early" | "late" | "monthly" }
+const reminderReason = (contractMade: Date) => underDmcc(contractMade)
+  ? "We send this email because your membership renews automatically. The law requires it, so it can't be turned off while your membership renews."
+  : "We send this email because your membership renews automatically. We always send it before a renewal, so it can't be turned off while your membership renews.";
+
+export interface RenewalFacts { origin: string; plan: Plan; renewsAt: Date; pence: number; stage: "early" | "late" | "monthly"; contractMade: Date }
 
 /** A renewal reminder (DMCC Act 2024 s259): the date, the price, how often, and how to cancel in one step. */
 export function renewalReminder(f: RenewalFacts): Rendered {
@@ -60,23 +72,60 @@ export function renewalReminder(f: RenewalFacts): Rendered {
     { p: `If you don't want it to renew, cancel from your account page before ${day}. Cancelling takes one step. Your membership stays open until ${day} and nothing more is charged.` },
     { link: `${f.origin}/account`, label: "Cancel or manage your membership" },
     { p: "If it renews and you change your mind, you can cancel within 14 days of the renewal and have that payment back in full." },
-  ], footer(STATUTORY));
+  ], footer(reminderReason(f.contractMade)));
 }
 
-export interface CoolingOffFacts { origin: string; plan: Plan; paidAt: Date; pence: number; periodEnd: Date }
+export interface CoolingOffFacts { origin: string; plan: Plan; paidAt: Date; pence: number; periodEnd: Date; contractMade: Date }
 
-/** The renewal cooling-off notice (DMCC Act 2024 s266), sent on the day a renewal is paid. A separate email. */
+/**
+ * The renewal cooling-off notice, sent on the day a renewal is paid, as a separate email. For contracts
+ * made from 1 Jan 2027 it is the DMCC Act 2024 s266 notice of the statutory renewal right; for earlier
+ * contracts it describes our own promise of the same 14 days (terms s6).
+ */
 export function coolingOffNotice(f: CoolingOffFacts): Rendered {
   const paid = ukDay(f.paidAt); const ends = coolingOffEnds(f.paidAt);
   const lastDay = ukDay(new Date(ends.getTime() - 1)); const price = gbpPence(f.pence);
   return render(`Your KeepWise membership has renewed: you can cancel until ${lastDay}`, "Your membership has renewed", [
     { p: `Your KeepWise household membership renewed on ${paid} and ${price} was paid. It continues until ${ukDay(f.periodEnd)}.` },
-    { p: `You have a 14-day cooling-off period to cancel without giving a reason. It started on ${paid} and ends at the end of ${lastDay} (UK time).`, strong: true },
+    { p: underDmcc(f.contractMade)
+      ? `You have a 14-day cooling-off period to cancel without giving a reason. It started on ${paid} and ends at the end of ${lastDay} (UK time).`
+      : `We promise you 14 days to change your mind after every renewal, without giving a reason. They started on ${paid} and end at the end of ${lastDay} (UK time).`, strong: true },
     { p: "To cancel, open your account page and choose \"Refund this payment\" next to this renewal. It takes one step." },
     { link: `${f.origin}/account`, label: "Open your account" },
     { p: `If you cancel in this period, you get the whole ${price} back, with nothing taken off, to the card you paid with. Your membership ends when you cancel. Refunds usually take 5 to 10 working days to arrive.` },
     { p: "If you want to keep your membership, you don't need to do anything." },
-  ], footer("We send this email because your membership has just renewed. The law requires it."));
+  ], footer(underDmcc(f.contractMade)
+    ? "We send this email because your membership has just renewed. The law requires it."
+    : "We send this email because your membership has just renewed. This 14-day promise is ours, in our terms, on top of your rights under UK consumer law."));
+}
+
+export interface ConfirmationFacts { origin: string; plan: Plan; paidAt: Date; pence: number; renewsAt: Date; renewalPence: number }
+
+/**
+ * The purchase confirmation (Consumer Contracts Regulations 2013 reg 16), sent straight after the first
+ * payment. It is the durable record of the contract: the key information, that the buyer asked to start
+ * straight away, the 14-day cancellation period with its last day, how to cancel, and the model
+ * cancellation form (terms s6, #cancellation-form). Everything is in the email itself, not behind a link.
+ */
+export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
+  const paid = ukDay(f.paidAt); const price = gbpPence(f.pence);
+  const lastDay = ukDay(new Date(commercialRefundEnds(f.paidAt).getTime() - 1));
+  const renews = ukDay(f.renewsAt); const renewal = gbpPence(f.renewalPence);
+  const monthly = f.plan === "standard-month"; const every = monthly ? "month" : "year";
+  const first = f.plan === "founding" ? "your first year" : monthly ? "your first month" : "your first year";
+  return render(`Your KeepWise membership: confirmation and your 14 days to cancel`, "Your membership has started", [
+    { p: `Thank you. You paid ${price} on ${paid} for ${first} of the KeepWise household membership. It started straight away, when your payment went through.`, strong: true },
+    { p: `What you have: ${offer.whatItIs} ${offer.alsoIncluded}` },
+    { p: `Renewal: your membership renews automatically on ${renews} at ${renewal}, and then every ${every} at that price, unless you cancel. We email you at least ${RENEWAL_REMINDER_DAYS} days before each renewal with the date, the price and how to cancel. If we ever change the renewal price, we tell you before your next renewal, in time to cancel.` },
+    { p: `Cancel any time, in one step, from your account page. Your membership then runs to ${renews} and is not renewed.` },
+    { p: "Your right to cancel", strong: true },
+    { p: `At checkout you asked us to start straight away: "${START_NOW_LABEL}"` },
+    { p: `You can still cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time). If you cancel in that time, we refund the whole ${price}, with nothing taken off for the days you have used it, to the card you paid with, and your membership ends straight away. Refunds usually take 5 to 10 working days to arrive.`, strong: true },
+    { p: `How to cancel: choose "Refund this payment" next to this payment on your account page, or tell us clearly that you want to cancel, by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}. You only need to send your message before the 14 days end. You can use the form below, but you don't have to.` },
+    { link: `${f.origin}/account`, label: "Open your account" },
+    { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise membership. Ordered on: ${paid}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },
+    { p: `We promise the same 14 days after every ${monthly ? "renewal" : "yearly renewal"}. All of this is on top of your rights under UK consumer law. Our full terms are at ${f.origin}/terms.` },
+  ], footer("We send this email because you have just bought a KeepWise membership. Please keep it: it confirms your contract and your right to cancel."));
 }
 
 /** The quarterly reminder to do the family check-in. It says nothing about the household itself. */
