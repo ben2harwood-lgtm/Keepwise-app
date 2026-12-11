@@ -101,7 +101,7 @@ drop function kwn_due_cooling_off(timestamptz, integer);
 -- Renewal notices, from the renewal itself rather than the payment: the member becomes liable on the renewal
 -- date, so the 14 days (statutory for yearly contracts from 1 Jan 2027, our promise otherwise) start then,
 -- whether or not the card charge has gone through yet. A renewal date is a paid period's end that the
--- subscription has moved past while still live. Stays due until sent (a late notice states the extension),
+-- subscription has moved past and is still live. Stays due until sent (a late notice states the extension),
 -- for renewals in the last within_days.
 create function kwn_due_cooling_off(at timestamptz, within_days integer)
 returns table (user_id uuid, email text, subscription_id uuid, plan text, renewed_at timestamptz, period_end timestamptz,
@@ -111,7 +111,10 @@ language sql stable set search_path = public, pg_temp as $$
     select distinct s.id as sub, prev.period_end as renewed_at
     from billing_subscriptions s join billing_payments prev on prev.subscription_id = s.id and not prev.refunded
     where prev.period_end <= at and prev.period_end > at - make_interval(days => within_days)
-      and s.current_period_end > prev.period_end and (s.ended_at is null or s.ended_at > prev.period_end)
+      and s.current_period_end > prev.period_end
+      -- Only while the membership is still live: once it has ended (cancelled in its 14 days, refunded and
+      -- ended, or never collected) there is nothing left to cancel, and the notice would mislead.
+      and s.status in ('active','trialing','past_due') and (s.ended_at is null or s.ended_at > at)
   )
   select s.user_id, u.email, s.id, s.plan, r.renewed_at,
     coalesce(np.period_end, s.current_period_end), np.invoice_id, np.amount_pence, np.paid_at,
@@ -119,9 +122,11 @@ language sql stable set search_path = public, pg_temp as $$
     kwn_contract_made(s.id), np.cancel_info_at
   from renewals r join billing_subscriptions s on s.id = r.sub join users u on u.id = s.user_id
     -- The payment for the period that starts at the renewal, once it is taken.
-    left join lateral (select p.* from billing_payments p where p.subscription_id = s.id and p.renewal and not p.refunded and p.period_end > r.renewed_at
+    left join lateral (select p.* from billing_payments p where p.subscription_id = s.id and p.renewal and p.period_end > r.renewed_at
       order by p.period_end limit 1) np on true
-  where u.email is not null
+  -- A renewal payment already refunded means the member has cancelled it: no notice, rather than one that
+  -- reads as if the payment were still being collected.
+  where u.email is not null and np.refunded is not true
     and not exists (select 1 from notice_sends n where n.kind = 'cooling_off' and n.state = 'sent'
       and n.key = s.id::text || ':' || to_char(r.renewed_at at time zone 'UTC', 'YYYYMMDD"T"HH24MISS'))
   order by r.renewed_at;

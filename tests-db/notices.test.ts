@@ -218,7 +218,6 @@ describe("kwn_notices", () => {
     // Paid on the day: the notice carries the payment, and sending it notes cancel_info_at on that payment.
     const paid = await adult(); const subP = await subscription(paid, { status: "active", renewsInDays: 363 });
     await pay(subP, false, at(-367), at(-2));
-    await pay(subP, true, at(-2), at(-1), true); // a refunded payment never makes a renewal date of its own
     const [renewal] = await pay(subP, true, at(-2), at(363));
     const [p1] = await due(paid);
     expect([p1.key, p1.invoice_id, p1.amount_pence]).toEqual([keyFor(subP, at(-2)), renewal.invoice_id, 9900]);
@@ -226,6 +225,13 @@ describe("kwn_notices", () => {
     expect((await rows<{ cancel_info_at: Date }>("select cancel_info_at from billing_payments where invoice_id = $1",
       [renewal.invoice_id]))[0].cancel_info_at.toISOString()).toBe(NOW.toISOString());
     expect(await due(paid)).toHaveLength(0);
+
+    // Renewed, paid and refunded (cancelled in its 14 days) before the notice went: no notice, even before
+    // the subscription's end reaches us.
+    const refunded = await adult(); const subR = await subscription(refunded, { status: "active", renewsInDays: 363 });
+    await pay(subR, false, at(-367), at(-2));
+    await pay(subR, true, at(-2), at(363), true);
+    expect(await due(refunded)).toHaveLength(0);
 
     // Missed for weeks (failures, an outage): still due, so a corrective notice goes.
     const missed = await adult(); const subM = await subscription(missed, { status: "active", renewsInDays: 335 });

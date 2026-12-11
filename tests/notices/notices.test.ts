@@ -120,8 +120,11 @@ describe("email words", () => {
       paidAt: null, deliveredAt: new Date("2028-01-05T11:00:00Z"), pence: 9900,
       periodEnd: new Date("2029-01-04T10:00:00Z"), contractMade: new Date("2027-01-05T10:00:00Z") });
     expect(r.text).toContain("renewed on 5 January 2028, for £99. We are still collecting that payment");
-    expect(r.text).toContain("nothing more is taken, and anything taken for this renewal is refunded in full");
-    expect(r.text).not.toContain("Refund this payment");
+    expect(r.text).toContain('choose "Cancel renewal"');
+    // The account's "Cancel renewal" does not stop a payment already due, so the notice must not promise it does.
+    expect(r.text).not.toContain("nothing more is taken");
+    expect(r.text).toContain('choose "Refund this payment" next to it on your account page within 14 days of the day it is taken');
+    expect(r.text).not.toContain("choose \"Refund this payment\" next to this renewal");
   });
   it("a reminder states the last payment and how the renewal compares", () => {
     const r = renewalReminder({ origin: "https://keepwise.uk", plan: "founding", renewsAt: new Date("2027-12-11T15:30:00Z"), pence: 9900,

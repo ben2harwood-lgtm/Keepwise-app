@@ -133,11 +133,11 @@ export function coolingOffNotice(f: CoolingOffFacts): Rendered {
     ? { p: `You have a cooling-off period to cancel this renewal without giving a reason. ${late ? `Under the law it now ends at the end of ${lawDay} (UK time), counting today as the first day. Our own promise gives you until the end of ${promiseDay}.` : `It started on ${renewed} and ends at the end of ${promiseDay} (UK time).`}`, strong: true }
     : { p: `We promise you 14 days to change your mind after every renewal, without giving a reason. ${late ? `Because this notice is late, they run until the end of ${promiseDay} (UK time).` : `They started on ${renewed} and end at the end of ${promiseDay} (UK time).`}`, strong: true });
   body.push(
-    { p: f.paidAt ? "To cancel, open your account page and choose \"Refund this payment\" next to this renewal. It takes one step." : "To cancel, open your account page and cancel your membership. It takes one step." },
+    { p: f.paidAt ? "To cancel, open your account page and choose \"Refund this payment\" next to this renewal. It takes one step." : "To cancel, open your account page and choose \"Cancel renewal\"." },
     { link: `${f.origin}/account`, label: "Open your account" },
     { p: f.paidAt
       ? `If you cancel by the end of ${promiseDay}, you get the whole ${price} back, with nothing taken off, to the card you paid with. Your membership ends when you cancel. Refunds usually take 5 to 10 working days to arrive.`
-      : `If you cancel by the end of ${promiseDay}, nothing more is taken, and anything taken for this renewal is refunded in full. Your membership ends when you cancel.` },
+      : `Your card may still be charged for this renewal after that, because the payment was already due. If it is, choose "Refund this payment" next to it on your account page within 14 days of the day it is taken (your account page shows the last day). You get the whole ${price} back, with nothing taken off, and your membership ends then.` },
   );
   if (statutory) body.push({ p: "Under the law alone a refund could be reduced for the days you have used; our promise gives you the whole renewal payment back." });
   body.push({ p: "If you want to keep your membership, you don't need to do anything." });
