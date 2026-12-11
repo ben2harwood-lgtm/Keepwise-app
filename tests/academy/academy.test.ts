@@ -1,0 +1,122 @@
+import { existsSync } from "node:fs";
+import { isLaunchPath } from "../../lib/launch";
+import { describe, expect, it } from "vitest";
+import { sliceReaders } from "../../features/_shell/generated-state";
+import { parseMember } from "../../lib/member/state";
+import { getMemberSchema } from "../../lib/member/content";
+import { ACADEMY_SLICE, ACTIVITY_KEYS, EMPTY_ACADEMY, MAX_ACADEMY_CHARS, doneIn, markActivity, readAcademyProgress } from "../../lib/academy/progress";
+import { TRACKS, TRACK_IDS, activityRoute, findActivity } from "../../lib/academy/tracks";
+import type { Step } from "../../components/course/types";
+
+const today = "2026-12-07";
+const text = (step: Step): string[] => {
+  const out: string[] = [step.title];
+  if (step.kind === "read" || step.kind === "end") out.push(...step.body);
+  if (step.kind === "choice") {
+    if (step.lead) out.push(step.lead);
+    if (step.message) out.push(step.message.text);
+    for (const c of step.cards ?? []) out.push(c.text);
+    for (const o of step.options) out.push(o.label, o.feedback);
+  }
+  if (step.kind === "say") out.push(step.prompt, ...step.example);
+  return out;
+};
+
+describe("academy progress record", () => {
+  it("is a core member slice", () => {
+    expect(sliceReaders[ACADEMY_SLICE]).toBe(readAcademyProgress);
+  });
+
+  it("keeps only known activities and days", () => {
+    const key = ACTIVITY_KEYS[0];
+    let p = markActivity(EMPTY_ACADEMY, key, true, today);
+    expect(p.done).toEqual({ [key]: today });
+    expect(markActivity(p, key, true, "2026-12-09").done[key]).toBe(today); // keeps the first day
+    expect(markActivity(p, "8-10/made-up", true, today)).toBe(p);
+    expect(markActivity(p, key, true, "soon")).toBe(p);
+    expect(readAcademyProgress(JSON.parse(JSON.stringify(p)))).toEqual(p);
+    expect(doneIn(p, "8-10")).toBe(1);
+    p = markActivity(p, key, false, today);
+    expect(p.done).toEqual({});
+  });
+
+  it("rejects names, answers, scores and anything extra", () => {
+    const key = ACTIVITY_KEYS[0];
+    expect(readAcademyProgress({ version: 1, done: { [key]: today } })).not.toBeNull();
+    expect(readAcademyProgress({ version: 1, done: { [key]: today }, child: "Sam" })).toBeNull();
+    expect(readAcademyProgress({ version: 1, done: { [key]: "Sam" } })).toBeNull();
+    expect(readAcademyProgress({ version: 1, done: { [`${key}/score`]: today } })).toBeNull();
+    expect(readAcademyProgress({ version: 1, done: { [key]: { day: today, answer: 2 } } })).toBeNull();
+    expect(readAcademyProgress({ version: 2, done: {} })).toBeNull();
+    expect(readAcademyProgress(JSON.parse(`{"version":1,"done":{"__proto__":"${today}"}}`))).toBeNull();
+    expect(readAcademyProgress({ version: 1, done: { toString: today } })).toBeNull();
+    expect(readAcademyProgress({ version: 1, done: { [key]: "2026-02-30" } })).toBeNull();
+  });
+
+  it("goes through the member record: valid kept, tampered dropped, cleared when empty", () => {
+    const schema = { ...getMemberSchema(), sliceReaders };
+    const key = ACTIVITY_KEYS[0];
+    const member = (slice: unknown) => parseMember({ version: 2, lessons: {}, tools: {}, practice: {}, slices: { [ACADEMY_SLICE]: slice } }, schema);
+    const valid = member({ version: 1, done: { [key]: today } });
+    expect(valid?.version === 2 && valid.slices[ACADEMY_SLICE]).toEqual({ version: 1, done: { [key]: today } });
+    for (const bad of [{ version: 1, done: { [key]: today }, name: "Sam" }, { version: 1, done: { [key]: "2026-02-30" } }, { version: 1, done: { toString: today } }]) {
+      const read = member(bad);
+      expect(read === null || (read.version === 2 && read.slices[ACADEMY_SLICE] === undefined)).toBe(true);
+    }
+    // After Undo of the only activity the record is empty, and the UI deletes the slice rather than store it.
+    expect(markActivity(markActivity(EMPTY_ACADEMY, key, true, today), key, false, today).done).toEqual({});
+  });
+
+  it("fits the slice budget with every activity done", () => {
+    const all = { version: 1 as const, done: Object.fromEntries(ACTIVITY_KEYS.map((k) => [k, today])) };
+    expect(JSON.stringify(all).length).toBeLessThanOrEqual(MAX_ACADEMY_CHARS);
+    expect(readAcademyProgress(all)).toEqual(all);
+  });
+});
+
+describe("academy tracks", () => {
+  it("has a track for each age band from 8 to 18, and adults, with four activities each", () => {
+    expect(TRACKS.map((t) => t.id)).toEqual([...TRACK_IDS]);
+    expect(TRACKS.filter((t) => t.band).map((t) => t.band)).toEqual(["5-10", "11-12", "13-14", "15-16", "17-18"]);
+    for (const t of TRACKS) expect(t.activities, t.id).toHaveLength(4);
+    expect(new Set(ACTIVITY_KEYS).size).toBe(ACTIVITY_KEYS.length);
+  });
+
+  it("every practice round can be finished: a right answer at each choice, a say step and an end", () => {
+    for (const t of TRACKS) for (const a of t.activities) {
+      const steps = a.practice;
+      expect(steps[0].kind, a.id).toBe("read");
+      expect(steps.at(-1)?.kind, a.id).toBe("end");
+      expect(steps.some((s) => s.kind === "say"), a.id).toBe(true);
+      const choices = steps.filter((s) => s.kind === "choice");
+      expect(choices.length, a.id).toBeGreaterThanOrEqual(1);
+      for (const c of choices) if (c.kind === "choice") expect(c.options.some((o) => o.outcome === "next"), `${a.id}/${c.title}`).toBe(true);
+      expect(a.mission.steps.length).toBeGreaterThanOrEqual(3);
+      expect(a.talk.length).toBeGreaterThanOrEqual(2);
+      expect(activityRoute(t, a).steps).toBe(steps);
+      expect(findActivity(t.id, a.id)?.activity).toBe(a);
+    }
+  });
+
+  it("keeps to the copy rules and the topics cleared before the safeguarding review", () => {
+    const banned = /\b(safe|safely|protected|guarantee[ds]?|coach|better than|detects?|deepfake detector|AI companions?|grooming|sextortion|nudes?|self-harm|radicali[sz]|pornography)\b/i;
+    for (const t of TRACKS) for (const a of t.activities) {
+      const words = [a.title, a.summary, ...a.practice.flatMap(text), a.mission.title, ...a.mission.steps, ...a.talk].join(" ").replace("“safe account”", "");
+      expect(words, `${t.id}/${a.id}`).not.toMatch(banned);
+      expect(words).not.toMatch(/\d+ ?%|\bper cent\b/);
+    }
+  });
+
+  it("links only to pages and guides that exist and are on the launch list", () => {
+    const hrefs = new Set<string>();
+    for (const t of TRACKS) for (const a of t.activities) if (a.mission.link) hrefs.add(a.mission.link.href);
+    for (const href of hrefs) {
+      expect(isLaunchPath(href), `${href} is switched off`).toBe(true);
+      const [, section, kind, slug] = href.split("/");
+      if (section === "library" && kind === "platforms" && slug) expect(existsSync(`content/platforms/${slug}.mdx`), href).toBe(true);
+      else if (section === "library" && kind === "playbooks" && slug) expect(existsSync(`content/playbooks/${slug}.mdx`), href).toBe(true);
+      else if (section === "guides" && kind) expect(existsSync(`content/guides/${kind}.mdx`), href).toBe(true);
+      else expect(existsSync(`app${href}/page.tsx`), href).toBe(true);
+    }
+  });
+});

@@ -4,11 +4,11 @@ import { parseMember } from "../../lib/member/state";
 import { getMemberSchema } from "../../lib/member/content";
 import { buildPlan } from "../../lib/household/plan";
 import {
-  MAX_PEOPLE, addPerson, confirmBand, isActionKey, joinHousehold, markDone, personLabel, prune, readHouseholdMap, readHouseholdMarks,
-  removePerson, setLater, splitHousehold, startMap, updatePerson,
+  MAX_LOG, MAX_PEOPLE, addPerson, confirmBand, isActionKey, joinHousehold, logEntries, markDone, ownerMarks, personLabel, prune,
+  readHouseholdMap, readHouseholdMarks, removePerson, setLater, setOwner, splitHousehold, startMap, undoDone, updatePerson,
   type HouseholdMap,
 } from "../../lib/household/state";
-import { allActions } from "../../lib/household/plan";
+import { actionName, allActions } from "../../lib/household/plan";
 
 const today = "2026-12-07";
 /** Store and read back both slices, as the member record does. */
@@ -196,8 +196,9 @@ describe("household plan", () => {
     // Every action done on its own day, and set aside again after a recheck: the longest mark each can have.
     for (const [i, a] of doable.entries()) {
       const day = `2027-${String(1 + (i % 12)).padStart(2, "0")}-${String(1 + (i % 28)).padStart(2, "0")}`;
-      map = setLater(markDone(map, a.key, a.v, day), a.key, "2028-12-31");
+      map = setOwner(setLater(markDone(map, a.key, a.v, day), a.key, "2028-12-31"), a.key, "p1", day);
     }
+    expect(map.log).toHaveLength(MAX_LOG);
     expect(doable.length).toBeGreaterThan(130);
     expect(roundTrip(map)).toEqual(map);
     const [stored, marks] = splitHousehold(map);
@@ -240,5 +241,82 @@ describe("keeping it current", () => {
   it("lists rechecks for the check-in", () => {
     const map = markDone(family(), "codeword", 1, today);
     expect(rechecks(buildPlan(map, "2027-06-05")).map((a) => a.key)).toEqual(["codeword"]);
+  });
+});
+
+describe("who does what and the household record", () => {
+  it("lets an adult take an action on, keeps it through done and set-aside, and records each decision", () => {
+    let map = setOwner(family(), "codeword", "p2", today);
+    expect(buildPlan(map, today).actions.find((a) => a.key === "codeword")!.owner).toBe("p2");
+    map = setLater(map, "codeword", "2026-12-14", today);
+    map = markDone(map, "codeword", 1, "2026-12-08");
+    expect(map.marks.codeword).toBe("2026-12-08/1@p2");
+    expect(roundTrip(map)).toEqual(map);
+    expect(logEntries(map).map((e) => e.what)).toEqual(["own", "later", "done"]);
+    map = setOwner(map, "codeword", null, "2026-12-09");
+    expect(map.marks.codeword).toBe("2026-12-08/1");
+    expect(logEntries(map).at(-1)).toEqual({ day: "2026-12-09", what: "free", key: "codeword" });
+  });
+
+  it("never lets a child own an action, and drops owners who aren't adults on the map", () => {
+    const map = family();
+    expect(setOwner(map, "codeword", "p3", today)).toBe(map);
+    expect(marksOk({ codeword: "@p3" })).toBe(true);
+    const joined = joinHousehold(readHouseholdMap(splitHousehold(map)[0])!, { version: 1, marks: { codeword: "@p3", "pact:p3": "2026-12-07/1@p9" } });
+    expect(joined.marks).toEqual({ "pact:p3": "2026-12-07/1" });
+  });
+
+  it("forgets a removed adult's actions and record entries", () => {
+    let map = setOwner(family(), "codeword", "p2", today);
+    map = setOwner(map, "firsthour", "p5", today);
+    map = removePerson(map, "p2");
+    expect(map.marks.codeword).toBeUndefined();
+    expect(ownerMarks(map)).toEqual([{ key: "firsthour", owner: "p5" }]);
+    expect(logEntries(map).every((e) => e.person !== "p2")).toBe(true);
+    expect(roundTrip(map)).toEqual(map);
+  });
+
+  it("takes an undone mark out of the record", () => {
+    let map = markDone(family(), "codeword", 1, today);
+    map = undoDone(map, "codeword");
+    expect(logEntries(map)).toEqual([]);
+  });
+
+  it("rejects free text or a malformed record", () => {
+    const [stored] = splitHousehold(family());
+    const withLog = (log: unknown) => readHouseholdMap({ ...stored, log });
+    expect(withLog(["2026-12-07 done codeword"])).not.toBeNull();
+    expect(withLog(["2026-12-07 own codeword p2"])).not.toBeNull();
+    for (const bad of [["2026-12-07 own codeword"], ["2026-12-07 done codeword p2"], ["2026-12-07 done call mum"], ["2026-12-07 note hello"],
+      ["2026-13-07 done codeword"], Array(MAX_LOG + 1).fill("2026-12-07 done codeword")]) expect(withLog(bad)).toBeNull();
+    for (const bad of ["@p0", "@mum", "2026-12-07/1@", "@p2>2026-12-08"]) expect(marksOk({ codeword: bad })).toBe(false);
+  });
+});
+
+describe("household record names", () => {
+  it("names every action the plan can make, even once it has left the plan", () => {
+    const map = updatePerson(family(), "p2", { account: "google", ai: ["chatgpt"] });
+    for (const a of allActions(map)) expect(actionName(map, a.key), a.key).toBeTruthy();
+    // An answered "checks with" action leaves the plan, but the record still names it.
+    const answered = updatePerson(map, "p5", { checksWith: "p1" });
+    expect(allActions(answered).some((a) => a.key === "checks:p5")).toBe(false);
+    expect(actionName(answered, "checks:p5")).toBe("Choose who your grandparent checks with");
+    expect(actionName(answered, "app:p3:roblox")).toBe("Go through Roblox with Child 1");
+    expect(actionName(answered, "pact:p9")).toBeNull();
+    // Unknown kinds or apps, extra segments and prototype names get no name.
+    for (const bad of ["nope", "nope:p1", "app:p3:nope", "app:p3:toString", "checks:p1:extra", "pact:p3:roblox", "toString", "constructor:p1", "app:p3:roblox:x"])
+      expect(actionName(answered, bad), bad).toBeNull();
+    // "You" reads naturally.
+    const you = (kind: string) => actionName(answered, `${kind}:p1`);
+    expect(you("checks")).toBe("Choose who you would check with");
+    expect(you("bank")).toBe("Set your bank-call rule");
+    expect(you("aiadult")).toBe("Decide what you never paste into an AI tool");
+    expect(you("ai")).toBe("Look at your AI tools together");
+    expect(you("console")).toBe("Check your console settings");
+    expect(you("school")).toBe("Check what your school allows for AI and homework");
+    expect(you("schooldev")).toBe("Understand your school device");
+    expect(actionName(answered, "aiadult:p2")).toBe("Agree with your partner what never goes into an AI tool");
+    expect(actionName(answered, "ai:p3")).toBe("Look at Child 1’s AI tools together");
+    for (const kind of ["checks", "account", "recovery", "bank", "ai", "school", "console", "schooldev", "aiadult"]) expect(you(kind)).not.toMatch(/you’s|you checks|you has/);
   });
 });

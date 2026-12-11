@@ -1,0 +1,45 @@
+import React from "react";
+import { notFound } from "next/navigation";
+import { requireLibraryAccess } from "../../../../../lib/guard";
+import { getMemberSchema } from "../../../../../lib/member/content";
+import { MemberFrame } from "../../../../../lib/member/ui";
+import { SessionPlayer } from "../../../../../components/course/SessionPlayer";
+import { SessionData, summaries } from "../../../../../components/course/SessionData";
+import { ActivityDone } from "../../../../../components/academy/AcademyProgress";
+import { PaperActivity } from "../../../../../components/academy/PaperActivity";
+import { PILLARS, activityRoute, findActivity } from "../../../../../lib/academy/tracks";
+import styles from "../../../../../components/academy/academy.module.css";
+
+export const metadata = { title: "Academy activity" };
+
+/** One academy activity: the practice round (Team 8's player; answers in memory only), the mission and the talk. */
+export default async function ActivityPage({ params }: { params: Promise<{ track: string; activity: string }> }) {
+  await requireLibraryAccess();
+  const { track: trackId, activity: activityId } = await params;
+  const found = findActivity(trackId, activityId);
+  if (!found) notFound();
+  const { track, activity } = found;
+  const route = activityRoute(track, activity);
+  return <MemberFrame title={activity.title}>
+    <div className={styles.stack}>
+      <p className={styles.small} style={{ margin: 0 }}><a href={`/library/academy/${track.id}`}>{track.name}</a> · {PILLARS[activity.pillar]} · about {activity.minutes} minutes</p>
+      <p className={styles.lede}>{activity.summary}</p>
+      <div className={styles.noPrint}>
+        <SessionData id="activity-data" routes={[route]} />
+        <SessionPlayer sessionId={`academy-${track.id}-${activity.id}`} routes={summaries([route])} paperHref="#on-paper" dataId="activity-data" />
+      </div>
+      <section id="mission" className={styles.glass} aria-labelledby="mission-title">
+        <h2 id="mission-title" className={styles.h2}>Mission: {activity.mission.title}</h2>
+        <ol className={styles.steps}>{activity.mission.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+        {activity.mission.link && <p style={{ margin: "var(--kw-space-3) 0 0" }}><a href={activity.mission.link.href}>{activity.mission.link.label}</a></p>}
+      </section>
+      <section className={styles.glass} aria-labelledby="talk-title">
+        <h2 id="talk-title" className={styles.h2}>Talk about it</h2>
+        <ul className={styles.steps}>{activity.talk.map((q, i) => <li key={i}>{q}</li>)}</ul>
+        <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>Anyone can skip a question. If something real comes up, stop and talk. Anyone under 19 can call Childline free on 0800 1111.</p>
+      </section>
+      <div className={styles.noPrint}><ActivityDone baseSchema={getMemberSchema()} track={track.id} activity={activity.id} /></div>
+      <PaperActivity title={activity.title} steps={activity.practice} />
+    </div>
+  </MemberFrame>;
+}

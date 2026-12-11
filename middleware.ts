@@ -2,10 +2,26 @@ import { NextResponse, type NextRequest } from "next/server";
 import { isStudyBuild, shouldServe } from "./lib/launch";
 import { membershipAccessDays } from "./lib/membership";
 import { isFreeSiteOnly, isFreeSitePath } from "./lib/release";
+import { PREVIEW_ROBOTS_HEADER, PREVIEW_ROBOTS_TXT, isPreviewSite } from "./lib/preview";
+import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
 export function middleware(request: NextRequest) {
+  // The store apps never sell (lib/store-app.ts): buying routes don't exist for them, including Next's
+  // client-side navigations, which come through here too.
+  const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname);
+  if (storeAppPath && isStoreApp(request.headers.get("user-agent"))) return notFound();
+  // Preview build (lib/preview.ts): everything is served, nothing is indexed.
+  if (isPreviewSite()) {
+    if (request.nextUrl.pathname === "/robots.txt") {
+      return new NextResponse(PREVIEW_ROBOTS_TXT, { headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": PREVIEW_ROBOTS_HEADER } });
+    }
+    const response = NextResponse.next();
+    response.headers.set("x-robots-tag", PREVIEW_ROBOTS_HEADER);
+    if (storeAppPath) response.headers.set("Vary", "User-Agent");
+    return response;
+  }
   // R0 (lib/release.ts): only the free pages, whatever else is set.
   if (isFreeSiteOnly() && !isFreeSitePath(request.nextUrl.pathname)) return notFound();
   const study = isStudyBuild();
@@ -13,6 +29,8 @@ export function middleware(request: NextRequest) {
     const response = NextResponse.next();
     // The study build is for invited families only: never indexed.
     if (study) response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    // The same URL answers browsers and the store apps differently: caches must keep them apart.
+    if (storeAppPath) response.headers.set("Vary", "User-Agent");
     return response;
   }
   return notFound();

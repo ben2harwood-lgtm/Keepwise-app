@@ -17,8 +17,13 @@ import path from "node:path";
 
 const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs"];
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
-const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments"];
-const FUNCTIONS = ["kws_lapsed_members", "kws_erase_lapsed", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window"];
+const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "notice_choices"];
+const FUNCTIONS = ["kws_lapsed_members", "kws_erase_lapsed", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window",
+  // Team 12 notices (supabase/migrations/kwn_notices.sql).
+  "kwn_set_choices", "kwn_unsubscribe", "kwn_due_renewals", "kwn_due_cooling_off", "kwn_due_optin", "kwn_claim", "kwn_finish",
+  // Team 4 sync (supabase/migrations/kwsync_household.sql).
+  "kwsync_create", "kwsync_state", "kwsync_recovery", "kwsync_recover", "kwsync_put", "kwsync_invite", "kwsync_cancel_invites",
+  "kwsync_join", "kwsync_approve", "kwsync_decline", "kwsync_rotate", "kwsync_leave"];
 const NAME = /^[a-z_][a-z0-9_]*$/;
 const SESSION_SECONDS = 3600;
 
@@ -259,9 +264,15 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       return { names: keep.map(([arg]) => arg), types: keep.map(([, type]) => type) };
     })() };
     if (!fn) throw new Reply(404, { code: "PGRST202", message: `Could not find the function public.${name}(${given}) in the schema cache`, details: null, hint: null });
-    const values = fn.names.map((arg, i) => args[arg] === null ? null : fn.types[i].startsWith("json") ? JSON.stringify(args[arg]) : String(args[arg]));
+    const values = fn.names.map((arg, i) => args[arg] === null ? null : fn.types[i].startsWith("json") ? JSON.stringify(args[arg])
+      : fn.types[i].endsWith("[]") && Array.isArray(args[arg]) ? args[arg].map(String) : String(args[arg]));
     const call = `public."${name}"(${fn.names.map((arg, i) => `"${arg}" := $${i + 1}::${fn.types[i]}`).join(", ")})`;
     if (fn.returns === "void") { await asRole(role, `select ${call}`, values); return { status: 204 }; }
+    // Like PostgREST: a json or jsonb result is answered as itself; a row type as an object.
+    if (!fn.many && (fn.returns === "jsonb" || fn.returns === "json")) {
+      const scalar = await asRole(role, `select (${call})::text as body`, values);
+      return { status: 200, body: JSON.parse(scalar.rows[0].body) };
+    }
     const result = await asRole(role, `select row_to_json(r)::text as body from ${call} r`, values);
     // Like PostgREST: a set-returning function answers with an array (possibly empty).
     if (fn.many) return { status: 200, body: result.rows.map((row) => JSON.parse(row.body)) };

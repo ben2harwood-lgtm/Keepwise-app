@@ -22,6 +22,8 @@ html {
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* The sticky header is at most 72px + border: keep focused and anchored items clear of it (Shift+Tab). */
+  scroll-padding-top: 80px;
 }
 
 body {

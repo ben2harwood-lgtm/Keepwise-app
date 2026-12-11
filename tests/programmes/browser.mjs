@@ -1,0 +1,128 @@
+// Browser walk of household programmes with a fictional household map. Intercepted origin; nothing leaves the browser.
+// Run: node tests/programmes/browser.mjs [screenshot-dir]
+// (needs playwright-core or playwright and a Chromium; set PLAYWRIGHT_CHROMIUM_EXECUTABLE if it isn't found).
+import assert from "node:assert/strict";
+import { readFileSync, mkdirSync } from "node:fs";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
+
+const require = createRequire(import.meta.url);
+const { chromium } = (() => { try { return require("playwright-core"); } catch { return require("playwright"); } })();
+const root = fileURLToPath(new URL("../..", import.meta.url));
+const shots = process.argv[2];
+if (shots) mkdirSync(shots, { recursive: true });
+const origin = "https://fictional-household.test";
+const { outputFiles } = await build({
+  absWorkingDir: root, bundle: true, write: false, outdir: "out", entryNames: "programmes",
+  loader: { ".module.css": "local-css" },
+  define: { "process.env.NODE_ENV": '"production"' },
+  banner: { js: "var process = { env: {} };" },
+  stdin: { resolveDir: root, contents: `
+    import React from "react";
+    import { createRoot } from "react-dom/client";
+    import { ProgrammesApp } from "./components/programmes/ProgrammesApp";
+    const baseSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: [] };
+    createRoot(document.querySelector("#app")).render(React.createElement(ProgrammesApp, { baseSchema }));
+  ` },
+});
+const script = outputFiles.find((f) => f.path.endsWith(".js")).text;
+const css = outputFiles.filter((f) => f.path.endsWith(".css")).map((f) => f.text).join("\n");
+const site = ["tokens", "brand", "globals"].map((f) => readFileSync(`${root}/app/${f}.css`, "utf8").replace(/@tailwind[^;]*;/g, "")).join("\n");
+const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+const html = `<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Programmes</title>
+<style>${site}\n${css}</style><body><main class="section"><div class="container narrow"><h1 class="page-title">Programmes</h1><div id="app"></div></div></main><script>${script}</script>`;
+
+const map = {
+  version: 1, madeOn: "2026-11-01", shared: [], checkIns: [],
+  people: [
+    { id: "p1", role: "you", devices: ["iphone"], apps: [], ai: ["chatgpt"], account: "apple", recovery: "self", checksWith: "p2" },
+    { id: "p2", role: "adult", relation: "partner", devices: ["android-phone"], apps: [], ai: [], account: "google", recovery: "p1", checksWith: "p1" },
+    { id: "p3", role: "child", ageBand: "11-12", bandOn: "2026-11-01", devices: ["iphone", "switch"], apps: ["roblox"], ai: ["gemini"], account: "apple", recovery: "p1", checksWith: "p1" },
+    { id: "p4", role: "older", relation: "grandparent", devices: ["landline"], apps: ["banking"], ai: [], account: "none", recovery: "unsure", checksWith: "p1" },
+  ],
+};
+
+const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : {});
+try {
+  for (const [name, viewport, scheme] of [["phone", { width: 375, height: 800 }, "light"], ["desktop", { width: 1280, height: 900 }, "dark"]]) {
+    const context = await browser.newContext({ viewport, colorScheme: scheme, deviceScaleFactor: shots ? 2 : 1 });
+    const outside = [];
+    await context.route("**/*", (route) => route.request().url().startsWith(`${origin}/`)
+      ? route.fulfill({ contentType: "text/html", body: html })
+      : (outside.push(route.request().url()), route.abort()));
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    const shot = async (label) => shots && page.screenshot({ path: `${shots}/${name}-${label}.png`, fullPage: true });
+    const axe = async (label) => {
+      await page.addScriptTag({ content: axeSource });
+      const found = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] }))
+        .violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes[0]?.target}`));
+      assert.deepEqual(found, [], `axe on ${label} at ${name}`);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert.ok(overflow <= 0, `sideways scroll of ${overflow}px on ${label} at ${name}`);
+    };
+
+    // No map yet: points to the household map.
+    await page.goto(`${origin}/`);
+    await page.getByRole("heading", { name: "Start with your household map" }).waitFor();
+    assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0, "a fresh browser stores nothing");
+    await axe("no map");
+    await shot("0-no-map");
+
+    // With a map, from Child 1's card on the map.
+    await page.evaluate((m) => localStorage.setItem("member:slices:v2", JSON.stringify({ "household-map": m })), map);
+    // Anything but a person id in the address is ignored.
+    await page.goto(`${origin}/?person=Sam%20Smith`);
+    await page.getByRole("heading", { name: "Start a programme", exact: true }).waitFor();
+    assert.equal(await page.getByText("Sam").count(), 0);
+    await page.goto(`${origin}/?person=p3`);
+    await page.getByRole("heading", { name: "Start a programme for your child" }).waitFor();
+    const consoleCard = page.getByRole("article", { name: "A new games console" });
+    assert.equal(await consoleCard.getByLabel("Who is it for?").inputValue(), "p3");
+    assert.equal(await consoleCard.getByLabel("Which console?").inputValue(), "switch");
+    // The secondary-school programme offers only the child; relative-online only the adults.
+    assert.deepEqual(await page.getByRole("article", { name: "Starting secondary school" }).getByLabel("Who is it for?").locator("option").allTextContents(), ["Your child"]);
+    assert.deepEqual(await page.getByRole("article", { name: "A relative going online" }).getByLabel("Who is it for?").locator("option").allTextContents(), ["Partner", "Grandparent"]);
+    await axe("start");
+    await shot("1-start");
+
+    await consoleCard.getByRole("button", { name: "Start this programme" }).click();
+    await page.getByText("Started. The first steps are below.").waitFor();
+    const run = page.getByRole("region", { name: "Running now" }).getByRole("article", { name: "A new games console" });
+    await run.getByText("Make a child account for the Nintendo Switch in your family group").first().waitFor();
+    await run.getByRole("button", { name: "Mark done: Make a child account for the Nintendo Switch in your family group" }).first().click();
+    await run.getByText("1 of 7 steps done.").waitFor();
+    await page.getByRole("article", { name: "A trip away" }).getByRole("button", { name: "Start this programme" }).click();
+    await page.waitForTimeout(500);
+    await axe("running");
+    await shot("2-running");
+
+    const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")));
+    assert.deepEqual(Object.keys(saved).sort(), ["household-map", "household-programmes"]);
+    assert.deepEqual(saved["household-map"], map, "the household map is never changed");
+    assert.equal(saved["household-programmes"].runs.length, 2);
+    assert.deepEqual(Object.keys(saved["household-programmes"].runs[0].done), ["child-account"]);
+
+    // Reload keeps it; undo and finish early work.
+    await page.reload();
+    const again = page.getByRole("region", { name: "Running now" }).getByRole("article", { name: "A new games console" });
+    await again.getByText("1 of 7 steps done.").waitFor();
+    await again.getByText("All 7 steps").click();
+    await again.getByRole("button", { name: "Undo: Make a child account for the Nintendo Switch in your family group" }).click();
+    await again.getByText("0 of 7 steps done.").waitFor();
+    await again.getByRole("button", { name: "Finish early" }).click();
+    await again.getByRole("button", { name: "Yes, finish it now" }).click();
+    await page.getByRole("region", { name: "Finished" }).getByText(/A new games console, Your child: 0 of 7 steps/).waitFor();
+    await axe("finished");
+    await shot("3-finished");
+
+    assert.deepEqual(outside, []);
+    assert.deepEqual(errors, []);
+    await context.close();
+    console.log(`programmes walk passed at ${name} (${scheme})`);
+  }
+} finally {
+  await browser.close();
+}

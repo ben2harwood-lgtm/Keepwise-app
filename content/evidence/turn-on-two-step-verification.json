@@ -1,0 +1,26 @@
+{
+  "slug": "turn-on-two-step-verification",
+  "order": 5,
+  "advice": "Turn on two-step verification for important accounts",
+  "answer": "A second step, such as a prompt on your phone or a code, means a stolen password isn't enough to get into your account. Large studies of real accounts found it blocks most takeover attempts. A prompt on a device you own, or a passkey, holds up better than a code sent by text.",
+  "label": "strong",
+  "labelNote": "A large study of real account attacks, consistent with official UK guidance.",
+  "evidence": [
+    {
+      "title": "New research: How effective is basic account hygiene at preventing hijacking",
+      "publisher": "Google, with New York University and the University of California, San Diego",
+      "year": "2019",
+      "url": "https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html",
+      "finding": "A text-message code linked to the account blocked every automated bot attack in the study and most phishing attempts. An on-device prompt did even more, and users relying only on security keys weren't caught by targeted phishing during the study."
+    }
+  ],
+  "unknowns": [
+    "The study looked at Google accounts only, and attackers have since found ways to trick people into reading out codes, so a code is never something to share."
+  ],
+  "usedIn": [
+    "/guides/hacked-account-or-lost-phone",
+    "/guides/whatsapp-settings",
+    "/guides/growing-up-online"
+  ],
+  "checkedOn": "2026-12-07"
+}

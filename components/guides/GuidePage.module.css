@@ -54,7 +54,8 @@
   min-width: 0;
   padding: var(--kw-space-1) var(--kw-space-3);
   border: 1px solid var(--kw-color-border);
-  border-radius: var(--kw-radius-pill);
+  /* Not a full pill: a badge that wraps to two lines keeps its text clear of the curve. */
+  border-radius: var(--kw-radius-md);
   background: var(--kw-color-surface);
   color: var(--kw-color-text-muted);
   font-size: var(--kw-text-small);
@@ -146,4 +147,11 @@
   color: var(--kw-color-text);
   font-size: var(--kw-text-body);
   line-height: var(--kw-leading-body);
+}
+
+/* Very narrow (under 240 CSS px, e.g. 375px at 200% zoom): a smaller title breaks fewer words mid-word. */
+@media (max-width: 239.98px) {
+  .title {
+    font-size: var(--kw-text-title-1);
+  }
 }

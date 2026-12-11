@@ -88,3 +88,20 @@
   .noPrint { display: none; }
   .glass, .task { background: none; border: 1px solid; box-shadow: none; backdrop-filter: none; }
 }
+
+/* The relative view: large type, high contrast, one column. Printed on its own. */
+.relative { display: grid; gap: var(--kw-space-5); max-width: var(--kw-measure-text); font-size: var(--kw-text-title-3); line-height: var(--kw-leading-body); color: var(--kw-color-text-strong); }
+.relativeTitle { margin: 0; font-family: var(--kw-font-display); font-size: var(--kw-text-title-1); line-height: var(--kw-leading-title); color: var(--kw-color-text-strong); }
+.relativeSteps { display: grid; gap: var(--kw-space-4); margin: 0; padding-left: 1.5em; }
+.relativeLine { margin: 0; }
+.relativeNumbers { display: grid; gap: var(--kw-space-3); margin: 0; }
+.relativeNumbers div { display: flex; align-items: flex-end; gap: var(--kw-space-3); }
+.relativeNumbers dt { flex: none; font-weight: 700; }
+.relativeNumbers dd { flex: 1; min-height: 2.5em; margin: 0; border-bottom: 2px solid var(--kw-color-border-strong); }
+@media print {
+  /* The showing rules repeat the hiding selector (pure: it names the local class) so they are always more specific than it. */
+  :global(body):has(.relative) * { visibility: hidden; }
+  :global(body):has(.relative) .relative,
+  :global(body):has(.relative) .relative * { visibility: visible; }
+  .relative { position: absolute; inset: 0; max-width: none; color: inherit; }
+}
