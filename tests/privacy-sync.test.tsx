@@ -37,12 +37,12 @@ describe("privacy notice: household sharing", () => {
     ]) expect(html).toContain(words.replace(/'/g, "&#x27;"));
     expect(html).not.toContain("our server copy is updated the next time");
   });
-  it("states the retention rule for household cover and for accounts with no membership of their own, on or off", async () => {
+  it("states the retention rule (household cover, last sign-in, accounts with no membership of their own), on or off", async () => {
     const { default: Page } = await import("../app/privacy/page");
     const html = renderToStaticMarkup(<Page />).replace(/&#x27;/g, "'");
     expect(html).toContain("never while a membership, your own or your household's, covers you");
-    expect(html).toContain("after a household membership that covered you ends if that is later");
-    expect(html).toContain("24 months after the latest of when it was made, its last sign-in and the end of any household membership that covered it");
+    expect(html).toContain("24 months after your membership ends or after your last sign-in, whichever is later");
+    expect(html).toContain("24 months after it was made or last signed in to, whichever is later");
     expect(html).not.toContain("membership you paid for (contract). To keep payment records the tax rules require (legal obligation). To keep the site secure (legitimate interests). For an adult");
   });
 });
