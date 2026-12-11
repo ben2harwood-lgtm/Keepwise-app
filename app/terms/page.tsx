@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { brand } from "../../lib/brand";
-import { legal, legalReady } from "../../lib/legal";
+import { legal, legalReady, syncLive } from "../../lib/legal";
 import { gbp, pricing } from "../../lib/pricing";
 
+// Built on each request, so it always matches the running site's switches (household sharing).
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Terms, in plain English" };
 
 export default function TermsPage() {
@@ -47,7 +49,7 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>8. Your answers and progress.</h2>
-              <p>The answers you give, your plan and your progress in the library are kept in your browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone, so print or download your plan if you want to keep it.</p>
+              <p>The answers you give, your plan and your progress in the library are kept in your browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone, so print or download your plan if you want to keep it.{syncLive() && " The exception is the household plan if you choose to share it with other adults in your household: it is locked on your device and shared through our servers, as our privacy notice explains."}</p>
             </section>
             <section>
               <h2>9. What {brand.name} is not.</h2>

@@ -1,5 +1,7 @@
 import { brand } from "./brand";
 import { verificationComplete } from "./privacy-verification";
+import { shouldServe } from "./launch";
+import { isFreeSiteOnly } from "./release";
 
 const detail = (value: string | undefined) => value?.trim() || "to be confirmed";
 export const legal = {
@@ -34,4 +36,11 @@ export function legalReady(): boolean {
 // Seller readiness only; provider configuration and launch approval remain separate gates.
 export function canSell(): boolean {
   return legalReady();
+}
+
+/** Household sharing is described in the privacy notice only once its route is switched on (lib/launch.ts). */
+export function syncLive(launchAll: string | undefined = process.env.LAUNCH_ALL,
+  release: string | undefined = process.env.KEEPWISE_RELEASE): boolean {
+  // The free site (R0) never serves sharing, whatever LAUNCH_ALL says (middleware.ts).
+  return !isFreeSiteOnly(release) && shouldServe("/api/sync", launchAll);
 }

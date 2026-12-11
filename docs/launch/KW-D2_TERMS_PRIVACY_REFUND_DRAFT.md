@@ -107,7 +107,7 @@ governed by the law of England and Wales. [Confirm if the seller is based elsewh
 
 **What we get from Stripe.** When a payment is made or refunded, Stripe tells us the amount, the date and its reference. When your membership changes, for example when renewal is switched off or the membership ends, Stripe tells us the new status and the dates. Stripe holds your card details; we never see them.
 
-**What stays on your device.** Your answers to the questions (age band, phones and apps), your plan, your progress in
+**What stays on your device.** Your answers to the questions (age band, phones and apps), your first-phone plan, your progress in
 the library, which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to
 us and we cannot see them. Clearing this site's data in your browser removes them.
 
@@ -129,7 +129,7 @@ to the EU-US Data Privacy Framework, for companies signed up to it) or on the UK
 standard contractual clauses. Email [EMAIL] for details or a copy. [Confirm each provider's name and location once Ben has chosen them.]
 
 **How long we keep it.** Your account: until you ask us to delete it, which you can do at any time. We plan to also delete
-accounts automatically 24 months after a membership ends; that is not running yet, and we will update this notice when it
+accounts automatically, but never while a membership, your own or your household's, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. That is not running yet, and we will update this notice when it
 is. Payment records: our policy is to keep them for six years, as tax rules require, even if you delete your account. Technical details of a request: [HOSTING PROVIDER] keeps
 them for as long as it needs them to deliver pages and stop attacks. If we ever switch on request logs, we will update this notice first and keep them for no more than 7 days.
 
