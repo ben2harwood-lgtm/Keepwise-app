@@ -12,6 +12,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { expectedPence } from "../billing/subscription-events";
+import { cancelDeadlines } from "../billing/subscription";
 import { ukDate } from "../billing/uk-days.mjs";
 import { SendFailed, type EmailSender } from "./provider";
 import { checkInReminder, coolingOffNotice, purchaseConfirmation, radarEmail, renewalReminder, type Plan, type Rendered } from "./templates";
@@ -56,7 +57,7 @@ export interface RunReport {
   due: Record<NoticeKind, number>;
   sent: Record<NoticeKind, number>;
   failed: Record<NoticeKind, number>;
-  skipped: { capped: number; claimed: number; noUnsubscribeLink: number; noRadarIssue: boolean; nearMidnight: number };
+  skipped: { capped: number; claimed: number; noUnsubscribeLink: number; noRadarIssue: boolean; nearMidnight: number; expired: number };
 }
 
 interface Due { kind: NoticeKind; userId: string; email: string; key: string; render: (basis: Date) => Rendered | null; optIn?: OptInKind }
@@ -89,7 +90,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   const env = options.env ?? process.env;
   const at = now.toISOString();
   const report: RunReport = { dryRun, due: zero(), sent: zero(), failed: zero(),
-    skipped: { capped: 0, claimed: 0, noUnsubscribeLink: 0, noRadarIssue: false, nearMidnight: 0 } };
+    skipped: { capped: 0, claimed: 0, noUnsubscribeLink: 0, noRadarIssue: false, nearMidnight: 0, expired: 0 } };
   const due: Due[] = [];
 
   // 0. Purchase confirmations (CCR reg 16; not a choice), first: they are due at once.
@@ -118,6 +119,10 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     { at, within_days: w.coolingOffWithinDays });
   for (const r of renewed) {
     const p = plan(r.plan);
+    // Past every deadline (a correction more than 12 months late): nothing left to cancel, so no notice.
+    const ends = cancelDeadlines({ paidAt: new Date(r.renewed_at), cancelInfoAt: r.cancel_info_at ? new Date(r.cancel_info_at) : now,
+      renewal: true });
+    if (ends.promised.getTime() <= now.getTime()) { report.skipped.expired += 1; continue; }
     due.push({ kind: "cooling_off", userId: r.user_id, email: r.email, key: r.key,
       render: (basis) => coolingOffNotice({ origin, plan: p, renewedAt: new Date(r.renewed_at), pence: r.amount_pence ?? expectedPence(p, true),
         paidAt: r.paid_at ? new Date(r.paid_at) : null, periodEnd: new Date(r.period_end), contractMade: new Date(r.contract_made),

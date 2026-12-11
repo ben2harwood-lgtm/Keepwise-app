@@ -1,5 +1,5 @@
 /** Team 12 unit tests: sender settings, the Resend adapter, unsubscribe links, periods, email words and the job. */
-import { describe, expect, it, vi, afterEach } from "vitest";
+import { describe, expect, it, vi, afterEach, beforeEach } from "vitest";
 import { senderSettings, resendSender, SendFailed, optInEmailsReady, type EmailMessage, type EmailSender } from "../../lib/notices/provider";
 import { readUnsubscribe, unsubscribeQuery, unsubscribeToken } from "../../lib/notices/tokens";
 import { ukQuarter, ukWeek, startOfUkDay } from "../../lib/notices/periods";
@@ -114,6 +114,18 @@ describe("email words", () => {
       periodEnd: new Date("2029-01-04T10:00:00Z"), contractMade: new Date("2027-01-05T10:00:00Z") });
     expect(r.text).toContain("We should have sent you this notice on 5 January 2028");
     expect(r.text).toContain("Under the law it now ends at the end of 7 February 2028 (UK time), counting today as the first day. Our own promise gives you until the end of 8 February 2028.");
+  });
+  it("a renewal notice late by almost 12 months still runs the full period from the day it arrives (reg 31(2)); past 12 months the job skips it", () => {
+    const r = coolingOffNotice({ origin: "https://keepwise.uk", plan: "founding", renewedAt: new Date("2028-01-05T10:00:00Z"),
+      paidAt: new Date("2028-01-05T10:00:00Z"), deliveredAt: new Date("2029-01-10T09:00:00Z"), pence: 9900,
+      periodEnd: new Date("2029-01-04T10:00:00Z"), contractMade: new Date("2027-01-05T10:00:00Z") });
+    expect(r.text).toContain("Under the law it now ends at the end of 23 January 2029 (UK time), counting today as the first day.");
+  });
+  it("a confirmation more than 12 months late says the time to cancel has ended, and offers no refund", () => {
+    const r = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2027-01-05T10:00:00Z"),
+      deliveredAt: new Date("2028-03-01T10:00:00Z"), pence: 7900, renewsAt: new Date("2028-01-05T10:00:00Z"), renewalPence: 9900, startRequest: null });
+    expect(r.text).toContain("more than 12 months late, so your time to cancel this payment ended");
+    expect(r.text).not.toContain("can still cancel within 14 days");
   });
   it("the renewal notice goes from the renewal date, before the card charge has gone through", () => {
     const r = coolingOffNotice({ origin: "https://keepwise.uk", plan: "founding", renewedAt: new Date("2028-01-05T10:00:00Z"),
@@ -324,6 +336,28 @@ const renewalRow = (i: number) => ({ user_id: USER, email: `p${i}@example.test`,
 const NOW = new Date("2027-12-20T08:00:00Z");
 
 describe("notices job", () => {
+  // Sends look at the real clock (never inside the last 10 minutes of a UK day): pin it to midday.
+  beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2027-12-20T12:00:00Z")); });
+  afterEach(() => { vi.useRealTimers(); });
+  it("skips a renewal notice once every deadline has passed, and holds deadline notices near UK midnight", async () => {
+    const cooling = { user_id: USER, email: "c@example.test", plan: "founding", renewed_at: "2026-12-01T10:00:00Z",
+      period_end: "2027-12-01T10:00:00Z", amount_pence: 9900, paid_at: "2026-12-01T10:00:00Z", key: "sub1:20261201T100000",
+      contract_made: "2025-12-01T10:00:00Z", cancel_info_at: null };
+    const sent: EmailMessage[] = [];
+    const sender: EmailSender = { name: "outbox", async send(m: EmailMessage) { sent.push(m); return { id: "m1" }; } };
+    // Renewed 1 Dec 2026, never told: 12 months after the ordinary end (15 Dec 2027) has passed by 20 Dec 2027.
+    const late = await runNotices(fakeDb({ cooling: [cooling] }).db, sender, { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: {} });
+    expect(late.skipped.expired).toBe(1);
+    expect(sent).toHaveLength(0);
+    // Inside the window it goes, but not in the last 10 minutes of a UK day.
+    const inWindow = { ...cooling, renewed_at: "2027-12-01T10:00:00Z", key: "sub1:20271201T100000", period_end: "2028-12-01T10:00:00Z" };
+    vi.setSystemTime(new Date("2027-12-20T23:55:00Z"));
+    const night = await runNotices(fakeDb({ cooling: [inWindow] }).db, sender, { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: {} });
+    expect(night.skipped.nearMidnight).toBe(1);
+    vi.setSystemTime(new Date("2027-12-21T00:05:00Z"));
+    const after = await runNotices(fakeDb({ cooling: [inWindow] }).db, sender, { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: {} });
+    expect(after.sent.cooling_off).toBe(1);
+  });
   it("doesn't start a deadline notice in the last 10 minutes of a UK day, so its day is the day it arrives", () => {
     expect(nearUkMidnight(new Date("2027-01-05T23:51:00Z"))).toBe(true); // winter: UK = UTC
     expect(nearUkMidnight(new Date("2027-01-05T23:49:00Z"))).toBe(false);
