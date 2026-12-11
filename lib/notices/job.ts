@@ -28,11 +28,9 @@ export interface NoticeWindows {
   monthlyGapDays: number;
   /** How many days after a renewal payment the cooling-off notice may still go. */
   coolingOffWithinDays: number;
-  /** How many days after a first payment the purchase confirmation may still go (the backstop; it is meant to go at once). */
-  confirmationWithinDays: number;
 }
 /** Agreed with Team 2 (7 Dec): stated in the pre-contract information as 30 and 7 days. */
-export const DEFAULT_WINDOWS: NoticeWindows = { earlyDays: 30, lateDays: 7, monthlyGapDays: 175, coolingOffWithinDays: 3, confirmationWithinDays: 14 };
+export const DEFAULT_WINDOWS: NoticeWindows = { earlyDays: 30, lateDays: 7, monthlyGapDays: 175, coolingOffWithinDays: 3 };
 /** Resend's free plan allows 100 a day; keep a margin for anything sent by hand. */
 export const DEFAULT_DAILY_CAP = 90;
 const LEASE_MINUTES = 15;
@@ -92,16 +90,11 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   const due: Due[] = [];
 
   // 0. Purchase confirmations (CCR reg 16; not a choice), first: they are due at once.
-  const bought = await rpc<{ user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; renews_at: string; key: string }>(db,
-    "kwn_due_confirmations", { at, within_days: w.confirmationWithinDays });
-  for (const r of bought) {
-    const p = plan(r.plan);
-    due.push({ kind: "purchase_confirmation", userId: r.user_id, email: r.email, key: r.key,
-      render: () => purchaseConfirmation({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence,
-        renewsAt: new Date(r.renews_at), renewalPence: expectedPence(p, true) }) });
-  }
-  // The quick run after a payment never retries: a burst of webhooks during an outage must not use up attempts.
-  if (options.only === "confirmations") return send(db, sender, due, report, { origin, env, cap, dryRun, retries: false });
+  const bought = await rpc<{ user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; renews_at: string;
+    key: string; refunded: boolean; start_wording: string | null; start_requested_at: string | null }>(db, "kwn_due_confirmations", { at });
+  for (const r of bought) due.push({ kind: "purchase_confirmation", userId: r.user_id, email: r.email, key: r.key,
+    render: () => confirmationFor(origin, r) });
+  if (options.only === "confirmations") return send(db, sender, due, report, { origin, env, cap, dryRun });
 
   // 1. Renewal reminders (statutory for contracts from 1 Jan 2027, our promise before; not a choice).
   const renewals = await rpc<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string; contract_made: string }>(db,
@@ -147,12 +140,21 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     }
   }
 
-  return send(db, sender, due, report, { origin, env, cap, dryRun, retries: true });
+  return send(db, sender, due, report, { origin, env, cap, dryRun });
+}
+
+/** The confirmation for one first payment, from a kwn_due_confirmations or kwn_waiting_confirmation row. */
+export function confirmationFor(origin: string, r: { plan: string; amount_pence: number; paid_at: string; renews_at: string;
+  refunded?: boolean; start_wording: string | null; start_requested_at: string | null }): Rendered {
+  const p = plan(r.plan);
+  return purchaseConfirmation({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, renewsAt: new Date(r.renews_at),
+    renewalPence: expectedPence(p, true), refunded: r.refunded === true,
+    startRequest: r.start_wording && r.start_requested_at ? { wording: r.start_wording, at: new Date(r.start_requested_at) } : null });
 }
 
 async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], report: RunReport,
-  o: { origin: string; env: Record<string, string | undefined>; cap: number; dryRun: boolean; retries: boolean }): Promise<RunReport> {
-  const { origin, env, cap, dryRun, retries } = o;
+  o: { origin: string; env: Record<string, string | undefined>; cap: number; dryRun: boolean }): Promise<RunReport> {
+  const { origin, env, cap, dryRun } = o;
   for (const d of due) report.due[d.kind] += 1;
   if (dryRun || !sender) return report;
 
@@ -163,7 +165,7 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     if (!rendered) { report.skipped.noUnsubscribeLink += 1; continue; }
     const [claimed] = await rpc<{ id: string }>(db, "kwn_claim",
       { adult: d.userId, what: d.kind, send_key: d.key, at: new Date().toISOString(), lease_minutes: LEASE_MINUTES,
-        window_hours: IDEMPOTENCY_WINDOW_HOURS, retries });
+        window_hours: IDEMPOTENCY_WINDOW_HOURS });
     const claim = claimed?.id;
     if (!claim) { report.skipped.claimed += 1; continue; }
     budget -= 1;

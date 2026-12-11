@@ -150,6 +150,11 @@ async function pay(out, server) {
       currency: "GBP", renewal: false, paidAt: iso(now - 3 * day), periodEnd: ends, occurredAt: iso(now - 3 * day + 60_000) });
     await apply({ id: made("evt"), kind: "subscription_state", subscription: sub, status: "active", periodEnd: ends,
       cancelAtPeriodEnd: false, endedAt: "", occurredAt: iso(now - 3 * day + 120_000) });
+    // Team 12: the made-up member has had their purchase confirmation, which opens access (kwn_confirmation.sql).
+    await db.query(`insert into notice_sends(user_id, kind, key, state, attempts, claimed_at, first_claimed_at, sent_at, provider_id)
+      select s.user_id, 'purchase_confirmation_copy', p.invoice_id, 'sent', 1, now(), now(), now(), 'gate'
+      from billing_payments p join billing_subscriptions s on s.id = p.subscription_id where s.user_id = $1 and not p.renewal
+      on conflict (kind, key) do nothing`, [user.id]);
     const window = await one("select access_starts, access_ends from kws_access_window($1)", [user.id]);
     if (!window) throw new Error("test member: the made-up membership did not open access");
     // The receipt page takes the membership's checkout intent id (app/account/page.tsx links it; browser.mjs

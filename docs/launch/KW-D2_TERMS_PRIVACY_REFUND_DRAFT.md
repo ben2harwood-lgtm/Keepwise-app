@@ -65,8 +65,9 @@ supply of the following service: [NAME] membership. Ordered on: ______. Name: __
 you send this form on paper): ______. Date: ______.
 
 **7. Your account.** You sign in with a code we email to you, so keep access to that email address. The membership is
-for your household's use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you only to sign you in or, rarely, to tell you
-about an important change to your account, these terms or our privacy notice. Your payment receipt comes from Stripe. We send no marketing emails.
+for your household's use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase,
+before each renewal (with the date, the price and how to cancel), after each renewal payment (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can't be turned off while it renews. Any other email, such as a check-in reminder, comes
+only if you ask for it. Your payment receipt comes from Stripe. We send no marketing emails.
 
 **8. Your answers and progress.** The answers you give, your plan and your progress in the library are kept in your
 browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them.

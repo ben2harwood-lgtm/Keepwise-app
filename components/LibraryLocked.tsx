@@ -8,6 +8,8 @@ import { purchaseStanding, STANDING_WORDS, type Standing } from "../lib/billing/
 import { RefundedHelp } from "./StandingNote";
 import { endDateWords } from "../lib/membership";
 import { RENEWAL_PATH } from "../lib/launch";
+import { confirmationWaitingFor } from "../lib/notices/waiting";
+import { ConfirmationGate } from "./notices/ConfirmationGate";
 
 /**
  * The locked-library view (spec §7.6). Shown by the library hub to visitors
@@ -17,6 +19,9 @@ import { RENEWAL_PATH } from "../lib/launch";
  */
 export async function LibraryLocked({ returned = false }: { returned?: boolean } = {}) {
   const user = await getCurrentUser();
+  // Team 12: a paid membership opens once its purchase confirmation has been given (CCR 2013 reg 16(4)(b)).
+  const waiting = user ? await confirmationWaitingFor(user.id) : null;
+  if (waiting) return <ConfirmationGate waiting={waiting} />;
   return <LibraryLockedView email={user?.email ?? null} returned={returned} standing={await purchaseStanding(user)}
     endsAt={user?.accessEndsAt ?? null} />;
 }

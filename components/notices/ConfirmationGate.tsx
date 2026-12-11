@@ -1,0 +1,30 @@
+import React from "react";
+import type { WaitingConfirmation } from "../../lib/notices/waiting";
+
+/**
+ * Team 12: shown in place of the library after the first payment, until the purchase confirmation has been
+ * given (CCR 2013 reg 16(4)(b)). The email normally arrives within a minute and opens the membership by
+ * itself; saving this copy opens it at once. The full confirmation is on the page, not behind a link.
+ */
+export function ConfirmationGate({ waiting }: { waiting: WaitingConfirmation }) {
+  const paragraphs = waiting.rendered.text.split("\n\n").filter((p) => p.trim() && p.trim() !== "--");
+  return (
+    <main>
+      <section className="page-hero">
+        <div className="container narrow">
+          <p className="eyebrow">Payment received</p>
+          <h1 className="page-title">Your membership is ready. First, your confirmation.</h1>
+          <p className="page-lede">This is your record of what you bought and of your 14 days to cancel. We are also emailing it to you, and your membership opens as soon as it is sent. To start now, save a copy.</p>
+          <form method="post" action="/api/notices/confirmation">
+            <input type="hidden" name="invoice" value={waiting.invoice} />
+            <p><button className="button button-primary" type="submit">Save my confirmation</button></p>
+          </form>
+          <p>Once it has downloaded, <a href="/library">open your library</a>.</p>
+          <article aria-label="Your purchase confirmation" style={{ whiteSpace: "pre-wrap" }}>
+            {paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+          </article>
+        </div>
+      </section>
+    </main>
+  );
+}

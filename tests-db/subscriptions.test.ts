@@ -45,8 +45,15 @@ async function bind(intent: string, sub: string, starts = "2027-01-18T00:00:00Z"
 }
 async function apply(event: Record<string, unknown>) {
   const e = { version: "1", ...event };
-  return stack.sql("select kws_apply_event($1::jsonb, $2)", [JSON.stringify(e), digest(e)]);
+  const result = await stack.sql("select kws_apply_event($1::jsonb, $2)", [JSON.stringify(e), digest(e)]);
+  // Team 12: every first payment here has had its purchase confirmation, which opens access (kwn_confirmation.sql).
+  if (event.kind === "invoice_paid") await stack.sql(CONFIRMATION_GIVEN);
+  return result;
 }
+const CONFIRMATION_GIVEN = `insert into notice_sends(user_id, kind, key, state, attempts, claimed_at, first_claimed_at, sent_at, provider_id)
+  select s.user_id, 'purchase_confirmation_copy', p.invoice_id, 'sent', 1, now(), now(), now(), 'test'
+  from billing_payments p join billing_subscriptions s on s.id = p.subscription_id where not p.renewal and s.user_id is not null
+  on conflict (kind, key) do nothing`;
 const ago = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
 const window = async (user: string) => rows<{ access_starts: Date; access_ends: Date }>("select * from kws_access_window($1)", [user]);
 

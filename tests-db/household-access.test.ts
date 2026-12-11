@@ -42,6 +42,11 @@ async function member(user: string, starts: string, ends: string, refunded = fal
   await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end,
     refunded, refunded_at) values ($1, $2, $3, 7900, 'GBP', false, $4::timestamptz - interval '1 day', $5, $6, case when $6 then now() end)`,
     [id("in"), sub.id, id("pi"), starts, ends, refunded]);
+  // Team 12: the purchase confirmation was given, which opens access (kwn_confirmation.sql).
+  await rows(`insert into notice_sends(user_id, kind, key, state, attempts, claimed_at, first_claimed_at, sent_at, provider_id)
+  select s.user_id, 'purchase_confirmation_copy', p.invoice_id, 'sent', 1, now(), now(), now(), 'test'
+  from billing_payments p join billing_subscriptions s on s.id = p.subscription_id where not p.renewal and s.user_id is not null
+  on conflict (kind, key) do nothing`);
 }
 async function home() {
   return (await rows<{ id: string }>("insert into sync_households(iv, ciphertext) values ($1, $2) returning id",

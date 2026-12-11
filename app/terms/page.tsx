@@ -46,7 +46,7 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>7. Your account.</h2>
-              <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household&apos;s use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you only to sign you in or, rarely, to tell you about an important change to your account, these terms or our privacy notice. Your payment receipt comes from Stripe. We send no marketing emails.</p>
+              <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household&apos;s use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase, before each renewal (with the date, the price and how to cancel), after each renewal payment (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can&apos;t be turned off while it renews. Any other email, such as a check-in reminder, comes only if you ask for it. Your payment receipt comes from Stripe. We send no marketing emails.</p>
             </section>
             <section>
               <h2>8. Your answers and progress.</h2>
