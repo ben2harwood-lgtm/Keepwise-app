@@ -92,6 +92,9 @@ end $$;
 create function kws_cover_forget_trg() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
 begin
+  -- The household's whole ordered lock set first (as any other note takes it), even when nothing before this
+  -- (no billing rows) has taken it; then this adult's own lock, already held if it is in a household.
+  perform kws_note_cover_of(old.id);
   perform pg_advisory_xact_lock(kws_cover_lock_key(old.id));
   delete from kws_cover_seen where user_id = old.id;
   return old;

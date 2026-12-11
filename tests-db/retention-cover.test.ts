@@ -206,6 +206,22 @@ describe("the final erase check waits for events that would stop it", () => {
     } finally { await erasing.end(); await billing.end(); }
   });
 
+  it("deleting a joiner with no billing rows while the payer's billing changes: one lock order, no deadlock", async () => {
+    let payer = await adult(900, 1); let joiner = await adult(900, 1);
+    if (joiner.id < payer.id) [payer, joiner] = [joiner, payer]; // the joiner's id sorts after the payer's
+    const sub = await member(payer.id, ago(30), ahead(300));
+    await household(payer.id, joiner.id);
+    const deleting = await connect(); const billing = await connect();
+    try {
+      await billing.query("begin"); await deleting.query("begin");
+      const del = deleting.query("delete from users where id = $1", [joiner.id]).then(() => deleting.query("commit"));
+      const upd = billing.query("update billing_subscriptions set status_at = now() where id = $1", [sub]).then(() => billing.query("commit"));
+      await Promise.all([del, upd]);
+    } finally { await deleting.end(); await billing.end(); }
+    expect(await rows("select 1 from users where id = $1", [joiner.id])).toHaveLength(0);
+    expect(await rows("select 1 from kws_cover_seen where user_id = $1", [joiner.id])).toHaveLength(0);
+  });
+
   it("a cover note in flight never leaves a row behind for an account deleted meanwhile", async () => {
     const a = await adult(900, 1); const j = await adult(900, 1);
     await member(a.id, ago(30), ahead(300));
