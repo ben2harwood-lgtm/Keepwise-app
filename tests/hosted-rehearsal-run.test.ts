@@ -47,6 +47,7 @@ function setup(options: Fixture = {}) {
   let url = "";
   let paid = false;
   let refunded = false;
+  let startNowTicked = false;
   const waiters: Array<{ valid: (value: URL) => boolean; finish: () => void }> = [];
   function navigate(to: string) {
     url = to;
@@ -105,7 +106,8 @@ function setup(options: Fixture = {}) {
       return paymentForm(true);
     },
     getByLabel: topLevelForm.getByLabel,
-    locator: (selector: string) => selector.startsWith("[name=") ? topLevelForm.locator(selector) : ({
+    locator: (selector: string) => selector.startsWith("[name=") ? topLevelForm.locator(selector)
+      : selector === "[data-start-now]" ? { check: async () => { startNowTicked = true; } } as never : ({
       fill: vi.fn(),
       check: vi.fn(),
       selectOption: vi.fn(),
@@ -125,7 +127,11 @@ function setup(options: Fixture = {}) {
         (refunded ? !options.noRefundedReceipt : !options.noPaidReceipt)),
       click: async () => {
         if (name === "Email me a sign-in link") navigate(`${signIn}&sent=1`);
-        else if (name === "Continue to test checkout") navigate(stripePage);
+        else if (name === "Continue to test checkout") {
+          // As the browser does: the required start-now box blocks the form until it is ticked.
+          if (!startNowTicked) throw Error("start-now box not ticked");
+          navigate(stripePage);
+        }
         else throw Error("unexpected fixture click");
       },
     }),
