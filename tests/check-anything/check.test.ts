@@ -374,3 +374,21 @@ describe("Astra review 11 Dec", () => {
     expect(outcome.textIssue).toBe("shared-text-cut");
   });
 });
+
+describe("everyday adult messages (training false alarms, after sealed v5)", () => {
+  const run = (text: string) => checkText(text, checkRelease, { today: "2026-12-11", mode: "preview", reader: false, model: modelFor(false) });
+  it("doesn't warn on genuine bank callback advice, own-pot moves or receipts", () => {
+    for (const text of [
+      "Card ending 1174 frozen in your app. If that wasn't you, call the number on your card.",
+      "Move that £6.80 refund back into my clothes pot, came into current by mistake",
+      "Wick Pavilion\nReceipt · Summer 2025\nPaid by bank transfer: £16\nOutstanding: £0.00",
+    ]) expect(run(text).verdict).not.toBe("check-first");
+  });
+  it("still warns when the money goes to a 'safe' account, a payee or on the bank's say-so", () => {
+    for (const text of [
+      "Move your savings into your new safe account today",
+      "We need you to move the money from your savings to your current so our fraud team can protect it, then send it to the account we give you",
+      "Call the number on this letter 07700 900123 about your card",
+    ]) expect(run(text).verdict).toBe("check-first");
+  });
+});

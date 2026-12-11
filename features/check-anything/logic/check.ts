@@ -4,7 +4,7 @@ import type { RequestCheckRelease } from "../../request-check/ui/release";
 import { presentMatches } from "../../request-check/ui/present-result";
 import { checkLinksInText, type LinkResult } from "./links";
 import { hasRiskContext, readStructure, SAFE_CALLBACK } from "./reader";
-import { meetingShare, negated, sentenceAround } from "./signals";
+import { meetingShare, negated, ownPotsMove, sentenceAround } from "./signals";
 import { featuresFor } from "../model/features";
 import { scoreFeatures, type ScamModel } from "../model/score";
 import { EVERYDAY_CODE, findSignals, SELF_SUBJECT, type Signal } from "./signals";
@@ -241,6 +241,9 @@ const SCAM_ADVICE = /\b(?:will|would|do(?:es)?|shall) (?:never|not) (?:ask|call|
  * ask for your password", and the "if someone does, hang up and call 159" after it), or the writer's own payment
  * ("I'm sending the £20 tonight"). A risky link, or any one ask elsewhere ("type your bank login"), ends it.
  */
+// A receipt or statement line: money already paid, refunded or in credit, with nothing asked of the reader.
+const RECEIPT_LINE = /\b(?:paid by|deposit paid|already paid|outstanding:?\s*£\s?0|remaining balance:?\s*£\s?0|in credit|balance returned|refunded to|direct debit is unchanged)\b/i;
+const ASKS_IN_LINE = /\b(?:pay|send|transfer|click|tap|enter|confirm|verify|call|ring|reply|log ?in|sign ?in|update|share)\b/i;
 // Typing or giving over a login, code or card details is never calmed by a callback line in the same sentence.
 const HANDS_OVER = /\b(?:type|enter|give|tell|send|share|confirm|provide|input|fill in)\b[^.!?\n]{0,40}\b(?:login|log-in|password|passcode|pin|code|card|details|account number|sort code|memorable)\b/i;
 
@@ -255,6 +258,8 @@ function calmMessage(input: string, links: LinkResult[], found: number[], filter
     return filtered.some(([start, end]) => at >= start && at < end)
       || (!links.length && everydayCode.test(sentence))
       || (SAFE_CALLBACK.test(sentence) && !HANDS_OVER.test(sentence))
+      || (!links.length && ownPotsMove(sentence))
+      || (RECEIPT_LINE.test(sentence) && !ASKS_IN_LINE.test(sentence.replace(/\b(?:paid|refunded|returned) (?:by|via|with|to) (?:bank )?(?:transfer|card|cash|direct debit)\b/gi, " ")))
       || (advice && (SCAM_ADVICE.test(sentence) || /^\W*if (?:someone|anyone|they|it|you get|you're|you are)\b/i.test(sentence)))
       || skippedAsk(text, at) || (WRITER_PAYS.test(sentence) && !/\b(?:you|your|yours|u|ur)\b/i.test(sentence));
   });
