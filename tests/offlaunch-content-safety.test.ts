@@ -37,12 +37,12 @@ describe("off-launch content safety wording", () => {
     expect(read("content/playbooks/cyberbullying.mdx")).toContain("if it is your child's image");
   });
 
-  it("(c) age bands do not call 13 the legal social-media age and note the spring 2027 rules", () => {
+  it("(c) age bands do not call 13 the legal social-media age and note the 26 May 2027 rules", () => {
     const band1314 = read("content/agebands/13-14.mdx");
     expect(band1314).not.toMatch(/legal social-media|13-and-over minimum/);
     for (const rel of ["content/agebands/13-14.mdx", "content/agebands/15-16.mdx", "content/agebands/11-12.mdx"]) {
       const text = read(rel);
-      expect(text, rel).toContain("spring 2027");
+      expect(text, rel).toContain("26 May 2027");
       expect(text, rel).not.toMatch(/will be banned from/);
     }
   });
