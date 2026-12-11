@@ -121,7 +121,7 @@ describe("purchase confirmation and contracts made before 2027", () => {
     const r = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2026-12-11T15:30:00Z"),
       pence: 7900, renewsAt: new Date("2027-12-11T15:30:00Z"), renewalPence: 9900 });
     expect(r.subject).toBe("Your KeepWise membership: confirmation and your 14 days to cancel");
-    expect(r.text).toContain("You paid £79 on 11 December 2026 for your first year");
+    expect(r.text).toContain("You paid £79 (about £6.58 a month) on 11 December 2026 for your first year");
     expect(r.text).toContain("Please start my membership straight away");
     expect(r.text).toContain("until the end of 25 December 2026 (UK time)");
     expect(r.text).toContain("we refund the whole £79");
@@ -129,12 +129,18 @@ describe("purchase confirmation and contracts made before 2027", () => {
     expect(r.text).toContain("Refund this payment");
     expect(r.text).toContain("I hereby give notice that I cancel my contract for the supply of the following service: KeepWise membership. Ordered on: 11 December 2026.");
     expect(r.text).toContain("by post to");
+    expect(r.text).toContain("You paid £79 (about £6.58 a month)");
+    expect(r.text).toContain("at £99 (about £8.25 a month)");
+    expect(r.text).toContain("stay in your browser on the device you used, not on our servers");
+    expect(r.text).toContain("If you clear your browser's data they are gone");
+    expect(r.text).toContain("not monitoring software, not emergency help");
+    expect(r.text).toMatch(/Complaints: if something is wrong, email .+ and tell us what happened/);
     expect(r.html).not.toMatch(/<img|utm_/);
   });
   it("the last day follows the UK calendar: a payment late on a UK evening in summer counts from that UK day", () => {
     const r = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2027-06-30T23:30:00Z"),
       pence: 7900, renewsAt: new Date("2028-06-30T23:30:00Z"), renewalPence: 9900 });
-    expect(r.text).toContain("You paid £79 on 1 July 2027");
+    expect(r.text).toContain("You paid £79 (about £6.58 a month) on 1 July 2027");
     expect(r.text).toContain("until the end of 15 July 2027 (UK time)");
   });
   it("renewal emails for a December 2026 founder say they are our promise, not a legal duty", () => {
@@ -194,6 +200,7 @@ describe("notices job", () => {
     expect(sent[0].headers).toBeUndefined();
     expect(report.sent.purchase_confirmation).toBe(1);
     expect(calls.some((c) => c.name === "kwn_due_renewals")).toBe(false);
+    expect(calls.find((c) => c.name === "kwn_claim")?.args.retries).toBe(false);
   });
   const options = { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: { NOTICES_TOKEN_SECRET: SECRET } };
   it("a dry run counts and sends nothing", async () => {
@@ -228,6 +235,7 @@ describe("notices job", () => {
     await runNotices(db, sender, options);
     expect(calls.find((c) => c.name === "kwn_finish")?.args.outcome).toBe("unknown");
     expect(calls.find((c) => c.name === "kwn_claim")?.args.window_hours).toBe(23);
+    expect(calls.find((c) => c.name === "kwn_claim")?.args.retries).toBe(true);
   });
   it("only a provider refusal or our own pre-check counts as definitely not sent", () => {
     expect(definitelyNotSent(new SendFailed("status_422", false))).toBe(true);

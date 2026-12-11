@@ -100,7 +100,8 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
       render: () => purchaseConfirmation({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence,
         renewsAt: new Date(r.renews_at), renewalPence: expectedPence(p, true) }) });
   }
-  if (options.only === "confirmations") return send(db, sender, due, report, { origin, env, cap, dryRun });
+  // The quick run after a payment never retries: a burst of webhooks during an outage must not use up attempts.
+  if (options.only === "confirmations") return send(db, sender, due, report, { origin, env, cap, dryRun, retries: false });
 
   // 1. Renewal reminders (statutory for contracts from 1 Jan 2027, our promise before; not a choice).
   const renewals = await rpc<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string; contract_made: string }>(db,
@@ -146,12 +147,12 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     }
   }
 
-  return send(db, sender, due, report, { origin, env, cap, dryRun });
+  return send(db, sender, due, report, { origin, env, cap, dryRun, retries: true });
 }
 
 async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], report: RunReport,
-  o: { origin: string; env: Record<string, string | undefined>; cap: number; dryRun: boolean }): Promise<RunReport> {
-  const { origin, env, cap, dryRun } = o;
+  o: { origin: string; env: Record<string, string | undefined>; cap: number; dryRun: boolean; retries: boolean }): Promise<RunReport> {
+  const { origin, env, cap, dryRun, retries } = o;
   for (const d of due) report.due[d.kind] += 1;
   if (dryRun || !sender) return report;
 
@@ -162,7 +163,7 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     if (!rendered) { report.skipped.noUnsubscribeLink += 1; continue; }
     const [claimed] = await rpc<{ id: string }>(db, "kwn_claim",
       { adult: d.userId, what: d.kind, send_key: d.key, at: new Date().toISOString(), lease_minutes: LEASE_MINUTES,
-        window_hours: IDEMPOTENCY_WINDOW_HOURS });
+        window_hours: IDEMPOTENCY_WINDOW_HOURS, retries });
     const claim = claimed?.id;
     if (!claim) { report.skipped.claimed += 1; continue; }
     budget -= 1;

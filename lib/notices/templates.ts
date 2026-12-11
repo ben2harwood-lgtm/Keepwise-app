@@ -7,7 +7,7 @@
  * the family's own device); no tracking pixels or tracked links.
  */
 import { gbpPence } from "../pricing";
-import { legal } from "../legal";
+import { legal, syncLive } from "../legal";
 import { commercialRefundEnds, coolingOffEnds } from "../billing/subscription";
 import { offer } from "../offer";
 import { RENEWAL_REMINDER_DAYS, START_NOW_LABEL } from "../checkout";
@@ -113,10 +113,13 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   const renews = ukDay(f.renewsAt); const renewal = gbpPence(f.renewalPence);
   const monthly = f.plan === "standard-month"; const every = monthly ? "month" : "year";
   const first = f.plan === "founding" ? "your first year" : monthly ? "your first month" : "your first year";
+  const perMonth = (pence: number) => monthly ? "" : ` (about ${gbpPence(Math.round(pence / 12))} a month)`;
   return render(`Your KeepWise membership: confirmation and your 14 days to cancel`, "Your membership has started", [
-    { p: `Thank you. You paid ${price} on ${paid} for ${first} of the KeepWise household membership. It started straight away, when your payment went through.`, strong: true },
+    { p: `Thank you. You paid ${price}${perMonth(f.pence)} on ${paid} for ${first} of the KeepWise household membership. It started straight away, when your payment went through.`, strong: true },
     { p: `What you have: ${offer.whatItIs} ${offer.alsoIncluded}` },
-    { p: `Renewal: your membership renews automatically on ${renews} at ${renewal}, and then every ${every} at that price, unless you cancel. We email you at least ${RENEWAL_REMINDER_DAYS} days before each renewal with the date, the price and how to cancel. If we ever change the renewal price, we tell you before your next renewal, in time to cancel.` },
+    { p: `Where your answers are kept: the answers you give, your plan and your progress in the library stay in your browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone, so print or download your plan if you want to keep it.${syncLive() ? " The exception is the household plan if you choose to share it with other adults in your household: it is locked on your device and shared through our servers, as our privacy notice explains." : ""} You need an up-to-date web browser and an internet connection to use the library.` },
+    { p: "What KeepWise is not: it is not monitoring software, not emergency help, and not legal, medical or safeguarding advice. If a child is in immediate danger, call 999." },
+    { p: `Renewal: your membership renews automatically on ${renews} at ${renewal}${perMonth(f.renewalPence)}, and then every ${every} at that price, unless you cancel. We email you at least ${RENEWAL_REMINDER_DAYS} days before each renewal with the date, the price and how to cancel. If we ever change the renewal price, we tell you before your next renewal, in time to cancel.` },
     { p: `Cancel any time, in one step, from your account page. Your membership then runs to ${renews} and is not renewed.` },
     { p: "Your right to cancel", strong: true },
     { p: `At checkout you asked us to start straight away: "${START_NOW_LABEL}"` },
@@ -125,6 +128,7 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
     { link: `${f.origin}/account`, label: "Open your account" },
     { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise membership. Ordered on: ${paid}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },
     { p: `We promise the same 14 days after every ${monthly ? "renewal" : "yearly renewal"}. All of this is on top of your rights under UK consumer law. Our full terms are at ${f.origin}/terms.` },
+    { p: `Complaints: if something is wrong, email ${legal.supportEmail} and tell us what happened. We will look into it and reply. If our content is wrong or does not work properly, we will put it right, or give you some or all of your money back, as UK consumer law provides.` },
   ], footer("We send this email because you have just bought a KeepWise membership. Please keep it: it confirms your contract and your right to cancel."));
 }
 

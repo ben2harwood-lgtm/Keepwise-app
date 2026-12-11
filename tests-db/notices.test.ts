@@ -53,8 +53,8 @@ async function subscription(user: string, opts: { plan?: string; status?: string
 const dueRenewals = (now = NOW.toISOString()) =>
   rows<{ user_id: string; kind: string; key: string }>("select * from kwn_due_renewals($1, 30, 7, 175)", [now]);
 const mine = <T extends { user_id: string }>(list: T[], user: string) => list.filter((r) => r.user_id === user);
-const claim = async (user: string, kind: string, key: string, when = NOW.toISOString()) =>
-  (await rows<{ id: string }>("select * from kwn_claim($1, $2, $3, $4, 15, 23)", [user, kind, key, when]))[0]?.id ?? null;
+const claim = async (user: string, kind: string, key: string, when = NOW.toISOString(), retries = true) =>
+  (await rows<{ id: string }>("select * from kwn_claim($1, $2, $3, $4, 15, 23, $5)", [user, kind, key, when, retries]))[0]?.id ?? null;
 
 describe("kwn_notices", () => {
   it("yearly renewals: early reminder from 30 days, second from 7 days, none further out, cancelled, ended or past due", async () => {
@@ -108,6 +108,15 @@ describe("kwn_notices", () => {
     await expect(rows("select kwn_finish($1, 'maybe', null, $2)", [refused, NOW.toISOString()])).rejects.toThrow(/outcome/);
   });
 
+  it("a claim without retries takes only a send never tried, so webhook bursts can't use up attempts", async () => {
+    const u = await adult(); const key = `in_${u}`;
+    const first = await claim(u, "purchase_confirmation", key, NOW.toISOString(), false);
+    expect(first).not.toBeNull();
+    await rows("select kwn_finish($1, 'failed', null, $2)", [first, NOW.toISOString()]);
+    for (const h of [0.01, 0.02, 0.03, 0.04, 0.05, 0.06]) expect(await claim(u, "purchase_confirmation", key, at(h), false)).toBeNull();
+    expect((await rows<{ attempts: number }>("select attempts from notice_sends where id = $1", [first]))[0].attempts).toBe(1);
+    expect(await claim(u, "purchase_confirmation", key, at(1))).toBe(first);
+  });
   it("stops retrying after 5 attempts", async () => {
     const u = await adult(); const key = `test:${pid("k")}`;
     for (let i = 0; i < 5; i++) {

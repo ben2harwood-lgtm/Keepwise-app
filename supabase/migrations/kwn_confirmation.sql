@@ -76,6 +76,32 @@ language sql stable set search_path = public, pg_temp as $$
   order by p.paid_at;
 $$;
 
+-- kwn_claim gains "retries": false means claim only a send that has never been tried. The quick run
+-- straight after a payment uses false, so a provider outage during a burst of webhooks can't use up a
+-- confirmation's 5 attempts; failed and unknown sends are retried by the daily run only.
+drop function kwn_claim(uuid, text, text, timestamptz, integer, integer);
+create function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer,
+  retries boolean)
+returns table (id uuid, attempt integer)
+language plpgsql set search_path = public, pg_temp as $$
+declare claimed uuid; tries integer;
+begin
+  insert into notice_sends (user_id, kind, key, state, claimed_at, first_claimed_at)
+    values (adult, what, send_key, 'claimed', at, at)
+  on conflict (kind, key) do nothing returning notice_sends.id, notice_sends.attempts into claimed, tries;
+  if claimed is null and retries then
+    update notice_sends n set state = 'claimed', attempts = n.attempts + 1, claimed_at = at,
+      ambiguous = n.ambiguous or n.state <> 'failed'
+    where n.kind = what and n.key = send_key and n.user_id = adult and n.attempts < 5
+      and (n.state in ('failed','unknown') or (n.state = 'claimed' and n.claimed_at < at - make_interval(mins => lease_minutes)))
+      and ((n.state = 'failed' and not n.ambiguous) or at < n.first_claimed_at + make_interval(hours => window_hours))
+    returning n.id, n.attempts into claimed, tries;
+  end if;
+  if claimed is not null then id := claimed; attempt := tries; return next; end if;
+end $$;
+revoke all on function kwn_claim(uuid,text,text,timestamptz,integer,integer,boolean) from public, anon, authenticated;
+grant execute on function kwn_claim(uuid,text,text,timestamptz,integer,integer,boolean) to service_role;
+
 revoke all on function kwn_contract_made(uuid), kwn_due_renewals(timestamptz,integer,integer,integer),
   kwn_due_cooling_off(timestamptz,integer), kwn_due_confirmations(timestamptz,integer) from public, anon, authenticated;
 grant execute on function kwn_contract_made(uuid), kwn_due_renewals(timestamptz,integer,integer,integer),
