@@ -35,8 +35,10 @@
   window.addEventListener("offline", function () { showOffline(true); });
   showOffline(!online());
   // The app lands here with #offline-share when something was shared while offline.
-  if (window.location.hash === "#offline-share") {
-    document.getElementById("offline-share-note").hidden = false;
+  // ...and with #share-failed when a shared picture couldn't be read.
+  var notes = { "#offline-share": "offline-share-note", "#share-failed": "share-failed-note" };
+  if (notes[window.location.hash]) {
+    document.getElementById(notes[window.location.hash]).hidden = false;
     history.replaceState(null, "", window.location.pathname);
   }
 

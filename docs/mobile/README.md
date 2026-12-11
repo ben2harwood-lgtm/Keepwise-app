@@ -17,9 +17,30 @@ What the apps do that the website can't (App Store rule 4.2, "minimum functional
 | Family check-in reminder (off, monthly, every 3 months) as a local notification, no server | yes | yes | `www/app.js`, `www/logic.js` |
 | Emergency contacts that work with no connection, with tap-to-call | yes | yes | `www/emergency.html` |
 | Home screen that opens instantly and offline | yes | yes | `www/index.html` |
+| Share a screenshot or photo into the checker | `CheckThis` accepts one image | `SEND image/*` | `SharedImageInbox`, `ShareImage.java` |
 
-Planned next: share a screenshot into the checker (needs an in-memory hand-over agreed with Team 5, not a URL),
-Face ID / fingerprint lock for the household plan, widgets.
+Planned next: Face ID / fingerprint lock for the household plan, widgets.
+
+## The share-a-screenshot contract (agreed with Team 5, PR 41)
+
+The app shrinks the image on the phone (longest side 2,000 px, turned upright, JPEG 0.85, at most 4 MB), opens
+`/library/check#share-image` (no data in the URL), and once that page has loaded runs `www/share-handover.js`. That
+script dispatches `window.dispatchEvent(new CustomEvent("kw:share-image", { detail: { type, dataUrl } }))`, trying
+straight away and then every 500 ms, 20 more times (10 s), until the page sets `window.__kwShareImageReady = true`.
+
+- Only `https://<the app's own site>/library/check` gets it: the apps check scheme, host, path and `#share-image`
+  before running the script, and the script checks `location.origin` and the path again. After any other page load
+  (a redirect, an error, a different page) the waiting picture is dropped.
+- If the checker is already open, the app runs the script straight away (a `#` change alone doesn't reload the
+  page). A newer share cancels an older one still waiting, so only one picture arrives.
+- The page must set `__kwShareImageReady = true` only after its listener is attached, and set it back to `false`
+  when the checker unmounts.
+- Android keeps the picture in memory only, reads only `content://` pictures from other apps, and does the work off
+  the main thread. iOS keeps it in one file in the app group's Caches folder (excluded from backup, file
+  protection on, deleted once read). A picture older than 10 minutes is never handed over, and is deleted the next
+  time KeepWise starts or comes forward. If KeepWise is never opened, iOS may clear it with other caches.
+- If the picture can't be read, the app shows a note on its home screen ("KeepWise couldn't read that picture")
+  rather than failing silently. The checker reads the picture with its own on-device OCR.
 
 ## The share-to-check contract (agreed with Team 5, PR 41)
 
