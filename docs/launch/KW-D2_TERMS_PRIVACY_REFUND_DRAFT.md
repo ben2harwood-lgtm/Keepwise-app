@@ -23,8 +23,9 @@ solicitor reads this before the first sale is Ben's call; the July rule said one
 
 Choice made here: the refund applies even after the parent has used the site, so nothing is ever taken off for use.
 Because the membership opens at once, inside the cancellation period, checkout asks the buyer to tick that they want it
-to start straight away (Consumer Contracts Regulations 2013, reg 36) and records that tick with the checkout. Buyers
-never give up their right to cancel. Refunds are one step from the account page.
+to start straight away (Consumer Contracts Regulations 2013, reg 36) and acknowledge that the statutory right to
+cancel does not apply to the digital content once it opens (reg 37), and records that tick with the checkout. Our own
+full-refund promise stays, so nobody loses money by asking to start. Refunds are one step from the account page.
 
 ## Terms, in plain English
 
@@ -51,14 +52,21 @@ cancel at any time from your account page in one step. Your membership then runs
 and is not renewed.
 
 **6. Cancelling and refunds.** You can cancel within 14 days without giving any reason. The 14 days end at the end of
-the 14th day after the day you pay, UK time: if you pay on 3 December, you can cancel until the end of 17 December. At
-checkout you ask us to start your membership straight away, so it opens during those 14 days. If you cancel in time, we
-refund the whole payment, with nothing taken off for the days you have used it, and your membership ends straight away.
-To cancel, choose "Refund this payment" next to the payment on your account page, or tell us clearly that you want to
-cancel, by email to [EMAIL] or by post to [LEGAL NAME], [ADDRESS]. You can use the model cancellation form below, but you
-don't have to. You only need to send your message before the 14 days end. We promise the same for every renewal
-payment: cancel by the end of the 14th day after the day it is taken and we refund that renewal in full, and your
-membership ends. This is our own promise, on top of your legal rights in section 13.
+the 14th day after the day you pay, UK time, or at the end of the next working day if that day is a weekend or a bank
+holiday in England and Wales: if you pay on 3 December 2026, you can cancel until the end of 17 December; if you pay on
+11 December 2026, until the end of 29 December. At checkout you ask us to start your membership straight away, so it
+opens during those 14 days, and you acknowledge that once the library and downloads open, the law's right to cancel does
+not apply to that digital content. Our own promise still applies: if you cancel in time, we refund the whole payment,
+with nothing taken off for the days you have used it, and your membership ends straight away. To cancel, choose "Refund
+this payment" next to the payment on your account page, or tell us clearly that you want to cancel, by email to [EMAIL]
+or by post to [LEGAL NAME], [ADDRESS]. You can use the model cancellation form below, but you don't have to. You only
+need to send your message before the 14 days end. We promise the same for every renewal payment: cancel by the end of
+the 14th day after the day it is taken and we refund that renewal in full, and your membership ends. If you bought your
+membership on or after 1 January 2027, the law also gives you a right to cancel within 14 days after each yearly renewal
+(to the end of the 14th day after the renewal day) without giving a reason; under that right a refund can be reduced for
+the days you have used, but our promise gives you the whole renewal payment back. If we are late sending you the
+cancellation details for a payment, you have longer to cancel it, as the law says. These are on top of your legal rights
+in section 13.
 
 Model cancellation form. To [LEGAL NAME], [ADDRESS], [EMAIL]: I hereby give notice that I cancel my contract for the
 supply of the following service: [NAME] membership. Ordered on: ______. Name: ______. Address: ______. Signature (only if

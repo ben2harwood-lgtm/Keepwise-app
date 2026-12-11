@@ -242,7 +242,11 @@ describe("KW-A8B checkout page", () => {
     const form = html.split('action="/api/billing/checkout"')[1].split("</form>")[0];
     expect(form).toMatch(/<input type="checkbox" name="start_now" required=""[^>]* value="yes"\/>/);
     expect(form).not.toContain("checked");
-    expect(text(form)).toContain(START_NOW_LABEL);
+    expect(text(form)).toContain(START_NOW_LABEL.replace(/’/g, "’"));
+    // Both parts: the request to start (CCR reg 36) and the digital-content acknowledgement (reg 37), with our promise.
+    expect(START_NOW_LABEL).toMatch(/start my membership straight away/);
+    expect(START_NOW_LABEL).toMatch(/right to cancel does not apply to that digital content/);
+    expect(START_NOW_LABEL).toMatch(/I get the whole payment back/);
   });
   it("signed-out adult goes through sign-in with the checkout return path", async () => {
     configure("test"); vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "absent", user: null });
@@ -258,11 +262,11 @@ describe("founding key information (Ben, 11 Dec: charge on the day access starts
     const december = foundingKeyInfo(new Date("2026-12-18T10:00:00Z")).join(" ");
     expect(december).toContain("you pay £79 for your first year (about £6.58 a month)");
     expect(december).toContain("Starts: today.");
-    expect(december).toContain("First renewal: 18 December 2027 if you pay today (UK time), at £99 (about £8.25 a month)");
+    expect(december).toContain("First renewal: 18 December 2027 if you pay before midnight tonight (UK time), and a day later if you pay after it: always 365 days after the day you pay, at £99 (about £8.25 a month)");
     expect(december).toContain("renews automatically every year");
     expect(december).toContain(`at least ${RENEWAL_REMINDER_DAYS} days before each renewal`);
     expect(december).toContain("in one step, from your account page");
-    expect(december).toContain("by the end of the 14th day after the day you pay, and get the whole payment back");
+    expect(december).toContain("by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or bank holiday), and get the whole payment back");
     expect(december).toContain("We promise the same after every yearly renewal.");
     // Astra, PR 78: a December contract has no statutory renewal right (DMCC rules start 1 Jan 2027), so none is claimed.
     expect(december).not.toMatch(/legal right to cancel/);
@@ -273,8 +277,14 @@ describe("founding key information (Ben, 11 Dec: charge on the day access starts
     expect(december).not.toMatch(/January 2027|opens on|refund window starts today/);
     // After the DMCC subscription rules start (1 Jan 2027): the same bargain, dated from that day.
     const february = foundingKeyInfo(new Date("2027-02-01T10:00:00Z")).join(" ");
-    expect(february).toContain("First renewal: 1 February 2028 if you pay today");
+    expect(february).toContain("First renewal: 1 February 2028 if you pay before midnight tonight");
     expect(february).toContain("Starts: today.");
+    // A contract from 1 January 2027 has the statutory renewal right: stated (DMCC Sch 23), with our promise kept.
+    const { RENEWAL_COOLING_OFF_LINE } = await import("../lib/checkout");
+    expect(february).toContain(RENEWAL_COOLING_OFF_LINE);
+    expect(foundingKeyInfo(new Date("2027-01-01T00:30:00Z")).join(" ")).toContain(RENEWAL_COOLING_OFF_LINE);
+    expect(foundingKeyInfo(new Date("2026-12-31T23:30:00Z")).join(" ")).not.toContain(RENEWAL_COOLING_OFF_LINE);
+    expect(RENEWAL_COOLING_OFF_LINE).toContain("our promise above means you get the whole renewal payment back");
   });
   it("no page or term promises a later start than the payment day", async () => {
     const { readFileSync } = await import("node:fs");

@@ -101,6 +101,33 @@ describe("kws_subscriptions", () => {
     expect((await intent()).refunded).toBe(true);
   });
 
+  it("keeps every start-now tick (a retry never overwrites the one before payment), and records when cancellation details were sent", async () => {
+    const a = await adultWithIntent(); const sub = id("sub"); await bind(a.intent, sub);
+    await rows("select kws_note_start_now($1, '2026-12-11.2')", [a.intent]);
+    const [before] = await rows<{ requested_at: Date }>("select requested_at from kws_start_requests where intent_id = $1", [a.intent]);
+    await rows("select kws_note_start_now($1, '2026-12-11.2')", [a.intent]); // a retry, perhaps after payment
+    const ticks = await rows<{ requested_at: Date }>("select requested_at from kws_start_requests where intent_id = $1 order by id", [a.intent]);
+    expect(ticks).toHaveLength(2);
+    expect(ticks[0].requested_at.toISOString()).toBe(before.requested_at.toISOString());
+    await expect(stack.sql("select kws_note_start_now($1, 'not a version')", [a.intent])).rejects.toThrow();
+    for (const role of ["anon", "authenticated"]) {
+      const [r] = await rows<{ ok: boolean }>("select has_function_privilege($1, 'kws_note_start_now(uuid,text)', 'execute') as ok", [role]);
+      expect(r.ok).toBe(false);
+    }
+
+    const invoice = id("in");
+    await apply({ id: id("evt"), kind: "invoice_paid", subscription: sub, invoice, paymentId: id("pi"), amountPence: 7900, currency: "GBP",
+      renewal: false, paidAt: ago(3), periodEnd: "2028-01-18T00:00:00Z", occurredAt: ago(2.9) });
+    const sent = async () => (await rows<{ at: Date | null }>("select cancel_info_at as at from billing_payments where invoice_id = $1", [invoice]))[0].at;
+    expect(await sent()).toBeNull();
+    const first = ago(2.5);
+    await rows("select kws_note_cancel_info($1, $2::timestamptz)", [invoice, first]);
+    await rows("select kws_note_cancel_info($1, $2::timestamptz)", [invoice, ago(1)]); // the first send is kept
+    expect((await sent())?.toISOString()).toBe(first);
+    await expect(stack.sql("select kws_note_cancel_info($1, now() + interval '1 day')", [invoice])).rejects.toThrow(/invalid/);
+    await expect(stack.sql("select kws_note_cancel_info($1, now())", [id("in")])).rejects.toThrow(/unknown_payment/);
+  });
+
   it("a refunded renewal falls back to the earlier period; a refunded first payment closes access", async () => {
     const firstEnd = ago(35);
     const a = await adultWithIntent(); const sub = id("sub"); await bind(a.intent, sub, ago(400), firstEnd);
