@@ -203,7 +203,7 @@ export default function EmergencyPage() {
             <article className="emergency-card">
               <h3>Worried about a child in general</h3>
               <p>
-                <a href="https://www.nspcc.org.uk/about-us/our-services/nspcc-helpline/">
+                <a href="https://www.nspcc.org.uk/">
                   NSPCC Helpline
                 </a>
                 : 0808 800 5000 (phone Mon–Fri 10am–4pm).
