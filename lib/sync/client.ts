@@ -426,12 +426,15 @@ async function finishPending(schema: MemberSchema, device: string, gen: number):
   const pending = (await loadDevice())?.pending;
   if (!pending) return;
   const now = readLocal(schema);
-  if (pending.replace || pending.from === null) writeLocal(schema, pending.to, true);
+  // Write only when the plan here would change: a write fires the member change event, which schedules
+  // another sync, so an unchanged write would keep an idle household syncing forever.
+  const differs = (next: SyncedHousehold) => now === null || plain(next) !== plain(now);
+  if (pending.replace || pending.from === null) { if (differs(pending.to)) writeLocal(schema, pending.to, true); }
   else if (now === null) { await markCleared(device); throw new SyncProblem("cleared_here"); }
-  else if (plain(now) === plain(pending.from)) writeLocal(schema, pending.to, false);
+  else if (plain(now) === plain(pending.from)) { if (differs(pending.to)) writeLocal(schema, pending.to, false); }
   else {
     const kept = mergeHousehold(pending.from, now, pending.to).value;
-    if (plain(kept) !== plain(now)) writeLocal(schema, kept, false);
+    if (differs(kept)) writeLocal(schema, kept, false);
   }
   await updateDevice(device, { pending: null });
 }

@@ -300,4 +300,22 @@ describe("a plan cleared while this browser shares", () => {
     const now = await loadDevice();
     expect([now?.epoch, now?.version]).toEqual([2, 5]);
   });
+  it("an idle sync with nothing new doesn't write the plan here (no change event loop)", async () => {
+    const { contents, syncNow } = await import("../../lib/sync/client");
+    const { updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const sealed = await sealRecord(key, contents({ map: stored, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    await putRecord(record({ key, base: { map: stored, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2 }));
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored, "household-marks": empty } }) as never);
+    fetchSpy.mockImplementation(async () => activeState(sealed));
+    const writes = vi.fn();
+    const setItem = fakeWindow.localStorage.setItem;
+    fakeWindow.localStorage.setItem = (k: string, v: string) => { writes(k); setItem(k, v); };
+    try {
+      await syncNow(schema);
+      expect(writes).not.toHaveBeenCalled();
+    } finally { fakeWindow.localStorage.setItem = setItem; }
+  });
 });
