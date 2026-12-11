@@ -89,7 +89,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).toContain("It renews on 18 January 2028 at £99 a year unless you cancel.");
     expect(html).toContain(">Cancel renewal</button>");
     expect(html).not.toContain("Purchase reference: intent");
-    expect(html).toContain("until 1:00pm on 8 June 2027 (UK time)");
+    expect(html).toContain("until the end of 8 June 2027 (UK time), the end of your 14 days to cancel");
     expect(html).toContain(">Refund this payment</button>");
   });
   it("after cancelling, offers undo and no cancel; after 14 days there is no refund button", async () => {
@@ -101,12 +101,12 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).not.toContain(">Cancel renewal</button>");
     expect(html).not.toContain(">Refund this payment</button>");
   });
-  it("a renewal shows its last cooling-off day, not the midnight after it", async () => {
+  it("a renewal shows its last day to cancel, not the midnight after it", async () => {
     // Paid 11:30pm UK time on 30 May, so cooling-off runs 31 May to 13 June.
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ payments: [{ invoice: "in_r", paymentId: "pi_r", amountPence: 9900,
       renewal: true, paidAt: "2027-05-30T22:30:00Z", periodEnd: "2028-05-30T00:00:00Z", refunded: false }] }));
     const html = await account();
-    expect(html).toContain("until the end of 13 June 2027, the end of your 14-day cooling-off period after a renewal");
+    expect(html).toContain("until the end of 13 June 2027 (UK time), the end of your 14 days to cancel");
   });
   it("links the first receipt, and offers to finish a refund whose ending happened in time", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ status: "canceled", endedAt: "2027-05-07T10:00:00Z",

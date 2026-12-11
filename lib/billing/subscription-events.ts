@@ -15,14 +15,13 @@ import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { offer } from "../pricing";
 import type { CheckoutIntent } from "../checkout";
-import { foundingAccessStart, FIRST_YEAR_DAYS } from "./subscription";
+import { foundingAccessStart, foundingFirstRenewal } from "./subscription";
 import { type StripeConfig, stripeRequest, object, providerId, modeObject, refundModeMatches, timestamp, list } from "./fulfilment";
 
 export const SUBSCRIPTION_EVENT_TYPES = ["invoice.paid", "invoice.payment_failed",
   "customer.subscription.updated", "customer.subscription.deleted"] as const;
 const REFUND_EVENT_TYPES = ["charge.refunded", "refund.created", "refund.updated"];
 const STATUSES = ["incomplete", "incomplete_expired", "trialing", "active", "past_due", "canceled", "unpaid", "paused"];
-const DAY_MS = 86_400_000;
 
 export type Plan = "founding" | "standard-year" | "standard-month";
 interface Base { version: 1; id: string; occurredAt: string; subscription: string }
@@ -125,10 +124,10 @@ async function paidProjection(eventId: string, occurredAt: string, invoice: Reco
 
   let periodEnd: string;
   if (bound.plan === "founding" && !renewal) {
-    // Founding's first year runs 365 days from when access opens (the payment, since 11 Dec 2026);
+    // Founding's first year runs 365 UK days from when access opens (the payment, since 11 Dec 2026; foundingFirstRenewal);
     // the checkout step moves the first renewal there with trial_end, so the first invoice's own
     // period is not the paid period.
-    periodEnd = new Date(Date.parse(bound.access_starts) + FIRST_YEAR_DAYS * DAY_MS).toISOString();
+    periodEnd = foundingFirstRenewal(new Date(bound.access_starts)).toISOString();
   } else {
     const lines = list(invoice.lines).filter((line) => object(line.parent ?? {}).type === "subscription_item_details");
     if (lines.length !== 1) throw new Error("stripe_invoice_lines");
@@ -216,7 +215,7 @@ export async function persistSubscriptionEvent(db: SupabaseClient, projection: S
 
 /**
  * KW-S2 step 3: a paid founding checkout. Binds the provider subscription to our intent (the only
- * source of ownership), then moves the first renewal to 365 days after access opens with trial_end
+ * source of ownership), then moves the first renewal to 365 UK days after access opens (foundingFirstRenewal) with trial_end
  * and no proration, which charges nothing. Both steps are idempotent, so a retry after a fault
  * finishes the job; any fault answers 503 and Stripe retries.
  */
@@ -243,7 +242,7 @@ export async function completeSubscriptionCheckout(event: Record<string, unknown
     const bound = await boundSubscription(db, subscriptionId);
     accessStarts = new Date(bound.access_starts);
   }
-  const firstRenewal = new Date(accessStarts.getTime() + FIRST_YEAR_DAYS * DAY_MS);
+  const firstRenewal = foundingFirstRenewal(accessStarts);
   const bind = await db.rpc("kws_bind_subscription", { intent: intent.id, provider_subscription: subscriptionId, plan: "founding",
     access_starts: accessStarts.toISOString(), period_end: firstRenewal.toISOString(), observed_at: timestamp(event.created) });
   if (bind.error) throw new Error("subscription_binding");

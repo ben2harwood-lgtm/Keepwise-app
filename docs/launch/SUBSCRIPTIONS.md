@@ -34,7 +34,7 @@ The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected t
    - **Notice (s266).** On the first day of the period, or as soon as practicable, a separate cooling-off notice is sent. It explains the right, the dates, how to cancel and what is refunded. Stripe's receipt or renewal email does not count as this notice.
 5. **Refunds paid within 14 days** of the request.
 
-**Access starts at payment** (Ben, 11 Dec 2026, replacing the 6 Dec 18 Jan 2027 start). Nobody pays now for access later, so every 14-day refund window runs while access is open. Checkout shows the whole bargain beside the buy button (`foundingKeyInfo`): today's total, start today, first renewal date and £99, yearly frequency, reminders, how to cancel, refunds plus statutory rights, and who the household is.
+**Access starts at payment** (Ben, 11 Dec 2026, replacing the 6 Dec 18 Jan 2027 start). Nobody pays now for access later, so every 14-day refund window runs while access is open. Checkout shows the whole bargain beside the buy button (`foundingKeyInfo`): today's total, start today, first renewal date and £99, yearly frequency, reminders, how to cancel, refunds (our promise for every payment, on top of statutory rights; no statutory renewal right is claimed for contracts made before 1 Jan 2027), and who the household is. Below it, an unticked, required box records the buyer's express request to start straight away (`START_NOW_LABEL`, stored in `kws_start_requests`). The 14 days to cancel any payment end at the end of the 14th UK day after the day of payment (`commercialRefundEnds`); the first renewal is 365 UK days after the payment day at the same clock time (`foundingFirstRenewal`), so the date shown at checkout is the date charged.
 
 ## Approach: Stripe Billing subscriptions (generally available features only)
 
@@ -77,7 +77,7 @@ The site has no email sender apart from sign-in codes, so there are two ways to 
 - **A. Stripe's own "upcoming renewal" emails** (Billing settings), with the number of days set to fit the rules. This is quick and needs no new code. The risk is that Stripe's template may not carry everything the new rules require (price, date and how to cancel).
 - **B. Our own reminder email** through the sign-in provider's email sender. It is a scheduled job, with wording we control. It needs a cron, and email setup that Ben owns.
 
-**Decided (Ben, 6 Dec 19:37):** A for the founding sale, since no renewal falls before Jan 2028. B is built before the first renewal reminder is due (Dec 2027), or earlier once the rules commence.
+**Decided (Ben, 6 Dec 19:37):** A for the founding sale, since no renewal falls before Jan 2028. B is built before the first renewal reminder is due (Dec 2027), or earlier once the rules commence. **Correction (Astra, PR 78, 11 Dec):** with access from payment, a purchase on 11 Dec 2026 renews on 10 Dec 2027, so B's 30-day reminder window for it opens around 10 Nov 2027, not in January 2028. B (Team 12, `lib/notices`, PR 40: 30 and 7 days before) must be switched on and rehearsed before November 2027, and the 15-day line at checkout (`RENEWAL_REMINDER_DAYS`) must match whichever notices are live: Stripe's at 15 days until B is on, then B's (at least 7 days).
 
 Stripe's single upcoming-renewal email cannot meet the rules once they commence. They need two timed annual reminders and a separate post-renewal cooling-off notice. B must therefore send three things:
 - both reminders
@@ -160,3 +160,6 @@ Settings and accounts (Ben):
 
 Live keys, DNS, publishing, real emails and spending stay with Ben.
 - [ ] Test checkout, reminders and cancellation for a purchase before 1 Jan 2027 and one after (the DMCC subscription rules apply from 1 Jan 2027) in Stripe test mode before switching live.
+- [ ] Apply `kws_start_now.sql`, then check a test checkout leaves a `kws_start_requests` row (the buyer's tick to start straight away, CCR 2013 reg 36). Checkout refuses to continue without it.
+- [ ] Every buyer gets a confirmation on a durable medium straight after paying (CCR 2013 reg 16): the key information, that they asked to start straight away, the 14 days to cancel with its last day, how to cancel, and the model cancellation form (terms section 6). Stripe's receipt alone does not carry these, so this needs a purchase confirmation email (Team 12, `lib/notices`) before live sale. Without it the cancellation period can run on for up to 12 months.
+- [ ] Rehearse the renewal reminders, one-step cancel and the post-renewal notice on a test-clock subscription before sales open (Astra, PR 78), using the real timings above.

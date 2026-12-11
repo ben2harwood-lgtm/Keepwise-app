@@ -1,6 +1,6 @@
 import { sameOriginPost, readAuthForm, AUTH_HEADERS, appOrigin } from "../../../../lib/auth/policy";
 import { getAdultSession } from "../../../../lib/auth/session";
-import { isCheckoutTier, prepareCheckout, databaseCheckoutIo, liveCheckoutAllowed } from "../../../../lib/checkout";
+import { isCheckoutTier, prepareCheckout, databaseCheckoutIo, liveCheckoutAllowed, START_NOW_FIELD } from "../../../../lib/checkout";
 import { getDb } from "../../../../lib/db";
 import { canSell } from "../../../../lib/legal";
 import { stripeConfig, stripePriceId, nativeCheckoutSession, nativeTerminalUnpaid, checkoutContext } from "../../../../lib/billing/fulfilment";
@@ -14,7 +14,8 @@ export async function POST(request: Request): Promise<Response> {
   try {
     const form = await readAuthForm(request);
     const tier = form.get("tier") ?? "";
-    if (!isCheckoutTier(tier) || [...form.keys()].some(k => k !== "tier") || form.getAll("tier").length !== 1) {
+    if (!isCheckoutTier(tier) || [...form.keys()].some(k => k !== "tier" && k !== START_NOW_FIELD) || form.getAll("tier").length !== 1 ||
+        form.getAll(START_NOW_FIELD).length > 1) {
       return new Response("Invalid checkout", { status: 400, headers: AUTH_HEADERS });
     }
     back = `/checkout/${tier}?refused=1`;
@@ -27,6 +28,8 @@ export async function POST(request: Request): Promise<Response> {
     if (!config?.webhookSecret || !priceId || !origin || !db) return refused(back);
     // Live payments wait for subscription billing: the offer promises renewal and cancel (lib/checkout.ts).
     if (!liveCheckoutAllowed(config.mode)) return refused(back);
+    // The buyer's express request to start inside the cancellation period (CCR 2013 reg 36): no tick, no checkout.
+    if (form.get(START_NOW_FIELD) !== "yes") return refused(`/checkout/${tier}?refused=start`);
     let destination: string;
     try {
       destination = await prepareCheckout(tier, databaseCheckoutIo(db, session.user,

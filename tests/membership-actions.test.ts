@@ -110,10 +110,10 @@ describe("KW-S2 account membership actions", () => {
     expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
     expect(f.calls.filter((c) => c.method !== "GET")).toHaveLength(0);
   });
-  it("a renewal can be refunded to the end of the 14th UK day after it (cooling-off), even after 14 x 24 hours", () => {
+  it("a renewal can be refunded to the end of the 14th UK day after it, even after 14 x 24 hours", () => {
     const payment = { invoice: "in_r", paymentId: "pi_r", amountPence: 9900, renewal: true, paidAt: "2028-01-18T22:30:00Z",
       periodEnd: "2029-01-18T00:00:00Z", refunded: false };
-    expect(paymentRefund(payment, new Date("2028-02-01T23:00:00Z")).right).toBe("cooling-off");
+    expect(paymentRefund(payment, new Date("2028-02-01T23:00:00Z")).right).toBe("commercial");
     expect(paymentRefund(payment, new Date("2028-02-01T23:00:00Z")).until?.toISOString()).toBe("2028-02-02T00:00:00.000Z");
     expect(paymentRefund(payment, new Date("2028-02-02T00:00:01Z")).right).toBeNull();
   });

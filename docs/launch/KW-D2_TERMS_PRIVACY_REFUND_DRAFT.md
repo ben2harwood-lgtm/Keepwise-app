@@ -17,13 +17,14 @@ solicitor reads this before the first sale is Ben's call; the July rule said one
 
 ## Refund wording (shown beside the price and in the terms)
 
-> **14-day refund.** If it isn't for you, email [EMAIL] within 14 days of any payment, your first or a renewal, and we
-> will refund that payment in full, whether or not you have used the membership. A refund ends the membership straight away.
+> **14-day refund.** If it isn't for you, tell us by the end of the 14th day after any payment, your first or a
+> renewal, and we will refund that payment in full, whether or not you have used the membership. A refund ends the
+> membership straight away.
 
-Choice made here: the refund applies even after the parent has used the site. That is more generous than the law
-requires and avoids the tick-box about losing cancellation rights that instant digital access otherwise needs. Until
-the self-service refund button is built (after launch), a refund is one email to Ben and one click in the payment
-provider.
+Choice made here: the refund applies even after the parent has used the site, so nothing is ever taken off for use.
+Because the membership opens at once, inside the cancellation period, checkout asks the buyer to tick that they want it
+to start straight away (Consumer Contracts Regulations 2013, reg 36) and records that tick with the checkout. Buyers
+never give up their right to cancel. Refunds are one step from the account page.
 
 ## Terms, in plain English
 
@@ -49,13 +50,22 @@ date, unless you cancel before then. Before each renewal we email you with the d
 cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for
 and is not renewed.
 
-**6. Refunds and cancelling after a renewal.** As above: 14 days, in full, for any reason. After each yearly renewal
-you also have a legal right to cancel until the end of the 14th day after the day the renewal starts. If you cancel in
-that time, your membership ends straight away and we refund the renewal payment in full. This is on top of your legal
-rights in section 13.
+**6. Cancelling and refunds.** You can cancel within 14 days without giving any reason. The 14 days end at the end of
+the 14th day after the day you pay, UK time: if you pay on 3 December, you can cancel until the end of 17 December. At
+checkout you ask us to start your membership straight away, so it opens during those 14 days. If you cancel in time, we
+refund the whole payment, with nothing taken off for the days you have used it, and your membership ends straight away.
+To cancel, choose "Refund this payment" next to the payment on your account page, or tell us clearly that you want to
+cancel, by email to [EMAIL] or by post to [LEGAL NAME], [ADDRESS]. You can use the model cancellation form below, but you
+don't have to. You only need to send your message before the 14 days end. We promise the same for every renewal
+payment: cancel by the end of the 14th day after the day it is taken and we refund that renewal in full, and your
+membership ends. This is our own promise, on top of your legal rights in section 13.
+
+Model cancellation form. To [LEGAL NAME], [ADDRESS], [EMAIL]: I hereby give notice that I cancel my contract for the
+supply of the following service: [NAME] membership. Ordered on: ______. Name: ______. Address: ______. Signature (only if
+you send this form on paper): ______. Date: ______.
 
 **7. Your account.** You sign in with a code we email to you, so keep access to that email address. The membership is
-for your household; please do not share your sign-in outside it. We email you only to sign you in or, rarely, to tell you
+for your household's use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you only to sign you in or, rarely, to tell you
 about an important change to your account, these terms or our privacy notice. Your payment receipt comes from Stripe. We send no marketing emails.
 
 **8. Your answers and progress.** The answers you give, your plan and your progress in the library are kept in your
@@ -72,7 +82,7 @@ situation.
 
 **11. Fair use.** Your membership is for your household. You may use, print and download the content for your
 household's own use, including giving your printed plan or family agreement to the people who look after your child.
-Please do not resell or republish the content, share your sign-in outside your household, try to break or overload the
+Please do not resell or republish the content, share your sign-in with anyone, try to break or overload the
 site, or use it to harm anyone. If something you do breaks this, we will tell you what is wrong and give you 14 days to
 put it right. Only if it carries on, or if it is serious (such as reselling the content or attacking the site), may we
 close your membership. If we do, we will refund the unused part.
@@ -100,7 +110,7 @@ governed by the law of England and Wales. [Confirm if the seller is based elsewh
 **What we hold about you (the adult).**
 - Your email address, so you can sign in.
 - When your account was made and when you last signed in.
-- Your purchase and membership: each payment's amount and date, the payment provider's reference, whether it was refunded, your renewal date and whether renewal is switched off.
+- Your purchase and membership: each payment's amount and date, the payment provider's reference, whether it was refunded, your renewal date and whether renewal is switched off, and when you asked at checkout for your membership to start straight away.
 - That you ticked "I am an adult signing in to my own account".
 - Ordinary technical details [HOSTING PROVIDER] handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks. We have not switched on request logs or log exports in our site's configuration.
 

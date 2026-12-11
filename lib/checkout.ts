@@ -1,5 +1,5 @@
 import { pricing, gbp, gbpPence, offer } from "./pricing";
-import { foundingFirstRenewal } from "./billing/subscription";
+import { foundingFirstRenewalDay } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ownEndsAt, type AccessUser } from "./access";
 import { membershipAccessDays, renewalOpen } from "./membership";
@@ -32,6 +32,8 @@ export interface CheckoutIo {
   /** Trusted server adapter: idempotency key = intent.id; never accept browser metadata. */
   createSession(intent: CheckoutIntent): Promise<{ id: string; url: string; intentId: string; tier: CheckoutTier; amountPence: number; currency: "GBP" }>;
   bindSession(intentId: string, sessionId: string): Promise<void>;
+  /** Records the buyer's express request to start straight away (START_NOW_LABEL) against the checkout. */
+  noteStartNow(intentId: string): Promise<void>;
 }
 /** Redirect only after durable session binding. The native adapter verifies provider mode and terms. */
 export async function prepareCheckout(tier: CheckoutTier, io: CheckoutIo): Promise<string> {
@@ -44,6 +46,8 @@ export async function prepareCheckout(tier: CheckoutTier, io: CheckoutIo): Promi
   if (intent.tier !== tier || intent.amountPence !== checkoutConfig(tier).amountPence || intent.currency !== "GBP") {
     throw new Error("checkout_binding");
   }
+  // Recorded before Stripe is reached, so every payment has the request on file.
+  await io.noteStartNow(intent.id);
   const session = await io.createSession(intent);
   const url = new URL(session.url);
   if (session.intentId !== intent.id || session.tier !== tier || session.amountPence !== intent.amountPence ||
@@ -95,6 +99,10 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
       }
       throw new Error("intent_recovery_required");
     },
+    async noteStartNow(intent) {
+      const result = await db.rpc("kws_note_start_now", { intent, wording: START_NOW_WORDING_VERSION });
+      if (result.error) throw new Error("checkout_unavailable");
+    },
     async bindSession(intent, provider_session) {
       const result = await db.rpc("kw005_bind_session", { intent, provider_session });
       if (result.error) throw new Error("checkout_unavailable");
@@ -122,14 +130,20 @@ export const RENEWAL_REMINDER_DAYS = 15;
  */
 export function foundingKeyInfo(now = new Date()): string[] {
   const monthly = (pence: number) => gbpPence(Math.round(pence / 12));
-  const renews = foundingFirstRenewal(now).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
+  const [y, m, d] = foundingFirstRenewalDay(now).split("-").map(Number);
+  const renews = new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
   return [
     `Today: you pay ${gbp(pricing.system)} for your first year (about ${monthly(offer.systemPence)} a month).`,
     "Starts: today. Your membership opens as soon as the payment goes through, and your first year runs for 365 days from then.",
-    `First renewal: ${renews} if you pay today, at ${gbp(pricing.foundingRenewal)} (about ${monthly(offer.foundingRenewalPence)} a month). It then renews automatically every year at that price unless you cancel.`,
+    `First renewal: ${renews} if you pay today (UK time), at ${gbp(pricing.foundingRenewal)} (about ${monthly(offer.foundingRenewalPence)} a month). It then renews automatically every year unless you cancel. If we ever change the renewal price, we tell you before your next renewal, in time to cancel before you are charged.`,
     `Reminder: we email you at least ${RENEWAL_REMINDER_DAYS} days before each renewal, with the date, the price and how to cancel.`,
     "Cancel: any time, in one step, from your account page. Your membership then runs to the end of the year you have paid for and is not renewed.",
-    "Refunds: a full refund within 14 days of any payment, your first or a renewal, whether or not you have used it. After each yearly renewal you also have a legal right to cancel within 14 days and get that renewal payment back. These are on top of your rights under UK consumer law.",
-    "Household: one membership covers you and the people you live with. Please do not share your sign-in outside your household.",
+    "Refunds: you can cancel within 14 days of paying, by the end of the 14th day after the day you pay, and get the whole payment back, whether or not you have used it. We promise the same after every yearly renewal. This is on top of your rights under UK consumer law.",
+    "Household: one membership covers your household. Each adult keeps their own sign-in private, and children use the material with an adult.",
   ];
 }
+
+/** The express request to start during the cancellation period (CCR 2013 reg 36), ticked before every checkout. */
+export const START_NOW_FIELD = "start_now";
+export const START_NOW_WORDING_VERSION = "2026-12-11";
+export const START_NOW_LABEL = "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel, and that if I cancel in that time I get the whole payment back.";

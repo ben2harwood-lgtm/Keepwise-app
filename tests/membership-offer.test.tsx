@@ -237,6 +237,12 @@ describe("KW-A8B checkout page", () => {
     // DMCC key information, together and before payment (s256, Sch 23).
     expect(html).toContain("data-key-info");
     for (const line of (await import("../lib/checkout")).foundingKeyInfo()) expect(t).toContain(line);
+    // The express request to start straight away (CCR 2013 reg 36): a required, unticked box inside the form.
+    const { START_NOW_LABEL } = await import("../lib/checkout");
+    const form = html.split('action="/api/billing/checkout"')[1].split("</form>")[0];
+    expect(form).toMatch(/<input type="checkbox" name="start_now" required=""[^>]* value="yes"\/>/);
+    expect(form).not.toContain("checked");
+    expect(text(form)).toContain(START_NOW_LABEL);
   });
   it("signed-out adult goes through sign-in with the checkout return path", async () => {
     configure("test"); vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "absent", user: null });
@@ -252,13 +258,18 @@ describe("founding key information (Ben, 11 Dec: charge on the day access starts
     const december = foundingKeyInfo(new Date("2026-12-18T10:00:00Z")).join(" ");
     expect(december).toContain("you pay £79 for your first year (about £6.58 a month)");
     expect(december).toContain("Starts: today.");
-    expect(december).toContain("First renewal: 18 December 2027 if you pay today, at £99 (about £8.25 a month)");
+    expect(december).toContain("First renewal: 18 December 2027 if you pay today (UK time), at £99 (about £8.25 a month)");
     expect(december).toContain("renews automatically every year");
     expect(december).toContain(`at least ${RENEWAL_REMINDER_DAYS} days before each renewal`);
     expect(december).toContain("in one step, from your account page");
-    expect(december).toContain("After each yearly renewal you also have a legal right to cancel within 14 days");
+    expect(december).toContain("by the end of the 14th day after the day you pay, and get the whole payment back");
+    expect(december).toContain("We promise the same after every yearly renewal.");
+    // Astra, PR 78: a December contract has no statutory renewal right (DMCC rules start 1 Jan 2027), so none is claimed.
+    expect(december).not.toMatch(/legal right to cancel/);
+    expect(december).toContain("If we ever change the renewal price, we tell you before your next renewal");
+    expect(december).not.toContain("at that price");
     expect(december).toContain("on top of your rights under UK consumer law");
-    expect(december).toContain("Household: one membership covers you and the people you live with");
+    expect(december).toContain("Each adult keeps their own sign-in private");
     expect(december).not.toMatch(/January 2027|opens on|refund window starts today/);
     // After the DMCC subscription rules start (1 Jan 2027): the same bargain, dated from that day.
     const february = foundingKeyInfo(new Date("2027-02-01T10:00:00Z")).join(" ");

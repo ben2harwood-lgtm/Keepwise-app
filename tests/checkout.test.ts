@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { checkoutConfig, prepareCheckout, databaseCheckoutIo, type CheckoutIo, type CheckoutIntent } from "../lib/checkout";
+import { checkoutConfig, prepareCheckout, databaseCheckoutIo, START_NOW_WORDING_VERSION, type CheckoutIo, type CheckoutIntent } from "../lib/checkout";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { offer, pricing } from "../lib/pricing";
 import { POST } from "../app/api/billing/checkout/route";
@@ -17,7 +17,7 @@ function io(): CheckoutIo {
   return { adult: vi.fn(async () => adult),
     createIntent: vi.fn(async (userId, tier) => ({ id: "server-intent", tier, amountPence: checkoutConfig(tier).amountPence, currency: "GBP" as const, priceId: "price_system", sessionId: null, createdAt: new Date().toISOString() })),
     createSession: vi.fn(async (intent) => ({ id: "cs_fixture", url: "https://checkout.stripe.com/c/pay/fixture", intentId: intent.id, tier: intent.tier, amountPence: intent.amountPence, currency: intent.currency })),
-    bindSession: vi.fn(async () => {}),
+    bindSession: vi.fn(async () => {}), noteStartNow: vi.fn(async () => {}),
   };
 }
 // KW-A9: a refusal a parent can reach is a 303 to the checkout page's plain-words view, not a bare 503 text page.
@@ -133,8 +133,8 @@ function nativeEnv() {
   vi.stubEnv("APP_URL", "https://keepwise.test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
   vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_system"); vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40)); vi.stubEnv("NODE_ENV", "test");
 }
-function nativePost(tier = "system") {
-  return new Request("https://keepwise.test/api/billing/checkout", { method: "POST", body: `tier=${tier}`, headers: {
+function nativePost(tier = "system", extra = "&start_now=yes") {
+  return new Request("https://keepwise.test/api/billing/checkout", { method: "POST", body: `tier=${tier}${extra}`, headers: {
     origin: "https://keepwise.test", "content-type": "application/x-www-form-urlencoded",
   } });
 }
@@ -147,6 +147,10 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     expect(response.status).toBe(303);
     expect(response.headers.get("location")).toBe(f.session.url);
     expect(f.actions[f.actions.length - 1]).toBe("kw005_bind_session");
+    // The express request is on file before Stripe is reached.
+    expect(f.actions.indexOf("kws_note_start_now")).toBeGreaterThan(-1);
+    expect(f.actions.indexOf("kws_note_start_now")).toBeLessThan(f.actions.indexOf("create-provider-session"));
+    expect(f.rpc).toHaveBeenCalledWith("kws_note_start_now", { intent: INTENT_ID, wording: START_NOW_WORDING_VERSION });
     expect(f.rpc).toHaveBeenCalledWith("kwa8b_create_intent", { context_digest: f.intent.providerContext, subject: "subject", package: "system", provider_price: "price_system", amount: 7900 });
     const create = f.fetcher.mock.calls.find(([, init]) => init?.method === "POST")!;
     expect(new Headers(create[1]?.headers).get("Idempotency-Key")).toBe(INTENT_ID);
@@ -175,7 +179,8 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
   it("retries create/bind failure with same provider idempotency key and never redirects before bind", async () => {
     nativeEnv(); const f = nativeFixture(); vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
     const original = f.rpc.getMockImplementation()!;
-    f.rpc.mockImplementationOnce(original).mockImplementationOnce(async () => ({ data: f.row, error: { message: "bind failed" } } as never));
+    f.rpc.mockImplementationOnce(original).mockImplementationOnce(original) // create intent, record the start-now request
+      .mockImplementationOnce(async () => ({ data: f.row, error: { message: "bind failed" } } as never));
     expectRefused(await POST(nativePost()));
     expect((await POST(nativePost())).status).toBe(303);
     const creates = f.fetcher.mock.calls.filter(([, init]) => init?.method === "POST");
@@ -387,7 +392,7 @@ describe("KW-A8C abandoned checkout at today's price", () => {
     const response = await POST(nativePost());
     expect(response.status).toBe(303);
     expect(response.headers.get("location")).toBe("https://checkout.stripe.com/c/pay/cs_test_fresh");
-    expect(rpc.mock.calls.map(([name]) => name)).toEqual(["kwa8b_create_intent", "kwa8b_retire_intent", "kwa8b_create_intent", "kw005_bind_session"]);
+    expect(rpc.mock.calls.map(([name]) => name)).toEqual(["kwa8b_create_intent", "kwa8b_retire_intent", "kwa8b_create_intent", "kws_note_start_now", "kw005_bind_session"]);
     expect(rpc).toHaveBeenCalledWith("kwa8b_retire_intent", { intent: INTENT_ID, provider_session: "cs_test_fixture" });
     const retireAt = f.actions.indexOf("kwa8b_retire_intent");
     expect(fetcher.mock.calls.slice(0, 2).every(([, init]) => init?.method === "GET")).toBe(true);
@@ -502,7 +507,7 @@ describe("KW-A9 rehearsal repairs at the checkout route", () => {
     } else {
       expect(response.headers.get("location")).toBe("/checkout/system?refused=1");
       expect(retired).toBe(false);
-      expect(rpc.mock.calls.map(([name]) => name)).toEqual(["kwa8b_create_intent"]);
+      expect(rpc.mock.calls.map(([name]) => name)).toEqual(["kwa8b_create_intent", "kws_note_start_now"]);
       expect(fetcher.mock.calls.every(([, init]) => init?.method === "GET")).toBe(true);
     }
   });

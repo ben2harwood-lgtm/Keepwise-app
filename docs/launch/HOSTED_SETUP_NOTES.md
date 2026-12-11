@@ -20,6 +20,7 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 13. `supabase/migrations/kwsync_household.sql` (encrypted household sync)
 14. `supabase/migrations/kws_household_access.sql` (household members share the membership)
 15. `supabase/migrations/kws_inactive_retention.sql` (retention: last sign-in rule, never while household cover is open)
+16. `supabase/migrations/kws_start_now.sql` (the buyer's tick to start straight away, recorded with each checkout; apply before the code that calls `kws_note_start_now`)
 
 - Files 2 to 6 cannot be run twice; a second run stops with an error and changes nothing.
 - Files 3 to 5 name the hosted service's roles `anon`, `authenticated` and `service_role`. They exist on the hosted service.

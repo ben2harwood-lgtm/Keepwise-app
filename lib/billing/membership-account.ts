@@ -10,7 +10,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "../access";
 import { type StripeConfig, stripeRequest, modeObject } from "./fulfilment";
 import { expectedPence, type Plan } from "./subscription-events";
-import { refundRight, commercialRefundEnds, coolingOffEnds, type RefundRight } from "./subscription";
+import { refundRight, commercialRefundEnds, type RefundRight } from "./subscription";
 
 export interface MemberPayment {
   invoice: string; paymentId: string; amountPence: number; renewal: boolean; paidAt: string; periodEnd: string; refunded: boolean;
@@ -62,9 +62,7 @@ export function paymentRefund(payment: MemberPayment, now = new Date()): { right
   const period = { paidAt: new Date(payment.paidAt), renewal: payment.renewal, refunded: payment.refunded };
   const right = refundRight(period, now);
   if (!right) return { right: null, until: null };
-  const commercial = commercialRefundEnds(period.paidAt);
-  const until = payment.renewal ? new Date(Math.max(commercial.getTime(), coolingOffEnds(period.paidAt).getTime())) : commercial;
-  return { right, until };
+  return { right, until: commercialRefundEnds(period.paidAt) };
 }
 
 async function liveSubscription(config: StripeConfig, sub: MemberSubscription, fetcher: typeof fetch) {

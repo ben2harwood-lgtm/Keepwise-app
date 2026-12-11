@@ -18,10 +18,8 @@ const date = (value: string) => new Date(value).toISOString().slice(0, 10);
 /** A day in words on the UK calendar, e.g. "18 January 2028". */
 const ukDay = (value: string | Date) => new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 /** The refund deadline as a person reads it: the last UK day for cooling-off, the exact UK time otherwise. */
-function refundDeadline(right: "commercial" | "cooling-off", until: Date): string {
-  if (right === "cooling-off") return `the end of ${ukDay(new Date(until.getTime() - 1))}`;
-  const time = until.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Europe/London" }).replace(" ", "");
-  return `${time} on ${ukDay(until)} (UK time)`;
+function refundDeadline(until: Date): string {
+  return `the end of ${ukDay(new Date(until.getTime() - 1))} (UK time)`;
 }
 const RESULTS: Record<string, string> = {
   cancelled: "Done. Your membership will not renew. It stays open until the end of the period you have paid for, and you can undo this until then.",
@@ -61,7 +59,7 @@ function Membership({ sub }: { sub: MemberSubscription }) {
         <p>{gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.renewal ? ", renewal" : ", first year"}. {payment.refunded ? "Refunded." : ""}</p>
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
-          <p>You can have this payment back in full until {refundDeadline(payment.renewal ? "cooling-off" : "commercial", refund.until)}{payment.renewal ? ", the end of your 14-day cooling-off period after a renewal" : ""}. A refund ends your membership straight away.</p>
+          <p>You can cancel and have this payment back in full until {refundDeadline(refund.until)}, the end of your 14 days to cancel. A refund ends your membership straight away.</p>
           <button className="button button-secondary" type="submit">Refund this payment</button>
         </form>}
         {unfinished && <form action="/api/account/membership" method="post">

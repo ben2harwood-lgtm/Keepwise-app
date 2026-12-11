@@ -116,7 +116,7 @@ describe("KW-A8D renewal checkout", () => {
     return { adult: vi.fn(async () => user),
       createIntent: vi.fn(async (_id, tier) => ({ id: "intent", tier, amountPence: 7900, currency: "GBP" as const, priceId: "price_system", sessionId: null, createdAt: new Date().toISOString() })),
       createSession: vi.fn(async (intent) => ({ id: "cs_test_fixture", url: "https://checkout.stripe.com/c/pay/cs_test_fixture", intentId: intent.id, tier: intent.tier, amountPence: intent.amountPence, currency: intent.currency })),
-      bindSession: vi.fn(async () => {}),
+      bindSession: vi.fn(async () => {}), noteStartNow: vi.fn(async () => {}),
     };
   }
   it("with the setting on, renewal is refused while the end is more than 30 days away, and offered within 30 days or after", async () => {

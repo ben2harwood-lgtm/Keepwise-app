@@ -6,7 +6,7 @@ import { SiteFooter } from "../../../components/SiteFooter";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { canSell } from "../../../lib/legal";
 import { brand } from "../../../lib/brand";
-import { checkoutConfig, foundingKeyInfo, isCheckoutTier, liveCheckoutAllowed } from "../../../lib/checkout";
+import { checkoutConfig, foundingKeyInfo, isCheckoutTier, liveCheckoutAllowed, START_NOW_FIELD, START_NOW_LABEL } from "../../../lib/checkout";
 
 import { localBillingUrl } from "../../../lib/billing/local";
 import { getAdultSession } from "../../../lib/auth/session";
@@ -59,12 +59,14 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
   }
   const available = ready && standing === "none" && !renewalNote;
   const refused = searchParams?.refused === "1";
+  const startMissing = searchParams?.refused === "start";
   const renewalStart = endsAt && available ? (accessOpen(endsAt)
     ? `Your membership runs until ${endDateWords(endsAt)}. The new period starts on that date.`
     : `Your membership ended on ${endDateWords(endsAt)}. The new period starts when you pay.`) : null;
   const lede = standing !== "none" ? STANDING_WORDS[standing]
     : renewalNote ? renewalNote
     // A refusal while the sale is closed is not a passing fault, so it does not say to try again (KW-STAGE-END N3).
+    : startMissing && ready ? "Nothing was charged. To continue, tick the box to say you want your membership to start straight away."
     : refused && ready ? "We could not start checkout just now. Nothing was charged. Please try again in a few minutes."
     : refused ? "Checkout is not open yet, so nothing was charged. It opens when the details below are ready."
     : available ? ((local || billing?.mode === "test") ? "Test mode. No real money is taken." : "Continue to payment for your household membership.")
@@ -78,7 +80,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
           <div className="container narrow">
             <p className="eyebrow">Checkout setup</p>
             <h1 className="page-title">{config.label} checkout</h1>
-            <p className="page-lede" role={standing !== "none" || renewalNote || refused ? "status" : undefined}>{lede}</p>
+            <p className="page-lede" role={standing !== "none" || renewalNote || refused || startMissing ? "status" : undefined}>{lede}</p>
             <div className="trust-rail">
               <span className="chip chip-green" data-kw-buy>{config.price}</span>
               <span className="chip">Sign-in required</span>
@@ -125,6 +127,9 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
               </p>
               {available && <form action={local ? "/api/billing/local" : "/api/billing/checkout"} method="post" data-kw-buy>
                 <input type="hidden" name={local ? "action" : "tier"} value={local ? "start" : params.tier} />
+                <p className="start-now">
+                  <label><input type="checkbox" name={START_NOW_FIELD} value="yes" required data-start-now />{" "}{START_NOW_LABEL}</label>
+                </p>
                 <button className="button button-primary" type="submit">{(local || billing?.mode === "test") ? "Continue to test checkout" : "Continue to checkout"}</button>
               </form>}
               <p style={{ marginTop: 24 }}>
