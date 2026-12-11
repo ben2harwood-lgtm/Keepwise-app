@@ -461,8 +461,19 @@ describe("KW-A9 rehearsal repairs at the checkout route", () => {
       expect(new URLSearchParams(String(create[1]?.body)).get("expires_at")).toBe(String(Date.parse("2027-01-01T00:00:00Z") / 1000));
     } finally { vi.useRealTimers(); }
   });
-  it("Astra round 3: Stripe's page carries the founding renewal summary", () => {
-    expect(renewalSummary(new Date("2026-12-18T10:00:00Z"))).toBe("Your membership starts as soon as you pay. It renews automatically at £99 a year, 365 days after the day you pay (18 December 2027 if you pay today, UK time), unless you cancel. We email you about 30 days and again about 7 days before. Cancel any time from your account page; cancel within 14 days of paying for a full refund.");
+  it("Astra round 4: a checkout made on 30 December and retried on 31 December still closes at UK midnight", async () => {
+    nativeEnv(); const f = nativeFixture();
+    f.intent.createdAt = f.row.created_at = new Date("2026-12-30T18:00:00Z").toISOString();
+    vi.useFakeTimers({ now: new Date("2026-12-31T09:00:00Z"), toFake: ["Date"] });
+    try {
+      vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
+      expect((await POST(nativePost())).status).toBe(303);
+      const create = f.fetcher.mock.calls.find(([, init]) => init?.method === "POST")!;
+      expect(new URLSearchParams(String(create[1]?.body)).get("expires_at")).toBe(String(Date.parse("2027-01-01T00:00:00Z") / 1000));
+    } finally { vi.useRealTimers(); }
+  });
+  it("Astra round 4: Stripe's page states the renewal rule, never a date that can go stale after midnight", () => {
+    expect(renewalSummary()).toBe("Your membership starts as soon as you pay. It renews automatically at £99 a year, 365 days after the day you pay (UK time), unless you cancel. We email you about 30 days and again about 7 days before. Cancel any time from your account page; cancel within 14 days of paying for a full refund.");
   });
   function delayed(paymentStatus: string, extra: Record<string, unknown> = {}) {
     nativeEnv(); const f = nativeFixture();

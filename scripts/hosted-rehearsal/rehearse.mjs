@@ -194,6 +194,11 @@ async function run(settings, authOnly) {
     // No form input until all four test-mode checks, including this fresh lookup, pass.
     const open = await stripeSession(sessionId, settings.key);
     requireTest(open.status === "open", "Stripe session is not open");
+    // A founding subscription: Stripe's own page must show the renewal summary before anything is paid.
+    if (open.mode === "subscription") {
+      check((await page.locator("body").innerText()).includes("It renews automatically at £99 a year, 365 days after the day you pay"),
+        "Stripe's page did not show the renewal summary");
+    }
     const form = await stripePaymentForm(page);
     requireTest(isTestStripeCheckout(page.url()) === sessionId, "the Stripe test session changed before card entry");
     await stripeField(form, "Email", "email").fill("keepwise-checkout@example.com");

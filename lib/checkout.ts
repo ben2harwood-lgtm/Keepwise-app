@@ -197,7 +197,7 @@ export function checkoutOpenNow(now = new Date()): boolean {
   const boundary = startOfUkDay(DMCC_SUBSCRIPTIONS_START).getTime();
   return now.getTime() >= boundary || boundary - now.getTime() >= MIN_SESSION_MINUTES * 60_000;
 }
-/** The Stripe session expiry (unix seconds) for a checkout created at createdAt, when it must close early; else null. */
+/** The Stripe session expiry (unix seconds) for a session created at createdAt, when it must close early; else null. */
 export function checkoutSessionExpiry(createdAt: Date): number | null {
   const boundary = startOfUkDay(DMCC_SUBSCRIPTIONS_START).getTime();
   const stripeDefault = createdAt.getTime() + 24 * 3_600_000;

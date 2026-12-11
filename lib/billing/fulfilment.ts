@@ -1,11 +1,10 @@
 /** Server-only native Stripe integration. Explicit mode. Auto-renewing memberships: ./subscription-events.ts. */
 import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { isCheckoutTier, checkoutSessionExpiry, type CheckoutTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
+import { isCheckoutTier, checkoutOpenNow, checkoutSessionExpiry, type CheckoutTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
 import { membershipAccessDays } from "../membership";
 import { isPreviewSite } from "../preview";
 import { offer, gbpPence } from "../pricing";
-import { foundingFirstRenewalDay } from "./subscription";
 import { STRIPE_API_VERSION } from "./stripe-api-version.mjs";
 import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest,
   persistSubscriptionEvent, completeSubscriptionCheckout } from "./subscription-events";
@@ -222,11 +221,13 @@ async function validateSubscriptionSession(session: Record<string, unknown>, ses
 export function checkoutContext(config: StripeConfig, origin: string): string {
   return createHash("sha256").update(JSON.stringify(["kwa8b-return-marker-v2", config.mode, origin])).digest("hex");
 }
-/** What Stripe's page says above the Pay button for the founding membership: start, renewal date and price, reminders, cancel. */
-export function renewalSummary(createdAt: Date): string {
-  const [y, m, d] = foundingFirstRenewalDay(createdAt).split("-").map(Number);
-  const renews = new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
-  return `Your membership starts as soon as you pay. It renews automatically at ${gbpPence(offer.foundingRenewalPence)} a year, 365 days after the day you pay (${renews} if you pay today, UK time), unless you cancel. We email you about 30 days and again about 7 days before. Cancel any time from your account page; cancel within 14 days of paying for a full refund.`;
+/**
+ * What Stripe's page says above the Pay button for the founding membership: start, the renewal rule and price,
+ * reminders, cancel. The rule, not a date: the page can be opened after UK midnight, when "today" has moved on
+ * (Astra round 4), and the exact date is on the KeepWise checkout page and the confirmation.
+ */
+export function renewalSummary(): string {
+  return `Your membership starts as soon as you pay. It renews automatically at ${gbpPence(offer.foundingRenewalPence)} a year, 365 days after the day you pay (UK time), unless you cancel. We email you about 30 days and again about 7 days before. Cancel any time from your account page; cancel within 14 days of paying for a full refund.`;
 }
 /** Ordinary checkout creation retries reuse the original idempotency key. */
 async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, origin: string,
@@ -253,18 +254,21 @@ async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, ori
       // Card only, as below. The first renewal is moved to a year after access opens once this is paid.
       "allowed_payment_method_types[0]": "card",
       success_url: `${origin}/library?checkout=returned`, cancel_url: `${origin}/checkout/${intent.tier}`,
-      // The renewal summary on Stripe's own page, next to the Pay button (government guidance s4.1): the same
-      // date and price checkout showed. Fixed from the checkout's creation, so a retried create sends the same body.
-      "custom_text[submit][message]": renewalSummary(new Date(intent.createdAt)),
+      // The renewal summary on Stripe's own page, next to the Pay button (government guidance s4.1).
+      "custom_text[submit][message]": renewalSummary(),
     }) : new URLSearchParams({ mode: "payment", client_reference_id: intent.id,
       "line_items[0][price]": intent.priceId, "line_items[0][quantity]": "1",
       // Card only (KW-A9): a delayed bank-style payment could leave a checkout complete but unpaid for days.
       "allowed_payment_method_types[0]": "card", "payment_intent_data[capture_method]": "automatic",
       success_url: `${origin}/library?checkout=returned`, cancel_url: `${origin}/checkout/${intent.tier}`,
     });
-    // A checkout started on 31 December 2026 closes at UK midnight, before the new contract rules start
-    // (lib/checkout.ts checkoutSessionExpiry): from the checkout's creation, so a retry sends the same body.
-    const expiry = checkoutSessionExpiry(new Date(intent.createdAt));
+    // A session created before the new contract rules start (UK midnight, 1 January 2027) closes at that midnight
+    // (lib/checkout.ts checkoutSessionExpiry), counted from when it is actually created: a checkout made on
+    // 30 December and retried on 31 December still closes at midnight (Astra round 4). Too close to midnight, none
+    // is created. Only near that midnight can a retry's body differ, and Stripe then refuses it: fail closed.
+    const created = new Date();
+    if (!checkoutOpenNow(created)) throw new Error("checkout_wording");
+    const expiry = checkoutSessionExpiry(created);
     if (expiry !== null) body.set("expires_at", String(expiry));
     session = await stripeRequest(config, "/v1/checkout/sessions", body, intent.id, fetcher);
   }

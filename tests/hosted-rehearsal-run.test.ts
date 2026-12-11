@@ -28,6 +28,7 @@ type Fixture = {
   embeddedPayment?: boolean;
   changeSessionBeforeSubmit?: boolean;
   subscription?: boolean;
+  noSummary?: boolean;
 };
 
 type PaymentLocator = {
@@ -112,7 +113,7 @@ function setup(options: Fixture = {}) {
       fill: vi.fn(),
       check: vi.fn(),
       selectOption: vi.fn(),
-      innerText: async () => "Test mode. No real money is taken.",
+      innerText: async () => `Test mode. No real money is taken.${options.subscription && !options.noSummary ? " It renews automatically at £99 a year, 365 days after the day you pay (UK time), unless you cancel." : ""}`,
       isVisible: async () => selector === "[data-refund-help]" && refunded && !options.noRefundedLibrary,
       count: async () => selector === "[data-member-home]" && url.startsWith(library) &&
         ((paid && !refunded) || (!paid && options.noInitialLock)) ? 1 : 0,
@@ -216,6 +217,12 @@ describe("hosted runner payment evidence", () => {
     const refund = fetcher.mock.calls.find(([, request]) => request?.method === "POST")!;
     expect(String(refund[1]?.body)).toBe(`payment_intent=${"pi_Fixture"}`);
     expect(log).toHaveBeenCalledWith("Summary: 4 pass, 0 fail, 1 skip");
+  });
+  it("does not pay a founding subscription when Stripe's page lacks the renewal summary (Astra round 4)", async () => {
+    const { submit, log } = setup({ subscription: true, noSummary: true });
+    await runRehearsal();
+    expect(submit).not.toHaveBeenCalled();
+    expect(log).toHaveBeenCalledWith(expect.stringContaining("Stripe's page did not show the renewal summary"));
   });
   it("refuses to submit the embedded form if the checkout session changes", async () => {
     const { log, submit } = setup({ embeddedPayment: true, changeSessionBeforeSubmit: true });
