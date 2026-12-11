@@ -332,4 +332,16 @@ describe("a plan cleared while this browser shares", () => {
     const member = readMember(schema);
     expect(member.version === 2 && "household-programmes" in member.slices).toBe(false);
   });
+  it("finishing a pending write never clears a newer one stored by another tab", async () => {
+    const { loadDevice, updateDevice } = await import("../../lib/sync/client");
+    const empty = { version: 1 as const, marks: {} };
+    const a = { from: { map: stored, marks: empty }, to: { map: stored, marks: empty }, replace: false };
+    const [theirs] = splitHousehold(addPerson(map, "adult", "2026-12-09"));
+    const b = { from: { map: stored, marks: empty }, to: { map: theirs, marks: empty }, replace: false };
+    await putRecord(record({ key: {}, pending: b }));
+    await expect(updateDevice("d1", { pending: null }, a)).rejects.toThrow("stale");
+    expect((await loadDevice())?.pending?.to.map.people.length).toBe(theirs.people.length);
+    await updateDevice("d1", { pending: null }, b);
+    expect((await loadDevice())?.pending).toBeNull();
+  });
 });

@@ -79,7 +79,8 @@ const saveDevice = (record: DeviceRecord) => inStore<unknown>("readwrite", (stor
  * record is gone or is another device's (sharing was stopped meanwhile), so a request still in flight can never
  * bring stopped sharing back. A clear is never undone here, and the epoch and version never go backwards.
  */
-export async function updateDevice(device: string, patch: Partial<Omit<DeviceRecord, "device" | "household">>): Promise<void> {
+export async function updateDevice(device: string, patch: Partial<Omit<DeviceRecord, "device" | "household">>,
+  ifPending?: DeviceRecord["pending"]): Promise<void> {
   const db = await openDb();
   try {
     await new Promise<void>((resolve, reject) => {
@@ -94,6 +95,10 @@ export async function updateDevice(device: string, patch: Partial<Omit<DeviceRec
         const stale = !!current && sameEpoch && patch.version !== undefined && patch.version < current.version;
         if (current?.device !== device) { refused = "not_sharing"; tx.abort(); return; }
         if ((patch.epoch !== undefined && patch.epoch < current.epoch) || stale) { refused = "stale"; tx.abort(); return; }
+        // Finishing a pending write only clears that write: another tab may have stored a newer one meanwhile.
+        if (ifPending !== undefined && JSON.stringify(current.pending ?? null) !== JSON.stringify(ifPending ?? null)) {
+          refused = "stale"; tx.abort(); return;
+        }
         const version = patch.epoch !== undefined && patch.epoch > current.epoch ? patch.version ?? current.version
           : Math.max(current.version, patch.version ?? current.version);
         // Once cleared, the record keeps no readable copy and nothing pending.
@@ -438,7 +443,11 @@ async function finishPending(schema: MemberSchema, device: string, gen: number):
     const kept = mergeHousehold(pending.from, now, pending.to).value;
     if (differs(kept)) writeLocal(schema, kept, false);
   }
-  await updateDevice(device, { pending: null });
+  try { await updateDevice(device, { pending: null }, pending); }
+  catch (problem) {
+    // Another tab stored a newer result after this one was read: leave it pending, the next pass finishes it.
+    if (!(problem instanceof SyncProblem && problem.message === "stale")) throw problem;
+  }
 }
 
 /**
