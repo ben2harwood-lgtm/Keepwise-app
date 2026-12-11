@@ -94,3 +94,14 @@ describe("the scoring model: Codex review of 1959d85", () => {
     expect(run("If this wasn't you, call the number on the back of your card. Also send £300 to the new account today.", always).verdict).toBe("check-first");
   });
 });
+
+describe("Check anything: long pastes (Codex review of 37e655e)", () => {
+  it("never cuts a paste in the box; the engine says it's too long instead of checking part of it", () => {
+    const source = readFileSync("components/check-anything/CheckAnything.tsx", "utf8");
+    expect(source).not.toMatch(/maxLength/);
+    const long = `${"Hello friend. ".repeat(600).slice(0, 8000)} Send gift cards to get your prize.`;
+    const outcome = run(long);
+    expect(outcome.verdict).not.toBe("nothing-matched");
+    expect(outcome.signals.length + outcome.links.length > 0 || outcome.textIssue === "input-too-long").toBe(true);
+  });
+});

@@ -9,7 +9,6 @@ import type { SignalId } from "@/features/check-anything/logic/signals";
 import { checkMode, checkModel, checkReader, checkRelease } from "@/features/check-anything/release";
 import { readScreenshot, type ScreenshotRead } from "@/features/check-anything/ui/read-screenshot";
 import { clearShareMarker, SHARE_IMAGE_EVENT, shareImageKey, sharedImage } from "@/features/check-anything/ui/share-image";
-import { MAX_INPUT_CHARACTERS } from "@/features/request-check/logic/analyse";
 import styles from "./check-anything.module.css";
 
 /**
@@ -334,7 +333,6 @@ export function CheckAnything() {
             className={styles.textarea}
             value={text}
             rows={6}
-            maxLength={MAX_INPUT_CHARACTERS}
             autoComplete="off"
             autoCorrect="off"
             autoCapitalize="off"
@@ -369,7 +367,7 @@ export function CheckAnything() {
               <label htmlFor={`${id}-shot-text`} className={styles.label}>The words we read</label>
               <p id={`${id}-shot-text-help`} className={styles.help}>Fix anything we read wrongly, then choose Check again.</p>
               <textarea key={editorKey} id={`${id}-shot-text`} className={styles.textarea} value={text} rows={6}
-                maxLength={MAX_INPUT_CHARACTERS} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}
+                autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}
                 aria-describedby={`${id}-shot-text-help`}
                 onChange={(event) => { setText(event.currentTarget.value); setShotEdited(true); setOutcome(null); }} />
               <div className={styles.buttons}>
