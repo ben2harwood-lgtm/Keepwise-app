@@ -96,9 +96,11 @@ describe("safeguarding and checking promises", () => {
       const hrefs = [...d.links.map((l) => l.href), ...(d.official?.links ?? []).map((l) => l.href)];
       for (const href of hrefs) {
         let file = "";
+        if (href.startsWith("http")) continue;
         if (href.startsWith("/trust/evidence/")) file = `content/evidence/${href.slice(16)}.json`;
         else if (href.startsWith("/guides/")) file = `content/guides/${href.slice(8)}.mdx`;
-        else continue;
+        else if (href.startsWith("/research/")) file = `content/research/digests/${href.slice(10)}.json`;
+        else file = `app${href}/page.tsx`;
         const text = fs.readFileSync(path.join(process.cwd(), file), "utf8");
         for (const re of G2_HELD_TERMS) expect(re.test(text), `${d.slug} links to ${href}, which mentions ${re}`).toBe(false);
       }
@@ -109,7 +111,8 @@ describe("safeguarding and checking promises", () => {
     const d = { ...getDigests()[0], approval: { status: "approved" as const, on: "2026-12-20" } };
     expect(benCheckedAll(d)).toBe(false);
     const html = renderToStaticMarkup(<ResearchLibrary />);
-    expect(html).not.toMatch(/every source|each week|weekly/i);
+    expect(html).not.toMatch(/every source|each week|weekly|each figure/i);
+    expect(benCheckedAll({ ...d, answers: [{ ...d.answers[0], claims: [] }] })).toBe(false);
   });
 
   it("requires every research review to say when its search ended", () => {
@@ -153,6 +156,8 @@ describe("review dates", () => {
     const { StatusLine } = await import("../../components/research/DigestView");
     const d = digest({ recheckStarted: null, events: [] });
     expect(renderToStaticMarkup(<StatusLine digest={d} today="2099-01-01" />)).toContain("Review overdue");
+    // A page built before its review date still tells the reader what to do once the date passes.
+    expect(renderToStaticMarkup(<StatusLine digest={d} today={d.checkedOn} />)).toContain("If that date has passed, read the sources");
     expect(renderToStaticMarkup(<StatusLine digest={{ ...d, recheckStarted: "2026-12-13" }} today={d.checkedOn} />)).toContain("Being rechecked since");
   });
 });

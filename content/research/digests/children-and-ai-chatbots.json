@@ -15,16 +15,9 @@
         "ofcom-chatbot-daily",
         "ofcom-ai-friend"
       ]
-    },
-    {
-      "heading": "What are the long-term effects on children?",
-      "certainty": "limited",
-      "why": "The evidence reviewed here describes use and worries; none of it follows children over time.",
-      "text": "The evidence reviewed here doesn't establish long-term effects on children's learning, friendships or wellbeing.",
-      "claims": []
     }
   ],
-  "uncertainty": "We can't yet say how chatbot use affects learning, friendships or wellbeing over time.",
+  "uncertainty": "The surveys here describe how children use chatbots. None follows children over time, so they can't show long-term effects on learning, friendships or wellbeing.",
   "implication": "Ask your child which AI tools they use and what for. A general assistant used for homework is a different product from a companion app designed for ongoing chat.",
   "evidence": [
     {
@@ -36,6 +29,7 @@
     {
       "claims": [
         "ofcom-ai-friend",
+        "ofcom-ai-confident",
         "ofcom-ai-image-test"
       ]
     },
@@ -58,7 +52,7 @@
   },
   "wedDo": {
     "text": "Treat AI answers as a first draft and check important ones another way, and keep AI chat in shared spaces for younger children.",
-    "why": "This is KeepWise's suggestion, not something the surveys tested. Ofcom's image test found some confident teenagers couldn't identify an AI-made image, and long-term effects aren't known."
+    "why": "This is KeepWise's suggestion, not something the surveys tested. Ofcom's image test found some confident teenagers couldn't identify an AI-made image, and the surveys here can't show long-term effects."
   },
   "changeMind": "Studies that follow children who use chatbots over time and measure learning or wellbeing.",
   "links": [

@@ -9,7 +9,7 @@
       "heading": "Is more time on social media linked with poorer mental health?",
       "certainty": "strong",
       "why": "Many studies agree on a small average link. This is about a link on average, not about cause.",
-      "text": "Yes, slightly, on average. Teenagers who spend more time on social media report slightly poorer mental health, and the link is small.",
+      "text": "Yes, slightly, on average, in studies that look at teenagers at one point in time. Those who spend more time on social media report slightly poorer mental health, and the link is small.",
       "claims": [
         "dsit-small-link",
         "scot-mixed"
@@ -91,10 +91,6 @@
   },
   "changeMind": "A well-run trial showing that reducing social media alone improves mental health over months, or that it doesn't.",
   "links": [
-    {
-      "href": "/trust/evidence/what-they-do-matters-more-than-minutes",
-      "label": "Trust centre card on screen time"
-    },
     {
       "href": "/trust/evidence/phones-out-of-bedrooms-at-night",
       "label": "Trust centre card on phones at night"

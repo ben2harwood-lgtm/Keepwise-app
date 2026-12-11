@@ -318,6 +318,7 @@ export function checkLibrary(digests = getDigests(), sources = getSources()): st
     if (!shelf) p.push(`${at}: unknown shelf`);
     else if ("held" in shelf && shelf.held) p.push(`${at}: shelf ${shelf.id} is held for the safeguarding review (G2)`);
     if (!d.answers.length) p.push(`${at}: needs a short answer`);
+    for (const a of d.answers) if (!a.claims.length) p.push(`${at}: answer "${a.heading}" must rest on at least one registered claim`);
     for (const a of d.answers) {
       if (!a.certainty === !a.kind) p.push(`${at}: answer "${a.heading}" needs exactly one of certainty or kind`);
       if (a.certainty && !(a.certainty in CERTAINTY)) p.push(`${at}: unknown certainty ${a.certainty}`);
@@ -341,10 +342,13 @@ export function checkLibrary(digests = getDigests(), sources = getSources()): st
   return p;
 }
 
-/** True only when Ben has checked every claim the digest shows against its source. */
+/**
+ * True only when every short answer rests on registered claims and Ben has checked every claim the digest shows
+ * against its source. Even then, pages say he checked the registered claims, not "everything".
+ */
 export function benCheckedAll(d: Digest): boolean {
   const ids = digestClaimIds(d);
-  return ids.length > 0 && ids.every((id) => Boolean(getClaim(id)?.claim.ben));
+  return ids.length > 0 && d.answers.every((a) => a.claims.length > 0) && ids.every((id) => Boolean(getClaim(id)?.claim.ben));
 }
 
 /** Plain words for how a claim was checked. Honest about what a second AI model can and can't do. */

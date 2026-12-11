@@ -12,7 +12,7 @@
       "claims": [
         {
           "id": "dsit-small-link",
-          "statement": "Across many studies, teenagers who spend more time on social media report slightly poorer mental health on average. The link is small but consistent. Other things in their lives, such as family circumstances, could explain part of it.",
+          "statement": "In studies that look at teenagers at one point in time, those who spend more time on social media report slightly poorer mental health on average. The link is small but consistent. Other things in their lives, such as family circumstances, could explain part of it.",
           "question": "Is time on social media linked with teenagers' mental health?",
           "population": "Children and adolescents in the studies reviewed",
           "geography": "Mostly international studies",
@@ -105,7 +105,7 @@
         }
       ],
       "method": "A panel of 14 UK academics reviewed existing systematic reviews and studies, rated their quality and set out what research is still needed.",
-      "lastSearch": "not stated"
+      "lastSearch": "2025-01-01"
     },
     {
       "id": "sullivan-pilot-2026",
@@ -274,7 +274,7 @@
           "question": "How many teenagers see harmful content?",
           "population": "11 to 17-year-olds in secondary education or above",
           "geography": "UK",
-          "period": "Four weeks before wave 2 of the survey (report published May 2026)",
+          "period": "Four weeks before wave 2 of the survey, November to December 2025",
           "denominator": "Eligible 11 to 17-year-olds surveyed",
           "unit": "Per cent recalling at least one listed type",
           "locator": "Research report, page 18",
@@ -300,7 +300,7 @@
           "question": "Where do they come across it?",
           "population": "11 to 17-year-olds who recalled seeing harmful content",
           "geography": "UK",
-          "period": "Wave 2 of the survey (report published May 2026)",
+          "period": "Wave 2 of the survey, November to December 2025",
           "denominator": "Those recalling exposure, about the particular harm asked about",
           "unit": "Per cent",
           "locator": "Research report, page 25",
@@ -444,7 +444,7 @@
         }
       ],
       "method": "An expert panel reviewed existing research reviews, then made recommendations using that evidence plus its own precautionary judgement.",
-      "lastSearch": "not stated"
+      "lastSearch": "2026-01-22"
     },
     {
       "id": "dfe-under-5s-guidance-2026",
@@ -558,7 +558,7 @@
       "claims": [
         {
           "id": "zgambo-knowledge",
-          "statement": "A review of 11 studies of programmes for parents found that, in the six that measured it, parents' online-safety knowledge or skills improved.",
+          "statement": "Six of the 11 studies measured parents' knowledge, attitudes or skills about online safety. Some measures improved, and others showed no clear change.",
           "question": "Do parent programmes change what parents know?",
           "population": "Parents in 11 studies",
           "geography": "International",
@@ -569,16 +569,17 @@
             {
               "by": "claude",
               "on": "2026-12-11",
-              "result": "matches"
+              "result": "corrected",
+              "note": "Earlier wording implied all six found improvement."
             },
             {
               "by": "astra",
               "on": "2026-12-11",
-              "result": "matches"
+              "result": "corrected",
+              "note": "Table 4 includes a study with no significant improvement."
             }
           ],
-          "ben": null,
-          "denominator": "The six studies that measured parents' knowledge or skills"
+          "ben": null
         },
         {
           "id": "zgambo-screen-time",
@@ -756,26 +757,27 @@
           "ben": null
         },
         {
-          "id": "ofcom-ai-image-test",
-          "statement": "52% of 13 to 17-year-olds said they felt confident recognising AI-made content, but a quarter of those confident teenagers couldn't identify the particular AI-made image in Ofcom's test.",
-          "question": "Can teenagers spot AI-made images?",
-          "population": "13 to 17-year-olds; the test applies to confident teenagers and one image",
+          "id": "ofcom-ai-confident",
+          "statement": "52% of 13 to 17-year-olds who are aware of AI said they felt confident recognising AI-made content.",
+          "question": "Do teenagers think they can spot AI-made content?",
+          "population": "13 to 17-year-olds aware of AI",
           "geography": "UK",
           "period": "Fieldwork 19 November 2025 to 22 February 2026",
-          "denominator": "Confident teenagers who did the exercise",
-          "locator": "Full report, pages 28 to 29",
+          "denominator": "13 to 17-year-olds aware of AI",
+          "unit": "Per cent",
+          "locator": "Full report, page 35",
           "sourceVersion": "Report published May 2026",
           "checks": [
             {
               "by": "claude",
               "on": "2026-12-11",
-              "result": "matches"
+              "result": "corrected",
+              "note": "Split from the image-test figure, which has a different base."
             },
             {
               "by": "astra",
               "on": "2026-12-11",
-              "result": "matches",
-              "note": "Applies to the particular image shown."
+              "result": "matches"
             }
           ],
           "ben": null
@@ -1017,21 +1019,21 @@
         },
         {
           "id": "ukf-app-online",
-          "statement": "Among the cases where banks recorded how the scam started, 66% of \"tricked into paying\" cases started online and made up 32% of the money lost. Cases that started by phone call or text were 17% of those cases and 28% of the losses.",
+          "statement": "In UK Finance's analysed subset of these \"tricked into paying\" cases, 66% of cases started online and made up 32% of the money lost. 17% of cases started by phone call or text and made up 28% of the losses. The subset includes cases where the start couldn't be worked out.",
           "question": "Where do scams start?",
           "population": "Authorised push payment cases reported by member firms",
           "geography": "UK",
           "period": "Calendar year 2025",
-          "denominator": "A subset of anonymised APP cases with origination data (not all cases)",
+          "denominator": "Cases (for case shares) or pounds lost (for loss shares) in UK Finance's analysed subset, including cases where the origin was unable to be ascertained",
           "unit": "Per cent",
-          "locator": "Annual Fraud Report 2026, origination methodology, pages 34 to 35",
+          "locator": "Annual Fraud Report 2026, origination table, page 34",
           "sourceVersion": "Published 15 June 2026",
           "checks": [
             {
               "by": "claude",
               "on": "2026-12-11",
               "result": "corrected",
-              "note": "Denominator narrowed to the subset with origination data."
+              "note": "Base includes unable-to-ascertain cases."
             },
             {
               "by": "astra",
@@ -1622,9 +1624,9 @@
       "claims": [
         {
           "id": "codes-in-force",
-          "statement": "Since 25 July 2025, services likely to be used by children have had child-safety duties covering harmful content. They can meet those duties with Ofcom's code measures or with other effective measures. The code measures include filtering harmful content from feeds on services whose recommendations carry medium or high risk, age checks where the codes require them, easier reporting and a named person accountable for children's safety.",
+          "statement": "Since 25 July 2025, UK-regulated user-to-user and search services likely to be accessed by children have had child-safety duties covering harmful content. They can meet those duties with Ofcom's code measures or with other effective measures. The code measures include filtering harmful content from feeds on services whose recommendations carry medium or high risk, age checks where the codes require them, easier reporting and a named person accountable for children's safety.",
           "question": "What do apps already have to do?",
-          "population": "Services in scope of the Online Safety Act likely to be accessed by children",
+          "population": "UK-regulated user-to-user and search services likely to be accessed by children",
           "geography": "UK",
           "period": "In force from 25 July 2025",
           "locator": "Statement summary",
@@ -1723,6 +1725,43 @@
       "where": "UK",
       "method": "Parliament's record of each step for the draft regulations: laying, debates and votes.",
       "claims": []
+    },
+    {
+      "id": "ofcom-ai-image-test-release",
+      "title": "Younger phone owners, the rise of AI and consumption over creation: our latest look at UK children's media lives",
+      "publisher": "Ofcom",
+      "published": "2026-05-21",
+      "url": "https://www.ofcom.org.uk/online-safety/protecting-children/younger-phone-owners-the-rise-of-ai-and-consumption-over-creation-our-latest-look-at-uk-childrens-media-lives",
+      "kind": "survey",
+      "where": "UK",
+      "method": "Ofcom's news summary of its 2026 children's research, including a test using one AI-made image.",
+      "claims": [
+        {
+          "id": "ofcom-ai-image-test",
+          "statement": "In Ofcom's test, a quarter of teenagers who said they were confident at recognising AI-made content couldn't identify the particular AI-made image they were shown.",
+          "question": "Can confident teenagers spot an AI-made image?",
+          "population": "Teenagers who said they were confident, shown one image",
+          "geography": "UK",
+          "period": "2026 research",
+          "denominator": "Confident teenagers who did the image test",
+          "unit": "Proportion",
+          "locator": "News release, AI section",
+          "sourceVersion": "Published 21 May 2026",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-11",
+              "result": "matches"
+            },
+            {
+              "by": "astra",
+              "on": "2026-12-11",
+              "result": "matches"
+            }
+          ],
+          "ben": null
+        }
+      ]
     }
   ]
 }

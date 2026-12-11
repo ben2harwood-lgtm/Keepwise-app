@@ -9,7 +9,7 @@
       "heading": "What applies today?",
       "kind": "law",
       "why": "Child-safety duties under the Online Safety Act, met with Ofcom's code measures or other effective measures, and the ICO's Children's code.",
-      "text": "Services likely to be used by children have had child-safety duties since July 2025. What that looks like depends on the service and its risks, so you won't see identical controls everywhere.",
+      "text": "UK-regulated user-to-user and search services likely to be accessed by children have had child-safety duties since July 2025. What that looks like depends on the service and its risks, so you won't see identical controls everywhere.",
       "claims": [
         "codes-in-force",
         "ico-code-dates"
@@ -28,13 +28,13 @@
     }
   ],
   "uncertainty": "Parliament hasn't voted yet, Ofcom's guidance is still out for consultation, and the initial list of large services isn't due until May 2027.",
-  "implication": "This draft changes nothing for your family today. Keep using each app's own teen settings. We'll update this page at each step: the vote, Ofcom's guidance, the list of services and the start date.",
+  "implication": "This draft changes nothing for your family today. Keep using each app's own teen settings. We aim to update this page at each step; we check Parliament's timeline by hand, so a vote may take a few days to appear here.",
   "legal": [
     {
       "measure": "Ofcom's Protection of Children Codes",
       "status": "in-force",
       "territory": "UK",
-      "affects": "Online services likely to be used by children",
+      "affects": "UK-regulated user-to-user and search services likely to be accessed by children",
       "date": "2025-07-25",
       "dateMeaning": "Duties apply from",
       "sourceId": "ofcom-protection-of-children-codes-2025"
@@ -134,7 +134,7 @@
     },
     {
       "date": "2027-05-07",
-      "what": "Ofcom publishes its initial list of large covered services, then keeps it updated (if approved)",
+      "what": "Deadline for Ofcom to publish its initial list of large covered services, which it then keeps updated (if approved)",
       "sourceId": "dsit-under-16-announcement-2026"
     },
     {

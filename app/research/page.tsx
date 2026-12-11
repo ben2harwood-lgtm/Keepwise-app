@@ -11,6 +11,9 @@ import styles from "../../components/research/Research.module.css";
 
 const LEDE = "What selected studies, official advice and statistics say about family life online, in plain English: what was found, who it applies to, and how sure anyone can be.";
 
+/** Rebuild daily so a passed review date shows as overdue without waiting for a deploy. */
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   title: "Research library",
   description: LEDE,
@@ -58,8 +61,8 @@ export default function ResearchLibrary() {
                       <Link className={trust.cardLink} href={`/research/${d.slug}`}>{d.question}</Link>
                       <span className={trust.labelLine}>{d.answers.map((a) => <AnswerChip key={a.heading} answer={a} />)}</span>
                       <span className={trust.note}>
-                        {d.approval.status === "approved" ? "Approved" : "Draft"} · {REVIEW_WORDS[review.state]}{" "}
-                        <time dateTime={d.checkedOn}>{checkedLabel(d.checkedOn)}</time>
+                        {d.approval.status === "approved" ? "Approved" : "Draft"} ·{" "}
+                        {review.state === "checked" ? <>Checked <time dateTime={d.checkedOn}>{checkedLabel(d.checkedOn)}</time>, review due by <time dateTime={review.reviewBy}>{checkedLabel(review.reviewBy)}</time></> : REVIEW_WORDS[review.state]}
                       </span>
                     </li>
                   );
@@ -84,8 +87,8 @@ export default function ResearchLibrary() {
             own advice.
           </p>
           <p>
-            These are AI-drafted summaries. The notes beside each figure and finding show the AI source checks we recorded
-            and where in the source to look. A second AI model can miss a mistake the first one made. Ben, KeepWise&rsquo;s
+            These are AI-drafted summaries. Under &ldquo;What the sources say&rdquo;, each registered claim has a source
+            locator and a note about its recorded AI check. A second AI model can miss a mistake the first one made. Ben, KeepWise&rsquo;s
             founder, has not yet approved these drafts; a summary will say when he has.
           </p>
           <p>

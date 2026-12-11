@@ -26,16 +26,16 @@ export function StatusLine({ digest, today }: { digest: Digest; today: string })
   const review = reviewFor(digest, today);
   const approval = digest.approval.status === "approved"
     ? benCheckedAll(digest)
-      ? <>Ben, KeepWise&rsquo;s founder, checked the sources and approved this summary on {checkedLabel(digest.approval.on)}.</>
+      ? <>Ben, KeepWise&rsquo;s founder, checked each registered claim against its source and approved this summary on {checkedLabel(digest.approval.on)}.</>
       : <>Approved for publication by Ben, KeepWise&rsquo;s founder, on {checkedLabel(digest.approval.on)}.</>
-    : <>Draft: an AI-drafted summary. The notes beside each figure show the AI source checks we recorded. Not yet approved by a person.</>;
+    : <>Draft: an AI-drafted summary. Under &ldquo;What the sources say&rdquo;, each registered claim has a source locator and a note about its recorded AI check. Not yet approved by a person.</>;
   const state = review.state === "being-rechecked"
     ? <>Being rechecked since {checkedLabel(digest.recheckStarted ?? digest.checkedOn)}. Until we finish, read the sources themselves.</>
     : review.state === "source-changed"
       ? <>A source changed on {checkedLabel(review.recheck!.raisedOn)} and we haven&rsquo;t rechecked yet. Read the sources themselves before relying on this.</>
     : review.state === "review-overdue"
       ? <>Review overdue: this was due for a recheck by {checkedLabel(review.reviewBy)}. Read the sources themselves before relying on it.</>
-      : <>Checked {checkedLabel(digest.checkedOn)}. Next review by {checkedLabel(review.reviewBy)} ({review.reason}).</>;
+      : <>Checked {checkedLabel(digest.checkedOn)}. Review due by {checkedLabel(review.reviewBy)} ({review.reason}). If that date has passed, read the sources themselves before relying on this.</>;
   return (
     <p className={`kw-glass ${styles.status}`} role="note">
       {approval} {state}
@@ -56,7 +56,7 @@ function ClaimItem({ id }: { id: string }) {
     <li className={styles.claim}>
       <p className={trust.prose}>{claim.statement}</p>
       <p className={trust.note}>
-        <Cite source={source} />. {claim.geography}; {claim.period.charAt(0).toLowerCase() + claim.period.slice(1)}.{" "}
+        <Cite source={source} />. Who: {claim.population.charAt(0).toLowerCase() + claim.population.slice(1)}. {claim.geography}; {claim.period.charAt(0).toLowerCase() + claim.period.slice(1)}.{" "}
         {claim.denominator ? <>Measured against: {claim.denominator.charAt(0).toLowerCase() + claim.denominator.slice(1)}. </> : null}
         Where in the source: {claim.locator}. {checkedLine(claim)}
       </p>

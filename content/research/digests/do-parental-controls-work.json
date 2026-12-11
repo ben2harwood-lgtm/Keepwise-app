@@ -19,7 +19,7 @@
       "heading": "Do programmes for parents help?",
       "certainty": "mixed",
       "why": "A few trials, with results that varied a lot, and different effects on different outcomes.",
-      "text": "In the studies that measured it, parents' knowledge or skills improved, and children's screen time was lower than in comparison families. The particular cyberbullying measures studied didn't show a clear change.",
+      "text": "Some measures of parents' knowledge or skills improved and others didn't change clearly. Children's screen time was lower than in comparison families. The particular cyberbullying measures studied didn't show a clear change.",
       "claims": [
         "zgambo-knowledge",
         "zgambo-screen-time",
@@ -49,12 +49,7 @@
     "why": "Parents in the research valued controls more as part of a wider approach, and the review found little support for controls on their own."
   },
   "changeMind": "Trials that measure harmful experiences, not just minutes, and compare controls with and without regular family conversations.",
-  "links": [
-    {
-      "href": "/trust/evidence/use-family-tools-together",
-      "label": "Trust centre card on using family tools together"
-    }
-  ],
+  "links": [],
   "underpinsGuides": true,
   "checkedOn": "2026-12-11",
   "events": [],
