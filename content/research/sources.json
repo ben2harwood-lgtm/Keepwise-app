@@ -105,7 +105,13 @@
         }
       ],
       "method": "A panel of 14 UK academics reviewed existing systematic reviews and studies, rated their quality and set out what research is still needed.",
-      "lastSearch": "2025-01-01"
+      "lastSearch": "2025-01-01",
+      "appraisal": {
+        "overlap": "An umbrella of existing reviews; we haven't recorded how far they share studies.",
+        "bias": "The panel rated one of seven systematic reviews high quality and most primary studies low quality.",
+        "precision": "Associations were small.",
+        "followUp": "Mostly one-off studies plus some longitudinal ones; no experiments in healthy teenagers found."
+      }
     },
     {
       "id": "sullivan-pilot-2026",
@@ -141,7 +147,13 @@
           "ben": null
         }
       ],
-      "method": "A pilot randomised trial: young people were assigned by chance to an abstinence group or to carry on as usual, then followed up."
+      "method": "A pilot randomised trial: young people were assigned by chance to an abstinence group or to carry on as usual, then followed up.",
+      "appraisal": {
+        "overlap": "Single study.",
+        "bias": "Randomised pilot; tested phones and social media together.",
+        "precision": "Small sample of 82, so results are tentative.",
+        "followUp": "Two months."
+      }
     },
     {
       "id": "scotgov-digital-media-review-2026",
@@ -225,7 +237,13 @@
           "ben": null
         }
       ],
-      "method": "A rapid evidence review of 141 sources published between August 2023 and July 2026."
+      "method": "A rapid evidence review of 141 sources published between August 2023 and July 2026.",
+      "appraisal": {
+        "overlap": "Not assessed in our record.",
+        "bias": "Rapid review; many included studies were cross-sectional.",
+        "precision": "Associations were often small and varied between studies.",
+        "followUp": "Includes some longitudinal studies, which often found weaker links."
+      }
     },
     {
       "id": "who-hbsc-social-media-2024",
@@ -444,7 +462,13 @@
         }
       ],
       "method": "An expert panel reviewed existing research reviews, then made recommendations using that evidence plus its own precautionary judgement.",
-      "lastSearch": "2026-01-22"
+      "lastSearch": "2026-01-22",
+      "appraisal": {
+        "overlap": "A review of systematic reviews; we haven't recorded overlap between them.",
+        "bias": "Rapid, not exhaustive; most underlying studies were cross-sectional.",
+        "precision": "No clear threshold for harm was found.",
+        "followUp": "Little long-term evidence; the limits are a precautionary judgement."
+      }
     },
     {
       "id": "dfe-under-5s-guidance-2026",
@@ -545,7 +569,13 @@
         }
       ],
       "method": "A rapid evidence review: a database search on 29 March 2021 returned 1,656 articles, and 40 studies were coded in full.",
-      "lastSearch": "2021-03"
+      "lastSearch": "2021-03",
+      "appraisal": {
+        "overlap": "Single review; not applicable.",
+        "bias": "Rapid review of mixed study designs.",
+        "precision": "Results were not pooled.",
+        "followUp": "Varied between studies."
+      }
     },
     {
       "id": "zgambo-parent-interventions-2025",
@@ -631,7 +661,13 @@
         }
       ],
       "method": "A systematic review of 11 studies of programmes for parents, eight of them combined in a meta-analysis.",
-      "lastSearch": "2024-08"
+      "lastSearch": "2024-08",
+      "appraisal": {
+        "overlap": "Single review; not applicable.",
+        "bias": "Five randomised trials and three quasi-experimental studies in the meta-analysis.",
+        "precision": "Screen-time effect Hedges' g -0.47 (95% CI -0.85 to -0.08), with high variation between trials (I² about 88%).",
+        "followUp": "Follow-up periods varied between trials."
+      }
     },
     {
       "id": "ofcom-ai-chatbots-2026",
@@ -669,8 +705,58 @@
         },
         {
           "id": "ofcom-chatbot-daily",
-          "statement": "Of the children who use chatbots, 35% said they use one every day, 53% used them for schoolwork or homework, and 9% for company or someone to talk to.",
-          "question": "What do children use chatbots for?",
+          "statement": "Of the children who use chatbots, 35% said they use one every day.",
+          "question": "How often?",
+          "population": "Chatbot users aged 8 to 17",
+          "geography": "UK",
+          "period": "Fieldwork August and September 2026",
+          "denominator": "Child chatbot users",
+          "unit": "Per cent",
+          "locator": "News release, key findings",
+          "sourceVersion": "Published 24 November 2026",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-11",
+              "result": "matches"
+            },
+            {
+              "by": "astra",
+              "on": "2026-12-11",
+              "result": "matches"
+            }
+          ],
+          "ben": null
+        },
+        {
+          "id": "ofcom-chatbot-schoolwork",
+          "statement": "Of the children who use chatbots, 53% used them for schoolwork or homework.",
+          "question": "What for?",
+          "population": "Chatbot users aged 8 to 17",
+          "geography": "UK",
+          "period": "Fieldwork August and September 2026",
+          "denominator": "Child chatbot users",
+          "unit": "Per cent",
+          "locator": "News release, key findings",
+          "sourceVersion": "Published 24 November 2026",
+          "checks": [
+            {
+              "by": "claude",
+              "on": "2026-12-11",
+              "result": "matches"
+            },
+            {
+              "by": "astra",
+              "on": "2026-12-11",
+              "result": "matches"
+            }
+          ],
+          "ben": null
+        },
+        {
+          "id": "ofcom-chatbot-company",
+          "statement": "Of the children who use chatbots, 9% used them for company or someone to talk to.",
+          "question": "For company?",
           "population": "Chatbot users aged 8 to 17",
           "geography": "UK",
           "period": "Fieldwork August and September 2026",
@@ -1267,7 +1353,13 @@
         }
       ],
       "method": "A realist review of 52 sources, refined with input from experts and stakeholders.",
-      "lastSearch": "2021-07"
+      "lastSearch": "2021-07",
+      "appraisal": {
+        "overlap": "Single review; not applicable.",
+        "bias": "Realist review: it explains likely mechanisms rather than testing them.",
+        "precision": "Not applicable; no pooled estimate.",
+        "followUp": "Not applicable."
+      }
     },
     {
       "id": "age-uk-scams-programme-2024",
@@ -1364,7 +1456,13 @@
           "ben": null
         }
       ],
-      "method": "A randomised study comparing older adults who had scam-awareness training with those who didn't, using test emails."
+      "method": "A randomised study comparing older adults who had scam-awareness training with those who didn't, using test emails.",
+      "appraisal": {
+        "overlap": "Single study.",
+        "bias": "Randomised experiment using test emails, not real scams.",
+        "precision": "Not recorded by us.",
+        "followUp": "Measured classification of emails, not money lost."
+      }
     },
     {
       "id": "ncsc-passkeys-2026",

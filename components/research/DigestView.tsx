@@ -89,6 +89,12 @@ function SourceNote({ source }: { source: Source }) {
           <dt>Where</dt><dd>{source.where}</dd>
           <dt>What they did</dt><dd>{source.method}</dd>
           {source.lastSearch && <><dt>Search ended</dt><dd>{source.lastSearch === "not stated" ? "Not stated in the source" : dateLabel(source.lastSearch)}</dd></>}
+          {source.appraisal && <>
+            <dt>Shared studies</dt><dd>{source.appraisal.overlap}</dd>
+            <dt>Quality</dt><dd>{source.appraisal.bias}</dd>
+            <dt>Precision</dt><dd>{source.appraisal.precision}</dd>
+            <dt>Follow-up</dt><dd>{source.appraisal.followUp}</dd>
+          </>}
           {source.nextRelease && <><dt>Next release</dt><dd>{dateLabel(source.nextRelease)}</dd></>}
           <dt>Original</dt><dd><a href={source.url} rel="noopener noreferrer">Read the original</a></dd>
         </dl>

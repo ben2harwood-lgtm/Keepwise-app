@@ -13,6 +13,8 @@
       "claims": [
         "ofcom-chatbot-use",
         "ofcom-chatbot-daily",
+        "ofcom-chatbot-schoolwork",
+        "ofcom-chatbot-company",
         "ofcom-ai-friend"
       ]
     }
@@ -23,7 +25,9 @@
     {
       "claims": [
         "ofcom-chatbot-use",
-        "ofcom-chatbot-daily"
+        "ofcom-chatbot-daily",
+        "ofcom-chatbot-schoolwork",
+        "ofcom-chatbot-company"
       ]
     },
     {

@@ -8,9 +8,6 @@ import { getDigest, getDigests } from "../../../lib/research/library";
 /** /research/[slug]: one big-question digest (docs/research/DESIGN.md). */
 export const dynamicParams = false;
 
-/** Rebuild daily so a passed review date shows as overdue without waiting for a deploy. */
-export const revalidate = 86400;
-
 export function generateStaticParams() {
   return getDigests().map(({ slug }) => ({ slug }));
 }

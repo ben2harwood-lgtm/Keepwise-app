@@ -11,9 +11,6 @@ import styles from "../../components/research/Research.module.css";
 
 const LEDE = "What selected studies, official advice and statistics say about family life online, in plain English: what was found, who it applies to, and how sure anyone can be.";
 
-/** Rebuild daily so a passed review date shows as overdue without waiting for a deploy. */
-export const revalidate = 86400;
-
 export const metadata: Metadata = {
   title: "Research library",
   description: LEDE,
@@ -92,8 +89,9 @@ export default function ResearchLibrary() {
             founder, has not yet approved these drafts; a summary will say when he has.
           </p>
           <p>
-            Each summary has a review date: a set number of days after we last checked it, or sooner when we know a new
-            release, consultation deadline or legal step is coming. When a review date passes, the summary says so.
+            Each summary shows the date we checked it and the date its review is due: a set number of days later, or sooner
+            when we know a new release, consultation deadline or legal step is coming. If the due date has passed, read the
+            sources themselves before relying on the summary.
           </p>
         </div>
       </section>

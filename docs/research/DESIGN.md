@@ -3,7 +3,7 @@
 Owner: thread "Build the KeepWise research library". Route: `/research` (not on the launch list; publishing is Ben's
 call). Rev 1 was reviewed by a second AI model (Astra) on 11 Dec 2026: PASS WITH FIXES, 7 must-fixes. Rev 2 responded
 to them. Astra's re-check of the build (11 Dec, `3b3f989`) was a FAIL: fixes 1 to 5 and 7 only partly met, 6 not met.
-Rev 2.1 responded to that re-check; round 3 (`2503b44`) was a FAIL, closer. Rev 2.2 responds to round 3. Whether each fix is now met is for the next review to say, not this document.
+Rev 2.1 responded to that re-check; round 3 (`2503b44`) was a FAIL, closer. Rev 2.2 responded to round 3; round 4 (`dcf8b8f`) was a FAIL, close. Rev 2.3 responds to round 4 (freshness promise, Q7 remaining-password advice, split chatbot figures, appraisal records). Whether each fix is now met is for the next review to say, not this document.
 
 ## Known gaps after rev 2.1 (honest list)
 
@@ -14,7 +14,8 @@ Rev 2.1 responded to that re-check; round 3 (`2503b44`) was a FAIL, closer. Rev 
   source passage is required for Ben's check (`ben.passage`) but not yet stored for model checks.
 - **Free-text assertions.** Tests stop figures appearing outside registered claims, but can't judge every comparative
   word. Short answers are written to restate their linked claims; reviewers check the rest.
-- **Served-page freshness.** Research routes revalidate daily (`revalidate = 86400`) and the status line always gives the review-due date with "if that date has passed, read the sources themselves", so a page built earlier never claims to be current. Whether the Cloudflare deployment honours revalidation is untested.
+- **Served-page freshness.** Pages are built at deploy time, and the Workers Static Assets cache can't revalidate, so the "review overdue" label only appears after a rebuild. Pages therefore promise only what they always show: the checked date, the review-due date, and "if that date has passed, read the sources themselves". No automatic-overdue promise.
+- **Model-check records** keep result, date and note, not the passage or the exact wording reviewed.
 - **Linked destinations.** `/first-hour` was unlinked from the fraud digest pending a safeguarding decision (it covers intimate images of under-18s). `/emergency` stays linked from the held-shelf note as the safety signpost.
 - **Comprehension test and Ben's approval** are still to do before publication.
 - **Overlapping studies.** Reviews drawing on the same studies are not yet flagged automatically.

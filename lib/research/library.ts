@@ -89,6 +89,8 @@ export interface Source {
   method: string;
   lastSearch?: string;
   nextRelease?: string;
+  /** How we weighed a review or study: shared studies, risk of bias, precision and follow-up. */
+  appraisal?: { overlap: string; bias: string; precision: string; followUp: string };
   claims: Claim[];
 }
 
@@ -295,6 +297,7 @@ export function checkLibrary(digests = getDigests(), sources = getSources()): st
     if (!(s.kind in KIND_NAMES)) p.push(`${s.id}: unknown kind ${s.kind}`);
     if (!DAY.test(s.published)) p.push(`${s.id}: published must be a date`);
     for (const f of ["title", "publisher", "where", "method"] as const) if (!s[f] || s[f].trim().length < 2) p.push(`${s.id}: ${f} is required`);
+    if ((s.kind === "research-review" || s.kind === "study") && !s.appraisal) p.push(`${s.id}: reviews and studies need an appraisal (overlap, bias, precision, follow-up)`);
     if (s.kind === "research-review" && !s.lastSearch) p.push(`${s.id}: a research review must say when its search ended (or "not stated")`);
     if (s.kind === "industry-figures" && !/industry|bank/i.test(`${s.publisher} ${s.method}`)) p.push(`${s.id}: industry figures must say whose figures they are`);
     for (const c of s.claims) {
