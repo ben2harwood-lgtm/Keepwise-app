@@ -62,7 +62,7 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
         : pausedHere
           ? <>Household sharing is paused, so nothing is sent now. This browser is still in a shared household: if sharing comes back on, changes you make here will be sent to the other adults. To stop that, use “Leave shared households” on <NextLink href="/account">your account page</NextLink>.</>
           : unknownHere
-            ? <>We couldn’t check whether this browser shares the household plan, so changes here may be sent to the other adults. <NextLink href="/library/household/sharing">Sharing</NextLink></>
+            ? <>We can’t confirm yet whether this browser shares the household plan, so changes here may be sent to the other adults. <NextLink href="/library/household/sharing">Sharing</NextLink></>
             : "Kept in this browser only. Nothing on this page is sent to KeepWise."}</p>
     </section>
 

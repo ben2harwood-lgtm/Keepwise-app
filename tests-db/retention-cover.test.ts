@@ -114,6 +114,14 @@ describe("household cover is remembered when it ends", () => {
     expect(later(await dueOf(joiner.id), 700)).toBe(true);
     expect(await listed()).not.toContain(joiner.id);
     await expect(erase(joiner.subject)).rejects.toThrow(/not_lapsed/);
+    // A legacy purchase from January 2023 with no end date never ends (MEMBERSHIP_ACCESS_DAYS unset): still covers.
+    const old = await adult(1500, 1); const joinerB = await adult(1500, 900);
+    await rows("insert into purchases(user_id, tier, status, purchased_at) values ($1, 'system', 'paid', '2023-01-10T00:00:00Z')", [old.id]);
+    await household(old.id, joinerB.id);
+    expect(await dueOf(joinerB.id)).toBeNull();
+    expect(await listed()).not.toContain(joinerB.id);
+    await rows("delete from sync_devices where user_id = $1", [joinerB.id]);
+    expect(later(await dueOf(joinerB.id), 700)).toBe(true);
   });
 
   it("a refund that ends the payer's window", async () => {

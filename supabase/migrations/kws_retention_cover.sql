@@ -40,12 +40,14 @@ language sql stable security definer set search_path = public, pg_temp set timez
     group by s.id, s.access_starts, s.ended_at
     -- Legacy one-off memberships (a paid, unrefunded checkout with no subscription, or a paid purchase) count as
     -- cover too, so their joiners are protected the same way, even though household access reads subscriptions only.
+    -- Their access end depends on the MEMBERSHIP_ACCESS_DAYS setting (lib/membership.ts: unset = never ends), which
+    -- the database cannot see, so they count as open until refunded, retired or deleted (noted by the triggers).
     union all
-    select i.period_start, i.period_end from billing_intents i
+    select i.period_start, 'infinity'::timestamptz from billing_intents i
     where i.user_id = co.user_id and i.paid_at is not null and not i.refunded
       and not exists(select 1 from billing_subscriptions b where b.intent_id = i.id)
     union all
-    select p.purchased_at, coalesce(p.updates_until, p.purchased_at + interval '1 year') from purchases p
+    select p.purchased_at, 'infinity'::timestamptz from purchases p
     where p.user_id = co.user_id and p.status = 'paid' and p.purchased_at is not null) w on true
   where w.starts <= at
 $$;

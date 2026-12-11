@@ -100,7 +100,8 @@ export async function isSharingHere(): Promise<boolean> {
     const dbs = await indexedDB.databases().catch(() => null);
     if (dbs && !dbs.some(({ name }) => name === DB)) return false;
   }
-  return !!(await loadDevice().catch(() => undefined));
+  // A failed read is an error, never "not sharing": callers refuse a wholesale replacement unless this is surely false.
+  return !!(await loadDevice());
 }
 /** Forget sharing on this browser: the key pair, keys and the last synced copy. The household plan itself stays. */
 export function forgetDevice(): Promise<void> {
