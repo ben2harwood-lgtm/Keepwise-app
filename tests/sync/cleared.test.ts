@@ -895,6 +895,44 @@ describe("a plan cleared while this browser shares", () => {
     expect(member.version === 2 && member.slices[SLICE]).toEqual(theirs);
   });
 
+  it("an older first download with no id isn't taken as written when someone was added only here (they'd be sent)", async () => {
+    const { contents, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const [private_] = splitHousehold(addPerson(map, "child", "2026-12-09"));
+    await putRecord(record({ key, base: { map: stored, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2,
+      pending: { from: null, to: { map: stored, marks: empty }, replace: true } }));
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: private_ } }) as never);
+    const sealed = await sealRecord(key, contents({ map: stored, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    const actions: string[] = [];
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => { actions.push(JSON.parse(init?.body ?? "{}").action); return activeState(sealed); });
+    await syncNow(schema);
+    expect(actions).not.toContain("put");
+    const member = readMember(schema);
+    expect(member.version === 2 && member.slices[SLICE]).toEqual(stored);
+  });
+
+  it("whole-household programme progress stays through an ordinary sync", async () => {
+    const { contents, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const [theirs] = splitHousehold(addPerson(map, "adult", "2026-12-09"));
+    await putRecord(record({ key, base: { map: stored, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2 }));
+    const { PROGRAMMES } = await import("../../lib/programmes/catalogue");
+    const home = Object.values(PROGRAMMES).find((p) => p.household)!;
+    const run = { p: home.id, who: "home", on: "2026-12-09", done: {} };
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored, "household-programmes": { version: 1, runs: [run] } } }) as never);
+    const sealed = await sealRecord(key, contents({ map: theirs, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 3 });
+    fetchSpy.mockImplementation(async () => activeState(sealed, { version: 3 }));
+    await syncNow(schema);
+    const member = readMember(schema);
+    expect(member.version === 2 && (member.slices["household-programmes"] as { runs: { who: string }[] }).runs.map(({ who }) => who)).toEqual(["home"]);
+  });
+
   it("a first download that can't be removed again after another tab's Clear says so", async () => {
     const { contents, syncNow } = await import("../../lib/sync/client");
     const { updateMember } = await import("../../lib/member/browser");

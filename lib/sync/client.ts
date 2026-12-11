@@ -252,6 +252,8 @@ function writeLocal(schema: MemberSchema, value: SyncedHousehold, replace: boole
       const after = new Map(value.map.people.map(({ id, k }) => [id as string, k]));
       const stored = readProgrammes(slices[PROGRAMMES_SLICE]) ?? EMPTY;
       const runs = stored.runs.flatMap((run) => {
+        // Whole-household programmes belong to no one person: kept whatever the map's people do.
+        if (run.who === "home") return [run];
         const who = moved.get(run.who) ?? run.who;
         if (!after.has(who)) return [];
         const was = tagBefore.get(run.who); const now = after.get(who);
@@ -597,11 +599,13 @@ async function finishPending(schema: MemberSchema, device: string, gen: Start): 
   // A merge result kept by an older version of this page, with no id: whether it was already written here can't
   // be told, so it is never replayed (that could undo edits made since). The base goes back to the plan it was
   // merged from, and the next sync merges this browser's plan with the shared one again.
-  // A first download with no id counts as written when the plan here already names any of the household's people
-  // (by their tags, which a map made before joining can't share); then only `pending` is cleared.
+  // A first download with no id counts as written only when everyone in the plan here is one of the household's
+  // people (by their tags, which a map made before joining can't share); then only `pending` is cleared.
   const legacyDone = (): boolean => {
+    // Every person here must be one of the household's (a person added only here since would otherwise be sent).
     const tags = new Set(pending.to.map.people.map(({ k }) => k).filter(Boolean));
-    return (readLocal(schema)?.map.people ?? []).some(({ k }) => k !== undefined && tags.has(k));
+    const people = readLocal(schema)?.map.people ?? [];
+    return people.length > 0 && people.every(({ k }) => k !== undefined && tags.has(k));
   };
   if (!pending.id && (!(pending.replace || pending.from === null) || legacyDone())) {
     const patch = pending.replace || pending.from === null ? { pending: null } : { pending: null, base: pending.from };
