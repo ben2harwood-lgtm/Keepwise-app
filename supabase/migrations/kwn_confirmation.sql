@@ -55,17 +55,23 @@ language sql immutable set search_path = public, pg_temp as $$
     else wording = '2027-01-01.1' end;
 $$;
 
--- Whether a membership will still renew (or take payment): not ended, not cancelled, not set to stop.
-create function kwn_still_renews(sub uuid) returns boolean
+-- Where a membership stands, from its real end and collection state, so a record never says more than is
+-- true: 'ended' (over), 'collecting' (a renewal payment is still being collected, so money may yet be
+-- taken), 'ending' (open until its period end, will not renew) or 'renews'.
+create function kwn_membership_state(sub uuid) returns text
 language sql stable set search_path = public, pg_temp as $$
-  select exists (select 1 from billing_subscriptions s where s.id = sub and s.ended_at is null
-    and s.status not in ('canceled', 'incomplete_expired') and not s.cancel_at_period_end);
+  select case
+    when s.ended_at is not null or s.status in ('canceled', 'incomplete_expired', 'unpaid') then 'ended'
+    when s.status in ('past_due', 'incomplete') then 'collecting'
+    when s.cancel_at_period_end then 'ending'
+    else 'renews' end
+  from billing_subscriptions s where s.id = sub;
 $$;
 
 drop function kwn_due_renewals(timestamptz, integer, integer, integer);
 create function kwn_due_renewals(at timestamptz, early_days integer, late_days integer, monthly_gap_days integer)
 returns table (user_id uuid, email text, subscription_id uuid, plan text, renews_at timestamptz, kind text, key text,
-  contract_made timestamptz, last_paid_pence integer, last_paid_at timestamptz)
+  contract_made timestamptz, last_paid_pence integer, last_paid_at timestamptz, last_refunded boolean)
 language sql stable set search_path = public, pg_temp as $$
   with live as (
     select s.*, u.email from billing_subscriptions s join users u on u.id = s.user_id
@@ -83,10 +89,11 @@ language sql stable set search_path = public, pg_temp as $$
   )
   select d.user_id, d.email, d.id, d.plan, d.current_period_end, d.kind,
     d.id::text || ':' || to_char(d.current_period_end at time zone 'UTC', 'YYYYMMDD"T"HH24MISS'),
-    kwn_contract_made(d.id), lp.amount_pence, lp.paid_at
+    kwn_contract_made(d.id), lp.amount_pence, lp.paid_at, lp.refunded
   from due d
-    -- The last payment, so the reminder can state it and any increase (DMCC Act 2024 Sch 23 paras 32-33).
-    left join lateral (select p.amount_pence, p.paid_at from billing_payments p where p.subscription_id = d.id and not p.refunded
+    -- The previous charge (the last renewal liability, refunded later or not), so the reminder can state it and
+    -- any increase (DMCC Act 2024 Sch 23 paras 32-33).
+    left join lateral (select p.amount_pence, p.paid_at, p.refunded from billing_payments p where p.subscription_id = d.id
       order by p.paid_at desc limit 1) lp on true
   where d.kind is not null
     and not exists (select 1 from notice_sends n where n.kind = d.kind and n.state = 'sent'
@@ -109,7 +116,8 @@ returns table (user_id uuid, email text, subscription_id uuid, plan text, renewe
 language sql stable set search_path = public, pg_temp as $$
   with renewals as (
     select distinct s.id as sub, prev.period_end as renewed_at
-    from billing_subscriptions s join billing_payments prev on prev.subscription_id = s.id and not prev.refunded
+    -- Any earlier period, refunded or not: a refund ends the membership (Team 2), so one still live has renewed.
+    from billing_subscriptions s join billing_payments prev on prev.subscription_id = s.id
     where prev.period_end <= at and prev.period_end > at - make_interval(days => within_days)
       and s.current_period_end > prev.period_end
       -- Only while the membership is still live: once it has ended (cancelled in its 14 days, refunded and
@@ -140,7 +148,7 @@ declare renewed timestamptz;
 begin
   if new.renewal and new.cancel_info_at is null then
     select max(p.period_end) into renewed from billing_payments p
-      where p.subscription_id = new.subscription_id and not p.refunded and p.period_end < new.period_end;
+      where p.subscription_id = new.subscription_id and p.period_end < new.period_end;
     if renewed is not null then
       select min(least(coalesce(n.basis_at, n.sent_at), n.sent_at)) into new.cancel_info_at from notice_sends n where n.kind = 'cooling_off' and n.state = 'sent'
         and n.key = new.subscription_id::text || ':' || to_char(renewed at time zone 'UTC', 'YYYYMMDD"T"HH24MISS');
@@ -158,11 +166,11 @@ create trigger kwn_payment_notice_time before insert on billing_payments for eac
 create function kwn_due_confirmations(at timestamptz)
 returns table (user_id uuid, email text, subscription_id uuid, plan text, invoice_id text, amount_pence integer,
   paid_at timestamptz, renews_at timestamptz, key text, refunded boolean, start_wording text, start_requested_at timestamptz,
-  cancel_info_at timestamptz, renews boolean)
+  cancel_info_at timestamptz, membership text, membership_until timestamptz)
 language sql stable set search_path = public, pg_temp as $$
   select s.user_id, u.email, s.id, s.plan, p.invoice_id, p.amount_pence, p.paid_at, p.period_end, p.invoice_id,
     p.refunded, r.wording, r.requested_at, p.cancel_info_at,
-    kwn_still_renews(s.id)
+    kwn_membership_state(s.id), s.current_period_end
   from billing_payments p join billing_subscriptions s on s.id = p.subscription_id join users u on u.id = s.user_id
     left join lateral kwn_start_request(s.intent_id, p.paid_at) r on true
   where not p.renewal and p.paid_at <= at and u.email is not null
@@ -188,10 +196,11 @@ $$;
 -- the named invoice, or the latest when invoice is null.
 create function kwn_purchase_copy(adult uuid, invoice text)
 returns table (invoice_id text, plan text, amount_pence integer, paid_at timestamptz, renews_at timestamptz,
-  start_wording text, start_requested_at timestamptz, cancel_info_at timestamptz, refunded boolean, renews boolean)
+  start_wording text, start_requested_at timestamptz, cancel_info_at timestamptz, refunded boolean,
+  membership text, membership_until timestamptz)
 language sql stable set search_path = public, pg_temp as $$
   select p.invoice_id, s.plan, p.amount_pence, p.paid_at, p.period_end, r.wording, r.requested_at, p.cancel_info_at, p.refunded,
-    kwn_still_renews(s.id)
+    kwn_membership_state(s.id), s.current_period_end
   from billing_subscriptions s join billing_payments p on p.subscription_id = s.id and not p.renewal
     left join lateral kwn_start_request(s.intent_id, p.paid_at) r on true
   where s.user_id = adult and (invoice is null or p.invoice_id = invoice)
@@ -213,18 +222,22 @@ end $$;
 
 -- kwn_claim, now with a pause between tries: a failed or unknown send is tried again only once
 -- 5 minutes x 2^(tries - 1) have passed (at most 6 hours), so a burst of runs during a provider outage
--- (each payment's webhook asks for a quick run) can't use up the tries. Purchase confirmations are
--- retried until they go (every 6 hours at most once the pauses have grown), even after the provider's
--- 24-hour deduplication window: a second copy does no harm, a missing one breaks the law. Other notices
--- keep 5 tries and the window rule.
+-- (each payment's webhook asks for a quick run) can't use up the tries. Every notice the law requires
+-- (purchase confirmation, renewal reminders, renewal notice) is retried until it goes (every 6 hours at
+-- most once the pauses have grown), even after the provider's 24-hour deduplication window: a second copy
+-- does no harm, a missing one breaks the law. The opt-in emails keep 5 tries and the window rule.
 drop function kwn_claim(uuid, text, text, timestamptz, integer, integer);
 create function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer)
 returns table (id uuid, attempt integer, basis_at timestamptz)
 language plpgsql set search_path = public, pg_temp as $$
-declare claimed uuid; tries integer; basis timestamptz; confirmation boolean := what = 'purchase_confirmation';
-  -- Notices the law requires (the purchase confirmation, the renewal notice) are never given up on: a second
-  -- copy does no harm, a missing one does.
-  statutory boolean := what in ('purchase_confirmation', 'cooling_off');
+declare claimed uuid; tries integer; basis timestamptz;
+  -- Notices the law requires (the purchase confirmation, renewal reminders, the renewal notice) are never
+  -- given up on: no try cap, and an unknown outcome past the provider's window is retried under a new key
+  -- (a second copy does no harm, a missing one does). Only the opt-in emails stop.
+  statutory boolean := what not in ('checkin', 'radar');
+  -- Notices whose words give a deadline counted from delivery always start afresh, so the deadline follows
+  -- the try that actually goes, never an earlier one that may not have.
+  fresh boolean := what in ('purchase_confirmation', 'cooling_off');
 begin
   insert into notice_sends (user_id, kind, key, state, claimed_at, first_claimed_at, basis_at)
     values (adult, what, send_key, 'claimed', at, at, at)
@@ -233,10 +246,9 @@ begin
     update notice_sends n set state = 'claimed', attempts = least(n.attempts + 1, 1000), claimed_at = at,
       ambiguous = n.ambiguous or n.state <> 'failed',
       -- Keep the words while an earlier try may have gone and the provider still knows its key; otherwise start afresh.
-      -- A purchase confirmation always starts afresh: its last day must follow the real delivery, and a second
-      -- copy (a new key) does no harm.
+      -- Confirmations and renewal notices always start afresh (fresh, above).
       -- The window is the current key's, so it runs from the current basis, not the first try.
-      basis_at = case when confirmation or (n.state = 'failed' and not n.ambiguous)
+      basis_at = case when fresh or (n.state = 'failed' and not n.ambiguous)
           or at >= coalesce(n.basis_at, n.first_claimed_at) + make_interval(hours => window_hours)
         then at else coalesce(n.basis_at, n.first_claimed_at) end
     where n.kind = what and n.key = send_key and n.user_id = adult and (statutory or n.attempts < 5)
@@ -298,9 +310,9 @@ language sql stable set search_path = public, pg_temp as $$
 $$;
 
 revoke all on function kwn_start_request(uuid,timestamptz), kwn_start_wording_fits(text,timestamptz), kwn_payment_notice_time(),
-  kwn_still_renews(uuid)
+  kwn_membership_state(uuid)
   from public, anon, authenticated;
-grant execute on function kwn_start_request(uuid,timestamptz), kwn_start_wording_fits(text,timestamptz), kwn_still_renews(uuid) to service_role;
+grant execute on function kwn_start_request(uuid,timestamptz), kwn_start_wording_fits(text,timestamptz), kwn_membership_state(uuid) to service_role;
 revoke all on function kwn_contract_made(uuid), kwn_days_before(timestamptz,timestamptz), kwn_confirmation_given(text),
   kwn_due_renewals(timestamptz,integer,integer,integer), kwn_due_cooling_off(timestamptz,integer),
   kwn_due_confirmations(timestamptz), kwn_waiting_confirmation(uuid), kwn_confirmation_saved(uuid,text,timestamptz),

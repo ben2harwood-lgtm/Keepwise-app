@@ -2,16 +2,17 @@
  * Team 12: the scheduled notices run (POST /api/ops/notices, once a day). For each kind of notice it
  * asks the database what is due, claims each send in the ledger, renders it, sends it through the
  * configured EmailSender, and records the outcome. A sent notice is never repeated. One the provider refused
- * is retried on a later run (up to 5 attempts in all); one whose outcome is unknown is retried only inside
- * the provider's 24-hour idempotency window, under the same key, so it can't go twice. The purchase
- * confirmation and the renewal notice are required by law, so they are never given up on: they retry
- * without a cap, and past the window under a new key (a second copy does no harm, a missing one does).
+ * is retried on a later run; one whose outcome is unknown is retried inside the provider's 24-hour
+ * idempotency window under the same key, so it can't go twice. Opt-in emails stop there (5 attempts).
+ * Notices the law requires (purchase confirmation, renewal reminders, renewal notice) are never given up
+ * on: no cap, and past the window under a new key (a second copy does no harm, a missing one does).
  *
  * Order matters: statutory notices (renewal reminders, the cooling-off notice) go first, so the daily
  * cap of the free sending plan is spent on them before any opt-in email.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { expectedPence } from "../billing/subscription-events";
+import { ukDate } from "../billing/uk-days.mjs";
 import { SendFailed, type EmailSender } from "./provider";
 import { checkInReminder, coolingOffNotice, purchaseConfirmation, radarEmail, renewalReminder, type Plan, type Rendered } from "./templates";
 import { unsubscribeQuery, type OptInKind } from "./tokens";
@@ -55,7 +56,7 @@ export interface RunReport {
   due: Record<NoticeKind, number>;
   sent: Record<NoticeKind, number>;
   failed: Record<NoticeKind, number>;
-  skipped: { capped: number; claimed: number; noUnsubscribeLink: number; noRadarIssue: boolean };
+  skipped: { capped: number; claimed: number; noUnsubscribeLink: number; noRadarIssue: boolean; nearMidnight: number };
 }
 
 interface Due { kind: NoticeKind; userId: string; email: string; key: string; render: (basis: Date) => Rendered | null; optIn?: OptInKind }
@@ -88,7 +89,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   const env = options.env ?? process.env;
   const at = now.toISOString();
   const report: RunReport = { dryRun, due: zero(), sent: zero(), failed: zero(),
-    skipped: { capped: 0, claimed: 0, noUnsubscribeLink: 0, noRadarIssue: false } };
+    skipped: { capped: 0, claimed: 0, noUnsubscribeLink: 0, noRadarIssue: false, nearMidnight: 0 } };
   const due: Due[] = [];
 
   // 0. Purchase confirmations (CCR reg 16; not a choice), first: they are due at once.
@@ -100,7 +101,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
 
   // 1. Renewal reminders (statutory for contracts from 1 Jan 2027, our promise before; not a choice).
   const renewals = await rpc<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string; contract_made: string;
-    last_paid_pence: number | null; last_paid_at: string | null }>(db,
+    last_paid_pence: number | null; last_paid_at: string | null; last_refunded: boolean | null }>(db,
     "kwn_due_renewals", { at, early_days: w.earlyDays, late_days: w.lateDays, monthly_gap_days: w.monthlyGapDays });
   for (const r of renewals) {
     const p = plan(r.plan);
@@ -108,7 +109,8 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     due.push({ kind: r.kind, userId: r.user_id, email: r.email, key: r.key,
       render: () => renewalReminder({ origin, plan: p, renewsAt: new Date(r.renews_at), pence: expectedPence(p, true), stage,
         contractMade: new Date(r.contract_made),
-        lastPaid: r.last_paid_pence && r.last_paid_at ? { pence: r.last_paid_pence, at: new Date(r.last_paid_at) } : null }) });
+        lastPaid: r.last_paid_pence && r.last_paid_at
+          ? { pence: r.last_paid_pence, at: new Date(r.last_paid_at), refunded: r.last_refunded === true } : null }) });
   }
   // 2. Renewal cooling-off notices, from the renewal date (statutory for yearly contracts from 1 Jan 2027).
   const renewed = await rpc<{ user_id: string; email: string; plan: string; renewed_at: string; period_end: string; amount_pence: number | null;
@@ -149,17 +151,26 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   return send(db, sender, due, report, { origin, env, cap, dryRun });
 }
 
+const membershipState = (v: string | null | undefined) =>
+  v === "ended" || v === "ending" || v === "collecting" ? v : "renews" as const;
+
 /** The confirmation for one first payment, from a kwn_due_confirmations or kwn_waiting_confirmation row. */
 export function confirmationFor(origin: string, r: { plan: string; amount_pence: number; paid_at: string; renews_at: string;
-  refunded?: boolean; renews?: boolean; start_wording: string | null; start_requested_at: string | null; cancel_info_at?: string | null },
+  refunded?: boolean; membership?: string | null; membership_until?: string | null; start_wording: string | null; start_requested_at: string | null; cancel_info_at?: string | null },
   basis = new Date()): Rendered {
   const p = plan(r.plan);
   return purchaseConfirmation({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, renewsAt: new Date(r.renews_at),
-    renewalPence: expectedPence(p, true), refunded: r.refunded === true, stillRenews: r.renews !== false,
+    renewalPence: expectedPence(p, true), refunded: r.refunded === true,
+    membership: { state: membershipState(r.membership), until: r.membership_until ? new Date(r.membership_until) : null },
     // basis: when this send (or on-screen copy) counts as reaching the buyer, unless an earlier one already has.
     deliveredAt: r.cancel_info_at ? new Date(r.cancel_info_at) : basis,
     startRequest: r.start_wording && r.start_requested_at ? { wording: r.start_wording, at: new Date(r.start_requested_at) } : null });
 }
+
+/** Notices whose words give a deadline counted from the day they reach the member. */
+const COUNTS_FROM_DELIVERY = new Set<NoticeKind>(["purchase_confirmation", "cooling_off"]);
+/** True in the last 10 minutes of a UK day, longer than a claim, a render and a send take. */
+export const nearUkMidnight = (now: Date) => ukDate(now) !== ukDate(new Date(now.getTime() + 10 * 60_000));
 
 async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], report: RunReport,
   o: { origin: string; env: Record<string, string | undefined>; cap: number; dryRun: boolean }): Promise<RunReport> {
@@ -171,6 +182,9 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
   for (const d of due) {
     if (budget <= 0) { report.skipped.capped += 1; continue; }
     if (!d.render(new Date())) { report.skipped.noUnsubscribeLink += 1; continue; }
+    // A deadline counted from the day of delivery must name the day it actually arrives: don't start one
+    // that could straddle UK midnight (it waits for the next run, a few minutes later).
+    if (COUNTS_FROM_DELIVERY.has(d.kind) && nearUkMidnight(new Date())) { report.skipped.nearMidnight += 1; continue; }
     const [claimed] = await rpc<{ id: string; basis_at: string }>(db, "kwn_claim",
       { adult: d.userId, what: d.kind, send_key: d.key, at: new Date().toISOString(), lease_minutes: LEASE_MINUTES,
         window_hours: IDEMPOTENCY_WINDOW_HOURS });

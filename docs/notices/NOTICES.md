@@ -12,7 +12,7 @@ What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, rout
 | Renewal reminder, early | Yearly members, on the UK day 30 days before renewal (or the next run); the emails say "about 30 days" | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
 | Renewal reminder, second | Yearly members, on the UK day 7 days before renewal (or the next run) | No, while the membership renews | DMCC Act 2024 s259 |
 | Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, at most once in about six months (175 days) | No, while the membership renews | DMCC Act 2024 s259 (at least every six months) |
-| Renewal cooling-off notice | Anyone whose renewal payment was just recorded (within 3 days) | No | DMCC Act 2024 s266 for yearly contracts made from 1 Jan 2027 (a separate notice on the first day of the cooling-off period); our own promise for earlier contracts and monthly renewals, and the email says so |
+| Renewal cooling-off notice | Anyone whose membership has just renewed, from the renewal date (paid yet or not) until the notice is sent; never once the renewal is refunded or the membership has ended | No | DMCC Act 2024 s266 for yearly contracts made from 1 Jan 2027 (a separate notice on the first day of the cooling-off period); our own promise for earlier contracts and monthly renewals, and the email says so |
 | Family check-in reminder | Members who ticked it, once a quarter | Yes: `/library/emails` or the link in each email (RFC 8058 one-click) | Opt-in |
 | Weekly scam radar | Members who ticked it, once a week, only when that week's issue exists | Yes, as above | Opt-in |
 
@@ -33,14 +33,16 @@ Members whose renewal is cancelled, ended, past due or incomplete get no reminde
 `POST /api/ops/notices` with `Authorization: Bearer $NOTICES_JOB_SECRET` and `{"mode":"dry-run"}` (counts only)
 or `{"mode":"send"}`. Once a day is enough. Statutory notices go first; a run sends at most 90 emails (Resend's
 free plan allows 100 a day). Every send is claimed in `notice_sends` before the provider is called and the
-ledger id is the provider's `Idempotency-Key`, so a notice never goes twice. Retries, up to 5 attempts in all:
+ledger id is the provider's `Idempotency-Key`, so a notice never goes twice. Opt-in emails get up to 5 attempts:
 a send the provider refused (`failed`, any 4xx) is retried by any later run. A send whose outcome is unknown (no
 answer, timeout, 5xx, or a run that crashed and left a claim older than 15 minutes) is retried only within 23
 hours of the first attempt, inside Resend's 24-hour idempotency window, so a retry of an email that did go is
 dropped by Resend. After that the row stays `unknown` or `claimed` for a person to check in the ledger, rather
-than risk a second copy. The two notices the law requires, the purchase confirmation and the renewal notice
-(`cooling_off`), are the exception: they have no attempt cap, and past the 23 hours they are retried under a new
-key with freshly worked-out words, because a second copy does no harm and a missing one does. A renewal notice
+than risk a second copy. Every notice the law requires (purchase confirmation, renewal reminders, renewal
+notice `cooling_off`) is the exception: no attempt cap, and past the 23 hours it is retried under a new key, so a
+timeout one day is retried by the next daily run, well before the renewal. A second copy does no harm; a missing
+one does. The purchase confirmation and renewal notice give a deadline counted from the day they arrive, so every
+try works its words out afresh (new key), and none starts in the last 10 minutes of a UK day. A renewal notice
 stays due from the renewal date until it is sent; a late one states the later cancellation deadline. A refused
 key or a rate limit stops the run.
 

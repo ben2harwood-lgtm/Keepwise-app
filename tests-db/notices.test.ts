@@ -140,7 +140,7 @@ describe("kwn_notices", () => {
   });
   it("a retry keeps the email's words while an earlier try may have gone, and starts afresh when nothing went", async () => {
     const u = await adult(); const key = `${randomUUID()}:20310309T090000`;
-    const basis = async (when: string, k = key, kind = "cooling_off") =>
+    const basis = async (when: string, k = key, kind = "renewal_late") =>
       (await rows<{ basis_at: Date | null }>("select * from kwn_claim($1, $2, $3, $4, 15, 23)",
         [u, kind, k, when]))[0]?.basis_at?.toISOString() ?? null;
     const id = async (k = key) => (await rows<{ id: string }>("select id from notice_sends where key = $1", [k]))[0].id;
@@ -148,7 +148,7 @@ describe("kwn_notices", () => {
     await rows("select kwn_finish($1, 'unknown', null, $2)", [await id(), NOW.toISOString()]);
     expect(await basis(at(0.5))).toBe(NOW.toISOString());
     await rows("select kwn_finish($1, 'unknown', null, $2)", [await id(), at(0.5)]);
-    // Past the provider's window: new words, new key.
+    // Past the provider's window: a renewal reminder is still retried (the law requires it), with new words and a new key.
     expect(await basis(at(1.5))).toBe(new Date(at(1.5)).toISOString());
     // That new key's own window: an unknown outcome at 1.5 days keeps the 1.5-day basis for the next 23 hours.
     await rows("select kwn_finish($1, 'unknown', null, $2)", [await id(), at(1.5)]);
@@ -161,19 +161,24 @@ describe("kwn_notices", () => {
     await rows("select kwn_finish($1, 'failed', null, $2)", [await id(key2), NOW.toISOString()]);
     expect(await basis(at(0.5), key2)).toBe(new Date(at(0.5)).toISOString());
     // A purchase confirmation always works its words out afresh: its deadline runs from when it actually arrives.
-    const key3 = `in_${pid("b")}`;
-    expect(await basis(NOW.toISOString(), key3, "purchase_confirmation")).toBe(NOW.toISOString());
-    await rows("select kwn_finish($1, 'unknown', null, $2)", [await id(key3), NOW.toISOString()]);
-    expect(await basis(at(0.5), key3, "purchase_confirmation")).toBe(new Date(at(0.5)).toISOString());
-  });
-  it("stops retrying after 5 attempts", async () => {
-    const u = await adult(); const key = `test:${pid("k")}`;
-    for (let i = 0; i < 5; i++) {
-      const c = await claim(u, "renewal_late", key, at(i * 0.5));
-      expect(c).not.toBeNull();
-      await rows("select kwn_finish($1, 'failed', null, $2)", [c, at(i * 0.5)]);
+    // So does a renewal notice.
+    for (const [kind, k] of [["purchase_confirmation", `in_${pid("b")}`], ["cooling_off", `${randomUUID()}:20310309T090000`]]) {
+      expect(await basis(NOW.toISOString(), k, kind)).toBe(NOW.toISOString());
+      await rows("select kwn_finish($1, 'unknown', null, $2)", [await id(k), NOW.toISOString()]);
+      expect(await basis(at(0.5), k, kind)).toBe(new Date(at(0.5)).toISOString());
     }
-    expect(await claim(u, "renewal_late", key, at(10))).toBeNull();
+  });
+  it("an opt-in email stops retrying after 5 attempts; a renewal reminder never stops", async () => {
+    const u = await adult(); const key = `${u}:${pid("k")}`; const rkey = `${randomUUID()}:20310320T090000`;
+    for (let i = 0; i < 5; i++) {
+      for (const [kind, k] of [["checkin", key], ["renewal_late", rkey]]) {
+        const c = await claim(u, kind, k, at(i * 0.5));
+        expect(c).not.toBeNull();
+        await rows("select kwn_finish($1, 'failed', null, $2)", [c, at(i * 0.5)]);
+      }
+    }
+    expect(await claim(u, "checkin", key, at(10))).toBeNull();
+    expect(await claim(u, "renewal_late", rkey, at(10))).not.toBeNull();
   });
 
   it("monthly plans: a reminder in the 7 days before a renewal, at most once in six months", async () => {
@@ -232,6 +237,11 @@ describe("kwn_notices", () => {
     await pay(subR, false, at(-367), at(-2));
     await pay(subR, true, at(-2), at(363), true);
     expect(await due(refunded)).toHaveLength(0);
+
+    // A refunded earlier period still marks the renewal of a membership that carried on.
+    const carried = await adult(); const subC = await subscription(carried, { status: "active", renewsInDays: 363 });
+    await pay(subC, false, at(-367), at(-2), true);
+    expect((await due(carried)).map((r) => r.key)).toEqual([keyFor(subC, at(-2))]);
 
     // Missed for weeks (failures, an outage): still due, so a corrective notice goes.
     const missed = await adult(); const subM = await subscription(missed, { status: "active", renewsInDays: 335 });
@@ -309,11 +319,20 @@ describe("kwn_notices", () => {
       [pid("in"), sub, pid("pi"), renewal, at(-paidDaysAgo), at(360), refunded, refunded ? NOW.toISOString() : null]);
     const [first] = await pay(false, 40);
     await pay(true, 0.01);
-    type Row = { user_id: string; key: string; refunded: boolean; start_wording: string | null; start_requested_at: Date | null };
+    type Row = { user_id: string; key: string; refunded: boolean; start_wording: string | null; start_requested_at: Date | null;
+      membership: string };
     const due = async (who = u) => mine(await rows<Row>("select * from kwn_due_confirmations($1)", [NOW.toISOString()]), who);
     const [row] = await due();
     expect(row.key).toBe(first.invoice_id);
     expect(row.start_wording).toBe("2026-12-11.2");
+    expect(row.membership).toBe("renews");
+    // The record states the membership's real standing: set to stop, still collecting, or over.
+    for (const [patch, state] of [["cancel_at_period_end = true", "ending"], ["status = 'past_due'", "collecting"],
+      ["status = 'canceled', ended_at = now()", "ended"]] as const) {
+      await rows(`update billing_subscriptions set ${patch} where id = $1`, [sub]);
+      expect((await due())[0].membership).toBe(state);
+    }
+    await rows("update billing_subscriptions set status = 'active', ended_at = null, cancel_at_period_end = false where id = $1", [sub]);
     expect(row.start_requested_at?.toISOString()).toBe(new Date(at(-40.01)).toISOString());
     expect(await due()).toHaveLength(1);
     const c = await claim(u, "purchase_confirmation", first.invoice_id);
