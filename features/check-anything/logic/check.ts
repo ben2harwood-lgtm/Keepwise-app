@@ -141,7 +141,8 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   // genuine bank advice or callback) is a decision, not a gap: the model can't overrule it to a warning. It counts
   // only when every ask, sum and cue in the message is one of those, so an ordinary sentence can't shelter a
   // different request in the same message (Codex review rounds on 5ac8b95 and 1959d85).
-  const calmRule = calmMessage(text, links, [...signals, ...requests].map((item) => item.start),
+  // Worked out only when the model would warn, and never for text the analyser rejected (Codex review, f334f5c).
+  const calmRule = () => calmMessage(text, links, [...signals, ...requests].map((item) => item.start),
     found.filter((request) => !requests.includes(request)).map((request) => [request.start, request.end] as const));
   if (options.model && wordsRead && verdict !== "check-first" && typeof text === "string" && text.length <= 16_000) {
     const score = scoreFeatures(options.model, featuresFor(text, { signals, links, requests }));
@@ -149,7 +150,7 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
     const bareAsk = bareMoneyOnly || (!links.length && !requests.length && signals.every((signal) => signal.id === "asks-to-act"));
     const nothingFound = !links.length && !requests.length && !signals.length;
     const bar = nothingFound ? options.model.thresholds.none : bareAsk ? options.model.thresholds.strict : options.model.thresholds.warn;
-    const raise = score >= bar && !calmRule ? "warning" : score >= options.model.thresholds.soft ? "check" : null;
+    const raise = score >= bar && !calmRule() ? "warning" : score >= options.model.thresholds.soft ? "check" : null;
     if (raise) {
       signals = [...signals, { id: "reads-like-scam", level: raise, start: 0, end: 0 }];
       if (raise === "warning") verdict = "check-first";

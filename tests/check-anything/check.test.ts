@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { callVerdict } from "../../features/check-anything/logic/call";
 import { checkText } from "../../features/check-anything/logic/check";
 import { findSignals } from "../../features/check-anything/logic/signals";
-import { checkMode, checkRelease } from "../../features/check-anything/release";
+import { checkMode, checkRelease, modelFor } from "../../features/check-anything/release";
 
 const run = (text: string) => checkText(text, checkRelease, { today: "2026-12-08", mode: "preview" });
 
@@ -292,6 +292,12 @@ describe("Codex review 11 Dec", () => {
       expect(outcome.verdict).toBe("check-first");
       expect(outcome.links.some((link) => link.level === "official")).toBe(false);
     }
+  });
+  it.each([true, false])("rejects a very long paste quickly, without the model's calm scan (reader %s)", (reader) => {
+    const started = Date.now();
+    const outcome = checkText("I will pay my share. ".repeat(4000), checkRelease, { today: "2026-12-11", mode: "preview", reader, model: modelFor(reader) });
+    expect(outcome.verdict).toBe("could-not-check");
+    expect(Date.now() - started).toBeLessThan(2000);
   });
   it.each([true, false])("reads curly apostrophes like straight ones in the writer's own payment (reader %s)", (reader) => {
     expect(run("I’ll transfer £500 tonight", reader).verdict).toBe(run("I'll transfer £500 tonight", reader).verdict);
