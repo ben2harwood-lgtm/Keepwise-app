@@ -3,6 +3,7 @@ import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isCheckoutTier, type CheckoutTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
 import { membershipAccessDays } from "../membership";
+import { isPreviewSite } from "../preview";
 import { offer } from "../pricing";
 import { STRIPE_API_VERSION } from "./stripe-api-version.mjs";
 import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest,
@@ -72,6 +73,7 @@ export async function persistBillingEvent(db: SupabaseClient, event: BillingEven
 export interface StripeConfig { key: string; webhookSecret: string; mode: "test" | "live" }
 /** The only reader of BILLING_MODE. Incomplete or mixed settings switch billing off. */
 export function stripeConfig(): StripeConfig | null {
+  if (isPreviewSite()) return null; // a preview build never takes payments
   const mode = process.env.BILLING_MODE;
   const key = process.env.STRIPE_SECRET_KEY ?? "";
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET ?? "";

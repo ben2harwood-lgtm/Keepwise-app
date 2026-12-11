@@ -1,0 +1,26 @@
+{
+  "slug": "phones-out-of-bedrooms-at-night",
+  "order": 8,
+  "advice": "Keep phones and tablets out of bedrooms at night",
+  "answer": "Children who use a phone or tablet at bedtime sleep less, sleep worse and are sleepier the next day. Just having the device in the bedroom is linked with the same problems, even when it isn't used. Charging devices outside bedrooms overnight is a simple family rule that protects sleep.",
+  "label": "mixed",
+  "labelNote": "A large review finds consistent links, but the studies are observational, so they can't prove the device causes the poor sleep.",
+  "evidence": [
+    {
+      "title": "Association between portable screen-based media device access or use and sleep outcomes",
+      "publisher": "Carter, Rees, Hale and others, JAMA Pediatrics",
+      "year": "2016",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5380441",
+      "finding": "A review of 20 studies covering over 125,000 children found bedtime device use was consistently linked with too little sleep, poorer sleep and daytime sleepiness, and that having a device in the bedroom without using it showed similar links. The authors rated the overall evidence as low certainty because none of the studies were randomised."
+    }
+  ],
+  "unknowns": [
+    "Whether removing devices improves sleep for every child, or mainly for those already sleeping badly.",
+    "Devices and apps have changed since most of these studies were done."
+  ],
+  "usedIn": [
+    "/guides/screen-time-agreement",
+    "/family-pact"
+  ],
+  "checkedOn": "2026-12-08"
+}
