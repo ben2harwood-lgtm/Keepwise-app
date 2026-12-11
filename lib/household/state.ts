@@ -40,6 +40,12 @@ export type Person = {
   account: AccountId;
   recovery: Link;
   checksWith: Link;
+  /**
+   * A random tag given when someone is added after the map was made, so two browsers that each add someone with
+   * the same first free id can tell different people apart (and the same person apart from an edited copy) when
+   * the shared plan is merged. Not shown, not personal; people from the first questions have none.
+   */
+  k?: string;
 };
 /** One action's done mark, set-aside and owner, as the plan reads them. */
 export type Done = { key: string; day: string; v: number };
@@ -112,7 +118,8 @@ function readPerson(value: unknown): Person | null {
     account: oneOf(keys(ACCOUNTS)),
     recovery: isLink,
     checksWith: isLink,
-  }, ["relation", "ageBand", "bandOn"]);
+    k: (value: unknown) => typeof value === "string" && /^[a-z0-9]{8}$/.test(value),
+  }, ["relation", "ageBand", "bandOn", "k"]);
   if (!person) return null;
   const child = person.role === "child";
   // A child has an age band and no relation; everyone else has no age band. Relations must fit the role.
@@ -259,10 +266,16 @@ export function nextPersonId(map: HouseholdMap): PersonId | null {
   return null;
 }
 
+/** Eight random lowercase letters and digits (WebCrypto). */
+function personTag(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return Array.from(bytes, (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+}
+
 export function addPerson(map: HouseholdMap, role: Exclude<Role, "you">, today: string, detail?: Relation | AgeBand): HouseholdMap {
   const id = nextPersonId(map);
   if (!id) return map;
-  const person = blank(id, role);
+  const person: Person = { ...blank(id, role), k: personTag() };
   if (role === "child") Object.assign(person, { ageBand: (detail as AgeBand) ?? AGE_BANDS[0], bandOn: today });
   else person.relation = (detail as Relation) ?? RELATIONS_FOR[role][0];
   return { ...map, people: [...map.people, person] };

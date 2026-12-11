@@ -103,9 +103,10 @@ function StopReport({ result, onRetry, busy }: { result: StopResult; onRetry: ()
         : "still shares: its keys couldn’t be deleted, perhaps because another KeepWise tab is open. Close other KeepWise tabs and press Stop sharing again below."}</li>
       <li>The household list: {result.server === "done" ? (result.everywhere ? "you and all your browsers have been taken off it." : "this browser has been taken off it.")
         : result.server === "not-needed" ? "nothing to change."
-        : result.everywhere ? "couldn’t be reached. Your other browsers are still connected and can still see and change the plan, and the other adults still see them listed. Try again when you’re online and signed in, or stop sharing on each of them."
-        : result.local === "done" ? "couldn’t be reached, so the other adults still see this browser listed until you try again or someone removes it. It can’t read anything new."
-        : "couldn’t be reached either, so this browser is still in the household and can still read and change the plan."}</li>
+        : result.server === "unknown" ? "not asked, because this browser’s sharing record couldn’t be read. If it was in a household, the other adults may still see it listed until one of them removes it."
+        : result.everywhere ? "not confirmed: the request failed or its answer was lost. Your other browsers may still be connected and able to see and change the plan, and the other adults may still see them listed. Try again when you’re online and signed in, or stop sharing on each of them."
+        : result.local === "done" ? "not confirmed: the request failed or its answer was lost, so the other adults may still see this browser listed until you try again or someone removes it. It can’t read anything new."
+        : "not confirmed either, so this browser may still be in the household and able to read and change the plan."}</li>
       <li>The plan on this browser: {result.plan === "cleared" ? "removed." : result.plan === "kept" ? "kept here." : "couldn’t be removed. Use Household to clear it."}</li>
     </ul>
     {unreached && result.device && <div className={styles.actions}>
@@ -134,8 +135,10 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
 
   /** Look only. Never sends this browser's edits. */
   const look = useCallback(async () => {
-    const me = await loadDevice().catch(() => undefined);
-    setEnrolled(!!me);
+    // A record that can't be read may still be a household's: keep Stop on screen rather than hide it.
+    let unreadable = false;
+    const me = await loadDevice().catch(() => { unreadable = true; return undefined; });
+    setEnrolled(!!me || unreadable);
     if (!signedIn) { setStatus(me ? null : { kind: "off" }); return; }
     try { setStatus(await peekNow()); } catch (error) { setMessage(say(error)); setStatus(null); }
   }, [signedIn]);
@@ -182,7 +185,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
         <WhatIsShared />
         <div className={styles.actions}>
           <button type="button" className={button(true)} disabled={busy} onClick={() => act(async () => {
-            await joinHousehold(token, schema);
+            await joinHousehold(token);
             history.replaceState(null, "", window.location.pathname);
             setToken(null);
           })}>Ask to join</button>
@@ -213,7 +216,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
         {!canStart && <p className={styles.small}>{PROBLEMS.membership_required}</p>}
         <details className={styles.details}>
           <summary>Lost every browser? Use a recovery code</summary>
-          <RestoreForm busy={busy} onRestore={(code) => act(() => restoreWithCode(code, schema), "This browser is back in your household. It shows in the list for everyone.")} />
+          <RestoreForm busy={busy} onRestore={(code) => act(() => restoreWithCode(code), "This browser is back in your household. It shows in the list for everyone.")} />
         </details>
       </section>}
     </>}

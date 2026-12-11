@@ -119,7 +119,8 @@ function stopReport(result: StopResult, clearPlan: boolean): string {
   const plan = !clearPlan ? "The plan stays in this browser." : result.plan === "cleared" ? "The plan is removed from this browser."
     : result.local === "done" ? "The plan couldn’t be removed from this browser: use “Clear saved household choices” below." : "The plan was kept in this browser.";
   const list = result.server === "done" ? "This browser is off the household list, so other adults may see it leave straight away."
-    : result.server === "failed" ? "The household list couldn’t be reached, so other adults still see this browser listed until you try again or they remove it."
+    : result.server === "failed" ? "We couldn’t confirm that this browser is off the household list (the request failed or its answer was lost), so other adults may still see it listed until you try again or they remove it."
+    : result.server === "unknown" ? "This browser’s sharing record couldn’t be read, so we couldn’t ask for it to be taken off the household list. If it was in a household, other adults may still see it listed until one of them removes it."
     : "";
   return `${keys} ${plan} ${list} Other adults’ copies of the plan stay.`.replace(/ +/g, " ");
 }

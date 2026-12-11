@@ -118,6 +118,22 @@ export async function updateDevice(device: string, patch: Partial<Omit<DeviceRec
 /** Goes up each time sharing is stopped in this tab: a sync that started before a stop writes nothing after it. */
 let stops = 0;
 /**
+ * Changed by Stop sharing and by clearing the plan, in any tab of this browser. Joining, starting and recovery take
+ * several requests and save this browser's keys at the end; if this changed meanwhile, nothing is sent after that
+ * and no keys are kept, so a Stop or Clear reported as done is never undone by an enrolment still in flight.
+ * Holds only a time and a random number.
+ */
+const STOP_MARK = "keepwise:sync-stop";
+function bumpStopMark(): void {
+  try { window.localStorage.setItem(STOP_MARK, `${Date.now()}.${Math.random().toString(36).slice(2, 10)}`); } catch { /* the tab counter still holds */ }
+}
+function readStopMark(): string | null {
+  try { return window.localStorage.getItem(STOP_MARK); } catch { return "unreadable"; }
+}
+interface Start { gen: number; mark: string | null }
+const started = (): Start => ({ gen: stops, mark: readStopMark() });
+const interrupted = (start: Start) => start.gen !== stops || readStopMark() !== start.mark;
+/**
  * Whether this browser shares the household plan: "private" only when that is known. A database that exists but
  * can't be read is "unknown", and callers treat it like shared: no local-only promise, no wholesale replacement.
  * Doesn't create the database when it isn't there.
@@ -142,7 +158,7 @@ export async function isSharingHere(): Promise<boolean> { return (await sharingS
  * off for the site. "unknown" means the record couldn't be read or written, so the clear must not go ahead.
  */
 export async function markClearedHere(): Promise<"private" | "marked" | "unknown"> {
-  stops += 1;
+  stops += 1; bumpStopMark();
   const state = await sharingState();
   if (state !== "shared") return state;
   try {
@@ -311,23 +327,24 @@ async function openContents(key: CryptoKey, household: string, state: { epoch: n
 
 /** Start sharing this browser's household plan. A printed recovery code is optional. */
 /**
- * Joining, starting and recovering take several requests. If the plan here is cleared meanwhile (in this tab, or
- * in another tab, which sees no sharing record yet and so clears it as private), nothing is sent after that, and
- * a record saved after the clear is marked cleared at once, so the cleared plan is never sent or filled back in.
+ * Save the keys of a browser that just started, joined or recovered, unless sharing was stopped or the plan was
+ * cleared (in any tab) since it began. Then the server is asked to drop the new browser and nothing is kept, so it
+ * can't read anything. Checked again after saving, for a stop that landed while the record was written.
  */
-function clearedSince(gen: number, schema: MemberSchema | undefined, hadPlan: boolean): boolean {
-  return gen !== stops || (!!schema && hadPlan && readLocal(schema) === null);
-}
-async function saveEnrolment(record: DeviceRecord, gen: number, schema: MemberSchema | undefined, hadPlan: boolean): Promise<void> {
-  if (clearedSince(gen, schema, hadPlan)) record = { ...record, cleared: true, base: null, pending: null };
+const deleteRecord = () => inStore<unknown>("readwrite", (store) => store.delete(ME));
+async function saveEnrolment(record: DeviceRecord, start: Start): Promise<void> {
+  const undo = async () => {
+    await deleteRecord().catch(() => undefined);
+    await retryLeave(record.device, false);
+    throw new SyncProblem("cleared_here");
+  };
+  if (interrupted(start)) await undo();
   await saveDevice(record);
-  // A clear that landed while the record was being saved: mark it now.
-  if (!record.cleared && clearedSince(gen, schema, hadPlan)) { await markCleared(record.device); record = { ...record, cleared: true }; }
-  if (record.cleared) throw new SyncProblem("cleared_here");
+  if (interrupted(start)) await undo();
 }
 
 export async function startHousehold(schema: MemberSchema, withRecovery: boolean): Promise<{ recoveryCode: string | null }> {
-  const gen = stops;
+  const start = started();
   const local = readLocal(schema);
   if (!local) throw new SyncProblem("no_plan");
   const household = crypto.randomUUID(); const device = crypto.randomUUID();
@@ -341,22 +358,22 @@ export async function startHousehold(schema: MemberSchema, withRecovery: boolean
     const check = recoveryCode && recovery ? await recoveryCheck(await recoveryProof(recoveryCode, recovery, household, 1)) : null;
     // The plan sent must still be the plan here: cleared or changed meanwhile, nothing is sent.
     const now = readLocal(schema);
-    if (clearedSince(gen, schema, true) || !now || plain(now) !== plain(local)) throw new SyncProblem(now ? "busy" : "cleared_here");
+    if (interrupted(start) || !now || plain(now) !== plain(local)) throw new SyncProblem(now && !interrupted(start) ? "busy" : "cleared_here");
     await api({ action: "create", household, device, publicKey: keys.publicKey, wrapped, ...sealed, recovery, recoveryCheck: check });
     await saveEnrolment({ household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: 1, version: 1, base: local, key, fp, viewer: null },
-      gen, schema, true);
+      start);
     return { recoveryCode };
   } finally { forget(raw); }
 }
 
 /** Use an invite link's token. Returns the join code to read out to the adult who approves. */
-export async function joinHousehold(token: string, schema?: MemberSchema): Promise<string> {
-  const gen = stops; const hadPlan = !!schema && readLocal(schema) !== null;
+export async function joinHousehold(token: string): Promise<string> {
+  const start = started();
   const keys = await makeDeviceKeys();
-  if (clearedSince(gen, schema, hadPlan)) throw new SyncProblem("cleared_here");
+  if (interrupted(start)) throw new SyncProblem("cleared_here");
   const joined = await api<{ household: string; device: string }>({ action: "join", token, publicKey: keys.publicKey });
   await saveEnrolment({ household: joined.household, device: joined.device, privateKey: keys.privateKey, publicKey: keys.publicKey,
-    epoch: 0, version: 0, base: null, viewer: null }, gen, schema, hadPlan);
+    epoch: 0, version: 0, base: null, viewer: null }, start);
   return safetyCode(joined.household, keys.publicKey);
 }
 
@@ -498,7 +515,12 @@ async function finishPending(schema: MemberSchema, device: string, gen: number):
   const differs = (next: SyncedHousehold) => now === null || plain(next) !== plain(now);
   // A replacement (first sync after joining) happens once and always writes: it also drops programme progress
   // that names the old household's people, even when the plan itself is the same.
-  if (pending.replace || pending.from === null) writeLocal(schema, pending.to, true);
+  if (pending.replace || pending.from === null) {
+    // Changed here since the merge read it: the replacement was already written and then edited (a failed
+    // record update brought it back), so it is not written again over those edits.
+    const written = now !== null && (pending.from === null || plain(now) !== plain(pending.from));
+    if (!written) writeLocal(schema, pending.to, true);
+  }
   else if (now === null) { await markCleared(device); throw new SyncProblem("cleared_here"); }
   else if (plain(now) === plain(pending.from)) { if (differs(pending.to)) writeLocal(schema, pending.to, false); }
   else {
@@ -656,7 +678,7 @@ export interface StopResult {
   /** This browser's keys and sync record are gone, so it can't read or send anything new. */
   local: "done" | "failed";
   /** The server has dropped this browser (or all of this adult's browsers). Others see the change. */
-  server: "done" | "failed" | "not-needed";
+  server: "done" | "failed" | "not-needed" | "unknown";
   /** The household plan in this browser. */
   plan: "kept" | "cleared" | "failed";
   /** What was asked, and the browser's id so the server part can be tried again after its keys are gone. */
@@ -668,8 +690,9 @@ export interface StopResult {
  * browsers). Each part is reported separately and never claimed when it didn't happen.
  */
 export async function stopSharing(schema: MemberSchema, everywhere: boolean, clearPlan: boolean): Promise<StopResult> {
-  stops += 1;
-  const me = await loadDevice().catch(() => undefined);
+  stops += 1; bumpStopMark();
+  let unreadable = false;
+  const me = await loadDevice().catch(() => { unreadable = true; return undefined; });
   let local: StopResult["local"] = "done";
   // Blocked (another tab holds the database open): the deletion stays queued and finishes once that tab lets go.
   // Nothing here opens the database again, since that open would wait behind the deletion and this would never
@@ -688,7 +711,8 @@ export async function stopSharing(schema: MemberSchema, everywhere: boolean, cle
       plan = "cleared";
     } catch { plan = "failed"; }
   }
-  const server: StopResult["server"] = me ? await retryLeave(me.device, everywhere) : "not-needed";
+  // An unreadable record may still belong to a household: that is never reported as nothing to change.
+  const server: StopResult["server"] = me ? await retryLeave(me.device, everywhere) : unreadable ? "unknown" : "not-needed";
   return { local, server, plan, everywhere, device: me?.device };
 }
 /** Ask the server to drop this browser (or all of this adult's browsers). Needs only the id and a sign-in. */
@@ -697,8 +721,8 @@ export async function retryLeave(device: string, everywhere: boolean): Promise<"
 }
 
 /** After losing every device: a signed-in adult rejoins on this browser with the printed recovery code. */
-export async function restoreWithCode(code: string, schema?: MemberSchema): Promise<void> {
-  const gen = stops; const hadPlan = !!schema && readLocal(schema) !== null;
+export async function restoreWithCode(code: string): Promise<void> {
+  const start = started();
   const found = await api<{ household: string; epoch: number; recovery: unknown; version: number; iv: string; ciphertext: string;
     active: { id: string; publicKey: string }[] }>({ action: "recovery" });
   const raw = await unwrapWithRecovery(found.recovery, code, found.household, found.epoch).catch(() => { throw new SyncProblem("wrong_code"); });
@@ -714,19 +738,19 @@ export async function restoreWithCode(code: string, schema?: MemberSchema): Prom
     if (roster.length > 12) throw new SyncProblem("household_full");
     const sealed = await sealRecord(key, contents(now.household, roster), { household: found.household, epoch: found.epoch, version: found.version + 1 });
     // Last check before anything leaves this browser (sharing stopped or the plan cleared meanwhile).
-    if (clearedSince(gen, schema, hadPlan)) throw new SyncProblem("cleared_here");
+    if (interrupted(start)) throw new SyncProblem("cleared_here");
     const result = await api<{ ok: boolean; version?: number }>({ action: "recover", household: found.household, device, publicKey: keys.publicKey,
       epoch: found.epoch, wrapped, base: found.version, ...sealed, proof });
     if (!result.ok) throw new SyncProblem("busy");
     me = { household: found.household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: found.epoch,
       version: result.version!, base: null, key, fp: await keyFingerprint(raw, found.household, found.epoch), viewer: null };
-    await saveEnrolment(me, gen, schema, hadPlan);
+    await saveEnrolment(me, start);
   } finally { forget(raw); }
   // If someone left since the last key change, change it now, before this browser does anything else.
   try {
     const state = await activeState(me);
     const now = await openContents(key, me.household, state);
     const rogue = rogueDevices(state, now.roster);
-    if (state.rotate || rogue.length) await rotate(me, state, key, now.household, now.roster, rogue, [], null, () => sharingStill(gen, me.device));
+    if (state.rotate || rogue.length) await rotate(me, state, key, now.household, now.roster, rogue, [], null, () => sharingStill(start.gen, me.device));
   } catch { /* The next sync rotates. */ }
 }

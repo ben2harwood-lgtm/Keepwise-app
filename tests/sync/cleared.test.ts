@@ -461,22 +461,115 @@ describe("a plan cleared while this browser shares", () => {
     updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored } }) as never);
     fetchSpy.mockImplementation(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
     const starting = startHousehold(schema, false);
-    // The other tab finds no sharing record yet, so it clears the plan as private.
+    // The other tab finds no sharing record yet, so it clears the plan as private (and marks the clear).
     updateMember(schema, (m) => (m.version === 2 ? { ...m, slices: {} } : m));
+    store.set("keepwise:sync-stop", "other-tab");
     await expect(starting).rejects.toThrow("cleared_here");
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(await loadDevice()).toBeUndefined();
   });
 
-  it("a plan cleared while a join request is out leaves the new record paused, never filled in", async () => {
+  it("a plan cleared in another tab while a join request is out keeps no keys and leaves the household", async () => {
     const { loadDevice, joinHousehold } = await import("../../lib/sync/client");
     const { updateMember } = await import("../../lib/member/browser");
     updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored } }) as never);
-    fetchSpy.mockImplementation(async () => {
+    const sent: string[] = [];
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const action = JSON.parse(init?.body ?? "{}").action; sent.push(action);
+      if (action === "leave") return new Response(JSON.stringify({ ok: true }), { status: 200 });
       updateMember(schema, (m) => (m.version === 2 ? { ...m, slices: {} } : m)); // cleared in another tab meanwhile
+      store.set("keepwise:sync-stop", "other-tab");
       return new Response(JSON.stringify({ household: "h1", device: "d9" }), { status: 200 });
     });
-    await expect(joinHousehold("t".repeat(43), schema)).rejects.toThrow("cleared_here");
-    expect((await loadDevice())?.cleared).toBe(true);
+    await expect(joinHousehold("t".repeat(43))).rejects.toThrow("cleared_here");
+    expect(await loadDevice()).toBeUndefined();
+    expect(sent).toEqual(["join", "leave"]);
+  });
+  it("an edit made before retrying after a lost answer keeps one copy of the person, with the edit", async () => {
+    const { contents, syncNow } = await import("../../lib/sync/client");
+    const { openRecord } = await import("../../lib/sync/crypto");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const [mine] = splitHousehold(addPerson(map, "child", "2026-12-09"));
+    const [theirs] = splitHousehold(addPerson(map, "older", "2026-12-09"));
+    const server = await putServer(key, { map: theirs, marks: empty }, device, keys.publicKey);
+    await putRecord(record({ key, base: { map: stored, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2 }));
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: mine } }) as never);
+    let lose = true;
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}");
+      if (body.action === "put") {
+        Object.assign(server, { version: server.version + 1, iv: body.iv, ct: body.ct });
+        if (lose) { lose = false; throw new Error("connection lost after the server took it"); }
+        return new Response(JSON.stringify({ ok: true, version: server.version }), { status: 200 });
+      }
+      return activeState({ iv: server.iv, ct: server.ct }, { version: server.version });
+    });
+    await expect(syncNow(schema)).rejects.toThrow("connection lost");
+    // Before the retry, the adult changes the child's devices.
+    updateMember(schema, (m) => (m.version === 2 ? { ...m, slices: { ...m.slices, [SLICE]: { ...(m.slices[SLICE] as typeof stored),
+      people: (m.slices[SLICE] as typeof stored).people.map((p) => (p.role === "child" ? { ...p, devices: ["iphone"] } : p)) } } } : m) as never);
+    await syncNow(schema);
+    const sent = await openRecord(key, { iv: server.iv, ct: server.ct }, { household: "h1", epoch: 1, version: server.version }) as { map?: typeof stored } | null;
+    expect(sent?.map).toBeDefined();
+    const member = readMember(schema);
+    for (const people of [(member.version === 2 ? (member.slices[SLICE] as typeof stored) : null)?.people, sent?.map?.people]) {
+      if (!people) continue;
+      const children = (people as typeof stored.people).filter((p) => p.role === "child");
+      expect(children).toHaveLength(1);
+      expect(children[0].devices).toEqual(["iphone"]);
+    }
+  });
+
+  it("a finished first download whose record update failed isn't written again over a later deferral", async () => {
+    const { contents, loadDevice, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const [theirs] = splitHousehold(addPerson(map, "child", "2026-12-09"));
+    const child = theirs.people.at(-1)!;
+    // The download was written here, then clearing `pending` failed; the adult then set the child's action aside.
+    await putRecord(record({ key, base: { map: theirs, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2,
+      pending: { from: null, to: { map: theirs, marks: empty }, replace: true } }));
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: theirs, "household-marks": { version: 1, marks: { [`checks:${child.id}`]: ">2026-12-16" } } } }) as never);
+    const sealed = await sealRecord(key, contents({ map: theirs, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}");
+      if (body.action === "put") return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
+      return activeState(sealed);
+    });
+    await syncNow(schema);
+    const member = readMember(schema);
+    const marks = member.version === 2 ? (member.slices["household-marks"] as { marks: Record<string, string> } | undefined)?.marks : undefined;
+    expect(marks?.[`checks:${child.id}`]).toBe(">2026-12-16");
+    expect((await loadDevice())?.pending ?? null).toBeNull();
+  });
+
+  it("a recovery that finishes after Stop sharing keeps no keys and leaves the household", async () => {
+    const { loadDevice, restoreWithCode, stopSharing } = await import("../../lib/sync/client");
+    const { wrapForRecovery, makeRecoveryCode } = await import("../../lib/sync/crypto");
+    const { contents } = await import("../../lib/sync/client");
+    const raw = makeHouseholdKey(); const key = await importHouseholdKey(raw);
+    const code = makeRecoveryCode();
+    const recovery = await wrapForRecovery(raw, code, "h1", 1);
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const sealed = await sealRecord(key, contents({ map: stored, marks: empty }, [{ d: crypto.randomUUID(), k: (await makeDeviceKeys()).publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    const sent: string[] = [];
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}"); sent.push(body.action);
+      if (body.action === "recovery") return new Response(JSON.stringify({ household: "h1", epoch: 1, recovery, version: 2, iv: sealed.iv, ciphertext: sealed.ct, active: [] }), { status: 200 });
+      if (body.action === "recover") {
+        // Stop is pressed while the recover request is out; it finds nothing stored yet.
+        await stopSharing(schema, false, false);
+        return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    });
+    await expect(restoreWithCode(code)).rejects.toThrow("cleared_here");
+    expect(await loadDevice()).toBeUndefined();
+    expect(sent.filter((a) => a === "leave")).toHaveLength(1);
   });
 });

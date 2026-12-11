@@ -72,4 +72,14 @@ describe("household merge: additions and shared things", () => {
     const remote = markDone(withRouter, "codeword", 1, today);
     expect(mergeHousehold(pack(withRouter), pack(local), pack(remote)).value.map.shared).toEqual([]);
   });
+  it("two people added with identical answers on two browsers stay two people", async () => {
+    const { addPerson, splitHousehold, startMap } = await import("../../lib/household/state");
+    const start = startMap({ adults: ["partner"], children: [], older: [] }, "2026-12-09");
+    const [base] = splitHousehold(start);
+    const [a] = splitHousehold(addPerson(start, "child", "2026-12-09"));
+    const [b] = splitHousehold(addPerson(start, "child", "2026-12-09"));
+    const empty = { version: 1 as const, marks: {} };
+    const { value } = mergeHousehold({ map: base, marks: empty }, { map: a, marks: empty }, { map: b, marks: empty });
+    expect(value.map.people.filter((p) => p.role === "child")).toHaveLength(2);
+  });
 });

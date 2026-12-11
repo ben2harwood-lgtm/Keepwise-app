@@ -58,6 +58,16 @@ function renumber(value: SyncedHousehold, from: string, to: string): SyncedHouse
 }
 
 /**
+ * Whether two copies with the same id, both missing from the base, are one person: by their tags when both have
+ * one (an edited copy is still the same person; two people added with identical answers are not), otherwise only
+ * when every field matches.
+ */
+function samePerson(a: StoredMap["people"][number], b: StoredMap["people"][number]): boolean {
+  if (a.k !== undefined && b.k !== undefined) return a.k === b.k;
+  return same(a, b);
+}
+
+/**
  * Two adults who each add someone from the same base both get the first free id (lib/household/state.ts
  * nextPersonId). Those are different people: this browser's addition moves to a fresh id first.
  */
@@ -69,7 +79,7 @@ function separateAdditions(base: SyncedHousehold, local: SyncedHousehold, remote
   const renames: Array<[string, string]> = [];
   for (const person of local.map.people) {
     const other = theirs.get(person.id);
-    if (inBase.has(person.id) || !other || same(other, person)) continue;
+    if (inBase.has(person.id) || !other || samePerson(other, person)) continue;
     let n = 1;
     while (taken.has(`p${n}`)) n += 1;
     const to = `p${n}`; taken.add(to);
@@ -97,7 +107,11 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
   for (const id of new Set([...rp.keys(), ...lp.keys()])) {
     const inBase = bp.has(id);
     if (inBase && (!lp.has(id) || !rp.has(id))) continue;
-    const merged = three(bp.get(id), lp.get(id), rp.get(id));
+    // The same tagged person on both sides but not in the base: the base here lagged (a write finished after the
+    // last base was stored), so this browser's copy holds the newest edits it knows; keep it.
+    const l = lp.get(id); const r = rp.get(id);
+    if (!inBase && l && r && l.k !== undefined && l.k === r.k) { people.push(l); continue; }
+    const merged = three(bp.get(id), l, r);
     if (merged.clash) notices.add("person-kept-theirs");
     if (merged.value) people.push(merged.value);
   }
