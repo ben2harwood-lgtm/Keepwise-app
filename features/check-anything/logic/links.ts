@@ -40,10 +40,11 @@ export interface LinkResult {
   brand: string | null;
 }
 
-const LABEL = String.raw`[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?`;
+// Combining marks ("a\u0301") belong to the label they sit in, so a host can't end early at an official-looking part.
+const LABEL = String.raw`[\p{L}\p{N}](?:[\p{L}\p{M}\p{N}-]{0,61}[\p{L}\p{M}\p{N}])?`;
 const DOT = "[.。．｡]";
 // Hosts may use international letters and the full-width dots browsers treat as ".", so read them whole.
-const LINK = new RegExp(String.raw`(?<![\p{L}\p{N}@._-])(?:https?:\/\/[^\s<>"'()]+|www${DOT}[^\s<>"'()]+|\d{1,3}(?:\.\d{1,3}){3}(?::\d{1,5})?[/?#][^\s<>"'()]*|(?:${LABEL}${DOT})+(?:\p{L}{2,24}|xn--[a-z0-9-]{2,59})(?::\d{1,5})?(?:[/?#][^\s<>"'()]*)?)`, "giu");
+const LINK = new RegExp(String.raw`(?<![\p{L}\p{M}\p{N}@._-])(?:https?:\/\/[^\s<>"'()]+|www${DOT}[^\s<>"'()]+|\d{1,3}(?:\.\d{1,3}){3}(?::\d{1,5})?[/?#][^\s<>"'()]*|(?:${LABEL}${DOT})+(?:\p{L}{2,24}|xn--[a-z0-9-]{2,59})(?::\d{1,5})?(?:[/?#][^\s<>"'()]*)?)`, "giu");
 // Common words that look like domains in ordinary prose ("e.g", "i.e") are excluded by requiring a known shape.
 const TRAILING = /^[.,!?;:'"\])]$/u;
 const FILE_LIKE = /\.(?:jpe?g|png|gif|pdf|docx?|xlsx?|txt|zip|mp[34]|mov|heic)$/i;
@@ -143,7 +144,7 @@ function trimProse(value: string): string {
 // "paypal.com@evil.example/login" or "paypal.com:443@evil.example": text before an @ posing as the host.
 const USER_INFO_TAIL = /^@[^\s<>"'()@]+?(?=[\s<>"'()]|$)/u;
 
-const HOST_BREAKER = /^[%\\\p{Cf}\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]$/u;
+const HOST_BREAKER = /^[%\\\p{Cf}\p{M}\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]$/u;
 
 export function findLinks(text: string): { start: number; end: number; text: string }[] & { truncated?: boolean } {
   const found: { start: number; end: number; text: string }[] & { truncated?: boolean } = [];
@@ -195,7 +196,7 @@ export function checkLink(address: string, messageText = ""): LinkResult | null 
   // Browsers ignore some invisible characters and read "\" as "/" in web addresses, so a link can hide behind
   // them. Read the address as a browser would, and say that it was disguised.
   // A percent escape in the host part ("paypal.com%2eevil.example") hides where the address really goes.
-  const hidden = /^(?:https?:\/\/)?[^/?#]*%/i.test(address) || /[\p{Cf}\\]/u.test(address) || /[\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]/u.test(address);
+  const hidden = /^(?:https?:\/\/)?[^/?#]*[%\p{M}]/iu.test(address) || /[\p{Cf}\\]/u.test(address) || /[\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]/u.test(address);
   const cleaned = address.replace(/[\p{Cf}\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]/gu, "").replace(/\\/g, "/");
   const explicit = /^https?:\/\//i.test(cleaned);
   // Read scheme-free text as a browser would after "https://", so "host:port@other" is not mistaken for a scheme.

@@ -103,3 +103,17 @@ describe("Check anything: links", () => {
     expect(result?.level).not.toBe("official");
   });
 });
+
+describe("links: combining marks (Codex review of 3d7318a)", () => {
+  it("reads the whole host and never certifies the official-looking part", async () => {
+    const { checkLinksInText } = await import("../../features/check-anything/logic/links");
+    for (const text of ["Log in at paypal.coḿ.evil.example now", "Log in at payṕal.com now", "https://paypal.coḿ.evil.example/login"]) {
+      const { links } = checkLinksInText(text);
+      expect(links.length, text).toBeGreaterThan(0);
+      for (const link of links) {
+        expect(link.findings, text).not.toContain("official");
+        expect(link.level, text).toBe("warning");
+      }
+    }
+  });
+});
