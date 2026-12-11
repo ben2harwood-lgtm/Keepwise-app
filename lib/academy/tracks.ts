@@ -416,7 +416,7 @@ const AGES_15_16: Activity[] = [{
   talk: ["What surprised you?", "What would you like your online self to say?"],
 }, {
   id: "two-step", title: "Two-step and passwords", pillar: "setup", minutes: 15,
-  summary: "A different password for each account, and two-step sign-in, make an account much harder to take. A password manager makes it easy.",
+  summary: "Passkeys where an app offers them, otherwise a different password for each account plus two-step sign-in, make an account much harder to take.",
   practice: [
     { kind: "read", title: "One password everywhere?", body: [
       "If you use the same password everywhere, one leak opens every account.",
@@ -427,7 +427,7 @@ const AGES_15_16: Activity[] = [{
       no("Ignore it, you never use that site", "The leaked password still opens your email."),
     ] },
     { kind: "choice", title: "Choosing a password", options: [
-      ok("Three random words, like “cactus-lantern-river”", "Yes. Long and memorable."),
+      ok("A passkey if the app offers one, or a long password saved in a password manager", "Yes. The NCSC says passkeys first; a password manager makes long passwords easy."),
       no("Your name and birth year", "Easy to guess from your profile."),
     ] },
     { kind: "say", title: "Explain it", prompt: "Teen, explain two-step sign-in to the adult in one sentence.", example: ["Example: “Even with my password, they’d need the code from my phone.”"] },
@@ -436,7 +436,7 @@ const AGES_15_16: Activity[] = [{
   mission: { title: "Lock down two accounts", steps: [
     "Turn on two-step sign-in for your email.",
     "Do the same for your main social app.",
-    "Try a password manager, such as the one built into the phone.",
+    "Set up a passkey where an app offers one, or try a password manager, such as the one built into the phone.",
   ] },
   talk: ["Which accounts would you most hate to lose?", "Does anyone else know your passwords?"],
 }, {
@@ -548,7 +548,7 @@ const AGES_17_18: Activity[] = [{
       "Showing beats doing it for them. And never take their passwords.",
     ] },
     { kind: "choice", title: "His new online banking", lead: "Your grandad is setting up online banking and asks you to choose a password for him and write it in his diary.", options: [
-      ok("Help him choose three random words he’ll remember, and he types it", "Yes. His password, chosen with him, that you don’t keep."),
+      ok("Help him set up a passkey if the bank offers one, or choose a long password with him that he types himself", "Yes. His sign-in, chosen with him, that you don’t keep."),
       hmm("Choose it for him and keep a copy just in case", "Kind, but it means you hold the key to his money. Better that he knows it and you don’t."),
     ] },
     { kind: "choice", title: "Setting up his phone", lead: "He asks you to just do it all for him.", options: [
