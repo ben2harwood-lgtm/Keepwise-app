@@ -71,16 +71,26 @@ export default function EmergencyPage() {
                 Someone threatening to share a nude or intimate image unless paid.
               </p>
               <p>
+                <strong>
+                  If anyone is in immediate danger or someone is threatening
+                  violence, call 999 now.
+                </strong>{" "}
+                If there is no immediate danger, report the blackmail to police on
+                101 now. You can report the threat even if you have never seen the
+                image.
+              </p>
+              <p>
                 <strong>Stop all contact. Don&apos;t pay.</strong> Do not save,
                 screenshot, copy, download, forward, or ask a child to resend a
                 nude or sexual image of an under-18. Tell a trusted adult and
                 use the routes below.
               </p>
               <p>
-                Report to{" "}
-                <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a> ·
-                call 101, or 999 if at immediate risk. Paying tends to invite more
-                demands. It is not the child&apos;s fault.
+                For suspected online child sexual abuse or grooming, you can also
+                report to{" "}
+                <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>.
+                Paying tends to invite more demands. It is not the child&apos;s
+                fault.
               </p>
             </article>
 
@@ -156,6 +166,13 @@ export default function EmergencyPage() {
                 </strong>
               </p>
               <p>
+                If your child is thinking about hurting themselves or ending their
+                life and you can keep them from harm for now, stay with them and
+                seek urgent advice today from their GP, out-of-hours service or
+                mental health team. If you become unsure you can keep them from
+                harm, call 999.
+              </p>
+              <p>
                 <a href="https://www.childline.org.uk/">Childline</a> (under-19s):
                 0800 1111
               </p>
@@ -175,8 +192,10 @@ export default function EmergencyPage() {
               </p>
               <p>
                 If pupils are involved, tell the school&apos;s safeguarding or
-                child-protection lead today; escalate to your local authority
-                children&apos;s services if needed. Use CEOP for online sexual
+                child-protection lead today. If you need to report a
+                child-protection concern, contact local children&apos;s social
+                services. In Northern Ireland, contact the Gateway team at your
+                local Health and Social Care Trust. Use CEOP for online sexual
                 abuse or grooming.
               </p>
             </article>
@@ -193,7 +212,8 @@ export default function EmergencyPage() {
                 The NSPCC receives email at help@nspcc.org.uk from 11am to 4pm
                 every day. Email sent outside those hours will not be received. If
                 a child may be at risk and help can&apos;t wait, contact the police
-                or your local children&apos;s services.
+                or local children&apos;s social services (in Northern Ireland, the
+                Gateway team at your Health and Social Care Trust).
               </p>
             </article>
           </div>
