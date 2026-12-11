@@ -1,0 +1,331 @@
+import fs from "node:fs";
+import path from "node:path";
+import sourcesData from "../../content/research/sources.json";
+import changesData from "../../content/research/changes.json";
+import { LABELS } from "../trust/evidence";
+import { getRechecks, type Recheck } from "../trust/rechecks";
+
+/**
+ * Research library (/research): plain-English digests of selected studies, official advice, statistics and law.
+ * Design: docs/research/DESIGN.md (rev 2, after Astra's review of 11 Dec 2026).
+ *
+ * Three ideas keep it honest:
+ *  1. What a source IS (its kind) is separate from how sure anyone can be about a finding (certainty).
+ *  2. The unit of checking is one claim: every figure or finding shown is a claim in content/research/sources.json,
+ *     with who was counted, where, when, the denominator, the page, and who checked it against the original.
+ *  3. Review dates come from each shelf's window AND from known events (releases, votes, start dates).
+ */
+
+/** What a source is. Shown to readers as a plain description, never as a strength rating. */
+export type SourceKind =
+  | "research-review" | "study" | "official-advice" | "statistics" | "industry-figures" | "survey" | "charity-report" | "law";
+
+export const KIND_NAMES: Record<SourceKind, string> = {
+  "research-review": "Research review",
+  study: "Single study",
+  "official-advice": "Official advice",
+  statistics: "Official statistics",
+  "industry-figures": "Industry figures",
+  survey: "Survey",
+  "charity-report": "Charity report",
+  law: "Law or regulation",
+};
+
+/** How sure we can be about a research finding. Strong and Mixed reuse the trust centre's label names. */
+export type Certainty = "strong" | "mixed" | "limited";
+
+export const CERTAINTY: Record<Certainty, { name: string; meaning: string }> = {
+  strong: { name: LABELS.strong.name, meaning: "We're confident in this particular finding." },
+  mixed: { name: LABELS.mixed.name, meaning: "Relevant studies found different results, or only show a link, not cause and effect." },
+  limited: { name: "Limited evidence", meaning: "The research available can't answer this question reliably yet." },
+};
+
+export type LegalStatus = "proposed" | "laid" | "approved" | "in-force";
+
+export const LEGAL_STATUS: Record<LegalStatus, string> = {
+  proposed: "Proposed by the government",
+  laid: "Laid before Parliament, not yet approved",
+  approved: "Approved, not yet in force",
+  "in-force": "In force",
+};
+
+export type CheckResult = "matches" | "corrected" | "not-opened";
+
+export interface ClaimCheck {
+  /** "claude" drafts; "astra" is the second AI model. Neither is a person. */
+  by: "claude" | "astra";
+  on: string;
+  result: CheckResult;
+  note?: string;
+}
+
+export interface Claim {
+  id: string;
+  statement: string;
+  question: string;
+  population: string;
+  geography: string;
+  period: string;
+  denominator?: string;
+  unit?: string;
+  locator: string;
+  sourceVersion: string;
+  discrepancy?: string;
+  checks: ClaimCheck[];
+  /** Set only when Ben has checked this claim against the original himself. */
+  ben: { on: string; passage: string } | null;
+}
+
+export interface Source {
+  id: string;
+  title: string;
+  publisher: string;
+  published: string;
+  updated?: string;
+  url: string;
+  kind: SourceKind;
+  where: string;
+  method: string;
+  lastSearch?: string;
+  nextRelease?: string;
+  claims: Claim[];
+}
+
+export const SHELVES = [
+  { id: "scams-and-fraud", name: "Scams and fraud", windowDays: 90 },
+  { id: "children-and-screens", name: "Children, screens and social media", windowDays: 180 },
+  { id: "ai-in-family-life", name: "AI in family life", windowDays: 60 },
+  { id: "serious-harms", name: "Serious harms to children", windowDays: 90, held: true },
+  { id: "accounts-and-devices", name: "Accounts, devices and home security", windowDays: 180 },
+  { id: "older-relatives", name: "Older relatives online", windowDays: 180 },
+  { id: "parenting-approaches", name: "Parenting approaches", windowDays: 180 },
+  { id: "rules-and-law", name: "Rules and the law", windowDays: 90, fastUntil: { date: "2027-05-26", windowDays: 30 } },
+] as const;
+
+export type ShelfId = (typeof SHELVES)[number]["id"];
+
+/** Topics cleared for public pages before the safeguarding review (G2): the same four as /topics/online-harms. */
+export const G2_CLEARED = ["Cyberbullying", "Online challenges", "Livestreaming", "Doxxing"] as const;
+
+/**
+ * Words that open a held (G2) topic. No digest, link or change note may use them until the safeguarding review
+ * clears the topic; the tests enforce it.
+ */
+export const G2_HELD_TERMS = [
+  /sextort/i, /nudif/i, /\bnudes?\b/i, /self[\s-]?harm/i, /suicid/i, /eating disorder/i, /groom/i, /sexual/i,
+  /abuse imagery/i, /\bCSAM\b/i, /exploitation/i, /deepfake of/i,
+];
+
+export interface Part { text?: string; claims?: string[]; links?: { href: string; label: string }[] }
+
+export interface Answer {
+  heading: string;
+  /** A research conclusion carries a certainty; a fact about advice, statistics or law carries a kind instead. */
+  certainty?: Certainty;
+  kind?: SourceKind;
+  why: string;
+  text: string;
+  claims: string[];
+}
+
+export interface LegalItem {
+  measure: string;
+  status: LegalStatus;
+  territory: string;
+  affects: string;
+  date: string;
+  dateMeaning: string;
+  sourceId: string;
+}
+
+export interface Digest {
+  slug: string;
+  order: number;
+  shelf: ShelfId;
+  question: string;
+  appliesTo: string;
+  answers: Answer[];
+  uncertainty: string;
+  implication: string;
+  evidence: Part[];
+  differ?: Part;
+  official?: Part;
+  wedDo: { text: string; why: string };
+  changeMind?: string;
+  links: { href: string; label: string }[];
+  legal?: LegalItem[];
+  /** True when the digest backs advice in a published guide or evidence card: it then uses the 90-day window at most. */
+  underpinsGuides: boolean;
+  checkedOn: string;
+  events: { date: string; what: string; sourceId?: string }[];
+  watchEvents?: string[];
+  /** Set (YYYY-MM-DD) when a person has actually started rechecking. */
+  recheckStarted: string | null;
+  approval: { status: "draft" } | { status: "approved"; on: string; claimsCheckedByBen: boolean };
+}
+
+const DIGESTS = path.join(process.cwd(), "content", "research", "digests");
+
+export function getSources(): Source[] {
+  return (sourcesData as unknown as { sources: Source[] }).sources;
+}
+
+const sourceIndex = () => new Map(getSources().map((s) => [s.id, s]));
+const claimIndex = () => new Map(getSources().flatMap((s) => s.claims.map((c) => [c.id, { claim: c, source: s }] as const)));
+
+export function getSource(id: string): Source | undefined {
+  return sourceIndex().get(id);
+}
+
+export function getClaim(id: string): { claim: Claim; source: Source } | undefined {
+  return claimIndex().get(id);
+}
+
+let cache: Digest[] | null = null;
+
+export function getDigests(): Digest[] {
+  if (cache) return cache;
+  cache = fs.readdirSync(DIGESTS)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => JSON.parse(fs.readFileSync(path.join(DIGESTS, f), "utf8")) as Digest)
+    .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
+  return cache;
+}
+
+export function getDigest(slug: string): Digest | undefined {
+  return getDigests().find((d) => d.slug === slug);
+}
+
+export function getChanges(): { date: string; text: string }[] {
+  return (changesData as { changes: { date: string; text: string }[] }).changes;
+}
+
+/** Every claim id a digest shows, in order, without repeats. */
+export function digestClaimIds(d: Digest): string[] {
+  const ids = [
+    ...d.answers.flatMap((a) => a.claims),
+    ...d.evidence.flatMap((p) => p.claims ?? []),
+    ...(d.differ?.claims ?? []),
+    ...(d.official?.claims ?? []),
+  ];
+  return [...new Set(ids)];
+}
+
+/** Sources behind a digest: those of its claims, its legal items and its events. */
+export function digestSources(d: Digest): Source[] {
+  const ids = new Set<string>();
+  for (const c of digestClaimIds(d)) { const hit = getClaim(c); if (hit) ids.add(hit.source.id); }
+  for (const l of d.legal ?? []) ids.add(l.sourceId);
+  for (const e of d.events) if (e.sourceId) ids.add(e.sourceId);
+  const idx = sourceIndex();
+  return [...ids].map((i) => idx.get(i)).filter((s): s is Source => Boolean(s));
+}
+
+function addDays(day: string, n: number): string {
+  const t = new Date(`${day}T00:00:00Z`);
+  t.setUTCDate(t.getUTCDate() + n);
+  return t.toISOString().slice(0, 10);
+}
+
+/** The review window for a digest on a given day: the shelf's, shortened for the law shelf before its key date and capped at 90 days when it backs published advice. */
+export function windowFor(d: Pick<Digest, "shelf" | "underpinsGuides">, today: string): number {
+  const shelf = SHELVES.find((s) => s.id === d.shelf);
+  let days: number = shelf?.windowDays ?? 90;
+  if (shelf && "fastUntil" in shelf && today < shelf.fastUntil.date) days = shelf.fastUntil.windowDays;
+  if (d.underpinsGuides) days = Math.min(days, 90);
+  return days;
+}
+
+export type ReviewState = "checked" | "review-overdue" | "being-rechecked";
+
+export interface Review {
+  state: ReviewState;
+  reviewBy: string;
+  reason: string;
+  recheck?: Recheck;
+}
+
+/**
+ * Where a digest stands on `today`. Review by = the earlier of (checked on + window) and the next known event after
+ * it was checked. "Being rechecked" only when a person has started, or the source watcher flagged one of its sources.
+ */
+export function reviewFor(d: Digest, today: string, rechecks: Recheck[] = getRechecks()): Review {
+  const byWindow = addDays(d.checkedOn, windowFor(d, d.checkedOn));
+  const nextEvent = [...d.events.map((e) => e.date), ...digestSources(d).map((s) => s.nextRelease).filter((x): x is string => Boolean(x))]
+    .filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x) && x > d.checkedOn)
+    .sort()[0];
+  const reviewBy = nextEvent && nextEvent < byWindow ? addDays(nextEvent, 1) : byWindow;
+  const reason = nextEvent && nextEvent < byWindow ? "the day after the next known release or legal step" : `${windowFor(d, d.checkedOn)} days after we last checked`;
+  const urls = new Set(digestSources(d).map((s) => s.url));
+  const recheck = rechecks.filter((r) => urls.has(r.url)).sort((a, b) => a.raisedOn.localeCompare(b.raisedOn))[0];
+  if (d.recheckStarted || recheck) return { state: "being-rechecked", reviewBy, reason, recheck };
+  if (today > reviewBy) return { state: "review-overdue", reviewBy, reason };
+  return { state: "checked", reviewBy, reason };
+}
+
+const DAY = /^\d{4}(-\d{2}(-\d{2})?)?$/;
+
+/** Problems with the library's data; the tests fail on any. */
+export function checkLibrary(digests = getDigests(), sources = getSources()): string[] {
+  const p: string[] = [];
+  const claimIds = new Set<string>();
+  const sourceIds = new Set<string>();
+  for (const s of sources) {
+    if (sourceIds.has(s.id)) p.push(`${s.id}: duplicate source id`);
+    sourceIds.add(s.id);
+    if (!/^https:\/\//.test(s.url)) p.push(`${s.id}: url must be https`);
+    if (!(s.kind in KIND_NAMES)) p.push(`${s.id}: unknown kind ${s.kind}`);
+    if (!DAY.test(s.published)) p.push(`${s.id}: published must be a date`);
+    for (const f of ["title", "publisher", "where", "method"] as const) if (!s[f] || s[f].trim().length < 2) p.push(`${s.id}: ${f} is required`);
+    if (s.kind === "industry-figures" && !/industry|bank/i.test(`${s.publisher} ${s.method}`)) p.push(`${s.id}: industry figures must say whose figures they are`);
+    for (const c of s.claims) {
+      if (claimIds.has(c.id)) p.push(`${c.id}: duplicate claim id`);
+      claimIds.add(c.id);
+      for (const f of ["statement", "question", "population", "geography", "period", "locator", "sourceVersion"] as const) {
+        if (!c[f] || c[f].trim().length < 2) p.push(`${c.id}: ${f} is required`);
+      }
+      if (!c.checks.length) p.push(`${c.id}: at least one check`);
+      if (!c.checks.some((k) => k.result !== "not-opened")) p.push(`${c.id}: nobody has opened the original`);
+      if (/\d\s?%|per cent/.test(c.statement) && !c.denominator) p.push(`${c.id}: a percentage needs its denominator recorded`);
+      if (c.ben && (!DAY.test(c.ben.on) || c.ben.passage.length < 10)) p.push(`${c.id}: Ben's check needs a date and the source passage`);
+    }
+  }
+  const slugs = new Set<string>();
+  for (const d of digests) {
+    const at = d.slug;
+    if (slugs.has(at)) p.push(`${at}: duplicate slug`);
+    slugs.add(at);
+    const shelf = SHELVES.find((s) => s.id === d.shelf);
+    if (!shelf) p.push(`${at}: unknown shelf`);
+    else if ("held" in shelf && shelf.held) p.push(`${at}: shelf ${shelf.id} is held for the safeguarding review (G2)`);
+    if (!d.answers.length) p.push(`${at}: needs a short answer`);
+    for (const a of d.answers) {
+      if (!a.certainty === !a.kind) p.push(`${at}: answer "${a.heading}" needs exactly one of certainty or kind`);
+      if (a.certainty && !(a.certainty in CERTAINTY)) p.push(`${at}: unknown certainty ${a.certainty}`);
+      if (!a.why || a.why.length < 10) p.push(`${at}: answer "${a.heading}" must say why`);
+    }
+    for (const id of digestClaimIds(d)) if (!claimIds.has(id)) p.push(`${at}: unknown claim ${id}`);
+    for (const l of d.legal ?? []) {
+      if (!(l.status in LEGAL_STATUS)) p.push(`${at}: unknown legal status ${l.status}`);
+      if (!sourceIds.has(l.sourceId)) p.push(`${at}: legal item cites unknown source ${l.sourceId}`);
+      if (!DAY.test(l.date)) p.push(`${at}: legal item needs a date`);
+    }
+    if (d.shelf === "rules-and-law" && !(d.legal ?? []).length) p.push(`${at}: law digests must list each measure's status`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.checkedOn)) p.push(`${at}: checkedOn must be YYYY-MM-DD`);
+    for (const e of d.events) if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date)) p.push(`${at}: event date must be YYYY-MM-DD`);
+    if (d.approval.status === "approved" && !DAY.test(d.approval.on)) p.push(`${at}: approval needs a date`);
+    const text = JSON.stringify(d);
+    for (const re of G2_HELD_TERMS) if (re.test(text)) p.push(`${at}: uses a topic held for the safeguarding review (${re})`);
+    if (/expert[\s-]reviewed|reviewed by experts/i.test(text)) p.push(`${at}: never say "expert reviewed"`);
+  }
+  for (const c of getChanges()) for (const re of G2_HELD_TERMS) if (re.test(c.text)) p.push(`change ${c.date}: uses a held topic`);
+  return p;
+}
+
+/** Plain words for how a claim was checked. Honest about what a second AI model can and can't do. */
+export function checkedLine(c: Claim): string {
+  if (c.ben) return `Ben checked this against the source on ${c.ben.on}.`;
+  const opened = c.checks.filter((k) => k.result !== "not-opened");
+  const models = opened.length > 1 ? "two AI models" : "one AI model";
+  return `Read against the original by ${models}; not yet checked by a person.`;
+}

@@ -1,0 +1,6 @@
+{
+  "$comment": "What changed in the research library, newest first. Each entry is a dated, public note. Corrections to published summaries also go in content/corrections/log.json (Team 10).",
+  "changes": [
+    { "date": "2026-12-11", "text": "Library drafted: eight big-question summaries from 31 sources. Not yet published." }
+  ]
+}

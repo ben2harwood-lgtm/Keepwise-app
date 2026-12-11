@@ -1,0 +1,31 @@
+{
+  "slug": "children-and-ai-chatbots",
+  "order": 4,
+  "shelf": "ai-in-family-life",
+  "question": "How are children using AI chatbots, and what do we know about the effects?",
+  "appliesTo": "Children aged 8 to 17 in the UK, with one Australian comparison.",
+  "answers": [
+    { "heading": "How many children use them, and for what?", "kind": "survey", "why": "Large UK surveys measure how common it is. They don't show what it causes.", "text": "Most children who use the internet have tried an AI chatbot recently, often for questions and schoolwork. A smaller group use AI for company.", "claims": ["ofcom-chatbot-use", "ofcom-chatbot-daily", "ofcom-ai-friend"] },
+    { "heading": "What are the long-term effects on children?", "certainty": "limited", "why": "These tools are too new for studies that follow children over years.", "text": "Nobody knows yet. Research so far describes use and worries, not long-term effects.", "claims": [] }
+  ],
+  "uncertainty": "We can't yet say how chatbot use affects learning, friendships or wellbeing over time.",
+  "implication": "Ask your child which AI tools they use and what for. A general assistant used for homework is a different product from a companion app designed for ongoing chat.",
+  "evidence": [
+    { "claims": ["ofcom-chatbot-use", "ofcom-chatbot-daily"] },
+    { "claims": ["ofcom-ai-friend", "ofcom-ai-image-test"] },
+    { "claims": ["esafety-assistant-companion"] },
+    { "claims": ["dfe-genai-standards"] }
+  ],
+  "official": { "text": "In England, AI tools sold to schools are expected to meet the Department for Education's product safety standards. There is no equivalent rating for apps used at home.", "claims": ["dfe-genai-standards"] },
+  "wedDo": { "text": "Treat AI answers as a first draft to check another way, and keep AI chat in shared spaces for younger children.", "why": "The surveys show children often trust AI content and struggle to spot it, and long-term effects are unknown." },
+  "changeMind": "Studies that follow children who use chatbots over time and measure learning or wellbeing.",
+  "links": [
+    { "href": "/trust/evidence/check-ai-answers-another-way", "label": "Why we advise: check AI answers another way" },
+    { "href": "/guides/ai-chatbots", "label": "Guide: AI chatbots" }
+  ],
+  "underpinsGuides": true,
+  "checkedOn": "2026-12-11",
+  "events": [],
+  "recheckStarted": null,
+  "approval": { "status": "draft" }
+}

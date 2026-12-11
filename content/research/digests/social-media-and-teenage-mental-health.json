@@ -1,0 +1,35 @@
+{
+  "slug": "social-media-and-teenage-mental-health",
+  "order": 1,
+  "shelf": "children-and-screens",
+  "question": "Does social media harm teenagers' mental health?",
+  "appliesTo": "Teenagers, mostly aged 11 to 17. Most studies are from outside the UK; the reviews are from the UK and Scotland.",
+  "answers": [
+    { "heading": "Is more time on social media linked with poorer mental health?", "certainty": "mixed", "why": "Across many studies the average link is small, and studies that follow young people over time find weaker links than one-off surveys.", "text": "On average, a little. Teenagers who spend more time on social media report slightly poorer mental health, but the link is small and other parts of their lives could explain some of it.", "claims": ["dsit-small-link", "scot-mixed", "scot-longitudinal"] },
+    { "heading": "Will cutting down improve my teenager's mental health?", "certainty": "limited", "why": "Only one small pilot trial has tested it, and it couldn't separate social media from the phone itself.", "text": "Nobody can say yet. The few tests so far are small and short, and any early changes didn't last.", "claims": ["dsit-no-trial-then", "sullivan-pilot-result"] }
+  ],
+  "uncertainty": "Whether social media causes poorer mental health, or whether struggling teenagers use it more, is still unknown. The UK review panel called our ability to tell \"poor\".",
+  "implication": "What your teenager sees and does online, and how they sleep and feel, tells you more than the number of minutes. If you're worried about their mood, talk to them and their GP rather than relying on a time limit alone.",
+  "evidence": [
+    { "claims": ["dsit-small-link", "dsit-review-quality", "dsit-cause-poor"] },
+    { "claims": ["scot-mixed", "scot-longitudinal", "scot-support"] },
+    { "claims": ["sullivan-pilot-result"] },
+    { "claims": ["hbsc-problematic-rise", "ofcom-harmful-recall", "ofcom-happy"] }
+  ],
+  "differ": {
+    "text": "Some researchers and campaigners argue that smartphones and social media are a main cause of a rise in teenage anxiety and depression. The UK and Scottish reviews found the research doesn't yet show that. Both sides agree that harmful content, sleep loss and pressure to stay online matter for some young people.",
+    "claims": ["dsit-cause-poor", "scot-mixed"]
+  },
+  "official": { "text": "There is no UK government time limit for teenagers' social media use. Separate rules on who can hold a social media account are going through Parliament: see our digest on the law.", "links": [{ "href": "/research/children-and-the-law-online", "label": "What's changing in the law for children online" }] },
+  "wedDo": { "text": "Focus on what they see and do, keep phones out of bedrooms at night, and keep talking. Use settings to support that, not instead of it.", "why": "The research is clearer about sleep, harmful content and support at home than about total time online." },
+  "changeMind": "A well-run trial showing that reducing social media alone improves mental health over months, or that it doesn't.",
+  "links": [
+    { "href": "/trust/evidence/what-they-do-matters-more-than-minutes", "label": "Why we advise: what they do matters more than minutes" },
+    { "href": "/trust/evidence/phones-out-of-bedrooms-at-night", "label": "Why we advise: phones out of bedrooms at night" }
+  ],
+  "underpinsGuides": true,
+  "checkedOn": "2026-12-11",
+  "events": [],
+  "recheckStarted": null,
+  "approval": { "status": "draft" }
+}

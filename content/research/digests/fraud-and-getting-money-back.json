@@ -1,0 +1,115 @@
+{
+  "slug": "fraud-and-getting-money-back",
+  "order": 5,
+  "shelf": "scams-and-fraud",
+  "question": "How common is fraud, and do people get their money back?",
+  "appliesTo": "Adults. The survey figures cover England and Wales; Scotland has its own survey, and bank figures and refund rules cover the UK.",
+  "answers": [
+    {
+      "heading": "How common is fraud?",
+      "kind": "statistics",
+      "why": "A national survey estimate. It counts incidents; it doesn't explain causes.",
+      "text": "Very common, and rising. Fraud is now one of the most common crimes people experience in England and Wales.",
+      "claims": [
+        "ons-fraud-total",
+        "ons-bank-fraud"
+      ]
+    },
+    {
+      "heading": "How much money is lost?",
+      "kind": "industry-figures",
+      "why": "Figures reported by UK Finance member banks and payment firms.",
+      "text": "Banks reported more than a billion pounds lost in 2025, and losses kept rising in the first half of 2026. Scams where people are tricked into paying are growing fastest.",
+      "claims": [
+        "ukf-total-2025",
+        "ukf-app-2025",
+        "ukf-h1-2026"
+      ]
+    },
+    {
+      "heading": "If I'm tricked into paying, will I get it back?",
+      "kind": "statistics",
+      "why": "Regulator data on money returned under the refund rules.",
+      "text": "Most of the money in eligible claims has been paid back since the refund rules began. That's a share of money, not a promise that every person gets a refund.",
+      "claims": [
+        "psr-value-returned",
+        "psr-caution-rejected"
+      ]
+    }
+  ],
+  "uncertainty": "The refund figure counts money, not people, and only eligible claims. It can't tell you your own chance of getting money back.",
+  "implication": "If you've paid a scammer, contact your bank straight away using the number on your card, and report it. Scams that start with a phone call or text are fewer than those that start online, but each one tends to cost more, so calling back on a number you already have is a strong habit.",
+  "evidence": [
+    {
+      "claims": [
+        "ons-fraud-total",
+        "ons-bank-fraud",
+        "ons-computer-misuse"
+      ]
+    },
+    {
+      "claims": [
+        "ukf-total-2025",
+        "ukf-app-2025",
+        "ukf-app-online",
+        "ukf-h1-2026"
+      ]
+    },
+    {
+      "claims": [
+        "psr-value-returned",
+        "psr-caution-rejected"
+      ]
+    },
+    {
+      "claims": [
+        "fraud-strategy-measures"
+      ]
+    }
+  ],
+  "official": {
+    "text": "The refund rules for bank transfer scams are set by the Payment Systems Regulator, which explains who can claim, the limits and the exceptions. Scotland's crime survey uses different definitions, so its figures sit alongside these rather than adding to them.",
+    "links": [
+      {
+        "href": "https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/",
+        "label": "PSR: refund protections for bank transfer scams"
+      },
+      {
+        "href": "https://www.gov.scot/publications/scottish-crime-and-justice-survey-2024-25-main-findings/pages/fraud-and-computer-misuse/",
+        "label": "Scottish Crime and Justice Survey: fraud"
+      }
+    ]
+  },
+  "wedDo": {
+    "text": "Stop when a message rushes you, hang up and call back on a number you already have, and call your bank at once if money has gone.",
+    "why": "Refunds depend on acting quickly, and scams that start by phone or text tend to cost more per case."
+  },
+  "changeMind": "Evidence that warnings or payment delays at banks cut real losses, which would change what we tell families to ask their bank for.",
+  "links": [
+    {
+      "href": "/first-hour",
+      "label": "The first hour after a scam"
+    },
+    {
+      "href": "/trust/evidence/call-back-on-a-number-you-know",
+      "label": "Why we advise: call back on a number you know"
+    },
+    {
+      "href": "/trust/evidence/stop-when-a-message-rushes-you",
+      "label": "Why we advise: stop when a message rushes you"
+    }
+  ],
+  "underpinsGuides": true,
+  "checkedOn": "2026-12-11",
+  "events": [
+    {
+      "date": "2027-01-28",
+      "what": "ONS releases crime figures for the year ending September 2026",
+      "sourceId": "ons-crime-june-2026"
+    }
+  ],
+  "recheckStarted": null,
+  "approval": {
+    "status": "draft"
+  }
+}

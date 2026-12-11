@@ -1,0 +1,151 @@
+{
+  "slug": "children-and-the-law-online",
+  "order": 8,
+  "shelf": "rules-and-law",
+  "question": "What's changing in the law for children online?",
+  "appliesTo": "Families across the UK. These rules put duties on the companies that run online services, not on parents or children.",
+  "answers": [
+    {
+      "heading": "What applies today?",
+      "kind": "law",
+      "why": "Ofcom's children's codes under the Online Safety Act, in force since July 2025, and the ICO's Children's code.",
+      "text": "Services likely to be used by children must already filter harmful content from children's feeds, use strong age checks on the riskiest services and make reporting easier.",
+      "claims": [
+        "codes-in-force",
+        "ico-code-dates"
+      ]
+    },
+    {
+      "heading": "Will under-16s be stopped from having social media accounts?",
+      "kind": "law",
+      "why": "Draft regulations laid before Parliament; not yet approved.",
+      "text": "It's proposed, not law yet. If Parliament approves the draft rules, covered services would have to stop under-16s from normally using an account from 26 May 2027.",
+      "claims": [
+        "u16-draft-status",
+        "u16-on-providers",
+        "u16-expected-services"
+      ]
+    }
+  ],
+  "uncertainty": "Parliament hasn't voted yet, Ofcom's guidance is still out for consultation, and the final list of services isn't due until May 2027.",
+  "implication": "Nothing changes for your family today. Keep using each app's own teen settings, and we'll update this page at each step: the vote, Ofcom's guidance, the list of services and the start date.",
+  "legal": [
+    {
+      "measure": "Ofcom's Protection of Children Codes",
+      "status": "in-force",
+      "territory": "UK",
+      "affects": "Online services likely to be used by children",
+      "date": "2025-07-25",
+      "dateMeaning": "Duties apply from",
+      "sourceId": "ofcom-protection-of-children-codes-2025"
+    },
+    {
+      "measure": "ICO Children's code (age appropriate design code)",
+      "status": "in-force",
+      "territory": "UK",
+      "affects": "Online services likely to be used by children that use their personal data",
+      "date": "2021-09-02",
+      "dateMeaning": "Transition year ended",
+      "sourceId": "ico-childrens-code"
+    },
+    {
+      "measure": "Minimum age of 16 for accounts on covered social media services",
+      "status": "laid",
+      "territory": "UK",
+      "affects": "Providers of covered social media services",
+      "date": "2027-05-26",
+      "dateMeaning": "Would apply from, if approved",
+      "sourceId": "draft-under-16-regulations-2027"
+    },
+    {
+      "measure": "Limits on stranger contact and livestreaming for under-16s; curfews and autoplay off by default for 16 and 17-year-olds",
+      "status": "proposed",
+      "territory": "UK",
+      "affects": "Services with these features",
+      "date": "2027-05",
+      "dateMeaning": "Government says regulations by",
+      "sourceId": "dsit-under-16-announcement-2026"
+    }
+  ],
+  "evidence": [
+    {
+      "claims": [
+        "codes-in-force",
+        "ico-code-dates"
+      ]
+    },
+    {
+      "claims": [
+        "u16-draft-status",
+        "u16-on-providers",
+        "u16-expected-services",
+        "u16-further-measures"
+      ]
+    }
+  ],
+  "official": {
+    "text": "Ofcom has published draft guidance for services on the new age duties and is asking for comments until 27 January 2027.",
+    "links": [
+      {
+        "href": "https://www.ofcom.org.uk/online-safety/protecting-children/consultation-guidance-for-social-media-services-on-new-duties-to-raise-the-user-age-to-16",
+        "label": "Ofcom consultation on the age-16 duties"
+      }
+    ]
+  },
+  "wedDo": {
+    "text": "Keep setting up teen accounts and family tools on the apps your child uses now, and talk with them early about what might change in 2027.",
+    "why": "The proposed rules aren't law yet, and children who already use these apps will need help with the change if it comes."
+  },
+  "links": [
+    {
+      "href": "/guides/instagram-teen-accounts",
+      "label": "Guide: Instagram teen accounts"
+    },
+    {
+      "href": "/guides/tiktok-family-pairing",
+      "label": "Guide: TikTok family pairing"
+    },
+    {
+      "href": "/guides/snapchat-family-center",
+      "label": "Guide: Snapchat Family Center"
+    },
+    {
+      "href": "/guides/youtube-settings",
+      "label": "Guide: YouTube settings"
+    }
+  ],
+  "underpinsGuides": false,
+  "checkedOn": "2026-12-11",
+  "events": [
+    {
+      "date": "2027-01-27",
+      "what": "Ofcom's consultation on the age-16 guidance closes",
+      "sourceId": "ofcom-under-16-consultation-2026"
+    },
+    {
+      "date": "2027-04-29",
+      "what": "Covered services must tell Ofcom they're in scope (if approved)",
+      "sourceId": "dsit-under-16-announcement-2026"
+    },
+    {
+      "date": "2027-05-07",
+      "what": "Ofcom publishes its list of large covered services (if approved)",
+      "sourceId": "dsit-under-16-announcement-2026"
+    },
+    {
+      "date": "2027-05-26",
+      "what": "Account age duties would start (if approved)",
+      "sourceId": "dsit-under-16-announcement-2026"
+    }
+  ],
+  "watchEvents": [
+    "A vote in either House of Parliament",
+    "The regulations being made",
+    "Ofcom's final guidance",
+    "Ofcom's list of services"
+  ],
+  "recheckStarted": null,
+  "approval": {
+    "status": "draft"
+  }
+}
