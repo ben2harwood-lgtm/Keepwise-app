@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createHmac } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { POST } from "../app/api/billing/webhook/route";
-import { nativeCheckoutSession, stripeConfig, checkoutContext, foundingCoupon } from "../lib/billing/fulfilment";
+import { nativeCheckoutSession, stripeConfig, checkoutContext, foundingCoupon, renewalSummary } from "../lib/billing/fulfilment";
 import type { CheckoutIntent } from "../lib/checkout";
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 import { getDb } from "../lib/db";
@@ -109,7 +109,9 @@ describe("KW-S2 founding subscription checkout", () => {
     expect(Object.fromEntries(create.body)).toEqual({ mode: "subscription", client_reference_id: INTENT_ID,
       "line_items[0][price]": "price_year", "line_items[0][quantity]": "1", "discounts[0][coupon]": "founding-first-year",
       "allowed_payment_method_types[0]": "card",
-      success_url: "https://keepwise.test/library?checkout=returned", cancel_url: "https://keepwise.test/checkout/system" });
+      success_url: "https://keepwise.test/library?checkout=returned", cancel_url: "https://keepwise.test/checkout/system",
+      // Astra round 3: the renewal summary on Stripe's own page, fixed from the checkout's creation.
+      "custom_text[submit][message]": renewalSummary(new Date(f.intent.createdAt)) });
   });
   it.each([
     ["a one-off price", (f: ReturnType<typeof fixture>) => Object.assign(f.price, { type: "one_time", recurring: null })],

@@ -1,6 +1,6 @@
 import { sameOriginPost, readAuthForm, AUTH_HEADERS, appOrigin } from "../../../../lib/auth/policy";
 import { getAdultSession } from "../../../../lib/auth/session";
-import { isCheckoutTier, prepareCheckout, databaseCheckoutIo, liveCheckoutAllowed, START_NOW_FIELD } from "../../../../lib/checkout";
+import { isCheckoutTier, prepareCheckout, databaseCheckoutIo, liveCheckoutAllowed, START_NOW_FIELD, START_NOW_VERSIONS, startNowWording, checkoutOpenNow } from "../../../../lib/checkout";
 import { getDb } from "../../../../lib/db";
 import { canSell } from "../../../../lib/legal";
 import { stripeConfig, stripePriceId, nativeCheckoutSession, nativeTerminalUnpaid, checkoutContext } from "../../../../lib/billing/fulfilment";
@@ -29,11 +29,16 @@ export async function POST(request: Request): Promise<Response> {
     // Live payments wait for subscription billing: the offer promises renewal and cancel (lib/checkout.ts).
     if (!liveCheckoutAllowed(config.mode)) return refused(back);
     // The buyer's express request to start inside the cancellation period (CCR 2013 reg 36): no tick, no checkout.
-    if (form.get(START_NOW_FIELD) !== "yes") return refused(`/checkout/${tier}?refused=start`);
+    // The box posts the version of the words it showed; words from before a change send the buyer back to read the new
+    // ones, and the last minutes before the contract rules change refuse (lib/checkout.ts checkoutOpenNow).
+    const ticked = form.get(START_NOW_FIELD) ?? "";
+    const now = new Date();
+    if (!Object.prototype.hasOwnProperty.call(START_NOW_VERSIONS, ticked)) return refused(`/checkout/${tier}?refused=start`);
+    if (ticked !== startNowWording(now).version || !checkoutOpenNow(now)) return refused(`/checkout/${tier}?refused=changed`);
     let destination: string;
     try {
       destination = await prepareCheckout(tier, databaseCheckoutIo(db, session.user,
-        nativeCheckoutSession(config, origin), priceId, nativeTerminalUnpaid(config, origin), checkoutContext(config, origin)));
+        nativeCheckoutSession(config, origin), priceId, nativeTerminalUnpaid(config, origin), checkoutContext(config, origin)), ticked, now);
     } catch { return refused(back); }
     return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: destination } });
   } catch {

@@ -46,6 +46,31 @@ async function stripeSession(id, key) {
   return session;
 }
 
+/**
+ * The payment behind a completed checkout. A one-off (payment-mode) session names its PaymentIntent; a founding
+ * subscription session has none (payment_intent is null) and is paid through the subscription's first invoice, so the
+ * PaymentIntent is read from that invoice's payments (Stripe API 2026-10-28: invoice_payments). Read-only lookups.
+ */
+async function sessionPayment(session, key) {
+  if (session.mode !== "subscription") return session.payment_intent;
+  requireTest(session.payment_intent === null && typeof session.subscription === "string" && /^sub_[A-Za-z0-9]+$/.test(session.subscription),
+    "Stripe did not confirm a subscription checkout");
+  const get = async path => {
+    const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+      headers: { Authorization: `Bearer ${key}`, "Stripe-Version": STRIPE_API_VERSION }, redirect: "error", signal: AbortSignal.timeout(30000),
+    });
+    check(response.ok, "Stripe subscription payment lookup failed");
+    return response.json();
+  };
+  const subscription = await get(`subscriptions/${session.subscription}`);
+  requireTest(subscription?.object === "subscription" && subscription.livemode === false && typeof subscription.latest_invoice === "string" &&
+    /^in_[A-Za-z0-9]+$/.test(subscription.latest_invoice), "Stripe subscription is not confirmed test mode");
+  const payments = await get(`invoice_payments?invoice=${subscription.latest_invoice}&limit=2`);
+  const paidOnes = Array.isArray(payments?.data) ? payments.data.filter(p => p?.status === "paid") : [];
+  requireTest(paidOnes.length === 1 && paidOnes[0].payment?.type === "payment_intent", "Stripe did not confirm one paid first invoice");
+  return paidOnes[0].payment.payment_intent;
+}
+
 function matchesFullRefund(refund, paid) {
   return refund?.object === "refund" && typeof refund.id === "string" && /^re_[A-Za-z0-9]+$/.test(refund.id) &&
     (refund.livemode === undefined || refund.livemode === false) &&
@@ -187,7 +212,8 @@ async function run(settings, authOnly) {
     await page.waitForURL(url => url.origin === settings.appUrl && url.pathname === "/library" && url.searchParams.get("checkout") === "returned",
       { timeout: 30000 });
     await pollMemberHome(page, settings.appUrl, true);
-    const paid = await stripeSession(sessionId, settings.key);
+    const completed = await stripeSession(sessionId, settings.key);
+    const paid = { ...completed, payment_intent: completed.status === "complete" && completed.payment_status === "paid" ? await sessionPayment(completed, settings.key) : completed.payment_intent };
     requireTest(paid.status === "complete" && paid.payment_status === "paid" &&
       typeof paid.payment_intent === "string" && /^pi_[A-Za-z0-9]+$/.test(paid.payment_intent) &&
       typeof paid.client_reference_id === "string" && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(paid.client_reference_id) &&

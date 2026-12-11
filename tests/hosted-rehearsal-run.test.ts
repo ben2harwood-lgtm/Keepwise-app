@@ -27,6 +27,7 @@ type Fixture = {
   noRefundedGate?: boolean;
   embeddedPayment?: boolean;
   changeSessionBeforeSubmit?: boolean;
+  subscription?: boolean;
 };
 
 type PaymentLocator = {
@@ -150,8 +151,17 @@ function setup(options: Fixture = {}) {
     if (url.origin !== "https://api.stripe.com") throw Error("unexpected fixture network target");
     if (url.pathname === `/v1/checkout/sessions/${session}`) {
       return Response.json({ id: session, object: "checkout.session", livemode: false, status: paid ? "complete" : "open",
-        payment_status: paid && !options.noPaidSession ? "paid" : "unpaid", payment_intent: paid ? payment : null,
+        payment_status: paid && !options.noPaidSession ? "paid" : "unpaid",
+        ...(options.subscription ? { mode: "subscription", payment_intent: null, subscription: paid ? "sub_Fixture" : null }
+          : { mode: "payment", payment_intent: paid ? payment : null }),
         amount_total: 7900, currency: "gbp", client_reference_id: intent });
+    }
+    // A founding subscription is paid through its first invoice (Astra round 3: no session-level payment_intent).
+    if (options.subscription && url.pathname === "/v1/subscriptions/sub_Fixture") {
+      return Response.json({ id: "sub_Fixture", object: "subscription", livemode: false, latest_invoice: "in_Fixture" });
+    }
+    if (options.subscription && url.pathname === "/v1/invoice_payments" && url.searchParams.get("invoice") === "in_Fixture") {
+      return Response.json({ object: "list", data: [{ object: "invoice_payment", status: "paid", payment: { type: "payment_intent", payment_intent: payment } }] });
     }
     if (url.pathname === "/v1/refunds" && optionsInit?.method === "POST") refunded = true;
     else if (url.pathname !== "/v1/refunds/re_Fixture") throw Error("unexpected fixture request");
@@ -198,6 +208,14 @@ describe("hosted runner payment evidence", () => {
     expect(log).toHaveBeenCalledWith("Summary: 4 pass, 0 fail, 1 skip");
   });
 
+  it("proves a founding subscription checkout through its first invoice's payment", async () => {
+    const { fetcher, log } = setup({ subscription: true });
+    await runRehearsal();
+    expect(fetcher.mock.calls.some(([target]) => String(target).includes("/v1/invoice_payments?invoice=in_Fixture"))).toBe(true);
+    const refund = fetcher.mock.calls.find(([, request]) => request?.method === "POST")!;
+    expect(String(refund[1]?.body)).toBe(`payment_intent=${"pi_Fixture"}`);
+    expect(log).toHaveBeenCalledWith("Summary: 4 pass, 0 fail, 1 skip");
+  });
   it("refuses to submit the embedded form if the checkout session changes", async () => {
     const { log, submit } = setup({ embeddedPayment: true, changeSessionBeforeSubmit: true });
     await runRehearsal();

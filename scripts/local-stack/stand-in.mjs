@@ -13,6 +13,7 @@ import { KEYS } from "./config.mjs";
 import { createHmac, randomBytes, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
 import { writeFile, readFile } from "node:fs/promises";
 import { madeUpEvent, eventDigest, madeUpSessionId } from "./made-up-event.mjs";
+import { refundDayEnds } from "../../lib/billing/uk-days.mjs";
 import path from "node:path";
 
 const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs"];
@@ -302,8 +303,10 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
     if (action === "status") return { status: 200, body: { status: intent.refunded ? "confirmed" : pending ? "pending" : "none" } };
     if (action === "refund" || action === "refund-confirm") {
       if (intent.refunded) return { status: 200, body: { status: "confirmed" } };
+      // The account's rule (lib/billing/subscription.ts commercialRefundEnds): to the end of the 14th UK day after
+      // the payment day, or of the next working day.
       const paid = new Date(intent.paid_at).valueOf();
-      if (!intent.paid_at || !Number.isFinite(paid) || paid > now() || (!pending && now() > paid + 14 * 86400000)) {
+      if (!intent.paid_at || !Number.isFinite(paid) || paid > now() || (!pending && now() >= refundDayEnds(new Date(paid)).getTime())) {
         throw new Reply(409, { message: "Outside refund window" });
       }
       if (action === "refund-confirm" && !pending) throw new Reply(409, { message: "No pending refund" });
