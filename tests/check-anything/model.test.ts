@@ -16,8 +16,57 @@ describe("scoring model scaffold", () => {
     expect([...a.keys()].sort()).toEqual([...b.keys()].sort());
   });
   it("scores with a logistic over the weights", () => {
-    const model: ScamModel = { version: "t", trainedOn: "t", weights: { bias: 0, "cue:asks-for-code:warning": 3 }, thresholds: { warn: 0.5, soft: 0.25 } };
+    const model: ScamModel = { version: "t", trainedOn: "t", weights: { bias: 0, "cue:asks-for-code:warning": 3 }, thresholds: { none: 0.95, strict: 0.9, warn: 0.5, soft: 0.25 } };
     expect(scoreFeatures(model, new Map([["bias", 1]]))).toBeCloseTo(0.5);
     expect(scoreFeatures(model, new Map([["bias", 1], ["cue:asks-for-code:warning", 1]]))).toBeGreaterThan(0.9);
+  });
+});
+
+import { readFileSync } from "node:fs";
+import { checkText } from "../../features/check-anything/logic/check";
+import { checkModel, checkRelease } from "../../features/check-anything/release";
+import { scamModel } from "../../features/check-anything/model/weights.generated";
+
+const run = (text: string, model: ScamModel | undefined = checkModel, extra = {}) =>
+  checkText(text, checkRelease, { today: "2026-12-11", mode: "preview", reader: false, model, ...extra });
+
+describe("the shipped scoring model", () => {
+  it("is trained only on training-only sets, with ordered thresholds", () => {
+    expect(checkModel).toBe(scamModel);
+    expect(scamModel.trainedOn).toMatch(/training-only/);
+    expect(Object.keys(scamModel.weights).length).toBeGreaterThan(100);
+    const t = scamModel.thresholds;
+    expect(t.none).toBeGreaterThanOrEqual(t.strict);
+    expect(t.strict).toBeGreaterThanOrEqual(t.warn);
+    expect(t.warn).toBeGreaterThanOrEqual(t.soft);
+    for (const line of readFileSync("evaluation/check-anything/model/corpus/astra-training-v1.jsonl", "utf8").split("\n").filter(Boolean)) {
+      expect(JSON.parse(line).split).toBe("training-only");
+    }
+  });
+
+  const always: ScamModel = { version: "t", trainedOn: "t", weights: { bias: 50 }, thresholds: { none: 0.9, strict: 0.9, warn: 0.9, soft: 0.5 } };
+  const never: ScamModel = { version: "t", trainedOn: "t", weights: { bias: -50 }, thresholds: { none: 0.9, strict: 0.9, warn: 0.9, soft: 0.5 } };
+
+  it("only ever raises a verdict", () => {
+    const scam = "Hi Mum, I've lost my phone. Can you send £300 to this new account today? Don't call, I can't talk.";
+    expect(run(scam, undefined).verdict).toBe("check-first");
+    expect(run(scam, never).verdict).toBe("check-first");
+    expect(run("See you at 6 for tea", never).verdict).toBe("nothing-matched");
+    const raised = run("Lovely weather for the barbecue tomorrow", always);
+    expect(raised.verdict).toBe("check-first");
+    expect(raised.signals.map((s) => s.id)).toContain("reads-like-scam");
+  });
+
+  it("never overrules a deliberate calm rule with a warning", () => {
+    for (const text of [
+      "Mum, can you send me the Netflix password?",
+      "I'm sending the £20 by tonight, Mum",
+      "Your bank will never ask you to move money to a safe account. If someone does, hang up and call 159.",
+    ]) expect(run(text, always).verdict, text).not.toBe("check-first");
+  });
+
+  it("is not used on text the engine couldn't read, or to clear a cut-short share", () => {
+    expect(run("Привет, как дела? Позвони мне завтра.", always).verdict).toBe("could-not-check");
+    expect(run("See you at 6 for tea", never, { partOfMessage: true }).verdict).toBe("could-not-check");
   });
 });

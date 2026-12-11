@@ -6,11 +6,11 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { checkText } from "../../features/check-anything/logic/check";
-import { checkRelease } from "../../features/check-anything/release";
+import { checkModel, checkRelease } from "../../features/check-anything/release";
 
 const dir = "evaluation/check-anything/";
 const all = process.argv.includes("--all");
-const verdict = (text: string, reader: boolean) => checkText(text, checkRelease, { today: "2026-12-07", mode: "preview", reader }).verdict;
+const verdict = (text: string, reader: boolean) => checkText(text, checkRelease, { today: "2026-12-07", mode: "preview", reader, model: checkModel }).verdict;
 const both = (text: string) => ({ reader: verdict(text, true), rules: verdict(text, false) });
 
 const gate = JSON.parse(readFileSync(`${dir}regression.json`, "utf8"));

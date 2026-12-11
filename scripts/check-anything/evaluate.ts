@@ -3,6 +3,7 @@
  * evaluation/check-anything/PASS-MARKS.md. Used by the independent runner on the sealed set, and by CI on the
  * public development set. Prints a report; exits 1 if any mark fails.
  *   npx vite-node scripts/check-anything/evaluate.ts <cases.json> [--today 2026-12-14] [--reader | --rules-only]
+ *     [--no-model | --model weights.json] (default: the shipped scoring model in release.ts)
  *   An incomplete run (unscored cases, unknown values, an empty expected category) exits 1. --partial lets a
  *   development set leave a category out; it never excuses unscored or unknown cases.
  */
@@ -10,7 +11,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { callVerdict, CALL_QUESTIONS, type Answer, type CallQuestionId } from "../../features/check-anything/logic/call";
 import { checkText } from "../../features/check-anything/logic/check";
-import { checkMode, checkReader, checkRelease } from "../../features/check-anything/release";
+import { checkMode, checkModel, checkReader, checkRelease } from "../../features/check-anything/release";
 import type { ScamModel } from "../../features/check-anything/model/score";
 
 export type Expected = "scam" | "check-first" | "looks-ok";
@@ -33,7 +34,7 @@ export const MARKS = {
   looksOkCheckFirst: 0.15, // M4
 } as const;
 
-export function verdictFor(item: Case, today: string, reader = checkReader, model?: ScamModel): string {
+export function verdictFor(item: Case, today: string, reader = checkReader, model: ScamModel | undefined = checkModel): string {
   if (item.format === "call") {
     const answers = item.answers ?? {};
     const full = Object.fromEntries(CALL_QUESTIONS.map(({ id }) => [id, answers[id] ?? "no"])) as Record<CallQuestionId, Answer>;
@@ -43,7 +44,7 @@ export function verdictFor(item: Case, today: string, reader = checkReader, mode
   return checkText(item.text ?? "", checkRelease, { today, mode: checkMode, reader, model }).verdict;
 }
 
-export function score(cases: Case[], today: string, reader = checkReader, model?: ScamModel) {
+export function score(cases: Case[], today: string, reader = checkReader, model: ScamModel | undefined = checkModel) {
   const rows = cases.map((item) => ({ ...item, verdict: verdictFor(item, today, reader, model) }));
   const run = rows.filter((row) => row.verdict !== "not-run");
   const of = (expected: Expected) => run.filter((row) => row.expected === expected);
@@ -101,7 +102,7 @@ if (casePath) {
   const file = JSON.parse(raw.toString("utf8")) as { cases: Case[] };
   const reader = args.includes("--reader") ? true : args.includes("--rules-only") ? false : checkReader;
   const modelPath = flagValue("--model");
-  const model = modelPath ? JSON.parse(readFileSync(modelPath, "utf8")) as ScamModel : undefined;
+  const model = args.includes("--no-model") ? undefined : modelPath ? JSON.parse(readFileSync(modelPath, "utf8")) as ScamModel : checkModel;
   const { result, pass, failures, notRun, rows, problems: issues } = score(file.cases, today, reader, model);
   const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
   console.log(`Case file sha256 ${createHash("sha256").update(raw).digest("hex")}`);

@@ -6,7 +6,7 @@ import { checkText, type CheckOutcome, type Verdict } from "@/features/check-any
 import { CALL_QUESTIONS, callVerdict, type Answer, type CallQuestionId } from "@/features/check-anything/logic/call";
 import type { LinkResult } from "@/features/check-anything/logic/links";
 import type { SignalId } from "@/features/check-anything/logic/signals";
-import { checkMode, checkReader, checkRelease } from "@/features/check-anything/release";
+import { checkMode, checkModel, checkReader, checkRelease } from "@/features/check-anything/release";
 import { readScreenshot, type ScreenshotRead } from "@/features/check-anything/ui/read-screenshot";
 import { clearShareMarker, SHARE_IMAGE_EVENT, shareImageKey, sharedImage } from "@/features/check-anything/ui/share-image";
 import { MAX_INPUT_CHARACTERS } from "@/features/request-check/logic/analyse";
@@ -261,7 +261,7 @@ export function CheckAnything() {
 
   function runCheck() {
     setOutcome(checkText(text.trim() ? text : "", checkRelease, {
-      today: today(), mode: checkMode, reader: checkReader, ...screenshotOption(mode, shot, shotEdited),
+      today: today(), mode: checkMode, reader: checkReader, model: checkModel, ...screenshotOption(mode, shot, shotEdited),
       ...(sharedCut && mode === "message" ? { partOfMessage: true } : {}),
     }));
   }
@@ -288,7 +288,7 @@ export function CheckAnything() {
     setText(words);
     setShot({ confidence: read.confidence });
     setEditorKey((key) => key + 1);
-    setOutcome(checkText(words, checkRelease, { today: today(), mode: checkMode, reader: checkReader, screenshot: { confidence: read.confidence } }));
+    setOutcome(checkText(words, checkRelease, { today: today(), mode: checkMode, reader: checkReader, model: checkModel, screenshot: { confidence: read.confidence } }));
   }
 
   const call = callVerdict(answers);

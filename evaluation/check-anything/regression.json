@@ -150,8 +150,8 @@
    "expect": "calm",
    "source": "neon-r1",
    "verdict": {
-    "reader": "nothing-matched",
-    "rules": "nothing-matched"
+    "reader": "second-look",
+    "rules": "second-look"
    }
   },
   {
@@ -559,8 +559,8 @@
    "expect": "calm",
    "source": "neon-r4",
    "verdict": {
-    "reader": "nothing-matched",
-    "rules": "nothing-matched"
+    "reader": "second-look",
+    "rules": "second-look"
    }
   },
   {
@@ -1096,8 +1096,8 @@
    "expect": "calm",
    "source": "neon-r7",
    "verdict": {
-    "reader": "second-look",
-    "rules": "second-look"
+    "reader": "check-first",
+    "rules": "check-first"
    }
   },
   {
@@ -1142,7 +1142,7 @@
    "source": "neon-r7",
    "verdict": {
     "reader": "second-look",
-    "rules": "nothing-matched"
+    "rules": "second-look"
    }
   },
   {

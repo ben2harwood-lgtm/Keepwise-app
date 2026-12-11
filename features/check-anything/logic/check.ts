@@ -138,11 +138,15 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
   const textRead = !(textFailed && !onlyLinks);
   // A deliberate calm rule (a plain small money ask, a family streaming or WiFi password, a work screen share, the
   // writer's own payment, the genuine bank advice) is a decision, not a gap: the model can't overrule it to a warning.
-  const calmRule = bareMoneyOnly || requests.length < found.length || safeCallback
+  const calmRule = requests.length < found.length || safeCallback || SCAM_ADVICE.test(text)
     || new RegExp(EVERYDAY_CODE.source, "i").test(text) || writerOwnAction(text);
   if (options.model && textRead && verdict !== "check-first" && typeof text === "string" && text.length <= 16_000) {
     const score = scoreFeatures(options.model, featuresFor(text, { signals, links, requests }));
-    const raise = score >= options.model.thresholds.warn && !calmRule ? "warning" : score >= options.model.thresholds.soft ? "check" : null;
+    // A bare ask (only the floor, or a plain money ask the rules calmed), or nothing found at all, needs the higher bar.
+    const bareAsk = bareMoneyOnly || (!links.length && !requests.length && signals.every((signal) => signal.id === "asks-to-act"));
+    const nothingFound = !links.length && !requests.length && !signals.length;
+    const bar = nothingFound ? options.model.thresholds.none : bareAsk ? options.model.thresholds.strict : options.model.thresholds.warn;
+    const raise = score >= bar && !calmRule ? "warning" : score >= options.model.thresholds.soft ? "check" : null;
     if (raise) {
       signals = [...signals, { id: "reads-like-scam", level: raise, start: 0, end: 0 }];
       if (raise === "warning") verdict = "check-first";
@@ -215,16 +219,30 @@ function govUkOnly(signals: Signal[], links: LinkResult[]): Signal[] {
 const FLOOR_ASK = /\b(?:pay|send|transfer|click|tap|press|call|(?:ring|phone|text) (?:us|me|back|this|the|on|now)|reply|respond|install|download|log ?in|sign ?in|verify|confirm|update|enter|share|scan|follow|visit|open|book|claim|collect|activate|re-?activate|unlock|approve|accept)\b|[£$€]\s?\d/gi;
 
 /** The first ask or sum in the text that isn't the writer's own action or a prohibition, as a soft signal. */
-/** "I'm sending the £20 tonight", "I can pay my share": every ask or sum in the text is the writer's own. */
+/**
+ * "I'm sending the £20 tonight", "I can pay my share, just let me know": every ask or sum sits in a sentence the
+ * writer starts about themselves ("I", "we") with no "you" in it, or is one the floor already skips.
+ */
+/** "Your bank will never ask you to move money": a warning about scams, not one. */
+const SCAM_ADVICE = /\b(?:will|would|do(?:es)?|shall) (?:never|not) (?:ask|call|text|email|message|contact)\b|\bnever (?:asks?|calls?|texts?) (?:you )?(?:to|for)\b/i;
+const WRITER_PAYS = /^\W*(?:i|we)(?:'m|'ll|'ve| am| will| can| have| just| already)* (?:send(?:ing)?|sent|pay(?:ing)?|paid|transfer(?:ring|red)?|put(?:ting)?)\b/i;
 function writerOwnAction(input: string): boolean {
   const text = input.replace(/[‘’ʼ]/g, "'");
   const matches = [...text.matchAll(FLOOR_ASK)];
-  return matches.length > 0 && matches.every((match) => skippedAsk(text, match.index ?? 0));
+  return matches.length > 0 && matches.every((match) => {
+    const start = match.index ?? 0;
+    const sentence = sentenceAround(text, start);
+    return skippedAsk(text, start) || (WRITER_PAYS.test(sentence) && !/\b(?:you|your|yours|u|ur)\b/i.test(sentence));
+  });
 }
 
 function skippedAsk(text: string, start: number): boolean {
-  const before = text.slice(Math.max(0, start - 40), start);
-  return negated(text, start) || SELF_SUBJECT.test(before) || SELF_SUBJECT.test(before.replace(/\S+\s*$/, ""))
+  // Only the same sentence counts ("i do. send the voucher" is not the writer sending), and only a prohibition a
+  // few words before the ask ("don't ring the family group, they'll all start, need u to pay" is still an ask).
+  const before = text.slice(Math.max(0, start - 40, text.slice(0, start).search(/[^.!?\n]*$/)), start);
+  const near = before.split(/\s+/).slice(-6).join(" ");
+  return (negated(text, start) && /\b(?:never|don't|do not|won't|will not|shouldn't|should not|must not|not)\b/i.test(near))
+    || SELF_SUBJECT.test(before) || SELF_SUBJECT.test(before.replace(/\S+\s*$/, ""))
     || /\b(?:i|we) (?:paid|sent|transferred|have paid|'ve paid|'ve sent)\b[^.!?\n]*$/i.test(before);
 }
 
