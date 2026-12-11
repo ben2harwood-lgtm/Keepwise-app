@@ -1,4 +1,5 @@
-import { pricing, gbp, gbpPence, offer, FOUNDING_ACCESS_START, dateWords, refundTimingLine } from "./pricing";
+import { pricing, gbp, gbpPence, offer } from "./pricing";
+import { foundingFirstRenewal } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ownEndsAt, type AccessUser } from "./access";
 import { membershipAccessDays, renewalOpen } from "./membership";
@@ -13,7 +14,7 @@ export function checkoutConfig(tier: CheckoutTier) {
     tier, label: tier === "system" ? "Household membership" : "Membership renewal",
     price: tier === "system" ? `${gbp(pricing.system)} for a year` : `${gbp(pricing.stayCurrentYear)}, one payment`,
     note: tier === "system"
-      ? `Founding membership for the whole household. Your first year runs from ${dateWords(FOUNDING_ACCESS_START)}, or from the day you pay if that is later. It then renews automatically at ${gbp(pricing.foundingRenewal)} a year unless you cancel. We email you before each renewal, and you can cancel any time from your account in one step.`
+      ? `Founding membership for the whole household. It starts the day you pay, and your first year runs for 365 days from then. It then renews automatically at ${gbp(pricing.foundingRenewal)} a year unless you cancel. We email you before each renewal, and you can cancel any time from your account in one step.`
       : "One more year of the same household membership.",
     amountPence: tier === "system" ? offer.systemPence : offer.renewalPence,
     // Legacy STRIPE_PAYMENT_LINK_SYSTEM / STRIPE_PAYMENT_LINK_STAY_CURRENT
@@ -121,14 +122,14 @@ export const RENEWAL_REMINDER_DAYS = 15;
  */
 export function foundingKeyInfo(now = new Date()): string[] {
   const monthly = (pence: number) => gbpPence(Math.round(pence / 12));
-  const timing = refundTimingLine(now);
+  const renews = foundingFirstRenewal(now).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
   return [
-    `Price: ${gbp(pricing.system)} for your first year (about ${monthly(offer.systemPence)} a month), paid today.`,
-    `First year: 365 days from ${dateWords(FOUNDING_ACCESS_START)}, or from the day you pay if that is later.`,
-    `Renewal: it renews automatically every year at ${gbp(pricing.foundingRenewal)} (about ${monthly(offer.foundingRenewalPence)} a month) unless you cancel.`,
+    `Today: you pay ${gbp(pricing.system)} for your first year (about ${monthly(offer.systemPence)} a month).`,
+    "Starts: today. Your membership opens as soon as the payment goes through, and your first year runs for 365 days from then.",
+    `First renewal: ${renews} if you pay today, at ${gbp(pricing.foundingRenewal)} (about ${monthly(offer.foundingRenewalPence)} a month). It then renews automatically every year at that price unless you cancel.`,
     `Reminder: we email you at least ${RENEWAL_REMINDER_DAYS} days before each renewal, with the date, the price and how to cancel.`,
-    "Cancel: any time, in one step, from your account page. Your membership then runs to the end of the year you have paid for.",
-    "Refunds: a full refund within 14 days of any payment. After each yearly renewal you also have 14 days to cancel and get that renewal payment back.",
-    ...(timing ? [timing] : []),
+    "Cancel: any time, in one step, from your account page. Your membership then runs to the end of the year you have paid for and is not renewed.",
+    "Refunds: a full refund within 14 days of any payment, your first or a renewal, whether or not you have used it. After each yearly renewal you also have a legal right to cancel within 14 days and get that renewal payment back. These are on top of your rights under UK consumer law.",
+    "Household: one membership covers you and the people you live with. Please do not share your sign-in outside your household.",
   ];
 }

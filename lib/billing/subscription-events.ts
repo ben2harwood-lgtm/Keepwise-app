@@ -125,7 +125,7 @@ async function paidProjection(eventId: string, occurredAt: string, invoice: Reco
 
   let periodEnd: string;
   if (bound.plan === "founding" && !renewal) {
-    // Founding's first year runs 365 days from when access opens (18 Jan 2027, or payment if later);
+    // Founding's first year runs 365 days from when access opens (the payment, since 11 Dec 2026);
     // the checkout step moves the first renewal there with trial_end, so the first invoice's own
     // period is not the paid period.
     periodEnd = new Date(Date.parse(bound.access_starts) + FIRST_YEAR_DAYS * DAY_MS).toISOString();

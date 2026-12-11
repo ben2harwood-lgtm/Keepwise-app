@@ -12,7 +12,10 @@ const now = Date.parse("2026-12-20T10:00:00.000Z");
 const seconds = now / 1000;
 const secret = "whsec_" + "f".repeat(40);
 const INTENT_ID = "12345678-1234-4234-8234-123456789abc";
-const RENEWAL_2028 = Date.parse("2028-01-18T00:00:00.000Z") / 1000;
+// A December payment (Ben, 11 Dec 2026: access starts the day you pay), 5 minutes before "now".
+const PAID_ISO = new Date((seconds - 300) * 1000).toISOString();
+const RENEWAL_ISO = new Date((seconds - 300 + 365 * 86400) * 1000).toISOString();
+const RENEWAL_2028 = Date.parse(RENEWAL_ISO) / 1000;
 
 function fixture() {
   const intent: CheckoutIntent = { id: INTENT_ID, tier: "system", amountPence: 7900, currency: "GBP", priceId: "price_year",
@@ -67,7 +70,7 @@ function fixture() {
   const from = vi.fn((table: string) => ({ select: vi.fn(() => ({ eq: vi.fn(() => ({
     single: vi.fn(async () => ({ error: null, data: table === "billing_intents" ? row
       : table === "users" ? { id: "adult", auth_subject: "subject" }
-      : { plan: "founding", access_starts: "2027-01-18T00:00:00.000Z", provider_subscription: "sub_new" } })),
+      : { plan: "founding", access_starts: PAID_ISO, provider_subscription: "sub_new" } })),
   })) })) }));
   const db = { from, rpc } as unknown as SupabaseClient;
   vi.mocked(getDb).mockReturnValue(db); vi.stubGlobal("fetch", fetcher);
@@ -129,12 +132,12 @@ describe("KW-S2 founding subscription checkout", () => {
     const f = fixture(); change(f);
     await expect(nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher)(f.intent)).rejects.toThrow();
   });
-  it("on payment, binds the subscription with access from 18 January 2027 and moves the first renewal to 18 January 2028", async () => {
+  it("on a December payment, binds the subscription with access from the payment and moves the first renewal 365 days on", async () => {
     const f = fixture(); paidSession(f);
     expect((await POST(completed())).status).toBe(204);
     expect(f.rpc).toHaveBeenCalledTimes(1);
     expect(f.rpc).toHaveBeenCalledWith("kws_bind_subscription", { intent: INTENT_ID, provider_subscription: "sub_new", plan: "founding",
-      access_starts: "2027-01-18T00:00:00.000Z", period_end: "2028-01-18T00:00:00.000Z", observed_at: new Date((seconds - 30) * 1000).toISOString() });
+      access_starts: PAID_ISO, period_end: RENEWAL_ISO, observed_at: new Date((seconds - 30) * 1000).toISOString() });
     const move = f.posts.find((p) => p.path === "/v1/subscriptions/sub_new")!;
     expect(Object.fromEntries(move.body)).toEqual({ trial_end: String(RENEWAL_2028), proration_behavior: "none" });
     expect(move.key).toBe(`kws-first-renewal-sub_new-${RENEWAL_2028}`);
@@ -144,7 +147,7 @@ describe("KW-S2 founding subscription checkout", () => {
     expect((await POST(completed())).status).toBe(204);
     expect(f.rpc).toHaveBeenCalledWith("kws_bind_subscription", expect.objectContaining({ provider_subscription: "sub_new" }));
   });
-  it("a buyer after 18 January 2027 gets 365 days from their payment", async () => {
+  it("a buyer after 1 January 2027 (DMCC subscription rules in force) also gets 365 days from their payment", async () => {
     vi.setSystemTime(Date.parse("2027-03-01T10:00:00.000Z"));
     const f = fixture(); paidSession(f);
     const paid = Date.parse("2027-03-01T09:55:00.000Z") / 1000; f.charge.balance_transaction.created = paid;
@@ -164,7 +167,7 @@ describe("KW-S2 founding subscription checkout", () => {
     f.posts.length = 0;
     expect((await POST(completed())).status).toBe(204);
     expect(f.posts).toHaveLength(0);
-    expect(f.rpc.mock.calls[1][1]).toMatchObject({ access_starts: "2027-01-18T00:00:00.000Z", period_end: "2028-01-18T00:00:00.000Z" });
+    expect(f.rpc.mock.calls[1][1]).toMatchObject({ access_starts: PAID_ISO, period_end: RENEWAL_ISO });
   });
   it.each([
     ["a first invoice for another amount", (f: ReturnType<typeof fixture>) => { f.invoice.amount_paid = 9900; }],

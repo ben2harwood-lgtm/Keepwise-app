@@ -37,11 +37,11 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>5. How long it lasts and renewal.</h2>
-              <p>Your first year runs for 365 days from 18 January 2027, or from the day you pay if that is later. Your membership then renews automatically for another year, and the renewal price is taken on the renewal date, unless you cancel before then. Before each renewal we email you with the date, the price and how to cancel. You can cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for and is not renewed.</p>
+              <p>Your membership starts on the day you pay, and your first year runs for 365 days from then. Your membership then renews automatically for another year, and the renewal price is taken on the renewal date, unless you cancel before then. Before each renewal we email you with the date, the price and how to cancel. You can cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for and is not renewed.</p>
             </section>
             <section>
               <h2>6. Refunds and cancelling after a renewal.</h2>
-              <p>14-day refund. If it isn't for you, email {legal.supportEmail} within 14 days of any payment, your first or a renewal, and we will refund that payment in full, whether or not you have used the membership. A refund ends the membership straight away. After each yearly renewal you also have a legal right to cancel until the end of the 14th day after the day the renewal starts. If you cancel in that time, your membership ends straight away and we refund the renewal payment in full. If you pay before 4 January 2027, your 14-day refund window ends before your membership opens on 18 January 2027. This is on top of your legal rights in section 13.</p>
+              <p>14-day refund. If it isn't for you, email {legal.supportEmail} within 14 days of any payment, your first or a renewal, and we will refund that payment in full, whether or not you have used the membership. A refund ends the membership straight away. After each yearly renewal you also have a legal right to cancel until the end of the 14th day after the day the renewal starts. If you cancel in that time, your membership ends straight away and we refund the renewal payment in full. This is on top of your legal rights in section 13.</p>
             </section>
             <section>
               <h2>7. Your account.</h2>

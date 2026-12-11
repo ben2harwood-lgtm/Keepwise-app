@@ -246,27 +246,29 @@ describe("KW-A8B checkout page", () => {
   });
 });
 
-describe("founding key information", () => {
-  it("states first-year and renewal prices with monthly equivalents, reminder timing, cancel and cooling-off", async () => {
+describe("founding key information (Ben, 11 Dec: charge on the day access starts)", () => {
+  it("shows the whole bargain: today's total, start today, first renewal date and price, reminders, cancel, refunds, household", async () => {
     const { foundingKeyInfo, RENEWAL_REMINDER_DAYS } = await import("../lib/checkout");
-    const early = foundingKeyInfo(new Date("2026-12-18T10:00:00Z")).join(" ");
-    expect(early).toContain("£79 for your first year (about £6.58 a month)");
-    expect(early).toContain("at £99 (about £8.25 a month) unless you cancel");
-    expect(early).toContain(`at least ${RENEWAL_REMINDER_DAYS} days before each renewal`);
-    expect(early).toContain("in one step, from your account page");
-    expect(early).toContain("After each yearly renewal you also have 14 days to cancel");
-    expect(early).toContain("ends on 1 January 2027");
-    expect(foundingKeyInfo(new Date("2027-02-01T10:00:00Z")).join(" ")).not.toContain("refund window starts today");
+    const december = foundingKeyInfo(new Date("2026-12-18T10:00:00Z")).join(" ");
+    expect(december).toContain("you pay £79 for your first year (about £6.58 a month)");
+    expect(december).toContain("Starts: today.");
+    expect(december).toContain("First renewal: 18 December 2027 if you pay today, at £99 (about £8.25 a month)");
+    expect(december).toContain("renews automatically every year");
+    expect(december).toContain(`at least ${RENEWAL_REMINDER_DAYS} days before each renewal`);
+    expect(december).toContain("in one step, from your account page");
+    expect(december).toContain("After each yearly renewal you also have a legal right to cancel within 14 days");
+    expect(december).toContain("on top of your rights under UK consumer law");
+    expect(december).toContain("Household: one membership covers you and the people you live with");
+    expect(december).not.toMatch(/January 2027|opens on|refund window starts today/);
+    // After the DMCC subscription rules start (1 Jan 2027): the same bargain, dated from that day.
+    const february = foundingKeyInfo(new Date("2027-02-01T10:00:00Z")).join(" ");
+    expect(february).toContain("First renewal: 1 February 2028 if you pay today");
+    expect(february).toContain("Starts: today.");
   });
-});
-
-describe("founding refund timing line (Ben, 6 Dec)", () => {
-  it("tells early buyers their refund window closes before access opens, and says nothing once it does not", async () => {
-    const { refundTimingLine } = await import("../lib/pricing");
-    expect(refundTimingLine(new Date("2026-12-18T10:00:00Z"))).toBe(
-      "Your 14-day refund window starts today, when you pay, and ends on 1 January 2027. That is before your membership opens on 18 January 2027.");
-    expect(refundTimingLine(new Date("2027-01-03T23:59:00Z"))).toContain("ends on 17 January 2027");
-    expect(refundTimingLine(new Date("2027-01-04T00:00:00Z"))).toBeNull();
-    expect(refundTimingLine(new Date("2027-03-01T00:00:00Z"))).toBeNull();
+  it("no page or term promises a later start than the payment day", async () => {
+    const { readFileSync } = await import("node:fs");
+    for (const file of ["lib/checkout.ts", "lib/offer.ts", "lib/pricing.ts", "app/terms/page.tsx", "docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"]) {
+      expect(readFileSync(file, "utf8"), file).not.toMatch(/18 January 2027|4 January 2027|FOUNDING_ACCESS_START|if that is later/);
+    }
   });
 });

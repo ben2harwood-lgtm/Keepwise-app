@@ -136,7 +136,7 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
     const isCurrent = hasPaidPurchase && accessOpen(accessEndsAt, now) && (purchases.some((p) => currentDay(p.updates_until, today)) ||
       rows.subscriptions.some((s) => s.user_id === adult.id && s.status === "active" &&
         s.current_period_end !== null && Date.parse(s.current_period_end) > now));
-    // KW-S2: an auto-renewing membership carries its own window: open from access_starts (18 Jan 2027
+    // KW-S2: an auto-renewing membership carries its own window: open from access_starts (the payment time for founding since 11 Dec 2026; formerly 18 Jan 2027
     // for founding) to the latest unrefunded paid period, closed on refund or end. It takes precedence.
     const valid = (w: { access_starts: string; access_ends: string } | null | undefined) =>
       !!w && Number.isFinite(Date.parse(w.access_starts)) && Number.isFinite(Date.parse(w.access_ends));

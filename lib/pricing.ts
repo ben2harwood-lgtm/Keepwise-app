@@ -1,13 +1,13 @@
 /**
  * The ONE place the price lives. Everything customer-facing reads it from here
  * (via `gbp(pricing.system)`); never type a price into a page.
- * Founding household membership (Ben, 6 Dec 2026): 7900 pence for the first year, which runs
- * 365 days from FOUNDING_ACCESS_START or from payment if later. Every membership renews
+ * Founding household membership (Ben, 6 Dec 2026): 7900 pence for the first year. Access starts on the day
+ * the buyer pays and the first year runs 365 days from then (Ben, 11 Dec 2026: "Charge on the day access
+ * starts"; sales open only once the site is ready, so nobody pays now for access later). Every membership renews
  * automatically; founding renews at foundingRenewalPence (a setting, default the standard year).
  * Standard plans: 999 pence a month or 9900 a year (not shown during the founding sale).
  * Design: docs/launch/SUBSCRIPTIONS.md.
  */
-export const FOUNDING_ACCESS_START = "2027-01-18";
 export const offer = {
   currency: "GBP", systemPence: 7900, renewalPence: 7900,
   foundingRenewalPence: 9900, standardYearPence: 9900, standardMonthPence: 999,
@@ -29,19 +29,8 @@ export function gbpPence(pence: number): string {
   return pence % 100 ? `${pricing.currencySymbol}${(pence / 100).toFixed(2)}` : gbp(pence / 100);
 }
 
-/** "18 January 2027" for a yyyy-mm-dd date, in UK words. */
+/** "18 December 2027" for a yyyy-mm-dd date, in UK words. */
 export function dateWords(isoDay: string): string {
   return new Date(`${isoDay}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
-/**
- * The checkout's refund-timing line. Buyers who pay well before the founding start are told that
- * the 14-day window, which runs from payment, closes before their membership opens.
- */
-export function refundTimingLine(now = new Date(), start = FOUNDING_ACCESS_START): string | null {
-  const opens = Date.parse(`${start}T00:00:00Z`);
-  const windowEnds = now.getTime() + 14 * 86_400_000;
-  if (!(windowEnds < opens)) return null;
-  const ends = new Date(windowEnds).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
-  return `Your 14-day refund window starts today, when you pay, and ends on ${ends}. That is before your membership opens on ${dateWords(start)}.`;
-}

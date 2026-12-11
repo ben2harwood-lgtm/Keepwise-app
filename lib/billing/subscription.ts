@@ -3,22 +3,19 @@
  * No database, provider or clock access here: callers pass times in, so every rule is testable.
  * Nothing in this module grants access or moves money.
  */
-import { FOUNDING_ACCESS_START } from "../pricing";
-
 const DAY_MS = 86_400_000;
 export const FIRST_YEAR_DAYS = 365;
 export const COMMERCIAL_REFUND_DAYS = 14;
 export const COOLING_OFF_DAYS = 14;
 
-/** When founding access opens: the founding start, or the payment time if later. */
-export function foundingAccessStart(paidAt: Date, start = FOUNDING_ACCESS_START): Date {
-  const opens = new Date(`${start}T00:00:00Z`);
-  return paidAt.getTime() > opens.getTime() ? paidAt : opens;
+/** When founding access opens: the moment the buyer pays (Ben, 11 Dec 2026: charge on the day access starts). */
+export function foundingAccessStart(paidAt: Date): Date {
+  return paidAt;
 }
 
 /** The first renewal of a founding membership: 365 days after access opens. */
-export function foundingFirstRenewal(paidAt: Date, start = FOUNDING_ACCESS_START): Date {
-  return new Date(foundingAccessStart(paidAt, start).getTime() + FIRST_YEAR_DAYS * DAY_MS);
+export function foundingFirstRenewal(paidAt: Date): Date {
+  return new Date(foundingAccessStart(paidAt).getTime() + FIRST_YEAR_DAYS * DAY_MS);
 }
 
 /** Calendar date (yyyy-mm-dd) of an instant in the UK. */

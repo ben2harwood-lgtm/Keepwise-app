@@ -23,7 +23,7 @@ export interface AccessUser {
    * while MEMBERSHIP_ACCESS_DAYS is unset (lib/membership.ts).
    */
   accessEndsAt?: string | null;
-  /** KW-S2: when an auto-renewing membership's access opens (founding: 18 Jan 2027). Absent: already open. */
+  /** KW-S2: when an auto-renewing membership's access opens (founding: the payment time since 11 Dec 2026). Absent: already open. */
   accessStartsAt?: string | null;
   /** KW-S2: access comes from another adult's membership in the same approved sync household, not their own. */
   viaHousehold?: boolean;

@@ -8,7 +8,7 @@ Decided by Ben, 6 Dec 2026 (plan of record, "Membership + Decisions").
 
 | Item | Decision |
 |---|---|
-| Founding membership | £79 for the first year. The year runs 365 days from 18 Jan 2027, or from the purchase date if later. |
+| Founding membership | £79 for the first year. Access starts at payment and the year runs 365 days from then (Ben, 11 Dec 2026: "Charge on the day access starts"; sales open only when the ready gate passes). |
 | Renewal | Every membership auto-renews, founding included. Founding renews at £99/yr unless Ben sets a founding renewal price, so the renewal price is a setting. |
 | Standard price | £9.99/month or £99/year. Not shown during the founding sale. |
 | Refund | In full within 14 days of **payment**, for any reason, plus statutory rights. This applies to every payment, renewals included. |
@@ -34,7 +34,7 @@ The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected t
    - **Notice (s266).** On the first day of the period, or as soon as practicable, a separate cooling-off notice is sent. It explains the right, the dates, how to cancel and what is refunded. Stripe's receipt or renewal email does not count as this notice.
 5. **Refunds paid within 14 days** of the request.
 
-**Founding buyers in December** pay before access opens on 18 Jan 2027, so their 14-day refund window closes before access starts. Checkout must say so plainly before payment ("Your 14-day refund window starts today, when you pay"). This is Ben's decision.
+**Access starts at payment** (Ben, 11 Dec 2026, replacing the 6 Dec 18 Jan 2027 start). Nobody pays now for access later, so every 14-day refund window runs while access is open. Checkout shows the whole bargain beside the buy button (`foundingKeyInfo`): today's total, start today, first renewal date and £99, yearly frequency, reminders, how to cancel, refunds plus statutory rights, and who the household is.
 
 ## Approach: Stripe Billing subscriptions (generally available features only)
 
@@ -47,13 +47,13 @@ Stripe's "trial offers" feature, which charges a different price for the first p
 - **Founding first year.**
   - Checkout uses `mode=subscription` on the yearly renewal price, with a once-only coupon (`STRIPE_COUPON_FOUNDING`, duration `once`) that brings the first invoice to £79.
   - After the first invoice is paid, the server moves the first renewal to *access start + 365 days*. It does this with `trial_end` and `proration_behavior=none`, which charges nothing.
-  - Access start is 18 Jan 2027, or the payment date if later.
+  - Access start is the payment time.
   - The amounts and dates are fixed in config (`lib/pricing.ts`) and checked against Stripe before the redirect, just as the current one-off checkout checks amount and currency.
 - **Standard plans.** Checkout uses `mode=subscription` on the monthly or yearly price, with no coupon.
 - **Access.**
   - Access comes from our own records, not from the browser.
   - A paid, unrefunded invoice grants access to the end of its period, and access stays open while the subscription is `active` or `trialing`.
-  - Founding access opens on 18 Jan 2027. Before that, a founding buyer sees "Your membership starts on 18 January 2027" and can use the free pages.
+  - Founding access opens at payment. (The account page still says "Your membership opens on …" for any window that starts in the future, which no founding checkout now creates.)
 - **Cancel.**
   - `POST /api/account/cancel` (same-origin, signed in) sets `cancel_at_period_end=true` and shows the end date.
   - Undo is allowed until that date.
@@ -90,7 +90,7 @@ It must be live before the first annual reminder window for Jan 2028 renewals op
 
 - **Terms section 5:** auto-renewal, the renewal price and date, the reminder, cancel any time from the account page, and the cooling-off period after renewal.
 - **Terms section 4:** founding price and standard prices.
-- **Checkout:** the pre-payment summary above, plus the December refund-window line.
+- **Checkout:** the pre-payment summary above.
 - **Offer, pricing and standing copy:** remove "does not renew by itself".
 
 ## Order of work (separate PRs, each Tier 2)
@@ -107,7 +107,7 @@ It must be live before the first annual reminder window for Jan 2028 renewals op
 - **Database.** `supabase/migrations/kws_subscriptions.sql` adds `billing_subscriptions`, `billing_payments` (one row per paid invoice) and `billing_subscription_events`. It also adds three service-only functions: `kws_bind_subscription`, `kws_apply_event` and `kws_access_window`. It replaces the planned `invoice_id` column on `billing_intents`. **Deploy order:** apply the migration before deploying the code, because the session reads `kws_access_window` on every signed-in request.
 - **Checkout completion.** `checkout.session.completed` for a paid subscription session works in this order:
   1. It verifies the subscription, its first invoice and the captured payment.
-  2. It binds the subscription to the intent, with access from 18 Jan 2027 (or payment, if later).
+  2. It binds the subscription to the intent, with access from the payment time.
   3. It moves the first renewal to 365 days after that with `trial_end` and `proration_behavior=none`.
   4. It answers 204.
   Both writes are idempotent, so a retry finishes the job.
@@ -159,3 +159,4 @@ Settings and accounts (Ben):
   - account retention: the retention job is live and scheduled. Payment records: a plan to remove them after six years.
 
 Live keys, DNS, publishing, real emails and spending stay with Ben.
+- [ ] Test checkout, reminders and cancellation for a purchase before 1 Jan 2027 and one after (the DMCC subscription rules apply from 1 Jan 2027) in Stripe test mode before switching live.

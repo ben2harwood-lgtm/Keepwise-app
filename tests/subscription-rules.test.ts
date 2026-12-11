@@ -3,10 +3,16 @@ import { coolingOffEnds, commercialRefundEnds, endOfUkDay, foundingAccessStart, 
 
 const at = (iso: string) => new Date(iso);
 
-describe("founding first year (Ben, 6 Dec)", () => {
-  it("opens on 18 Jan 2027 for earlier buyers and runs 365 days", () => {
-    expect(foundingAccessStart(at("2026-12-18T10:00:00Z")).toISOString()).toBe("2027-01-18T00:00:00.000Z");
-    expect(foundingFirstRenewal(at("2026-12-18T10:00:00Z")).toISOString()).toBe("2028-01-18T00:00:00.000Z");
+describe("founding first year (Ben, 11 Dec: charge on the day access starts)", () => {
+  it("opens at payment and runs 365 days, for December buyers too", () => {
+    expect(foundingAccessStart(at("2026-12-18T10:00:00Z")).toISOString()).toBe("2026-12-18T10:00:00.000Z");
+    expect(foundingFirstRenewal(at("2026-12-18T10:00:00Z")).toISOString()).toBe("2027-12-18T10:00:00.000Z");
+  });
+  it("a December payment's 14-day refund window covers days of open access", () => {
+    const paid = at("2026-12-18T10:00:00Z");
+    expect(refundRight({ paidAt: paid, renewal: false, refunded: false }, at("2026-12-31T10:00:00Z"))).toBe("commercial");
+    expect(refundRight({ paidAt: paid, renewal: false, refunded: false }, at("2027-01-02T10:00:00Z"))).toBeNull();
+    expect(foundingAccessStart(paid).getTime()).toBeLessThanOrEqual(paid.getTime());
   });
   it("runs from the payment for later buyers", () => {
     expect(foundingFirstRenewal(at("2027-03-01T09:30:00Z")).toISOString()).toBe("2028-02-29T09:30:00.000Z");

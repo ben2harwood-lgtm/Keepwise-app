@@ -43,17 +43,16 @@ child account is created.
 Stripe; we never see or hold your card details. If we ever change the renewal price, we will tell you before your next
 renewal, in time for you to cancel before you are charged.
 
-**5. How long it lasts and renewal.** Your first year runs for 365 days from 18 January 2027, or from the day you pay if
-that is later. Your membership then renews automatically for another year, and the renewal price is taken on the renewal
+**5. How long it lasts and renewal.** Your membership starts on the day you pay, and your first year runs for 365 days
+from then. Your membership then renews automatically for another year, and the renewal price is taken on the renewal
 date, unless you cancel before then. Before each renewal we email you with the date, the price and how to cancel. You can
 cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for
 and is not renewed.
 
 **6. Refunds and cancelling after a renewal.** As above: 14 days, in full, for any reason. After each yearly renewal
 you also have a legal right to cancel until the end of the 14th day after the day the renewal starts. If you cancel in
-that time, your membership ends straight away and we refund the renewal payment in full. If you pay before 4 January 2027,
-your 14-day refund window ends before your membership opens on 18 January 2027. This is on top of your legal rights in
-section 13.
+that time, your membership ends straight away and we refund the renewal payment in full. This is on top of your legal
+rights in section 13.
 
 **7. Your account.** You sign in with a code we email to you, so keep access to that email address. The membership is
 for your household; please do not share your sign-in outside it. We email you only to sign you in or, rarely, to tell you
