@@ -222,6 +222,30 @@ describe("the final erase check waits for events that would stop it", () => {
     expect(await rows("select 1 from kws_cover_seen where user_id = $1", [joiner.id])).toHaveLength(0);
   });
 
+  it("deleting an account while another adult removes its browser (kwsync_rotate's lock order): no deadlock", async () => {
+    const payer = await adult(900, 1); const joiner = await adult(900, 1);
+    await member(payer.id, ago(30), ahead(300));
+    const hid = await household(payer.id, joiner.id);
+    const [{ id: device }] = await rows<{ id: string }>("select id from sync_devices where user_id = $1", [joiner.id]);
+    const rotating = await connect(); const deleting = await connect();
+    try {
+      // As kwsync_rotate: the household row first, then the browser row its DELETE locks before the cover trigger.
+      await rotating.query("begin");
+      await rotating.query("select 1 from sync_households where id = $1 for update", [hid]);
+      await rotating.query("select 1 from sync_devices where id = $1 for update", [device]);
+      await deleting.query("begin");
+      const del = deleting.query("delete from users where id = $1", [joiner.id]).then(() => deleting.query("commit"));
+      await settle();
+      // The rotation's delete now asks for the cover locks. Before the fix the account deletion already held them
+      // and waited on this browser row: a deadlock.
+      await rotating.query("delete from sync_devices where id = $1", [device]);
+      await rotating.query("commit");
+      await del;
+    } finally { await rotating.end(); await deleting.end(); }
+    expect(await rows("select 1 from users where id = $1", [joiner.id])).toHaveLength(0);
+    expect(await rows("select 1 from kws_cover_seen where user_id = $1", [joiner.id])).toHaveLength(0);
+  });
+
   it("a cover note in flight never leaves a row behind for an account deleted meanwhile", async () => {
     const a = await adult(900, 1); const j = await adult(900, 1);
     await member(a.id, ago(30), ahead(300));

@@ -92,7 +92,13 @@ end $$;
 create function kws_cover_forget_trg() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
 begin
-  -- The household's whole ordered lock set first (as any other note takes it), even when nothing before this
+  -- Lock order for removing browsers, everywhere: household rows, then cover locks, then browser rows. A browser
+  -- removal (kwsync_rotate, decline, leave) locks its household before the browser row its delete trigger notes;
+  -- so the households this account's browsers are in come first here, before the cover locks and before the
+  -- cascade deletes the browser rows.
+  perform 1 from sync_households where id in (select household_id from sync_devices where user_id = old.id)
+    order by id for update;
+  -- The household's whole ordered lock set (as any other note takes it), even when nothing before this
   -- (no billing rows) has taken it; then this adult's own lock, already held if it is in a household.
   perform kws_note_cover_of(old.id);
   perform pg_advisory_xact_lock(kws_cover_lock_key(old.id));
@@ -173,7 +179,7 @@ $$;
 --   * the billing rows, then the user rows, of the adult AND every adult who shares a household with them, in id
 --     order (the same order as kws_apply_event), so a co-member's renewal or refund is either done or waits;
 --   * the adult's sign-in row (auth.users), so a sign-in is either done or waits;
---   * the adult's browsers, so an approval into a household is either done or waits.
+--   * the adult's households, then browsers, so an approval into a household is either done or waits.
 -- Then it re-checks the rule and erases. Raises not_lapsed when the rule no longer holds.
 create or replace function kws_erase_lapsed(subject uuid, receipt_hash text, at timestamptz,
     terminal_proofs jsonb default '[]'::jsonb) returns void
@@ -194,6 +200,9 @@ begin
   perform 1 from billing_intents where user_id = any(people) order by id for update;
   perform 1 from purchases where user_id = any(people) order by id for update;
   perform 1 from auth.users where id = subject for update;
+  -- Their households before their browsers (the same order as every browser removal and account deletion).
+  perform 1 from sync_households where id in (select household_id from sync_devices where user_id = uid)
+    order by id for update;
   perform 1 from sync_devices where user_id = uid order by id for update;
   due := kws_account_due(uid, at);
   if due is null or due > at then raise exception 'not_lapsed'; end if;
