@@ -4,11 +4,11 @@ import { parseMember } from "../../lib/member/state";
 import { getMemberSchema } from "../../lib/member/content";
 import { buildPlan } from "../../lib/household/plan";
 import {
-  MAX_PEOPLE, addPerson, confirmBand, isActionKey, joinHousehold, markDone, personLabel, prune, readHouseholdMap, readHouseholdMarks,
-  removePerson, setLater, splitHousehold, startMap, updatePerson,
+  MAX_LOG, MAX_PEOPLE, addPerson, confirmBand, isActionKey, joinHousehold, logEntries, markDone, ownerMarks, personLabel, prune,
+  nextPersonId, personPhrase, readHouseholdMap, readHouseholdMarks, removePerson, viewerOf, setLater, setOwner, splitHousehold, startMap, undoDone, updatePerson,
   type HouseholdMap,
 } from "../../lib/household/state";
-import { allActions } from "../../lib/household/plan";
+import { actionName, allActions } from "../../lib/household/plan";
 
 const today = "2026-12-07";
 /** Store and read back both slices, as the member record does. */
@@ -196,8 +196,9 @@ describe("household plan", () => {
     // Every action done on its own day, and set aside again after a recheck: the longest mark each can have.
     for (const [i, a] of doable.entries()) {
       const day = `2027-${String(1 + (i % 12)).padStart(2, "0")}-${String(1 + (i % 28)).padStart(2, "0")}`;
-      map = setLater(markDone(map, a.key, a.v, day), a.key, "2028-12-31");
+      map = setOwner(setLater(markDone(map, a.key, a.v, day), a.key, "2028-12-31"), a.key, "p1", day);
     }
+    expect(map.log).toHaveLength(MAX_LOG);
     expect(doable.length).toBeGreaterThan(130);
     expect(roundTrip(map)).toEqual(map);
     const [stored, marks] = splitHousehold(map);
@@ -240,5 +241,186 @@ describe("keeping it current", () => {
   it("lists rechecks for the check-in", () => {
     const map = markDone(family(), "codeword", 1, today);
     expect(rechecks(buildPlan(map, "2027-06-05")).map((a) => a.key)).toEqual(["codeword"]);
+  });
+});
+
+describe("who does what and the household record", () => {
+  it("lets an adult take an action on, keeps it through done and set-aside, and records each decision", () => {
+    let map = setOwner(family(), "codeword", "p2", today);
+    expect(buildPlan(map, today).actions.find((a) => a.key === "codeword")!.owner).toBe("p2");
+    map = setLater(map, "codeword", "2026-12-14", today);
+    map = markDone(map, "codeword", 1, "2026-12-08");
+    expect(map.marks.codeword).toBe("2026-12-08/1@p2");
+    expect(roundTrip(map)).toEqual(map);
+    expect(logEntries(map).map((e) => e.what)).toEqual(["own", "later", "done"]);
+    map = setOwner(map, "codeword", null, "2026-12-09");
+    expect(map.marks.codeword).toBe("2026-12-08/1");
+    expect(logEntries(map).at(-1)).toEqual({ day: "2026-12-09", what: "free", key: "codeword" });
+  });
+
+  it("never lets a child own an action, and drops owners who aren't adults on the map", () => {
+    const map = family();
+    expect(setOwner(map, "codeword", "p3", today)).toBe(map);
+    expect(marksOk({ codeword: "@p3" })).toBe(true);
+    const joined = joinHousehold(readHouseholdMap(splitHousehold(map)[0])!, { version: 1, marks: { codeword: "@p3", "pact:p3": "2026-12-07/1@p9" } });
+    expect(joined.marks).toEqual({ "pact:p3": "2026-12-07/1" });
+  });
+
+  it("forgets a removed adult's actions and record entries", () => {
+    let map = setOwner(family(), "codeword", "p2", today);
+    map = setOwner(map, "firsthour", "p5", today);
+    map = removePerson(map, "p2");
+    expect(map.marks.codeword).toBeUndefined();
+    expect(ownerMarks(map)).toEqual([{ key: "firsthour", owner: "p5" }]);
+    expect(logEntries(map).every((e) => e.person !== "p2")).toBe(true);
+    expect(roundTrip(map)).toEqual(map);
+  });
+
+  it("takes an undone mark out of the record", () => {
+    let map = markDone(family(), "codeword", 1, today);
+    map = undoDone(map, "codeword");
+    expect(logEntries(map)).toEqual([]);
+  });
+
+  it("rejects free text or a malformed record", () => {
+    const [stored] = splitHousehold(family());
+    const withLog = (log: unknown) => readHouseholdMap({ ...stored, log });
+    expect(withLog(["2026-12-07 done codeword"])).not.toBeNull();
+    expect(withLog(["2026-12-07 own codeword p2"])).not.toBeNull();
+    for (const bad of [["2026-12-07 own codeword"], ["2026-12-07 done codeword p2"], ["2026-12-07 done call mum"], ["2026-12-07 note hello"],
+      ["2026-13-07 done codeword"], Array(MAX_LOG + 1).fill("2026-12-07 done codeword")]) expect(withLog(bad)).toBeNull();
+    for (const bad of ["@p0", "@mum", "2026-12-07/1@", "@p2>2026-12-08"]) expect(marksOk({ codeword: bad })).toBe(false);
+  });
+});
+
+describe("household record names", () => {
+  it("names every action the plan can make, even once it has left the plan", () => {
+    const map = updatePerson(family(), "p2", { account: "google", ai: ["chatgpt"] });
+    for (const a of allActions(map)) expect(actionName(map, a.key), a.key).toBeTruthy();
+    // An answered "checks with" action leaves the plan, but the record still names it.
+    const answered = updatePerson(map, "p5", { checksWith: "p1" });
+    expect(allActions(answered).some((a) => a.key === "checks:p5")).toBe(false);
+    expect(actionName(answered, "checks:p5")).toBe("Choose who your grandparent checks with");
+    expect(actionName(answered, "app:p3:roblox")).toBe("Go through Roblox with Child 1");
+    expect(actionName(answered, "pact:p9")).toBeNull();
+    // Unknown kinds or apps, extra segments and prototype names get no name.
+    for (const bad of ["nope", "nope:p1", "app:p3:nope", "app:p3:toString", "checks:p1:extra", "pact:p3:roblox", "toString", "constructor:p1", "app:p3:roblox:x"])
+      expect(actionName(answered, bad), bad).toBeNull();
+    // "You" reads naturally.
+    const you = (kind: string) => actionName(answered, `${kind}:p1`);
+    expect(you("checks")).toBe("Choose who you would check with");
+    expect(you("bank")).toBe("Set your bank-call rule");
+    expect(you("aiadult")).toBe("Decide what you never paste into an AI tool");
+    expect(you("ai")).toBe("Look at your AI tools together");
+    expect(you("console")).toBe("Check your console settings");
+    expect(you("school")).toBe("Check what your school allows for AI and homework");
+    expect(you("schooldev")).toBe("Understand your school device");
+    expect(actionName(answered, "aiadult:p2")).toBe("Agree with your partner what never goes into an AI tool");
+    expect(actionName(answered, "ai:p3")).toBe("Look at Child 1’s AI tools together");
+    for (const kind of ["checks", "account", "recovery", "bank", "ai", "school", "console", "schooldev", "aiadult"]) expect(you(kind)).not.toMatch(/you’s|you checks|you has/);
+  });
+});
+
+describe("seen by another adult (household sharing)", () => {
+  it("reads the viewer as You and the map's maker by relation, and ignores a viewer who can't be one", () => {
+    const map = family();
+    const label = (viewer: string | null) => map.people.map((p) => personLabel(map, p, viewer as never));
+    expect(label(null)).toEqual(["You", "Partner", "Child 1", "Child 2", "Grandparent"]);
+    expect(label("p2")).toEqual(["Partner", "You", "Child 1", "Child 2", "Grandparent"]);
+    expect(label("p5")).toEqual(["Adult who made the map", "Partner", "Child 1", "Child 2", "You"]);
+    expect(personPhrase(map, map.people[0], "p5")).toBe("the adult who made the map");
+    for (const bad of ["p3", "p1", "p9"]) expect(viewerOf(map, bad as never)).toBe("p1");
+  });
+
+  it("words the viewer's own actions in the second person, with the same keys", () => {
+    const map = updatePerson(family(), "p2", { account: "google" });
+    const mine = allActions(map, "p2");
+    expect(mine.map((a) => a.key)).toEqual(allActions(map).map((a) => a.key));
+    expect(mine.find((a) => a.key === "checks:p2")!.title).toBe("Choose who you would check with");
+    expect(mine.find((a) => a.key === "checks:p1")!.title).toBe("Choose who your partner checks with");
+    expect(mine.find((a) => a.key === "recovery:p2")!.title).toMatch(/^Check how you would get back into your /);
+  });
+});
+
+describe("person ids", () => {
+  it("doesn't hand a removed person's id straight to someone new", () => {
+    let map = removePerson(family(), "p3");
+    expect(nextPersonId(map)).toBe("p6");
+    map = addPerson(map, "child", today, "13-14");
+    expect(map.people.at(-1)!.id).toBe("p6");
+    const full = { ...map, people: [...map.people.slice(0, 4), { ...map.people[4], id: "p99" as const }] };
+    expect(nextPersonId(full)).toBe("p3");
+  });
+});
+
+describe("corrections to guides you used", () => {
+  const fix = (page: string, fixedOn: string, action: "corrected" | "withdrawn" = "corrected") => ({
+    id: "COR-001", page, title: "Router guide", action, what: "Step 3 named the wrong menu.", why: "Provider changed it.",
+    reportedOn: fixedOn, confirmedOn: fixedOn, fixedOn,
+  });
+  const home = () => markDone({ ...family(), shared: ["router"] }, "router", 1, "2026-12-07");
+  const router = (corrections: ReturnType<typeof fix>[], day = "2026-12-20") =>
+    buildPlan(home(), day, undefined, corrections).actions.find((a) => a.key === "router")!;
+
+  it("brings a done action back when its guide is corrected after it was done", () => {
+    const a = router([fix("/library/platforms/broadband-router", "2026-12-10")]);
+    expect(a.status).toBe("updated");
+    expect(a.correction).toMatchObject({ id: "COR-001", action: "corrected", fixedOn: "2026-12-10" });
+  });
+
+  it("ignores corrections from before it was done, on the same day, in the future or to other pages", () => {
+    for (const c of [fix("/library/platforms/broadband-router", "2026-12-06"), fix("/library/platforms/broadband-router", "2026-12-07"),
+      fix("/library/platforms/broadband-router", "2026-12-25"), fix("/library/platforms/game-consoles", "2026-12-10")]) {
+      const a = router([c]);
+      expect(a.status, c.fixedOn + c.page).toBe("done");
+      expect(a.correction).toBeUndefined();
+    }
+  });
+
+  it("clears once done again, and still shows when set aside", () => {
+    const corrections = [fix("/library/platforms/broadband-router", "2026-12-10", "withdrawn")];
+    const again = markDone(home(), "router", 1, "2026-12-15");
+    expect(buildPlan(again, "2026-12-20", undefined, corrections).actions.find((a) => a.key === "router")!.status).toBe("done");
+    const later = setLater(home(), "router", "2026-12-27", "2026-12-20");
+    const a = buildPlan(later, "2026-12-20", undefined, corrections).actions.find((x) => x.key === "router")!;
+    expect(a.status).toBe("later");
+    expect(a.correction?.action).toBe("withdrawn");
+  });
+
+  it("flags a withdrawn guide on actions not done yet, and after doing it again, so nobody is sent to it", () => {
+    const corrections = [fix("/library/platforms/broadband-router", "2026-12-10", "withdrawn")];
+    const open = buildPlan({ ...family(), shared: ["router"] }, "2026-12-20", undefined, corrections).actions.find((a) => a.key === "router")!;
+    expect(open.status).toBe("open");
+    expect(open.correction?.action).toBe("withdrawn");
+    const again = buildPlan(markDone(home(), "router", 1, "2026-12-15"), "2026-12-20", undefined, corrections).actions.find((a) => a.key === "router")!;
+    expect(again.correction?.action).toBe("withdrawn");
+    // A correction (not a withdrawal) says nothing on an action not done yet: the guide is right now.
+    const fixed = buildPlan({ ...family(), shared: ["router"] }, "2026-12-20", undefined, [fix("/library/platforms/broadband-router", "2026-12-10")]);
+    expect(fixed.actions.find((a) => a.key === "router")!.correction).toBeUndefined();
+  });
+
+  it("matches the guide page without any #section or ?query", () => {
+    const corrections = [fix("/library/platforms/game-consoles", "2026-12-11"), { ...fix("/library/platforms/broadband-router", "2026-12-10"), id: "COR-002" }];
+    for (const href of ["/library/platforms/broadband-router#step-3", "/library/platforms/broadband-router?from=plan"]) {
+      const actions = allActions(home()).map((a) => a.key === "router" ? { ...a, link: { ...a.link!, href } } : a);
+      const a = buildPlan(home(), "2026-12-20", actions, corrections).actions.find((x) => x.key === "router")!;
+      expect(a.correction?.id, href).toBe("COR-002");
+    }
+  });
+});
+
+describe("an older relative viewing the shared map", () => {
+  it("reads their own actions in the second person", () => {
+    const mine = allActions(family(), "p5").filter((a) => a.key.endsWith(":p5"));
+    const text = JSON.stringify(mine.map(({ title, steps }) => ({ title, steps })));
+    expect(text).not.toMatch(/you through|with you\b|their phone|Give them|Show them|you’s|you checks|you has/);
+    expect(mine.find((a) => a.key === "calls:p5")!.title).toBe("Get ready for calls that claim to be family");
+    expect(mine.find((a) => a.key === "firsthour:p5")!.title).toBe("Keep the first-hour steps to hand");
+  });
+
+  it("names logged actions the same way", () => {
+    expect(actionName(family(), "calls:p5", undefined, "p5")).toBe("Get ready for calls that claim to be family");
+    expect(actionName(family(), "firsthour:p5", undefined, "p5")).toBe("Keep the first-hour steps to hand");
+    expect(actionName(family(), "calls:p5")).toMatch(/^Talk .+ through calls/);
   });
 });

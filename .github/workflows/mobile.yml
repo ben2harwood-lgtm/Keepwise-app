@@ -1,0 +1,77 @@
+name: Mobile apps
+
+# Team 13 (store apps). Builds the iPhone and Android apps in mobile/ on every change to them.
+# Free: the repository is public, so GitHub's Linux and macOS runners cost nothing.
+# Read-only and no secrets: these builds are unsigned. Signed store builds come later, once Ben's
+# Apple and Google accounts exist (docs/mobile/RELEASE.md).
+on:
+  pull_request:
+    paths: ["mobile/**", "app/emergency/**", ".github/workflows/mobile.yml"]
+  push:
+    branches: [ultimate]
+    paths: ["mobile/**", "app/emergency/**", ".github/workflows/mobile.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  # Not cancelled on a new push: the base moves often and the iOS build is the slow one.
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+    working-directory: mobile
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: npm ci --no-audit --no-fund
+      - name: Store-rule, share-link, reminder and offline-page tests
+        run: npm test
+
+  android:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - run: npm ci --no-audit --no-fund
+      - run: npx cap sync android
+      - name: Unit tests (store rules, share link) and builds
+        working-directory: mobile/android
+        # Debug APK to install for testing; unsigned release build so R8 (minify) runs as it will for the store.
+        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keepwise-android-debug
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+
+  ios:
+    needs: checks
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: npm ci --no-audit --no-fund
+      - run: npx cap sync ios
+      - name: Xcode version (the App Store needs Xcode 26 or later)
+        run: xcodebuild -version
+      - name: Build for the iPhone simulator, unsigned (app and share extension)
+        working-directory: mobile/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 60
+          test -d build/Build/Products/Debug-iphonesimulator/App.app/PlugIns/CheckThis.appex

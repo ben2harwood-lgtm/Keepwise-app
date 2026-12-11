@@ -18,6 +18,8 @@ export const MAX_PEOPLE = 8;
 /** Enough for every action the largest supported household can generate, so a mark is never evicted. */
 export const MAX_MARKS = 240;
 export const MAX_CHECK_INS = 8;
+/** The household record keeps the most recent decisions only. */
+export const MAX_LOG = 20;
 /** The member slices record caps each slice at 8,000 characters (lib/member/state.ts); stay inside it. */
 export const MAX_MAP_CHARS = 7800;
 
@@ -39,16 +41,26 @@ export type Person = {
   recovery: Link;
   checksWith: Link;
 };
-/** One action's done mark, and one set-aside, as the plan reads them. */
+/** One action's done mark, set-aside and owner, as the plan reads them. */
 export type Done = { key: string; day: string; v: number };
 export type Later = { key: string; until: string };
+export type Owner = { key: string; owner: PersonId };
 
 /**
- * Marks, keyed by action: "<day>/<version>" when done, ">"<day> when set aside until a day, or both
- * ("2026-12-07/1>2027-01-04"). Compact on purpose: every action of the largest household fits.
+ * Marks, keyed by action: "<day>/<version>" when done, ">"<day> when set aside until a day, "@<person>" when an
+ * adult has taken it on, or any of them together in that order ("2026-12-07/1>2027-01-04@p2").
+ * Compact on purpose: every action of the largest household fits.
  */
 export type Marks = Record<string, string>;
-const MARK = /^(?:(\d{4}-\d{2}-\d{2})\/([1-9]\d?))?(?:>(\d{4}-\d{2}-\d{2}))?$/;
+const MARK = /^(?:(\d{4}-\d{2}-\d{2})\/([1-9]\d?))?(?:>(\d{4}-\d{2}-\d{2}))?(?:@(p[1-9]\d?))?$/;
+
+/**
+ * The household record: "<day> <what> <action>" or "<day> own <action> <person>". What the adult marked or decided,
+ * never what KeepWise observed. Fixed grammar only: no free text.
+ */
+export type LogWhat = "done" | "later" | "own" | "free";
+export type LogEntry = { day: string; what: LogWhat; key: string; person?: PersonId };
+const LOG = /^(\d{4}-\d{2}-\d{2}) (done|later|own|free) (\S+)(?: (p[1-9]\d?))?$/;
 
 /** The "household-map" slice: people and what they use. */
 export type StoredMap = {
@@ -58,6 +70,8 @@ export type StoredMap = {
   shared: SharedId[];
   /** Days a household check-in was finished, oldest first. */
   checkIns: string[];
+  /** The household record, oldest first (see LogEntry). */
+  log?: string[];
 };
 /** The "household-marks" slice: done and set-aside marks, kept apart so each slice has room to grow. */
 export type StoredMarks = { version: 1; marks: Marks };
@@ -118,7 +132,8 @@ export function readHouseholdMap(value: unknown): StoredMap | null {
     people: list((entry) => readPerson(entry) !== null, MAX_PEOPLE, 1),
     shared: uniqueTextList(oneOf(keys(SHARED)), keys(SHARED).length),
     checkIns: list(validDay, MAX_CHECK_INS),
-  });
+    log: list((entry) => readLogEntry(entry) !== null, MAX_LOG),
+  }, ["log"]);
   if (!map) return null;
   const ids = map.people.map(({ id }) => id);
   if (new Set(ids).size !== ids.length) return null;
@@ -129,13 +144,29 @@ export function readHouseholdMap(value: unknown): StoredMap | null {
   return JSON.stringify(map).length <= MAX_MAP_CHARS ? map : null;
 }
 
-function readMark(value: unknown): { done?: { day: string; v: number }; until?: string } | null {
+type Mark = { done?: { day: string; v: number }; until?: string; owner?: PersonId };
+function readMark(value: unknown): Mark | null {
   if (typeof value !== "string" || value === "") return null;
   const match = MARK.exec(value);
   if (!match || (match[1] !== undefined && !validDay(match[1])) || (match[3] !== undefined && !validDay(match[3]))) return null;
-  return { ...(match[1] ? { done: { day: match[1], v: Number(match[2]) } } : {}), ...(match[3] ? { until: match[3] } : {}) };
+  return {
+    ...(match[1] ? { done: { day: match[1], v: Number(match[2]) } } : {}),
+    ...(match[3] ? { until: match[3] } : {}),
+    ...(match[4] ? { owner: match[4] as PersonId } : {}),
+  };
 }
-const writeMark = (done?: { day: string; v: number }, until?: string) => `${done ? `${done.day}/${done.v}` : ""}${until ? `>${until}` : ""}`;
+const writeMark = ({ done, until, owner }: Mark) => `${done ? `${done.day}/${done.v}` : ""}${until ? `>${until}` : ""}${owner ? `@${owner}` : ""}`;
+
+export function readLogEntry(value: unknown): LogEntry | null {
+  if (typeof value !== "string") return null;
+  const match = LOG.exec(value);
+  if (!match || !validDay(match[1]) || !isActionKey(match[3])) return null;
+  const what = match[2] as LogWhat;
+  // Only "own" names the adult who took the action on.
+  if ((what === "own") !== (match[4] !== undefined)) return null;
+  return { day: match[1], what, key: match[3], ...(match[4] ? { person: match[4] as PersonId } : {}) };
+}
+const writeLog = ({ day, what, key, person }: LogEntry) => `${day} ${what} ${key}${person ? ` ${person}` : ""}`;
 
 /** The slice reader for "household-marks". Keys follow the fixed action grammar; values the mark grammar. */
 export function readHouseholdMarks(value: unknown): StoredMarks | null {
@@ -154,13 +185,21 @@ export function readHouseholdMarks(value: unknown): StoredMarks | null {
   return stored && JSON.stringify(stored).length <= MAX_MAP_CHARS ? stored : null;
 }
 
-/** Put the two slices together. Marks for people no longer on the map are dropped. */
+/** Only adults (not children) take actions on. */
+const canOwn = (map: StoredMap, id: PersonId) => map.people.some((p) => p.id === id && p.role !== "child");
+
+/** Put the two slices together. Marks for people no longer on the map are dropped, and so are owners who aren't adults on it. */
 export function joinHousehold(map: StoredMap, stored: StoredMarks | null): HouseholdMap {
   const ids = new Set<string>(map.people.map(({ id }) => id));
   const marks: Marks = {};
   for (const [key, value] of Object.entries(stored?.marks ?? {})) {
     const person = keyPerson(key);
-    if (person === null || ids.has(person)) marks[key] = value;
+    if (person !== null && !ids.has(person)) continue;
+    const mark = readMark(value);
+    if (mark?.owner && !canOwn(map, mark.owner)) {
+      const rest = writeMark({ ...mark, owner: undefined });
+      if (rest) marks[key] = rest;
+    } else marks[key] = value;
   }
   return { ...map, marks };
 }
@@ -193,8 +232,17 @@ export function startMap(draft: Draft, today: string): HouseholdMap {
   return { version: 1, madeOn: today, people, shared: [], marks: {}, checkIns: [] };
 }
 
+/**
+ * A new person gets the next id above the highest in use, so removing someone in the middle never hands their id
+ * to someone else (other slices and synced copies key progress by person id). Known limit: removing the person with
+ * the highest id and then adding someone reuses that id (and sync's separateAdditions still allocates from p1);
+ * fixing it needs a stored counter in the map slice, agreed with sync (Team 4). Freed ids below the highest are
+ * reused only once p99 is taken.
+ */
 export function nextPersonId(map: HouseholdMap): PersonId | null {
   if (map.people.length >= MAX_PEOPLE) return null;
+  const highest = Math.max(...map.people.map(({ id }) => Number(id.slice(1))));
+  if (highest < 99) return `p${highest + 1}` as PersonId;
   for (let n = 1; n <= 99; n++) {
     const id = `p${n}` as PersonId;
     if (!map.people.some((person) => person.id === id)) return id;
@@ -216,14 +264,23 @@ export function removePerson(map: HouseholdMap, id: PersonId): HouseholdMap {
   const target = map.people.find((person) => person.id === id);
   if (!target || target.role === "you") return map;
   const mine = (key: string) => keyPerson(key) === id;
+  const marks: Marks = {};
+  for (const [key, value] of Object.entries(map.marks)) {
+    if (mine(key)) continue;
+    const mark = readMark(value);
+    const rest = mark?.owner === id ? writeMark({ ...mark, owner: undefined }) : value;
+    if (rest) marks[key] = rest;
+  }
+  const log = map.log?.filter((entry) => { const e = readLogEntry(entry); return e !== null && keyPerson(e.key) !== id && e.person !== id; });
   return {
     ...map,
+    ...(log ? { log } : {}),
     people: map.people.filter((person) => person.id !== id).map((person) => ({
       ...person,
       recovery: person.recovery === id ? "unsure" : person.recovery,
       checksWith: person.checksWith === id ? "unsure" : person.checksWith,
     })),
-    marks: keepMarks(map.marks, (key) => !mine(key)),
+    marks,
   };
 }
 
@@ -244,12 +301,20 @@ function keepMarks(marks: Marks, keep: (key: string) => boolean): Marks {
   return Object.fromEntries(Object.entries(marks).filter(([key]) => keep(key)));
 }
 
-function changeMark(map: HouseholdMap, key: string, change: (mark: NonNullable<ReturnType<typeof readMark>>) => ReturnType<typeof readMark>): HouseholdMap {
+function changeMark(map: HouseholdMap, key: string, change: (mark: Mark) => Mark): HouseholdMap {
   const current = readMark(map.marks[key]) ?? {};
-  const next = change(current) ?? {};
   const marks = keepMarks(map.marks, (k) => k !== key);
-  const value = writeMark(next.done, next.until);
+  const value = writeMark(change(current));
   return { ...map, marks: value ? { ...marks, [key]: value } : marks };
+}
+
+/** Add to the household record, keeping the most recent entries. */
+function record(map: HouseholdMap, entry: LogEntry): HouseholdMap {
+  return { ...map, log: [...(map.log ?? []), writeLog(entry)].slice(-MAX_LOG) };
+}
+
+export function logEntries(map: StoredMap): LogEntry[] {
+  return (map.log ?? []).flatMap((entry) => { const e = readLogEntry(entry); return e ? [e] : []; });
 }
 
 export function doneMarks(map: HouseholdMap): Done[] {
@@ -258,23 +323,46 @@ export function doneMarks(map: HouseholdMap): Done[] {
 export function laterMarks(map: HouseholdMap): Later[] {
   return Object.entries(map.marks).flatMap(([key, value]) => { const until = readMark(value)?.until; return until ? [{ key, until }] : []; });
 }
+export function ownerMarks(map: HouseholdMap): Owner[] {
+  return Object.entries(map.marks).flatMap(([key, value]) => { const owner = readMark(value)?.owner; return owner ? [{ key, owner }] : []; });
+}
+/** The adults who can take an action on: everyone on the map except children. */
+export function owners(map: HouseholdMap): Person[] {
+  return map.people.filter((p) => p.role !== "child");
+}
+
+/** An adult takes an action on (or nobody, with null). Recorded in the household record. */
+export function setOwner(map: HouseholdMap, key: string, owner: PersonId | null, today: string): HouseholdMap {
+  if (owner !== null && !canOwn(map, owner)) return map;
+  const current = readMark(map.marks[key])?.owner ?? null;
+  if (current === owner) return map;
+  const next = changeMark(map, key, (mark) => ({ ...mark, owner: owner ?? undefined }));
+  return record(next, owner ? { day: today, what: "own", key, person: owner } : { day: today, what: "free", key });
+}
 
 /** Mark an action done today, which also ends any set-aside. */
 export function markDone(map: HouseholdMap, key: string, v: number, today: string): HouseholdMap {
-  return changeMark(map, key, () => ({ done: { day: today, v } }));
+  return record(changeMark(map, key, ({ owner }) => ({ done: { day: today, v }, owner })), { day: today, what: "done", key });
 }
 
+/** Undo a done mark. The record drops that day's "done" entry too, so it never shows something that was taken back. */
 export function undoDone(map: HouseholdMap, key: string): HouseholdMap {
-  return changeMark(map, key, ({ until }) => ({ until }));
+  const day = readMark(map.marks[key])?.done?.day;
+  const next = changeMark(map, key, ({ until, owner }) => ({ until, owner }));
+  if (!day || !next.log) return next;
+  const gone = writeLog({ day, what: "done", key });
+  const at = next.log.lastIndexOf(gone);
+  return at < 0 ? next : { ...next, log: next.log.filter((_, i) => i !== at) };
 }
 
 /** Set an action aside until a day (or bring it back with null). Set-asides already past are dropped at the same time. */
 export function setLater(map: HouseholdMap, key: string, until: string | null, today?: string): HouseholdMap {
   let next = map;
   if (today) {
-    for (const old of laterMarks(map)) if (old.until <= today) next = changeMark(next, old.key, ({ done }) => ({ done }));
+    for (const old of laterMarks(map)) if (old.until <= today) next = changeMark(next, old.key, ({ done, owner }) => ({ done, owner }));
   }
-  return changeMark(next, key, ({ done }) => ({ done, until: until ?? undefined }));
+  next = changeMark(next, key, ({ done, owner }) => ({ done, until: until ?? undefined, owner }));
+  return until && today ? record(next, { day: today, what: "later", key }) : next;
 }
 
 /** Drop marks for actions the plan no longer contains, so the record stays small. */
@@ -285,9 +373,27 @@ export function prune(map: HouseholdMap, liveKeys: ReadonlySet<string>): Househo
 
 export const ROLE_ORDER: Record<Role, number> = { you: 0, adult: 1, child: 2, older: 3 };
 
+/**
+ * Who is looking at the map. With household sharing, each adult's browser says which person on the map they are
+ * (lib/sync). A viewer counts only if it is an adult on the map other than the "you" entry; otherwise the "you"
+ * entry is the viewer, as on a map nobody shares.
+ */
+export function viewerOf(map: StoredMap, viewer?: PersonId | null): PersonId {
+  const valid = viewer && map.people.some((p) => p.id === viewer && p.role !== "you" && p.role !== "child");
+  return valid ? viewer : map.people.find((p) => p.role === "you")!.id;
+}
+/** Is this person the one looking at the map? */
+export const isViewer = (map: StoredMap, person: Person, viewer?: PersonId | null) => person.id === viewerOf(map, viewer);
+
+/** The "you" entry as another adult sees it: their partner, or the adult who made the map. */
+function makerLabel(map: StoredMap, viewer: PersonId): string {
+  return map.people.find((p) => p.id === viewer)?.relation === "partner" ? "Partner" : "Adult who made the map";
+}
+
 /** A label with no name in it: "You", "Partner", "Child 2, 11 to 12", "Grandparent". */
-export function personLabel(map: HouseholdMap, person: Person): string {
-  if (person.role === "you") return "You";
+export function personLabel(map: HouseholdMap, person: Person, viewer?: PersonId | null): string {
+  if (isViewer(map, person, viewer)) return "You";
+  if (person.role === "you") return makerLabel(map, viewerOf(map, viewer));
   if (person.role === "child") {
     const children = map.people.filter(({ role }) => role === "child");
     const n = children.findIndex(({ id }) => id === person.id) + 1;
@@ -316,9 +422,10 @@ export function confirmBand(map: HouseholdMap, id: PersonId, today: string): Hou
 }
 
 /** The same person as a phrase inside a sentence: "your partner", "your child", "Child 2", "the other adult". */
-export function personPhrase(map: HouseholdMap, person: Person): string {
-  const label = personLabel(map, person);
-  if (person.role === "you") return "you";
+export function personPhrase(map: HouseholdMap, person: Person, viewer?: PersonId | null): string {
+  const label = personLabel(map, person, viewer);
+  if (isViewer(map, person, viewer)) return "you";
+  if (person.role === "you") return label === "Partner" ? "your partner" : "the adult who made the map";
   if (person.role === "child") return label === "Your child" ? "your child" : label;
   const relation = person.relation ?? (person.role === "older" ? "other-relative" : "other-adult");
   const number = label.match(/ (\d+)$/)?.[0] ?? "";

@@ -27,13 +27,13 @@ const { outputFiles } = await build({
     const baseSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: [] };
     // As on /library/household: the map, then the download, restore and clear controls for the whole member record.
     createRoot(document.querySelector("main")).render(React.createElement(React.Fragment, null,
-      React.createElement(HouseholdApp, { baseSchema }),
+      React.createElement(HouseholdApp, { baseSchema, syncOn: true }),
       React.createElement(HouseholdWithSlices, { schema: baseSchema, facts: { apps, pairings, steps }, courses: [], tools: [] })));
   ` },
 });
 const script = outputFiles.find((f) => f.path.endsWith(".js")).text;
 const css = outputFiles.filter((f) => f.path.endsWith(".css")).map((f) => f.text).join("\n");
-const site = readFileSync(`${root}/app/tokens.css`, "utf8") + readFileSync(`${root}/app/brand.css`, "utf8");
+const site = readFileSync(`${root}/app/tokens.css`, "utf8") + readFileSync(`${root}/app/brand.css`, "utf8") + readFileSync(`${root}/app/globals.css`, "utf8");
 const html = `<!doctype html><html lang="en-GB"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Household</title>
 <style>${site}\n${css}</style><body><main class="section"><div class="container narrow"><h1 class="page-title">Your household</h1></div></main><script>${script}</script>`;
 
@@ -104,19 +104,33 @@ try {
     await page.getByRole("heading", { name: "Do one thing now" }).waitFor();
     await shot("3-map");
     const now = page.getByRole("region", { name: "Do one thing now" });
+    // Choosing who does it doesn't finish it: the first action stays until it's answered.
+    await now.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
+    await now.getByLabel("Who’s doing this").selectOption({ label: "Not decided yet" });
+    assert.equal(await page.getByText("Done. That’s the first thing in your household plan").count(), 0);
     await now.getByLabel("Checks with").selectOption({ label: "Partner" });
     await page.getByText("Done. That’s the first thing in your household plan").waitFor();
 
     // This week: the code word leads; mark it done and it moves to Done with a date to look again.
     const week = page.getByRole("region", { name: "This week" });
     await week.getByRole("heading", { name: "Agree a family code word and the callback rule" }).waitFor();
-    await week.getByRole("button", { name: "Mark done" }).first().click();
+    // Who does what: the partner takes the code word on, and the share shows under their label.
+    const codeword = week.getByRole("article").filter({ has: page.getByRole("heading", { name: "Agree a family code word and the callback rule" }) });
+    await codeword.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
+    await page.getByRole("region", { name: "Who does what" }).getByText("Partner: Agree a family code word and the callback rule").waitFor();
+    await page.getByRole("region", { name: "Who does what" }).getByRole("link", { name: "Share the plan with another adult" }).waitFor();
+    await codeword.getByRole("button", { name: "Mark done" }).click();
     await page.getByRole("region", { name: "Your whole plan" }).getByText("Done", { exact: true }).waitFor();
+    // The household record lists what was marked and decided, and says it isn't something KeepWise checked.
+    const recordRegion = page.getByRole("region", { name: "Your household record" });
+    await recordRegion.getByText("Recent entries").click();
+    await recordRegion.getByText("Partner took on: Agree a family code word and the callback rule").waitFor();
+    await recordRegion.getByText("Marked done: Agree a family code word and the callback rule").waitFor();
 
     // It is all in the member record in this browser, and survives a reload.
     const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")));
     assert.equal(saved["household-map"].people.length, 5);
-    assert.match(saved["household-marks"].marks.codeword, /^\d{4}-\d{2}-\d{2}\/1$/);
+    assert.match(saved["household-marks"].marks.codeword, /^\d{4}-\d{2}-\d{2}\/1@p2$/);
     assert.equal(JSON.stringify(saved).includes("name"), false);
     await page.reload();
     await page.getByRole("heading", { name: "Your household" }).first().waitFor();
@@ -141,6 +155,30 @@ try {
     // No sideways scroll.
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.ok(overflow <= 0, `sideways scroll of ${overflow}px at ${name}`);
+
+    // The relative view: a large-type page for the grandparent, with no numbers or code word on it.
+    await page.getByRole("button", { name: "Open the view for your grandparent" }).click();
+    const relativeView = page.getByRole("region", { name: "If a call, text or message feels wrong" });
+    await relativeView.getByText("I check with").waitFor();
+    await relativeView.getByText("On your map, who they check with isn’t decided yet").waitFor();
+    await shot("4b-relative");
+    await page.addScriptTag({ content: axeSource });
+    const foundRelative = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] }))
+      .violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes[0]?.target}`));
+    assert.deepEqual(foundRelative, [], `axe on the relative view at ${name}`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 0, `relative view scrolls sideways at ${name}`);
+    // Printed, only the relative view shows: its text is visible and the rest of the page is hidden.
+    await page.emulateMedia({ media: "print" });
+    const printed = await page.evaluate(() => ({
+      title: getComputedStyle(document.getElementById("relative-title")).visibility,
+      line: getComputedStyle(document.querySelector("[data-relative-view] dd")).visibility,
+      // Outside the view: the household data panel below the map app.
+      other: getComputedStyle(document.querySelector("[data-household]").nextElementSibling ?? document.querySelector("[data-household] [role=status]")).visibility,
+    }));
+    assert.deepEqual(printed, { title: "visible", line: "visible", other: "hidden" }, `print at ${name}`);
+    await page.emulateMedia({ media: "screen" });
+    await page.getByRole("button", { name: "Back to the map" }).click();
+    await page.getByRole("heading", { name: "Large-type view" }).waitFor();
     // Keep it current: a map made four months ago with a child's age band last confirmed over a year ago.
     await page.evaluate(() => {
       const day = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return d.toLocaleDateString("en-CA"); };

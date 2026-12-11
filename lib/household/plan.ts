@@ -6,8 +6,10 @@
  * its guidance changes (its version goes up), so the plan keeps itself current. Copy rules: calm, specific,
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
+import type { ProgrammeId } from "../programmes/catalogue";
+import { getCorrections, type Correction } from "../trust/corrections";
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, type AccountId } from "./catalogue";
-import { addDays, doneMarks, laterMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
+import { addDays, doneMarks, isActionKey, isViewer, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
 export type Pillar = "spot" | "setup" | "grow";
 export type AnswerField = "checksWith" | "recovery" | "account";
@@ -28,10 +30,18 @@ export interface Action {
   link?: { href: string; label: string };
   /** Answer actions are finished by choosing an answer on the map, not by marking them done. */
   answer?: { person: PersonId; field: AnswerField };
+  /** A step-by-step programme that covers the same ground (Team 11, /library/programmes). */
+  programme?: ProgrammeId;
 }
 
 export type Status = "open" | "later" | "done" | "recheck" | "updated";
-export interface PlannedAction extends Action { status: Status; doneOn?: string; reviewOn?: string; laterUntil?: string }
+export interface PlannedAction extends Action {
+  status: Status; doneOn?: string; reviewOn?: string; laterUntil?: string;
+  /** The adult who took it on, if anyone has. */
+  owner?: PersonId;
+  /** The guide this action links to was corrected or withdrawn after it was done (public correction log, KW166). */
+  correction?: Pick<Correction, "id" | "title" | "action" | "what" | "fixedOn">;
+}
 
 export interface Plan {
   actions: PlannedAction[];
@@ -63,10 +73,11 @@ const ACCOUNT_STEPS: Record<Exclude<AccountId, "none" | "unsure">, string[]> = {
   ],
 };
 
-function personActions(map: HouseholdMap, person: Person): Action[] {
-  const label = personPhrase(map, person);
+function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | null): Action[] {
+  const label = personPhrase(map, person, viewer);
   const Label = label[0].toUpperCase() + label.slice(1);
-  const you = person.role === "you";
+  // Whoever is looking at the map reads their own actions in the second person.
+  const you = isViewer(map, person, viewer);
   const who = you ? "you" : label;
   const their = you ? "your" : `${label}’s`;
   const people = [person.id];
@@ -114,10 +125,14 @@ function personActions(map: HouseholdMap, person: Person): Action[] {
 
   if (person.role === "older") {
     if (person.devices.some((d) => d === "landline" || d === "basic-phone" || PHONES.includes(d))) actions.push({
-      key: `calls:${person.id}`, v: 1, pillar: "spot", people, weight: 76, review: 180, minutes: 15,
-      title: `Talk ${label} through calls that claim to be family`,
+      key: `calls:${person.id}`, programme: "relative-online", v: 1, pillar: "spot", people, weight: 76, review: 180, minutes: 15,
+      title: you ? "Get ready for calls that claim to be family" : `Talk ${label} through calls that claim to be family`,
       why: "A voice can now be copied from a short clip. A family code word and a callback make a copied voice easy to check.",
-      steps: [
+      steps: you ? [
+        "Know that a call can sound like a family member and still be someone else.",
+        "If a family member calls asking for money, hang up and call them back on the number you already have.",
+        "Keep the code word card by the phone.",
+      ] : [
         "Explain that a call can sound like a family member and still be someone else.",
         "Agree: if a family member calls asking for money, hang up and call them back on the number you already have.",
         "Give them the code word card to keep by the phone.",
@@ -126,9 +141,10 @@ function personActions(map: HouseholdMap, person: Person): Action[] {
     });
     actions.push({
       key: `firsthour:${person.id}`, v: 1, pillar: "spot", people, weight: 58, review: 365, minutes: 5,
-      title: `Leave the first-hour steps with ${label}`,
+      title: you ? "Keep the first-hour steps to hand" : `Leave the first-hour steps with ${label}`,
       why: "If something does go wrong, the first hour matters most. A printed page means no searching.",
-      steps: ["Print the first-hour page, or save it on their phone’s home screen.", "Show them where it is."],
+      steps: you ? ["Print the first-hour page, or save it on your phone’s home screen.", "Keep it where you’ll find it."]
+        : ["Print the first-hour page, or save it on their phone’s home screen.", "Show them where it is."],
       link: { href: "/first-hour", label: "Open the first-hour steps" },
     });
   }
@@ -145,7 +161,7 @@ function personActions(map: HouseholdMap, person: Person): Action[] {
       link: { href: "/family-pact", label: "Start the pact" },
     });
     if (hasAi) actions.push({
-      key: `ai:${person.id}`, v: 1, pillar: "grow", people, weight: 66, review: 180, minutes: 15,
+      key: `ai:${person.id}`, programme: "first-ai-app", v: 1, pillar: "grow", people, weight: 66, review: 180, minutes: 15,
       title: `Look at ${label}’s AI tools together`,
       why: "Seeing how they use it tells you more than any setting.",
       steps: [
@@ -163,7 +179,7 @@ function personActions(map: HouseholdMap, person: Person): Action[] {
       link: { href: "/guides/ai-and-schoolwork", label: "Open the AI and schoolwork guide" },
     });
     if (person.devices.some((d) => PHONES.includes(d))) actions.push({
-      key: `phone:${person.id}`, v: 1, pillar: "setup", people, weight: 70, review: 120, minutes: 30,
+      key: `phone:${person.id}`, programme: "new-device", v: 1, pillar: "setup", people, weight: 70, review: 120, minutes: 30,
       title: `Run the phone settings check with ${label}`,
       why: "Settings can change after updates. A check with them there takes half an hour.",
       steps: ["Open the walkthrough with the phone in hand.", "Go through each setting together, ticking as you go."],
@@ -171,7 +187,7 @@ function personActions(map: HouseholdMap, person: Person): Action[] {
     });
     const tablet = person.devices.find((d) => d === "ipad" || d === "android-tablet");
     if (tablet && !person.devices.some((d) => PHONES.includes(d))) actions.push({
-      key: `tablet:${person.id}`, v: 1, pillar: "setup", people, weight: 56, review: 180, minutes: 20,
+      key: `tablet:${person.id}`, programme: "new-device", v: 1, pillar: "setup", people, weight: 56, review: 180, minutes: 20,
       title: `Check the ${DEVICES[tablet]} settings with ${label}`,
       why: "A tablet uses the same family controls as a phone.",
       steps: ["Open the guide with the tablet in hand.", "Check content limits, purchases and who can contact them."],
@@ -180,14 +196,14 @@ function personActions(map: HouseholdMap, person: Person): Action[] {
         : { href: "/library/platforms/google-family-link", label: "Open the Family Link guide" },
     });
     if (person.devices.some((d) => CONSOLES.includes(d))) actions.push({
-      key: `console:${person.id}`, v: 1, pillar: "setup", people, weight: 46, review: 180, minutes: 15,
+      key: `console:${person.id}`, programme: "new-console", v: 1, pillar: "setup", people, weight: 46, review: 180, minutes: 15,
       title: `Check ${label}’s console settings`,
       why: "Consoles have their own chat, purchase and play-time settings, separate from the phone.",
       steps: ["Open the guide next to the console.", "Check chat, spending and friend requests."],
       link: { href: "/library/platforms/game-consoles", label: "Open the game consoles guide" },
     });
     if (person.devices.includes("school-device")) actions.push({
-      key: `schooldev:${person.id}`, v: 1, pillar: "setup", people, weight: 30, review: 365, minutes: 10,
+      key: `schooldev:${person.id}`, ...(person.ageBand === "5-10" || person.ageBand === "11-12" ? { programme: "secondary-school" as const } : {}), v: 1, pillar: "setup", people, weight: 30, review: 365, minutes: 10,
       title: `Understand ${label}’s school device`,
       why: "The school manages it, so some settings are theirs, not yours.",
       steps: ["Read what the school can and can’t see.", "Agree when it’s used at home."],
@@ -206,7 +222,7 @@ function personActions(map: HouseholdMap, person: Person): Action[] {
     }
   } else if (person.ai.length > 0) {
     actions.push({
-      key: `aiadult:${person.id}`, v: 1, pillar: "grow", people, weight: 32, review: 365, minutes: 5,
+      key: `aiadult:${person.id}`, programme: "first-ai-app", v: 1, pillar: "grow", people, weight: 32, review: 365, minutes: 5,
       title: you ? "Decide what you never paste into an AI tool" : `Agree with ${label} what never goes into an AI tool`,
       why: "Chat tools can keep what you type. Some things are better kept out.",
       steps: ["Bank details, passwords and codes stay out.", "So do other people’s personal details and photos of children."],
@@ -247,28 +263,93 @@ function householdActions(map: HouseholdMap): Action[] {
   return actions;
 }
 
-export function allActions(map: HouseholdMap): Action[] {
-  return [...householdActions(map), ...map.people.flatMap((person) => personActions(map, person))];
+/**
+ * A short name for any action key, worked out from the key alone, so the household record can name an action the
+ * current plan no longer holds (answered, or its device or app since removed). The live title is used when there is one.
+ */
+const own = (record: object, key: string | undefined) => key !== undefined && Object.prototype.hasOwnProperty.call(record, key);
+
+export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<string, string>, viewer?: PersonId | null): string | null {
+  const current = live?.get(key);
+  if (current) return current;
+  // Only the fixed grammar: a household kind, "<kind>:<person>" or "app:<person>:<app>" (isActionKey rejects the rest).
+  if (!isActionKey(key)) return null;
+  const [kind, id, app] = key.split(":");
+  if (id === undefined) {
+    const household: Record<string, string> = {
+      codeword: "Agree a family code word and the callback rule", firsthour: "Read the first-hour steps once", router: "Check the home broadband router",
+    };
+    return own(household, kind) ? household[kind] : null;
+  }
+  const person = map.people.find((p) => p.id === id);
+  if (!person) return null;
+  const who = personPhrase(map, person, viewer);
+  const you = who === "you";
+  const whose = you ? "your" : `${who}’s`;
+  if (kind === "app") return own(APPS, app) ? (you ? `Go through your ${APPS[app as keyof typeof APPS].label} settings` : `Go through ${APPS[app as keyof typeof APPS].label} with ${who}`) : null;
+  const names: Record<string, string> = {
+    checks: you ? "Choose who you would check with" : `Choose who ${who} checks with`,
+    account: `Note which account ${whose} devices sign in with`,
+    recovery: `Check how ${who} would get back into ${you ? "your" : "their"} main account`,
+    bank: you ? "Set your bank-call rule" : `Agree the bank-call rule with ${who}`,
+    calls: you ? "Get ready for calls that claim to be family" : `Talk ${who} through calls that claim to be family`,
+    firsthour: you ? "Keep the first-hour steps to hand" : `Leave the first-hour steps with ${who}`,
+    pact: `Make the Family AI and Trust Pact with ${who}`,
+    ai: `Look at ${whose} AI tools together`,
+    school: `Check what ${whose} school allows for AI and homework`,
+    phone: `Run the phone settings check with ${who}`,
+    tablet: `Check the tablet settings with ${who}`,
+    console: `Check ${whose} console settings`,
+    schooldev: `Understand ${whose} school device`,
+    aiadult: you ? "Decide what you never paste into an AI tool" : `Agree with ${who} what never goes into an AI tool`,
+  };
+  return own(names, kind) ? names[kind] : null;
+}
+
+/** `viewer` is the person on the map who is looking at it (household sharing); left out, it is the "you" entry. */
+export function allActions(map: HouseholdMap, viewer?: PersonId | null): Action[] {
+  return [...householdActions(map), ...map.people.flatMap((person) => personActions(map, person, viewer))];
 }
 
 /** `actions` is for tests that need a newer guidance version than the live one. */
-export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map)): Plan {
+/** The page a link points at, without any #section or ?query. */
+const pageOf = (href: string) => href.split(/[?#]/)[0];
+
+/**
+ * `actions` is for tests that need a newer guidance version than the live one; `corrections` is the public
+ * correction log (newest first), so a done action whose guide was corrected since comes back as "updated".
+ */
+export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map), corrections: readonly Correction[] = getCorrections()): Plan {
+  const correctionFor = (action: Action, doneOn: string) =>
+    action.link ? corrections.find((c) => c.page === pageOf(action.link!.href) && c.fixedOn > doneOn && c.fixedOn <= today) : undefined;
+  // A withdrawn guide is flagged on every action that links to it, done or not, so nobody is sent to it.
+  const withdrawnFor = (action: Action) =>
+    action.link ? corrections.find((c) => c.page === pageOf(action.link!.href) && c.action === "withdrawn" && c.fixedOn <= today) : undefined;
+  const note = (fix: Correction | undefined) => fix && { correction: { id: fix.id, title: fix.title, action: fix.action, what: fix.what, fixedOn: fix.fixedOn } };
   const dones = new Map(doneMarks(map).map((d) => [d.key, d]));
   const laters = new Map(laterMarks(map).map((l) => [l.key, l]));
+  const owned = new Map(ownerMarks(map).map((o) => [o.key, o.owner]));
   const planned = actions.map((action): PlannedAction => {
+    const owner = owned.get(action.key);
+    return owner ? { ...plan(action), owner } : plan(action);
+  });
+  function plan(action: Action): PlannedAction {
     const done = dones.get(action.key);
     const later = laters.get(action.key);
     const deferred = later && later.until > today ? later.until : undefined;
+    const withdrawn = note(withdrawnFor(action)) ?? {};
     if (done) {
       const reviewOn = addDays(done.day, action.review);
-      const status: Status = done.v < action.v ? "updated" : reviewOn <= today ? "recheck" : "done";
+      const fix = correctionFor(action, done.day);
+      const status: Status = done.v < action.v || fix ? "updated" : reviewOn <= today ? "recheck" : "done";
+      const why = note(fix) ?? withdrawn;
       // "Not this week" on a recheck sets it aside without losing when it was last done.
-      if (status !== "done" && deferred) return { ...action, status: "later", doneOn: done.day, reviewOn, laterUntil: deferred };
-      return { ...action, status, doneOn: done.day, reviewOn };
+      if (status !== "done" && deferred) return { ...action, status: "later", doneOn: done.day, reviewOn, laterUntil: deferred, ...why };
+      return { ...action, status, doneOn: done.day, reviewOn, ...why };
     }
-    if (deferred) return { ...action, status: "later", laterUntil: deferred };
-    return { ...action, status: "open" };
-  });
+    if (deferred) return { ...action, status: "later", laterUntil: deferred, ...withdrawn };
+    return { ...action, status: "open", ...withdrawn };
+  }
   const due = (action: PlannedAction) => action.status === "open" || action.status === "recheck" || action.status === "updated";
   const rank = (action: PlannedAction) => action.weight + (action.status === "open" ? 0 : 3);
   // One action of each kind first (a code word, a pact, an app check...), so the week isn’t three of the same.
