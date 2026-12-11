@@ -218,7 +218,10 @@ describe("kwn_notices", () => {
   it("purchase confirmations: due for every unsent first payment, however old or refunded, with the wording the buyer ticked", async () => {
     const u = await adult(); const sub = await subscription(u, { status: "active", renewsInDays: 360 });
     const [{ intent_id }] = await rows<{ intent_id: string }>("select intent_id from billing_subscriptions where id = $1", [sub]);
-    await rows("insert into kws_start_requests(intent_id, requested_at, wording) values ($1, $2, '2026-12-11')", [intent_id, at(-40.01)]);
+    await rows("insert into kws_start_requests(intent_id, requested_at, wording) values ($1, $2, '2026-12-11')", [intent_id, at(-40.5)]);
+    await rows("insert into kws_start_requests(intent_id, requested_at, wording) values ($1, $2, '2026-12-11.2')", [intent_id, at(-40.01)]);
+    // A tick after the payment never counts for it.
+    await rows("insert into kws_start_requests(intent_id, requested_at, wording) values ($1, $2, '2027-01-01')", [intent_id, at(-1)]);
     const pay = (renewal: boolean, paidDaysAgo: number, refunded = false) => rows<{ invoice_id: string }>(`insert into billing_payments(invoice_id,
       subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end, refunded, refunded_at)
       values ($1, $2, $3, 7900, 'GBP', $4, $5, $6, $7, $8) returning invoice_id`,
@@ -229,12 +232,15 @@ describe("kwn_notices", () => {
     const due = async (who = u) => mine(await rows<Row>("select * from kwn_due_confirmations($1)", [NOW.toISOString()]), who);
     const [row] = await due();
     expect(row.key).toBe(first.invoice_id);
-    expect(row.start_wording).toBe("2026-12-11");
+    expect(row.start_wording).toBe("2026-12-11.2");
     expect(row.start_requested_at?.toISOString()).toBe(new Date(at(-40.01)).toISOString());
     expect(await due()).toHaveLength(1);
     const c = await claim(u, "purchase_confirmation", first.invoice_id);
     await rows("select kwn_finish($1, 'sent', 'msg_madeupc', $2)", [c, NOW.toISOString()]);
     expect(await due()).toHaveLength(0);
+    // Sending it notes when the cancellation details reached the buyer (Team 2's cancel_info_at).
+    expect((await rows<{ cancel_info_at: Date }>("select cancel_info_at from billing_payments where invoice_id = $1",
+      [first.invoice_id]))[0].cancel_info_at.toISOString()).toBe(NOW.toISOString());
     // Refunded before the email went: still owed, marked refunded, and no start request on file.
     const v = await adult(); const subV = await subscription(v, { status: "active", renewsInDays: 360 });
     await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end,
@@ -269,6 +275,8 @@ describe("kwn_notices", () => {
     expect((await rows<{ ok: boolean }>("select kwn_confirmation_saved($1, $2, $3) as ok", [bySaving, inv2, NOW.toISOString()]))[0].ok).toBe(true);
     expect((await rows<{ ok: boolean }>("select kwn_confirmation_saved($1, $2, $3) as ok", [bySaving, inv2, NOW.toISOString()]))[0].ok).toBe(true);
     expect(await win(bySaving)).toHaveLength(1);
+    expect((await rows<{ cancel_info_at: Date | null }>("select cancel_info_at from billing_payments where invoice_id = $1", [inv2]))[0]
+      .cancel_info_at).not.toBeNull();
     // A saved copy opens access, and the email is still sent.
     expect(mine(await rows<{ user_id: string }>("select * from kwn_due_confirmations($1)", [NOW.toISOString()]), bySaving)).toHaveLength(1);
   });

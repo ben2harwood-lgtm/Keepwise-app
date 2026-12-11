@@ -121,6 +121,7 @@ export interface ConfirmationFacts {
  */
 export const START_NOW_WORDINGS: Readonly<Record<string, string>> = {
   "2026-12-11": "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel, and that if I cancel in that time I get the whole payment back.",
+  "2026-12-11.2": "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel, and that once the library and downloads open, the law’s right to cancel does not apply to that digital content. KeepWise’s own promise still applies: if I cancel within the 14 days, I get the whole payment back.",
 };
 
 /** What the membership is, as terms s2 sells it. A test checks it matches the terms. */
@@ -157,12 +158,13 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
     { p: "Your right to cancel", strong: true },
   );
   if (f.startRequest && wording) {
-    body.push({ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start straight away, by ticking: "${wording}"` });
+    const acknowledged = /does not apply/.test(wording);
+    body.push({ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start straight away, by ticking: "${wording}" This email confirms that request${acknowledged ? " and acknowledgement" : ""}.` });
   } else if (f.startRequest) {
     body.push({ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start your membership straight away, inside your 14 days to cancel.` });
   }
   body.push(
-    { p: `You can still cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time). If you cancel in that time, we refund the whole ${price}, with nothing taken off for the days you have used it, to the card you paid with, and your membership ends straight away. Refunds usually take 5 to 10 working days to arrive.`, strong: true },
+    { p: `${f.startRequest && wording && /does not apply/.test(wording) ? "Our own promise still applies: you" : "You"} can still cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time). If you cancel in that time, we refund the whole ${price}, with nothing taken off for the days you have used it, to the card you paid with, and your membership ends straight away. Refunds usually take 5 to 10 working days to arrive.`, strong: true },
     { p: `How to cancel: choose "Refund this payment" next to this payment on your account page, or tell us clearly that you want to cancel, by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}. You only need to send your message before the 14 days end. You can use the form below, but you don't have to.` },
     { link: `${f.origin}/account`, label: "Open your account" },
     { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise membership. Ordered on: ${paid}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },

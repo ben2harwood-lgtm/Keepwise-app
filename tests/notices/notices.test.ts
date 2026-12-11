@@ -129,6 +129,8 @@ describe("purchase confirmation and contracts made before 2027", () => {
     expect(r.subject).toBe("Your KeepWise membership: confirmation and your 14 days to cancel");
     expect(r.text).toContain("You paid £79 (about £6.58 a month) on 11 December 2026 for your first year");
     expect(r.text).toContain(`At checkout on 11 December 2026 you asked us to start straight away, by ticking: "${START_NOW_LABEL}"`);
+    expect(r.text).toContain("This email confirms that request and acknowledgement.");
+    expect(r.text).toContain("Our own promise still applies: you can still cancel within 14 days");
     // 25 Dec is Christmas and 28 Dec the Boxing Day holiday, so the period runs to the next working day.
     expect(r.text).toContain("until the end of 29 December 2026 (UK time)");
     expect(r.text).toContain("we refund the whole £79");
@@ -153,6 +155,9 @@ describe("purchase confirmation and contracts made before 2027", () => {
     const old = purchaseConfirmation({ ...base, startRequest: { wording: "2020-01-01", at: base.paidAt } });
     expect(old.text).not.toContain(START_NOW_LABEL);
     expect(old.text).toContain("you asked us to start your membership straight away, inside your 14 days to cancel");
+    const first = purchaseConfirmation({ ...base, startRequest: { wording: "2026-12-11", at: base.paidAt } });
+    expect(first.text).toContain(`"${START_NOW_WORDINGS["2026-12-11"]}" This email confirms that request.`);
+    expect(first.text).not.toContain("acknowledgement");
     const none = purchaseConfirmation({ ...base, startRequest: null });
     expect(none.text).not.toMatch(/you asked us to start/);
   });

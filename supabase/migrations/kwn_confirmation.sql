@@ -33,6 +33,14 @@ language sql stable set search_path = public, pg_temp as $$
     and n.kind in ('purchase_confirmation', 'purchase_confirmation_copy'));
 $$;
 
+-- The start-straight-away request in force when the buyer paid: the latest tick at or before the payment
+-- (kws_start_requests keeps every tick; a retry after paying adds one but never counts for that payment).
+create function kwn_start_request(intent uuid, paid timestamptz) returns table (wording text, requested_at timestamptz)
+language sql stable set search_path = public, pg_temp as $$
+  select r.wording, r.requested_at from kws_start_requests r
+  where r.intent_id = intent and r.requested_at <= paid order by r.requested_at desc limit 1;
+$$;
+
 drop function kwn_due_renewals(timestamptz, integer, integer, integer);
 create function kwn_due_renewals(at timestamptz, early_days integer, late_days integer, monthly_gap_days integer)
 returns table (user_id uuid, email text, subscription_id uuid, plan text, renews_at timestamptz, kind text, key text,
@@ -91,7 +99,7 @@ language sql stable set search_path = public, pg_temp as $$
   select s.user_id, u.email, s.id, s.plan, p.invoice_id, p.amount_pence, p.paid_at, p.period_end, p.invoice_id,
     p.refunded, r.wording, r.requested_at
   from billing_payments p join billing_subscriptions s on s.id = p.subscription_id join users u on u.id = s.user_id
-    left join kws_start_requests r on r.intent_id = s.intent_id
+    left join lateral kwn_start_request(s.intent_id, p.paid_at) r on true
   where not p.renewal and p.paid_at <= at and u.email is not null
     and not exists (select 1 from notice_sends n where n.kind = 'purchase_confirmation' and n.key = p.invoice_id and n.state = 'sent')
   order by p.paid_at;
@@ -106,7 +114,7 @@ returns table (subscription_id uuid, plan text, invoice_id text, amount_pence in
 language sql stable set search_path = public, pg_temp as $$
   select s.id, s.plan, p.invoice_id, p.amount_pence, p.paid_at, p.period_end, r.wording, r.requested_at
   from billing_subscriptions s join billing_payments p on p.subscription_id = s.id and not p.renewal and not p.refunded
-    left join kws_start_requests r on r.intent_id = s.intent_id
+    left join lateral kwn_start_request(s.intent_id, p.paid_at) r on true
   where s.user_id = adult and s.ended_at is null and not kwn_confirmation_given(p.invoice_id)
   order by p.paid_at desc limit 1;
 $$;
@@ -120,6 +128,7 @@ begin
   insert into notice_sends (user_id, kind, key, state, attempts, claimed_at, first_claimed_at, sent_at, provider_id)
     values (adult, 'purchase_confirmation_copy', invoice, 'sent', 1, at, at, at, 'on_screen')
   on conflict (kind, key) do nothing;
+  update billing_payments set cancel_info_at = coalesce(cancel_info_at, at) where invoice_id = invoice;
   return true;
 end $$;
 
@@ -149,6 +158,24 @@ begin
   if claimed is not null then id := claimed; attempt := tries; return next; end if;
 end $$;
 
+-- kwn_finish, now also noting when a payment's cancellation information reached the buyer (Team 2's
+-- billing_payments.cancel_info_at, kws_start_now.sql): the purchase confirmation for a first payment, the
+-- renewal notice for a renewal. In the same step as the send is recorded, so it is never missed.
+create or replace function kwn_finish(send uuid, outcome text, provider text, at timestamptz) returns void
+language plpgsql set search_path = public, pg_temp as $$
+declare what text; send_key text;
+begin
+  if outcome not in ('sent','failed','unknown') then raise exception 'outcome'; end if;
+  update notice_sends set state = outcome,
+    sent_at = case when outcome = 'sent' then at end, provider_id = case when outcome = 'sent' then provider end,
+    ambiguous = ambiguous or outcome = 'unknown'
+  where id = send and state = 'claimed' returning kind, key into what, send_key;
+  if not found then raise exception 'not_claimed'; end if;
+  if outcome = 'sent' and what in ('purchase_confirmation', 'cooling_off') then
+    update billing_payments set cancel_info_at = coalesce(cancel_info_at, at) where invoice_id = send_key;
+  end if;
+end $$;
+
 -- Access to a membership opens only once its first payment's confirmation has been given (CCR 2013
 -- reg 16(4)(b)). Same as kws_subscriptions.sql otherwise; kws_household_window reads this, so a
 -- household shares nothing before then either.
@@ -166,6 +193,8 @@ language sql stable set search_path = public, pg_temp as $$
   limit 1
 $$;
 
+revoke all on function kwn_start_request(uuid,timestamptz) from public, anon, authenticated;
+grant execute on function kwn_start_request(uuid,timestamptz) to service_role;
 revoke all on function kwn_contract_made(uuid), kwn_days_before(timestamptz,timestamptz), kwn_confirmation_given(text),
   kwn_due_renewals(timestamptz,integer,integer,integer), kwn_due_cooling_off(timestamptz,integer),
   kwn_due_confirmations(timestamptz), kwn_waiting_confirmation(uuid), kwn_confirmation_saved(uuid,text,timestamptz)
