@@ -188,6 +188,24 @@ describe("the final erase check waits for events that would stop it", () => {
     expect(await rows("select 1 from kws_cover_seen where user_id = $1", [j.id])).toHaveLength(0);
   });
 
+  it("an erasure's billing change and a co-member's billing change at once: no lock upgrade, no deadlock", async () => {
+    const a = await adult(900, 1); const b = await adult(900, 1);
+    const subA = await member(a.id, ago(30), ahead(300)); const subB = await member(b.id, ago(30), ahead(300));
+    await household(a.id, b.id);
+    const erasing = await connect(); const billing = await connect();
+    try {
+      await erasing.query("begin"); await billing.query("begin");
+      // As kwe_erase_account does first: detach A's subscription (its cover trigger takes A's cover lock exclusively).
+      await erasing.query("update billing_subscriptions set status_at = now() where id = $1", [subA]);
+      const other = billing.query("update billing_subscriptions set status_at = now() where id = $1", [subB]);
+      await settle();
+      // Then the account deletion's own exclusive request: already held, so it never waits on B.
+      await erasing.query("select pg_advisory_xact_lock(kws_cover_lock_key($1))", [a.id]);
+      await erasing.query("commit");
+      await other; await billing.query("commit");
+    } finally { await erasing.end(); await billing.end(); }
+  });
+
   it("a cover note in flight never leaves a row behind for an account deleted meanwhile", async () => {
     const a = await adult(900, 1); const j = await adult(900, 1);
     await member(a.id, ago(30), ahead(300));

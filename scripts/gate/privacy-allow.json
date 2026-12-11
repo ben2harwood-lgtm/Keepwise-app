@@ -5,6 +5,7 @@
     "${…}/local-billing/refund": "Local test billing stub (scripts/local-stack); never a live payment.",
     "${…}/local-billing/refund-confirm": "Local test billing stub (scripts/local-stack); never a live payment.",
     "${…}/local-billing/status": "Local test billing stub (scripts/local-stack); never a live payment.",
+    "/api/account/household": "Account page \"Leave shared households\" form posts to our own route (removes this account's browsers from shared households; no third party).",
     "/api/account/membership": "Account page membership forms (cancel or resume renewal, refund and end) post to our own route, which calls Stripe server-side.",
     "/api/account/refund": "Account page refund request form (our own route).",
     "/api/billing/checkout": "Checkout form posts to our own billing route, which hands over to Stripe.",

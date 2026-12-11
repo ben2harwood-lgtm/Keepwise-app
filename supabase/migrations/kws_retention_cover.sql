@@ -6,7 +6,7 @@
 -- 2. The final check before deletion takes the locks a new sign-in, a co-member's renewal or a household approval
 --    would need, so none of them can be in flight while it decides.
 -- Rollback: re-apply kws_inactive_retention.sql's kws_account_due and kws_erase_lapsed; drop the six triggers;
---   drop function kws_household_cover(uuid, timestamptz), kws_note_cover_in(uuid), kws_note_cover_of(uuid), and the trigger functions; drop table kws_cover_seen.
+--   drop function kws_household_cover(uuid, timestamptz), kws_note_cover_in(uuid, uuid), kws_note_cover_of(uuid), and the trigger functions; drop table kws_cover_seen.
 begin;
 
 -- Until when a household membership is known to have covered this adult (never later than when it was noted).
@@ -55,9 +55,11 @@ language sql stable security definer set search_path = public, pg_temp set timez
   where w.starts <= at
 $$;
 
--- One lock per adult's cover row, shared by everyone who notes cover and exclusive for that adult's account deletion,
--- so a note can never recreate a deleted account's row. Shared locks never wait on each other, and a note takes them
--- in user_id order without touching any users row lock, so billing events can't deadlock here either.
+-- One lock per adult's cover row. A note takes it shared for every adult it writes for, except the adult whose own
+-- change set it off (owner), whose lock it takes exclusively, and an account deletion takes it exclusively too. So a
+-- note can never recreate a deleted account's row, and an erasure (whose first billing change already holds its own
+-- adult's lock exclusively) never has to upgrade a shared lock. All of a note's locks are taken in one go, in
+-- user_id order, without touching any users row lock, so neither billing events nor erasures can deadlock here.
 create function kws_cover_lock_key(adult uuid) returns bigint
 language sql immutable set search_path = public, pg_temp as $$
   select hashtextextended('kws_cover_seen:' || adult::text, 0)
@@ -66,11 +68,14 @@ $$;
 -- Note the current cover of every approved adult in one household (before a change that may end it). An adult whose
 -- account row is already gone (their own deletion cascading to their browsers) is skipped. A cover that has not
 -- started yet never covered anyone, so it is not noted.
-create function kws_note_cover_in(hid uuid) returns void
+create function kws_note_cover_in(hid uuid, p_owner uuid default null) returns void
 language plpgsql security definer set search_path = public, pg_temp set timezone = 'UTC' as $$
 begin
-  perform pg_advisory_xact_lock_shared(kws_cover_lock_key(m.user_id))
-  from (select distinct user_id from sync_devices where household_id = hid and status = 'active' order by user_id) m;
+  perform case when m.user_id = p_owner then pg_advisory_xact_lock(kws_cover_lock_key(m.user_id))
+               else pg_advisory_xact_lock_shared(kws_cover_lock_key(m.user_id)) end
+  from (select user_id from sync_devices where household_id = hid and status = 'active'
+        union select p_owner where p_owner is not null
+        order by 1) m;
   -- A new statement, so it sees any account deletion that finished while it waited for the locks above.
   insert into kws_cover_seen(user_id, cover_ends)
   select c.user_id, c.ends
@@ -99,15 +104,15 @@ language plpgsql security definer set search_path = public, pg_temp as $$
 declare hid uuid;
 begin
   if adult is null then return; end if;
-  for hid in select distinct household_id from sync_devices where user_id = adult and status = 'active' loop
-    perform kws_note_cover_in(hid);
+  for hid in select distinct household_id from sync_devices where user_id = adult and status = 'active' order by 1 loop
+    perform kws_note_cover_in(hid, adult);
   end loop;
 end $$;
 
 create function kws_cover_device_trg() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
 begin
-  if old.status = 'active' then perform kws_note_cover_in(old.household_id); end if;
+  if old.status = 'active' then perform kws_note_cover_in(old.household_id, old.user_id); end if;
   return old;
 end $$;
 create trigger kws_cover_device before delete on sync_devices for each row execute function kws_cover_device_trg();
@@ -202,6 +207,6 @@ end $$;
 -- before household sharing is ever served (docs/launch/SUBSCRIPTIONS.md go-live checklist).
 select kws_note_cover_in(h.id) from sync_households h;
 
-revoke all on function kws_cover_lock_key(uuid), kws_household_cover(uuid, timestamptz), kws_note_cover_in(uuid), kws_note_cover_of(uuid), kws_cover_device_trg(),
+revoke all on function kws_cover_lock_key(uuid), kws_household_cover(uuid, timestamptz), kws_note_cover_in(uuid, uuid), kws_note_cover_of(uuid), kws_cover_device_trg(),
   kws_cover_subscription_trg(), kws_cover_payment_trg(), kws_cover_owner_trg(), kws_cover_forget_trg() from public, anon, authenticated, service_role;
 commit;
