@@ -4,7 +4,8 @@ import { senderSettings, resendSender, SendFailed, optInEmailsReady, type EmailM
 import { readUnsubscribe, unsubscribeQuery, unsubscribeToken } from "../../lib/notices/tokens";
 import { ukQuarter, ukWeek, startOfUkDay } from "../../lib/notices/periods";
 import { coolingOffNotice, checkInReminder, purchaseConfirmation, radarEmail, renewalReminder, MEMBERSHIP_INCLUDES, START_NOW_WORDINGS } from "../../lib/notices/templates";
-import { START_NOW_LABEL, START_NOW_WORDING_VERSION } from "../../lib/checkout";
+import { START_NOW_DECEMBER, START_NOW_JANUARY, START_NOW_VERSIONS } from "../../lib/checkout";
+const START_NOW_LABEL = START_NOW_DECEMBER.label; const START_NOW_WORDING_VERSION = START_NOW_DECEMBER.version;
 import { readFileSync } from "node:fs";
 import { confirmationSaved, waitingConfirmation } from "../../lib/notices/waiting";
 import { ConfirmationGate } from "../../components/notices/ConfirmationGate";
@@ -153,7 +154,12 @@ describe("purchase confirmation and contracts made before 2027", () => {
   it("quotes the wording the buyer ticked, never a later one, and claims no request that isn't on file", () => {
     const base = { origin: "https://keepwise.uk", plan: "founding" as const, paidAt: new Date("2027-03-01T10:00:00Z"), deliveredAt: new Date("2027-03-01T10:00:00Z"), pence: 7900,
       renewsAt: new Date("2028-03-01T10:00:00Z"), renewalPence: 9900 };
-    expect(START_NOW_WORDINGS[START_NOW_WORDING_VERSION]).toBe(START_NOW_LABEL);
+    for (const [version, label] of Object.entries(START_NOW_VERSIONS)) expect(START_NOW_WORDINGS[version]).toBe(label);
+    expect(START_NOW_WORDINGS["2027-01-01.1"]).toBe(START_NOW_JANUARY.label);
+    // January's wording keeps the legal right, so the email confirms the request only.
+    const jan = purchaseConfirmation({ ...base, startRequest: { wording: START_NOW_JANUARY.version, at: base.paidAt } });
+    expect(jan.text).toContain("This email confirms that request.");
+    expect(jan.text).not.toContain("Our own promise still applies");
     const old = purchaseConfirmation({ ...base, startRequest: { wording: "2020-01-01", at: base.paidAt } });
     expect(old.text).not.toContain(START_NOW_LABEL);
     expect(old.text).toContain("you asked us to start your membership straight away, inside your 14 days to cancel");

@@ -9,6 +9,7 @@
 import { gbpPence } from "../pricing";
 import { legal, syncLive } from "../legal";
 import { cancelEnds } from "../billing/subscription";
+import { START_NOW_VERSIONS } from "../checkout";
 import { offer } from "../offer";
 
 export type Plan = "founding" | "standard-year" | "standard-month";
@@ -122,12 +123,13 @@ export interface ConfirmationFacts {
 
 /**
  * Every wording of the checkout's start-straight-away tick, by version (lib/checkout.ts
- * START_NOW_WORDING_VERSION). The email quotes the one the buyer saw. Add the new one here whenever the
+ * START_NOW_VERSIONS). The email quotes the one the buyer saw. Add the new one here whenever the
  * checkout wording changes; a test fails until you do.
  */
 export const START_NOW_WORDINGS: Readonly<Record<string, string>> = {
+  // The first wording, used before the digital-content acknowledgement was added (never on a live sale).
   "2026-12-11": "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel, and that if I cancel in that time I get the whole payment back.",
-  "2026-12-11.2": "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel, and that once the library and downloads open, the law’s right to cancel does not apply to that digital content. KeepWise’s own promise still applies: if I cancel within the 14 days, I get the whole payment back.",
+  ...START_NOW_VERSIONS,
 };
 
 /** What the membership is, as terms s2 sells it. A test checks it matches the terms. */
