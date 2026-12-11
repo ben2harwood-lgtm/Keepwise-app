@@ -25,6 +25,18 @@ export interface AccessUser {
   accessEndsAt?: string | null;
   /** KW-S2: when an auto-renewing membership's access opens (founding: 18 Jan 2027). Absent: already open. */
   accessStartsAt?: string | null;
+  /** KW-S2: access comes from another adult's membership in the same approved sync household, not their own. */
+  viaHousehold?: boolean;
+  /**
+   * KW-S2: with viaHousehold, when the adult's OWN membership ends (absent: they have none). accessEndsAt is the
+   * household's, which their own billing standing and renewal must never borrow.
+   */
+  ownAccessEndsAt?: string | null;
+}
+
+/** When the adult's own membership ends, for their own billing standing and renewal (never a co-member's date). */
+export function ownEndsAt(user: AccessUser): string | null {
+  return user.viaHousehold ? user.ownAccessEndsAt ?? null : user.accessEndsAt ?? null;
 }
 
 /** Access has started: no start time, or the start is not in the future. */
@@ -49,7 +61,7 @@ function previewUnlocked(): boolean {
 export function hasLibraryAccess(user: AccessUser | null | undefined): boolean {
   if (previewUnlocked()) return true;
   if (!user) return false;
-  return user.hasPaidPurchase && accessStarted(user) && accessOpen(user.accessEndsAt);
+  return (user.hasPaidPurchase || user.viaHousehold === true) && accessStarted(user) && accessOpen(user.accessEndsAt);
 }
 
 /** "Current" entitlement: briefings/alerts/refreshed content (spec §6). */
@@ -58,7 +70,7 @@ export function hasCurrentEntitlement(
 ): boolean {
   if (previewUnlocked()) return true;
   if (!user) return false;
-  return user.hasPaidPurchase && user.isCurrent && accessStarted(user) && accessOpen(user.accessEndsAt);
+  return (user.hasPaidPurchase || user.viaHousehold === true) && user.isCurrent && accessStarted(user) && accessOpen(user.accessEndsAt);
 }
 
 /**

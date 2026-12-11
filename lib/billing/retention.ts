@@ -1,10 +1,11 @@
 /**
- * KW-S2 retention: erase accounts 24 months after an auto-renewing membership ended, as the privacy notice says.
+ * KW-S2 retention: erase accounts 24 months after an auto-renewing membership ended, as the privacy notice says,
+ * and accounts with no membership of their own 24 months after they were last used (kws_inactive_retention.sql).
  * The rule and its re-check live in SQL (kws_retention.sql). Payment records are kept, as for self-service
  * deletion. Sends no email.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { deleteProviderUser, erasureReceipt, finishErasure, receiptHash } from "../account-erasure";
+import { deleteProviderUser, erasureReceipt, finishErasure, receiptHash, terminalProofs, type TerminalProof } from "../account-erasure";
 
 const PAGE = 100;
 
@@ -26,6 +27,8 @@ type Steps = {
   receipt?: (subject: string) => string;
   /** Deletes the sign-in account for a pending job found by its stored receipt hash. */
   removeProvider?: (db: SupabaseClient, subject: string) => Promise<void>;
+  /** Read-only provider proofs that the adult's unpaid checkouts have ended (an abandoned checkout must not hold an account for ever). */
+  proofs?: (db: SupabaseClient, userId: string) => Promise<TerminalProof[]>;
 };
 
 /** Finish one stored erasure job by its own id (the receipt hash), so a rotated signing key cannot strand it. */
@@ -44,7 +47,7 @@ async function finishStoredJob(db: SupabaseClient, job: { receipt_hash: string; 
 export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
   options: { dryRun: boolean; maxAccounts?: number } & Steps): Promise<RetentionResult> {
   const { dryRun, maxAccounts = 1000, finish = (d, r) => finishErasure(d, r), receipt = erasureReceipt,
-    removeProvider = deleteProviderUser } = options;
+    removeProvider = deleteProviderUser, proofs = (d, u) => terminalProofs(d, u) } = options;
   const jobs = await db.from("kwe_erasure_jobs").select("receipt_hash,subject").not("subject", "is", null).limit(maxAccounts);
   if (jobs.error || !Array.isArray(jobs.data)) throw new Error("retention_unavailable");
   const pending = jobs.data as { receipt_hash: string; subject: string }[];
@@ -65,7 +68,8 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
     if (!dryRun) for (const row of rows) {
       try {
         const key = receipt(row.auth_subject);
-        const erased = await db.rpc("kws_erase_lapsed", { subject: row.auth_subject, receipt_hash: receiptHash(key), at });
+        const terminal_proofs = await proofs(db, row.user_id);
+        const erased = await db.rpc("kws_erase_lapsed", { subject: row.auth_subject, receipt_hash: receiptHash(key), at, terminal_proofs });
         if (erased.error) throw new Error(/not_lapsed|payment_in_progress|subscription_live|cutoff_not_allowed/.exec(erased.error.message)?.[0] ?? "erasure_unavailable");
         await finish(db, key);
         result.erased += 1;

@@ -10,6 +10,7 @@ import { checkoutConfig, foundingKeyInfo, isCheckoutTier, liveCheckoutAllowed } 
 
 import { localBillingUrl } from "../../../lib/billing/local";
 import { getAdultSession } from "../../../lib/auth/session";
+import { ownEndsAt } from "../../../lib/access";
 import { offer, concernLinks } from "../../../lib/offer";
 import { stripeConfig, stripePriceId } from "../../../lib/billing/fulfilment";
 import { purchaseStanding, STANDING_WORDS, type Standing } from "../../../lib/billing/standing";
@@ -46,7 +47,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
     // Already a member, refunded or a payment under way: no second checkout is offered (KW-A9).
     if (params.tier === "system") standing = await purchaseStanding(session.user);
     else {
-      const user = session.user; endsAt = user.accessEndsAt ?? null;
+      const user = session.user; endsAt = ownEndsAt(user);
       if (!user.hasPaidPurchase) {
         standing = await purchaseStanding(user);
         if (standing === "none") renewalNote = "Renewal is for an account that already has the membership.";
