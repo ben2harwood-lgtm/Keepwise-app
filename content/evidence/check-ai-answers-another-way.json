@@ -1,0 +1,27 @@
+{
+  "slug": "check-ai-answers-another-way",
+  "order": 12,
+  "advice": "Check what an AI chatbot tells you against a source you trust",
+  "answer": "AI chatbots write fluent, confident answers that are often wrong in ways that are hard to spot, including where the information came from. Treat an AI answer as a starting point. Before acting on it or handing it in, check it against the original source or an official page.",
+  "label": "strong",
+  "labelNote": "A large international study of the main AI assistants, consistent with many smaller tests.",
+  "evidence": [
+    {
+      "title": "News Integrity in AI Assistants",
+      "publisher": "European Broadcasting Union and BBC, with 22 public service broadcasters",
+      "year": "2025",
+      "url": "https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste",
+      "finding": "Journalists in 18 countries checked over 3,000 answers from ChatGPT, Copilot, Gemini and Perplexity about the news. Nearly half had at least one significant problem, and missing, misleading or wrong sources were common."
+    }
+  ],
+  "unknowns": [
+    "The study tested news questions; accuracy on homework or health questions may differ.",
+    "AI assistants change often, so results can move in either direction."
+  ],
+  "usedIn": [
+    "/guides/ai-chatbots",
+    "/guides/ai-and-schoolwork",
+    "/course"
+  ],
+  "checkedOn": "2026-12-11"
+}

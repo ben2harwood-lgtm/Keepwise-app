@@ -10,11 +10,11 @@
  */
 export const FREE_SITE_PATHS = [
   "/", "/start", "/plan", "/checklist", "/sample", "/emergency", "/terms", "/privacy",
-  "/code-word", "/family-pact", "/first-hour", "/topics", "/everything-we-cover", "/guides", "/what-you-get", "/how-it-works",
+  "/code-word", "/family-pact", "/first-hour", "/topics", "/everything-we-cover", "/guides", "/trust", "/what-you-get", "/how-it-works",
 ] as const;
 
-/** Free page families served with everything below them: the nine topic areas, the per-platform pages and the free guides. */
-export const FREE_SITE_PREFIXES = ["/topics", "/apps", "/guides"] as const;
+/** Free page families served with everything below them: the nine topic areas, the per-platform pages, the free guides and the trust centre. */
+export const FREE_SITE_PREFIXES = ["/topics", "/apps", "/guides", "/trust"] as const;
 
 /** True when this deployment is the free-only R0 site. Reads the server environment. */
 export function isFreeSiteOnly(release: string | undefined = process.env.KEEPWISE_RELEASE): boolean {

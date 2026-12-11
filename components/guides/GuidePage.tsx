@@ -6,6 +6,7 @@ import { Mdx } from "../Mdx";
 import { ageBandLabel, checkedLabel } from "../topics/PlatformEntryPage";
 import { RecheckReminder } from "../notices/RecheckReminder";
 import { guideArea, type Guide } from "../../lib/guides";
+import { WhyWeAdvise } from "../trust/WhyWeAdvise";
 import styles from "./GuidePage.module.css";
 
 /**
@@ -67,6 +68,13 @@ export function GuidePage({ guide }: { guide: Guide }) {
           <div className={`kw-glass ${styles.sources}`}>
             <RecheckReminder title={guide.title} path={`/guides/${guide.slug}`} />
           </div>
+
+          <WhyWeAdvise
+            page={`/guides/${guide.slug}`}
+            className={`kw-glass ${styles.sources}`}
+            headingClassName={styles.h2}
+            listClassName={styles.sourceList}
+          />
 
           <p className={styles.back}>
             <Link href="/guides">All free guides</Link>
