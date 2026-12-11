@@ -1,0 +1,45 @@
+name: Preview site (keepwise-preview Worker)
+# Rebuilds the no-index, payments-off preview (lib/preview.ts) whenever `ultimate` changes.
+# Free: public repo Actions minutes + Cloudflare Workers Free. Skips quietly until the repo secret exists:
+# CLOUDFLARE_API_TOKEN (template "Edit Cloudflare Workers"). The account ID is in wrangler.preview.jsonc.
+on:
+  push:
+    branches: [ultimate]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: preview-deploy
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: "true"
+      KEEPWISE_PREVIEW: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      WRANGLER_SEND_METRICS: "false"
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Skip until the Cloudflare secrets are set
+        id: ready
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "CLOUDFLARE_API_TOKEN not set; preview not deployed."; fi
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.go == '1'
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        if: steps.ready.outputs.go == '1'
+        with: { node-version: "24" }
+      - if: steps.ready.outputs.go == '1'
+        run: npm ci --no-audit --no-fund
+      - if: steps.ready.outputs.go == '1'
+        run: node scripts/validate-content.mjs --write-bundle-fixture
+      - if: steps.ready.outputs.go == '1'
+        run: npm run build:cloudflare
+      - if: steps.ready.outputs.go == '1'
+        run: npx opennextjs-cloudflare populateCache remote --config wrangler.preview.jsonc
+      - name: Deploy the preview Worker only (never "keepwise")
+        if: steps.ready.outputs.go == '1'
+        run: npx wrangler deploy --config wrangler.preview.jsonc
