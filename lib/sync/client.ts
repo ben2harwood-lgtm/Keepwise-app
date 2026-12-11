@@ -388,6 +388,12 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     const { me, key } = await currentKey(stored, state);
     const remote = await openContents(key, me.household, state);
     if (!remote.roster.some(({ d, k }) => d === me.device && k === me.publicKey)) throw new SyncProblem("not_on_roster");
+    // Sharing may have stopped while the request was waiting: then nothing is read from this browser's plan or sent.
+    // Checked again right before anything leaves this browser, since a stopped browser's plan is private.
+    const stillSharing = async () => {
+      if (gen !== stops || (await loadDevice())?.device !== me.device) throw new SyncProblem("not_sharing");
+    };
+    await stillSharing();
     const local = readLocal(schema);
     if (me.base !== null && local === null) { await updateDevice({ ...me, cleared: true }); throw new SyncProblem("cleared_here"); }
     // First sync after joining: the household's plan replaces this browser's (the join screen said so).
@@ -399,7 +405,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     // Edits saved here while the request was in flight are kept: merged onto the result, with the result as the
     // new base, so the next sync sends them.
     const keepLocal = async () => {
-      if (gen !== stops || (await loadDevice())?.device !== me.device) throw new SyncProblem("not_sharing");
+      await stillSharing();
       const now = readLocal(schema);
       if (local !== null && me.base !== null) {
         if (now === null) { await updateDevice({ ...me, cleared: true }); throw new SyncProblem("cleared_here"); }
@@ -414,6 +420,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
 
     const rogue = rogueDevices(state, remote.roster);
     if (state.rotate || rogue.length) {
+      await stillSharing();
       if (!await rotate(me, state, key, value, remote.roster, rogue, [], value)) continue;
       await keepLocal();
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
@@ -422,6 +429,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     let version = state.version;
     if (plain(value) !== plain(remote.household)) {
       const sealed = await sealRecord(key, contents(value, remote.roster), { household: me.household, epoch: state.epoch, version: version + 1 });
+      await stillSharing();
       const put = await api<{ ok: boolean; version?: number }>({ action: "put", device: me.device, epoch: state.epoch, base: version, ...sealed });
       if (!put.ok) continue;
       version = put.version!;

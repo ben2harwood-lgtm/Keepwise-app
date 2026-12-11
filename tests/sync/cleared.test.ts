@@ -142,4 +142,33 @@ describe("a plan cleared while this browser shares", () => {
     // The base is what the server holds, so the next sync sends the newer edit.
     expect((await loadDevice())?.base?.map.shared).toEqual(["router"]);
   });
+
+  it("never sends a plan edited after sharing stopped while a sync was waiting", async () => {
+    const { contents, stopSharing, syncNow } = await import("../../lib/sync/client");
+    const { updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const sealed = await sealRecord(key, contents({ map: stored, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    await putRecord(record({ key, base: { map: stored, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey }));
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored } }) as never);
+    let release: () => void = () => undefined;
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}");
+      if (body.action === "leave") throw new Error("offline");
+      if (body.action === "put" || body.action === "rotate") return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
+      await new Promise<void>((r) => { release = r; });
+      return new Response(JSON.stringify({ status: "active", household: "h1", epoch: 1, version: 2, iv: sealed.iv, ciphertext: sealed.ct,
+        wrapped: null, keyEpoch: 1, hasRecovery: false, rotate: false, devices: [], links: {} }), { status: 200 });
+    });
+    const syncing = syncNow(schema);
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1));
+    await stopSharing(schema, false, false);
+    updateMember(schema, (m) => (m.version === 2 ? { ...m, slices: { [SLICE]: { ...stored, shared: ["router"] } } } : m)); // private now
+    release();
+    await expect(syncing).rejects.toThrow("not_sharing");
+    const sent = fetchSpy.mock.calls.map(([, init]) => JSON.parse((init as { body?: string })?.body ?? "{}").action);
+    expect(sent).not.toContain("put");
+    expect(sent).not.toContain("rotate");
+  });
 });
