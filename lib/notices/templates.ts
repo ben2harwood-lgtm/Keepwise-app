@@ -63,18 +63,21 @@ export interface RenewalFacts {
   origin: string; plan: Plan; renewsAt: Date; pence: number; stage: "early" | "late" | "monthly"; contractMade: Date;
   /** The previous charge (refunded later or not), so the reminder can state it and any change (DMCC Act 2024 Sch 23 paras 32-33). */
   lastPaid?: { pence: number; at: Date; refunded?: boolean } | null;
+  /** The billing anchor (the first renewal date), so the following renewal keeps its day after a short month. */
+  anchor?: Date | null;
 }
 
 /**
- * The renewal after the one a reminder announces (Sch 23 para 38): Stripe renews on the same day of the
- * month (or year) at the same time, or the month's last day when that day doesn't exist.
+ * The renewal after the one a reminder announces (Sch 23 para 38). Stripe keeps the billing anchor: the
+ * anchor's day of the month at its time, or the month's last day when that day doesn't exist, and back to
+ * the anchor's day afterwards (31 Jan, 28 Feb, 31 Mar). anchor: the subscription's first renewal date.
  */
-export function followingRenewal(renewsAt: Date, monthly: boolean): Date {
+export function followingRenewal(renewsAt: Date, monthly: boolean, anchor: Date = renewsAt): Date {
   const y = renewsAt.getUTCFullYear() + (monthly ? 0 : 1);
   const m = renewsAt.getUTCMonth() + (monthly ? 1 : 0);
   const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-  return new Date(Date.UTC(y, m, Math.min(renewsAt.getUTCDate(), last), renewsAt.getUTCHours(), renewsAt.getUTCMinutes(),
-    renewsAt.getUTCSeconds(), renewsAt.getUTCMilliseconds()));
+  return new Date(Date.UTC(y, m, Math.min(anchor.getUTCDate(), last), anchor.getUTCHours(), anchor.getUTCMinutes(),
+    anchor.getUTCSeconds(), anchor.getUTCMilliseconds()));
 }
 
 function lastPaymentLine(last: { pence: number; at: Date; refunded?: boolean }, next: number): string {
@@ -93,7 +96,7 @@ export function renewalReminder(f: RenewalFacts): Rendered {
   const every = monthly ? "month" : "year";
   const subject = f.stage === "late" ? `Reminder: your KeepWise membership renews on ${day}` : `Your KeepWise membership renews on ${day}`;
   return render(subject, `Your membership renews on ${day}`, [
-    { p: `Your KeepWise household membership renews on ${day}. On that day we will take ${price} from the card you pay with, for another ${every}. It carries on renewing every ${every} at ${price} until you cancel: the renewal after this one is on ${ukDay(followingRenewal(f.renewsAt, monthly))}.`, strong: true },
+    { p: `Your KeepWise household membership renews on ${day}. On that day we will take ${price} from the card you pay with, for another ${every}. It carries on renewing every ${every} at ${price} until you cancel: the renewal after this one is on ${ukDay(followingRenewal(f.renewsAt, monthly, f.anchor ?? f.renewsAt))}.`, strong: true },
     ...(f.lastPaid ? [{ p: lastPaymentLine(f.lastPaid, f.pence) }] : []),
     { p: "If you want it to carry on, you don't need to do anything." },
     { p: `If you don't want it to renew, cancel from your account page before ${day}. Cancelling takes one step. Your membership stays open until ${day} and nothing more is charged.` },

@@ -71,7 +71,7 @@ $$;
 drop function kwn_due_renewals(timestamptz, integer, integer, integer);
 create function kwn_due_renewals(at timestamptz, early_days integer, late_days integer, monthly_gap_days integer)
 returns table (user_id uuid, email text, subscription_id uuid, plan text, renews_at timestamptz, kind text, key text,
-  contract_made timestamptz, last_paid_pence integer, last_paid_at timestamptz, last_refunded boolean)
+  contract_made timestamptz, last_paid_pence integer, last_paid_at timestamptz, last_refunded boolean, anchor_at timestamptz)
 language sql stable set search_path = public, pg_temp as $$
   with live as (
     select s.*, u.email from billing_subscriptions s join users u on u.id = s.user_id
@@ -89,7 +89,9 @@ language sql stable set search_path = public, pg_temp as $$
   )
   select d.user_id, d.email, d.id, d.plan, d.current_period_end, d.kind,
     d.id::text || ':' || to_char(d.current_period_end at time zone 'UTC', 'YYYYMMDD"T"HH24MISS'),
-    kwn_contract_made(d.id), lp.amount_pence, lp.paid_at, lp.refunded
+    kwn_contract_made(d.id), lp.amount_pence, lp.paid_at, lp.refunded,
+    -- Stripe's billing anchor: the first renewal date, which is the first payment's period end.
+    coalesce((select min(p.period_end) from billing_payments p where p.subscription_id = d.id), d.current_period_end)
   from due d
     -- The previous charge (the last renewal liability, refunded later or not), so the reminder can state it and
     -- any increase (DMCC Act 2024 Sch 23 paras 32-33).

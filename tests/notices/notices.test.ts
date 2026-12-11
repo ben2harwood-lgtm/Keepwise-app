@@ -149,6 +149,9 @@ describe("email words", () => {
     expect(refundedLast.text).toContain("Your last charge was £99 on 5 January 2028, which we later refunded. This renewal is the same amount.");
     expect(refundedLast.text).toContain("the renewal after this one is on 5 January 2030");
     expect(followingRenewal(new Date("2027-01-31T10:00:00Z"), true).toISOString()).toBe("2027-02-28T10:00:00.000Z");
+    // Stripe keeps the anchor: after 28 Feb, a 31 Jan member renews on 31 Mar, not 28 Mar.
+    expect(followingRenewal(new Date("2027-02-28T10:00:00Z"), true, new Date("2027-01-31T10:00:00Z")).toISOString()).toBe("2027-03-31T10:00:00.000Z");
+    expect(followingRenewal(new Date("2029-02-28T10:00:00Z"), false, new Date("2028-02-29T10:00:00Z")).toISOString()).toBe("2030-02-28T10:00:00.000Z");
     expect(followingRenewal(new Date("2028-02-29T10:00:00Z"), false).toISOString()).toBe("2029-02-28T10:00:00.000Z");
     const same = renewalReminder({ origin: "https://keepwise.uk", plan: "founding", renewsAt: new Date("2028-12-10T15:30:00Z"), pence: 9900,
       stage: "late", contractMade: new Date("2027-01-11T15:30:00Z"), lastPaid: { pence: 9900, at: new Date("2027-12-11T15:30:00Z") } });

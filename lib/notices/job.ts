@@ -102,7 +102,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
 
   // 1. Renewal reminders (statutory for contracts from 1 Jan 2027, our promise before; not a choice).
   const renewals = await rpc<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string; contract_made: string;
-    last_paid_pence: number | null; last_paid_at: string | null; last_refunded: boolean | null }>(db,
+    last_paid_pence: number | null; last_paid_at: string | null; last_refunded: boolean | null; anchor_at: string | null }>(db,
     "kwn_due_renewals", { at, early_days: w.earlyDays, late_days: w.lateDays, monthly_gap_days: w.monthlyGapDays });
   for (const r of renewals) {
     const p = plan(r.plan);
@@ -111,7 +111,8 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
       render: () => renewalReminder({ origin, plan: p, renewsAt: new Date(r.renews_at), pence: expectedPence(p, true), stage,
         contractMade: new Date(r.contract_made),
         lastPaid: r.last_paid_pence && r.last_paid_at
-          ? { pence: r.last_paid_pence, at: new Date(r.last_paid_at), refunded: r.last_refunded === true } : null }) });
+          ? { pence: r.last_paid_pence, at: new Date(r.last_paid_at), refunded: r.last_refunded === true } : null,
+        anchor: r.anchor_at ? new Date(r.anchor_at) : null }) });
   }
   // 2. Renewal cooling-off notices, from the renewal date (statutory for yearly contracts from 1 Jan 2027).
   const renewed = await rpc<{ user_id: string; email: string; plan: string; renewed_at: string; period_end: string; amount_pence: number | null;
