@@ -83,6 +83,23 @@ if (casePath) {
   console.log(`M2 scams -> "Nothing matched": ${pct(result.M2)} (<= ${pct(MARKS.scamNothingMatched)}), critical ${result.M2critical} (must be 0) ${pass.M2 ? "PASS" : "FAIL"}`);
   console.log(`M3 check-first cases noticed: ${pct(result.M3)} (>= ${pct(MARKS.checkFirstNoticed)}) ${pass.M3 ? "PASS" : "FAIL"}`);
   console.log(`M4 looks-OK cases -> "Check this before you act": ${pct(result.M4)} (<= ${pct(MARKS.looksOkCheckFirst)}) ${pass.M4 ? "PASS" : "FAIL"}`);
+  if (args.includes("--breakdown")) {
+    // Counts only, never case text, so a blind builder can be told where the engine misses without seeing cases.
+    const run = rows.filter((row) => row.verdict !== "not-run");
+    for (const key of ["format", "riskyAsk", "audience", "critical"] as const) {
+      console.log(`\nBy ${key} (expected: verdict counts):`);
+      const groups = new Map<string, Map<string, number>>();
+      for (const row of run) {
+        const group = `${String(row[key] ?? "-")} / ${row.expected}`;
+        const counts = groups.get(group) ?? new Map<string, number>();
+        counts.set(row.verdict, (counts.get(row.verdict) ?? 0) + 1);
+        groups.set(group, counts);
+      }
+      for (const [group, counts] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
+        console.log(`  ${group}: ${[...counts].map(([verdict, n]) => `${verdict} ${n}`).join(", ")}`);
+      }
+    }
+  }
   console.log(`\nEvery miss (${failures.length}):`);
   for (const row of failures) console.log(`- ${row.id} [${row.format}] expected ${row.expected}, got ${row.verdict}`);
   process.exit(Object.values(pass).every(Boolean) ? 0 : 1);
