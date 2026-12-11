@@ -5,13 +5,16 @@
 --    date is kept: never who paid or which household it was. Accounts are then kept 24 months after that date.
 -- 2. The final check before deletion takes the locks a new sign-in, a co-member's renewal or a household approval
 --    would need, so none of them can be in flight while it decides.
--- Rollback: re-apply kws_inactive_retention.sql's kws_account_due and kws_erase_lapsed; drop the five triggers;
+-- Rollback: re-apply kws_inactive_retention.sql's kws_account_due and kws_erase_lapsed; drop the six triggers;
 --   drop function kws_household_cover(uuid, timestamptz), kws_note_cover_in(uuid), kws_note_cover_of(uuid), and the trigger functions; drop table kws_cover_seen.
 begin;
 
 -- Until when a household membership is known to have covered this adult (never later than when it was noted).
+-- No foreign key on purpose: its check would take a key-share lock on another adult's users row while billing holds
+-- that row FOR UPDATE (kws_apply_event), so two co-members' concurrent billing events could deadlock. Rows are deleted
+-- with the account by the trigger below instead.
 create table kws_cover_seen (
-  user_id uuid primary key references users(id) on delete cascade,
+  user_id uuid primary key,
   cover_ends timestamptz not null
 );
 alter table kws_cover_seen enable row level security;
@@ -63,8 +66,18 @@ language sql security definer set search_path = public, pg_temp set timezone = '
         from (select distinct d.user_id from sync_devices d join users u on u.id = d.user_id
               where d.household_id = hid and d.status = 'active') m) c
   where c.ends is not null
+  order by c.user_id -- one order for everyone, so concurrent notes for the same household queue instead of deadlocking
   on conflict (user_id) do update set cover_ends = greatest(kws_cover_seen.cover_ends, excluded.cover_ends)
 $$;
+
+-- An account's cover date goes with the account.
+create function kws_cover_forget_trg() returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  delete from kws_cover_seen where user_id = old.id;
+  return old;
+end $$;
+create trigger kws_cover_forget after delete on users for each row execute function kws_cover_forget_trg();
 
 -- The same for every household this adult is an approved member of (before a change to their membership).
 create function kws_note_cover_of(adult uuid) returns void
@@ -166,5 +179,5 @@ end $$;
 select kws_note_cover_in(h.id) from sync_households h;
 
 revoke all on function kws_household_cover(uuid, timestamptz), kws_note_cover_in(uuid), kws_note_cover_of(uuid), kws_cover_device_trg(),
-  kws_cover_subscription_trg(), kws_cover_payment_trg(), kws_cover_owner_trg() from public, anon, authenticated, service_role;
+  kws_cover_subscription_trg(), kws_cover_payment_trg(), kws_cover_owner_trg(), kws_cover_forget_trg() from public, anon, authenticated, service_role;
 commit;

@@ -165,6 +165,29 @@ describe("the final erase check waits for events that would stop it", () => {
   const connect = () => stack.connect();
   const settle = () => new Promise(r => setTimeout(r, 300));
 
+  it("two paying co-members' billing updates at once never deadlock on each other's cover notes", async () => {
+    const a = await adult(900, 1); const b = await adult(900, 1); const j = await adult(900, 1);
+    const subA = await member(a.id, ago(30), ahead(300)); const subB = await member(b.id, ago(30), ahead(300));
+    await household(a.id, b.id, j.id);
+    const one = await connect(); const two = await connect();
+    try {
+      await one.query("begin"); await two.query("begin");
+      // As kws_apply_event does: each takes its own adult's rows FOR UPDATE, then changes the subscription.
+      await one.query("select 1 from billing_subscriptions where id = $1 for update", [subA]);
+      await one.query("select 1 from users where id = $1 for update", [a.id]);
+      await two.query("select 1 from billing_subscriptions where id = $1 for update", [subB]);
+      await two.query("select 1 from users where id = $1 for update", [b.id]);
+      const first = one.query("update billing_subscriptions set status_at = now() where id = $1", [subA]).then(() => one.query("commit"));
+      const second = two.query("update billing_subscriptions set status_at = now() where id = $1", [subB]).then(() => two.query("commit"));
+      await Promise.all([first, second]);
+      expect((await rows("select 1 from kws_cover_seen where user_id = any($1::uuid[])", [[a.id, b.id, j.id]])).length).toBe(3);
+    } finally { await one.end(); await two.end(); }
+    // The cover date is deleted with the account.
+    await rows("delete from sync_devices where user_id = $1", [j.id]);
+    await rows("delete from users where id = $1", [j.id]);
+    expect(await rows("select 1 from kws_cover_seen where user_id = $1", [j.id])).toHaveLength(0);
+  });
+
   it("a sign-in in flight: erasure waits, then sees it and refuses", async () => {
     const idle = await adult(900, 760);
     expect(await listed()).toContain(idle.id);
