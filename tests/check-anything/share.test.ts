@@ -88,3 +88,14 @@ describe("Check anything: screenshot sharing from the phone apps", () => {
     expect(receive).toMatch(/if \(!key \|\| handledShares\.current\.has\(key\)\) return;[\s\S]*handledShares\.current\.add\(key\);[\s\S]*setOfferedShare/);
   });
 });
+
+describe("Check anything: a shortened share stays marked through edits (Codex review of eb92d6a)", () => {
+  it("only emptying the box, Clear or pasting over all of it ends the mark", () => {
+    const source = readFileSync("components/check-anything/CheckAnything.tsx", "utf8");
+    expect(source).toMatch(/if \(!value\) setSharedCut\(false\)/);
+    expect(source).not.toMatch(/setText\(event\.currentTarget\.value\); setSharedCut\(false\)/);
+    expect(source).toMatch(/selectionStart === 0 && box\.selectionEnd === box\.value\.length\) setSharedCut\(false\)/);
+    const clear = source.slice(source.indexOf("const clearAll = useCallback"), source.indexOf("}, []);", source.indexOf("const clearAll = useCallback")));
+    expect(clear).toContain("setSharedCut(false)");
+  });
+});

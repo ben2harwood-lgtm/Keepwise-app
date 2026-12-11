@@ -179,6 +179,7 @@ export function CheckAnything() {
     setShotIssue(null);
     setShotEdited(false);
     setText("");
+    setSharedCut(false);
     setOutcome(null);
     setAnswers({});
     setEditorKey((key) => key + 1);
@@ -338,7 +339,13 @@ export function CheckAnything() {
             autoCapitalize="off"
             spellCheck={false}
             aria-describedby={`${id}-help`}
-            onChange={(event) => { setText(event.currentTarget.value); setSharedCut(false); setOutcome(null); }}
+            // A shortened share stays marked through edits (taking out a name doesn't bring back the rest). Only
+            // emptying the box, Clear, or pasting over the whole of it ends the mark.
+            onChange={(event) => { const value = event.currentTarget.value; setText(value); if (!value) setSharedCut(false); setOutcome(null); }}
+            onPaste={(event) => {
+              const box = event.currentTarget;
+              if (box.selectionStart === 0 && box.selectionEnd === box.value.length) setSharedCut(false);
+            }}
           />
           {sharedCut && <p role="note">Only the first part of this message arrived from the app. Paste the whole message here to check all of it.</p>}
           <div className={styles.buttons}>
