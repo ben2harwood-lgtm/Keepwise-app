@@ -147,7 +147,7 @@ describe("watch run", () => {
     html = stat("47 per cent", "1,250");
     const changed = await runWatch({ root, fetchPage, today: "2026-12-09" });
     expect(changed.report.changed[0]).toMatchObject({ figuresChanged: true });
-    expect(changed.report.changed[0].bits).toBeLessThan(MATERIAL_BITS);
+    expect((changed.report.changed[0] as { bits: number }).bits).toBeLessThan(MATERIAL_BITS);
     expect(changed.rechecks.rechecks[0].reason).toMatch(/figures/);
     expect(src(changed).figures).toBe(src(quiet).figures);
     expect(src(changed).pendingFigures).toBe(figuresHash(pageFigures(html)));
