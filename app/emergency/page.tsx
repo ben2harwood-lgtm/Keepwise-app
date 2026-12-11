@@ -104,10 +104,14 @@ export default function EmergencyPage() {
                 to a private or secret app.
               </p>
               <p>
-                Report to{" "}
-                <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>. Call
-                999/101 if the child is in immediate or urgent danger. CEOP is for
-                online child sexual abuse and grooming — for bullying, fake
+                <strong>If a child is in immediate danger, call 999 now.</strong>{" "}
+                To report suspected abuse to the police when there is no immediate
+                danger, call 101.
+              </p>
+              <p>
+                You can also report to{" "}
+                <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>. CEOP
+                is for online child sexual abuse and grooming — for bullying, fake
                 accounts or hacking, use the platform and Report Harmful Content
                 (below).
               </p>
@@ -146,6 +150,12 @@ export default function EmergencyPage() {
             <article className="emergency-card">
               <h3>Your child is distressed, or at risk of self-harm</h3>
               <p>
+                <strong>
+                  Call 999 if their life is at risk: a possible overdose, serious
+                  self-injury, or you feel unable to keep them from harm.
+                </strong>
+              </p>
+              <p>
                 <a href="https://www.childline.org.uk/">Childline</a> (under-19s):
                 0800 1111
               </p>
@@ -153,27 +163,37 @@ export default function EmergencyPage() {
                 Shout (24/7 text): <strong>text SHOUT to 85258</strong>
               </p>
               <p>Samaritans (anyone, 24/7): 116 123</p>
-              <p>
-                <strong>Call 999 if their life is at risk.</strong>
-              </p>
             </article>
 
             <article className="emergency-card">
               <h3>A concern connected to school</h3>
               <p>Peer-on-peer abuse, image-sharing among classmates, bullying.</p>
               <p>
-                Contact the school&apos;s Designated Safeguarding Lead (DSL)
-                first; escalate to your local authority children&apos;s services
-                if needed. Use CEOP for online sexual abuse/grooming, and 999/101
-                if it&apos;s criminal or urgent.
+                If a child is in immediate danger, call 999. Report blackmail,
+                sexual pressure or suspected abuse to the police (101 when
+                there&apos;s no immediate danger) without waiting for school.
+              </p>
+              <p>
+                If pupils are involved, tell the school&apos;s safeguarding or
+                child-protection lead today; escalate to your local authority
+                children&apos;s services if needed. Use CEOP for online sexual
+                abuse or grooming.
               </p>
             </article>
 
             <article className="emergency-card">
               <h3>Worried about a child in general</h3>
               <p>
-                <a href="https://www.nspcc.org.uk/">NSPCC Helpline</a>: 0808 800
-                5000 (phone Mon–Fri 10am–4pm) · help@nspcc.org.uk (any time)
+                <a href="https://www.nspcc.org.uk/about-us/our-services/nspcc-helpline/">
+                  NSPCC Helpline
+                </a>
+                : 0808 800 5000 (phone Mon–Fri 10am–4pm).
+              </p>
+              <p>
+                The NSPCC receives email at help@nspcc.org.uk from 11am to 4pm
+                every day. Email sent outside those hours will not be received. If
+                a child may be at risk and help can&apos;t wait, contact the police
+                or your local children&apos;s services.
               </p>
             </article>
           </div>
