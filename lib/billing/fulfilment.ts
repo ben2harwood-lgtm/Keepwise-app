@@ -6,7 +6,7 @@ import { membershipAccessDays } from "../membership";
 import { isPreviewSite } from "../preview";
 import { offer, gbpPence } from "../pricing";
 import { STRIPE_API_VERSION } from "./stripe-api-version.mjs";
-import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest, endRefundedSubscription,
+import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest, endRefundedSubscription, settleRenewalAfterRefund,
   persistSubscriptionEvent, completeSubscriptionCheckout } from "./subscription-events";
 export const BILLING_KINDS = ["paid", "refunded", "failed", "abandoned", "canceled", "reactivated"] as const;
 export interface BillingEvent {
@@ -443,6 +443,8 @@ export async function receiveStripeEvent(request: Request, config: StripeConfig,
     if (isSubscriptionEventType(event.type)) {
       const projection = await subscriptionProjection(event, config, db, fetcher);
       if (projection) await persistSubscriptionEvent(db, projection, subscriptionEventDigest(event));
+      // A renewal collected across a refund made outside the account: recorded first, then refunded (Astra round 6).
+      if (projection?.kind === "invoice_paid") await settleRenewalAfterRefund(projection, config, fetcher);
       return new Response(null, { status: 204, headers });
     }
     const subscriptionRefund = await subscriptionRefundProjection(event, config, fetcher);

@@ -77,29 +77,38 @@ function addMonths(isoDay: string, months: number): string {
   return new Date(Date.UTC(y, m - 1 + months, Math.min(d, last))).toISOString().slice(0, 10);
 }
 
+/** The day the DMCC Act 2024 subscription contract rules start for new contracts (UK calendar). */
+export const DMCC_SUBSCRIPTIONS_START = "2027-01-01";
+
 /**
- * The two ends of the period to cancel a payment, for the account and every notice alike (Astra, PR 78 round 5):
- * - statutory: the law's own end. On time (the cancellation information sent by the payment day): the end of the 14th
- *   UK day after the payment day. Sent late but within 12 months of that end: 14 days after the day it was received
- *   for a first purchase (Consumer Contracts Regulations 2013 reg 31(2)), and for a renewal the correction day counts
- *   as day 1, so 13 days after it (the 2026 Regulations, SI 2026/1275, reg 6). Never sent, or sent after those 12
- *   months: 12 months after the ordinary end.
- * - promised: KeepWise's own promise, never earlier: 14 days counted from the day after (sending or payment), run to
- *   the end of the next working day (commercialRefundEnds), with the same 12-month rule.
+ * The two ends of the period to cancel a payment, for the account and every notice alike (Astra, PR 78 rounds 5–6):
+ * - statutory: the law's own end. On time (the cancellation information received by the payment day): the end of the
+ *   14th UK day after the payment day. Late: the correction counts only if it is received within the 12 months
+ *   beginning with the first day of the period (the day after the payment day). Then:
+ *   - a first purchase made before 1 January 2027 (CCR 2013 reg 31(2)): the end of 14 days after the day received;
+ *   - a renewal (SI 2026/1275 reg 6(3)(a)), or a first purchase from 1 January 2027 (reg 5(3)(a)): the 14 days begin
+ *     with the day received, so they end 13 days after it.
+ *   Never received, or received after those 12 months: CCR reg 31(3) ends 12 months after the ordinary end; regs
+ *   5(3)(b) and 6(3)(b) end with the 12 months beginning with the ordinary end, one day sooner.
+ * - promised: KeepWise's own promise, never earlier than the law: 14 days counted from the day after (receipt or
+ *   payment), run to the end of the next working day (commercialRefundEnds); never received, or received after the 12
+ *   months, 12 months after its ordinary end, also run to a working day.
  */
 export function cancelDeadlines(period: { paidAt: Date; cancelInfoAt: Date | null; renewal?: boolean }): { statutory: Date; promised: Date } {
   const paidDay = ukDate(period.paidAt);
+  const dmcc = Boolean(period.renewal) || paidDay >= DMCC_SUBSCRIPTIONS_START;
   const statOrdinaryDay = addDays(paidDay, COMMERCIAL_REFUND_DAYS);
-  const statLongestDay = addMonths(statOrdinaryDay, 12);
+  const correctionLastDay = addDays(addMonths(addDays(paidDay, 1), 12), -1);
+  const statLongestDay = dmcc ? addDays(addMonths(statOrdinaryDay, 12), -1) : addMonths(statOrdinaryDay, 12);
   const promisedOrdinary = commercialRefundEnds(period.paidAt);
   const promisedLongest = endOfUkDay(workingDayFrom(addMonths(ukDate(new Date(promisedOrdinary.getTime() - 1)), 12)));
   const latest = (...dates: Date[]) => new Date(Math.max(...dates.map((d) => d.getTime())));
   const longest = { statutory: endOfUkDay(statLongestDay), promised: latest(promisedLongest, endOfUkDay(statLongestDay)) };
   if (!period.cancelInfoAt) return longest;
   const infoDay = ukDate(period.cancelInfoAt);
-  if (infoDay <= paidDay) return { statutory: endOfUkDay(statOrdinaryDay), promised: promisedOrdinary };
-  if (infoDay > statLongestDay) return longest;
-  const statutory = endOfUkDay(addDays(infoDay, period.renewal ? COMMERCIAL_REFUND_DAYS - 1 : COMMERCIAL_REFUND_DAYS));
+  if (infoDay <= paidDay) return { statutory: endOfUkDay(statOrdinaryDay), promised: latest(promisedOrdinary, endOfUkDay(statOrdinaryDay)) };
+  if (infoDay > correctionLastDay) return longest;
+  const statutory = endOfUkDay(addDays(infoDay, dmcc ? COMMERCIAL_REFUND_DAYS - 1 : COMMERCIAL_REFUND_DAYS));
   const late = endOfUkDay(workingDayFrom(addDays(infoDay, COMMERCIAL_REFUND_DAYS)));
   const stat = latest(endOfUkDay(statOrdinaryDay), statutory);
   return { statutory: stat, promised: latest(promisedOrdinary, late, stat) };

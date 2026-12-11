@@ -172,11 +172,14 @@ Settings and accounts (Ben):
   - for Cloudflare, Stripe, and the database and sign-in provider: where data goes outside the UK, and which safeguard applies to each (UK adequacy, including the UK Extension to the Data Privacy Framework, or the UK Addendum)
   - account retention: the retention job is live and scheduled. Payment records: a plan to remove them after six years.
 
-Live-charging holds (Astra, PR 78+79 round 5: safe to hold until go-live, block switching live charging on):
+Live-charging holds (Astra, PR 78+79 rounds 5–6: safe to hold until go-live, block switching live charging on):
 
 - [ ] "End now" for a `past_due` membership: today "Cancel renewal" only stops future renewals at period end, and Stripe can still collect an invoice already due. Before live charging, the account action, its success message and the notices must match what happens to that invoice.
 - [ ] Hosted Stripe test-clock journeys for a December and a January contract with real email delivery: purchase, confirmation, both reminders, a failed collection, cancellation and refund. Align the notices runbook during that rehearsal.
-- A refund made outside the account (Stripe's dashboard) ends the subscription too: the webhook ends it after recording the refund (`endRefundedSubscription`), so a refund always ends the membership, as terms s6 says.
+- A refund made outside the account (Stripe's dashboard) ends the subscription too: the webhook ends it after recording the refund (`endRefundedSubscription`), so a refund always ends the membership, as terms s6 says. A renewal Stripe collected before that end is refunded in full as well (`refundPaymentsAfterRefund`, from either webhook, whichever arrives first; Astra round 6), so no household pays for a period its access does not cover. A later payment that is already partly refunded is held (503) for a person.
+- [ ] A durable cancellation acknowledgement (CCR 2013 reg 32(4), DMCC Act s261): an email when a member cancels, ends or refunds from the account, saying when the contract ends and what happens to any payment due. Today the account only redirects (Astra round 6).
+- [ ] Sender setup: the Resend domain, signed delivery webhook and sender address (Team 12), so delivery (not acceptance) opens access and starts the cancellation clock.
+- [ ] Monthly plans only: the billing anchor (`lib/pricing.ts`) must give Stripe's next charge date (a 31 January start bills 31 March, not 28 March) before standard monthly memberships are offered. Founding-only sales are unaffected.
 
 Live keys, DNS, publishing, real emails and spending stay with Ben.
 - [ ] Test checkout, reminders and cancellation for a purchase before 1 Jan 2027 and one after (the DMCC subscription rules apply from 1 Jan 2027) in Stripe test mode before switching live.
