@@ -40,10 +40,16 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   const [refused, setRefused] = useState(false);
   const today = todayLocal();
 
-  // "?person=p2" from a person on the household map preselects them. Only a person id is read from the address.
+  // "#person=p2" from a person on the household map preselects them. A fragment never reaches the server, and only a
+  // person id is read from it. A query string ("?person=") is deliberately ignored: it would be sent in the request.
   useEffect(() => {
-    const value = new URLSearchParams(window.location.search).get("person");
-    if (isPersonId(value)) setPerson(value);
+    const read = () => {
+      const value = new URLSearchParams(window.location.hash.slice(1)).get("person");
+      setPerson(isPersonId(value) ? value : null);
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
   }, []);
 
   const slices = state.version === 2 ? state.slices : {};

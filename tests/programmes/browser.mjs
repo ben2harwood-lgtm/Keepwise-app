@@ -52,6 +52,23 @@ const countOpens = () => {
   IDBFactory.prototype.open = function (...args) { window.__idbOpens++; return open.apply(this, args); };
 };
 
+// With ?hold in the address, the page's opening of the sharing database waits until window.__release() is called,
+// so the walk can look at the page while the viewer lookup is still pending.
+const holdSharing = () => {
+  if (!new URLSearchParams(location.search).has("hold")) return;
+  let release; const released = new Promise((r) => { release = r; });
+  window.__release = () => release();
+  const open = IDBFactory.prototype.open;
+  IDBFactory.prototype.open = function (name, ...rest) {
+    const request = open.call(this, name, ...rest);
+    if (name !== "keepwise-sync") return request;
+    let handler = null;
+    Object.defineProperty(request, "onsuccess", { configurable: true, get: () => handler, set: (fn) => { handler = fn; } });
+    request.addEventListener("success", (event) => { released.then(() => handler && handler.call(request, event)); });
+    return request;
+  };
+};
+
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : {});
 try {
   for (const [name, viewport, scheme] of [["phone", { width: 375, height: 800 }, "light"], ["desktop", { width: 1280, height: 900 }, "dark"]]) {
@@ -85,10 +102,14 @@ try {
     // With a map, from Child 1's card on the map.
     await page.evaluate((m) => localStorage.setItem("member:slices:v2", JSON.stringify({ "household-map": m })), map);
     // Anything but a person id in the address is ignored.
-    await page.goto(`${origin}/?person=Sam%20Smith`);
+    await page.goto(`${origin}/#person=Sam%20Smith`);
+    await page.reload(); // a fragment-only change keeps the same document
     await page.getByRole("heading", { name: "Start a programme", exact: true }).waitFor();
     assert.equal(await page.getByText("Sam").count(), 0);
+    // The person id travels in the fragment only; a query string is ignored, since it would reach the server.
     await page.goto(`${origin}/?person=p3`);
+    await page.getByRole("heading", { name: "Start a programme", exact: true }).waitFor();
+    await page.goto(`${origin}/#person=p3`);
     await page.getByRole("heading", { name: "Start a programme for your child" }).waitFor();
     const consoleCard = page.getByRole("article", { name: "A new games console" });
     assert.equal(await consoleCard.getByLabel("Who is it for?").inputValue(), "p3");
@@ -139,6 +160,7 @@ try {
   // A shared plan, read on the partner's browser: the partner is "you" and the maker is "Partner".
   {
     const context = await browser.newContext({ viewport: { width: 375, height: 800 } });
+    await context.addInitScript(holdSharing);
     await context.route("**/*", (route) => route.request().url().startsWith(`${origin}/`)
       ? route.fulfill({ contentType: "text/html", body: html }) : route.abort());
     const page = await context.newPage();
@@ -160,7 +182,15 @@ try {
         request.onerror = () => reject(request.error);
       });
     }, map);
-    await page.goto(`${origin}/?sync=1&person=p2`);
+    // While the viewer lookup is held, nobody is labelled and nothing person-specific can be picked or started.
+    await page.goto(`${origin}/?sync=1&hold=1#person=p2`);
+    await page.locator("[aria-busy=true]").waitFor();
+    await page.waitForTimeout(800);
+    assert.equal(await page.locator("[aria-busy=true]").count(), 1, "still waiting on the viewer");
+    assert.equal(await page.getByText(/\bYou\b|Partner|Your child|Grandparent/).count(), 0, "no person label while the viewer is unknown");
+    assert.equal(await page.getByRole("combobox").count() + await page.getByRole("button").count() + await page.getByRole("link").count(), 0, "no controls while the viewer is unknown");
+    assert.equal(await page.getByRole("heading", { name: /Start a programme/ }).count(), 0);
+    await page.evaluate(() => window.__release());
     await page.getByRole("heading", { name: "Start a programme for you" }).waitFor();
     const relative = page.getByRole("article", { name: "A relative going online" });
     assert.deepEqual(await relative.getByLabel("Who is it for?").locator("option").allTextContents(), ["You", "Grandparent"]);
