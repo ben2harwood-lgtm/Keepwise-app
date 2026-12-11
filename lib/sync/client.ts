@@ -612,7 +612,20 @@ function applyPending(schema: MemberSchema, pending: NonNullable<DeviceRecord["p
  * Bring this browser and the household record together: decrypt, merge, write locally, send if changed,
  * and rotate first if someone left or the server lists a device that is not on the roster.
  */
-export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
+export function syncNow(schema: MemberSchema): Promise<SyncStatus> {
+  return oneTabAtATime(() => syncOnce(schema));
+}
+
+/**
+ * Syncs in this browser's tabs run one at a time (Web Locks), so one tab never reads a pending result, waits, and
+ * then applies it after another tab has applied it and a newer one. Without the Locks API, they run as before.
+ */
+function oneTabAtATime<T>(work: () => Promise<T>): Promise<T> {
+  const locks = typeof navigator !== "undefined" ? (navigator as { locks?: LockManager }).locks : undefined;
+  return locks ? (locks.request("keepwise-sync", work) as Promise<T>) : work();
+}
+
+async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
   const gen = started();
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const stored = await loadDevice();
@@ -659,6 +672,9 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     // False when another tab already stored a newer version: then this result is dropped and the sync starts again.
     const id = pendingId();
     const remember = async (sending: SyncedHousehold): Promise<boolean> => {
+      // The oldest unconfirmed send stays the ancestor: a later attempt may never have reached the server, so it
+      // must not replace a copy the server may already hold (and other adults may have edited since).
+      if (me.sent) return true;
       try { await updateDevice(me.device, { sent: sending }, { base: me.base, pending: null }); return true; }
       catch (error) { if (error instanceof SyncProblem && error.message === "stale") return false; throw error; }
     };

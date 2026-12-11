@@ -707,4 +707,31 @@ describe("a plan cleared while this browser shares", () => {
     expect(runs.map((r) => r.who)).toEqual([child.id]);
     expect((await loadDevice())?.pending ?? null).toBeNull();
   });
+  it("syncs in different tabs run one at a time through the browser's lock", async () => {
+    const { syncNow } = await import("../../lib/sync/client");
+    const names: string[] = [];
+    vi.stubGlobal("navigator", { locks: { request: async (name: string, run: () => Promise<unknown>) => { names.push(name); return run(); } } });
+    await expect(syncNow(schema)).resolves.toEqual({ kind: "off" });
+    expect(names).toEqual(["keepwise-sync"]);
+  });
+
+  it("a later attempt never replaces the copy sent earlier without an answer", async () => {
+    const { contents, loadDevice, syncNow } = await import("../../lib/sync/client");
+    const { updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const [first] = splitHousehold(addPerson(map, "child", "2026-12-09"));
+    const later = { ...first, shared: ["router"] } as typeof first;
+    await putRecord(record({ key, base: { map: stored, marks: empty }, device, publicKey: keys.publicKey, privateKey: keys.privateKey, version: 2,
+      sent: { map: first, marks: empty } }));
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: later } }) as never);
+    const sealed = await sealRecord(key, contents({ map: first, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      if (JSON.parse(init?.body ?? "{}").action === "put") throw new Error("never reached the server");
+      return activeState(sealed);
+    });
+    await expect(syncNow(schema)).rejects.toThrow("never reached");
+    expect((await loadDevice())?.sent?.map.shared).toEqual(first.shared);
+  });
 });
