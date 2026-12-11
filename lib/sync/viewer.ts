@@ -5,7 +5,7 @@
  */
 import { useEffect, useState } from "react";
 import type { PersonId } from "../household/state";
-import { VIEWER_EVENT, loadDevice } from "./client";
+import { VIEWER_EVENT, loadDevice, sharingState } from "./client";
 
 export function useViewer(): PersonId | null {
   const [viewer, setViewer] = useState<PersonId | null>(null);
@@ -23,15 +23,22 @@ export function useViewer(): PersonId | null {
  * sharing is switched on for the site, so a visit with sync dark leaves nothing behind. Also rechecks when the
  * tab comes back, since sharing may have been stopped or the viewer changed in another tab.
  */
-type Here = { shared: boolean; viewer: PersonId | null; loaded: boolean };
+type Here = {
+  /** "checking" until looked up; "unknown" when the record couldn't be read, which callers treat like shared. */
+  state: "checking" | "private" | "shared" | "unknown";
+  shared: boolean; viewer: PersonId | null; loaded: boolean;
+};
+const PRIVATE: Here = { state: "private", shared: false, viewer: null, loaded: true };
 export function useSharingHere(enabled: boolean): Here {
-  const [here, setHere] = useState<Here>({ shared: false, viewer: null, loaded: !enabled });
+  const [here, setHere] = useState<Here>(enabled ? { state: "checking", shared: false, viewer: null, loaded: false } : PRIVATE);
   useEffect(() => {
-    if (!enabled) { setHere({ shared: false, viewer: null, loaded: true }); return; }
+    if (!enabled) { setHere(PRIVATE); return; }
     let live = true;
     const load = () => {
-      loadDevice().then((me) => { if (live) setHere({ shared: !!me, viewer: me?.key ? me.viewer : null, loaded: true }); })
-        .catch(() => { if (live) setHere({ shared: false, viewer: null, loaded: true }); });
+      sharingState().then(async (state) => {
+        const me = state === "shared" ? await loadDevice() : undefined;
+        if (live) setHere({ state, shared: state === "shared", viewer: me?.key ? me.viewer : null, loaded: true });
+      }).catch(() => { if (live) setHere({ state: "unknown", shared: false, viewer: null, loaded: true }); });
     };
     const visible = () => { if (document.visibilityState === "visible") load(); };
     load(); window.addEventListener(VIEWER_EVENT, load); document.addEventListener("visibilitychange", visible);

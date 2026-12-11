@@ -323,8 +323,13 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
   const correctionFor = (action: Action, doneOn: string) =>
     action.link ? corrections.find((c) => c.page === pageOf(action.link!.href) && c.fixedOn > doneOn && c.fixedOn <= today) : undefined;
   // A withdrawn guide is flagged on every action that links to it, done or not, so nobody is sent to it.
-  const withdrawnFor = (action: Action) =>
-    action.link ? corrections.find((c) => c.page === pageOf(action.link!.href) && c.action === "withdrawn" && c.fixedOn <= today) : undefined;
+  // Decided by the latest entry for that page: a guide restored by a later correction is no longer withdrawn.
+  const withdrawnFor = (action: Action) => {
+    if (!action.link) return undefined;
+    const latest = corrections.filter((c) => c.page === pageOf(action.link!.href) && c.fixedOn <= today)
+      .sort((a, b) => b.fixedOn.localeCompare(a.fixedOn))[0];
+    return latest?.action === "withdrawn" ? latest : undefined;
+  };
   const note = (fix: Correction | undefined) => fix && { correction: { id: fix.id, title: fix.title, action: fix.action, what: fix.what, fixedOn: fix.fixedOn } };
   const dones = new Map(doneMarks(map).map((d) => [d.key, d]));
   const laters = new Map(laterMarks(map).map((l) => [l.key, l]));

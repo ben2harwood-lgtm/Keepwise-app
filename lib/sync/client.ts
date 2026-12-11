@@ -68,10 +68,12 @@ export const loadDevice = () => inStore<DeviceRecord | undefined>("readonly", (s
 /** A new sharing record for this browser (starting, joining, recovering). */
 const saveDevice = (record: DeviceRecord) => inStore<unknown>("readwrite", (store) => store.put(record, ME));
 /**
- * Change this browser's existing record. Refused when the record is gone or is another device's (sharing was
- * stopped meanwhile, in this tab or another), so a request still in flight can never bring stopped sharing back.
+ * Change fields of this browser's existing record, applied to the record as it is now (inside one transaction),
+ * so a slow write from one tab can't undo a newer viewer choice, version or clear from another. Refused when the
+ * record is gone or is another device's (sharing was stopped meanwhile), so a request still in flight can never
+ * bring stopped sharing back. A clear is never undone here, and the epoch and version never go backwards.
  */
-async function updateDevice(record: DeviceRecord): Promise<void> {
+async function updateDevice(device: string, patch: Partial<Omit<DeviceRecord, "device" | "household">>): Promise<void> {
   const db = await openDb();
   try {
     await new Promise<void>((resolve, reject) => {
@@ -80,8 +82,11 @@ async function updateDevice(record: DeviceRecord): Promise<void> {
       const read = store.get(ME);
       let refused = false;
       read.onsuccess = () => {
-        if ((read.result as DeviceRecord | undefined)?.device !== record.device) { refused = true; tx.abort(); return; }
-        store.put(record, ME);
+        const current = read.result as DeviceRecord | undefined;
+        if (current?.device !== device || (patch.epoch !== undefined && patch.epoch < current.epoch)) { refused = true; tx.abort(); return; }
+        const version = patch.epoch !== undefined && patch.epoch > current.epoch ? patch.version ?? current.version
+          : Math.max(current.version, patch.version ?? current.version);
+        store.put({ ...current, ...patch, version, cleared: current.cleared || patch.cleared }, ME);
       };
       tx.oncomplete = () => resolve();
       tx.onabort = () => reject(refused ? new SyncProblem("not_sharing") : tx.error); tx.onerror = () => reject(tx.error);
@@ -91,17 +96,40 @@ async function updateDevice(record: DeviceRecord): Promise<void> {
 /** Goes up each time sharing is stopped in this tab: a sync that started before a stop writes nothing after it. */
 let stops = 0;
 /**
- * True when this browser shares the household plan. Used before replacing the plan wholesale (restoring a file),
- * which would otherwise be merged as edits and could remove people for every adult. Doesn't create the database.
+ * Whether this browser shares the household plan: "private" only when that is known. A database that exists but
+ * can't be read is "unknown", and callers treat it like shared: no local-only promise, no wholesale replacement.
+ * Doesn't create the database when it isn't there.
  */
-export async function isSharingHere(): Promise<boolean> {
-  if (typeof indexedDB === "undefined") return false;
+export type SharingState = "private" | "shared" | "unknown";
+export async function sharingState(): Promise<SharingState> {
+  if (typeof indexedDB === "undefined") return "private";
   if (typeof indexedDB.databases === "function") {
     const dbs = await indexedDB.databases().catch(() => null);
-    if (dbs && !dbs.some(({ name }) => name === DB)) return false;
+    if (dbs && !dbs.some(({ name }) => name === DB)) return "private";
   }
-  return !!(await loadDevice().catch(() => undefined));
+  try { return (await loadDevice()) ? "shared" : "private"; } catch { return "unknown"; }
 }
+/** @deprecated use sharingState(); unknown counts as sharing. */
+export async function isSharingHere(): Promise<boolean> { return (await sharingState()) !== "private"; }
+
+/**
+ * Record, at the moment the person clears the household plan here, that it was cleared: any sync already in
+ * flight in this tab writes and sends nothing more, and this browser never merges or sends again until sharing is
+ * stopped (a new join waiting for its first download is told apart by this flag too). Works with sharing switched
+ * off for the site. "unknown" means the record couldn't be read or written, so the clear must not go ahead.
+ */
+export async function markClearedHere(): Promise<"private" | "marked" | "unknown"> {
+  stops += 1;
+  const state = await sharingState();
+  if (state !== "shared") return state;
+  try {
+    const me = await loadDevice();
+    if (!me) return "private";
+    await updateDevice(me.device, { cleared: true });
+    return "marked";
+  } catch { return "unknown"; }
+}
+
 /** Forget sharing on this browser: the key pair, keys and the last synced copy. The household plan itself stays. */
 export function forgetDevice(): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -207,7 +235,7 @@ async function currentKey(me: DeviceRecord, state: ActiveState): Promise<{ me: D
     const next = { ...me, key: await importHouseholdKey(raw), fp: await keyFingerprint(raw, me.household, state.epoch), epoch: state.epoch };
     // Keep the new key only once it opens the current record.
     await openContents(next.key, me.household, state);
-    await updateDevice(next);
+    await updateDevice(me.device, { key: next.key, fp: next.fp, epoch: next.epoch });
     return { me: next, key: next.key };
   } finally { forget(raw); }
 }
@@ -288,7 +316,7 @@ export async function approveDevice(target: Member): Promise<string> {
       const sealed = await sealRecord(key, contents(now.household, roster), { household: me.household, epoch: state.epoch, version: state.version + 1 });
       const result = await api<{ ok: boolean; version?: number }>({ action: "approve", device: me.device, target: pending.id, epoch: state.epoch, wrapped, base: state.version, ...sealed });
       if (!result.ok) continue;
-      await updateDevice({ ...me, version: result.version! });
+      await updateDevice(me.device, { version: result.version! });
       return checkDigits(me.fp!);
     } finally { forget(raw); }
   }
@@ -313,7 +341,7 @@ export async function confirmJoin(expected: string): Promise<void> {
   try {
     const fp = await keyFingerprint(raw, me.household, state.keyEpoch);
     if (checkDigits(fp) !== expected || state.keyEpoch !== state.epoch) throw new SyncProblem("request_changed");
-    await updateDevice({ ...me, key: await importHouseholdKey(raw), fp, epoch: state.epoch, version: 0 });
+    await updateDevice(me.device, { key: await importHouseholdKey(raw), fp, epoch: state.epoch, version: 0 });
   } finally { forget(raw); }
 }
 
@@ -330,7 +358,7 @@ export async function cancelInvites(): Promise<void> {
 export async function setViewer(viewer: PersonId | null): Promise<void> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
   if (viewer !== null && !isPersonId(viewer)) throw new SyncProblem("invalid");
-  await updateDevice({ ...me, viewer });
+  await updateDevice(me.device, { viewer });
   window.dispatchEvent(new Event(VIEWER_EVENT));
 }
 
@@ -376,7 +404,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     // removed. Checked before anything is fetched. Only Stop sharing (or joining again) ends this.
     if (stored.cleared) throw new SyncProblem("cleared_here");
     if (stored.base !== null && readLocal(schema) === null) {
-      await updateDevice({ ...stored, cleared: true });
+      await updateDevice(stored.device, { cleared: true });
       throw new SyncProblem("cleared_here");
     }
     const state = await api<ServerState>({ action: "state", device: stored.device });
@@ -395,7 +423,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     };
     await stillSharing();
     const local = readLocal(schema);
-    if (me.base !== null && local === null) { await updateDevice({ ...me, cleared: true }); throw new SyncProblem("cleared_here"); }
+    if (me.base !== null && local === null) { await updateDevice(me.device, { cleared: true }); throw new SyncProblem("cleared_here"); }
     // First sync after joining: the household's plan replaces this browser's (the join screen said so).
     const { value, notices } = me.base === null || local === null
       ? { value: remote.household, notices: [] as Notice[] } : mergeHousehold(me.base, local, remote.household);
@@ -408,7 +436,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
       await stillSharing();
       const now = readLocal(schema);
       if (local !== null && me.base !== null) {
-        if (now === null) { await updateDevice({ ...me, cleared: true }); throw new SyncProblem("cleared_here"); }
+        if (now === null) { await updateDevice(me.device, { cleared: true }); throw new SyncProblem("cleared_here"); }
         if (plain(now) !== plain(local)) {
           const kept = mergeHousehold(local, now, value).value;
           if (plain(kept) !== plain(now)) writeLocal(schema, kept, false);
@@ -421,8 +449,11 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     const rogue = rogueDevices(state, remote.roster);
     if (state.rotate || rogue.length) {
       await stillSharing();
-      if (!await rotate(me, state, key, value, remote.roster, rogue, [], value)) continue;
+      // The new base is saved only after this browser's plan holds the merged value: if writing it here fails, the
+      // old base stays, so the next sync never reads people missing here as deletions.
+      if (!await rotate(me, state, key, value, remote.roster, rogue, [], me.base, stillSharing)) continue;
       await keepLocal();
+      await updateDevice(me.device, { base: value });
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
         hasRecovery: false, notices, viewer: me.viewer, map: value.map, device: me.device, checkedAt: new Date().toISOString() };
     }
@@ -435,7 +466,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
       version = put.version!;
     }
     await keepLocal();
-    await updateDevice({ ...me, version, base: value });
+    await updateDevice(me.device, { version, base: value });
     return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, viewer: me.viewer,
       map: value.map, device: me.device, checkedAt: new Date().toISOString() };
   }
@@ -452,7 +483,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
  * not later read as local reverts).
  */
 async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, value: SyncedHousehold, roster: RosterEntry[], remove: string[],
-  removeAdults: string[], base: SyncedHousehold | null): Promise<boolean> {
+  removeAdults: string[], base: SyncedHousehold | null, ready?: () => Promise<void>): Promise<boolean> {
   const gone = (device: Member) => remove.includes(device.id) || removeAdults.includes(device.adultId);
   const active = state.devices.filter((device) => device.status === "active" && !gone(device));
   const keep = roster.filter(({ d, k }) => active.some((device) => device.id === d && device.publicKey === k));
@@ -466,10 +497,12 @@ async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, valu
     const sealed = await sealRecord(next, contents(value, keep), { household: me.household, epoch, version: state.version + 1 });
     const link = await sealKeyLink(key, raw, me.household, epoch);
     const removeIds = [...new Set([...remove, ...drop])].filter((id) => state.devices.some((device) => device.id === id));
+    // Last check before anything leaves this browser: wrapping and sealing take time, and sharing may stop meanwhile.
+    if (ready) await ready();
     const result = await api<{ ok: boolean; version?: number }>({ action: "rotate", device: me.device, remove: removeIds, removeAdults,
       epoch, base: state.version, ...sealed, wraps, recovery: null, link });
     if (!result.ok) return false;
-    await updateDevice({ ...me, key: next, fp: await keyFingerprint(raw, me.household, epoch), epoch, version: result.version!, base });
+    await updateDevice(me.device, { key: next, fp: await keyFingerprint(raw, me.household, epoch), epoch, version: result.version!, base });
     return true;
   } finally { forget(raw); }
 }

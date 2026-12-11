@@ -201,7 +201,16 @@ export function joinHousehold(map: StoredMap, stored: StoredMarks | null): House
       if (rest) marks[key] = rest;
     } else marks[key] = value;
   }
-  return { ...map, marks };
+  // The record keeps only entries about people still on the map, and "took it on" only by adults on it.
+  const keep = (raw: string) => {
+    const entry = readLogEntry(raw);
+    if (!entry) return false;
+    const person = keyPerson(entry.key);
+    if (person !== null && !ids.has(person)) return false;
+    return entry.what !== "own" || (entry.person !== undefined && canOwn(map, entry.person));
+  };
+  const log = map.log?.filter(keep);
+  return { ...map, ...(log ? { log } : {}), marks };
 }
 
 export function splitHousehold({ marks, ...map }: HouseholdMap): [StoredMap, StoredMarks] {
@@ -391,13 +400,22 @@ function makerLabel(map: StoredMap, viewer: PersonId): string {
 }
 
 /** A label with no name in it: "You", "Partner", "Child 2, 11 to 12", "Grandparent". */
+/**
+ * Whether relationships can be named from the viewer's side as the maker's ("your child", "your grandparent").
+ * True for the maker and a partner or co-parent; anyone else (a grandparent, a grown-up child) reads them plainly.
+ */
+function sharesRelations(map: StoredMap, viewer?: PersonId | null): boolean {
+  const who = map.people.find((p) => p.id === viewerOf(map, viewer));
+  return !who || who.role === "you" || who.relation === "partner" || who.relation === "co-parent";
+}
+
 export function personLabel(map: HouseholdMap, person: Person, viewer?: PersonId | null): string {
   if (isViewer(map, person, viewer)) return "You";
   if (person.role === "you") return makerLabel(map, viewerOf(map, viewer));
   if (person.role === "child") {
     const children = map.people.filter(({ role }) => role === "child");
     const n = children.findIndex(({ id }) => id === person.id) + 1;
-    return children.length > 1 ? `Child ${n}` : "Your child";
+    return children.length > 1 ? `Child ${n}` : sharesRelations(map, viewer) ? "Your child" : "The child";
   }
   const label = RELATIONS[person.relation ?? (person.role === "older" ? "other-relative" : "other-adult")];
   const same = map.people.filter((other) => other.role === person.role && other.relation === person.relation);
@@ -426,8 +444,9 @@ export function personPhrase(map: HouseholdMap, person: Person, viewer?: PersonI
   const label = personLabel(map, person, viewer);
   if (isViewer(map, person, viewer)) return "you";
   if (person.role === "you") return label === "Partner" ? "your partner" : "the adult who made the map";
-  if (person.role === "child") return label === "Your child" ? "your child" : label;
+  if (person.role === "child") return label === "Your child" ? "your child" : label === "The child" ? "the child" : label;
   const relation = person.relation ?? (person.role === "older" ? "other-relative" : "other-adult");
   const number = label.match(/ (\d+)$/)?.[0] ?? "";
-  return `${relation === "other-adult" ? "the" : "your"} ${RELATIONS[relation].replace(/^Another /, "other ").toLowerCase()}${number}`;
+  const whose = relation === "other-adult" || !sharesRelations(map, viewer) ? "the" : "your";
+  return `${whose} ${RELATIONS[relation].replace(/^Another /, "other ").toLowerCase()}${number}`;
 }

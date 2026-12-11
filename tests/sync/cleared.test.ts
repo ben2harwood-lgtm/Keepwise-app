@@ -38,7 +38,8 @@ beforeEach(() => {
   store.clear();
   vi.stubGlobal("window", fakeWindow);
   vi.stubGlobal("fetch", fetchSpy);
-  fetchSpy.mockClear();
+  fetchSpy.mockReset();
+  fetchSpy.mockImplementation(async () => { throw new Error("no network in this test"); });
 });
 afterEach(async () => {
   vi.unstubAllGlobals();
@@ -170,5 +171,84 @@ describe("a plan cleared while this browser shares", () => {
     const sent = fetchSpy.mock.calls.map(([, init]) => JSON.parse((init as { body?: string })?.body ?? "{}").action);
     expect(sent).not.toContain("put");
     expect(sent).not.toContain("rotate");
+  });
+
+  const activeState = (sealed: { iv: string; ct: string }, extra: Record<string, unknown> = {}) => new Response(JSON.stringify({
+    status: "active", household: "h1", epoch: 1, version: 2, iv: sealed.iv, ciphertext: sealed.ct,
+    wrapped: null, keyEpoch: 1, hasRecovery: false, rotate: false, devices: [], links: {}, ...extra }), { status: 200 });
+
+  it("keeps the old merge base when the plan can't be written after a key change", async () => {
+    const { contents, loadDevice, syncNow } = await import("../../lib/sync/client");
+    const { updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const empty = { version: 1 as const, marks: {} };
+    const base = { map: stored, marks: empty };
+    const [theirs] = splitHousehold(addPerson(map, "adult", "2026-12-09"));
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    const sealed = await sealRecord(key, contents({ map: theirs, marks: empty }, [{ d: device, k: keys.publicKey }]), { household: "h1", epoch: 1, version: 2 });
+    await putRecord(record({ key, base, device, publicKey: keys.publicKey, privateKey: keys.privateKey }));
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored } }) as never);
+    const me = { id: device, status: "active", mine: true, publicKey: keys.publicKey, adult: "a***", adultId: "a1", joined: "2026-12-09" };
+    fetchSpy.mockImplementation(async (_url: unknown, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}");
+      if (body.action === "rotate") {
+        // Storage breaks after the key change is accepted, so this browser can't write the merged plan.
+        fakeWindow.localStorage.setItem = () => { throw new Error("quota"); };
+        return new Response(JSON.stringify({ ok: true, version: 3 }), { status: 200 });
+      }
+      return activeState(sealed, { rotate: true, devices: [me] });
+    });
+    const setItem = fakeWindow.localStorage.setItem;
+    try {
+      await expect(syncNow(schema)).rejects.toThrow();
+      const after = await loadDevice();
+      expect(after?.epoch).toBe(2);
+      // The base is still the old one, so the person missing here is never read as a deletion next time.
+      expect(after?.base?.map.people.length).toBe(stored.people.length);
+    } finally { fakeWindow.localStorage.setItem = setItem; }
+  });
+
+  it("a clear on a new join waiting for its first download is recorded at once and never undone", async () => {
+    const { loadDevice, markClearedHere, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const key = await importHouseholdKey(makeHouseholdKey());
+    const keys = await makeDeviceKeys(); const device = crypto.randomUUID();
+    await putRecord(record({ key, base: null, device, publicKey: keys.publicKey, privateKey: keys.privateKey }));
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: {} }) as never);
+    let release: () => void = () => undefined;
+    fetchSpy.mockImplementation(async () => { await new Promise<void>((r) => { release = r; }); throw new Error("held"); });
+    const syncing = syncNow(schema);
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1));
+    expect(await markClearedHere()).toBe("marked");
+    release();
+    await expect(syncing).rejects.toThrow();
+    expect((await loadDevice())?.cleared).toBe(true);
+    fetchSpy.mockClear();
+    await expect(syncNow(schema)).rejects.toThrow("cleared_here");
+    expect(fetchSpy).not.toHaveBeenCalled();
+    const member = readMember(schema);
+    expect(member.version === 2 && member.slices[SLICE]).toBeFalsy();
+  });
+
+  it("an unreadable sharing record counts as unknown, never private", async () => {
+    const { sharingState, markClearedHere } = await import("../../lib/sync/client");
+    await putRecord(record());
+    const open = vi.spyOn(indexedDB, "open").mockImplementation(() => { throw new Error("broken"); });
+    try {
+      expect(await sharingState()).toBe("unknown");
+      expect(await markClearedHere()).toBe("unknown");
+    } finally { open.mockRestore(); }
+    expect(await sharingState()).toBe("shared");
+  });
+
+  it("a stale write can't undo a newer viewer choice or clear", async () => {
+    const { loadDevice, markClearedHere, setViewer } = await import("../../lib/sync/client");
+    await putRecord(record({ key: {} }));
+    await setViewer("p2");
+    expect(await markClearedHere()).toBe("marked");
+    await setViewer(null);
+    const now = await loadDevice();
+    expect(now?.cleared).toBe(true);
+    expect(now?.viewer).toBeNull();
   });
 });

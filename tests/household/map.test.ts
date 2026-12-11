@@ -424,3 +424,32 @@ describe("an older relative viewing the shared map", () => {
     expect(actionName(family(), "calls:p5")).toMatch(/^Talk .+ through calls/);
   });
 });
+
+describe("Astra post-merge (PR 58) household fixes", () => {
+  it("drops record entries that name a child as taking an action on, or people no longer on the map", () => {
+    const base = family();
+    const [stored, marks] = splitHousehold({ ...base, log: [`${today} own codeword p3`, `${today} own codeword p2`, `${today} done calls:p9`, `${today} done codeword`] });
+    const joined = joinHousehold(readHouseholdMap(stored)!, readHouseholdMarks(marks));
+    expect(joined.log).toEqual([`${today} own codeword p2`, `${today} done codeword`]);
+  });
+
+  it("a later correction that restores a withdrawn guide clears the withdrawal", () => {
+    const entry = (fixedOn: string, action: "corrected" | "withdrawn") => ({ id: `C-${fixedOn}`, page: "/library/platforms/broadband-router",
+      title: "Router guide", action, what: "x", why: "y", reportedOn: fixedOn, confirmedOn: fixedOn, fixedOn });
+    const open = (corrections: ReturnType<typeof entry>[]) =>
+      buildPlan({ ...family(), shared: ["router"] }, "2026-12-20", undefined, corrections).actions.find((a) => a.key === "router")!;
+    expect(open([entry("2026-12-10", "withdrawn")]).correction?.action).toBe("withdrawn");
+    expect(open([entry("2026-12-15", "corrected"), entry("2026-12-10", "withdrawn")]).correction).toBeUndefined();
+  });
+
+  it("a grandparent viewing the map reads other people plainly, not as the maker's relations", () => {
+    const one = startMap({ adults: ["partner"], children: ["11-12"], older: ["grandparent"] }, today);
+    const gran = one.people.find((p) => p.role === "older")!;
+    const child = one.people.find((p) => p.role === "child")!;
+    const partner = one.people.find((p) => p.relation === "partner")!;
+    expect(personPhrase(one, child, gran.id)).toBe("the child");
+    expect(personPhrase(one, partner, gran.id)).toBe("the partner");
+    expect(personPhrase(one, child, partner.id)).toBe("your child");
+    expect(personPhrase(one, child)).toBe("your child");
+  });
+});

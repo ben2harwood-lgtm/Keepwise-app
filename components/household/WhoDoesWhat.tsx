@@ -2,7 +2,7 @@
 import NextLink from "next/link";
 import React from "react";
 import { actionName, type Plan } from "../../lib/household/plan";
-import { logEntries, owners, type HouseholdMap, type LogEntry, type Person } from "../../lib/household/state";
+import { MAX_LOG, logEntries, owners, type HouseholdMap, type LogEntry, type Person } from "../../lib/household/state";
 import { formatDay } from "./parts";
 import { usePageFlags, useViewer } from "./viewer";
 import styles from "./household.module.css";
@@ -17,12 +17,14 @@ export function WhoDoesWhat({ map, plan }: { map: HouseholdMap; plan: Plan }) {
   // Sharing is offered only where it is switched on; a one-adult map still gets the link, to add another adult.
   const share = syncOn && <p className={styles.small}><NextLink className={styles.tapLink} href="/library/household/sharing">
     {shared ? "Sharing: who can see the plan" : "Share the plan with another adult"}</NextLink></p>;
-  if (team.length < 2) return share ? <section aria-label="Sharing the plan">{share}</section> : null;
+  // A sole adult still gets their summary (and takes actions on with the picker), so a lone parent isn't left out.
+  if (team.length === 0) return share ? <section aria-label="Sharing the plan">{share}</section> : null;
   const open = plan.actions.filter((a) => notDone(a.status));
   const undecided = open.filter((a) => !a.owner || !team.some((p) => p.id === a.owner));
   return <section className={styles.glass} aria-labelledby="who-does-what">
     <h2 id="who-does-what" className={styles.h2}>Who does what</h2>
-    <p className={styles.muted}>Agree who takes each action, then pick their name on it. Everyone can still see the whole plan.</p>
+    <p className={styles.muted}>{team.length > 1 ? "Agree who takes each action, then pick their name on it. Everyone can still see the whole plan."
+      : "Pick an action to take on, so it’s clear what’s yours and what’s still to decide."}</p>
     {share}
     <ul className={styles.list}>
       {team.map((person) => {
@@ -53,8 +55,9 @@ export function HouseholdRecord({ map, plan }: { map: HouseholdMap; plan: Plan }
     }),
     ...map.checkIns.map((day) => ({ day, text: "Finished a family check-in" })),
   ];
-  // Newest first; entries on the same day keep the order they happened in, latest first.
-  const ordered = rows.map((row, i) => ({ ...row, i })).sort((a, b) => b.day.localeCompare(a.day) || b.i - a.i);
+  // Newest first, by day only: the order within a day isn't known across decisions and check-ins, so it isn't
+  // claimed (rows keep a stable order). The record shows at most 20 entries in all, the same cap as stored.
+  const ordered = rows.map((row, i) => ({ ...row, i })).sort((a, b) => b.day.localeCompare(a.day) || a.i - b.i).slice(0, MAX_LOG);
   return <section aria-labelledby="household-record">
     <h2 id="household-record" className={styles.h2}>Your household record</h2>
     <p className={styles.muted}>{shared

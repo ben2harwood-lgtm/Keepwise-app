@@ -33,9 +33,12 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
   const progress = backup.progress;
   /** A shared household plan is never replaced from a file: the next sync would read it as edits for every adult. */
   async function refusedWhileSharing(): Promise<boolean> {
-    const { isSharingHere } = await import("../lib/sync/client");
-    if (!await isSharingHere().catch(() => true)) return false;
-    setMessage("This browser shares the household plan, so a file can’t replace it here. Stop sharing on the Sharing page first. Nothing was changed.");
+    const { sharingState } = await import("../lib/sync/client");
+    const state = await sharingState().catch(() => "unknown" as const);
+    if (state === "private") return false;
+    setMessage(state === "shared"
+      ? "This browser shares the household plan, so a file can’t replace it here. Stop sharing on the Sharing page first. Nothing was changed."
+      : "Couldn’t check whether this browser shares the household plan, so nothing was replaced. Try again, or open the Sharing page.");
     return true;
   }
   function applyBackup(incoming: MemberBackup) {
@@ -87,8 +90,14 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
           catch { setMessage("Could not download valid saved choices. Nothing was changed."); }
         }}>Download household JSON</button>
         <button type="button" style={memberButton} className="button button-secondary" onClick={() => file.current?.click()}>Restore household JSON</button>
-        <button type="button" style={memberButton} className="button button-secondary" onClick={() => {
+        <button type="button" style={memberButton} className="button button-secondary" onClick={async () => {
           selection.current += 1;
+          // Recorded in this browser's sharing record first, so a shared plan cleared here is never merged or sent.
+          const { markClearedHere } = await import("../lib/sync/client");
+          if (await markClearedHere().catch(() => "unknown" as const) === "unknown") {
+            setMessage("Couldn’t check whether this browser shares the household plan, so nothing was cleared. Try again, or open the Sharing page.");
+            return;
+          }
           try { const empty = emptyBackup(schema); restoreBackup(empty, schema); setBackup(empty); setPendingBackup(null); setReady(true); setMessage("Saved household choices cleared from this browser."); }
           catch { setMessage("Could not clear the saved choices. Browser storage is unavailable."); }
         }}>Clear saved household choices</button>
