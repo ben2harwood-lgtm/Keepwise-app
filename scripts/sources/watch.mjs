@@ -71,6 +71,50 @@ export function pageText(html) {
     .trim();
 }
 
+/**
+ * Statistics on a page: percentages, money, "1 in 4", thousands with commas and decimals. pageText drops digits so
+ * dates and counters don't raise rechecks; this catches a source that changes only its figures. Plain small
+ * numbers and years are left out on purpose.
+ */
+const FIGURE = /(?:£|\$|€)\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:bn|m|k|million|billion)\b)?|\d[\d,]*(?:\.\d+)?\s?(?:%|per\s?cent\b)|\b\d+\s+in\s+\d+\b|\b\d{1,3}(?:,\d{3})+(?:\.\d+)?\b|\b\d+\.\d+\b/gi;
+
+export function pageFigures(html) {
+  const text = stripBlocks(String(html).slice(0, MAX_TEXT_CHARS))
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&pound;|&#163;|&#xa3;/gi, "£")
+    .replace(/&euro;|&#8364;/gi, "€")
+    .replace(/&percnt;|&#37;/gi, "%")
+    .replace(/&[a-z#0-9]+;/gi, " ")
+    .replace(/\s+/g, " ");
+  return (text.match(FIGURE) ?? []).map((f) => f.toLowerCase().replace(/\s+/g, "").replace(/percent$/, "%")).sort();
+}
+
+/** Short stable hash of a page's figures (order-free), so state.json stays small. */
+export function figuresHash(figures) {
+  return createHash("sha256").update(figures.join("|")).digest("hex").slice(0, 16);
+}
+
+const DOC_EXT = /\.(pdf|docx?|xlsx?|odt|ods|odp|pptx?|csv|rtf|zip)$/i;
+const DOC_HOSTS = new Set(["assets.publishing.service.gov.uk"]);
+
+/**
+ * Linked documents on a page (PDFs, Word, spreadsheets, gov.uk asset files), resolved against the page URL with
+ * query and fragment dropped, sorted and de-duplicated. A replacement document at a new address changes this list
+ * even when the page's wording and figures stay the same. Ordinary page links are left out so menus don't churn.
+ */
+export function pageDocuments(html, pageUrl) {
+  const out = new Set();
+  const body = stripBlocks(String(html).slice(0, MAX_TEXT_CHARS));
+  for (const m of body.matchAll(/\bhref\s*=\s*(["'])([^"'<>\s]{1,2000})\1/gi)) {
+    let u;
+    try { u = new URL(m[2].replace(/&amp;/gi, "&"), pageUrl); } catch { continue; }
+    if (u.protocol !== "https:" && u.protocol !== "http:") continue;
+    if (!DOC_EXT.test(u.pathname) && !DOC_HOSTS.has(u.hostname.toLowerCase())) continue;
+    out.add(`${u.hostname.toLowerCase()}${u.pathname}`);
+  }
+  return [...out].sort();
+}
+
 /** 64-bit SimHash (hex) of the text's word 4-shingles. */
 export function simhash(text) {
   const words = text.split(" ").filter(Boolean);
@@ -124,6 +168,14 @@ export function collectSources(root = ROOT) {
       if (rec.status !== "withdrawn") add(rec.url, `source:${rec.id ?? relative(root, f)}`);
     } catch { /* not a source record */ }
   }
+  // Research library sources (content/research/sources.json, owned by the research library lane).
+  const research = join(root, "content", "research", "sources.json");
+  if (existsSync(research)) {
+    for (const s of JSON.parse(readFileSync(research, "utf8")).sources ?? []) {
+      if (s?.status === "withdrawn" || !/^[a-z0-9-]+$/i.test(String(s?.id ?? ""))) continue;
+      add(s.url, `/research#src-${s.id}`);
+    }
+  }
   return new Map([...map].sort(([a], [b]) => a.localeCompare(b)).map(([u, s]) => [u, [...s].sort()]));
 }
 
@@ -163,22 +215,31 @@ export async function runWatch({ root = ROOT, fetchPage, today = new Date().toIS
       continue;
     }
     const fp = simhash(pageText(page.html));
+    const figs = figuresHash(pageFigures(page.html));
+    const docs = figuresHash(pageDocuments(page.html, url));
     if (!before?.fingerprint) {
       report.baseline.push(url);
-      next.sources[url] = { fingerprint: fp, recordedOn: today };
+      next.sources[url] = { fingerprint: fp, figures: figs, documents: docs, recordedOn: today };
       continue;
     }
-    const bits = distance(before.fingerprint, fp);
-    if (bits >= MATERIAL_BITS) {
-      report.changed.push({ url, bits, pages });
-      if (!open.has(url)) open.set(url, { url, raisedOn: today, bits, pages, reason: "The official page changed materially since it was last recorded." });
+    // State recorded before figures or documents were tracked: record them now without raising a recheck.
+    const base = { ...before, figures: before.figures ?? figs, documents: before.documents ?? docs };
+    const bits = distance(base.fingerprint, fp);
+    const figuresChanged = base.figures !== figs;
+    const documentsChanged = base.documents !== docs;
+    if (bits >= MATERIAL_BITS || figuresChanged || documentsChanged) {
+      const parts = [bits >= MATERIAL_BITS && "its wording", figuresChanged && "its figures", documentsChanged && "its linked documents"].filter(Boolean);
+      const what = `The official page changed (${parts.join(", ")}) since it was last recorded.`;
+      report.changed.push({ url, bits, figuresChanged, documentsChanged, pages });
+      if (!open.has(url)) open.set(url, { url, raisedOn: today, bits, figuresChanged, documentsChanged, pages, reason: what });
       // Keep the old fingerprint until a person clears the recheck, so the change can't silently become the baseline.
-      // While a recheck is open, only a further material change moves the pending fingerprint (no weekly churn).
-      const keep = before.pendingFingerprint && distance(before.pendingFingerprint, fp) < MATERIAL_BITS;
-      next.sources[url] = { ...before, pendingFingerprint: keep ? before.pendingFingerprint : fp };
+      // While a recheck is open, only a further change moves the pending values (no weekly churn).
+      const keep = base.pendingFingerprint && distance(base.pendingFingerprint, fp) < MATERIAL_BITS
+        && (base.pendingFigures ?? base.figures) === figs && (base.pendingDocuments ?? base.documents) === docs;
+      next.sources[url] = keep ? base : { ...base, pendingFingerprint: fp, pendingFigures: figs, pendingDocuments: docs };
     } else {
       report.unchanged++;
-      next.sources[url] = before;
+      next.sources[url] = base;
     }
   }
   return { state: next, rechecks: { rechecks: [...open.values()].sort((a, b) => a.url.localeCompare(b.url)) }, report };
@@ -189,7 +250,11 @@ export function clearRecheck({ state, rechecks }, url, today) {
   const s = state.sources[url];
   if (s?.pendingFingerprint) {
     state.sources[url] = { ...s, fingerprint: s.pendingFingerprint, recordedOn: today };
+    if (s.pendingFigures) state.sources[url].figures = s.pendingFigures;
+    if (s.pendingDocuments) state.sources[url].documents = s.pendingDocuments;
+    delete state.sources[url].pendingDocuments;
     delete state.sources[url].pendingFingerprint;
+    delete state.sources[url].pendingFigures;
   }
   return { state, rechecks: { rechecks: rechecks.rechecks.filter((r) => r.url !== url) } };
 }
@@ -198,7 +263,7 @@ export function formatReport(report, rechecks) {
   const lines = [`Source watcher: ${report.checked} sources checked, ${report.unchanged} unchanged, ${report.baseline.length} recorded for the first time.`];
   if (report.changed.length) {
     lines.push("", "Changed materially (recheck raised):");
-    for (const c of report.changed) lines.push(`- ${c.url} (${c.bits} bits) → ${c.pages.join(", ")}`);
+    for (const c of report.changed) lines.push(`- ${c.url} (${c.bits} bits${c.figuresChanged ? ", figures changed" : ""}${c.documentsChanged ? ", linked documents changed" : ""}) → ${c.pages.join(", ")}`);
   }
   if (report.unreachable.length) {
     lines.push("", "Could not fetch (no recheck raised; try by hand if it persists):");
