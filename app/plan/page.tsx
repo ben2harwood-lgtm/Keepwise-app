@@ -7,6 +7,7 @@ import { PLAN_TITLE } from "../../lib/first-phone/assemble";
 import { publicFacts } from "../../lib/first-phone/plan";
 import { canAccessLibrary } from "../../lib/guard";
 import { getCurrentUser } from "../../lib/access";
+import { renewalNotice } from "../../components/RenewalNotice";
 import { planNotice } from "../../components/StandingNote";
 import { isFreeSiteOnly } from "../../lib/release";
 
@@ -28,7 +29,8 @@ export default async function PlanPage() {
   // R0 (lib/release.ts): no accounts, so no member button, standing note or buy link.
   const freeOnly = isFreeSiteOnly();
   const isMember = !freeOnly && await canAccessLibrary();
-  const notice = isMember || freeOnly ? null : await planNotice(await getCurrentUser());
+  const user = freeOnly ? null : await getCurrentUser();
+  const notice = isMember || freeOnly ? null : await planNotice(user);
   return (
     <>
       <SiteHeader descriptor="First-phone plan" />
@@ -41,6 +43,7 @@ export default async function PlanPage() {
         </section>
         <section className="section fp-section">
           <div className="container narrow">
+            {isMember && await renewalNotice(user)}
             <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={!freeOnly} />
           </div>
         </section>

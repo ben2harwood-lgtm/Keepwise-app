@@ -8,6 +8,8 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "../access";
+import { accessOpen, endDateWords } from "../membership";
+import { gbpPence } from "../pricing";
 import { type StripeConfig, stripeRequest, modeObject, list, object, providerId } from "./fulfilment";
 import { expectedPence, refundPaymentsSince, unrefundedSince, type Plan } from "./subscription-events";
 import { refundRight, cancelEnds, type RefundRight } from "./subscription";
@@ -24,8 +26,10 @@ export interface MemberSubscription {
 
 const LIVE = ["active", "trialing", "past_due"];
 
-/** The adult's latest subscription with its payments, newest first; null when there is none. Read errors throw. */
-export async function memberSubscription(db: SupabaseClient, adult: AccessUser): Promise<MemberSubscription | null> {
+type SubscriptionDetails = Omit<MemberSubscription, "payments">;
+
+/** The adult's latest subscription. The plan and dashboard don't need the payment history. */
+export async function subscriptionDetails(db: SupabaseClient, adult: AccessUser): Promise<SubscriptionDetails | null> {
   const subs = await db.from("billing_subscriptions")
     .select("id,user_id,intent_id,provider_subscription,plan,status,cancel_at_period_end,access_starts,current_period_end,ended_at,created_at")
     .eq("user_id", adult.id);
@@ -34,28 +38,65 @@ export async function memberSubscription(db: SupabaseClient, adult: AccessUser):
     .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
   const row = rows[0];
   if (!row) return null;
-  const pays = await db.from("billing_payments")
-    .select("subscription_id,invoice_id,payment_id,amount_pence,renewal,paid_at,period_end,refunded,cancel_info_at").eq("subscription_id", row.id);
-  if (pays.error || !Array.isArray(pays.data)) throw new Error("membership_unavailable");
   return {
     id: row.id, intentId: row.intent_id, providerSubscription: row.provider_subscription, plan: row.plan, status: row.status,
     cancelAtPeriodEnd: row.cancel_at_period_end === true, accessStarts: row.access_starts, currentPeriodEnd: row.current_period_end,
     endedAt: row.ended_at ?? null,
-    payments: pays.data.filter((p) => p.subscription_id === row.id).map((p) => ({
+  };
+}
+
+/** The adult's latest subscription with its payments, newest first; null when there is none. Read errors throw. */
+export async function memberSubscription(db: SupabaseClient, adult: AccessUser): Promise<MemberSubscription | null> {
+  const sub = await subscriptionDetails(db, adult);
+  if (!sub) return null;
+  const pays = await db.from("billing_payments")
+    .select("subscription_id,invoice_id,payment_id,amount_pence,renewal,paid_at,period_end,refunded,cancel_info_at").eq("subscription_id", sub.id);
+  if (pays.error || !Array.isArray(pays.data)) throw new Error("membership_unavailable");
+  return {
+    ...sub,
+    payments: pays.data.filter((p) => p.subscription_id === sub.id).map((p) => ({
       invoice: p.invoice_id, paymentId: p.payment_id, amountPence: p.amount_pence, renewal: p.renewal === true,
       paidAt: p.paid_at, periodEnd: p.period_end, refunded: p.refunded === true, cancelInfoAt: p.cancel_info_at ?? null,
     })).sort((a, b) => Date.parse(b.paidAt) - Date.parse(a.paidAt)),
   };
 }
 
-/** Whether the membership will still renew, can be cancelled or can be resumed. */
-export function renewalState(sub: MemberSubscription): "renews" | "ends" | "ended" {
-  if (sub.endedAt || !LIVE.includes(sub.status)) return "ended";
-  return sub.cancelAtPeriodEnd ? "ends" : "renews";
+const cancel = { value: "cancel", label: "Cancel renewal" } as const;
+const resume = { value: "resume", label: "Keep my membership" } as const;
+export type RenewalState =
+  | { kind: "renews"; message: string; control: typeof cancel; amount: string; date: string }
+  | { kind: "ends"; message: string; control: typeof resume }
+  | { kind: "past_due"; message: string; control: typeof cancel | typeof resume }
+  | { kind: "ended" | "covered" | "one-off"; message: string; control: null };
+
+export const ukDay = (value: string | Date) => new Date(value).toLocaleDateString("en-GB", {
+  day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London",
+});
+
+/** Only the adult's own subscription can offer a billing action. Household access carries no payer details. */
+export function renewalState(sub: SubscriptionDetails | null, adult?: AccessUser): RenewalState {
+  if (!sub) {
+    const end = adult?.accessEndsAt;
+    if (adult?.viaHousehold) return { kind: "covered", control: null, message: end && accessOpen(end)
+      ? `Another adult in your household covers your library access until ${endDateWords(end)} unless their membership ends sooner. Leaving the household ends your access.`
+      : "Your library access came from a membership in your household, and it has ended." };
+    return { kind: "one-off", control: null, message: end ? `Your membership runs until ${endDateWords(end)}.` : "" };
+  }
+  if (sub.endedAt || !LIVE.includes(sub.status)) return { kind: "ended", control: null,
+    message: `Your membership has ended${sub.endedAt ? ` (${ukDay(sub.endedAt)})` : ""}.` };
+  if (sub.status === "past_due") return { kind: "past_due", control: sub.cancelAtPeriodEnd ? resume : cancel,
+    message: "Your renewal payment failed." };
+  const date = ukDay(sub.currentPeriodEnd);
+  if (sub.cancelAtPeriodEnd) return { kind: "ends", control: resume,
+    message: `Your membership will not renew. It ends on ${date}.` };
+  const interval = sub.plan === "standard-month" ? "month" : "year";
+  const amount = gbpPence(nextRenewalPence(sub));
+  return { kind: "renews", control: cancel, amount, date: sub.currentPeriodEnd,
+    message: `It renews on ${date} at ${amount} a ${interval} unless you cancel.` };
 }
 
 /** The amount the next renewal will charge. */
-export function nextRenewalPence(sub: MemberSubscription): number {
+export function nextRenewalPence(sub: SubscriptionDetails): number {
   return expectedPence(sub.plan, true);
 }
 
