@@ -55,6 +55,34 @@ describe("free guides", () => {
     }
   });
 
+  it.each([
+    ["ai-and-schoolwork", "/lesson-plan-ai-and-your-coursework-accessible--2", "/senior-leadership-team-briefing-pack"],
+    ["discord-family-center", "/blog/safer-for-teens-same-discord-for-adults", "/press-releases/discord-launches-teen"],
+    ["mac-screen-time", "/guide/child-safety/kmp239668ukx/web", "/108784"],
+  ])("points %s at the replacement guidance", (slug, current, obsolete) => {
+    const urls = getGuide(slug)!.sourceLinks.map(({ url }) => url);
+    expect(urls.some((url) => url.endsWith(current))).toBe(true);
+    expect(urls.some((url) => url.includes(obsolete))).toBe(false);
+  });
+
+  it("distinguishes Fortnite time limits from weekly reports", () => {
+    const { summary, body } = getGuide("fortnite-settings")!;
+    expect(summary).not.toMatch(/play each week/i);
+    expect(body).toMatch(/daily limit/i);
+    expect(body).not.toMatch(/weekly limit/i);
+    expect(body).toMatch(/weekly time reports/i);
+  });
+
+  it.each([
+    ["pinterest-and-bereal", /under 18s don't show up in search|discovery feed/i],
+    ["whatsapp-settings", /no parent dashboard|WhatsApp is for 13 and over/i],
+    ["twitch-settings", /no parent(?:al controls| account)/i],
+  ] as const)("keeps unsupported blanket claims out of the %s summary and steps", (slug, claim) => {
+    const { summary, body } = getGuide(slug)!;
+    expect(summary).not.toMatch(claim);
+    expect(body).not.toMatch(claim);
+  });
+
   it("links only to public pages that exist, never into the member library", () => {
     for (const g of guides) {
       const internal = [...g.body.matchAll(/\]\((\/[^)\s]*)\)/g)].map((m) => m[1]);
