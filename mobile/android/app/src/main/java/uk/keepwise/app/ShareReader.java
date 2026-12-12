@@ -36,7 +36,8 @@ final class ShareReader {
             InputStream in = open.get();
             if (in != null) try { in.close(); } catch (Exception ignored) { }
         });
-        ScheduledFuture<?> watchdog = timer.schedule(cancel::cancel, timeoutMs, TimeUnit.MILLISECONDS);
+        // The timer only starts the cancel; a provider whose cancel blocks can't hold up the timer (or anything else).
+        ScheduledFuture<?> watchdog = timer.schedule(() -> cancelInBackground(cancel), timeoutMs, TimeUnit.MILLISECONDS);
         try (InputStream in = opener.open(cancel); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             if (in == null || cancel.isCanceled()) return null;
             open.set(in);
@@ -55,6 +56,17 @@ final class ShareReader {
         } finally {
             watchdog.cancel(false);
         }
+    }
+
+    /**
+     * Cancels on a throwaway thread. Cancelling closes the provider's stream and may call into the provider, either of
+     * which can block; never do that on the main thread or the timer.
+     */
+    static void cancelInBackground(CancellationSignal cancel) {
+        if (cancel == null) return;
+        Thread thread = new Thread(cancel::cancel, "keepwise-share-cancel");
+        thread.setDaemon(true);
+        thread.start();
     }
 
     /** JPEG bytes: longest side at most MAX_SIDE, upright, or null for anything odd (too big, not a picture). */

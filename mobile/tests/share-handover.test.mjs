@@ -126,7 +126,7 @@ test("a newer picture replaces an older one still waiting: only the newer one ar
 test("a new share of any kind stops a picture the page is still waiting for (both apps' cancel script)", () => {
   assert.equal(swiftString("cancelScript"), CANCEL);
   // Android runs it on every new share; iOS whenever it takes a new share from the extension.
-  assert.match(main, /shareGeneration\+\+;[\s\S]{0,300}evaluateJavascript\(ShareImage\.CANCEL_SCRIPT/);
+  assert.match(main, /shareGeneration\+\+;[\s\S]{0,450}evaluateJavascript\(ShareImage\.CANCEL_SCRIPT/);
   // iOS: on a newer share request (even one that failed), and on taking a new picture (usable or not) or text.
   assert.equal((swift.match(/cancelWaitingHandOver\(webView\)/g) || []).length, 6);
   // Leaving the app (to share anything else) drops a waiting picture, whatever the request marker says.

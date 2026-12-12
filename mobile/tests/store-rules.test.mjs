@@ -155,7 +155,10 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   assert.match(bridge, /case \.unusable\?:[\s\S]{0,120}loadHomeNote\(webView, "share-failed"\)/);
   // Android: the stall timer starts before the provider is asked, and the open itself can be cancelled.
   const reader = read("android/app/src/main/java/uk/keepwise/app/ShareReader.java");
-  assert.match(reader, /timer\.schedule\(cancel::cancel[\s\S]{0,120}opener\.open\(cancel\)/);
+  assert.match(reader, /timer\.schedule\(\(\) -> cancelInBackground\(cancel\)[\s\S]{0,120}opener\.open\(cancel\)/);
+  // Cancelling a provider can block, so it never runs on the main thread or the timer.
+  assert.match(main, /shareGeneration\+\+;[\s\S]{0,400}ShareReader\.cancelInBackground\(shareCancel\);/);
+  assert.doesNotMatch(main, /stalled\.cancel\(\)|shareCancel\.cancel\(\)/);
   assert.match(main, /openAssetFileDescriptor\(uri, "r", signal\)/);
   // The home box doesn't cut a long paste itself (logic.js cuts it and adds &cut=1).
   assert.doesNotMatch(read("www/index.html"), /<textarea[^>]*maxlength/);

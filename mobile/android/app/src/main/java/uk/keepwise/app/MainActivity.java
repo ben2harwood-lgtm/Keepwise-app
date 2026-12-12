@@ -122,8 +122,9 @@ public class MainActivity extends BridgeActivity {
         shareGeneration++;
         pending.cancel();
         if (shareRead != null) shareRead.cancel(true);
-        CancellationSignal stalled = shareCancel;
-        if (stalled != null) stalled.cancel();
+        // The old share's generation is already retired above, so whatever it returns is dropped; the provider
+        // cancel itself runs off the main thread (it can block).
+        ShareReader.cancelInBackground(shareCancel);
         shareRead = null;
         if (bridge != null) bridge.getWebView().post(() -> bridge.getWebView().evaluateJavascript(ShareImage.CANCEL_SCRIPT, null));
         boolean image = ShareImage.isImage(intent.getType());
