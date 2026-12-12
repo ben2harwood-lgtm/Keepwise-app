@@ -21,20 +21,26 @@ describe("home links", () => {
     for (const href of links(renderToStaticMarkup(HomePage()))) expect(isFreeSitePath(href), href).toBe(true);
   });
 
-  it("opens the nine /topics pages and the A to Z when everything is served", () => {
-    vi.stubEnv("KEEPWISE_RELEASE", "");
+  it.each(["", "r0"])("replaces the area grid with one A to Z link in main (release %s)", (release) => {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
     vi.stubEnv("LAUNCH_ALL", "1");
     const html = renderToStaticMarkup(HomePage());
-    expect(new Set(links(html).filter((h) => h.startsWith("/topics/"))).size).toBe(9);
-    expect(html).toContain('href="/everything-we-cover"');
-    expect(html).toContain('href="/guides"');
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+    expect(links(main).filter((href) => href === "/everything-we-cover")).toHaveLength(1);
+    expect(main).not.toContain("kw-home-areas");
+    expect(main).toContain('href="/guides"');
   });
-});
 
-describe("home course wording", () => {
-  it("labels the flagship course as planned for February, with no review or outcome claims", () => {
+  it("keeps the three choices, urgent help, example, why now and offer", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "");
     const html = renderToStaticMarkup(HomePage());
-    expect(html).toContain("Course planned for February");
+    const hero = html.match(/<section\b[\s\S]*?<\/section>/)?.[0] ?? "";
+    expect(links(hero)).toEqual(["/first-hour", "/start", "/family-pact", "/code-word"]);
+    expect(hero).toContain("Something has happened");
+    expect(html).toContain("Fictional example.");
+    expect(html).toContain("Why now");
+    expect(html).toContain("Free for every family");
+    expect(html).toContain("One household membership adds");
     expect(html).not.toMatch(/expert[- ]reviewed/i);
   });
 });
