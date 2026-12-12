@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { servedPath } from "../../lib/release";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { CodeWordBuilder } from "../../components/free-tools/CodeWordBuilder";
@@ -51,7 +52,7 @@ export default function CodeWordPage() {
                 scenario={
                   <>
                     <p>
-                      Your phone rings from a number you don&apos;t know. It&apos;s your son&apos;s voice, upset: &ldquo;It&apos;s me, I&apos;ve lost my phone, I&apos;m on a friend&apos;s. I need £400 for a train home right now. Our word is kettle zebra, OK? I'm really scared.&rdquo;
+                      Your phone rings from a number you don&apos;t know. It&apos;s your son&apos;s voice, upset: &ldquo;It&apos;s me, I&apos;ve lost my phone, I&apos;m on a friend&apos;s. I need £400 for a train home right now. Our word is kettle zebra, OK? I&apos;m really scared.&rdquo;
                     </p>
                   </>
                 }
@@ -80,7 +81,8 @@ export default function CodeWordPage() {
           <section className={styles.screenOnly} aria-labelledby="next">
             <h2 id="next" className={styles.panelTitle}>If it has already happened</h2>
             <p className={styles.lede} style={{ fontSize: "var(--kw-text-body)" }}>
-              Money sent, or details given? Go to <Link href="/first-hour">the first hour after a scam</Link>. Next, try the <Link href="/family-pact">Family AI &amp; Trust Pact</Link>.
+              Money sent, or details given? Go to <Link href="/first-hour">the first hour after a scam</Link>.
+              {servedPath("/family-pact") && <> Next, try the <Link href="/family-pact">Family AI &amp; Trust Pact</Link>.</>}
             </p>
             <p className={styles.source}>
               Phone numbers checked 6 December 2026 against Stop Scams UK (159), Report Fraud and Police Scotland. This is general guidance, not legal or financial advice.

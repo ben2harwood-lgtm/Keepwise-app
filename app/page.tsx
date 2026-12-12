@@ -38,9 +38,9 @@ const choices = [
   {
     label: "An AI rule",
     title: "A new app or AI tool at home",
-    body: "Agree the family's AI rule together, then print it for the fridge.",
-    href: "/family-pact",
-    cta: "Agree a family AI rule",
+    body: "Check the school’s rules and agree how your family will use AI for homework.",
+    href: "/guides/ai-and-schoolwork",
+    cta: "Read the AI and schoolwork guide",
   },
   {
     label: "Helping a relative",
@@ -68,7 +68,7 @@ const pillars: { n: string; title: string; body: string; items: [string, Status]
     n: "03",
     title: "Grow up AI-wise and online-wise",
     body: "Children and adults use AI and the internet well, question what they see, handle pressure, and live by rules the family agreed together.",
-    items: [["Family AI and Trust Pact", "now"], ["Family agreement and conversation openers", "now"], ["Course: AI, Fakes and What to Trust", "february"]],
+    items: [["Family AI and Trust Pact", "planned"], ["Family agreement and conversation openers", "now"], ["Course: AI, Fakes and What to Trust", "february"]],
   },
 ];
 
@@ -79,7 +79,7 @@ const pillars: { n: string; title: string; body: string; items: [string, Status]
  */
 const areas: { slug: string; title: string; body: string; icon: keyof typeof icons; free?: string }[] = [
   { slug: "scams-and-money", title: "Scams, fraud and money", body: "“Hi Mum” texts, parcel scams, money mules, crypto and investment scams, in-game spending.", icon: "coin", free: "/code-word" },
-  { slug: "ai", title: "AI", body: "Homework rules, chatbots and AI companions, image apps, deepfakes, questioning what AI tells you.", icon: "spark", free: "/family-pact" },
+  { slug: "ai", title: "AI", body: "Homework rules, chatbots and AI companions, image apps, deepfakes, questioning what AI tells you.", icon: "spark", free: "/guides/ai-and-schoolwork" },
   { slug: "apps-games-and-social", title: "Apps, games and social media", body: "Roblox, Minecraft, Fortnite, TikTok, WhatsApp, YouTube, Discord and more: settings and what to talk about.", icon: "grid" },
   { slug: "devices-and-home", title: "Devices and home network", body: "Phones, tablets, consoles, school laptops, the router and parental controls.", icon: "device", free: "/checklist" },
   { slug: "screen-time-and-wellbeing", title: "Screen time, sleep and wellbeing", body: "Healthy habits, bedtime agreements, room-by-room rules and “is this normal?”", icon: "moon" },

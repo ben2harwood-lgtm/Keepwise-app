@@ -257,10 +257,10 @@ function firstAiApp(context: Context): ProgrammeStep[] {
   }];
   if (child) steps.push({
     id: "pact", phase: "day-one", pillar: "grow", minutes: 15,
-    title: `Add ${tool} to your Family AI and Trust Pact`,
+    title: `Agree family rules for ${tool}`,
     why: "Rules they helped write are the ones that stick.",
-    steps: ["Open the pact together and answer the AI questions with this tool in mind.", "Print it and put it where you’ll both see it."],
-    link: { href: "/family-pact", label: "Open the pact" },
+    steps: ["Discuss when this tool can help and when to ask an adult instead.", "Write down your rules and put them where you’ll both see them."],
+    link: { href: "/guides/ai-and-schoolwork", label: "Read the AI and schoolwork guide" },
   });
   if (child && !youngest(context.person)) steps.push({
     id: "school", phase: "first-weeks", pillar: "grow", minutes: 10,

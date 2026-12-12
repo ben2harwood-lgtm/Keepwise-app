@@ -153,12 +153,12 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     const hasAi = person.ai.length > 0;
     actions.push({
       key: `pact:${person.id}`, v: 1, pillar: "grow", people, weight: hasAi ? 82 : 52, review: 180, minutes: 15,
-      title: `Make the Family AI and Trust Pact with ${label}`,
+      title: `Agree rules for AI with ${label}`,
       why: hasAi
-        ? `${Label} already uses ${person.ai.length > 1 ? "AI tools" : AI_TOOLS[person.ai[0]]}. Five questions answered together set the rules in their words.`
+        ? `${Label} already uses ${person.ai.length > 1 ? "AI tools" : AI_TOOLS[person.ai[0]]}. Agree the rules in their words.`
         : "It’s easier to agree the rules before AI tools arrive than after.",
-      steps: ["Sit down together for fifteen minutes.", "Answer the five questions, letting them write some of the rules.", "Print it and put it somewhere you’ll both see it."],
-      link: { href: "/family-pact", label: "Start the pact" },
+      steps: ["Sit down together for fifteen minutes.", "Agree when to use AI, what to keep private and who to ask for help.", "Write the rules down and put them somewhere you’ll both see them."],
+      link: { href: "/guides/ai-and-schoolwork", label: "Read the AI and schoolwork guide" },
     });
     if (hasAi) actions.push({
       key: `ai:${person.id}`, programme: "first-ai-app", v: 1, pillar: "grow", people, weight: 66, review: 180, minutes: 15,

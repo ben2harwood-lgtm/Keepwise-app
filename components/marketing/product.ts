@@ -68,19 +68,19 @@ export const FEATURES: Feature[] = [
   { name: "Sharing between adults", what: "Two or more adults on one plan, with encrypted sync.", pillar: "setup", access: "member", status: "planned" },
 
   // Grow up AI-wise and online-wise
-  { name: "Family AI and Trust Pact", what: "Five questions answered together: AI for homework, chatbot limits, photos, what to do when something looks real but isn’t. One page for the fridge.", pillar: "grow", access: "free", status: "now", href: "/family-pact" },
+  { name: "Family AI and Trust Pact", what: "Five questions answered together: AI for homework, chatbot limits, photos, what to do when something looks real but isn’t. One page for the fridge.", pillar: "grow", access: "free", status: "planned" },
   { name: "AI and schoolwork guide", what: "What schools and exam boards allow, and the rules to agree at home.", pillar: "grow", access: "free", status: "now", href: "/guides/ai-and-schoolwork" },
   { name: "Topic guides from age 5 to 18", what: "Screen time and sleep, privacy and your digital footprint, growing up online: what to know and what to talk about at each age.", pillar: "grow", access: "free", status: "now", href: "/topics" },
   { name: "Online harms playbooks", what: "Bullying, grooming, pressure to share images and harmful content, each with what to say and who to call. Published only after a safeguarding review.", pillar: "grow", access: "free", status: "planned" },
   { name: "Pact kept current", what: "Your pact per child, revisited as they grow and as new AI tools arrive.", pillar: "grow", access: "member", status: "planned" },
   { name: "Course: AI, Fakes and What to Trust", what: "A family course in short sessions you do together: spot a fake, question an AI answer, keep the pact current.", pillar: "grow", access: "member", status: "planned", when: "Course planned for February" },
-  { name: "Age tracks and co-play sessions", what: "Practice rounds, missions and conversations matched to each child’s age, from 8 to 18, plus a track for adults.", pillar: "grow", access: "member", status: "now", href: "/library/academy" },
+  { name: "Age tracks and co-play sessions", what: "Practice rounds, missions and conversations matched to each child’s age, from 8 to 18, plus a track for adults.", pillar: "grow", access: "member", status: "planned" },
 ];
 
 /** The seven journeys that define KeepWise. */
 export const MOMENTS: { title: string; line: string; status: Status; href?: string; when?: string }[] = [
   { title: "The family code word", line: "Answer the scariest AI trick, a cloned voice, with a rule the whole family can hold: hang up and call back.", status: "now", href: "/code-word" },
-  { title: "The Family AI and Trust Pact", line: "Turn the AI worry into family rules in five minutes, with your child’s voice in them.", status: "now", href: "/family-pact" },
+  { title: "The Family AI and Trust Pact", line: "Turn the AI worry into family rules in five minutes, with your child’s voice in them.", status: "planned" },
   { title: "The first hour", line: "The calmest, clearest page for the worst hour of someone’s year. Free, with no account.", status: "now", href: "/first-hour" },
   { title: "Check a message", line: "Share a text or screenshot and see the request, the tells and the family’s own routine, in seconds.", status: "planned" },
   { title: "Your household, whole", line: "Three questions and the map draws itself: every person, device and AI tool, with the one thing to do first.", status: "now", href: "/library/household" },
