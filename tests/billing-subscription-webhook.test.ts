@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createHmac } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { POST } from "../app/api/billing/webhook/route";
+import { stripeConfig } from "../lib/billing/fulfilment";
+import { refundPaymentsAfterRefund } from "../lib/billing/subscription-events";
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 import { getDb } from "../lib/db";
 
@@ -30,6 +32,7 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
     balance_transaction: { object: "balance_transaction", source: "ch_sub", type: "charge", amount, currency: "gbp", created: seconds - 120 } };
   const refund = { object: "refund", id: "re_sub", charge: "ch_sub", payment_intent: "pi_sub", amount, status: "succeeded",
     currency: "gbp", created: seconds - 30 };
+  const refundParts = [refund];
   const subscription = { object: "subscription", id: "sub_fixture", livemode: false, status: "active", currency: "gbp",
     cancel_at_period_end: false, ended_at: null as number | null,
     items: { object: "list", has_more: false, data: [{ current_period_end: lineEnd }] } };
@@ -55,12 +58,12 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
     if (path === "/v1/invoice_payments") return Response.json(invoicePayments);
     if (path === "/v1/invoices") return Response.json({ object: "list", has_more: false, data: [invoice] });
     if (path === "/v1/refunds" && init?.method === "POST") throw new Error("unexpected refund");
-    if (path === "/v1/refunds") return Response.json({ object: "list", has_more: false, data: [refund] });
+    if (path === "/v1/refunds") return Response.json({ object: "list", has_more: false, data: refundParts });
     if (path === "/v1/refunds/re_sub") return Response.json(refund);
     throw new Error("unexpected fixture request");
   });
   vi.mocked(getDb).mockReturnValue(db); vi.stubGlobal("fetch", fetcher);
-  return { invoice, payment, charge, refund, subscription, invoicePayments, rpc, from, fetcher };
+  return { invoice, payment, charge, refund, refundParts, subscription, invoicePayments, rpc, from, fetcher };
 }
 function notification(type: string, object: unknown, id = "evt_sub") {
   return { object: "event", livemode: false, id, created: seconds - 10, type, data: { object } };
@@ -192,25 +195,27 @@ describe("KW-S2 subscription webhooks", () => {
 });
 
 describe("a renewal collected across a refund made outside the account is refunded too, whichever webhook comes first (Astra, PR 78 round 6)", () => {
-  /** The fixture's first payment (pi_sub, £79) plus a £99 renewal (pi_renew) collected a minute after it was refunded. */
-  function withRenewal(opts: { firstRefunded: boolean; renewalRefunded?: number; renewalEvent?: boolean }) {
+  /** The fixture's first payment (pi_sub, £79) plus a £99 renewal (pi_renew). */
+  function withRenewal(opts: { firstRefunded: boolean; renewalRefunded?: number; renewalAt?: number }) {
     const f = fixture();
     if (opts.firstRefunded) Object.assign(f.charge, { refunded: true, amount_refunded: 7900 });
     const renewalInvoice = { ...f.invoice, id: "in_renew", billing_reason: "subscription_cycle", amount_due: 9900, amount_paid: 9900,
       payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", id: "inpay_renew", invoice: "in_renew",
         amount_paid: 9900, currency: "gbp", status: "paid", payment: { type: "payment_intent", payment_intent: "pi_renew" } }] } };
     const renewalPayment = { ...f.payment, id: "pi_renew", amount: 9900, amount_received: 9900, latest_charge: "ch_renew" };
+    const created = opts.renewalAt ?? seconds + 60;
     const renewalCharge = { ...f.charge, id: "ch_renew", payment_intent: "pi_renew", amount: 9900, amount_captured: 9900,
-      amount_refunded: opts.renewalRefunded ?? 0, refunded: false, created: seconds + 60,
-      balance_transaction: { ...f.charge.balance_transaction, source: "ch_renew", amount: 9900, created: seconds + 60 } };
+      amount_refunded: opts.renewalRefunded ?? 0, refunded: false, created,
+      balance_transaction: { ...f.charge.balance_transaction, source: "ch_renew", amount: 9900, created } };
     const refunds: URLSearchParams[] = []; const keys: string[] = [];
     const real = f.fetcher.getMockImplementation()!;
     f.fetcher.mockImplementation(async (input, init) => {
-      const path = new URL(String(input)).pathname;
+      const { pathname: path, searchParams } = new URL(String(input));
       if (path === "/v1/invoices") return Response.json({ object: "list", has_more: false, data: [f.invoice, renewalInvoice] });
       if (path === "/v1/invoices/in_renew") return Response.json(renewalInvoice);
       if (path === "/v1/payment_intents/pi_renew") return Response.json(renewalPayment);
-      if (path === "/v1/charges/ch_renew") return Response.json(renewalCharge);
+      if (path === "/v1/charges/ch_renew") return Response.json(searchParams.get("expand[]") === "balance_transaction"
+        ? renewalCharge : { ...renewalCharge, balance_transaction: "txn_renew" });
       if (path === "/v1/refunds" && init?.method === "POST") {
         const body = new URLSearchParams(String(init.body)); refunds.push(body);
         keys.push(String((init.headers as Record<string, string>)["Idempotency-Key"]));
@@ -219,7 +224,7 @@ describe("a renewal collected across a refund made outside the account is refund
       }
       return real(input, init);
     });
-    return { ...f, refunds, keys };
+    return { ...f, renewalCharge, refunds, keys };
   }
   const refundEvent = () => notification("charge.refunded", { object: "charge", id: "ch_sub", livemode: false });
   const renewalPaid = () => notification("invoice.paid", { object: "invoice", id: "in_renew", livemode: false }, "evt_renew");
@@ -238,6 +243,45 @@ describe("a renewal collected across a refund made outside the account is refund
     expect(f.fetcher.mock.calls.filter(([, init]) => init?.method === "DELETE")).toHaveLength(1);
     expect(f.refunds.map((b) => b.get("payment_intent"))).toEqual(["pi_renew"]);
   });
+  const webhookOrders = [
+    ["refund", refundEvent, renewalPaid],
+    ["renewal", renewalPaid, refundEvent],
+  ] as const;
+  it.each(webhookOrders)("%s webhook first: a renewal created before the refund but captured after it is refunded", async (_label, first, second) => {
+    const f = withRenewal({ firstRefunded: true, renewalAt: seconds - 31 });
+    f.renewalCharge.balance_transaction.created = f.refund.created + 1;
+    expect((await POST(signed(first()))).status).toBe(204);
+    expect(f.refunds.map((b) => [b.get("payment_intent"), b.get("amount")])).toEqual([["pi_renew", "9900"]]);
+    expect((await POST(signed(second()))).status).toBe(204);
+    expect(new Set(f.keys)).toEqual(new Set(["kws-refund-pi_renew"]));
+  });
+  it.each([{ status: "failed" }, { balance_transaction: null }, { balance_transaction: "txn_renew" }])(
+    "holds a renewal without verified capture evidence (%j)", async (change) => {
+      const f = withRenewal({ firstRefunded: true });
+      Object.assign(f.renewalCharge, change);
+      await expect(refundPaymentsAfterRefund("sub_fixture", stripeConfig()!, f.fetcher)).rejects.toThrow("stripe_capture_time");
+      expect(f.refunds).toHaveLength(0);
+    });
+  it.each(webhookOrders)("%s webhook first: a renewal paid before the refund is left alone", async (_label, first, second) => {
+    const f = withRenewal({ firstRefunded: true, renewalAt: seconds - 31 });
+    expect((await POST(signed(first()))).status).toBe(204);
+    expect((await POST(signed(second()))).status).toBe(204);
+    expect(f.refunds).toHaveLength(0);
+    expect(f.subscription.status).toBe("canceled");
+  });
+  it("refunds a renewal collected in the same second as the full refund", async () => {
+    const f = withRenewal({ firstRefunded: true, renewalAt: seconds - 30 });
+    expect((await POST(signed(renewalPaid()))).status).toBe(204);
+    expect(f.keys).toEqual(["kws-refund-pi_renew"]);
+  });
+  it("leaves a renewal between the two parts of a full refund alone", async () => {
+    const f = withRenewal({ firstRefunded: true, renewalAt: seconds - 45 });
+    f.refund.amount = 4900;
+    f.refundParts.push({ ...f.refund, id: "re_earlier", amount: 3000, created: seconds - 60 });
+    expect((await POST(signed(refundEvent()))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e.occurredAt).toBe(iso(seconds - 30));
+    expect(f.refunds).toHaveLength(0);
+  });
   it("an ordinary renewal with nothing refunded is left alone", async () => {
     const f = withRenewal({ firstRefunded: false });
     expect((await POST(signed(renewalPaid()))).status).toBe(204);
@@ -246,6 +290,12 @@ describe("a renewal collected across a refund made outside the account is refund
   });
   it("a later payment already partly refunded is held (503) rather than guessed at", async () => {
     const f = withRenewal({ firstRefunded: true, renewalRefunded: 2000 });
+    expect((await POST(signed(refundEvent()))).status).toBe(503);
+    expect(f.refunds).toHaveLength(0);
+  });
+  it("holds a later charge marked refunded even if its refunded amount reads zero", async () => {
+    const f = withRenewal({ firstRefunded: true });
+    f.renewalCharge.refunded = true;
     expect((await POST(signed(refundEvent()))).status).toBe(503);
     expect(f.refunds).toHaveLength(0);
   });
