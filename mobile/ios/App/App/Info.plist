@@ -7,6 +7,8 @@
 		<string>keepwise.uk</string>
 		<string>www.keepwise.uk</string>
 	</array>
+	<key>KWCheckerLive</key>
+	<false/>
 	<key>KWSite</key>
 	<string>https://keepwise.uk</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

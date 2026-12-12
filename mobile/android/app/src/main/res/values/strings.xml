@@ -5,5 +5,7 @@
     <string name="package_name">uk.keepwise.app</string>
     <string name="custom_url_scheme">uk.keepwise.app</string>
     <string name="share_label">Check with KeepWise</string>
+    <!-- Written by scripts/configure.mjs: true only once /library/check is live on the release site. -->
+    <string name="keepwise_checker_live" translatable="false">false</string>
     <string name="keepwise_site">https://keepwise.uk</string>
 </resources>

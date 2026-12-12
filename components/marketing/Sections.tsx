@@ -10,10 +10,16 @@ import { FEATURES, MOMENTS, PILLARS, showStatus, tagFor, type Feature, type Pill
 
 export type Served = (path: string | undefined) => string | undefined;
 
-export function Tag({ f }: { f: { status: "now" | "planned"; when?: string } }) {
+/**
+ * "Available now" appears only where a visitor can open the thing from this page. A feature that is live for
+ * members but has no page a visitor can open here says "With membership" instead (12 Dec plan: no label that
+ * looks live but leads nowhere).
+ */
+export function Tag({ f, linked = true }: { f: { status: "now" | "planned"; when?: string }; linked?: boolean }) {
   if (!showStatus()) return null;
   const t = tagFor(f);
-  return t ? <span className="kw-home-tag">{t}</span> : <span className="kw-mk-now">Available now</span>;
+  if (t) return <span className="kw-home-tag">{t}</span>;
+  return linked ? <span className="kw-mk-now">Available now</span> : <span className="kw-home-tag">With membership</span>;
 }
 
 /** Fear-led "why now" band. Only claims from content/claims/register.json; the figure is CLM-008. */
@@ -64,7 +70,7 @@ export function Moments({ served }: { served: Served }) {
                 <span className="kw-mk-moment__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 <span className="kw-mk-moment__title">{m.title}</span>
                 <span className="kw-mk-moment__line">{m.line}</span>
-                <span className="kw-mk-moment__foot"><Tag f={m} />{href && <span className="kw-mk-moment__go">{href.startsWith("/library") ? "Members" : "Try it free"} <span aria-hidden="true">→</span></span>}</span>
+                <span className="kw-mk-moment__foot"><Tag f={m} linked={!!href} />{href && <span className="kw-mk-moment__go">{href.startsWith("/library") ? "Members" : "Try it free"} <span aria-hidden="true">→</span></span>}</span>
               </>
             );
             return (
@@ -88,7 +94,7 @@ function FeatureList({ items, served }: { items: Feature[]; served: Served }) {
           <li key={f.name} data-status={showStatus() ? f.status : "now"}>
             <span className="kw-mk-list__name">
               {href ? <Link href={href} prefetch={false}>{f.name}</Link> : f.name}
-              <Tag f={f} />
+              <Tag f={f} linked={!!href} />
             </span>
             <span className="kw-mk-list__what">{f.what}</span>
           </li>
@@ -102,9 +108,10 @@ function FeatureList({ items, served }: { items: Feature[]; served: Served }) {
 export function FullOffer({ served, compact = false }: { served: Served; compact?: boolean }) {
   const order: Pillar[] = ["spot", "setup", "grow"];
   const sorted = (xs: Feature[]) => [...xs].sort((a, b) => (a.status === b.status ? 0 : a.status === "now" ? -1 : 1));
-  const free = sorted(FEATURES.filter((f) => f.access === "free"));
-  const member = sorted(FEATURES.filter((f) => f.access === "member"));
   if (compact) {
+    const current = FEATURES.filter((f) => f.status === "now");
+    const free = current.filter((f) => f.access === "free");
+    const member = current.filter((f) => f.access === "member");
     return (
       <div className="kw-mk-offer">
         <div className="kw-glass kw-mk-offer__col">

@@ -9,9 +9,15 @@ final class ShareLink {
 
     private ShareLink() {}
 
+    /** A share longer than MAX_SHARE is cut, and the link says so ("&cut=1", agreed with Team 5). */
     static String checkUrl(String site, String text) {
         String clean = clean(text);
-        return clean == null ? null : site + "/library/check#share=" + encodeURIComponent(clean);
+        if (clean == null) return null;
+        return site + "/library/check#share=" + encodeURIComponent(clean) + (isCut(text) ? "&cut=1" : "");
+    }
+
+    static boolean isCut(String text) {
+        return text != null && text.replace("\u0000", "").trim().length() > MAX_SHARE;
     }
 
     static String clean(String text) {

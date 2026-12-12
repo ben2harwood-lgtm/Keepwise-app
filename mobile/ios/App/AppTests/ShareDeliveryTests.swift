@@ -1,0 +1,193 @@
+import XCTest
+@testable import App
+
+/// S3/B3: a shared picture stays in the app until the checker on our site, opened for it, says it is ready; it is
+/// handed over once, in time, and only while its share request is still the newest.
+final class ShareDeliveryTests: XCTestCase {
+    let site = "https://keepwise.uk"
+    let checker = URL(string: "https://keepwise.uk/library/check#share-image")
+    let checkerNoHash = URL(string: "https://keepwise.uk/library/check")
+    let picture = Data([0xFF, 0xD8, 0xFF, 0xD9])
+    let start = Date(timeIntervalSince1970: 1_800_000_000)
+
+    func at(_ seconds: TimeInterval) -> Date { start.addingTimeInterval(seconds) }
+
+    func waiting(request: String = "r1", expires: TimeInterval = 30) -> ShareDelivery {
+        var d = ShareDelivery()
+        d.wait(jpeg: picture, expires: at(expires), request: request)
+        return d
+    }
+
+    func onPage(request: String = "r1") -> ShareDelivery {
+        var d = waiting(request: request)
+        XCTAssertEqual(d.pageFinished(url: checker, site: site, newestRequest: request, now: at(1)), .poll)
+        return d
+    }
+
+    func testDeliversOnceWhenThePageIsReady() {
+        var d = onPage()
+        XCTAssertEqual(d.tick(pageReady: false, url: checkerNoHash, site: site, newestRequest: "r1", now: at(2)), .poll)
+        XCTAssertTrue(d.isWaiting)
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(3)), .deliver(picture, cutoff: at(11)))
+        XCTAssertFalse(d.isWaiting)
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(4)), .nothing)
+    }
+
+    /// Astra B3: picture A is waiting on the checker, share B starts (and fails in the extension). The next answer
+    /// from the page, ready or not, drops A.
+    func testANewerRequestDropsItEvenAfterThePageLoaded() {
+        var d = onPage(request: "A")
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "B", now: at(2)), .dropped)
+        XCTAssertFalse(d.isWaiting)
+        var gone = onPage(request: "A")
+        XCTAssertEqual(gone.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: nil, now: at(2)), .dropped,
+                       "a request marker that couldn't be written (removed) also drops it")
+    }
+
+    func testANewerRequestDropsItBeforeThePageLoads() {
+        var d = waiting(request: "A")
+        XCTAssertEqual(d.pageFinished(url: checker, site: site, newestRequest: "B", now: at(1)), .dropped)
+        var gone = waiting(request: "A")
+        XCTAssertEqual(gone.pageFinished(url: checker, site: site, newestRequest: nil, now: at(1)), .dropped)
+    }
+
+    func testAnyOtherPageDropsIt() {
+        for other in ["https://keepwise.uk/library/check", "https://keepwise.uk/", "https://evil.example/library/check#share-image",
+                      "http://keepwise.uk/library/check#share-image", "https://keepwise.uk:8443/library/check#share-image",
+                      "https://keepwise.uk/library/check/x#share-image", "https://user@keepwise.uk/library/check#share-image"] {
+            var d = waiting()
+            XCTAssertEqual(d.pageFinished(url: URL(string: other), site: site, newestRequest: "r1", now: at(1)), .dropped, other)
+            XCTAssertFalse(d.isWaiting)
+        }
+        var d = waiting()
+        XCTAssertEqual(d.pageFinished(url: nil, site: site, newestRequest: "r1", now: at(1)), .dropped)
+    }
+
+    func testLeavingTheCheckerDropsIt() {
+        var moved = onPage()
+        XCTAssertEqual(moved.tick(pageReady: true, url: URL(string: "https://keepwise.uk/guides"), site: site, newestRequest: "r1", now: at(2)), .dropped)
+        var reloaded = onPage()
+        XCTAssertEqual(reloaded.pageFinished(url: checker, site: site, newestRequest: "r1", now: at(2)), .dropped)
+    }
+
+    func testLateIsReportedNotDelivered() {
+        var d = waiting()
+        XCTAssertEqual(d.pageFinished(url: checker, site: site, newestRequest: "r1", now: at(31)), .failed)
+        XCTAssertFalse(d.isWaiting)
+    }
+
+    func testThePageGetsTenSecondsToBeReady() {
+        var d = onPage()  // loaded at 1 s
+        XCTAssertEqual(d.tick(pageReady: false, url: checkerNoHash, site: site, newestRequest: "r1", now: at(11)), .poll)
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(11.5)), .failed)
+        XCTAssertFalse(d.isWaiting)
+    }
+
+    func testNeverPastTheShareDeadline() {
+        var d = ShareDelivery()
+        d.wait(jpeg: picture, expires: at(5), request: "r1")
+        XCTAssertEqual(d.pageFinished(url: checker, site: site, newestRequest: "r1", now: at(1)), .poll)
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(6)), .failed)
+    }
+
+    func testResumeAfterTheDeadlineFails() {
+        var d = waiting()
+        XCTAssertEqual(d.resumed(now: at(10)), .nothing)
+        XCTAssertTrue(d.isWaiting)
+        XCTAssertEqual(d.resumed(now: at(31)), .failed)
+        XCTAssertFalse(d.isWaiting)
+        XCTAssertEqual(d.resumed(now: at(32)), .nothing)
+        var paused = onPage()
+        XCTAssertEqual(paused.resumed(now: at(11.5)), .failed, "a paused page past its ready window")
+    }
+
+    func testCheckerAlreadyOpen() {
+        var d = waiting(request: "r1")
+        XCTAssertEqual(d.checkerAlreadyOpen(newestRequest: "r1", now: at(1)), .poll)
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(2)), .deliver(picture, cutoff: at(11)))
+        var newer = waiting(request: "r1")
+        XCTAssertEqual(newer.checkerAlreadyOpen(newestRequest: "r2", now: at(1)), .dropped)
+    }
+
+    /// Astra round 5, B1: ready just before the cutoff keeps that cutoff; the script never gets extra time.
+    func testReadyJustBeforeTheCutoffKeepsTheCutoff() {
+        var d = ShareDelivery()
+        d.wait(jpeg: picture, expires: at(5), request: "r1")
+        XCTAssertEqual(d.pageFinished(url: checker, site: site, newestRequest: "r1", now: at(1)), .poll)
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(4.99)),
+                       .deliver(picture, cutoff: at(5)))
+        XCTAssertEqual(ShareDelivery.scriptDeadline(cutoff: at(5), now: at(4.99)), at(5))
+        XCTAssertEqual(ShareDelivery.scriptDeadline(cutoff: at(5), now: at(2)), at(2.25))
+    }
+
+    /// Astra round 5, B3/S5: share B could neither write its marker nor remove A's, so A still looks newest. Sharing
+    /// B meant leaving the app, and leaving the app drops A, so A is never delivered.
+    func testLeavingTheAppDropsItEvenIfItsMarkerSurvives() {
+        var d = onPage(request: "A")
+        XCTAssertEqual(d.leftApp(), .failed)
+        XCTAssertFalse(d.isWaiting)
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "A", now: at(2)), .nothing)
+        XCTAssertEqual(d.pageFinished(url: checker, site: site, newestRequest: "A", now: at(2)), .nothing)
+        var before = waiting(request: "A")
+        XCTAssertEqual(before.leftApp(), .failed, "also while the checker is still loading")
+        var idle = ShareDelivery()
+        XCTAssertEqual(idle.leftApp(), .nothing)
+    }
+
+    func testCancel() {
+        var d = onPage()
+        d.cancel()
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(2)), .nothing)
+    }
+
+    func testDeadlineIs30SecondsButNeverPastTwoMinutesFromTheRequest() {
+        XCTAssertEqual(ShareDelivery.deadline(requestStarted: start, now: at(10)), at(40))
+        XCTAssertEqual(ShareDelivery.deadline(requestStarted: start, now: at(100)), at(120))
+    }
+}
+
+final class CheckerPageTests: XCTestCase {
+    func testOrigin() {
+        XCTAssertEqual(CheckerPage.origin("https://KeepWise.uk"), "https://keepwise.uk")
+        XCTAssertNil(CheckerPage.origin("http://keepwise.uk"))
+        XCTAssertNil(CheckerPage.origin("https://keepwise.uk:444"))
+        XCTAssertNil(CheckerPage.origin("https://user@keepwise.uk"))
+        XCTAssertNil(CheckerPage.origin("not a url"))
+    }
+
+    func testHandOverScriptFillsEveryPlaceholder() throws {
+        let jpeg = Data([0xFF, 0xD8, 0xFF, 0xD9])
+        let deadline = Date(timeIntervalSince1970: 1_800_000_030)
+        let script = try XCTUnwrap(CheckerPage.handOverScript(jpeg, site: "https://keepwise.uk", deadline: deadline))
+        XCTAssertFalse(script.contains("__KW_"))
+        XCTAssertTrue(script.contains("\"https://keepwise.uk\""))
+        XCTAssertTrue(script.contains("1800000030000"))
+        XCTAssertTrue(script.contains(jpeg.base64EncodedString()))
+        let other = try XCTUnwrap(CheckerPage.handOverScript(jpeg, site: "https://keepwise.uk", deadline: deadline))
+        XCTAssertNotEqual(script, other, "each share gets a fresh id")
+    }
+
+    func testHandOverScriptRefusesOddInput() {
+        let deadline = Date(timeIntervalSince1970: 1_800_000_030)
+        XCTAssertNil(CheckerPage.handOverScript(Data(), site: "https://keepwise.uk", deadline: deadline))
+        XCTAssertNil(CheckerPage.handOverScript(Data(count: SharedImageInbox.maxBytes + 1), site: "https://keepwise.uk", deadline: deadline))
+        XCTAssertNil(CheckerPage.handOverScript(Data([1]), site: "javascript:alert(1)", deadline: deadline))
+    }
+
+    func testCheckURLMatchesEncodeURIComponentAndMarksCuts() {
+        XCTAssertEqual(ShareLink.checkURL(site: "https://keepwise.uk", text: " Pay £5 now! ")?.absoluteString,
+                       "https://keepwise.uk/library/check#share=Pay%20%C2%A35%20now!")
+        let long = String(repeating: "a", count: 4001)
+        let url = ShareLink.checkURL(site: "https://keepwise.uk", text: long)?.absoluteString ?? ""
+        XCTAssertTrue(url.hasSuffix("&cut=1"))
+        XCTAssertEqual(url.count, "https://keepwise.uk/library/check#share=".count + 4000 + "&cut=1".count)
+        XCTAssertNil(ShareLink.checkURL(site: "https://keepwise.uk", text: "  \n "))
+    }
+
+    func testStoreRulesBlockBuying() {
+        XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/checkout")))
+        XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/library/../Pricing/")))
+        XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://checkout.stripe.com/x")))
+        XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/library/check")))
+    }
+}

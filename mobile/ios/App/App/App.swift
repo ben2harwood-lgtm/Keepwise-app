@@ -24,6 +24,8 @@ struct CapacitorApp: App {
                 .onChange(of: scenePhase) { phase in
                     // If the extension couldn't open the app, the share is picked up next time it comes forward.
                     if phase == .active { KeepWiseBridgeViewController.current?.openPendingShare() }
+                    // Leaving the app (for example to share something else) drops a picture still waiting.
+                    if phase == .background { KeepWiseBridgeViewController.current?.appLeft() }
                 }
         }
     }
