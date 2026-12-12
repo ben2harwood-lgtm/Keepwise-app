@@ -9,7 +9,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "../access";
 import { type StripeConfig, stripeRequest, modeObject, list, object, providerId } from "./fulfilment";
-import { expectedPence, refundPaymentsSince, type Plan } from "./subscription-events";
+import { expectedPence, refundPaymentsSince, unrefundedSince, type Plan } from "./subscription-events";
 import { refundRight, cancelEnds, type RefundRight } from "./subscription";
 
 export interface MemberPayment {
@@ -88,6 +88,13 @@ async function cancelImmediately(config: StripeConfig, id: string, marker: strin
 
 const END_NOW = "kws-end-now";
 
+/** The cutoff is recorded at Stripe with the accepted cancellation (kws-end-now:<epoch seconds>), so a retry reuses it. */
+function endNowCutoff(provider: Record<string, unknown>): Date | null {
+  const comment = provider.status === "canceled" ? object(provider.cancellation_details ?? {}).comment : null;
+  const match = typeof comment === "string" ? /^kws-end-now:(\d{1,12})$/.exec(comment) : null;
+  return match ? new Date(Number(match[1]) * 1000) : null;
+}
+
 /** A failed renewal need not be the only open invoice. Never accept a partial list or another membership's invoice. */
 async function openInvoices(config: StripeConfig, id: string, fetcher: typeof fetch) {
   const query = new URLSearchParams({ subscription: id, status: "open", limit: "100" });
@@ -108,9 +115,11 @@ export async function endNow(config: StripeConfig, sub: MemberSubscription, fetc
   startedAt.setUTCMilliseconds(0); // Stripe dates captures to the second. Include the starting second.
   const provider = await liveSubscription(config, sub, fetcher);
   const id = sub.providerSubscription;
-  if (!endedFor(provider, END_NOW)) {
+  const accepted = endNowCutoff(provider);
+  if (accepted) startedAt.setTime(accepted.getTime());
+  else {
     if (!pastDue || provider.status !== "past_due" || provider.ended_at !== null) throw new Error("membership_not_past_due");
-    await cancelImmediately(config, id, END_NOW, fetcher);
+    await cancelImmediately(config, id, `${END_NOW}:${Math.floor(startedAt.getTime() / 1000)}`, fetcher);
   }
   // A void is terminal. Re-list on retry instead of replaying a cached Stripe v1 error with a fixed key.
   for (const invoice of await openInvoices(config, id, fetcher)) {
@@ -124,8 +133,10 @@ export async function endNow(config: StripeConfig, sub: MemberSubscription, fetc
 
 /** A redirect alone cannot confirm that the unpaid renewal was cleared. */
 export async function endNowProgress(config: StripeConfig, sub: MemberSubscription, fetcher: typeof fetch = fetch) {
-  if (!endedFor(await liveSubscription(config, sub, fetcher), END_NOW)) return null;
-  return (await openInvoices(config, sub.providerSubscription, fetcher)).length ? "pending" : "complete";
+  const cutoff = endNowCutoff(await liveSubscription(config, sub, fetcher));
+  if (!cutoff) return null;
+  if ((await openInvoices(config, sub.providerSubscription, fetcher)).length) return "pending";
+  return (await unrefundedSince(sub.providerSubscription, cutoff, config, fetcher)) ? "pending" : "complete";
 }
 
 /**

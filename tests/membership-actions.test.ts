@@ -31,6 +31,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
   const { capture } = opts;
   if (capture && capture.at !== null && capture.at < now / 1000) invoices[0].status = "paid";
   const failures = new Set<string>();
+  let renewalRefunded = false;
   const calls: { method: string; path: string; body: URLSearchParams; key: string | null }[] = [];
   const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
     const path = new URL(String(input)).pathname; const method = init?.method ?? "GET";
@@ -66,7 +67,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
     if (capture && path === "/v1/charges/ch_renew") return Response.json({
       object: "charge", id: "ch_renew", livemode: false, payment_intent: "pi_renew", created: now / 1000 - 60,
       status: "succeeded", paid: true, captured: true, amount: 9900, amount_captured: 9900, currency: "gbp",
-      refunded: false, amount_refunded: capture.refunded ?? 0,
+      refunded: renewalRefunded, amount_refunded: renewalRefunded ? 9900 : capture.refunded ?? 0,
       balance_transaction: new URL(String(input)).searchParams.get("expand[]") === "balance_transaction" ? {
         object: "balance_transaction", source: "ch_renew", type: "charge", amount: 9900, currency: "gbp", created: capture.at,
       } : "txn_renew",
@@ -77,6 +78,10 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
       return Response.json({ ...invoice, status: "void" });
     }
     if (path === "/v1/refunds" && method === "POST" && refundFails) { refundFails = false; return new Response("timeout", { status: 500 }); }
+    if (path === "/v1/refunds" && method === "GET") return Response.json({ object: "list", has_more: false, data: renewalRefunded ? [
+      { object: "refund", id: "re_1", livemode: false, charge: "ch_renew", status: "succeeded", created: Math.floor(Date.now() / 1000), currency: "gbp", amount: 9900 },
+    ] : [] });
+    if (path === "/v1/refunds" && method === "POST" && body.get("payment_intent") === "pi_renew") renewalRefunded = true;
     if (path === "/v1/refunds" && method === "POST") return Response.json({ object: "refund", id: "re_1", payment_intent: body.get("payment_intent"),
       amount: Number(body.get("amount")), currency: "gbp", status: "succeeded" });
     throw new Error(`unexpected ${method} ${path}`);
@@ -174,7 +179,7 @@ describe("KW-S2 account membership actions", () => {
     expect(f.calls.filter((c) => c.method !== "GET").map((c) => `${c.method} ${c.path}`)).toEqual([
       "DELETE /v1/subscriptions/sub_mine", "POST /v1/invoices/in_renewal/void", "POST /v1/invoices/in_older/void",
     ]);
-    expect(f.provider.cancellation_details.comment).toBe("kws-end-now");
+    expect(f.provider.cancellation_details.comment).toMatch(/^kws-end-now:\d+$/);
     expect(f.invoices.map((i) => i.status)).toEqual(["void", "void"]);
     expect(f.subRow).toMatchObject({ status: "past_due", ended_at: null });
     expect(f.payRow.refunded).toBe(false);
@@ -194,6 +199,18 @@ describe("KW-S2 account membership actions", () => {
     expect(posts.map((c) => c.path)).toEqual(["/v1/invoices/in_older/void", "/v1/refunds"]);
     expect(Object.fromEntries(posts[1].body)).toEqual({ payment_intent: "pi_renew", amount: "9900", reason: "requested_by_customer" });
     expect(posts[1].key).toBe("kws-refund-pi_renew");
+    expect(await follow(response)).toContain("Nothing more will be taken for this membership.");
+  });
+  it("keeps the first cutoff when a failed refund is retried", async () => {
+    const f = pastDue({ at: now / 1000 });
+    f.failures.add("POST /v1/refunds");
+    expect((await post("action=end-now")).headers.get("location")).not.toBe("/account?result=ended");
+    expect(f.provider.cancellation_details.comment).toMatch(/^kws-end-now:\d+$/);
+    f.failures.delete("POST /v1/refunds");
+    vi.setSystemTime(now + 60_000); // the retry starts long after the payment was captured
+    const response = await post("action=end-now");
+    expect(response.headers.get("location")).toBe("/account?result=ended");
+    expect(f.calls.filter((c) => c.method === "POST" && c.path === "/v1/refunds" && c.body.get("payment_intent") === "pi_renew").length).toBeGreaterThan(0);
     expect(await follow(response)).toContain("Nothing more will be taken for this membership.");
   });
   it("leaves a renewal captured before end-now alone", async () => {

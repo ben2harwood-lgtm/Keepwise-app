@@ -275,6 +275,12 @@ export async function refundPaymentsSince(subscription: string, startedAt: Date,
   await refundChargesSince(charges, startedAt.toISOString(), config, fetcher);
 }
 
+/** Whether a payment captured since the cutoff is still waiting to be refunded. */
+export async function unrefundedSince(subscription: string, since: Date, config: StripeConfig, fetcher: typeof fetch): Promise<boolean> {
+  const { charges } = await subscriptionCharges(providerId(subscription, "sub"), config, fetcher);
+  return charges.some((c) => c.created >= since.toISOString());
+}
+
 async function refundChargesSince(charges: SubscriptionCharge[], since: string, config: StripeConfig, fetcher: typeof fetch): Promise<void> {
   const after = charges.filter((c) => c.created >= since);
   if (after.some((c) => c.refunded !== 0)) throw new Error("stripe_partial_refund_held");
