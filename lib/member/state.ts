@@ -1,6 +1,9 @@
 import { list, oneOf, readRecord, utcTime } from "../../contracts/primitives";
-import { CHILD_PHONES, parseChoices, type ChildPhone, type FirstPhoneChoices } from "../first-phone/choices";
-import { EMPTY_PROGRESS, STAGE_ORDER, isJulySetupKey, parseProgress, type Progress } from "../first-phone/progress";
+import { CHILD_PHONES, parseChoices, type FirstPhoneChoices } from "../first-phone/choices";
+import {
+  CHILD_NUMBERS, EMPTY_PROGRESS, STAGE_ORDER, isJulySetupKey, parseProgress, planKey,
+  type JulyProgress, type PhonePlans, type Progress,
+} from "../first-phone/progress";
 import type { MemberSchema, MemberSliceValue, Tool, ToolField } from "./types";
 
 export const MEMBER_KEY = "member:choices:v1";
@@ -17,7 +20,7 @@ interface BaseMemberState {
 type LegacyMemberState = BaseMemberState & { version: 1 };
 type SlicedMemberState = BaseMemberState & { version: 2; slices: Record<string, Slice> };
 export type MemberState = LegacyMemberState | SlicedMemberState;
-export type MemberBackup = { choices: FirstPhoneChoices | null; progress: Progress } & (
+export type MemberBackup = { choices: FirstPhoneChoices | null; progress: Progress | PhonePlans } & (
   { version: 1; member: LegacyMemberState } | { version: 2; member: SlicedMemberState }
 );
 export function emptyMember(schema?: MemberSchema): MemberState {
@@ -136,16 +139,10 @@ export function parseMember(value: unknown, schema: MemberSchema): MemberState |
   const slices = storedVersion === 1 ? {} : parseSlices(value.slices, schema.sliceReaders);
   return slices ? { version: 2, ...base, slices } : null;
 }
-type JulyProgress = {
-  version: 1;
-  activeStage?: Progress["activeStage"];
-  completed: string[];
-  device?: ChildPhone;
-  completedAt?: string;
-};
+type PhoneSchema = Pick<MemberSchema, "phoneStepKeys">;
 
 /** Validate the bounded July wire record, then use the walkthrough's existing key migration. */
-function readJulyProgress(value: unknown, schema: MemberSchema): Progress | null {
+function readJulyProgress(value: unknown, schema: PhoneSchema): Progress | null {
   const july = readRecord<JulyProgress>(value, {
     version: oneOf([1]),
     activeStage: oneOf(STAGE_ORDER),
@@ -158,7 +155,7 @@ function readJulyProgress(value: unknown, schema: MemberSchema): Progress | null
 }
 
 /** Import/export carries current keys and the fixed, undated legacy keys, without free text. */
-export function parsePhoneProgress(value: unknown, schema: MemberSchema): Progress | null {
+export function parsePhoneProgress(value: unknown, schema: PhoneSchema): Progress | null {
   if (!record(value)) return null;
   if (ownValue(value, "version")?.value === 1) return readJulyProgress(value, schema);
   if (!exact(value, ["version", "activeStage", "completed"]) || value.version !== 2 || !record(value.completed)) return null;
@@ -172,13 +169,35 @@ export function parsePhoneProgress(value: unknown, schema: MemberSchema): Progre
   }
   return value as unknown as Progress;
 }
+
+/** Both browser edits and backups must validate every plan, including the recovery copy. */
+export function parseStoredProgress(value: unknown, schema: PhoneSchema): PhonePlans | Progress | null {
+  if (!record(value) || ownValue(value, "version")?.value !== 3) return parsePhoneProgress(value, schema);
+  return readRecord<PhonePlans>(value, {
+    version: oneOf([3]),
+    child: oneOf(CHILD_NUMBERS),
+    original: (saved) => parsePhoneProgress(saved, schema) !== null,
+    completed: (plans) => {
+      if (!record(plans)) return false;
+      return Reflect.ownKeys(plans).every((key) => {
+        const phone = CHILD_PHONES.find((p) => CHILD_NUMBERS.some((n) => key === planKey(n, p)));
+        const entry = ownValue(plans, key)?.value;
+        if (!phone || !record(entry) || ownValue(entry, "version")?.value !== 2) return false;
+        const progress = parsePhoneProgress(entry, schema);
+        return progress !== null && Object.keys(progress.completed).every((tick) =>
+          !tick.startsWith("today:") || tick.startsWith(`today:${phone}-`) || isJulySetupKey(tick));
+      });
+    },
+  }, ["original"]);
+}
+
 export function parseBackup(value: unknown, schema: MemberSchema): MemberBackup | null {
   if (!record(value) || !exact(value, ["version", "member", "choices", "progress"])
     || (value.version !== 1 && value.version !== 2)
     || !record(value.member) || ownValue(value.member, "version")?.value !== value.version) return null;
   const member = parseMember(value.member, schema);
   const choices = value.choices === null ? null : parseChoices(value.choices);
-  const progress = parsePhoneProgress(value.progress, schema);
+  const progress = parseStoredProgress(value.progress, schema);
   if (!member || !progress || (value.choices !== null && !choices)) return null;
   const backup: MemberBackup = member.version === 1
     ? { version: 1, member, choices, progress }
@@ -189,7 +208,7 @@ export function parseBackupFile(text: unknown, schema: MemberSchema): MemberBack
   if (typeof text !== "string" || text.length > MAX_MEMBER_FILE_CHARS) return null;
   try { return parseBackup(JSON.parse(text), schema); } catch { return null; }
 }
-export function emptyBackup(schema?: MemberSchema): MemberBackup {
+export function emptyBackup(schema?: MemberSchema): MemberBackup & { progress: Progress } {
   const member = emptyMember(schema);
   const progress = { ...EMPTY_PROGRESS, completed: {} };
   return member.version === 1 ? { version: 1, member, choices: null, progress }

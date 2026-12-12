@@ -108,9 +108,10 @@ function FeatureList({ items, served }: { items: Feature[]; served: Served }) {
 export function FullOffer({ served, compact = false }: { served: Served; compact?: boolean }) {
   const order: Pillar[] = ["spot", "setup", "grow"];
   const sorted = (xs: Feature[]) => [...xs].sort((a, b) => (a.status === b.status ? 0 : a.status === "now" ? -1 : 1));
-  const free = sorted(FEATURES.filter((f) => f.access === "free"));
-  const member = sorted(FEATURES.filter((f) => f.access === "member"));
   if (compact) {
+    const current = FEATURES.filter((f) => f.status === "now");
+    const free = current.filter((f) => f.access === "free");
+    const member = current.filter((f) => f.access === "member");
     return (
       <div className="kw-mk-offer">
         <div className="kw-glass kw-mk-offer__col">

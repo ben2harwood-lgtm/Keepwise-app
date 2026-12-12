@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import { AGE_BANDS, byType } from "@/lib/content";
 import { canAccessLibrary } from "@/lib/guard";
 import { getCurrentUser } from "@/lib/access";
-import { endDateWords, renewalOpen } from "@/lib/membership";
-import { RENEWAL_PATH } from "@/lib/launch";
+import { renewalNotice } from "@/components/RenewalNotice";
 import { LibraryLocked } from "@/components/LibraryLocked";
 import { getPlatformCatalogue } from "@/lib/catalogue";
 import { PlatformExplorer } from "@/components/PlatformExplorer";
@@ -175,12 +174,12 @@ const MEMBER_CARDS = [
 ];
 
 /**
- * The end date shows only while MEMBERSHIP_ACCESS_DAYS is on (KW-A8D), plainly and with no countdown.
+ * Show the same membership status as the plan, including the legacy one-off renewal window.
  * The refund request shows only within 14 days of a paid, unrefunded purchase (KW-REFUND-REQ).
  */
 async function MemberHome() {
   const user = await getCurrentUser();
-  const endsAt = user?.accessEndsAt ?? null;
+  const notice = await renewalNotice(user);
   const refund = await refundablePurchase(user);
   return (
     <main className={styles.dashboard} data-member-home>
@@ -189,10 +188,7 @@ async function MemberHome() {
           <h1 className="page-title">Your family dashboard</h1>
           <Link href="/account">Your account</Link>
         </div>
-        {endsAt && <p data-membership-end>
-          {user?.viaHousehold ? `Your household's membership runs until ${endDateWords(endsAt)}.` : `Your membership runs until ${endDateWords(endsAt)}.`}
-          {!user?.viaHousehold && renewalOpen(endsAt) && <span data-kw-buy> <Link href={RENEWAL_PATH}>Renew the membership</Link></span>}
-        </p>}
+        {notice}
         <RefundRequest purchase={refund} />
 
         <section className={styles.featured} aria-labelledby="household-heading" data-household-entry>
