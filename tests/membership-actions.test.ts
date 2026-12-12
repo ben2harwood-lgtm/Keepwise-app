@@ -1,11 +1,14 @@
 /** KW-S2 step 4: one-step cancel, undo and refund-and-end through the real route (mocked Stripe, session and database). */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn() }));
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
+vi.mock("../lib/billing/account", () => ({ accountPurchases: async () => [] }));
 import { getAdultSession } from "../lib/auth/session";
 import { getDb } from "../lib/db";
 import { POST } from "../app/api/account/membership/route";
+import AccountPage from "../app/account/page";
 import { paymentRefund } from "../lib/billing/membership-account";
 
 const now = Date.parse("2027-02-01T12:00:00.000Z");
@@ -14,17 +17,23 @@ const APP = "https://keepwise.test";
 function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolean; refundFailsOnce?: boolean } = {}) {
   const subRow = { id: "row1", user_id: opts.otherAdult ? "someone-else" : "adult", intent_id: "intent", provider_subscription: "sub_mine",
     plan: "founding", status: "active", cancel_at_period_end: false, access_starts: "2027-01-18T00:00:00Z",
-    current_period_end: "2028-01-18T00:00:00Z", ended_at: null, created_at: "2026-12-20T10:00:00Z" };
+    current_period_end: "2028-01-18T00:00:00Z", ended_at: null as string | null, created_at: "2026-12-20T10:00:00Z" };
   const payRow = { subscription_id: "row1", invoice_id: "in_first", payment_id: "pi_first", amount_pence: opts.renewal ? 9900 : 7900,
     renewal: opts.renewal ?? false, paid_at: opts.paidAt ?? "2027-01-25T12:00:00Z", period_end: "2028-01-18T00:00:00Z", refunded: false, cancel_info_at: opts.paidAt ?? "2027-01-25T12:00:00Z" };
   const provider = { object: "subscription", id: "sub_mine", livemode: false, status: "active", ended_at: null as number | null,
     cancel_at_period_end: false, cancellation_details: { comment: null as string | null } };
   let refundFails = opts.refundFailsOnce ?? false;
+  const invoices = ["in_renewal", "in_older"].map((id) => ({
+    object: "invoice", id, livemode: false, status: "open",
+    parent: { type: "subscription_details", subscription_details: { subscription: "sub_mine" } },
+  }));
+  const failures = new Set<string>();
   const calls: { method: string; path: string; body: URLSearchParams; key: string | null }[] = [];
   const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
     const path = new URL(String(input)).pathname; const method = init?.method ?? "GET";
     const body = new URLSearchParams(String(init?.body ?? ""));
     calls.push({ method, path, body, key: new Headers(init?.headers).get("Idempotency-Key") });
+    if (failures.has(`${method} ${path}`)) return new Response("timeout", { status: 500 });
     if (path === "/v1/subscriptions/sub_mine") {
       if (method === "DELETE") {
         provider.status = "canceled"; provider.ended_at = now / 1000;
@@ -32,6 +41,16 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
       }
       if (method === "POST") provider.cancel_at_period_end = body.get("cancel_at_period_end") === "true";
       return Response.json(provider);
+    }
+    if (path === "/v1/invoices" && method === "GET") {
+      const query = new URL(String(input)).searchParams;
+      if (query.get("subscription") !== provider.id || query.get("status") !== "open") throw new Error("wrong invoice scope");
+      return Response.json({ object: "list", has_more: false, data: invoices.filter((invoice) => invoice.status === "open") });
+    }
+    const invoice = invoices.find((i) => path === `/v1/invoices/${i.id}/void`);
+    if (invoice && method === "POST") {
+      if (!failures.has("still-open")) invoice.status = "void";
+      return Response.json({ ...invoice, status: "void" });
     }
     if (path === "/v1/refunds" && method === "POST" && refundFails) { refundFails = false; return new Response("timeout", { status: 500 }); }
     if (path === "/v1/refunds" && method === "POST") return Response.json({ object: "refund", id: "re_1", payment_intent: body.get("payment_intent"),
@@ -44,10 +63,19 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
   vi.stubGlobal("fetch", fetcher);
   vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", expiresAt: now / 1000 + 600,
     user: { id: "adult", email: "a@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false } });
-  return { provider, calls, fetcher, subRow, payRow };
+  return { provider, calls, fetcher, subRow, payRow, invoices, failures };
+}
+function pastDue() {
+  const f = fixture();
+  f.subRow.status = f.provider.status = "past_due";
+  return f;
 }
 const post = (body: string, origin = APP) => POST(new Request(`${APP}/api/account/membership`, { method: "POST", body,
   headers: { origin, "content-type": "application/x-www-form-urlencoded" } }));
+async function follow(response: Response) {
+  const result = new URL(response.headers.get("location")!, APP).searchParams.get("result")!;
+  return renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
+}
 
 beforeEach(() => {
   vi.useFakeTimers(); vi.setSystemTime(now); vi.stubEnv("NODE_ENV", "test"); vi.stubEnv("APP_URL", APP);
@@ -105,6 +133,84 @@ describe("KW-S2 account membership actions", () => {
     expect(f.provider.cancel_at_period_end).toBe(true);
     expect((await post("action=resume")).headers.get("location")).toBe("/account?result=resumed");
   });
+  it("refuses end-now for an active membership or a renewal that recovered at Stripe", async () => {
+    const f = fixture();
+    expect((await post("action=end-now")).headers.get("location")).toBe("/account?result=held");
+    expect(f.calls).toHaveLength(0);
+    f.subRow.status = "past_due";
+    expect((await post("action=end-now")).headers.get("location")).toBe("/account?result=held");
+    expect(f.calls.map((c) => c.method)).toEqual(["GET"]);
+  });
+  it("ends immediately even with cancellation scheduled, voids every open invoice and leaves local changes to webhooks", async () => {
+    const f = pastDue();
+    f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = true;
+    const response = await post("action=end-now");
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe("/account?result=ended");
+    expect(f.calls.filter((c) => c.method !== "GET").map((c) => `${c.method} ${c.path}`)).toEqual([
+      "DELETE /v1/subscriptions/sub_mine", "POST /v1/invoices/in_renewal/void", "POST /v1/invoices/in_older/void",
+    ]);
+    expect(f.provider.cancellation_details.comment).toBe("kws-end-now");
+    expect(f.invoices.map((i) => i.status)).toEqual(["void", "void"]);
+    expect(f.subRow).toMatchObject({ status: "past_due", ended_at: null });
+    expect(f.payRow.refunded).toBe(false);
+    const html = await follow(response);
+    expect(html).toContain("Your membership has ended.");
+    expect(html).toContain("Nothing more will be taken for this membership.");
+    expect(html).not.toContain(">End now</button>");
+    expect(html).not.toContain(">Cancel renewal</button>");
+  });
+  it("holds a failed Stripe cancellation without voiding or updating local records", async () => {
+    const f = pastDue();
+    f.failures.add("DELETE /v1/subscriptions/sub_mine");
+    const response = await post("action=end-now");
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe("/account?result=held");
+    expect(f.calls.map((c) => c.method)).toEqual(["GET", "DELETE"]);
+    expect(f.subRow).toMatchObject({ status: "past_due", ended_at: null });
+    expect(f.payRow.refunded).toBe(false);
+    const html = await follow(response);
+    expect(html).toContain("We could not confirm this request.");
+    expect(html).not.toContain("Nothing more will be taken");
+  });
+  it("holds a failed void and retries just the outstanding invoice after the cancellation webhook", async () => {
+    const f = pastDue();
+    f.failures.add("POST /v1/invoices/in_older/void");
+    const failed = await post("action=end-now");
+    expect(failed.headers.get("location")).toBe("/account?result=held");
+    expect(f.subRow).toMatchObject({ status: "past_due", ended_at: null });
+    expect(f.invoices.map((i) => i.status)).toEqual(["void", "open"]);
+    f.subRow.status = "canceled"; f.subRow.ended_at = new Date(now).toISOString();
+    const html = await follow(failed);
+    expect(html).toContain(">Finish cancelling payment</button>");
+    expect(html).not.toContain("Nothing more will be taken");
+    f.failures.clear();
+    expect((await post("action=end-now")).headers.get("location")).toBe("/account?result=ended");
+    expect(f.calls.filter((c) => c.method === "DELETE")).toHaveLength(1);
+    expect(f.calls.filter((c) => c.method === "POST").map((c) => [c.path, c.key])).toEqual([
+      ["/v1/invoices/in_renewal/void", null], ["/v1/invoices/in_older/void", null], ["/v1/invoices/in_older/void", null],
+    ]);
+    expect(f.invoices.every((i) => i.status === "void")).toBe(true);
+  });
+  it("does not report success if Stripe acknowledges a void but still lists an open invoice", async () => {
+    const f = pastDue();
+    f.failures.add("still-open");
+    const response = await post("action=end-now");
+    expect(response.headers.get("location")).toBe("/account?result=held");
+    const html = await follow(response);
+    expect(html).toContain("Your renewal payment is still due.");
+    expect(html).not.toContain("Nothing more will be taken");
+  });
+  it("never voids another membership's invoice or finishes a different kind of cancellation", async () => {
+    const f = pastDue();
+    f.invoices[0].parent.subscription_details.subscription = "sub_elsewhere";
+    expect((await post("action=end-now")).headers.get("location")).toBe("/account?result=held");
+    expect(f.calls.some((c) => c.method === "POST")).toBe(false);
+    f.provider.cancellation_details.comment = "kws-refund:pi_first";
+    f.calls.length = 0;
+    expect((await post("action=end-now")).headers.get("location")).toBe("/account?result=held");
+    expect(f.calls.map((c) => c.method)).toEqual(["GET"]);
+  });
   it("refuses a refund after the window, without touching Stripe", async () => {
     const f = fixture({ paidAt: "2027-01-10T12:00:00Z" });
     expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
@@ -129,6 +235,7 @@ describe("KW-S2 account membership actions", () => {
     const f = fixture();
     expect((await post("action=cancel", "https://evil.test")).status).toBe(403);
     expect((await post("action=cancel&user=x")).status).toBe(400);
+    expect((await post("action=end-now&invoice=in_renewal")).status).toBe(400);
     expect((await post("action=refund")).status).toBe(400);
     expect((await post("action=delete")).status).toBe(400);
     vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "absent", user: null });

@@ -100,9 +100,28 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     const html = await account();
     expect(html).toContain("It renews on 18 January 2028 at £99 a year unless you cancel.");
     expect(html).toContain(">Cancel renewal</button>");
+    expect(html).not.toContain('value="end-now"');
     expect(html).not.toContain("Purchase reference: intent");
     expect(html).toContain("until the end of 8 June 2027 (UK time), the end of your 14 days to cancel");
     expect(html).toContain(">Refund this payment</button>");
+  });
+  it.each([false, true])("offers End now after a failed renewal, including when cancellation is scheduled (%s)", async (cancelAtPeriodEnd) => {
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ status: "past_due", cancelAtPeriodEnd }));
+    const html = await account();
+    expect(html).toContain("Your renewal payment failed.");
+    expect(html).toContain('name="action" value="end-now"');
+    expect(html).toContain(">End now</button>");
+    expect(html).toContain("end your membership straight away and cancel the unpaid renewal.");
+    expect(html).not.toContain("Nothing more will be taken");
+    expect(html).toContain("We may still take the payment already due.");
+    expect(html).not.toContain("Nothing more is charged.");
+    expect(html).not.toContain("It renews on");
+  });
+  it("does not confirm an end just because the URL says so", async () => {
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub());
+    const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "ended" }) }));
+    expect(html).toContain("We could not confirm this request.");
+    expect(html).not.toContain("Nothing more will be taken");
   });
   it("after cancelling, offers undo and no cancel; after 14 days there is no refund button", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ cancelAtPeriodEnd: true,
