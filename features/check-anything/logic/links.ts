@@ -1,0 +1,292 @@
+import { explainAddress } from "../../link-and-qr/logic/address";
+import { BRANDS, isListedImitationException, isOfficialFor, isShortener, isUserHosted, officialBrand, type Brand } from "./brands";
+
+/**
+ * Finds web addresses in pasted text and describes them from their text alone. Nothing is fetched,
+ * opened, resolved or sent: this module has no network access and the checks read only the characters.
+ */
+/** Enough for any message within the 8,000-character limit. Beyond it, the result says the check was incomplete. */
+export const MAX_LINKS = 200;
+
+export type LinkLevel = "warning" | "check" | "official" | "unknown";
+
+export type LinkFinding =
+  | "brand-name-elsewhere" // uses an organisation's name but is not its address
+  | "brand-lookalike" // spelt to look like an organisation's address
+  | "user-info" // text before an @ can pose as the host
+  | "lookalike-characters" // mixed writing systems or international encoding
+  | "ip-address"
+  | "shortener"
+  | "user-hosted" // anyone can publish a page on this site
+  | "hidden-characters" // invisible characters or backslashes inside the address
+  | "unreadable-address" // an explicit web address that cannot be read as written
+  | "mentioned-brand-elsewhere" // the message names an organisation, the link goes elsewhere
+  | "not-encrypted"
+  | "unusual-port"
+  | "risky-host-words" // the address itself is built from words scam sites favour ("secure-refund-claim")
+  | "cheap-domain-ending" // an ending that costs pennies and is common on throwaway scam sites
+  | "official";
+
+export interface LinkResult {
+  /** The address as written in the text. */
+  text: string;
+  start: number;
+  end: number;
+  /** The host the address would actually go to, as a browser parses it. */
+  host: string;
+  level: LinkLevel;
+  findings: LinkFinding[];
+  /** The organisation named or imitated, when there is one. */
+  brand: string | null;
+}
+
+// Combining marks ("a\u0301") belong to the label they sit in, so a host can't end early at an official-looking part.
+const LABEL = String.raw`[\p{L}\p{N}](?:[\p{L}\p{M}\p{N}-]{0,61}[\p{L}\p{M}\p{N}])?`;
+const DOT = "[.。．｡]";
+// Hosts may use international letters and the full-width dots browsers treat as ".", so read them whole.
+const LINK = new RegExp(String.raw`(?<![\p{L}\p{M}\p{N}@._-])(?:https?:\/\/[^\s<>"'()]+|www${DOT}[^\s<>"'()]+|\d{1,3}(?:\.\d{1,3}){3}(?::\d{1,5})?[/?#][^\s<>"'()]*|(?:${LABEL}${DOT})+(?:\p{L}{2,24}|xn--[a-z0-9-]{2,59})(?::\d{1,5})?(?:[/?#][^\s<>"'()]*)?)`, "giu");
+// Common words that look like domains in ordinary prose ("e.g", "i.e") are excluded by requiring a known shape.
+const TRAILING = /^[.,!?;:'"\])]$/u;
+const FILE_LIKE = /\.(?:jpe?g|png|gif|pdf|docx?|xlsx?|txt|zip|mp[34]|mov|heic)$/i;
+
+const DIGIT_LOOKALIKES: Record<string, string> = { "0": "o", "1": "l", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "@": "a", "$": "s" };
+
+function normaliseLabel(label: string): string {
+  return Array.from(label.toLowerCase(), (c) => DIGIT_LOOKALIKES[c] ?? c).join("").replace(/rn/g, "m").replace(/vv/g, "w");
+}
+
+/** Optimal string alignment distance, capped at 2 (enough for "one character off"). */
+function distance(a: string, b: string): number {
+  if (Math.abs(a.length - b.length) > 1) return 2;
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 0; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return Math.min(d[a.length][b.length], 2);
+}
+
+const TWO_PART_SUFFIXES = new Set(["co.uk", "org.uk", "gov.uk", "ac.uk", "me.uk", "ltd.uk", "plc.uk", "net.uk", "sch.uk", "nhs.uk", "police.uk", "com.au", "co.nz", "co.za", "com.br", "co.in"]);
+
+/** The label someone registers, e.g. "royalmail-redelivery" in www.royalmail-redelivery.co.uk. */
+export function registrableLabel(host: string): string {
+  const labels = host.split(".");
+  const suffixTwo = labels.slice(-2).join(".");
+  const index = TWO_PART_SUFFIXES.has(suffixTwo) ? labels.length - 3 : labels.length - 2;
+  return labels[Math.max(0, index)] ?? host;
+}
+
+function hostParts(host: string): string[] {
+  return host.split(".").flatMap((label) => [label, ...label.split("-")]).filter(Boolean);
+}
+
+/** The organisation whose name appears inside the host, exactly or as a lookalike. */
+export function brandInHost(host: string): { brand: Brand; kind: "name" | "lookalike" } | null {
+  if (isListedImitationException(host)) return null;
+  const parts = hostParts(host);
+  const joined = host.replace(/[.-]/g, "");
+  for (const brand of BRANDS) {
+    if (isOfficialFor(host, brand)) continue;
+    for (const token of brand.tokens) {
+      if (token.includes(".")) {
+        if (host.includes(token)) return { brand, kind: "name" };
+        continue;
+      }
+      const plain = token.replace(/-/g, "");
+      const named = parts.some((part) => part === plain
+        || (plain.length >= 4 && part.startsWith(plain)) || (plain.length >= 6 && part.endsWith(plain)))
+        || (plain.length >= 6 && joined.includes(plain));
+      if (named) return { brand, kind: "name" };
+    }
+  }
+  // Lookalike spellings are judged on the registered name only, never on subdomains such as email. or apply.,
+  // and never for an organisation's own address.
+  if (officialBrand(host)) return null;
+  const label = registrableLabel(host);
+  const labelParts = [label, ...label.split("-")].filter(Boolean);
+  for (const brand of BRANDS) {
+    for (const token of brand.tokens) {
+      const plain = token.replace(/[-.]/g, "");
+      if (plain.length < 5) continue;
+      for (const part of labelParts) {
+        const normal = normaliseLabel(part);
+        if (normal === plain || (part.length >= 5 && distance(normal, plain) === 1)) return { brand, kind: "lookalike" };
+      }
+    }
+  }
+  return null;
+}
+
+function mentionedBrands(text: string): Brand[] {
+  const lower = text.toLowerCase();
+  return BRANDS.filter((brand) => brand.mentions.some((mention) => {
+    const at = new RegExp(`(?<![\\p{L}\\p{N}])${mention.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u");
+    return at.test(lower);
+  }));
+}
+
+/** Trims prose punctuation after a link, but keeps a "]" that closes an IPv6 host such as [2001:db8::1]. */
+function trimProse(value: string): string {
+  let end = value.length;
+  while (end > 0 && TRAILING.test(value[end - 1])) {
+    const head = value.slice(0, end);
+    // Keep the "]" that closes an IPv6 host at the end of the authority, e.g. https://[2001:db8::1].
+    if (value[end - 1] === "]" && /(?:\/\/|@)\[[0-9a-f:.]+\](?::\d{1,5})?$/i.test(head.replace(/:\d{1,5}$/, ""))) break;
+    end -= 1;
+  }
+  return value.slice(0, end);
+}
+
+// "paypal.com@evil.example/login" or "paypal.com:443@evil.example": text before an @ posing as the host.
+const USER_INFO_TAIL = /^@[^\s<>"'()@]+?(?=[\s<>"'()]|$)/u;
+
+const HOST_BREAKER = /^[%\\\p{Cf}\p{M}\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]$/u;
+// "paypal.com_evil.example": a browser reads characters such as "_" or "~" as part of the host, so a host that
+// runs on through one of them is not the official-looking part before it.
+const HOST_JOINER = /^[_~!$&*+=][^\s<>"'()]/u;
+// More generally, any other character (an emoji, a symbol) that runs on into a further dotted label is still part
+// of the host a browser reads: "paypal.com💳.evil.example" goes to evil.example (Codex review, 81383bd).
+function runsOnIntoHost(rest: string): boolean {
+  const run = /^[^\s<>"'()]+/u.exec(rest)?.[0] ?? "";
+  return run !== "" && !/^[/?#:@.,;!?…。、，]/u.test(run) && /^[^/?#]*?[.。．｡][\p{L}\p{N}]/u.test(run);
+}
+
+export function findLinks(text: string): { start: number; end: number; text: string }[] & { truncated?: boolean } {
+  const found: { start: number; end: number; text: string }[] & { truncated?: boolean } = [];
+  LINK.lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = LINK.exec(text)) !== null) {
+    let value = match[0];
+    const start = match.index;
+    const explicit = /^https?:\/\//i.test(value);
+    // "paypal.com:password@other.example/login": anything after a colon up to an "@" is user-info, so the address
+    // really goes to the host after the "@" (Codex review, afb05de). Read the whole authority.
+    const userInfo = explicit ? null : /^:[^\s<>"'()/?#@]*@[^\s<>"'()]+/u.exec(text.slice(start + value.length));
+    if (userInfo) {
+      value += userInfo[0];
+      LINK.lastIndex = start + value.length;
+    } else if (!explicit && text[match.index + value.length] === "@") {
+      const tail = USER_INFO_TAIL.exec(text.slice(match.index + value.length))?.[0] ?? "";
+      // A port before the @, or a path after the next host, means a disguised link. Otherwise it is an email
+      // address, which we do not describe: neither part is a link.
+      if (/:\d+$/.test(value) || /[/?#:]/.test(tail.slice(1))) {
+        value += tail;
+        LINK.lastIndex = match.index + value.length;
+      } else {
+        LINK.lastIndex = match.index + value.length + tail.length;
+        continue;
+      }
+    }
+    // "paypal.com%2eevil.example" or "paypal.com\u200b.evil.example": an escape or invisible character right
+    // after the matched host would end the match at the official-looking part. Read the whole run instead.
+    if (!explicit && (HOST_BREAKER.test(text[start + value.length] ?? "") || HOST_JOINER.test(text.slice(start + value.length, start + value.length + 2))
+      || runsOnIntoHost(text.slice(start + value.length)))) {
+      value = /^[^\s<>"'()]+/u.exec(text.slice(start))?.[0] ?? value;
+      LINK.lastIndex = start + value.length;
+    }
+    value = trimProse(value);
+    // The dotted-host and file-name heuristics apply only to scheme-free text; explicit web addresses are
+    // parsed as written, so dotless IP hosts such as https://[2001:db8::1]/ or https://2130706433/ are kept.
+    if (!explicit) {
+      if (!/[.\u3002\uff0e\uff61]/u.test(value) || (FILE_LIKE.test(value) && !/^www\./i.test(value))) continue;
+      if (/^\d+(?:\.\d+)*$/.test(value)) continue; // a plain number such as 12.50
+    }
+    if (found.length >= MAX_LINKS) {
+      found.truncated = true;
+      break;
+    }
+    found.push({ start, end: start + value.length, text: value });
+  }
+  return found;
+}
+
+const RISKY_HOST_WORDS = /(?:^|[.-])(?:verify|verification|secure|security|login|signin|update|account|refund|rebate|claim|redeliver(?:y)?|reschedule|delivery|parcel|track(?:ing)?|payment|billing|unlock|suspend(?:ed)?|confirm|wallet|reward|prize|bonus|giveaway|free|gift|support|helpdesk|recover(?:y)?|fine|penalty|toll)(?=$|[.-]|\d)/i;
+const CHEAP_ENDING = /\.(?:top|xyz|icu|live|shop|click|online|site|info|cyou|buzz|rest|sbs|cfd|monster|lol|vip|win|bond|cc|ws|pw|tk|ml|ga|cf|gq|support|help|life|work|link|club|fun|space|store)$/i;
+const PUBLIC_HOST = /(?:^|\.)(?:gov\.uk|nhs\.uk|police\.uk|parliament\.uk|mod\.uk|sch\.uk|ac\.uk)$/i;
+
+export function checkLink(address: string, messageText = ""): LinkResult | null {
+  // Browsers ignore some invisible characters and read "\" as "/" in web addresses, so a link can hide behind
+  // them. Read the address as a browser would, and say that it was disguised.
+  // A percent escape in the host part ("paypal.com%2eevil.example") hides where the address really goes.
+  const hidden = /^(?:https?:\/\/)?[^/?#]*[%\p{M}]/iu.test(address) || /^(?!https?:\/\/)[^/?#]*[^\p{L}\p{M}\p{N}.\-。．｡:@%\[\]\p{Cf}\\/?#]/iu.test(address) || /[\p{Cf}\\]/u.test(address) || /[\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]/u.test(address);
+  const cleaned = address.replace(/[\p{Cf}\u00ad\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0]/gu, "").replace(/\\/g, "/");
+  const explicit = /^https?:\/\//i.test(cleaned);
+  // Read scheme-free text as a browser would after "https://", so "host:port@other" is not mistaken for a scheme.
+  const parsed = explainAddress(explicit ? cleaned : `https://${cleaned}`);
+  if (parsed.kind !== "web") {
+    // An explicit web address we cannot read is never passed over in silence.
+    return explicit || hidden
+      ? { text: address, start: 0, end: address.length, host: "", level: "warning", findings: ["unreadable-address"], brand: null }
+      : null;
+  }
+  const host = parsed.host.replace(/\.$/, "");
+  const findings: LinkFinding[] = [];
+  let brand: string | null = null;
+  if (hidden) findings.push("hidden-characters");
+
+  const inHost = brandInHost(host);
+  if (inHost) {
+    findings.push(inHost.kind === "name" ? "brand-name-elsewhere" : "brand-lookalike");
+    brand = inHost.brand.name;
+  }
+  if (parsed.notes.includes("user-info")) findings.push("user-info");
+  if (parsed.notes.includes("mixed-scripts") || parsed.notes.includes("international-host")) findings.push("lookalike-characters");
+  if (parsed.notes.includes("ip")) findings.push("ip-address");
+  if (isShortener(host)) findings.push("shortener");
+  const userHosted = isUserHosted(host);
+  if (userHosted) findings.push("user-hosted");
+  const official = userHosted ? null : officialBrand(host);
+  const mentioned = mentionedBrands(messageText);
+  // A link to the own site of any organisation the message names ("your Evri parcel from Amazon: evri.com") is fine.
+  const ownSiteOfNamed = !userHosted && mentioned.some((candidate) => isOfficialFor(host, candidate));
+  if (!inHost && !ownSiteOfNamed) {
+    // The message names one organisation but links somewhere that isn't theirs, including another firm's site.
+    const named = mentioned.find((candidate) => !isOfficialFor(host, candidate)
+      && (!official || official.name !== candidate.name) && !(official && candidate.domains.some((d) => official.domains.includes(d))));
+    if (named) {
+      findings.push("mentioned-brand-elsewhere");
+      brand = named.name;
+    }
+  }
+  if (parsed.scheme === "http") findings.push("not-encrypted");
+  if (parsed.notes.includes("non-standard-port")) findings.push("unusual-port");
+  // Throwaway scam sites often combine words like "verify", "refund" or "redelivery" in the name, or use
+  // endings that cost pennies to register. Either is worth a check; both together are a warning.
+  const ownSite = official !== null || ownSiteOfNamed || PUBLIC_HOST.test(host);
+  const riskyWords = !ownSite && RISKY_HOST_WORDS.test(host.replace(/\.[^.]+$/, ""));
+  const cheapEnding = !ownSite && CHEAP_ENDING.test(host);
+  if (riskyWords) findings.push("risky-host-words");
+  if (cheapEnding) findings.push("cheap-domain-ending");
+
+  const warning = findings.some((f) => f === "brand-name-elsewhere" || f === "brand-lookalike" || f === "user-info"
+    || f === "lookalike-characters" || f === "ip-address" || f === "hidden-characters" || f === "unreadable-address")
+    // Naming one organisation but linking to a page anyone can make, or to another firm's site, is a warning sign.
+    || (findings.includes("mentioned-brand-elsewhere") && (userHosted || official !== null))
+    || (findings.includes("risky-host-words") && findings.includes("cheap-domain-ending"));
+  let level: LinkLevel;
+  if (warning) level = "warning";
+  else if (findings.length) level = "check";
+  else if (official) {
+    level = "official";
+    brand = official.name;
+    findings.push("official");
+  } else level = "unknown";
+  return { text: address, start: 0, end: address.length, host, level, findings, brand };
+}
+
+export function checkLinksInText(text: string): { links: LinkResult[]; truncated: boolean } {
+  const results: LinkResult[] = [];
+  const found = findLinks(text);
+  // Organisations are "named" by the words of the message, not by the links in it.
+  let words = text;
+  for (const link of found) words = words.slice(0, link.start) + " ".repeat(link.end - link.start) + words.slice(link.end);
+  for (const link of found) {
+    const checked = checkLink(link.text, words);
+    if (checked) results.push({ ...checked, start: link.start, end: link.end });
+  }
+  return { links: results, truncated: Boolean(found.truncated) };
+}

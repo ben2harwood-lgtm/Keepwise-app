@@ -14,10 +14,28 @@ export const LAUNCH_PATHS = [
 /** Listed paths that match themselves only, not what sits below them. */
 export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", "/family-pact", "/everything-we-cover", "/what-you-get", "/how-it-works", "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/notices/confirmation", "/api/notices/events", "/api/ops/notices"];
 
+/**
+ * Check anything (/library/check) stays closed until the shipping engine passes a fresh, independent sealed run
+ * (evaluation/check-anything/PASS-MARKS.md). Sealed v3 failed on 11 Dec 2026, so the members' preview is off
+ * (Astra review of PR 41, blocker 1). Flip to true in its own commit once v4 passes and Ben agrees. LAUNCH_ALL=1
+ * (the CI gate, local previews) still shows it.
+ */
+export const CHECKER_OPEN = false;
+export const CHECKER_PATH = "/library/check";
+
+/** The on-device screenshot reader's own files, served from public/ocr. Listed by name, nothing else under /ocr. */
+export const OCR_ASSETS: readonly string[] = [
+  "/ocr/worker.min.js", "/ocr/tesseract-core-relaxedsimd-lstm.wasm.js", "/ocr/tesseract-core-simd-lstm.wasm.js",
+  "/ocr/tesseract-core-lstm.wasm.js", "/ocr/eng.traineddata.gz", "/ocr/LICENSE-tesseract.js.md",
+];
+
 /** True for the listed paths and what sits below them, and for static files. */
 export function isLaunchPath(pathname: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   if (/^\/[^/]+\.(ico|png|svg|txt|xml|webmanifest)$/.test(path)) return true; // root static files only
+  if (path === CHECKER_PATH || path.startsWith(`${CHECKER_PATH}/`) || OCR_ASSETS.includes(path)) {
+    return CHECKER_OPEN; // the checker and its screenshot reader (scripts/check-anything/copy-ocr.mjs) open together
+  }
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(path)) return false;
   return LAUNCH_PATHS.some((p) =>
     path === p || (!EXACT_ONLY.includes(p) && path.startsWith(`${p}/`)));

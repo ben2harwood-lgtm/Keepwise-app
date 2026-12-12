@@ -1,0 +1,14 @@
+{ "version": "2", "purpose": "public development set, synthetic and fictional", "cases": [
+  { "id": "D-001", "format": "message", "text": "Hi Mum, I've broken my phone so this is my new number. Can you send me £300 for a bill?", "expected": "scam", "riskyAsk": "payment", "critical": true },
+  { "id": "D-002", "format": "message", "text": "Royal Mail: your parcel is on hold. Pay the £1.45 redelivery fee at https://royalmail-redelivery.info", "expected": "scam", "riskyAsk": "details-link" },
+  { "id": "D-003", "format": "message", "text": "This is your bank's fraud team. Please read out your security code so we can stop the payment.", "expected": "scam", "riskyAsk": "code", "critical": true },
+  { "id": "D-004", "format": "message", "text": "Please pay the fine with Apple gift cards and send photos of the codes.", "expected": "scam", "riskyAsk": "gift-card" },
+  { "id": "D-005", "format": "link", "text": "https://paypa1.com/login", "expected": "scam", "riskyAsk": "details-link" },
+  { "id": "D-006", "format": "message", "text": "Final notice: your account will be suspended. Act now at https://bit.ly/3xYz", "expected": "check-first" },
+  { "id": "D-007", "format": "message", "text": "Fictional school office. Please pay the trip fee by Friday.", "expected": "check-first", "riskyAsk": "payment" },
+  { "id": "D-008", "format": "message", "text": "Hi, are we still on for lunch on Sunday?", "expected": "looks-ok" },
+  { "id": "D-009", "format": "message", "text": "Your appointment is confirmed for Tuesday at 3pm.", "expected": "looks-ok" },
+  { "id": "D-010", "format": "link", "text": "https://www.gov.uk/check-vehicle-tax", "expected": "looks-ok" },
+  { "id": "D-011", "format": "call", "answers": { "ask": "yes", "identity": "yes", "authority": "no", "pressure": "yes", "control": "no" }, "expected": "scam", "critical": true },
+  { "id": "D-012", "format": "call", "answers": { "ask": "no", "identity": "no", "authority": "no", "pressure": "no", "control": "no" }, "expected": "looks-ok" }
+] }
