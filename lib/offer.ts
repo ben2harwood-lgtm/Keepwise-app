@@ -13,7 +13,7 @@ export const offer = {
   price,
   youGet: [
     "A first-phone plan made from your answers, on screen at once.",
-    "Step-by-step set-up for iPhone and Android. Each step links to Apple's or Google's own instructions and ends with a check you run yourself.",
+    "Step-by-step set-up for iPhone and Android. Each step links to Apple's or Google's own instructions and, where one exists, a check you run yourself.",
     "A printable pack: your dated checklist, a family agreement, conversation openers and a 30-day re-check date.",
   ],
   alsoIncluded: "Anything we add during your year is included.",
