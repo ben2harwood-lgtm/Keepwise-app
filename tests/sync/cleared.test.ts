@@ -330,13 +330,24 @@ describe("a plan cleared while this browser shares", () => {
   });
 
   const legacy = untaggedStart({ adults: [], children: ["11-12"], older: [] }, "2026-12-09");
-  it("validates the server before touching an applied untagged first download or its later deferral", async () => {
+  it.each([
+    { scenario: "preserves a later deferral on an applied untagged first download", applied: true, programme: false },
+    { scenario: "replaces private marks when untagged people match", applied: false, programme: false },
+    { scenario: "drops private marks and programme runs when untagged people match", applied: false, programme: true },
+  ])("validates the server first, then $scenario", async ({ applied, programme }) => {
     const { contents, loadDevice, syncNow, updateDevice } = await import("../../lib/sync/client");
-    const { updateMember } = await import("../../lib/member/browser");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
     const { key, device, base, roster, sealed } = await sharedPlan(legacy);
-    await updateDevice(device, { pending: { from: null, to: base, replace: true } });
+    await updateDevice(device, { pending: { from: null, to: base, replace: true, ...(applied && { id: "w1" }) } });
     const marks = { version: 1, marks: { "checks:p2": ">2026-12-16" } };
-    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: base.map, "household-marks": marks } }) as never);
+    const run = { p: "new-device", who: "p2", pick: "iphone", on: "2026-12-09", done: { account: "2026-12-10" } };
+    const slices = {
+      [SLICE]: base.map, "household-marks": marks,
+      ...(applied && { "household-sync": { version: 1, applied: "w1" } }),
+      ...(programme && { "household-programmes": { version: 1, runs: [run] } }),
+    };
+    updateMember(schema, (m) => ({ ...m, version: 2, slices }) as never);
+    expect(readMember(schema)).toMatchObject({ slices });
     const before = store.get("member:slices:v2");
     const invalid = await sealRecord(key, contents(base, []), { household: "h1", epoch: 1, version: 2 });
     fetchSpy.mockResolvedValueOnce(activeState(invalid));
@@ -348,8 +359,10 @@ describe("a plan cleared while this browser shares", () => {
     await expect(syncNow(schema)).resolves.toMatchObject({ kind: "synced" });
     const saved = (await loadDevice())!;
     expect(saved.pending).toBeNull();
-    expect(saved.base!.marks).toEqual(marks);
+    expect(saved.base!.marks).toEqual(applied ? marks : base.marks);
     expect(saved.base!.map.people.every((p) => p.k)).toBe(true);
+    const member = readMember(schema);
+    expect(member.version === 2 && member.slices).toEqual({ ...(applied && slices), [SLICE]: saved.base!.map });
     const put = JSON.parse(fetchSpy.mock.calls.at(-1)![1]!.body!);
     expect(await openRecord(key, put, { household: "h1", epoch: 1, version: 3 })).toEqual(contents(saved.base!, roster));
   });
