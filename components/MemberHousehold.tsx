@@ -34,8 +34,11 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
   /** A shared household plan is never replaced from a file: the next sync would read it as edits for every adult. */
   async function refusedWhileSharing(): Promise<boolean> {
     const { isSharingHere } = await import("../lib/sync/client");
-    if (!await isSharingHere().catch(() => true)) return false;
-    setMessage("This browser shares the household plan, so a file can’t replace it here. Stop sharing on the Sharing page first. Nothing was changed.");
+    const sharing = await isSharingHere().then((yes) => (yes ? "yes" : "no"), () => "unknown");
+    if (sharing === "no") return false;
+    setMessage(sharing === "yes"
+      ? "This browser shares the household plan, so a file can’t replace it here. Stop sharing on the Sharing page first. Nothing was changed."
+      : "We couldn’t check whether this browser shares the household plan, so a file can’t replace it here. Reload and try again, or stop sharing on the Sharing page first. Nothing was changed.");
     return true;
   }
   function applyBackup(incoming: MemberBackup) {

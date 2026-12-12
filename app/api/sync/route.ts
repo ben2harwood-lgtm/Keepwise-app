@@ -1,12 +1,13 @@
 /**
  * POST /api/sync: end-to-end encrypted household sync (G3-SYNC, docs/sync/G3-SYNC-DESIGN.md).
  * Signed-in adults only, same origin only, never cached. The body carries public keys, wrapped keys and
- * ciphertext; this route never decrypts or logs it. Off (404) until "/api/sync" is on the launch list.
+ * ciphertext; this route never decrypts or logs it. Off (404) unless lib/sync/switch.ts says live; while paused only "leave" is accepted.
  */
 import { getAdultSession } from "../../../lib/auth/session";
 import { AUTH_HEADERS, sameOriginPost } from "../../../lib/auth/policy";
 import { getDb } from "../../../lib/db";
 import { hasLibraryAccess } from "../../../lib/access";
+import { syncLive, syncPaused } from "../../../lib/sync/switch";
 import { MAX_SYNC_BODY_CHARS, SyncError, handleSync, readSyncRequest } from "../../../lib/sync/server";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +33,9 @@ async function readCapped(request: Request, limit: number): Promise<{ text: stri
 }
 
 export async function POST(request: Request) {
+  // One switch (lib/sync/switch.ts): off answers 404 like any unlisted route; paused allows only leaving.
+  const live = syncLive(); const paused = syncPaused();
+  if (!live && !paused) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
   if (!sameOriginPost(request)) return reply({ error: "request_not_allowed" }, 403);
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return reply({ error: "invalid_request" }, 415);
   const header = request.headers.get("content-length");
@@ -48,6 +52,7 @@ export async function POST(request: Request) {
   try { parsed = JSON.parse(text); } catch { return reply({ error: "invalid_request" }, 400); }
   const body = readSyncRequest(parsed);
   if (!body) return reply({ error: "invalid_request" }, 400);
+  if (!live && body.action !== "leave") return reply({ error: "sync_paused" }, 403);
 
   const db = getDb();
   if (!db) return reply({ error: "sync_unavailable" }, 503);

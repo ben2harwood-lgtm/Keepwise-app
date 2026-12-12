@@ -14,7 +14,7 @@ import encodeQR from "qr";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import type { MemberSchema } from "../../lib/member/types";
 import { RELATIONS } from "../../lib/household/catalogue";
-import { isPersonId, type PersonId } from "../../lib/household/state";
+import { OUTSIDE_VIEWER, isPersonId, viewerStands, type PersonId } from "../../lib/household/state";
 import { deviceCode } from "../../lib/sync/crypto";
 import {
   SyncProblem, approveDevice, cancelInvites, codeFor, confirmJoin, declineDevice, joinHousehold, loadDevice, makeInvite, peekNow,
@@ -77,13 +77,13 @@ function StopHere({ schema, onDone }: { schema: MemberSchema; onDone: (result: S
   return <section className={styles.glass} aria-labelledby="stop-h">
     <h2 id="stop-h" className={styles.h2}>Stop sharing</h2>
     <ul className={styles.points}>
-      <li>This works straight away on this browser, even offline or signed out: its keys are deleted first, so it can’t read or send anything new.</li>
+      <li>This browser tries to delete its sharing keys first, even offline or signed out, and the next screen tells you whether that worked. Once they are deleted it can’t read or send anything new. Another open KeepWise tab can stop the delete.</li>
       <li>No one is emailed. The other adults will see this browser (or your account) leave the list the next time their screen checks, which can be straight away.</li>
       <li>Your entry on the plan, its history and recovery details stay on the shared plan, and in other people’s browsers and any screenshots. Leaving doesn’t take back what they’ve already seen.</li>
     </ul>
     <label className={styles.check}>
       <input type="checkbox" checked={clear} onChange={(event) => setClear(event.target.checked)} />
-      <span>Also remove the household plan from this browser (only this browser)</span>
+      <span>Also remove the household plan from this browser (only this browser). Without this, the plan as it is now stays readable here.</span>
     </label>
     <div className={styles.actions}>
       <button type="button" className={`button button-primary ${styles.button}`} disabled={busy} onClick={() => stop(false)}>Stop sharing on this browser</button>
@@ -101,7 +101,8 @@ function StopReport({ result, onRetry, busy }: { result: StopResult; onRetry: ()
       <li>The household list: {result.server === "done" ? (result.everywhere ? "you and all your browsers have been taken off it." : "this browser has been taken off it.")
         : result.server === "not-needed" ? "nothing to change."
         : result.everywhere ? "couldn’t be reached. Your other browsers are still connected and can still see and change the plan, and the other adults still see them listed. Try again when you’re online and signed in, or stop sharing on each of them."
-        : "couldn’t be reached, so the other adults still see this browser listed until you try again or someone removes it. It can’t read anything new."}</li>
+        : result.local === "done" ? "couldn’t be reached, so the other adults still see this browser listed until you try again or someone removes it. It can’t read anything new."
+        : "couldn’t be reached either, so this browser is still listed and still has its keys: it may still read and send changes. Close other KeepWise tabs, then press Stop sharing again; or use “Leave shared households” on your account page from any browser."}</li>
       <li>The plan on this browser: {result.plan === "cleared" ? "removed." : result.plan === "kept" ? "kept here." : "couldn’t be removed. Use Household to clear it."}</li>
     </ul>
     {unreached && result.device && <div className={styles.actions}>
@@ -130,8 +131,10 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
 
   /** Look only. Never sends this browser's edits. */
   const look = useCallback(async () => {
-    const me = await loadDevice().catch(() => undefined);
-    setEnrolled(!!me);
+    // A failed read is not "not sharing": keep the Stop panel (its "Leave on all my browsers" is account-wide).
+    let unreadable = false;
+    const me = await loadDevice().catch(() => { unreadable = true; return undefined; });
+    setEnrolled(!!me || unreadable);
     if (!signedIn) { setStatus(me ? null : { kind: "off" }); return; }
     try { setStatus(await peekNow()); } catch (error) { setMessage(say(error)); setStatus(null); }
   }, [signedIn]);
@@ -228,7 +231,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       <p className={styles.code}>{status.check}</p>
       <p className={styles.small}>Only carry on if they match. Nothing from the household is used on this browser until you do.</p>
       <div className={styles.actions}>
-        <button type="button" className={button(true)} disabled={busy} onClick={() => act(() => confirmJoin(status.check), "You’re in. Open Household to see the shared plan.")}>They match</button>
+        <button type="button" className={button(true)} disabled={busy} onClick={() => act(() => confirmJoin(status.check), "You’re in. Choose below which person you are on the map, then open Household to see the shared plan.")}>They match</button>
       </div>
       <p className={styles.small}>If they don’t match, use Stop sharing below.</p>
     </section>}
@@ -348,16 +351,26 @@ function AdultRemoval({ members, busy, onRemove }: { members: Member[]; busy: bo
 }
 
 /** Which person on the map this adult is: their own steps then read as “You”. Kept on this browser only. */
-function ViewerChoice({ status, busy, onChoose }: { status: Extract<SyncStatus, { kind: "synced" }>; busy: boolean; onChoose: (viewer: PersonId | null) => void }) {
+export function ViewerChoice({ status, busy, onChoose }: { status: Extract<SyncStatus, { kind: "synced" }>; busy: boolean; onChoose: (viewer: PersonId | null) => void }) {
+  // Just joined: the household's plan comes in on the household page's first sync, and only then can a person be
+  // chosen (Codex, PR 76). Send the adult there rather than offer a choice that can't be saved yet.
+  if (status.planHere === false) return <section className={styles.glass} aria-labelledby="viewer-h">
+    <h2 id="viewer-h" className={styles.h2}>Which one is you on the map?</h2>
+    <p className={styles.small}>The household’s plan hasn’t come into this browser yet. Open <a href="/library/household">your household</a>: the plan arrives there, and it asks which person you are before showing the map.</p>
+  </section>;
   const adults = status.map.people.filter((person) => person.role === "adult" || person.role === "older");
-  if (!adults.length) return null;
+  // Chosen, but that person was taken off the map since: choose again (Astra, PR 76 r6).
+  const stands = status.viewerChosen && viewerStands(status.map, status.viewer);
+  const value = !stands ? "" : status.viewer === null ? "maker" : status.viewer === OUTSIDE_VIEWER ? "outside" : status.viewer;
   return <section className={styles.glass} aria-labelledby="viewer-h">
     <h2 id="viewer-h" className={styles.h2}>Which one is you on the map?</h2>
-    <p className={styles.small}>So the plan shows your own steps as yours. This is kept on this browser only.</p>
+    <p className={styles.small}>{status.viewerChosen && !stands ? "The person you chose is no longer on the household map. Choose again, so" : "So"} the plan shows your own steps as yours. This is kept on this browser only.</p>
     <label htmlFor="viewer" className={styles.small}>I am</label>
-    <select id="viewer" className={styles.input} disabled={busy} value={status.viewer ?? ""}
-      onChange={(event) => onChoose(isPersonId(event.target.value) ? event.target.value : null)}>
-      <option value="">The person who made the map</option>
+    <select id="viewer" className={styles.input} disabled={busy} value={value}
+      onChange={(event) => { const v = event.target.value; if (v) onChoose(v === "outside" ? OUTSIDE_VIEWER : isPersonId(v) ? v : null); }}>
+      {!stands && <option value="" disabled>Choose…</option>}
+      <option value="maker">The person who made the map</option>
+      <option value="outside">I’m not on this map</option>
       {adults.map((person) => <option key={person.id} value={person.id}>
         {RELATIONS[person.relation ?? (person.role === "older" ? "other-relative" : "other-adult")]} ({person.id.slice(1)})
       </option>)}

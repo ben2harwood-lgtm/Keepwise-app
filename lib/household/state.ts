@@ -379,8 +379,19 @@ export const ROLE_ORDER: Record<Role, number> = { you: 0, adult: 1, child: 2, ol
  * entry is the viewer, as on a map nobody shares.
  */
 export function viewerOf(map: StoredMap, viewer?: PersonId | null): PersonId {
+  // An adult who said they aren't on the map: nobody is "you" (OUTSIDE_VIEWER is never a person's id).
+  if (viewer === OUTSIDE_VIEWER) return OUTSIDE_VIEWER;
   const valid = viewer && map.people.some((p) => p.id === viewer && p.role !== "you" && p.role !== "child");
   return valid ? viewer : map.people.find((p) => p.role === "you")!.id;
+}
+/** "I'm not on this map": a sharing adult who isn't one of the people on it (never a valid person id, which starts at p1). */
+export const OUTSIDE_VIEWER = "p0" as PersonId;
+/**
+ * Whether a sharing adult's choice of person still stands on this map: the maker (null), "not on this map", or an
+ * adult or older relative who is still there. Removed by another adult, it no longer does, and they choose again.
+ */
+export function viewerStands(map: StoredMap, viewer: PersonId | null): boolean {
+  return viewer === null || viewer === OUTSIDE_VIEWER || map.people.some((p) => p.id === viewer && p.role !== "you" && p.role !== "child");
 }
 /** Is this person the one looking at the map? */
 export const isViewer = (map: StoredMap, person: Person, viewer?: PersonId | null) => person.id === viewerOf(map, viewer);

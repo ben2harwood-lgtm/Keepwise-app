@@ -147,7 +147,10 @@ export async function handleSync(db: SupabaseClient, user: string, request: Sync
       return ok(await rpc(db, "kwsync_rotate", { p_user: user, p_device: request.device, p_remove: request.remove, p_epoch: request.epoch,
         p_base_version: request.base, p_iv: request.iv, p_ciphertext: request.ct, p_wraps: request.wraps, p_recovery: request.recovery, p_link: request.link, p_remove_adults: request.removeAdults }));
     case "leave":
-      await rpc(db, "kwsync_leave", { p_user: user, p_device: request.device, p_everywhere: request.everywhere });
+      // Everywhere: the account-wide leave (kws_household_leave.sql), which never depends on this browser's id still
+      // being listed and raises unless none of this adult's browsers remain, so success is never claimed early.
+      if (request.everywhere) await rpc(db, "kws_leave_households", { adult: user });
+      else await rpc(db, "kwsync_leave", { p_user: user, p_device: request.device, p_everywhere: false });
       return ok({});
   }
 }

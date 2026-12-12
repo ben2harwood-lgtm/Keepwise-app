@@ -1,7 +1,6 @@
 import { brand } from "./brand";
 import { verificationComplete } from "./privacy-verification";
-import { shouldServe } from "./launch";
-import { isFreeSiteOnly } from "./release";
+import { syncLive as sharingLive, syncDisclosed } from "./sync/switch";
 
 const detail = (value: string | undefined) => value?.trim() || "to be confirmed";
 export const legal = {
@@ -38,9 +37,12 @@ export function canSell(): boolean {
   return legalReady();
 }
 
-/** Household sharing is described in the privacy notice only once its route is switched on (lib/launch.ts). */
-export function syncLive(launchAll: string | undefined = process.env.LAUNCH_ALL,
-  release: string | undefined = process.env.KEEPWISE_RELEASE): boolean {
-  // The free site (R0) never serves sharing, whatever LAUNCH_ALL says (middleware.ts).
-  return !isFreeSiteOnly(release) && shouldServe("/api/sync", launchAll);
+/** Household sharing is described on the legal pages while it is live or paused (lib/sync/switch.ts). */
+export function syncLive(): boolean { return syncDisclosed(); }
+/** Automatic deletion is switched on: the job secret is set AND RETENTION_ERASE=1 (set only with the monthly erase schedule). */
+export function retentionRunning(secret: string | undefined = process.env.RETENTION_JOB_SECRET,
+  erase: string | undefined = process.env.RETENTION_ERASE): boolean {
+  return (secret ?? "").length >= 32 && erase === "1";
 }
+/** Sharing is actually on (not paused): for wording that only holds while it runs. */
+export function sharingOn(): boolean { return sharingLive(); }

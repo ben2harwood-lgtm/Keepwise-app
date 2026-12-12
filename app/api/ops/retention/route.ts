@@ -2,6 +2,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { AUTH_HEADERS } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
 import { eraseLapsedMembers } from "../../../../lib/billing/retention";
+import { retentionRunning } from "../../../../lib/legal";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,12 +17,14 @@ function authorised(request: Request): boolean {
   return timingSafeEqual(digest(header.slice(7)), digest(secret));
 }
 
-/** POST {"mode":"dry-run"} counts; POST {"mode":"erase"} erases. Monthly is enough. */
+/** POST {"mode":"dry-run"} counts; POST {"mode":"erase"} erases (only with RETENTION_ERASE=1). Monthly is enough. */
 export async function POST(request: Request) {
   if (!authorised(request)) return Response.json({ error: "not_allowed" }, { status: 404, headers: AUTH_HEADERS });
   let mode: unknown;
   try { mode = ((await request.json()) as { mode?: unknown })?.mode; } catch { mode = undefined; }
   if (mode !== "dry-run" && mode !== "erase") return Response.json({ error: "mode" }, { status: 400, headers: AUTH_HEADERS });
+  // Erasing needs RETENTION_ERASE=1 as well, the same switch that makes the privacy notice say it runs (lib/legal.ts).
+  if (mode === "erase" && !retentionRunning()) return Response.json({ error: "erase_off" }, { status: 409, headers: AUTH_HEADERS });
   const db = getDb();
   if (!db) return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   try {

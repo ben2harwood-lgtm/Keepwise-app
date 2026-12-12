@@ -1,4 +1,5 @@
 import React from "react";
+import { syncLive } from "../../../lib/legal";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { getAdultSession } from "../../../lib/auth/session";
@@ -20,7 +21,8 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
     <h1>{done ? "Your account has been deleted" : "Delete my account"}</h1>
     {done ? <><p>You are signed out. Your access has ended. No email has been sent.</p><Link href="/">Return home</Link></> :
       session.status !== "authenticated" && !validReceipt ? <p><Link href="/sign-in">Sign in</Link> to delete your own account.</p> : <>
-        <p>This deletes your email address, sign-in account, households, questionnaires and plans held by us. Access ends straight away. This cannot be undone.</p>
+        <p>This deletes your email address, sign-in account, and the households, questionnaires and plans held by us for you alone. Access ends straight away. This cannot be undone.</p>
+        {syncLive() && <p>If you share a household plan, your browsers are taken off our list, but the shared plan stays for any other approved adults. Deleting your account does not wipe your devices: the plan and keys stay on each browser until you stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site's data there.</p>}
         <p>We keep minimal payment records for six years, as tax rules require: amounts, currency, dates, status, payment provider references and billing events.</p>
         <p>Deleting your account does not give you a refund. Request any refund first, using the existing link in your member area.</p>
         <p>Choices, plans and downloaded files saved on your own devices remain there. You can remove those separately. No email is sent.</p>

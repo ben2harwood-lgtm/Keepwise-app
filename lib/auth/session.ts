@@ -1,4 +1,5 @@
 /** Server-only auth integration. No shared mutable auth client or session cache. */
+import { syncLive } from "../sync/switch";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { unstable_noStore as noStore } from "next/cache";
@@ -190,7 +191,8 @@ export async function getAdultSession(): Promise<AdultSession> {
           db.from("subscriptions").select("user_id,status,current_period_end").eq("user_id", userId),
           ends ? db.from("billing_intents").select("user_id,paid_at,refunded").eq("user_id", userId).eq("tier", "stay-current") : null,
           db.rpc("kws_access_window", { adult: userId }),
-          db.rpc("kws_household_window", { adult: userId }),
+          // Household access only while sharing is live (lib/sync/switch.ts): paused or off, nothing is inherited.
+          syncLive() ? db.rpc("kws_household_window", { adult: userId }) : Promise.resolve({ data: [], error: null }),
         ]);
         if (purchases.error || subscriptions.error || renewals?.error || membership.error) throw new Error("access_unavailable");
         const windowRows = (membership.data ?? []) as { access_starts: string; access_ends: string }[];
