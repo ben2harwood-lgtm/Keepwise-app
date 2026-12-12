@@ -26,6 +26,7 @@ import styles from "./sharing.module.css";
 
 const PROBLEMS: Record<string, string> = {
   no_plan: "Make your household plan first, then come back to share it.",
+  start_interrupted: "Starting took too long, so sharing was not started and nothing was shared. Please try again.",
   membership_required: "Starting a shared plan needs a KeepWise membership. You can still join one you’re invited to.",
   sync_invite_invalid: "This invite link has expired or was already used. Ask for a new one.",
   sync_already_member: "This account already shares a household plan. Leave that one first.",
