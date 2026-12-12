@@ -837,16 +837,14 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
     await stillSharing();
     let local = readLocal(schema);
     if (!firstDownloadPending(me) && me.base !== null && local === null) { await markCleared(me.device); throw new SyncProblem("cleared_here"); }
-    if (local && me.base && !hasDistinctTags(local.map)) {
+    // A private pre-join plan can have identical people. Don't give it tags that would fool legacyDone().
+    if (!firstDownloadPending(me) && local && me.base && !hasDistinctTags(local.map)) {
       const tagged = await tagLocalPeople(local, me);
-      // An old pre-join plan can use exactly the same ids. Never give its people shared tags by id alone.
-      if (!firstDownloadPending(me) || JSON.stringify(tagged.map.people) === JSON.stringify(me.pending?.to.map.people)) {
-        await stillSharing();
-        const latest = readLocal(schema);
-        if (!latest || plain(latest) !== plain(local)) continue;
-        writeLocal(schema, tagged, false);
-        local = tagged;
-      }
+      await stillSharing();
+      const latest = readLocal(schema);
+      if (!latest || plain(latest) !== plain(local)) continue;
+      writeLocal(schema, tagged, false);
+      local = tagged;
     }
     if (me.pending) { await finishPending(schema, me.device, gen); continue; }
     // First sync after joining: the household's plan replaces this browser's (the join screen said so).
