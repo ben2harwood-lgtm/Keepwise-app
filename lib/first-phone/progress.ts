@@ -1,3 +1,5 @@
+import { CHILD_PHONES, type ChildPhone } from "./choices";
+
 /**
  * Set-up progress (KW-A3): which steps the parent has marked complete, and on what day.
  * Kept in this browser's localStorage only, under the July key so nobody loses July ticks.
@@ -18,6 +20,58 @@ export interface Progress {
 }
 
 export const EMPTY_PROGRESS: Progress = { version: 2, activeStage: "today", completed: {} };
+
+// Numbered plans work even without a household map, and for siblings with identical answers.
+export const CHILD_NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+export type ChildNumber = (typeof CHILD_NUMBERS)[number];
+export type JulyProgress = {
+  version: 1;
+  activeStage?: StageId;
+  completed: string[];
+  device?: ChildPhone;
+  completedAt?: string;
+};
+export interface PhonePlans {
+  version: 3;
+  child: ChildNumber;
+  completed: Record<string, Progress>;
+  /** The validated pre-migration record, kept intact even after subsequent edits. */
+  original?: JulyProgress | Progress;
+}
+
+export function planKey(child: ChildNumber, phone: ChildPhone): string {
+  return `${child}:${phone}`;
+}
+
+export function progressFor(plans: PhonePlans, phone: ChildPhone): Progress {
+  return plans.completed[planKey(plans.child, phone)] ?? EMPTY_PROGRESS;
+}
+
+export function withProgress(plans: PhonePlans, phone: ChildPhone, progress: Progress): PhonePlans {
+  return { ...plans, completed: { ...plans.completed, [planKey(plans.child, phone)]: progress } };
+}
+
+/** Legacy records had only one child. Split mixed set-up ticks by phone, assigning conversations once. */
+export function migrateProgress(original: JulyProgress | Progress, phone: ChildPhone): PhonePlans {
+  const progress = original.version === 1 ? parseProgress(JSON.stringify(original)) : original;
+  const ticks = Object.entries(progress.completed);
+  const devices = CHILD_PHONES.filter((p) => ticks.some(([key]) => key.startsWith(`today:${p}-`)));
+  const device = original.version === 1 ? original.device : undefined;
+  const owner = device ?? (devices.length === 1 ? devices[0] : phone);
+  const plans: PhonePlans = { version: 3, child: 1, completed: {}, original };
+  for (const platform of CHILD_PHONES) {
+    const completed = Object.fromEntries(ticks.filter(([key]) => {
+      const setup = CHILD_PHONES.find((p) => key.startsWith(`today:${p}-`));
+      return (setup ?? owner) === platform;
+    }));
+    if (platform === owner || Object.keys(completed).length) {
+      plans.completed[planKey(1, platform)] = {
+        version: 2, activeStage: platform === owner ? progress.activeStage : "today", completed,
+      };
+    }
+  }
+  return plans;
+}
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
