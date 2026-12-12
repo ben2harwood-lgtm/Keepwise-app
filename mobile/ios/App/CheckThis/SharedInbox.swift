@@ -132,6 +132,8 @@ enum ShareRequest {
     /// Starts a new request and returns its id. Holds no shared content: an id and a time only.
     /// If the new marker can't be written, the old one is removed instead, so no earlier request stays "newest": the
     /// app then delivers nothing it was still waiting on (ShareDelivery needs the newest request to match).
+    /// If even that fails, the app still drops any waiting picture: sharing anything means leaving the app, and
+    /// leaving the app drops it (ShareDelivery.leftApp).
     @discardableResult
     static func begin() -> String {
         let id = UUID().uuidString

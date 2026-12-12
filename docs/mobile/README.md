@@ -32,7 +32,9 @@ On iPhone the picture never waits inside the page: the app asks the page every 2
 `__kwShareImageReady === true`, and at the moment it says yes the app checks again that the picture's share request
 is still the newest (a newer request, even one that failed in the share sheet, drops it), that the page is still the
 checker and that the deadline hasn't passed, and only then runs the script, with a deadline a quarter of a second
-away so it dispatches at once or gives up (`ShareDelivery` in `KeepWiseBridge.swift`, unit-tested in AppTests).
+away (never past the picture's own cutoff) so it dispatches at once or gives up (`ShareDelivery` in
+`KeepWiseBridge.swift`, unit-tested in AppTests). Leaving the app while a picture is waiting drops it and shows the
+"couldn't check" note on return, since sharing anything else means leaving the app.
 Android runs the script at page load; a newer share reaches the same process at once and runs the cancel script.
 
 - **Right page only:** only `https://<the app's own site>/library/check` gets it. The apps check scheme, host, path

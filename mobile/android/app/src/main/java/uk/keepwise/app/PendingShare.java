@@ -18,6 +18,7 @@ final class PendingShare {
     }
 
     void await(String script, long expires) {
+        delivered = null;
         this.script = script;
         this.expires = expires;
     }
@@ -25,6 +26,7 @@ final class PendingShare {
     void cancel() {
         script = null;
         expires = 0L;
+        delivered = null;
     }
 
     /** A page finished loading: deliver to the checker page opened with #share-image, in time; otherwise drop it. */
@@ -42,12 +44,16 @@ final class PendingShare {
 
     /** Back in the foreground: a picture past its deadline is dropped and reported, never delivered late. */
     Outcome resumed(long now) {
+        delivered = null;
         if (script == null || now <= expires) return Outcome.NOTHING;
         cancel();
         return Outcome.FAILED;
     }
 
-    String deliveredScript() {
-        return delivered;
+    /** The script to run after DELIVER. Taken once: the picture is not kept here afterwards. */
+    String takeDeliveredScript() {
+        String script = delivered;
+        delivered = null;
+        return script;
     }
 }

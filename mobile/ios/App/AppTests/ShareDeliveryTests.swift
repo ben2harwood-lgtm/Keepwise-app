@@ -28,7 +28,7 @@ final class ShareDeliveryTests: XCTestCase {
         var d = onPage()
         XCTAssertEqual(d.tick(pageReady: false, url: checkerNoHash, site: site, newestRequest: "r1", now: at(2)), .poll)
         XCTAssertTrue(d.isWaiting)
-        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(3)), .deliver(picture))
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(3)), .deliver(picture, cutoff: at(11)))
         XCTAssertFalse(d.isWaiting)
         XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(4)), .nothing)
     }
@@ -104,9 +104,34 @@ final class ShareDeliveryTests: XCTestCase {
     func testCheckerAlreadyOpen() {
         var d = waiting(request: "r1")
         XCTAssertEqual(d.checkerAlreadyOpen(newestRequest: "r1", now: at(1)), .poll)
-        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(2)), .deliver(picture))
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(2)), .deliver(picture, cutoff: at(11)))
         var newer = waiting(request: "r1")
         XCTAssertEqual(newer.checkerAlreadyOpen(newestRequest: "r2", now: at(1)), .dropped)
+    }
+
+    /// Astra round 5, B1: ready just before the cutoff keeps that cutoff; the script never gets extra time.
+    func testReadyJustBeforeTheCutoffKeepsTheCutoff() {
+        var d = ShareDelivery()
+        d.wait(jpeg: picture, expires: at(5), request: "r1")
+        XCTAssertEqual(d.pageFinished(url: checker, site: site, newestRequest: "r1", now: at(1)), .poll)
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(4.99)),
+                       .deliver(picture, cutoff: at(5)))
+        XCTAssertEqual(ShareDelivery.scriptDeadline(cutoff: at(5), now: at(4.99)), at(5))
+        XCTAssertEqual(ShareDelivery.scriptDeadline(cutoff: at(5), now: at(2)), at(2.25))
+    }
+
+    /// Astra round 5, B3/S5: share B could neither write its marker nor remove A's, so A still looks newest. Sharing
+    /// B meant leaving the app, and leaving the app drops A, so A is never delivered.
+    func testLeavingTheAppDropsItEvenIfItsMarkerSurvives() {
+        var d = onPage(request: "A")
+        XCTAssertEqual(d.leftApp(), .failed)
+        XCTAssertFalse(d.isWaiting)
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "A", now: at(2)), .nothing)
+        XCTAssertEqual(d.pageFinished(url: checker, site: site, newestRequest: "A", now: at(2)), .nothing)
+        var before = waiting(request: "A")
+        XCTAssertEqual(before.leftApp(), .failed, "also while the checker is still loading")
+        var idle = ShareDelivery()
+        XCTAssertEqual(idle.leftApp(), .nothing)
     }
 
     func testCancel() {

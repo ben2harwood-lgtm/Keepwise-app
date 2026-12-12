@@ -38,10 +38,12 @@ public class MainActivity extends BridgeActivity {
     /** Each share gets a number, so a slow picture never lands after a newer share. Main thread only. */
     private int shareGeneration = 0;
     /** Pictures are read and shrunk here, off the main thread (a cloud photo can take a while). A newer share
-     *  cancels the older read rather than waiting behind it. At most three reads at once; a stalled provider is cut
-     *  off after READ_TIMEOUT_MS by closing its stream, so stalled reads can't pile up. */
+     *  cancels the older read rather than waiting behind it. A stalled provider is cut off after READ_TIMEOUT_MS
+     *  (cancel signal, then closing its stream). A provider that ignores both can still hold its worker, so up to
+     *  eight reads may run at once, and a share whose read hasn't finished by then is reported as failed anyway
+     *  (shareTimer) rather than left hanging. */
     private final ThreadPoolExecutor shareWorker =
-        new ThreadPoolExecutor(0, 3, 30, TimeUnit.SECONDS, new SynchronousQueue<>());
+        new ThreadPoolExecutor(0, 8, 30, TimeUnit.SECONDS, new SynchronousQueue<>());
     private final ScheduledExecutorService shareTimer = Executors.newSingleThreadScheduledExecutor();
     private Future<?> shareRead = null;
     /** Cancels the provider call of the read in progress, so a newer share frees its worker straight away. */
@@ -76,7 +78,7 @@ public class MainActivity extends BridgeActivity {
                 // site, opened with #share-image, before the picture's deadline, gets it. A redirect, an error, a
                 // different page or a late load drops it.
                 switch (pending.pageFinished(view.getUrl(), getString(R.string.keepwise_site), SystemClock.elapsedRealtime())) {
-                    case DELIVER: view.evaluateJavascript(pending.deliveredScript(), null); break;
+                    case DELIVER: view.evaluateJavascript(pending.takeDeliveredScript(), null); break;
                     // Too late: say the picture wasn't checked rather than dropping it silently.
                     case FAILED: showHomeNote("share-failed"); break;
                     default: break;
@@ -178,10 +180,22 @@ public class MainActivity extends BridgeActivity {
                 String script = ShareImage.handOverScript(template, site, jpeg, deadline);
                 runOnUiThread(() -> deliverImage(generation, site, script, sharedAt + ShareImage.DELIVERY_WINDOW_MS));
             });
+            // If the provider ignores cancellation and the read is still stuck after its time limit, tell the person
+            // now; whatever it returns later is dropped (the share's generation is retired).
+            shareTimer.schedule(() -> runOnUiThread(() -> readOverdue(generation)),
+                ShareImage.READ_TIMEOUT_MS + 1000, TimeUnit.MILLISECONDS);
         } catch (RejectedExecutionException e) {
-            // Three reads already stuck on slow providers: say so rather than queue behind them.
+            // Eight reads already stuck on providers that ignore cancellation: say so rather than queue behind them.
             showHomeNote("share-failed");
         }
+    }
+
+    private void readOverdue(int generation) {
+        if (generation != shareGeneration || shareRead == null || shareRead.isDone() || bridge == null || isFinishing()) return;
+        shareRead.cancel(true);
+        shareRead = null;
+        shareGeneration++;
+        showHomeNote("share-failed");
     }
 
     /**

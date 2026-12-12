@@ -128,7 +128,9 @@ test("a new share of any kind stops a picture the page is still waiting for (bot
   // Android runs it on every new share; iOS whenever it takes a new share from the extension.
   assert.match(main, /shareGeneration\+\+;[\s\S]{0,300}evaluateJavascript\(ShareImage\.CANCEL_SCRIPT/);
   // iOS: on a newer share request (even one that failed), and on taking a new picture (usable or not) or text.
-  assert.equal((swift.match(/cancelWaitingHandOver\(webView\)/g) || []).length, 5);
+  assert.equal((swift.match(/cancelWaitingHandOver\(webView\)/g) || []).length, 6);
+  // Leaving the app (to share anything else) drops a waiting picture, whatever the request marker says.
+  assert.match(readFileSync(new URL("../ios/App/App/App.swift", import.meta.url), "utf8"), /if phase == \.background \{ KeepWiseBridgeViewController\.current\?\.appLeft\(\) \}/);
   assert.match(swift, /if delivery\.isWaiting, ShareRequest\.current\(\)\?\.id != delivery\.request \{ cancelWaitingHandOver\(webView\) \}/);
   assert.match(swift, /if let started = ShareRequest\.startedAt\(\), started > lastShareRequest \{\s*lastShareRequest = started\s*cancelWaitingHandOver\(webView\)/);
 

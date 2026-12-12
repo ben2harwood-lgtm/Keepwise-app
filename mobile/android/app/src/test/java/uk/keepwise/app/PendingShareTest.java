@@ -17,10 +17,12 @@ public class PendingShareTest {
         PendingShare p = new PendingShare();
         p.await("A", 1_000);
         assertEquals(PendingShare.Outcome.DELIVER, p.pageFinished(CHECKER, SITE, 500));
-        assertEquals("A", p.deliveredScript());
+        assertEquals("A", p.takeDeliveredScript());
+        // Taken once: the picture isn't kept, even if the family stays on the checker and no other page loads.
+        assertNull(p.takeDeliveredScript());
         assertFalse(p.isWaiting());
         assertEquals(PendingShare.Outcome.NOTHING, p.pageFinished(CHECKER, SITE, 600));
-        assertNull(p.deliveredScript());
+        assertNull(p.takeDeliveredScript());
     }
 
     @Test
@@ -41,7 +43,7 @@ public class PendingShareTest {
         PendingShare p = new PendingShare();
         p.await("A", 1_000);
         assertEquals(PendingShare.Outcome.FAILED, p.pageFinished(CHECKER, SITE, 1_001));
-        assertNull(p.deliveredScript());
+        assertNull(p.takeDeliveredScript());
     }
 
     @Test
@@ -64,7 +66,7 @@ public class PendingShareTest {
         p.cancel();
         p.await("NEW", 2_000);
         assertEquals(PendingShare.Outcome.DELIVER, p.pageFinished(CHECKER, SITE, 500));
-        assertEquals("NEW", p.deliveredScript());
+        assertEquals("NEW", p.takeDeliveredScript());
     }
 
     @Test
@@ -73,5 +75,19 @@ public class PendingShareTest {
         p.await("OLD", 1_000);
         p.cancel(); // openShared runs this before reading the new share, whatever happens to it
         assertEquals(PendingShare.Outcome.NOTHING, p.pageFinished(CHECKER, SITE, 500));
+    }
+
+    @Test
+    public void cancelAndResumeNeverLeaveADeliveredPictureBehind() {
+        PendingShare p = new PendingShare();
+        p.await("A", 1_000);
+        assertEquals(PendingShare.Outcome.DELIVER, p.pageFinished(CHECKER, SITE, 500));
+        p.cancel();
+        assertNull(p.takeDeliveredScript());
+        p.await("B", 1_000);
+        assertEquals(PendingShare.Outcome.DELIVER, p.pageFinished(CHECKER, SITE, 500));
+        p.await("C", 1_000);
+        assertEquals(PendingShare.Outcome.FAILED, p.resumed(1_001));
+        assertNull(p.takeDeliveredScript());
     }
 }

@@ -16,6 +16,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private var lastShareRequest = Date.distantPast
     private var loadingObserver: NSKeyValueObservation?
     private var readyPoll: Timer?
+    /// A picture was dropped because the app went into the background; say so when it comes back.
+    private var failedWhileAway = false
     private var site: String? { Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String }
     /// Written by scripts/configure.mjs: true only once /library/check is live on the release site.
     private var checkerLive: Bool { (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) ?? false }
@@ -63,6 +65,11 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // Back from the background: a picture that missed its deadline is dropped, never delivered late.
         guard ready, let webView, let site else { return }
         if delivery.resumed(now: Date()) == .failed { stopPolling(); loadHomeNote(webView, "share-failed") }
+        if failedWhileAway {
+            failedWhileAway = false
+            cancelWaitingHandOver(webView)
+            loadHomeNote(webView, "share-failed")
+        }
         // A newer share request started (even one that failed): nothing older may be delivered.
         if let started = ShareRequest.startedAt(), started > lastShareRequest {
             lastShareRequest = started
@@ -125,7 +132,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private func act(on outcome: ShareDelivery.Outcome, _ webView: WKWebView) {
         switch outcome {
         case .poll: startPolling(webView)
-        case .deliver(let jpeg): handOver(jpeg, webView)
+        case .deliver(let jpeg, let cutoff): handOver(jpeg, cutoff: cutoff, webView)
         // Too late: say the picture wasn't checked rather than dropping it silently.
         case .failed: stopPolling(); loadHomeNote(webView, "share-failed")
         case .dropped: stopPolling()
@@ -155,13 +162,21 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// The page said it was ready a moment ago and every check passed: hand the picture over now. The script's own
     /// deadline is a quarter of a second away, so if the page stopped being ready in between, it gives up (with the
     /// in-page "couldn't check" note) instead of holding the picture.
-    private func handOver(_ jpeg: Data, _ webView: WKWebView) {
+    private func handOver(_ jpeg: Data, cutoff: Date, _ webView: WKWebView) {
         stopPolling()
-        guard let site, let script = CheckerPage.handOverScript(jpeg, site: site, deadline: Date().addingTimeInterval(0.25)) else {
+        let deadline = ShareDelivery.scriptDeadline(cutoff: cutoff, now: Date())
+        guard deadline > Date(), let site, let script = CheckerPage.handOverScript(jpeg, site: site, deadline: deadline) else {
             loadHomeNote(webView, "share-failed")
             return
         }
         webView.evaluateJavaScript(script, completionHandler: nil)
+    }
+
+    /// The app is going into the background (App.swift). A waiting picture is dropped; the note shows on return.
+    func appLeft() {
+        guard delivery.leftApp() == .failed else { return }
+        stopPolling()
+        failedWhileAway = true
     }
 
     /// The bundled home screen with one of its notes showing (#offline-share, #share-failed), instead of an error
@@ -180,8 +195,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
 /// that the deadline hasn't passed, and only then hands it over. Used once or dropped.
 struct ShareDelivery {
     enum Outcome: Equatable {
-        /// Hand this picture over now (it is no longer waiting).
-        case deliver(Data)
+        /// Hand this picture over now (it is no longer waiting), and never after this cutoff.
+        case deliver(Data, cutoff: Date)
         /// The checker page is open: ask it whether it is ready, again and again, calling tick() with the answer.
         case poll
         /// It missed its deadline: tell the person it wasn't checked.
@@ -257,7 +272,21 @@ struct ShareDelivery {
         if now > until { cancel(); return .failed }
         guard pageReady else { return .poll }
         cancel()
-        return .deliver(waiting)
+        return .deliver(waiting, cutoff: until)
+    }
+
+    /// The app went into the background while a picture was waiting. Sharing anything else means leaving the app,
+    /// so the waiting picture is dropped and reported, whatever the share-request marker says (even if a newer
+    /// request could neither write its marker nor remove the old one).
+    mutating func leftApp() -> Outcome {
+        guard jpeg != nil else { return .nothing }
+        cancel()
+        return .failed
+    }
+
+    /// The script's own give-up time: a quarter of a second from now, and never past the picture's cutoff.
+    static func scriptDeadline(cutoff: Date, now: Date) -> Date {
+        min(cutoff, now.addingTimeInterval(0.25))
     }
 
     /// Back in the foreground: a picture past its deadline is dropped and reported, never delivered late.

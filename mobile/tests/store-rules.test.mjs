@@ -123,14 +123,15 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   // (The rules themselves are unit-tested: PendingShareTest.java and AppTests/ShareDeliveryTests.swift.)
   const pendingJava = read("android/app/src/main/java/uk/keepwise/app/PendingShare.java");
   assert.match(pendingJava, /ShareImage\.isCheckerPage\(url, site, true\)/);
-  assert.match(main, /switch \(pending\.pageFinished\(view\.getUrl\(\), getString\(R\.string\.keepwise_site\), SystemClock\.elapsedRealtime\(\)\)\) \{\s*case DELIVER: view\.evaluateJavascript\(pending\.deliveredScript\(\), null\)/);
+  assert.match(main, /switch \(pending\.pageFinished\(view\.getUrl\(\), getString\(R\.string\.keepwise_site\), SystemClock\.elapsedRealtime\(\)\)\) \{\s*case DELIVER: view\.evaluateJavascript\(pending\.takeDeliveredScript\(\), null\)/);
   assert.match(bridge, /self\.act\(on: self\.delivery\.pageFinished\(url: webView\.url, site: site, newestRequest: ShareRequest\.current\(\)\?\.id, now: Date\(\)\), webView\)/);
   assert.match(bridge, /guard let owner = request, owner == newestRequest,\s*CheckerPage\.matches\(url, site: site, needFragment: true\) else \{ cancel\(\); return \.dropped \}/);
   // iOS keeps the picture in the app until the checker says it is ready, then re-checks the request, page and
   // deadline at that moment (Astra B3): no picture ever waits inside the page.
   assert.match(bridge, /delivery\.wait\(jpeg: jpeg, expires: expires, request: request\)/);
   assert.match(bridge, /self\.delivery\.tick\(pageReady: \(result as\? Bool\) == true, url: webView\.url, site: site,\s*newestRequest: ShareRequest\.current\(\)\?\.id, now: Date\(\)\)/);
-  assert.match(bridge, /CheckerPage\.handOverScript\(jpeg, site: site, deadline: Date\(\)\.addingTimeInterval\(0\.25\)\)/);
+  assert.match(bridge, /let deadline = ShareDelivery\.scriptDeadline\(cutoff: cutoff, now: Date\(\)\)\s*guard deadline > Date\(\), let site, let script = CheckerPage\.handOverScript\(jpeg, site: site, deadline: deadline\)/);
+  assert.match(bridge, /min\(cutoff, now\.addingTimeInterval\(0\.25\)\)/);
   assert.equal((bridge.match(/evaluateJavaScript\(script/g) || []).length, 1);
   // A request marker that can't be written removes the old one, so no earlier request stays newest.
   assert.match(inbox, /\} catch \{\s*try\? FileManager\.default\.removeItem\(at: url\)\s*\}\s*return id/);
@@ -161,8 +162,11 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   assert.match(inbox, /static let maxAge: TimeInterval = 2 \* 60/);
   // iOS: a share request only saves its result while it is the newest request.
   assert.equal((read("ios/App/CheckThis/ShareViewController.swift").match(/guard ShareRequest\.isCurrent\(request\) else/g) || []).length, 2);
-  // Android: a stalled provider is cut off, and at most three reads run at once.
-  assert.match(main, /new ThreadPoolExecutor\(0, 3, /);
+  // Android: a stalled provider is cut off, at most eight reads run at once, and a read still stuck after its time
+  // limit is reported as failed (and its result dropped) even if the provider ignores cancellation.
+  assert.match(main, /new ThreadPoolExecutor\(0, 8, /);
+  assert.match(main, /shareTimer\.schedule\(\(\) -> runOnUiThread\(\(\) -> readOverdue\(generation\)\),\s*ShareImage\.READ_TIMEOUT_MS \+ 1000/);
+  assert.match(main, /private void readOverdue\(int generation\) \{[\s\S]{0,250}shareGeneration\+\+;\s*showHomeNote\("share-failed"\)/);
   assert.match(reader, /cancel\.setOnCancelListener\(\(\) -> \{[\s\S]{0,120}in\.close\(\)/);
   // A waiting picture has a deadline from when it was shared, and is dropped (not delivered) once it passes,
   // including when the app comes back from the background.
