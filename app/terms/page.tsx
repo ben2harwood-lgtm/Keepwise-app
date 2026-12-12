@@ -4,6 +4,8 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { brand } from "../../lib/brand";
 import { legal, legalReady, syncLive } from "../../lib/legal";
+import { firstRenewalDate } from "../../lib/checkout";
+import { YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { gbp, pricing } from "../../lib/pricing";
 
 // Built on each request, so it always matches the running site's switches (household sharing).
@@ -25,7 +27,7 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>2. What you are buying.</h2>
-              <p>One membership for your household, for 12 months. It opens the member library: a first-phone plan made from your answers, with set-up steps for iPhone and Android that link to Apple's and Google's own instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a household planner; guides to common risks; and dated updates on what has changed. Anything we add during your 12 months is included.</p>
+              <p>One membership for your household, for 12 months. It opens the member library: a first-phone plan made from your answers, with set-up steps for iPhone and Android that link to Apple&apos;s and Google&apos;s own instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a household planner; guides to common risks; and dated updates on what has changed. Anything we add during your 12 months is included.</p>
             </section>
             <section>
               <h2>3. Who it is for.</h2>
@@ -37,7 +39,9 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>5. How long it lasts and renewal.</h2>
-              <p>Your membership starts on the day you pay, and your first year runs for 365 days from then. Your membership then renews automatically for another year, and the renewal price is taken on the renewal date, unless you cancel before then. Before each renewal we email you with the date, the price and how to cancel. You can cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for and is not renewed.</p>
+              <p>Your membership starts on the day you pay, and your first year runs for 365 days from then. Your membership then renews automatically for another year, and the renewal price is taken on the renewal date, unless you cancel before then.</p>
+              <p>For example, if you pay on 18 December 2026, your first renewal is on {firstRenewalDate(new Date("2026-12-18T12:00:00Z"))}. If you pay on 8 January 2027, it is on {firstRenewalDate(new Date("2027-01-08T12:00:00Z"))}.</p>
+              <p>{YEARLY_REMINDERS} You can cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for and is not renewed.</p>
             </section>
             <section>
               <h2>6. Cancelling and refunds.</h2>
@@ -50,11 +54,11 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>8. Your answers and progress.</h2>
-              <p>The answers you give, your plan and your progress in the library are kept in your browser on the device you used, not on our servers{syncLive() ? ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on" : ""}. {syncLive() ? "Otherwise they" : "They"} do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone, so print or download your plan if you want to keep it.</p>
+              <p>The answers you give, your plan and your progress in the library are kept in your browser on the device you used, not on our servers{syncLive() ? ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on" : ""}. {syncLive() ? "Otherwise they" : "They"} do not move to your other devices and we cannot recover them. If you clear your browser&apos;s data they are gone, so print or download your plan if you want to keep it.</p>
             </section>
             <section>
               <h2>9. What {brand.name} is not.</h2>
-              <p>It is not monitoring software, not emergency help, not legal, medical or safeguarding advice, and not a guarantee about any child, phone or app. Phones and apps change. Each instruction shows the date it was last checked and links to the maker's own page; where the two differ, follow the maker's page.</p>
+              <p>It is not monitoring software, not emergency help, not legal, medical or safeguarding advice, and not a guarantee about any child, phone or app. Phones and apps change. Each instruction shows the date it was last checked and links to the maker&apos;s own page; where the two differ, follow the maker&apos;s page.</p>
             </section>
             <section>
               <h2>10. If something is happening now.</h2>
@@ -62,7 +66,7 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>11. Fair use.</h2>
-              <p>Your membership is for your household. You may use, print and download the content for your household's own use, including giving your printed plan or family agreement to the people who look after your child. Please do not resell or republish the content, share your sign-in with anyone, try to break or overload the site, or use it to harm anyone. If something you do breaks this, we will tell you what is wrong and give you 14 days to put it right. Only if it carries on, or if it is serious (such as reselling the content or attacking the site), may we close your membership. If we do, we will refund the unused part.</p>
+              <p>Your membership is for your household. You may use, print and download the content for your household&apos;s own use, including giving your printed plan or family agreement to the people who look after your child. Please do not resell or republish the content, share your sign-in with anyone, try to break or overload the site, or use it to harm anyone. If something you do breaks this, we will tell you what is wrong and give you 14 days to put it right. Only if it carries on, or if it is serious (such as reselling the content or attacking the site), may we close your membership. If we do, we will refund the unused part.</p>
             </section>
             <section>
               <h2>12. Changes.</h2>

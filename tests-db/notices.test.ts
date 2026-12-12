@@ -101,6 +101,33 @@ describe("kwn_notices", () => {
     await expect(rows("select kwn_finish($1, 'sent', $3, $2)", [first, NOW.toISOString(), pid("em")])).rejects.toThrow(/not_claimed/);
   });
 
+  it("keeps an undelivered reminder visible to support through retries and the switch to the late window", async () => {
+    const u = await adult(); await subscription(u, { renewsInDays: 10 });
+    const [d] = mine(await dueRenewals(), u);
+    const support = async (when: string) => (await rows<{ count: number }>(
+      "select coalesce(sum(unresolved), 0)::int as count from kwn_renewal_support($1, 15) where kind = 'renewal_early'", [when]))[0].count;
+    const baseline = await support(at(0));
+    const id = await claim(u, d.kind, d.key);
+    const first = pid("em");
+    await rows("select kwn_finish($1, 'sent', $2, $3)", [id, first, at(0)]);
+    expect(await support(at(0.99))).toBe(baseline);
+    expect(await support(at(1))).toBe(baseline + 1);
+    expect(mine(await dueRenewals(at(1)), u)).toHaveLength(1);
+    expect(await claim(u, d.kind, d.key, at(1))).toBe(id);
+    const retry = pid("em");
+    await rows("select kwn_finish($1, 'sent', $2, $3)", [id, retry, at(1)]);
+    expect(await support(at(1))).toBe(baseline + 1);
+    await rows("select kwn_delivery_event($1, 'bounced', $2)", [retry, at(1.01)]);
+    expect(mine(await dueRenewals(at(1.02)), u)).toHaveLength(1);
+    expect(await claim(u, d.kind, d.key, at(2))).toBe(id);
+    const last = pid("em");
+    await rows("select kwn_finish($1, 'sent', $2, $3)", [id, last, at(2)]);
+    expect(mine(await dueRenewals(at(3)), u).map(r => r.kind)).toEqual(["renewal_late"]);
+    expect(await support(at(3))).toBe(baseline + 1);
+    await rows("select kwn_delivery_event($1, 'delivered', $2)", [last, at(3.01)]);
+    expect(await support(at(3.01))).toBe(baseline);
+  });
+
   it("an unknown outcome or a crashed run is retried only within 23 hours of the first attempt, and taints later retries", async () => {
     const u = await adult(); const key = `test:${pid("k")}`;
     const first = await claim(u, "checkin", key);
@@ -484,7 +511,7 @@ describe("kwn_notices", () => {
         const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, $2, 'select') as ok", [role, table]);
         expect(grant.ok).toBe(false);
       }
-      for (const sig of ["kwn_due_renewals(timestamptz,integer,integer,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
+      for (const sig of ["kwn_renewal_support(timestamptz,integer)", "kwn_due_renewals(timestamptz,integer,integer,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
         "kwn_waiting_confirmation(uuid)", "kwn_confirmation_saved(uuid,text,timestamptz)", "kwn_confirmation_given(text)",
         "kwn_purchase_copy(uuid,text)", "kwn_start_request(uuid,timestamptz)", "kwn_delivery_event(text,text,timestamptz)",
         "kwn_notice_done(text,text,timestamptz)"]) {

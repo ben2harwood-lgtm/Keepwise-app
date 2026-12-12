@@ -9,6 +9,7 @@ import { accountPurchases, refundEligible, type AccountPurchase } from "../../li
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { legal } from "../../lib/legal";
 import { accessOpen, endDateWords } from "../../lib/membership";
+import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { gbp, gbpPence } from "../../lib/pricing";
 import { stripeConfig } from "../../lib/billing/fulfilment";
 import { memberSubscription, renewalState, nextRenewalPence, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
@@ -34,6 +35,7 @@ const RESULTS: Record<string, string> = {
 type EndProgress = Awaited<ReturnType<typeof endNowProgress>>;
 function Membership({ sub, progress }: { sub: MemberSubscription; progress: EndProgress }) {
   const state = progress ? "ended" : renewalState(sub); const now = new Date();
+  const monthly = sub.plan === "standard-month";
   const pastDue = sub.status === "past_due" && state !== "ended";
   return <article className="card" style={{ marginBottom: 24, overflowWrap: "anywhere" }} data-membership={state}>
     <h2>Household membership</h2>
@@ -45,7 +47,7 @@ function Membership({ sub, progress }: { sub: MemberSubscription; progress: EndP
       <p>{sub.cancelAtPeriodEnd ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>
     </>}
     {state === "renews" && <>
-      {!pastDue && <p>It renews on {ukDay(sub.currentPeriodEnd)} at {gbpPence(nextRenewalPence(sub))} a year unless you cancel. We email you before it renews.</p>}
+      {!pastDue && <p>It renews on {ukDay(sub.currentPeriodEnd)} at {gbpPence(nextRenewalPence(sub))} a {monthly ? "month" : "year"} unless you cancel. {monthly ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
       <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="cancel" />
         <button className="button button-secondary" type="submit">Cancel renewal</button></form>
       {!pastDue && <p>Cancelling takes one step. Your membership stays open until {ukDay(sub.currentPeriodEnd)} and then stops. Nothing more is charged.</p>}

@@ -1,7 +1,7 @@
 /**
  * Team 12: the scheduled notices run (POST /api/ops/notices, once a day). For each kind of notice it
  * asks the database what is due, claims each send in the ledger, renders it, sends it through the
- * configured EmailSender, and records the outcome. A sent notice is never repeated. One the provider refused
+ * configured EmailSender, and records the outcome. A delivered notice is never repeated. One the provider refused
  * is retried on a later run; one whose outcome is unknown is retried inside the provider's 24-hour
  * idempotency window under the same key, so it can't go twice. Opt-in emails stop there (5 attempts).
  * Notices the law requires (purchase confirmation, renewal reminders, renewal notice) are never given up
@@ -17,24 +17,14 @@ import { ukDate } from "../billing/uk-days.mjs";
 import { SendFailed, type EmailSender } from "./provider";
 import { checkInReminder, coolingOffNotice, purchaseConfirmation, radarEmail, renewalReminder, type Plan, type Rendered } from "./templates";
 import { unsubscribeQuery, type OptInKind } from "./tokens";
+import { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
 import { ukQuarter, ukWeek } from "./periods";
 import { radarIssueFor } from "./radar";
 import type { RadarIssue } from "./templates";
 
 export type NoticeKind = "purchase_confirmation" | "renewal_early" | "renewal_late" | "renewal_monthly" | "cooling_off" | "checkin" | "radar";
 
-export interface NoticeWindows {
-  /** Days before a yearly renewal that the early reminder may go. */
-  earlyDays: number;
-  /** Days before any renewal that the second (yearly) or only (monthly) reminder may go. */
-  lateDays: number;
-  /** A monthly plan gets a reminder at most once in this many days (six months). */
-  monthlyGapDays: number;
-  /** How many days after a renewal its notice stays due if not yet sent (a late one states the extension). */
-  coolingOffWithinDays: number;
-}
-/** Agreed with Team 2 (7 Dec): stated in the pre-contract information as 30 and 7 days. */
-export const DEFAULT_WINDOWS: NoticeWindows = { earlyDays: 30, lateDays: 7, monthlyGapDays: 175, coolingOffWithinDays: 400 };
+export { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
 /** Resend's free plan allows 100 a day; keep a margin for anything sent by hand. */
 export const DEFAULT_DAILY_CAP = 90;
 const LEASE_MINUTES = 15;
@@ -57,6 +47,8 @@ export interface RunReport {
   due: Record<NoticeKind, number>;
   sent: Record<NoticeKind, number>;
   failed: Record<NoticeKind, number>;
+  /** Undelivered reminders needing support, including previous runs. Omitted on confirmation-only runs. */
+  renewalSupport?: { kind: NoticeKind; unresolved: number }[];
   skipped: { capped: number; claimed: number; noUnsubscribeLink: number; noRadarIssue: boolean; nearMidnight: number; expired: number };
 }
 
@@ -154,7 +146,10 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     }
   }
 
-  return send(db, sender, due, report, { origin, env, cap, dryRun });
+  await send(db, sender, due, report, { origin, env, cap, dryRun });
+  // Check the ledger after sending, including bounces and expired windows that are no longer due.
+  report.renewalSupport = await rpc(db, "kwn_renewal_support", { at, lease_minutes: LEASE_MINUTES });
+  return report;
 }
 
 const membershipState = (v: string | null | undefined) =>
