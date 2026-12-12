@@ -17,18 +17,23 @@ function authorised(request: Request): boolean {
   return timingSafeEqual(digest(header.slice(7)), digest(secret));
 }
 
-/** POST {"mode":"dry-run"} counts what is due; POST {"mode":"send"} sends it. Once a day is enough. */
+/**
+ * POST {"mode":"dry-run"} counts what is due; POST {"mode":"send"} sends it (once a day). Add "only":"confirmations"
+ * for the purchase-confirmation retry run every 15 minutes (docs/notices/NOTICES.md).
+ */
 export async function POST(request: Request) {
   if (!authorised(request)) return Response.json({ error: "not_allowed" }, { status: 404, headers: AUTH_HEADERS });
-  let mode: unknown;
-  try { mode = ((await request.json()) as { mode?: unknown })?.mode; } catch { mode = undefined; }
+  let mode: unknown; let only: unknown;
+  try { ({ mode, only } = ((await request.json()) as { mode?: unknown; only?: unknown }) ?? {}); } catch { mode = undefined; }
   if (mode !== "dry-run" && mode !== "send") return Response.json({ error: "mode" }, { status: 400, headers: AUTH_HEADERS });
+  if (only !== undefined && only !== "confirmations") return Response.json({ error: "only" }, { status: 400, headers: AUTH_HEADERS });
   const db = getDb(); const origin = appOrigin();
   if (!db || !origin) return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   const sender = senderFromEnv();
   if (mode === "send" && !sender) return Response.json({ error: "sender_off" }, { status: 503, headers: AUTH_HEADERS });
   try {
-    return Response.json(await runNotices(db, sender, { origin, now: new Date(), dryRun: mode === "dry-run" }), { headers: AUTH_HEADERS });
+    return Response.json(await runNotices(db, sender, { origin, now: new Date(), dryRun: mode === "dry-run",
+      ...(only === "confirmations" ? { only } : {}) }), { headers: AUTH_HEADERS });
   } catch {
     return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   }

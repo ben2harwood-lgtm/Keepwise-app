@@ -12,6 +12,7 @@
     "/api/billing/local": "Local test billing stub form (scripts/local-stack); never a live payment.",
     "/api/concierge": "Concierge enquiry form posts to our own API.",
     "/api/events": "Privacy-safe event counts to our own API (lib/events.ts); off until /api/events is on the launch list.",
+    "/api/notices/confirmation": "Save-your-confirmation form (library, after the first payment) posts the invoice id to our own route, which returns the buyer's purchase confirmation as a file and records that it was given.",
     "/api/notices/choices": "Member email choices form (/library/emails) posts to our own route: two opt-in ticks, nothing else.",
     "/api/notices/unsubscribe": "Stop-an-email page posts the signed unsubscribe link back to our own route (RFC 8058 one-click endpoint).",
     "/api/schools": "Schools enquiry form posts to our own API.",
