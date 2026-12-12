@@ -27,7 +27,7 @@ import type { NotSaid, Pairing } from "../lib/first-phone/facts";
  */
 
 export const MEMBER_LINE =
-  "The membership opens each step with how to do it, a check that it worked, your family agreement and the printable pack.";
+  "Membership shows you how to do each step and run the checks where available. It also includes your family agreement and printable pack.";
 export const ANSWERS_FILE_NAME = "first-phone-answers.json";
 export const BAD_FILE_MESSAGE = "That file is not a first-phone answers file. Nothing was loaded.";
 export const LOADED_MESSAGE = "Answers loaded from your file.";
@@ -126,6 +126,7 @@ export function FirstPhonePlanView({
             <li className="fp-step" key={step.id}>
               <h3>{step.title}</h3>
               <p>{step.whatItIsFor}</p>
+              <p>{step.checkQuestion ?? `There is no check for this step in the ${maker} guidance we used.`}</p>
               <p className="fp-time">About {step.minutes} minutes</p>
             </li>
           ))}
