@@ -21,6 +21,7 @@ import { memberSubscription, subscriptionDetails, type MemberSubscription } from
 import { gbpPence, offer } from "../lib/pricing";
 import PlanPage from "../app/plan/page";
 import LibraryHubPage from "../app/library/page";
+import { DEFAULT_WINDOWS } from "../lib/notices/job";
 import AccountPage from "../app/account/page";
 import ReceiptPage from "../app/account/receipt/page";
 
@@ -177,6 +178,21 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     for (const html of await memberPages()) expect(html).not.toMatch(/stay-current|Keep my membership|Cancel renewal/);
   });
 
+  it.each([
+    ["2026-12-18", "2027-12-18", "18 December 2027"],
+    ["2027-01-08", "2028-01-08", "8 January 2028"],
+  ])("shows the verified first renewal and both reminders for a %s start", async (start, end, date) => {
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ status: "trialing", accessStarts: start, currentPeriodEnd: end }));
+    const html = await account();
+    expect(html).toContain(`It renews on ${date} at £99 a year unless you cancel.`);
+    expect(html).toContain(`about ${DEFAULT_WINDOWS.earlyDays} days and again about ${DEFAULT_WINDOWS.lateDays} days before each yearly renewal`);
+  });
+  it("never promises the two yearly emails to a monthly member", async () => {
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "standard-month" }));
+    const html = await account();
+    expect(html).toContain(`in the ${DEFAULT_WINDOWS.lateDays} days before a renewal`);
+    expect(html).not.toContain("each yearly renewal");
+  });
   it("shows the renewal date and price with a one-step cancel, and hides the duplicate one-off card", async () => {
     vi.mocked(accountPurchases).mockResolvedValueOnce([purchase]);
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub());
@@ -206,6 +222,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).toContain("We may still take the payment already due.");
     expect(html).not.toContain("Nothing more is charged.");
     expect(html).not.toContain("It renews on");
+    expect(html).not.toContain("each yearly renewal");
   });
   it("does not confirm an end just because the URL says so", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub());
@@ -218,6 +235,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       payments: [{ ...sub().payments[0], paidAt: "2027-05-01T12:00:00Z", cancelInfoAt: "2027-05-01T12:01:00Z" }] }));
     const html = await account();
     expect(html).toContain("It ends on 18 January 2028.");
+    expect(html).not.toContain("each yearly renewal");
     expect(html).toContain(">Keep my membership</button>");
     expect(html).not.toContain(">Cancel renewal</button>");
     expect(html).not.toContain(">Refund this payment</button>");

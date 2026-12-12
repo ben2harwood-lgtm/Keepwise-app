@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getAdultSession } from "../../../lib/auth/session";
 import { getDb } from "../../../lib/db";
 import { MemberFrame } from "../../../lib/member/ui";
+import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../../lib/notices/schedule";
 import { readChoices, type NoticeChoices } from "../../../lib/notices/choices";
 import { optInEmailsReady } from "../../../lib/notices/provider";
 import { latestPurchaseCopyFor } from "../../../lib/notices/waiting";
@@ -41,7 +42,8 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
       <ul>
         <li>Sign-in codes, when you ask for one.</li>
         <li>A confirmation straight after you buy, with your 14 days to cancel and how to do it.</li>
-        <li>Two reminders before a yearly membership renews, about 30 days and about 7 days before, with the date, the price and how to cancel. A monthly membership gets one in the 7 days before a renewal, at least once every six months.</li>
+        <li>{YEARLY_REMINDERS}</li>
+        <li>Monthly memberships only. {MONTHLY_REMINDERS}</li>
         <li>A note on the day your membership renews, saying you have 14 days to cancel and get that payment back.</li>
       </ul>
       {purchase && <ConfirmationDownload invoice={purchase.invoice} />}

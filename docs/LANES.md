@@ -61,6 +61,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `claude/renewal-timing-aligned` | Team 2 Money, account and legal | Astra | 2 | B5 shared yearly reminder schedule, renewal dates and delivery failure reporting |
 | `claude/first-phone-date-permission-1` | Team 8 Content / Team 3 Household | Astra | 2 | Share the first-phone re-check date and make app agreements opt-in and age-aware |
 | `claude/cancel-acknowledgement` | Team 2, notices | Astra | 2 | Email acknowledgements for cancellation, immediate ending and refunds through the notices job |
 | `claude/first-phone-check-promise-1` | Team 8 Content | Astra | 1 | Show what each free first-phone step can confirm and where there is no check |
