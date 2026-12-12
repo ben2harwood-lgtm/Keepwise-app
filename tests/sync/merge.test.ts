@@ -7,6 +7,18 @@ const pack = (map: HouseholdMap): SyncedHousehold => { const [m, marks] = splitH
 const base = startMap({ adults: ["partner"], children: ["11-12"], older: ["grandparent"] }, today);
 
 describe("household merge", () => {
+  it("round-trips the bedtime choices separately from the on-phone check", () => {
+    const phone = updatePerson(base, "p3", { devices: ["iphone"] });
+    const rule = updatePerson(phone, "p3", { charge: "parent-room", away: "21:00" });
+    const agreed = mergeHousehold(pack(phone), pack(rule), pack(phone));
+    expect(agreed.notices).toEqual([]);
+    expect(agreed.value).toEqual(pack(rule));
+    const checked = pack(markDone(rule, "bedtime:p3", 1, today));
+    const result = mergeHousehold(agreed.value, checked, agreed.value);
+    expect(result.notices).toEqual([]);
+    expect(result.value).toEqual(checked);
+  });
+
   it("takes each side's separate changes", () => {
     const local = markDone(base, "codeword", 1, today);
     const remote = updatePerson(base, "p2", { devices: ["iphone"] });
@@ -139,11 +151,11 @@ describe("household merge: additions and shared things", () => {
 });
 
 describe("returning to a synced plan", () => {
-  it("round-trips a swap and practice through the strict sync reader", async () => {
+  it("round-trips a swap, bedtime rule and practice through the strict sync reader", async () => {
     const { contents, readContents } = await import("../../lib/sync/client");
     const { makeDeviceKeys } = await import("../../lib/sync/crypto");
     const { tagEveryone } = await import("../../lib/household/state");
-    const map = updatePerson(base, "p3", { devices: ["iphone"], swapped: today });
+    const map = updatePerson(base, "p3", { devices: ["iphone"], swapped: today, charge: "hall", away: "19:30" });
     const household = pack(markDone({ ...map, people: tagEveryone(map).people }, "practised:p4", 1, today));
     const payload = contents(household, [{ d: crypto.randomUUID(), k: (await makeDeviceKeys()).publicKey }]);
     expect(readContents(JSON.parse(JSON.stringify(payload)))?.household).toEqual(household);

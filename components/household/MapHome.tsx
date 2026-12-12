@@ -2,7 +2,7 @@
 import NextLink from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import {
-  ACCOUNTS, AGE_BANDS, AGE_BAND_LABELS, AI_TOOLS, APPS, APP_LABELS, DEVICES, RELATIONS, RELATIONS_FOR, SHARED, keys,
+  ACCOUNTS, AGE_BANDS, AGE_BAND_LABELS, AI_TOOLS, APPS, APP_LABELS, AWAY_TIMES, CHARGE_PLACES, DEVICES, RELATIONS, RELATIONS_FOR, SHARED, keys,
   type AgeBand, type Relation, type Role,
 } from "../../lib/household/catalogue";
 import { allActions, buildPlan, type PlannedAction } from "../../lib/household/plan";
@@ -192,7 +192,44 @@ function AnswerSelect({ map, person, field, save }: { map: HouseholdMap; person:
   </label>;
 }
 
-function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: PlannedAction; today: string; save: Apply }) {
+type ActionProps = { map: HouseholdMap; action: PlannedAction; today: string; save: Apply };
+
+function BedtimeRule({ map, action, save }: Omit<ActionProps, "today">) {
+  const person = map.people.find(p => p.id === action.people[0])!;
+  const { charge, away } = person;
+  const time = away === "not-decided" ? "Not decided yet" : away ?? "Not answered yet";
+  const place = charge ? CHARGE_PLACES[charge] : "Not answered yet";
+  return <div>
+    <div className={styles.noPrint}>
+      <div className={styles.row}>
+        <label className={styles.field}>Overnight charging place
+          <select className={styles.select} value={charge ?? ""} onChange={e => save(updatePerson(map, person.id, { charge: e.target.value as Person["charge"] }))}>
+            <option disabled value="">Choose a place</option>
+            {keys(CHARGE_PLACES).map(id => <option key={id} value={id}>{CHARGE_PLACES[id]}</option>)}
+          </select>
+        </label>
+        <label className={styles.field}>Phone away on school nights
+          <select className={styles.select} value={away ?? ""} onChange={e => save(updatePerson(map, person.id, { away: e.target.value as Person["away"] }))}>
+            <option disabled value="">Choose a time</option>
+            {AWAY_TIMES.map(id => <option key={id} value={id}>{id === "not-decided" ? "Not decided yet" : id}</option>)}
+          </select>
+        </label>
+      </div>
+    </div>
+    {away && away !== "not-decided" && charge && charge !== "not-decided"
+      ? <div>Phone away at {time} on school nights, charging in {place}</div>
+      : <div>Phone away on school nights · {time}<br />Overnight charging place · {place}</div>}
+    <strong>{action.status === "done" ? `Downtime checked on ${formatDay(action.doneOn!)}` : "Downtime still to check"}</strong>
+  </div>;
+}
+
+function SetAsideButton({ map, action, today, save }: ActionProps) {
+  return <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(setLater(map, action.key, addDays(today, 7), today))}>
+    {action.key.startsWith("bedtime:") ? "I can't check it now" : "Not this week"}
+  </button>;
+}
+
+function ActionCard({ map, action, today, save }: ActionProps) {
   const person = action.answer && map.people.find((p) => p.id === action.answer!.person);
   return <article className={styles.task}>
     <div className={styles.taskHead}>
@@ -207,6 +244,7 @@ function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: P
     <ActionState map={map} action={action} today={today} />
     <p style={{ margin: 0 }}>{action.why}</p>
     {!withdrawn(action) && <ol className={styles.steps}>{action.steps.map((s) => <li key={s}>{s}</li>)}</ol>}
+    {action.key.startsWith("bedtime:") && <BedtimeRule map={map} action={action} save={save} />}
     {action.link && !withdrawn(action) && <p style={{ margin: 0 }}><a href={action.link.href}>{action.link.label}</a></p>}
     {action.programme && <p className={styles.noPrint} style={{ margin: 0 }}>
       <NextLink href={`/library/programmes#person=${action.people[0]}`}>Or follow it step by step in Programmes<span className="visually-hidden"> ({action.title})</span></NextLink>
@@ -215,7 +253,7 @@ function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: P
       {owners(map).length > 0 && <OwnerSelect map={map} action={action} today={today} save={save} />}
       {person ? <AnswerSelect map={map} person={person} field={action.answer!.field} save={save} />
         : <CompleteButton map={map} action={action} today={today} save={save} />}
-      <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(setLater(map, action.key, addDays(today, 7), today))}>Not this week</button>
+      <SetAsideButton map={map} action={action} today={today} save={save} />
     </div>
   </article>;
 }
@@ -246,7 +284,7 @@ function PlanList({ title, items, map, today, save }: { title: string; items: Pl
       <strong>{title}</strong> ({items.length})
     </button>
     <ul className={`${styles.list} ${open ? "" : styles.collapsed}`}>{items.map((a) => <li key={a.key}>
-      <span>{a.link && !withdrawn(a) ? <a href={a.link.href}>{a.title}</a> : a.title}{" "}
+      <span>{a.link && !withdrawn(a) ? <a href={a.link.href}>{a.title}{a.key.startsWith("bedtime:") && ` · ${a.link.label}`}</a> : a.title}{" "}
         <span className={styles.muted}>
           {a.status === "done" && `· marked done on ${formatDay(a.doneOn!)}, look again ${formatDay(a.reviewOn!)}`}
           {a.status === "later" && `· back on ${formatDay(a.laterUntil!)}`}
@@ -255,10 +293,12 @@ function PlanList({ title, items, map, today, save }: { title: string; items: Pl
         </span>
         <ActionState map={map} action={a} today={today} />
       </span>
+      {a.key.startsWith("bedtime:") && <BedtimeRule map={map} action={a} save={save} />}
       <span className={styles.noPrint}>
         {a.status === "done" && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(undoDone(map, a.key))}>Undo</button>}
         {a.status === "later" && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(setLater(map, a.key, null))}>Bring back</button>}
         {a.status !== "later" && <CompleteButton map={map} action={a} today={today} save={save} secondary />}
+        {a.key.startsWith("bedtime:") && a.status !== "later" && a.status !== "done" && <SetAsideButton map={map} action={a} today={today} save={save} />}
       </span>
     </li>)}</ul>
   </div>;

@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { ActionState } from "../../components/household/ActionState";
+import { ActionState, CompleteButton } from "../../components/household/ActionState";
 import { MapHome } from "../../components/household/MapHome";
 import { RelativeView } from "../../components/household/RelativeView";
 import { ViewerProvider } from "../../components/household/viewer";
@@ -18,6 +18,35 @@ const plan = (map: HouseholdMap, viewer: PersonId | null = null, shared = false)
 );
 
 describe("return state words", () => {
+  it("prints the bedtime rule with the current phone's check, even in a closed group", () => {
+    const whole = (home: HouseholdMap) => text(plan(home).split('id="whole-plan"')[1]);
+    const phone = updatePerson(family, "p3", { devices: ["iphone"], charge: "not-decided" });
+    expect(whole(phone)).toContain("Phone away on school nights · Not answered yet");
+    expect(whole(phone)).toContain("Overnight charging place · Not decided yet");
+    const map = updatePerson(phone, "p3", { charge: "kitchen", away: "20:30" });
+    const rule = "Phone away at 20:30 on school nights, charging in the kitchen";
+    const open = whole(map);
+    expect(open).toContain(rule);
+    expect(open).toContain("Downtime still to check");
+    expect(open).toContain("I checked Downtime on the phone");
+    expect(open).toContain("I can't check it now");
+    expect(open).not.toMatch(/\b(safe|protected|guarantee)\b/i);
+    expect(whole(setLater(map, "bedtime:p3", "2026-12-19"))).toContain("Downtime still to check");
+    const action = buildPlan(map, day).actions.find(a => a.key === "bedtime:p3")!;
+    let done = map;
+    const button = CompleteButton({ map, action, today: day, save: next => { done = next; } });
+    expect(button?.props.children).toBe("I checked Downtime on the phone");
+    button!.props.onClick();
+    expect(done.marks).toEqual({ "bedtime:p3": day + "/1" });
+    expect(whole(done)).toContain(rule);
+    expect(whole(done)).toContain("Downtime checked on 11 December 2026");
+    const swapped = whole(replacePhone(done, "p3", "android-phone", today));
+    expect(swapped).toContain(rule);
+    expect(swapped).toContain("Downtime still to check");
+    expect(swapped).not.toContain("Downtime checked on");
+    expect(swapped).toContain("You changed this phone on 12 December 2026. Check it again on the new one.");
+  });
+
   it("names the owner relative to the viewer and never guesses who marked an unowned shared action", () => {
     const unowned = markDone(family, "codeword", 1, day);
     expect(plan(unowned)).toContain("Marked complete by you");

@@ -9,7 +9,7 @@
  */
 import { list, oneOf, readRecord, uniqueTextList, validDay } from "../../contracts/primitives";
 import {
-  ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, DEVICES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, isMobile, keys,
+  ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, AWAY_TIMES, CHARGE_PLACES, DEVICES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, isMobile, keys,
   type AccountId, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Mobile, type NewPhone, type Relation, type Role, type SharedId,
 } from "./catalogue";
 
@@ -36,6 +36,8 @@ export type Person = {
   bandOn?: string;
   /** Local day of the most recent phone replacement, never a completion mark. */
   swapped?: string;
+  charge?: keyof typeof CHARGE_PLACES;
+  away?: typeof AWAY_TIMES[number];
   devices: DeviceId[];
   apps: AppKey[];
   ai: AiToolId[];
@@ -91,7 +93,7 @@ export const isPersonId = (value: unknown): value is PersonId => typeof value ==
 /** Household-wide action kinds, and kinds that belong to one person ("<kind>:<person>"). Keep in step with lib/household/plan.ts. */
 export const HOUSEHOLD_ACTIONS = ["codeword", "firsthour", "router"] as const;
 export const PERSON_ACTIONS = [
-  "checks", "account", "recovery", "bank", "calls", "practised", "firsthour", "pact", "ai", "school", "phone", "tablet", "console", "schooldev", "aiadult",
+  "checks", "account", "recovery", "bank", "calls", "practised", "firsthour", "pact", "ai", "school", "phone", "bedtime", "tablet", "console", "schooldev", "aiadult",
 ] as const;
 /** Only the fixed action grammar: a household kind, "<kind>:<person>", or "app:<person>:<app>". Never free text. */
 export const isActionKey = (value: unknown): value is string => {
@@ -115,6 +117,8 @@ function readPerson(value: unknown): Person | null {
     ageBand: oneOf(AGE_BANDS),
     bandOn: validDay,
     swapped: validDay,
+    charge: oneOf(keys(CHARGE_PLACES)),
+    away: oneOf(AWAY_TIMES),
     devices: uniqueTextList(oneOf(keys(DEVICES)), keys(DEVICES).length),
     apps: uniqueTextList(oneOf(keys(APPS)), keys(APPS).length),
     ai: uniqueTextList(oneOf(keys(AI_TOOLS)), keys(AI_TOOLS).length),
@@ -122,7 +126,7 @@ function readPerson(value: unknown): Person | null {
     recovery: isLink,
     checksWith: isLink,
     k: (value: unknown) => typeof value === "string" && /^[a-z0-9]{8}$/.test(value),
-  }, ["relation", "ageBand", "bandOn", "swapped", "k"]);
+  }, ["relation", "ageBand", "bandOn", "swapped", "charge", "away", "k"]);
   if (!person) return null;
   const child = person.role === "child";
   // A child has an age band and no relation; everyone else has no age band. Relations must fit the role.

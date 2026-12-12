@@ -30,7 +30,7 @@ describe("returning to a household", () => {
     expect(changed.marks).toEqual(map.marks);
     expect(changed.log).toEqual(map.log);
     const after = buildPlan(changed, today);
-    const checks = ["phone:p3", "tablet:p3", "console:p3", "schooldev:p3", "app:p3:roblox"];
+    const checks = ["phone:p3", "bedtime:p3", "tablet:p3", "console:p3", "schooldev:p3", "app:p3:roblox"];
     expect(after.total).toBe(before.total);
     expect(after.done).toBe(before.done - checks.length);
     expect(after.actions.filter(a => a.status === "updated").map(a => a.key)).toEqual(checks);
@@ -61,11 +61,64 @@ describe("returning to a household", () => {
   it("rechecks device bedtime settings without changing the agreed rule", () => {
     let map = updatePerson(family(), "p3", { devices: ["iphone"] });
     const phone = allActions(map).find(a => a.key === "phone:p3")!;
-    // The household currently groups these checks under phone. Exercise separate check keys too.
+    // Exercise both device check keys alongside the pact.
     const checks = ["downtime:p3", "bedtime:p3", "pact:p3"].map(key => ({ ...phone, key }));
     for (const a of checks) map = markDone(map, a.key, 1, yesterday);
     const after = buildPlan(replacePhone(map, "p3", "iphone", today), today, checks);
     expect(after.actions.map(a => a.status)).toEqual(["updated", "updated", "done"]);
+  });
+
+  it("offers one bedtime check per child or teenager with a smartphone", () => {
+    let map = startMap({ adults: ["partner"], children: ["5-10", "17-18", "11-12"], older: ["grandparent"] }, today);
+    for (const p of map.people) map = updatePerson(map, p.id, { devices: ["iphone", "android-phone"] });
+    map = updatePerson(map, "p4", { devices: ["android-phone"] });
+    map = updatePerson(map, "p5", { devices: ["basic-phone", "ipad", "android-tablet"] });
+    const actions = allActions(map).filter(a => a.key.startsWith("bedtime:"));
+    expect(actions).toMatchObject([
+      { key: "bedtime:p3", link: { href: "/library/platforms/apple-screen-time" } },
+      { key: "bedtime:p4", link: { href: "/library/platforms/google-family-link" } },
+    ]);
+    for (const action of actions) {
+      expect(action).toMatchObject({ v: 1, review: 120, pillar: "setup", programme: "new-device" });
+      expect(action.answer).toBeUndefined();
+    }
+  });
+
+  it("accepts only the fixed bedtime choices, independently or together", () => {
+    const [map] = splitHousehold(updatePerson(family(), "p3", { devices: ["iphone"] }));
+    const read = (fields: object) => readHouseholdMap({ ...map, people: map.people.map(p => p.id === "p3" ? { ...p, ...fields } : p) });
+    for (const charge of ["kitchen", "parent-room", "hall", "own-room", "not-decided"]) {
+      expect(read({ charge })?.people[2].charge).toBe(charge);
+    }
+    for (const away of ["19:30", "20:00", "20:30", "21:00", "21:30", "not-decided"]) {
+      expect(read({ away })?.people[2].away).toBe(away);
+    }
+    for (const bad of ["somewhere", "20:15", "22:00", null, 20, ["kitchen"]]) {
+      expect(read({ charge: bad })).toBeNull();
+      expect(read({ away: bad })).toBeNull();
+    }
+  });
+
+  it("keeps the bedtime agreement separate from deferral, verification, review and replacement", () => {
+    const key = "bedtime:p3";
+    const check = (map: HouseholdMap, day = today) => buildPlan(map, day).actions.find(a => a.key === key);
+    const rule = { charge: "kitchen", away: "20:30" } as const;
+    let map = updatePerson(family(), "p3", { devices: ["iphone"] });
+    for (const choice of [{ charge: rule.charge }, { away: rule.away }]) {
+      map = save(updatePerson(map, "p3", choice));
+      expect(check(map)?.status).toBe("open");
+      expect(map.marks).toEqual({});
+    }
+    map = save(setLater(map, key, "2026-12-18", yesterday));
+    expect(check(map)).toMatchObject({ status: "later", laterUntil: "2026-12-18" });
+    expect(check(map, "2026-12-18")?.status).toBe("open");
+    map = save(markDone(map, key, 1, yesterday));
+    expect(check(map)).toMatchObject({ status: "done", doneOn: yesterday, reviewOn: "2027-04-10" });
+    expect(check(map, "2027-04-10")?.status).toBe("recheck");
+    map = save(replacePhone(map, "p3", "android-phone", today));
+    expect(map.people[2]).toMatchObject(rule);
+    expect(check(map)).toMatchObject({ status: "updated", swapped: today, link: { href: "/library/platforms/google-family-link" } });
+    expect(check(save(markDone(map, key, 1, today)))?.status).toBe("done");
   });
 
   it("rejects anything except a calendar day for a swap", () => {
@@ -110,6 +163,7 @@ describe("returning to a household", () => {
     let map: HouseholdMap = { ...start, shared: keys(SHARED), checkIns: Array(MAX_CHECK_INS).fill(today),
       people: tagEveryone(start).people.map((p, i) => ({
         ...p, id: `p${90 + i}` as const, devices: keys(DEVICES), apps: keys(APPS), ai: keys(AI_TOOLS), swapped: today, account: "microsoft",
+        ...(p.role === "child" && { charge: "not-decided", away: "not-decided" } as const),
       })) };
     expect(map.people).toHaveLength(MAX_PEOPLE);
     const actions = allActions(map);

@@ -55,6 +55,15 @@ export const PHONES: readonly DeviceId[] = PHONE_CHOICES;
 export const isMobile = (d: DeviceId): d is Mobile => PHONES.includes(d) || d === "basic-phone";
 export const CONSOLES: readonly DeviceId[] = ["playstation", "xbox", "switch", "pc-games"];
 
+export const CHARGE_PLACES = {
+  kitchen: "the kitchen",
+  "parent-room": "a parent’s room",
+  hall: "the hall",
+  "own-room": "their own room",
+  "not-decided": "Not decided yet",
+} as const;
+export const AWAY_TIMES = ["19:30", "20:00", "20:30", "21:00", "21:30", "not-decided"] as const;
+
 /** Things the whole household shares, recorded once rather than per person. */
 export const SHARED = {
   router: "Home broadband router",

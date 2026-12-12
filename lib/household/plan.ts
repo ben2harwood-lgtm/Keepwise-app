@@ -191,12 +191,21 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
       steps: ["Read the guide together.", "Find the school’s AI policy, or ask their teacher.", "Add the rule to your pact."],
       link: { href: "/guides/ai-and-schoolwork", label: "Open the AI and schoolwork guide" },
     });
-    if (person.devices.some((d) => PHONES.includes(d))) actions.push({
+    const phone = person.devices.find((d) => PHONES.includes(d));
+    if (phone) actions.push({
       key: `phone:${person.id}`, programme: "new-device", v: 1, pillar: "setup", people, weight: 70, review: 120, minutes: 30,
       title: `Run the phone settings check with ${label}`,
       why: "Settings can change after updates. A check with them there takes half an hour.",
       steps: ["Open the walkthrough with the phone in hand.", "Go through each setting together, ticking as you go."],
       link: { href: "/library/first-phone", label: "Open the set-up walkthrough" },
+    }, {
+      key: `bedtime:${person.id}`, programme: "new-device", v: 1, pillar: "setup", people, weight: 65, review: 120, minutes: 5,
+      title: `${Label} · Where will the phone charge overnight?`,
+      why: "Agreeing a bedtime rule doesn’t change the phone’s settings.",
+      steps: ["Choose a place and a time together.", "Check the school-night Downtime schedule on the phone."],
+      link: phone === "iphone"
+        ? { href: "/library/platforms/apple-screen-time", label: "Check Downtime in Screen Time" }
+        : { href: "/library/platforms/google-family-link", label: "Check Downtime in Family Link" },
     });
     const tablet = person.devices.find((d) => d === "ipad" || d === "android-tablet");
     // A phone must not hide a tablet check or prune its mark on the next save.
@@ -313,6 +322,7 @@ export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<st
     ai: `Look at ${whose} AI tools together`,
     school: `Check what ${whose} school allows for AI and homework`,
     phone: `Run the phone settings check with ${who}`,
+    bedtime: `Check Downtime on ${whose} phone`,
     tablet: `Check the tablet settings with ${who}`,
     console: `Check ${whose} console settings`,
     schooldev: `Understand ${whose} school device`,

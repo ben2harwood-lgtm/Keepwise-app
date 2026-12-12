@@ -269,6 +269,33 @@ try {
     assert.equal(after.people[2].bandOn, after.checkIns[0]);
     assert.deepEqual(found2, [], `axe on the check-in at ${name}`);
 
+    // Agreeing and printing a rule leave the phone check open.
+    const bedtime = week.getByRole("article").filter({ hasText: "Where will the phone charge overnight?" });
+    const bedtimeKey = "bedtime:p3";
+    await bedtime.getByLabel("Overnight charging place").selectOption("kitchen");
+    await bedtime.getByLabel("Phone away on school nights").selectOption("20:30");
+    await bedtime.getByText("Still to check", { exact: true }).waitFor();
+    assert.equal(await bedtime.getByRole("button", { name: "Mark done" }).count(), 0);
+    await page.emulateMedia({ media: "print" });
+    await whole.getByText("Phone away at 20:30 on school nights, charging in the kitchen").waitFor();
+    await whole.getByText("Downtime still to check").waitFor();
+    await page.emulateMedia({ media: "screen" });
+    assert.deepEqual((await readSlices())["household-marks"], beforeSwap["household-marks"]);
+    await bedtime.getByRole("button", { name: "I can't check it now" }).click();
+    const back = new Date(after.checkIns[0]);
+    back.setUTCDate(back.getUTCDate() + 7);
+    assert.equal((await readSlices())["household-marks"].marks[bedtimeKey], ">" + back.toISOString().slice(0, 10));
+    await whole.getByText("Set aside for now").click();
+    const deferred = whole.getByRole("listitem").filter({ hasText: "Where will the phone charge overnight?" });
+    await deferred.getByText("Downtime still to check").waitFor();
+    assert.equal(await deferred.getByRole("link").getAttribute("href"), "/library/platforms/google-family-link");
+    await deferred.getByText("Bring back").click();
+    await bedtime.getByRole("button", { name: "I checked Downtime on the phone" }).click();
+    assert.equal((await readSlices())["household-marks"].marks[bedtimeKey], after.checkIns[0] + "/1");
+    await page.emulateMedia({ media: "print" });
+    await whole.getByText("Downtime checked on").waitFor();
+    await page.emulateMedia({ media: "screen" });
+
     // Clearing saved choices with the controls below the map clears the map on the same page, and it stays cleared.
     await page.getByRole("button", { name: "Clear saved household choices" }).click();
     await page.getByRole("heading", { name: "Who’s in your household?" }).waitFor();

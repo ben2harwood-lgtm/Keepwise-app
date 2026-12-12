@@ -47,6 +47,7 @@ export function CompleteButton({ map, action, today, save, secondary }: Props & 
   if (action.answer || withdrawn(action) || action.status === "done") return null;
   return <button type="button" className={`button ${secondary ? "button-secondary" : "button-primary"} ${styles.button}`}
     onClick={() => save(markDone(map, action.key, action.v, today))}>
-    {action.key.startsWith("practised:") ? "We practised together" : "Mark done"}
+    {action.key.startsWith("bedtime:") ? "I checked Downtime on the phone"
+      : action.key.startsWith("practised:") ? "We practised together" : "Mark done"}
   </button>;
 }
