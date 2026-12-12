@@ -49,9 +49,35 @@ follow-up PR once the accounts exist, and needs Ben's OK because it holds signin
 
 ## Checks before each submission
 
+- [ ] `/library/check` (the scam checker, Team 5 PR 41, with its `kw:share-image` listener) is live and on the launch
+      list of the site the build points at. Only then configure with `node scripts/configure.mjs https://keepwise.uk
+      --checker-live`. Until then the apps say "checking opens soon" for every share, and the listing must not
+      claim share-to-check (see LISTING.md).
+- [ ] Share a screenshot on a real iPhone and Android phone: it reaches the checker; a second share while the
+      checker is open replaces the first; turning the phone off for a minute mid-share shows "couldn't check the
+      picture" and never the old picture; a share that can't be read shows the home-screen note
+
+
+Named holds from Astra's PR 75 review (round 6). Each must be closed before `--checker-live` is switched on:
+
+- [ ] **HOLD iPad B3:** on an iPad in Split View or Slide Over, with picture A waiting on the checker and KeepWise
+      still in the foreground, start a share B from the other app that fails (and, in a test build, make B's
+      request marker unwritable and unremovable). A must never be delivered. Add a native test for this case.
+- [ ] **HOLD Android S1:** exercise a provider that ignores cancellation: the share is reported as failed at about
+      16 seconds, its late result is dropped, and with all eight workers stuck a ninth share shows the failure note.
+- [ ] **HOLD S5:** close the remaining replacement-test gaps Astra listed (the B3 foreground case above; Android
+      saturation).
+
+Before store submission (with or without the checker):
+
+- [ ] The web `/emergency` page matches the offline copy (PR 71: 999 first, 101 separate, threshold before listening
+      services, police before school, NSPCC email hours).
+- [ ] The live support, privacy and account-deletion contacts work (no "to be confirmed" placeholder).
+
 - [ ] Every buy element on the site carries `data-kw-buy` (walk the app signed out and signed in: no £, no buy button)
 - [ ] Share from Messages, WhatsApp, Mail and Safari on a real iPhone and Android phone opens the checker with the text
 - [ ] Reminder fires (set the phone clock forward) and opens the household plan
 - [ ] Airplane mode: home and emergency pages work, links say "You're offline"
 - [ ] `npm test` green; offline page matches `app/emergency/page.tsx`
+- [ ] Native unit tests green in CI (Android JUnit + Robolectric, iPhone AppTests)
 - [ ] Screenshots: 6.9" iPhone and 13" iPad (iOS); phone + 7"/10" tablet (Play)

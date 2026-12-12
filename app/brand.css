@@ -3084,3 +3084,67 @@ a.kw-mk-moment__inner:hover {
     transform: none;
   }
 }
+
+/* ---------- Home v3: "What's changing in your family?" (12 Dec plan) ---------- */
+
+.kw-home-hero--short {
+  padding: var(--kw-space-7) 0 var(--kw-space-7);
+}
+
+.kw-home-title--wide {
+  max-width: 20ch;
+  font-size: var(--kw-text-title-1);
+}
+
+.kw-home-doors--choices {
+  margin-top: var(--kw-space-4);
+}
+
+/* Instructions and choices sit on solid surfaces: glass blur hurts reading (12 Dec plan). */
+.kw-home-door,
+.kw-home-card,
+.kw-home-price,
+.kw-home-range {
+  background: var(--kw-color-surface);
+  border-color: var(--kw-color-border-strong);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.kw-home-urgent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px var(--kw-space-4);
+  margin-top: var(--kw-space-4);
+  padding: var(--kw-space-4) var(--kw-space-5);
+  border: 2px solid var(--kw-color-urgent);
+  border-radius: var(--kw-radius-lg);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text);
+  text-decoration: none;
+}
+
+.kw-home-urgent__label {
+  color: var(--kw-color-urgent);
+  font-size: var(--kw-text-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.kw-home-urgent__text {
+  flex: 1 1 18rem;
+  font-size: var(--kw-text-small);
+  line-height: 1.5;
+}
+
+.kw-home-urgent__cta {
+  color: var(--kw-color-accent);
+  font-size: var(--kw-text-small);
+  font-weight: 650;
+}
+
+.kw-home-muted {
+  color: var(--kw-color-text-muted);
+}
