@@ -46,7 +46,7 @@
     },
     {
       "id": "CLM-004",
-      "wording": "Each step links to Apple's or Google's own instructions and ends with a check you run yourself.",
+      "wording": "Each step links to Apple's or Google's own instructions and, where one exists, a check you run yourself.",
       "sources": ["lib/offer.ts"],
       "surfaces": ["/"],
       "kind": "sources",
@@ -56,7 +56,7 @@
       "status": "approved",
       "approvedBy": "Ben",
       "approvedOn": "2026-12-12",
-      "withdrawWhen": "Any step ships without a maker source or a self-run check."
+      "withdrawWhen": "Any step ships without a maker source, or a self-run check is promised where none exists."
     },
     {
       "id": "CLM-005",
