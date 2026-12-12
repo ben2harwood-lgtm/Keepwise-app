@@ -170,12 +170,12 @@ let stops = 0;
  * Changed by Stop sharing and by clearing the plan, in any tab of this browser. Joining, starting and recovery take
  * several requests and save this browser's keys at the end; if this changed meanwhile, nothing is sent after that
  * and no keys are kept, so a Stop or Clear reported as done is never undone by an enrolment still in flight.
- * Holds only a time and a random number.
+ * A time and a random number, prefixed with "clear:" when the plan should also be removed.
  */
 const STOP_MARK = "keepwise:sync-stop";
 /** False when it couldn't be saved: then other tabs can't be told, and callers say so rather than claim success. */
-function bumpStopMark(): boolean {
-  const mark = `${Date.now()}.${Math.random().toString(36).slice(2, 10)}`;
+function bumpStopMark(clearPlan: boolean): boolean {
+  const mark = `${clearPlan ? "clear:" : ""}${Date.now()}.${Math.random().toString(36).slice(2, 10)}`;
   try { window.localStorage.setItem(STOP_MARK, mark); return window.localStorage.getItem(STOP_MARK) === mark; } catch { return false; }
 }
 function readStopMark(): string | null {
@@ -211,7 +211,7 @@ export async function isSharingHere(): Promise<boolean> { return (await sharingS
 export async function markClearedHere(): Promise<"private" | "marked" | "unknown"> {
   stops += 1;
   // Other tabs (a join or recovery in flight) learn of the clear only through this mark: without it, not cleared.
-  if (!bumpStopMark()) return "unknown";
+  if (!bumpStopMark(true)) return "unknown";
   const state = await sharingState();
   if (state !== "shared") return state;
   try {
@@ -741,12 +741,13 @@ async function finishPending(schema: MemberSchema, device: string, gen: Start): 
   // The last check, with nothing awaited between it and the write (a first download included).
   await sharingStill(gen, device);
   if (!pending.id || appliedId(schema) !== pending.id) applyPending(schema, pending);
-  // Stop can delete the record altogether. In either case undo a download that raced the cleanup.
+  // Both stop options delete the device. Only undo the write if the plan was also cleared.
   try { await sharingStill(gen, device); }
   catch (problem) {
     if (problem instanceof SyncProblem && (problem.message === "cleared_here" || problem.message === "not_sharing")) {
       const now = await loadDevice();
-      if (!now || now.cleared) dropPlan(schema);
+      const mark = readStopMark();
+      if (now?.cleared || (!now && mark !== gen.mark && mark?.startsWith("clear:"))) dropPlan(schema);
     }
     throw problem;
   }
@@ -989,7 +990,7 @@ export interface StopResult {
  */
 export async function stopSharing(schema: MemberSchema, everywhere: boolean, clearPlan: boolean): Promise<StopResult> {
   stops += 1;
-  const told = bumpStopMark();
+  const told = bumpStopMark(clearPlan);
   let unreadable = false;
   const me = await loadDevice().catch(() => { unreadable = true; return undefined; });
   let local: StopResult["local"] = "done";
