@@ -13,7 +13,7 @@
  */
 import { readMember, updateMember } from "../member/browser";
 import type { MemberSchema } from "../member/types";
-import { MARKS_SLICE, SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, type PersonId } from "../household/state";
+import { MARKS_SLICE, OUTSIDE_VIEWER, SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, type PersonId } from "../household/state";
 import { EMPTY, PROGRAMMES_SLICE, readProgrammes, withoutPerson } from "../programmes/state";
 import {
   checkDigits, forget, importHouseholdKey, isPublicKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode,
@@ -32,8 +32,17 @@ export interface DeviceRecord {
   base: SyncedHousehold | null;
   /** The verified key for `epoch` (non-extractable) and its fingerprint. Absent until a joiner confirms. */
   key?: CryptoKey; fp?: string;
-  /** Which person on the map this adult is. Null means the map's "you" entry (whoever made it). */
+  /**
+   * Which person on the map this adult is. Null means the map's "you" entry (whoever made it); OUTSIDE_VIEWER means
+   * they said they aren't on the map, so nobody reads as "You".
+   */
   viewer: PersonId | null;
+  /**
+   * False until the adult says which person they are: a browser that joined or recovered must choose before the
+   * map is shown, or it would read as the map's "you" entry (the adult who made it). True for the browser that made
+   * the map, and once chosen. (Sharing has never been served live, so every record carries it.)
+   */
+  viewerChosen?: boolean;
   /**
    * The plan was cleared in this browser while it still shared. From then on nothing is merged or sent (an old
    * base must never be merged against a new map, which would read as everyone removed) until sharing is stopped.
@@ -44,6 +53,46 @@ const DB = "keepwise-sync";
 const STORE = "device";
 const ME = "me";
 export const VIEWER_EVENT = "keepwise:sync-viewer";
+/** Other tabs and windows of this browser are told when this browser starts, changes or stops sharing. */
+export const RECORD_CHANNEL = "keepwise-sync-record";
+function announce(): void {
+  try { const channel = new BroadcastChannel(RECORD_CHANNEL); channel.postMessage("changed"); channel.close(); } catch { /* none here */ }
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(VIEWER_EVENT));
+}
+
+/**
+ * A note every window of this browser can read at once (and is told of by the "storage" event, even without
+ * BroadcastChannel): this browser is starting to share the household plan, or shares it. A window that still
+ * says "kept in this browser only" checks it before saving any change, so nothing made under that promise is sent
+ * (lib/sync/viewer.ts, components/household/HouseholdApp.tsx). The sharing record itself stays in IndexedDB.
+ */
+export const SHARING_HINT = "keepwise:sync-here:v1";
+/** A start that never finished (the tab closed mid-way) stops holding other windows after this long. */
+export const STALE_START_MS = 10 * 60_000;
+export type SharingHint = { state: "starting" | "shared"; at: number };
+export function sharingHint(now = Date.now()): SharingHint | null {
+  try {
+    const value = JSON.parse(window.localStorage.getItem(SHARING_HINT) ?? "null") as SharingHint | null;
+    if (!value || (value.state !== "starting" && value.state !== "shared") || typeof value.at !== "number") return null;
+    return value.state === "starting" && now - value.at > STALE_START_MS ? null : value;
+  } catch { return null; }
+}
+function setHint(state: SharingHint["state"]): void {
+  try { window.localStorage.setItem(SHARING_HINT, JSON.stringify({ state, at: Date.now() })); } catch { /* storage blocked */ }
+}
+function clearHint(): void {
+  try { window.localStorage.removeItem(SHARING_HINT); } catch { /* storage blocked */ }
+}
+/**
+ * A "shares" note left behind with no sharing record (site data partly cleared): forgotten, but only when the read
+ * that found no record began after the note was written, since saveDevice writes the note after the record.
+ */
+export function forgetStaleHint(readBegan: number): void {
+  const hint = sharingHint();
+  if (hint?.state === "shared" && hint.at < readBegan) clearHint();
+}
+/** Ask every sharing view in this window to look again now. */
+export const recheckSharing = () => { if (typeof window !== "undefined") window.dispatchEvent(new Event(VIEWER_EVENT)); };
 
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -66,7 +115,9 @@ async function inStore<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore
 }
 export const loadDevice = () => inStore<DeviceRecord | undefined>("readonly", (store) => store.get(ME));
 /** A new sharing record for this browser (starting, joining, recovering). */
-const saveDevice = (record: DeviceRecord) => inStore<unknown>("readwrite", (store) => store.put(record, ME));
+const saveDevice = async (record: DeviceRecord) => {
+  await inStore<unknown>("readwrite", (store) => store.put(record, ME)); setHint("shared"); announce();
+};
 /**
  * Change this browser's existing record. Refused when the record is gone or is another device's (sharing was
  * stopped meanwhile, in this tab or another), so a request still in flight can never bring stopped sharing back.
@@ -78,12 +129,15 @@ async function updateDevice(record: DeviceRecord): Promise<void> {
       const tx = db.transaction(STORE, "readwrite");
       const store = tx.objectStore(STORE);
       const read = store.get(ME);
-      let refused = false;
+      let refused = false; let changed = false;
       read.onsuccess = () => {
-        if ((read.result as DeviceRecord | undefined)?.device !== record.device) { refused = true; tx.abort(); return; }
+        const was = read.result as DeviceRecord | undefined;
+        if (was?.device !== record.device) { refused = true; tx.abort(); return; }
+        // What other tabs show depends on these: tell them (not on every sync's version or base update).
+        changed = was.viewer !== record.viewer || was.viewerChosen !== record.viewerChosen || !!was.key !== !!record.key || !!was.cleared !== !!record.cleared;
         store.put(record, ME);
       };
-      tx.oncomplete = () => resolve();
+      tx.oncomplete = () => { if (changed) announce(); resolve(); };
       tx.onabort = () => reject(refused ? new SyncProblem("not_sharing") : tx.error); tx.onerror = () => reject(tx.error);
     });
   } finally { db.close(); }
@@ -95,19 +149,21 @@ let stops = 0;
  * which would otherwise be merged as edits and could remove people for every adult. Doesn't create the database.
  */
 export async function isSharingHere(): Promise<boolean> {
-  if (typeof indexedDB === "undefined") return false;
+  // No storage API here: we can't tell whether this browser once joined, so that is "unknown" (an error), not "no".
+  if (typeof indexedDB === "undefined") throw new Error("sync_unreadable");
   if (typeof indexedDB.databases === "function") {
     const dbs = await indexedDB.databases().catch(() => null);
     if (dbs && !dbs.some(({ name }) => name === DB)) return false;
   }
-  return !!(await loadDevice().catch(() => undefined));
+  // A failed read is an error, never "not sharing": callers refuse a wholesale replacement unless this is surely false.
+  return !!(await loadDevice());
 }
 /** Forget sharing on this browser: the key pair, keys and the last synced copy. The household plan itself stays. */
 export function forgetDevice(): Promise<void> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.deleteDatabase(DB);
     // "blocked" means another tab still has it open: report failure rather than claim it is gone.
-    request.onsuccess = () => resolve(); request.onerror = () => reject(request.error); request.onblocked = () => reject(new Error("blocked"));
+    request.onsuccess = () => { clearHint(); announce(); resolve(); }; request.onerror = () => reject(request.error); request.onblocked = () => reject(new Error("blocked"));
   });
 }
 
@@ -230,6 +286,19 @@ async function openContents(key: CryptoKey, household: string, state: { epoch: n
 
 /** Start sharing this browser's household plan. A printed recovery code is optional. */
 export async function startHousehold(schema: MemberSchema, withRecovery: boolean): Promise<{ recoveryCode: string | null }> {
+  // Other windows are told before the plan is read, so from this moment none of them saves a change under "kept in
+  // this browser only": anything sent later was made after they knew (Astra, PR 76 round 6).
+  setHint("starting"); announce();
+  let saved = false;
+  try {
+    const result = await startWith(schema, withRecovery);
+    saved = true;
+    return result;
+  } finally {
+    if (!saved && !(await loadDevice().catch(() => undefined))) { clearHint(); announce(); }
+  }
+}
+async function startWith(schema: MemberSchema, withRecovery: boolean): Promise<{ recoveryCode: string | null }> {
   const local = readLocal(schema);
   if (!local) throw new SyncProblem("no_plan");
   const household = crypto.randomUUID(); const device = crypto.randomUUID();
@@ -242,7 +311,7 @@ export async function startHousehold(schema: MemberSchema, withRecovery: boolean
     const recovery = recoveryCode ? await wrapForRecovery(raw, recoveryCode, household, 1) : null;
     const check = recoveryCode && recovery ? await recoveryCheck(await recoveryProof(recoveryCode, recovery, household, 1)) : null;
     await api({ action: "create", household, device, publicKey: keys.publicKey, wrapped, ...sealed, recovery, recoveryCheck: check });
-    await saveDevice({ household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: 1, version: 1, base: local, key, fp, viewer: null });
+    await saveDevice({ household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: 1, version: 1, base: local, key, fp, viewer: null, viewerChosen: true });
     return { recoveryCode };
   } finally { forget(raw); }
 }
@@ -252,7 +321,7 @@ export async function joinHousehold(token: string): Promise<string> {
   const keys = await makeDeviceKeys();
   const joined = await api<{ household: string; device: string }>({ action: "join", token, publicKey: keys.publicKey });
   await saveDevice({ household: joined.household, device: joined.device, privateKey: keys.privateKey, publicKey: keys.publicKey,
-    epoch: 0, version: 0, base: null, viewer: null });
+    epoch: 0, version: 0, base: null, viewer: null, viewerChosen: false });
   return safetyCode(joined.household, keys.publicKey);
 }
 
@@ -329,9 +398,10 @@ export async function cancelInvites(): Promise<void> {
 /** Which person on the map this adult is. Kept on this device only. */
 export async function setViewer(viewer: PersonId | null): Promise<void> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
-  if (viewer !== null && !isPersonId(viewer)) throw new SyncProblem("invalid");
-  await updateDevice({ ...me, viewer });
-  window.dispatchEvent(new Event(VIEWER_EVENT));
+  if (viewer !== null && viewer !== OUTSIDE_VIEWER && !isPersonId(viewer)) throw new SyncProblem("invalid");
+  // Only once the household's own plan is here: a person on an older map in this browser may be someone else there.
+  if (!me.key || me.base === null) throw new SyncProblem("not_ready");
+  await updateDevice({ ...me, viewer, viewerChosen: true });
 }
 
 /* ---------- Syncing ---------- */
@@ -341,8 +411,13 @@ export type SyncStatus =
   | { kind: "pending"; code: string }
   | { kind: "confirm"; check: string }
   | { kind: "removed" }
-  | { kind: "synced"; household: string; members: Member[]; hasRecovery: boolean; notices: Notice[]; viewer: PersonId | null;
-      map: SyncedHousehold["map"]; device: string; checkedAt: string };
+  | { kind: "synced"; household: string; members: Member[]; hasRecovery: boolean; notices: Notice[]; viewer: PersonId | null; viewerChosen: boolean;
+      map: SyncedHousehold["map"]; device: string; checkedAt: string;
+      /**
+       * False when only looked at (peekNow) and this browser hasn't brought the household's plan in yet (a joiner just
+       * confirmed): a person can't be chosen until it has (setViewer: not_ready). Missing means true.
+       */
+      planHere?: boolean };
 
 /**
  * Look only: what the server and the shared record say now, with nothing written to the server or to this
@@ -358,8 +433,8 @@ export async function peekNow(): Promise<SyncStatus> {
   if (!stored.key) return { kind: "confirm", check: await joinerCheck(stored, state) };
   const { me, key } = await currentKey(stored, state);
   const remote = await openContents(key, me.household, state);
-  return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices: [], viewer: me.viewer,
-    map: remote.household.map, device: me.device, checkedAt: new Date().toISOString() };
+  return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices: [], viewer: me.viewer, viewerChosen: me.viewerChosen !== false,
+    map: remote.household.map, device: me.device, checkedAt: new Date().toISOString(), planHere: me.base !== null };
 }
 
 /**
@@ -424,7 +499,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
       if (!await rotate(me, state, key, value, remote.roster, rogue, [], value)) continue;
       await keepLocal();
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
-        hasRecovery: false, notices, viewer: me.viewer, map: value.map, device: me.device, checkedAt: new Date().toISOString() };
+        hasRecovery: false, notices, viewer: me.viewer, viewerChosen: me.viewerChosen !== false, map: value.map, device: me.device, checkedAt: new Date().toISOString() };
     }
     let version = state.version;
     if (plain(value) !== plain(remote.household)) {
@@ -436,7 +511,7 @@ export async function syncNow(schema: MemberSchema): Promise<SyncStatus> {
     }
     await keepLocal();
     await updateDevice({ ...me, version, base: value });
-    return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, viewer: me.viewer,
+    return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, viewer: me.viewer, viewerChosen: me.viewerChosen !== false,
       map: value.map, device: me.device, checkedAt: new Date().toISOString() };
   }
   throw new SyncProblem("busy");
@@ -509,7 +584,8 @@ export interface StopResult {
  */
 export async function stopSharing(schema: MemberSchema, everywhere: boolean, clearPlan: boolean): Promise<StopResult> {
   stops += 1;
-  const me = await loadDevice().catch(() => undefined);
+  let lookupFailed = false;
+  const me = await loadDevice().catch(() => { lookupFailed = true; return undefined; });
   let local: StopResult["local"] = "done";
   // Blocked (another tab holds the database open): the deletion stays queued and finishes once that tab lets go.
   // Nothing here opens the database again, since that open would wait behind the deletion and this would never
@@ -528,8 +604,11 @@ export async function stopSharing(schema: MemberSchema, everywhere: boolean, cle
       plan = "cleared";
     } catch { plan = "failed"; }
   }
-  const server: StopResult["server"] = me ? await retryLeave(me.device, everywhere) : "not-needed";
-  return { local, server, plan, everywhere, device: me?.device };
+  // Leaving everywhere is account-wide on the server, so it is always asked, even if this browser's record couldn't
+  // be read (the id is then only a placeholder). One browser alone, unread, is reported as not done, never "nothing to change".
+  const device = me?.device ?? (everywhere ? crypto.randomUUID() : undefined);
+  const server: StopResult["server"] = device ? await retryLeave(device, everywhere) : lookupFailed ? "failed" : "not-needed";
+  return { local, server, plan, everywhere, device };
 }
 /** Ask the server to drop this browser (or all of this adult's browsers). Needs only the id and a sign-in. */
 export async function retryLeave(device: string, everywhere: boolean): Promise<"done" | "failed"> {
@@ -556,7 +635,7 @@ export async function restoreWithCode(code: string): Promise<void> {
       epoch: found.epoch, wrapped, base: found.version, ...sealed, proof });
     if (!result.ok) throw new SyncProblem("busy");
     me = { household: found.household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: found.epoch,
-      version: result.version!, base: null, key, fp: await keyFingerprint(raw, found.household, found.epoch), viewer: null };
+      version: result.version!, base: null, key, fp: await keyFingerprint(raw, found.household, found.epoch), viewer: null, viewerChosen: false };
     await saveDevice(me);
   } finally { forget(raw); }
   // If someone left since the last key change, change it now, before this browser does anything else.

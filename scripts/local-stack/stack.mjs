@@ -120,6 +120,8 @@ export async function startStack({ dir, pgPort, apiPort, appUrl, reset = false, 
     const apiUrl = `http://127.0.0.1:${server.address().port}`;
     return {
       apiUrl, outboxDir, sql, stop,
+      /** A second, separate connection (for tests of concurrent transactions). The caller ends it. */
+      connect: async () => { const extra = pg.getPgClient(DATABASE); await extra.connect(); return extra; },
       env: { LOCAL_BILLING: "1", BILLING_MODE: "off", NEXT_PUBLIC_LEGAL_NAME: "Fictional Local Seller", NEXT_PUBLIC_LEGAL_ADDRESS: "1 Fictional Street, Test Town", NEXT_PUBLIC_SUPPORT_EMAIL: "help@example.test", SUPABASE_URL: apiUrl, SUPABASE_ANON_KEY: KEYS.anon, SUPABASE_SERVICE_ROLE_KEY: KEYS.service, APP_URL: appUrl },
     };
   } catch (error) { await stop().catch(() => {}); throw error; }

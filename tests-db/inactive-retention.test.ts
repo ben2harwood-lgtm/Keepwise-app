@@ -104,9 +104,9 @@ describe("retention for accounts with no membership of their own", () => {
     expect(list).not.toContain(user.id);
     for (const u of [payer.id, endedPayer.id, recentEnd.id]) expect(list).not.toContain(u); // they signed in yesterday
     await expect(erase(covered.subject)).rejects.toThrow(/not_lapsed/);
-    // Removed from a paying household without signing in for over 24 months: due at once (cover is not remembered).
+    // Removed from a paying household: the cover they had is remembered, so they are kept for 24 months from removal.
     await rows("delete from sync_devices where user_id = $1", [covered.id]);
-    expect(await listed()).toContain(covered.id);
+    expect(await listed()).not.toContain(covered.id);
   });
 
   it("leaves adults with any membership or payment of their own to the membership rule", async () => {

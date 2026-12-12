@@ -1,0 +1,79 @@
+{
+  "slug": "children-and-ai-chatbots",
+  "order": 4,
+  "shelf": "ai-in-family-life",
+  "question": "How are children using AI chatbots, and what do we know about the effects?",
+  "appliesTo": "Children aged 8 to 17 in the UK, with one Australian comparison.",
+  "answers": [
+    {
+      "heading": "How many children use them, and for what?",
+      "kind": "survey",
+      "why": "Large UK surveys measure how common it is. They don't show what it causes.",
+      "text": "Most children who use the internet have tried an AI chatbot recently, often for questions and schoolwork. A smaller group use AI for company.",
+      "claims": [
+        "ofcom-chatbot-use",
+        "ofcom-chatbot-daily",
+        "ofcom-chatbot-schoolwork",
+        "ofcom-chatbot-company",
+        "ofcom-ai-friend"
+      ]
+    }
+  ],
+  "uncertainty": "The surveys here describe how children use chatbots. None follows children over time, so they can't show long-term effects on learning, friendships or wellbeing.",
+  "implication": "Ask your child which AI tools they use and what for. A general assistant used for homework is a different product from a companion app designed for ongoing chat.",
+  "evidence": [
+    {
+      "claims": [
+        "ofcom-chatbot-use",
+        "ofcom-chatbot-daily",
+        "ofcom-chatbot-schoolwork",
+        "ofcom-chatbot-company"
+      ]
+    },
+    {
+      "claims": [
+        "ofcom-ai-friend",
+        "ofcom-ai-confident",
+        "ofcom-ai-image-test"
+      ]
+    },
+    {
+      "claims": [
+        "esafety-assistant-companion"
+      ]
+    },
+    {
+      "claims": [
+        "dfe-genai-standards"
+      ]
+    }
+  ],
+  "official": {
+    "text": "In England, generative AI tools for schools and colleges are expected to meet the Department for Education's product safety standards. These standards don't rate apps used at home.",
+    "claims": [
+      "dfe-genai-standards"
+    ]
+  },
+  "wedDo": {
+    "text": "Treat AI answers as a first draft and check important ones another way, and keep AI chat in shared spaces for younger children.",
+    "why": "This is KeepWise's suggestion, not something the surveys tested. Ofcom's image test found some confident teenagers couldn't identify an AI-made image, and the surveys here can't show long-term effects."
+  },
+  "changeMind": "Studies that follow children who use chatbots over time and measure learning or wellbeing.",
+  "links": [
+    {
+      "href": "/trust/evidence/check-ai-answers-another-way",
+      "label": "Trust centre card on checking AI answers"
+    },
+    {
+      "href": "/guides/ai-chatbots",
+      "label": "Guide: AI chatbots"
+    }
+  ],
+  "underpinsGuides": true,
+  "checkedOn": "2026-12-11",
+  "events": [],
+  "recheckStarted": null,
+  "approval": {
+    "status": "draft"
+  }
+}

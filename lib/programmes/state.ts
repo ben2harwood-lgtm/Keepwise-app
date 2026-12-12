@@ -112,9 +112,9 @@ export function pruneRuns(stored: StoredProgrammes, map: HouseholdMap): StoredPr
   return runs.length === stored.runs.length ? stored : { version: 1, runs };
 }
 
-export function context(map: HouseholdMap, run: Pick<Run, "who" | "pick">): Context {
+export function context(map: HouseholdMap, run: Pick<Run, "who" | "pick">, viewer?: PersonId | null): Context {
   const person = run.who === "home" ? undefined : map.people.find(({ id }) => id === run.who);
-  return { map, person, pick: run.pick };
+  return { map, person, pick: run.pick, viewer };
 }
 
 export type StepStatus = "done" | "now" | "soon";
@@ -129,8 +129,8 @@ export interface RunView {
 }
 
 /** A run's steps with what is done, what is for now, and what is for later (from its phase's day). */
-export function viewRun(map: HouseholdMap, run: Run, today: string): RunView {
-  const steps = PROGRAMMES[run.p].steps(context(map, run)).map((step): RunStep => {
+export function viewRun(map: HouseholdMap, run: Run, today: string, viewer?: PersonId | null): RunView {
+  const steps = PROGRAMMES[run.p].steps(context(map, run, viewer)).map((step): RunStep => {
     const from = addDays(run.on, PHASES[step.phase].offset);
     const doneOn = run.done[step.id];
     return { ...step, from, ...(doneOn ? { status: "done" as const, doneOn } : { status: from <= today ? "now" as const : "soon" as const }) };

@@ -4,6 +4,7 @@ import { membershipAccessDays } from "./lib/membership";
 import { isFreeSiteOnly, isFreeSitePath } from "./lib/release";
 import { PREVIEW_ROBOTS_HEADER, PREVIEW_ROBOTS_TXT, isPreviewSite } from "./lib/preview";
 import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
+import { syncPaused } from "./lib/sync/switch";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
@@ -33,6 +34,8 @@ export function middleware(request: NextRequest) {
     if (storeAppPath) response.headers.set("Vary", "User-Agent");
     return response;
   }
+  // Household sharing paused (lib/sync/switch.ts): the route stays reachable so people can still leave; it refuses anything else.
+  if (request.nextUrl.pathname === "/api/sync" && syncPaused()) return NextResponse.next();
   return notFound();
 }
 

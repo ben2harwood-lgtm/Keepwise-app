@@ -1,0 +1,448 @@
+/**
+ * KW-S2 retention follow-up (`npm run test:db`): kws_retention_cover.sql.
+ * Household cover is remembered when it ends (removal, refund, payer deletion), and the final erase check
+ * serialises with a sign-in, a co-member's renewal and a household approval (two real connections).
+ */
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { createServer, type AddressInfo } from "node:net";
+import path from "node:path";
+import { startStack } from "../scripts/local-stack/stack.mjs";
+
+let stack: Awaited<ReturnType<typeof startStack>>;
+const freePort = () => new Promise<number>((resolve, reject) => {
+  const probe = createServer().once("error", reject).listen(0, "127.0.0.1", () => {
+    const { port } = probe.address() as AddressInfo; probe.close(() => resolve(port));
+  });
+});
+beforeAll(async () => {
+  stack = await startStack({ dir: path.join(process.cwd(), ".local-stack", "cover"), pgPort: await freePort(), apiPort: 0,
+    appUrl: "http://localhost:3996", reset: false });
+});
+afterAll(async () => { await stack?.stop(); });
+
+async function rows<T = Record<string, unknown>>(sql: string, args: unknown[] = []): Promise<T[]> {
+  const result = await stack.sql(sql, args);
+  return (Array.isArray(result) ? result : result.rows) as T[];
+}
+const b64 = (n: number) => randomBytes(n).toString("base64");
+const id = (prefix: string) => `${prefix}_${randomUUID().replace(/-/g, "")}`;
+const digest = () => createHash("sha256").update(randomUUID()).digest("hex");
+const DAY = 86400e3;
+const ago = (days: number) => new Date(Date.now() - days * DAY).toISOString();
+const ahead = (days: number) => new Date(Date.now() + days * DAY).toISOString();
+const AT = () => new Date(Date.now() - 60e3).toISOString();
+
+async function adult(madeDaysAgo: number, signedInDaysAgo: number | null) {
+  const subject = randomUUID();
+  await rows("insert into auth.users (id, email, created_at, last_sign_in_at) values ($1, $2, $3, $4)",
+    [subject, `c-${subject}@example.test`, ago(madeDaysAgo), signedInDaysAgo === null ? null : ago(signedInDaysAgo)]);
+  const [u] = await rows<{ id: string }>("insert into users (email, auth_subject, created_at) values ($1, $2, $3) returning id",
+    [`c-${subject}@example.test`, subject, ago(madeDaysAgo)]);
+  return { id: u.id, subject };
+}
+async function member(user: string, starts: string, ends: string) {
+  const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
+    period_start, period_end, session_id) select id, auth_subject, 'system', 'price_madeup', 7900, $2::timestamptz,
+    $2::timestamptz + interval '1 year', $3 from users where id = $1 returning id`, [user, starts, id("cs_test")]);
+  const [sub] = await rows<{ id: string }>(`insert into billing_subscriptions(user_id, intent_id, provider_subscription, plan, status,
+    access_starts, current_period_end, status_at) values ($1, $2, $3, 'founding', 'active', $4, $5, now()) returning id`,
+    [user, intent.id, id("sub"), starts, ends]);
+  await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
+    values ($1, $2, $3, 7900, 'GBP', false, $4::timestamptz - interval '1 day', $5)`, [id("in"), sub.id, id("pi"), starts, ends]);
+  return sub.id;
+}
+async function household(...users: string[]) {
+  const [h] = await rows<{ id: string }>("insert into sync_households(iv, ciphertext) values ($1, $2) returning id", [b64(12), b64(24 * 1024 + 16)]);
+  for (const u of users) await rows(`insert into sync_devices(household_id, user_id, public_key, status, wrapped_key, key_epoch)
+    values ($1, $2, $3, 'active', '{"v":1}'::jsonb, 1)`, [h.id, u, b64(91)]);
+  return h.id;
+}
+const dueOf = async (user: string) => (await rows<{ due: Date | null }>("select kws_account_due($1, $2::timestamptz) as due", [user, AT()]))[0].due;
+const listed = async () => (await rows<{ user_id: string }>("select * from kws_lapsed_members($1::timestamptz, 500)", [AT()])).map(r => r.user_id);
+const erase = (subject: string) => stack.sql("select kws_erase_lapsed($1::uuid, $2, $3::timestamptz, '[]'::jsonb)", [subject, digest(), AT()]);
+const later = (due: Date | null, days: number) => due !== null && new Date(due).getTime() > Date.now() + days * DAY;
+
+describe("household cover is remembered when it ends", () => {
+  it("removal from a paying household: kept 24 months from the removal, not from the old sign-in", async () => {
+    const payer = await adult(900, 1); const joiner = await adult(900, 800);
+    await member(payer.id, ago(30), ahead(300));
+    await household(payer.id, joiner.id);
+    await rows("delete from sync_devices where user_id = $1", [joiner.id]);
+    expect(later(await dueOf(joiner.id), 700)).toBe(true);
+    expect(await listed()).not.toContain(joiner.id);
+    await expect(erase(joiner.subject)).rejects.toThrow(/not_lapsed/);
+  });
+
+  it("cover that ended yesterday is remembered even when another payer's window starts next month", async () => {
+    const ended = await adult(900, 1); const future = await adult(900, 1); const joiner = await adult(900, 800);
+    await member(ended.id, ago(366), ago(1));
+    await member(future.id, ahead(30), ahead(395));
+    await household(ended.id, future.id, joiner.id);
+    const [{ cover }] = await rows<{ cover: Date | null }>("select kws_household_cover($1, now()) as cover", [joiner.id]);
+    expect(cover && Math.abs(new Date(cover).getTime() - Date.now() + DAY) < 2 * 60e3).toBe(true);
+    await rows("delete from sync_devices where user_id = $1", [joiner.id]);
+    const [seen] = await rows<{ cover_ends: Date }>("select cover_ends from kws_cover_seen where user_id = $1", [joiner.id]);
+    expect(seen).toBeDefined();
+    expect(later(await dueOf(joiner.id), 700)).toBe(true);
+    expect(await listed()).not.toContain(joiner.id);
+    await expect(erase(joiner.subject)).rejects.toThrow(/not_lapsed/);
+  });
+
+  it("the same payer's next subscription (not started yet) never hides the one that ended yesterday", async () => {
+    const payer = await adult(900, 1); const joiner = await adult(900, 800);
+    await member(payer.id, ago(366), ago(1));
+    await rows("update billing_intents set retired_at = now() where user_id = $1", [payer.id]); // a new checkout retires the old one
+    await member(payer.id, ahead(30), ahead(395));
+    await household(payer.id, joiner.id);
+    const [{ cover }] = await rows<{ cover: Date | null }>("select kws_household_cover($1, now()) as cover", [joiner.id]);
+    expect(cover && Math.abs(new Date(cover).getTime() - Date.now() + DAY) < 2 * 60e3).toBe(true);
+    await rows("delete from sync_devices where user_id = $1", [joiner.id]);
+    expect(later(await dueOf(joiner.id), 700)).toBe(true);
+    expect(await listed()).not.toContain(joiner.id);
+  });
+
+  it("a legacy one-off payer's household covers the joiner too, while open and for 24 months after leaving", async () => {
+    const payer = await adult(900, 1); const joiner = await adult(900, 800);
+    await rows(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id, paid_at, payment_id)
+      select id, auth_subject, 'system', 'price_madeup', 7900, now() - interval '100 days', now() - interval '100 days' + interval '1 year', $2,
+        now() - interval '100 days', $3 from users where id = $1`, [payer.id, id("cs_test"), id("pi")]);
+    await household(payer.id, joiner.id);
+    expect(await dueOf(joiner.id)).toBeNull();
+    expect(await listed()).not.toContain(joiner.id);
+    await rows("delete from sync_devices where user_id = $1", [joiner.id]);
+    expect(later(await dueOf(joiner.id), 700)).toBe(true);
+    expect(await listed()).not.toContain(joiner.id);
+    await expect(erase(joiner.subject)).rejects.toThrow(/not_lapsed/);
+    // A legacy purchase from January 2023 with no end date never ends (MEMBERSHIP_ACCESS_DAYS unset): still covers.
+    const old = await adult(1500, 1); const joinerB = await adult(1500, 900);
+    await rows("insert into purchases(user_id, tier, status, purchased_at) values ($1, 'system', 'paid', '2023-01-10T00:00:00Z')", [old.id]);
+    await household(old.id, joinerB.id);
+    expect(await dueOf(joinerB.id)).toBeNull();
+    expect(await listed()).not.toContain(joinerB.id);
+    await rows("delete from sync_devices where user_id = $1", [joinerB.id]);
+    expect(later(await dueOf(joinerB.id), 700)).toBe(true);
+  });
+
+  it("a refund that ends the payer's window", async () => {
+    const payer = await adult(900, 1); const joiner = await adult(900, 800);
+    const sub = await member(payer.id, ago(30), ahead(300));
+    await household(payer.id, joiner.id);
+    await rows("update billing_payments set refunded = true, refunded_at = now() where subscription_id = $1", [sub]);
+    expect(await rows("select 1 from kws_household_window($1)", [joiner.id])).toEqual([]);
+    expect(later(await dueOf(joiner.id), 700)).toBe(true);
+    expect(await listed()).not.toContain(joiner.id);
+  });
+
+  it("the payer's deletion", async () => {
+    const payer = await adult(900, 1); const joiner = await adult(900, 800);
+    await member(payer.id, ago(30), ahead(300));
+    await rows("update billing_subscriptions set status = 'canceled', ended_at = now() where user_id = $1", [payer.id]);
+    await household(payer.id, joiner.id);
+    await rows("update billing_intents set retired_at = now() where user_id = $1", [payer.id]);
+    await rows("select kwe_erase_account($1::uuid, $2, '[]'::jsonb)", [payer.subject, digest()]);
+    expect(await rows("select 1 from users where id = $1", [payer.id])).toEqual([]);
+    expect(later(await dueOf(joiner.id), 700)).toBe(true);
+    expect(await listed()).not.toContain(joiner.id);
+  });
+
+  it("a cover that expired long ago does not extend anything, and only a date is kept", async () => {
+    const payer = await adult(1500, 1); const joiner = await adult(1500, 1400);
+    await member(payer.id, ago(1300), ago(800));
+    await household(payer.id, joiner.id);
+    await rows("delete from sync_devices where user_id = $1", [joiner.id]);
+    expect(await listed()).toContain(joiner.id);
+    const cols = await rows<{ column_name: string }>("select column_name from information_schema.columns where table_name = 'kws_cover_seen' order by 1");
+    expect(cols.map(c => c.column_name)).toEqual(["cover_ends", "user_id"]);
+    for (const role of ["anon", "authenticated", "service_role"]) {
+      const [r] = await rows<{ ok: boolean }>("select has_table_privilege($1, 'kws_cover_seen', 'select') as ok", [role]);
+      expect(r.ok).toBe(false);
+    }
+  });
+});
+
+describe("the final erase check waits for events that would stop it", () => {
+  const connect = () => stack.connect();
+  const settle = () => new Promise(r => setTimeout(r, 300));
+
+  it("two paying co-members' billing updates at once never deadlock on each other's cover notes", async () => {
+    const a = await adult(900, 1); const b = await adult(900, 1); const j = await adult(900, 1);
+    const subA = await member(a.id, ago(30), ahead(300)); const subB = await member(b.id, ago(30), ahead(300));
+    await household(a.id, b.id, j.id);
+    const one = await connect(); const two = await connect();
+    try {
+      await one.query("begin"); await two.query("begin");
+      // As kws_apply_event does: each takes its own adult's rows FOR UPDATE, then changes the subscription.
+      await one.query("select 1 from billing_subscriptions where id = $1 for update", [subA]);
+      await one.query("select 1 from users where id = $1 for update", [a.id]);
+      await two.query("select 1 from billing_subscriptions where id = $1 for update", [subB]);
+      await two.query("select 1 from users where id = $1 for update", [b.id]);
+      const first = one.query("update billing_subscriptions set status_at = now() where id = $1", [subA]).then(() => one.query("commit"));
+      const second = two.query("update billing_subscriptions set status_at = now() where id = $1", [subB]).then(() => two.query("commit"));
+      await Promise.all([first, second]);
+      expect((await rows("select 1 from kws_cover_seen where user_id = any($1::uuid[])", [[a.id, b.id, j.id]])).length).toBe(3);
+    } finally { await one.end(); await two.end(); }
+    // The cover date is deleted with the account.
+    await rows("delete from sync_devices where user_id = $1", [j.id]);
+    await rows("delete from users where id = $1", [j.id]);
+    expect(await rows("select 1 from kws_cover_seen where user_id = $1", [j.id])).toHaveLength(0);
+  });
+
+  it("an erasure's billing change and a co-member's billing change at once: no lock upgrade, no deadlock", async () => {
+    const a = await adult(900, 1); const b = await adult(900, 1);
+    const subA = await member(a.id, ago(30), ahead(300)); const subB = await member(b.id, ago(30), ahead(300));
+    await household(a.id, b.id);
+    const erasing = await connect(); const billing = await connect();
+    try {
+      await erasing.query("begin"); await billing.query("begin");
+      // As kwe_erase_account does first: detach A's subscription (its cover trigger takes A's cover lock exclusively).
+      await erasing.query("update billing_subscriptions set status_at = now() where id = $1", [subA]);
+      const other = billing.query("update billing_subscriptions set status_at = now() where id = $1", [subB]);
+      await settle();
+      // Then the account deletion's own exclusive request: already held, so it never waits on B.
+      await erasing.query("select pg_advisory_xact_lock(kws_cover_lock_key($1))", [a.id]);
+      await erasing.query("commit");
+      await other; await billing.query("commit");
+    } finally { await erasing.end(); await billing.end(); }
+  });
+
+  it("deleting a joiner with no billing rows while the payer's billing changes: one lock order, no deadlock", async () => {
+    let payer = await adult(900, 1); let joiner = await adult(900, 1);
+    if (joiner.id < payer.id) [payer, joiner] = [joiner, payer]; // the joiner's id sorts after the payer's
+    const sub = await member(payer.id, ago(30), ahead(300));
+    await household(payer.id, joiner.id);
+    const deleting = await connect(); const billing = await connect();
+    try {
+      await billing.query("begin"); await deleting.query("begin");
+      const del = deleting.query("delete from users where id = $1", [joiner.id]).then(() => deleting.query("commit"));
+      const upd = billing.query("update billing_subscriptions set status_at = now() where id = $1", [sub]).then(() => billing.query("commit"));
+      await Promise.all([del, upd]);
+    } finally { await deleting.end(); await billing.end(); }
+    expect(await rows("select 1 from users where id = $1", [joiner.id])).toHaveLength(0);
+    expect(await rows("select 1 from kws_cover_seen where user_id = $1", [joiner.id])).toHaveLength(0);
+  });
+
+  it("deleting an account while another adult removes its browser (kwsync_rotate's lock order): no deadlock", async () => {
+    const payer = await adult(900, 1); const joiner = await adult(900, 1);
+    await member(payer.id, ago(30), ahead(300));
+    const hid = await household(payer.id, joiner.id);
+    const [{ id: device }] = await rows<{ id: string }>("select id from sync_devices where user_id = $1", [joiner.id]);
+    const rotating = await connect(); const deleting = await connect();
+    try {
+      // As kwsync_rotate: the household row first, then the browser row its DELETE locks before the cover trigger.
+      await rotating.query("begin");
+      await rotating.query("select 1 from sync_households where id = $1 for update", [hid]);
+      await rotating.query("select 1 from sync_devices where id = $1 for update", [device]);
+      await deleting.query("begin");
+      const del = deleting.query("delete from users where id = $1", [joiner.id]).then(() => deleting.query("commit"));
+      await settle();
+      // The rotation's delete now asks for the cover locks. Before the fix the account deletion already held them
+      // and waited on this browser row: a deadlock.
+      await rotating.query("delete from sync_devices where id = $1", [device]);
+      await rotating.query("commit");
+      await del;
+    } finally { await rotating.end(); await deleting.end(); }
+    expect(await rows("select 1 from users where id = $1", [joiner.id])).toHaveLength(0);
+    expect(await rows("select 1 from kws_cover_seen where user_id = $1", [joiner.id])).toHaveLength(0);
+  });
+
+  it("one statement removing two adults' browsers while a third adult's billing changes: no lock upgrade, no deadlock", async () => {
+    const people = [await adult(900, 1), await adult(900, 1), await adult(900, 1)].sort((x, y) => x.id < y.id ? -1 : 1);
+    const [b, c, a] = people; // ids: b < c < a
+    const subC = await member(c.id, ago(30), ahead(300));
+    const hid = await household(a.id, b.id, c.id);
+    const [devA] = await rows<{ id: string }>("select id from sync_devices where user_id = $1", [a.id]);
+    const [devB] = await rows<{ id: string }>("select id from sync_devices where user_id = $1", [b.id]);
+    const rotating = await connect(); const billing = await connect();
+    try {
+      await rotating.query("begin");
+      await rotating.query("select 1 from sync_households where id = $1 for update", [hid]);
+      await rotating.query("delete from sync_devices where id = $1", [devA.id]); // A removed first
+      await billing.query("begin");
+      const upd = billing.query("update billing_subscriptions set status_at = now() where id = $1", [subC]).then(() => billing.query("commit"));
+      await settle();
+      // Then B, in the same transaction (as kwsync_rotate's one DELETE does row by row). Before the fix this asked for
+      // B exclusively while the billing change held B shared and waited for this transaction: a deadlock.
+      await rotating.query("delete from sync_devices where id = $1", [devB.id]);
+      await rotating.query("commit");
+      await upd;
+    } finally { await rotating.end(); await billing.end(); }
+    expect(await rows("select 1 from sync_devices where household_id = $1", [hid])).toHaveLength(1);
+  });
+
+  it("a cover note in flight never leaves a row behind for an account deleted meanwhile", async () => {
+    const a = await adult(900, 1); const j = await adult(900, 1);
+    await member(a.id, ago(30), ahead(300));
+    const hid = await household(a.id, j.id);
+    const noter = await connect();
+    try {
+      await noter.query("begin");
+      await noter.query("select kws_note_cover_in($1)", [hid]); // holds the shared cover locks, row for j written
+      let done = false;
+      const deleting = stack.sql("delete from users where id = $1", [j.id]).finally(() => { done = true; });
+      await settle();
+      expect(done).toBe(false); // the deletion waits for the note
+      await noter.query("commit");
+      await deleting;
+      expect(await rows("select 1 from kws_cover_seen where user_id = $1", [j.id])).toHaveLength(0);
+    } finally { await noter.end(); }
+  });
+
+  it("a co-member's one-off payment made after the job's cutoff still stops the erasure", async () => {
+    const payer = await adult(1500, 1); const joiner = await adult(1500, 800);
+    await household(payer.id, joiner.id);
+    const cutoff = new Date(Date.now() - 120e3).toISOString();
+    expect((await rows<{ user_id: string }>("select * from kws_lapsed_members($1::timestamptz, 500)", [cutoff])).map(r => r.user_id)).toContain(joiner.id);
+    await rows(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id, paid_at, payment_id)
+      select id, auth_subject, 'system', 'price_madeup', 7900, now() - interval '30 seconds', now() - interval '30 seconds' + interval '1 year', $2,
+        now() - interval '30 seconds', $3 from users where id = $1`, [payer.id, id("cs_test"), id("pi")]);
+    await expect(stack.sql("select kws_erase_lapsed($1::uuid, $2, $3::timestamptz, '[]'::jsonb)", [joiner.subject, digest(), cutoff]))
+      .rejects.toThrow(/not_lapsed/);
+    expect(await rows("select 1 from users where id = $1", [joiner.id])).toHaveLength(1);
+  });
+
+  it("a one-off payment that lands while the erasure waits for its locks still stops it (clock time, not now())", async () => {
+    const payer = await adult(1500, 1); const joiner = await adult(1500, 800);
+    await household(payer.id, joiner.id);
+    expect(await listed()).toContain(joiner.id);
+    const paying = await connect();
+    try {
+      await paying.query("begin");
+      await paying.query("select 1 from users where id = $1 for update", [payer.id]); // as the payment webhook holds it
+      let done = false;
+      const attempt = erase(joiner.subject).then(() => "erased", (e: Error) => e.message).finally(() => { done = true; });
+      await settle();
+      expect(done).toBe(false); // the erasure started, and waits
+      // Paid after the erasure's transaction began (so after its now()), committed while it waits.
+      await paying.query(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id, paid_at, payment_id)
+        select id, auth_subject, 'system', 'price_madeup', 7900, clock_timestamp(), clock_timestamp() + interval '1 year', $2,
+          clock_timestamp(), $3 from users where id = $1`, [payer.id, id("cs_test"), id("pi")]);
+      await paying.query("commit");
+      expect(await attempt).toMatch(/not_lapsed/);
+      expect(await rows("select 1 from users where id = $1", [joiner.id])).toHaveLength(1);
+    } finally { await paying.end(); }
+  });
+
+  it("a former payer's self-service deletion while a co-member leaves: households first, no deadlock", async () => {
+    const payer = await adult(900, 1); const other = await adult(900, 1);
+    await member(payer.id, ago(400), ago(30));
+    await rows("update billing_subscriptions set status = 'canceled', ended_at = now() - interval '30 days' where user_id = $1", [payer.id]);
+    await rows("update billing_intents set retired_at = now() where user_id = $1", [payer.id]);
+    const hid = await household(payer.id, other.id);
+    const leaving = await connect(); const deleting = await connect();
+    try {
+      // As kws_leave_households: the household row first, then (on delete) the browsers' cover notes.
+      await leaving.query("begin");
+      await leaving.query("select 1 from sync_households where id = $1 for update", [hid]);
+      await deleting.query("begin");
+      const del = deleting.query("select kwe_erase_account($1::uuid, $2, '[]'::jsonb)", [payer.subject, digest()])
+        .then(() => deleting.query("commit"));
+      await settle();
+      // Before the fix the deletion had already detached the subscription (taking the cover locks) and waited for
+      // the household here, while this delete's cover note waited for those locks: a deadlock.
+      await leaving.query("delete from sync_devices where household_id = $1 and user_id = $2", [hid, other.id]);
+      await leaving.query("commit");
+      await del;
+    } finally { await leaving.end(); await deleting.end(); }
+    expect(await rows("select 1 from users where id = $1", [payer.id])).toHaveLength(0);
+    expect(await rows("select 1 from sync_devices where user_id = $1", [other.id])).toHaveLength(0);
+  });
+
+  it("a co-member's first subscription checkout binding while the erasure waits: users before the checkout, no deadlock", async () => {
+    const payer = await adult(1500, 1); const joiner = await adult(1500, 800);
+    await household(payer.id, joiner.id);
+    const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
+      period_start, period_end, session_id) select id, auth_subject, 'system', 'price_madeup', 7900, now(), now() + interval '1 year', $2
+      from users where id = $1 returning id`, [payer.id, id("cs_test")]);
+    const holding = await connect(); const binding = await connect();
+    try {
+      await holding.query("begin");
+      await holding.query("select 1 from users where id = $1 for update", [payer.id]); // a webhook holds the payer for a moment
+      const erasure = erase(joiner.subject).then(() => "erased", (e: Error) => e.message);
+      await settle(); // the erasure took the subscriptions and waits for the payer's users row
+      await binding.query("begin");
+      const bound = binding.query("select kws_bind_subscription($1::uuid, $2, 'founding', now(), now() + interval '1 year', now())",
+        [intent.id, id("sub")]).then(() => binding.query("commit")).then(() => "bound", (e: Error) => e.message);
+      await settle();
+      // Before the fix the binder held the checkout and waited for the payer's row, which the erasure got next while
+      // it waited for that checkout: PostgreSQL aborted one of them (a paid membership left unrecorded).
+      await holding.query("commit");
+      const [erased, bind] = await Promise.all([erasure, bound]);
+      expect(bind).toBe("bound");
+      expect(erased).not.toMatch(/deadlock/);
+    } finally { await holding.end(); await binding.end(); }
+  });
+
+  it("a sign-in in flight: erasure waits, then sees it and refuses", async () => {
+    const idle = await adult(900, 760);
+    expect(await listed()).toContain(idle.id);
+    const other = await connect();
+    try {
+      await other.query("begin");
+      await other.query("update auth.users set last_sign_in_at = now() where id = $1", [idle.subject]);
+      let done = false;
+      const attempt = erase(idle.subject).then(() => "erased", (e: Error) => e.message).finally(() => { done = true; });
+      await settle();
+      expect(done).toBe(false);
+      await other.query("commit");
+      expect(await attempt).toMatch(/not_lapsed/);
+      expect(await rows("select 1 from users where id = $1", [idle.id])).toHaveLength(1);
+    } finally { await other.end(); }
+  });
+
+  it("a co-member's renewal in flight: erasure waits, then sees the new cover and refuses", async () => {
+    const payer = await adult(1500, 1); const joiner = await adult(1500, 800);
+    const sub = await member(payer.id, ago(1300), ago(760));
+    await household(payer.id, joiner.id);
+    expect(await listed()).toContain(joiner.id);
+    const other = await connect();
+    try {
+      await other.query("begin");
+      await other.query("select 1 from billing_subscriptions where id = $1 for update", [sub]);
+      await other.query("select 1 from users where id = $1 for update", [payer.id]);
+      await other.query(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
+        values ($1, $2, $3, 9900, 'GBP', true, now(), $4)`, [id("in"), sub, id("pi"), ahead(365)]);
+      let done = false;
+      const attempt = erase(joiner.subject).then(() => "erased", (e: Error) => e.message).finally(() => { done = true; });
+      await settle();
+      expect(done).toBe(false);
+      await other.query("commit");
+      expect(await attempt).toMatch(/not_lapsed/);
+      expect(await rows("select 1 from users where id = $1", [joiner.id])).toHaveLength(1);
+    } finally { await other.end(); }
+  });
+
+  it("an approval into a paying household in flight: erasure waits, then refuses", async () => {
+    const payer = await adult(900, 1); const idle = await adult(900, 760);
+    await member(payer.id, ago(30), ahead(300));
+    const hid = await household(payer.id);
+    await rows(`insert into sync_devices(household_id, user_id, public_key, status, wrapped_key, key_epoch)
+      values ($1, $2, $3, 'pending', null, null)`, [hid, idle.id, b64(91)]);
+    expect(await listed()).toContain(idle.id);
+    const other = await connect();
+    try {
+      await other.query("begin");
+      await other.query(`update sync_devices set status = 'active', wrapped_key = '{"v":1}'::jsonb, key_epoch = 1 where user_id = $1`, [idle.id]);
+      let done = false;
+      const attempt = erase(idle.subject).then(() => "erased", (e: Error) => e.message).finally(() => { done = true; });
+      await settle();
+      expect(done).toBe(false);
+      await other.query("commit");
+      expect(await attempt).toMatch(/not_lapsed/);
+    } finally { await other.end(); }
+  });
+});
+
+describe("leaving every shared household from the account page", () => {
+  it("removes every browser of the adult in every household, and only then reports how many it left", async () => {
+    const a = await adult(10, 1); const b = await adult(10, 1); const c = await adult(10, 1);
+    const one = await household(a.id, b.id); const two = await household(a.id, c.id);
+    await rows(`insert into sync_devices(household_id, user_id, public_key, status, wrapped_key, key_epoch)
+      values ($1, $2, $3, 'active', '{"v":1}'::jsonb, 1)`, [one, a.id, b64(91)]);
+    expect((await rows<{ n: number }>("select (kws_household_browsers($1)->>'browsers')::int as n", [a.id]))[0].n).toBe(3);
+    expect((await rows<{ n: number }>("select (kws_leave_households($1)->>'left')::int as n", [a.id]))[0].n).toBe(2);
+    expect((await rows<{ n: number }>("select (kws_household_browsers($1)->>'browsers')::int as n", [a.id]))[0].n).toBe(0);
+    expect((await rows("select 1 from sync_devices where household_id = any($1::uuid[]) and user_id <> $2", [[one, two], a.id])).length).toBe(2);
+    expect((await rows<{ n: number }>("select (kws_leave_households($1)->>'left')::int as n", [a.id]))[0].n).toBe(0);
+  });
+});

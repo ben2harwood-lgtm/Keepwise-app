@@ -50,7 +50,7 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>8. Your answers and progress.</h2>
-              <p>The answers you give, your plan and your progress in the library are kept in your browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone, so print or download your plan if you want to keep it.{syncLive() && " The exception is the household plan if you choose to share it with other adults in your household: it is locked on your device and shared through our servers, as our privacy notice explains."}</p>
+              <p>The answers you give, your plan and your progress in the library are kept in your browser on the device you used, not on our servers{syncLive() ? ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on" : ""}. {syncLive() ? "Otherwise they" : "They"} do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone, so print or download your plan if you want to keep it.</p>
             </section>
             <section>
               <h2>9. What {brand.name} is not.</h2>
