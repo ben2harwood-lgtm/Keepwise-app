@@ -62,6 +62,9 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
 | `claude/exception-first-1` | Teams 6, 8 and 11 | Astra | 2 | Draft only. Put the image exception first in the academy, first hour and cyberbullying advice. Ben must review the wording before merge. |
+| `claude/first-phone-date-permission-1` | Team 8 Content / Team 3 Household | Astra | 2 | Share the first-phone re-check date and make app agreements opt-in and age-aware |
+| `claude/cancel-acknowledgement` | Team 2, notices | Astra | 2 | Email acknowledgements for cancellation, immediate ending and refunds through the notices job |
+| `claude/first-phone-check-promise-1` | Team 8 Content | Astra | 1 | Show what each free first-phone step can confirm and where there is no check |
 | `claude/first-phone-progress-key-1` | Team 8 Content / Team 3 Household | Astra | 2 | Separate first-phone ticks by child and platform, with migration and backup recovery |
 | `claude/project-thread-4d1yly` | Team 13 Store apps | Claude (Opus, cloud) | 2 | iPhone and Android apps: Capacitor shell, share-to-check, reminders, offline emergency page, CI builds |
 | this PR | Coordination | Claude | 1 | Point this file at the new repo |

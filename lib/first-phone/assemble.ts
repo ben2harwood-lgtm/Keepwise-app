@@ -14,7 +14,7 @@ import {
 } from "./choices";
 import type { AppFact, NotSaid, Pairing, SourceLink, Step } from "./facts";
 
-/** What a visitor may see of a step: its title, what it is for and the time. */
+/** Visitors see the question a check can answer, but not the instructions for running it. */
 export type PublicStep = Omit<Step, "how" | "limit" | "check" | "help">;
 
 export interface FactSet<S extends PublicStep = Step> {
@@ -26,6 +26,7 @@ export interface FactSet<S extends PublicStep = Step> {
 export interface PlanAppLine {
   id: AppId;
   name: string;
+  minAge: number | null;
   /** Facts only: the maker's stated rule, then the age band chosen. Never a verdict. */
   line: string;
   conditions: string[];
@@ -123,6 +124,7 @@ export function assemblePlan<S extends PublicStep>(
     return {
       id,
       name: app.name,
+      minAge: app.minAge,
       line: `${app.ageLine} Your age band is ${AGE_BAND_LABELS[choices.ageBand]}.`,
       conditions: app.conditions,
       parentPages: app.parentPages,
