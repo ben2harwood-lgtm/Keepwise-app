@@ -3,21 +3,47 @@ import { renderToStaticMarkup } from "react-dom/server";
 import HomePage from "../app/page";
 import WhatYouGetPage from "../app/what-you-get/page";
 import HowItWorksPage from "../app/how-it-works/page";
+import * as product from "../components/marketing/product";
 
-afterEach(() => { vi.unstubAllEnvs(); });
+afterEach(() => { vi.unstubAllEnvs(); vi.restoreAllMocks(); });
 
-const pages = () => [HomePage(), WhatYouGetPage(), HowItWorksPage()].map((p) => renderToStaticMarkup(p));
+const detailPages = () => [WhatYouGetPage(), HowItWorksPage()].map((p) => renderToStaticMarkup(p));
 
-/** Team 7: unbuilt features are labelled on every public build; Ben's preview build shows the full product unlabelled. */
 describe("feature status labels", () => {
-  it("label unbuilt features on public builds", () => {
-    vi.stubEnv("KEEPWISE_PREVIEW", "");
-    for (const html of pages()) expect(html).toMatch(/>Planned<|Course planned for February/);
+  it.each(["", "1"])("omits future features from home even without labels (preview %s)", (preview) => {
+    vi.stubEnv("KEEPWISE_PREVIEW", preview);
+    const html = renderToStaticMarkup(HomePage());
+    expect(html).not.toMatch(/planned|February/i);
+    expect(html).not.toContain("Check a message");
+    expect(html).not.toContain("AI, Fakes and What to Trust");
+    expect(html).not.toContain("kw-home-pillars");
+    expect(html).not.toContain("kw-mk-moments");
   });
 
-  it("show no status labels on the preview build", () => {
+  it("never fills spare places in the home offer with future features", () => {
     vi.stubEnv("KEEPWISE_PREVIEW", "1");
-    for (const html of pages()) {
+    vi.spyOn(product, "FEATURES", "get").mockReturnValue([
+      { name: "Current tool", what: "Current", pillar: "spot", access: "free", status: "now" },
+      { name: "Future tool", what: "Later", pillar: "spot", access: "free", status: "planned" },
+      { name: "Future course", what: "Later", pillar: "grow", access: "member", status: "planned" },
+    ]);
+    const html = renderToStaticMarkup(HomePage());
+    expect(html).toContain("Current tool");
+    expect(html).not.toContain("Future tool");
+    expect(html).not.toContain("Future course");
+  });
+
+  it("labels unbuilt features on both public detail pages", () => {
+    vi.stubEnv("KEEPWISE_PREVIEW", "");
+    for (const html of detailPages()) {
+      expect(html).toContain(">Planned<");
+      expect(html).toContain("Course planned for February");
+    }
+  });
+
+  it("shows no status labels on the preview build", () => {
+    vi.stubEnv("KEEPWISE_PREVIEW", "1");
+    for (const html of [renderToStaticMarkup(HomePage()), ...detailPages()]) {
       expect(html).not.toContain(">Planned<");
       expect(html).not.toContain("Course planned for February");
       expect(html).not.toContain("Available now");
