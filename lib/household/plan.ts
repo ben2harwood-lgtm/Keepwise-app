@@ -8,7 +8,7 @@
  */
 import type { ProgrammeId } from "../programmes/catalogue";
 import { getCorrections, type Correction } from "../trust/corrections";
-import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, type AccountId } from "./catalogue";
+import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, isMobile, type AccountId } from "./catalogue";
 import { addDays, doneMarks, isActionKey, isViewer, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
 export type Pillar = "spot" | "setup" | "grow";
@@ -37,6 +37,8 @@ export interface Action {
 export type Status = "open" | "later" | "done" | "recheck" | "updated";
 export interface PlannedAction extends Action {
   status: Status; doneOn?: string; reviewOn?: string; laterUntil?: string;
+  /** Only present when a replacement phone invalidates this check. */
+  swapped?: string;
   /** The adult who took it on, if anyone has. */
   owner?: PersonId;
   /** The guide this action links to was corrected or withdrawn after it was done (public correction log, KW166). */
@@ -72,6 +74,8 @@ const ACCOUNT_STEPS: Record<Exclude<AccountId, "none" | "unsure">, string[]> = {
     "Remove any that are out of date.",
   ],
 };
+
+const PRACTICE_TITLE = "We practised the callback together";
 
 function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | null): Action[] {
   const label = personPhrase(map, person, viewer);
@@ -124,7 +128,16 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
   });
 
   if (person.role === "older") {
-    if (person.devices.some((d) => d === "landline" || d === "basic-phone" || PHONES.includes(d))) actions.push({
+    actions.push({
+      key: `practised:${person.id}`, v: 1, pillar: "spot", people, weight: 75, review: 180, minutes: 2,
+      title: PRACTICE_TITLE,
+      why: "Trying a made-up call together makes it easier to pause when a real one comes.",
+      steps: [
+        "Take turns playing a fictional caller who says, “It’s Sam. I’ve lost my phone. Can you send money now?”",
+        "Practise hanging up. Call back using a number you already know.",
+      ],
+    });
+    if (person.devices.some((d) => d === "landline" || isMobile(d))) actions.push({
       key: `calls:${person.id}`, programme: "relative-online", v: 1, pillar: "spot", people, weight: 76, review: 180, minutes: 15,
       title: you ? "Get ready for calls that claim to be family" : `Talk ${label} through calls that claim to be family`,
       why: "A voice can now be copied from a short clip. A family code word and a callback make a copied voice easy to check.",
@@ -186,7 +199,8 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
       link: { href: "/library/first-phone", label: "Open the set-up walkthrough" },
     });
     const tablet = person.devices.find((d) => d === "ipad" || d === "android-tablet");
-    if (tablet && !person.devices.some((d) => PHONES.includes(d))) actions.push({
+    // A phone must not hide a tablet check or prune its mark on the next save.
+    if (tablet) actions.push({
       key: `tablet:${person.id}`, programme: "new-device", v: 1, pillar: "setup", people, weight: 56, review: 180, minutes: 20,
       title: `Check the ${DEVICES[tablet]} settings with ${label}`,
       why: "A tablet uses the same family controls as a phone.",
@@ -292,6 +306,7 @@ export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<st
     account: `Note which account ${whose} devices sign in with`,
     recovery: `Check how ${who} would get back into ${you ? "your" : "their"} main account`,
     bank: you ? "Set your bank-call rule" : `Agree the bank-call rule with ${who}`,
+    practised: PRACTICE_TITLE,
     calls: you ? "Get ready for calls that claim to be family" : `Talk ${who} through calls that claim to be family`,
     firsthour: you ? "Keep the first-hour steps to hand" : `Leave the first-hour steps with ${who}`,
     pact: `Make the Family AI and Trust Pact with ${who}`,
@@ -346,8 +361,12 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
     if (done) {
       const reviewOn = addDays(done.day, action.review);
       const fix = correctionFor(action, done.day);
-      const status: Status = done.v < action.v || fix ? "updated" : reviewOn <= today ? "recheck" : "done";
-      const why = note(fix) ?? withdrawn;
+      const [kind, id] = action.key.split(":");
+      const swapped = ["phone", "tablet", "console", "app", "schooldev", "downtime", "bedtime"].includes(kind)
+        ? map.people.find(p => p.id === id)?.swapped : undefined;
+      const newPhone = swapped && done.day < swapped ? swapped : undefined;
+      const status: Status = done.v < action.v || fix || newPhone ? "updated" : reviewOn <= today ? "recheck" : "done";
+      const why = { ...(note(fix) ?? withdrawn), ...(newPhone && { swapped: newPhone }) };
       // "Not this week" on a recheck sets it aside without losing when it was last done.
       if (status !== "done" && deferred) return { ...action, status: "later", doneOn: done.day, reviewOn, laterUntil: deferred, ...why };
       return { ...action, status, doneOn: done.day, reviewOn, ...why };

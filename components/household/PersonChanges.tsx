@@ -1,0 +1,75 @@
+"use client";
+import React, { useState } from "react";
+import {
+  AGE_BANDS, AGE_BAND_LABELS, APPS, APP_LABELS, DEVICES, PHONE_CHOICES, isMobile, keys,
+  type AgeBand, type AppKey, type DeviceId, type Mobile, type NewPhone,
+} from "../../lib/household/catalogue";
+import {
+  addPerson, nextPersonId, replacePhone, toggleIn, updatePerson,
+  type HouseholdMap, type Person,
+} from "../../lib/household/state";
+import { Chips } from "./parts";
+import styles from "./household.module.css";
+
+type Props = { map: HouseholdMap; today: string; save: (map: HouseholdMap) => boolean; close: () => void };
+
+/** Keep the choices local until an age band is chosen and the adult adds this child. */
+export function AddChild({ map, today, save, close }: Props) {
+  const [age, setAge] = useState<AgeBand | "">("");
+  const [devices, setDevices] = useState<DeviceId[]>([]);
+  const [apps, setApps] = useState<AppKey[]>([]);
+  function add() {
+    const id = nextPersonId(map);
+    if (age && id && save(updatePerson(addPerson(map, "child", today, age), id, { devices, apps }))) close();
+  }
+  return <fieldset className={`${styles.fieldset} ${styles.noPrint}`}>
+    <legend>Start a separate plan for this child</legend>
+    <label className={styles.field}>Age band
+      <select className={styles.select} value={age} onChange={e => setAge(e.target.value as AgeBand)}>
+        <option value="" disabled>Not answered yet</option>
+        {AGE_BANDS.map(b => <option key={b} value={b}>{AGE_BAND_LABELS[b]}</option>)}
+      </select>
+    </label>
+    <Chips label="Devices" options={keys(DEVICES)} labels={DEVICES} selected={devices} onToggle={d => setDevices(toggleIn(devices, d))} />
+    <Chips label="Apps and games" options={keys(APPS)} labels={APP_LABELS} selected={apps} onToggle={a => setApps(toggleIn(apps, a))} />
+    <div className={styles.row}>
+      <button type="button" className={`button button-primary ${styles.button}`} disabled={!age || !nextPersonId(map)} onClick={add}>Add this child</button>
+      <button type="button" className={`button button-secondary ${styles.button}`} onClick={close}>Cancel</button>
+    </div>
+  </fieldset>;
+}
+
+export function PhoneChange({ map, person, today, save }: Omit<Props, "close"> & { person: Person }) {
+  const [open, setOpen] = useState(false);
+  const [different, setDifferent] = useState(false);
+  const phones = person.devices.filter(isMobile);
+  const [old, setOld] = useState<Mobile>();
+  const previous = old && phones.includes(old) ? old : phones[0];
+  const close = () => { setOpen(false); setDifferent(false); setOld(undefined); };
+  function replace(phone: NewPhone) {
+    if (save(replacePhone(map, person.id, phone, today, previous))) close();
+  }
+  return <div className={styles.noPrint}>
+    <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={open}
+      onClick={() => open ? close() : setOpen(true)}>Got a new phone?</button>
+    {open && <fieldset className={styles.fieldset}>
+      <legend>Who is the phone for?</legend>
+      <div className={styles.row}>
+        <label><input type="radio" name={`phone-${person.id}`} checked={!different} onChange={() => setDifferent(false)} /> Same person, new phone</label>
+        <label><input type="radio" name={`phone-${person.id}`} checked={different} disabled={!nextPersonId(map)} onChange={() => setDifferent(true)} /> Someone different</label>
+      </div>
+      {different ? <AddChild map={map} today={today} save={save} close={close} /> : <>
+        {phones.length > 1 && <label className={styles.field}>Phone to replace
+          <select className={styles.select} value={previous} onChange={e => setOld(e.target.value as Mobile)}>
+            {phones.map(d => <option key={d} value={d}>{DEVICES[d]}</option>)}
+          </select>
+        </label>}
+        <p>Choose the new phone. We’ll keep your agreements and bring back any settings to check.</p>
+        <div className={styles.row}>
+          {PHONE_CHOICES.map(d => <button key={d} type="button" className={`button button-secondary ${styles.button}`}
+            onClick={() => replace(d)}>{DEVICES[d]}</button>)}
+        </div>
+      </>}
+    </fieldset>}
+  </div>;
+}

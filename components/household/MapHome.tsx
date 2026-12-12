@@ -7,9 +7,11 @@ import {
 } from "../../lib/household/catalogue";
 import { allActions, buildPlan, type PlannedAction } from "../../lib/household/plan";
 import {
-  addDays, addPerson, confirmBand, markDone, nextPersonId, owners, removePerson, setLater, setOwner, toggleIn,
+  addDays, addPerson, confirmBand, nextPersonId, owners, removePerson, setLater, setOwner, toggleIn,
   undoDone, updatePerson, type HouseholdMap, type Link, type Person,
 } from "../../lib/household/state";
+import { ActionState, CompleteButton, withdrawn } from "./ActionState";
+import { AddChild, PhoneChange } from "./PersonChanges";
 import { CheckIn } from "./CheckIn";
 import { RelativeView } from "./RelativeView";
 import { usePageFlags, useViewer } from "./viewer";
@@ -26,6 +28,7 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
   // Clearing here also stops sharing (or leaves the household) on this browser.
   const enrolled = shared || pausedHere || clearedHere;
   const plan = buildPlan(map, today, allActions(map, viewer));
+  const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<Person["id"] | null>(null);
   const [firstDone, setFirstDone] = useState(false);
   const [clearing, setClearing] = useState(false);
@@ -45,7 +48,8 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
   };
   const olderPeople = map.people.filter((p) => p.role === "older");
   const showing = relative && olderPeople.find((p) => p.id === relative);
-  if (showing) return <RelativeView map={map} person={showing} onClose={() => {
+  if (showing) return <RelativeView map={map} person={showing} today={today} save={save}
+    practice={plan.actions.find(a => a.key === `practised:${showing.id}`)!} onClose={() => {
     setRelative(null);
     requestAnimationFrame(() => document.getElementById("relative-views")?.scrollIntoView());
   }} />;
@@ -57,7 +61,7 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
         <li><strong>{map.people.length}</strong> {map.people.length === 1 ? "person" : "people"}</li>
         <li><strong>{devices}</strong> {devices === 1 ? "device" : "devices"}</li>
         <li><strong>{ai}</strong> AI {ai === 1 ? "tool" : "tools"}</li>
-        <li><strong>{plan.done}/{plan.total}</strong> actions done</li>
+        <li><strong>{plan.done} of {plan.total}</strong> done</li>
       </ul>
       <p className={styles.small} style={{ marginBottom: 0 }}>{clearedHere
         ? <>Sharing is paused on this browser because the plan was being cleared here. Nothing is sent. <NextLink href="/library/household/sharing">Finish on the Sharing page</NextLink></>
@@ -96,17 +100,22 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
     <section aria-labelledby="the-map">
       <h2 id="the-map" className={styles.h2}>The map</h2>
       <ul className={styles.map}>
-        {map.people.map((person) => <li key={person.id} className={`${styles.glass} ${styles.person}`}>
+        {map.people.map((person) => <li key={person.k ?? person.id} className={`${styles.glass} ${styles.person}`}>
           <PersonCard map={map} person={person} open={openFor(person.id)} editing={editing === person.id}
             onEdit={() => setEditing(editing === person.id ? null : person.id)} save={save} today={today} />
         </li>)}
       </ul>
       <div className={`${styles.actions} ${styles.noPrint}`}>
         {(["adult", "child", "older"] as const).map((role) => <button key={role} type="button" className={`button button-secondary ${styles.button}`}
-          disabled={!nextPersonId(map)} onClick={() => { const next = addPerson(map, role, today); if (save(next)) setEditing(next.people[next.people.length - 1].id); }}>
+          disabled={!nextPersonId(map) || adding} onClick={() => {
+            if (role === "child") { setEditing(null); setAdding(true); return; }
+            const next = addPerson(map, role, today);
+            if (save(next)) setEditing(next.people[next.people.length - 1].id);
+          }}>
           {role === "adult" ? "Add an adult" : role === "child" ? "Add a child" : "Add an older relative"}
         </button>)}
       </div>
+      {adding && <AddChild map={map} today={today} save={save} close={() => setAdding(false)} />}
       <div className={styles.glass} style={{ marginTop: "var(--kw-space-4)" }}>
         <Chips label="Shared at home" options={keys(SHARED)} labels={SHARED} selected={map.shared}
           onToggle={(s) => save({ ...map, shared: toggleIn(map.shared, s) })} />
@@ -117,8 +126,8 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
       <h2 id="unlocks" className={styles.h2}>Which account unlocks which</h2>
       <p className={styles.muted}>Each person’s main account opens their email, photos and backups. This is who can get them back in.</p>
       <ul className={styles.list}>{map.people.map((person) => <li key={person.id}>
-        <span>{label(person)}: {person.account === "unsure" ? "main account not noted yet" : ACCOUNTS[person.account]}</span>
-        <span className={styles.muted}>{person.account === "none" || person.account === "unsure" ? "" : recoveryWords(map, person.recovery, label)}</span>
+        <span>{label(person)}: {ACCOUNTS[person.account]}</span>
+        <span className={styles.muted}>{person.account === "none" ? "" : recoveryWords(map, person.recovery, label)}</span>
       </li>)}</ul>
     </section>
 
@@ -160,16 +169,16 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
 
 function recoveryWords(map: HouseholdMap, link: Link, label: (p: Person) => string): string {
   if (link === "self") return "Gets back in with their own phone or email";
-  if (link === "unsure" || link === "outside") return "Recovery not checked yet";
+  if (link === "unsure" || link === "outside") return "Recovery: Not answered yet";
   const helper = map.people.find((p) => p.id === link);
-  return helper ? `Gets back in through ${label(helper)}` : "Recovery not checked yet";
+  return helper ? `Gets back in through ${label(helper)}` : "Recovery: Not answered yet";
 }
 
 function linkOptions(map: HouseholdMap, person: Person, field: "recovery" | "checksWith", { label, me }: ReturnType<typeof useViewer>): [Link, string][] {
   const others = map.people.filter((p) => p.id !== person.id).map((p) => [p.id, label(p)] as [Link, string]);
   return field === "recovery"
-    ? [["unsure", "Not checked yet"], ["self", me(person) ? "My own phone or email" : "Their own phone or email"], ...others]
-    : [["unsure", "Not decided yet"], ...others, ["outside", "Someone outside the household"]];
+    ? [["unsure", "Not answered yet"], ["self", me(person) ? "My own phone or email" : "Their own phone or email"], ...others]
+    : [["unsure", "Not answered yet"], ...others, ["outside", "Someone outside the household"]];
 }
 
 function AnswerSelect({ map, person, field, save }: { map: HouseholdMap; person: Person; field: "recovery" | "checksWith" | "account"; save: Apply }) {
@@ -183,22 +192,6 @@ function AnswerSelect({ map, person, field, save }: { map: HouseholdMap; person:
   </label>;
 }
 
-function CorrectionNote({ action, inline }: { action: PlannedAction; inline?: boolean }) {
-  const { corrections } = usePageFlags();
-  const c = action.correction;
-  if (!c) return null;
-  const since = action.status === "updated" || (action.doneOn !== undefined && action.doneOn < c.fixedOn);
-  const Tag = inline ? "span" : "p";
-  return <Tag style={{ margin: 0, display: "block" }}>
-    <strong>{c.action === "withdrawn"
-      ? since ? "Since you did this, we withdrew the guide" : "We withdrew the guide for this"
-      : "Since you did this, we corrected the guide"}</strong> ({formatDay(c.fixedOn)}): {c.what}
-    {c.action === "withdrawn" && " Don’t follow the old guide."}
-    {corrections && <>{" "}<NextLink href="/trust/corrections">See every correction<span className="visually-hidden"> (to {action.title})</span></NextLink></>}
-  </Tag>;
-}
-const withdrawn = (action: PlannedAction) => action.correction?.action === "withdrawn";
-
 function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: PlannedAction; today: string; save: Apply }) {
   const person = action.answer && map.people.find((p) => p.id === action.answer!.person);
   return <article className={styles.task}>
@@ -207,11 +200,11 @@ function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: P
       <span className={styles.small}>
         {action.status === "recheck" && <span className={`${styles.tag} ${styles.tagDue}`}>Time to look again</span>}
         {action.correction ? <span className={`${styles.tag} ${styles.tagDue}`}>{withdrawn(action) ? "Guide withdrawn" : "Guide corrected"}</span>
-          : action.status === "updated" && <span className={`${styles.tag} ${styles.tagDue}`}>Guidance updated</span>}{" "}
+          : action.status === "updated" && !action.swapped && <span className={`${styles.tag} ${styles.tagDue}`}>Guidance updated</span>}{" "}
         About {action.minutes} min
       </span>
     </div>
-    <CorrectionNote action={action} />
+    <ActionState map={map} action={action} today={today} />
     <p style={{ margin: 0 }}>{action.why}</p>
     {!withdrawn(action) && <ol className={styles.steps}>{action.steps.map((s) => <li key={s}>{s}</li>)}</ol>}
     {action.link && !withdrawn(action) && <p style={{ margin: 0 }}><a href={action.link.href}>{action.link.label}</a></p>}
@@ -221,7 +214,7 @@ function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: P
     <div className={`${styles.row} ${styles.noPrint}`}>
       {owners(map).length > 0 && <OwnerSelect map={map} action={action} today={today} save={save} />}
       {person ? <AnswerSelect map={map} person={person} field={action.answer!.field} save={save} />
-        : !withdrawn(action) && <button type="button" className={`button button-primary ${styles.button}`} onClick={() => save(markDone(map, action.key, action.v, today))}>Mark done</button>}
+        : <CompleteButton map={map} action={action} today={today} save={save} />}
       <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(setLater(map, action.key, addDays(today, 7), today))}>Not this week</button>
     </div>
   </article>;
@@ -244,31 +237,31 @@ function ownerWords(map: HouseholdMap, a: PlannedAction, { label, me }: ReturnTy
   return me(owner) ? " · you’re doing this" : ` · ${label(owner)} is doing this`;
 }
 
-function PlanList({ title, items, map, today, save, open }: { title: string; items: PlannedAction[]; map: HouseholdMap; today: string; save: Save; open?: boolean }) {
+function PlanList({ title, items, map, today, save }: { title: string; items: PlannedAction[]; map: HouseholdMap; today: string; save: Save }) {
+  const [open, setOpen] = useState(false);
   const viewing = useViewer(map);
   if (!items.length) return null;
-  return <details className={styles.glass} open={open} style={{ marginTop: "var(--kw-space-3)" }}>
-    <summary><strong>{title}</strong> ({items.length})</summary>
-    <ul className={styles.list}>{items.map((a) => <li key={a.key}>
+  return <div className={styles.glass} style={{ marginTop: "var(--kw-space-3)" }}>
+    <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={open} onClick={() => setOpen(!open)}>
+      <strong>{title}</strong> ({items.length})
+    </button>
+    <ul className={`${styles.list} ${open ? "" : styles.collapsed}`}>{items.map((a) => <li key={a.key}>
       <span>{a.link && !withdrawn(a) ? <a href={a.link.href}>{a.title}</a> : a.title}{" "}
         <span className={styles.muted}>
           {a.status === "done" && `· marked done on ${formatDay(a.doneOn!)}, look again ${formatDay(a.reviewOn!)}`}
           {a.status === "later" && `· back on ${formatDay(a.laterUntil!)}`}
-          {a.status === "recheck" && "· time to look again"}
-          {a.status === "updated" && !a.correction && "· guidance updated since you did it"}
           {a.answer && a.status === "open" && "· answer it on the map"}
           {ownerWords(map, a, viewing)}
         </span>
-        {a.correction && <CorrectionNote action={a} inline />}
+        <ActionState map={map} action={a} today={today} />
       </span>
       <span className={styles.noPrint}>
         {a.status === "done" && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(undoDone(map, a.key))}>Undo</button>}
         {a.status === "later" && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(setLater(map, a.key, null))}>Bring back</button>}
-        {(a.status === "open" || a.status === "recheck" || a.status === "updated") && !a.answer && !withdrawn(a) &&
-          <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(markDone(map, a.key, a.v, today))}>Mark done</button>}
+        {a.status !== "later" && <CompleteButton map={map} action={a} today={today} save={save} secondary />}
       </span>
     </li>)}</ul>
-  </details>;
+  </div>;
 }
 
 function PersonCard({ map, person, open, editing, onEdit, save, today }: {
@@ -277,7 +270,7 @@ function PersonCard({ map, person, open, editing, onEdit, save, today }: {
   const viewing = useViewer(map);
   const label = viewing.label(person);
   const set = (change: Partial<Person>) => save(updatePerson(map, person.id, change));
-  const checks = person.checksWith === "unsure" ? "Not decided yet" : person.checksWith === "outside" ? "Someone outside the household"
+  const checks = person.checksWith === "unsure" ? "Not answered yet" : person.checksWith === "outside" ? "Someone outside the household"
     : viewing.label(map.people.find((p) => p.id === person.checksWith)!);
   const bandDue = person.role === "child" && person.bandOn && addDays(person.bandOn, 365) <= today;
   return <>
@@ -291,8 +284,9 @@ function PersonCard({ map, person, open, editing, onEdit, save, today }: {
     {!editing ? <>
       <Tags items={person.devices.map((d) => DEVICES[d])} apps={person.apps.map((a) => APPS[a].label)} ai={person.ai.map((t) => AI_TOOLS[t])} />
       <p className={styles.line}>Main account: {ACCOUNTS[person.account]}</p>
-      {person.account !== "none" && person.account !== "unsure" && <p className={styles.line}>{recoveryWords(map, person.recovery, viewing.label)}</p>}
+      {person.account !== "none" && <p className={styles.line}>{recoveryWords(map, person.recovery, viewing.label)}</p>}
       <p className={styles.line}>Checks with: {checks}</p>
+      <PhoneChange map={map} person={person} today={today} save={save} />
       {bandDue && <div className={styles.row}>
         <span className={`${styles.tag} ${styles.tagDue}`}>Still age {AGE_BAND_LABELS[person.ageBand!]}?</span>
         <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(confirmBand(map, person.id, today))}>Yes, still right</button>
@@ -328,7 +322,7 @@ function PersonCard({ map, person, open, editing, onEdit, save, today }: {
 }
 
 function Tags({ items, apps, ai }: { items: string[]; apps: string[]; ai: string[] }) {
-  if (!items.length && !apps.length && !ai.length) return <p className={`${styles.line} ${styles.muted}`}>Nothing added yet</p>;
+  if (!items.length && !apps.length && !ai.length) return <p className={`${styles.line} ${styles.muted}`}>Not answered yet</p>;
   return <ul className={styles.chips} aria-label="Devices, apps and AI tools">
     {items.map((t) => <li key={t} className={styles.tag}>{t}</li>)}
     {apps.map((t) => <li key={t} className={styles.tag}>{t}</li>)}

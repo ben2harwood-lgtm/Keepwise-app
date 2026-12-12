@@ -137,3 +137,30 @@ describe("household merge: additions and shared things", () => {
     expect(Object.keys(value.marks.marks).filter((k) => k.startsWith("checks:"))).toEqual([]);
   });
 });
+
+describe("returning to a synced plan", () => {
+  it("round-trips a swap and practice through the strict sync reader", async () => {
+    const { contents, readContents } = await import("../../lib/sync/client");
+    const { makeDeviceKeys } = await import("../../lib/sync/crypto");
+    const { tagEveryone } = await import("../../lib/household/state");
+    const map = updatePerson(base, "p3", { devices: ["iphone"], swapped: today });
+    const household = pack(markDone({ ...map, people: tagEveryone(map).people }, "practised:p4", 1, today));
+    const payload = contents(household, [{ d: crypto.randomUUID(), k: (await makeDeviceKeys()).publicKey }]);
+    expect(readContents(JSON.parse(JSON.stringify(payload)))?.household).toEqual(household);
+    payload.map.people[2].swapped = "2026-02-30";
+    expect(readContents(payload)).toBeNull();
+  });
+
+  it("takes the later swap in either direction without overriding unrelated edits or crossing tags", () => {
+    const first = addPerson(base, "child", today);
+    const local = updatePerson(first, "p5", { swapped: "2026-12-11" });
+    const remote = updatePerson(first, "p5", { swapped: today, apps: ["roblox"] });
+    for (const [a, b] of [[local, remote], [remote, local]]) {
+      const result = mergeHousehold(pack(first), pack(a), pack(b));
+      expect(result.value.map.people.at(-1)).toMatchObject({ swapped: "2026-12-11", apps: ["roblox"] });
+      expect(result.notices).toEqual([]);
+    }
+    const replacement = addPerson(removePerson(first, "p5"), "child", today);
+    expect(mergeHousehold(pack(first), pack(local), pack(replacement)).value).toEqual(pack(replacement));
+  });
+});

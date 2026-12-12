@@ -48,7 +48,11 @@ export const DEVICES = {
   "pc-games": "Gaming PC",
 } as const;
 export type DeviceId = keyof typeof DEVICES;
-export const PHONES: readonly DeviceId[] = ["iphone", "android-phone"];
+export const PHONE_CHOICES = ["iphone", "android-phone"] as const;
+export type NewPhone = typeof PHONE_CHOICES[number];
+export type Mobile = NewPhone | "basic-phone";
+export const PHONES: readonly DeviceId[] = PHONE_CHOICES;
+export const isMobile = (d: DeviceId): d is Mobile => PHONES.includes(d) || d === "basic-phone";
 export const CONSOLES: readonly DeviceId[] = ["playstation", "xbox", "switch", "pc-games"];
 
 /** Things the whole household shares, recorded once rather than per person. */
@@ -101,7 +105,7 @@ export const ACCOUNTS = {
   google: "Google Account",
   microsoft: "Microsoft account",
   none: "No main account",
-  unsure: "Not sure",
+  unsure: "Not answered yet",
 } as const;
 export type AccountId = keyof typeof ACCOUNTS;
 

@@ -136,7 +136,11 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
     const ancestor = !inBase && r?.k !== undefined
       ? sent?.map.people.find((person) => person.k === r.k) : undefined;
     if (ancestor && !l) continue;
-    const merged = three(ancestor ? { ...ancestor, id } : bp.get(id), l, r);
+    // Merge the replacement day independently, only after resolving removals and reused ids.
+    const start = ancestor ? { ...ancestor, id } : bp.get(id);
+    const swapped = l && r && l.k === r.k ? [l.swapped, r.swapped].filter(Boolean).sort().at(-1) : undefined;
+    const withDay = (p: typeof l) => p && swapped ? { ...p, swapped } : p;
+    const merged = three(withDay(start), withDay(l), withDay(r));
     if (merged.clash) notices.add("person-kept-theirs");
     if (merged.value) people.push(merged.value);
   }

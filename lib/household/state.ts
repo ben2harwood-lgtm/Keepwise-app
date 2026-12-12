@@ -9,8 +9,8 @@
  */
 import { list, oneOf, readRecord, uniqueTextList, validDay } from "../../contracts/primitives";
 import {
-  ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, DEVICES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, keys,
-  type AccountId, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Relation, type Role, type SharedId,
+  ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, DEVICES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, isMobile, keys,
+  type AccountId, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Mobile, type NewPhone, type Relation, type Role, type SharedId,
 } from "./catalogue";
 
 export const SLICE = "household-map";
@@ -34,6 +34,8 @@ export type Person = {
   ageBand?: AgeBand;
   /** The day the adult last confirmed a child's age band. Prompts a yearly "still right?" check. */
   bandOn?: string;
+  /** Local day of the most recent phone replacement, never a completion mark. */
+  swapped?: string;
   devices: DeviceId[];
   apps: AppKey[];
   ai: AiToolId[];
@@ -89,7 +91,7 @@ export const isPersonId = (value: unknown): value is PersonId => typeof value ==
 /** Household-wide action kinds, and kinds that belong to one person ("<kind>:<person>"). Keep in step with lib/household/plan.ts. */
 export const HOUSEHOLD_ACTIONS = ["codeword", "firsthour", "router"] as const;
 export const PERSON_ACTIONS = [
-  "checks", "account", "recovery", "bank", "calls", "firsthour", "pact", "ai", "school", "phone", "tablet", "console", "schooldev", "aiadult",
+  "checks", "account", "recovery", "bank", "calls", "practised", "firsthour", "pact", "ai", "school", "phone", "tablet", "console", "schooldev", "aiadult",
 ] as const;
 /** Only the fixed action grammar: a household kind, "<kind>:<person>", or "app:<person>:<app>". Never free text. */
 export const isActionKey = (value: unknown): value is string => {
@@ -112,6 +114,7 @@ function readPerson(value: unknown): Person | null {
     relation: oneOf(keys(RELATIONS)),
     ageBand: oneOf(AGE_BANDS),
     bandOn: validDay,
+    swapped: validDay,
     devices: uniqueTextList(oneOf(keys(DEVICES)), keys(DEVICES).length),
     apps: uniqueTextList(oneOf(keys(APPS)), keys(APPS).length),
     ai: uniqueTextList(oneOf(keys(AI_TOOLS)), keys(AI_TOOLS).length),
@@ -119,7 +122,7 @@ function readPerson(value: unknown): Person | null {
     recovery: isLink,
     checksWith: isLink,
     k: (value: unknown) => typeof value === "string" && /^[a-z0-9]{8}$/.test(value),
-  }, ["relation", "ageBand", "bandOn", "k"]);
+  }, ["relation", "ageBand", "bandOn", "swapped", "k"]);
   if (!person) return null;
   const child = person.role === "child";
   // A child has an age band and no relation; everyone else has no age band. Relations must fit the role.
@@ -334,6 +337,15 @@ export function updatePerson(map: HouseholdMap, id: PersonId, change: Partial<Om
   }) };
 }
 
+/** Replace only the chosen phone. The same model can be new, and the map lists device types once. */
+export function replacePhone(map: HouseholdMap, id: PersonId, phone: NewPhone, today: string, old?: Mobile): HouseholdMap {
+  const person = map.people.find(p => p.id === id);
+  if (!person) return map;
+  const previous = old ?? person.devices.find(isMobile);
+  const devices = previous ? person.devices.map(d => d === previous ? phone : d) : [...person.devices, phone];
+  return updatePerson(map, id, { devices: [...new Set(devices)], swapped: today });
+}
+
 export function toggleIn<T extends string>(items: readonly T[], item: T): T[] {
   return items.includes(item) ? items.filter((entry) => entry !== item) : [...items, item];
 }
@@ -383,7 +395,9 @@ export function setOwner(map: HouseholdMap, key: string, owner: PersonId | null,
 
 /** Mark an action done today, which also ends any set-aside. */
 export function markDone(map: HouseholdMap, key: string, v: number, today: string): HouseholdMap {
-  return record(changeMark(map, key, ({ owner }) => ({ done: { day: today, v }, owner })), { day: today, what: "done", key });
+  const next = changeMark(map, key, ({ owner }) => ({ done: { day: today, v }, owner }));
+  // Callback practice stays in the marks slice only, without a second entry in the map log.
+  return key.startsWith("practised:") ? next : record(next, { day: today, what: "done", key });
 }
 
 /** Undo a done mark. The record drops that day's "done" entry too, so it never shows something that was taken back. */
