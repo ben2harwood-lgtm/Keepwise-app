@@ -9,7 +9,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "../access";
 import { type StripeConfig, stripeRequest, modeObject, list, object, providerId } from "./fulfilment";
-import { expectedPence, type Plan } from "./subscription-events";
+import { expectedPence, refundPaymentsSince, type Plan } from "./subscription-events";
 import { refundRight, cancelEnds, type RefundRight } from "./subscription";
 
 export interface MemberPayment {
@@ -104,6 +104,8 @@ async function openInvoices(config: StripeConfig, id: string, fetcher: typeof fe
 export async function endNow(config: StripeConfig, sub: MemberSubscription, fetcher: typeof fetch = fetch): Promise<void> {
   const pastDue = sub.status === "past_due" && !sub.endedAt;
   if (!pastDue && sub.status !== "canceled") throw new Error("membership_not_past_due");
+  const startedAt = new Date();
+  startedAt.setUTCMilliseconds(0); // Stripe dates captures to the second. Include the starting second.
   const provider = await liveSubscription(config, sub, fetcher);
   const id = sub.providerSubscription;
   if (!endedFor(provider, END_NOW)) {
@@ -117,6 +119,7 @@ export async function endNow(config: StripeConfig, sub: MemberSubscription, fetc
     if (voided.id !== invoice || voided.status !== "void") throw new Error("stripe_invoice");
   }
   if ((await openInvoices(config, id, fetcher)).length) throw new Error("stripe_invoice_open");
+  await refundPaymentsSince(id, startedAt, config, fetcher);
 }
 
 /** A redirect alone cannot confirm that the unpaid renewal was cleared. */

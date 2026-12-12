@@ -14,7 +14,8 @@ import { paymentRefund } from "../lib/billing/membership-account";
 const now = Date.parse("2027-02-01T12:00:00.000Z");
 const APP = "https://keepwise.test";
 
-function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolean; refundFailsOnce?: boolean } = {}) {
+type RenewalCapture = { at: number | null; refunded?: number };
+function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolean; refundFailsOnce?: boolean; capture?: RenewalCapture } = {}) {
   const subRow = { id: "row1", user_id: opts.otherAdult ? "someone-else" : "adult", intent_id: "intent", provider_subscription: "sub_mine",
     plan: "founding", status: "active", cancel_at_period_end: false, access_starts: "2027-01-18T00:00:00Z",
     current_period_end: "2028-01-18T00:00:00Z", ended_at: null as string | null, created_at: "2026-12-20T10:00:00Z" };
@@ -27,6 +28,8 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
     object: "invoice", id, livemode: false, status: "open",
     parent: { type: "subscription_details", subscription_details: { subscription: "sub_mine" } },
   }));
+  const { capture } = opts;
+  if (capture && capture.at !== null && capture.at < now / 1000) invoices[0].status = "paid";
   const failures = new Set<string>();
   const calls: { method: string; path: string; body: URLSearchParams; key: string | null }[] = [];
   const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
@@ -35,8 +38,10 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
     calls.push({ method, path, body, key: new Headers(init?.headers).get("Idempotency-Key") });
     if (failures.has(`${method} ${path}`)) return new Response("timeout", { status: 500 });
     if (path === "/v1/subscriptions/sub_mine") {
+      if (capture && method === "GET") vi.setSystemTime(now + 2000);
       if (method === "DELETE") {
-        provider.status = "canceled"; provider.ended_at = now / 1000;
+        if (capture) invoices[0].status = "paid";
+        provider.status = "canceled"; provider.ended_at = Date.now() / 1000;
         provider.cancellation_details.comment = new URL(String(input)).searchParams.get("cancellation_details[comment]");
       }
       if (method === "POST") provider.cancel_at_period_end = body.get("cancel_at_period_end") === "true";
@@ -44,9 +49,28 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
     }
     if (path === "/v1/invoices" && method === "GET") {
       const query = new URL(String(input)).searchParams;
-      if (query.get("subscription") !== provider.id || query.get("status") !== "open") throw new Error("wrong invoice scope");
+      if (query.get("subscription") !== provider.id) throw new Error("wrong invoice scope");
+      if (query.get("status") === "paid" && query.get("expand[]") === "data.payments") {
+        return Response.json({ object: "list", has_more: false, data: invoices.filter((i) => i.status === "paid").map((i) => ({
+          ...i, amount_paid: 9900, payments: { object: "list", has_more: false, data: [
+            { status: "paid", payment: { type: "payment_intent", payment_intent: "pi_renew" } },
+          ] },
+        })) });
+      }
+      if (query.get("status") !== "open") throw new Error("wrong invoice scope");
       return Response.json({ object: "list", has_more: false, data: invoices.filter((invoice) => invoice.status === "open") });
     }
+    if (capture && path === "/v1/payment_intents/pi_renew") return Response.json({
+      object: "payment_intent", id: "pi_renew", livemode: false, latest_charge: "ch_renew",
+    });
+    if (capture && path === "/v1/charges/ch_renew") return Response.json({
+      object: "charge", id: "ch_renew", livemode: false, payment_intent: "pi_renew", created: now / 1000 - 60,
+      status: "succeeded", paid: true, captured: true, amount: 9900, amount_captured: 9900, currency: "gbp",
+      refunded: false, amount_refunded: capture.refunded ?? 0,
+      balance_transaction: new URL(String(input)).searchParams.get("expand[]") === "balance_transaction" ? {
+        object: "balance_transaction", source: "ch_renew", type: "charge", amount: 9900, currency: "gbp", created: capture.at,
+      } : "txn_renew",
+    });
     const invoice = invoices.find((i) => path === `/v1/invoices/${i.id}/void`);
     if (invoice && method === "POST") {
       if (!failures.has("still-open")) invoice.status = "void";
@@ -65,8 +89,8 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
     user: { id: "adult", email: "a@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false } });
   return { provider, calls, fetcher, subRow, payRow, invoices, failures };
 }
-function pastDue() {
-  const f = fixture();
+function pastDue(capture?: RenewalCapture) {
+  const f = fixture({ capture });
   f.subRow.status = f.provider.status = "past_due";
   return f;
 }
@@ -159,6 +183,29 @@ describe("KW-S2 account membership actions", () => {
     expect(html).toContain("Nothing more will be taken for this membership.");
     expect(html).not.toContain(">End now</button>");
     expect(html).not.toContain(">Cancel renewal</button>");
+  });
+  it.each([0, 1])("refunds a renewal captured %i seconds after end-now starts, even if the charge was created earlier", async (delay) => {
+    vi.setSystemTime(now + 500); // Stripe reports whole seconds, including the second the request began.
+    const f = pastDue({ at: now / 1000 + delay });
+    const response = await post("action=end-now");
+    expect(response.headers.get("location")).toBe("/account?result=ended");
+    expect(f.invoices.map((i) => i.status)).toEqual(["paid", "void"]);
+    const posts = f.calls.filter((c) => c.method === "POST");
+    expect(posts.map((c) => c.path)).toEqual(["/v1/invoices/in_older/void", "/v1/refunds"]);
+    expect(Object.fromEntries(posts[1].body)).toEqual({ payment_intent: "pi_renew", amount: "9900", reason: "requested_by_customer" });
+    expect(posts[1].key).toBe("kws-refund-pi_renew");
+    expect(await follow(response)).toContain("Nothing more will be taken for this membership.");
+  });
+  it("leaves a renewal captured before end-now alone", async () => {
+    const f = pastDue({ at: now / 1000 - 1 });
+    expect((await post("action=end-now")).headers.get("location")).toBe("/account?result=ended");
+    expect(f.calls.some((c) => c.path === "/v1/charges/ch_renew")).toBe(true);
+    expect(f.calls.some((c) => c.path === "/v1/refunds")).toBe(false);
+  });
+  it.each([{ at: now / 1000, refunded: 1000 }, { at: null }])("holds a partial refund or unverifiable capture during end-now (%j)", async (capture) => {
+    const f = pastDue(capture);
+    expect((await post("action=end-now")).status).toBe(503);
+    expect(f.calls.some((c) => c.path === "/v1/refunds")).toBe(false);
   });
   it("holds a failed Stripe cancellation without voiding or updating local records", async () => {
     const f = pastDue();

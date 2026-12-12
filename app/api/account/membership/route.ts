@@ -38,5 +38,11 @@ export async function POST(request: Request): Promise<Response> {
     }
     await setRenewal(config, sub, action === "cancel");
     return back(action === "cancel" ? "cancelled" : "resumed");
-  } catch { return back("held"); }
+  } catch (error) {
+    if (action === "end-now" && error instanceof Error &&
+        (error.message === "stripe_partial_refund_held" || error.message === "stripe_capture_time")) {
+      return new Response("We could not confirm your renewal refund.", { status: 503, headers: AUTH_HEADERS });
+    }
+    return back("held");
+  }
 }
