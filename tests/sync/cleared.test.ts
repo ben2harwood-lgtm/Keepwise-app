@@ -265,6 +265,34 @@ describe("a plan cleared while this browser shares", () => {
     expect(await openRecord((await loadDevice())!.key!, put, { household: "h1", epoch: 2, version: 4 })).toMatchObject({ map: stored });
   });
 
+  it.each([false, true])("another tab stops during a pending write (clearPlan=%s)", async (clearPlan) => {
+    const { stopSharing } = await import("../../lib/sync/client");
+    vi.resetModules(); // Separate tab counters, shared localStorage and IndexedDB.
+    const { loadDevice, syncNow } = await import("../../lib/sync/client");
+    const { readMember, updateMember } = await import("../../lib/member/browser");
+    const [, marks] = splitHousehold(markDone(map, "checks:p2", 1, "2026-12-10"));
+    const run = { p: "new-device", who: "p2", pick: "iphone", on: "2026-12-09", done: { account: "2026-12-10" } };
+    const slices = { [SLICE]: stored, "household-marks": marks, "household-programmes": { version: 1, runs: [run] } };
+    const base = { map: stored, marks };
+    await putRecord(record({ base, pending: { from: base, to: base, replace: false, id: "w1" } }));
+    updateMember(schema, (m) => ({ ...m, version: 2, slices }) as never);
+
+    const setItem = fakeWindow.localStorage.setItem;
+    let stopped: ReturnType<typeof stopSharing> | undefined;
+    fakeWindow.localStorage.setItem = (k, v) => {
+      setItem(k, v);
+      if (k === "member:slices:v2" && v.includes("household-sync")) stopped = stopSharing(schema, false, clearPlan);
+    };
+    try {
+      await expect(syncNow(schema)).rejects.toThrow("not_sharing");
+      expect(await stopped).toMatchObject({ local: "done", plan: clearPlan ? "cleared" : "kept" });
+      expect(await loadDevice()).toBeUndefined();
+      const member = readMember(schema);
+      if (clearPlan) expect(member.version === 2 && member.slices).toEqual({});
+      else expect(member.version === 2 && member.slices).toMatchObject(slices);
+    } finally { fakeWindow.localStorage.setItem = setItem; }
+  });
+
   it("removes the first download when another tab stopped and removed the plan just before the write", async () => {
     const { forgetDevice, loadDevice, syncNow } = await import("../../lib/sync/client");
     const { readMember } = await import("../../lib/member/browser");
@@ -275,7 +303,7 @@ describe("a plan cleared while this browser shares", () => {
     let stopped: Promise<void> | undefined;
     fakeWindow.localStorage.setItem = (k, v) => {
       if (!stopped && k === "member:slices:v2" && v.includes("household-map")) {
-        store.set("keepwise:sync-stop", "other-tab");
+        store.set("keepwise:sync-stop", "clear:other-tab");
         stopped = forgetDevice();
       }
       setItem(k, v);
