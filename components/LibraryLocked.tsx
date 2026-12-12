@@ -8,6 +8,8 @@ import { purchaseStanding, STANDING_WORDS, type Standing } from "../lib/billing/
 import { RefundedHelp } from "./StandingNote";
 import { endDateWords } from "../lib/membership";
 import { RENEWAL_PATH } from "../lib/launch";
+import { confirmationWaitingFor, latestPurchaseCopyFor } from "../lib/notices/waiting";
+import { ConfirmationDownload, ConfirmationGate } from "./notices/ConfirmationGate";
 
 /**
  * The locked-library view (spec §7.6). Shown by the library hub to visitors
@@ -17,7 +19,13 @@ import { RENEWAL_PATH } from "../lib/launch";
  */
 export async function LibraryLocked({ returned = false }: { returned?: boolean } = {}) {
   const user = await getCurrentUser();
-  return <LibraryLockedView email={user?.email ?? null} returned={returned} standing={await purchaseStanding(user)}
+  // Team 12: a paid membership opens once its purchase confirmation has been given (CCR 2013 reg 16(4)(b)).
+  const waiting = user ? await confirmationWaitingFor(user.id) : null;
+  if (waiting) return <ConfirmationGate waiting={waiting} />;
+  const standing = await purchaseStanding(user);
+  // A refunded buyer keeps their record of the purchase.
+  const record = user && standing === "refunded" ? await latestPurchaseCopyFor(user.id) : null;
+  return <LibraryLockedView record={record?.invoice ?? null} email={user?.email ?? null} returned={returned} standing={standing}
     endsAt={user?.accessEndsAt ?? null} />;
 }
 
@@ -26,8 +34,8 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
  * server for the signed-in adult, so a pending payment reads as pending in any browser (KW-A9).
  * The buy box shows only when nothing is under way.
  */
-export function LibraryLockedView({ email, returned = false, standing = "none", endsAt = null }:
-  { email: string | null; returned?: boolean; standing?: Standing; endsAt?: string | null }) {
+export function LibraryLockedView({ email, returned = false, standing = "none", endsAt = null, record = null }:
+  { email: string | null; returned?: boolean; standing?: Standing; endsAt?: string | null; record?: string | null }) {
   const shown: Standing = !email ? "none" : standing === "none" && returned ? "confirming" : standing;
   return (
     <main>
@@ -48,6 +56,7 @@ export function LibraryLockedView({ email, returned = false, standing = "none", 
             <p data-kw-store-only><Link className="button button-primary" href="/sign-in?next=/library">Sign in to your membership</Link></p>
           )}
           {shown === "refunded" && <RefundedHelp />}
+          {shown === "refunded" && record && <ConfirmationDownload invoice={record} label="Download your record of purchase" />}
           {shown === "none" && <BuyBox />}
           {shown === "ended" && <p data-kw-buy><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
           {email && <p><Link href="/account">Purchase details and account controls</Link></p>}

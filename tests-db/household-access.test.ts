@@ -42,6 +42,15 @@ async function member(user: string, starts: string, ends: string, refunded = fal
   await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end,
     refunded, refunded_at) values ($1, $2, $3, 7900, 'GBP', false, $4::timestamptz - interval '1 day', $5, $6, case when $6 then now() end)`,
     [id("in"), sub.id, id("pi"), starts, ends, refunded]);
+  // Team 12: the purchase confirmation was given, which opens access (kwn_confirmation.sql).
+  await rows(`insert into notice_sends(user_id, kind, key, state, attempts, claimed_at, first_claimed_at, sent_at, provider_id)
+  select s.user_id, 'purchase_confirmation_copy', p.invoice_id, 'sent', 1, now(), now(), now(), 'test'
+  from billing_payments p join billing_subscriptions s on s.id = p.subscription_id where not p.renewal and s.user_id is not null
+  on conflict (kind, key) do nothing;
+insert into kws_start_requests(intent_id, requested_at, wording)
+  select s.intent_id, p.paid_at - interval '1 minute', case when (p.paid_at at time zone 'Europe/London')::date < date '2027-01-01' then '2026-12-11.2' else '2027-01-01.1' end
+  from billing_payments p join billing_subscriptions s on s.id = p.subscription_id where not p.renewal and s.intent_id is not null
+    and not exists (select 1 from kws_start_requests r where r.intent_id = s.intent_id and r.requested_at <= p.paid_at)`);
 }
 async function home() {
   return (await rows<{ id: string }>("insert into sync_households(iv, ciphertext) values ($1, $2) returning id",

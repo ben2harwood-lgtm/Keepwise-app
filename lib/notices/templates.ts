@@ -7,8 +7,11 @@
  * the family's own device); no tracking pixels or tracked links.
  */
 import { gbpPence } from "../pricing";
-import { legal } from "../legal";
-import { coolingOffEnds } from "../billing/subscription";
+import { legal, syncLive } from "../legal";
+import { cancelDeadlines } from "../billing/subscription";
+import { addDays, endOfUkDay, ukDate } from "../billing/uk-days.mjs";
+import { START_NOW_VERSIONS } from "../checkout";
+import { offer } from "../offer";
 
 export type Plan = "founding" | "standard-year" | "standard-month";
 export interface Rendered { subject: string; text: string; html: string }
@@ -44,9 +47,47 @@ function render(subject: string, heading: string, body: Block[], foot: Block[]):
   return { subject, text, html };
 }
 
-const STATUTORY = "We send this email because your membership renews automatically. The law requires it, so it can't be turned off while your membership renews.";
+/**
+ * The DMCC Act 2024 subscription rules (reminders, the renewal cooling-off right and its notice) cover
+ * contracts made on or after 1 January 2027 (00:00 UK, which is 00:00 UTC in January). For a membership
+ * bought before then, the same emails are our own promise, and the words must not claim a legal duty.
+ */
+export const DMCC_SUBSCRIPTIONS_FROM = new Date("2027-01-01T00:00:00Z");
+export const underDmcc = (contractMade: Date) => contractMade.getTime() >= DMCC_SUBSCRIPTIONS_FROM.getTime();
 
-export interface RenewalFacts { origin: string; plan: Plan; renewsAt: Date; pence: number; stage: "early" | "late" | "monthly" }
+const reminderReason = (contractMade: Date) => underDmcc(contractMade)
+  ? "We send this email because your membership renews automatically. The law requires it, so it can't be turned off while your membership renews."
+  : "We send this email because your membership renews automatically. We always send it before a renewal, so it can't be turned off while your membership renews.";
+
+export interface RenewalFacts {
+  origin: string; plan: Plan; renewsAt: Date; pence: number; stage: "early" | "late" | "monthly"; contractMade: Date;
+  /** The previous charge (refunded later or not), so the reminder can state it and any change (DMCC Act 2024 Sch 23 paras 32-33). */
+  lastPaid?: { pence: number; at: Date; refunded?: boolean } | null;
+  /** The billing anchor (the first renewal date), so the following renewal keeps its day after a short month. */
+  anchor?: Date | null;
+}
+
+/**
+ * The renewal after the one a reminder announces (Sch 23 para 38). Stripe keeps the billing anchor: the
+ * anchor's day of the month at its time, or the month's last day when that day doesn't exist, and back to
+ * the anchor's day afterwards (31 Jan, 28 Feb, 31 Mar). anchor: the subscription's first renewal date.
+ */
+export function followingRenewal(renewsAt: Date, monthly: boolean, anchor: Date = renewsAt): Date {
+  const y = renewsAt.getUTCFullYear() + (monthly ? 0 : 1);
+  const m = renewsAt.getUTCMonth() + (monthly ? 1 : 0);
+  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m, Math.min(anchor.getUTCDate(), last), anchor.getUTCHours(), anchor.getUTCMinutes(),
+    anchor.getUTCSeconds(), anchor.getUTCMilliseconds()));
+}
+
+function lastPaymentLine(last: { pence: number; at: Date; refunded?: boolean }, next: number): string {
+  const was = last.refunded
+    ? `Your last charge was ${gbpPence(last.pence)} on ${ukDay(last.at)}, which we later refunded.`
+    : `Your last payment was ${gbpPence(last.pence)} on ${ukDay(last.at)}.`;
+  if (next === last.pence) return `${was} This renewal is the same amount.`;
+  const diff = gbpPence(Math.abs(next - last.pence));
+  return next > last.pence ? `${was} This renewal is ${diff} more than that.` : `${was} This renewal is ${diff} less than that.`;
+}
 
 /** A renewal reminder (DMCC Act 2024 s259): the date, the price, how often, and how to cancel in one step. */
 export function renewalReminder(f: RenewalFacts): Rendered {
@@ -55,28 +96,205 @@ export function renewalReminder(f: RenewalFacts): Rendered {
   const every = monthly ? "month" : "year";
   const subject = f.stage === "late" ? `Reminder: your KeepWise membership renews on ${day}` : `Your KeepWise membership renews on ${day}`;
   return render(subject, `Your membership renews on ${day}`, [
-    { p: `Your KeepWise household membership renews on ${day}. On that day we will take ${price} from the card you pay with, for another ${every}. It carries on renewing every ${every} at ${price} until you cancel.`, strong: true },
+    { p: `Your KeepWise household membership renews on ${day}. On that day we will take ${price} from the card you pay with, for another ${every}. It carries on renewing every ${every} at ${price} until you cancel: the renewal after this one is on ${ukDay(followingRenewal(f.renewsAt, monthly, f.anchor ?? f.renewsAt))}.`, strong: true },
+    ...(f.lastPaid ? [{ p: lastPaymentLine(f.lastPaid, f.pence) }] : []),
     { p: "If you want it to carry on, you don't need to do anything." },
     { p: `If you don't want it to renew, cancel from your account page before ${day}. Cancelling takes one step. Your membership stays open until ${day} and nothing more is charged.` },
     { link: `${f.origin}/account`, label: "Cancel or manage your membership" },
     { p: "If it renews and you change your mind, you can cancel within 14 days of the renewal and have that payment back in full." },
-  ], footer(STATUTORY));
+  ], footer(reminderReason(f.contractMade)));
 }
 
-export interface CoolingOffFacts { origin: string; plan: Plan; paidAt: Date; pence: number; periodEnd: Date }
+export interface CoolingOffFacts {
+  origin: string; plan: Plan;
+  /** The renewal date: the member is liable for the new period from then, paid or not yet. */
+  renewedAt: Date;
+  /** The renewal amount: the payment taken, or the price due. */
+  pence: number;
+  /** When the renewal payment was taken, or null while it is still being collected. */
+  paidAt: Date | null;
+  periodEnd: Date; contractMade: Date;
+  /** When this notice reaches the member (an earlier send if one is on record). A late one extends the period. */
+  deliveredAt: Date;
+}
 
-/** The renewal cooling-off notice (DMCC Act 2024 s266), sent on the day a renewal is paid. A separate email. */
+/**
+ * The deadlines in an email count from the day it reaches the member, which the provider reports later
+ * (kwn_delivery_event): the account then uses that day. Said in every deadline email so a delayed delivery
+ * never leaves the member with a shorter date than the account honours.
+ */
+const laterArrival = (sentAt: Date) =>
+  `If this email reaches you after ${ukDay(sentAt)}, your time to cancel runs from the day it arrives, and your account page shows the exact last day.`;
+
+/**
+ * The s266 notice is the law's only for contracts from 1 Jan 2027 and for renewals into a period of 12
+ * months or more (yearly plans; our monthly plan has no free or discounted trial). Otherwise it is our promise.
+ */
+function statutoryCoolingOff(f: CoolingOffFacts): boolean {
+  return underDmcc(f.contractMade) && f.plan !== "standard-month";
+}
+
+/**
+ * The renewal cooling-off notice, sent on the renewal date as a separate email (DMCC Act 2024 s266 for
+ * yearly contracts from 1 Jan 2027; our own promise, terms s6, otherwise). Driven by the renewal, not the
+ * payment, because the 14 days start when the member becomes liable. Sent late, it says so and gives the
+ * extended end: in law the day it arrives counts as day 1 (SI 2026/1275 reg 6); our promise runs to the end
+ * of the 14th day after it; past the 12-month window both end 12 months after the ordinary end. Both come
+ * from cancelDeadlines, the rule the account applies, so the email and the account always agree.
+ */
 export function coolingOffNotice(f: CoolingOffFacts): Rendered {
-  const paid = ukDay(f.paidAt); const ends = coolingOffEnds(f.paidAt);
-  const lastDay = ukDay(new Date(ends.getTime() - 1)); const price = gbpPence(f.pence);
-  return render(`Your KeepWise membership has renewed: you can cancel until ${lastDay}`, "Your membership has renewed", [
-    { p: `Your KeepWise household membership renewed on ${paid} and ${price} was paid. It continues until ${ukDay(f.periodEnd)}.` },
-    { p: `You have a 14-day cooling-off period to cancel without giving a reason. It started on ${paid} and ends at the end of ${lastDay} (UK time).`, strong: true },
-    { p: "To cancel, open your account page and choose \"Refund this payment\" next to this renewal. It takes one step." },
+  const renewed = ukDay(f.renewedAt); const price = gbpPence(f.pence);
+  const ends = cancelDeadlines({ paidAt: f.renewedAt, cancelInfoAt: f.deliveredAt, renewal: true });
+  const promiseDay = ukDay(new Date(ends.promised.getTime() - 1));
+  const late = ukDate(f.deliveredAt) > ukDate(f.renewedAt);
+  const statutory = statutoryCoolingOff(f);
+  const lawDay = ukDay(new Date(ends.statutory.getTime() - 1));
+  // Inside the 12-month window the law's period restarts with the day this arrives as day 1.
+  const dayOne = ends.statutory.getTime() === endOfUkDay(addDays(ukDate(f.deliveredAt), 13)).getTime();
+  const body: Block[] = [
+    { p: f.paidAt
+      ? `Your KeepWise household membership renewed on ${renewed} and ${price} was paid. It continues until ${ukDay(f.periodEnd)}.`
+      : `Your KeepWise household membership renewed on ${renewed}, for ${price}. We are still collecting that payment from your card. It continues until ${ukDay(f.periodEnd)}.` },
+  ];
+  if (late) body.push({ p: `We should have sent you this notice on ${renewed}. Because it reaches you later, your time to cancel is extended.` });
+  body.push(statutory
+    ? { p: `You have a cooling-off period to cancel this renewal without giving a reason. ${late ? `Under the law it now ends at the end of ${lawDay} (UK time)${dayOne ? ", counting today as the first day" : ""}.${lawDay === promiseDay ? "" : ` Our own promise gives you until the end of ${promiseDay}.`}` : `It started on ${renewed} and ends at the end of ${lawDay} (UK time).${lawDay === promiseDay ? "" : ` Our own promise gives you until the end of ${promiseDay}.`}`} ${laterArrival(f.deliveredAt)}`, strong: true }
+    : { p: `We promise you 14 days to change your mind after every renewal, without giving a reason. ${late ? `Because this notice is late, they run until the end of ${promiseDay} (UK time).` : `They started on ${renewed} and end at the end of ${promiseDay} (UK time).`} ${laterArrival(f.deliveredAt)}`, strong: true });
+  body.push(
+    { p: f.paidAt ? "To cancel, open your account page and choose \"Refund this payment\" next to this renewal. It takes one step." : "To cancel, open your account page and choose \"Cancel renewal\"." },
     { link: `${f.origin}/account`, label: "Open your account" },
-    { p: `If you cancel in this period, you get the whole ${price} back, with nothing taken off, to the card you paid with. Your membership ends when you cancel. Refunds usually take 5 to 10 working days to arrive.` },
-    { p: "If you want to keep your membership, you don't need to do anything." },
-  ], footer("We send this email because your membership has just renewed. The law requires it."));
+    { p: f.paidAt
+      ? `If you cancel by the end of ${promiseDay}, you get the whole ${price} back, with nothing taken off, to the card you paid with. Your membership ends when you cancel. Refunds usually take 5 to 10 working days to arrive.`
+      : `Your card may still be charged for this renewal after that, because the payment was already due. If it is, choose "Refund this payment" next to it on your account page within 14 days of the day it is taken (your account page shows the last day). You get the whole ${price} back, with nothing taken off, and your membership ends then.` },
+  );
+  if (statutory) body.push({ p: "Under the law alone a refund could be reduced for the days you have used; our promise gives you the whole renewal payment back." });
+  body.push({ p: "If you want to keep your membership, you don't need to do anything." });
+  return render(`Your KeepWise membership has renewed: you can cancel until ${promiseDay}`, "Your membership has renewed", body,
+    footer(statutory
+      ? "We send this email because your membership has just renewed. The law requires it."
+      : "We send this email because your membership has just renewed. This 14-day promise is ours, in our terms, on top of your rights under UK consumer law."));
+}
+
+export interface ConfirmationFacts {
+  origin: string; plan: Plan; paidAt: Date; pence: number; renewsAt: Date; renewalPence: number;
+  /** The start-straight-away request recorded at checkout: which wording version, and when. Null if none is on file. */
+  startRequest: { wording: string; at: Date } | null;
+  /** When this confirmation reaches the buyer (an earlier delivery if one is on record); a late one moves the last day (cancelEnds). */
+  deliveredAt: Date;
+  /** True when this payment has already been refunded (the confirmation is then the buyer's record). */
+  refunded?: boolean;
+  /**
+   * Where the membership stands now (kwn_membership_state), so a confirmation sent or downloaded later never
+   * says it renews after the buyer has cancelled renewal or it has ended. Missing means it renews.
+   */
+  membership?: { state: "renews" | "ending" | "ended" | "collecting"; until: Date | null };
+}
+
+/**
+ * Every wording of the checkout's start-straight-away tick, by version (lib/checkout.ts
+ * START_NOW_VERSIONS). The email quotes the one the buyer saw. Add the new one here whenever the
+ * checkout wording changes; a test fails until you do.
+ */
+export const START_NOW_WORDINGS: Readonly<Record<string, string>> = {
+  // The first wording, used before the digital-content acknowledgement was added (never on a live sale).
+  "2026-12-11": "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel, and that if I cancel in that time I get the whole payment back.",
+  ...START_NOW_VERSIONS,
+};
+
+/** What the membership is, as terms s2 sells it. A test checks it matches the terms. */
+export const MEMBERSHIP_INCLUDES = "One membership for your household, for 12 months. It opens the member library: a first-phone plan made from your answers, with set-up steps for iPhone and Android that link to Apple's and Google's own instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a household planner; guides to common risks; and dated updates on what has changed. Anything we add during your 12 months is included.";
+
+/**
+ * The purchase confirmation (Consumer Contracts Regulations 2013 reg 16), sent straight after the first
+ * payment and shown on screen until it has been sent or saved (the membership opens only then). It is
+ * the durable record of the contract: what the membership is, the price, renewal, that the buyer asked
+ * to start straight away (in the words they ticked), the 14-day cancellation period with its last day,
+ * how to cancel, the model cancellation form (terms s6), limits and complaints. Everything is in the
+ * message itself, not behind a link.
+ */
+export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
+  const paid = ukDay(f.paidAt); const price = gbpPence(f.pence);
+  const ends = cancelDeadlines({ paidAt: f.paidAt, cancelInfoAt: f.deliveredAt });
+  const lastDay = ukDay(new Date(ends.promised.getTime() - 1));
+  // Over 12 months late, the time to cancel has run out before the email arrives (reg 31(1)): say so, never offer it.
+  const expired = ends.promised.getTime() <= f.deliveredAt.getTime();
+  const late = ukDay(f.deliveredAt) !== paid && f.deliveredAt.getTime() > f.paidAt.getTime();
+  const renews = ukDay(f.renewsAt); const renewal = gbpPence(f.renewalPence);
+  const monthly = f.plan === "standard-month"; const every = monthly ? "month" : "year";
+  const first = monthly ? "your first month" : "your first year";
+  const perMonth = (pence: number) => monthly ? "" : ` (about ${gbpPence(Math.round(pence / 12))} a month)`;
+  const wording = f.startRequest ? START_NOW_WORDINGS[f.startRequest.wording] : undefined;
+  // The loss-of-rights acknowledgement only ever applies to a contract made before 1 Jan 2027.
+  const acknowledged = !!wording && /does not apply/.test(wording) && !underDmcc(f.paidAt);
+  const includes = monthly
+    ? MEMBERSHIP_INCLUDES.replace("for 12 months", "for each month you pay for").replace("during your 12 months", "while you are a member")
+    : MEMBERSHIP_INCLUDES;
+  const reminders = monthly
+    ? "We email you a reminder in the 7 days before a renewal, at least once every six months, with the date, the price and how to cancel."
+    : "We email you about 30 days and again about 7 days before each renewal, with the date, the price and how to cancel.";
+  const request: Block[] = !f.startRequest ? [] : wording
+    ? [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start straight away, by ticking: "${wording}" This email confirms that request${acknowledged ? " and acknowledgement" : ""}.` }]
+    : [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start your membership straight away, inside your 14 days to cancel.` }];
+  const storage: Block = { p: `Where your answers are kept: the answers you give, your plan and your progress in the library stay in your browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone, so print or download your plan if you want to keep it.${syncLive() ? " The exception is the household plan if you choose to share it with other adults in your household: it is locked on your device and shared through our servers, as our privacy notice explains." : ""} You need an up-to-date web browser and an internet connection to use the library.` };
+  const notThis: Block = { p: "What KeepWise is not: it is not monitoring software, not emergency help, and not legal, medical or safeguarding advice. If a child is in immediate danger, call 999." };
+  const renewalRight = !monthly && underDmcc(f.paidAt)
+    ? " Because you bought on or after 1 January 2027, the law also gives you a right to cancel within 14 days after each yearly renewal (to the end of the 14th day after the renewal day) without giving a reason. Under that right a refund can be reduced for the days you have used, but our promise gives you the whole renewal payment back."
+    : "";
+  const body: Block[] = [
+    { p: f.refunded
+      ? `You paid ${price}${perMonth(f.pence)} on ${paid} for ${first} of the KeepWise household membership.`
+      : `Thank you. You paid ${price}${perMonth(f.pence)} on ${paid} for ${first} of the KeepWise household membership. It started straight away, when your payment went through.`, strong: true },
+  ];
+  if (f.refunded) {
+    // The buyer's record: the outcome first, then the contract as it stood when they paid, in the past tense.
+    body.push(
+      // A refund ends the membership at once (Team 2: the subscription is cancelled, and any renewal taken
+      // while that goes through is refunded too), and the library closes with it.
+      { p: "We have since refunded this payment in full, and your membership ended when we did: it no longer opens the library and it will not renew. If a renewal payment was taken while the refund was going through, we refund that too.", strong: true },
+      { p: "The contract as it stood when you paid, for your records:", strong: true },
+      { p: `What you bought: ${includes}` },
+      storage,
+      notThis,
+      { p: `Renewal: it was to renew automatically on ${renews} at ${renewal}${perMonth(f.renewalPence)}, and then every ${every} at that price, unless cancelled. ${reminders.replace("We email you", "We were to email you")} If we changed the renewal price, we were to tell you before the next renewal, in time to cancel.` },
+      ...request,
+      { p: `Your right to cancel: you could cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time), for a full refund, by choosing "Refund this payment" on your account page, or by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}.` },
+      { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise membership. Ordered on: ${paid}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },
+      { p: `After each ${monthly ? "renewal" : "yearly renewal"}: we promise 14 days to cancel it for a full refund of that renewal.${renewalRight} All of this is on top of your rights under UK consumer law.` },
+      { p: `Complaints: if something is wrong, email ${legal.supportEmail}, or write to ${legal.name}, ${legal.address}, and tell us what happened. We will look into it and reply. Our terms are at ${f.origin}/terms.` },
+    );
+    return render("Your KeepWise membership: your record of purchase", "Your membership record", body,
+      footer("We send this so you have a record of your purchase and its refund. Please keep it."));
+  }
+  const standing = f.membership?.state === "ended"
+    ? "Since then your membership has ended, so it no longer opens the library and it will not renew."
+    : f.membership?.state === "ending"
+      ? `Since then you have cancelled automatic renewal: your membership stays open until ${ukDay(f.membership.until ?? f.renewsAt)} and will not renew.`
+      : null;
+  if (standing) body.push({ p: `${standing} The rest of this email is your contract as it was when you paid.`, strong: true });
+  body.push(
+    { p: `What you have bought: ${includes}` },
+    storage,
+    notThis,
+    { p: `Renewal: your membership renews automatically on ${renews} at ${renewal}${perMonth(f.renewalPence)}, and then every ${every} at that price, unless you cancel. ${reminders} If we ever change the renewal price, we tell you before your next renewal, in time to cancel.` },
+    { p: `Cancel any time, in one step, from your account page. Your membership then runs to ${renews} and is not renewed.` },
+    { p: "Your right to cancel", strong: true },
+    ...request,
+  );
+  body.push(
+    ...(expired
+      ? [{ p: `We should have sent you this confirmation when you paid. It reaches you more than 12 months late, so your time to cancel this payment ended at the end of ${lastDay} (UK time). We are sorry. If you think you should have your money back, email ${legal.supportEmail}.`, strong: true }]
+      : [
+        ...(late ? [{ p: `This confirmation reached you after the day you paid, so your 14 days to cancel run from ${ukDay(f.deliveredAt)}, the day we sent it.` }] : []),
+        { p: `${acknowledged ? "Our own promise still applies: you" : "You"} can still cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time). ${laterArrival(f.deliveredAt)} If you cancel in that time, we refund the whole ${price}, with nothing taken off for the days you have used it, to the card you paid with, and your membership ends straight away. Refunds usually take 5 to 10 working days to arrive.`, strong: true },
+        { p: `How to cancel: choose "Refund this payment" next to this payment on your account page, or tell us clearly that you want to cancel, by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}. You only need to send your message before the 14 days end. You can use the form below, but you don't have to.` },
+      ]),
+    { link: `${f.origin}/account`, label: "Open your account" },
+    { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise membership. Ordered on: ${paid}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },
+    { p: `We promise the same 14 days after every ${monthly ? "renewal" : "yearly renewal"}: cancel by the end of the 14th day after the day it is taken and we refund that renewal in full.${renewalRight} All of this is on top of your rights under UK consumer law. Our full terms are at ${f.origin}/terms.` },
+    { p: `Complaints: if something is wrong, email ${legal.supportEmail} and tell us what happened. We will look into it and reply. If our content is wrong or does not work properly, we will put it right, or give you some or all of your money back, as UK consumer law provides.` },
+  );
+  return render(`Your KeepWise membership: confirmation and your 14 days to cancel`, "Your membership has started", body,
+    footer("We send this email because you have just bought a KeepWise membership. Please keep it: it confirms your contract and your right to cancel."));
 }
 
 /** The quarterly reminder to do the family check-in. It says nothing about the household itself. */
