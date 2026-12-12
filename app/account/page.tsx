@@ -11,15 +11,13 @@ import { legal } from "../../lib/legal";
 import { accessOpen, endDateWords } from "../../lib/membership";
 import { gbp, gbpPence } from "../../lib/pricing";
 import { stripeConfig } from "../../lib/billing/fulfilment";
-import { memberSubscription, renewalState, nextRenewalPence, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
+import { memberSubscription, renewalState, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
 import { BrowserPrivacy } from "./BrowserPrivacy";
 import { syncDisclosed } from "../../lib/sync/switch";
 import { householdBrowsers } from "../../lib/sync/leave";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
 const date = (value: string) => new Date(value).toISOString().slice(0, 10);
-/** A day in words on the UK calendar, e.g. "18 January 2028". */
-const ukDay = (value: string | Date) => new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 /** The refund deadline as a person reads it: the last UK day for cooling-off, the exact UK time otherwise. */
 function refundDeadline(until: Date): string {
   return `the end of ${ukDay(new Date(until.getTime() - 1))} (UK time)`;
@@ -33,29 +31,26 @@ const RESULTS: Record<string, string> = {
 
 type EndProgress = Awaited<ReturnType<typeof endNowProgress>>;
 function Membership({ sub, progress }: { sub: MemberSubscription; progress: EndProgress }) {
-  const state = progress ? "ended" : renewalState(sub); const now = new Date();
-  const pastDue = sub.status === "past_due" && state !== "ended";
+  const renewal = renewalState(sub);
+  const state = progress ? "ended" : renewal.kind;
+  const now = new Date();
   return <article className="card" style={{ marginBottom: 24, overflowWrap: "anywhere" }} data-membership={state}>
     <h2>Household membership</h2>
     {Date.parse(sub.accessStarts) > now.getTime() && state !== "ended" && <p>Your membership opens on {ukDay(sub.accessStarts)}.</p>}
-    {pastDue && <>
-      <p>Your renewal payment failed. Choose “End now” to end your membership straight away and cancel the unpaid renewal.</p>
+    {state === "past_due" && <>
+      <p>{renewal.message} Choose “End now” to end your membership straight away and cancel the unpaid renewal.</p>
       <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="end-now" />
         <button className="button button-primary" type="submit">End now</button></form>
-      <p>{sub.cancelAtPeriodEnd ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>
+      <p>{renewal.control?.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>
     </>}
-    {state === "renews" && <>
-      {!pastDue && <p>It renews on {ukDay(sub.currentPeriodEnd)} at {gbpPence(nextRenewalPence(sub))} a year unless you cancel. We email you before it renews.</p>}
-      <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="cancel" />
-        <button className="button button-secondary" type="submit">Cancel renewal</button></form>
-      {!pastDue && <p>Cancelling takes one step. Your membership stays open until {ukDay(sub.currentPeriodEnd)} and then stops. Nothing more is charged.</p>}
-    </>}
-    {state === "ends" && <>
-      <p>Your membership will not renew. It ends on {ukDay(sub.currentPeriodEnd)}.</p>
-      <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="resume" />
-        <button className="button button-secondary" type="submit">Keep my membership</button></form>
-    </>}
-    {state === "ended" && <p>Your membership has ended{sub.endedAt ? ` (${ukDay(sub.endedAt)})` : ""}.</p>}
+    {state === "renews" && <p>{renewal.message} We email you before it renews.</p>}
+    {state === "ends" && <p>{renewal.message}</p>}
+    {!progress && renewal.control && <form action="/api/account/membership" method="post">
+      <input type="hidden" name="action" value={renewal.control.value} />
+      <button className="button button-secondary" type="submit">{renewal.control.label}</button>
+    </form>}
+    {state === "renews" && <p>Cancelling takes one step. Your membership stays open until {ukDay(sub.currentPeriodEnd)} and then stops. Nothing more is charged.</p>}
+    {state === "ended" && <p>{renewal.kind === "ended" ? renewal.message : "Your membership has ended."}</p>}
     {progress === "complete" && <p role="status">Nothing more will be taken for this membership.</p>}
     {progress === "pending" && <form action="/api/account/membership" method="post">
       <p role="alert">Your renewal payment is still due. Finish cancelling it now.</p>
@@ -117,9 +112,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   let accessNote: string | null = null;
   if (session.user.viaHousehold) {
     // Shared through the household: the paying adult's renewal, cancel and refund controls are theirs alone.
-    accessNote = endsAt && accessOpen(endsAt)
-      ? `Your library access comes from a membership in your household. It runs until ${endDateWords(endsAt)} unless that membership ends sooner. Leaving the household ends it.`
-      : "Your library access came from a membership in your household, and it has ended.";
+    accessNote = renewalState(null, session.user).message;
   } else if (session.user.hasPaidPurchase && !membership) {
     if (endsAt == null) accessNote = "Your library access has no set end date.";
     // The session uses the Unix epoch to deny access when the payment time cannot be read.
