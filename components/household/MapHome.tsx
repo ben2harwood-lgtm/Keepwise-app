@@ -22,7 +22,9 @@ type Apply = (next: HouseholdMap) => unknown;
 
 export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdMap; today: string; justMade: boolean; save: Save; clear: () => void | Promise<void> }) {
   const { viewer, label, phrase, me } = useViewer(map);
-  const { shared, pausedHere, unknownHere } = usePageFlags();
+  const { shared, pausedHere, unknownHere, clearedHere } = usePageFlags();
+  // Clearing here also stops sharing (or leaves the household) on this browser.
+  const enrolled = shared || pausedHere || clearedHere;
   const plan = buildPlan(map, today, allActions(map, viewer));
   const [editing, setEditing] = useState<Person["id"] | null>(null);
   const [firstDone, setFirstDone] = useState(false);
@@ -57,8 +59,10 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
         <li><strong>{ai}</strong> AI {ai === 1 ? "tool" : "tools"}</li>
         <li><strong>{plan.done}/{plan.total}</strong> actions done</li>
       </ul>
-      <p className={styles.small} style={{ marginBottom: 0 }}>{shared
-        ? <>Shared with the adults in your household. Changes here are sent to them, end-to-end encrypted, so KeepWise can’t read them. <NextLink href="/library/household/sharing">Sharing</NextLink></>
+      <p className={styles.small} style={{ marginBottom: 0 }}>{clearedHere
+        ? <>Sharing is paused on this browser because the plan was being cleared here. Nothing is sent. <NextLink href="/library/household/sharing">Finish on the Sharing page</NextLink></>
+        : shared
+        ? <>Set up to share with the adults in your household. Changes here are sent end-to-end encrypted, so KeepWise can’t read them, while this browser is still in the household (the Sharing page shows the last check). <NextLink href="/library/household/sharing">Sharing</NextLink></>
         : pausedHere
           ? <>Household sharing is paused, so nothing is sent now. This browser is still in a shared household: if sharing comes back on, changes you make here will be sent to the other adults. To stop that, use “Leave shared households” on <NextLink href="/account">your account page</NextLink>.</>
           : unknownHere
@@ -138,12 +142,16 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
       <h2 id="clear-map" className={styles.h3}>Start again</h2>
       {!clearing ? <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearing(true)}>Clear the map from this browser</button>
         : <div className={styles.row}>
-          <span>{shared
-            ? "This browser shares the plan, so clearing it here also stops sharing on this browser. The other adults keep their copy. It removes the map, its done marks and programme progress from this browser."
-            : pausedHere
-              ? "Sharing is paused, but this browser is still in a shared household. Clearing here also deletes this browser’s sharing keys and takes it off the household list, and the other adults will see it leave. They keep their copy. It removes the map, its done marks and programme progress from this browser."
-              : "This removes the map, its done marks and programme progress from this browser. Download your household first if you want a copy."}</span>
-          <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { setClearing(false); void clear(); }}>{shared ? "Stop sharing here and clear the map" : pausedHere ? "Leave the household here and clear the map" : "Clear the map"}</button>
+          {enrolled ? <div>
+            <p style={{ marginTop: 0 }}>{pausedHere ? "Sharing is paused, but this browser is still in a shared household, so clearing it here also takes this browser out:" : "This browser shares the plan, so clearing it here also stops sharing on this browser:"}</p>
+            <ul className={styles.steps}>
+              <li>Its keys are deleted first, so it can’t read or send anything new.</li>
+              <li>No one is emailed, but the other adults will see this browser leave the household list the next time their screen checks, which can be straight away.</li>
+              <li>The map, its done marks and programme progress are removed from this browser only. The shared plan, its history and other adults’ copies stay.</li>
+            </ul>
+          </div>
+            : <span>This removes the map, its done marks and programme progress from this browser. Download your household first if you want a copy.</span>}
+          <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { setClearing(false); void clear(); }}>{pausedHere ? "Leave the household here and clear the map" : enrolled ? "Stop sharing here and clear the map" : "Clear the map"}</button>
           <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearing(false)}>Keep it</button>
         </div>}
     </section>
@@ -208,10 +216,10 @@ function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: P
     {!withdrawn(action) && <ol className={styles.steps}>{action.steps.map((s) => <li key={s}>{s}</li>)}</ol>}
     {action.link && !withdrawn(action) && <p style={{ margin: 0 }}><a href={action.link.href}>{action.link.label}</a></p>}
     {action.programme && <p className={styles.noPrint} style={{ margin: 0 }}>
-      <NextLink href={`/library/programmes?person=${action.people[0]}`}>Or follow it step by step in Programmes<span className="visually-hidden"> ({action.title})</span></NextLink>
+      <NextLink href={`/library/programmes#person=${action.people[0]}`}>Or follow it step by step in Programmes<span className="visually-hidden"> ({action.title})</span></NextLink>
     </p>}
     <div className={`${styles.row} ${styles.noPrint}`}>
-      {owners(map).length > 1 && <OwnerSelect map={map} action={action} today={today} save={save} />}
+      {owners(map).length > 0 && <OwnerSelect map={map} action={action} today={today} save={save} />}
       {person ? <AnswerSelect map={map} person={person} field={action.answer!.field} save={save} />
         : !withdrawn(action) && <button type="button" className={`button button-primary ${styles.button}`} onClick={() => save(markDone(map, action.key, action.v, today))}>Mark done</button>}
       <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => save(setLater(map, action.key, addDays(today, 7), today))}>Not this week</button>
@@ -310,7 +318,7 @@ function PersonCard({ map, person, open, editing, onEdit, save, today }: {
     </div>}
     <div className={`${styles.row} ${styles.noPrint}`}>
       <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={editing} onClick={onEdit}>{editing ? "Done editing" : viewing.me(person) ? "Edit your details" : `Edit ${label}`}</button>
-      {!editing && <NextLink className={`${styles.small} ${styles.tapLink}`} href={`/library/programmes?person=${person.id}`}>
+      {!editing && <NextLink className={`${styles.small} ${styles.tapLink}`} href={`/library/programmes#person=${person.id}`}>
         Start a programme{viewing.me(person) ? "" : <span className="visually-hidden"> for {label}</span>}
       </NextLink>}
       {editing && person.role !== "you" && !viewing.me(person) && <button type="button" className={`button button-secondary ${styles.button}`}
