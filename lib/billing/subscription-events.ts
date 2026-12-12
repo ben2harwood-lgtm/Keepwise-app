@@ -84,6 +84,19 @@ async function stateProjection(eventId: string, occurredAt: string, subscription
     endedAt: sub.ended_at === null ? null : instant(sub.ended_at) };
 }
 
+/** A charge can be created before capture. Only its balance transaction dates the payment. */
+function captureTime(charge: Record<string, unknown>): string {
+  try {
+    const balance = object(charge.balance_transaction);
+    if (charge.status === "succeeded" && charge.paid === true && charge.captured === true && charge.amount_captured === charge.amount &&
+        balance.object === "balance_transaction" && balance.source === charge.id && balance.type === "charge" &&
+        balance.amount === charge.amount && balance.currency === "gbp") return timestamp(balance.created);
+  } catch {
+    // Missing or malformed capture data is held for retry just like a mismatched transaction.
+  }
+  throw new Error("stripe_capture_time");
+}
+
 /** The one succeeded card payment behind a paid invoice, checked down to the captured balance transaction. */
 async function verifiedInvoicePayment(invoice: Record<string, unknown>, invoiceId: string, amount: number, config: StripeConfig,
   fetcher: typeof fetch): Promise<{ paymentId: string; paidAt: string }> {
@@ -98,13 +111,9 @@ async function verifiedInvoicePayment(invoice: Record<string, unknown>, invoiceI
       payment.amount_received !== amount || payment.currency !== "gbp") throw new Error("stripe_payment");
   const chargeId = providerId(payment.latest_charge, "ch");
   const charge = modeObject(await stripeRequest(config, `/v1/charges/${chargeId}?expand[]=balance_transaction`, undefined, undefined, fetcher), "charge", config);
-  if (charge.id !== chargeId || charge.payment_intent !== paymentId || charge.amount !== amount || charge.amount_captured !== amount ||
-      charge.currency !== "gbp" || charge.paid !== true || charge.captured !== true || charge.status !== "succeeded") throw new Error("stripe_charge");
-  const balance = object(charge.balance_transaction);
-  if (balance.object !== "balance_transaction" || balance.source !== chargeId || balance.type !== "charge" ||
-      balance.amount !== amount || balance.currency !== "gbp") throw new Error("stripe_capture_time");
-  const paidAt = timestamp(balance.created);
-  return { paymentId, paidAt };
+  if (charge.id !== chargeId || charge.payment_intent !== paymentId || charge.amount !== amount ||
+      charge.currency !== "gbp") throw new Error("stripe_charge");
+  return { paymentId, paidAt: captureTime(charge) };
 }
 
 async function paidProjection(eventId: string, occurredAt: string, invoice: Record<string, unknown>, config: StripeConfig,
@@ -229,15 +238,16 @@ async function subscriptionCharges(id: string, config: StripeConfig, fetcher: ty
     const paymentId = providerId(object(paid[0].payment).payment_intent, "pi");
     const payment = modeObject(await stripeRequest(config, `/v1/payment_intents/${paymentId}`, undefined, undefined, fetcher), "payment_intent", config);
     const chargeId = providerId(typeof payment.latest_charge === "string" ? payment.latest_charge : object(payment.latest_charge).id, "ch");
-    const charge = modeObject(await stripeRequest(config, `/v1/charges/${chargeId}`, undefined, undefined, fetcher), "charge", config);
+    const charge = modeObject(await stripeRequest(config, `/v1/charges/${chargeId}?expand[]=balance_transaction`, undefined, undefined, fetcher), "charge", config);
     if (payment.id !== paymentId || charge.id !== chargeId || charge.payment_intent !== paymentId || charge.currency !== "gbp" ||
-        charge.status !== "succeeded" || typeof charge.amount !== "number" || typeof charge.amount_refunded !== "number" ||
-        typeof charge.created !== "number" || charge.refunded !== (charge.amount_refunded === charge.amount)) throw new Error("stripe_charge");
+        typeof charge.amount !== "number" || typeof charge.amount_refunded !== "number" ||
+        charge.refunded !== (charge.amount_refunded === charge.amount)) throw new Error("stripe_charge");
+    const created = captureTime(charge);
     if (charge.refunded) {
       const at = await fullRefundTime(chargeId, charge.amount, config, fetcher);
       if (!firstRefund || at < firstRefund.at) firstRefund = { paymentId, at };
     } else {
-      charges.push({ paymentId, amount: charge.amount, created: timestamp(charge.created), refunded: charge.amount_refunded });
+      charges.push({ paymentId, amount: charge.amount, created, refunded: charge.amount_refunded });
     }
   }
   return { firstRefund, charges };

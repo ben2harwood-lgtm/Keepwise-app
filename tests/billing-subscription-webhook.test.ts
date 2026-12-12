@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createHmac } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { POST } from "../app/api/billing/webhook/route";
+import { stripeConfig } from "../lib/billing/fulfilment";
+import { refundPaymentsAfterRefund } from "../lib/billing/subscription-events";
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 import { getDb } from "../lib/db";
 
@@ -208,11 +210,12 @@ describe("a renewal collected across a refund made outside the account is refund
     const refunds: URLSearchParams[] = []; const keys: string[] = [];
     const real = f.fetcher.getMockImplementation()!;
     f.fetcher.mockImplementation(async (input, init) => {
-      const path = new URL(String(input)).pathname;
+      const { pathname: path, searchParams } = new URL(String(input));
       if (path === "/v1/invoices") return Response.json({ object: "list", has_more: false, data: [f.invoice, renewalInvoice] });
       if (path === "/v1/invoices/in_renew") return Response.json(renewalInvoice);
       if (path === "/v1/payment_intents/pi_renew") return Response.json(renewalPayment);
-      if (path === "/v1/charges/ch_renew") return Response.json(renewalCharge);
+      if (path === "/v1/charges/ch_renew") return Response.json(searchParams.get("expand[]") === "balance_transaction"
+        ? renewalCharge : { ...renewalCharge, balance_transaction: "txn_renew" });
       if (path === "/v1/refunds" && init?.method === "POST") {
         const body = new URLSearchParams(String(init.body)); refunds.push(body);
         keys.push(String((init.headers as Record<string, string>)["Idempotency-Key"]));
@@ -240,10 +243,26 @@ describe("a renewal collected across a refund made outside the account is refund
     expect(f.fetcher.mock.calls.filter(([, init]) => init?.method === "DELETE")).toHaveLength(1);
     expect(f.refunds.map((b) => b.get("payment_intent"))).toEqual(["pi_renew"]);
   });
-  it.each([
+  const webhookOrders = [
     ["refund", refundEvent, renewalPaid],
     ["renewal", renewalPaid, refundEvent],
-  ] as const)("%s webhook first: a renewal paid before the refund is left alone", async (_label, first, second) => {
+  ] as const;
+  it.each(webhookOrders)("%s webhook first: a renewal created before the refund but captured after it is refunded", async (_label, first, second) => {
+    const f = withRenewal({ firstRefunded: true, renewalAt: seconds - 31 });
+    f.renewalCharge.balance_transaction.created = f.refund.created + 1;
+    expect((await POST(signed(first()))).status).toBe(204);
+    expect(f.refunds.map((b) => [b.get("payment_intent"), b.get("amount")])).toEqual([["pi_renew", "9900"]]);
+    expect((await POST(signed(second()))).status).toBe(204);
+    expect(new Set(f.keys)).toEqual(new Set(["kws-refund-pi_renew"]));
+  });
+  it.each([{ status: "failed" }, { balance_transaction: null }, { balance_transaction: "txn_renew" }])(
+    "holds a renewal without verified capture evidence (%j)", async (change) => {
+      const f = withRenewal({ firstRefunded: true });
+      Object.assign(f.renewalCharge, change);
+      await expect(refundPaymentsAfterRefund("sub_fixture", stripeConfig()!, f.fetcher)).rejects.toThrow("stripe_capture_time");
+      expect(f.refunds).toHaveLength(0);
+    });
+  it.each(webhookOrders)("%s webhook first: a renewal paid before the refund is left alone", async (_label, first, second) => {
     const f = withRenewal({ firstRefunded: true, renewalAt: seconds - 31 });
     expect((await POST(signed(first()))).status).toBe(204);
     expect((await POST(signed(second()))).status).toBe(204);
