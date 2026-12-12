@@ -123,17 +123,17 @@ export default function FirstHourPage() {
           </Step>
 
           <Step n={4} id="evidence" title="Keep the evidence">
-            <p className={styles.doFirst}>Don&apos;t delete anything yet. Write down what happened while it&apos;s fresh.</p>
-            <ul>
-              <li>Screenshot the messages, the profile and any website address.</li>
-              <li>Note the number that called you, the time, and the account details you paid.</li>
-              <li>Keep emails, receipts and bank statements together.</li>
-            </ul>
             <div className={styles.callout}>
               <p>
                 <strong>One exception.</strong> Never screenshot, save or forward a nude or sexual image of anyone under 18, even as evidence. Go to the <Link href="/emergency">emergency signpost</Link> instead.
               </p>
             </div>
+            <p className={styles.doFirst}>Don&apos;t delete other evidence yet. Write down what happened while it&apos;s fresh.</p>
+            <ul>
+              <li>Screenshot the messages, the profile and any website address only if the image is not visible.</li>
+              <li>Note the number that called you, the time, and the account details you paid.</li>
+              <li>Keep emails, receipts and bank statements together.</li>
+            </ul>
           </Step>
 
           <Step n={5} id="report" title="Report it">
