@@ -36,8 +36,8 @@ await Promise.all([site, testSite].map((s) => new Promise((r) => s.listening ? r
 const sitePort = site.address().port;
 const testPort = testSite.address().port;
 
-// The neutral other-site image (upload.wikimedia.org) is served by the same local server unless a scenario blocks it.
-const other = () => `MAP upload.wikimedia.org 127.0.0.1:${testPort}`;
+// The neutral other-site image (check.keepwise.online) is served by the same local server unless a scenario blocks it.
+const other = () => `MAP check.keepwise.online 127.0.0.1:${testPort}`;
 const scenarios = [
   { name: "filter on (DNS answers 0.0.0.0)", rules: "MAP *.testcategory.com 0.0.0.0", reference: "up", expect: "block-observed" },
   { name: "filter off (test site reachable)", rules: `MAP *.testcategory.com 127.0.0.1:${testPort}`, reference: "up", expect: "expected-block-absent" },
@@ -58,7 +58,7 @@ for (const scenario of scenarios) {
   const tab = await browser.newPage();
   await tab.goto(`http://localhost:${sitePort}/`);
   if (scenario.hang) await tab.route(/testcategory\.com/, () => undefined);
-  if (scenario.blockOtherSites) await tab.route(/wikimedia\.org/, (route) => route.abort("blockedbyclient"));
+  if (scenario.blockOtherSites) await tab.route(/keepwise\.online/, (route) => route.abort("blockedbyclient"));
   if (scenario.offlineControl) await tab.route("**/icon.svg*", (route) => route.abort("internetdisconnected"));
   const started = Date.now();
   const { decision, observations } = await tab.evaluate((ref) => window.runSpike({ malware: ref, adult: ref }), scenario.reference);

@@ -25,12 +25,13 @@ export const TEST_SITES = {
 } as const satisfies Record<Category, { readonly url: string; readonly label: string }>;
 
 /**
- * A neutral image on another site, which no family filter or ad-blocker is expected to block. If it doesn't load,
+ * A neutral image on another KeepWise domain (keepwise.online), which no family filter or ad-blocker is expected to
+ * block. If a filter blocks every keepwise* domain, this fails and the check reads "Couldn't verify", never a block. If it doesn't load,
  * something in this browser or network blocks images from other sites, so a failed test image proves nothing.
  */
 export const OTHER_SITE_CONTROL = {
-  url: "https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg",
-  label: "Wikimedia Commons",
+  url: "https://check.keepwise.online/control.svg",
+  label: "KeepWise's check address, keepwise.online",
 } as const;
 
 /** Which filter the adult says they set up, and what a working one blocks. */

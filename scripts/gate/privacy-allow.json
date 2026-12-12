@@ -31,7 +31,7 @@
     "https://nudity.testcategory.com": "Browser set-up check image loader: Cloudflare's published adult-content test image, loaded as the malware one is, only after the adult presses Start.",
     "https://nudity.testcategory.com/static/gateway-logo.svg": "Browser set-up check server reference: as the malware test image, for Cloudflare's adult-content test image. The browser's own loads are the https://nudity.testcategory.com entry.",
     "https://plausible.io": "Plausible script; loads only when NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set and /api/events is launched. No cookies.",
-    "https://upload.wikimedia.org": "Browser set-up check image loader: a neutral other-site control image (Wikimedia Commons Example.svg), loaded only after the adult presses Start, so a blocker for all other-site images reads as Couldn't verify. To move to a KeepWise domain (check.keepwise.online) once Ben deploys it.",
+    "https://check.keepwise.online": "Browser set-up check image loader: a neutral other-site control image (control.svg on KeepWise's own keepwise.online Cloudflare Pages site, sets no cookies), loaded only after the adult presses Start, so a blocker for all other-site images reads as Couldn't verify.",
     "supabase <process.env.SUPABASE_URL> (server)": "Supabase auth and database clients, server side only, pointed at our own project URL from the environment.",
     "supabase <url> (server) in lib/auth/session.ts": "createAuthClient: url comes only from authConfig(), i.e. process.env.SUPABASE_URL checked to be https (or localhost outside production)."
   },
