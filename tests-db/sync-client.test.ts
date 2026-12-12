@@ -15,7 +15,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { KEYS } from "../scripts/local-stack/config.mjs";
 import { handleSync, readSyncRequest } from "../lib/sync/server";
-import { MARKS_SLICE, SLICE, markDone, readHouseholdMap, readHouseholdMarks, splitHousehold, startMap } from "../lib/household/state";
+import { MARKS_SLICE, SLICE, SYNC_SLICE, readHouseholdSync, markDone, readHouseholdMap, readHouseholdMarks, splitHousehold, startMap, tagEveryone } from "../lib/household/state";
 import type { MemberSchema, MemberSliceReader } from "../lib/member/types";
 
 let stack: Awaited<ReturnType<typeof startStack>>;
@@ -68,7 +68,7 @@ async function adult() {
   return ((Array.isArray(result) ? result : result.rows) as { id: string }[])[0].id;
 }
 const schema: MemberSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: [],
-  sliceReaders: { [SLICE]: readHouseholdMap as unknown as MemberSliceReader, [MARKS_SLICE]: readHouseholdMarks as unknown as MemberSliceReader } };
+  sliceReaders: { [SLICE]: readHouseholdMap as unknown as MemberSliceReader, [MARKS_SLICE]: readHouseholdMarks as unknown as MemberSliceReader, [SYNC_SLICE]: readHouseholdSync as unknown as MemberSliceReader } };
 const today = "2026-12-07";
 
 describe("sync client in two browsers", () => {
@@ -80,7 +80,7 @@ describe("sync client in two browsers", () => {
     const plan = startMap({ adults: ["partner"], children: ["11-12"], older: [] }, today);
     const save = (value: typeof plan) => member.updateMember(schema, (m) => {
       const [map, marks] = splitHousehold(value);
-      return { ...m, slices: { ...(m.version === 2 ? m.slices : {}), [SLICE]: map, ...(Object.keys(marks.marks).length ? { [MARKS_SLICE]: marks } : {}) } } as typeof m;
+      return { ...m, slices: { ...(m.version === 2 ? m.slices : {}), [SLICE]: tagEveryone(map), ...(Object.keys(marks.marks).length ? { [MARKS_SLICE]: marks } : {}) } } as typeof m;
     });
 
     // A starts sharing. B asks to join; A sees B's join code, approves, and B confirms the check digits.
@@ -146,7 +146,7 @@ describe("sync client in two browsers", () => {
     const plan = startMap({ adults: ["partner"], children: ["11-12"], older: [] }, today);
     const save = (value: typeof plan) => member.updateMember(schema, (m) => {
       const [map, marks] = splitHousehold(value);
-      return { ...m, slices: { ...(m.version === 2 ? m.slices : {}), [SLICE]: map, ...(Object.keys(marks.marks).length ? { [MARKS_SLICE]: marks } : {}) } } as typeof m;
+      return { ...m, slices: { ...(m.version === 2 ? m.slices : {}), [SLICE]: tagEveryone(map), ...(Object.keys(marks.marks).length ? { [MARKS_SLICE]: marks } : {}) } } as typeof m;
     });
     const marksOf = (browser: Browser) => Object.keys(readHouseholdMarks(JSON.parse(browser.storage.getItem("member:slices:v2")!)[MARKS_SLICE] ?? { version: 1, marks: {} })?.marks ?? {});
     const add = async (joiner: Browser) => {
