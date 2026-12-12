@@ -565,12 +565,17 @@ export async function cancelInvites(): Promise<void> {
   await api({ action: "cancel-invites", device: me.device });
 }
 
+/**
+ * The household's plan has been accepted (it is the base) but not yet written into this browser's plan, which may
+ * still be a map made before joining: nobody on it can be chosen as "you" until the download is written.
+ */
+export const firstDownloadPending = (me: DeviceRecord) => !!me.pending && (me.pending.replace || me.pending.from === null);
 /** Which person on the map this adult is. Kept on this device only. */
 export async function setViewer(viewer: PersonId | null): Promise<void> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
   if (viewer !== null && viewer !== OUTSIDE_VIEWER && !isPersonId(viewer)) throw new SyncProblem("invalid");
   // Only once the household's own plan is here: a person on an older map in this browser may be someone else there.
-  if (!me.key || (me.base === null && !me.cleared)) throw new SyncProblem("not_ready");
+  if (!me.key || (me.base === null && !me.cleared) || firstDownloadPending(me)) throw new SyncProblem("not_ready");
   await updateDevice(me.device, { viewer, viewerChosen: true });
 }
 

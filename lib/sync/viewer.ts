@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react";
 import type { PersonId } from "../household/state";
 import { MEMBER_CHANGE_EVENT } from "../member/change-event";
-import { RECORD_CHANNEL, SHARING_HINT, VIEWER_EVENT, forgetStaleHint, loadDevice, sharingHint, sharingState } from "./client";
+import { RECORD_CHANNEL, SHARING_HINT, VIEWER_EVENT, firstDownloadPending, forgetStaleHint, loadDevice, sharingHint, sharingState } from "./client";
 
 export function useViewer(): PersonId | null {
   const [viewer, setViewer] = useState<PersonId | null>(null);
@@ -65,7 +65,7 @@ export function useSharingHere(enabled: boolean): Here {
         if (!me) forgetStaleHint(began);
         const starting = !me && sharingHint() !== null;
         setHere({ shared: !!me, viewer: me?.key ? me.viewer : null, loaded: true, unchosen: !!me && me.viewerChosen === false,
-          waiting: !!me && !me.cleared && (!me.key || me.base === null), starting, cleared: !!me?.cleared });
+          waiting: !!me && !me.cleared && (!me.key || me.base === null || firstDownloadPending(me)), starting, cleared: !!me?.cleared });
       })
         .catch(() => { if (live) setHere({ shared: false, viewer: null, loaded: true, unknown: true }); });
     };

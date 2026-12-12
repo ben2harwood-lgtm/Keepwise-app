@@ -302,6 +302,12 @@ describe("a plan cleared while this browser shares", () => {
     expect(await sharingState()).toBe("shared");
   });
 
+  it("no one can be chosen as you while the first download is accepted but not yet written here", async () => {
+    const { setViewer } = await import("../../lib/sync/client");
+    const empty = { version: 1 as const, marks: {} as Record<string, string> };
+    await putRecord(record({ key: {}, pending: { from: null, to: { map: stored, marks: empty }, replace: true, id: "w9" } }));
+    await expect(setViewer("p2")).rejects.toThrow("not_ready");
+  });
   it("a stale write can't undo a newer viewer choice or clear", async () => {
     const { loadDevice, markClearedHere, setViewer } = await import("../../lib/sync/client");
     await putRecord(record({ key: {} }));
