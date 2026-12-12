@@ -49,7 +49,8 @@ final class ShareReader {
                 out.write(buf, 0, n);
             }
             return out.size() > 0 && !cancel.isCanceled() ? out.toByteArray() : null;
-        } catch (Exception e) {
+        } catch (Exception | OutOfMemoryError e) {
+            // A big picture on a phone short of memory: treat it like any unreadable picture (the person is told).
             return null;
         } finally {
             watchdog.cancel(false);

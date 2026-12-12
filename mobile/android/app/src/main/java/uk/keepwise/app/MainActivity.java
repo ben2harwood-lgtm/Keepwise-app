@@ -175,10 +175,17 @@ public class MainActivity extends BridgeActivity {
         final long deadline = System.currentTimeMillis() + ShareImage.DELIVERY_WINDOW_MS;
         try {
             shareRead = shareWorker.submit(() -> {
-                byte[] jpeg = shrink(stream);
-                if (Thread.currentThread().isInterrupted()) return;
-                String script = ShareImage.handOverScript(template, site, jpeg, deadline);
-                runOnUiThread(() -> deliverImage(generation, site, script, sharedAt + ShareImage.DELIVERY_WINDOW_MS));
+                String script;
+                try {
+                    byte[] jpeg = shrink(stream);
+                    if (Thread.currentThread().isInterrupted()) return;
+                    script = ShareImage.handOverScript(template, site, jpeg, deadline);
+                } catch (Exception | OutOfMemoryError e) {
+                    // Whatever went wrong, the person hears that the picture wasn't checked (deliverImage, null).
+                    script = null;
+                }
+                final String handOver = script;
+                runOnUiThread(() -> deliverImage(generation, site, handOver, sharedAt + ShareImage.DELIVERY_WINDOW_MS));
             });
             // If the provider ignores cancellation and the read is still stuck after its time limit, tell the person
             // now; whatever it returns later is dropped (the share's generation is retired).

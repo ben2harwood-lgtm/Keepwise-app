@@ -112,6 +112,15 @@ public class ShareReaderTest {
         assertNull(ShareReader.readCapped(signal -> { throw new OperationCanceledException(); }, new CancellationSignal(), timer, 5_000));
     }
 
+    @Test
+    public void runningOutOfMemoryIsAnUnreadablePicture() {
+        InputStream greedy = new InputStream() {
+            @Override public int read() { return 0; }
+            @Override public int read(byte[] b, int off, int len) { throw new OutOfMemoryError("test"); }
+        };
+        assertNull(ShareReader.readCapped(signal -> greedy, new CancellationSignal(), timer, 5_000));
+    }
+
     private static byte[] jpeg(int width, int height) {
         Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         bitmap.eraseColor(Color.WHITE);
