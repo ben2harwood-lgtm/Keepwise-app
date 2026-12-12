@@ -291,7 +291,7 @@ describe("KW-A2 the fact file", () => {
     const missing: string[] = [];
     for (let i = start; i < lines.length; i++) {
       const line = lines[i].trim();
-      const isSentence = /^(?:(?:whatItIsFor|check|parentNote|ageLine|text|stepsNote): )?"(?!https).{26,}",?(?: \/\/.*)?$/.test(line);
+      const isSentence = /^(?:(?:whatItIsFor|checkQuestion|check|parentNote|ageLine|text|stepsNote): )?"(?!https).{26,}",?(?: \/\/.*)?$/.test(line);
       if (!isSentence) continue;
       const own = /"\s*,?\s*\/\/ \S/.test(line);
       let above = i - 1;
@@ -460,7 +460,7 @@ describe("KW-A2 the plan function", () => {
     for (const phone of CHILD_PHONES) {
       expect(publicFacts.steps[phone]).toHaveLength(10);
       for (const step of publicFacts.steps[phone]) {
-        expect(Object.keys(step).sort()).toEqual(["id", "lastChecked", "minutes", "otherSources", "source", "title", "whatItIsFor"]);
+        expect(Object.keys(step).sort()).toEqual(["checkQuestion", "id", "lastChecked", "minutes", "otherSources", "source", "title", "whatItIsFor"]);
       }
     }
     const sent = JSON.stringify(publicFacts);
@@ -638,9 +638,29 @@ describe("KW-A2 /plan", () => {
     }
   });
 
+  it("shows what each step can confirm and names the missing date-of-birth check for both phones", () => {
+    for (const childPhone of CHILD_PHONES) {
+      const maker = childPhone === "iphone" ? "Apple" : "Google";
+      const noCheck = `There is no check for this step in the ${maker} guidance we used.`;
+      for (const render of [visitor, member]) {
+        const page = text(render({ ...good, childPhone }));
+        expect(page.split(noCheck)).toHaveLength(2);
+        for (const step of steps[childPhone]) {
+          if (step.check.includes("give no check for this step")) {
+            expect(step.id).toBe(`${childPhone}-date-of-birth`);
+            expect(step.checkQuestion).toBeNull();
+          } else {
+            expect(step.checkQuestion, step.id).toMatch(/\?$/);
+          }
+          expect(page, step.id).toContain(`${step.whatItIsFor} ${step.checkQuestion ?? noCheck} About ${step.minutes} minutes`);
+        }
+      }
+    }
+  });
+
   it("a visitor sees the buy box and the membership line; a member sees a button to the set-up steps", () => {
     const v = visitor(good);
-    expect(text(v)).toContain("The membership opens each step with how to do it, a check that it worked, your family agreement and the printable pack.");
+    expect(text(v)).toContain("Membership shows you how to do each step and run the checks where available. It also includes your family agreement and printable pack.");
     expect(v.match(/data-buy-box/g)).toHaveLength(1);
     expect(v).toContain('href="/checkout/system"');
     expect(v).not.toContain('href="/library/first-phone"');

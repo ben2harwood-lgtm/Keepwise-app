@@ -14,7 +14,7 @@ import {
 } from "./choices";
 import type { AppFact, NotSaid, Pairing, SourceLink, Step } from "./facts";
 
-/** What a visitor may see of a step: its title, what it is for and the time. */
+/** Visitors see the question a check can answer, but not the instructions for running it. */
 export type PublicStep = Omit<Step, "how" | "limit" | "check" | "help">;
 
 export interface FactSet<S extends PublicStep = Step> {
