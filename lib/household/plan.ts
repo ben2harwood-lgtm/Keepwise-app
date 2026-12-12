@@ -153,12 +153,12 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     const hasAi = person.ai.length > 0;
     actions.push({
       key: `pact:${person.id}`, v: 1, pillar: "grow", people, weight: hasAi ? 82 : 52, review: 180, minutes: 15,
-      title: `Make the Family AI and Trust Pact with ${label}`,
+      title: `Agree rules for AI with ${label}`,
       why: hasAi
-        ? `${Label} already uses ${person.ai.length > 1 ? "AI tools" : AI_TOOLS[person.ai[0]]}. Five questions answered together set the rules in their words.`
+        ? `${Label} already uses ${person.ai.length > 1 ? "AI tools" : AI_TOOLS[person.ai[0]]}. Agree the rules in their words.`
         : "It’s easier to agree the rules before AI tools arrive than after.",
-      steps: ["Sit down together for fifteen minutes.", "Answer the five questions, letting them write some of the rules.", "Print it and put it somewhere you’ll both see it."],
-      link: { href: "/family-pact", label: "Start the pact" },
+      steps: ["Sit down together for fifteen minutes.", "Agree when to use AI, what to keep private and who to ask for help.", "Write the rules down and put them somewhere you’ll both see them."],
+      link: { href: "/guides/ai-and-schoolwork", label: "Read the AI and schoolwork guide" },
     });
     if (hasAi) actions.push({
       key: `ai:${person.id}`, programme: "first-ai-app", v: 1, pillar: "grow", people, weight: 66, review: 180, minutes: 15,
@@ -323,8 +323,13 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
   const correctionFor = (action: Action, doneOn: string) =>
     action.link ? corrections.find((c) => c.page === pageOf(action.link!.href) && c.fixedOn > doneOn && c.fixedOn <= today) : undefined;
   // A withdrawn guide is flagged on every action that links to it, done or not, so nobody is sent to it.
-  const withdrawnFor = (action: Action) =>
-    action.link ? corrections.find((c) => c.page === pageOf(action.link!.href) && c.action === "withdrawn" && c.fixedOn <= today) : undefined;
+  // Decided by the latest entry for that page: a guide restored by a later correction is no longer withdrawn.
+  const withdrawnFor = (action: Action) => {
+    if (!action.link) return undefined;
+    const latest = corrections.filter((c) => c.page === pageOf(action.link!.href) && c.fixedOn <= today)
+      .sort((a, b) => b.fixedOn.localeCompare(a.fixedOn))[0];
+    return latest?.action === "withdrawn" ? latest : undefined;
+  };
   const note = (fix: Correction | undefined) => fix && { correction: { id: fix.id, title: fix.title, action: fix.action, what: fix.what, fixedOn: fix.fixedOn } };
   const dones = new Map(doneMarks(map).map((d) => [d.key, d]));
   const laters = new Map(laterMarks(map).map((l) => [l.key, l]));

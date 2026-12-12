@@ -10,11 +10,13 @@ import {
   makerOf,
   readSavedPlan,
   readSavedProgress,
+  recheckFor,
   tickLine,
 } from "./FirstPhoneWalkthrough";
-import { formatDay, type FactSet, type FirstPhonePlan as Plan } from "../lib/first-phone/assemble";
+import { formatDay, type FactSet, type FirstPhonePlan as Plan, type PlanAppLine } from "../lib/first-phone/assemble";
+import type { AgeBand } from "../lib/first-phone/choices";
 import type { Step } from "../lib/first-phone/facts";
-import { taskKey, todayLocal, type Progress } from "../lib/first-phone/progress";
+import { progressFor, taskKey, todayLocal, type ChildNumber, type PhonePlans, type Progress } from "../lib/first-phone/progress";
 
 /**
  * The printable pack (KW-A4). Built in this browser from the saved answers and ticks. It reads them and
@@ -29,16 +31,22 @@ export const CHILD_LINES = [
   "My phone charges outside my bedroom overnight.",
 ];
 
-export function appAgreementLine(app: string): string {
-  return `${app}: we set it up together and look at its privacy settings together.`;
+export function appAgreementLine(app: PlanAppLine, ageBand: AgeBand): string {
+  const youngest = Number(ageBand.split("-")[0]);
+  if (app.minAge !== null && youngest < app.minAge) {
+    return `${app.name}: minimum age ${app.minAge}. We’ll wait before deciding.`;
+  }
+  return `${app.name}: we set it up together and look at its privacy settings together.`;
 }
 
-export function adultLines(recheckDay: string): string[] {
+export function adultLines({ finishedOn, recheck }: ReturnType<typeof recheckFor>): string[] {
   return [
     "You will not be in trouble for telling us about a problem, even if a rule was broken.",
     "We will explain every setting we turn on and why.",
     "Our phones charge outside bedrooms overnight too.",
-    `We will look at this agreement again together on ${formatDay(recheckDay)}.`,
+    finishedOn
+      ? `We will look at this agreement again together on ${recheck}.`
+      : `We will look at this agreement again together. ${recheck}`,
   ];
 }
 
@@ -69,21 +77,22 @@ function Box({ on }: { on: boolean }) {
 export function FirstPhonePackView({
   plan,
   progress,
+  child = 1,
   signpost,
-  unticked = [],
+  agreementTicks = {},
   onAgreementTick,
   onPrint,
 }: {
   plan: Plan<Step>;
   progress: Progress;
+  child?: ChildNumber;
   signpost: string;
-  unticked?: string[];
+  agreementTicks?: Record<string, boolean>;
   onAgreementTick?: (line: string, checked: boolean) => void;
   onPrint?: () => void;
 }) {
-  const recheck = plan.laterStages.find((stage) => stage.id === "recheck-30-day")?.date;
-  if (!recheck) throw new Error("The pack needs today's date for the re-check");
-  const childLines = [...CHILD_LINES, ...plan.apps.map((app) => appAgreementLine(app.name))];
+  const review = recheckFor(plan, progress);
+  const childLines = [...CHILD_LINES, ...plan.apps.map((app) => appAgreementLine(app, plan.choices.ageBand))];
   const tickAgreement = onAgreementTick ?? (() => undefined);
 
   const agreementList = (lines: string[], side: string) => (
@@ -95,7 +104,7 @@ export function FirstPhonePackView({
             <input
               id={id}
               type="checkbox"
-              checked={!unticked.includes(line)}
+              checked={agreementTicks[line] ?? (side === "adults" || CHILD_LINES.includes(line))}
               onChange={(e) => tickAgreement(line, e.target.checked)}
             />
             <label htmlFor={id}>{line}</label>
@@ -115,13 +124,13 @@ export function FirstPhonePackView({
           Back to the set-up steps
         </Link>
         <p className="fine">
-          This page is made on this device. Unticking a line here changes this printout only; nothing on this page is
+          This page is made on this device. Ticking or unticking a line changes this printout only. Nothing on this page is
           sent or kept.
         </p>
       </div>
 
       <section className="pack-section" data-pack-section="checklist">
-        <h2 className="fp-heading">Your first-phone checklist</h2>
+        <h2 className="fp-heading">Your first-phone checklist for Child {child}</h2>
         <p className="fp-summary">{plan.summary}</p>
         <PairingNote pairing={plan.pairing} maker={makerOf(plan)} />
         <ol className="pack-checklist">
@@ -149,7 +158,7 @@ export function FirstPhonePackView({
         <h3>The child&apos;s side</h3>
         {agreementList(childLines, "child")}
         <h3>The adults&apos; side</h3>
-        {agreementList(adultLines(recheck), "adults")}
+        {agreementList(adultLines(review), "adults")}
         <div className="pack-signatures">
           <p>Signed (child): ____________________</p>
           <p>Signed (adult): ____________________</p>
@@ -171,7 +180,7 @@ export function FirstPhonePackView({
 
       <section className="pack-section" data-pack-section="recheck">
         <h2 className="fp-heading">30-day re-check</h2>
-        <p className="fp-summary">{formatDay(recheck)}</p>
+        <p className="fp-summary">{review.recheck}</p>
         <p>{RECHECK_LINE}</p>
       </section>
 
@@ -185,13 +194,18 @@ export function FirstPhonePackView({
 
 export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; signpost: string }) {
   const [plan, setPlan] = useState<Plan<Step> | null>(null);
-  const [progress, setProgress] = useState<Progress | null>(null);
-  const [unticked, setUnticked] = useState<string[]>([]);
+  const [plans, setPlans] = useState<PhonePlans | null>(null);
+  const [agreementTicks, setAgreementTicks] = useState<Record<string, boolean>>({});
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setPlan(readSavedPlan(facts, todayLocal()));
-    setProgress(readSavedProgress());
+    const current = readSavedPlan(facts, todayLocal());
+    setPlan(current);
+    try {
+      setPlans(current && readSavedProgress(facts, current.choices.childPhone).plans);
+    } catch {
+      setPlans(null);
+    }
     setReady(true);
   }, [facts]);
 
@@ -202,16 +216,18 @@ export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; sign
       </p>
     );
   }
-  if (!plan || !progress) return <NoAnswersYet />;
+  if (!plan) return <NoAnswersYet />;
+  if (!plans) return <p role="alert">We couldn’t read your saved ticks. Your progress is unchanged.</p>;
 
   return (
     <FirstPhonePackView
       plan={plan}
-      progress={progress}
+      child={plans.child}
+      progress={progressFor(plans, plan.choices.childPhone)}
       signpost={signpost}
-      unticked={unticked}
+      agreementTicks={agreementTicks}
       onAgreementTick={(line, checked) =>
-        setUnticked((current) => (checked ? current.filter((l) => l !== line) : [...current, line]))}
+        setAgreementTicks((current) => ({ ...current, [line]: checked }))}
       onPrint={() => window.print()}
     />
   );

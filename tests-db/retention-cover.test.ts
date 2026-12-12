@@ -166,6 +166,28 @@ describe("the final erase check waits for events that would stop it", () => {
   const connect = () => stack.connect();
   const settle = () => new Promise(r => setTimeout(r, 300));
 
+  it("leave everywhere locks households before cover and devices after it, even from a removed browser", async () => {
+    const payer = await adult(900, 1); const joiner = await adult(900, 800);
+    await member(payer.id, ago(30), ahead(300));
+    const hid = await household(payer.id, joiner.id);
+    const billing = await connect();
+    try {
+      await billing.query("begin");
+      await billing.query("select pg_advisory_xact_lock(kws_cover_lock_key($1))", [payer.id]);
+      const leave = rows("select kwsync_leave($1, $2, true)", [joiner.id, randomUUID()]);
+      await settle();
+      // While waiting for the cover lock, leave must hold the household but no browser row.
+      const homes = await billing.query("select id from sync_households where id = $1 for update skip locked", [hid]);
+      const browsers = await billing.query("select id from sync_devices where user_id = $1 for update skip locked", [joiner.id]);
+      await billing.query("commit");
+      await leave;
+      expect(homes.rows).toHaveLength(0);
+      expect(browsers.rows).toHaveLength(1);
+    } finally { await billing.end(); }
+    expect(await rows("select 1 from sync_devices where user_id = $1", [joiner.id])).toHaveLength(0);
+    expect(later(await dueOf(joiner.id), 700)).toBe(true);
+  });
+
   it("two paying co-members' billing updates at once never deadlock on each other's cover notes", async () => {
     const a = await adult(900, 1); const b = await adult(900, 1); const j = await adult(900, 1);
     const subA = await member(a.id, ago(30), ahead(300)); const subB = await member(b.id, ago(30), ahead(300));

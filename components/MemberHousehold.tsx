@@ -2,12 +2,17 @@
 import { memberButton } from "../lib/member/ui";
 import React, { useEffect, useRef, useState } from "react";
 import { assemblePlan, type FactSet } from "../lib/first-phone/assemble";
-import { todayLocal } from "../lib/first-phone/progress";
+import { EMPTY_PROGRESS, migrateProgress, progressFor, todayLocal } from "../lib/first-phone/progress";
 import type { Course, MemberSchema, Tool } from "../lib/member/types";
 import { MAX_MEMBER_FILE_CHARS, emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/state";
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup } from "../lib/member/browser";
 import { PairingNote } from "./FirstPhonePlan";
 import { CONVERSATION_STAGES, isTicked, keysFor, tickLine } from "./FirstPhoneWalkthrough";
+
+function stepCount(progress: MemberBackup["progress"]) {
+  const plans = progress.version === 3 ? Object.values(progress.completed) : [progress];
+  return plans.reduce((count, plan) => count + Object.keys(plan.completed).length, 0);
+}
 
 export function MemberHousehold({ schema, facts, courses, tools }: {
   schema: MemberSchema; facts: FactSet;
@@ -30,15 +35,17 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
   const plan = backup.choices ? assemblePlan(facts, backup.choices, todayLocal()) : null;
   const slices = backup.version === 2 ? Object.keys(backup.member.slices) : [];
   const pendingSlices = pendingBackup?.version === 2 ? Object.keys(pendingBackup.member.slices) : [];
-  const progress = backup.progress;
+  const phone = backup.choices?.childPhone;
+  const plans = backup.progress.version === 3 ? backup.progress : phone && migrateProgress(backup.progress, phone);
+  const progress = plans && phone ? progressFor(plans, phone) : EMPTY_PROGRESS;
   /** A shared household plan is never replaced from a file: the next sync would read it as edits for every adult. */
   async function refusedWhileSharing(): Promise<boolean> {
-    const { isSharingHere } = await import("../lib/sync/client");
-    const sharing = await isSharingHere().then((yes) => (yes ? "yes" : "no"), () => "unknown");
-    if (sharing === "no") return false;
-    setMessage(sharing === "yes"
+    const { sharingState } = await import("../lib/sync/client");
+    const state = await sharingState().catch(() => "unknown" as const);
+    if (state === "private") return false;
+    setMessage(state === "shared"
       ? "This browser shares the household plan, so a file can’t replace it here. Stop sharing on the Sharing page first. Nothing was changed."
-      : "We couldn’t check whether this browser shares the household plan, so a file can’t replace it here. Reload and try again, or stop sharing on the Sharing page first. Nothing was changed.");
+      : "Couldn’t check whether this browser shares the household plan, so nothing was replaced. Try again, or open the Sharing page.");
     return true;
   }
   function applyBackup(incoming: MemberBackup) {
@@ -58,7 +65,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
       {!plan ? <p>Start with the <a href="/start">four first-phone questions</a>. No saved plan is available here yet.</p> : <>
         <p>{plan.summary}</p><PairingNote pairing={plan.pairing} maker={plan.choices.childPhone === "iphone" ? "Apple" : "Google"} />
         <p>Sources last checked {plan.lastChecked}. Re-check date in a pack made today: {plan.laterStages[1].date}.</p>
-        <h3>Your set-up and conversation steps</h3><ul>
+        <h3>Your set-up and conversation steps for Child {plans?.child}</h3><ul>
           {keysFor(plan).map((key) => <li key={key}>{taskLabels.get(key)} — {isTicked(progress, key) ? tickLine(progress.completed[key]) : "Still open."}</li>)}
         </ul>
       </>}
@@ -90,10 +97,21 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
           catch { setMessage("Could not download valid saved choices. Nothing was changed."); }
         }}>Download household JSON</button>
         <button type="button" style={memberButton} className="button button-secondary" onClick={() => file.current?.click()}>Restore household JSON</button>
-        <button type="button" style={memberButton} className="button button-secondary" onClick={() => {
+        <button type="button" style={memberButton} className="button button-secondary" onClick={async () => {
           selection.current += 1;
+          // Recorded in this browser's sharing record first, so a shared plan cleared here is never merged or sent.
+          const { markClearedHere } = await import("../lib/sync/client");
+          const marked = await markClearedHere().catch(() => "unknown" as const);
+          if (marked === "unknown") {
+            setMessage("Couldn’t check whether this browser shares the household plan, so nothing was cleared. Try again, or open the Sharing page.");
+            return;
+          }
           try { const empty = emptyBackup(schema); restoreBackup(empty, schema); setBackup(empty); setPendingBackup(null); setReady(true); setMessage("Saved household choices cleared from this browser."); }
-          catch { setMessage("Could not clear the saved choices. Browser storage is unavailable."); }
+          catch {
+            setMessage(marked === "marked"
+              ? "Could not clear the saved choices: browser storage is unavailable. Sharing is paused on this browser, so nothing is sent. To finish, open the Sharing page and use Stop sharing."
+              : "Could not clear the saved choices. Browser storage is unavailable.");
+          }
         }}>Clear saved household choices</button>
       </div>
       <label style={{ display: "block", marginTop: "1rem" }}>{schema.sliceReaders ? "Household JSON file to preview" : "Household JSON file (replaces saved choices)"}
@@ -118,7 +136,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
       {pendingBackup && <div>
         <h3>Preview household download</h3>
         <p>{pendingBackup.choices ? "First-phone answers included." : "No first-phone answers in this download."}</p>
-        <p>{Object.keys(pendingBackup.member.lessons).length} lesson records, {Object.keys(pendingBackup.member.tools).length} saved sheets and {Object.keys(pendingBackup.progress.completed).length} dated step records.</p>
+        <p>{Object.keys(pendingBackup.member.lessons).length} lesson records, {Object.keys(pendingBackup.member.tools).length} saved sheets and {stepCount(pendingBackup.progress)} step records.</p>
         <p>{pendingSlices.length > 0 ? `This download includes choices for ${pendingSlices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.` : "No choices from additional tools."}</p>
         <p>Restoring replaces this browser’s household choices and progress.</p>
         <button type="button" style={memberButton} className="button button-primary" onClick={async () => {

@@ -1,18 +1,17 @@
 package uk.keepwise.app;
 
 import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Matrix;
-import android.media.ExifInterface;
+import android.content.pm.ProviderInfo;
 import android.net.Uri;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
+import android.content.res.AssetFileDescriptor;
 import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.os.SystemClock;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
-import androidx.core.content.IntentCompat;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 import com.getcapacitor.BridgeActivity;
@@ -22,18 +21,32 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.SynchronousQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 public class MainActivity extends BridgeActivity {
     private String storeGuard = "";
-    /** A shared screenshot waiting for the checker page, in memory only (ShareImage.java). */
-    private String pendingImageScript = null;
+    /** A shared screenshot waiting for the checker page, in memory only (PendingShare.java). */
+    private final PendingShare pending = new PendingShare();
     private String handOverTemplate = null;
     /** Each share gets a number, so a slow picture never lands after a newer share. Main thread only. */
     private int shareGeneration = 0;
-    /** Pictures are read and shrunk here, off the main thread (a cloud photo can take a while). */
-    private final ExecutorService shareWorker = Executors.newSingleThreadExecutor();
+    /** Pictures are read and shrunk here, off the main thread (a cloud photo can take a while). A newer share
+     *  cancels the older read rather than waiting behind it. A stalled provider is cut off after READ_TIMEOUT_MS
+     *  (cancel signal, then closing its stream). A provider that ignores both can still hold its worker, so up to
+     *  eight reads may run at once, and a share whose read hasn't finished by then is reported as failed anyway
+     *  (shareTimer) rather than left hanging. */
+    private final ThreadPoolExecutor shareWorker =
+        new ThreadPoolExecutor(0, 8, 30, TimeUnit.SECONDS, new SynchronousQueue<>());
+    private final ScheduledExecutorService shareTimer = Executors.newSingleThreadScheduledExecutor();
+    private Future<?> shareRead = null;
+    /** Cancels the provider call of the read in progress, so a newer share frees its worker straight away. */
+    private volatile CancellationSignal shareCancel = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,8 +60,9 @@ public class MainActivity extends BridgeActivity {
         settings.setAllowContentAccess(false);
 
         // No prices or buy buttons inside the app: www/store-guard.js, before the page draws.
-        storeGuard = readAsset("public/store-guard.js");
-        handOverTemplate = readAssetOrNull("public/share-handover.js");
+        String guard = readAsset("public/store-guard.js");
+        storeGuard = guard != null ? guard : STORE_GUARD_FALLBACK;
+        handOverTemplate = readAsset("public/share-handover.js");
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             Set<String> origins = new HashSet<>();
             for (String host : StoreRules.KEEPWISE_HOSTS) origins.add("https://" + host);
@@ -60,11 +74,13 @@ public class MainActivity extends BridgeActivity {
             public void onPageLoaded(WebView view) {
                 view.evaluateJavascript(storeGuard, null);
                 // Whatever page finished, the waiting picture is used once or dropped: only the checker on our own
-                // site, opened with #share-image, gets it. A redirect, an error or a different page drops it.
-                String script = pendingImageScript;
-                pendingImageScript = null;
-                if (script != null && ShareImage.isCheckerPage(view.getUrl(), getString(R.string.keepwise_site), true)) {
-                    view.evaluateJavascript(script, null);
+                // site, opened with #share-image, before the picture's deadline, gets it. A redirect, an error, a
+                // different page or a late load drops it.
+                switch (pending.pageFinished(view.getUrl(), getString(R.string.keepwise_site), SystemClock.elapsedRealtime())) {
+                    case DELIVER: view.evaluateJavascript(pending.takeDeliveredScript(), null); break;
+                    // Too late: say the picture wasn't checked rather than dropping it silently.
+                    case FAILED: showHomeNote("share-failed"); break;
+                    default: break;
                 }
             }
         });
@@ -73,8 +89,18 @@ public class MainActivity extends BridgeActivity {
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        // Back from the background: a picture that missed its deadline is dropped, never delivered late.
+        if (pending.resumed(SystemClock.elapsedRealtime()) == PendingShare.Outcome.FAILED && bridge != null) {
+            showHomeNote("share-failed");
+        }
+    }
+
+    @Override
     public void onDestroy() {
         shareWorker.shutdownNow();
+        shareTimer.shutdownNow();
         super.onDestroy();
     }
 
@@ -90,22 +116,30 @@ public class MainActivity extends BridgeActivity {
      * The text goes in the URL fragment, which the browser never sends to the server.
      */
     private void openShared(Intent intent) {
-        if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) return;
-        // A new share replaces anything still waiting.
+        // Take what was shared and wipe the whole payload from the Intent the Activity keeps (text, HTML, ClipData,
+        // picture link), before anything else, so nothing shared stays behind whatever happens next.
+        SharedPayload shared = SharedPayload.take(intent);
+        if (shared == null) return;
+        // A new share replaces anything still waiting: in the app, in a read still running, and in the page.
         shareGeneration++;
-        pendingImageScript = null;
-        // ...including a picture the page is still waiting to receive.
+        pending.cancel();
+        if (shareRead != null) shareRead.cancel(true);
+        // The old share's generation is already retired above, so whatever it returns is dropped; the provider
+        // cancel itself runs off the main thread (it can block).
+        ShareReader.cancelInBackground(shareCancel);
+        shareRead = null;
         if (bridge != null) bridge.getWebView().post(() -> bridge.getWebView().evaluateJavascript(ShareImage.CANCEL_SCRIPT, null));
-        if (ShareImage.isImage(intent.getType())) {
-            openSharedImage(intent);
+        // Until the checker is live on the release site, say so instead of opening a page that isn't there.
+        if (!Boolean.parseBoolean(getString(R.string.keepwise_checker_live))) {
+            if (bridge != null) showHomeNote("checker-soon");
             return;
         }
-        if (!ShareLink.isPlainText(intent.getType())) return;
-        CharSequence shared = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
-        String url = ShareLink.checkUrl(getString(R.string.keepwise_site), shared == null ? null : shared.toString());
-        // Clear the intent so a rotation or relaunch doesn't open the same text again.
-        intent.setAction(Intent.ACTION_MAIN);
-        intent.removeExtra(Intent.EXTRA_TEXT);
+        if (ShareImage.isImage(shared.type)) {
+            openSharedImage(shared.stream);
+            return;
+        }
+        if (!ShareLink.isPlainText(shared.type)) return;
+        String url = ShareLink.checkUrl(getString(R.string.keepwise_site), shared.text == null ? null : shared.text.toString());
         if (url == null || bridge == null) return;
         // Offline: don't load the checker (its error page would show the text in the address). Show the home
         // screen's offline note instead; the shared text is dropped.
@@ -114,12 +148,10 @@ public class MainActivity extends BridgeActivity {
     }
 
     /** A screenshot or photo: shrink it on the phone (off the main thread), keep it in memory, hand it to the checker. */
-    private void openSharedImage(Intent intent) {
-        Uri stream = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri.class);
-        intent.setAction(Intent.ACTION_MAIN);
-        intent.removeExtra(Intent.EXTRA_STREAM);
+    private void openSharedImage(Uri stream) {
         if (bridge == null) return;
-        if (stream == null || !ShareImage.isReadableUri(stream.getScheme(), stream.getAuthority(), getPackageName())) {
+        if (stream == null || !ShareImage.isReadableUri(stream.getScheme(), stream.getAuthority(), getPackageName())
+            || ownsProvider(stream.getAuthority())) {
             showHomeNote("share-failed");
             return;
         }
@@ -130,15 +162,59 @@ public class MainActivity extends BridgeActivity {
         final int generation = shareGeneration;
         final String site = getString(R.string.keepwise_site);
         final String template = handOverTemplate;
-        shareWorker.execute(() -> {
-            String script = ShareImage.handOverScript(template, site, shrink(stream));
-            runOnUiThread(() -> deliverImage(generation, site, script));
-        });
+        // The clock starts when the picture is shared, not when the page loads.
+        final long sharedAt = SystemClock.elapsedRealtime();
+        final long deadline = System.currentTimeMillis() + ShareImage.DELIVERY_WINDOW_MS;
+        try {
+            shareRead = shareWorker.submit(() -> {
+                String script;
+                try {
+                    byte[] jpeg = shrink(stream);
+                    if (Thread.currentThread().isInterrupted()) return;
+                    script = ShareImage.handOverScript(template, site, jpeg, deadline);
+                } catch (Exception | OutOfMemoryError e) {
+                    // Whatever went wrong, the person hears that the picture wasn't checked (deliverImage, null).
+                    script = null;
+                }
+                final String handOver = script;
+                runOnUiThread(() -> deliverImage(generation, site, handOver, sharedAt + ShareImage.DELIVERY_WINDOW_MS));
+            });
+            // If the provider ignores cancellation and the read is still stuck after its time limit, tell the person
+            // now; whatever it returns later is dropped (the share's generation is retired).
+            shareTimer.schedule(() -> runOnUiThread(() -> readOverdue(generation)),
+                ShareImage.READ_TIMEOUT_MS + 1000, TimeUnit.MILLISECONDS);
+        } catch (RejectedExecutionException e) {
+            // Eight reads already stuck on providers that ignore cancellation: say so rather than queue behind them.
+            showHomeNote("share-failed");
+        }
     }
 
-    private void deliverImage(int generation, String site, String script) {
+    private void readOverdue(int generation) {
+        if (generation != shareGeneration || shareRead == null || shareRead.isDone() || bridge == null || isFinishing()) return;
+        shareRead.cancel(true);
+        shareRead = null;
+        shareGeneration++;
+        showHomeNote("share-failed");
+    }
+
+    /**
+     * True if the provider behind this authority belongs to KeepWise itself. Our own providers always resolve; another
+     * app's may not be visible to us (package visibility), and then it can't be ours, so the read goes ahead under
+     * the sender's grant (KeepWise holds no storage permissions of its own).
+     */
+    private boolean ownsProvider(String authority) {
+        try {
+            ProviderInfo info = getPackageManager().resolveContentProvider(authority, 0);
+            return info != null && getPackageName().equals(info.packageName);
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
+    private void deliverImage(int generation, String site, String script, long expires) {
         if (generation != shareGeneration || bridge == null || isFinishing()) return;
-        if (script == null) {
+        shareRead = null;
+        if (script == null || SystemClock.elapsedRealtime() > expires) {
             showHomeNote("share-failed");
             return;
         }
@@ -148,61 +224,27 @@ public class MainActivity extends BridgeActivity {
             webView.evaluateJavascript(script, null);
             return;
         }
-        pendingImageScript = script;
+        pending.await(script, expires);
         webView.loadUrl(ShareImage.checkUrl(site));
     }
 
-    /** The bundled home screen with one of its notes showing (#offline-share, #share-failed). */
+    /** The bundled home screen with one of its notes showing (#offline-share, #share-failed, #checker-soon). */
     private void showHomeNote(String note) {
         bridge.getWebView().post(() -> bridge.getWebView().loadUrl(bridge.getLocalUrl() + "/index.html#" + note));
     }
 
-    /** Reads, shrinks and turns the picture upright; JPEG bytes, or null for anything odd. Runs on shareWorker. */
+    /** Reads the picture once (capped, time-limited, cancellable by a newer share), then shrinks it (ShareReader). */
     private byte[] shrink(Uri uri) {
-        Bitmap bitmap = null;
-        Bitmap upright = null;
+        CancellationSignal cancel = new CancellationSignal();
+        shareCancel = cancel;
         try {
-            BitmapFactory.Options bounds = new BitmapFactory.Options();
-            bounds.inJustDecodeBounds = true;
-            try (InputStream in = getContentResolver().openInputStream(uri)) { BitmapFactory.decodeStream(in, null, bounds); }
-            if (!ShareImage.withinLimits(bounds.outWidth, bounds.outHeight)) return null;
-            int orientation = ExifInterface.ORIENTATION_NORMAL;
-            try (InputStream in = getContentResolver().openInputStream(uri)) {
-                if (in != null) orientation = new ExifInterface(in).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
-            } catch (Exception e) {
-                // No readable EXIF (screenshots, PNGs): keep it as it is.
-            }
-            BitmapFactory.Options opts = new BitmapFactory.Options();
-            opts.inSampleSize = ShareImage.sampleSize(bounds.outWidth, bounds.outHeight);
-            try (InputStream in = getContentResolver().openInputStream(uri)) { bitmap = BitmapFactory.decodeStream(in, null, opts); }
-            if (bitmap == null) return null;
-            float scale = ShareImage.scaleFor(bitmap.getWidth(), bitmap.getHeight());
-            Matrix matrix = new Matrix();
-            matrix.postScale(scale, scale);
-            orient(matrix, orientation);
-            upright = matrix.isIdentity() ? bitmap : Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            if (!upright.compress(Bitmap.CompressFormat.JPEG, ShareImage.JPEG_QUALITY, out)) return null;
-            return out.toByteArray();
-        } catch (Exception | OutOfMemoryError e) {
-            return null;
+            byte[] input = ShareReader.readCapped(signal -> {
+                AssetFileDescriptor afd = getContentResolver().openAssetFileDescriptor(uri, "r", signal);
+                return afd == null ? null : afd.createInputStream();
+            }, cancel, shareTimer, ShareImage.READ_TIMEOUT_MS);
+            return ShareReader.shrink(input);
         } finally {
-            if (upright != null && upright != bitmap) upright.recycle();
-            if (bitmap != null) bitmap.recycle();
-        }
-    }
-
-    /** Camera photos are stored sideways with an EXIF note saying which way is up; JPEG output drops that note. */
-    private static void orient(Matrix m, int orientation) {
-        switch (orientation) {
-            case ExifInterface.ORIENTATION_FLIP_HORIZONTAL: m.postScale(-1, 1); break;
-            case ExifInterface.ORIENTATION_ROTATE_180: m.postRotate(180); break;
-            case ExifInterface.ORIENTATION_FLIP_VERTICAL: m.postScale(1, -1); break;
-            case ExifInterface.ORIENTATION_TRANSPOSE: m.postRotate(90); m.postScale(-1, 1); break;
-            case ExifInterface.ORIENTATION_ROTATE_90: m.postRotate(90); break;
-            case ExifInterface.ORIENTATION_TRANSVERSE: m.postRotate(270); m.postScale(-1, 1); break;
-            case ExifInterface.ORIENTATION_ROTATE_270: m.postRotate(270); break;
-            default: break;
+            if (shareCancel == cancel) shareCancel = null;
         }
     }
 
@@ -218,7 +260,8 @@ public class MainActivity extends BridgeActivity {
         }
     }
 
-    private String readAssetOrNull(String name) {
+    /** One asset as text, or null if it can't be read. */
+    private String readAsset(String name) {
         try (InputStream in = getAssets().open(name); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             byte[] buf = new byte[8192];
             int n;
@@ -229,15 +272,7 @@ public class MainActivity extends BridgeActivity {
         }
     }
 
-    private String readAsset(String name) {
-        try (InputStream in = getAssets().open(name); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            byte[] buf = new byte[8192];
-            int n;
-            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-            return out.toString(StandardCharsets.UTF_8.name());
-        } catch (Exception e) {
-            // Fail closed: if the guard is missing, hide the obvious buy links anyway.
-            return "(function(){var s=document.createElement('style');s.textContent='[data-kw-buy],[data-buy],a[href^=\"/pricing\"],a[href^=\"/checkout\"],a[href*=\"stripe.com\"]{display:none!important}';document.documentElement.appendChild(s);})();";
-        }
-    }
+    /** Fail closed: if the guard is missing, hide the obvious buy links anyway. */
+    private static final String STORE_GUARD_FALLBACK =
+        "(function(){var s=document.createElement('style');s.textContent='[data-kw-buy],[data-buy],a[href^=\"/pricing\"],a[href^=\"/checkout\"],a[href*=\"stripe.com\"]{display:none!important}';document.documentElement.appendChild(s);})();";
 }

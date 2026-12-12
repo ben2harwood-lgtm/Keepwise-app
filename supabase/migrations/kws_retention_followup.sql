@@ -1,5 +1,5 @@
 -- KW-S2 retention follow-up (Astra, PR 76 round 7: holds before claiming full retention coverage).
--- Apply after kws_retention_cover.sql.
+-- Apply after kws_retention_cover.sql and kwsync_leave_everywhere.sql.
 -- 1. Legacy one-off cover ends when the app says it does. kws_household_cover counted a paid one-off membership as
 --    open until refunded, because the database could not see MEMBERSHIP_ACCESS_DAYS. The setting is now mirrored in
 --    kws_settings (the retention job writes it before each run, kws_set_access_days), and kws_legacy_cover applies
@@ -10,10 +10,40 @@
 --    the retention listing never saw it and its email was kept for ever. kws_lapsed_signins lists such accounts 24
 --    months after they were made or last signed in (the same rule as kws_seen_due), and kws_erase_signin deletes one
 --    under its own row lock, after checking again that no users row exists and the rule still holds.
--- Rollback: re-apply kws_retention_cover.sql's kws_household_cover; drop function kws_erase_signin(uuid, timestamptz),
+-- Rollback: restore kwsync_leave from kwsync_leave_everywhere.sql and kws_leave_households from kws_household_leave.sql;
+--   re-apply kws_retention_cover.sql's kws_household_cover; drop function kws_erase_signin(uuid, timestamptz),
 --   kws_lapsed_signins(timestamptz, integer, timestamptz, uuid), kws_legacy_cover(uuid), kws_set_access_days(integer);
 --   drop table kws_settings.
 begin;
+
+-- Lock all affected households first, then the cover locks in adult order, before DELETE locks any device.
+-- The existing device trigger records cover before removal. An everywhere request needs no surviving device id.
+create or replace function kwsync_leave(p_user uuid, p_device uuid, p_everywhere boolean) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare homes uuid[];
+begin
+  perform kwsync_lock_user_alone(p_user);
+  homes := array(select h.id from sync_households h where h.id in
+    (select household_id from sync_devices where user_id = p_user and (p_everywhere or id = p_device))
+    order by h.id for update);
+  perform pg_advisory_xact_lock_shared(kws_cover_lock_key(m.user_id))
+    from (select distinct user_id from sync_devices where household_id = any(homes) and status = 'active'
+          order by user_id) m;
+  delete from sync_devices where household_id = any(homes) and user_id = p_user and (p_everywhere or id = p_device);
+end $$;
+
+-- The account page and sync route use this entry point. Keep its count, limit and final check.
+create or replace function kws_leave_households(adult uuid) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare n integer;
+begin
+  perform kwsync_lock_user_alone(adult);
+  select count(distinct household_id) into n from sync_devices where user_id = adult;
+  if n > 100 then raise exception 'leave_incomplete'; end if;
+  perform kwsync_leave(adult, null, true);
+  if exists(select 1 from sync_devices where user_id = adult) then raise exception 'leave_incomplete'; end if;
+  return jsonb_build_object('left', n);
+end $$;
 
 create table kws_settings (
   id boolean primary key default true check (id),

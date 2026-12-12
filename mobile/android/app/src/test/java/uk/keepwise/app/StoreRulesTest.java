@@ -40,6 +40,17 @@ public class StoreRulesTest {
     }
 
     @Test
+    public void cutSharesSaySo() {
+        StringBuilder s = new StringBuilder();
+        for (int i = 0; i < 4000; i++) s.append('a');
+        assertFalse(ShareLink.checkUrl("https://keepwise.uk", "  " + s + "  ").contains("&cut"));
+        String cut = ShareLink.checkUrl("https://keepwise.uk", s + "b");
+        assertTrue(cut.endsWith("&cut=1"));
+        assertEquals(4000, cut.length() - "https://keepwise.uk/library/check#share=".length() - "&cut=1".length());
+        assertEquals("https://keepwise.uk/library/check#share=a%26cut%3D1", ShareLink.checkUrl("https://keepwise.uk", "a&cut=1"));
+    }
+
+    @Test
     public void shareLinkNeverSplitsAnEmoji() {
         StringBuilder s = new StringBuilder();
         for (int i = 0; i < 3999; i++) s.append('a');

@@ -1,3 +1,4 @@
+import { YEARLY_REMINDER_TIMING } from "./notices/schedule";
 import { gbp, pricing } from "./pricing";
 
 /**
@@ -13,11 +14,11 @@ export const offer = {
   price,
   youGet: [
     "A first-phone plan made from your answers, on screen at once.",
-    "Step-by-step set-up for iPhone and Android. Each step links to Apple's or Google's own instructions and ends with a check you run yourself.",
+    "Step-by-step set-up for iPhone and Android. Each step links to Apple's or Google's own instructions and, where one exists, a check you run yourself.",
     "A printable pack: your dated checklist, a family agreement, conversation openers and a 30-day re-check date.",
   ],
   alsoIncluded: "Anything we add during your year is included.",
-  priceLine: `${price} for your first year, for the whole household. It then renews at ${gbp(pricing.foundingRenewal)} a year unless you cancel, and we remind you before it does. Cancel any time from your account.`,
+  priceLine: `${price} for your first year, for the whole household. It then renews at ${gbp(pricing.foundingRenewal)} a year unless you cancel. We email you ${YEARLY_REMINDER_TIMING} each renewal. Cancel any time from your account.`,
   startLine: "Your membership starts the day you pay, and your first year runs for 365 days from then.",
   refund: "14-day refund if it isn't for you.",
   data:

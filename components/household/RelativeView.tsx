@@ -31,14 +31,14 @@ export function RelativeView({ map, person, onClose }: { map: HouseholdMap; pers
     <ol className={styles.relativeSteps}>
       <li><strong>Stop.</strong> Anyone real will wait while you check.</li>
       <li><strong>Hang up, or don’t reply.</strong> Never share a code or a password, and never move money because someone asks.</li>
-      <li><strong>Call back</strong> on a number you already have, not one they give you. Even if they sound right or know our word.</li>
+      <li><strong>Call back</strong> on a number you already have, not one they give you. Even if they sound right or know our word. Use a different phone if you can, or wait a few minutes before using the same landline.</li>
       <li><strong>Not sure? Ask first.</strong> Call the person below before you do anything. Nobody minds being asked.</li>
     </ol>
     <dl className={styles.relativeNumbers} aria-label="Numbers to write in by hand">
       {["I check with", "Or", "Or"].map((label, i) => <div key={i}><dt>{label}</dt><dd><span className="visually-hidden">Write a name and number here</span></dd></div>)}
     </dl>
     <p className={styles.relativeLine}>Our family word: ask them for it. Never say it first.</p>
-    <p className={styles.relativeLine}>Worried about your bank? Call <strong>159</strong>.</p>
+    <p className={styles.relativeLine}>Worried about your bank? Call <strong>159</strong>, or the number on the back of your bank card.</p>
     <p className={styles.relativeLine}>Report a scam: Report Fraud on <strong>0300 123 2040</strong>, or Police Scotland on <strong>101</strong> in Scotland.</p>
     <p className={styles.relativeLine}>In danger right now? Call <strong>999</strong>.</p>
     <p className={`${styles.relativeLine} ${styles.muted}`}>{mine ? "" : `For ${label(person)}. `}No one in this family gets told off for checking.</p>

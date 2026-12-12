@@ -26,8 +26,22 @@
     });
   });
 
+  // Until the checker is live on the site this build points at, the check box isn't offered at all, so nobody pastes
+  // a private message into a box that can't check it.
+  var checkerLive = window.KW_CHECKER_LIVE === true;
+  if (!checkerLive) {
+    document.getElementById("check-form").hidden = true;
+    document.getElementById("check-intro").hidden = true;
+    document.getElementById("checker-off-note").hidden = false;
+  }
+
   document.getElementById("check-form").addEventListener("submit", function (event) {
     event.preventDefault();
+    if (!checkerLive) {
+      document.getElementById("check-text").value = "";
+      window.location.hash = "#checker-soon";
+      return;
+    }
     go(logic.checkUrl(site, document.getElementById("check-text").value));
   });
 
@@ -35,12 +49,17 @@
   window.addEventListener("offline", function () { showOffline(true); });
   showOffline(!online());
   // The app lands here with #offline-share when something was shared while offline.
-  // ...and with #share-failed when a shared picture couldn't be read.
-  var notes = { "#offline-share": "offline-share-note", "#share-failed": "share-failed-note" };
-  if (notes[window.location.hash]) {
-    document.getElementById(notes[window.location.hash]).hidden = false;
+  // ...with #share-failed when a shared picture couldn't be read, and #checker-soon before the checker is live.
+  // The app can land here again while this page is open (only the #fragment changes), so listen for that too.
+  var notes = { "#offline-share": "offline-share-note", "#share-failed": "share-failed-note", "#checker-soon": "checker-soon-note" };
+  function showShareNote() {
+    var hash = window.location.hash;
+    if (!Object.prototype.hasOwnProperty.call(notes, hash)) return;
+    Object.keys(notes).forEach(function (key) { document.getElementById(notes[key]).hidden = key !== hash; });
     history.replaceState(null, "", window.location.pathname);
   }
+  window.addEventListener("hashchange", showShareNote);
+  showShareNote();
 
   // Family check-in reminder: the choice lives on this phone only.
   var KEY = "kw.reminder";

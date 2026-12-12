@@ -15,7 +15,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { KEYS } from "../scripts/local-stack/config.mjs";
 import { handleSync, readSyncRequest } from "../lib/sync/server";
-import { MARKS_SLICE, SLICE, addPerson, markDone, readHouseholdMap, readHouseholdMarks, removePerson, splitHousehold, startMap } from "../lib/household/state";
+import { MARKS_SLICE, SLICE, SYNC_SLICE, addPerson, markDone, readHouseholdMap, readHouseholdMarks, readHouseholdSync, removePerson, splitHousehold, startMap, tagEveryone } from "../lib/household/state";
 import type { MemberSchema, MemberSliceReader } from "../lib/member/types";
 
 let stack: Awaited<ReturnType<typeof startStack>>;
@@ -68,8 +68,14 @@ async function adult() {
   return ((Array.isArray(result) ? result : result.rows) as { id: string }[])[0].id;
 }
 const schema: MemberSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: [],
-  sliceReaders: { [SLICE]: readHouseholdMap as unknown as MemberSliceReader, [MARKS_SLICE]: readHouseholdMarks as unknown as MemberSliceReader } };
+  sliceReaders: { [SLICE]: readHouseholdMap as unknown as MemberSliceReader, [MARKS_SLICE]: readHouseholdMarks as unknown as MemberSliceReader,
+    [SYNC_SLICE]: readHouseholdSync as unknown as MemberSliceReader } };
 const today = "2026-12-07";
+// Edits in both browsers start from the same tagged people, as they do after the first download.
+function sharedPlan(draft: Parameters<typeof startMap>[0]) {
+  const plan = startMap(draft, today);
+  return { ...plan, people: tagEveryone(plan).people };
+}
 
 describe("sync client in two browsers", () => {
   it("joins, then keeps a private edit private while looking and removing, and stops offline", async () => {
@@ -77,7 +83,7 @@ describe("sync client in two browsers", () => {
     const member = await import("../lib/member/browser");
     const a: Browser = { name: "A", user: await adult(), idb: new IDBFactory(), storage: new Storage() };
     const b: Browser = { name: "B", user: await adult(), idb: new IDBFactory(), storage: new Storage() };
-    const plan = startMap({ adults: ["partner"], children: ["11-12"], older: [] }, today);
+    const plan = sharedPlan({ adults: ["partner"], children: ["11-12"], older: [] });
     const save = (value: typeof plan) => member.updateMember(schema, (m) => {
       const [map, marks] = splitHousehold(value);
       return { ...m, slices: { ...(m.version === 2 ? m.slices : {}), [SLICE]: map, ...(Object.keys(marks.marks).length ? { [MARKS_SLICE]: marks } : {}) } } as typeof m;
@@ -143,7 +149,7 @@ describe("sync client in two browsers", () => {
     const member = await import("../lib/member/browser");
     const a: Browser = { name: "A3", user: await adult(), idb: new IDBFactory(), storage: new Storage() };
     const b: Browser = { name: "B3", user: await adult(), idb: new IDBFactory(), storage: new Storage() };
-    const plan = startMap({ adults: ["partner"], children: [], older: [] }, today);
+    const plan = sharedPlan({ adults: ["partner"], children: [], older: [] });
     const save = (value: typeof plan) => member.updateMember(schema, (m) => {
       const [map, marks] = splitHousehold(value);
       return { ...m, slices: { ...(m.version === 2 ? m.slices : {}), [SLICE]: map, ...(Object.keys(marks.marks).length ? { [MARKS_SLICE]: marks } : {}) } } as typeof m;
@@ -180,7 +186,7 @@ describe("sync client in two browsers", () => {
     const member = await import("../lib/member/browser");
     const mk = async (name: string, user?: string): Promise<Browser> => ({ name, user: user ?? await adult(), idb: new IDBFactory(), storage: new Storage() });
     const c = await mk("C"); const d = await mk("D"); const e = await mk("E");
-    const plan = startMap({ adults: ["partner"], children: ["11-12"], older: [] }, today);
+    const plan = sharedPlan({ adults: ["partner"], children: ["11-12"], older: [] });
     const save = (value: typeof plan) => member.updateMember(schema, (m) => {
       const [map, marks] = splitHousehold(value);
       return { ...m, slices: { ...(m.version === 2 ? m.slices : {}), [SLICE]: map, ...(Object.keys(marks.marks).length ? { [MARKS_SLICE]: marks } : {}) } } as typeof m;
