@@ -7,7 +7,7 @@
  * An ask with any of 2 or 3 behind it is a warning; an ask or a single cue alone is worth a second look.
  * Everything runs on this device on the text alone. Nothing is stored or sent.
  */
-import { EVERYDAY_CODE, meetingShare, negated, ON_OWN_SCREEN, type Signal, type SignalId, type SignalLevel } from "./signals";
+import { EVERYDAY_CODE, meetingShare, negated, ON_OWN_SCREEN, ORGANISATION, type Signal, type SignalId, type SignalLevel } from "./signals";
 
 type AskKind = "money" | "code" | "details" | "access" | "sign-in" | "contact" | "favour" | "act";
 type ContextKind = "new-phone" | "hurry" | "threat" | "reward" | "secrecy" | "story" | "odd-route" | "family" | "organisation" | "stranger";
@@ -70,7 +70,7 @@ const CONTEXT: { kind: ContextKind; pattern: RegExp }[] = [
   { kind: "odd-route", pattern: words(String.raw`gift ?cards?|itunes|vouchers? as payment|in [a-z]+ vouchers|bitcoin|btc|crypto|usdt|wallet|western union|moneygram|flatmate'?s account|friend'?s account|mate'?s account|cousin|send it on|forward it on|pass it on|my broker|courier will|courier|officer who'?ll call round|hand(?:ing)? it to|personal account|whatsapp|telegram`) },
   { kind: "family", pattern: words(String.raw`mum|mam|mom|dad|nan|gran|grandma|grandad|auntie|uncle|son|daughter|sister|brother|bro|sis|it'?s me`) },
   { kind: "new-phone", pattern: words(String.raw`new phone|new mobile|new number|changed numbers|on [a-z]+'?s phone|ignore the number|using [a-z]+'?s phone|temporary (?:one|phone)|mates phone|mate'?s phone`) },
-  { kind: "organisation", pattern: words(String.raw`bank|banking|hmrc|dvla|dwp|council|police|officer|unit|nhs|hospital|amazon|paypal|apple|netflix|sky|bt|royal mail|evri|dpd|dhl|tv licensing|post office|booking\.com|instagram|uber|british gas|water company|exchange|lottery|department|team|hr|payroll|it department|security|customer|valued customer|delivery|parcel company|microsoft|ticketmaster|customs|advisers|provider|o2|ee|vodafone|hsbc|lloyds|barclays|natwest|santander|halifax|nationwide`) },
+  { kind: "organisation", pattern: ORGANISATION },
   { kind: "stranger", pattern: words(String.raw`i'?m (?:a|an|from|with|captain|calling)|hello dear|hello love|hey love|fallen in love|thinking about you|hey stranger|fan of yours|saw your profile|got your number|came up as a match|work-from-home|data entry|lawyer|we'?re a|agency|my uncle|this is [a-z]+ from|[a-z]+ here from`) },
 ];
 
@@ -91,7 +91,7 @@ const FOLLOW_UP = /\b(?:clear|pay|paid|settle|send|transfer|wire|cover|sort)(?:e
 // A known number is the right way to call back, not a warning sign.
 // A channel the person reaches by themselves. "Our official website" is the sender's own claim, so it doesn't count
 // (Codex review, 67fed3a).
-export const SAFE_CALLBACK = /\bnumber on the back of your card\b|\bnumber (?:you|you'?ve) (?:already )?(?:know|trust|have)\b|\b(?:the|your|their|its|[a-z]+'s) (?:own )?official (?:app|website|number)\b/i;
+export const SAFE_CALLBACK = /\bnumber on (?:the back of )?your (?:bank |debit |credit )?card\b|\bnumber (?:you|you'?ve) (?:already )?(?:know|trust|have)\b|\b(?:the|your|their|its|[a-z]+'s) (?:own )?official (?:app|website|number)\b/i;
 
 const GIVEN_PLACE = /\b(?:link|below|here|button)\b|\b[a-z0-9-]+\.(?:com|net|org|info|uk|io|app|xyz|top|online|site)\b|https?:/i;
 

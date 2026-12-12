@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { callVerdict } from "../../features/check-anything/logic/call";
 import { checkText } from "../../features/check-anything/logic/check";
-import { findSignals } from "../../features/check-anything/logic/signals";
+import { findSignals, ownPotsMove, sentenceAround } from "../../features/check-anything/logic/signals";
 import { checkMode, checkRelease, modelFor } from "../../features/check-anything/release";
 
 const run = (text: string) => checkText(text, checkRelease, { today: "2026-12-08", mode: "preview" });
@@ -372,5 +372,74 @@ describe("Astra review 11 Dec", () => {
     const outcome = run("Hi, hope you're well.", reader, { partOfMessage: true });
     expect(outcome.verdict).toBe("could-not-check");
     expect(outcome.textIssue).toBe("shared-text-cut");
+  });
+});
+
+describe("everyday adult messages", () => {
+  it("keeps a decimal amount in its sentence on both sides of the cue", () => {
+    const line = "Move £6.80 into my pot and leave £7.50";
+    const text = `Yesterday. ${line}. Tomorrow.`;
+    expect(sentenceAround(text, text.indexOf("into")).trim()).toBe(line);
+  });
+  it("requires an own destination, even when the source is savings", () => {
+    expect(ownPotsMove("Move £600 from my savings")).toBe(false);
+    expect(ownPotsMove("Move £600 from my savings to my current landlord")).toBe(false);
+    expect(ownPotsMove("Move £600 into my savings, then on to John")).toBe(false);
+    expect(ownPotsMove("Transfer £42 from my savings to my current")).toBe(true);
+    expect(ownPotsMove("Move £42 into my own cash ISA")).toBe(true);
+  });
+  it("distinguishes a completed payment from a fresh request on the same receipt", () => {
+    const receipt = "Paid by bank transfer: £16";
+    expect(findSignals(receipt).some((s) => s.id === "asks-for-money")).toBe(false);
+    const text = receipt + ", transfer £600 to John";
+    const ask = findSignals(text).find((s) => s.id === "asks-for-money");
+    expect(ask?.start).toBe(text.indexOf("transfer £600"));
+  });
+  const run = (text: string) => checkText(text, checkRelease, { today: "2026-12-11", mode: "preview", reader: false, model: modelFor(false) });
+  it("doesn't warn on genuine bank callback advice, own-pot moves or receipts", () => {
+    for (const text of [
+      "Card ending 1174 frozen in your app. If that wasn't you, call the number on your card.",
+      "Move that £6.80 refund back into my clothes pot, came into current by mistake",
+      "Wick Pavilion\nReceipt · Summer 2025\nPaid by bank transfer: £16\nOutstanding: £0.00",
+    ]) expect(run(text).verdict, text).not.toBe("check-first");
+  });
+});
+
+describe.each([true, false])("adult money checks with model (reader %s)", (reader) => {
+  const run = (text: string) => checkText(text, checkRelease, { today: "2026-12-11", mode: "preview", reader, model: modelFor(reader) });
+  it.each([
+    "Move £42 from my savings to my current",
+    "Move £600 from my savings to my current account",
+    "Call the number on your debit card",
+    "Card ending 1174 frozen in your app. If that wasn't you, call the number on your card.",
+    "Paid by bank transfer: £16",
+  ])("keeps a second look for %s", (text) => {
+    expect(run(text).verdict).toBe("second-look");
+  });
+  it.each([
+    "£600 from savings to a payee",
+    "Move £600 from my savings to John",
+    "Move £600 from my savings to a payee",
+    "Move £600 from my savings to this account number",
+    "Move £600 from my savings to my current payee",
+    "Move £600 from your savings to my current",
+    "Move £600 from my savings to your holiday pot",
+    "Move £600 into my savings, then on to current landlord",
+    "Move £600 from my savings to my current then transfer it to John",
+    "Move £42 into my savings, then transfer £600 to John",
+    "Move £600 into my savings. Then transfer it to John.",
+    "Move £600 from my savings to John then move the rest into my ISA",
+    "Move your savings to a safe account",
+    "Move your savings into your new safe account today",
+    "Move £600 from my savings to my new current account",
+    "We need you to move £600 into your savings",
+    "The bank says move £600 into your current account",
+    "Barclays here. Move £600 into your savings",
+    "We need you to move the money from your savings to your current so our fraud team can protect it, then send it to the account we give you",
+    "Call the number on this letter 07700 900123 about your card",
+    "Paid by bank transfer: £16. Please transfer £600 to this account number",
+    "Call the number on your card or sign in at paypal.com:password@other.example/login",
+  ])("still warns for %s", (text) => {
+    expect(run(text).verdict).toBe("check-first");
   });
 });
