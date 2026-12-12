@@ -93,8 +93,11 @@ export const DMCC_SUBSCRIPTIONS_START = "2027-01-01";
  * - promised: KeepWise's own promise, never earlier than the law: 14 days counted from the day after (receipt or
  *   payment), run to the end of the next working day (commercialRefundEnds); never received, or received after the 12
  *   months, 12 months after its ordinary end, also run to a working day.
+ * - correctionLastDay: the last UK calendar day on which receipt can change the deadlines.
  */
-export function cancelDeadlines(period: { paidAt: Date; cancelInfoAt: Date | null; renewal?: boolean }): { statutory: Date; promised: Date } {
+export function cancelDeadlines(period: { paidAt: Date; cancelInfoAt: Date | null; renewal?: boolean }): {
+  statutory: Date; promised: Date; correctionLastDay: string;
+} {
   const paidDay = ukDate(period.paidAt);
   const dmcc = Boolean(period.renewal) || paidDay >= DMCC_SUBSCRIPTIONS_START;
   const statOrdinaryDay = addDays(paidDay, COMMERCIAL_REFUND_DAYS);
@@ -103,15 +106,15 @@ export function cancelDeadlines(period: { paidAt: Date; cancelInfoAt: Date | nul
   const promisedOrdinary = commercialRefundEnds(period.paidAt);
   const promisedLongest = endOfUkDay(workingDayFrom(addMonths(ukDate(new Date(promisedOrdinary.getTime() - 1)), 12)));
   const latest = (...dates: Date[]) => new Date(Math.max(...dates.map((d) => d.getTime())));
-  const longest = { statutory: endOfUkDay(statLongestDay), promised: latest(promisedLongest, endOfUkDay(statLongestDay)) };
+  const longest = { correctionLastDay, statutory: endOfUkDay(statLongestDay), promised: latest(promisedLongest, endOfUkDay(statLongestDay)) };
   if (!period.cancelInfoAt) return longest;
   const infoDay = ukDate(period.cancelInfoAt);
-  if (infoDay <= paidDay) return { statutory: endOfUkDay(statOrdinaryDay), promised: latest(promisedOrdinary, endOfUkDay(statOrdinaryDay)) };
+  if (infoDay <= paidDay) return { correctionLastDay, statutory: endOfUkDay(statOrdinaryDay), promised: latest(promisedOrdinary, endOfUkDay(statOrdinaryDay)) };
   if (infoDay > correctionLastDay) return longest;
   const statutory = endOfUkDay(addDays(infoDay, dmcc ? COMMERCIAL_REFUND_DAYS - 1 : COMMERCIAL_REFUND_DAYS));
   const late = endOfUkDay(workingDayFrom(addDays(infoDay, COMMERCIAL_REFUND_DAYS)));
   const stat = latest(endOfUkDay(statOrdinaryDay), statutory);
-  return { statutory: stat, promised: latest(promisedOrdinary, late, stat) };
+  return { correctionLastDay, statutory: stat, promised: latest(promisedOrdinary, late, stat) };
 }
 
 /** When the 14 days to cancel this payment end, as the account honours them: KeepWise's promise (cancelDeadlines). */
