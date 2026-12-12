@@ -11,10 +11,13 @@ import { confirmationSaved, waitingConfirmation } from "../../lib/notices/waitin
 import { ConfirmationGate } from "../../components/notices/ConfirmationGate";
 import { renderToStaticMarkup } from "react-dom/server";
 import { radarIssueFor, validIssue } from "../../lib/notices/radar";
-import { runNotices, definitelyNotSent, nearUkMidnight } from "../../lib/notices/job";
+import { DEFAULT_WINDOWS, runNotices, definitelyNotSent, nearUkMidnight } from "../../lib/notices/job";
 import { gbpPence, offer } from "../../lib/pricing";
 import { deliveryEvent, verifyEvent } from "../../lib/notices/events";
 import { createHmac } from "node:crypto";
+import * as database from "../../lib/db";
+import * as provider from "../../lib/notices/provider";
+import { POST as runScheduledNotices } from "../../app/api/ops/notices/route";
 
 const SECRET = "s".repeat(40);
 const USER = "0b7e3c1a-9a4f-4c4e-8f6a-2d3e4f5a6b7c";
@@ -355,13 +358,14 @@ describe("radar issues", () => {
 });
 
 /** A fake database answering the job's RPCs from lists. */
-function fakeDb(due: { renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[]; acks?: unknown[] }) {
+function fakeDb(due: { support?: unknown[]; acks?: unknown[]; renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[] }) {
   const calls: { name: string; args: Record<string, unknown> }[] = [];
   let ids = 0;
   const db = { from: () => ({ select: () => ({ gte: () => ({ count: 0, error: null }) }) }),
     rpc: async (name: string, args: Record<string, unknown>) => {
     calls.push({ name, args });
     if (name === "kwn_due_confirmations") return { data: due.bought ?? [], error: null };
+    if (name === "kwn_renewal_support") return { data: due.support ?? [], error: null };
     if (name === "kwn_due_acks") return { data: due.acks ?? [], error: null };
     if (name === "kwn_due_renewals") return { data: due.renewals ?? [], error: null };
     if (name === "kwn_due_cooling_off") return { data: due.cooling ?? [], error: null };
@@ -415,6 +419,7 @@ describe("notices job", () => {
     expect(sent[0].headers).toBeUndefined();
     expect(report.sent.purchase_confirmation).toBe(1);
     expect(calls.some((c) => c.name === "kwn_due_renewals")).toBe(false);
+    expect(calls.some((c) => c.name === "kwn_renewal_support")).toBe(false);
     expect(sent[0].text).toContain(START_NOW_LABEL);
     // The ledger's basis sets the words and the key, so a retry in the provider's window repeats both exactly.
     expect(sent[0].idempotencyKey).toBe(`claim-1:${Date.parse("2027-12-20T07:00:00Z")}`);
@@ -469,8 +474,34 @@ describe("notices job", () => {
     const send = vi.fn();
     const report = await runNotices(db, { name: "outbox", send }, { ...options, dryRun: true });
     expect(report.due.renewal_late).toBe(1);
+    expect(calls.find(c => c.name === "kwn_due_renewals")?.args).toMatchObject({
+      early_days: DEFAULT_WINDOWS.earlyDays, late_days: DEFAULT_WINDOWS.lateDays, monthly_gap_days: DEFAULT_WINDOWS.monthlyGapDays,
+    });
     expect(send).not.toHaveBeenCalled();
     expect(calls.some((c) => c.name === "kwn_claim")).toBe(false);
+  });
+  it("alerts support with counts even after a failed reminder leaves the due list", async () => {
+    const support = [{ kind: "renewal_early", unresolved: 1 }];
+    const { db } = fakeDb({ support });
+    const send = vi.fn();
+    const alert = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(database, "getDb").mockReturnValue(db);
+    vi.spyOn(provider, "senderFromEnv").mockReturnValue({ name: "outbox", send });
+    vi.stubEnv("NOTICES_JOB_SECRET", SECRET);
+    vi.stubEnv("APP_URL", options.origin);
+    const run = (mode: string, secret = SECRET) => runScheduledNotices(new Request(`${options.origin}/api/ops/notices`, {
+      method: "POST", headers: { Authorization: `Bearer ${secret}` }, body: JSON.stringify({ mode }),
+    }));
+    try {
+      expect((await run("send", "wrong")).status).toBe(404);
+      expect((await (await run("dry-run")).json()).renewalSupport).toEqual(support);
+      expect(alert).not.toHaveBeenCalled();
+      const report = await (await run("send")).json();
+      expect(report.due.renewal_early).toBe(0);
+      expect(report.renewalSupport).toEqual(support);
+      expect(alert).toHaveBeenCalledWith("renewal_delivery_needs_support", support);
+      expect(send).not.toHaveBeenCalled();
+    } finally { vi.restoreAllMocks(); vi.unstubAllEnvs(); }
   });
   it("respects the daily cap, statutory first, and records each outcome", async () => {
     const { db, calls } = fakeDb({ renewals: [renewalRow(1), renewalRow(2)], checkin: [{ user_id: USER, email: "c@example.test", key: `${USER}:2027-Q4` }] });

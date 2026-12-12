@@ -40,6 +40,12 @@ export type Person = {
   account: AccountId;
   recovery: Link;
   checksWith: Link;
+  /**
+   * A random tag given when someone is added after the map was made, so two browsers that each add someone with
+   * the same first free id can tell different people apart (and the same person apart from an edited copy) when
+   * the shared plan is merged. Not shown, not personal; people from the first questions have none.
+   */
+  k?: string;
 };
 /** One action's done mark, set-aside and owner, as the plan reads them. */
 export type Done = { key: string; day: string; v: number };
@@ -112,7 +118,8 @@ function readPerson(value: unknown): Person | null {
     account: oneOf(keys(ACCOUNTS)),
     recovery: isLink,
     checksWith: isLink,
-  }, ["relation", "ageBand", "bandOn"]);
+    k: (value: unknown) => typeof value === "string" && /^[a-z0-9]{8}$/.test(value),
+  }, ["relation", "ageBand", "bandOn", "k"]);
   if (!person) return null;
   const child = person.role === "child";
   // A child has an age band and no relation; everyone else has no age band. Relations must fit the role.
@@ -122,6 +129,19 @@ function readPerson(value: unknown): Person | null {
   }
   if (person.recovery === "outside" || person.recovery === person.id || person.checksWith === "self" || person.checksWith === person.id) return null;
   return person;
+}
+
+/**
+ * Sharing's own note in the member record: the id of the last shared-plan result written into this browser's plan.
+ * Written in the same storage write as the plan, so a retry knows that write is done. No personal data.
+ */
+export const SYNC_SLICE = "household-sync";
+export type StoredSync = { version: 1; applied: string };
+export function readHouseholdSync(value: unknown): StoredSync | null {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
+  const entry = value as Record<string, unknown>;
+  if (Object.keys(entry).sort().join() !== "applied,version" || entry.version !== 1) return null;
+  return typeof entry.applied === "string" && /^[a-z0-9.]{1,40}$/.test(entry.applied) ? { version: 1, applied: entry.applied } : null;
 }
 
 /** The slice reader registered for the member record. Returns the canonical map or null. */
@@ -201,7 +221,16 @@ export function joinHousehold(map: StoredMap, stored: StoredMarks | null): House
       if (rest) marks[key] = rest;
     } else marks[key] = value;
   }
-  return { ...map, marks };
+  // The record keeps only entries about people still on the map, and "took it on" only by adults on it.
+  const keep = (raw: string) => {
+    const entry = readLogEntry(raw);
+    if (!entry) return false;
+    const person = keyPerson(entry.key);
+    if (person !== null && !ids.has(person)) return false;
+    return entry.what !== "own" || (entry.person !== undefined && canOwn(map, entry.person));
+  };
+  const log = map.log?.filter(keep);
+  return { ...map, ...(log ? { log } : {}), marks };
 }
 
 export function splitHousehold({ marks, ...map }: HouseholdMap): [StoredMap, StoredMarks] {
@@ -250,10 +279,22 @@ export function nextPersonId(map: HouseholdMap): PersonId | null {
   return null;
 }
 
+/** Everyone gets a tag (people from the first questions have none), so a shared plan never has untagged people. */
+export function tagEveryone(map: StoredMap): StoredMap {
+  return map.people.every((person) => person.k !== undefined) ? map
+    : { ...map, people: map.people.map((person) => (person.k === undefined ? { ...person, k: personTag() } : person)) };
+}
+
+/** Eight random lowercase letters and digits (WebCrypto). */
+function personTag(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return Array.from(bytes, (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+}
+
 export function addPerson(map: HouseholdMap, role: Exclude<Role, "you">, today: string, detail?: Relation | AgeBand): HouseholdMap {
   const id = nextPersonId(map);
   if (!id) return map;
-  const person = blank(id, role);
+  const person: Person = { ...blank(id, role), k: personTag() };
   if (role === "child") Object.assign(person, { ageBand: (detail as AgeBand) ?? AGE_BANDS[0], bandOn: today });
   else person.relation = (detail as Relation) ?? RELATIONS_FOR[role][0];
   return { ...map, people: [...map.people, person] };
@@ -402,13 +443,22 @@ function makerLabel(map: StoredMap, viewer: PersonId): string {
 }
 
 /** A label with no name in it: "You", "Partner", "Child 2, 11 to 12", "Grandparent". */
+/**
+ * Whether relationships can be named from the viewer's side as the maker's ("your child", "your grandparent").
+ * True for the maker and a partner or co-parent; anyone else (a grandparent, a grown-up child) reads them plainly.
+ */
+function sharesRelations(map: StoredMap, viewer?: PersonId | null): boolean {
+  const who = map.people.find((p) => p.id === viewerOf(map, viewer));
+  return !who || who.role === "you" || who.relation === "partner" || who.relation === "co-parent";
+}
+
 export function personLabel(map: HouseholdMap, person: Person, viewer?: PersonId | null): string {
   if (isViewer(map, person, viewer)) return "You";
   if (person.role === "you") return makerLabel(map, viewerOf(map, viewer));
   if (person.role === "child") {
     const children = map.people.filter(({ role }) => role === "child");
     const n = children.findIndex(({ id }) => id === person.id) + 1;
-    return children.length > 1 ? `Child ${n}` : "Your child";
+    return children.length > 1 ? `Child ${n}` : sharesRelations(map, viewer) ? "Your child" : "The child";
   }
   const label = RELATIONS[person.relation ?? (person.role === "older" ? "other-relative" : "other-adult")];
   const same = map.people.filter((other) => other.role === person.role && other.relation === person.relation);
@@ -437,8 +487,9 @@ export function personPhrase(map: HouseholdMap, person: Person, viewer?: PersonI
   const label = personLabel(map, person, viewer);
   if (isViewer(map, person, viewer)) return "you";
   if (person.role === "you") return label === "Partner" ? "your partner" : "the adult who made the map";
-  if (person.role === "child") return label === "Your child" ? "your child" : label;
+  if (person.role === "child") return label === "Your child" ? "your child" : label === "The child" ? "the child" : label;
   const relation = person.relation ?? (person.role === "older" ? "other-relative" : "other-adult");
   const number = label.match(/ (\d+)$/)?.[0] ?? "";
-  return `${relation === "other-adult" ? "the" : "your"} ${RELATIONS[relation].replace(/^Another /, "other ").toLowerCase()}${number}`;
+  const whose = relation === "other-adult" || !sharesRelations(map, viewer) ? "the" : "your";
+  return `${whose} ${RELATIONS[relation].replace(/^Another /, "other ").toLowerCase()}${number}`;
 }

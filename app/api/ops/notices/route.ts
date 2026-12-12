@@ -32,8 +32,10 @@ export async function POST(request: Request) {
   const sender = senderFromEnv();
   if (mode === "send" && !sender) return Response.json({ error: "sender_off" }, { status: 503, headers: AUTH_HEADERS });
   try {
-    return Response.json(await runNotices(db, sender, { origin, now: new Date(), dryRun: mode === "dry-run",
-      ...(only === "confirmations" ? { only } : {}) }), { headers: AUTH_HEADERS });
+    const report = await runNotices(db, sender, { origin, now: new Date(), dryRun: mode === "dry-run",
+      ...(only === "confirmations" ? { only } : {}) });
+    if (!report.dryRun && report.renewalSupport?.length) console.error("renewal_delivery_needs_support", report.renewalSupport);
+    return Response.json(report, { headers: AUTH_HEADERS });
   } catch {
     return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   }
