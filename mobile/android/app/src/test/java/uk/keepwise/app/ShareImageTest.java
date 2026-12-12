@@ -14,6 +14,7 @@ import org.junit.Test;
 public class ShareImageTest {
     private static final String SITE = "https://keepwise.uk";
     private static final byte[] JPEG = { (byte) 0xff, (byte) 0xd8, 1, 2 };
+    private static final long DEADLINE = 1_800_000_030_000L;
 
     /** The real www/share-handover.js (Gradle runs tests from mobile/android/app). */
     private static String template() throws Exception {
@@ -65,6 +66,10 @@ public class ShareImageTest {
         assertFalse(ShareImage.isReadableUri("content", "uk.keepwise.app.fileprovider", "uk.keepwise.app"));
         assertFalse(ShareImage.isReadableUri("content", "UK.KeepWise.App", "uk.keepwise.app"));
         assertFalse(ShareImage.isReadableUri(null, "media", "uk.keepwise.app"));
+        // Android resolves "0@authority" to the provider after the "@", so a user-qualified name could hide ours.
+        assertFalse(ShareImage.isReadableUri("content", "0@uk.keepwise.app.fileprovider", "uk.keepwise.app"));
+        assertFalse(ShareImage.isReadableUri("content", "10@media", "uk.keepwise.app"));
+        assertFalse(ShareImage.isReadableUri("content", "media;uk.keepwise.app.fileprovider", "uk.keepwise.app"));
     }
 
     @Test
@@ -74,6 +79,8 @@ public class ShareImageTest {
         assertTrue(ShareImage.isCheckerPage("https://keepwise.uk/library/check", SITE, false));
         assertFalse(ShareImage.isCheckerPage("https://keepwise.uk/library/check", SITE, true));
         assertFalse(ShareImage.isCheckerPage("https://keepwise.uk/sign-in#share-image", SITE, true));
+        assertFalse(ShareImage.isCheckerPage("https://user@keepwise.uk/library/check#share-image", SITE, true));
+        assertNull(ShareImage.origin("https://user@keepwise.uk"));
         assertFalse(ShareImage.isCheckerPage("http://keepwise.uk/library/check#share-image", SITE, true));
         assertFalse(ShareImage.isCheckerPage("https://evil.example/library/check#share-image", SITE, true));
         assertFalse(ShareImage.isCheckerPage("https://keepwise.uk.evil.example/library/check#share-image", SITE, true));
@@ -87,26 +94,36 @@ public class ShareImageTest {
     @Test
     public void handOverNeverPutsTheImageInTheUrl() throws Exception {
         assertEquals("https://keepwise.uk/library/check#share-image", ShareImage.checkUrl(SITE));
-        String script = ShareImage.handOverScript(template(), SITE, JPEG);
+        String script = ShareImage.handOverScript(template(), SITE, JPEG, DEADLINE);
         assertTrue(script.contains("data:image/jpeg;base64,/9gBAg=="));
         assertTrue(script.contains("\"https://keepwise.uk\""));
         assertTrue(script.contains("kw:share-image"));
-        assertTrue(script.contains("location.origin !== origin"));
+        assertTrue(script.contains("location.origin === origin"));
         assertFalse(script.contains(ShareImage.ORIGIN_PLACEHOLDER));
         assertFalse(script.contains(ShareImage.JPEG_PLACEHOLDER));
+        assertFalse(script.contains(ShareImage.DEADLINE_PLACEHOLDER));
+        assertFalse(script.contains(ShareImage.ID_PLACEHOLDER));
+        assertTrue(script.contains("id: \""));
+        // A fresh id for every share.
+        assertFalse(ShareImage.newShareId().equals(ShareImage.newShareId()));
+        assertTrue(ShareImage.handOverScript(template(), SITE, JPEG, DEADLINE, "fixed-id-123").contains("id: \"fixed-id-123\""));
+        assertNull(ShareImage.handOverScript(template(), SITE, JPEG, DEADLINE, "short"));
+        assertNull(ShareImage.handOverScript(template(), SITE, JPEG, DEADLINE, "bad'id\"quote"));
+        assertTrue(script.contains("\"https://keepwise.uk\", 1800000030000, {"));
     }
 
     @Test
     public void refusesEmptyOrOversizedImagesAndOddSites() throws Exception {
         String t = template();
-        assertNull(ShareImage.handOverScript(t, SITE, new byte[0]));
-        assertNull(ShareImage.handOverScript(t, SITE, null));
-        assertNull(ShareImage.handOverScript(t, SITE, new byte[ShareImage.MAX_BYTES + 1]));
-        assertNull(ShareImage.handOverScript(null, SITE, JPEG));
-        assertNull(ShareImage.handOverScript("no placeholders", SITE, JPEG));
-        assertNull(ShareImage.handOverScript(t, "http://keepwise.uk", JPEG));
-        assertNull(ShareImage.handOverScript(t, "https://kee'pwise.uk", JPEG));
+        assertNull(ShareImage.handOverScript(t, SITE, new byte[0], DEADLINE));
+        assertNull(ShareImage.handOverScript(t, SITE, null, DEADLINE));
+        assertNull(ShareImage.handOverScript(t, SITE, new byte[ShareImage.MAX_BYTES + 1], DEADLINE));
+        assertNull(ShareImage.handOverScript(null, SITE, JPEG, DEADLINE));
+        assertNull(ShareImage.handOverScript("no placeholders", SITE, JPEG, DEADLINE));
+        assertNull(ShareImage.handOverScript(t, "http://keepwise.uk", JPEG, DEADLINE));
+        assertNull(ShareImage.handOverScript(t, "https://kee'pwise.uk", JPEG, DEADLINE));
         assertEquals("https://keepwise.uk", ShareImage.origin("https://keepwise.uk"));
         assertNull(ShareImage.origin("https://keepwise.uk:444"));
+        assertNull(ShareImage.handOverScript(t, SITE, JPEG, 0L));
     }
 }

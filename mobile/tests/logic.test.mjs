@@ -23,7 +23,12 @@ test("empty or blank shares open nothing", () => {
 
 test("long shares are cut at the agreed 4,000 characters", () => {
   const url = logic.checkUrl(SITE, "a".repeat(5000));
-  assert.equal(decodeURIComponent(url.split("#share=")[1]).length, 4000);
+  assert.ok(url.endsWith("&cut=1"), "a cut share says so (agreed with Team 5)");
+  assert.equal(decodeURIComponent(url.split("#share=")[1].replace(/&cut=1$/, "")).length, 4000);
+  assert.ok(!logic.checkUrl(SITE, "a".repeat(4000)).includes("&cut"), "exactly 4,000 is not cut");
+  assert.ok(!logic.checkUrl(SITE, "  " + "a".repeat(4000) + "  ").includes("&cut"), "surrounding spaces don't count");
+  // Text with its own "&" stays inside the encoded share.
+  assert.equal(logic.checkUrl(SITE, "a&cut=1"), `${SITE}/library/check#share=a%26cut%3D1`);
 });
 
 test("site links only allow same-site paths", () => {
@@ -62,7 +67,8 @@ test("off means no reminders, and every reminder has a fixed id to cancel", () =
 
 test("an emoji at the 4,000 cut is dropped whole, never split", () => {
   const url = logic.checkUrl(SITE, "a".repeat(3999) + "\u{1F600}");
-  assert.equal(decodeURIComponent(url.split("#share=")[1]), "a".repeat(3999));
+  assert.equal(decodeURIComponent(url.split("#share=")[1].replace(/&cut=1$/, "")), "a".repeat(3999));
+  assert.ok(url.endsWith("&cut=1"));
   const lone = logic.checkUrl(SITE, "x\ud83d y");
   assert.equal(decodeURIComponent(lone.split("#share=")[1]), "x y");
 });

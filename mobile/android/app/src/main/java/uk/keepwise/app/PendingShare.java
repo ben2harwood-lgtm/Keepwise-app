@@ -1,0 +1,59 @@
+package uk.keepwise.app;
+
+/**
+ * A shared picture waiting for the checker page to load, in memory only. Pure logic (no Android types), so the
+ * delivery rules are unit-tested: the picture is used once or dropped, only on the checker page opened for it, and
+ * never after its deadline. Times are SystemClock.elapsedRealtime() values. Main thread only.
+ */
+final class PendingShare {
+    enum Outcome { DELIVER, FAILED, DROPPED, NOTHING }
+
+    private String script = null;
+    private long expires = 0L;
+    /** The script to run when the last outcome was DELIVER. */
+    private String delivered = null;
+
+    boolean isWaiting() {
+        return script != null;
+    }
+
+    void await(String script, long expires) {
+        delivered = null;
+        this.script = script;
+        this.expires = expires;
+    }
+
+    void cancel() {
+        script = null;
+        expires = 0L;
+        delivered = null;
+    }
+
+    /** A page finished loading: deliver to the checker page opened with #share-image, in time; otherwise drop it. */
+    Outcome pageFinished(String url, String site, long now) {
+        delivered = null;
+        if (script == null) return Outcome.NOTHING;
+        String waiting = script;
+        long deadline = expires;
+        cancel();
+        if (now > deadline) return Outcome.FAILED;
+        if (!ShareImage.isCheckerPage(url, site, true)) return Outcome.DROPPED;
+        delivered = waiting;
+        return Outcome.DELIVER;
+    }
+
+    /** Back in the foreground: a picture past its deadline is dropped and reported, never delivered late. */
+    Outcome resumed(long now) {
+        delivered = null;
+        if (script == null || now <= expires) return Outcome.NOTHING;
+        cancel();
+        return Outcome.FAILED;
+    }
+
+    /** The script to run after DELIVER. Taken once: the picture is not kept here afterwards. */
+    String takeDeliveredScript() {
+        String script = delivered;
+        delivered = null;
+        return script;
+    }
+}

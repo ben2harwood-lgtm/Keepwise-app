@@ -34,15 +34,30 @@ final class ShareViewController: UIViewController {
 
     @MainActor
     private func handOver() async {
+        // A new share replaces whatever an earlier one left waiting, even if this one then fails, so the app can
+        // never open someone's earlier screenshot or text by mistake. Only this request's result is saved.
+        SharedImageInbox.discard()
+        SharedInbox.discard()
+        let request = ShareRequest.begin()
+        // Until the checker is live, nothing is read or saved: say so straight away.
+        guard (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) == true else {
+            label.text = "Checking shared messages and screenshots in KeepWise opens soon. Nothing you shared was saved."
+            try? await Task.sleep(nanoseconds: 2_400_000_000)
+            extensionContext?.completeRequest(returningItems: nil)
+            return
+        }
         let offeredImage = hasImage()
         if offeredImage, let jpeg = await sharedImage() {
-            await finish(saved: SharedImageInbox.put(jpeg))
+            // A newer share started while this one was reading: it wins, and this result is dropped.
+            guard ShareRequest.isCurrent(request) else { extensionContext?.completeRequest(returningItems: nil); return }
+            await finish(saved: SharedImageInbox.put(jpeg, request: request))
             return
         }
         // No picture, or one we couldn't read: fall back to any text or link that came with it.
         let text = await sharedText()
         if let text, !text.isEmpty {
-            await finish(saved: SharedInbox.put(text))
+            guard ShareRequest.isCurrent(request) else { extensionContext?.completeRequest(returningItems: nil); return }
+            await finish(saved: SharedInbox.put(text, request: request))
             return
         }
         label.text = offeredImage
@@ -87,7 +102,7 @@ final class ShareViewController: UIViewController {
                     if let jpeg { return jpeg }
                 } else if let data = loaded as? Data, let jpeg = SharedImageInbox.shrink(data: data) {
                     return jpeg
-                } else if let image = loaded as? UIImage, let jpeg = Self.shrink(image) {
+                } else if let image = loaded as? UIImage, let jpeg = SharedImageInbox.shrink(image: image) {
                     return jpeg
                 }
             }
@@ -102,23 +117,6 @@ final class ShareViewController: UIViewController {
                 done.resume(returning: url.flatMap { SharedImageInbox.shrink(url: $0) })
             }
         }
-    }
-
-    /// Some apps (the screenshot editor) hand over a UIImage. Draw it straight to the small size, which also turns
-    /// it upright, instead of re-encoding the full picture.
-    private static func shrink(_ image: UIImage) -> Data? {
-        let size = image.size
-        let longest = max(size.width, size.height)
-        guard longest > 0 else { return nil }
-        let scale = min(1, SharedImageInbox.maxSide / longest)
-        let target = CGSize(width: max(1, (size.width * scale).rounded()), height: max(1, (size.height * scale).rounded()))
-        let format = UIGraphicsImageRendererFormat.default()
-        format.scale = 1
-        let drawn = UIGraphicsImageRenderer(size: target, format: format).image { _ in
-            image.draw(in: CGRect(origin: .zero, size: target))
-        }
-        guard let cgImage = drawn.cgImage else { return nil }
-        return SharedImageInbox.encode(cgImage)
     }
 
     /// Plain text first, then a web link.

@@ -22,3 +22,31 @@ test("every web link in the offline page is on the website's emergency page", ()
 test("nothing to sell on the offline emergency page", () => {
   assert.doesNotMatch(offline, /£|price|member|buy|subscribe|pricing|checkout/i);
 });
+
+test("999 comes first wherever a card gives both 999 and a slower route", () => {
+  const cards = [...offline.matchAll(/<section class="card">([\s\S]*?)<\/section>/g)].map((m) => m[1]);
+  for (const card of cards) {
+    const first999 = card.indexOf('href="tel:999"');
+    if (first999 < 0) continue;
+    for (const slower of ['href="tel:101"', 'href="tel:08001111"', 'href="tel:116123"', 'href="https://www.ceop.police.uk/']) {
+      const at = card.indexOf(slower);
+      if (at >= 0) assert.ok(first999 < at, `999 should come before ${slower} in: ${card.slice(0, 80)}`);
+    }
+  }
+  assert.doesNotMatch(offline, /999<\/a> or <a href="tel:101">101<\/a>|999\/101/);
+});
+
+test("the NSPCC email hours are stated (email outside 11am to 4pm isn't received)", () => {
+  assert.match(offline, /help@nspcc\.org\.uk from 11am to 4pm every day/);
+  assert.doesNotMatch(offline, /help@nspcc\.org\.uk \(any time\)/);
+});
+
+test("on a school concern, the police come before the school", () => {
+  const school = offline.slice(offline.indexOf("A concern connected to school"));
+  assert.ok(school.indexOf("police") < school.indexOf("safeguarding or child-protection lead"));
+});
+
+test("the blackmail card's 999 threshold covers anyone, not only children", () => {
+  const card = offline.slice(offline.indexOf("Sextortion or blackmail in progress"));
+  assert.match(card.slice(0, 600), /If anyone is in immediate danger, call <a href="tel:999">999<\/a> now/);
+});
