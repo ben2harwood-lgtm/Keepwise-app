@@ -129,7 +129,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
       </section>
       : ready && map && (unchosen || viewerGone) ? <section className={styles.glass} aria-labelledby="choose-you">
         <h2 id="choose-you" className={styles.h2}>Which one is you on the map?</h2>
-        <p>{viewerGone ? "The person you chose is no longer on the household map. Choose again" : "This browser has just joined the household plan. Choose which person you are"}, so the plan shows your own steps as yours and nobody else’s details read as “You”. This is kept on this browser only.</p>
+        <p>{viewerGone ? "The person you chose is no longer on the household map. Choose again" : "Choose which person you are on the household map"}, so the plan shows your own steps as yours and nobody else’s details read as “You”. This is kept on this browser only.</p>
         <label htmlFor="choose-you-select" className={styles.small}>I am</label>{" "}
         <select id="choose-you-select" key={viewerGone ? "again" : "first"} className={styles.select} defaultValue="" onChange={(e) => { void choose(e.target.value); }}>
           <option value="" disabled>Choose…</option>

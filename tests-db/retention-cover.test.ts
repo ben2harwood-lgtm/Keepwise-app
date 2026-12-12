@@ -1,5 +1,6 @@
 /**
- * KW-S2 retention follow-up (`npm run test:db`): kws_retention_cover.sql.
+ * KW-S2 retention follow-up (`npm run test:db`): kws_retention_cover.sql, then kws_retention_followup.sql (legacy
+ * one-off cover ends with the app's access period; abandoned sign-ups are deleted).
  * Household cover is remembered when it ends (removal, refund, payer deletion), and the final erase check
  * serialises with a sign-in, a co-member's renewal and a household approval (two real connections).
  */
@@ -444,5 +445,54 @@ describe("leaving every shared household from the account page", () => {
     expect((await rows<{ n: number }>("select (kws_household_browsers($1)->>'browsers')::int as n", [a.id]))[0].n).toBe(0);
     expect((await rows("select 1 from sync_devices where household_id = any($1::uuid[]) and user_id <> $2", [[one, two], a.id])).length).toBe(2);
     expect((await rows<{ n: number }>("select (kws_leave_households($1)->>'left')::int as n", [a.id]))[0].n).toBe(0);
+  });
+});
+
+describe("before claiming full retention coverage (Astra, PR 76 round 7)", () => {
+  it("legacy one-off cover ends where the app says (MEMBERSHIP_ACCESS_DAYS mirrored), chained over paid renewals", async () => {
+    const payer = await adult(1500, 1); const joiner = await adult(1500, 900);
+    await rows("insert into purchases(user_id, tier, status, purchased_at) values ($1, 'system', 'paid', '2023-01-10T00:00:00Z')", [payer.id]);
+    await household(payer.id, joiner.id);
+    try {
+      expect(await dueOf(joiner.id)).toBeNull(); // unset: never ends, as in the app
+      await rows("select kws_set_access_days(365)");
+      // Ended 10 January 2024: kept 24 months after that (10 January 2026), and after the joiner's own sign-in rule.
+      const due = await dueOf(joiner.id);
+      expect(due).not.toBeNull(); expect(new Date(due!).getTime()).toBeLessThan(Date.now());
+      expect(await listed()).toContain(joiner.id);
+      // A paid stay-current renewal on 1 December 2023 runs on from the earlier end: to 9 January 2025, so the joiner
+      // is kept until 9 January 2027.
+      await rows(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id, paid_at, payment_id)
+        select id, auth_subject, 'stay-current', 'price_madeup', 2900, '2023-12-01T00:00:00Z', '2024-12-01T00:00:00Z', $2, '2023-12-01T00:00:00Z', $3
+        from users where id = $1`, [payer.id, id("cs_test"), id("pi")]);
+      const [w] = await rows<{ ends: Date }>("select ends from kws_legacy_cover($1)", [payer.id]);
+      expect(new Date(w.ends).toISOString()).toBe("2025-01-09T00:00:00.000Z");
+      const kept = await dueOf(joiner.id);
+      expect(new Date(kept!).toISOString()).toBe("2027-01-09T00:00:00.000Z");
+      expect(await listed()).not.toContain(joiner.id);
+    } finally { await rows("select kws_set_access_days(null)"); }
+  });
+
+  it("an abandoned sign-up (a sign-in account with no account row) is listed 24 months on and deleted under its own lock", async () => {
+    const make = async (madeDaysAgo: number, signedInDaysAgo: number | null) => {
+      const subject = randomUUID();
+      await rows("insert into auth.users (id, email, created_at, last_sign_in_at) values ($1, $2, $3, $4)",
+        [subject, `s-${subject}@example.test`, ago(madeDaysAgo), signedInDaysAgo === null ? null : ago(signedInDaysAgo)]);
+      return subject;
+    };
+    const old = await make(800, null); const recent = await make(100, null); const usedRecently = await make(900, 30);
+    const withAccount = await adult(900, 800);
+    const signIns = async () => (await rows<{ auth_subject: string }>("select * from kws_lapsed_signins($1::timestamptz, 500)", [AT()])).map(r => r.auth_subject);
+    const found = await signIns();
+    expect(found).toContain(old);
+    expect(found).not.toContain(recent); expect(found).not.toContain(usedRecently); expect(found).not.toContain(withAccount.subject);
+    await expect(stack.sql("select kws_erase_signin($1::uuid, $2::timestamptz)", [recent, AT()])).rejects.toThrow(/not_lapsed/);
+    // The adult finished signing in after listing: an account row now exists, so nothing is deleted.
+    await rows("insert into users (email, auth_subject) values ($1, $2)", [`s-${old}@example.test`, old]);
+    await expect(stack.sql("select kws_erase_signin($1::uuid, $2::timestamptz)", [old, AT()])).rejects.toThrow(/not_lapsed/);
+    await rows("delete from users where auth_subject = $1", [old]);
+    await stack.sql("select kws_erase_signin($1::uuid, $2::timestamptz)", [old, AT()]);
+    expect(await rows("select 1 from auth.users where id = $1", [old])).toHaveLength(0);
+    expect(await rows("select 1 from auth.users where id = $1", [recent])).toHaveLength(1);
   });
 });

@@ -43,4 +43,5 @@ export const SQL_FILES = [
   "supabase/migrations/kws_inactive_retention.sql",
   "supabase/migrations/kws_retention_cover.sql",
   "supabase/migrations/kwn_confirmation.sql",
+  "supabase/migrations/kws_retention_followup.sql",
 ];

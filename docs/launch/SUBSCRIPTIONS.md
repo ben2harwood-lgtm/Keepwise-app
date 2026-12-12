@@ -188,9 +188,9 @@ Live-charging holds (Astra, PR 78+79 rounds 5–6: safe to hold until go-live, b
 
 Household sharing holds (Astra, PR 76 round 7: merged with sharing switched off at launch):
 
-- [ ] BLOCKS switching sharing on (`SYNC_LIVE`): edits or backup restores while a start is pending must never be sent under "kept in this browser only" wording (a recovery-contact edit was reproduced), and a reused adult identity (a recycled person id) must never show a relative as "You". Follow-up PR.
+- [x] BLOCKS switching sharing on (`SYNC_LIVE`): edits or backup restores while a start is pending must never be sent under "kept in this browser only" wording (a recovery-contact edit was reproduced), and a reused adult identity (a recycled person id) must never show a relative as "You". Fixed in the follow-up PR (to be confirmed by Astra): the starting window renews its note every minute and a start whose beats lapsed is undone (`start_interrupted`); a file restore is refused while any window is starting; each browser remembers the role and relation of the person it chose (`viewerAs`) and asks again when a synced map gives that id to someone else.
 - [ ] BLOCKS serving `/api/sync` at all: `kws_retention_cover.sql` applied first (its install step notes current cover; cover lost before it cannot be known).
-- [ ] BLOCKS claiming full retention coverage: abandoned auth-only sign-ups (an email kept too long) and legacy one-off cover with an end date (a joiner kept too long). Follow-up PR.
+- [x] BLOCKS claiming full retention coverage: abandoned auth-only sign-ups (an email kept too long) and legacy one-off cover with an end date (a joiner kept too long). Fixed in the follow-up PR (to be confirmed by Astra): `kws_retention_followup.sql` mirrors `MEMBERSHIP_ACCESS_DAYS` (written by each real retention run) and ends legacy cover by the app's own rule; `kws_lapsed_signins` / `kws_erase_signin` delete sign-in accounts with no account row 24 months after they were made or last used, under the row's lock. The hosted rehearsal must confirm the service can delete `auth.users` rows from SQL (Supabase allows it; check before switching erase mode on).
 - Safe follow-ups: archived-price proofs for bound checkouts, founding future-window wording, date-dependent test fixtures.
 
 Live keys, DNS, publishing, real emails and spending stay with Ben.

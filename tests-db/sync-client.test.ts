@@ -15,7 +15,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { KEYS } from "../scripts/local-stack/config.mjs";
 import { handleSync, readSyncRequest } from "../lib/sync/server";
-import { MARKS_SLICE, SLICE, markDone, readHouseholdMap, readHouseholdMarks, splitHousehold, startMap } from "../lib/household/state";
+import { MARKS_SLICE, SLICE, addPerson, markDone, readHouseholdMap, readHouseholdMarks, removePerson, splitHousehold, startMap } from "../lib/household/state";
 import type { MemberSchema, MemberSliceReader } from "../lib/member/types";
 
 let stack: Awaited<ReturnType<typeof startStack>>;
@@ -136,6 +136,43 @@ describe("sync client in two browsers", () => {
     expect(stopped).toMatchObject({ local: "done", server: "failed", plan: "cleared", everywhere: false });
     use(b); expect(await client.retryLeave(stopped.device!, false)).toBe("done");
     expect(await client.loadDevice()).toBeUndefined();
+  });
+
+  it("a person id handed to someone new (partner removed, grandparent added) makes the partner's browser choose again, never 'You' (Astra, PR 76 round 7)", async () => {
+    const client = await import("../lib/sync/client");
+    const member = await import("../lib/member/browser");
+    const a: Browser = { name: "A3", user: await adult(), idb: new IDBFactory(), storage: new Storage() };
+    const b: Browser = { name: "B3", user: await adult(), idb: new IDBFactory(), storage: new Storage() };
+    const plan = startMap({ adults: ["partner"], children: [], older: [] }, today);
+    const save = (value: typeof plan) => member.updateMember(schema, (m) => {
+      const [map, marks] = splitHousehold(value);
+      return { ...m, slices: { ...(m.version === 2 ? m.slices : {}), [SLICE]: map, ...(Object.keys(marks.marks).length ? { [MARKS_SLICE]: marks } : {}) } } as typeof m;
+    });
+    use(a); save(plan);
+    await client.startHousehold(schema, false);
+    const invite = await client.makeInvite();
+    use(b); await client.joinHousehold(invite.token);
+    use(a);
+    const seen = await client.peekNow(); if (seen.kind !== "synced") throw new Error(seen.kind);
+    const check = await client.approveDevice(seen.members.find((m) => m.status === "pending")!);
+    use(b); await client.confirmJoin(check); await client.syncNow(schema);
+    await client.setViewer("p2");
+    expect(await client.loadDevice()).toMatchObject({ viewer: "p2", viewerChosen: true, viewerAs: "adult:partner" });
+
+    // A removes the partner and adds a grandparent before B syncs: the grandparent gets p2.
+    use(a);
+    const changed = addPerson(removePerson(plan, "p2"), "older", today, "grandparent");
+    expect(changed.people.find((p) => p.id === "p2")).toMatchObject({ role: "older", relation: "grandparent" });
+    save(changed); await client.syncNow(schema);
+
+    use(b);
+    const synced = await client.syncNow(schema);
+    expect(synced).toMatchObject({ kind: "synced", viewer: null, viewerChosen: false });
+    expect(await client.loadDevice()).toMatchObject({ viewer: null, viewerChosen: false });
+
+    // Choosing again records the new person; an unchanged map keeps the choice.
+    await client.setViewer("p2");
+    expect(await client.syncNow(schema)).toMatchObject({ viewer: "p2", viewerChosen: true });
   });
 
   it("keeps unseen edits after a removal, changes the key before approving after someone left, and needs the printed code to recover", async () => {

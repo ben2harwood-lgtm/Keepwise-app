@@ -70,6 +70,51 @@ describe("starting to share tells every window first (Astra, PR 76 round 6)", ()
     forgetStaleHint(2000); expect(sharingHint()).toBeNull();
   });
 
+  it("a slow start keeps holding other windows while it waits; a start whose beats lapsed is undone, not finished (Astra, PR 76 round 7)", async () => {
+    const { startHousehold, sharingHint, loadDevice, START_BEAT_MS, STALE_START_MS } = await import("../../lib/sync/client");
+    const { updateMember } = await import("../../lib/member/browser");
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored } }) as never);
+    const ok = () => new Response("{}", { status: 200, headers: { "content-type": "application/json" } });
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "Date"] });
+    try {
+      // Slow but alive: the beats keep the note fresh past STALE_START_MS, and the start finishes.
+      let release!: () => void; let asked!: () => void; const reached = new Promise<void>((r) => { asked = r; });
+      fetchSpy.mockImplementationOnce(async () => { asked(); await new Promise<void>((r) => { release = r; }); return ok(); });
+      const slow = startHousehold(schema, false);
+      await reached;
+      for (let t = 0; t <= STALE_START_MS + START_BEAT_MS; t += START_BEAT_MS) vi.advanceTimersByTime(START_BEAT_MS);
+      expect(sharingHint()).toMatchObject({ state: "starting" });
+      release(); await slow;
+      expect(sharingHint()).toMatchObject({ state: "shared" });
+
+      // Frozen: no beat for longer than STALE_START_MS, so other windows went back to local-only. The finished
+      // request is taken down again and nothing is saved here.
+      await new Promise((r) => { const d = indexedDB.deleteDatabase("keepwise-sync"); d.onsuccess = r; d.onerror = r; });
+      store.clear(); updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored } }) as never);
+      const bodies: string[] = [];
+      let release2!: () => void; let asked2!: () => void; const reached2 = new Promise<void>((r) => { asked2 = r; });
+      fetchSpy.mockImplementationOnce(async () => { asked2(); await new Promise<void>((r) => { release2 = r; }); return ok(); });
+      fetchSpy.mockImplementationOnce(async (_u, init) => { bodies.push(String(init?.body)); return ok(); });
+      const frozen = startHousehold(schema, false);
+      await reached2;
+      vi.setSystemTime(Date.now() + STALE_START_MS + 1);
+      expect(sharingHint()).toBeNull();
+      release2();
+      await expect(frozen).rejects.toThrow("start_interrupted");
+      expect(JSON.parse(bodies[0])).toMatchObject({ action: "leave", everywhere: false });
+      expect(await loadDevice()).toBeFalsy();
+      expect(sharingHint()).toBeNull();
+    } finally { vi.useRealTimers(); }
+  });
+
+  it("a file can't replace the plan while another window is starting to share (Astra, PR 76 round 7)", async () => {
+    const { isSharingHere, SHARING_HINT } = await import("../../lib/sync/client");
+    store.set(SHARING_HINT, JSON.stringify({ state: "starting", at: Date.now() }));
+    await expect(isSharingHere()).resolves.toBe(true);
+    store.set(SHARING_HINT, JSON.stringify({ state: "shared", at: Date.now() })); // a "shares" note alone: the record decides
+    await expect(isSharingHere()).resolves.toBe(false);
+  });
+
   it("an adult can say they aren't on the map", async () => {
     const { loadDevice, setViewer } = await import("../../lib/sync/client");
     const { OUTSIDE_VIEWER } = await import("../../lib/household/state");
