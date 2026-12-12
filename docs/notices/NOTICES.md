@@ -8,6 +8,7 @@ What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, rout
 | Email | Who gets it | Can they turn it off? | Why |
 | --- | --- | --- | --- |
 | Sign-in code | Anyone signing in | No (they asked for it) | Sent by the sign-in provider from its own template (`sign-in-email.html` here) |
+| Cancellation acknowledgement | The paying adult after cancelling renewal, ending immediately or requesting a successful refund | No | A record of the end date and what happens to payments (CCR reg 32(4), DMCC s261) |
 | Purchase confirmation | Every buyer, straight after the first payment (the webhook asks for it; a 15-minute run retries; it stays due until sent, even after a refund) | No | CCR 2013 reg 16: what the membership is (terms s2), prices, the request to start straight away in the words the buyer ticked, the 14-day cancellation period with its last day, how to cancel, the model cancellation form, limits and complaints. The membership opens only once it has been sent, or the buyer has saved the copy the library shows while it waits (reg 16(4)(b)). Without it the cancellation period can run for up to 12 months |
 | Renewal reminder, early | Yearly members, on the UK day 30 days before renewal (or the next run); the emails say "about 30 days" | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
 | Renewal reminder, second | Yearly members, on the UK day 7 days before renewal (or the next run) | No, while the membership renews | DMCC Act 2024 s259 |
@@ -64,8 +65,14 @@ try works its words out afresh (new key), and none starts in the last 10 minutes
 stays due from the renewal date until it is sent; a late one states the later cancellation deadline. A refused
 key also stops the run.
 
-No email address is stored by the notices tables: the job reads `users.email` at send time. Erasure deletes
-the `users` row and both tables cascade.
+The membership route records each completed action in `notice_acknowledgements` (`kwn_ack.sql`) before redirecting.
+The job tries that acknowledgement immediately after the response. The daily run picks up missed sends,
+refusals and bounces. An accepted acknowledgement is never repeated just because its delivery event is missing.
+Check uncertain outcomes in `notice_sends` against the provider after 23 hours, when automatic retries stop.
+If `notices_acknowledgement_unavailable` appears in the server log, check that the action was recorded.
+
+The notices tables store no email address. The job reads `users.email` at send time. Erasure deletes
+the `users` row and cascades to the choices, action records, sends and deliveries.
 
 ## Deputy checklist for a busy day
 
