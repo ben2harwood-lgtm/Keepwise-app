@@ -15,13 +15,13 @@ import { expectedPence } from "../billing/subscription-events";
 import { cancelDeadlines } from "../billing/subscription";
 import { ukDate } from "../billing/uk-days.mjs";
 import { SendFailed, type EmailSender } from "./provider";
-import { checkInReminder, coolingOffNotice, purchaseConfirmation, radarEmail, renewalReminder, type Plan, type Rendered } from "./templates";
+import { acknowledgement, checkInReminder, coolingOffNotice, purchaseConfirmation, radarEmail, renewalReminder, type Plan, type Rendered } from "./templates";
 import { unsubscribeQuery, type OptInKind } from "./tokens";
 import { ukQuarter, ukWeek } from "./periods";
 import { radarIssueFor } from "./radar";
 import type { RadarIssue } from "./templates";
 
-export type NoticeKind = "purchase_confirmation" | "renewal_early" | "renewal_late" | "renewal_monthly" | "cooling_off" | "checkin" | "radar";
+export type NoticeKind = "purchase_confirmation" | "acknowledgement" | "renewal_early" | "renewal_late" | "renewal_monthly" | "cooling_off" | "checkin" | "radar";
 
 export interface NoticeWindows {
   /** Days before a yearly renewal that the early reminder may go. */
@@ -49,8 +49,8 @@ export interface RunOptions {
   cap?: number;
   env?: Record<string, string | undefined>;
   radarIssues?: readonly RadarIssue[];
-  /** "confirmations": only purchase confirmations (the quick run straight after a payment). Default: everything. */
-  only?: "confirmations";
+  /** Quick runs after a payment or one successful membership action. Default: everything. */
+  only?: "confirmations" | { acknowledgement: string };
 }
 export interface RunReport {
   dryRun: boolean;
@@ -63,7 +63,7 @@ export interface RunReport {
 interface Due { kind: NoticeKind; userId: string; email: string; key: string; render: (basis: Date) => Rendered | null; optIn?: OptInKind }
 
 const zero = (): Record<NoticeKind, number> =>
-  ({ purchase_confirmation: 0, renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, checkin: 0, radar: 0 });
+  ({ purchase_confirmation: 0, acknowledgement: 0, renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, checkin: 0, radar: 0 });
 
 async function rpc<T>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T[]> {
   const { data, error } = await db.rpc(name, args);
@@ -94,11 +94,21 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   const due: Due[] = [];
 
   // 0. Purchase confirmations (CCR reg 16; not a choice), first: they are due at once.
-  const bought = await rpc<{ user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; renews_at: string;
-    key: string; refunded: boolean; start_wording: string | null; start_requested_at: string | null }>(db, "kwn_due_confirmations", { at });
-  for (const r of bought) due.push({ kind: "purchase_confirmation", userId: r.user_id, email: r.email, key: r.key,
-    render: (basis) => confirmationFor(origin, r, basis) });
-  if (options.only === "confirmations") return send(db, sender, due, report, { origin, env, cap, dryRun });
+  if (!options.only || options.only === "confirmations") {
+    const bought = await rpc<{ user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; renews_at: string;
+      key: string; refunded: boolean; start_wording: string | null; start_requested_at: string | null }>(db, "kwn_due_confirmations", { at });
+    for (const r of bought) due.push({ kind: "purchase_confirmation", userId: r.user_id, email: r.email, key: r.key,
+      render: (basis) => confirmationFor(origin, r, basis) });
+    if (options.only === "confirmations") return send(db, sender, due, report, { origin, env, cap, dryRun });
+  }
+
+  // Cancellation acknowledgements (CCR reg 32(4), DMCC s261) go at once, even after access has ended.
+  const acks = await rpc<{ user_id: string; email: string; key: string; action: "cancel" | "end-now" | "refund";
+    ends_at: string; past_due: boolean; amount_pence: number | null }>(db, "kwn_due_acks",
+    { at, only_key: options.only?.acknowledgement ?? null });
+  for (const r of acks) due.push({ kind: "acknowledgement", userId: r.user_id, email: r.email, key: r.key,
+    render: () => acknowledgement({ action: r.action, endsAt: new Date(r.ends_at), pastDue: r.past_due, amountPence: r.amount_pence }) });
+  if (options.only) return send(db, sender, due, report, { origin, env, cap, dryRun });
 
   // 1. Renewal reminders (statutory for contracts from 1 Jan 2027, our promise before; not a choice).
   const renewals = await rpc<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string; contract_made: string;
