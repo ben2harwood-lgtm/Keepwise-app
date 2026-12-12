@@ -123,7 +123,7 @@ public class ShareReaderTest {
     }
 
     private static byte[] withOrientation(byte[] jpeg, int orientation) throws Exception {
-        File file = File.createTempFile("kwshare", ".jpg")  // the prefix needs 3+ characters;
+        File file = File.createTempFile("kwshare", ".jpg");  // the prefix needs 3+ characters
         try {
             try (FileOutputStream out = new FileOutputStream(file)) { out.write(jpeg); }
             ExifInterface exif = new ExifInterface(file.getAbsolutePath());
