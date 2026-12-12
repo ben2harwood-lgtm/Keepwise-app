@@ -63,8 +63,6 @@ describe("launch legal settings and copy", () => {
       expect(html).not.toContain("Draft. These terms are not yet in force.");
       let expected = draft.split(start)[1].split(end)[0]
         .replace(/\[TO CONFIRM AT BUILD:.*?\]/s, "").replace(/ \[Confirm.*?\]/gs, "")
-        .replace("As above: 14 days, in full, for any reason.",
-          "14-day refund. If it isn't for you, email [EMAIL] within 14 days of any payment, your first or a renewal, and we will refund that payment in full, whether or not you have used the membership. A refund ends the membership straight away.")
         .split("**").join("").replace(/^-/gm, "");
       for (const [key, value] of Object.entries({
         // The drafts name the product Keepwise since 14 Nov (7786e97); the page still reads brand.name.

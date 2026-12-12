@@ -16,7 +16,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
     plan: "founding", status: "active", cancel_at_period_end: false, access_starts: "2027-01-18T00:00:00Z",
     current_period_end: "2028-01-18T00:00:00Z", ended_at: null, created_at: "2026-12-20T10:00:00Z" };
   const payRow = { subscription_id: "row1", invoice_id: "in_first", payment_id: "pi_first", amount_pence: opts.renewal ? 9900 : 7900,
-    renewal: opts.renewal ?? false, paid_at: opts.paidAt ?? "2027-01-25T12:00:00Z", period_end: "2028-01-18T00:00:00Z", refunded: false };
+    renewal: opts.renewal ?? false, paid_at: opts.paidAt ?? "2027-01-25T12:00:00Z", period_end: "2028-01-18T00:00:00Z", refunded: false, cancel_info_at: opts.paidAt ?? "2027-01-25T12:00:00Z" };
   const provider = { object: "subscription", id: "sub_mine", livemode: false, status: "active", ended_at: null as number | null,
     cancel_at_period_end: false, cancellation_details: { comment: null as string | null } };
   let refundFails = opts.refundFailsOnce ?? false;
@@ -110,10 +110,10 @@ describe("KW-S2 account membership actions", () => {
     expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
     expect(f.calls.filter((c) => c.method !== "GET")).toHaveLength(0);
   });
-  it("a renewal can be refunded to the end of the 14th UK day after it (cooling-off), even after 14 x 24 hours", () => {
+  it("a renewal can be refunded to the end of the 14th UK day after it, even after 14 x 24 hours", () => {
     const payment = { invoice: "in_r", paymentId: "pi_r", amountPence: 9900, renewal: true, paidAt: "2028-01-18T22:30:00Z",
-      periodEnd: "2029-01-18T00:00:00Z", refunded: false };
-    expect(paymentRefund(payment, new Date("2028-02-01T23:00:00Z")).right).toBe("cooling-off");
+      periodEnd: "2029-01-18T00:00:00Z", refunded: false, cancelInfoAt: "2028-01-18T22:31:00Z" };
+    expect(paymentRefund(payment, new Date("2028-02-01T23:00:00Z")).right).toBe("commercial");
     expect(paymentRefund(payment, new Date("2028-02-01T23:00:00Z")).until?.toISOString()).toBe("2028-02-02T00:00:00.000Z");
     expect(paymentRefund(payment, new Date("2028-02-02T00:00:01Z")).right).toBeNull();
   });

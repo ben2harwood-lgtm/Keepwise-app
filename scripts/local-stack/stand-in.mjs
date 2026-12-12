@@ -13,12 +13,13 @@ import { KEYS } from "./config.mjs";
 import { createHmac, randomBytes, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
 import { writeFile, readFile } from "node:fs/promises";
 import { madeUpEvent, eventDigest, madeUpSessionId } from "./made-up-event.mjs";
+import { refundDayEnds } from "../../lib/billing/uk-days.mjs";
 import path from "node:path";
 
 const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs"];
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
 const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "notice_choices"];
-const FUNCTIONS = ["kws_lapsed_members", "kws_erase_lapsed", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households",
+const FUNCTIONS = ["kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households",
   // Team 12 notices (supabase/migrations/kwn_notices.sql).
   "kwn_set_choices", "kwn_unsubscribe", "kwn_due_renewals", "kwn_due_cooling_off", "kwn_due_optin", "kwn_claim", "kwn_finish",
   // Team 4 sync (supabase/migrations/kwsync_household.sql).
@@ -302,8 +303,10 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
     if (action === "status") return { status: 200, body: { status: intent.refunded ? "confirmed" : pending ? "pending" : "none" } };
     if (action === "refund" || action === "refund-confirm") {
       if (intent.refunded) return { status: 200, body: { status: "confirmed" } };
+      // The account's rule (lib/billing/subscription.ts commercialRefundEnds): to the end of the 14th UK day after
+      // the payment day, or of the next working day.
       const paid = new Date(intent.paid_at).valueOf();
-      if (!intent.paid_at || !Number.isFinite(paid) || paid > now() || (!pending && now() > paid + 14 * 86400000)) {
+      if (!intent.paid_at || !Number.isFinite(paid) || paid > now() || (!pending && now() >= refundDayEnds(new Date(paid)).getTime())) {
         throw new Reply(409, { message: "Outside refund window" });
       }
       if (action === "refund-confirm" && !pending) throw new Reply(409, { message: "No pending refund" });

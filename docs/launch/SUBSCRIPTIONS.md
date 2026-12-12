@@ -8,7 +8,7 @@ Decided by Ben, 6 Dec 2026 (plan of record, "Membership + Decisions").
 
 | Item | Decision |
 |---|---|
-| Founding membership | £79 for the first year. The year runs 365 days from 18 Jan 2027, or from the purchase date if later. |
+| Founding membership | £79 for the first year. Access starts at payment and the year runs 365 days from then (Ben, 11 Dec 2026: "Charge on the day access starts"; sales open only when the ready gate passes). |
 | Renewal | Every membership auto-renews, founding included. Founding renews at £99/yr unless Ben sets a founding renewal price, so the renewal price is a setting. |
 | Standard price | £9.99/month or £99/year. Not shown during the founding sale. |
 | Refund | In full within 14 days of **payment**, for any reason, plus statutory rights. This applies to every payment, renewals included. |
@@ -34,7 +34,7 @@ The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected t
    - **Notice (s266).** On the first day of the period, or as soon as practicable, a separate cooling-off notice is sent. It explains the right, the dates, how to cancel and what is refunded. Stripe's receipt or renewal email does not count as this notice.
 5. **Refunds paid within 14 days** of the request.
 
-**Founding buyers in December** pay before access opens on 18 Jan 2027, so their 14-day refund window closes before access starts. Checkout must say so plainly before payment ("Your 14-day refund window starts today, when you pay"). This is Ben's decision.
+**Access starts at payment** (Ben, 11 Dec 2026, replacing the 6 Dec 18 Jan 2027 start). Nobody pays now for access later, so every 14-day refund window runs while access is open. Checkout shows the whole bargain beside the buy button (`foundingKeyInfo`): today's total, start today, first renewal date and £99, yearly frequency, reminders, how to cancel, refunds (our promise for every payment, on top of statutory rights; no statutory renewal right is claimed for contracts made before 1 Jan 2027), and who the household is. Below it, an unticked, required box records the buyer's express request to start straight away (`START_NOW_LABEL`, stored in `kws_start_requests`). The 14 days to cancel any payment end at the end of the 14th UK day after the day of payment (`commercialRefundEnds`); the first renewal is 365 UK days after the payment day at the same clock time (`foundingFirstRenewal`), so the date shown at checkout is the date charged.
 
 ## Approach: Stripe Billing subscriptions (generally available features only)
 
@@ -47,13 +47,13 @@ Stripe's "trial offers" feature, which charges a different price for the first p
 - **Founding first year.**
   - Checkout uses `mode=subscription` on the yearly renewal price, with a once-only coupon (`STRIPE_COUPON_FOUNDING`, duration `once`) that brings the first invoice to £79.
   - After the first invoice is paid, the server moves the first renewal to *access start + 365 days*. It does this with `trial_end` and `proration_behavior=none`, which charges nothing.
-  - Access start is 18 Jan 2027, or the payment date if later.
+  - Access start is the payment time.
   - The amounts and dates are fixed in config (`lib/pricing.ts`) and checked against Stripe before the redirect, just as the current one-off checkout checks amount and currency.
 - **Standard plans.** Checkout uses `mode=subscription` on the monthly or yearly price, with no coupon.
 - **Access.**
   - Access comes from our own records, not from the browser.
   - A paid, unrefunded invoice grants access to the end of its period, and access stays open while the subscription is `active` or `trialing`.
-  - Founding access opens on 18 Jan 2027. Before that, a founding buyer sees "Your membership starts on 18 January 2027" and can use the free pages.
+  - Founding access opens at payment. (The account page still says "Your membership opens on …" for any window that starts in the future, which no founding checkout now creates.)
 - **Cancel.**
   - `POST /api/account/cancel` (same-origin, signed in) sets `cancel_at_period_end=true` and shows the end date.
   - Undo is allowed until that date.
@@ -77,20 +77,34 @@ The site has no email sender apart from sign-in codes, so there are two ways to 
 - **A. Stripe's own "upcoming renewal" emails** (Billing settings), with the number of days set to fit the rules. This is quick and needs no new code. The risk is that Stripe's template may not carry everything the new rules require (price, date and how to cancel).
 - **B. Our own reminder email** through the sign-in provider's email sender. It is a scheduled job, with wording we control. It needs a cron, and email setup that Ben owns.
 
-**Decided (Ben, 6 Dec 19:37):** A for the founding sale, since no renewal falls before Jan 2028. B is built before the first renewal reminder is due (Dec 2027), or earlier once the rules commence.
+**Decided (Ben, 6 Dec 19:37):** A for the founding sale; B before the first renewal reminder is due.
 
-Stripe's single upcoming-renewal email cannot meet the rules once they commence. They need two timed annual reminders and a separate post-renewal cooling-off notice. B must therefore send three things:
-- both reminders
-- the s266 cooling-off notice when a renewal is paid
-- the immediate-cancel confirmation
+**Timing (corrected, Astra PR 78 rounds 1 and 2):** access starts at payment, so the first renewals come one year
+after the sale opens, not in January 2028. A purchase on 11 Dec 2026 renews on **11 Dec 2027**
+(`foundingFirstRenewal`: 365 UK days after the payment day), so B's 30-day reminder for it goes on **11 Nov 2027**.
+B must be live and rehearsed before the first 30-day window of the first sale day.
 
-It must be live before the first annual reminder window for Jan 2028 renewals opens, and that date is checked against the commencement regulations.
+**Which notices each buyer gets** (checkout must say no more than this; checked before sales open):
+
+| Notice | December 2026 contracts | Contracts from 1 Jan 2027 |
+|---|---|---|
+| Purchase confirmation with cancellation details and model form (CCR reg 16) | Team 12, before live sale | same |
+| Renewal reminder | Stripe's email 15 days before, until B is live; then B at 30 and 7 days | same |
+| Post-renewal notice (cancel within 14 days, full refund) | B, as our own promise | B, as the statutory s266 notice |
+
+Checkout says "about 30 days and again about 7 days before each yearly renewal" (`RENEWAL_REMINDER_LINE`), the same
+words as the purchase confirmation: B sends both, and must be live before the first renewals (December 2027). Stripe's
+15-day email stays on as a backup. Each notice that carries cancellation details is recorded with `kws_note_cancel_info` once sent; until
+then the account keeps the refund open for longer (`cancelEnds`), as the law requires when the details are late.
+
+B sends: both reminders, the post-renewal notice when a renewal is paid, the immediate-cancel confirmation, and the
+purchase confirmation.
 
 ## Wording changes (need Ben's approval)
 
 - **Terms section 5:** auto-renewal, the renewal price and date, the reminder, cancel any time from the account page, and the cooling-off period after renewal.
 - **Terms section 4:** founding price and standard prices.
-- **Checkout:** the pre-payment summary above, plus the December refund-window line.
+- **Checkout:** the pre-payment summary above.
 - **Offer, pricing and standing copy:** remove "does not renew by itself".
 
 ## Order of work (separate PRs, each Tier 2)
@@ -99,7 +113,7 @@ It must be live before the first annual reminder window for Jan 2028 renewals op
 2. Migration and webhook projection for subscriptions, on a local PostgreSQL stand-in with tests.
 3. Checkout in subscription mode (founding and standard), with the first-renewal date move.
 4. One-step cancel and undo on the account page, refunds for each payment (invoice-bound refund adapter), and immediate cooling-off cancellation with the calendar-day deadline.
-5. Reminder emails: A now. B (two annual reminders, the s266 notice and confirmations) before the first renewal reminder window.
+5. Reminder emails: A now. B (two annual reminders, the post-renewal notice and confirmations) before the first renewal reminder window (11 Nov 2027 for an 11 Dec 2026 purchase).
 
 ### As built: steps 2 and 3 (founding only)
 
@@ -107,7 +121,7 @@ It must be live before the first annual reminder window for Jan 2028 renewals op
 - **Database.** `supabase/migrations/kws_subscriptions.sql` adds `billing_subscriptions`, `billing_payments` (one row per paid invoice) and `billing_subscription_events`. It also adds three service-only functions: `kws_bind_subscription`, `kws_apply_event` and `kws_access_window`. It replaces the planned `invoice_id` column on `billing_intents`. **Deploy order:** apply the migration before deploying the code, because the session reads `kws_access_window` on every signed-in request.
 - **Checkout completion.** `checkout.session.completed` for a paid subscription session works in this order:
   1. It verifies the subscription, its first invoice and the captured payment.
-  2. It binds the subscription to the intent, with access from 18 Jan 2027 (or payment, if later).
+  2. It binds the subscription to the intent, with access from the payment time.
   3. It moves the first renewal to 365 days after that with `trial_end` and `proration_behavior=none`.
   4. It answers 204.
   Both writes are idempotent, so a retry finishes the job.
@@ -161,6 +175,17 @@ Settings and accounts (Ben):
   - for Cloudflare, Stripe, and the database and sign-in provider: where data goes outside the UK, and which safeguard applies to each (UK adequacy, including the UK Extension to the Data Privacy Framework, or the UK Addendum)
   - account retention: the retention job is live and scheduled. Payment records: a plan to remove them after six years.
 
+Live-charging holds (Astra, PR 78+79 rounds 5–6: safe to hold until go-live, block switching live charging on):
+
+- [ ] "End now" for a `past_due` membership: today "Cancel renewal" only stops future renewals at period end, and Stripe can still collect an invoice already due. Before live charging, the account action, its success message and the notices must match what happens to that invoice.
+- [ ] Hosted Stripe test-clock journeys for a December and a January contract with real email delivery: purchase, confirmation, both reminders, a failed collection, cancellation and refund. Align the notices runbook during that rehearsal.
+- A refund made outside the account (Stripe's dashboard) ends the subscription too: the webhook ends it after recording the refund (`endRefundedSubscription`), so a refund always ends the membership, as terms s6 says. A renewal Stripe collected before that end is refunded in full as well (`refundPaymentsAfterRefund`, from either webhook, whichever arrives first; Astra round 6), so no household pays for a period its access does not cover. A later payment that is already partly refunded is held (503) for a person.
+- [ ] Pre-go-live legal pass (Astra round 7): once the correction window has closed (`cancelDeadlines` cutoff), the notices' "a later arrival moves the time to cancel" sentence must give the fixed dates instead (`lib/notices/templates.ts`, Team 12).
+- [ ] Pre-go-live legal pass (Astra round 7): `refundPaymentsAfterRefund` compares charge creation times, so refunding an old payment also refunds a renewal already paid and served before that refund. Limit follow-on refunds to payments collected after the refund itself (the refund's own timestamp, or the subscription's end), keeping both webhook orders.
+- [ ] A durable cancellation acknowledgement (CCR 2013 reg 32(4), DMCC Act s261): an email when a member cancels, ends or refunds from the account, saying when the contract ends and what happens to any payment due. Today the account only redirects (Astra round 6).
+- [ ] Sender setup: the Resend domain, signed delivery webhook and sender address (Team 12), so delivery (not acceptance) opens access and starts the cancellation clock.
+- [ ] Monthly plans only: the billing anchor (`lib/pricing.ts`) must give Stripe's next charge date (a 31 January start bills 31 March, not 28 March) before standard monthly memberships are offered. Founding-only sales are unaffected.
+
 Household sharing holds (Astra, PR 76 round 7: merged with sharing switched off at launch):
 
 - [ ] BLOCKS switching sharing on (`SYNC_LIVE`): edits or backup restores while a start is pending must never be sent under "kept in this browser only" wording (a recovery-contact edit was reproduced), and a reused adult identity (a recycled person id) must never show a relative as "You". Follow-up PR.
@@ -169,3 +194,8 @@ Household sharing holds (Astra, PR 76 round 7: merged with sharing switched off 
 - Safe follow-ups: archived-price proofs for bound checkouts, founding future-window wording, date-dependent test fixtures.
 
 Live keys, DNS, publishing, real emails and spending stay with Ben.
+- [ ] Test checkout, reminders and cancellation for a purchase before 1 Jan 2027 and one after (the DMCC subscription rules apply from 1 Jan 2027) in Stripe test mode before switching live.
+- [ ] Apply `kws_start_now.sql`, then check a test checkout leaves a `kws_start_requests` row (the buyer's tick to start straight away, CCR 2013 reg 36). Checkout refuses to continue without it.
+- [ ] Every buyer gets a confirmation on a durable medium straight after paying (CCR 2013 reg 16): the key information, that they asked to start straight away, the 14 days to cancel with its last day, how to cancel, and the model cancellation form (terms section 6). Stripe's receipt alone does not carry these, so this needs a purchase confirmation email (Team 12, `lib/notices`) before live sale. Without it the cancellation period can run on for up to 12 months.
+- [ ] Rehearse the renewal reminders, one-step cancel and the post-renewal notice on a test-clock subscription before sales open (Astra, PR 78), using the timings in the table above, for a December and a January purchase.
+- [ ] Team 12's notices call `kws_note_cancel_info` for each payment once its cancellation details are sent (apply `kws_start_now.sql` first).

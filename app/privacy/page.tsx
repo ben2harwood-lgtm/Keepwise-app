@@ -26,7 +26,7 @@ export default function PrivacyPage() {
               <ul>
                 <li>Your email address, so you can sign in.</li>
                 <li>When your account was made and when you last signed in.</li>
-                <li>Your purchase and membership: each payment's amount and date, the payment provider's reference, whether it was refunded, your renewal date and whether renewal is switched off.</li>
+                <li>Your purchase and membership: each payment's amount and date, the payment provider's reference, whether it was refunded, your renewal date and whether renewal is switched off, and when you asked at checkout for your membership to start straight away.</li>
                 <li>That you ticked "I am an adult signing in to my own account".</li>
                 <li>Ordinary technical details {legal.hostingProvider} handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks. We have not switched on request logs or log exports in our site's configuration.</li>
               </ul>
