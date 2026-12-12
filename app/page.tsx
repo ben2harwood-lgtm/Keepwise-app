@@ -114,11 +114,11 @@ export default function HomePage() {
         </section>
 
         {/* Why this matters, with the fictional example and the offer */}
-        <section className="kw-home-section kw-home-section--tight" aria-labelledby="kw-why-title">
+        <section className="kw-home-section kw-home-section--tight" aria-labelledby="kw-about-title">
           <div className="container kw-home-hero__grid">
             <div className="kw-home-hero__copy">
               <p className="kw-home-label">Family safety for the AI age</p>
-              <h2 id="kw-why-title" className="kw-home-h2">
+              <h2 id="kw-about-title" className="kw-home-h2">
                 AI can now fake a voice, a face and a text <span className="kw-home-muted">from your child.</span>
               </h2>
               <p className="kw-home-lede">
