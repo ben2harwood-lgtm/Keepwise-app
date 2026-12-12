@@ -45,7 +45,10 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.unstubAllEnvs();
 describe("gift page and server actions", () => {
   it("keeps all gift actions closed, including test mode, until the billing gate passes", async () => {
     fixture.ready = false;
-    await expect(page()).rejects.toThrow(/404/);
+    const html = renderToStaticMarkup(await page());
+    expect(html).toContain("Gift memberships are currently unavailable");
+    expect(html).not.toContain("<form");
+    expect(html).not.toContain("/api/billing/gift");
     for (const action of ["buy", "issue", "replace", "redeem", "refund"]) {
       expect((await post("action=" + action)).status).toBe(404);
     }

@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
 import { getAdultSession } from "../../lib/auth/session";
@@ -43,7 +43,16 @@ function BoughtGift({ gift }: { gift: Gift }) {
 }
 
 export default async function GiftPage({ searchParams }: { searchParams: Promise<{ result?: string }> }) {
-  if (!SUBSCRIPTION_BILLING_READY) notFound();
+  if (!SUBSCRIPTION_BILLING_READY) return <>
+    <SiteHeader descriptor="Gift membership" />
+    <main className="section">
+      <div className="container narrow">
+        <h1 className="page-title">Gift membership</h1>
+        <p className="page-lede">Gift memberships are currently unavailable. Please check back later.</p>
+      </div>
+    </main>
+    <SiteFooter />
+  </>;
   const config = stripeConfig();
   const session = await getAdultSession();
   if (session.status !== "authenticated") redirect("/sign-in?next=%2Fgift");
