@@ -1,6 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import EmergencyPage from "../../app/emergency/page";
+import AiTopicPage from "../../app/topics/ai/page";
 import { getGuide, getGuides, guideArea, guideForPlatform, guidesForArea } from "../../lib/guides";
 import { getPlatformEntries } from "../../lib/topics/platforms";
 import { AREAS } from "../../lib/topics/areas";
@@ -17,6 +20,25 @@ function routeExists(href: string): boolean {
 }
 
 describe("free guides", () => {
+  const aiGuides = ["/guides/ai-companions", "/guides/nudify-apps", "/guides/deepfake-of-your-child"];
+
+  it.each(["ai-chatbots", "other-ai-apps", "growing-up-online", "cyberbullying", "snapchat-family-center"])(
+    "links from %s to all three AI harm guides",
+    (slug) => {
+      const body = getGuide(slug)!.body;
+      for (const href of aiGuides) expect(body).toContain(`](${href})`);
+    },
+  );
+
+  it("links to all three AI harm guides from the AI topic and emergency signpost", () => {
+    const topic = renderToStaticMarkup(AiTopicPage());
+    const emergency = renderToStaticMarkup(EmergencyPage());
+    for (const href of aiGuides) {
+      expect(topic).toContain(`href="${href}"`);
+      expect(emergency).toContain(`href="${href}"`);
+    }
+  });
+
   it("has the priority sale guides", () => {
     for (const slug of ["first-iphone", "first-android", "hi-mum-texts", "parcel-texts", "ai-and-schoolwork"]) {
       expect(getGuide(slug), slug).toBeDefined();
