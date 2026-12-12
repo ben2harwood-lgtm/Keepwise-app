@@ -84,6 +84,19 @@ async function stateProjection(eventId: string, occurredAt: string, subscription
     endedAt: sub.ended_at === null ? null : instant(sub.ended_at) };
 }
 
+/** A charge can be created before capture. Only its balance transaction dates the payment. */
+function captureTime(charge: Record<string, unknown>): string {
+  try {
+    const balance = object(charge.balance_transaction);
+    if (charge.status === "succeeded" && charge.paid === true && charge.captured === true && charge.amount_captured === charge.amount &&
+        balance.object === "balance_transaction" && balance.source === charge.id && balance.type === "charge" &&
+        balance.amount === charge.amount && balance.currency === "gbp") return timestamp(balance.created);
+  } catch {
+    // Missing or malformed capture data is held for retry just like a mismatched transaction.
+  }
+  throw new Error("stripe_capture_time");
+}
+
 /** The one succeeded card payment behind a paid invoice, checked down to the captured balance transaction. */
 async function verifiedInvoicePayment(invoice: Record<string, unknown>, invoiceId: string, amount: number, config: StripeConfig,
   fetcher: typeof fetch): Promise<{ paymentId: string; paidAt: string }> {
@@ -98,13 +111,9 @@ async function verifiedInvoicePayment(invoice: Record<string, unknown>, invoiceI
       payment.amount_received !== amount || payment.currency !== "gbp") throw new Error("stripe_payment");
   const chargeId = providerId(payment.latest_charge, "ch");
   const charge = modeObject(await stripeRequest(config, `/v1/charges/${chargeId}?expand[]=balance_transaction`, undefined, undefined, fetcher), "charge", config);
-  if (charge.id !== chargeId || charge.payment_intent !== paymentId || charge.amount !== amount || charge.amount_captured !== amount ||
-      charge.currency !== "gbp" || charge.paid !== true || charge.captured !== true || charge.status !== "succeeded") throw new Error("stripe_charge");
-  const balance = object(charge.balance_transaction);
-  if (balance.object !== "balance_transaction" || balance.source !== chargeId || balance.type !== "charge" ||
-      balance.amount !== amount || balance.currency !== "gbp") throw new Error("stripe_capture_time");
-  const paidAt = timestamp(balance.created);
-  return { paymentId, paidAt };
+  if (charge.id !== chargeId || charge.payment_intent !== paymentId || charge.amount !== amount ||
+      charge.currency !== "gbp") throw new Error("stripe_charge");
+  return { paymentId, paidAt: captureTime(charge) };
 }
 
 async function paidProjection(eventId: string, occurredAt: string, invoice: Record<string, unknown>, config: StripeConfig,
@@ -171,15 +180,22 @@ export async function subscriptionRefundProjection(event: Record<string, unknown
   if (typeof amount !== "number" || charge.currency !== "gbp" || charge.refunded !== true || charge.amount_refunded !== amount) {
     throw new Error("stripe_partial_refund_held");
   }
-  const refunds = list(await stripeRequest(config, `/v1/refunds?charge=${chargeId}&limit=100`, undefined, undefined, fetcher));
-  if (!refunds.length || new Set(refunds.map((r) => providerId(r.id, "re"))).size !== refunds.length ||
-      refunds.some((r) => r.object !== "refund" || !refundModeMatches(r, config) || r.status !== "succeeded" || r.charge !== chargeId ||
-        r.currency !== "gbp" || typeof r.amount !== "number" || !Number.isSafeInteger(r.amount) || r.amount <= 0) ||
-      refunds.reduce((sum, r) => sum + Number(r.amount), 0) !== amount) throw new Error("stripe_refund");
+  const occurredAt = await fullRefundTime(chargeId, amount, config, fetcher);
   const invoice = await fetchInvoice(invoiceId, config, fetcher);
   const subscription = invoiceSubscription(invoice);
   return { version: 1, id: providerId(event.id, "evt"), kind: "invoice_refunded",
-    occurredAt: timestamp(Math.max(...refunds.map((r) => Number(r.created)))), subscription, invoice: invoiceId, paymentId };
+    occurredAt, subscription, invoice: invoiceId, paymentId };
+}
+
+/** A split refund closes access when the last part succeeds. */
+async function fullRefundTime(chargeId: string, amount: number, config: StripeConfig, fetcher: typeof fetch): Promise<string> {
+  const refunds = list(await stripeRequest(config, `/v1/refunds?charge=${chargeId}&limit=100`, undefined, undefined, fetcher));
+  if (!refunds.length || new Set(refunds.map((r) => providerId(r.id, "re"))).size !== refunds.length ||
+      refunds.some((r) => r.object !== "refund" || !refundModeMatches(r, config) || r.status !== "succeeded" || r.charge !== chargeId ||
+        typeof r.created !== "number" || !Number.isSafeInteger(r.created) || r.created <= 0 ||
+        r.currency !== "gbp" || typeof r.amount !== "number" || !Number.isSafeInteger(r.amount) || r.amount <= 0) ||
+      refunds.reduce((sum, r) => sum + Number(r.amount), 0) !== amount) throw new Error("stripe_refund");
+  return timestamp(Math.max(...refunds.map((r) => Number(r.created))));
 }
 
 /**
@@ -205,13 +221,14 @@ async function endSubscription(id: string, refundedPayment: string, config: Stri
   if (ended.id !== id || ended.status !== "canceled") throw new Error("stripe_subscription");
 }
 
-interface SubscriptionCharge { paymentId: string; amount: number; created: number; refunded: number; full: boolean }
+interface SubscriptionCharge { paymentId: string; amount: number; created: string; refunded: number }
 
-/** Every captured payment on a subscription's paid invoices, from Stripe's own record. */
-async function subscriptionCharges(id: string, config: StripeConfig, fetcher: typeof fetch): Promise<SubscriptionCharge[]> {
+/** The first full refund and the remaining payments on the subscription, from Stripe's own record. */
+async function subscriptionCharges(id: string, config: StripeConfig, fetcher: typeof fetch) {
   const query = new URLSearchParams({ subscription: id, status: "paid", limit: "100", "expand[]": "data.payments" });
   const invoices = list(await stripeRequest(config, `/v1/invoices?${query}`, undefined, undefined, fetcher));
   const charges: SubscriptionCharge[] = [];
+  let firstRefund: { paymentId: string; at: string } | null = null;
   for (const invoice of invoices) {
     if (invoice.object !== "invoice" || invoice.livemode !== (config.mode === "live")) throw new Error("stripe_invoice");
     if (invoiceSubscription(invoice) !== id) throw new Error("stripe_invoice");
@@ -221,18 +238,23 @@ async function subscriptionCharges(id: string, config: StripeConfig, fetcher: ty
     const paymentId = providerId(object(paid[0].payment).payment_intent, "pi");
     const payment = modeObject(await stripeRequest(config, `/v1/payment_intents/${paymentId}`, undefined, undefined, fetcher), "payment_intent", config);
     const chargeId = providerId(typeof payment.latest_charge === "string" ? payment.latest_charge : object(payment.latest_charge).id, "ch");
-    const charge = modeObject(await stripeRequest(config, `/v1/charges/${chargeId}`, undefined, undefined, fetcher), "charge", config);
+    const charge = modeObject(await stripeRequest(config, `/v1/charges/${chargeId}?expand[]=balance_transaction`, undefined, undefined, fetcher), "charge", config);
     if (payment.id !== paymentId || charge.id !== chargeId || charge.payment_intent !== paymentId || charge.currency !== "gbp" ||
-        charge.status !== "succeeded" || typeof charge.amount !== "number" || typeof charge.amount_refunded !== "number" ||
-        typeof charge.created !== "number") throw new Error("stripe_charge");
-    charges.push({ paymentId, amount: charge.amount, created: charge.created, refunded: charge.amount_refunded,
-      full: charge.refunded === true && charge.amount_refunded === charge.amount });
+        typeof charge.amount !== "number" || typeof charge.amount_refunded !== "number" ||
+        charge.refunded !== (charge.amount_refunded === charge.amount)) throw new Error("stripe_charge");
+    const created = captureTime(charge);
+    if (charge.refunded) {
+      const at = await fullRefundTime(chargeId, charge.amount, config, fetcher);
+      if (!firstRefund || at < firstRefund.at) firstRefund = { paymentId, at };
+    } else {
+      charges.push({ paymentId, amount: charge.amount, created, refunded: charge.amount_refunded });
+    }
   }
-  return charges;
+  return { firstRefund, charges };
 }
 
 /**
- * A refund ends the membership, so a payment taken on the same subscription after a refunded one buys nothing: the
+ * A refund ends the membership, so a payment taken at or after the first full refund buys nothing: the
  * household's access closed with the refund (kws_access_window). That happens when a renewal is collected between a
  * refund made outside the account and endRefundedSubscription. Each such payment is refunded in full, with the same
  * request and idempotency key as the account's own refund, so a repeat or an earlier account refund is never doubled.
@@ -241,11 +263,10 @@ async function subscriptionCharges(id: string, config: StripeConfig, fetcher: ty
  * A partly refunded later payment is held (503) for a person to look at.
  */
 export async function refundPaymentsAfterRefund(subscription: string, config: StripeConfig, fetcher: typeof fetch = fetch): Promise<string | null> {
-  const charges = await subscriptionCharges(providerId(subscription, "sub"), config, fetcher);
-  const refunded = charges.filter((c) => c.full).sort((a, b) => a.created - b.created);
-  if (!refunded.length) return null;
-  const after = charges.filter((c) => !c.full && c.created > refunded[0].created);
-  if (after.some((c) => c.refunded > 0)) throw new Error("stripe_partial_refund_held");
+  const { firstRefund, charges } = await subscriptionCharges(providerId(subscription, "sub"), config, fetcher);
+  if (!firstRefund) return null;
+  const after = charges.filter((c) => c.created >= firstRefund.at);
+  if (after.some((c) => c.refunded !== 0)) throw new Error("stripe_partial_refund_held");
   for (const charge of after) {
     const refund = await stripeRequest(config, "/v1/refunds", new URLSearchParams({
       payment_intent: charge.paymentId, amount: String(charge.amount), reason: "requested_by_customer",
@@ -253,19 +274,18 @@ export async function refundPaymentsAfterRefund(subscription: string, config: St
     if (refund.object !== "refund" || refund.payment_intent !== charge.paymentId || refund.amount !== charge.amount ||
         refund.currency !== "gbp" || !["succeeded", "pending"].includes(String(refund.status))) throw new Error("stripe_refund");
   }
-  return refunded[0].paymentId;
+  return firstRefund.paymentId;
 }
 
 /**
- * After a renewal is recorded: if an earlier payment on the subscription was already refunded (the refund's own
- * webhook may have arrived first), the membership has ended, so the subscription ends and this renewal is refunded.
+ * A full refund ends the membership even if its webhook hasn't arrived. Recheck after cancellation
+ * for payments collected between the refund and the end of the subscription.
  */
 export async function settleRenewalAfterRefund(paid: InvoicePaid, config: StripeConfig, fetcher: typeof fetch = fetch): Promise<void> {
   if (!paid.renewal) return;
-  const charges = await subscriptionCharges(providerId(paid.subscription, "sub"), config, fetcher);
-  const refunded = charges.filter((c) => c.full).sort((a, b) => a.created - b.created);
-  if (!refunded.length) return;
-  await endSubscription(providerId(paid.subscription, "sub"), refunded[0].paymentId, config, fetcher);
+  const { firstRefund } = await subscriptionCharges(providerId(paid.subscription, "sub"), config, fetcher);
+  if (!firstRefund) return;
+  await endSubscription(providerId(paid.subscription, "sub"), firstRefund.paymentId, config, fetcher);
   await refundPaymentsAfterRefund(paid.subscription, config, fetcher);
 }
 
