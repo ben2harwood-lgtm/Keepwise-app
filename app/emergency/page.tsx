@@ -226,6 +226,12 @@ export default function EmergencyPage() {
               Everything here is free, and always will be. If something urgent is
               happening, the routes above are the right ones — use them first.
             </p>
+            <p>
+              When you&apos;re ready, you can read about{" "}
+              <Link href="/guides/deepfake-of-your-child">fake pictures or videos of your child</Link>,{" "}
+              <Link href="/guides/nudify-apps">“nudify” apps</Link> or{" "}
+              <Link href="/guides/ai-companions">AI companions</Link>.
+            </p>
           </div>
         </section>
       </main>
