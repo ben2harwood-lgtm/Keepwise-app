@@ -160,6 +160,11 @@ export default function HomePage() {
             <p className="kw-home-label">{brand.name} for families</p>
             <h1 id="kw-home-title" className="kw-home-title kw-home-title--wide">What&apos;s changing in your family?</h1>
             <p className="kw-home-lede">Choose one. You will leave with something useful tonight, free and with no account.</p>
+            <Link href="/first-hour" prefetch={false} className="kw-home-urgent">
+              <span className="kw-home-urgent__label">Something has happened</span>
+              <span className="kw-home-urgent__text">A scam, a hacked account or a lost phone. Official numbers first. Free, no account.</span>
+              <span className="kw-home-urgent__cta">The first hour <span aria-hidden="true">→</span></span>
+            </Link>
             <div className="kw-home-doors kw-home-doors--choices">
               {choices.map((c) => (
                 <Link key={c.label} href={c.href} prefetch={false} className="kw-home-door kw-home-door--accent">
@@ -170,11 +175,6 @@ export default function HomePage() {
                 </Link>
               ))}
             </div>
-            <Link href="/first-hour" prefetch={false} className="kw-home-urgent">
-              <span className="kw-home-urgent__label">Something has happened</span>
-              <span className="kw-home-urgent__text">A scam, a hacked account or a lost phone. Official numbers first, then the next steps in order. Free, no account.</span>
-              <span className="kw-home-urgent__cta">The first hour <span aria-hidden="true">→</span></span>
-            </Link>
           </div>
         </section>
 
