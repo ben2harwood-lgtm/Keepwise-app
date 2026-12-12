@@ -1,7 +1,8 @@
 /** Server-only native Stripe integration. Explicit mode. Auto-renewing memberships: ./subscription-events.ts. */
 import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { isCheckoutTier, checkoutOpenNow, checkoutSessionExpiry, type CheckoutTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
+import { isBillingTier, checkoutOpenNow, checkoutSessionExpiry, type BillingTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
+import { commercialRefundEnds } from "./subscription";
 import { membershipAccessDays } from "../membership";
 import { isPreviewSite } from "../preview";
 import { offer, gbpPence } from "../pricing";
@@ -11,7 +12,7 @@ import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProj
 export const BILLING_KINDS = ["paid", "refunded", "failed", "abandoned", "canceled", "reactivated"] as const;
 export interface BillingEvent {
   version: 1; id: string; intentId: string; sessionId: string; paymentId: string | null;
-  tier: CheckoutTier; amountPence: number; currency: "GBP";
+  tier: BillingTier; amountPence: number; currency: "GBP";
   kind: typeof BILLING_KINDS[number]; occurredAt: string; capturedAt: string | null;
 }
 const keys = ["version", "id", "intentId", "sessionId", "paymentId", "tier", "amountPence", "currency", "kind", "occurredAt", "capturedAt"];
@@ -19,7 +20,7 @@ export function parseBillingEvent(input: unknown, now = Date.now()): BillingEven
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("invalid_event");
   const e = input as BillingEvent;
   if (Object.keys(e).length !== keys.length || Object.keys(e).some(k => !keys.includes(k)) ||
-      e.version !== 1 || !isCheckoutTier(e.tier) || !BILLING_KINDS.includes(e.kind) ||
+      e.version !== 1 || !isBillingTier(e.tier) || !BILLING_KINDS.includes(e.kind) ||
       e.currency !== "GBP" || !validAmount(e.amountPence) ||
       !/^evt_[A-Za-z0-9_]{1,120}$/.test(e.id) || !/^cs_[A-Za-z0-9_]{1,120}$/.test(e.sessionId) ||
       !(e.paymentId === null && ["failed", "abandoned"].includes(e.kind) ||
@@ -66,7 +67,10 @@ export async function readBillingBody(request: Request): Promise<string> {
   return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.concat(chunks));
 }
 export async function persistBillingEvent(db: SupabaseClient, event: BillingEvent, sourceDigest = eventHash(event)): Promise<void> {
-  const result = await db.rpc("kw005_apply_event", { e: event, digest: sourceDigest });
+  // Only the verified capture determines the gift deadline. Retries keep the first one.
+  const e = event.tier === "gift" && event.capturedAt
+    ? { ...event, giftRefundUntil: commercialRefundEnds(new Date(event.capturedAt)).toISOString() } : event;
+  const result = await db.rpc("kw005_apply_event", { e, digest: sourceDigest });
   if (result.error) throw new Error("billing_unavailable");
 }
 
@@ -86,10 +90,10 @@ function validAmount(amount: unknown): amount is number {
   return typeof amount === "number" && Number.isSafeInteger(amount) && amount >= 100 && amount <= 100000;
 }
 function sessionPrefix(config: StripeConfig): string { return `cs_${config.mode}`; }
-export function stripePriceId(tier: CheckoutTier): string | null {
+export function stripePriceId(tier: BillingTier): string | null {
   // KW-A8D: a renewal is the same membership, so with an access period set it uses the membership price
   // unless the dormant July renewal price is set.
-  const price = (tier === "system" ? process.env.STRIPE_PRICE_SYSTEM
+  const price = (tier === "gift" ? process.env.STRIPE_PRICE_GIFT : tier === "system" ? process.env.STRIPE_PRICE_SYSTEM
     : process.env.STRIPE_PRICE_MEMBERSHIP || (membershipAccessDays() !== null ? process.env.STRIPE_PRICE_SYSTEM : undefined)) ?? "";
   return /^price_[A-Za-z0-9]+$/.test(price) ? price : null;
 }
@@ -144,7 +148,7 @@ export function list(value: unknown): Record<string, unknown>[] {
  * configured (STRIPE_COUPON_FOUNDING), only for the first purchase; live sales stay closed until
  * SUBSCRIPTION_BILLING_READY (lib/checkout.ts).
  */
-export function foundingCoupon(tier: CheckoutTier): string | null {
+export function foundingCoupon(tier: BillingTier): string | null {
   const coupon = process.env.STRIPE_COUPON_FOUNDING ?? "";
   return tier === "system" && /^[A-Za-z0-9_-]{1,64}$/.test(coupon) ? coupon : null;
 }
@@ -172,6 +176,7 @@ async function validateSession(session: Record<string, unknown>, intent: Checkou
   config: StripeConfig, fetcher: typeof fetch): Promise<void> {
   modeObject(session, "checkout.session", config);
   const sessionId = providerId(session.id, sessionPrefix(config));
+  if (intent.tier === "gift" && session.mode !== "payment") throw new Error("stripe_session");
   // The verified session's mode picks the rules; each mode's rules then check every amount and the price type.
   if (session.mode === "subscription") return validateSubscriptionSession(session, sessionId, intent, config, fetcher);
   if (session.client_reference_id !== intent.id || session.mode !== "payment" || session.subscription !== null ||
@@ -232,7 +237,7 @@ export function renewalSummary(): string {
 /** Ordinary checkout creation retries reuse the original idempotency key. */
 async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, origin: string,
   fetcher: typeof fetch): Promise<Record<string, unknown>> {
-  if (!isCheckoutTier(intent.tier) || !validAmount(intent.amountPence) || intent.currency !== "GBP") {
+  if (!isBillingTier(intent.tier) || !validAmount(intent.amountPence) || intent.currency !== "GBP") {
     throw new Error("stripe_package");
   }
   providerId(intent.priceId, "price");
@@ -262,6 +267,11 @@ async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, ori
       "allowed_payment_method_types[0]": "card", "payment_intent_data[capture_method]": "automatic",
       success_url: `${origin}/library?checkout=returned`, cancel_url: `${origin}/checkout/${intent.tier}`,
     });
+    if (intent.tier === "gift") {
+      body.set("success_url", `${origin}/gift?result=returned`);
+      body.set("cancel_url", `${origin}/gift`);
+      body.set("custom_text[submit][message]", "One payment for a gift. The 365 days start when the code is used. No automatic renewal. Full refund within 14 days of payment if unused.");
+    }
     // A session created before the new contract rules start (UK midnight, 1 January 2027) closes at that midnight
     // (lib/checkout.ts checkoutSessionExpiry), counted from when it is actually created: a checkout made on
     // 30 December and retried on 31 December still closes at midnight (Astra round 4). Too close to midnight, none
@@ -290,7 +300,7 @@ export function nativeCheckoutSession(config: StripeConfig, origin: string, fetc
 export function nativeTerminalUnpaid(config: StripeConfig, _origin: string, fetcher: typeof fetch = fetch) {
   return async (intent: CheckoutIntent): Promise<string> => {
     if (!intent.sessionId) throw new Error("intent_recovery_required");
-    if (!isCheckoutTier(intent.tier) || !validAmount(intent.amountPence) || intent.currency !== "GBP") {
+    if (!isBillingTier(intent.tier) || !validAmount(intent.amountPence) || intent.currency !== "GBP") {
       throw new Error("stripe_package");
     }
     providerId(intent.priceId, "price");
@@ -318,7 +328,7 @@ interface BoundIntent extends CheckoutIntent { paymentId: string | null }
 async function boundIntent(db: SupabaseClient, sessionId: string): Promise<BoundIntent> {
   const result = await db.from("billing_intents").select("*").eq("session_id", sessionId).single();
   const row = result.data;
-  if (result.error || !row || row.session_id !== sessionId || !isCheckoutTier(row.tier) ||
+  if (result.error || !row || row.session_id !== sessionId || !isBillingTier(row.tier) ||
       !validAmount(row.amount_pence) || row.currency !== "GBP") throw new Error("billing_binding");
   if (row.erased_at !== null && row.erased_at !== undefined && row.user_id === null && row.auth_subject === null) {
     return { id: row.id, tier: row.tier, amountPence: row.amount_pence, currency: row.currency,

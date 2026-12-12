@@ -1,0 +1,90 @@
+import React from "react";
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { SiteFooter } from "../../components/SiteFooter";
+import { SiteHeader } from "../../components/SiteHeader";
+import { getAdultSession } from "../../lib/auth/session";
+import { stripeConfig, stripePriceId } from "../../lib/billing/fulfilment";
+import { buyerGifts, giftWording, type Gift } from "../../lib/billing/gift";
+import { checkoutConfig, checkoutOpenNow, START_NOW_DECEMBER, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
+import { getDb } from "../../lib/db";
+import { canSell, legal } from "../../lib/legal";
+import { gbpPence } from "../../lib/pricing";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Gift membership", robots: { index: false } };
+const endpoint = "/api/billing/gift";
+const messages = new Map([
+  ["returned", "Your gift appears below once payment is confirmed. If it is missing, refresh in a moment. Please do not pay again."],
+  ["changed", "Please read the current wording and tick the box again."],
+  ["invalid", "We could not use this code. Check the letters and numbers and ask the buyer if it has been replaced or refunded."],
+  ["refund", "We sent your refund request. It can take a little while for the payment provider to confirm."],
+  ["held", "We could not finish that request. Check your gifts below before trying again or contact us for help."],
+]);
+
+function BoughtGift({ gift }: { gift: Gift }) {
+  return <article className="card">
+    <h3>{gbpPence(gift.amount_pence)} paid on {new Date(gift.paid_at).toLocaleString("en-GB", { timeZone: "Europe/London" })}</h3>
+    <p>Reference <wbr />{gift.intent}</p>
+    {gift.refunded ? <p>Refunded</p> : gift.redeemed ? <p>Code used</p> : <form method="post" action={endpoint}>
+      <input type="hidden" name="intent" value={gift.intent} />
+      {gift.pending ? <p>Refund awaiting confirmation. Your code is closed. You can retry this same request.</p> : <>
+        <p>Download the code and send the file privately to the recipient. We cannot show it again.
+          Refresh this page after downloading if you need a replacement. Replacing a code cancels the old one.</p>
+        <button className="button button-primary" name="action" value={gift.issued ? "replace" : "issue"}>
+          {gift.issued ? "Replace and download a new code" : "Download gift code"}
+        </button>
+      </>}
+      {(gift.refundable || gift.pending) && <button className="button button-secondary" name="action" value="refund">
+        {gift.pending ? "Retry refund" : "Refund this unused gift"}
+      </button>}
+    </form>}
+  </article>;
+}
+
+export default async function GiftPage({ searchParams }: { searchParams: Promise<{ result?: string }> }) {
+  if (!SUBSCRIPTION_BILLING_READY) notFound();
+  const config = stripeConfig();
+  const session = await getAdultSession();
+  if (session.status !== "authenticated") redirect("/sign-in?next=%2Fgift");
+  const db = getDb();
+  const gifts = config && db ? await buyerGifts(db, session.user.id, config.mode).catch(() => null) : null;
+  const now = new Date();
+  const { version } = startNowWording(now);
+  const offer = checkoutConfig("gift");
+  const acknowledgeContent = version === START_NOW_DECEMBER.version;
+  const message = messages.get((await searchParams).result ?? "");
+  return <>
+    <SiteHeader descriptor="Gift membership" />
+    <main className="section">
+      <div className="container narrow">
+        <h1 className="page-title">A year of KeepWise</h1>
+        <p className="page-lede">One household, 365 days from the moment the recipient uses the code. No automatic renewal or further charges.</p>
+        {config?.mode === "test" && <p>Test mode. No real money is taken.</p>}
+        {message && <p role="status">{message}</p>}
+        {!gifts ? <p role="status">Gifts are unavailable just now. Please try again later or email {legal.supportEmail}.</p> : <>
+          {gifts.length > 0 && <section><h2>Gifts you bought</h2>
+            {gifts.map(gift => <BoughtGift key={gift.intent} gift={gift} />)}
+          </section>}
+          <p>Read the <Link href="/terms">terms</Link> and <Link href="/privacy">privacy notice</Link> before continuing.</p>
+          {!checkoutOpenNow(now) ? <p>Gift checkout and redemption pause while the terms change. Please come back after midnight UK time.</p> : <>
+            <form className="card" method="post" action={endpoint}>
+              <h2>Use a gift code</h2>
+              <p>No card needed. Your year starts today, even if you already have access. Any existing subscription will continue separately.</p>
+              <label>Gift code <input name="code" maxLength={48} autoComplete="off" spellCheck={false} required /></label>
+              <p className="start-now"><label><input type="checkbox" required name={START_NOW_FIELD} value={version} /> {giftWording("redeem", acknowledgeContent)}</label></p>
+              <button className="button button-primary" name="action" value="redeem">Start my gift membership</button>
+            </form>
+            {canSell() && stripePriceId("gift") && <form className="card" method="post" action={endpoint} data-kw-buy>
+              <h2>Give a year for {offer.price}</h2>
+              <p>Pay once, then download a code here to send privately to an adult parent or carer. You can refund an unused gift here within 14 days of paying.</p>
+              <p className="start-now"><label><input type="checkbox" required name={START_NOW_FIELD} value={version} /> {giftWording("buy", acknowledgeContent)}</label></p>
+              <button className="button button-primary" name="action" value="buy">Continue to checkout for {offer.price}</button>
+            </form>}
+          </>}
+        </>}
+      </div>
+    </main>
+    <SiteFooter />
+  </>;
+}

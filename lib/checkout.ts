@@ -1,3 +1,4 @@
+import { GIFT_PRICE_PENCE } from "./billing/gift";
 import { pricing, gbp, gbpPence, offer } from "./pricing";
 import { DMCC_SUBSCRIPTIONS_START, foundingFirstRenewalDay, startOfUkDay, ukDate } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -9,7 +10,16 @@ export type CheckoutTier = (typeof CHECKOUT_TIERS)[number];
 export function isCheckoutTier(value: string): value is CheckoutTier {
   return CHECKOUT_TIERS.includes(value as CheckoutTier);
 }
-export function checkoutConfig(tier: CheckoutTier) {
+// A gift uses the same intent and verified payment path, but never the ordinary checkout page or POST.
+export type BillingTier = CheckoutTier | "gift";
+export function isBillingTier(value: string): value is BillingTier {
+  return value === "gift" || isCheckoutTier(value);
+}
+export function checkoutConfig(tier: BillingTier) {
+  if (tier === "gift") return {
+    tier, label: "Gift membership", price: gbpPence(GIFT_PRICE_PENCE), amountPence: GIFT_PRICE_PENCE,
+    note: "One payment for 365 days from redemption. No automatic renewal.", available: false,
+  };
   return {
     tier, label: tier === "system" ? "Household membership" : "Membership renewal",
     price: tier === "system" ? `${gbp(pricing.system)} for a year` : `${gbp(pricing.stayCurrentYear)}, one payment`,
@@ -23,20 +33,21 @@ export function checkoutConfig(tier: CheckoutTier) {
   };
 }
 export interface CheckoutIntent {
-  id: string; tier: CheckoutTier; amountPence: number; currency: "GBP";
+  id: string; tier: BillingTier; amountPence: number; currency: "GBP";
   priceId: string; sessionId: string | null; createdAt: string; providerContext?: string | null;
 }
 export interface CheckoutIo {
   adult(): Promise<AccessUser | null>;
-  createIntent(userId: string, tier: CheckoutTier): Promise<CheckoutIntent>;
+  createIntent(userId: string, tier: BillingTier): Promise<CheckoutIntent>;
   /** Trusted server adapter: idempotency key = intent.id; never accept browser metadata. */
-  createSession(intent: CheckoutIntent): Promise<{ id: string; url: string; intentId: string; tier: CheckoutTier; amountPence: number; currency: "GBP" }>;
+  createSession(intent: CheckoutIntent): Promise<{ id: string; url: string; intentId: string; tier: BillingTier; amountPence: number; currency: "GBP" }>;
   bindSession(intentId: string, sessionId: string): Promise<void>;
   /** Records the buyer's express request to start straight away, in the wording they were shown, against the checkout. */
   noteStartNow(intentId: string, wording: string): Promise<void>;
 }
 /** Redirect only after durable session binding. The native adapter verifies provider mode and terms. */
-export async function prepareCheckout(tier: CheckoutTier, io: CheckoutIo, startWording = startNowWording().version, now = new Date()): Promise<string> {
+export async function prepareCheckout(tier: BillingTier, io: CheckoutIo, startWording = startNowWording().version, now = new Date()): Promise<string> {
+  if (tier === "gift" && !SUBSCRIPTION_BILLING_READY) throw new Error("checkout_denied");
   // The tick must be in the wording in force now (startNowWording), and the checkout must close before the contract
   // rules change at the next boundary (checkoutOpenNow), so a buyer always pays under the words they were shown.
   if (startWording !== startNowWording(now).version || !checkoutOpenNow(now)) throw new Error("checkout_wording");

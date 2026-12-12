@@ -48,13 +48,24 @@ child account is created.
 Stripe; we never see or hold your card details. If we ever change the renewal price, we will tell you before your next
 renewal, in time for you to cancel before you are charged.
 
-**5. How long it lasts and renewal.** Your membership starts on the day you pay, and your first year runs for 365 days
+**5. How long it lasts and renewal.**
+
+**Gift membership.** You pay once and download a one-time code to pass to the recipient. Their household gets
+365 days from the moment they use the code. A gift never renews automatically. We never charge either of you again for it.
+
+**Founding membership.** Your membership starts on the day you pay, and your first year runs for 365 days
 from then. Your membership then renews automatically for another year, and the renewal price is taken on the renewal
 date, unless you cancel before then. Before each renewal we email you with the date, the price and how to cancel. You can
 cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for
 and is not renewed.
 
-**6. Cancelling and refunds.** You can cancel within 14 days without giving any reason. The 14 days end at the end of
+**6. Cancelling and refunds.**
+
+**Gift refunds.** The buyer can get a full refund on the gift page within 14 days of paying, using the UK deadline
+below, while the code is unused. Requesting a refund cancels the code. Once the recipient uses it, this unused
+gift promise ends. Your legal rights are unaffected.
+
+**Founding membership.** You can cancel within 14 days without giving any reason. The 14 days end at the end of
 the 14th day after the day you pay, UK time, or at the end of the next working day if that day is a weekend or a bank
 holiday anywhere in the UK: if you pay on 3 December 2026, you can cancel until the end of 17 December; if you pay on
 11 December 2026, until the end of 29 December; if you pay on 18 December 2026, until the end of 5 January 2027. At
