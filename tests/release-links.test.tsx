@@ -24,7 +24,10 @@ vi.mock("../lib/billing/account", () => ({
   accountPurchases: async () => [{ id: "test", tier: "system", amount_pence: 7900, paid_at: "2026-01-01", period_end: "2027-01-01", currency: "GBP" }],
   refundEligible: () => false,
 }));
-vi.mock("../lib/billing/membership-account", () => ({ memberSubscription: async () => null }));
+vi.mock("../lib/billing/membership-account", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../lib/billing/membership-account")>()),
+  memberSubscription: async () => null,
+}));
 vi.mock("../lib/billing/refund", () => ({ refundablePurchase: async () => null }));
 
 // React 18 static rendering can't await a nested server component. Compile the real
