@@ -54,7 +54,7 @@ export interface DeviceRecord {
    * never leaves the base ahead of the plan here (which the next merge would read as deletions or new people).
    */
   pending?: { from: SyncedHousehold | null; to: SyncedHousehold; replace: boolean; id?: string } | null;
-  /** The plan this browser last sent and hasn't had confirmed yet (the next merge's ancestor for new people). */
+  /** This browser's plan at its first unconfirmed send (the next merge's ancestor for local additions). */
   sent?: SyncedHousehold | null;
 }
 const DB = "keepwise-sync";
@@ -129,7 +129,7 @@ export const loadDevice = () => inStore<DeviceRecord | undefined>("readonly", (s
  * bring stopped sharing back. A clear is never undone here, and the epoch and version never go backwards.
  */
 export async function updateDevice(device: string, patch: Partial<Omit<DeviceRecord, "device" | "household">>,
-  expect: { pending?: DeviceRecord["pending"]; base?: SyncedHousehold | null } = {}): Promise<void> {
+  expect: Pick<Partial<DeviceRecord>, "pending" | "base" | "sent"> = {}): Promise<void> {
   const db = await openDb();
   try {
     await new Promise<void>((resolve, reject) => {
@@ -144,14 +144,11 @@ export async function updateDevice(device: string, patch: Partial<Omit<DeviceRec
         const stale = !!current && sameEpoch && patch.version !== undefined && patch.version < current.version;
         if (current?.device !== device) { refused = "not_sharing"; tx.abort(); return; }
         if ((patch.epoch !== undefined && patch.epoch < current.epoch) || stale) { refused = "stale"; tx.abort(); return; }
-        // Finishing a pending write only clears that write: another tab may have stored a newer one meanwhile.
-        if ("pending" in expect && JSON.stringify(current.pending ?? null) !== JSON.stringify(expect.pending ?? null)) {
-          refused = "stale"; tx.abort(); return;
-        }
-        // A merge made from a base another tab has since moved on from is refused: that tab may already have
-        // written newer people and edits here, which this merge would read as new (and add again).
-        if ("base" in expect && JSON.stringify(current.base ?? null) !== JSON.stringify(expect.base ?? null)) {
-          refused = "stale"; tx.abort(); return;
+        // Never finish, merge or migrate a copy another tab has already moved on from.
+        for (const field of ["pending", "base", "sent"] as const) {
+          if (field in expect && JSON.stringify(current[field] ?? null) !== JSON.stringify(expect[field] ?? null)) {
+            refused = "stale"; tx.abort(); return;
+          }
         }
         const version = patch.epoch !== undefined && patch.epoch > current.epoch ? patch.version ?? current.version
           : Math.max(current.version, patch.version ?? current.version);
@@ -253,6 +250,12 @@ export interface Contents { household: SyncedHousehold; roster: RosterEntry[] }
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 export function readContents(value: unknown): Contents | null {
+  const parsed = parseContents(value);
+  return parsed && hasDistinctTags(parsed.household.map) ? parsed : null;
+}
+
+/** Only the migration below may use a record before checking the person tags. */
+function parseContents(value: unknown): Contents | null {
   if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
   const { v, map, marks, roster } = value as Record<string, unknown>;
   if (v !== 1 || Object.keys(value).length !== 4 || !Array.isArray(roster) || roster.length < 1 || roster.length > 12) return null;
@@ -260,15 +263,52 @@ export function readContents(value: unknown): Contents | null {
     && Object.keys(entry).sort().join() === "d,k" && UUID.test((entry as RosterEntry).d) && isPublicKey((entry as RosterEntry).k));
   if (entries.length !== roster.length || new Set(entries.map(({ d }) => d)).size !== entries.length) return null;
   const m = readHouseholdMap(map); const k = readHouseholdMarks(marks);
-  // Every person in a shared plan has their own tag: the merge tells people apart by it (an untagged person could
-  // be stored twice, merged with someone else, or given another child's checks). A record without is refused.
-  if (m && !hasDistinctTags(m)) return null;
   return m && k ? { household: { map: m, marks: k }, roster: entries } : null;
 }
 const hasDistinctTags = (map: SyncedHousehold["map"]) => map.people.every(({ k }) => k !== undefined)
   && new Set(map.people.map(({ k }) => k)).size === map.people.length;
 export const contents = (household: SyncedHousehold, roster: RosterEntry[]) => ({ v: 1, map: household.map, marks: household.marks, roster });
 const plain = (value: SyncedHousehold) => JSON.stringify({ map: value.map, marks: value.marks });
+
+/**
+ * All browsers (including one offline during rotation) need the same tag for the same legacy slot.
+ * Derive it from the random household id, person id and role, never from mutable answers or checks. Never
+ * adopt a tag already on the other side just because the id matches: that could be a replacement.
+ */
+async function tagLegacyPeople(plan: SyncedHousehold, household: string): Promise<SyncedHousehold> {
+  if (hasDistinctTags(plan.map)) return plan;
+  const people = await Promise.all(plan.map.people.map(async (person) => {
+    if (person.k !== undefined) return person;
+    const input = new TextEncoder().encode(JSON.stringify(["keepwise-sync legacy", household, person.id, person.role]));
+    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", input));
+    const k = Array.from(hash.subarray(0, 8), (byte) => (byte % 36).toString(36)).join("");
+    return { ...person, k };
+  }));
+  const map = readHouseholdMap({ ...plan.map, people });
+  if (!map || !hasDistinctTags(map)) throw new SyncProblem("record_rejected");
+  return { map, marks: plan.marks };
+}
+
+const savedPlans = (me: DeviceRecord) => [me.base, me.sent, me.pending?.from, me.pending?.to];
+
+async function tagLegacyCopies(me: DeviceRecord) {
+  const tag = (plan: SyncedHousehold) => tagLegacyPeople(plan, me.household);
+  const pending = me.pending;
+  return {
+    base: me.base && await tag(me.base),
+    sent: me.sent && await tag(me.sent),
+    pending: pending && { ...pending, from: pending.from && await tag(pending.from), to: await tag(pending.to) },
+  };
+}
+
+/** Reuse only a legacy tag from this browser's own copies. New local additions need fresh random tags. */
+async function tagLocalPeople(local: SyncedHousehold, me: DeviceRecord): Promise<SyncedHousehold> {
+  const tagged = await tagLegacyPeople(local, me.household);
+  const known = savedPlans(me);
+  const people = tagged.map.people.map((person, i) => known.some((plan) => plan?.map.people.some((p) => p.id === person.id && p.k === person.k))
+    ? person : local.map.people[i]);
+  return { ...local, map: tagEveryone({ ...local.map, people }) };
+}
 
 /* ---------- The household slices in this browser ---------- */
 
@@ -394,9 +434,10 @@ async function verifiedRaw(me: DeviceRecord, state: ActiveState): Promise<Uint8A
 }
 
 async function openContents(key: CryptoKey, household: string, state: { epoch: number; version: number; iv: string; ciphertext: string }) {
-  const value = readContents(await openRecord(key, { iv: state.iv, ct: state.ciphertext }, { household, epoch: state.epoch, version: state.version }));
+  const value = parseContents(await openRecord(key, { iv: state.iv, ct: state.ciphertext }, { household, epoch: state.epoch, version: state.version }));
   if (!value) throw new SyncProblem("record_rejected");
-  return value;
+  const tagged = await tagLegacyPeople(value.household, household);
+  return { household: tagged, roster: value.roster, upgraded: tagged !== value.household };
 }
 
 /* ---------- Starting, joining, approving ---------- */
@@ -516,7 +557,7 @@ export async function approveDevice(target: Member): Promise<string> {
     // Someone left, or the server lists a browser that isn't on the roster: change the key first, so the new
     // browser never gets a key someone who left still holds. The shared record is used as is.
     const rogue = rogueDevices(state, now.roster);
-    if (state.rotate || rogue.length) { await rotate(me, state, key, now.household, now.roster, rogue, [], me.base, ready); continue; }
+    if (state.rotate || rogue.length) { await rotate(me, state, key, now.household, now.roster, rogue, [], ready); continue; }
     // Only browsers the server still has, so a stale roster can't grow past the limit.
     const roster = [...activeRoster(state, now.roster).filter(({ d }) => d !== pending.id), { d: pending.id, k: pending.publicKey }];
     if (roster.length > 12) throw new SyncProblem("household_full");
@@ -599,17 +640,24 @@ export type SyncStatus =
  * browser's plan. The sharing page opens with this, so opening it never sends a private edit.
  */
 export async function peekNow(): Promise<SyncStatus> {
+  const gen = started();
   const stored = await loadDevice();
   if (!stored) return { kind: "off" };
   // Cleared here: nothing is fetched or opened, so the plan isn't brought back even to the screen.
   if (stored.cleared) throw new SyncProblem("cleared_here");
+  const check = async () => {
+    const now = await loadDevice();
+    if (now?.device !== stored.device || now.cleared || interrupted(gen)) throw new SyncProblem("cleared_here");
+  };
   const state = await api<ServerState>({ action: "state", device: stored.device });
+  await check();
   if (state.status === "none") return { kind: "removed" };
   if (state.status === "pending") return { kind: "pending", code: await safetyCode(stored.household, stored.publicKey) };
   if (state.household !== stored.household) throw new SyncProblem("wrong_household");
   if (!stored.key) return { kind: "confirm", check: await joinerCheck(stored, state) };
   const { me, key } = await currentKey(stored, state);
   const remote = await openContents(key, me.household, state);
+  await check();
   return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices: [], viewer: me.viewer, viewerChosen: me.viewerChosen !== false,
     map: remote.household.map, device: me.device, checkedAt: new Date().toISOString(), planHere: me.base !== null };
 }
@@ -693,10 +741,13 @@ async function finishPending(schema: MemberSchema, device: string, gen: Start): 
   // The last check, with nothing awaited between it and the write (a first download included).
   await sharingStill(gen, device);
   if (!pending.id || appliedId(schema) !== pending.id) applyPending(schema, pending);
-  // A clear that landed in another tab while this was written: the plan goes again, as the clear said.
+  // Stop can delete the record altogether. In either case undo a download that raced the cleanup.
   try { await sharingStill(gen, device); }
   catch (problem) {
-    if (problem instanceof SyncProblem && problem.message === "cleared_here") dropPlan(schema);
+    if (problem instanceof SyncProblem && (problem.message === "cleared_here" || problem.message === "not_sharing")) {
+      const now = await loadDevice();
+      if (!now || now.cleared) dropPlan(schema);
+    }
     throw problem;
   }
   try { await updateDevice(device, { pending: null }, { pending }); }
@@ -753,8 +804,13 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
     // shared plan back over that, and never merge a new map against the old base, which would read as everyone
     // removed. Checked before anything is fetched. Only Stop sharing (or joining again) ends this.
     if (stored.cleared) throw new SyncProblem("cleared_here");
-    if (stored.pending) { await finishPending(schema, stored.device, gen); continue; }
-    if (stored.base !== null && readLocal(schema) === null) {
+    const migrate = savedPlans(stored).some((plan) => plan && !hasDistinctTags(plan.map));
+    // An older first download may already have been applied, with later edits here. Validate the
+    // shared record and roster before deciding whether to replay it or tagging any local copies.
+    if (stored.pending && !migrate && (stored.pending.id || !firstDownloadPending(stored))) {
+      await finishPending(schema, stored.device, gen); continue;
+    }
+    if (!firstDownloadPending(stored) && stored.base !== null && readLocal(schema) === null) {
       await markCleared(stored.device);
       throw new SyncProblem("cleared_here");
     }
@@ -764,18 +820,34 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
     if (state.household !== stored.household) throw new SyncProblem("wrong_household");
     if (!stored.key) return { kind: "confirm", check: await joinerCheck(stored, state) };
 
-    const { me, key } = await currentKey(stored, state);
-    const remote = await openContents(key, me.household, state);
-    if (!remote.roster.some(({ d, k }) => d === me.device && k === me.publicKey)) throw new SyncProblem("not_on_roster");
+    const { me: verified, key } = await currentKey(stored, state);
+    const remote = await openContents(key, verified.household, state);
+    if (!remote.roster.some(({ d, k }) => d === verified.device && k === verified.publicKey)) throw new SyncProblem("not_on_roster");
+    let me = verified;
+    if (migrate) {
+      const copies = await tagLegacyCopies(me);
+      try { await updateDevice(me.device, copies, { base: me.base, sent: me.sent, pending: me.pending }); }
+      catch (error) { if (error instanceof SyncProblem && error.message === "stale") continue; throw error; }
+      me = { ...me, ...copies };
+    }
     // Sharing may have stopped (here, or cleared in another tab) while the request was waiting: then nothing is read
     // from this browser's plan or sent. Checked again right before anything leaves this browser.
     const stillSharing = () => sharingStill(gen, me.device);
     await stillSharing();
-    const local = readLocal(schema);
-    if (me.base !== null && local === null) { await markCleared(me.device); throw new SyncProblem("cleared_here"); }
-    // People added here without a tag (by an older page) get one in this browser's plan first, then the sync starts
-    // again: the shared record only takes people with their own tag.
-    if (local && tagEveryone(local.map) !== local.map) { writeLocal(schema, { ...local, map: tagEveryone(local.map) }, false); continue; }
+    let local = readLocal(schema);
+    if (!firstDownloadPending(me) && me.base !== null && local === null) { await markCleared(me.device); throw new SyncProblem("cleared_here"); }
+    if (local && me.base && !hasDistinctTags(local.map)) {
+      const tagged = await tagLocalPeople(local, me);
+      // An old pre-join plan can use exactly the same ids. Never give its people shared tags by id alone.
+      if (!firstDownloadPending(me) || JSON.stringify(tagged.map.people) === JSON.stringify(me.pending?.to.map.people)) {
+        await stillSharing();
+        const latest = readLocal(schema);
+        if (!latest || plain(latest) !== plain(local)) continue;
+        writeLocal(schema, tagged, false);
+        local = tagged;
+      }
+    }
+    if (me.pending) { await finishPending(schema, me.device, gen); continue; }
     // First sync after joining: the household's plan replaces this browser's (the join screen said so).
     const replace = me.base === null || local === null;
     const { value, notices, renames } = replace ? { value: remote.household, notices: [] as Notice[], renames: [] } : mergeHousehold(me.base!, local!, remote.household, me.sent ?? null);
@@ -793,11 +865,13 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
     // plan is never written before the server took the change.
     // False when another tab already stored a newer version: then this result is dropped and the sync starts again.
     const id = pendingId();
-    const remember = async (sending: SyncedHousehold): Promise<boolean> => {
+    const remember = async (): Promise<boolean> => {
       // The oldest unconfirmed send stays the ancestor: a later attempt may never have reached the server, so it
       // must not replace a copy the server may already hold (and other adults may have edited since).
-      if (me.sent) return true;
-      try { await updateDevice(me.device, { sent: sending }, { base: me.base, pending: null }); return true; }
+      // Only local people can later be removed here. The merged upload may also contain people
+      // from the other browser that this browser has never seen.
+      if (me.sent || replace) return true;
+      try { await updateDevice(me.device, { sent: local }, { base: me.base, pending: null, sent: null }); return true; }
       catch (error) { if (error instanceof SyncProblem && error.message === "stale") return false; throw error; }
     };
     // Nothing changes in this browser's plan (an idle sync): no pending write, so nothing is written here at all.
@@ -812,18 +886,18 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
     const rogue = rogueDevices(state, remote.roster);
     if (state.rotate || rogue.length) {
       await stillSharing();
-      if (!await remember(value)) continue;
-      if (!await rotate(me, state, key, value, remote.roster, rogue, [], value, stillSharing, { from: local, to: value, replace, id })) continue;
+      if (!await remember()) continue;
+      if (!await rotate(me, state, key, value, remote.roster, rogue, [], stillSharing, { from: local, to: value, replace, id })) continue;
       await finishPending(schema, me.device, gen);
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
         hasRecovery: false, notices, viewer: me.viewer, viewerChosen: me.viewerChosen !== false, map: value.map, device: me.device, checkedAt: new Date().toISOString() };
     }
     let version = state.version;
-    if (plain(value) !== plain(remote.household)) {
+    if (remote.upgraded || plain(value) !== plain(remote.household)) {
       const sealed = await sealRecord(key, contents(value, remote.roster), { household: me.household, epoch: state.epoch, version: version + 1 });
       // Remembered before it leaves, so a lost answer still leaves a common ancestor for the next merge; then the
       // last check, with nothing awaited between it and the request.
-      if (!await remember(value)) continue;
+      if (!await remember()) continue;
       await stillSharing();
       const put = await api<{ ok: boolean; version?: number }>({ action: "put", device: me.device, epoch: state.epoch, base: version, ...sealed });
       if (!put.ok) continue;
@@ -840,13 +914,8 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
  * New key for everyone left on the roster, linked to the old key, the record re-sealed under it, sent as one
  * change. Server rows that are not on the roster get nothing and are removed. False if the household moved on.
  */
-/**
- * `base` is what this browser's next merge starts from: the merged value when this browser's plan was merged
- * in, or the old base when the shared record was rotated as is (so edits this browser hasn't pulled yet are
- * not later read as local reverts).
- */
 async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, value: SyncedHousehold, roster: RosterEntry[], remove: string[],
-  removeAdults: string[], base: SyncedHousehold | null, ready?: () => Promise<void>, pending?: DeviceRecord["pending"]): Promise<boolean> {
+  removeAdults: string[], ready: () => Promise<void>, pending?: DeviceRecord["pending"]): Promise<boolean> {
   const gone = (device: Member) => remove.includes(device.id) || removeAdults.includes(device.adultId);
   const active = state.devices.filter((device) => device.status === "active" && !gone(device));
   const keep = roster.filter(({ d, k }) => active.some((device) => device.id === d && device.publicKey === k));
@@ -861,12 +930,16 @@ async function rotate(me: DeviceRecord, state: ActiveState, key: CryptoKey, valu
     const link = await sealKeyLink(key, raw, me.household, epoch);
     const removeIds = [...new Set([...remove, ...drop])].filter((id) => state.devices.some((device) => device.id === id));
     // Last check before anything leaves this browser: wrapping and sealing take time, and sharing may stop meanwhile.
-    if (ready) await ready();
+    await ready();
     const result = await api<{ ok: boolean; version?: number }>({ action: "rotate", device: me.device, remove: removeIds, removeAdults,
       epoch, base: state.version, ...sealed, wraps, recovery: null, link });
     if (!result.ok) return false;
     const keyed = { key: next, fp: await keyFingerprint(raw, me.household, epoch), epoch, version: result.version! };
-    try { await updateDevice(me.device, { ...keyed, base, sent: null, ...(pending ? { pending } : {}) }, { base: me.base, pending: null }); }
+    // A revocation re-seals the shared plan as-is. Preserve any unconfirmed send and pending local
+    // changes, upgrading their tags too, without uploading them or advancing the merge base.
+    const copies = pending ? { base: value, sent: null, pending } : await tagLegacyCopies(me);
+    const expected = pending ? { base: me.base, pending: null } : { base: me.base, pending: me.pending, sent: me.sent };
+    try { await updateDevice(me.device, { ...keyed, ...copies }, expected); }
     catch (problem) {
       if (!(problem instanceof SyncProblem && problem.message === "stale")) throw problem;
       // Another tab moved this browser's base on meanwhile: keep the new key (the server has changed it) but not
@@ -892,7 +965,7 @@ export async function removeFromHousehold(target: { devices?: string[]; adult?: 
     if (target.devices?.includes(stored.device) || (target.adult && mine?.adultId === target.adult)) throw new SyncProblem("use_leave");
     const { me, key } = await currentKey(stored, state);
     const now = await openContents(key, me.household, state);
-    if (await rotate(me, state, key, now.household, now.roster, target.devices ?? [], target.adult ? [target.adult] : [], me.base, ready)) return;
+    if (await rotate(me, state, key, now.household, now.roster, target.devices ?? [], target.adult ? [target.adult] : [], ready)) return;
   }
   throw new SyncProblem("busy");
 }
@@ -982,6 +1055,6 @@ export async function restoreWithCode(code: string): Promise<void> {
     const state = await activeState(me);
     const now = await openContents(key, me.household, state);
     const rogue = rogueDevices(state, now.roster);
-    if (state.rotate || rogue.length) await rotate(me, state, key, now.household, now.roster, rogue, [], null, () => sharingStill(start, me.device));
+    if (state.rotate || rogue.length) await rotate(me, state, key, now.household, now.roster, rogue, [], () => sharingStill(start, me.device));
   } catch { /* The next sync rotates. */ }
 }
