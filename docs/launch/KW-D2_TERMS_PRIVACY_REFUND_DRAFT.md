@@ -60,7 +60,7 @@ for your household; please do not share your sign-in outside it. We email you on
 about an important change to your account, these terms or our privacy notice. Your payment receipt comes from Stripe. We send no marketing emails.
 
 **8. Your answers and progress.** The answers you give, your plan and your progress in the library are kept in your
-browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them.
+browser on the device you used, not on our servers. [Confirm at build: while household sharing is served (or paused), the page adds after "servers": ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on", and the next sentence starts "Otherwise they".] They do not move to your other devices and we cannot recover them.
 If you clear your browser's data they are gone, so print or download your plan if you want to keep it.
 
 **9. What [NAME] is not.** It is not monitoring software, not emergency help, not legal, medical or safeguarding advice,
@@ -109,7 +109,7 @@ governed by the law of England and Wales. [Confirm if the seller is based elsewh
 
 **What stays on your device.** Your answers to the questions (age band, phones and apps), your first-phone plan, your progress in
 the library, which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to
-us and we cannot see them. Clearing this site's data in your browser removes them.
+us and we cannot see them. [Confirm at build: while household sharing is served (or paused), the page adds ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically", and a full "If you share your household plan" section follows.] Clearing this site's data in your browser removes what is kept there.
 
 **What we never collect about a child.** A child's name, date of birth, school, photos, messages or account names. The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them.
 
@@ -129,7 +129,7 @@ to the EU-US Data Privacy Framework, for companies signed up to it) or on the UK
 standard contractual clauses. Email [EMAIL] for details or a copy. [Confirm each provider's name and location once Ben has chosen them.]
 
 **How long we keep it.** Your account: until you ask us to delete it, which you can do at any time. We plan to also delete
-accounts automatically, but never while a membership, your own or your household's, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. That is not running yet, and we will update this notice when it
+accounts automatically, but never while a membership, your own or your household's, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. If a household membership covered you and that cover ends (for example you leave, are removed, or it is refunded or ends), we keep the date it ended and wait at least 24 months from then too. That is not running yet, and we will update this notice when it
 is. Payment records: our policy is to keep them for six years, as tax rules require, even if you delete your account. Technical details of a request: [HOSTING PROVIDER] keeps
 them for as long as it needs them to deliver pages and stop attacks. If we ever switch on request logs, we will update this notice first and keep them for no more than 7 days.
 

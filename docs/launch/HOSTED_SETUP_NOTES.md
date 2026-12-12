@@ -19,7 +19,9 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 12. `supabase/migrations/kwn_notices.sql` (renewal reminders and email choices)
 13. `supabase/migrations/kwsync_household.sql` (encrypted household sync)
 14. `supabase/migrations/kws_household_access.sql` (household members share the membership)
-15. `supabase/migrations/kws_inactive_retention.sql` (retention: last sign-in rule, never while household cover is open)
+15. `supabase/migrations/kws_household_leave.sql` (leave every shared household from the account page, live or paused)
+16. `supabase/migrations/kws_inactive_retention.sql` (retention: last sign-in rule, never while household cover is open)
+17. `supabase/migrations/kws_retention_cover.sql` (retention: household cover remembered for 24 months; erasure locks sign-ins and co-members). Must be applied before `/api/sync` is ever served. Household sharing stays switched off until the holds in `SUBSCRIPTIONS.md` ("Household sharing holds") are cleared.
 
 - Files 2 to 6 cannot be run twice; a second run stops with an error and changes nothing.
 - Files 3 to 5 name the hosted service's roles `anon`, `authenticated` and `service_role`. They exist on the hosted service.

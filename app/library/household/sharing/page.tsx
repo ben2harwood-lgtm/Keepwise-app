@@ -1,7 +1,7 @@
 import React from "react";
 import { getAdultSession } from "../../../../lib/auth/session";
 import { hasLibraryAccess } from "../../../../lib/access";
-import { shouldServe } from "../../../../lib/launch";
+import { syncLive, syncPaused } from "../../../../lib/sync/switch";
 import { getMemberSchema } from "../../../../lib/member/content";
 import { MemberFrame } from "../../../../lib/member/ui";
 import { SharingApp } from "../../../../components/sync/SharingApp";
@@ -19,12 +19,14 @@ export const dynamic = "force-dynamic";
 export default async function SharingPage() {
   const session = await getAdultSession();
   const signedIn = session.status === "authenticated";
-  const on = shouldServe("/api/sync", process.env.LAUNCH_ALL);
+  const on = syncLive();
   return <MemberFrame title="Share your household plan">
     {on ? <SharingApp baseSchema={getMemberSchema()} canStart={signedIn && hasLibraryAccess(session.user)} signedIn={signedIn} />
       : <>
         <QuickExit />
-        <p>Sharing the plan between adults is being tested and isn’t switched on yet. Your plan stays in this browser.</p>
+        {syncPaused()
+          ? <p>Sharing the plan between adults is paused. Nothing new is shared. To take yourself out of a shared household, use “Leave shared households” on your <a href="/account">account page</a>; to remove the plan from this browser, clear this site’s data here.</p>
+          : <p>Sharing the plan between adults is being tested and isn’t switched on yet. Your plan stays in this browser.</p>}
         <HelpIfWorried />
       </>}
   </MemberFrame>;

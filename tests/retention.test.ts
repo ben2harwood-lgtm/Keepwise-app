@@ -141,4 +141,12 @@ describe("POST /api/ops/retention", () => {
     expect(await response.json()).toMatchObject({ found: 2, erased: 0, dryRun: true });
     expect(fake.calls.every(c => c.fn === "kws_lapsed_members")).toBe(true);
   });
+
+  it("erases only with RETENTION_ERASE=1, the switch the privacy notice reads", async () => {
+    vi.stubEnv("RETENTION_JOB_SECRET", SECRET); vi.stubEnv("RETENTION_ERASE", "");
+    const fake = fakeDb([row(1)]); mocks.db = fake.db;
+    const refused = await call(`Bearer ${SECRET}`, { mode: "erase" });
+    expect(refused.status).toBe(409); expect(await refused.json()).toEqual({ error: "erase_off" });
+    expect(fake.calls).toHaveLength(0);
+  });
 });
