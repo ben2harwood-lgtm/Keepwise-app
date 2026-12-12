@@ -13,7 +13,7 @@
  */
 import { readMember, updateMember } from "../member/browser";
 import type { MemberSchema } from "../member/types";
-import { MARKS_SLICE, OUTSIDE_VIEWER, SLICE, SYNC_SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, readHouseholdSync, tagEveryone, type PersonId } from "../household/state";
+import { MARKS_SLICE, OUTSIDE_VIEWER, SLICE, SYNC_SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, readHouseholdSync, tagEveryone, type PersonId, type StoredMap } from "../household/state";
 import { EMPTY, PROGRAMMES_SLICE, readProgrammes } from "../programmes/state";
 import {
   checkDigits, forget, importHouseholdKey, isPublicKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode,
@@ -43,6 +43,13 @@ export interface DeviceRecord {
    * the map, and once chosen. (Sharing has never been served live, so every record carries it.)
    */
   viewerChosen?: boolean;
+  /**
+   * Who the chosen person was when chosen: their role and relation ("adult:partner"). A person id can be handed to
+   * someone new (remove the partner, add a grandparent, before this browser syncs), so a synced map whose person
+   * under that id no longer matches asks this adult to choose again rather than show the newcomer as "You"
+   * (Astra, PR 76 round 7). Absent for the maker (null) and "not on this map".
+   */
+  viewerAs?: string;
   /**
    * The plan was cleared in this browser while it still shared. From then on nothing is merged or sent (an old
    * base must never be merged against a new map, which would read as everyone removed) until sharing is stopped.
@@ -75,8 +82,13 @@ function announce(): void {
  * (lib/sync/viewer.ts, components/household/HouseholdApp.tsx). The sharing record itself stays in IndexedDB.
  */
 export const SHARING_HINT = "keepwise:sync-here:v1";
-/** A start that never finished (the tab closed mid-way) stops holding other windows after this long. */
+/**
+ * A start that never finished (the tab closed mid-way) stops holding other windows after this long without a beat.
+ * The starting window renews the note every START_BEAT_MS while it waits, so a slow start keeps holding them; a start
+ * whose beats lapsed (the tab was frozen) is undone rather than finished (Astra, PR 76 round 7).
+ */
 export const STALE_START_MS = 10 * 60_000;
+export const START_BEAT_MS = 60_000;
 export type SharingHint = { state: "starting" | "shared"; at: number };
 export function sharingHint(now = Date.now()): SharingHint | null {
   try {
@@ -85,8 +97,8 @@ export function sharingHint(now = Date.now()): SharingHint | null {
     return value.state === "starting" && now - value.at > STALE_START_MS ? null : value;
   } catch { return null; }
 }
-function setHint(state: SharingHint["state"]): void {
-  try { window.localStorage.setItem(SHARING_HINT, JSON.stringify({ state, at: Date.now() })); } catch { /* storage blocked */ }
+function setHint(state: SharingHint["state"], at = Date.now()): void {
+  try { window.localStorage.setItem(SHARING_HINT, JSON.stringify({ state, at })); } catch { /* storage blocked */ }
 }
 function clearHint(): void {
   try { window.localStorage.removeItem(SHARING_HINT); } catch { /* storage blocked */ }
@@ -157,10 +169,14 @@ export async function updateDevice(device: string, patch: Partial<Omit<DeviceRec
           : Math.max(current.version, patch.version ?? current.version);
         // Once cleared, the record keeps no readable copy and nothing pending.
         const cleared = current.cleared || patch.cleared;
+        // Check the latest choice in this transaction, before the new map can be shown (including after rotation).
+        if (!cleared && patch.base && viewerChanged(current, patch.base.map)) {
+          patch = { ...patch, viewer: null, viewerChosen: false, viewerAs: undefined };
+        }
         // What other tabs show depends on these: tell them (not on every sync's version or base update).
         changed = ("viewer" in patch && patch.viewer !== current.viewer) || ("viewerChosen" in patch && patch.viewerChosen !== current.viewerChosen)
           || ("key" in patch && !!patch.key !== !!current.key) || !!cleared !== !!current.cleared;
-        store.put({ ...current, ...patch, version, cleared, ...(cleared ? { base: null, pending: null, sent: null } : {}) }, ME);
+        store.put({ ...current, ...patch, version, cleared, ...(cleared ? { base: null, pending: null, sent: null, viewerAs: undefined } : {}) }, ME);
       };
       tx.oncomplete = () => { if (changed) announce(); resolve(); };
       tx.onabort = () => reject(refused ? new SyncProblem(refused) : tx.error); tx.onerror = () => reject(tx.error);
@@ -194,13 +210,16 @@ const interrupted = (start: Start) => start.gen !== stops || readStopMark() !== 
  */
 export type SharingState = "private" | "shared" | "unknown";
 export async function sharingState(): Promise<SharingState> {
+  // A file restored during enrolment could be sent on the first sync. Check again after the database read.
+  const withoutRecord = () => sharingHint()?.state === "starting" ? "shared" : "private";
+  if (sharingHint()?.state === "starting") return "shared";
   // No IndexedDB here (some private modes): a record made earlier can't be checked, so this is not "private".
   if (typeof indexedDB === "undefined") return "unknown";
   if (typeof indexedDB.databases === "function") {
     const dbs = await indexedDB.databases().catch(() => null);
-    if (dbs && !dbs.some(({ name }) => name === DB)) return "private";
+    if (dbs && !dbs.some(({ name }) => name === DB)) return withoutRecord();
   }
-  try { return (await loadDevice()) ? "shared" : "private"; } catch { return "unknown"; }
+  try { return (await loadDevice()) ? "shared" : withoutRecord(); } catch { return "unknown"; }
 }
 /** @deprecated use sharingState(); unknown counts as sharing. */
 export async function isSharingHere(): Promise<boolean> { return (await sharingState()) !== "private"; }
@@ -424,37 +443,50 @@ async function swapRecord(ok: (current: DeviceRecord | undefined) => boolean, ne
     });
   } finally { db.close(); }
 }
-async function saveEnrolment(record: DeviceRecord, start: Start): Promise<void> {
-  const undo = async () => {
+async function saveEnrolment(record: DeviceRecord, start: Start, held = () => true): Promise<void> {
+  const stopped = () => interrupted(start) || !held();
+  // Don't wait for storage after a lapse. Check again inside the transaction and once it commits.
+  // Never replace another live enrolment made in another tab.
+  const saved = !stopped() && await swapRecord((current) =>
+    !stopped() && (!current || current.cleared === true || current.device === record.device), record);
+  if (!saved || stopped()) {
+    const reason = interrupted(start) ? "cleared_here" : !held() ? "start_interrupted" : "busy";
     // Only this enrolment's own record is removed: another tab may have stopped and enrolled again meanwhile.
-    if (await swapRecord((current) => current?.device === record.device, null).catch(() => false)) { clearHint(); announce(); }
+    if (saved && await swapRecord((current) => current?.device === record.device, null).catch(() => false)) {
+      if (held()) clearHint();
+      announce();
+    }
     await retryLeave(record.device, false);
-    throw new SyncProblem("cleared_here");
-  };
-  if (interrupted(start)) await undo();
-  // Never over another live enrolment (one made in another tab meanwhile); a paused (cleared) one is replaced.
-  if (!await swapRecord((current) => !current || current.cleared === true || current.device === record.device, record)) {
-    await retryLeave(record.device, false);
-    throw new SyncProblem("busy");
+    throw new SyncProblem(reason);
   }
   setHint("shared"); announce();
-  if (interrupted(start)) await undo();
 }
 
 export async function startHousehold(schema: MemberSchema, withRecovery: boolean): Promise<{ recoveryCode: string | null }> {
   // Other windows are told before the plan is read, so from this moment none of them saves a change under "kept in
   // this browser only": anything sent later was made after they knew (Astra, PR 76 round 6).
-  setHint("starting"); announce();
+  if (sharingHint()?.state === "starting") throw new SyncProblem("busy");
+  let lastBeat = Date.now();
+  setHint("starting", lastBeat); announce();
+  // Never revive an expired note or overwrite another window's newer start.
+  const held = () => {
+    const hint = sharingHint();
+    return hint?.state === "starting" && hint.at === lastBeat;
+  };
+  const timer = setInterval(() => {
+    if (held()) { lastBeat = Date.now(); setHint("starting", lastBeat); }
+  }, START_BEAT_MS);
   let saved = false;
   try {
-    const result = await startWith(schema, withRecovery);
+    const result = await startWith(schema, withRecovery, held);
     saved = true;
     return result;
   } finally {
-    if (!saved && !(await loadDevice().catch(() => undefined))) { clearHint(); announce(); }
+    clearInterval(timer);
+    if (!saved && !(await loadDevice().catch(() => undefined)) && held()) { clearHint(); announce(); }
   }
 }
-async function startWith(schema: MemberSchema, withRecovery: boolean): Promise<{ recoveryCode: string | null }> {
+async function startWith(schema: MemberSchema, withRecovery: boolean, held: () => boolean): Promise<{ recoveryCode: string | null }> {
   const start = started();
   const found = readLocal(schema);
   if (!found) throw new SyncProblem("no_plan");
@@ -474,9 +506,10 @@ async function startWith(schema: MemberSchema, withRecovery: boolean): Promise<{
     // The plan sent must still be the plan here: cleared or changed meanwhile, nothing is sent.
     const now = readLocal(schema);
     if (interrupted(start) || !now || plain(now) !== plain(local)) throw new SyncProblem(now && !interrupted(start) ? "busy" : "cleared_here");
+    if (!held()) throw new SyncProblem("start_interrupted");
     await api({ action: "create", household, device, publicKey: keys.publicKey, wrapped, ...sealed, recovery, recoveryCheck: check });
     await saveEnrolment({ household, device, privateKey: keys.privateKey, publicKey: keys.publicKey, epoch: 1, version: 1, base: local, key, fp, viewer: null, viewerChosen: true },
-      start);
+      start, held);
     return { recoveryCode };
   } finally { forget(raw); }
 }
@@ -570,13 +603,31 @@ export async function cancelInvites(): Promise<void> {
  * still be a map made before joining: nobody on it can be chosen as "you" until the download is written.
  */
 export const firstDownloadPending = (me: DeviceRecord) => !!me.pending && (me.pending.replace || me.pending.from === null);
+const personMark = (person: StoredMap["people"][number]) => `${person.role}:${person.relation ?? ""}`;
+/** A recycled id can even have the same role and relation. Compare the engine's person tags too. */
+function viewerChanged(me: DeviceRecord, map: StoredMap): boolean {
+  if (!me.viewerAs || me.viewer === null || me.viewer === OUTSIDE_VIEWER) return false;
+  const person = map.people.find(({ id }) => id === me.viewer);
+  if (!person) return false; // viewerStands already prompts for a missing person.
+  const before = me.base?.map.people.find(({ id }) => id === me.viewer);
+  return personMark(person) !== me.viewerAs || before?.k !== person.k;
+}
+function viewerStatus(me: DeviceRecord, map: StoredMap) {
+  return viewerChanged(me, map) ? { viewer: null, viewerChosen: false } : { viewer: me.viewer, viewerChosen: me.viewerChosen !== false };
+}
 /** Which person on the map this adult is. Kept on this device only. */
 export async function setViewer(viewer: PersonId | null): Promise<void> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
   if (viewer !== null && viewer !== OUTSIDE_VIEWER && !isPersonId(viewer)) throw new SyncProblem("invalid");
   // Only once the household's own plan is here: a person on an older map in this browser may be someone else there.
   if (!me.key || (me.base === null && !me.cleared) || firstDownloadPending(me)) throw new SyncProblem("not_ready");
-  await updateDevice(me.device, { viewer, viewerChosen: true });
+  let viewerAs: string | undefined;
+  if (viewer !== null && viewer !== OUTSIDE_VIEWER) {
+    const person = me.base?.map.people.find(({ id }) => id === viewer);
+    if (!person || (person.role !== "adult" && person.role !== "older")) throw new SyncProblem("invalid");
+    viewerAs = personMark(person);
+  }
+  await updateDevice(me.device, { viewer, viewerChosen: true, viewerAs }, { base: me.base, pending: me.pending });
 }
 
 /* ---------- Syncing ---------- */
@@ -610,7 +661,7 @@ export async function peekNow(): Promise<SyncStatus> {
   if (!stored.key) return { kind: "confirm", check: await joinerCheck(stored, state) };
   const { me, key } = await currentKey(stored, state);
   const remote = await openContents(key, me.household, state);
-  return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices: [], viewer: me.viewer, viewerChosen: me.viewerChosen !== false,
+  return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices: [], ...viewerStatus(me, remote.household.map),
     map: remote.household.map, device: me.device, checkedAt: new Date().toISOString(), planHere: me.base !== null };
 }
 
@@ -816,7 +867,7 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
       if (!await rotate(me, state, key, value, remote.roster, rogue, [], value, stillSharing, { from: local, to: value, replace, id })) continue;
       await finishPending(schema, me.device, gen);
       return { kind: "synced", household: me.household, members: state.devices.filter(({ id }) => !rogue.includes(id)),
-        hasRecovery: false, notices, viewer: me.viewer, viewerChosen: me.viewerChosen !== false, map: value.map, device: me.device, checkedAt: new Date().toISOString() };
+        hasRecovery: false, notices, ...viewerStatus(me, value.map), map: value.map, device: me.device, checkedAt: new Date().toISOString() };
     }
     let version = state.version;
     if (plain(value) !== plain(remote.household)) {
@@ -830,7 +881,7 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
       version = put.version!;
     }
     if (!await accept({ version, epoch: me.epoch })) continue;
-    return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, viewer: me.viewer, viewerChosen: me.viewerChosen !== false,
+    return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, ...viewerStatus(me, value.map),
       map: value.map, device: me.device, checkedAt: new Date().toISOString() };
   }
   throw new SyncProblem("busy");

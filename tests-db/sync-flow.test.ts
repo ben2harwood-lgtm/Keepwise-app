@@ -16,7 +16,7 @@ import {
 import { contents, readContents, type RosterEntry } from "../lib/sync/client";
 import { handleSync, readSyncRequest } from "../lib/sync/server";
 import { mergeHousehold, type SyncedHousehold } from "../lib/sync/merge";
-import { markDone, splitHousehold, startMap, updatePerson, type HouseholdMap } from "../lib/household/state";
+import { markDone, splitHousehold, startMap, tagEveryone, updatePerson, type HouseholdMap } from "../lib/household/state";
 
 let stack: Awaited<ReturnType<typeof startStack>>;
 let db: SupabaseClient;
@@ -45,7 +45,7 @@ async function send(user: string, body: Record<string, unknown>, canStart = true
   if (result.status !== 200) throw new Error(String(result.body.error));
   return result.body as Record<string, any>;
 }
-const pack = (map: HouseholdMap): SyncedHousehold => { const [m, marks] = splitHousehold(map); return { map: m, marks }; };
+const pack = (map: HouseholdMap): SyncedHousehold => { const [m, marks] = splitHousehold(map); return { map: tagEveryone(m), marks }; };
 
 interface Device { user: string; id: string; keys: DeviceKeys }
 async function read(device: Device, household: string) {
