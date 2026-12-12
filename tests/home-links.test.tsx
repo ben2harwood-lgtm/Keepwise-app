@@ -35,7 +35,7 @@ describe("home links", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "");
     const html = renderToStaticMarkup(HomePage());
     const hero = html.match(/<section\b[\s\S]*?<\/section>/)?.[0] ?? "";
-    expect(links(hero)).toEqual(["/start", "/family-pact", "/code-word", "/first-hour"]);
+    expect(links(hero)).toEqual(["/first-hour", "/start", "/family-pact", "/code-word"]);
     expect(hero).toContain("Something has happened");
     expect(html).toContain("Fictional example.");
     expect(html).toContain("Why now");
