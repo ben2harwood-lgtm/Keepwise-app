@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import type { TopicArea } from "../../lib/topics/areas";
+import { servedPath } from "../../lib/release";
 import { guidesForArea } from "../../lib/guides";
 import styles from "./TopicAreaPage.module.css";
 
@@ -18,6 +19,7 @@ export function PlannedTag() {
 export function TopicAreaPage({ area }: { area: TopicArea }) {
   const urgent = area.slug === "when-something-happens";
   const guides = guidesForArea(area.slug);
+  const free = area.free?.filter((page) => servedPath(page.href));
   return (
     <>
       <SiteHeader descriptor={area.name} />
@@ -46,7 +48,7 @@ export function TopicAreaPage({ area }: { area: TopicArea }) {
             <h2 id="covers-title" className={styles.h2}>What this covers</h2>
             <ul className={styles.items}>
               {area.items.map((item) => {
-                const href = area.links?.[item];
+                const href = servedPath(area.links?.[item]);
                 return (
                   <li key={item} className={styles.item}>
                     {href ? (
@@ -73,11 +75,11 @@ export function TopicAreaPage({ area }: { area: TopicArea }) {
             </section>
           )}
 
-          {area.free && area.free.length > 0 && (
+          {free && free.length > 0 && (
             <section aria-labelledby="free-title">
               <h2 id="free-title" className={styles.h2}>Free now, no account</h2>
               <ul className={styles.cards}>
-                {area.free.map((f) => (
+                {free.map((f) => (
                   <li key={f.href} className={styles.card}>
                     <Link className={styles.cardLink} href={f.href}>{f.label}</Link>
                     <span className={styles.cardNote}>{f.note}</span>

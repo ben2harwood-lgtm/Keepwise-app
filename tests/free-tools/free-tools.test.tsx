@@ -13,7 +13,7 @@ import { suggestWord, CALLBACK_RULE } from "../../components/free-tools/CodeWord
 import { PACT_SECTIONS, defaultsFor } from "../../components/free-tools/pact-content";
 
 const ROOT = join(__dirname, "../..");
-const ROUTES = ["/code-word", "/family-pact", "/first-hour"];
+const ROUTES = ["/code-word", "/first-hour"];
 const status = (path: string) => middleware(new NextRequest(new URL(path, "https://example.invalid"))).status;
 const internalLinks = (html: string) => [...html.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]);
 const render = () => ({
@@ -28,8 +28,10 @@ describe("free signature tools are reachable without an account", () => {
   it("are served on the R0 free site and the ordinary launch list", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r0");
     for (const path of ROUTES) expect(status(path), `r0 ${path}`).toBe(200);
+    expect(status("/family-pact")).toBe(404);
     vi.stubEnv("KEEPWISE_RELEASE", "");
     for (const path of ROUTES) expect(status(path), path).toBe(200);
+    expect(status("/family-pact")).toBe(404);
   });
 
   it("link only to free pages and carry no price, buy link or quiz", () => {

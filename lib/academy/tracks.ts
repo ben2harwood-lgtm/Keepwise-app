@@ -610,7 +610,7 @@ const ADULTS: Activity[] = [{
     "List the controls you’ve turned on.",
     "Explain each one to your child, and why.",
     "Agree one you’ll relax when they reach the next age band.",
-  ], link: { href: "/family-pact", label: "Add it to your family pact" } },
+  ], link: { href: "/guides/screen-time-agreement", label: "Agree screen time together" } },
   talk: ["Which setting do you think is unfair?", "What would earn more freedom?"],
 }, {
   id: "posting-about-children", title: "Posting about your children", pillar: "grow", minutes: 10,
