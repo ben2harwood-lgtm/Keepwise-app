@@ -123,5 +123,6 @@ describe("the first hour after a scam", () => {
   });
   it("keeps the under-18 image exception next to the evidence advice", () => {
     expect(text).toMatch(/Never screenshot, save or forward a nude or sexual image of anyone under 18/);
+    expect(text.indexOf("Never screenshot")).toBeLessThan(text.indexOf("Screenshot the messages"));
   });
 });

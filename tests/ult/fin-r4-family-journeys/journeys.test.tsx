@@ -242,7 +242,7 @@ it("uses distinct existing specialist destinations with the generic official sig
   const policeSource = readFileSync("68_AI_Safety_Course_Source_Recheck_Log.md", "utf8");
   expect(policeSource).toContain(image.href);
   const noCopy = "do not save, screenshot, copy, download or forward the image itself";
-  expect(bystanderSource).toContain(noCopy);
+  expect(bystanderSource).toContain("do not save, screenshot, copy, download or forward it");
   expect(image.action).toContain(noCopy);
   expect(image.action).toContain("If it shows another child, report it to the police");
   expect(image.action).toContain("UK non-emergency: 101");
