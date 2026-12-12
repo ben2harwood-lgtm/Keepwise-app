@@ -12,7 +12,6 @@ import android.os.SystemClock;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
-import androidx.core.content.IntentCompat;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 import com.getcapacitor.BridgeActivity;
@@ -117,7 +116,10 @@ public class MainActivity extends BridgeActivity {
      * The text goes in the URL fragment, which the browser never sends to the server.
      */
     private void openShared(Intent intent) {
-        if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) return;
+        // Take what was shared and wipe the whole payload from the Intent the Activity keeps (text, HTML, ClipData,
+        // picture link), before anything else, so nothing shared stays behind whatever happens next.
+        SharedPayload shared = SharedPayload.take(intent);
+        if (shared == null) return;
         // A new share replaces anything still waiting: in the app, in a read still running, and in the page.
         shareGeneration++;
         pending.cancel();
@@ -127,25 +129,17 @@ public class MainActivity extends BridgeActivity {
         ShareReader.cancelInBackground(shareCancel);
         shareRead = null;
         if (bridge != null) bridge.getWebView().post(() -> bridge.getWebView().evaluateJavascript(ShareImage.CANCEL_SCRIPT, null));
-        boolean image = ShareImage.isImage(intent.getType());
         // Until the checker is live on the release site, say so instead of opening a page that isn't there.
         if (!Boolean.parseBoolean(getString(R.string.keepwise_checker_live))) {
-            intent.setAction(Intent.ACTION_MAIN);
-            intent.removeExtra(Intent.EXTRA_TEXT);
-            intent.removeExtra(Intent.EXTRA_STREAM);
             if (bridge != null) showHomeNote("checker-soon");
             return;
         }
-        if (image) {
-            openSharedImage(intent);
+        if (ShareImage.isImage(shared.type)) {
+            openSharedImage(shared.stream);
             return;
         }
-        if (!ShareLink.isPlainText(intent.getType())) return;
-        CharSequence shared = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
-        String url = ShareLink.checkUrl(getString(R.string.keepwise_site), shared == null ? null : shared.toString());
-        // Clear the intent so a rotation or relaunch doesn't open the same text again.
-        intent.setAction(Intent.ACTION_MAIN);
-        intent.removeExtra(Intent.EXTRA_TEXT);
+        if (!ShareLink.isPlainText(shared.type)) return;
+        String url = ShareLink.checkUrl(getString(R.string.keepwise_site), shared.text == null ? null : shared.text.toString());
         if (url == null || bridge == null) return;
         // Offline: don't load the checker (its error page would show the text in the address). Show the home
         // screen's offline note instead; the shared text is dropped.
@@ -154,10 +148,7 @@ public class MainActivity extends BridgeActivity {
     }
 
     /** A screenshot or photo: shrink it on the phone (off the main thread), keep it in memory, hand it to the checker. */
-    private void openSharedImage(Intent intent) {
-        Uri stream = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri.class);
-        intent.setAction(Intent.ACTION_MAIN);
-        intent.removeExtra(Intent.EXTRA_STREAM);
+    private void openSharedImage(Uri stream) {
         if (bridge == null) return;
         if (stream == null || !ShareImage.isReadableUri(stream.getScheme(), stream.getAuthority(), getPackageName())
             || ownsProvider(stream.getAuthority())) {

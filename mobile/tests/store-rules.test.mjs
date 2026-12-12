@@ -231,3 +231,15 @@ test("native unit tests are wired into the projects and CI", () => {
   assert.match(ci, /-scheme AppTests[\s\S]{0,200} test /);
   assert.match(ci, /testDebugUnitTest/);
 });
+
+test("Android wipes every share payload from the Activity's Intent, checker on or off", () => {
+  const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  const payload = read("android/app/src/main/java/uk/keepwise/app/SharedPayload.java");
+  // The first thing openShared does (cold start and onNewIntent both go through it).
+  assert.match(main, /private void openShared\(Intent intent\) \{[\s\S]{0,300}SharedPayload shared = SharedPayload\.take\(intent\);\s*if \(shared == null\) return;/);
+  assert.match(main, /openShared\(getIntent\(\)\)/);
+  assert.match(main, /setIntent\(intent\);\s*openShared\(intent\);/);
+  assert.doesNotMatch(main, /intent\.get(CharSequence|Parcelable|String)Extra|IntentCompat/);
+  assert.match(payload, /intent\.replaceExtras\(new Bundle\(\)\);\s*intent\.setClipData\(null\);\s*intent\.setDataAndType\(null, null\);/);
+  assert.match(read("../docs/mobile/RELEASE.md"), /HOLD iPad B3[\s\S]*HOLD Android S1[\s\S]*HOLD S5/);
+});
