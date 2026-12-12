@@ -48,6 +48,40 @@ afterEach(async () => {
   await new Promise((r) => { const d = indexedDB.deleteDatabase("keepwise-sync"); d.onsuccess = r; d.onerror = r; });
 });
 
+describe("starting to share tells every window first (Astra, PR 76 round 6)", () => {
+  it("notes 'starting' before the plan is read and the server asked, 'shared' once saved, and nothing on failure", async () => {
+    const { startHousehold, sharingHint, SHARING_HINT } = await import("../../lib/sync/client");
+    const { updateMember } = await import("../../lib/member/browser");
+    updateMember(schema, (m) => ({ ...m, version: 2, slices: { [SLICE]: stored } }) as never);
+    let seen: unknown = "unset";
+    fetchSpy.mockImplementationOnce(async () => { seen = sharingHint(); return new Response("{}", { status: 503 }); });
+    await expect(startHousehold(schema, false)).rejects.toThrow();
+    expect(seen).toMatchObject({ state: "starting" });
+    expect(store.has(SHARING_HINT)).toBe(false); // the start failed: other windows go back to local-only
+    fetchSpy.mockImplementationOnce(async () => { seen = sharingHint(); return new Response("{}", { status: 200, headers: { "content-type": "application/json" } }); });
+    await startHousehold(schema, false);
+    expect(seen).toMatchObject({ state: "starting" });
+    expect(sharingHint()).toMatchObject({ state: "shared" });
+  });
+
+  it("a start that never finished stops holding other windows; a stale 'shared' note with no record is forgotten", async () => {
+    const { sharingHint, forgetStaleHint, SHARING_HINT, STALE_START_MS } = await import("../../lib/sync/client");
+    store.set(SHARING_HINT, JSON.stringify({ state: "starting", at: Date.now() - STALE_START_MS - 1 }));
+    expect(sharingHint()).toBeNull();
+    store.set(SHARING_HINT, JSON.stringify({ state: "shared", at: 1000 }));
+    forgetStaleHint(500); expect(sharingHint()).not.toBeNull(); // the read began before the note: keep it
+    forgetStaleHint(2000); expect(sharingHint()).toBeNull();
+  });
+
+  it("an adult can say they aren't on the map", async () => {
+    const { loadDevice, setViewer } = await import("../../lib/sync/client");
+    const { OUTSIDE_VIEWER } = await import("../../lib/household/state");
+    await putRecord(record({ key: {}, viewerChosen: false }));
+    await setViewer(OUTSIDE_VIEWER);
+    expect(await loadDevice()).toMatchObject({ viewer: OUTSIDE_VIEWER, viewerChosen: true });
+  });
+});
+
 describe("a plan cleared while this browser shares", () => {
   it("is never fetched, merged or sent, even after a new map is made here", async () => {
     const { loadDevice, syncNow } = await import("../../lib/sync/client");
@@ -59,6 +93,20 @@ describe("a plan cleared while this browser shares", () => {
     // The first questions answered again: still refused, nothing fetched, so the old base never meets the new map.
     updateMember(schema, (m) => (m.version === 2 ? { ...m, slices: { [SLICE]: stored } } : m));
     await expect(syncNow(schema)).rejects.toThrow("cleared_here");
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("leave on all my browsers always asks the server (account-wide), even with no record of this browser", async () => {
+    const { stopSharing } = await import("../../lib/sync/client");
+    fetchSpy.mockClear();
+    fetchSpy.mockImplementationOnce(async () => new Response("{}", { status: 200, headers: { "content-type": "application/json" } }));
+    const result = await stopSharing(schema, true, false);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(String(fetchSpy.mock.calls[0][1]?.body))).toMatchObject({ action: "leave", everywhere: true });
+    expect(result).toMatchObject({ server: "done", everywhere: true });
+    // One browser alone with no record: nothing to ask, and nothing is claimed.
+    fetchSpy.mockClear();
+    expect((await stopSharing(schema, false, false)).server).toBe("not-needed");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
@@ -959,3 +1007,16 @@ describe("a plan cleared while this browser shares", () => {
     finally { fakeWindow.localStorage.setItem = setItem; fakeWindow.localStorage.removeItem = removeItem; }
   });
 });
+
+describe("choosing which person you are (Codex, PR 76)", () => {
+  it("is refused until the household's own plan has arrived, and allowed after", async () => {
+    const { loadDevice, setViewer } = await import("../../lib/sync/client");
+    await putRecord(record({ key: undefined, base: null, viewerChosen: false }));
+    await expect(setViewer("p2" as never)).rejects.toThrow("not_ready");
+    expect((await loadDevice())?.viewerChosen).toBe(false);
+    await putRecord(record({ key: {}, viewerChosen: false }));
+    await setViewer("p2" as never);
+    expect(await loadDevice()).toMatchObject({ viewer: "p2", viewerChosen: true });
+  });
+});
+

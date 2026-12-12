@@ -19,7 +19,7 @@ describe("existing repository version observation without fabricated provenance"
     const result = observeContentVersions(date);
     const mdx = result.sources.filter(s => s.id.startsWith("content/"));
     expect(mdx).toHaveLength(allContent().length);
-    expect(mdx).toHaveLength(85); // 51 library docs + 34 public guides (content/guides)
+    expect(mdx).toHaveLength(88); // 51 library docs + 37 public guides (content/guides)
     for (const source of mdx) {
       const raw = fs.readFileSync(source.id, "utf8");
       expect(source.fileHash).toBe(sha(source.id));

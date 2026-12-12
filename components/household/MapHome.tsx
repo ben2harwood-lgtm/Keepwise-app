@@ -22,7 +22,9 @@ type Apply = (next: HouseholdMap) => unknown;
 
 export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdMap; today: string; justMade: boolean; save: Save; clear: () => void | Promise<void> }) {
   const { viewer, label, phrase, me } = useViewer(map);
-  const { shared, sharing = "private" } = usePageFlags();
+  const { shared, pausedHere, unknownHere, clearedHere } = usePageFlags();
+  // Clearing here also stops sharing (or leaves the household) on this browser.
+  const enrolled = shared || pausedHere || clearedHere;
   const plan = buildPlan(map, today, allActions(map, viewer));
   const [editing, setEditing] = useState<Person["id"] | null>(null);
   const [firstDone, setFirstDone] = useState(false);
@@ -57,12 +59,15 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
         <li><strong>{ai}</strong> AI {ai === 1 ? "tool" : "tools"}</li>
         <li><strong>{plan.done}/{plan.total}</strong> actions done</li>
       </ul>
-      <p className={styles.small} style={{ marginBottom: 0 }}>{shared
+      <p className={styles.small} style={{ marginBottom: 0 }}>{clearedHere
+        ? <>Sharing is paused on this browser because the plan was being cleared here. Nothing is sent. <NextLink href="/library/household/sharing">Finish on the Sharing page</NextLink></>
+        : shared
         ? <>Set up to share with the adults in your household. Changes here are sent end-to-end encrypted, so KeepWise can’t read them, while this browser is still in the household (the Sharing page shows the last check). <NextLink href="/library/household/sharing">Sharing</NextLink></>
-        : sharing === "private" ? "Kept in this browser only. Nothing on this page is sent to KeepWise."
-        : sharing === "checking" ? "Checking whether this browser shares the plan…"
-        : sharing === "paused" ? <>Sharing is paused on this browser because the plan was being cleared here. Nothing is sent. <NextLink href="/library/household/sharing">Finish on the Sharing page</NextLink></>
-        : <>Couldn’t check whether this browser shares the plan. <NextLink href="/library/household/sharing">Sharing</NextLink></>}</p>
+        : pausedHere
+          ? <>Household sharing is paused, so nothing is sent now. This browser is still in a shared household: if sharing comes back on, changes you make here will be sent to the other adults. To stop that, use “Leave shared households” on <NextLink href="/account">your account page</NextLink>.</>
+          : unknownHere
+            ? <>We can’t confirm yet whether this browser shares the household plan, so changes here may be sent to the other adults. <NextLink href="/library/household/sharing">Sharing</NextLink></>
+            : "Kept in this browser only. Nothing on this page is sent to KeepWise."}</p>
     </section>
 
     {showFirst && <section className={styles.glass} aria-labelledby="first-action">
@@ -137,8 +142,8 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
       <h2 id="clear-map" className={styles.h3}>Start again</h2>
       {!clearing ? <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearing(true)}>Clear the map from this browser</button>
         : <div className={styles.row}>
-          {shared || sharing === "paused" ? <div>
-            <p style={{ marginTop: 0 }}>This browser shares the plan, so clearing it here also stops sharing on this browser:</p>
+          {enrolled ? <div>
+            <p style={{ marginTop: 0 }}>{pausedHere ? "Sharing is paused, but this browser is still in a shared household, so clearing it here also takes this browser out:" : "This browser shares the plan, so clearing it here also stops sharing on this browser:"}</p>
             <ul className={styles.steps}>
               <li>Its keys are deleted first, so it can’t read or send anything new.</li>
               <li>No one is emailed, but the other adults will see this browser leave the household list the next time their screen checks, which can be straight away.</li>
@@ -146,7 +151,7 @@ export function MapHome({ map, today, justMade, save, clear }: { map: HouseholdM
             </ul>
           </div>
             : <span>This removes the map, its done marks and programme progress from this browser. Download your household first if you want a copy.</span>}
-          <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { setClearing(false); void clear(); }}>{shared || sharing === "paused" ? "Stop sharing here and clear the map" : "Clear the map"}</button>
+          <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { setClearing(false); void clear(); }}>{pausedHere ? "Leave the household here and clear the map" : enrolled ? "Stop sharing here and clear the map" : "Clear the map"}</button>
           <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setClearing(false)}>Keep it</button>
         </div>}
     </section>

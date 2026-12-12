@@ -5,7 +5,7 @@ import { getMemberSchema } from "../../lib/member/content";
 import { buildPlan } from "../../lib/household/plan";
 import {
   MAX_LOG, MAX_PEOPLE, addPerson, confirmBand, isActionKey, joinHousehold, logEntries, markDone, ownerMarks, personLabel, prune,
-  nextPersonId, personPhrase, readHouseholdMap, readHouseholdMarks, removePerson, viewerOf, setLater, setOwner, splitHousehold, startMap, undoDone, updatePerson,
+  nextPersonId, personPhrase, readHouseholdMap, OUTSIDE_VIEWER, viewerStands, readHouseholdMarks, removePerson, viewerOf, setLater, setOwner, splitHousehold, startMap, undoDone, updatePerson,
   type HouseholdMap,
 } from "../../lib/household/state";
 import { actionName, allActions } from "../../lib/household/plan";
@@ -330,6 +330,16 @@ describe("seen by another adult (household sharing)", () => {
     expect(label("p5")).toEqual(["Adult who made the map", "Partner", "Child 1", "Child 2", "You"]);
     expect(personPhrase(map, map.people[0], "p5")).toBe("the adult who made the map");
     for (const bad of ["p3", "p1", "p9"]) expect(viewerOf(map, bad as never)).toBe("p1");
+  });
+
+  it("an adult who isn't on the map sees nobody as You, and a removed person's choice no longer stands (Astra, PR 76 r6)", () => {
+    const map = family();
+    expect(map.people.map((p) => personLabel(map, p, OUTSIDE_VIEWER))).toEqual(["Adult who made the map", "Partner", "Child 1", "Child 2", "Grandparent"]);
+    expect(allActions(map, OUTSIDE_VIEWER).some((a) => /\byou\b/i.test(a.title) && a.key.startsWith("checks:p1"))).toBe(false);
+    expect(viewerStands(map, null)).toBe(true); expect(viewerStands(map, OUTSIDE_VIEWER)).toBe(true);
+    expect(viewerStands(map, "p2")).toBe(true);
+    expect(viewerStands(map, "p3")).toBe(false); // a child
+    expect(viewerStands(removePerson(map, "p2"), "p2")).toBe(false);
   });
 
   it("words the viewer's own actions in the second person, with the same keys", () => {
