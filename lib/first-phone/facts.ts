@@ -54,6 +54,8 @@ export interface Step {
   id: string;
   title: string;
   whatItIsFor: string;
+  /** Public question the check can answer, or null when the source gives no check. */
+  checkQuestion: string | null;
   /** Members only (KW-A3). On iPhone the version 27 names and route come first, then one "On older iPhone software:" line. */
   how: string[];
   /** Members only (KW-A3). */
@@ -452,6 +454,7 @@ const iphoneSteps: Step[] = [
       // A19
       "Changing a birthday to an age under 13 needs the account to be in a family group, and the organiser to approve.",
     ],
+    checkQuestion: null, // A19 and A5
     // A19 and A5 record no check; A5 (where the date is edited)
     check: "The Apple pages checked give no check for this step. To correct the date later, Apple says you sign in to the child's account at account.apple.com.",
     help: [{ label: "Apple's page on a child's date of birth", url: "https://support.apple.com/en-gb/102473" }], // A19, A5
@@ -487,6 +490,7 @@ const iphoneSteps: Step[] = [
       // A17
       "You may be asked to confirm you are an adult. In the UK that is by a credit card in your name, a passport, a driving licence, a PASS proof-of-age card or a selfie. Debit cards are not accepted.",
     ],
+    checkQuestion: "Does your child's name appear in your Family Sharing group?", // B1-iPhone
     // B1-iPhone check
     check: "Open Settings > Family on your phone. Your child's name should be listed, and tapping it shows their status. Apple says that if the name is missing, the child is not signed in with their own account or is not in the group.",
     help: [
@@ -528,6 +532,7 @@ const iphoneSteps: Step[] = [
       // B2-iPhone limit, Could-not-verify 16 (Apple's pages disagree: both versions stated)
       "Apple's two support articles say that with Family Sharing the passcode must be set and reset on the parent's device, not the child's. Its guide page says more loosely that it can be set from the parent's device or directly on the child's.",
     ],
+    checkQuestion: "Does the phone ask for a passcode before you can change a Screen Time setting?", // B2-iPhone
     // B2-iPhone check
     check: "On your child's phone open Settings > Screen Time and try to change something. A passcode prompt should appear. On your phone, Passcode & Management shows a \"Last used\" time.",
     help: [
@@ -572,6 +577,7 @@ const iphoneSteps: Step[] = [
       // B3-iPhone limit, Could-not-verify 16 (Apple's pages disagree: both versions stated)
       "Apple's two pages disagree on redemption codes. One says no request is sent. The troubleshooting page says a request is sent.",
     ],
+    checkQuestion: "Does a request for a new free app reach you in Messages?", // B3-iPhone
     // B3-iPhone check
     check: "On your child's phone, try to get a free app your child has never had. A request should arrive in Messages on your device.",
     help: [
@@ -614,6 +620,7 @@ const iphoneSteps: Step[] = [
       // B4-iPhone limit
       "Needs version 27 across the family.",
     ],
+    checkQuestion: "When the quiet period starts, do most apps pause while Always Allowed apps still open?", // B4-iPhone
     // B4-iPhone check
     check: "Set a schedule whose available hours end a few minutes from now. After that, most apps on your child's phone should be paused, the Always Allowed ones should still open, and a request for more time from your child should arrive in Messages on your device.",
     // B4-iPhone troubleshooting: no dedicated page found; the old-layout page is the one given
@@ -662,6 +669,7 @@ const iphoneSteps: Step[] = [
       // A17
       "In the UK the web content filter and Communication Safety are switched on automatically for children and teens.",
     ],
+    checkQuestion: "With Approved Websites Only on, does a new site ask for permission? Does an app above the age limit show a restriction message?", // B5-iPhone
     // B5-iPhone check ("Approved Websites Only" is the setting the first test relies on)
     check: "With Approved Websites Only chosen, open a website on your child's phone that has not been visited before. It should ask for permission, and a request should reach you. Then try to get an app above the age rating: your child should see a message that restrictions are on.",
     help: [
@@ -708,6 +716,7 @@ const iphoneSteps: Step[] = [
       // A18
       "Under 13, contact management is on by default. From 13 it becomes optional.",
     ],
+    checkQuestion: "Does a message from someone outside your child's contacts stay hidden until you approve it?", // B6-iPhone
     // B6-iPhone check
     check: "Have someone who is not in your child's contacts send a message. Your child should not see it until you approve, and the request should reach you.",
     // B6-iPhone troubleshooting: no dedicated page found; the old-layout page is the one given
@@ -743,6 +752,7 @@ const iphoneSteps: Step[] = [
       // B7-iPhone limit
       "If your child is not sharing, the family cannot see where they are. They can still make a missing phone play a sound, lock it or erase it.",
     ],
+    checkQuestion: "Does your child appear in Find My on your Apple device once sharing is on?", // B7-iPhone
     // B7-iPhone check
     check: "Open Find My on your Apple device. Your child should appear once sharing is on.",
     // B7-iPhone troubleshooting: no dedicated family-location page found, so this is the step's own page
@@ -773,6 +783,7 @@ const iphoneSteps: Step[] = [
       // B3-iPhone limit
       "Apple says no request is sent when your child re-downloads their own earlier purchase or installs an update.",
     ],
+    checkQuestion: "Did you look at the app together before answering the request?", // Household habit
     // Household habit: no phone fact claimed
     check: "Ask your child to request one app today, and look at it together before you answer.",
     help: [{ label: "Apple's page for the approval setting this goes with", url: "https://support.apple.com/en-gb/105055" }], // B3-iPhone
@@ -796,6 +807,7 @@ const iphoneSteps: Step[] = [
       // Household habit: no phone fact claimed
       "Nothing on the phone enforces this. The night schedule is the setting that goes with it.",
     ],
+    checkQuestion: "Is the phone in the agreed charging spot at the time you chose?", // Household habit
     // Household habit: no phone fact claimed
     check: "Tonight, look at where the phone is at the time you agreed.",
     help: [{ label: "Apple's page for the night schedule this goes with", url: "https://support.apple.com/en-gb/guide/child-safety/azgjjn208bw9/web" }], // B4-iPhone
@@ -824,6 +836,7 @@ const androidSteps: Step[] = [
       // A24 limit
       "Google's pages do not say \"use the real date\" in so many words. They treat the birthday as the basis for which rules apply.",
     ],
+    checkQuestion: null, // A24
     // A24 records no check; A24 path
     check: "The Google pages checked give no check for this step. To correct the date, Google gives Family Link > select child > Controls > Account settings > Birthday.",
     help: [{ label: "Google's own page for this", url: "https://support.google.com/families/answer/7103262?hl=en-GB" }], // A24
@@ -863,6 +876,7 @@ const androidSteps: Step[] = [
       // A23, A23 limit (Google's pages do not fully agree: both versions stated)
       "Google's dedicated page and its FAQ say a child under 18 needs a parent's approval to stop supervision. Its create-an-account page says a child over 13 can stop it, and the phone is then temporarily locked.",
     ],
+    checkQuestion: "Does Family Link list your child's phone as signed in?", // B1-Android
     // B1-Android check
     check: "Google gives an on-screen confirmation when set-up finishes. In Family Link, select your child > Controls > Signed-in devices. Your child's phone should be listed there.",
     help: [
@@ -900,6 +914,7 @@ const androidSteps: Step[] = [
       // B2-Android limit, A16
       "On Android 17 the on-device alternative is a parental controls PIN.",
     ],
+    checkQuestion: "Does changing the daily limit on your child's phone require your sign-in or access code?", // B2-Android
     // B2-Android check
     check: "On your child's phone go to Settings > Digital Wellbeing & parental controls > Daily limit and try to edit it. It should ask for the parent's sign-in or access code.",
     help: [{ label: "Google's page on the parent access code", url: "https://support.google.com/families/answer/7307262?hl=en-GB" }], // B2-Android troubleshooting
@@ -936,6 +951,7 @@ const androidSteps: Step[] = [
       // B3-Android limit, Could-not-verify 12
       "Google's page does not say which option is the default for a new child account.",
     ],
+    checkQuestion: "Do you get a notification when your child asks for a new free app by message?", // B3-Android
     // B3-Android check
     check: "On your child's phone, try to download a free app that has never been installed before. The two-option screen should appear. Choosing the message option should send a notification to your phone.",
     // B3-Android troubleshooting: a section of the main page; no separate page found
@@ -974,6 +990,7 @@ const androidSteps: Step[] = [
       // B4-Android limit
       "Unlimited apps are not available when you lock the phone by hand unless a setting is changed.",
     ],
+    checkQuestion: "Does the phone lock when Downtime starts, leaving calls and allowed apps available?", // B4-Android
     // B4-Android check
     check: "Start Downtime for a few minutes from now (Screen time > Schedules > Downtime > Tonight). The phone should lock at that time, and only calls and the allowed apps should work. Google says the child is warned just before a screen-time lock.",
     // B4-Android troubleshooting: no dedicated page found; unlocking is on this page
@@ -1013,6 +1030,7 @@ const androidSteps: Step[] = [
       // B5-Android limit
       "Google's FAQ says Family Link offers filters but does not itself block inappropriate content.",
     ],
+    checkQuestion: "Does SafeSearch show a lock? Does a request to open a blocked site in Chrome reach you in Family Link?", // B5-Android
     // B5-Android check
     check: "On your child's phone open Google's SafeSearch settings. A lock should show that someone else manages it. Then open a site on the blocked list in Chrome: your child should be offered a way to ask permission, and the request should appear in Family Link.",
     help: [
@@ -1055,6 +1073,7 @@ const androidSteps: Step[] = [
       // A23 limit
       "Contacts a parent created only inside Family Link can be lost when the child updates their account at 13, unless they are synced to Google Contacts.",
     ],
+    checkQuestion: "With \"Only contacts I add\" on, does Family Link ask you to review a new number?", // B6-Android
     // B6-Android check
     check: "With \"Only contacts I add\" on, have your child try to add a new number. A Family Link notification asking you to review the request should reach you.",
     // B6-Android troubleshooting: the FAQ section of the same page
@@ -1089,6 +1108,7 @@ const androidSteps: Step[] = [
       // B7-Android limit
       "Turning a permission off can stop an app working properly.",
     ],
+    checkQuestion: "Does your child's phone appear on the Location tab in Family Link?", // B7-Android
     // B7-Android check
     check: "After set-up, open the Location tab. Your child's phone should appear. Google warns it can take a while.",
     help: [{ label: "Google's page with a Troubleshoot section for location", url: "https://support.google.com/families/answer/7103413?hl=en-GB" }], // B7-Android troubleshooting
@@ -1117,6 +1137,7 @@ const androidSteps: Step[] = [
       // B3-Android limit
       "Earlier downloads, updates, apps already approved and anything shared through Family Library need no approval.",
     ],
+    checkQuestion: "Did you look at the app together before answering the request?", // Household habit
     // Household habit: no phone fact claimed
     check: "Ask your child to request one app today, and look at it together before you answer.",
     help: [{ label: "Google's page for the approval setting this goes with", url: "https://support.google.com/families/answer/7103028?hl=en-GB" }], // B3-Android
@@ -1140,6 +1161,7 @@ const androidSteps: Step[] = [
       // Household habit: no phone fact claimed
       "Nothing on the phone enforces this. Downtime is the setting that goes with it.",
     ],
+    checkQuestion: "Is the phone in the agreed charging spot at the time you chose?", // Household habit
     // Household habit: no phone fact claimed
     check: "Tonight, look at where the phone is at the time you agreed.",
     help: [{ label: "Google's page for the Downtime setting this goes with", url: "https://support.google.com/families/answer/15938652?hl=en-GB" }], // B4-Android
