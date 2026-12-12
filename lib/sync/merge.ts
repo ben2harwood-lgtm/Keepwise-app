@@ -94,25 +94,19 @@ export function renumberAll(value: SyncedHousehold, renames: ReadonlyArray<reado
   return renames.reduce((out, [from, to]) => renumber(out, from, to), value);
 }
 
-/**
- * `sent` is what this browser last sent without hearing back (lost answer or failed save): for a tagged person on
- * both sides but missing from the base, their copy there is the common ancestor, so later edits on either side
- * are told apart.
- */
 function moveReplaced(base: SyncedHousehold, mine: SyncedHousehold, remote: SyncedHousehold) {
-  const tag = (value: SyncedHousehold, id: string) => value.map.people.find((person) => person.id === id)?.k;
+  const at = (value: SyncedHousehold, id: string) => value.map.people.find((person) => person.id === id);
   const taken = new Set<string>([...base.map.people, ...mine.map.people, ...remote.map.people].map(({ id }) => id));
   const fresh = () => { let n = 1; while (taken.has(`p${n}`) && n < 99) n += 1; const id = `p${n}`; taken.add(id); return id; };
   for (const person of base.map.people) {
-    if (person.k === undefined) continue;
-    const mineK = tag(mine, person.id); const theirsK = tag(remote, person.id);
-    const mineReplaced = mineK !== undefined && mineK !== person.k;
-    const theirsReplaced = theirsK !== undefined && theirsK !== person.k;
+    const local = at(mine, person.id); const other = at(remote, person.id);
+    const mineReplaced = local && local.k !== person.k;
+    const theirsReplaced = other && other.k !== person.k;
     if (!mineReplaced && !theirsReplaced) continue;
     const ghost = fresh();
     base = renumber(base, person.id, ghost);
-    if (!mineReplaced && mineK !== undefined) mine = renumber(mine, person.id, ghost);
-    if (!theirsReplaced && theirsK !== undefined) remote = renumber(remote, person.id, ghost);
+    if (local && !mineReplaced) mine = renumber(mine, person.id, ghost);
+    if (other && !theirsReplaced) remote = renumber(remote, person.id, ghost);
   }
   return { base, mine, remote };
 }
@@ -120,7 +114,7 @@ function moveReplaced(base: SyncedHousehold, mine: SyncedHousehold, remote: Sync
 export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHousehold, remote: SyncedHousehold, sent?: SyncedHousehold | null): Merged {
   const notices = new Set<Notice>();
   let b = base ?? { map: { ...remote.map, people: [], shared: [], checkIns: [] }, marks: { version: 1, marks: {} } };
-  // A tagged person whose id now holds someone with a different tag on one side was removed there, and a new
+  // A different tag at the same id (even if the old person had no tag) means the old person was removed and a new
   // person was given the id. The old person moves to an unused id in the base and on the side that still has
   // them, so the merge sees a removal (their marks and history go with them) and the new person as an addition:
   // nothing done for one child is ever recorded against another.
@@ -136,12 +130,12 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
   for (const id of new Set([...rp.keys(), ...lp.keys()])) {
     const inBase = bp.has(id);
     if (inBase && (!lp.has(id) || !rp.has(id))) continue;
-    // The same tagged person on both sides but not in the base (this browser's base lagged behind a send): the
-    // copy last sent is their common ancestor. With no such copy, nothing says which is newer: this browser's
-    // copy is kept only when the other side still matches it, otherwise theirs, with a notice.
+    // The remote tag confirms that a send whose reply was lost landed. Its copy is the ancestor even
+    // when this browser has since removed the person. A local-only addition may never have landed.
     const l = lp.get(id); const r = rp.get(id);
-    const ancestor = !inBase && l && r && l.k !== undefined && l.k === r.k
-      ? sent?.map.people.find((person) => person.k === l.k) : undefined;
+    const ancestor = !inBase && r?.k !== undefined
+      ? sent?.map.people.find((person) => person.k === r.k) : undefined;
+    if (ancestor && !l) continue;
     const merged = three(ancestor ? { ...ancestor, id } : bp.get(id), l, r);
     if (merged.clash) notices.add("person-kept-theirs");
     if (merged.value) people.push(merged.value);
