@@ -8,6 +8,9 @@
 (function (origin, deadline, detail) {
   if (window.__kwShareImageTimer) clearTimeout(window.__kwShareImageTimer);
   if (window.__kwShareImageCancel) window.__kwShareImageCancel();
+  // A new hand-over: an earlier "couldn't check" note no longer applies.
+  var oldNote = document.getElementById("kw-share-failed");
+  if (oldNote && oldNote.parentNode) oldNote.parentNode.removeChild(oldNote);
   var giveUpAt = Math.min(deadline, Date.now() + 10000);
   function ours() {
     return location.origin === origin && location.pathname === "/library/check";

@@ -24,8 +24,12 @@ function page({ origin = "https://keepwise.uk", pathname = "/library/check", rea
   let next = 1;
   const clock = { now: START };
   const window = { __kwShareImageReady: ready, dispatchEvent: (e) => events.push(e) };
+  const body = {
+    appendChild: (el) => { el.parentNode = body; appended.push(el); },
+    removeChild: (el) => { const i = appended.indexOf(el); if (i >= 0) appended.splice(i, 1); el.parentNode = null; },
+  };
   const document = {
-    body: { appendChild: (el) => appended.push(el) },
+    body,
     getElementById: (id) => appended.find((el) => el.id === id) || null,
     createElement: () => ({ style: {}, setAttribute(k, v) { this[k] = v; } }),
   };
@@ -161,4 +165,16 @@ test("every delivery carries a fresh one-use id, filled in by both apps", () => 
   assert.match(java, /\.replace\(ID_PLACEHOLDER, shareId\)/);
   assert.match(java, /handOverScript\(template, site, jpeg, deadlineEpochMs, newShareId\(\)\)/);
   assert.match(swift, /let shareId = UUID\(\)\.uuidString[\s\S]{0,400}replacingOccurrences\(of: "__KW_ID__", with: shareId\)/);
+});
+
+test("a retry that gets through clears the earlier 'couldn't check' note", () => {
+  const p = page({ ready: false });
+  p.run(fill("OLD1", { deadline: START + 1_000 }));
+  p.tick(600);
+  p.tick(600);
+  assert.ok(p.failNote(), "the timed-out picture is reported");
+  p.window.__kwShareImageReady = true;
+  p.run(fill("NEW1", { deadline: START + 60_000 }));
+  assert.deepEqual(p.delivered(), ["NEW1"]);
+  assert.equal(p.failNote(), null);
 });
