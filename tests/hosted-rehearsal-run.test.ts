@@ -59,6 +59,7 @@ function accountFixture(start: string) {
   } }) });
   const seen = new Map<string, string>();
   const rpc = vi.fn(async (name: string, { e, digest }: { e: SubscriptionEvent; digest: string }) => {
+    if (name === "kwn_record_ack") return { data: [], error: null }; // The acknowledgement is recorded, nothing is sent.
     if (name !== "kws_apply_event") throw Error("unexpected RPC");
     if (seen.has(e.id)) return { error: seen.get(e.id) !== digest };
     seen.set(e.id, digest);
@@ -580,7 +581,7 @@ describe("hosted subscription test clocks", () => {
     const actions = post.mock.calls.map(([, options]) => options.form.action);
     expect(provider.status).toBe("canceled");
     expect(clock!.advances).toContain(foundingFirstRenewal(new Date(starts[cohort])).toISOString());
-    const events = rpc.mock.calls.map(([, { e }]) => e);
+    const events = rpc.mock.calls.filter(([name]) => name === "kws_apply_event").map(([, { e }]) => e);
     if (cohort === "december") {
       expect(clock!.advances).toContain("2027-01-01T00:00:00.000Z");
       expect(clock!.advances).toContain("2028-02-29T12:00:00.000Z");

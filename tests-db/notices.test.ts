@@ -10,6 +10,7 @@ import { createClient } from "@supabase/supabase-js";
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { KEYS } from "../scripts/local-stack/config.mjs";
 import { runNotices } from "../lib/notices/job";
+import { gbpPence, offer } from "../lib/pricing";
 import type { EmailMessage, EmailSender } from "../lib/notices/provider";
 
 let stack: Awaited<ReturnType<typeof startStack>>;
@@ -507,11 +508,12 @@ describe("kwn_notices", () => {
 
   it("is service-only", async () => {
     for (const role of ["anon", "authenticated"]) {
-      for (const table of ["notice_choices", "notice_sends", "notice_deliveries", "notice_events_waiting"]) {
+      for (const table of ["notice_choices", "notice_sends", "notice_deliveries", "notice_events_waiting", "notice_acknowledgements"]) {
         const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, $2, 'select') as ok", [role, table]);
         expect(grant.ok).toBe(false);
       }
       for (const sig of ["kwn_renewal_support(timestamptz,integer)", "kwn_due_renewals(timestamptz,integer,integer,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
+        "kwn_record_ack(uuid,uuid,text,timestamptz,boolean,text,bigint)", "kwn_due_acks(timestamptz,text)",
         "kwn_waiting_confirmation(uuid)", "kwn_confirmation_saved(uuid,text,timestamptz)", "kwn_confirmation_given(text)",
         "kwn_purchase_copy(uuid,text)", "kwn_start_request(uuid,timestamptz)", "kwn_delivery_event(text,text,timestamptz)",
         "kwn_notice_done(text,text,timestamptz)"]) {
@@ -519,6 +521,57 @@ describe("kwn_notices", () => {
         expect(fn.ok).toBe(false);
       }
     }
+  });
+
+  it("records each action once, survives overlapping runs and retries, and erases the record with the adult", async () => {
+    const user = await adult();
+    const sub = await subscription(user, { renewsInDays: 30 });
+    const invoice = pid("in");
+    await rows(`insert into billing_payments(invoice_id,subscription_id,payment_id,amount_pence,currency,renewal,paid_at,period_end)
+      values ($1,$2,$3,$4,'GBP',true,$5,$6)`, [invoice, sub, pid("pi"), offer.standardMonthPence, at(-1), at(30)]);
+    const db = createClient(stack.apiUrl, KEYS.service, { auth: { persistSession: false } });
+    const sent: EmailMessage[] = [];
+    const sender: EmailSender = { name: "outbox", async send(m) {
+      sent.push(m);
+      return { id: pid("em"), delivered: sent.length !== 1 }; // First delivery event never arrives.
+    } };
+    const options = { origin: "https://keepwise.example", now: new Date(), dryRun: false };
+    const record = (action: string, adult = user, cancelledAt = 123) => db.rpc("kwn_record_ack", {
+      adult, sub, action, ends_at: action === "cancel" ? at(30) : at(0), past_due: false,
+      invoice: action === "refund" ? invoice : null, cancelled_at: action === "cancel" ? cancelledAt : null,
+    });
+    expect((await record("refund", await adult())).data).toEqual([]);
+    for (const action of ["cancel", "end-now", "refund"]) {
+      const { data, error } = await record(action);
+      expect(error).toBeNull();
+      expect(data).toHaveLength(1);
+      expect((await record(action)).data).toEqual([]);
+      const quick = { ...options, only: { acknowledgement: data[0].key } };
+      await Promise.all([runNotices(db, sender, quick), runNotices(db, sender, quick)]);
+      await runNotices(db, sender, { ...quick, now: new Date(Date.now() + 2 * DAY) });
+    }
+    expect(sent).toHaveLength(3);
+    expect(new Set(sent.map(m => m.idempotencyKey)).size).toBe(3);
+    expect(sent[2].text).toContain(gbpPence(offer.standardMonthPence));
+    // A fresh cancellation after a resume in the same period is a distinct action.
+    const { data: [again] } = await record("cancel", user, 456);
+    const quick = { ...options, only: { acknowledgement: again.key } };
+    let attempted = "";
+    const failed = await runNotices(db, { name: "outbox", async send(m) {
+      attempted = m.idempotencyKey;
+      throw new Error("timeout");
+    } }, quick);
+    expect(failed.failed.acknowledgement).toBe(1);
+    await rows("update notice_sends set claimed_at=now()-interval '10 minutes' where key=$1", [again.key]);
+    await runNotices(db, sender, quick);
+    expect(sent).toHaveLength(4);
+    expect(sent[3].idempotencyKey).toBe(attempted);
+    expect(await rows("select 1 from notice_acknowledgements where user_id=$1", [user])).toHaveLength(4);
+    await rows("update billing_subscriptions set status='canceled', ended_at=now() where id=$1", [sub]);
+    await rows("update billing_intents set paid_at=now() where user_id=$1", [user]);
+    await rows("select kwe_erase_account(auth_subject, encode(digest(id::text, 'sha256'), 'hex')) from users where id=$1", [user]);
+    expect(await rows("select 1 from notice_acknowledgements where user_id=$1", [user])).toHaveLength(0);
+    expect(await rows("select 1 from notice_sends where user_id=$1", [user])).toHaveLength(0);
   });
 
   it("the job sends each due notice once through the stand-in, statutory notices first, with one-click unsubscribe on opt-ins", async () => {

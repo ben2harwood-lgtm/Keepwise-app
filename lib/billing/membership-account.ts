@@ -125,6 +125,13 @@ async function cancelImmediately(config: StripeConfig, id: string, marker: strin
   const ended = modeObject(await stripeRequest(config, `/v1/subscriptions/${id}?${query}`, undefined, undefined, fetcher, "DELETE"),
     "subscription", config);
   if (ended.id !== id || ended.status !== "canceled") throw new Error("stripe_subscription");
+  return ended;
+}
+
+// Keep the original end date on a retry, even when our webhook hasn't arrived yet.
+function providerTime(seconds: unknown, fallback: string): string {
+  const date = new Date(typeof seconds === "number" ? seconds * 1000 : NaN);
+  return Number.isFinite(date.getTime()) ? date.toISOString() : fallback;
 }
 
 const END_NOW = "kws-end-now";
@@ -149,18 +156,18 @@ async function openInvoices(config: StripeConfig, id: string, fetcher: typeof fe
 }
 
 /** The cancellation webhook can arrive before voiding finishes. Only our own accepted request can be retried. */
-export async function endNow(config: StripeConfig, sub: MemberSubscription, fetcher: typeof fetch = fetch): Promise<void> {
+export async function endNow(config: StripeConfig, sub: MemberSubscription, fetcher: typeof fetch = fetch): Promise<string> {
   const pastDue = sub.status === "past_due" && !sub.endedAt;
   if (!pastDue && sub.status !== "canceled") throw new Error("membership_not_past_due");
   const startedAt = new Date();
   startedAt.setUTCMilliseconds(0); // Stripe dates captures to the second. Include the starting second.
-  const provider = await liveSubscription(config, sub, fetcher);
+  let provider = await liveSubscription(config, sub, fetcher);
   const id = sub.providerSubscription;
   const accepted = endNowCutoff(provider);
   if (accepted) startedAt.setTime(accepted.getTime());
   else {
     if (!pastDue || provider.status !== "past_due" || provider.ended_at !== null) throw new Error("membership_not_past_due");
-    await cancelImmediately(config, id, `${END_NOW}:${Math.floor(startedAt.getTime() / 1000)}`, fetcher);
+    provider = await cancelImmediately(config, id, `${END_NOW}:${Math.floor(startedAt.getTime() / 1000)}`, fetcher);
   }
   // A void is terminal. Re-list on retry instead of replaying a cached Stripe v1 error with a fixed key.
   for (const invoice of await openInvoices(config, id, fetcher)) {
@@ -170,6 +177,7 @@ export async function endNow(config: StripeConfig, sub: MemberSubscription, fetc
   }
   if ((await openInvoices(config, id, fetcher)).length) throw new Error("stripe_invoice_open");
   await refundPaymentsSince(id, startedAt, config, fetcher);
+  return providerTime(provider.ended_at, sub.endedAt ?? startedAt.toISOString());
 }
 
 /** A redirect alone cannot confirm that the unpaid renewal was cleared. */
@@ -185,14 +193,15 @@ export async function endNowProgress(config: StripeConfig, sub: MemberSubscripti
  * paid period and then stops, or carries on renewing. Setting the same value twice is harmless.
  */
 export async function setRenewal(config: StripeConfig, sub: MemberSubscription, cancel: boolean,
-  fetcher: typeof fetch = fetch): Promise<void> {
+  fetcher: typeof fetch = fetch) {
   const provider = await liveSubscription(config, sub, fetcher);
   // past_due is still running (Stripe is retrying a failed renewal), so it can be cancelled or resumed too.
   if (!LIVE.includes(String(provider.status)) || provider.ended_at !== null) throw new Error("membership_not_live");
-  if (provider.cancel_at_period_end === cancel) return;
-  const updated = modeObject(await stripeRequest(config, `/v1/subscriptions/${sub.providerSubscription}`,
+  const updated = provider.cancel_at_period_end === cancel ? provider : modeObject(await stripeRequest(config, `/v1/subscriptions/${sub.providerSubscription}`,
     new URLSearchParams({ cancel_at_period_end: String(cancel) }), undefined, fetcher), "subscription", config);
   if (updated.id !== sub.providerSubscription || updated.cancel_at_period_end !== cancel) throw new Error("stripe_subscription");
+  return { endsAt: providerTime(updated.cancel_at, sub.currentPeriodEnd), pastDue: updated.status === "past_due",
+    cancelledAt: typeof updated.canceled_at === "number" ? updated.canceled_at : null };
 }
 
 /**
@@ -202,7 +211,7 @@ export async function setRenewal(config: StripeConfig, sub: MemberSubscription, 
  * carries a fixed idempotency key per payment.
  */
 export async function refundAndEnd(config: StripeConfig, sub: MemberSubscription, payment: MemberPayment,
-  now = new Date(), fetcher: typeof fetch = fetch): Promise<void> {
+  now = new Date(), fetcher: typeof fetch = fetch): Promise<string> {
   if (!sub.payments.some((p) => p.invoice === payment.invoice && p.paymentId === payment.paymentId)) throw new Error("payment_unknown");
   const provider = await liveSubscription(config, sub, fetcher);
   // The accepted request is recorded at Stripe on the ending itself, before any money moves. A retry of
@@ -210,10 +219,11 @@ export async function refundAndEnd(config: StripeConfig, sub: MemberSubscription
   const marker = `kws-refund:${payment.paymentId}`;
   const accepted = endedFor(provider, marker);
   if (!accepted && !paymentRefund(payment, now).right) throw new Error("refund_window_ended");
-  if (provider.status !== "canceled") await cancelImmediately(config, sub.providerSubscription, marker, fetcher);
+  const ended = provider.status === "canceled" ? provider : await cancelImmediately(config, sub.providerSubscription, marker, fetcher);
   const refund = await stripeRequest(config, "/v1/refunds", new URLSearchParams({
     payment_intent: payment.paymentId, amount: String(payment.amountPence), reason: "requested_by_customer",
   }), `kws-refund-${payment.paymentId}`, fetcher);
   if (refund.object !== "refund" || refund.payment_intent !== payment.paymentId || refund.amount !== payment.amountPence ||
       refund.currency !== "gbp" || !["succeeded", "pending"].includes(String(refund.status))) throw new Error("stripe_refund");
+  return providerTime(ended.ended_at, sub.endedAt ?? now.toISOString());
 }

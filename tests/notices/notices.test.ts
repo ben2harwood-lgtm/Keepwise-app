@@ -12,6 +12,7 @@ import { ConfirmationGate } from "../../components/notices/ConfirmationGate";
 import { renderToStaticMarkup } from "react-dom/server";
 import { radarIssueFor, validIssue } from "../../lib/notices/radar";
 import { DEFAULT_WINDOWS, runNotices, definitelyNotSent, nearUkMidnight } from "../../lib/notices/job";
+import { gbpPence, offer } from "../../lib/pricing";
 import { deliveryEvent, verifyEvent } from "../../lib/notices/events";
 import { createHmac } from "node:crypto";
 import * as database from "../../lib/db";
@@ -357,7 +358,7 @@ describe("radar issues", () => {
 });
 
 /** A fake database answering the job's RPCs from lists. */
-function fakeDb(due: { support?: unknown[]; renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[] }) {
+function fakeDb(due: { support?: unknown[]; acks?: unknown[]; renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[] }) {
   const calls: { name: string; args: Record<string, unknown> }[] = [];
   let ids = 0;
   const db = { from: () => ({ select: () => ({ gte: () => ({ count: 0, error: null }) }) }),
@@ -365,6 +366,7 @@ function fakeDb(due: { support?: unknown[]; renewals?: unknown[]; cooling?: unkn
     calls.push({ name, args });
     if (name === "kwn_due_confirmations") return { data: due.bought ?? [], error: null };
     if (name === "kwn_renewal_support") return { data: due.support ?? [], error: null };
+    if (name === "kwn_due_acks") return { data: due.acks ?? [], error: null };
     if (name === "kwn_due_renewals") return { data: due.renewals ?? [], error: null };
     if (name === "kwn_due_cooling_off") return { data: due.cooling ?? [], error: null };
     if (name === "kwn_due_optin") return { data: (args.what === "checkin" ? due.checkin : due.radar) ?? [], error: null };
@@ -423,6 +425,50 @@ describe("notices job", () => {
     expect(sent[0].idempotencyKey).toBe(`claim-1:${Date.parse("2027-12-20T07:00:00Z")}`);
   });
   const options = { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: { NOTICES_TOKEN_SECRET: SECRET } };
+  it("keeps purchases first under the cap, and a quick acknowledgement asks only for its own action", async () => {
+    const ack = { user_id: USER, email: "parent@example.test", key: "end-now:sub", action: "end-now",
+      ends_at: NOW.toISOString(), past_due: false, amount_pence: null };
+    const due = { acks: [ack], bought: [{ ...renewalRow(1), key: "in_first", amount_pence: offer.systemPence,
+      paid_at: NOW.toISOString(), start_wording: null, start_requested_at: null }] };
+    const sender: EmailSender = { name: "outbox", async send() { return { id: "m1" }; } };
+    const daily = await runNotices(fakeDb(due).db, sender, { ...options, cap: 1 });
+    expect(daily.sent.purchase_confirmation).toBe(1);
+    expect(daily.skipped.capped).toBe(1);
+    const { db, calls } = fakeDb(due);
+    const quick = await runNotices(db, sender, { ...options, only: { acknowledgement: ack.key } });
+    expect(quick.sent.acknowledgement).toBe(1);
+    expect(calls.map(c => c.name)).toEqual(["kwn_due_acks", "kwn_claim", "kwn_finish"]);
+    expect(calls[0].args.only_key).toBe(ack.key);
+  });
+  it.each([
+    ["cancel", false, "will not renew", "no further payment"],
+    ["cancel", true, "will not renew", "may still take the payment already due"],
+    ["end-now", false, "ended", "unpaid renewal has been cancelled"],
+    ["refund", false, "ended", `refund of ${gbpPence(offer.standardMonthPence)}`],
+  ] as const)("gives a durable %s record (past due: %s) in both formats, with UK dates", async (action, past_due, status, payment) => {
+    const row = { user_id: USER, email: "member@example.test", key: "opaque", action, past_due,
+      ends_at: "2027-06-30T23:30:00Z", amount_pence: action === "refund" ? offer.standardMonthPence : null };
+    const { db, calls } = fakeDb({ acks: [row] });
+    const sent: EmailMessage[] = [];
+    const sender: EmailSender = { name: "outbox", async send(m) { sent.push(m); return { id: "ack" }; } };
+    const dry = await runNotices(db, sender, { ...options, dryRun: true });
+    expect(dry.due.acknowledgement).toBe(1);
+    expect(sent).toHaveLength(0);
+    await runNotices(db, sender, options);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].headers).toBeUndefined();
+    for (const body of [sent[0].text, sent[0].html]) {
+      expect(body).toContain("1 July 2027");
+      expect(body.toLowerCase()).toContain(status);
+      expect(body.toLowerCase()).toContain(payment);
+      if (action === "refund") expect(body).toContain("5 to 10 working days");
+      if (past_due) expect(body).not.toMatch(/no further payment/i);
+      expect(body).not.toMatch(/opaque|unsubscribe|<img/i);
+    }
+    expect(calls).toContainEqual({ name: "kwn_claim", args: expect.objectContaining({
+      adult: USER, what: "acknowledgement", send_key: row.key,
+    }) });
+  });
   it("a dry run counts and sends nothing", async () => {
     const { db, calls } = fakeDb({ renewals: [renewalRow(1)] });
     const send = vi.fn();
