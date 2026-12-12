@@ -31,7 +31,7 @@ import { getDb } from "../lib/db";
 import { hasLibraryAccess, type AccessUser } from "../lib/access";
 import { ensureAdultIdentity, getAdultSession, identityStore } from "../lib/auth/session";
 import { EMAIL_COOKIE, FLOW_COOKIE, SESSION_COOKIE } from "../lib/auth/policy";
-import { checkoutConfig, databaseCheckoutIo, prepareCheckout, type CheckoutIo } from "../lib/checkout";
+import { checkoutConfig, databaseCheckoutIo, prepareCheckout, startNowWording, type CheckoutIo } from "../lib/checkout";
 import { eventHash, parseBillingEvent, persistBillingEvent, nativeTerminalUnpaid, type BillingEvent } from "../lib/billing/fulfilment";
 import { STRIPE_API_VERSION } from "../lib/billing/stripe-api-version.mjs";
 import { eraseAccount, finishErasure, receiptHash } from "../lib/account-erasure";
@@ -602,7 +602,7 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
       throw Error("unexpected synthetic provider request");
     });
     const checkout = () => checkoutPost(new Request(`${APP}/api/billing/checkout`, { method: "POST",
-      headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: "tier=system" }));
+      headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: `tier=system&start_now=${startNowWording().version}` }));
     const webhook = (id: string, type: string, object: unknown) => {
       const timestamp = Math.floor(Date.now() / 1000);
       const body = JSON.stringify({ object: "event", id, type, livemode: false, created: now, data: { object } });
@@ -619,6 +619,10 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
       const first = await checkout(); expect(first.status).toBe(303);
       const old = [...sessions.values()][0];
       expect((await db.from("billing_intents").select("*").eq("session_id", old.id).single()).data).toMatchObject({ user_id: adult.id, amount_pence: 4900, retired_at: null });
+      // The buyer's tick to start straight away is on file for this checkout (CCR 2013 reg 36).
+      const oldIntent = (await db.from("billing_intents").select("id").eq("session_id", old.id).single()).data!;
+      const [request] = (await stack.sql("select wording, requested_at from kws_start_requests where intent_id = $1", [oldIntent.id])).rows;
+      expect(request.wording).toBe(startNowWording().version); expect(request.requested_at).toBeTruthy();
       // Open opportunities remain actionable: repricing cannot create a second one.
       Object.assign(priceSettings, { systemPence: PRICE }); vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_newfixture");
       expect((await checkout()).headers.get("location")).toBe("/checkout/system?refused=1"); expect(sessions.size).toBe(1); // KW-A9: refusal page, was a bare 503
@@ -683,7 +687,7 @@ describe("KW-A8C abandoned checkout at today's price through the app route", () 
       return Response.json(session);
     });
     const checkout = () => checkoutPost(new Request(`${APP}/api/billing/checkout`, { method: "POST",
-      headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: "tier=system" }));
+      headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: `tier=system&start_now=${startNowWording().version}` }));
     const rows = async () => (await stack.sql("select id,session_id,retired_at from billing_intents where user_id=$1 order by created_at", [adult.id])).rows;
     try {
       vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
@@ -803,7 +807,7 @@ describe("KW-A8D membership expiry and renewal on real PostgreSQL", () => {
         return Response.json(found);
       });
       const checkout = () => checkoutPost(new Request(`${APP}/api/billing/checkout`, { method: "POST",
-        headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: "tier=stay-current" }));
+        headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: `tier=stay-current&start_now=${startNowWording().version}` }));
       const rows = async () => (await stack.sql("select id,session_id,retired_at from billing_intents where user_id=$1 and tier='stay-current' order by created_at", [adult.id])).rows;
       try {
         vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
@@ -863,7 +867,10 @@ describe("local account self-service commerce", () => {
     const token = await signIn(email); const adult = (await adultFor(token))!;
     const post = (route: string, body: string) => new Request(`${APP}${route}`, { method: "POST",
       headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body });
-    expect((await localCheckout(post("/api/billing/local", "action=start"))).headers.get("location")).toBe("/account");
+    expect((await localCheckout(post("/api/billing/local", "action=start"))).headers.get("location")).toBe("/checkout/system?refused=start");
+    // The tick must carry the version of the words shown now (Astra round 3).
+    expect((await localCheckout(post("/api/billing/local", "action=start&start_now=yes"))).headers.get("location")).toBe("/checkout/system?refused=changed");
+    expect((await localCheckout(post("/api/billing/local", `action=start&start_now=${startNowWording().version}`))).headers.get("location")).toBe("/account");
     const readIntent = async () => (await db.from("billing_intents").select("*").eq("user_id", adult.id).single()).data;
     const intent = await readIntent();
     expect(intent.session_id).toBe(madeUpSessionId(intent.id));
@@ -892,6 +899,25 @@ describe("local account self-service commerce", () => {
     await applyEvent(madeUpEvent("paid", intent)); // late success may never restore the refunded purchase
     expect((await adultFor(token))?.hasPaidPurchase).toBe(false);
     expect((await readIntent()).refunded).toBe(true);
+  });
+});
+
+describe("the stand-in's refund window is the account's (Astra round 3)", () => {
+  it("a 3 December 10:00 purchase can be refunded at 18:00 on 17 December and not on 18 December", async () => {
+    const { POST: localCheckout } = await import("../app/api/billing/local/route");
+    const token = await signIn(newEmail()); const adult = (await adultFor(token))!;
+    const post = (route: string, body: string) => new Request(`${APP}${route}`, { method: "POST",
+      headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body });
+    await localCheckout(post("/api/billing/local", `action=start&start_now=${startNowWording().version}`));
+    await localCheckout(post("/api/billing/local", "action=pay"));
+    const intent = (await db.from("billing_intents").select("*").eq("user_id", adult.id).single()).data;
+    await stack.sql("update billing_intents set paid_at = '2026-12-03T10:00:00Z' where id = $1", [intent.id]);
+    const ask = (at: string) => { clockAhead = Date.parse(at) - Date.now(); return fetch(`${stack.apiUrl}/local-billing/refund`, { method: "POST",
+      headers: { apikey: KEYS.service, "content-type": "application/json" }, body: JSON.stringify({ userId: adult.id, intentId: intent.id }) }); };
+    try {
+      expect((await ask("2026-12-18T00:00:00Z")).status).toBe(409); // 00:00 on 18 December: over
+      expect((await ask("2026-12-17T18:00:00Z")).status).toBe(200);
+    } finally { clockAhead = 0; }
   });
 });
 
