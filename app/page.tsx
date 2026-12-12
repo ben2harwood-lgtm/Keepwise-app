@@ -27,30 +27,27 @@ export const metadata: Metadata = {
 
 type Status = "now" | "planned" | "february";
 
-const doors = [
+const choices = [
   {
-    label: "Something has happened",
-    title: "A scam, a hacked account or a lost phone",
-    body: "Official numbers first, then the next steps, in order. Free, with no account.",
-    href: "/first-hour",
-    cta: "The first hour after a scam",
-    tone: "urgent",
-  },
-  {
-    label: "A new device",
+    label: "A first phone",
     title: "A first phone or a new tablet",
     body: offer.headline,
     href: "/start",
-    cta: "Answer the questions, free",
-    tone: "accent",
+    cta: "Start the first-phone plan",
   },
   {
-    label: "A worry about AI or scams",
-    title: "Cloned voices, fake texts, chatbots at homework time",
-    body: "Pick a family code word and a callback rule together, then print the card for the fridge and wallets.",
+    label: "An AI rule",
+    title: "A new app or AI tool at home",
+    body: "Agree the family's AI rule together, then print it for the fridge.",
+    href: "/family-pact",
+    cta: "Agree a family AI rule",
+  },
+  {
+    label: "Helping a relative",
+    title: "A call back plan for Gran or Grandad",
+    body: "Choose a code word and a call-back rule together, then print a card to keep by the phone.",
     href: "/code-word",
-    cta: "Make your family's card, free",
-    tone: "info",
+    cta: "Make the family card",
   },
 ] as const;
 
@@ -156,15 +153,39 @@ export default function HomePage() {
     <>
       <SiteHeader descriptor="For families" />
       <main className="kw-home">
-        {/* 1. Hero */}
-        <section className="kw-home-hero" aria-labelledby="kw-home-title">
+        {/* 1. First screen: what is changing, plus urgent help that is always visible */}
+        <section className="kw-home-hero kw-home-hero--short" aria-labelledby="kw-home-title">
           <div className="kw-home-hero__aurora" aria-hidden="true" />
+          <div className="container">
+            <p className="kw-home-label">{brand.name} for families</p>
+            <h1 id="kw-home-title" className="kw-home-title kw-home-title--wide">What&apos;s changing in your family?</h1>
+            <p className="kw-home-lede">Choose one. You will leave with something useful tonight, free and with no account.</p>
+            <div className="kw-home-doors kw-home-doors--choices">
+              {choices.map((c) => (
+                <Link key={c.label} href={c.href} prefetch={false} className="kw-home-door kw-home-door--accent">
+                  <span className="kw-home-door__label">{c.label}</span>
+                  <span className="kw-home-door__title">{c.title}</span>
+                  <span className="kw-home-door__body">{c.body}</span>
+                  <span className="kw-home-door__cta">{c.cta} <span aria-hidden="true">→</span></span>
+                </Link>
+              ))}
+            </div>
+            <Link href="/first-hour" prefetch={false} className="kw-home-urgent">
+              <span className="kw-home-urgent__label">Something has happened</span>
+              <span className="kw-home-urgent__text">A scam, a hacked account or a lost phone. Official numbers first, then the next steps in order. Free, no account.</span>
+              <span className="kw-home-urgent__cta">The first hour <span aria-hidden="true">→</span></span>
+            </Link>
+          </div>
+        </section>
+
+        {/* 1a. Why this matters, with the fictional example and the offer */}
+        <section className="kw-home-section kw-home-section--tight" aria-labelledby="kw-why-title">
           <div className="container kw-home-hero__grid">
             <div className="kw-home-hero__copy">
               <p className="kw-home-label">Family safety for the AI age</p>
-              <h1 id="kw-home-title" className="kw-home-title">
-                AI can now fake a voice, a face and a text <span>from your child.</span>
-              </h1>
+              <h2 id="kw-why-title" className="kw-home-h2">
+                AI can now fake a voice, a face and a text <span className="kw-home-muted">from your child.</span>
+              </h2>
               <p className="kw-home-lede">
                 Would everyone in your family know what to check, and who to call back? {brand.name} gives your
                 household one plan, from a child&apos;s first phone to a grandparent&apos;s landline.
@@ -178,23 +199,6 @@ export default function HomePage() {
 
         {/* 1b. Why now (fear-led, claims register only) */}
         <WhyNow />
-
-        {/* 2. Three ways in */}
-        <section className="kw-home-section kw-home-section--tight" aria-labelledby="kw-doors-title">
-          <div className="container">
-            <h2 id="kw-doors-title" className="kw-home-kicker">Start where you are</h2>
-            <div className="kw-home-doors">
-              {doors.map((d) => (
-                <Link key={d.label} href={d.href} prefetch={false} className={`kw-home-door kw-home-door--${d.tone}`}>
-                  <span className="kw-home-door__label">{d.label}</span>
-                  <span className="kw-home-door__title">{d.title}</span>
-                  <span className="kw-home-door__body">{d.body}</span>
-                  <span className="kw-home-door__cta">{d.cta} <span aria-hidden="true">→</span></span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* 2b. Seven signature moments */}
         <Moments served={(p) => served(p, sales)} />
