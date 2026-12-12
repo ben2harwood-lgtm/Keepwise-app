@@ -107,6 +107,11 @@ export const isActionKey = (value: unknown): value is string => {
 };
 /** The person an action key belongs to, if any. */
 export const keyPerson = (key: string): PersonId | null => (key.split(":")[1] as PersonId | undefined) ?? null;
+/** A phone replacement invalidates these checks for this person only. */
+export function deviceCheckPerson(key: string) {
+  const [kind, id] = key.split(":");
+  return ["phone", "tablet", "console", "app", "schooldev", "downtime", "bedtime"].includes(kind) ? id : undefined;
+}
 const isLink = (value: unknown) => value === "self" || value === "outside" || value === "unsure" || isPersonId(value);
 
 function readPerson(value: unknown): Person | null {
@@ -347,7 +352,14 @@ export function replacePhone(map: HouseholdMap, id: PersonId, phone: NewPhone, t
   if (!person) return map;
   const previous = old ?? person.devices.find(isMobile);
   const devices = previous ? person.devices.map(d => d === previous ? phone : d) : [...person.devices, phone];
-  return updatePerson(map, id, { devices: [...new Set(devices)], swapped: today });
+  let next = updatePerson(map, id, { devices: [...new Set(devices)], swapped: today });
+  // The plan can date older checks against swapped, but can't order two events on the same day.
+  for (const { key, day } of doneMarks(map)) {
+    if (day === today && deviceCheckPerson(key) === id) {
+      next = changeMark(next, key, ({ until, owner }) => ({ until, owner }));
+    }
+  }
+  return next;
 }
 
 export function toggleIn<T extends string>(items: readonly T[], item: T): T[] {

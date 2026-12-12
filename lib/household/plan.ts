@@ -9,7 +9,7 @@
 import type { ProgrammeId } from "../programmes/catalogue";
 import { getCorrections, type Correction } from "../trust/corrections";
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, isMobile, type AccountId } from "./catalogue";
-import { addDays, doneMarks, isActionKey, isViewer, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
+import { addDays, deviceCheckPerson, doneMarks, isActionKey, isViewer, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
 export type Pillar = "spot" | "setup" | "grow";
 export type AnswerField = "checksWith" | "recovery" | "account";
@@ -371,9 +371,8 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
     if (done) {
       const reviewOn = addDays(done.day, action.review);
       const fix = correctionFor(action, done.day);
-      const [kind, id] = action.key.split(":");
-      const swapped = ["phone", "tablet", "console", "app", "schooldev", "downtime", "bedtime"].includes(kind)
-        ? map.people.find(p => p.id === id)?.swapped : undefined;
+      const id = deviceCheckPerson(action.key);
+      const swapped = id && map.people.find(p => p.id === id)?.swapped;
       const newPhone = swapped && done.day < swapped ? swapped : undefined;
       const status: Status = done.v < action.v || fix || newPhone ? "updated" : reviewOn <= today ? "recheck" : "done";
       const why = { ...(note(fix) ?? withdrawn), ...(newPhone && { swapped: newPhone }) };

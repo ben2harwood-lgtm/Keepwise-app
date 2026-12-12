@@ -17,30 +17,51 @@ function save(map: HouseholdMap) {
 }
 
 describe("returning to a household", () => {
-  it("reopens only the changed child's device checks and preserves the other child's counts and every mark", () => {
+  const deviceChecks = ["phone:p3", "bedtime:p3", "tablet:p3", "console:p3", "schooldev:p3", "app:p3:roblox"];
+  function checkedFamily(day: string) {
     let map = addPerson(family(), "child", yesterday, "11-12");
     for (const id of ["p3", "p4"] as const) map = updatePerson(map, id, {
       devices: ["iphone", "ipad", "switch", "school-device"], apps: ["roblox", "banking"], ai: ["chatgpt"],
     });
-    for (const a of allActions(map)) map = markDone(map, a.key, a.v, yesterday);
-    map = setOwner(map, "phone:p3", "p2", yesterday);
+    for (const a of allActions(map)) map = markDone(map, a.key, a.v, day);
+    return setOwner(map, "phone:p3", "p2", day);
+  }
+
+  it("reopens only the changed child's device checks and preserves the other child's counts and every mark", () => {
+    const map = checkedFamily(yesterday);
     const before = buildPlan(map, today);
     const changed = save(replacePhone(map, "p3", "android-phone", today));
     expect(changed.people[2]).toEqual({ ...map.people[2], devices: ["android-phone", "ipad", "switch", "school-device"], swapped: today });
     expect(changed.marks).toEqual(map.marks);
     expect(changed.log).toEqual(map.log);
     const after = buildPlan(changed, today);
-    const checks = ["phone:p3", "bedtime:p3", "tablet:p3", "console:p3", "schooldev:p3", "app:p3:roblox"];
     expect(after.total).toBe(before.total);
-    expect(after.done).toBe(before.done - checks.length);
-    expect(after.actions.filter(a => a.status === "updated").map(a => a.key)).toEqual(checks);
+    expect(after.done).toBe(before.done - deviceChecks.length);
+    expect(after.actions.filter(a => a.status === "updated").map(a => a.key)).toEqual(deviceChecks);
     for (const a of after.actions) {
-      if (checks.includes(a.key)) expect(a).toMatchObject({ swapped: today, doneOn: yesterday });
+      if (deviceChecks.includes(a.key)) expect(a).toMatchObject({ swapped: today, doneOn: yesterday });
       else expect(a).toEqual(before.actions.find(b => b.key === a.key));
     }
     expect(after.actions.find(a => a.key === "phone:p3")?.owner).toBe("p2");
     const checked = markDone(changed, "phone:p3", 1, today);
     expect(buildPlan(checked, today).done).toBe(after.done + 1);
+  });
+
+  it("reopens same-day device checks only for the child whose phone changed, until checked again", () => {
+    const map = checkedFamily(today);
+    const before = buildPlan(map, today);
+    expect(before.done).toBe(before.total);
+    let changed = save(replacePhone(map, "p3", "iphone", today));
+    expect(changed.people[2].swapped).toBe(today);
+    const after = buildPlan(changed, today);
+    expect(after.actions.filter(a => a.status === "open").map(a => a.key)).toEqual(deviceChecks);
+    expect(after.done).toBe(before.done - deviceChecks.length);
+    expect(changed.marks["phone:p3"]).toBe("@p2");
+    for (const a of after.actions) {
+      if (deviceChecks.includes(a.key)) changed = markDone(changed, a.key, a.v, today);
+      else expect(changed.marks[a.key]).toBe(map.marks[a.key]);
+    }
+    expect(buildPlan(save(changed), today).done).toBe(before.done);
   });
 
   it("handles same-model replacements, two phones, and checks made on or after the swap", () => {
@@ -66,6 +87,11 @@ describe("returning to a household", () => {
     for (const a of checks) map = markDone(map, a.key, 1, yesterday);
     const after = buildPlan(replacePhone(map, "p3", "iphone", today), today, checks);
     expect(after.actions.map(a => a.status)).toEqual(["updated", "updated", "done"]);
+    for (const a of checks) map = markDone(map, a.key, 1, today);
+    const swapped = replacePhone(map, "p3", "iphone", today);
+    expect(buildPlan(swapped, today, checks).actions.map(a => a.status)).toEqual(["open", "open", "done"]);
+    const checked = markDone(swapped, "downtime:p3", 1, today);
+    expect(buildPlan(checked, today, checks).actions.map(a => a.status)).toEqual(["done", "open", "done"]);
   });
 
   it("offers one bedtime check per child or teenager with a smartphone", () => {
