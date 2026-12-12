@@ -14,7 +14,7 @@ import {
 } from "./FirstPhoneWalkthrough";
 import { formatDay, type FactSet, type FirstPhonePlan as Plan } from "../lib/first-phone/assemble";
 import type { Step } from "../lib/first-phone/facts";
-import { taskKey, todayLocal, type Progress } from "../lib/first-phone/progress";
+import { progressFor, taskKey, todayLocal, type ChildNumber, type PhonePlans, type Progress } from "../lib/first-phone/progress";
 
 /**
  * The printable pack (KW-A4). Built in this browser from the saved answers and ticks. It reads them and
@@ -69,6 +69,7 @@ function Box({ on }: { on: boolean }) {
 export function FirstPhonePackView({
   plan,
   progress,
+  child = 1,
   signpost,
   unticked = [],
   onAgreementTick,
@@ -76,6 +77,7 @@ export function FirstPhonePackView({
 }: {
   plan: Plan<Step>;
   progress: Progress;
+  child?: ChildNumber;
   signpost: string;
   unticked?: string[];
   onAgreementTick?: (line: string, checked: boolean) => void;
@@ -121,7 +123,7 @@ export function FirstPhonePackView({
       </div>
 
       <section className="pack-section" data-pack-section="checklist">
-        <h2 className="fp-heading">Your first-phone checklist</h2>
+        <h2 className="fp-heading">Your first-phone checklist for Child {child}</h2>
         <p className="fp-summary">{plan.summary}</p>
         <PairingNote pairing={plan.pairing} maker={makerOf(plan)} />
         <ol className="pack-checklist">
@@ -185,13 +187,18 @@ export function FirstPhonePackView({
 
 export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; signpost: string }) {
   const [plan, setPlan] = useState<Plan<Step> | null>(null);
-  const [progress, setProgress] = useState<Progress | null>(null);
+  const [plans, setPlans] = useState<PhonePlans | null>(null);
   const [unticked, setUnticked] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setPlan(readSavedPlan(facts, todayLocal()));
-    setProgress(readSavedProgress());
+    const current = readSavedPlan(facts, todayLocal());
+    setPlan(current);
+    try {
+      setPlans(current && readSavedProgress(facts, current.choices.childPhone).plans);
+    } catch {
+      setPlans(null);
+    }
     setReady(true);
   }, [facts]);
 
@@ -202,12 +209,14 @@ export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; sign
       </p>
     );
   }
-  if (!plan || !progress) return <NoAnswersYet />;
+  if (!plan) return <NoAnswersYet />;
+  if (!plans) return <p role="alert">We couldn’t read your saved ticks. Your progress is unchanged.</p>;
 
   return (
     <FirstPhonePackView
       plan={plan}
-      progress={progress}
+      child={plans.child}
+      progress={progressFor(plans, plan.choices.childPhone)}
       signpost={signpost}
       unticked={unticked}
       onAgreementTick={(line, checked) =>
