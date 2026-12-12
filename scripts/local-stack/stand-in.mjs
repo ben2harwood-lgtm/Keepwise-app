@@ -21,7 +21,7 @@ const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_e
 const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "notice_choices"];
 const FUNCTIONS = ["kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kws_set_access_days", "kws_lapsed_signins", "kws_erase_signin", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households",
   // Team 12 notices (supabase/migrations/kwn_notices.sql).
-  "kwn_set_choices", "kwn_unsubscribe", "kwn_due_renewals", "kwn_due_cooling_off", "kwn_due_optin", "kwn_claim", "kwn_finish",
+  "kwn_set_choices", "kwn_unsubscribe", "kwn_due_renewals", "kwn_due_cooling_off", "kwn_due_optin", "kwn_claim", "kwn_finish", "kwn_due_confirmations", "kwn_waiting_confirmation", "kwn_confirmation_saved", "kwn_purchase_copy", "kwn_delivery_event",
   // Team 4 sync (supabase/migrations/kwsync_household.sql).
   "kwsync_create", "kwsync_state", "kwsync_recovery", "kwsync_recover", "kwsync_put", "kwsync_invite", "kwsync_cancel_invites",
   "kwsync_join", "kwsync_approve", "kwsync_decline", "kwsync_rotate", "kwsync_leave"];

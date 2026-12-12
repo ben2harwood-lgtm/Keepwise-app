@@ -23,7 +23,8 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 16. `supabase/migrations/kws_inactive_retention.sql` (retention: last sign-in rule, never while household cover is open)
 17. `supabase/migrations/kws_retention_cover.sql` (retention: household cover remembered for 24 months; erasure locks sign-ins and co-members). Must be applied before `/api/sync` is ever served. Household sharing stays switched off until the holds in `SUBSCRIPTIONS.md` ("Household sharing holds") are cleared.
 18. `supabase/migrations/kws_start_now.sql` (the buyer's tick to start straight away, recorded with each checkout; apply before the code that calls `kws_note_start_now`)
-19. `supabase/migrations/kws_retention_followup.sql` (retention: legacy one-off cover ends with `MEMBERSHIP_ACCESS_DAYS`, which each real retention run writes; abandoned sign-ups are deleted 24 months on)
+19. `supabase/migrations/kwn_confirmation.sql` (purchase confirmation email and delivery events; a membership opens only once its confirmation is delivered or saved, so apply before the code that calls `kwn_due_confirmations`, and with the sender on before the sale)
+20. `supabase/migrations/kws_retention_followup.sql` (retention: legacy one-off cover ends with `MEMBERSHIP_ACCESS_DAYS`, which each real retention run writes; abandoned sign-ups are deleted 24 months on)
 
 - Files 2 to 6 cannot be run twice; a second run stops with an error and changes nothing.
 - Files 3 to 5 name the hosted service's roles `anon`, `authenticated` and `service_role`. They exist on the hosted service.

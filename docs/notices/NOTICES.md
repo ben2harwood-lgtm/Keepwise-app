@@ -1,23 +1,27 @@
 # KeepWise notices and email (Team 12)
 
 What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, routes under `app/api/notices/**`,
-`app/api/ops/notices`, pages `/library/emails` and `/emails/unsubscribe`, tables in `supabase/migrations/kwn_notices.sql`.
+`app/api/ops/notices`, pages `/library/emails` and `/emails/unsubscribe`, tables in `supabase/migrations/kwn_notices.sql` and `kwn_confirmation.sql`.
 
 ## What we send
 
 | Email | Who gets it | Can they turn it off? | Why |
 | --- | --- | --- | --- |
 | Sign-in code | Anyone signing in | No (they asked for it) | Sent by the sign-in provider from its own template (`sign-in-email.html` here) |
-| Renewal reminder, early | Yearly members, from 30 days before renewal | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
-| Renewal reminder, second | Yearly members, from 7 days before renewal | No, while the membership renews | DMCC Act 2024 s259 |
+| Purchase confirmation | Every buyer, straight after the first payment (the webhook asks for it; a 15-minute run retries; it stays due until sent, even after a refund) | No | CCR 2013 reg 16: what the membership is (terms s2), prices, the request to start straight away in the words the buyer ticked, the 14-day cancellation period with its last day, how to cancel, the model cancellation form, limits and complaints. The membership opens only once it has been sent, or the buyer has saved the copy the library shows while it waits (reg 16(4)(b)). Without it the cancellation period can run for up to 12 months |
+| Renewal reminder, early | Yearly members, on the UK day 30 days before renewal (or the next run); the emails say "about 30 days" | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
+| Renewal reminder, second | Yearly members, on the UK day 7 days before renewal (or the next run) | No, while the membership renews | DMCC Act 2024 s259 |
 | Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, at most once in about six months (175 days) | No, while the membership renews | DMCC Act 2024 s259 (at least every six months) |
-| Renewal cooling-off notice | Anyone whose renewal payment was just recorded (within 3 days) | No | DMCC Act 2024 s266, a separate notice on the first day of the cooling-off period |
+| Renewal cooling-off notice | Anyone whose membership has just renewed, from the renewal date (paid yet or not) until the notice is sent; never once the renewal is refunded or the membership has ended | No | DMCC Act 2024 s266 for yearly contracts made from 1 Jan 2027 (a separate notice on the first day of the cooling-off period); our own promise for earlier contracts and monthly renewals, and the email says so |
 | Family check-in reminder | Members who ticked it, once a quarter | Yes: `/library/emails` or the link in each email (RFC 8058 one-click) | Opt-in |
 | Weekly scam radar | Members who ticked it, once a week, only when that week's issue exists | Yes, as above | Opt-in |
 
 Rules: no marketing; no household content in any email (the plan stays on the family's device); no tracking
 pixels or tracked links; statutory facts (date, price, how often, how to cancel) come first and stand out.
-The subscription rules apply to contracts made on or after 1 January 2027 (DBT draft guidance). The windows
+The subscription rules apply to contracts made on or after 1 January 2027 (DBT draft guidance). For a
+membership bought before then (December 2026 founders) the renewal reminders and the 14 days after a renewal
+are our own promise (terms s6), and their emails say so instead of "the law requires it"
+(`underDmcc` in `lib/notices/templates.ts`, contract date from `kwn_contract_made`). The windows
 (30 and 7 days, six months) must match the key pre-contract information: Team 2 states them in
 `lib/offer.ts` and terms section 5 when this sender is switched on.
 
@@ -29,15 +33,29 @@ Members whose renewal is cancelled, ended, past due or incomplete get no reminde
 `POST /api/ops/notices` with `Authorization: Bearer $NOTICES_JOB_SECRET` and `{"mode":"dry-run"}` (counts only)
 or `{"mode":"send"}`. Once a day is enough. Statutory notices go first; a run sends at most 90 emails (Resend's
 free plan allows 100 a day). Every send is claimed in `notice_sends` before the provider is called and the
-ledger id is the provider's `Idempotency-Key`, so a notice never goes twice. Retries, up to 5 attempts in all:
+ledger id is the provider's `Idempotency-Key`, so a notice never goes twice. Opt-in emails get up to 5 attempts:
 a send the provider refused (`failed`, any 4xx) is retried by any later run. A send whose outcome is unknown (no
 answer, timeout, 5xx, or a run that crashed and left a claim older than 15 minutes) is retried only within 23
 hours of the first attempt, inside Resend's 24-hour idempotency window, so a retry of an email that did go is
 dropped by Resend. After that the row stays `unknown` or `claimed` for a person to check in the ledger, rather
-than risk a second copy. A refused key or a rate limit stops the run.
+than risk a second copy. Every notice the law requires (purchase confirmation, renewal reminders, renewal
+notice `cooling_off`) is the exception: no attempt cap, and past the 23 hours it is retried under a new key, so a
+timeout one day is retried by the next daily run, well before the renewal. A second copy does no harm; a missing
+one does. The purchase confirmation and renewal notice give a deadline counted from the day they arrive, so every
+try works its words out afresh (new key), and none starts in the last 10 minutes of a UK day. A renewal notice
+stays due from the renewal date until it is sent; a late one states the later cancellation deadline. A refused
+key or a rate limit stops the run.
 
 No email address is stored by the notices tables: the job reads `users.email` at send time. Erasure deletes
 the `users` row and both tables cascade.
+
+## Deadlines that must not slip
+
+- **Before the sale opens:** the sender must be on, because every purchase needs its confirmation email at once.
+  `confirmationsOn()` in `lib/notices/after-payment.ts` is the check Team 2's ready gate can use.
+- **Before 10 Nov 2027:** the daily run must be scheduled and rehearsed (dry run, then a test-mode purchase with
+  a shortened window). A founder who paid on 11 Dec 2026 renews on 11 Dec 2027, so the 30-day reminder is due
+  from 11 Nov 2027 and the 7-day one from 4 Dec 2027.
 
 ## Switching it on (Ben's steps, all free)
 
@@ -49,11 +67,22 @@ the `users` row and both tables cascade.
    - `NOTICES_SENDER=resend`
    - `NOTICES_FROM=KeepWise <hello@keepwise.uk>` and `NOTICES_REPLY_TO=hello@keepwise.uk`
    - `RESEND_API_KEY` (secret)
+   - `RESEND_WEBHOOK_SECRET` (secret, `whsec_...`): in Resend, add a webhook to
+     `https://keepwise.uk/api/notices/events` for the events `email.delivered` and `email.bounced`, and copy
+     its signing secret here. Required: without it the sender stays off, because a notice counts as given
+     only when Resend reports it delivered. Delivery opens a new member's library (with the purchase
+     confirmation) and starts their 14 days to cancel; a bounce sends the notice again; an email accepted
+     but not reported delivered within 24 hours is sent again.
    - `NOTICES_TOKEN_SECRET` (secret, 32+ random characters; signs the unsubscribe links. Changing it breaks
      links already sent)
    - `NOTICES_JOB_SECRET` (secret, 32+ random characters)
 4. Schedule a daily `POST /api/ops/notices` (Cloudflare Cron Trigger, free) at about 08:00 UK. Run
-   `{"mode":"dry-run"}` once first and read the counts.
+   `{"mode":"dry-run"}` once first and read the counts. Also schedule `{"mode":"send","only":"confirmations"}`
+   every 15 minutes: it retries any purchase confirmation the webhook's quick send missed (waiting 5 minutes,
+   then longer, up to 6 hours, between tries, and never giving up). `due.purchase_confirmation` in the daily
+   run's answer counts confirmations not yet sent; above zero for a day means look at the sender. Once the sender
+   works again, the next run sends them; nothing needs resetting. Buyers can always download their confirmation
+   (the waiting screen, `/library/emails`, or the refunded view of `/library`).
 5. Sign-in emails: in the sign-in provider's settings, set custom SMTP to `smtp.resend.com`, port 465, user
    `resend`, password the API key, sender `hello@keepwise.uk`, and paste `sign-in-email.html` into both the
    "Magic link" and "Confirm sign up" templates (its link format is the one `/auth/callback` needs; see
