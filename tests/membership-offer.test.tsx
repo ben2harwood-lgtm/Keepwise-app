@@ -237,6 +237,23 @@ describe("KW-A8B checkout page", () => {
     // DMCC key information, together and before payment (s256, Sch 23).
     expect(html).toContain("data-key-info");
     for (const line of (await import("../lib/checkout")).foundingKeyInfo()) expect(t).toContain(line);
+    // The express request to start straight away (CCR 2013 reg 36): a required, unticked box inside the form.
+    const { startNowWording, START_NOW_DECEMBER, START_NOW_JANUARY } = await import("../lib/checkout");
+    const shown = startNowWording();
+    const form = html.split('action="/api/billing/checkout"')[1].split("</form>")[0];
+    // The box posts the version of the words it shows, so the server records what the buyer actually read.
+    expect(form).toMatch(new RegExp(`<input type="checkbox" name="start_now" required=""[^>]* value="${shown.version.replace(".", "\\.")}"/>`));
+    expect(form).not.toContain("checked");
+    expect(text(form)).toContain(shown.label);
+    // December: the request to start (CCR reg 36) and the digital-content acknowledgement (reg 37), with our promise.
+    expect(START_NOW_DECEMBER.label).toMatch(/start my membership straight away/);
+    expect(START_NOW_DECEMBER.label).toMatch(/right to cancel does not apply to that digital content/);
+    expect(START_NOW_DECEMBER.label).toMatch(/I get the whole payment back/);
+    // January (SI 2026/1275 reg 7): a mixed service-and-content membership keeps the right, so nothing is waived.
+    expect(START_NOW_JANUARY.label).toMatch(/start my membership straight away/);
+    expect(START_NOW_JANUARY.label).not.toMatch(/does not apply/);
+    expect(START_NOW_JANUARY.label).toMatch(/I keep my legal right to cancel within those 14 days/);
+    expect(START_NOW_JANUARY.label).toMatch(/I get the whole payment back/);
   });
   it("signed-out adult goes through sign-in with the checkout return path", async () => {
     configure("test"); vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "absent", user: null });
@@ -246,27 +263,41 @@ describe("KW-A8B checkout page", () => {
   });
 });
 
-describe("founding key information", () => {
-  it("states first-year and renewal prices with monthly equivalents, reminder timing, cancel and cooling-off", async () => {
-    const { foundingKeyInfo, RENEWAL_REMINDER_DAYS } = await import("../lib/checkout");
-    const early = foundingKeyInfo(new Date("2026-12-18T10:00:00Z")).join(" ");
-    expect(early).toContain("£79 for your first year (about £6.58 a month)");
-    expect(early).toContain("at £99 (about £8.25 a month) unless you cancel");
-    expect(early).toContain(`at least ${RENEWAL_REMINDER_DAYS} days before each renewal`);
-    expect(early).toContain("in one step, from your account page");
-    expect(early).toContain("After each yearly renewal you also have 14 days to cancel");
-    expect(early).toContain("ends on 1 January 2027");
-    expect(foundingKeyInfo(new Date("2027-02-01T10:00:00Z")).join(" ")).not.toContain("refund window starts today");
+describe("founding key information (Ben, 11 Dec: charge on the day access starts)", () => {
+  it("shows the whole bargain: today's total, start today, first renewal date and price, reminders, cancel, refunds, household", async () => {
+    const { foundingKeyInfo, RENEWAL_REMINDER_LINE } = await import("../lib/checkout");
+    const december = foundingKeyInfo(new Date("2026-12-18T10:00:00Z")).join(" ");
+    expect(december).toContain("you pay £79 for your first year (about £6.58 a month)");
+    expect(december).toContain("Starts: today.");
+    expect(december).toContain("First renewal: 18 December 2027 if you pay before midnight tonight (UK time), and a day later if you pay after it: always 365 days after the day you pay, at £99 (about £8.25 a month)");
+    expect(december).toContain("renews automatically every year");
+    expect(december).toContain(RENEWAL_REMINDER_LINE);
+    expect(RENEWAL_REMINDER_LINE).toContain("about 30 days and again about 7 days before each yearly renewal");
+    expect(december).toContain("in one step, from your account page");
+    expect(december).toContain("by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back");
+    expect(december).toContain("We promise the same after every yearly renewal.");
+    // Astra, PR 78: a December contract has no statutory renewal right (DMCC rules start 1 Jan 2027), so none is claimed.
+    expect(december).not.toMatch(/legal right to cancel/);
+    expect(december).toContain("If we ever change the renewal price, we tell you before your next renewal");
+    expect(december).not.toContain("at that price");
+    expect(december).toContain("on top of your rights under UK consumer law");
+    expect(december).toContain("Each adult keeps their own sign-in private");
+    expect(december).not.toMatch(/January 2027|opens on|refund window starts today/);
+    // After the DMCC subscription rules start (1 Jan 2027): the same bargain, dated from that day.
+    const february = foundingKeyInfo(new Date("2027-02-01T10:00:00Z")).join(" ");
+    expect(february).toContain("First renewal: 1 February 2028 if you pay before midnight tonight");
+    expect(february).toContain("Starts: today.");
+    // A contract from 1 January 2027 has the statutory renewal right: stated (DMCC Sch 23), with our promise kept.
+    const { RENEWAL_COOLING_OFF_LINE } = await import("../lib/checkout");
+    expect(february).toContain(RENEWAL_COOLING_OFF_LINE);
+    expect(foundingKeyInfo(new Date("2027-01-01T00:30:00Z")).join(" ")).toContain(RENEWAL_COOLING_OFF_LINE);
+    expect(foundingKeyInfo(new Date("2026-12-31T23:30:00Z")).join(" ")).not.toContain(RENEWAL_COOLING_OFF_LINE);
+    expect(RENEWAL_COOLING_OFF_LINE).toContain("our promise above means you get the whole renewal payment back");
   });
-});
-
-describe("founding refund timing line (Ben, 6 Dec)", () => {
-  it("tells early buyers their refund window closes before access opens, and says nothing once it does not", async () => {
-    const { refundTimingLine } = await import("../lib/pricing");
-    expect(refundTimingLine(new Date("2026-12-18T10:00:00Z"))).toBe(
-      "Your 14-day refund window starts today, when you pay, and ends on 1 January 2027. That is before your membership opens on 18 January 2027.");
-    expect(refundTimingLine(new Date("2027-01-03T23:59:00Z"))).toContain("ends on 17 January 2027");
-    expect(refundTimingLine(new Date("2027-01-04T00:00:00Z"))).toBeNull();
-    expect(refundTimingLine(new Date("2027-03-01T00:00:00Z"))).toBeNull();
+  it("no page or term promises a later start than the payment day", async () => {
+    const { readFileSync } = await import("node:fs");
+    for (const file of ["lib/checkout.ts", "lib/offer.ts", "lib/pricing.ts", "app/terms/page.tsx", "docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"]) {
+      expect(readFileSync(file, "utf8"), file).not.toMatch(/18 January 2027|4 January 2027|FOUNDING_ACCESS_START|if that is later/);
+    }
   });
 });

@@ -27,6 +27,8 @@ type Fixture = {
   noRefundedGate?: boolean;
   embeddedPayment?: boolean;
   changeSessionBeforeSubmit?: boolean;
+  subscription?: boolean;
+  noSummary?: boolean;
 };
 
 type PaymentLocator = {
@@ -47,6 +49,7 @@ function setup(options: Fixture = {}) {
   let url = "";
   let paid = false;
   let refunded = false;
+  let startNowTicked = false;
   const waiters: Array<{ valid: (value: URL) => boolean; finish: () => void }> = [];
   function navigate(to: string) {
     url = to;
@@ -105,11 +108,12 @@ function setup(options: Fixture = {}) {
       return paymentForm(true);
     },
     getByLabel: topLevelForm.getByLabel,
-    locator: (selector: string) => selector.startsWith("[name=") ? topLevelForm.locator(selector) : ({
+    locator: (selector: string) => selector.startsWith("[name=") ? topLevelForm.locator(selector)
+      : selector === "[data-start-now]" ? { check: async () => { startNowTicked = true; } } as never : ({
       fill: vi.fn(),
       check: vi.fn(),
       selectOption: vi.fn(),
-      innerText: async () => "Test mode. No real money is taken.",
+      innerText: async () => `Test mode. No real money is taken.${options.subscription && !options.noSummary ? " It renews automatically at £99 a year, 365 days after the day you pay (UK time), unless you cancel." : ""}`,
       isVisible: async () => selector === "[data-refund-help]" && refunded && !options.noRefundedLibrary,
       count: async () => selector === "[data-member-home]" && url.startsWith(library) &&
         ((paid && !refunded) || (!paid && options.noInitialLock)) ? 1 : 0,
@@ -125,7 +129,11 @@ function setup(options: Fixture = {}) {
         (refunded ? !options.noRefundedReceipt : !options.noPaidReceipt)),
       click: async () => {
         if (name === "Email me a sign-in link") navigate(`${signIn}&sent=1`);
-        else if (name === "Continue to test checkout") navigate(stripePage);
+        else if (name === "Continue to test checkout") {
+          // As the browser does: the required start-now box blocks the form until it is ticked.
+          if (!startNowTicked) throw Error("start-now box not ticked");
+          navigate(stripePage);
+        }
         else throw Error("unexpected fixture click");
       },
     }),
@@ -144,8 +152,18 @@ function setup(options: Fixture = {}) {
     if (url.origin !== "https://api.stripe.com") throw Error("unexpected fixture network target");
     if (url.pathname === `/v1/checkout/sessions/${session}`) {
       return Response.json({ id: session, object: "checkout.session", livemode: false, status: paid ? "complete" : "open",
-        payment_status: paid && !options.noPaidSession ? "paid" : "unpaid", payment_intent: paid ? payment : null,
+        payment_status: paid && !options.noPaidSession ? "paid" : "unpaid",
+        ...(options.subscription ? { mode: "subscription", payment_intent: null, subscription: paid ? "sub_Fixture" : null, invoice: paid ? "in_Fixture" : null }
+          : { mode: "payment", payment_intent: paid ? payment : null }),
         amount_total: 7900, currency: "gbp", client_reference_id: intent });
+    }
+    // A founding subscription is paid through its first invoice (Astra round 3: no session-level payment_intent).
+    if (options.subscription && url.pathname === "/v1/subscriptions/sub_Fixture") {
+      // After the webhook moved the renewal date, the latest invoice is a £0 update one (Codex, PR 78).
+      return Response.json({ id: "sub_Fixture", object: "subscription", livemode: false, latest_invoice: "in_Adjustment" });
+    }
+    if (options.subscription && url.pathname === "/v1/invoice_payments" && url.searchParams.get("invoice") === "in_Fixture") {
+      return Response.json({ object: "list", data: [{ object: "invoice_payment", status: "paid", payment: { type: "payment_intent", payment_intent: payment } }] });
     }
     if (url.pathname === "/v1/refunds" && optionsInit?.method === "POST") refunded = true;
     else if (url.pathname !== "/v1/refunds/re_Fixture") throw Error("unexpected fixture request");
@@ -192,6 +210,20 @@ describe("hosted runner payment evidence", () => {
     expect(log).toHaveBeenCalledWith("Summary: 4 pass, 0 fail, 1 skip");
   });
 
+  it("proves a founding subscription checkout through its first invoice's payment", async () => {
+    const { fetcher, log } = setup({ subscription: true });
+    await runRehearsal();
+    expect(fetcher.mock.calls.some(([target]) => String(target).includes("/v1/invoice_payments?invoice=in_Fixture"))).toBe(true);
+    const refund = fetcher.mock.calls.find(([, request]) => request?.method === "POST")!;
+    expect(String(refund[1]?.body)).toBe(`payment_intent=${"pi_Fixture"}`);
+    expect(log).toHaveBeenCalledWith("Summary: 4 pass, 0 fail, 1 skip");
+  });
+  it("does not pay a founding subscription when Stripe's page lacks the renewal summary (Astra round 4)", async () => {
+    const { submit, log } = setup({ subscription: true, noSummary: true });
+    await runRehearsal();
+    expect(submit).not.toHaveBeenCalled();
+    expect(log).toHaveBeenCalledWith(expect.stringContaining("Stripe's page did not show the renewal summary"));
+  });
   it("refuses to submit the embedded form if the checkout session changes", async () => {
     const { log, submit } = setup({ embeddedPayment: true, changeSessionBeforeSubmit: true });
     await runRehearsal();

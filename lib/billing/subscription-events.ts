@@ -15,14 +15,13 @@ import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { offer } from "../pricing";
 import type { CheckoutIntent } from "../checkout";
-import { foundingAccessStart, FIRST_YEAR_DAYS } from "./subscription";
+import { foundingAccessStart, foundingFirstRenewal } from "./subscription";
 import { type StripeConfig, stripeRequest, object, providerId, modeObject, refundModeMatches, timestamp, list } from "./fulfilment";
 
 export const SUBSCRIPTION_EVENT_TYPES = ["invoice.paid", "invoice.payment_failed",
   "customer.subscription.updated", "customer.subscription.deleted"] as const;
 const REFUND_EVENT_TYPES = ["charge.refunded", "refund.created", "refund.updated"];
 const STATUSES = ["incomplete", "incomplete_expired", "trialing", "active", "past_due", "canceled", "unpaid", "paused"];
-const DAY_MS = 86_400_000;
 
 export type Plan = "founding" | "standard-year" | "standard-month";
 interface Base { version: 1; id: string; occurredAt: string; subscription: string }
@@ -125,10 +124,10 @@ async function paidProjection(eventId: string, occurredAt: string, invoice: Reco
 
   let periodEnd: string;
   if (bound.plan === "founding" && !renewal) {
-    // Founding's first year runs 365 days from when access opens (18 Jan 2027, or payment if later);
+    // Founding's first year runs 365 UK days from when access opens (the payment, since 11 Dec 2026; foundingFirstRenewal);
     // the checkout step moves the first renewal there with trial_end, so the first invoice's own
     // period is not the paid period.
-    periodEnd = new Date(Date.parse(bound.access_starts) + FIRST_YEAR_DAYS * DAY_MS).toISOString();
+    periodEnd = foundingFirstRenewal(new Date(bound.access_starts)).toISOString();
   } else {
     const lines = list(invoice.lines).filter((line) => object(line.parent ?? {}).type === "subscription_item_details");
     if (lines.length !== 1) throw new Error("stripe_invoice_lines");
@@ -183,6 +182,93 @@ export async function subscriptionRefundProjection(event: Record<string, unknown
     occurredAt: timestamp(Math.max(...refunds.map((r) => Number(r.created)))), subscription, invoice: invoiceId, paymentId };
 }
 
+/**
+ * A refund always ends the membership (terms s6), however it was made: the account's "Refund this payment" ends the
+ * subscription first (lib/billing/membership-account.ts refundAndEnd), and a refund made another way (in Stripe's
+ * dashboard, or the hosted rehearsal's direct refund) is caught here, after it is recorded, so no renewal can be
+ * charged to a household whose access the refund closed (Astra, PR 78 round 5). A renewal collected in the moment
+ * before the subscription ended is refunded too (refundPaymentsAfterRefund, Astra round 6). Safe to repeat: an ended
+ * subscription is left alone, and the follow-on refunds use the account's own idempotency keys.
+ */
+export async function endRefundedSubscription(refund: InvoiceRefunded, config: StripeConfig, fetcher: typeof fetch = fetch): Promise<void> {
+  await endSubscription(providerId(refund.subscription, "sub"), refund.paymentId, config, fetcher);
+  await refundPaymentsAfterRefund(refund.subscription, config, fetcher);
+}
+
+async function endSubscription(id: string, refundedPayment: string, config: StripeConfig, fetcher: typeof fetch): Promise<void> {
+  const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${id}`, undefined, undefined, fetcher), "subscription", config);
+  if (sub.id !== id) throw new Error("stripe_subscription");
+  if (sub.status === "canceled" || sub.status === "incomplete_expired") return;
+  const query = new URLSearchParams({ "cancellation_details[comment]": `kws-refund:${refundedPayment}` });
+  const ended = modeObject(await stripeRequest(config, `/v1/subscriptions/${id}?${query}`, undefined, undefined, fetcher, "DELETE"),
+    "subscription", config);
+  if (ended.id !== id || ended.status !== "canceled") throw new Error("stripe_subscription");
+}
+
+interface SubscriptionCharge { paymentId: string; amount: number; created: number; refunded: number; full: boolean }
+
+/** Every captured payment on a subscription's paid invoices, from Stripe's own record. */
+async function subscriptionCharges(id: string, config: StripeConfig, fetcher: typeof fetch): Promise<SubscriptionCharge[]> {
+  const query = new URLSearchParams({ subscription: id, status: "paid", limit: "100", "expand[]": "data.payments" });
+  const invoices = list(await stripeRequest(config, `/v1/invoices?${query}`, undefined, undefined, fetcher));
+  const charges: SubscriptionCharge[] = [];
+  for (const invoice of invoices) {
+    if (invoice.object !== "invoice" || invoice.livemode !== (config.mode === "live")) throw new Error("stripe_invoice");
+    if (invoiceSubscription(invoice) !== id) throw new Error("stripe_invoice");
+    if (invoice.amount_paid === 0) continue;
+    const paid = list(invoice.payments).filter((p) => p.status === "paid");
+    if (paid.length !== 1 || object(paid[0].payment).type !== "payment_intent") throw new Error("stripe_invoice_payments");
+    const paymentId = providerId(object(paid[0].payment).payment_intent, "pi");
+    const payment = modeObject(await stripeRequest(config, `/v1/payment_intents/${paymentId}`, undefined, undefined, fetcher), "payment_intent", config);
+    const chargeId = providerId(typeof payment.latest_charge === "string" ? payment.latest_charge : object(payment.latest_charge).id, "ch");
+    const charge = modeObject(await stripeRequest(config, `/v1/charges/${chargeId}`, undefined, undefined, fetcher), "charge", config);
+    if (payment.id !== paymentId || charge.id !== chargeId || charge.payment_intent !== paymentId || charge.currency !== "gbp" ||
+        charge.status !== "succeeded" || typeof charge.amount !== "number" || typeof charge.amount_refunded !== "number" ||
+        typeof charge.created !== "number") throw new Error("stripe_charge");
+    charges.push({ paymentId, amount: charge.amount, created: charge.created, refunded: charge.amount_refunded,
+      full: charge.refunded === true && charge.amount_refunded === charge.amount });
+  }
+  return charges;
+}
+
+/**
+ * A refund ends the membership, so a payment taken on the same subscription after a refunded one buys nothing: the
+ * household's access closed with the refund (kws_access_window). That happens when a renewal is collected between a
+ * refund made outside the account and endRefundedSubscription. Each such payment is refunded in full, with the same
+ * request and idempotency key as the account's own refund, so a repeat or an earlier account refund is never doubled.
+ * Reads Stripe's own record, so the answer is the same whichever webhook arrives first: it runs after a refund is
+ * recorded and after a renewal is recorded (Astra, PR 78 round 6). Returns the earliest fully refunded payment, or null.
+ * A partly refunded later payment is held (503) for a person to look at.
+ */
+export async function refundPaymentsAfterRefund(subscription: string, config: StripeConfig, fetcher: typeof fetch = fetch): Promise<string | null> {
+  const charges = await subscriptionCharges(providerId(subscription, "sub"), config, fetcher);
+  const refunded = charges.filter((c) => c.full).sort((a, b) => a.created - b.created);
+  if (!refunded.length) return null;
+  const after = charges.filter((c) => !c.full && c.created > refunded[0].created);
+  if (after.some((c) => c.refunded > 0)) throw new Error("stripe_partial_refund_held");
+  for (const charge of after) {
+    const refund = await stripeRequest(config, "/v1/refunds", new URLSearchParams({
+      payment_intent: charge.paymentId, amount: String(charge.amount), reason: "requested_by_customer",
+    }), `kws-refund-${charge.paymentId}`, fetcher);
+    if (refund.object !== "refund" || refund.payment_intent !== charge.paymentId || refund.amount !== charge.amount ||
+        refund.currency !== "gbp" || !["succeeded", "pending"].includes(String(refund.status))) throw new Error("stripe_refund");
+  }
+  return refunded[0].paymentId;
+}
+
+/**
+ * After a renewal is recorded: if an earlier payment on the subscription was already refunded (the refund's own
+ * webhook may have arrived first), the membership has ended, so the subscription ends and this renewal is refunded.
+ */
+export async function settleRenewalAfterRefund(paid: InvoicePaid, config: StripeConfig, fetcher: typeof fetch = fetch): Promise<void> {
+  if (!paid.renewal) return;
+  const charges = await subscriptionCharges(providerId(paid.subscription, "sub"), config, fetcher);
+  const refunded = charges.filter((c) => c.full).sort((a, b) => a.created - b.created);
+  if (!refunded.length) return;
+  await endSubscription(providerId(paid.subscription, "sub"), refunded[0].paymentId, config, fetcher);
+  await refundPaymentsAfterRefund(paid.subscription, config, fetcher);
+}
+
 /** Projects one of SUBSCRIPTION_EVENT_TYPES. Null means "verified, nothing to record". */
 export async function subscriptionProjection(event: Record<string, unknown>, config: StripeConfig, db: SupabaseClient,
   fetcher: typeof fetch = fetch): Promise<SubscriptionEvent | null> {
@@ -216,7 +302,7 @@ export async function persistSubscriptionEvent(db: SupabaseClient, projection: S
 
 /**
  * KW-S2 step 3: a paid founding checkout. Binds the provider subscription to our intent (the only
- * source of ownership), then moves the first renewal to 365 days after access opens with trial_end
+ * source of ownership), then moves the first renewal to 365 UK days after access opens (foundingFirstRenewal) with trial_end
  * and no proration, which charges nothing. Both steps are idempotent, so a retry after a fault
  * finishes the job; any fault answers 503 and Stripe retries.
  */
@@ -243,7 +329,7 @@ export async function completeSubscriptionCheckout(event: Record<string, unknown
     const bound = await boundSubscription(db, subscriptionId);
     accessStarts = new Date(bound.access_starts);
   }
-  const firstRenewal = new Date(accessStarts.getTime() + FIRST_YEAR_DAYS * DAY_MS);
+  const firstRenewal = foundingFirstRenewal(accessStarts);
   const bind = await db.rpc("kws_bind_subscription", { intent: intent.id, provider_subscription: subscriptionId, plan: "founding",
     access_starts: accessStarts.toISOString(), period_end: firstRenewal.toISOString(), observed_at: timestamp(event.created) });
   if (bind.error) throw new Error("subscription_binding");

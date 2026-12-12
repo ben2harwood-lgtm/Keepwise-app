@@ -1,4 +1,5 @@
-import { pricing, gbp, gbpPence, offer, FOUNDING_ACCESS_START, dateWords, refundTimingLine } from "./pricing";
+import { pricing, gbp, gbpPence, offer } from "./pricing";
+import { DMCC_SUBSCRIPTIONS_START, foundingFirstRenewalDay, startOfUkDay, ukDate } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ownEndsAt, type AccessUser } from "./access";
 import { membershipAccessDays, renewalOpen } from "./membership";
@@ -13,7 +14,7 @@ export function checkoutConfig(tier: CheckoutTier) {
     tier, label: tier === "system" ? "Household membership" : "Membership renewal",
     price: tier === "system" ? `${gbp(pricing.system)} for a year` : `${gbp(pricing.stayCurrentYear)}, one payment`,
     note: tier === "system"
-      ? `Founding membership for the whole household. Your first year runs from ${dateWords(FOUNDING_ACCESS_START)}, or from the day you pay if that is later. It then renews automatically at ${gbp(pricing.foundingRenewal)} a year unless you cancel. We email you before each renewal, and you can cancel any time from your account in one step.`
+      ? `Founding membership for the whole household. It starts the day you pay, and your first year runs for 365 days from then. It then renews automatically at ${gbp(pricing.foundingRenewal)} a year unless you cancel. We email you before each renewal, and you can cancel any time from your account in one step.`
       : "One more year of the same household membership.",
     amountPence: tier === "system" ? offer.systemPence : offer.renewalPence,
     // Legacy STRIPE_PAYMENT_LINK_SYSTEM / STRIPE_PAYMENT_LINK_STAY_CURRENT
@@ -31,9 +32,14 @@ export interface CheckoutIo {
   /** Trusted server adapter: idempotency key = intent.id; never accept browser metadata. */
   createSession(intent: CheckoutIntent): Promise<{ id: string; url: string; intentId: string; tier: CheckoutTier; amountPence: number; currency: "GBP" }>;
   bindSession(intentId: string, sessionId: string): Promise<void>;
+  /** Records the buyer's express request to start straight away, in the wording they were shown, against the checkout. */
+  noteStartNow(intentId: string, wording: string): Promise<void>;
 }
 /** Redirect only after durable session binding. The native adapter verifies provider mode and terms. */
-export async function prepareCheckout(tier: CheckoutTier, io: CheckoutIo): Promise<string> {
+export async function prepareCheckout(tier: CheckoutTier, io: CheckoutIo, startWording = startNowWording().version, now = new Date()): Promise<string> {
+  // The tick must be in the wording in force now (startNowWording), and the checkout must close before the contract
+  // rules change at the next boundary (checkoutOpenNow), so a buyer always pays under the words they were shown.
+  if (startWording !== startNowWording(now).version || !checkoutOpenNow(now)) throw new Error("checkout_wording");
   const adult = await io.adult();
   if (!adult || (tier === "stay-current" && !adult.hasPaidPurchase) ||
       (tier === "system" && adult.hasPaidPurchase)) throw new Error("checkout_denied");
@@ -43,6 +49,8 @@ export async function prepareCheckout(tier: CheckoutTier, io: CheckoutIo): Promi
   if (intent.tier !== tier || intent.amountPence !== checkoutConfig(tier).amountPence || intent.currency !== "GBP") {
     throw new Error("checkout_binding");
   }
+  // Recorded before Stripe is reached, so every payment has the request on file.
+  await io.noteStartNow(intent.id, startWording);
   const session = await io.createSession(intent);
   const url = new URL(session.url);
   if (session.intentId !== intent.id || session.tier !== tier || session.amountPence !== intent.amountPence ||
@@ -94,6 +102,10 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
       }
       throw new Error("intent_recovery_required");
     },
+    async noteStartNow(intent, wording) {
+      const result = await db.rpc("kws_note_start_now", { intent, wording });
+      if (result.error) throw new Error("checkout_unavailable");
+    },
     async bindSession(intent, provider_session) {
       const result = await db.rpc("kw005_bind_session", { intent, provider_session });
       if (result.error) throw new Error("checkout_unavailable");
@@ -112,8 +124,11 @@ export function liveCheckoutAllowed(mode: "test" | "live" | undefined): boolean 
   return mode !== "live" || SUBSCRIPTION_BILLING_READY;
 }
 
-/** Days before each renewal that the reminder email goes; the live Stripe setting must match (launch condition). */
-export const RENEWAL_REMINDER_DAYS = 15;
+/**
+ * When the renewal reminders go (lib/notices: about 30 and again about 7 days before each yearly renewal). Checkout,
+ * the purchase confirmation and the terms all say the same.
+ */
+export const RENEWAL_REMINDER_LINE = "Reminder: we email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel.";
 
 /**
  * The key information shown together before payment, separate from the full terms
@@ -121,14 +136,70 @@ export const RENEWAL_REMINDER_DAYS = 15;
  */
 export function foundingKeyInfo(now = new Date()): string[] {
   const monthly = (pence: number) => gbpPence(Math.round(pence / 12));
-  const timing = refundTimingLine(now);
+  const [y, m, d] = foundingFirstRenewalDay(now).split("-").map(Number);
+  const renews = new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
   return [
-    `Price: ${gbp(pricing.system)} for your first year (about ${monthly(offer.systemPence)} a month), paid today.`,
-    `First year: 365 days from ${dateWords(FOUNDING_ACCESS_START)}, or from the day you pay if that is later.`,
-    `Renewal: it renews automatically every year at ${gbp(pricing.foundingRenewal)} (about ${monthly(offer.foundingRenewalPence)} a month) unless you cancel.`,
-    `Reminder: we email you at least ${RENEWAL_REMINDER_DAYS} days before each renewal, with the date, the price and how to cancel.`,
-    "Cancel: any time, in one step, from your account page. Your membership then runs to the end of the year you have paid for.",
-    "Refunds: a full refund within 14 days of any payment. After each yearly renewal you also have 14 days to cancel and get that renewal payment back.",
-    ...(timing ? [timing] : []),
+    `Today: you pay ${gbp(pricing.system)} for your first year (about ${monthly(offer.systemPence)} a month).`,
+    "Starts: today. Your membership opens as soon as the payment goes through, and your first year runs for 365 days from then.",
+    `First renewal: ${renews} if you pay before midnight tonight (UK time), and a day later if you pay after it: always 365 days after the day you pay, at ${gbp(pricing.foundingRenewal)} (about ${monthly(offer.foundingRenewalPence)} a month). It then renews automatically every year unless you cancel. If we ever change the renewal price, we tell you before your next renewal, in time to cancel before you are charged.`,
+    RENEWAL_REMINDER_LINE,
+    "Cancel: any time, in one step, from your account page. Your membership then runs to the end of the year you have paid for and is not renewed.",
+    "Refunds: you can cancel within 14 days of paying, by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back, whether or not you have used it. We promise the same after every yearly renewal. This is on top of your rights under UK consumer law.",
+    // Contracts made from 1 January 2027 have the statutory renewal cooling-off period (DMCC Act 2024 s265; the
+    // 2026 Regulations): stated for them (Schedule 23), and never claimed for a December contract.
+    ...(ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? [RENEWAL_COOLING_OFF_LINE] : []),
+    "Household: one membership covers your household. Each adult keeps their own sign-in private, and children use the material with an adult.",
   ];
+}
+
+/** The day the DMCC subscription contract rules start for new contracts (UK calendar). */
+export { DMCC_SUBSCRIPTIONS_START };
+export const RENEWAL_COOLING_OFF_LINE = "Your legal right after each renewal: you can also cancel within 14 days after each yearly renewal (to the end of the 14th day after the renewal day) without giving a reason. Under that right a refund can be reduced for the days you have used, but our promise above means you get the whole renewal payment back.";
+
+/** The express request to start during the cancellation period (CCR 2013 reg 36), ticked before every checkout. */
+export const START_NOW_FIELD = "start_now";
+/**
+ * December contracts: the membership is a service (the plan, updates, account) with digital content (the library
+ * and downloads) that opens at once, so the express request to start (CCR 2013 reg 36) comes with the
+ * acknowledgement for digital content (reg 37), and our own promise is kept separate so nobody loses money.
+ */
+export const START_NOW_DECEMBER = {
+  version: "2026-12-11.2",
+  label: "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel, and that once the library and downloads open, the law’s right to cancel does not apply to that digital content. KeepWise’s own promise still applies: if I cancel within the 14 days, I get the whole payment back.",
+} as const;
+/**
+ * Contracts from 1 January 2027 (the Digital Markets, Competition and Consumers Act 2024 subscription rules and the
+ * 2026 Regulations, SI 2026/1275): a waiver of the right to cancel is allowed only for a subscription that is digital
+ * content alone (reg 7), and the membership mixes a service with content, so the buyer keeps the right. The tick is
+ * only the request to start straight away.
+ */
+export const START_NOW_JANUARY = {
+  version: "2027-01-01.1",
+  label: "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel. I keep my legal right to cancel within those 14 days, and KeepWise’s own promise means I get the whole payment back if I do.",
+} as const;
+/** The tick in force at a moment (UK calendar): the form posts its version, and checkout refuses any other. */
+export function startNowWording(now = new Date()): { version: string; label: string } {
+  return ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? START_NOW_JANUARY : START_NOW_DECEMBER;
+}
+/** Every tick wording ever shown, by version (the purchase confirmation quotes the one the buyer ticked). */
+export const START_NOW_VERSIONS: Readonly<Record<string, string>> = {
+  [START_NOW_DECEMBER.version]: START_NOW_DECEMBER.label,
+  [START_NOW_JANUARY.version]: START_NOW_JANUARY.label,
+};
+/** Minutes a Stripe Checkout Session must stay open at the least (Stripe: expires_at at least 30 minutes ahead). */
+const MIN_SESSION_MINUTES = 45;
+/**
+ * The rules for a new contract change at UK midnight starting 1 January 2027. A checkout started before then must be
+ * paid before then, under the words it showed: its Stripe session expires at that midnight (checkoutSessionExpiry),
+ * and checkout is refused in the last 45 minutes (false), so nobody is caught across the line.
+ */
+export function checkoutOpenNow(now = new Date()): boolean {
+  const boundary = startOfUkDay(DMCC_SUBSCRIPTIONS_START).getTime();
+  return now.getTime() >= boundary || boundary - now.getTime() >= MIN_SESSION_MINUTES * 60_000;
+}
+/** The Stripe session expiry (unix seconds) for a session created at createdAt, when it must close early; else null. */
+export function checkoutSessionExpiry(createdAt: Date): number | null {
+  const boundary = startOfUkDay(DMCC_SUBSCRIPTIONS_START).getTime();
+  const stripeDefault = createdAt.getTime() + 24 * 3_600_000;
+  return createdAt.getTime() < boundary && stripeDefault > boundary ? Math.floor(boundary / 1000) : null;
 }

@@ -46,6 +46,33 @@ async function stripeSession(id, key) {
   return session;
 }
 
+/**
+ * The payment behind a completed checkout. A one-off (payment-mode) session names its PaymentIntent; a founding
+ * subscription session has none (payment_intent is null) and is paid through the subscription's first invoice, so the
+ * PaymentIntent is read from that invoice's payments (Stripe API 2026-10-28: invoice_payments). Read-only lookups.
+ */
+async function sessionPayment(session, key) {
+  if (session.mode !== "subscription") return session.payment_intent;
+  requireTest(session.payment_intent === null && typeof session.subscription === "string" && /^sub_[A-Za-z0-9]+$/.test(session.subscription),
+    "Stripe did not confirm a subscription checkout");
+  const get = async path => {
+    const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+      headers: { Authorization: `Bearer ${key}`, "Stripe-Version": STRIPE_API_VERSION }, redirect: "error", signal: AbortSignal.timeout(30000),
+    });
+    check(response.ok, "Stripe subscription payment lookup failed");
+    return response.json();
+  };
+  // The checkout's own first invoice, never the subscription's latest: once the founding renewal date is moved
+  // (trial_end), a £0 update invoice becomes the latest one.
+  requireTest(typeof session.invoice === "string" && /^in_[A-Za-z0-9]+$/.test(session.invoice), "Stripe did not name the checkout's first invoice");
+  const subscription = await get(`subscriptions/${session.subscription}`);
+  requireTest(subscription?.object === "subscription" && subscription.livemode === false, "Stripe subscription is not confirmed test mode");
+  const payments = await get(`invoice_payments?invoice=${session.invoice}&limit=2`);
+  const paidOnes = Array.isArray(payments?.data) ? payments.data.filter(p => p?.status === "paid") : [];
+  requireTest(paidOnes.length === 1 && paidOnes[0].payment?.type === "payment_intent", "Stripe did not confirm one paid first invoice");
+  return paidOnes[0].payment.payment_intent;
+}
+
 function matchesFullRefund(refund, paid) {
   return refund?.object === "refund" && typeof refund.id === "string" && /^re_[A-Za-z0-9]+$/.test(refund.id) &&
     (refund.livemode === undefined || refund.livemode === false) &&
@@ -156,6 +183,8 @@ async function run(settings, authOnly) {
     check(await page.locator("[data-member-home]").count() === 0, "a return marker alone opened the member library");
     await page.goto(`${settings.appUrl}/checkout/system`);
     requireTest(isTestCheckoutPage(await page.locator("body").innerText()), "checkout lacks the test-mode line");
+    // The buyer's express request to start straight away: required before checkout continues (CCR 2013 reg 36).
+    await page.locator("[data-start-now]").check();
     await Promise.all([
       page.waitForURL(url => url.origin !== settings.appUrl),
       page.getByRole("button", { name: "Continue to test checkout", exact: true }).click(),
@@ -165,6 +194,11 @@ async function run(settings, authOnly) {
     // No form input until all four test-mode checks, including this fresh lookup, pass.
     const open = await stripeSession(sessionId, settings.key);
     requireTest(open.status === "open", "Stripe session is not open");
+    // A founding subscription: Stripe's own page must show the renewal summary before anything is paid.
+    if (open.mode === "subscription") {
+      check((await page.locator("body").innerText()).includes("It renews automatically at £99 a year, 365 days after the day you pay"),
+        "Stripe's page did not show the renewal summary");
+    }
     const form = await stripePaymentForm(page);
     requireTest(isTestStripeCheckout(page.url()) === sessionId, "the Stripe test session changed before card entry");
     await stripeField(form, "Email", "email").fill("keepwise-checkout@example.com");
@@ -185,7 +219,8 @@ async function run(settings, authOnly) {
     await page.waitForURL(url => url.origin === settings.appUrl && url.pathname === "/library" && url.searchParams.get("checkout") === "returned",
       { timeout: 30000 });
     await pollMemberHome(page, settings.appUrl, true);
-    const paid = await stripeSession(sessionId, settings.key);
+    const completed = await stripeSession(sessionId, settings.key);
+    const paid = { ...completed, payment_intent: completed.status === "complete" && completed.payment_status === "paid" ? await sessionPayment(completed, settings.key) : completed.payment_intent };
     requireTest(paid.status === "complete" && paid.payment_status === "paid" &&
       typeof paid.payment_intent === "string" && /^pi_[A-Za-z0-9]+$/.test(paid.payment_intent) &&
       typeof paid.client_reference_id === "string" && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(paid.client_reference_id) &&
