@@ -2,6 +2,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { after } from "next/server";
+import { senderFromEnv } from "../lib/notices/provider";
+vi.mock("next/server", () => ({ after: vi.fn() }));
+vi.mock("../lib/notices/provider", async (original) => ({
+  ...await original<typeof import("../lib/notices/provider")>(), senderFromEnv: vi.fn(),
+}));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn() }));
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 vi.mock("../lib/billing/account", () => ({ accountPurchases: async () => [] }));
@@ -22,7 +28,8 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
   const payRow = { subscription_id: "row1", invoice_id: "in_first", payment_id: "pi_first", amount_pence: opts.renewal ? 9900 : 7900,
     renewal: opts.renewal ?? false, paid_at: opts.paidAt ?? "2027-01-25T12:00:00Z", period_end: "2028-01-18T00:00:00Z", refunded: false, cancel_info_at: opts.paidAt ?? "2027-01-25T12:00:00Z" };
   const provider = { object: "subscription", id: "sub_mine", livemode: false, status: "active", ended_at: null as number | null,
-    cancel_at_period_end: false, cancellation_details: { comment: null as string | null } };
+    cancel_at_period_end: false, cancel_at: null as number | null, canceled_at: null as number | null,
+    cancellation_details: { comment: null as string | null } };
   let refundFails = opts.refundFailsOnce ?? false;
   const invoices = ["in_renewal", "in_older"].map((id) => ({
     object: "invoice", id, livemode: false, status: "open",
@@ -45,7 +52,10 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
         provider.status = "canceled"; provider.ended_at = Date.now() / 1000;
         provider.cancellation_details.comment = new URL(String(input)).searchParams.get("cancellation_details[comment]");
       }
-      if (method === "POST") provider.cancel_at_period_end = body.get("cancel_at_period_end") === "true";
+      if (method === "POST") {
+        provider.cancel_at_period_end = body.get("cancel_at_period_end") === "true";
+        provider.canceled_at = provider.cancel_at_period_end ? Date.now() / 1000 : null;
+      }
       return Response.json(provider);
     }
     if (path === "/v1/invoices" && method === "GET") {
@@ -88,11 +98,12 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
   });
   const from = vi.fn((table: string) => ({ select: vi.fn(() => ({ eq: vi.fn(async (_k: string, _v: string) =>
     ({ error: null, data: table === "billing_subscriptions" ? [subRow] : [payRow] })) })) }));
-  vi.mocked(getDb).mockReturnValue({ from } as unknown as SupabaseClient);
+  const rpc = vi.fn().mockResolvedValue({ data: [{ key: "ack1" }], error: null });
+  vi.mocked(getDb).mockReturnValue({ from, rpc } as unknown as SupabaseClient);
   vi.stubGlobal("fetch", fetcher);
   vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", expiresAt: now / 1000 + 600,
     user: { id: "adult", email: "a@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false } });
-  return { provider, calls, fetcher, subRow, payRow, invoices, failures };
+  return { provider, calls, fetcher, subRow, payRow, invoices, failures, rpc };
 }
 function pastDue(capture?: RenewalCapture) {
   const f = fixture({ capture });
@@ -114,6 +125,61 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
 
 describe("KW-S2 account membership actions", () => {
+  it("queues the live cancellation date and payment position, even before the webhook, and never acknowledges resume", async () => {
+    const f = fixture();
+    f.provider.status = "past_due";
+    f.provider.cancel_at = Date.parse("2028-02-01T00:00:00Z") / 1000;
+    await post("action=cancel");
+    vi.setSystemTime(now + 60_000);
+    await post("action=cancel");
+    await post("action=resume");
+    expect(f.rpc).toHaveBeenCalledTimes(2);
+    expect(f.rpc.mock.calls[0]).toEqual(["kwn_record_ack", {
+      adult: "adult", sub: "row1", action: "cancel", ends_at: "2028-02-01T00:00:00.000Z",
+      past_due: true, invoice: null, cancelled_at: now / 1000,
+    }]);
+    expect(f.rpc.mock.calls[1]).toEqual(f.rpc.mock.calls[0]);
+  });
+  it("acknowledges only completed actions, using the original end date when a refund is retried", async () => {
+    const f = fixture({ refundFailsOnce: true });
+    await post("action=refund&invoice=in_other");
+    await post("action=refund&invoice=in_first");
+    expect(f.rpc).not.toHaveBeenCalled();
+    vi.setSystemTime(now + 86_400_000);
+    await post("action=refund&invoice=in_first");
+    expect(f.rpc).toHaveBeenCalledWith("kwn_record_ack", expect.objectContaining({
+      action: "refund", invoice: "in_first", ends_at: new Date(now).toISOString(),
+    }));
+    const overdue = pastDue();
+    overdue.failures.add("still-open");
+    await post("action=end-now");
+    expect(overdue.rpc).not.toHaveBeenCalled();
+    overdue.failures.clear();
+    await post("action=end-now");
+    expect(overdue.rpc).toHaveBeenCalledWith("kwn_record_ack", expect.objectContaining({
+      action: "end-now", invoice: null, ends_at: new Date(now + 86_400_000).toISOString(),
+    }));
+  });
+  it("keeps the success redirect when recording fails or the post-response sender fails", async () => {
+    const f = fixture();
+    f.rpc.mockRejectedValueOnce(new Error("database unavailable"));
+    expect((await post("action=cancel")).headers.get("location")).toBe("/account?result=cancelled");
+    expect(after).not.toHaveBeenCalled();
+    const send = vi.fn().mockRejectedValue(new Error("provider offline"));
+    vi.mocked(senderFromEnv).mockReturnValueOnce({ name: "outbox", send });
+    const response = await post("action=cancel");
+    expect(response.headers.get("location")).toBe("/account?result=cancelled");
+    expect(send).not.toHaveBeenCalled();
+    expect(after).toHaveBeenCalledOnce();
+    f.rpc.mockResolvedValueOnce({ data: [{ key: "ack1", user_id: "adult", email: "adult@example.test",
+      action: "cancel", ends_at: f.subRow.current_period_end, past_due: false }], error: null })
+      .mockResolvedValueOnce({ data: [{ id: "claim", basis_at: new Date(now).toISOString() }], error: null });
+    const callback = vi.mocked(after).mock.calls[0][0] as () => Promise<void>;
+    await callback();
+    expect(f.rpc).toHaveBeenCalledWith("kwn_due_acks", expect.objectContaining({ only_key: "ack1" }));
+    expect(send).toHaveBeenCalledOnce();
+    expect(f.rpc).toHaveBeenCalledWith("kwn_finish", expect.objectContaining({ outcome: "unknown" }));
+  });
   it("cancels renewal in one step, then undoes it", async () => {
     const f = fixture();
     const cancelled = await post("action=cancel");

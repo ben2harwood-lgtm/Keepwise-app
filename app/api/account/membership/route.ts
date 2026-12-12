@@ -3,6 +3,7 @@ import { getAdultSession } from "../../../../lib/auth/session";
 import { AUTH_HEADERS, readAuthForm, sameOriginPost } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
 import { stripeConfig } from "../../../../lib/billing/fulfilment";
+import { acknowledge } from "../../../../lib/notices/acknowledgement";
 import { memberSubscription, setRenewal, endNow, refundAndEnd } from "../../../../lib/billing/membership-account";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -27,16 +28,19 @@ export async function POST(request: Request): Promise<Response> {
     const sub = await memberSubscription(db, session.user);
     if (!sub) return back("held");
     if (action === "end-now") {
-      await endNow(config, sub);
+      const endsAt = await endNow(config, sub);
+      await acknowledge(db, session.user.id, sub.id, { action, endsAt });
       return back("ended");
     }
     if (action === "refund") {
       const payment = sub.payments.find((p) => p.invoice === form.get("invoice"));
       if (!payment) return back("held");
-      await refundAndEnd(config, sub, payment);
+      const endsAt = await refundAndEnd(config, sub, payment);
+      await acknowledge(db, session.user.id, sub.id, { action, endsAt, invoice: payment.invoice });
       return back("refunded");
     }
-    await setRenewal(config, sub, action === "cancel");
+    const renewal = await setRenewal(config, sub, action === "cancel");
+    if (action === "cancel") await acknowledge(db, session.user.id, sub.id, { action, ...renewal });
     return back(action === "cancel" ? "cancelled" : "resumed");
   } catch (error) {
     if (action === "end-now" && error instanceof Error &&
