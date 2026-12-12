@@ -13,6 +13,8 @@ export interface PageFlags {
   pausedHere?: boolean;
   /** Sharing is on but we couldn't read whether this browser shares: never promise local-only. */
   unknownHere?: boolean;
+  /** This browser still shares, but the plan was cleared here: nothing is merged or sent until sharing stops here. */
+  clearedHere?: boolean;
   /** The public correction log (/trust/corrections) is served, so it can be linked. */
   corrections: boolean;
 }

@@ -51,7 +51,7 @@ describe("household merge", () => {
   it("keeps the other record whole if the merge would not pass the readers", () => {
     const remote = pack(base);
     const broken = { ...pack(base), map: { ...pack(base).map, people: [] } } as SyncedHousehold;
-    expect(mergeHousehold(pack(base), broken, remote)).toEqual({ value: remote, notices: ["kept-theirs"] });
+    expect(mergeHousehold(pack(base), broken, remote)).toEqual({ value: remote, notices: ["kept-theirs"], renames: [] });
   });
 });
 
@@ -71,5 +71,48 @@ describe("household merge: additions and shared things", () => {
     const local = { ...withRouter, shared: [] } as HouseholdMap;
     const remote = markDone(withRouter, "codeword", 1, today);
     expect(mergeHousehold(pack(withRouter), pack(local), pack(remote)).value.map.shared).toEqual([]);
+  });
+  it("two people added with identical answers on two browsers stay two people", async () => {
+    const { addPerson, splitHousehold, startMap } = await import("../../lib/household/state");
+    const start = startMap({ adults: ["partner"], children: [], older: [] }, "2026-12-09");
+    const [base] = splitHousehold(start);
+    const [a] = splitHousehold(addPerson(start, "child", "2026-12-09"));
+    const [b] = splitHousehold(addPerson(start, "child", "2026-12-09"));
+    const empty = { version: 1 as const, marks: {} };
+    const { value } = mergeHousehold({ map: base, marks: empty }, { map: a, marks: empty }, { map: b, marks: empty });
+    expect(value.map.people.filter((p) => p.role === "child")).toHaveLength(2);
+  });
+  it("a person sent without an answer keeps whichever side edited them since (the sent copy is the ancestor)", async () => {
+    const { addPerson, splitHousehold, startMap } = await import("../../lib/household/state");
+    const start = startMap({ adults: ["partner"], children: [], older: [] }, "2026-12-09");
+    const [base] = splitHousehold(start);
+    const [sentMap] = splitHousehold(addPerson(start, "child", "2026-12-09"));
+    const child = sentMap.people.at(-1)!;
+    const edit = (devices: string[]) => ({ ...sentMap, people: sentMap.people.map((p) => (p.id === child.id ? { ...p, devices } : p)) }) as typeof sentMap;
+    const empty = { version: 1 as const, marks: {} };
+    const pack = (map: typeof sentMap) => ({ map, marks: empty });
+    // Another adult edited the child after the send landed; this browser didn't: theirs is kept.
+    const theirs = mergeHousehold(pack(base), pack(sentMap), pack(edit(["iphone"])), pack(sentMap)).value;
+    expect(theirs.map.people.find((p) => p.id === child.id)?.devices).toEqual(["iphone"]);
+    // This browser edited the child since; the other side didn't: this browser's edit is kept.
+    const mine = mergeHousehold(pack(base), pack(edit(["android-phone"])), pack(sentMap), pack(sentMap)).value;
+    expect(mine.map.people.find((p) => p.id === child.id)?.devices).toEqual(["android-phone"]);
+  });
+  it("a check done for a child removed on the other side never lands on the new person given their id", async () => {
+    const { addPerson, removePerson, splitHousehold, startMap } = await import("../../lib/household/state");
+    const start = startMap({ adults: ["partner"], children: [], older: [] }, "2026-12-09");
+    const withChild = addPerson(start, "child", "2026-12-09", "11-12" as never);
+    const child = withChild.people.at(-1)!;
+    const [base] = splitHousehold(withChild);
+    const empty = { version: 1 as const, marks: {} };
+    // Here: the child's check is marked done. There: the child was removed and a younger child added (same id).
+    const mine = { map: base, marks: { version: 1 as const, marks: { [`checks:${child.id}`]: "2026-12-10/1" } } };
+    const replaced = addPerson(removePerson(withChild, child.id), "child", "2026-12-10");
+    const [theirs] = splitHousehold(replaced);
+    const younger = theirs.people.find((p) => p.id === child.id)!;
+    expect(younger.k).not.toBe(child.k);
+    const { value } = mergeHousehold({ map: base, marks: empty }, mine, { map: theirs, marks: empty });
+    expect(value.map.people.filter((p) => p.role === "child").map((p) => p.k)).toEqual([younger.k]);
+    expect(Object.keys(value.marks.marks).filter((k) => k.startsWith("checks:"))).toEqual([]);
   });
 });
