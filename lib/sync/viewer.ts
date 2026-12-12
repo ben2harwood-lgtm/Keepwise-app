@@ -5,7 +5,8 @@
  */
 import { useEffect, useState } from "react";
 import type { PersonId } from "../household/state";
-import { RECORD_CHANNEL, SHARING_HINT, VIEWER_EVENT, forgetStaleHint, loadDevice, sharingHint } from "./client";
+import { MEMBER_CHANGE_EVENT } from "../member/change-event";
+import { RECORD_CHANNEL, SHARING_HINT, VIEWER_EVENT, firstDownloadPending, forgetStaleHint, loadDevice, sharingHint, sharingState } from "./client";
 
 export function useViewer(): PersonId | null {
   const [viewer, setViewer] = useState<PersonId | null>(null);
@@ -44,7 +45,9 @@ type Here = { shared: boolean; viewer: PersonId | null; loaded: boolean; unknown
   /** Shares, but the household's plan hasn't arrived yet (joined, not yet approved, confirmed or synced once). */
   waiting?: boolean;
   /** Not sharing yet, but another window of this browser is starting to share (or has just shared) the plan. */
-  starting?: boolean };
+  starting?: boolean;
+  /** Shares, but the plan was cleared here: nothing is merged or sent until sharing is stopped on this browser. */
+  cleared?: boolean };
 export function useSharingHere(enabled: boolean): Here {
   const [here, setHere] = useState<Here>({ shared: false, viewer: null, loaded: !enabled });
   useEffect(() => {
@@ -52,13 +55,17 @@ export function useSharingHere(enabled: boolean): Here {
     let live = true;
     const load = () => {
       const began = Date.now();
-      loadDevice().then((me) => {
+      // Looked up without creating the sharing database; a record that exists but can't be read is "unknown".
+      sharingState().then(async (state) => {
+        if (state === "unknown") throw new Error("sync_unreadable");
+        return state === "shared" ? loadDevice() : undefined;
+      }).then((me) => {
         if (!live) return;
         // No record yet, but the note says another window is starting to share (or has just shared): not local-only.
         if (!me) forgetStaleHint(began);
         const starting = !me && sharingHint() !== null;
         setHere({ shared: !!me, viewer: me?.key ? me.viewer : null, loaded: true, unchosen: !!me && me.viewerChosen === false,
-          waiting: !!me && (!me.key || me.base === null), starting });
+          waiting: !!me && !me.cleared && (!me.key || me.base === null || firstDownloadPending(me)), starting, cleared: !!me?.cleared });
       })
         .catch(() => { if (live) setHere({ shared: false, viewer: null, loaded: true, unknown: true }); });
     };
@@ -68,8 +75,12 @@ export function useSharingHere(enabled: boolean): Here {
     const visible = () => { if (document.visibilityState === "visible") recheck(); };
     const channel = listen(recheck);
     const timer = setInterval(() => { if (document.visibilityState === "visible") load(); }, RECHECK_MS);
-    load(); window.addEventListener(VIEWER_EVENT, load); document.addEventListener("visibilitychange", visible);
-    return () => { live = false; channel.close(); clearInterval(timer); window.removeEventListener(VIEWER_EVENT, load); document.removeEventListener("visibilitychange", visible); };
+    load(); window.addEventListener(VIEWER_EVENT, load); window.addEventListener(MEMBER_CHANGE_EVENT, load);
+    document.addEventListener("visibilitychange", visible);
+    return () => {
+      live = false; channel.close(); clearInterval(timer); window.removeEventListener(VIEWER_EVENT, load);
+      window.removeEventListener(MEMBER_CHANGE_EVENT, load); document.removeEventListener("visibilitychange", visible);
+    };
   }, [enabled]);
   return here;
 }
