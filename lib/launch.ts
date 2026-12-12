@@ -1,18 +1,19 @@
 /**
  * The launch list (rule 6): the pages that are part of the skeleton. Anything else is switched off
  * (404 from middleware.ts), not removed. Set LAUNCH_ALL=1 to see everything. A piece that adds a page
- * a customer should reach adds it here.
+ * a customer should reach adds it here. Academy (all tracks), the family pact and the family course
+ * stay off both ordinary lists pending child-facing review. Only the course has a study exception.
  */
 export const LAUNCH_PATHS = [
   "/", "/pricing", "/start", "/plan", "/checkout/system", "/sign-in", "/auth", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local",
   "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample",
-  "/library/courses", "/library/tools", "/library/practice", "/library/platforms", "/library/household", "/library/programmes", "/library/academy", "/library/whats-changing",
-  "/emergency", "/first-hour", "/code-word", "/family-pact", "/topics", "/apps", "/everything-we-cover", "/guides", "/trust", "/what-you-get", "/how-it-works", "/terms", "/privacy", "/library", "/library/first-phone", "/library/first-phone/pack",
+  "/library/courses", "/library/tools", "/library/practice", "/library/platforms", "/library/household", "/library/programmes", "/library/whats-changing",
+  "/emergency", "/first-hour", "/code-word", "/topics", "/apps", "/everything-we-cover", "/guides", "/trust", "/what-you-get", "/how-it-works", "/terms", "/privacy", "/library", "/library/first-phone", "/library/first-phone/pack",
   "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/notices/confirmation", "/api/notices/events", "/api/ops/notices",
 ] as const;
 
 /** Listed paths that match themselves only, not what sits below them. */
-export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", "/family-pact", "/everything-we-cover", "/what-you-get", "/how-it-works", "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/notices/confirmation", "/api/notices/events", "/api/ops/notices"];
+export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", "/everything-we-cover", "/what-you-get", "/how-it-works", "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/notices/confirmation", "/api/notices/events", "/api/ops/notices"];
 
 /** True for the listed paths and what sits below them, and for static files. */
 export function isLaunchPath(pathname: string): boolean {

@@ -11,9 +11,13 @@ import { confirmationSaved, waitingConfirmation } from "../../lib/notices/waitin
 import { ConfirmationGate } from "../../components/notices/ConfirmationGate";
 import { renderToStaticMarkup } from "react-dom/server";
 import { radarIssueFor, validIssue } from "../../lib/notices/radar";
-import { runNotices, definitelyNotSent, nearUkMidnight } from "../../lib/notices/job";
+import { DEFAULT_WINDOWS, runNotices, definitelyNotSent, nearUkMidnight } from "../../lib/notices/job";
+import { gbpPence, offer } from "../../lib/pricing";
 import { deliveryEvent, verifyEvent } from "../../lib/notices/events";
 import { createHmac } from "node:crypto";
+import * as database from "../../lib/db";
+import * as provider from "../../lib/notices/provider";
+import { POST as runScheduledNotices } from "../../app/api/ops/notices/route";
 
 const SECRET = "s".repeat(40);
 const USER = "0b7e3c1a-9a4f-4c4e-8f6a-2d3e4f5a6b7c";
@@ -354,12 +358,15 @@ describe("radar issues", () => {
 });
 
 /** A fake database answering the job's RPCs from lists. */
-function fakeDb(due: { renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[] }) {
+function fakeDb(due: { support?: unknown[]; acks?: unknown[]; renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[] }) {
   const calls: { name: string; args: Record<string, unknown> }[] = [];
   let ids = 0;
-  const db = { rpc: async (name: string, args: Record<string, unknown>) => {
+  const db = { from: () => ({ select: () => ({ gte: () => ({ count: 0, error: null }) }) }),
+    rpc: async (name: string, args: Record<string, unknown>) => {
     calls.push({ name, args });
     if (name === "kwn_due_confirmations") return { data: due.bought ?? [], error: null };
+    if (name === "kwn_renewal_support") return { data: due.support ?? [], error: null };
+    if (name === "kwn_due_acks") return { data: due.acks ?? [], error: null };
     if (name === "kwn_due_renewals") return { data: due.renewals ?? [], error: null };
     if (name === "kwn_due_cooling_off") return { data: due.cooling ?? [], error: null };
     if (name === "kwn_due_optin") return { data: (args.what === "checkin" ? due.checkin : due.radar) ?? [], error: null };
@@ -412,18 +419,89 @@ describe("notices job", () => {
     expect(sent[0].headers).toBeUndefined();
     expect(report.sent.purchase_confirmation).toBe(1);
     expect(calls.some((c) => c.name === "kwn_due_renewals")).toBe(false);
+    expect(calls.some((c) => c.name === "kwn_renewal_support")).toBe(false);
     expect(sent[0].text).toContain(START_NOW_LABEL);
     // The ledger's basis sets the words and the key, so a retry in the provider's window repeats both exactly.
     expect(sent[0].idempotencyKey).toBe(`claim-1:${Date.parse("2027-12-20T07:00:00Z")}`);
   });
   const options = { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: { NOTICES_TOKEN_SECRET: SECRET } };
+  it("keeps purchases first under the cap, and a quick acknowledgement asks only for its own action", async () => {
+    const ack = { user_id: USER, email: "parent@example.test", key: "end-now:sub", action: "end-now",
+      ends_at: NOW.toISOString(), past_due: false, amount_pence: null };
+    const due = { acks: [ack], bought: [{ ...renewalRow(1), key: "in_first", amount_pence: offer.systemPence,
+      paid_at: NOW.toISOString(), start_wording: null, start_requested_at: null }] };
+    const sender: EmailSender = { name: "outbox", async send() { return { id: "m1" }; } };
+    const daily = await runNotices(fakeDb(due).db, sender, { ...options, cap: 1 });
+    expect(daily.sent.purchase_confirmation).toBe(1);
+    expect(daily.skipped.capped).toBe(1);
+    const { db, calls } = fakeDb(due);
+    const quick = await runNotices(db, sender, { ...options, only: { acknowledgement: ack.key } });
+    expect(quick.sent.acknowledgement).toBe(1);
+    expect(calls.map(c => c.name)).toEqual(["kwn_due_acks", "kwn_claim", "kwn_finish"]);
+    expect(calls[0].args.only_key).toBe(ack.key);
+  });
+  it.each([
+    ["cancel", false, "will not renew", "no further payment"],
+    ["cancel", true, "will not renew", "may still take the payment already due"],
+    ["end-now", false, "ended", "unpaid renewal has been cancelled"],
+    ["refund", false, "ended", `refund of ${gbpPence(offer.standardMonthPence)}`],
+  ] as const)("gives a durable %s record (past due: %s) in both formats, with UK dates", async (action, past_due, status, payment) => {
+    const row = { user_id: USER, email: "member@example.test", key: "opaque", action, past_due,
+      ends_at: "2027-06-30T23:30:00Z", amount_pence: action === "refund" ? offer.standardMonthPence : null };
+    const { db, calls } = fakeDb({ acks: [row] });
+    const sent: EmailMessage[] = [];
+    const sender: EmailSender = { name: "outbox", async send(m) { sent.push(m); return { id: "ack" }; } };
+    const dry = await runNotices(db, sender, { ...options, dryRun: true });
+    expect(dry.due.acknowledgement).toBe(1);
+    expect(sent).toHaveLength(0);
+    await runNotices(db, sender, options);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].headers).toBeUndefined();
+    for (const body of [sent[0].text, sent[0].html]) {
+      expect(body).toContain("1 July 2027");
+      expect(body.toLowerCase()).toContain(status);
+      expect(body.toLowerCase()).toContain(payment);
+      if (action === "refund") expect(body).toContain("5 to 10 working days");
+      if (past_due) expect(body).not.toMatch(/no further payment/i);
+      expect(body).not.toMatch(/opaque|unsubscribe|<img/i);
+    }
+    expect(calls).toContainEqual({ name: "kwn_claim", args: expect.objectContaining({
+      adult: USER, what: "acknowledgement", send_key: row.key,
+    }) });
+  });
   it("a dry run counts and sends nothing", async () => {
     const { db, calls } = fakeDb({ renewals: [renewalRow(1)] });
     const send = vi.fn();
     const report = await runNotices(db, { name: "outbox", send }, { ...options, dryRun: true });
     expect(report.due.renewal_late).toBe(1);
+    expect(calls.find(c => c.name === "kwn_due_renewals")?.args).toMatchObject({
+      early_days: DEFAULT_WINDOWS.earlyDays, late_days: DEFAULT_WINDOWS.lateDays, monthly_gap_days: DEFAULT_WINDOWS.monthlyGapDays,
+    });
     expect(send).not.toHaveBeenCalled();
     expect(calls.some((c) => c.name === "kwn_claim")).toBe(false);
+  });
+  it("alerts support with counts even after a failed reminder leaves the due list", async () => {
+    const support = [{ kind: "renewal_early", unresolved: 1 }];
+    const { db } = fakeDb({ support });
+    const send = vi.fn();
+    const alert = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(database, "getDb").mockReturnValue(db);
+    vi.spyOn(provider, "senderFromEnv").mockReturnValue({ name: "outbox", send });
+    vi.stubEnv("NOTICES_JOB_SECRET", SECRET);
+    vi.stubEnv("APP_URL", options.origin);
+    const run = (mode: string, secret = SECRET) => runScheduledNotices(new Request(`${options.origin}/api/ops/notices`, {
+      method: "POST", headers: { Authorization: `Bearer ${secret}` }, body: JSON.stringify({ mode }),
+    }));
+    try {
+      expect((await run("send", "wrong")).status).toBe(404);
+      expect((await (await run("dry-run")).json()).renewalSupport).toEqual(support);
+      expect(alert).not.toHaveBeenCalled();
+      const report = await (await run("send")).json();
+      expect(report.due.renewal_early).toBe(0);
+      expect(report.renewalSupport).toEqual(support);
+      expect(alert).toHaveBeenCalledWith("renewal_delivery_needs_support", support);
+      expect(send).not.toHaveBeenCalled();
+    } finally { vi.restoreAllMocks(); vi.unstubAllEnvs(); }
   });
   it("respects the daily cap, statutory first, and records each outcome", async () => {
     const { db, calls } = fakeDb({ renewals: [renewalRow(1), renewalRow(2)], checkin: [{ user_id: USER, email: "c@example.test", key: `${USER}:2027-Q4` }] });

@@ -170,12 +170,13 @@ const AGES_11_12: Activity[] = [{
       ok("Mute the chat and read it tomorrow", "Yes. Nothing in a class chat needs you at 10.30pm."),
       hmm("Read all 140 so you don’t miss anything", "It can feel that way. But most of it will still be there tomorrow."),
     ] },
-    { kind: "choice", title: "Someone is being picked on", cards: [{ from: "Someone in the chat (made up)", text: "lol look at this pic of J, add your best caption 🤣" }], options: [
+    { kind: "choice", title: "Someone is being picked on", lead: "Don’t keep, save or forward J’s picture.", cards: [{ from: "Someone in the chat (made up)", text: "lol look at this pic of J, add your best caption 🤣" }], options: [
       no("Add a caption, everyone else is", "Joining in makes it bigger, even as a joke."),
-      ok("Don’t join in, screenshot it, and tell a grown-up you trust", "Yes. Keeping a copy and telling someone is how it gets sorted."),
+      ok("Tell a grown-up you trust what happened", "Yes. You can tell them without joining in or showing the picture."),
+      { label: "Take a screenshot of J’s picture to show a grown-up", outcome: "retry", feedback: "Don’t save the picture. Tell a grown-up what happened instead." },
       ok("Message J privately to check they’re OK", "That’s kind. Telling a grown-up as well helps sort it."),
     ] },
-    { kind: "say", title: "What would you say?", prompt: "Child, say what you’d tell a grown-up about the chat.", example: ["Example: “People in the class chat are posting a picture of someone to laugh at them. I didn’t join in. Here’s the screenshot.”"] },
+    { kind: "say", title: "What would you say?", prompt: "Child, say what you’d tell a grown-up about the chat.", example: ["Example: “People in the class chat are posting a picture of someone to laugh at them. I didn’t join in. Can you help?”"] },
     end("check the group settings on your messaging app together."),
   ],
   mission: { title: "Group chat settings, together", steps: [
@@ -609,7 +610,7 @@ const ADULTS: Activity[] = [{
     "List the controls you’ve turned on.",
     "Explain each one to your child, and why.",
     "Agree one you’ll relax when they reach the next age band.",
-  ], link: { href: "/family-pact", label: "Add it to your family pact" } },
+  ], link: { href: "/guides/screen-time-agreement", label: "Agree screen time together" } },
   talk: ["Which setting do you think is unfair?", "What would earn more freedom?"],
 }, {
   id: "posting-about-children", title: "Posting about your children", pillar: "grow", minutes: 10,

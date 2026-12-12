@@ -7,7 +7,7 @@ import { ACADEMY_SLICE, ACTIVITY_KEYS } from "../../lib/academy/progress";
 import { COURSE_PROGRESS_KEY } from "../../lib/course/progress";
 import { STORAGE_KEY } from "../../lib/first-phone/choices";
 import { apps, pairings, steps } from "../../lib/first-phone/facts";
-import { PROGRESS_KEY } from "../../lib/first-phone/progress";
+import { EMPTY_PROGRESS, PROGRESS_KEY, setTick, withProgress } from "../../lib/first-phone/progress";
 import { markDone, startMap, updatePerson } from "../../lib/household/state";
 import { storeHousehold } from "../../lib/household/store";
 import { readBackup, restoreBackup } from "../../lib/member/browser";
@@ -34,7 +34,7 @@ vi.mock("react", async (original) => ({
   },
 }));
 const sharing = vi.hoisted(() => ({
-  isSharingHere: vi.fn(), sharingHint: vi.fn(), markClearedHere: undefined as undefined | ReturnType<typeof vi.fn>,
+  sharingState: vi.fn(), sharingHint: vi.fn(), markClearedHere: vi.fn(),
 }));
 vi.mock("../../lib/sync/client", () => sharing);
 
@@ -81,8 +81,8 @@ function screen() {
 beforeEach(() => {
   hooks.slots = [];
   bytes.clear();
-  sharing.markClearedHere = undefined;
-  sharing.isSharingHere.mockResolvedValue(false);
+  sharing.markClearedHere.mockResolvedValue("private");
+  sharing.sharingState.mockResolvedValue("private");
   sharing.sharingHint.mockReturnValue(null);
   vi.stubGlobal("fetch", network);
   vi.stubGlobal("window", Object.assign(new EventTarget(), { localStorage: storage, fetch: network }));
@@ -134,7 +134,9 @@ describe("household clear controls", () => {
     expect(bytes).toEqual(before);
     expect(storage.setItem).not.toHaveBeenCalled();
     expect(storage.removeItem).not.toHaveBeenCalled();
-    expect(sharing.isSharingHere).not.toHaveBeenCalled();
+    expect(sharing.sharingState).not.toHaveBeenCalled();
+    expect(sharing.sharingHint).not.toHaveBeenCalled();
+    expect(sharing.markClearedHere).not.toHaveBeenCalled();
   });
 
   it("downloads without clearing, clears household and course progress, then restores only the household backup", async () => {
@@ -178,6 +180,19 @@ describe("household clear controls", () => {
     expect(readBackup(schema)).toEqual(before);
   });
 
+  it("keeps both children's first-phone steps on map clear and removes them on full clear", async () => {
+    const first = withProgress({ version: 3, child: 1, completed: {} }, "iphone",
+      setTick(EMPTY_PROGRESS, "today:iphone-family-group", true, day));
+    const plans = withProgress({ ...first, child: 2 }, "iphone", setTick(EMPTY_PROGRESS, "agreement:come-to-me", true, day));
+    restoreBackup({ ...readBackup(schema), progress: plans }, schema);
+    screen().click(mapOnly);
+    await screen().click("Confirm clear map");
+    expect(readBackup(schema).progress).toEqual(plans);
+    screen().click(all);
+    await screen().click("Confirm clear everything");
+    expect(readBackup(schema).progress).toEqual(EMPTY_PROGRESS);
+  });
+
   it("reports when the browser keeps course progress after clearing household choices", async () => {
     storage.removeItem.mockImplementation((key) => {
       if (key !== COURSE_PROGRESS_KEY) bytes.delete(key);
@@ -201,19 +216,33 @@ describe("household clear controls", () => {
 
   it("refuses an unmarked clear on a shared browser or an unreadable sharing record", async () => {
     const before = new Map(bytes);
-    sharing.isSharingHere.mockResolvedValueOnce(true).mockRejectedValueOnce(new Error("unreadable"));
+    sharing.markClearedHere.mockResolvedValueOnce("unknown").mockRejectedValueOnce(new Error("unreadable"));
     for (const [open, confirm] of [[all, "Confirm clear everything"], [mapOnly, "Confirm clear map"]]) {
       screen().click(open);
       await screen().click(confirm);
       expect(bytes).toEqual(before);
       expect(screen().status).toContain("Nothing was cleared");
     }
+    expect(sharing.markClearedHere).toHaveBeenCalledTimes(2);
+    expect(storage.setItem).not.toHaveBeenCalled();
+    expect(storage.removeItem).not.toHaveBeenCalled();
+  });
+
+  it.each(["shared", "unknown"])("refuses to replace saved choices when sharing is %s", async (state) => {
+    const before = new Map(bytes);
+    sharing.sharingState.mockResolvedValueOnce(state);
+    await screen().restore(new File([JSON.stringify(emptyBackup(schema))], "empty.json"));
+    await screen().click("Replace saved choices");
+    expect(screen().status).toContain(state === "shared" ? "Stop sharing" : "nothing was replaced");
+    expect(bytes).toEqual(before);
+    expect(storage.setItem).not.toHaveBeenCalled();
+    expect(storage.removeItem).not.toHaveBeenCalled();
   });
 
   it("leaves the record alone while sharing starts or the pause cannot be recorded", async () => {
     const before = new Map(bytes);
     sharing.sharingHint.mockReturnValueOnce({ state: "starting" });
-    sharing.markClearedHere = vi.fn().mockResolvedValueOnce("unknown").mockRejectedValueOnce(new Error("blocked"));
+    sharing.markClearedHere.mockResolvedValueOnce("unknown").mockRejectedValueOnce(new Error("blocked"));
     for (let i = 0; i < 3; i++) {
       screen().click(all);
       await screen().click("Confirm clear everything");
@@ -226,17 +255,18 @@ describe("household clear controls", () => {
 
   it("reports a sharing pause even when the clear rolls back", async () => {
     const before = new Map(bytes);
-    sharing.markClearedHere = vi.fn().mockResolvedValue("marked");
+    sharing.markClearedHere.mockResolvedValueOnce("marked");
     storage.removeItem.mockImplementationOnce(() => { throw new Error("blocked"); });
     screen().click(all);
     await screen().click("Confirm clear everything");
     expect(bytes).toEqual(before);
     expect(screen().status).toContain("Your previous data was kept");
     expect(screen().status).toContain("Sharing is paused");
+    expect(screen().status).toContain("Stop sharing");
   });
 
   it.each([[all, "Confirm clear everything"], [mapOnly, "Confirm clear map"]])("marks the sharing pause before writing for %s when supported", async (open, confirm) => {
-    sharing.markClearedHere = vi.fn().mockResolvedValue("marked");
+    sharing.markClearedHere.mockResolvedValueOnce("marked");
     screen().click(open);
     await screen().click(confirm);
     expect(sharing.markClearedHere.mock.invocationCallOrder[0]).toBeLessThan(storage.setItem.mock.invocationCallOrder[0]);

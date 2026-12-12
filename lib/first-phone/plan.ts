@@ -9,8 +9,8 @@ import type { Step } from "./facts";
 const facts: FactSet<Step> = { pairings, steps, apps };
 
 function toPublic(step: Step): PublicStep {
-  const { id, title, whatItIsFor, minutes, source, otherSources, lastChecked } = step;
-  return { id, title, whatItIsFor, minutes, source, otherSources, lastChecked };
+  const { id, title, whatItIsFor, checkQuestion, minutes, source, otherSources, lastChecked } = step;
+  return { id, title, whatItIsFor, checkQuestion, minutes, source, otherSources, lastChecked };
 }
 
 /**
