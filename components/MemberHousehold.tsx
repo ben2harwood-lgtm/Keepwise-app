@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { memberButton } from "../lib/member/ui";
 import React, { useEffect, useRef, useState } from "react";
+import { forgetCourseProgress } from "../lib/course/progress";
 import { assemblePlan, type FactSet } from "../lib/first-phone/assemble";
 import { todayLocal } from "../lib/first-phone/progress";
 import { MARKS_SLICE, SLICE } from "../lib/household/state";
@@ -102,6 +103,10 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
         restoreBackup(emptyBackup(schema), schema);
       }
       setPendingBackup(null);
+      if (scope === "all" && !forgetCourseProgress()) {
+        setMessage("Household choices were cleared, but we couldn’t clear course progress. Try again." + pause);
+        return;
+      }
       setMessage((scope === "map"
         ? "Household map, done marks and programme progress cleared. Your other choices are still here."
         : "All the listed choices and progress were cleared from this browser.") + pause);
@@ -170,6 +175,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
           <ul>
             {scope === "all" && <>
               <li>Lessons and progress, including academy activities</li>
+              <li>Course progress (the household download leaves this out)</li>
               <li>First-phone answers and dated steps</li>
               <li>Practice choices</li>
               <li>Saved sheets, tools and their choices</li>

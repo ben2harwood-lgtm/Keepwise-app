@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemberHousehold } from "../../components/MemberHousehold";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { ACADEMY_SLICE, ACTIVITY_KEYS } from "../../lib/academy/progress";
+import { COURSE_PROGRESS_KEY } from "../../lib/course/progress";
 import { STORAGE_KEY } from "../../lib/first-phone/choices";
 import { apps, pairings, steps } from "../../lib/first-phone/facts";
 import { PROGRESS_KEY } from "../../lib/first-phone/progress";
@@ -39,6 +40,7 @@ vi.mock("../../lib/sync/client", () => sharing);
 
 const schema = { ...getMemberSchema(), sliceReaders };
 const day = "2026-12-10";
+const courseProgress = JSON.stringify({ version: 1, done: { "the-voice-and-the-ask": day } });
 const all = "Clear everything saved in this browser";
 const mapOnly = "Clear only the household map";
 const bytes = new Map<string, string>();
@@ -98,6 +100,7 @@ beforeEach(() => {
     [ACADEMY_SLICE]: { version: 1, done: { [ACTIVITY_KEYS[0]]: day } },
   }, markDone(map, "codeword", 1, day));
   restoreBackup(backup, schema);
+  bytes.set(COURSE_PROGRESS_KEY, courseProgress);
   bytes.set("unrelated", "kept");
   bytes.set("session", "unchanged");
   screen();
@@ -111,7 +114,9 @@ afterEach(() => {
   expect(bytes.get("session")).toBe("unchanged");
   expect(bytes.get("unrelated")).toBe("kept");
   for (const method of [storage.getItem, storage.setItem, storage.removeItem]) {
-    for (const [key] of method.mock.calls) expect([MEMBER_KEY, MEMBER_SLICES_KEY, STORAGE_KEY, PROGRESS_KEY]).toContain(key);
+    const keys = [MEMBER_KEY, MEMBER_SLICES_KEY, STORAGE_KEY, PROGRESS_KEY];
+    if (method !== storage.setItem) keys.push(COURSE_PROGRESS_KEY);
+    for (const [key] of method.mock.calls) expect(keys).toContain(key);
   }
 });
 
@@ -120,7 +125,7 @@ describe("household clear controls", () => {
     const before = new Map(bytes);
     screen().click(all);
     const { dialog, click } = screen();
-    for (const text of ["Lessons and progress", "First-phone answers", "Practice", "tools", "household map and its done marks", "Programme progress"]) {
+    for (const text of ["Lessons and progress", "Course progress", "First-phone answers", "Practice", "tools", "household map and its done marks", "Programme progress"]) {
       expect(dialog).toMatch(new RegExp(`<li>[^<]*${text}`, "i"));
     }
     expect(dialog).toContain("You keep both your account and membership");
@@ -132,7 +137,7 @@ describe("household clear controls", () => {
     expect(sharing.isSharingHere).not.toHaveBeenCalled();
   });
 
-  it("downloads without clearing, clears exactly the member backup and restores it from the file", async () => {
+  it("downloads without clearing, clears household and course progress, then restores only the household backup", async () => {
     const before = readBackup(schema);
     const click = vi.fn();
     vi.stubGlobal("document", { createElement: () => ({ click }) });
@@ -145,13 +150,16 @@ describe("household clear controls", () => {
     if (!(blob instanceof Blob)) throw new Error("Expected a JSON download");
     const file = new File([blob], "household-choices.json");
     expect(JSON.parse(await file.text())).toEqual(before);
+    expect(bytes.get(COURSE_PROGRESS_KEY)).toBe(courseProgress);
     await screen().click("Confirm clear everything");
+    expect(bytes.has(COURSE_PROGRESS_KEY)).toBe(false);
     expect(readBackup(schema)).toEqual(emptyBackup(schema));
     expect(bytes.has(MEMBER_SLICES_KEY)).toBe(false);
     expect(bytes.has(STORAGE_KEY)).toBe(false);
     await screen().restore(file);
     await screen().click("Replace saved choices");
     expect(readBackup(schema)).toEqual(before);
+    expect(bytes.has(COURSE_PROGRESS_KEY)).toBe(false);
   });
 
   it("clears only the map, its marks and programmes, preserving all other progress and choices", async () => {
@@ -160,10 +168,25 @@ describe("household clear controls", () => {
     expect(Object.keys(before.member.slices).sort()).toEqual(["academy-progress", "household-map", "household-marks", "household-programmes"]);
     screen().click(mapOnly);
     expect(screen().dialog).toContain("Programme progress");
+    expect(screen().dialog).not.toMatch(/<li>[^<]*course progress/i);
     await screen().click("Confirm clear map");
+    expect(bytes.get(COURSE_PROGRESS_KEY)).toBe(courseProgress);
+    expect(storage.getItem).not.toHaveBeenCalledWith(COURSE_PROGRESS_KEY);
+    expect(storage.removeItem).not.toHaveBeenCalledWith(COURSE_PROGRESS_KEY);
     before.member.slices = storeHousehold(before.member.slices, null);
     expect(Object.keys(before.member.slices)).toEqual([ACADEMY_SLICE]);
     expect(readBackup(schema)).toEqual(before);
+  });
+
+  it("reports when the browser keeps course progress after clearing household choices", async () => {
+    storage.removeItem.mockImplementation((key) => {
+      if (key !== COURSE_PROGRESS_KEY) bytes.delete(key);
+    });
+    screen().click(all);
+    await screen().click("Confirm clear everything");
+    expect(readBackup(schema)).toEqual(emptyBackup(schema));
+    expect(bytes.get(COURSE_PROGRESS_KEY)).toBe(courseProgress);
+    expect(screen().status).toContain("couldn’t clear course progress");
   });
 
   it.each([[all, "Confirm clear everything"], [mapOnly, "Confirm clear map"]])("rolls back a failed write and reports it for %s", async (open, confirm) => {
