@@ -358,7 +358,8 @@ describe("radar issues", () => {
 function fakeDb(due: { renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[]; acks?: unknown[] }) {
   const calls: { name: string; args: Record<string, unknown> }[] = [];
   let ids = 0;
-  const db = { rpc: async (name: string, args: Record<string, unknown>) => {
+  const db = { from: () => ({ select: () => ({ gte: () => ({ count: 0, error: null }) }) }),
+    rpc: async (name: string, args: Record<string, unknown>) => {
     calls.push({ name, args });
     if (name === "kwn_due_confirmations") return { data: due.bought ?? [], error: null };
     if (name === "kwn_due_acks") return { data: due.acks ?? [], error: null };
