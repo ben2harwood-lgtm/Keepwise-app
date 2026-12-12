@@ -180,6 +180,24 @@ export function isTicked(progress: Progress, key: string): boolean {
   return Object.prototype.hasOwnProperty.call(progress.completed, key);
 }
 
+/** Only the current plan's ticks can fix a date. The plan's opening day gives an estimate until then. */
+export function recheckFor(plan: Plan<Step>, progress: Progress) {
+  const keys = keysFor(plan);
+  const done = keys.filter((key) => isTicked(progress, key)).length;
+  const allComplete = done === keys.length;
+  const finishedOn = allComplete ? latestDay(progress, keys) : null;
+  let recheck: string;
+  if (finishedOn) {
+    recheck = formatDay(addDays(finishedOn, 30));
+  } else if (allComplete) {
+    recheck = "No completion date was saved. Choose a re-check date together.";
+  } else {
+    const estimate = plan.laterStages.find((stage) => stage.id === "recheck-30-day")?.date ?? addDays(todayLocal(), 30);
+    recheck = `Provisional: about ${formatDay(estimate)} if you finish today`;
+  }
+  return { done, total: keys.length, allComplete, finishedOn, recheck };
+}
+
 function SetupStep({
   step,
   index,
@@ -265,10 +283,7 @@ export function FirstPhoneWalkthroughView({
   const toggle = onToggle ?? (() => undefined);
   const goTo = onStage ?? (() => undefined);
   const maker = makerOf(plan);
-  const keys = keysFor(plan);
-  const done = keys.filter((key) => isTicked(progress, key)).length;
-  const allComplete = done === keys.length;
-  const finishedOn = allComplete ? latestDay(progress, keys) : null;
+  const { done, total, allComplete, finishedOn, recheck } = recheckFor(plan, progress);
   const activeStage = progress.activeStage;
   const activeIndex = STAGE_ORDER.indexOf(activeStage);
   const conversation = CONVERSATION_STAGES.find((stage) => stage.id === activeStage);
@@ -306,8 +321,9 @@ export function FirstPhoneWalkthroughView({
 
       <div className="first-phone-summary">
         <div className="first-phone-total" aria-live="polite">
-          <span data-progress>{done} of {keys.length} marked complete</span>
+          <span data-progress>{done} of {total} marked complete</span>
         </div>
+        {!allComplete && <p><strong>30-day re-check</strong> {recheck}</p>}
       </div>
 
       <div className="first-phone-tabs" aria-label="Walkthrough stages">
@@ -409,8 +425,8 @@ export function FirstPhoneWalkthroughView({
           <h2>First phone walkthrough marked complete</h2>
           <p>
             {finishedOn
-              ? `Marked complete by you on ${formatDay(finishedOn)}. Re-check on ${formatDay(addDays(finishedOn, 30))}.`
-              : "Marked complete by you."}
+              ? `Marked complete by you on ${formatDay(finishedOn)}. Re-check on ${recheck}.`
+              : `Marked complete by you. ${recheck}`}
           </p>
           <p className="fine">{NOT_A_CERTIFICATE}</p>
         </section>

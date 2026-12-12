@@ -31,9 +31,9 @@ import {
   SignpostBlock,
 } from "../components/FirstPhonePack";
 import { buildFirstPhonePlan } from "../lib/first-phone/plan";
-import { pairings } from "../lib/first-phone/facts";
+import { apps, pairings } from "../lib/first-phone/facts";
 import { formatDay } from "../lib/first-phone/assemble";
-import type { FirstPhoneChoices } from "../lib/first-phone/choices";
+import { AGE_BANDS, type FirstPhoneChoices } from "../lib/first-phone/choices";
 import {
   EMPTY_PROGRESS,
   PROGRESS_KEY,
@@ -57,6 +57,9 @@ const plan = buildFirstPhonePlan(family, "2026-11-14");
 
 const walk = (p = plan, progress: Progress = EMPTY_PROGRESS) =>
   renderToStaticMarkup(<FirstPhoneWalkthroughView plan={p} progress={progress} />);
+
+const printPack = (p: typeof plan, progress: Progress, agreementTicks?: Record<string, boolean>) =>
+  renderToStaticMarkup(<FirstPhonePackView plan={p} progress={progress} signpost={SIGNPOST} agreementTicks={agreementTicks} />);
 
 afterEach(() => {
   delete process.env.LIBRARY_PREVIEW;
@@ -161,6 +164,51 @@ describe("KW-A3 set-up steps", () => {
   });
 });
 
+describe("walkthrough and printed re-check", () => {
+  const keys = keysFor(plan);
+  const reopened = buildFirstPhonePlan(family, "2026-12-11");
+  const almostDone = keys.slice(1).reduce((p, key) => setTick(p, key, true, "2026-11-29"), EMPTY_PROGRESS);
+
+  it("marks both printed dates and the walkthrough provisional until the final tick", () => {
+    const estimate = "Provisional: about 10 January 2027 if you finish today";
+    for (const progress of [EMPTY_PROGRESS, almostDone]) {
+      const html = walk(reopened, progress);
+      expect(text(html)).toContain(estimate);
+      expect(html).not.toContain("data-record");
+      const pack = printPack(reopened, progress);
+      for (const section of ["agreement", "recheck"]) {
+        const start = pack.indexOf(`data-pack-section="${section}"`);
+        expect(text(pack.slice(start, pack.indexOf("</section>", start)))).toContain(estimate);
+      }
+    }
+  });
+
+  it("keeps the last completion date across visits and stage changes, then moves it on re-completion", () => {
+    const finished = setTick(almostDone, keys[0], true, "2026-12-01");
+    const check = (p: typeof plan, progress: Progress, date: string) => {
+      const record = text(walk(p, progress));
+      const pack = text(printPack(p, progress));
+      expect(record).toContain(`Re-check on ${date}.`);
+      expect(pack).toContain(`We will look at this agreement again together on ${date}.`);
+      expect(pack).toContain(`30-day re-check ${date}`);
+      expect(record + pack).not.toContain("Provisional");
+    };
+    check(buildFirstPhonePlan(family, "2026-12-01"), finished, "31 December 2026");
+    check(reopened, { ...finished, activeStage: "agreement" }, "31 December 2026");
+    const undone = setTick(finished, "checkin:repeat-promise", false, "2026-12-11");
+    expect(text(printPack(reopened, undone))).toContain("Provisional");
+    check(reopened, setTick(undone, "checkin:repeat-promise", true, "2026-12-11"), "10 January 2027");
+  });
+
+  it("does not invent a completion day when all ticks are undated", () => {
+    const legacy = parseProgress(JSON.stringify({ version: 1, completed: keys }));
+    for (const html of [walk(reopened, legacy), printPack(reopened, legacy)]) {
+      expect(text(html)).toContain("No completion date was saved.");
+      expect(text(html)).not.toContain("10 January 2027");
+    }
+  });
+});
+
 describe("KW-A4 printable pack", () => {
   const CHILD = [
     "If something on my phone worries or upsets me, I will tell you.",
@@ -168,18 +216,17 @@ describe("KW-A4 printable pack", () => {
     "Downloads, spending and payment links are ask-first.",
     "If someone pressures me to keep a secret or move to a private chat, I will pause and tell you.",
     "My phone charges outside my bedroom overnight.",
-    "WhatsApp: we set it up together and look at its privacy settings together.",
+    "WhatsApp: minimum age 13. We’ll wait before deciding.",
     "Roblox: we set it up together and look at its privacy settings together.",
   ];
   const ADULTS = [
     "You will not be in trouble for telling us about a problem, even if a rule was broken.",
     "We will explain every setting we turn on and why.",
     "Our phones charge outside bedrooms overnight too.",
-    "We will look at this agreement again together on 14 December 2026.",
+    "We will look at this agreement again together. Provisional: about 14 December 2026 if you finish today",
   ];
   const ticked = setTick(EMPTY_PROGRESS, taskKey("today", plan.steps[1].id), true, "2026-11-14");
-  const pack = (unticked: string[] = []) =>
-    renderToStaticMarkup(<FirstPhonePackView plan={plan} progress={ticked} signpost={SIGNPOST} unticked={unticked} />);
+  const pack = (ticks?: Record<string, boolean>) => printPack(plan, ticked, ticks);
 
   it("renders the five sections in order for a sample family", () => {
     const html = pack();
@@ -203,7 +250,7 @@ describe("KW-A4 printable pack", () => {
     expect(html.match(/class="pack-box"/g)).toHaveLength(plan.steps.length - 1);
   });
 
-  it("the agreement lines match the brief word for word, ticked by default, and can be unticked", () => {
+  it("preselects only the standard lines and lets the family untick one or opt into an app", () => {
     const html = pack();
     const side = (name: string) => {
       const from = html.indexOf(`data-agreement="${name}"`);
@@ -212,12 +259,33 @@ describe("KW-A4 printable pack", () => {
     const lines = (name: string) => [...side(name).matchAll(/<label[^>]*>([^<]*)<\/label>/g)].map((m) => text(m[1]).trim());
     expect(lines("child")).toEqual(CHILD);
     expect(lines("adults")).toEqual(ADULTS);
-    expect(side("child").match(/checked=""/g)).toHaveLength(CHILD.length);
-    const off = pack([CHILD[4]]);
+    expect(side("adults").match(/checked=""/g)).toHaveLength(ADULTS.length);
+    expect(side("child").match(/checked=""/g)).toHaveLength(5);
+    const off = pack({ [CHILD[4]]: false });
     const from = off.indexOf('data-agreement="child"');
-    expect(off.slice(from, off.indexOf("</ul>", from)).match(/checked=""/g)).toHaveLength(CHILD.length - 1);
+    expect(off.slice(from, off.indexOf("</ul>", from)).match(/checked=""/g)).toHaveLength(4);
+    expect(pack({ [CHILD[6]]: true })).toMatch(/<input[^>]*checked=""[^>]*><label[^>]*>Roblox:/);
     expect(text(html)).toMatch(/Signed \(child\).*Signed \(adult\)/);
   });
+
+  it.each(AGE_BANDS.flatMap((ageBand) => apps.map((app) => ({ ageBand, app }))))(
+    "leaves $app.name unticked and respects its minimum age for $ageBand",
+    ({ ageBand, app }) => {
+      const p = buildFirstPhonePlan({ ...family, ageBand, apps: [app.id] }, "2026-12-11");
+      const html = printPack(p, EMPTY_PROGRESS);
+      const row = [...html.matchAll(/<li>(<input[^>]*>)<label[^>]*>([^<]*)<\/label><\/li>/g)]
+        .find(([, , label]) => label.startsWith(`${app.name}:`));
+      expect(row).toBeDefined();
+      expect(row![1]).toContain('type="checkbox"');
+      expect(row![1]).not.toContain("checked");
+      if (app.minAge === 13 && (ageBand === "5-10" || ageBand === "11-12")) {
+        expect(row![2]).toBe(`${app.name}: minimum age 13. We’ll wait before deciding.`);
+        expect(html).not.toMatch(/we set it up/i);
+      } else {
+        expect(row![2]).toBe(`${app.name}: we set it up together and look at its privacy settings together.`);
+      }
+    },
+  );
 
   it("has the openers from the walkthrough, the re-check date and line, and the locked signpost", () => {
     const t = text(pack());
