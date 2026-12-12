@@ -10,21 +10,27 @@ import {
   formatDay,
   type FactSet,
   type FirstPhonePlan as Plan,
+  type PublicStep,
 } from "../lib/first-phone/assemble";
-import { STORAGE_KEY, parseAnswersFile } from "../lib/first-phone/choices";
+import { STORAGE_KEY, parseAnswersFile, type ChildPhone } from "../lib/first-phone/choices";
 import type { Step } from "../lib/first-phone/facts";
 import {
-  EMPTY_PROGRESS,
+  CHILD_NUMBERS,
   PROGRESS_KEY,
   STAGE_ORDER,
   latestDay,
-  parseProgress,
+  migrateProgress,
+  progressFor,
+  withProgress,
   setTick,
   taskKey,
   todayLocal,
+  type ChildNumber,
+  type PhonePlans,
   type Progress,
   type StageId,
 } from "../lib/first-phone/progress";
+import { parseStoredProgress } from "../lib/member/state";
 
 /**
  * The members' set-up steps (KW-A3). The steps come from the family's plan, made in this browser from
@@ -163,7 +169,7 @@ export function tickLine(day: string | null): string {
 }
 
 /** Every key shown for this plan: the set-up steps, then the two conversation stages. */
-export function keysFor(plan: Plan<Step>): string[] {
+export function keysFor(plan: Pick<Plan<PublicStep>, "steps">): string[] {
   return [
     ...plan.steps.map((step) => taskKey("today", step.id)),
     ...CONVERSATION_STAGES.flatMap((stage) => stage.tasks.map((task) => taskKey(stage.id, task.id))),
@@ -242,11 +248,17 @@ function SetupStep({
 export function FirstPhoneWalkthroughView({
   plan,
   progress,
+  child = 1,
+  onChild,
+  unsaved,
   onToggle,
   onStage,
 }: {
   plan: Plan<Step>;
   progress: Progress;
+  child?: ChildNumber;
+  onChild?: (child: ChildNumber) => void;
+  unsaved?: boolean;
   onToggle?: (key: string, checked: boolean) => void;
   onStage?: (stage: StageId) => void;
 }) {
@@ -273,6 +285,19 @@ export function FirstPhoneWalkthroughView({
 
   return (
     <div className="first-phone-tool" data-walkthrough>
+      <label>
+        Save ticks for{" "}
+        <select value={child} onChange={(event) => {
+          const selected = CHILD_NUMBERS.find((n) => String(n) === event.target.value);
+          if (selected) onChild?.(selected);
+        }}>
+          {CHILD_NUMBERS.map((n) => <option key={n} value={n}>Child {n}</option>)}
+        </select>
+      </label>
+      <p className="fine">Choose a different number for each child, even if their answers are the same.</p>
+      {unsaved && (
+        <p role="alert">We couldn’t save your progress. Changes are only on this page. Your saved ticks and printable pack are unchanged.</p>
+      )}
       <p className="fp-summary">
         {plan.summary} <Link href="/start">Change my answers</Link>
       </p>
@@ -393,7 +418,7 @@ export function FirstPhoneWalkthroughView({
 
       <div className="first-phone-notes">
         <p>
-          Progress is saved only in this browser. {brand.name} receives no names, dates of birth, account details or answers from this walkthrough.
+          {!unsaved && "Progress is saved only in this browser. "}{brand.name} receives no names, dates of birth, account details or answers from this walkthrough.
         </p>
         <p>
           Settings can move. Use the linked official instructions if a menu differs. Controls can reduce exposure but cannot guarantee outcomes.
@@ -417,12 +442,37 @@ export function readSavedPlan(facts: FactSet<Step>, today: string): Plan<Step> |
   }
 }
 
-/** Reads the saved ticks on this device (July ones carried forward). */
-export function readSavedProgress(): Progress {
+interface SavedPlans {
+  raw: string | null;
+  plans: PhonePlans;
+  unsaved?: boolean;
+}
+
+/** Read-only for the printable pack and household home. Never replace an unreadable record. */
+export function readSavedProgress(facts: FactSet<PublicStep>, phone: ChildPhone, migrate = false): SavedPlans {
+  const raw = window.localStorage.getItem(PROGRESS_KEY);
+  if (raw === null) return { raw, plans: { version: 3, child: 1, completed: {} } };
+  const saved = JSON.parse(raw);
+  const checked = parseStoredProgress(saved, {
+    phoneStepKeys: keysFor({ steps: Object.values(facts.steps).flat() }),
+  });
+  if (!checked) throw new Error("Unreadable first-phone progress");
+  if (checked.version === 3) return { raw, plans: checked };
+  const plans = migrateProgress(saved, phone);
+  return migrate ? saveProgress({ raw, plans }, plans) : { raw, plans };
+}
+
+/** One atomic replacement. A read error, stale tab or refused write leaves the saved record alone. */
+export function saveProgress(previous: SavedPlans, plans: PhonePlans): SavedPlans {
   try {
-    return parseProgress(window.localStorage.getItem(PROGRESS_KEY));
+    const storage = window.localStorage;
+    if (storage.getItem(PROGRESS_KEY) !== previous.raw) throw new Error("Progress changed in another tab");
+    const raw = JSON.stringify(plans);
+    storage.setItem(PROGRESS_KEY, raw);
+    return { raw, plans };
   } catch {
-    return EMPTY_PROGRESS;
+    // Keep edits for this visit and retry against the same record on the next change.
+    return { raw: previous.raw, plans, unsaved: true };
   }
 }
 
@@ -436,24 +486,19 @@ export function NoAnswersYet() {
 
 export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   const [plan, setPlan] = useState<Plan<Step> | null>(null);
-  const [progress, setProgress] = useState<Progress>(EMPTY_PROGRESS);
+  const [saved, setSaved] = useState<SavedPlans | null>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setPlan(readSavedPlan(facts, todayLocal()));
-    setProgress(readSavedProgress());
+    const current = readSavedPlan(facts, todayLocal());
+    setPlan(current);
+    try {
+      setSaved(current && readSavedProgress(facts, current.choices.childPhone, true));
+    } catch {
+      setSaved(null);
+    }
     setReady(true);
   }, [facts]);
-
-  // Saving also carries a July record forward to the new shape, under the same key.
-  useEffect(() => {
-    if (!ready) return;
-    try {
-      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
-    } catch {
-      // The steps still work for this visit when the browser will not keep them.
-    }
-  }, [progress, ready]);
 
   if (!ready) {
     return (
@@ -464,13 +509,23 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   }
   if (!plan) return <NoAnswersYet />;
 
+  if (!saved) return <p role="alert">We couldn’t read your saved ticks. Your progress is unchanged.</p>;
+
+  const { plans } = saved;
+  const phone = plan.choices.childPhone;
+  const progress = progressFor(plans, phone);
+  const save = (next: PhonePlans) => setSaved(saveProgress(saved, next));
+
   return (
     <FirstPhoneWalkthroughView
       plan={plan}
       progress={progress}
-      onToggle={(key, checked) => setProgress((p) => setTick(p, key, checked, todayLocal()))}
+      child={plans.child}
+      onChild={(child) => save({ ...plans, child })}
+      unsaved={saved.unsaved}
+      onToggle={(key, checked) => save(withProgress(plans, phone, setTick(progress, key, checked, todayLocal())))}
       onStage={(stage) => {
-        setProgress((p) => ({ ...p, activeStage: stage }));
+        save(withProgress(plans, phone, { ...progress, activeStage: stage }));
         document.getElementById("first-phone-stage-title")?.scrollIntoView({ block: "start" });
       }}
     />

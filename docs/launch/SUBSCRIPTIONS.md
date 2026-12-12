@@ -151,6 +151,28 @@ purchase confirmation.
   - `POST /api/ops/retention` with `Authorization: Bearer $RETENTION_JOB_SECRET` (32+ characters; the route is off without it) and `{"mode":"dry-run"}` or `{"mode":"erase"}`. Each run first finishes any erasure whose provider deletion did not complete, by the job's stored id. It then pages through due adults.
   - **Limit:** a run handles at most 1,000 due adults and starts from the beginning each time. Held adults (for example an open checkout) are retried every run. If 1,000 or more were ever held at once, later ones would wait. The run reports `held`, so watch that number. A cursor kept between runs is the fix if it ever matters.
 
+### Hosted subscription rehearsal (B3, Tier 2)
+
+Run `npm test -- tests/hosted-rehearsal-run.test.ts` for the offline version. It uses fake Stripe, browser, session and database responses, the real membership POST handler and signed test deliveries through the webhook handler. The fake sends the same renewal twice and delivers an older subscription update after expiry. Check for one renewal and no restored access. This leaves the hosted release checks below open.
+
+For a hosted run, use only Ben’s isolated Stripe **TEST** sandbox and approved test inboxes. Follow [HOSTED_SETUP_NOTES](HOSTED_SETUP_NOTES.md) for browser access, `REHEARSAL_APP_URL`, `REHEARSAL_EMAIL` and `REHEARSAL_STRIPE_TEST_KEY`. Use Node 24. Deploy the invoice and refund export (B1) first. Supply `REHEARSAL_SUPABASE_URL` (the sandbox project’s HTTPS origin, without a trailing slash) and `REHEARSAL_SUPABASE_KEY` in the runner environment only. The independent read needs permission to select the matching `billing_payments` row and its linked `billing_subscriptions` row. Keep the key out of the browser and logs. Do not change grants or use production credentials.
+
+1. Run `npm run rehearse:hosted` with a **fresh, disposable adult**. This run deletes the account. Sign in at the private prompt. The runner requires an empty invoice-aware export and a subscription checkout before entering test card details.
+2. After the paid library opens, the runner checks the first invoice, ledger, membership card, receipt, export and First Phone access. It posts `action=refund` and that invoice to `/api/account/membership` using the signed-in browser. It checks the cancellation marker and one successful full refund on the matching Stripe charge, waits for the webhooks, then compares the same records and checks both library routes are closed.
+3. After deletion it requires the deletion receipt, signed-out library, a 401 from the export and the unlinked financial record. A held request, missing page or disagreement fails the run. Investigate before repeating with another adult.
+
+**Separate [Stripe test clock](https://docs.stripe.com/billing/testing/test-clocks/api-advanced-usage) runs.** Ordinary Checkout creates its own customer. Each command below needs a separate disposable adult already bound to a founding subscription on a dedicated clock, with one confirmed first payment at the stated time. Set `REHEARSAL_CLOCK_ID` to that clock and sign in as its owner. Use a successful renewal fixture for December and a declined renewal fixture for January. The runner verifies the binding and the initial frozen time before advancing the clock.
+
+| Command | Start (UK time) | Required result |
+|---|---|---|
+| `npm run rehearse:hosted -- --clock=december` | 31 Dec 2026, 23:59 | Cross midnight with access, cancel and undo, collect one renewal, retain access on 29 Feb 2028, then cancel and expire at the end of the renewed term. |
+| `npm run rehearse:hosted -- --clock=midnight` | 1 Jan 2027, 00:00 | Cancel, retain access until the last second and lose it at expiry without another payment. |
+| `npm run rehearse:hosted -- --clock=january` | 2 Jan 2027, 12:00 | Fail collection, lose access, then use End now and verify the unpaid invoice is void and the subscription cancelled. |
+
+A provider clock does not move the app or PostgreSQL clock. Hosted clock runs need a time-aligned isolated fixture. The current checkout cannot prepare those bindings itself. Keep future-event checks in force. For hosted delivery proof, resend the paid renewal event in the test dashboard and deliver a held earlier update after cancellation. Verify the same invoice is still counted once, the account remains ended and First Phone stays closed. Record these hosted delivery checks separately.
+
+The runner writes private JSON under `.local-stack/hosted-rehearsal/` and prints the path. Share only the redacted step results. Files labelled `fake` or `sign-in` cannot establish hosted payment, webhook delivery or email delivery.
+
 ### Before `SUBSCRIPTION_BILLING_READY` can be switched on (live sales)
 
 Code (Team 2):
