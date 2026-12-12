@@ -61,6 +61,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `claude/gift-membership` | Team 2 Money, account and legal | Astra | 2 | Prepaid gift membership, redemption and unused gift refunds |
 | `claude/project-thread-4d1yly` | Team 13 Store apps | Claude (Opus, cloud) | 2 | iPhone and Android apps: Capacitor shell, share-to-check, reminders, offline emergency page, CI builds |
 | this PR | Coordination | Claude | 1 | Point this file at the new repo |
 | next | S4 / build thread | Claude | 2 | R0 free-site terms and privacy (old PR 25; Codex passed; waits for Ben's wording approval) |

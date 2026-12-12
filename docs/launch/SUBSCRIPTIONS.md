@@ -9,11 +9,19 @@ Decided by Ben, 6 Dec 2026 (plan of record, "Membership + Decisions").
 | Item | Decision |
 |---|---|
 | Founding membership | £79 for the first year. Access starts at payment and the year runs 365 days from then (Ben, 11 Dec 2026: "Charge on the day access starts"; sales open only when the ready gate passes). |
-| Renewal | Every membership auto-renews, founding included. Founding renews at £99/yr unless Ben sets a founding renewal price, so the renewal price is a setting. |
+| Renewal | Subscriptions renew automatically. Prepaid gifts are excluded. Founding renews at £99/yr unless Ben sets a founding renewal price, so the renewal price is a setting. |
 | Standard price | £9.99/month or £99/year. Not shown during the founding sale. |
 | Refund | In full within 14 days of **payment**, for any reason, plus statutory rights. This applies to every payment, renewals included. |
 | Seller | FRM Systems, 27 Ambleside Gardens, HA9 8TL. Not VAT registered. ICO registration is pending, and the site cannot go live until it is done. |
 | Wording | "Does not renew by itself" is removed everywhere. |
+
+## Gift membership (Ben, 9 December)
+
+A gift is one payment through kw005. Apply `kws_gift.sql` after `kwn_confirmation.sql`. Set `STRIPE_PRICE_GIFT` to a one-time GBP price matching `GIFT_PRICE_PENCE` in `lib/billing/gift.ts`. The founding coupon never applies. Both `/gift` and its POST stay closed while `SUBSCRIPTION_BILLING_READY` is false, including in test mode.
+
+After verified payment the buyer downloads a code from `/gift` to send privately. Only its hash is stored. Replacing an unused code invalidates the old one. The buyer requests immediate supply of the code and the recipient separately requests immediate access. The tier, action and UK wording version identify each request. Redemption opens 365 days of household access without creating a subscription or changing any existing subscription.
+
+The buyer can request a full refund on `/gift` while unused, through the same UK 14-day deadline from capture as other payments. The database closes the code before contacting Stripe. A pending refund can be retried with the same key. Only a verified refund event confirms it. Erasure detaches the buyer or recipient without reopening a spent code or ending another household’s gift.
 
 ## The law we build to from day one
 

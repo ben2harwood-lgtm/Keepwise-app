@@ -161,6 +161,25 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     expect(body.get("success_url")).toBe("https://keepwise.test/library?checkout=returned");
     expect(body.has("customer_email")).toBe(false); expect(String(create[1]?.body)).not.toContain("subject");
   });
+  it("keeps gift checkout separate and uses only one-off Stripe terms even with the founding coupon set", async () => {
+    nativeEnv(); const f = nativeFixture();
+    vi.stubEnv("STRIPE_COUPON_FOUNDING", "founding");
+    expect((await POST(nativePost("gift"))).status).toBe(400);
+    await expect(prepareCheckout("gift", io())).rejects.toThrow("checkout_denied");
+    const gift = { ...f.intent, tier: "gift" as const, priceId: "price_gift", amountPence: checkoutConfig("gift").amountPence };
+    f.price.id = gift.priceId;
+    f.price.unit_amount = f.session.amount_total = f.session.amount_subtotal = f.item.amount_total = f.item.amount_subtotal = gift.amountPence;
+    const create = nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher);
+    await create(gift);
+    const body = new URLSearchParams(String(f.fetcher.mock.calls.find(([, init]) => init?.method === "POST")![1]?.body));
+    expect(body.get("mode")).toBe("payment");
+    expect(body.get("line_items[0][price]")).toBe(gift.priceId);
+    expect(body.has("discounts[0][coupon]")).toBe(false);
+    expect(body.get("success_url")).toBe("https://keepwise.test/gift?result=returned");
+    f.session.mode = "subscription";
+    await expect(create(gift)).rejects.toThrow("stripe_session");
+  });
+
   it("uses the payment-mode renewal package only for an adult with paid base", async () => {
     nativeEnv(); const f = nativeFixture();
     vi.stubEnv("STRIPE_PRICE_MEMBERSHIP", "price_renewal");

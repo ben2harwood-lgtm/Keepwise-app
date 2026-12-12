@@ -4,7 +4,7 @@
  * a customer should reach adds it here.
  */
 export const LAUNCH_PATHS = [
-  "/", "/pricing", "/start", "/plan", "/checkout/system", "/sign-in", "/auth", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local",
+  "/", "/pricing", "/start", "/plan", "/checkout/system", "/sign-in", "/auth", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/gift", "/api/billing/gift",
   "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample",
   "/library/courses", "/library/tools", "/library/practice", "/library/platforms", "/library/household", "/library/programmes", "/library/academy", "/library/whats-changing",
   "/emergency", "/first-hour", "/code-word", "/family-pact", "/topics", "/apps", "/everything-we-cover", "/guides", "/trust", "/what-you-get", "/how-it-works", "/terms", "/privacy", "/library", "/library/first-phone", "/library/first-phone/pack",
@@ -12,7 +12,7 @@ export const LAUNCH_PATHS = [
 ] as const;
 
 /** Listed paths that match themselves only, not what sits below them. */
-export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", "/family-pact", "/everything-we-cover", "/what-you-get", "/how-it-works", "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/notices/confirmation", "/api/notices/events", "/api/ops/notices"];
+export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/gift", "/api/billing/gift", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", "/family-pact", "/everything-we-cover", "/what-you-get", "/how-it-works", "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/notices/confirmation", "/api/notices/events", "/api/ops/notices"];
 
 /** True for the listed paths and what sits below them, and for static files. */
 export function isLaunchPath(pathname: string): boolean {

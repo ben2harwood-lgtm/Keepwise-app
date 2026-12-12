@@ -1,10 +1,11 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { BillingTier } from "../checkout";
 import type { AccessUser } from "../access";
 import { commercialRefundEnds } from "./subscription";
 
 /** Display uses original bound purchase terms, never today's price. No entitlement writes. */
 export interface AccountPurchase {
-  id: string; tier: "system" | "stay-current"; amount_pence: number; currency: "GBP";
+  id: string; tier: BillingTier; amount_pence: number; currency: "GBP";
   paid_at: string | null; period_end: string; refunded: boolean; session_id: string | null;
 }
 export async function accountPurchases(db: SupabaseClient, adult: AccessUser): Promise<AccountPurchase[]> {
@@ -22,5 +23,5 @@ export async function accountPurchases(db: SupabaseClient, adult: AccessUser): P
 /** Legacy one-off purchases: the same 14 days as every payment, to the end of the 14th UK day after the payment day. */
 export function refundEligible(purchase: AccountPurchase, now = Date.now()): boolean {
   const paid = Date.parse(purchase.paid_at ?? "");
-  return !purchase.refunded && Number.isFinite(paid) && paid <= now && now < commercialRefundEnds(new Date(paid)).getTime();
+  return purchase.tier !== "gift" && !purchase.refunded && Number.isFinite(paid) && paid <= now && now < commercialRefundEnds(new Date(paid)).getTime();
 }

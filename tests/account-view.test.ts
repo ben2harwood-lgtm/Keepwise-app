@@ -69,6 +69,17 @@ it("does not describe a live self-service refund window or access period on a re
   expect(await account()).toContain("self-service refund window has ended");
 });
 
+it("keeps a prepaid gift separate from the buyer’s membership and renewal dates", async () => {
+  vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, tier: "gift" }]);
+  const html = await account();
+  expect(html).toContain("Gift membership");
+  expect(html).not.toContain("Stored paid-through date");
+  const receipt = renderToStaticMarkup(await ReceiptPage({ searchParams: Promise.resolve({ purchase: purchase.id }) }));
+  expect(receipt).toContain("Gift membership");
+  expect(receipt).toContain("365 days from redemption. No automatic renewal.");
+  expect(receipt).not.toContain("Paid until:");
+});
+
 it("labels a renewal receipt with its original purchase type and amount", async () => {
   vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, tier: "stay-current", amount_pence: 4900 }]);
   const receipt = renderToStaticMarkup(await ReceiptPage({ searchParams: Promise.resolve({ purchase: purchase.id }) }));
