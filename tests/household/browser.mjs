@@ -212,7 +212,14 @@ try {
     const dialog = page.getByRole("dialog", { name: "Clear everything saved in this browser?" });
     const beforeClear = await page.evaluate(() => ({ ...localStorage }));
     await clearAll.click();
-    await dialog.getByRole("button", { name: "Cancel" }).click();
+    const cancel = dialog.getByRole("button", { name: "Cancel" });
+    for (const fraction of [0.5, 0.1]) {
+      assert.ok(await cancel.evaluate((button, x) => {
+        const { left, top, width, height } = button.getBoundingClientRect();
+        return document.elementFromPoint(left + width * x, top + height / 2) === button;
+      }, fraction), `Cancel hit test at ${fraction * 100}% from the left on ${name} (${scheme})`);
+    }
+    await cancel.click();
     await page.getByRole("dialog").waitFor({ state: "hidden" });
     assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), beforeClear);
     assert.ok(await clearAll.evaluate((button) => button === document.activeElement));

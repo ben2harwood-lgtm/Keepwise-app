@@ -163,7 +163,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
       </div>
       <dialog ref={confirmation} aria-labelledby="clear-title" onCancel={(event) => {
         if (clearing) event.preventDefault(); else setScope(null);
-      }} style={{ maxWidth: "min(32rem, 92vw)", background: "var(--canvas)", color: "var(--text)", border: "none", borderRadius: "var(--radius-control)" }}>
+      }} style={{ maxWidth: "min(32rem, 92vw)", background: "var(--canvas)", color: "var(--text)", border: "none", borderRadius: "var(--radius-card)" }}>
         {scope && <>
           <h3 id="clear-title">{scope === "all" ? "Clear everything saved in this browser?" : "Clear only the household map?"}</h3>
           <p>This removes the following from this browser.</p>
