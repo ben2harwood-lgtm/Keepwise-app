@@ -1,9 +1,10 @@
 import React from "react";
 import { checkedLabel } from "../../../components/topics/PlatformEntryPage";
 import { requireLibraryAccess } from "../../../lib/guard";
-import { getGuides } from "../../../lib/guides";
+import { getGuides, type Guide } from "../../../lib/guides";
 import { MemberFrame } from "../../../lib/member/ui";
 import { getCorrections } from "../../../lib/trust/corrections";
+import { freshnessSummary } from "../../../lib/trust/freshness";
 
 export const metadata = {
   title: "What's changed",
@@ -16,13 +17,29 @@ function Day({ date }: { date: string }) {
   return <time dateTime={date}>{checkedLabel(date)}</time>;
 }
 
+function NothingChanged({ today, guides }: { today: string; guides: Guide[] }) {
+  const checks = freshnessSummary(today, guides).guides;
+  const next = checks.find((g) => g.state === "in-window") ?? checks.find((g) => g.state === "due");
+  return (
+    <>
+      <p>We haven’t corrected or withdrawn any published advice yet.</p>
+      {next?.dueOn && (
+        <p>
+          {next.state === "due" ? "Our check was due on" : "Our next guide check is due on"}{" "}
+          <Day date={next.dueOn} /> for <strong>{next.title}</strong>.
+        </p>
+      )}
+    </>
+  );
+}
+
 export default async function WhatsChangedPage() {
   await requireLibraryAccess();
 
   const today = new Date().toISOString().slice(0, 10);
   const corrections = getCorrections().filter((c) => c.fixedOn <= today).slice(0, RECENT_LIMIT);
-  const guides = getGuides()
-    .filter((g) => g.updatedAt && g.updatedAt <= today)
+  const checkedGuides = getGuides().filter((g) => g.updatedAt && g.updatedAt <= today);
+  const guides = checkedGuides
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.title.localeCompare(b.title))
     .slice(0, RECENT_LIMIT);
 
@@ -31,7 +48,7 @@ export default async function WhatsChangedPage() {
       <div className="doc mt-8">
         <h2>Corrections and withdrawals</h2>
         {corrections.length === 0 ? (
-          <p>We haven’t corrected or withdrawn any published advice yet.</p>
+          <NothingChanged today={today} guides={checkedGuides} />
         ) : (
           <ol>
             {corrections.map((c) => (

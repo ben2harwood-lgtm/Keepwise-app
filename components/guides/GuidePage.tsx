@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { Mdx } from "../Mdx";
-import { ageBandLabel, checkedLabel } from "../topics/PlatformEntryPage";
+import { GuideLabels, ReaderAges } from "./GuideLabels";
 import { RecheckReminder } from "../notices/RecheckReminder";
 import { guideArea, type Guide } from "../../lib/guides";
 import { WhyWeAdvise } from "../trust/WhyWeAdvise";
@@ -11,13 +11,13 @@ import styles from "./GuidePage.module.css";
 
 /**
  * A public guide, /guides/[slug] (Team 8). Server component, no client JavaScript. Calm product copy: the guide body,
- * the date it was last checked, and the official pages it was checked against.
+ * source and device records, and links to the pages consulted.
  */
 export function GuidePage({ guide }: { guide: Guide }) {
   const area = guideArea(guide);
   return (
     <>
-      <SiteHeader descriptor={guide.kind} />
+      <SiteHeader descriptor={guide.kind === "Family guide" ? "Free family guide" : guide.kind} />
       <main className={styles.page}>
         <section className={`kw-backdrop ${styles.hero}`}>
           <div className="narrow">
@@ -34,13 +34,9 @@ export function GuidePage({ guide }: { guide: Guide }) {
             <p className={styles.lede}>{guide.summary}</p>
             <ul className={styles.meta}>
               <li>{guide.kind}</li>
-              {guide.updatedAt && (
-                <li>
-                  Last checked: <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time>
-                </li>
-              )}
-              {guide.ageBands.length > 0 && <li>Ages {guide.ageBands.map(ageBandLabel).join(", ")}</li>}
+              <ReaderAges bands={guide.ageBands} platform={guide.platforms.length === 1 ? guide.platforms[0] : undefined} />
             </ul>
+            <GuideLabels guide={guide} />
           </div>
         </section>
 

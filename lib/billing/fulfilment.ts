@@ -158,6 +158,7 @@ async function validateSession(session: Record<string, unknown>, intent: Checkou
   const recurring = isPlan(intent.plan);
   if (recurring) {
     if (intent.tier !== "system" || session.mode !== "subscription" || session.payment_intent !== null ||
+        (session.status !== "complete" && session.invoice != null) ||
         !(session.subscription === null || (session.status === "complete" && typeof session.subscription === "string" &&
           /^sub_[A-Za-z0-9]{1,120}$/.test(session.subscription)))) throw new Error("stripe_session");
   } else if (intent.plan != null || session.mode !== "payment" || session.subscription !== null) throw new Error("stripe_session");
@@ -238,17 +239,21 @@ export function nativeCheckoutSession(config: StripeConfig, origin: string, fetc
       amountPence: intent.amountPence, currency: intent.currency };
   };
 }
-/** Read-only terminal proof for an existing binding; never create, replay, expire or cancel. Failed Checkout payments stay held. */
-export function nativeTerminalUnpaid(config: StripeConfig, _origin: string, fetcher: typeof fetch = fetch) {
-  return async (intent: CheckoutIntent): Promise<string> => {
+/** Read-only unless a buyer explicitly switches from one subscription plan to another. */
+export function nativeTerminalUnpaid(config: StripeConfig, origin: string, fetcher: typeof fetch = fetch) {
+  return async (intent: CheckoutIntent, replacement?: Plan): Promise<string> => {
     if (!intent.sessionId) throw new Error("intent_recovery_required");
-    if (!isCheckoutTier(intent.tier) || !validAmount(intent.amountPence) || intent.currency !== "GBP") {
-      throw new Error("stripe_package");
+    let session = await checkoutSession(intent, config, origin, fetcher);
+    if (session.status === "open" && session.payment_status === "unpaid" &&
+        isPlan(intent.plan) && isPlan(replacement) && intent.plan !== replacement) {
+      // validateSession checked the binding, line item and absence of a subscription, invoice or payment intent.
+      // If payment wins the race, Stripe refuses expiry. Never retire on the POST alone.
+      const closed = modeObject(await stripeRequest(config, `/v1/checkout/sessions/${intent.sessionId}/expire`,
+        new URLSearchParams(), `kws-expire-${intent.id}`, fetcher), "checkout.session", config);
+      if (closed.id !== intent.sessionId || closed.status !== "expired" || closed.payment_status !== "unpaid" ||
+          closed.payment_intent !== null || closed.subscription !== null || closed.invoice != null) throw new Error("intent_recovery_required");
+      session = await checkoutSession(intent, config, origin, fetcher);
     }
-    providerId(intent.priceId, "price");
-    const sessionId = providerId(intent.sessionId, sessionPrefix(config));
-    const session = await stripeRequest(config, `/v1/checkout/sessions/${sessionId}`, undefined, undefined, fetcher);
-    await validateSession(session, intent, config, fetcher);
     // Expired and unpaid, or complete with a delayed payment that failed (KW-A9). Never paid or still processing.
     const expired = session.status === "expired";
     if (session.payment_status !== "unpaid" || !(expired || session.status === "complete" && session.payment_intent !== null)) {

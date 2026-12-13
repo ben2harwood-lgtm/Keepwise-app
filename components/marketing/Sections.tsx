@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { isFreeSiteOnly } from "../../lib/release";
 import { FEATURES, MOMENTS, PILLARS, showStatus, tagFor, type Feature, type Pillar } from "./product";
 
 /*
@@ -52,18 +53,22 @@ export function WhyNow() {
   );
 }
 
-/** The seven signature moments. */
+/** R0 shows only the moments a visitor can try on the free site. */
 export function Moments({ served }: { served: Served }) {
+  const freeOnly = isFreeSiteOnly();
+  const moments = freeOnly ? MOMENTS.filter((m) => m.status === "now" && served(m.href)) : MOMENTS;
   return (
     <section className="kw-home-section" aria-labelledby="kw-moments-title">
       <div className="container">
         <div className="kw-home-head">
           <p className="kw-home-label">What it feels like</p>
-          <h2 id="kw-moments-title" className="kw-home-h2">Seven moments that turn worry into a family routine.</h2>
-          {showStatus() && <p className="kw-home-sub">Some are ready today. The rest are being built, and each is marked.</p>}
+          <h2 id="kw-moments-title" className="kw-home-h2">
+            {freeOnly ? "What you can try with your family." : "Seven moments that turn worry into a family routine."}
+          </h2>
+          {!freeOnly && showStatus() && <p className="kw-home-sub">Some are ready today. The rest are being built, and each is marked.</p>}
         </div>
         <ol className="kw-mk-moments">
-          {MOMENTS.map((m, i) => {
+          {moments.map((m, i) => {
             const href = served(m.href);
             const body = (
               <>
@@ -108,8 +113,8 @@ function FeatureList({ items, served }: { items: Feature[]; served: Served }) {
 export function FullOffer({ served, compact = false }: { served: Served; compact?: boolean }) {
   const order: Pillar[] = ["spot", "setup", "grow"];
   const sorted = (xs: Feature[]) => [...xs].sort((a, b) => (a.status === b.status ? 0 : a.status === "now" ? -1 : 1));
+  const current = FEATURES.filter((f) => f.status === "now");
   if (compact) {
-    const current = FEATURES.filter((f) => f.status === "now");
     const free = current.filter((f) => f.access === "free");
     const member = current.filter((f) => f.access === "member");
     return (
@@ -127,6 +132,7 @@ export function FullOffer({ served, compact = false }: { served: Served; compact
       </div>
     );
   }
+  const features = isFreeSiteOnly() ? current : FEATURES;
   return (
     <div className="kw-mk-pillars">
       {order.map((p) => (
@@ -139,12 +145,14 @@ export function FullOffer({ served, compact = false }: { served: Served; compact
           <div className="kw-mk-offer">
             <div className="kw-glass kw-mk-offer__col">
               <h3>Free for every family</h3>
-              <FeatureList items={sorted(FEATURES.filter((f) => f.pillar === p && f.access === "free"))} served={served} />
+              <FeatureList items={sorted(features.filter((f) => f.pillar === p && f.access === "free"))} served={served} />
             </div>
-            <div className="kw-glass kw-mk-offer__col kw-mk-offer__col--member">
-              <h3>In the household membership</h3>
-              <FeatureList items={sorted(FEATURES.filter((f) => f.pillar === p && f.access === "member"))} served={served} />
-            </div>
+            {features.some((f) => f.pillar === p && f.access === "member") && (
+              <div className="kw-glass kw-mk-offer__col kw-mk-offer__col--member">
+                <h3>In the household membership</h3>
+                <FeatureList items={sorted(features.filter((f) => f.pillar === p && f.access === "member"))} served={served} />
+              </div>
+            )}
           </div>
         </section>
       ))}

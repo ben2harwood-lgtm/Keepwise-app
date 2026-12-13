@@ -195,7 +195,7 @@ export default function HomePage() {
               <ol className="kw-home-checks">
                 {offer.youGet.map((line) => <li key={line}>{line}</li>)}
               </ol>
-              <p className="kw-home-fine">{offer.alsoIncluded}</p>
+              {sales && <p className="kw-home-fine">{offer.alsoIncluded}</p>}
             </div>
           </div>
         </section>

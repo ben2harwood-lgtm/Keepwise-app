@@ -1,5 +1,5 @@
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./notices/schedule";
-import { gbpPence, plans, type Plan } from "./pricing";
+import { gbpPence, isPlan, plans, type Plan } from "./pricing";
 import { DMCC_SUBSCRIPTIONS_START, firstRenewal, startOfUkDay, ukDate } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ownEndsAt, type AccessUser } from "./access";
@@ -69,7 +69,7 @@ export async function prepareCheckout(tier: CheckoutTier, io: CheckoutIo, startW
 
 /** Only pass an adult returned by verified server auth. No browser user id enters here. */
 export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
-  createSession: CheckoutIo["createSession"], priceId: string, terminalUnpaid?: (intent: CheckoutIntent) => Promise<string>, providerContext?: string): CheckoutIo {
+  createSession: CheckoutIo["createSession"], priceId: string, terminalUnpaid?: (intent: CheckoutIntent, replacement?: Plan) => Promise<string>, providerContext?: string): CheckoutIo {
   return {
     adult: async () => adult, createSession,
     async createIntent(userId, tier, plan: Plan = "family-year") {
@@ -99,12 +99,14 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
         if (current && !retirable) return intent;
         if (!retirable) throw new Error("intent_recovery_required");
         let provider_session: string;
-        try { provider_session = await terminalUnpaid(intent); } catch (error) {
+        const changingPlan = tier === "system" && isPlan(intent.plan) && intent.plan !== plan;
+        if (changingPlan && (row.paid_at || row.payment_id)) throw new Error("intent_recovery_required");
+        try { provider_session = await terminalUnpaid(intent, changingPlan ? plan : undefined); } catch (error) {
           // Today's price, session not proven expired+unpaid (open or paid): reuse it unchanged.
           if (current && error instanceof Error && error.message === "intent_recovery_required") return intent;
           throw error;
         }
-        // Terminal verification is read-only and must confirm the existing exact binding.
+        // Only retire the exact binding verified by Stripe.
         if (provider_session !== intent.sessionId) throw new Error("intent_recovery_required");
         const retired = await db.rpc("kwa8b_retire_intent", { intent: intent.id, provider_session });
         if (retired.error) throw new Error("intent_recovery_required");
@@ -113,7 +115,7 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
     },
     async noteStartNow(intent, wording) {
       const result = await db.rpc("kws_note_start_now", { intent, wording });
-      if (result.error) throw new Error("checkout_unavailable");
+      if (result.error || result.data?.noted !== true) throw new Error("checkout_unavailable");
     },
     async bindSession(intent, provider_session) {
       const result = await db.rpc("kw005_bind_session", { intent, provider_session });

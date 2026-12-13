@@ -21,7 +21,7 @@ vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ st
 import { getAdultSession } from "../lib/auth/session";
 afterEach(() => { vi.unstubAllEnvs(); vi.clearAllMocks(); });
 const ROOT = join(__dirname, "..");
-const pricingHtml = renderToStaticMarkup(PricingPage());
+const pricingHtml = renderToStaticMarkup(await PricingPage());
 const homeHtml = renderToStaticMarkup(HomePage());
 const checkoutHtml = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
 const emergencyHtml = renderToStaticMarkup(EmergencyPage());
@@ -73,7 +73,7 @@ describe("KW-A1 membership offer", () => {
     }
   });
 
-  it("none of the dead July / founding wording or banned words appears", () => {
+  it("none of the dead July / founding wording or banned words appears", async () => {
     const dead = [
       /£49/, /£29/, /founder/i, /ben harwood/i, /working days/i, /first 30 families/i,
       /30 november/i, /concierge/i, /stay current/i, /in minutes/i, /\bsnapchat\b/i, /\binstagram\b/i,
@@ -84,7 +84,7 @@ describe("KW-A1 membership offer", () => {
       /checked by a person/i, /editor-?reviewed/i, /\bscore\b/i, /\bstreak\b/i, /\bbadge\b/i, /testimonial/i,
       /countdown/i, /\bdiscount\b/i,
     ];
-    for (const html of [homeHtml, pricingHtml, checkoutHtml, emergencyHtml, renderToStaticMarkup(TermsPage()), renderToStaticMarkup(PrivacyPage())]) {
+    for (const html of [homeHtml, pricingHtml, checkoutHtml, emergencyHtml, renderToStaticMarkup(await TermsPage()), renderToStaticMarkup(await PrivacyPage())]) {
       const t = text(html);
       // The emergency signpost legitimately names blackmail, sextortion and so on, so it gets the banned-word list only.
       const res = html === emergencyHtml ? banned : [...dead, ...banned];

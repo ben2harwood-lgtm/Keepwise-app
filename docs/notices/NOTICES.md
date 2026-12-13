@@ -90,7 +90,14 @@ the `users` row and cascades to the choices, action records, sends and deliverie
   when its window opens. Never send a stale reminder after renewal or cancellation. Unresolved failures remain
   visible to support even when no longer due.
 
-## Deputy checklist for a busy day
+## Support: staffed hours and a demonstrated deputy handover
+
+**Accepted hold (Ben, 13 Dec 2026).** Ben alone handles replies to `hello@keepwise.uk` and delivery alerts.
+There is no deputy yet. Before paid sales, publish staffed hours and time the
+[five support cases](../launch/SUBSCRIPTIONS.md#support-staffed-hours-and-a-demonstrated-deputy-handover)
+with Ben alone. Keep paid sales within what one person can support.
+
+### Ben's checklist for a busy day
 
 1. Read the protected run response. `due` counts eligible rows by kind. In a dry run, `backlog` estimates
    what will remain after the available slots, assuming successful claims and sends. In a send run it counts

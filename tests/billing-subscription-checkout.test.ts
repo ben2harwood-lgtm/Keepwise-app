@@ -30,7 +30,7 @@ function fixture() {
   const item = { price, quantity: 1, currency: "gbp", amount_subtotal: 9900, amount_total: 9900, amount_discount: 0, amount_tax: 0 };
   const subscription = { object: "subscription", id: "sub_new", livemode: false, status: "active", currency: "gbp",
     latest_invoice: "in_first",
-    items: { object: "list", has_more: false, data: [{ price: { id: "price_year" }, quantity: 1, current_period_end: seconds + 365 * 86400 }] } };
+    items: { object: "list", has_more: false, data: [{ price: { id: "price_year" }, quantity: 1, current_period_end: Date.parse(RENEWAL_ISO) / 1000 }] } };
   const invoice = { object: "invoice", id: "in_first", livemode: false, status: "paid", currency: "gbp", billing_reason: "subscription_create",
     amount_due: 9900, amount_paid: 9900, amount_remaining: 0,
     parent: { type: "subscription_details", subscription_details: { subscription: "sub_new" } },
@@ -49,6 +49,11 @@ function fixture() {
     if (init?.method === "POST") {
       posts.push({ path, body: new URLSearchParams(String(init.body)), key: new Headers(init.headers).get("Idempotency-Key") });
       if (path === "/v1/checkout/sessions") return Response.json(session);
+      if (path === "/v1/subscriptions/sub_new") {
+        const end = Number(posts.at(-1)!.body.get("trial_end"));
+        subscription.items.data[0].current_period_end = end;
+        return Response.json(Object.assign(subscription, { status: "trialing", trial_end: end }));
+      }
     }
     if (path === "/v1/prices/price_year") return Response.json(price);
     if (path.endsWith("/line_items")) return Response.json({ object: "list", has_more: false, data: [item] });
@@ -94,6 +99,7 @@ describe("membership subscription checkout", () => {
     f.intent.plan = f.row.plan = plan;
     f.intent.amountPence = f.row.amount_pence = f.price.unit_amount = amount;
     f.price.recurring.interval = interval;
+    if (interval === "month") f.subscription.items.data[0].current_period_end = Date.parse("2027-01-20T09:55:00Z") / 1000;
     f.item.amount_total = f.item.amount_subtotal = f.session.amount_total = f.session.amount_subtotal = amount;
     f.invoice.amount_paid = f.invoice.amount_due = f.invoice.payments.data[0].amount_paid = amount;
     f.payment.amount = f.payment.amount_received = f.charge.amount = f.charge.amount_captured = f.charge.balance_transaction.amount = amount;
@@ -161,13 +167,34 @@ describe("membership subscription checkout", () => {
     vi.setSystemTime(Date.parse("2027-03-01T10:00:00.000Z"));
     const f = fixture(); paidSession(f);
     const paid = Date.parse("2027-03-01T09:55:00.000Z") / 1000; f.charge.balance_transaction.created = paid;
+    f.subscription.items.data[0].current_period_end = Date.parse("2028-03-01T09:55:00Z") / 1000;
     const event = { object: "event", livemode: false, id: "evt_done", created: paid + 60, type: "checkout.session.completed",
       data: { object: { object: "checkout.session", id: "cs_test_sub", livemode: false } } };
     const body = JSON.stringify(event); const t = Date.now() / 1000;
-    expect((await POST(new Request("https://keepwise.test/api/billing/webhook", { method: "POST", body, headers: {
-      "Stripe-Signature": `t=${t},v1=${createHmac("sha256", secret).update(`${t}.${body}`).digest("hex")}` } }))).status).toBe(204);
+    const request = () => new Request("https://keepwise.test/api/billing/webhook", { method: "POST", body, headers: {
+      "Stripe-Signature": `t=${t},v1=${createHmac("sha256", secret).update(`${t}.${body}`).digest("hex")}` } });
+    expect((await POST(request())).status).toBe(204);
     expect(f.rpc.mock.calls[0][1]).toMatchObject({ access_starts: new Date(paid * 1000).toISOString(),
       period_end: new Date((paid + 365 * 86400) * 1000).toISOString() });
+    const end = Date.parse("2028-02-29T09:55:00Z") / 1000;
+    expect(f.posts).toHaveLength(1);
+    expect(f.posts[0].path).toBe("/v1/subscriptions/sub_new");
+    expect(Object.fromEntries(f.posts[0].body)).toEqual({ trial_end: String(end), proration_behavior: "none" });
+    expect(f.posts[0].key).toBe(`kws-first-renewal-sub_new-${end}`);
+    expect(f.subscription.items.data[0].current_period_end).toBe(end);
+    f.subscription.latest_invoice = "in_zero";
+    expect((await POST(request())).status).toBe(204);
+    expect(f.posts).toHaveLength(1);
+    expect(f.rpc.mock.calls[1][1]).toEqual(expect.objectContaining({ period_end: "2028-02-29T09:55:00.000Z" }));
+  });
+  it("holds the binding if Stripe does not confirm the corrected first renewal", async () => {
+    const f = fixture(); paidSession(f);
+    f.subscription.items.data[0].current_period_end += 86400;
+    const original = f.fetcher;
+    vi.stubGlobal("fetch", (input: string, init: RequestInit) =>
+      init.method === "POST" ? Response.json(f.subscription) : original(input, init));
+    expect((await POST(completed())).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
   });
   it("a retry re-binds idempotently without changing the subscription", async () => {
     const f = fixture(); paidSession(f);
@@ -181,6 +208,11 @@ describe("membership subscription checkout", () => {
   it.each([
     ["a first invoice for another amount", (f: ReturnType<typeof fixture>) => { f.invoice.amount_paid = 7900; }],
     ["a subscription on another price", (f: ReturnType<typeof fixture>) => { f.subscription.items.data[0].price.id = "price_other"; }],
+    ["a trial without a matching first renewal", (f: ReturnType<typeof fixture>) => { f.subscription.status = "trialing"; }],
+    ["a later billing cycle", (f: ReturnType<typeof fixture>) => {
+      f.subscription.latest_invoice = "in_later";
+      f.subscription.items.data[0].current_period_end += 365 * 86400;
+    }],
     ["a subscription that is not active", (f: ReturnType<typeof fixture>) => { f.subscription.status = "incomplete"; }],
   ])("holds %s without binding or moving anything", async (_label, change) => {
     const f = fixture(); paidSession(f); change(f);
