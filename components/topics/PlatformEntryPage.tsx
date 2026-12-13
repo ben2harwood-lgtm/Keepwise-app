@@ -2,15 +2,16 @@ import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
-import { brand } from "../../lib/brand";
+import { servedPath } from "../../lib/release";
+import { Tag } from "../marketing/Sections";
 import { areaFor, type PlatformEntry } from "../../lib/topics/platforms";
 import { guideForPlatform } from "../../lib/guides";
-import { PlannedTag } from "./TopicAreaPage";
+import { CatalogueNote } from "./TopicAreaPage";
 import styles from "./PlatformEntryPage.module.css";
 
 /**
  * Public per-platform entry page (brief KW-AG-102). Server component, no client JavaScript.
- * Shows only the member guide's title and frontmatter summary, plus its area's AI-age line, the free public guide for this platform (content/guides, Team 8) and a Planned item; the full member guide stays in the library.
+ * Shows only the member guide's title and frontmatter summary, plus its area's AI-age line, the free public guide for this platform (content/guides, Team 8) and availability notes. The full member guide stays in the library.
  */
 
 /** "13-14" → "13 to 14". */
@@ -31,6 +32,7 @@ export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
   const area = areaFor(entry);
   const isApps = area.slug === "apps-games-and-social";
   const guide = guideForPlatform(entry.slug);
+  const guideHref = guide && servedPath(`/guides/${guide.slug}`);
   return (
     <>
       <SiteHeader descriptor={entry.name} />
@@ -59,11 +61,11 @@ export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
             <p>{area.aiAge}</p>
           </section>
 
-          {guide && (
+          {guide && guideHref && (
             <section className={`kw-glass ${styles.panel}`} aria-labelledby="free-guide-title">
               <h2 id="free-guide-title" className={styles.label}>Free guide, no account</h2>
               <p className={styles.panelText}>
-                <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>
+                <Link href={guideHref}>{guide.title}<Tag f={{ status: "now" }} /></Link>
               </p>
               <p className={styles.panelText}>{guide.summary}</p>
             </section>
@@ -71,7 +73,7 @@ export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
 
           <div className={`kw-glass ${styles.panel}`}>
             <p className={styles.panelText}>
-              The full guide, with each setting step by step, is in the {brand.name} library.
+              <CatalogueNote memberPath={`/library/platforms/${entry.slug}`} label={`Step-by-step guide to ${entry.name} settings`} />
             </p>
             <div className={styles.actions}>
               <Link className="button button-secondary" href="/sample">See a sample plan</Link>
@@ -79,10 +81,10 @@ export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
             </div>
           </div>
 
-          <section aria-labelledby="planned-title">
-            <h2 id="planned-title" className={styles.h2}>Coming next</h2>
+          <section aria-labelledby="household-title">
+            <h2 id="household-title" className={styles.h2}>Your household map</h2>
             <p className={styles.plannedLine}>
-              <PlannedTag /> <span>Add {entry.name} to your household map, linked to this guide and each person who uses it</span>
+              <CatalogueNote memberPath="/library/household" label="A place to record who uses which apps and devices" />
             </p>
           </section>
 
