@@ -402,7 +402,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   it("never promises the two yearly emails to a monthly member", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "standard-month" }));
     const html = await account();
-    expect(html).toContain(`in the ${DEFAULT_WINDOWS.lateDays} days before a renewal`);
+    expect(html).toContain(`${DEFAULT_WINDOWS.lateDays} to 3 days before the last renewal in each six-month period`);
     expect(html).not.toContain("each yearly renewal");
   });
   it("shows the renewal date and price with a one-step cancel, and hides the duplicate one-off card", async () => {

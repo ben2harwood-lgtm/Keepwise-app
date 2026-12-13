@@ -11,7 +11,7 @@ import { legal, syncLive } from "../legal";
 import { cancelDeadlines } from "../billing/subscription";
 import { ukDate } from "../billing/uk-days.mjs";
 import { START_NOW_VERSIONS } from "../checkout";
-import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./schedule";
+import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "./schedule";
 import { offer } from "../offer";
 
 export type Plan = "founding" | "standard-year" | "standard-month";
@@ -64,14 +64,14 @@ export interface RenewalFacts {
   origin: string; plan: Plan; renewsAt: Date; pence: number; stage: "early" | "late" | "monthly"; contractMade: Date;
   /** The previous charge (refunded later or not), so the reminder can state it and any change (DMCC Act 2024 Sch 23 paras 32-33). */
   lastPaid?: { pence: number; at: Date; refunded?: boolean } | null;
-  /** The billing anchor (the first renewal date), so the following renewal keeps its day after a short month. */
+  /** The billing anchor (the original start for monthly plans), so the following renewal keeps its day after a short month. */
   anchor?: Date | null;
 }
 
 /**
  * The renewal after the one a reminder announces (Sch 23 para 38). Stripe keeps the billing anchor: the
  * anchor's day of the month at its time, or the month's last day when that day doesn't exist, and back to
- * the anchor's day afterwards (31 Jan, 28 Feb, 31 Mar). anchor: the subscription's first renewal date.
+ * the anchor's day afterwards (31 Jan, 28 Feb, 31 Mar). Use the original monthly anchor even when the first renewal is in February.
  */
 export function followingRenewal(renewsAt: Date, monthly: boolean, anchor: Date = renewsAt): Date {
   const y = renewsAt.getUTCFullYear() + (monthly ? 0 : 1);
@@ -241,9 +241,7 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   const includes = monthly
     ? MEMBERSHIP_INCLUDES.replace("for 12 months", "for each month you pay for").replace("during your 12 months", "while you are a member")
     : MEMBERSHIP_INCLUDES;
-  const reminders = monthly
-    ? MONTHLY_REMINDERS
-    : `We email you ${YEARLY_REMINDER_TIMING} each renewal, with the date, the price and how to cancel.`;
+  const reminders = monthly ? MONTHLY_REMINDERS : YEARLY_REMINDERS;
   const request: Block[] = !f.startRequest ? [] : wording
     ? [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start straight away, by ticking: "${wording}" This email confirms that request${acknowledged ? " and acknowledgement" : ""}.` }]
     : [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start your membership straight away, inside your 14 days to cancel.` }];

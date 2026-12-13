@@ -820,6 +820,44 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The refund promise or eligibility rule changes."
+    },
+    {
+      "id": "CLM-140",
+      "wording": "We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel. The first email comes 30 to 26 days before renewal and the second 7 to 3 days before renewal.",
+      "sources": [
+        "docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"
+      ],
+      "surfaces": [
+        "/checkout/system",
+        "/terms",
+        "/account",
+        "/library/emails",
+        "Purchase confirmation email"
+      ],
+      "kind": "access",
+      "evidence": "tests/notices/schedule.test.ts checks the rendered words in lib/notices/schedule.ts. tests-db/notices.test.ts checks both UK windows and missed deliveries. Hosted delivery rehearsal remains open.",
+      "scope": "Renewing yearly memberships, including founding memberships.",
+      "owner": "Team 12 Notices and email",
+      "status": "pending-ben",
+      "withdrawWhen": "Either reminder window changes or the delivery route is unavailable."
+    },
+    {
+      "id": "CLM-141",
+      "wording": "We email you 7 to 3 days before the last renewal in each six-month period, with the date, the price and how to cancel. The first period starts the day after you join. Each new period starts the day after the renewal we had to remind you about.",
+      "sources": [
+        "docs/notices/NOTICES.md"
+      ],
+      "surfaces": [
+        "/account",
+        "/library/emails",
+        "Purchase confirmation email"
+      ],
+      "kind": "access",
+      "evidence": "tests/notices/schedule.test.ts checks the wording in lib/notices/schedule.ts. tests-db/notices.test.ts checks monthly selection, month ends, failed delivery and resumption. No hosted monthly sale verified.",
+      "scope": "Full-price monthly memberships only, still closed for sale.",
+      "owner": "Team 12 Notices and email",
+      "status": "pending-ben",
+      "withdrawWhen": "The window, billing anchor or renewal interval changes, or an introductory offer is added."
     }
   ]
 }

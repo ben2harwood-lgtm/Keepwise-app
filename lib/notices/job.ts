@@ -5,7 +5,7 @@
  * is retried on a later run; one whose outcome is unknown is retried inside the provider's 24-hour
  * idempotency window under the same key, so it can't go twice. Opt-in emails stop there (5 attempts).
  * Notices the law requires (purchase confirmation, renewal reminders, renewal notice) are never given up
- * on: no cap, and past the window under a new key (a second copy does no harm, a missing one does).
+ * on while due. Reminder retries stop when their disclosed UK window closes.
  *
  * Order matters: statutory notices (renewal reminders, the cooling-off notice) go first, so the daily
  * cap of the free sending plan is spent on them before any opt-in email.
@@ -52,7 +52,7 @@ export interface RunReport {
   exceptions: { kind: NoticeKind; key: string; lastSafeDay: string; reason: ExceptionReason }[];
   failed: Record<NoticeKind, number>;
   /** Undelivered reminders needing support, including previous runs. Omitted on confirmation-only runs. */
-  renewalSupport?: { kind: NoticeKind; unresolved: number }[];
+  renewalSupport?: { kind: NoticeKind; unresolved: number; at_risk: number; missed: number }[];
   skipped: { capped: number; claimed: number; noUnsubscribeLink: number; noRadarIssue: boolean; nearMidnight: number; expired: number };
 }
 
@@ -106,15 +106,19 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   if (options.only) return send(db, sender, due, report, options);
 
   // 1. Renewal reminders (statutory for contracts from 1 Jan 2027, our promise before; not a choice).
+  const today = ukDate(now);
+  const windows = { early_days: w.earlyDays, late_days: w.lateDays, retry_days: w.retryDays };
   const renewals = await rpc<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string; contract_made: string;
     last_paid_pence: number | null; last_paid_at: string | null; last_refunded: boolean | null; anchor_at: string | null }>(db,
-    "kwn_due_renewals", { at, early_days: w.earlyDays, late_days: w.lateDays, monthly_gap_days: w.monthlyGapDays });
+    "kwn_due_renewals", { at, ...windows });
   for (const r of renewals) {
     const p = plan(r.plan);
     const stage = r.kind === "renewal_early" ? "early" : r.kind === "renewal_late" ? "late" : "monthly";
-    due.push({ kind: r.kind, userId: r.user_id, email: r.email, key: r.key,
-      // kwn_due_renewals switches to late on D-7. Leave the whole renewal day out of the final window.
-      lastSafeDay: addDays(ukDate(new Date(r.renews_at)), stage === "early" ? -w.lateDays - 1 : -1),
+    const renewalDay = ukDate(new Date(r.renews_at));
+    const firstDay = addDays(renewalDay, stage === "early" ? -w.earlyDays : -w.lateDays);
+    const lastSafeDay = addDays(firstDay, w.retryDays);
+    if (today < firstDay || today > lastSafeDay || today >= renewalDay) continue;
+    due.push({ kind: r.kind, userId: r.user_id, email: r.email, key: r.key, lastSafeDay,
       render: () => renewalReminder({ origin, plan: p, renewsAt: new Date(r.renews_at), pence: expectedPence(p, true), stage,
         contractMade: new Date(r.contract_made),
         lastPaid: r.last_paid_pence && r.last_paid_at
@@ -168,7 +172,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
 
   const done = await send(db, sender, due, report, options);
   // Check the ledger after sending, including bounces and expired windows that are no longer due.
-  done.renewalSupport = await rpc(db, "kwn_renewal_support", { at, lease_minutes: LEASE_MINUTES });
+  done.renewalSupport = await rpc(db, "kwn_renewal_support", { at, lease_minutes: LEASE_MINUTES, record_misses: !dryRun, ...windows });
   return done;
 }
 
@@ -250,6 +254,12 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     // Leave room under Resend's default 10 requests/second team limit. Wait before taking a lease.
     const wait = nextSend - Date.now();
     if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
+    // A queue can cross UK midnight after the due query. Never start a stale reminder.
+    if (d.kind.startsWith("renewal_") && d.lastSafeDay && ukDate(new Date()) > d.lastSafeDay) {
+      report.skipped.expired += 1;
+      pending(d, "expired");
+      continue;
+    }
     // A deadline counted from the day of delivery must name the day it actually arrives: don't start one
     // that could straddle UK midnight (it waits for the next run, a few minutes later).
     if (COUNTS_FROM_DELIVERY.has(d.kind) && nearUkMidnight(new Date())) { report.skipped.nearMidnight += 1; pending(d, "nearMidnight"); continue; }

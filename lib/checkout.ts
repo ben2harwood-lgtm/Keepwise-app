@@ -1,4 +1,4 @@
-import { YEARLY_REMINDER_TIMING } from "./notices/schedule";
+import { YEARLY_REMINDER_TIMING, YEARLY_REMINDERS } from "./notices/schedule";
 import { pricing, gbp, gbpPence, offer } from "./pricing";
 import { DMCC_SUBSCRIPTIONS_START, foundingFirstRenewal, startOfUkDay, ukDate } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -125,7 +125,7 @@ export function liveCheckoutAllowed(mode: "test" | "live" | undefined): boolean 
   return mode !== "live" || SUBSCRIPTION_BILLING_READY;
 }
 
-export const RENEWAL_REMINDER_LINE = `Reminder: we email you ${YEARLY_REMINDER_TIMING} each yearly renewal, with the date, the price and how to cancel.`;
+export const RENEWAL_REMINDER_LINE = `Reminder: ${YEARLY_REMINDERS}`;
 
 /** The UK date for checkout and the examples in section 5 of the terms. */
 export function firstRenewalDate(paidAt: Date): string {

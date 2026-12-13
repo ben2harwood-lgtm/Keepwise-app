@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { claims } from "../../content/claims/register.json";
+import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { configureTestSales } from "../setup/legal-sales";
 import EmailsPage from "../../app/library/emails/page";
 import { renewalSummary } from "../../lib/billing/fulfilment";
@@ -15,7 +17,7 @@ vi.mock("../../lib/auth/session", () => ({ getAdultSession: async () =>
   ({ status: "authenticated", user: { id: "adult", email: "adult@example.test" } }) }));
 vi.mock("../../lib/db", () => ({ getDb: () => null }));
 
-const { earlyDays, lateDays, monthlyGapDays } = DEFAULT_WINDOWS;
+const { earlyDays, lateDays, retryDays } = DEFAULT_WINDOWS;
 const timing = `about ${earlyDays} days and again about ${lateDays} days before`;
 const runbook = readFileSync("docs/launch/SUBSCRIPTIONS.md", "utf8");
 const notices = readFileSync("docs/notices/NOTICES.md", "utf8");
@@ -28,12 +30,21 @@ vi.unstubAllEnvs();
 
 describe("one yearly renewal schedule", () => {
   it("matches the job on both checkout pages, the offer, terms section 5 and email choices", async () => {
-    expect([earlyDays, lateDays]).toEqual([30, 7]);
+    expect([earlyDays, lateDays, retryDays]).toEqual([30, 7, 4]);
     const emails = renderToStaticMarkup(await EmailsPage({}));
     for (const line of [checkoutConfig("system").note, RENEWAL_REMINDER_LINE, renewalSummary(), offer.priceLine, terms, emails]) {
       expect(line).toContain(timing);
     }
-    expect(emails).toContain(`in the ${lateDays} days before a renewal`);
+    for (const line of [RENEWAL_REMINDER_LINE, terms, emails]) {
+      expect(line).toContain("30 to 26 days before");
+      expect(line).toContain("7 to 3 days before");
+    }
+    expect(emails).toContain("7 to 3 days before the last renewal in each six-month period");
+  });
+
+  it("uses the registered window promises in the rendered membership wording", () => {
+    expect(claims.find(c => c.id === "CLM-140")?.wording).toBe(YEARLY_REMINDERS);
+    expect(claims.find(c => c.id === "CLM-141")?.wording).toBe(MONTHLY_REMINDERS);
   });
 
   it("keeps the runbooks and legal draft aligned and excludes a third Stripe reminder", () => {
@@ -42,7 +53,8 @@ describe("one yearly renewal schedule", () => {
       expect(doc).toContain("Keep Stripe’s upcoming-renewal and trial-ending emails off");
       expect(doc).not.toMatch(/\b15[ -]days?\b/i);
     }
-    expect(notices).toContain(`in the ${lateDays} days before a renewal, at most once in about six months (${monthlyGapDays} days)`);
+    expect(notices).toContain("7 to 3 days before the last renewal in each six-month period");
+    expect(notices).not.toContain("175 days");
   });
 
   it.each([
@@ -59,6 +71,8 @@ describe("one yearly renewal schedule", () => {
       paid_at: paid.toISOString(), renews_at: renews.toISOString(), start_wording: null, start_requested_at: null }, paid);
     for (const body of [mail.text, mail.html]) {
       expect(body).toContain(timing);
+      expect(body).toContain("30 to 26 days before");
+      expect(body).toContain("7 to 3 days before");
       expect(body).toContain(`renews automatically on ${expected} at £99`);
     }
   });

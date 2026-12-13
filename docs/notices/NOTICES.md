@@ -1,7 +1,7 @@
 # KeepWise notices and email (Team 2)
 
 What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, routes under `app/api/notices/**`,
-`app/api/ops/notices`, pages `/library/emails` and `/emails/unsubscribe`, tables in `supabase/migrations/kwn_notices.sql` and `kwn_confirmation.sql`. Apply `kwn_renewal_support.sql` after both for the daily support report.
+`app/api/ops/notices`, pages `/library/emails` and `/emails/unsubscribe`, tables in `supabase/migrations/kwn_notices.sql` and `kwn_confirmation.sql`. Apply `kwn_renewal_support.sql` after both, then `kwn_reminder_windows.sql` before deploying the updated job.
 
 ## What we send
 
@@ -10,9 +10,9 @@ What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, rout
 | Sign-in code | Anyone signing in | No (they asked for it) | Sent by the sign-in provider from its own template (`sign-in-email.html` here) |
 | Cancellation acknowledgement | The paying adult after cancelling renewal, ending immediately or requesting a successful refund | No | A record of the end date and what happens to payments (CCR reg 32(4), DMCC s261) |
 | Purchase confirmation | Every buyer, straight after the first payment (the webhook asks for it; a 15-minute run retries; it stays due until sent, even after a refund) | No | CCR 2013 reg 16: what the membership is (terms s2), prices, the request to start straight away in the words the buyer ticked, the 14-day cancellation period with its last day, how to cancel, the model cancellation form, limits and complaints. The membership opens only once it has been sent, or the buyer has saved the copy the library shows while it waits (reg 16(4)(b)). Without it the cancellation period can run for up to 12 months |
-| Renewal reminder, early | Yearly members, on the first reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
-| Renewal reminder, second | Yearly members, on the second reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 |
-| Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, at most once in about six months (175 days) | No, while the membership renews | DMCC Act 2024 s259 (at least every six months) |
+| Renewal reminder, early | Yearly members, 30 to 26 days before renewal | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
+| Renewal reminder, second | Yearly members, 7 to 3 days before renewal | No, while the membership renews | DMCC Act 2024 s259 |
+| Renewal reminder, monthly | Monthly members, 7 to 3 days before the last renewal in each six-month period | No, while the membership renews | DMCC Act 2024 ss258–259 |
 | Renewal cooling-off notice | Anyone whose membership has just renewed, from the renewal date (paid yet or not) until the notice is sent; never once the renewal is refunded or the membership has ended | No | DMCC Act 2024 s266 for yearly contracts made from 1 Jan 2027 (a separate notice on the first day of the cooling-off period); our own promise for earlier contracts and monthly renewals, and the email says so |
 | Family check-in reminder | Members who ticked it, once a quarter | Yes: `/library/emails` or the link in each email (RFC 8058 one-click) | Opt-in |
 | Weekly scam radar | Members who ticked it, once a week, only when that week's issue exists | Yes, as above | Opt-in |
@@ -31,6 +31,16 @@ See the [December and January payment examples](../launch/SUBSCRIPTIONS.md#renew
 Members whose renewal is cancelled, ended, past due or incomplete get no reminders. Founding members are
 `trialing` until their first renewal (trial end), so `trialing` counts as renewing.
 
+Monthly wording for full-price plans
+
+> We email you 7 to 3 days before the last renewal in each six-month period, with the date, the price and how to cancel. The first period starts the day after you join. Each new period starts the day after the renewal we had to remind you about.
+
+A 1 June start selects 1 December, then 1 June.
+Use the original stored start (`billing_subscriptions.access_starts`) as the monthly billing anchor. Project
+each month from that instant, preserving the original day after February. Delivery, collection retries and
+cancelling then resuming the same membership do not reset the schedule. The monthly offer remains closed.
+A future concession needs its own first-renewal rule and evidence before sale.
+
 ## How a run works
 
 `POST /api/ops/notices` with `Authorization: Bearer $NOTICES_JOB_SECRET` and `{"mode":"dry-run"}`
@@ -41,8 +51,8 @@ then early reminders. Opt-ins come last.
 | Notice | First due | Last safe day used by the job |
 | --- | --- | --- |
 | Purchase confirmation | At payment | Immediately, flag any unsent on the payment day |
-| Yearly early reminder | 30 days before renewal | 8 days before renewal, because the query switches to the final reminder the next day |
-| Yearly final or eligible monthly reminder | 7 days before renewal | Day before renewal, even if the charge is late in the day |
+| Yearly early reminder | 30 days before renewal | 26 days before renewal |
+| Yearly final or eligible monthly reminder | 7 days before renewal | 3 days before renewal. Renewal day never counts |
 | Cooling-off notice | At renewal | Renewal day. The 400-day lookback lets the job recover late notices and does not extend this deadline |
 
 The job subtracts earlier Resend acceptances in `notice_deliveries` since midnight UTC from 90, including
@@ -78,20 +88,26 @@ the `users` row and cascades to the choices, action records, sends and deliverie
 
 ## When a reminder fails
 
-- Route the daily job’s `renewal_delivery_needs_support` error to support and alert on missing runs or non-2xx
-  responses. Check `renewalSupport` in the authenticated send or dry-run response for unresolved counts by kind.
-  It includes failed and unknown sends, abandoned claims, bounces, missing delivery after 24 hours and retries
-  awaiting delivery. A provider acceptance alone does not clear a failure.
-- Support should check the undelivered `renewal_*` rows in `notice_sends` and their `notice_deliveries` events
-  privately. Check the provider, limits and address, resolve the cause and run the job again within the sending
-  budget. Never copy addresses into logs. Record a missed window for follow-up, even if the second email succeeds.
+- Route `renewal_delivery_needs_support`, non-2xx responses and missing runs to Ben independently of
+  the email provider. The protected `renewalSupport` report groups counts by reminder kind. `unresolved`
+  covers refusals, unknown sends, expired claims, bounces, retries awaiting delivery and missing delivery
+  after 24 hours. `at_risk` covers unconfirmed delivery on either of the last two eligible days, even if
+  the job never claimed a send. Check the provider, address and quota and retry within the window.
+- In send mode the job requests a daily alert to Ben at `hello@keepwise.uk` if any reminder is at risk
+  or awaiting breach assessment. Allow for this operational email in the provider margin. Dry runs only
+  report counts. If the provider is down, use the independent log and scheduler alerts.
+- On the first full send run after a window closes, `notice_missed_reminders` permanently records
+  the kind, subscription and renewal key, last safe UK date and detection time. A late delivery or a
+  successful second reminder cannot clear it. `missed` counts cases awaiting assessment. Check each
+  against `notice_sends` and `notice_deliveries` privately. Include the relevant deadline and affected
+  payments in the breach assessment, even outside the ordinary refund window. Record the outcome in
+  the restricted support record and set `assessed_at` only after review. Never delete the miss or log addresses.
 - The next eligible run retries automatically. Refusals and bounces wait at least five minutes, increasing to
   six hours. An unknown outcome reuses the same key within 23 hours. Later retries use a fresh key. An accepted
-  email without a delivery event becomes due again after 24 hours. The second reminder replaces the early one
-  when its window opens. Never send a stale reminder after renewal or cancellation. Unresolved failures remain
+  email without a delivery event becomes due again after 24 hours. Each reminder is retried only within its own window. Never send a stale reminder after renewal or cancellation. Unresolved failures remain
   visible to support even when no longer due.
 
-## Deputy checklist for a busy day
+## Ben’s checklist for a busy day
 
 1. Read the protected run response. `due` counts eligible rows by kind. In a dry run, `backlog` estimates
    what will remain after the available slots, assuming successful claims and sends. In a send run it counts
@@ -101,8 +117,7 @@ the `users` row and cascades to the choices, action records, sends and deliverie
    `key`, UK `lastSafeDay` and `reason`, without an email address. Dry runs predict last-day overflow
    and flag already missed deadlines even when the job has room to catch up (`overdue`).
    Send runs list unsent items on or past the last safe day, plus late sends (`sentLate`) and expired
-   corrections (`expired`). A capped item may have no ledger row yet. Preserve the list before the next
-   window replaces the early reminder or the renewal removes the final one.
+   corrections (`expired`). A capped item may have no ledger row yet. Preserve the list for follow-up alongside the permanent missed-window records.
 3. Act the same day. Check remaining provider quota, errors and delivery events. For a refusal or 429,
    fix the cause or wait for the provider retry interval. For an active claim or retry backoff, allow it to
    clear. Run the dry run again, then `{"mode":"send"}` while capacity and time remain. Use

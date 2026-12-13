@@ -28,6 +28,7 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 21. `supabase/migrations/kwsync_leave_everywhere.sql` (sync: "Leave on all my browsers" works even after this browser was removed; apply after file 13 and before file 23)
 22. `supabase/migrations/kwn_renewal_support.sql` (unresolved reminder counts for support, before running the daily notices job)
 23. `supabase/migrations/kws_retention_followup.sql` (apply after files 15, 17 and 21 to lock households, cover and devices in order when leaving. Each real retention run records `MEMBERSHIP_ACCESS_DAYS` for legacy cover and deletes abandoned sign-ups after 24 months)
+24. `supabase/migrations/kwn_reminder_windows.sql` (after files 19 and 22, before deploying the updated daily notices job)
 
 - Files 2 to 6 cannot be run twice; a second run stops with an error and changes nothing.
 - Files 3 to 5 name the hosted service's roles `anon`, `authenticated` and `service_role`. They exist on the hosted service.

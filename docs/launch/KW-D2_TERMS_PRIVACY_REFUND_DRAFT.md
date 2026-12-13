@@ -59,7 +59,7 @@ from then. Your membership then renews automatically for another year, and the r
 date, unless you cancel before then. For example, if you pay on 18 December 2026, your first renewal is on
 18 December 2027. If you pay on 8 January 2027, it is on 8 January 2028.
 
-We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel. You can
+We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel. The first email comes 30 to 26 days before renewal and the second 7 to 3 days before renewal. You can
 cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for
 and is not renewed.
 

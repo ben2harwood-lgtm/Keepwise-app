@@ -237,7 +237,7 @@ describe("purchase confirmation and contracts made before 2027", () => {
     expect(r.text).toContain("not monitoring software, not emergency help");
     expect(r.text).toMatch(/Complaints: if something is wrong, email .+ and tell us what happened/);
     expect(r.text).toContain(`What you have bought: ${MEMBERSHIP_INCLUDES}`);
-    expect(r.text).toContain("about 30 days and again about 7 days before each renewal");
+    expect(r.text).toContain("about 30 days and again about 7 days before each yearly renewal");
     expect(r.text).not.toContain("reached you after the day you paid");
     expect(r.text).not.toContain("the law also gives you a right to cancel within 14 days after each yearly renewal");
     expect(r.html).not.toMatch(/<img|utm_/);
@@ -294,7 +294,7 @@ describe("purchase confirmation and contracts made before 2027", () => {
     expect(refunded.text).toContain("the law also gives you a right to cancel within 14 days after each yearly renewal");
     const monthly = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "standard-month", paidAt: new Date("2027-03-01T10:00:00Z"), deliveredAt: new Date("2027-03-01T10:00:00Z"),
       pence: 999, renewsAt: new Date("2027-04-01T10:00:00Z"), renewalPence: 999, startRequest: null });
-    expect(monthly.text).toContain("in the 7 days before a renewal, at least once every six months");
+    expect(monthly.text).toContain("7 to 3 days before the last renewal in each six-month period");
     expect(monthly.text).not.toMatch(/30 days|about £|12 months/);
   });
   it("a confirmation that reaches the buyer late gives the later last day the account allows (cancelEnds)", () => {
@@ -376,7 +376,7 @@ function fakeDb(due: { support?: unknown[]; acks?: unknown[]; renewals?: unknown
   } };
   return { db: db as never, calls };
 }
-const renewalRow = (i: number) => ({ user_id: USER, email: `p${i}@example.test`, plan: "founding", renews_at: "2028-01-18T00:00:00Z", kind: "renewal_late", key: `sub${i}:20280118T000000`, contract_made: "2027-01-18T10:00:00Z" });
+const renewalRow = (i: number) => ({ user_id: USER, email: `p${i}@example.test`, plan: "founding", renews_at: "2027-12-27T00:00:00Z", kind: "renewal_late", key: `sub${i}:20271227T000000`, contract_made: "2027-01-18T10:00:00Z" });
 const NOW = new Date("2027-12-20T08:00:00Z");
 
 describe("notices job", () => {
@@ -475,11 +475,47 @@ describe("notices job", () => {
     const report = await runNotices(db, { name: "outbox", send }, { ...options, dryRun: true });
     expect(report.due.renewal_late).toBe(1);
     expect(calls.find(c => c.name === "kwn_due_renewals")?.args).toMatchObject({
-      early_days: DEFAULT_WINDOWS.earlyDays, late_days: DEFAULT_WINDOWS.lateDays, monthly_gap_days: DEFAULT_WINDOWS.monthlyGapDays,
+      early_days: DEFAULT_WINDOWS.earlyDays, late_days: DEFAULT_WINDOWS.lateDays, retry_days: 4,
     });
     expect(send).not.toHaveBeenCalled();
     expect(calls.some((c) => c.name === "kwn_claim")).toBe(false);
   });
+  it("never claims a stale reminder on renewal day, outside the window or if the run crosses UK midnight", async () => {
+    const { db, calls } = fakeDb({ renewals: ["20", "21", "22", "28"].map((d, i) =>
+      ({ ...renewalRow(i), renews_at: `2027-12-${d}T23:00:00Z` })) });
+    const send = vi.fn();
+    await runNotices(db, { name: "outbox", send }, options);
+    const last = fakeDb({ renewals: [{ ...renewalRow(5), renews_at: "2027-12-23T23:00:00Z" }] });
+    vi.setSystemTime(new Date("2027-12-21T00:01:00Z"));
+    await runNotices(last.db, { name: "outbox", send }, options);
+    expect([...calls, ...last.calls].some(c => c.name === "kwn_claim")).toBe(false);
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it.each([{ missed: 1, at_risk: 0 }, { missed: 0, at_risk: 1 }])("only records in send mode and alerts Ben privately for %o", async counts => {
+    const support = [{ kind: "renewal_early", unresolved: 0, ...counts }];
+    const { db, calls } = fakeDb({ support });
+    const send = vi.fn().mockResolvedValue({ id: "alert" });
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(database, "getDb").mockReturnValue(db);
+    vi.spyOn(provider, "senderFromEnv").mockReturnValue({ name: "outbox", send });
+    vi.stubEnv("NOTICES_JOB_SECRET", SECRET);
+    vi.stubEnv("APP_URL", options.origin);
+    const run = (mode: string) => runScheduledNotices(new Request(`${options.origin}/api/ops/notices`, {
+      method: "POST", headers: { Authorization: `Bearer ${SECRET}` }, body: JSON.stringify({ mode }),
+    }));
+    try {
+      expect((await run("dry-run")).status).toBe(200);
+      expect(send).not.toHaveBeenCalled();
+      expect((await run("send")).status).toBe(200);
+      expect(calls.filter(c => c.name === "kwn_renewal_support").map(c => c.args.record_misses)).toEqual([false, true]);
+      expect(send).toHaveBeenCalledTimes(1);
+      expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: "hello@keepwise.uk",
+        text: expect.stringMatching(/breach assessment/i), idempotencyKey: expect.stringContaining("2027-12-20") }));
+      expect(JSON.stringify(send.mock.calls)).not.toContain(USER);
+    } finally { vi.restoreAllMocks(); vi.unstubAllEnvs(); }
+  });
+
   it("alerts support with counts even after a failed reminder leaves the due list", async () => {
     const support = [{ kind: "renewal_early", unresolved: 1 }];
     const { db } = fakeDb({ support });

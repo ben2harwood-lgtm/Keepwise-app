@@ -52,7 +52,7 @@ async function subscription(user: string, opts: { plan?: string; status?: string
   return sub.id;
 }
 const dueRenewals = (now = NOW.toISOString()) =>
-  rows<{ user_id: string; kind: string; key: string }>("select * from kwn_due_renewals($1, 30, 7, 175)", [now]);
+  rows<{ user_id: string; kind: string; key: string; anchor_at: Date }>("select * from kwn_due_renewals($1, 30, 7, 4)", [now]);
 const mine = <T extends { user_id: string }>(list: T[], user: string) => list.filter((r) => r.user_id === user);
 /** Records a send as accepted by the provider and then delivered (the provider's event), as the job and webhook do. */
 async function sendAndDeliver(send: string | null, at: string, deliveredAt = at) {
@@ -66,7 +66,7 @@ const claim = async (user: string, kind: string, key: string, when = NOW.toISOSt
 
 describe("kwn_notices", () => {
   it("yearly renewals: early reminder from 30 days, second from 7 days, none further out, cancelled, ended or past due", async () => {
-    const early = await adult(); await subscription(early, { renewsInDays: 20 });
+    const early = await adult(); await subscription(early, { renewsInDays: 28 });
     const late = await adult(); await subscription(late, { renewsInDays: 5, status: "active", plan: "standard-year" });
     const far = await adult(); await subscription(far, { renewsInDays: 40 });
     const cancelled = await adult(); await subscription(cancelled, { renewsInDays: 5, cancel: true });
@@ -79,7 +79,7 @@ describe("kwn_notices", () => {
   });
 
   it("claims a send once; a sent notice is no longer due; a failed or stale claim can be retried", async () => {
-    const u = await adult(); await subscription(u, { renewsInDays: 10 });
+    const u = await adult(); await subscription(u, { renewsInDays: 30 });
     const [d] = mine(await dueRenewals(), u);
     const first = await claim(u, d.kind, d.key);
     expect(first).toMatch(/^[0-9a-f-]{36}$/);
@@ -103,7 +103,7 @@ describe("kwn_notices", () => {
   });
 
   it("keeps an undelivered reminder visible to support through retries and the switch to the late window", async () => {
-    const u = await adult(); await subscription(u, { renewsInDays: 10 });
+    const u = await adult(); await subscription(u, { renewsInDays: 30 });
     const [d] = mine(await dueRenewals(), u);
     const support = async (when: string) => (await rows<{ count: number }>(
       "select coalesce(sum(unresolved), 0)::int as count from kwn_renewal_support($1, 15) where kind = 'renewal_early'", [when]))[0].count;
@@ -123,10 +123,10 @@ describe("kwn_notices", () => {
     expect(await claim(u, d.kind, d.key, at(2))).toBe(id);
     const last = pid("em");
     await rows("select kwn_finish($1, 'sent', $2, $3)", [id, last, at(2)]);
-    expect(mine(await dueRenewals(at(3)), u).map(r => r.kind)).toEqual(["renewal_late"]);
-    expect(await support(at(3))).toBe(baseline + 1);
-    await rows("select kwn_delivery_event($1, 'delivered', $2)", [last, at(3.01)]);
-    expect(await support(at(3.01))).toBe(baseline);
+    expect(mine(await dueRenewals(at(23)), u).map(r => r.kind)).toEqual(["renewal_late"]);
+    expect(await support(at(23))).toBe(baseline + 1);
+    await rows("select kwn_delivery_event($1, 'delivered', $2)", [last, at(23.01)]);
+    expect(await support(at(23.01))).toBe(baseline);
   });
 
   it("an unknown outcome or a crashed run is retried only within 23 hours of the first attempt, and taints later retries", async () => {
@@ -221,17 +221,128 @@ describe("kwn_notices", () => {
     expect(await claim(u, "renewal_late", rkey, at(10))).not.toBeNull();
   });
 
-  it("monthly plans: a reminder in the 7 days before a renewal, at most once in six months", async () => {
-    const u = await adult(); const sub = await subscription(u, { plan: "standard-month", status: "active", renewsInDays: 3 });
-    const [d] = mine(await dueRenewals(), u);
+  it("only offers the two five-day UK windows, never the morning of renewal", async () => {
+    const u = await adult(); await subscription(u, { renewsInDays: 30 });
+    for (const days of [31, 30, 29, 26, 25, 15, 8, 7, 6, 3, 2, 1, 0, -1]) {
+      const when = at(30 - days - 1 / 24);
+      const expected = days <= 30 && days >= 26 ? ["renewal_early"] : days <= 7 && days >= 3 ? ["renewal_late"] : [];
+      expect(mine(await dueRenewals(when), u).map(r => r.kind), String(days)).toEqual(expected);
+    }
+  });
+
+  const review = (when: string, record = true) =>
+    rows<{ kind: string; missed: number; at_risk: number }>(
+      "select kind, missed::int, at_risk::int from kwn_renewal_support($1, 15, $2, 30, 7, 4)", [when, record]);
+  const misses = (sub: string) => rows<{ kind: string; last_safe_day: string }>(
+    "select kind, last_safe_day::text from notice_missed_reminders where key like $1 order by kind", [sub + ":%"]);
+
+  it("flags an unclaimed reminder before close, persists the miss once and keeps it after the second succeeds", async () => {
+    const u = await adult(); const sub = await subscription(u, { renewsInDays: 30 });
+    expect((await review(at(3))).find(r => r.kind === "renewal_early")!.at_risk).toBeGreaterThan(0);
+    expect((await review(at(4))).find(r => r.kind === "renewal_early")!.at_risk).toBeGreaterThan(0);
+    expect((await review(at(5), false)).find(r => r.kind === "renewal_early")!.missed).toBeGreaterThan(0);
+    expect(await misses(sub)).toEqual([]);
+    await review(at(5));
+    const [late] = mine(await dueRenewals(at(23)), u);
+    await sendAndDeliver(await claim(u, late.kind, late.key, at(23)), at(23));
+    await review(at(31));
+    await rows("update billing_subscriptions set cancel_at_period_end=true where id=$1", [sub]);
+    const before = (await review(at(32))).find(r => r.kind === "renewal_early")!.missed;
+    await rows("update notice_missed_reminders set assessed_at=$2 where key=$1", [late.key, at(32)]);
+    const after = (await review(at(32))).find(r => r.kind === "renewal_early")?.missed ?? 0;
+    expect(after).toBe(before - 1);
+    expect(await misses(sub)).toEqual([{ kind: "renewal_early", last_safe_day: "2031-03-14" }]);
+  });
+
+  it("keeps a window missed before cancellation, without inventing a later obligation", async () => {
+    const u = await adult(); const sub = await subscription(u, { renewsInDays: 30 });
+    await rows("update billing_subscriptions set cancel_at_period_end=true, status_at=$2 where id=$1", [sub, at(6)]);
+    await review(at(29));
+    expect((await misses(sub)).map(r => r.kind)).toEqual(["renewal_early"]);
+    expect(mine(await dueRenewals(at(23)), u)).toEqual([]);
+  });
+
+  it("recovers both misses after downtime and rollover, including an accepted but late delivery", async () => {
+    const u = await adult(); const sub = await subscription(u, { renewsInDays: 7 });
+    await rows(`insert into billing_payments(invoice_id,subscription_id,payment_id,amount_pence,currency,renewal,paid_at,period_end)
+      values ($1,$2,$3,7900,'GBP',false,$4,$5)`, [pid("in"), sub, pid("pi"), at(-358), at(7)]);
+    const [late] = mine(await dueRenewals(), u);
+    await sendAndDeliver(await claim(u, late.kind, late.key), at(0), at(7));
+    await rows("update billing_subscriptions set current_period_end=$2, status='past_due' where id=$1", [sub, at(372)]);
+    await review(at(8));
+    expect((await misses(sub)).map(r => r.kind)).toEqual(["renewal_early", "renewal_late"]);
+  });
+
+  async function monthly(start: string, firstEnd: string) {
+    const u = await adult();
+    const sub = await subscription(u, { plan: "standard-month", status: "active", renewsInDays: 3 });
+    await rows("update billing_subscriptions set access_starts=$2, current_period_end=$3 where id=$1", [sub, start, firstEnd]);
+    await rows(`insert into billing_payments(invoice_id,subscription_id,payment_id,amount_pence,currency,renewal,paid_at,period_end)
+      values ($1,$2,$3,$4,'GBP',false,$5,$6)`, [pid("in"), sub, pid("pi"), offer.standardMonthPence, start, firstEnd]);
+    const due = async (renewal: string, cancel = false) => {
+      await rows("update billing_subscriptions set current_period_end=$2, cancel_at_period_end=$3 where id=$1", [sub, renewal, cancel]);
+      return mine(await dueRenewals(new Date(Date.parse(renewal) - 7 * DAY).toISOString()), u);
+    };
+    return { u, sub, due };
+  }
+
+  it("1 June start selects December and June despite an extra email, failed delivery, cancellation and resumption", async () => {
+    const { u, sub, due } = await monthly("2027-06-01T10:00Z", "2027-07-01T10:00Z");
+    for (const month of ["07", "08", "09", "10", "11"]) expect(await due(`2027-${month}-01T10:00Z`)).toEqual([]);
+    const extra = "2027-10-25T10:00Z";
+    await sendAndDeliver(await claim(u, "renewal_monthly", sub + ":20271101T100000", extra), extra);
+    const dec = "2027-12-01T10:00Z";
+    expect(await due(dec, true)).toEqual([]);
+    const db = createClient(stack.apiUrl, KEYS.service, { auth: { persistSession: false } });
+    const ack = await db.rpc("kwn_record_ack", { adult: u, sub, action: "cancel", ends_at: dec, past_due: false,
+      invoice: null, cancelled_at: Date.parse("2027-11-24T09:00Z") / 1000 });
+    expect(ack.error).toBeNull();
+    expect(ack.data).toEqual([{ key: expect.stringContaining("cancel:" + sub) }]);
+    const [d] = await due(dec);
     expect(d.kind).toBe("renewal_monthly");
-    await sendAndDeliver(await claim(u, d.kind, d.key), NOW.toISOString());
-    // Next month's renewal: not due again so soon.
-    await rows("update billing_subscriptions set current_period_end = $2 where id = $1", [sub, at(33)]);
-    expect(mine(await dueRenewals(at(30)), u)).toHaveLength(0);
-    // Six months on, it is due again.
-    await rows("update billing_subscriptions set current_period_end = $2 where id = $1", [sub, at(183)]);
-    expect(mine(await dueRenewals(at(180)), u).map((r) => r.kind)).toEqual(["renewal_monthly"]);
+    const when = "2027-11-24T10:00Z";
+    await rows("select kwn_finish($1,'failed',null,$2)", [await claim(u, d.kind, d.key, when), when]);
+    expect(mine(await dueRenewals("2027-11-25T10:00Z"), u)).toEqual([d]);
+    await review("2027-11-29T10:00Z");
+    expect((await misses(sub)).map(r => r.kind)).toEqual(["renewal_monthly"]);
+    expect(await due("2028-01-01T10:00Z")).toEqual([]);
+    expect(await due("2028-05-01T10:00Z")).toEqual([]);
+    const jun = "2028-06-01T10:00Z";
+    const [next] = await due(jun);
+    expect(next.kind).toBe("renewal_monthly");
+    await sendAndDeliver(await claim(u, next.kind, next.key, "2028-05-25T10:00Z"), "2028-05-25T10:00Z");
+    expect(await due(jun)).toEqual([]);
+    expect(await due("2028-07-01T10:00Z")).toEqual([]);
+    expect((await due("2028-12-01T10:00Z")).map(r => r.kind)).toEqual(["renewal_monthly"]);
+  });
+
+  it("starts the next period on 1 March after a clamped February, so August still ends on the 31st", async () => {
+    const { due } = await monthly("2027-08-31T09:00Z", "2027-09-30T09:00Z");
+    expect((await due("2028-02-29T09:00Z")).map(r => r.kind)).toEqual(["renewal_monthly"]);
+    expect(await due("2028-07-31T09:00Z")).toEqual([]);
+    expect((await due("2028-08-31T09:00Z")).map(r => r.kind)).toEqual(["renewal_monthly"]);
+  });
+
+  it("selects the last UK liability in the period when the UTC anchor crosses midnight in summer", async () => {
+    const { due } = await monthly("2027-01-10T23:30Z", "2027-02-10T23:30Z");
+    // Period ends 10 July. The July payment falls on 11 July in the UK.
+    expect((await due("2027-06-10T23:30Z")).map(r => r.kind)).toEqual(["renewal_monthly"]);
+    expect(await due("2027-07-10T23:30Z")).toEqual([]);
+    expect((await due("2027-12-10T23:30Z")).map(r => r.kind)).toEqual(["renewal_monthly"]);
+  });
+
+  it.each([28, 29, 30, 31])("keeps a %i January anchor across short and leap Februaries", async day => {
+    for (const year of [2027, 2028]) {
+      const start = `${year}-01-${day}T10:00Z`;
+      const feb = `${year}-02-${year === 2028 && day > 28 ? 29 : 28}T10:00Z`;
+      const { due } = await monthly(start, feb);
+      expect(await due(feb)).toEqual([]);
+      expect(await due(`${year}-06-${Math.min(30, day)}T10:00Z`)).toEqual([]);
+      const [july] = await due(`${year}-07-${day}T10:00Z`);
+      expect(july.kind).toBe("renewal_monthly");
+      expect(july.anchor_at).toEqual(new Date(start));
+      expect((await due(`${year + 1}-01-${day}T10:00Z`)).map(r => r.kind)).toEqual(["renewal_monthly"]);
+    }
   });
 
   it("renewal notice: due from the renewal date whether or not the payment has gone through, until it is sent", async () => {
@@ -497,7 +608,7 @@ describe("kwn_notices", () => {
     await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
       values ($1, $2, $3, 7900, 'GBP', false, '2026-12-11T15:30:00Z', '2027-12-11T15:30:00Z')`, [pid("in"), sub.id, pid("pi")]);
     const dueAt = async (when: string) => mine(await rows<{ user_id: string; kind: string; contract_made: Date }>(
-      "select * from kwn_due_renewals($1, 30, 7, 175)", [when]), u);
+      "select * from kwn_due_renewals($1, 30, 7, 4)", [when]), u);
     // The daily run at 08:00 UK: the reminder goes on the promised UK day, not the day after.
     expect(await dueAt("2027-11-10T23:59:00Z")).toHaveLength(0);
     const early = await dueAt("2027-11-11T08:00:00Z");
@@ -507,12 +618,17 @@ describe("kwn_notices", () => {
   });
 
   it("is service-only", async () => {
+    expect(await rows(`select has_table_privilege('service_role','notice_missed_reminders','delete') as can_delete,
+      has_column_privilege('service_role','notice_missed_reminders','last_safe_day','update') as can_rewrite,
+      has_column_privilege('service_role','notice_missed_reminders','assessed_at','update') as can_assess`))
+      .toEqual([{ can_delete: false, can_rewrite: false, can_assess: true }]);
     for (const role of ["anon", "authenticated"]) {
-      for (const table of ["notice_choices", "notice_sends", "notice_deliveries", "notice_events_waiting", "notice_acknowledgements"]) {
+      for (const table of ["notice_choices", "notice_missed_reminders", "notice_sends", "notice_deliveries", "notice_events_waiting", "notice_acknowledgements"]) {
         const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, $2, 'select') as ok", [role, table]);
         expect(grant.ok).toBe(false);
       }
-      for (const sig of ["kwn_renewal_support(timestamptz,integer)", "kwn_due_renewals(timestamptz,integer,integer,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
+      for (const sig of ["kwn_monthly_required(timestamptz,timestamptz)", "kwn_reminder_windows(integer,integer,integer,boolean)",
+        "kwn_unresolved_sends(timestamptz,integer)", "kwn_renewal_support(timestamptz,integer,boolean,integer,integer,integer)", "kwn_due_renewals(timestamptz,integer,integer,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
         "kwn_record_ack(uuid,uuid,text,timestamptz,boolean,text,bigint)", "kwn_due_acks(timestamptz,text)",
         "kwn_waiting_confirmation(uuid)", "kwn_confirmation_saved(uuid,text,timestamptz)", "kwn_confirmation_given(text)",
         "kwn_purchase_copy(uuid,text)", "kwn_start_request(uuid,timestamptz)", "kwn_delivery_event(text,text,timestamptz)",

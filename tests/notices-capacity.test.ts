@@ -35,7 +35,7 @@ function ledger() {
         case "kwn_due_acks": return { data: [] };
         case "kwn_due_confirmations": return { data: due.bought.filter(r => !accepted.has("purchase_confirmation/" + r.key)) };
         case "kwn_due_renewals":
-          expect(args).toMatchObject({ early_days: 30, late_days: 7 });
+          expect(args).toMatchObject({ early_days: 30, late_days: 7, retry_days: 4 });
           return { data: due.renewals.filter(r => !accepted.has(r.kind + "/" + r.key)) };
         case "kwn_due_cooling_off":
           expect(args.within_days).toBe(400);
@@ -84,13 +84,13 @@ describe("renewal capacity", () => {
     due.cooling = [cooling("renewed")];
     due.renewals = [
       { ...member("early"), kind: "renewal_early", renews_at: day(30).toISOString() },
-      { ...member("lastEarly"), kind: "renewal_early", renews_at: day(8).toISOString() },
+      { ...member("lastEarly"), kind: "renewal_early", renews_at: day(26).toISOString() },
       { ...member("later"), kind: "renewal_late", renews_at: day(6).toISOString() },
-      { ...member("monthly"), kind: "renewal_monthly", plan: "standard-month", renews_at: day(2).toISOString() },
-      { ...member("tomorrow"), kind: "renewal_late", renews_at: day(1).toISOString() },
+      { ...member("monthly"), kind: "renewal_monthly", plan: "standard-month", renews_at: day(4).toISOString() },
+      { ...member("lastLate"), kind: "renewal_late", renews_at: day(3).toISOString() },
     ];
     const report = await run(0, { cap: 3 });
-    expect(attempts.map(a => a.id)).toEqual(["purchase_confirmation/sale", "cooling_off/renewed", "renewal_late/tomorrow"]);
+    expect(attempts.map(a => a.id)).toEqual(["purchase_confirmation/sale", "cooling_off/renewed", "renewal_late/lastLate"]);
     expect(report.exceptions).toEqual([{ kind: "renewal_early", key: "lastEarly", lastSafeDay: "2028-07-01", reason: "capped" }]);
     await run(0);
     expect(attempts.map(a => a.id)).toEqual(["renewal_early/lastEarly", "renewal_monthly/monthly", "renewal_late/later", "renewal_early/early"]);
@@ -99,7 +99,7 @@ describe("renewal capacity", () => {
   it("lists both the rate-limited attempt and unattempted last-day reminders when Resend stops the run", async () => {
     const { due, run, attempts } = ledger();
     due.renewals = Array.from({ length: 12 }, (_, i) =>
-      ({ ...member("sub" + i), kind: "renewal_late", renews_at: day(-6).toISOString() }));
+      ({ ...member("sub" + i), kind: "renewal_late", renews_at: day(-4).toISOString() }));
     const report = await run(-7);
     expect(attempts).toHaveLength(10);
     expect(report.backlog.renewal_late).toBe(3);
@@ -123,7 +123,7 @@ describe("renewal capacity", () => {
     const keys = Array.from({ length: 300 }, (_, i) => "sub" + i);
     for (let d = -30; d <= 3; d++) {
       // Mirror the mutually exclusive UK windows in kwn_due_renewals and the post-renewal lookback.
-      due.renewals = d < 0 ? keys.map(key => ({ ...member(key), kind: d < -7 ? "renewal_early" : "renewal_late" })) : [];
+      due.renewals = d <= -26 || (d >= -7 && d <= -3) ? keys.map(key => ({ ...member(key), kind: d < -7 ? "renewal_early" : "renewal_late" })) : [];
       due.cooling = d >= 0 ? keys.map(cooling) : [];
       const paid = new Date(day(d).getTime() - 15 * 60_000);
       due.bought = ["quick", "sale", "retry"].map(key => purchase(key + d, paid));
@@ -160,8 +160,8 @@ describe("renewal capacity", () => {
       }
     }
     for (const key of keys) {
-      expect(accepted.get("renewal_early/" + key)).toBeLessThanOrEqual(-8);
-      expect(accepted.get("renewal_late/" + key)).toBeLessThanOrEqual(-1);
+      expect(accepted.get("renewal_early/" + key)).toBeLessThanOrEqual(-26);
+      expect(accepted.get("renewal_late/" + key)).toBeLessThanOrEqual(-3);
       expect(accepted.get("cooling_off/" + key)).toBeLessThanOrEqual(3);
     }
     expect(accepted.size).toBe(900 + 34 * 3);
