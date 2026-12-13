@@ -18,6 +18,9 @@ vi.mock("react", async (original) => ({
 const text = (html: string) => html.replace(/<[^>]*>/g, " ")
   .replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const fixture = () => {
+  vi.resetModules();
+  for (const key of ["KEEPWISE_RELEASE", "KEEPWISE_PREVIEW", "KEEPWISE_STUDY", "LAUNCH_ALL", "SYNC_PAUSED",
+    "RETENTION_ERASE", "SUPPORT_EMAIL"]) vi.stubEnv(key, "");
   vi.stubEnv("NEXT_PUBLIC_LEGAL_NAME", "Fixture Seller Ltd");
   vi.stubEnv("NEXT_PUBLIC_LEGAL_ADDRESS", "1 Example Street, Test Town");
   verified.value = true;
@@ -27,6 +30,77 @@ const fixture = () => {
   vi.stubEnv("NEXT_PUBLIC_BRAND_NAME", "Fixture Brand");
 };
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.resetModules(); });
+
+async function notices() {
+  const { default: Terms } = await import("../app/terms/page");
+  const { default: Privacy } = await import("../app/privacy/page");
+  return { terms: renderToStaticMarkup(Terms()), privacy: renderToStaticMarkup(Privacy()) };
+}
+
+// Snapshot the legal copy paragraph by paragraph, independently of shared navigation and styling.
+const paragraphs = (html: string) => {
+  const main = html.split("<main>")[1].split("</main>")[0];
+  return [...main.matchAll(/<(h[12]|p|li)\b[^>]*>(.*?)<\/\1>/gs)].map(match => text(match[2]));
+};
+
+describe("legal notices by release", () => {
+  it.each(["r0", "r1"])("renders the %s notices without unconfirmed provider arrangements", async release => {
+    fixture();
+    verified.value = false;
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    vi.stubEnv("SUPPORT_EMAIL", "  notices@fixture.example  ");
+    vi.stubEnv("NEXT_PUBLIC_HOSTING_PROVIDER", "Fixture Hosting");
+    vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Fixture Data");
+    vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Fixture Mail");
+    const { terms, privacy } = await notices();
+    for (const html of [terms, privacy]) {
+      expect(html).toContain("notices@fixture.example");
+      expect(html).not.toMatch(/support@fixture|Stripe|Cloudflare|Fixture (Hosting|Data|Mail)|adequacy|United States|six years|log exports|request logs/i);
+      expect(html).not.toMatch(/Nothing on .* is for a child to use|family course|certificate|Mark session finished/);
+    }
+    expect(privacy).toContain('id="children"');
+    if (release === "r0") {
+      expect(terms + privacy).not.toMatch(/£|membership|checkout|refund|renewal|purchase|sign-in code|your account|household-sharing|href="\/(account|pricing|library)/i);
+      expect(terms).toContain("we take no payments");
+      expect(privacy).toContain("Clear my answers from this device");
+      expect(privacy).toContain("callback card");
+    } else {
+      const { gbp, pricing } = await import("../lib/pricing");
+      expect(terms).toContain(gbp(pricing.system));
+      expect(terms).toContain(gbp(pricing.foundingRenewal));
+      expect(terms).toContain('id="cancellation-form"');
+      expect(privacy).toContain("Your purchase and membership");
+    }
+    expect({ terms: paragraphs(terms), privacy: paragraphs(privacy) }).toMatchSnapshot();
+  });
+
+  it("keeps R0 free even with study, all routes and completed provider checks", async () => {
+    fixture();
+    vi.stubEnv("KEEPWISE_RELEASE", " R0 ");
+    vi.stubEnv("LAUNCH_ALL", "1");
+    vi.stubEnv("KEEPWISE_STUDY", "1");
+    const { terms, privacy } = await notices();
+    expect(terms + privacy).not.toMatch(/family course|membership|Stripe|sign-in code|renewal|certificate|household-sharing|our database/i);
+    expect(privacy).toContain("Cloudflare");
+    expect(privacy).toContain('id="children"');
+  });
+
+  it.each(["r0", "r1"])("omits missing or placeholder contact addresses on %s", async release => {
+    fixture();
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    vi.stubEnv("NEXT_PUBLIC_SUPPORT_EMAIL", "hello@example.com");
+    for (const value of [undefined, "   ", "hello@example.com"]) {
+      vi.stubEnv("SUPPORT_EMAIL", value);
+      const { terms, privacy } = await notices();
+      expect(terms + privacy).not.toMatch(/@|email to be confirmed|Contact: to be confirmed|mailto:/i);
+    }
+    vi.stubEnv("SUPPORT_EMAIL", "help@fixture.example");
+    const { terms, privacy } = await notices();
+    expect(terms).toContain("help@fixture.example");
+    expect(privacy).toContain("help@fixture.example");
+    expect((await import("../lib/legal")).canSell()).toBe(false);
+  });
+});
 
 describe("launch legal settings and copy", () => {
   it("fails closed for each missing seller detail and placeholder email", async () => {
@@ -47,6 +121,7 @@ describe("launch legal settings and copy", () => {
 
   it("renders the drafted sections with fixture settings and price substituted", async () => {
     fixture();
+    vi.stubEnv("KEEPWISE_STUDY", "1"); // The full draft includes the study-only family course.
     vi.stubEnv("NEXT_PUBLIC_HOSTING_PROVIDER", "Fixture Hosting");
     vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Fixture Data");
     vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Fixture Mail");
@@ -88,6 +163,7 @@ describe("launch legal settings and copy", () => {
 
   it("has a section written for children, linkable at #children, that matches what the course and guides do", async () => {
     fixture();
+    vi.stubEnv("KEEPWISE_STUDY", "1");
     const Page = (await import("../app/privacy/page")).default;
     const html = renderToStaticMarkup(Page());
     expect(html).toContain('id="children"');

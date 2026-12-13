@@ -30,6 +30,11 @@ alone, and the membership mixes a service with content. The box posts the versio
 (`startNowWording` in lib/checkout.ts), checkout refuses any other, and the tick is recorded with the checkout. Our own
 full-refund promise stays, so nobody loses money by asking to start. Refunds are one step from the account page.
 
+The membership draft below shows the version with provider checks complete and the family course open for study.
+The ordinary launch omits the course. R0 has its own free-site wording in the two pages. Before provider checks
+are complete, the pages withhold provider arrangements. The notices use `SUPPORT_EMAIL` if set, otherwise
+the existing public support setting. The override cannot satisfy checkout readiness.
+
 ## Terms, in plain English
 
 **1. Who we are.** [NAME] is provided by [LEGAL NAME], [ADDRESS]. Contact: [EMAIL].
@@ -41,11 +46,9 @@ apps, games and devices; short parent courses and practice conversations with fi
 household planner; guides to common risks; and dated updates on what has changed. Anything we add during your 12 months
 is included.
 
-**3. Who it is for.** Adults aged 18 or over who are parents or carers. Nothing on [NAME] is for a child to use, and no
-child account is created.
+**3. Who it is for.** Accounts and memberships are for parents and carers aged 18 or over. Children can use the guides with an adult. We do not create child accounts.
 
-**4. Price and payment.** Founding membership: £79 for your first year, then £99 a year. [VAT LINE] Payment is taken by
-Stripe; we never see or hold your card details. If we ever change the renewal price, we will tell you before your next
+**4. Price and payment.** Founding membership: £79 for your first year, then £99 a year. [VAT LINE] If we ever change the renewal price, we will tell you before your next
 renewal, in time for you to cancel before you are charged.
 
 **5. How long it lasts and renewal.** Your membership starts on the day you pay, and your first year runs for 365 days
@@ -83,7 +86,7 @@ you send this form on paper): ______. Date: ______.
 **7. Your account.** You sign in with a code we email to you, so keep access to that email address. The membership is
 for your household's use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase,
 before each renewal (with the date, the price and how to cancel), after each renewal payment (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can't be turned off while it renews. Any other email, such as a check-in reminder, comes
-only if you ask for it. Your payment receipt comes from Stripe. We send no marketing emails.
+only if you ask for it. We send no marketing emails.
 
 **8. Your answers and progress.** The answers you give, your plan and your progress in the library are kept in your
 browser on the device you used, not on our servers. [Confirm at build: while household sharing is served (or paused), the page adds after "servers": ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on", and the next sentence starts "Otherwise they".] They do not move to your other devices and we cannot recover them.
@@ -131,15 +134,15 @@ governed by the law of England and Wales. [Confirm if the seller is based elsewh
 - That you ticked "I am an adult signing in to my own account".
 - Ordinary technical details [HOSTING PROVIDER] handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks. We have not switched on request logs or log exports in our site's configuration.
 
-**What we get from Stripe.** When a payment is made or refunded, Stripe tells us the amount, the date and its reference. When your membership changes, for example when renewal is switched off or the membership ends, Stripe tells us the new status and the dates. Stripe holds your card details; we never see them.
+**What we get from Stripe.** When a payment is made or refunded, Stripe tells us the amount, the date and its reference. When your membership changes, for example when renewal is switched off or the membership ends, Stripe tells us the new status and the dates.
 
 **What stays on your device.** Your answers to the questions (age band, phones and apps), your first-phone plan, your progress in
 the library, which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to
 us and we cannot see them. [Confirm at build: while household sharing is served (or paused), the page adds ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically", and a full "If you share your household plan" section follows.] Clearing this site's data in your browser removes what is kept there.
 
-**What we never collect about a child.** A child's name, date of birth, school, photos, messages or account names. The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them.
+**About children.** The first-phone questions do not ask for a child's name, date of birth, school, photos, messages or account names. The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them.
 
-**Emails we send.** Sign-in codes and, rarely, a message about an important change to your account, our terms or this notice. Your payment receipt is emailed by Stripe. We send no marketing emails.
+**Emails we send.** We email sign-in codes, membership confirmations, renewal reminders and important changes to your account, our terms or this notice. We send no marketing emails.
 
 **Cookies.** One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. No advertising or tracking cookies.
 [TO CONFIRM AT BUILD: whether page visits are counted at launch, and if so say here that it is done without cookies and
@@ -166,14 +169,14 @@ lets you download your email address and purchase details. You can complain to t
 
 **For children: the family course and the guides.** Accounts and memberships are for adults. You can use the family
 course and the guides without an account. This part is written for you.
-- We don't ask who you are, and we never collect your name, age, school, where you live, photos or messages.
+- We don't ask for your name, school, photos or messages to play a session.
 - When you play a session, your answers stay on the screen. They are gone when you close the page. We don't save them or send them anywhere.
 - If you press "Mark session finished on this device", this device remembers which sessions are done and on what day. Nothing else. "Forget progress on this device" wipes it.
 - You can leave the certificate blank. If you type names, they stay on this page. We don't keep them or send them anywhere. Anyone with access to the PDF or printer may see them.
 - Read aloud only uses a voice that is built into your device. If your device doesn't have one, the button is hidden.
 - Like every website, the company that runs our site, [HOSTING PROVIDER], sees your device's internet address when a page opens. It uses this to send you the page and to stop attacks. We have not switched on request logs in our site's settings.
 - You have the same rights over your information as adults do. To ask us anything about it, you or an adult you trust can email [EMAIL].
-- If something in a session worries you, stop and tell an adult you trust. You can also talk to Childline for free on 0800 1111.
+- If something here worries you, stop and tell an adult you trust. You can also talk to Childline for free on 0800 1111.
 
 **Changes to this notice.** If we change what we hold or why, we will update this page before the change happens. If we
 want to use your information for anything new, we will also email everyone with an account before we start.

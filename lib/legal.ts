@@ -1,4 +1,6 @@
 import { brand } from "./brand";
+import { isPreviewSite } from "./preview";
+import { servedPath } from "./release";
 import { verificationComplete } from "./privacy-verification";
 import { syncLive as sharingLive, syncDisclosed } from "./sync/switch";
 
@@ -14,6 +16,18 @@ export const legal = {
   dataProvider: process.env.NEXT_PUBLIC_DATA_PROVIDER?.trim() || "our database and sign-in provider",
   emailSender: process.env.NEXT_PUBLIC_EMAIL_SENDER?.trim() || "our email sender",
 };
+
+/** Follow the same release and launch lists as navigation. Preview has no sign-in or payments. */
+export function noticeDetails() {
+  // This server-side contact override is for the notices only. It cannot open checkout.
+  const support = process.env.SUPPORT_EMAIL?.trim() || legal.supportEmail;
+  return {
+    identity: [legal.name, legal.address].filter(value => value !== "to be confirmed").join(", "),
+    email: support === "to be confirmed" || support === "hello@example.com" ? null : support,
+    membership: !isPreviewSite() && !!servedPath("/account") && !!servedPath("/checkout/system"),
+    course: !!servedPath("/course"),
+  };
+}
 
 /**
  * The privacy notice's retention periods and transfer safeguards stay provisional, and the notice stays a draft,
