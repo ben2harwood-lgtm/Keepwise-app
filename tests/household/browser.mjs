@@ -208,7 +208,37 @@ try {
     assert.deepEqual(found2, [], `axe on the check-in at ${name}`);
 
     // Clearing saved choices with the controls below the map clears the map on the same page, and it stays cleared.
-    await page.getByRole("button", { name: "Clear saved household choices" }).click();
+    const clearAll = page.getByRole("button", { name: "Clear everything saved in this browser" });
+    const dialog = page.getByRole("dialog", { name: "Clear everything saved in this browser?" });
+    const beforeClear = await page.evaluate(() => ({ ...localStorage }));
+    await clearAll.click();
+    const cancel = dialog.getByRole("button", { name: "Cancel" });
+    for (const fraction of [0.5, 0.1]) {
+      assert.ok(await cancel.evaluate((button, x) => {
+        const { left, top, width, height } = button.getBoundingClientRect();
+        return document.elementFromPoint(left + width * x, top + height / 2) === button;
+      }, fraction), `Cancel hit test at ${fraction * 100}% from the left on ${name} (${scheme})`);
+    }
+    await cancel.click();
+    await page.getByRole("dialog").waitFor({ state: "hidden" });
+    assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), beforeClear);
+    assert.ok(await clearAll.evaluate((button) => button === document.activeElement));
+    await clearAll.click();
+    const download = page.waitForEvent("download");
+    await dialog.getByRole("button", { name: "Download first" }).click();
+    const backup = await (await download).path();
+    assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), beforeClear);
+    await dialog.getByRole("button", { name: "Confirm clear everything" }).click();
+    await page.getByRole("heading", { name: "Who’s in your household?" }).waitFor();
+    assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
+    await page.reload();
+    await page.getByRole("heading", { name: "Who’s in your household?" }).waitFor();
+    await page.getByLabel("Household JSON file to preview").setInputFiles(backup);
+    await page.getByRole("button", { name: "Replace saved choices" }).click();
+    await page.getByRole("heading", { name: "This week" }).waitFor();
+    assert.deepEqual(JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2"))), JSON.parse(beforeClear["member:slices:v2"]));
+    await page.getByRole("button", { name: "Clear only the household map" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Confirm clear map" }).click();
     await page.getByRole("heading", { name: "Who’s in your household?" }).waitFor();
     assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
 

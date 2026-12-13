@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { TrustShell } from "../../components/trust/TrustShell";
 import { CORRECTION_PROMISE_HOURS } from "../../lib/trust/corrections";
 import { FRESHNESS_DAYS } from "../../lib/trust/freshness";
+import { salesShown } from "../../lib/release";
 import { legal } from "../../lib/legal";
 import styles from "../../components/trust/Trust.module.css";
 
@@ -136,7 +137,7 @@ export default function TrustPage() {
                 No app, phone or games company pays us to appear or to be recommended, and our guides carry no affiliate links.
               </p>
               <p>
-                See <Link href="/pricing">what membership costs</Link> and <Link href="/privacy">how we handle your data</Link>.
+                See {salesShown() && <><Link href="/pricing">what membership costs</Link> and </>}<Link href="/privacy">how we handle your data</Link>.
               </p>
             </div>
           </section>

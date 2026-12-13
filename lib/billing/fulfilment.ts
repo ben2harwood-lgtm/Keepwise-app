@@ -2,7 +2,9 @@
 import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isBillingTier, checkoutOpenNow, checkoutSessionExpiry, type BillingTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
-import { commercialRefundEnds } from "./subscription";
+import { cancelDeadlines } from "./subscription";
+import { YEARLY_REMINDER_TIMING } from "../notices/schedule";
+import { GIFT_TERMS } from "./gift";
 import { membershipAccessDays } from "../membership";
 import { isPreviewSite } from "../preview";
 import { offer, gbpPence } from "../pricing";
@@ -67,9 +69,14 @@ export async function readBillingBody(request: Request): Promise<string> {
   return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.concat(chunks));
 }
 export async function persistBillingEvent(db: SupabaseClient, event: BillingEvent, sourceDigest = eventHash(event)): Promise<void> {
-  // Only the verified capture determines the gift deadline. Retries keep the first one.
-  const e = event.tier === "gift" && event.capturedAt
-    ? { ...event, giftRefundUntil: commercialRefundEnds(new Date(event.capturedAt)).toISOString() } : event;
+  // Gift buyers acknowledge the refund terms before payment. Use the verified
+  // capture day for on-time information, never the webhook delivery date.
+  const e: BillingEvent & { giftRefundUntil?: string } = { ...event };
+  if (event.tier === "gift" && event.capturedAt) {
+    const paidAt = new Date(event.capturedAt);
+    const { promised } = cancelDeadlines({ paidAt, cancelInfoAt: paidAt });
+    e.giftRefundUntil = promised.toISOString();
+  }
   const result = await db.rpc("kw005_apply_event", { e, digest: sourceDigest });
   if (result.error) throw new Error("billing_unavailable");
 }
@@ -232,7 +239,7 @@ export function checkoutContext(config: StripeConfig, origin: string): string {
  * (Astra round 4), and the exact date is on the KeepWise checkout page and the confirmation.
  */
 export function renewalSummary(): string {
-  return `Your membership starts as soon as you pay. It renews automatically at ${gbpPence(offer.foundingRenewalPence)} a year, 365 days after the day you pay (UK time), unless you cancel. We email you about 30 days and again about 7 days before. Cancel any time from your account page; cancel within 14 days of paying for a full refund.`;
+  return `Your membership starts as soon as you pay. It renews automatically at ${gbpPence(offer.foundingRenewalPence)} a year, 365 days after the day you pay (UK time), unless you cancel. We email you ${YEARLY_REMINDER_TIMING}. Cancel any time from your account page; cancel within 14 days of paying for a full refund.`;
 }
 /** Ordinary checkout creation retries reuse the original idempotency key. */
 async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, origin: string,
@@ -270,7 +277,7 @@ async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, ori
     if (intent.tier === "gift") {
       body.set("success_url", `${origin}/gift?result=returned`);
       body.set("cancel_url", `${origin}/gift`);
-      body.set("custom_text[submit][message]", "One payment for a gift. The 365 days start when the code is used. No automatic renewal. Full refund within 14 days of payment if unused.");
+      body.set("custom_text[submit][message]", GIFT_TERMS);
     }
     // A session created before the new contract rules start (UK midnight, 1 January 2027) closes at that midnight
     // (lib/checkout.ts checkoutSessionExpiry), counted from when it is actually created: a checkout made on

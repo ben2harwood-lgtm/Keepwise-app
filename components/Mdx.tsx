@@ -1,6 +1,7 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import Link from "next/link";
+import { servedPath } from "../lib/release";
 import type { ComponentProps } from "react";
 
 /**
@@ -11,6 +12,7 @@ import type { ComponentProps } from "react";
 
 function MdxLink({ href = "", ...props }: ComponentProps<"a">) {
   if (href.startsWith("/")) {
+    if (!servedPath(href)) return <>{props.children}</>;
     return <Link href={href} {...props} />;
   }
   return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />;

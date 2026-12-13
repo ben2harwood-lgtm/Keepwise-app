@@ -284,8 +284,8 @@ function AIAgreement() {
       <div className="agreement-sheet card">
         <p className="eyebrow">Our Family AI Safety Agreement</p>
         <p className="fine">
-          A starting point to adapt together — agreements work better than rules
-          imposed top-down. We&apos;ll review it again {reviewDate}.
+          A starting point to adapt together. Change anything that doesn&apos;t fit your family.
+          We&apos;ll review it again {reviewDate}.
         </p>
         {selected.length === 0 ? (
           <p className="fine">Tick a clause to start building your agreement.</p>

@@ -9,8 +9,9 @@
 import { gbpPence } from "../pricing";
 import { legal, syncLive } from "../legal";
 import { cancelDeadlines } from "../billing/subscription";
-import { addDays, endOfUkDay, ukDate } from "../billing/uk-days.mjs";
+import { ukDate } from "../billing/uk-days.mjs";
 import { START_NOW_VERSIONS } from "../checkout";
+import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./schedule";
 import { offer } from "../offer";
 
 export type Plan = "founding" | "standard-year" | "standard-month";
@@ -118,13 +119,19 @@ export interface CoolingOffFacts {
   deliveredAt: Date;
 }
 
-/**
- * The deadlines in an email count from the day it reaches the member, which the provider reports later
- * (kwn_delivery_event): the account then uses that day. Said in every deadline email so a delayed delivery
- * never leaves the member with a shorter date than the account honours.
- */
-const laterArrival = (sentAt: Date) =>
-  `If this email reaches you after ${ukDay(sentAt)}, your time to cancel runs from the day it arrives, and your account page shows the exact last day.`;
+/** The provider reports actual delivery later. Only inside the correction window can that move the dates. */
+function noticeDeadlines(paidAt: Date, deliveredAt: Date, renewal = false) {
+  const ends = cancelDeadlines({ paidAt, cancelInfoAt: deliveredAt, renewal });
+  const fixed = ukDate(deliveredAt) > ends.correctionLastDay;
+  return {
+    fixed,
+    lawDay: ukDay(new Date(ends.statutory.getTime() - 1)),
+    promiseDay: ukDay(new Date(ends.promised.getTime() - 1)),
+    lawExpired: ends.statutory <= deliveredAt,
+    expired: ends.promised <= deliveredAt,
+    laterArrival: fixed ? "" : ` If this email reaches you after ${ukDay(deliveredAt)}, your time to cancel runs from the day it arrives, and your account page shows the exact last day.`,
+  };
+}
 
 /**
  * The s266 notice is the law's only for contracts from 1 Jan 2027 and for renewals into a period of 12
@@ -144,22 +151,29 @@ function statutoryCoolingOff(f: CoolingOffFacts): boolean {
  */
 export function coolingOffNotice(f: CoolingOffFacts): Rendered {
   const renewed = ukDay(f.renewedAt); const price = gbpPence(f.pence);
-  const ends = cancelDeadlines({ paidAt: f.renewedAt, cancelInfoAt: f.deliveredAt, renewal: true });
-  const promiseDay = ukDay(new Date(ends.promised.getTime() - 1));
+  const { fixed, lawDay, promiseDay, lawExpired, laterArrival } = noticeDeadlines(f.renewedAt, f.deliveredAt, true);
   const late = ukDate(f.deliveredAt) > ukDate(f.renewedAt);
   const statutory = statutoryCoolingOff(f);
-  const lawDay = ukDay(new Date(ends.statutory.getTime() - 1));
-  // Inside the 12-month window the law's period restarts with the day this arrives as day 1.
-  const dayOne = ends.statutory.getTime() === endOfUkDay(addDays(ukDate(f.deliveredAt), 13)).getTime();
   const body: Block[] = [
     { p: f.paidAt
       ? `Your KeepWise household membership renewed on ${renewed} and ${price} was paid. It continues until ${ukDay(f.periodEnd)}.`
       : `Your KeepWise household membership renewed on ${renewed}, for ${price}. We are still collecting that payment from your card. It continues until ${ukDay(f.periodEnd)}.` },
   ];
-  if (late) body.push({ p: `We should have sent you this notice on ${renewed}. Because it reaches you later, your time to cancel is extended.` });
-  body.push(statutory
-    ? { p: `You have a cooling-off period to cancel this renewal without giving a reason. ${late ? `Under the law it now ends at the end of ${lawDay} (UK time)${dayOne ? ", counting today as the first day" : ""}.${lawDay === promiseDay ? "" : ` Our own promise gives you until the end of ${promiseDay}.`}` : `It started on ${renewed} and ends at the end of ${lawDay} (UK time).${lawDay === promiseDay ? "" : ` Our own promise gives you until the end of ${promiseDay}.`}`} ${laterArrival(f.deliveredAt)}`, strong: true }
-    : { p: `We promise you 14 days to change your mind after every renewal, without giving a reason. ${late ? `Because this notice is late, they run until the end of ${promiseDay} (UK time).` : `They started on ${renewed} and end at the end of ${promiseDay} (UK time).`} ${laterArrival(f.deliveredAt)}`, strong: true });
+  if (late) body.push({ p: `We should have sent you this notice on ${renewed}.${fixed ? "" : " Because it reaches you later, your time to cancel is extended."}` });
+  if (statutory) {
+    const period = late
+      ? `Under the law it ${lawExpired ? "ended" : "now ends"} at the end of ${lawDay} (UK time)${fixed ? "" : ", counting today as the first day"}.`
+      : `It started on ${renewed} and ends at the end of ${lawDay} (UK time).`;
+    const promise = lawDay === promiseDay ? "" : ` Our own promise gives you until the end of ${promiseDay}.`;
+    body.push({ p: `You have a cooling-off period to cancel this renewal without giving a reason. ${period}${promise}${laterArrival}`, strong: true });
+  } else if (fixed) {
+    body.push({ p: `Under our promise, you can cancel this renewal without giving a reason until the end of ${promiseDay} (UK time).`, strong: true });
+  } else {
+    const period = late
+      ? `Because this notice is late, they run until the end of ${promiseDay} (UK time).`
+      : `They started on ${renewed} and end at the end of ${promiseDay} (UK time).`;
+    body.push({ p: `We promise you 14 days to change your mind after every renewal, without giving a reason. ${period}${laterArrival}`, strong: true });
+  }
   body.push(
     { p: f.paidAt ? "To cancel, open your account page and choose \"Refund this payment\" next to this renewal. It takes one step." : "To cancel, open your account page and choose \"Cancel renewal\"." },
     { link: `${f.origin}/account`, label: "Open your account" },
@@ -214,11 +228,9 @@ export const MEMBERSHIP_INCLUDES = "One membership for your household, for 12 mo
  */
 export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   const paid = ukDay(f.paidAt); const price = gbpPence(f.pence);
-  const ends = cancelDeadlines({ paidAt: f.paidAt, cancelInfoAt: f.deliveredAt });
-  const lastDay = ukDay(new Date(ends.promised.getTime() - 1));
-  // Over 12 months late, the time to cancel has run out before the email arrives (reg 31(1)): say so, never offer it.
-  const expired = ends.promised.getTime() <= f.deliveredAt.getTime();
-  const late = ukDay(f.deliveredAt) !== paid && f.deliveredAt.getTime() > f.paidAt.getTime();
+  const { fixed, lawDay, promiseDay: lastDay, lawExpired, expired, laterArrival } = noticeDeadlines(f.paidAt, f.deliveredAt);
+  const legalDeadline = `The last day to cancel under the law ${lawExpired ? "was" : "is"} ${lawDay} (UK time).`;
+  const late = ukDate(f.deliveredAt) > ukDate(f.paidAt);
   const renews = ukDay(f.renewsAt); const renewal = gbpPence(f.renewalPence);
   const monthly = f.plan === "standard-month"; const every = monthly ? "month" : "year";
   const first = monthly ? "your first month" : "your first year";
@@ -230,8 +242,8 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
     ? MEMBERSHIP_INCLUDES.replace("for 12 months", "for each month you pay for").replace("during your 12 months", "while you are a member")
     : MEMBERSHIP_INCLUDES;
   const reminders = monthly
-    ? "We email you a reminder in the 7 days before a renewal, at least once every six months, with the date, the price and how to cancel."
-    : "We email you about 30 days and again about 7 days before each renewal, with the date, the price and how to cancel.";
+    ? MONTHLY_REMINDERS
+    : `We email you ${YEARLY_REMINDER_TIMING} each renewal, with the date, the price and how to cancel.`;
   const request: Block[] = !f.startRequest ? [] : wording
     ? [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start straight away, by ticking: "${wording}" This email confirms that request${acknowledged ? " and acknowledgement" : ""}.` }]
     : [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start your membership straight away, inside your 14 days to cancel.` }];
@@ -280,14 +292,19 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
     { p: "Your right to cancel", strong: true },
     ...request,
   );
+  if (expired) {
+    body.push({ p: `We should have sent you this confirmation when you paid. It reaches you more than 12 months late, so your time to cancel this payment ended at the end of ${lastDay} (UK time). ${legalDeadline} We are sorry. If you think you should have your money back, email ${legal.supportEmail}.`, strong: true });
+  } else {
+    if (late && !fixed) body.push({ p: `This confirmation reached you after the day you paid, so your 14 days to cancel run from ${ukDay(f.deliveredAt)}.` });
+    const deadline = fixed
+      ? `${legalDeadline} Under our promise, you can cancel without giving any reason until the end of ${lastDay} (UK time).`
+      : `${acknowledged ? "Our own promise still applies: you" : "You"} can still cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time).${laterArrival}`;
+    body.push(
+      { p: `${deadline} If you cancel in that time, we refund the whole ${price}, with nothing taken off for the days you have used it, to the card you paid with, and your membership ends straight away. Refunds usually take 5 to 10 working days to arrive.`, strong: true },
+      { p: `How to cancel: choose "Refund this payment" next to this payment on your account page, or tell us clearly that you want to cancel, by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}. You only need to send your message ${fixed ? `by the end of ${lastDay}` : "before the 14 days end"}. You can use the form below, but you don't have to.` },
+    );
+  }
   body.push(
-    ...(expired
-      ? [{ p: `We should have sent you this confirmation when you paid. It reaches you more than 12 months late, so your time to cancel this payment ended at the end of ${lastDay} (UK time). We are sorry. If you think you should have your money back, email ${legal.supportEmail}.`, strong: true }]
-      : [
-        ...(late ? [{ p: `This confirmation reached you after the day you paid, so your 14 days to cancel run from ${ukDay(f.deliveredAt)}, the day we sent it.` }] : []),
-        { p: `${acknowledged ? "Our own promise still applies: you" : "You"} can still cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time). ${laterArrival(f.deliveredAt)} If you cancel in that time, we refund the whole ${price}, with nothing taken off for the days you have used it, to the card you paid with, and your membership ends straight away. Refunds usually take 5 to 10 working days to arrive.`, strong: true },
-        { p: `How to cancel: choose "Refund this payment" next to this payment on your account page, or tell us clearly that you want to cancel, by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}. You only need to send your message before the 14 days end. You can use the form below, but you don't have to.` },
-      ]),
     { link: `${f.origin}/account`, label: "Open your account" },
     { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise membership. Ordered on: ${paid}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },
     { p: `We promise the same 14 days after every ${monthly ? "renewal" : "yearly renewal"}: cancel by the end of the 14th day after the day it is taken and we refund that renewal in full.${renewalRight} All of this is on top of your rights under UK consumer law. Our full terms are at ${f.origin}/terms.` },
@@ -295,6 +312,34 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   );
   return render(`Your KeepWise membership: confirmation and your 14 days to cancel`, "Your membership has started", body,
     footer("We send this email because you have just bought a KeepWise membership. Please keep it: it confirms your contract and your right to cancel."));
+}
+
+/** A durable record of the action as accepted, independent of later changes or delivery time. */
+export function acknowledgement(f: {
+  action: "cancel" | "end-now" | "refund"; endsAt: Date; pastDue: boolean; amountPence: number | null;
+}): Rendered {
+  const day = ukDay(f.endsAt);
+  const foot = footer("Please keep this email as a record of your cancellation.");
+  if (f.action === "cancel") {
+    return render("KeepWise: your renewal is cancelled", "We received your cancellation", [
+      { p: `Your membership will not renew. Your contract ends on ${day} unless you turn renewal back on.`, strong: true },
+      { p: f.pastDue
+        ? "We may still take the payment already due for this period. To cancel that unpaid renewal as well, choose “End now” on your account page."
+        : "You have paid for this period. No further payment is due. Cancelling renewal does not refund the current period." },
+    ], foot);
+  }
+  const ended = { p: `Your membership contract ended on ${day}. It will not renew.`, strong: true };
+  if (f.action === "refund") {
+    if (f.amountPence === null) throw new Error("notices_refund_amount");
+    return render("KeepWise: your cancellation and refund", "We received your cancellation", [
+      ended,
+      { p: `We have requested a full refund of ${gbpPence(f.amountPence)} to the card you paid with. Refunds usually take 5 to 10 working days to arrive. No future renewal payments are due.` },
+    ], foot);
+  }
+  return render("KeepWise: your membership has ended", "We received your cancellation", [
+    ended,
+    { p: "Your unpaid renewal has been cancelled. Nothing more is due. If a renewal payment went through while we were ending your membership, we have requested a refund to your card." },
+  ], foot);
 }
 
 /** The quarterly reminder to do the family check-in. It says nothing about the household itself. */

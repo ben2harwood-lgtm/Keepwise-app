@@ -9,10 +9,18 @@ import { POST } from "../app/api/ops/retention/route";
 
 const row = (i: number) => ({ user_id: `u${String(i).padStart(4, "0")}`, auth_subject: `s${i}`, due: `2024-01-01T00:00:${String(i % 60).padStart(2, "0")}Z` });
 /** A fake database: `members` is the full lapsed list; kws_lapsed_members pages it by (ended, id). */
-function fakeDb(members: ReturnType<typeof row>[], opts: { pending?: string[]; refuse?: Record<string, string>; listError?: boolean; unpaid?: Record<string, unknown[]> } = {}) {
+function fakeDb(members: ReturnType<typeof row>[], opts: { pending?: string[]; refuse?: Record<string, string>; listError?: boolean; unpaid?: Record<string, unknown[]>;
+  signIns?: { auth_subject: string; due: string }[]; signInRefuse?: string[] } = {}) {
   const calls: { fn: string; args: Record<string, unknown> }[] = [];
   const rpc = vi.fn(async (fn: string, args: Record<string, unknown>) => {
     calls.push({ fn, args });
+    if (fn === "kws_set_access_days") return { data: null, error: null };
+    if (fn === "kws_lapsed_signins") {
+      const sorted = [...(opts.signIns ?? [])].sort((a, b) => a.due.localeCompare(b.due) || a.auth_subject.localeCompare(b.auth_subject));
+      const after = args.after_due ? sorted.findIndex(m => m.due === args.after_due && m.auth_subject === args.after_id) + 1 : 0;
+      return { data: sorted.slice(after, after + (args.max_rows as number)), error: null };
+    }
+    if (fn === "kws_erase_signin") return { data: null, error: opts.signInRefuse?.includes(args.subject as string) ? { message: "P0001: not_lapsed" } : null };
     if (fn === "kws_lapsed_members") {
       if (opts.listError) return { data: null, error: { message: "boom" } };
       const sorted = [...members].sort((a, b) => a.due.localeCompare(b.due) || a.user_id.localeCompare(b.user_id));
@@ -49,6 +57,19 @@ describe("eraseLapsedMembers", () => {
     expect(calls[0]).toEqual({ fn: "kws_lapsed_members", args: { at: "2029-03-14T23:59:00.000Z", max_rows: 100 } });
     expect(calls.some(c => c.fn === "kws_erase_lapsed")).toBe(false); expect(finish).not.toHaveBeenCalled();
     expect(result).toMatchObject({ pending: 1, finished: 0, found: 3, erased: 0, held: [], dryRun: true });
+  });
+
+  it("mirrors the access period first, then lists and deletes abandoned sign-ups through the locked re-check (Astra, PR 76 round 7)", async () => {
+    const signIns = Array.from({ length: 101 }, (_, i) => ({ auth_subject: `a${String(i).padStart(3, "0")}`, due: "2028-01-01T00:00:00Z" }));
+    const { db, calls } = fakeDb([], { signIns, signInRefuse: ["a003"] });
+    const result = await eraseLapsedMembers(db, new Date("2029-03-15T00:00:00Z"), { dryRun: false, finish: vi.fn(), receipt, accessDays: 365 });
+    expect(calls[0]).toEqual({ fn: "kws_set_access_days", args: { days: 365 } });
+    expect(calls.filter(c => c.fn === "kws_lapsed_signins")).toHaveLength(2); // paged
+    expect(calls).toContainEqual({ fn: "kws_erase_signin", args: { subject: "a000", at: "2029-03-14T23:59:00.000Z" } });
+    expect(result.signIns).toEqual({ found: 101, erased: 100, held: 1 });
+    const dry = fakeDb([], { signIns });
+    expect((await eraseLapsedMembers(dry.db, new Date("2029-03-15T00:00:00Z"), { dryRun: true, receipt })).signIns).toEqual({ found: 101, erased: 0, held: 0 });
+    expect(dry.calls.some(c => c.fn === "kws_erase_signin")).toBe(false);
   });
 
   it("erases through the locked re-check with the receipt's hash and the same cutoff, then finishes the provider step", async () => {
@@ -139,7 +160,7 @@ describe("POST /api/ops/retention", () => {
     const response = await call(`Bearer ${SECRET}`);
     expect(response.status).toBe(200); expect(response.headers.get("cache-control")).toContain("no-store");
     expect(await response.json()).toMatchObject({ found: 2, erased: 0, dryRun: true });
-    expect(fake.calls.every(c => c.fn === "kws_lapsed_members")).toBe(true);
+    expect(fake.calls.every(c => c.fn === "kws_lapsed_members" || c.fn === "kws_lapsed_signins")).toBe(true);
   });
 
   it("erases only with RETENTION_ERASE=1, the switch the privacy notice reads", async () => {

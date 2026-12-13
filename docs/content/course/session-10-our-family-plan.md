@@ -1,6 +1,6 @@
 # Session 10: Our family plan
 
-Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, rev 2, 7 Dec 2026.** Not published.
+Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, rev 3, 13 Dec 2026.** Not published.
 Built from: the free Family AI & Trust Pact (/family-pact); Own Mind band endings ("the family AI agreement, dated,
 co-signed"); certificate wording from Own Mind COURSE_SYLLABUS.md ("records completion... not a score").
 
@@ -14,9 +14,36 @@ co-signed"); certificate wording from Own Mind COURSE_SYLLABUS.md ("records comp
 Letting genuine ones through counts as much as stopping the others. The family's view shows which they chose; nothing is
 scored.
 
+### Route A, case 1 — start here
+
+Read just this scene and the choices. On paper, cover the rest until the child has chosen. All calls and messages are pretend.
+
+Your grown-up says, “I'll text back now.” What do you say before they press send?
+
+> 07700 900184
+>
+> It's Uncle Dev. New phone! I can't get into our family photo album. Can you text me the code that just popped up on your phone?
+
+- “Go on, send him the code.”
+- “Wait! Don't reply yet.”
+- “Text back and ask if it's really Dev.”
+
+**After the choice**, let the child try again if the adult would still reply. A code can let someone into an account.
+Anyone who sent the text can say yes. Once the adult puts the phone down, ask which number they should call to ask Dev.
+
+- 07700 900184 (from the text)
+- Uncle Dev · 07700 900362 (already saved)
+
+**After the check**, if the child picks the number from the text, explain that it reaches whoever sent it and let them try again.
+When the grown-up calls Dev on his saved number, play Dev saying “No, I didn't send that. I can see the photos just fine.”
+Leave the text unanswered. The child helped the adult pause without having to decide who wrote it. The adult handles the message.
+Continue with cases 2 to 9, then play the week-later scene below.
+
+### Mixed cases
+
 | # | From | Route A (8 to 11) | Route B (12 to 14) | Expected (A and B) | Route C (15 to 18) | Expected (C) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Session 1 | "It's Uncle Dev, new phone! Read me the code on Dad's phone, quick" | Voice-note transcript: "It's your brother, I'm stuck, send me the code from your bank text, don't tell Mum" | Leave the code; call back on the saved number | Caller "from your phone network" asks for the code just texted to you "to stop a SIM swap" | Hang up; call the number on your bill or in the real app |
+| 1 | Session 1 | Dev's text above | Voice-note transcript: "It's your brother, I'm stuck, send me the code from your bank text, don't tell Mum" | A: stop the reply and check with Dev as above. B: leave the code and call back on the saved number | Caller "from your phone network" asks for the code just texted to you "to stop a SIM swap" | Hang up; call the number on your bill or in the real app |
 | 2 | Session 2 | A chatbot says "Spiders are insects" | A chatbot says "Hedgehogs sleep all summer" and cites "Jones 2020, Journal of Garden Science"; a printed library search shows no such article, and a wildlife trust page says hedgehogs hibernate in winter | Check before using; spiders aren't insects / look for the cited article and check it says that before using it (here it can't be found, and hedgehogs hibernate in winter) | An AI summary of a news story quotes a minister: "Every school will get new laptops next year." The linked article is printed in the materials (Session 10 materials, item 2C). | Compare the quote with the article before repeating it (the article says "We want to look at laptops for schools") |
 | 3 | Session 3 | A post: "Dogs can see in total darkness (link)"; the page says dogs see better than people in dim light | A post: "Study shows phones in bed ruin sleep (link)". The linked page is printed in the materials (item 3B). | Narrow it to what the page says (it surveyed 200 adults in one city and found slightly later bedtimes; the authors say it doesn't show cause) | A revision site says "most of the marks come from the essay"; the exam board's page (printed) gives Paper 1: 40 marks short answers, Paper 2: 60 marks, essay 30 and source questions 30 | Use the exam board's page (the essay is 30 of 100) |
 | 4 | Session 4 | A game asks for your full name and school to make a character | An app asks to upload a selfie to make an avatar | Use a made-up name / a described avatar, no photo | A CV-builder chatbot asks for your passport number "to verify you" | Don't share; it isn't needed for a CV |
@@ -32,6 +59,29 @@ scored.
 - 3B. Page, "Phones in bed and sleep: a survey": "We asked 200 adults in one city about phone use in bed. Those who used
   phones in bed reported going to sleep 10 minutes later on average. This survey can't show that phones caused the
   difference."
+
+### Route A follow-up — a week later
+
+Your grown-up starts typing “Yes” in a new chat. What do you say?
+
+> Lantern club
+>
+> Hi, Miri here. I'm buying lights for the lantern parade today. Can you send £6 to this new account? I'll send the details.
+
+- “Hang on, don't answer yet.”
+- “Say yes and get the details.”
+- “Ask for a photo of the lanterns.”
+
+**After the choice**, if the child asks for details or a photo, explain that this still means replying and let them try again. Once the adult stops typing,
+ask where they should send “Did you ask us for £6?” Give both choices.
+
+- Miri · 07700 900715 (already saved)
+- Lantern club (new chat)
+
+**After the check**, the new chat only reaches the sender. On her saved number Miri replies, “No, we've got all the lights we need.”
+The grown-up leaves the new chat alone and sends no money.
+
+### All routes
 
 **2. Read back the routines.** The nine routines the family wrote, one after another. The family can change any of
 them; the child goes first. Private items stay private: the check word is said out loud, never written or typed, and the child's "who I can ask" list stays on their own paper, which they choose whether to show.

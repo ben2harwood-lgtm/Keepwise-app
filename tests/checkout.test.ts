@@ -167,6 +167,7 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     expect((await POST(nativePost("gift"))).status).toBe(400);
     await expect(prepareCheckout("gift", io())).rejects.toThrow("checkout_denied");
     const gift = { ...f.intent, tier: "gift" as const, priceId: "price_gift", amountPence: checkoutConfig("gift").amountPence };
+    expect(gift.amountPence).toBe(9900);
     f.price.id = gift.priceId;
     f.price.unit_amount = f.session.amount_total = f.session.amount_subtotal = f.item.amount_total = f.item.amount_subtotal = gift.amountPence;
     const create = nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher);
@@ -174,6 +175,8 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     const body = new URLSearchParams(String(f.fetcher.mock.calls.find(([, init]) => init?.method === "POST")![1]?.body));
     expect(body.get("mode")).toBe("payment");
     expect(body.get("line_items[0][price]")).toBe(gift.priceId);
+    expect(body.get("custom_text[submit][message]")).toContain("cannot download or use the gift code until your 14-day refund window closes");
+    expect(body.get("custom_text[submit][message]")).toContain("never renews automatically");
     expect(body.has("discounts[0][coupon]")).toBe(false);
     expect(body.get("success_url")).toBe("https://keepwise.test/gift?result=returned");
     f.session.mode = "subscription";

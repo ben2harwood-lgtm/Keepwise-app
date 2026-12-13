@@ -1,4 +1,4 @@
--- Apply after kwn_confirmation.sql. Gifts share the kw005 financial ledger and
+-- Apply after kws_retention_followup.sql. Gifts share the kw005 financial ledger and
 -- provider proofs. Neither the buyer nor the recipient gets a subscription.
 begin;
 alter table billing_intents drop constraint billing_intents_tier_check;
@@ -138,7 +138,7 @@ begin
     if i.refunded then
       update kws_gifts set code_hash = null where intent_id = i.id;
     elsif e->>'kind' = 'paid' and i.retired_at is null and i.erased_at is null then
-      -- The server calculates this from verified capture using commercialRefundEnds.
+      -- The server calculates this from verified capture using cancelDeadlines.
       if (e->>'giftRefundUntil')::timestamptz <= i.paid_at then raise exception 'gift_deadline'; end if;
       insert into kws_gifts(intent_id, refund_until) values (i.id, (e->>'giftRefundUntil')::timestamptz)
         on conflict (intent_id) do nothing;
@@ -201,11 +201,11 @@ end $$;
 -- Only the buyer sees these references. Never return the hash or recipient identity.
 create function kws_gifts_for(buyer uuid, mode text)
 returns table(intent uuid, paid_at timestamptz, amount_pence integer, issued boolean, redeemed boolean,
-  refunded boolean, pending boolean, refundable boolean)
+  refunded boolean, pending boolean, refundable boolean, refund_until timestamptz)
 language sql stable set search_path = public, pg_temp as $$
   select i.id, i.paid_at, i.amount_pence, g.code_hash is not null, g.redeemed_at is not null, i.refunded,
     g.refund_requested_at is not null and not i.refunded,
-    not i.refunded and g.redeemed_at is null and now() < g.refund_until
+    not i.refunded and g.redeemed_at is null and now() < g.refund_until, g.refund_until
   from billing_intents i join kws_gifts g on g.intent_id = i.id
   where i.user_id = buyer and i.tier = 'gift' and starts_with(i.session_id, 'cs_' || mode || '_')
   order by i.paid_at desc
@@ -223,7 +223,7 @@ begin
   if digest is null or not exists(select 1 from kwn_start_request(i.id, i.paid_at) r
       where kwn_start_wording_fits(r.wording, i.paid_at)) then raise exception 'gift_unavailable'; end if;
   update kws_gifts set code_hash = digest where intent_id = intent and redeemed_at is null
-    and refund_requested_at is null and (code_hash is not null) = replacing;
+    and refund_requested_at is null and clock_timestamp() >= refund_until and (code_hash is not null) = replacing;
   if not found then raise exception 'gift_unavailable'; end if;
 end $$;
 
@@ -241,7 +241,8 @@ begin
   t := clock_timestamp();
   if kwn_start_wording_fits(wording, t) is not true or i.paid_at > t then raise exception 'gift_unavailable'; end if;
   update kws_gifts set code_hash = null, recipient_id = adult, redeemed_at = t, start_wording = wording
-    where intent_id = i.id and code_hash = digest and redeemed_at is null and refund_requested_at is null;
+    where intent_id = i.id and code_hash = digest and redeemed_at is null and refund_requested_at is null
+      and t >= refund_until;
   if not found then raise exception 'gift_unavailable'; end if;
 end $$;
 
@@ -276,8 +277,9 @@ language sql stable set search_path = public, pg_temp set timezone = 'UTC' as $$
     select * from kws_subscription_window(adult)
     union all
     select g.redeemed_at, g.redeemed_at + interval '365 days'
-    from kws_gifts g join billing_intents i on i.id = g.intent_id
-    where g.recipient_id = adult and not i.refunded and g.redeemed_at + interval '365 days' > now()
+    -- Once redeemed, a later financial refund cannot revoke the recipient's year.
+    from kws_gifts g
+    where g.recipient_id = adult and g.redeemed_at + interval '365 days' > now()
   ) w order by (w.access_starts <= now() and w.access_ends > now()) desc, w.access_ends desc limit 1
 $$;
 revoke all on function kws_access_window(uuid) from public, anon, authenticated;
@@ -332,21 +334,11 @@ language sql stable security definer set search_path = public, pg_temp set timez
     where s.user_id = co.user_id
       and exists(select 1 from billing_payments f where f.subscription_id = s.id and not f.renewal and not f.refunded)
     group by s.id, s.access_starts, s.ended_at
-    -- Legacy one-off memberships (a paid, unrefunded checkout with no subscription, or a paid purchase) count as
-    -- cover too, so their joiners are protected the same way, even though household access reads subscriptions only.
-    -- Their access end depends on the MEMBERSHIP_ACCESS_DAYS setting (lib/membership.ts: unset = never ends), which
-    -- the database cannot see, so they count as open until refunded, retired or deleted (noted by the triggers).
     union all
-    select i.period_start, 'infinity'::timestamptz from billing_intents i
-    where i.user_id = co.user_id and i.tier <> 'gift' and i.paid_at is not null and not i.refunded
-      and not exists(select 1 from billing_subscriptions b where b.intent_id = i.id)
+    select l.starts, l.ends from kws_legacy_cover(co.user_id) l
     union all
     select g.redeemed_at, g.redeemed_at + interval '365 days'
-    from kws_gifts g join billing_intents i on i.id = g.intent_id
-    where g.recipient_id = co.user_id and not i.refunded
-    union all
-    select p.purchased_at, 'infinity'::timestamptz from purchases p
-    where p.user_id = co.user_id and p.status = 'paid' and p.purchased_at is not null) w on true
+    from kws_gifts g where g.recipient_id = co.user_id) w on true
   where w.starts <= at
 $$;
 

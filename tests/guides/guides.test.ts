@@ -1,6 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import EmergencyPage from "../../app/emergency/page";
+import AiTopicPage from "../../app/topics/ai/page";
 import { getGuide, getGuides, guideArea, guideForPlatform, guidesForArea } from "../../lib/guides";
 import { getPlatformEntries } from "../../lib/topics/platforms";
 import { AREAS } from "../../lib/topics/areas";
@@ -17,6 +20,25 @@ function routeExists(href: string): boolean {
 }
 
 describe("free guides", () => {
+  const aiGuides = ["/guides/ai-companions", "/guides/nudify-apps", "/guides/deepfake-of-your-child"];
+
+  it.each(["ai-chatbots", "other-ai-apps", "growing-up-online", "cyberbullying", "snapchat-family-center"])(
+    "links from %s to all three AI harm guides",
+    (slug) => {
+      const body = getGuide(slug)!.body;
+      for (const href of aiGuides) expect(body).toContain(`](${href})`);
+    },
+  );
+
+  it("links to all three AI harm guides from the AI topic and emergency signpost", () => {
+    const topic = renderToStaticMarkup(AiTopicPage());
+    const emergency = renderToStaticMarkup(EmergencyPage());
+    for (const href of aiGuides) {
+      expect(topic).toContain(`href="${href}"`);
+      expect(emergency).toContain(`href="${href}"`);
+    }
+  });
+
   it("has the priority sale guides", () => {
     for (const slug of ["first-iphone", "first-android", "hi-mum-texts", "parcel-texts", "ai-and-schoolwork"]) {
       expect(getGuide(slug), slug).toBeDefined();
@@ -31,6 +53,34 @@ describe("free guides", () => {
       for (const s of g.sourceLinks) expect(s.url, g.slug).toMatch(/^https:\/\//);
       expect(guideArea(g), g.slug).toBeDefined();
     }
+  });
+
+  it.each([
+    ["ai-and-schoolwork", "/lesson-plan-ai-and-your-coursework-accessible--2", "/senior-leadership-team-briefing-pack"],
+    ["discord-family-center", "/blog/safer-for-teens-same-discord-for-adults", "/press-releases/discord-launches-teen"],
+    ["mac-screen-time", "/guide/child-safety/kmp239668ukx/web", "/108784"],
+  ])("points %s at the replacement guidance", (slug, current, obsolete) => {
+    const urls = getGuide(slug)!.sourceLinks.map(({ url }) => url);
+    expect(urls.some((url) => url.endsWith(current))).toBe(true);
+    expect(urls.some((url) => url.includes(obsolete))).toBe(false);
+  });
+
+  it("distinguishes Fortnite time limits from weekly reports", () => {
+    const { summary, body } = getGuide("fortnite-settings")!;
+    expect(summary).not.toMatch(/play each week/i);
+    expect(body).toMatch(/daily limit/i);
+    expect(body).not.toMatch(/weekly limit/i);
+    expect(body).toMatch(/weekly time reports/i);
+  });
+
+  it.each([
+    ["pinterest-and-bereal", /under 18s don't show up in search|discovery feed/i],
+    ["whatsapp-settings", /no parent dashboard|WhatsApp is for 13 and over/i],
+    ["twitch-settings", /no parent(?:al controls| account)/i],
+  ] as const)("keeps unsupported blanket claims out of the %s summary and steps", (slug, claim) => {
+    const { summary, body } = getGuide(slug)!;
+    expect(summary).not.toMatch(claim);
+    expect(body).not.toMatch(claim);
   });
 
   it("links only to public pages that exist, never into the member library", () => {

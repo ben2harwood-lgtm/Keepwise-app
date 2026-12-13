@@ -12,7 +12,7 @@ import { TRUST_PAGES } from "../components/trust/TrustShell";
  * R0 site the free pages alone, otherwise the free pages plus pricing. Member pages are never listed.
  */
 export const PUBLIC_PAGES = [
-  "/", "/start", "/checklist", "/sample", "/first-hour", "/code-word", "/family-pact", "/emergency",
+  "/", "/start", "/checklist", "/sample", "/first-hour", "/code-word", "/emergency",
   "/what-you-get", "/how-it-works", "/guides", "/topics", "/everything-we-cover", "/terms", "/privacy",
 ] as const;
 

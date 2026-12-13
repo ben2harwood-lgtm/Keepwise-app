@@ -147,9 +147,15 @@ jobs:
             fi
           fi
           set +e
+          node scripts/gate/rendered-claims.mjs --url http://localhost:3100
+          claims_status=$?
           node scripts/gate/browser.mjs --url http://localhost:3100 --routes "$ROUTES" --indirect "$INDIRECT" --out gate-out $base_arg $member_arg
           status=$?
           set -e
+          if [ "$claims_status" != 0 ]; then
+            echo "**Rendered claims failed.** See the browser check log for the pages and wording." >> gate-out/report.md
+            status=1
+          fi
           cat gate-out/report.md >> "$GITHUB_STEP_SUMMARY"
           if [ "$REPORT_ONLY" = "true" ]; then echo "Report only on ${GITHUB_EVENT_NAME}; not failing."; exit 0; fi
           exit $status

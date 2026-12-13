@@ -1,6 +1,6 @@
-import { GIFT_PRICE_PENCE } from "./billing/gift";
+import { YEARLY_REMINDER_TIMING } from "./notices/schedule";
 import { pricing, gbp, gbpPence, offer } from "./pricing";
-import { DMCC_SUBSCRIPTIONS_START, foundingFirstRenewalDay, startOfUkDay, ukDate } from "./billing/subscription";
+import { DMCC_SUBSCRIPTIONS_START, foundingFirstRenewal, startOfUkDay, ukDate } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ownEndsAt, type AccessUser } from "./access";
 import { membershipAccessDays, renewalOpen } from "./membership";
@@ -17,14 +17,14 @@ export function isBillingTier(value: string): value is BillingTier {
 }
 export function checkoutConfig(tier: BillingTier) {
   if (tier === "gift") return {
-    tier, label: "Gift membership", price: gbpPence(GIFT_PRICE_PENCE), amountPence: GIFT_PRICE_PENCE,
+    tier, label: "Gift membership", price: gbpPence(offer.giftPence), amountPence: offer.giftPence,
     note: "One payment for 365 days from redemption. No automatic renewal.", available: false,
   };
   return {
     tier, label: tier === "system" ? "Household membership" : "Membership renewal",
     price: tier === "system" ? `${gbp(pricing.system)} for a year` : `${gbp(pricing.stayCurrentYear)}, one payment`,
     note: tier === "system"
-      ? `Founding membership for the whole household. It starts the day you pay, and your first year runs for 365 days from then. It then renews automatically at ${gbp(pricing.foundingRenewal)} a year unless you cancel. We email you before each renewal, and you can cancel any time from your account in one step.`
+      ? `Founding membership for the whole household. It starts the day you pay, and your first year runs for 365 days from then. It then renews automatically at ${gbp(pricing.foundingRenewal)} a year unless you cancel. We email you ${YEARLY_REMINDER_TIMING} each renewal. You can cancel any time from your account in one step.`
       : "One more year of the same household membership.",
     amountPence: tier === "system" ? offer.systemPence : offer.renewalPence,
     // Legacy STRIPE_PAYMENT_LINK_SYSTEM / STRIPE_PAYMENT_LINK_STAY_CURRENT
@@ -135,11 +135,12 @@ export function liveCheckoutAllowed(mode: "test" | "live" | undefined): boolean 
   return mode !== "live" || SUBSCRIPTION_BILLING_READY;
 }
 
-/**
- * When the renewal reminders go (lib/notices: about 30 and again about 7 days before each yearly renewal). Checkout,
- * the purchase confirmation and the terms all say the same.
- */
-export const RENEWAL_REMINDER_LINE = "Reminder: we email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel.";
+export const RENEWAL_REMINDER_LINE = `Reminder: we email you ${YEARLY_REMINDER_TIMING} each yearly renewal, with the date, the price and how to cancel.`;
+
+/** The UK date for checkout and the examples in section 5 of the terms. */
+export function firstRenewalDate(paidAt: Date): string {
+  return foundingFirstRenewal(paidAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
+}
 
 /**
  * The key information shown together before payment, separate from the full terms
@@ -147,8 +148,7 @@ export const RENEWAL_REMINDER_LINE = "Reminder: we email you about 30 days and a
  */
 export function foundingKeyInfo(now = new Date()): string[] {
   const monthly = (pence: number) => gbpPence(Math.round(pence / 12));
-  const [y, m, d] = foundingFirstRenewalDay(now).split("-").map(Number);
-  const renews = new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
+  const renews = firstRenewalDate(now);
   return [
     `Today: you pay ${gbp(pricing.system)} for your first year (about ${monthly(offer.systemPence)} a month).`,
     "Starts: today. Your membership opens as soon as the payment goes through, and your first year runs for 365 days from then.",

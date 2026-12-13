@@ -5,7 +5,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
 import { getAdultSession } from "../../lib/auth/session";
 import { stripeConfig, stripePriceId } from "../../lib/billing/fulfilment";
-import { buyerGifts, giftWording, type Gift } from "../../lib/billing/gift";
+import { buyerGifts, GIFT_REFUNDS, GIFT_TERMS, giftWording, type Gift } from "../../lib/billing/gift";
 import { checkoutConfig, checkoutOpenNow, START_NOW_DECEMBER, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
 import { getDb } from "../../lib/db";
 import { canSell, legal } from "../../lib/legal";
@@ -28,7 +28,8 @@ function BoughtGift({ gift }: { gift: Gift }) {
     <p>Reference <wbr />{gift.intent}</p>
     {gift.refunded ? <p>Refunded</p> : gift.redeemed ? <p>Code used</p> : <form method="post" action={endpoint}>
       <input type="hidden" name="intent" value={gift.intent} />
-      {gift.pending ? <p>Refund awaiting confirmation. Your code is closed. You can retry this same request.</p> : <>
+      {gift.pending ? <p>Refund awaiting confirmation. Your gift is closed. You can retry this same request.</p> : gift.refundable ?
+        <p>Gift locked. You can download and use the code from {new Date(gift.refund_until).toLocaleString("en-GB", { timeZone: "Europe/London" })} UK time.</p> : <>
         <p>Download the code and send the file privately to the recipient. We cannot show it again.
           Refresh this page after downloading if you need a replacement. Replacing a code cancels the old one.</p>
         <button className="button button-primary" name="action" value={gift.issued ? "replace" : "issue"}>
@@ -86,7 +87,9 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
             </form>
             {canSell() && stripePriceId("gift") && <form className="card" method="post" action={endpoint} data-kw-buy>
               <h2>Give a year for {offer.price}</h2>
-              <p>Pay once, then download a code here to send privately to an adult parent or carer. You can refund an unused gift here within 14 days of paying.</p>
+              <p><strong>{GIFT_TERMS}</strong></p>
+              <p>{GIFT_REFUNDS}</p>
+              <p>Once the gift unlocks, download the code here and send it privately to an adult parent or carer.</p>
               <p className="start-now"><label><input type="checkbox" required name={START_NOW_FIELD} value={version} /> {giftWording("buy", acknowledgeContent)}</label></p>
               <button className="button button-primary" name="action" value="buy">Continue to checkout for {offer.price}</button>
             </form>}

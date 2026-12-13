@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { brand } from "../../lib/brand";
+import { servedPath } from "../../lib/release";
 import { getAZEntries, groupByLetter } from "../../lib/topics/a-z";
 import styles from "../../components/topics/AZIndex.module.css";
 
@@ -17,7 +18,7 @@ const anchor = (letter: string) => (letter === "#" ? "letter-0-9" : `letter-${le
 
 /** /everything-we-cover: the A–Z index (brief KW-AG-103). Server page, no client JavaScript. */
 export default function EverythingWeCoverPage() {
-  const groups = groupByLetter(getAZEntries());
+  const groups = groupByLetter(getAZEntries().filter((entry) => servedPath(entry.href)));
   return (
     <>
       <SiteHeader descriptor="A to Z" />

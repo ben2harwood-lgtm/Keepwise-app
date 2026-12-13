@@ -10,16 +10,16 @@ import { accountPurchases, refundEligible, type AccountPurchase } from "../../li
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { legal } from "../../lib/legal";
 import { accessOpen, endDateWords } from "../../lib/membership";
+import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { gbp, gbpPence } from "../../lib/pricing";
-import { memberSubscription, renewalState, nextRenewalPence, paymentRefund, type MemberSubscription } from "../../lib/billing/membership-account";
+import { stripeConfig } from "../../lib/billing/fulfilment";
+import { memberSubscription, renewalState, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
 import { BrowserPrivacy } from "./BrowserPrivacy";
 import { syncDisclosed } from "../../lib/sync/switch";
 import { householdBrowsers } from "../../lib/sync/leave";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
 const date = (value: string) => new Date(value).toISOString().slice(0, 10);
-/** A day in words on the UK calendar, e.g. "18 January 2028". */
-const ukDay = (value: string | Date) => new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 /** The refund deadline as a person reads it: the last UK day for cooling-off, the exact UK time otherwise. */
 function refundDeadline(until: Date): string {
   return `the end of ${ukDay(new Date(until.getTime() - 1))} (UK time)`;
@@ -31,24 +31,34 @@ const RESULTS: Record<string, string> = {
   refunded: "Done. Your refund is on its way to the card you paid with and your membership has ended. Refunds usually take 5 to 10 working days to arrive.",
 };
 
-/** KW-S2 step 4: the auto-renewing membership, with one-step cancel, undo and refunds. */
-function Membership({ sub }: { sub: MemberSubscription }) {
-  const state = renewalState(sub); const now = new Date();
+type EndProgress = Awaited<ReturnType<typeof endNowProgress>>;
+function Membership({ sub, progress }: { sub: MemberSubscription; progress: EndProgress }) {
+  const renewal = renewalState(sub);
+  const state = progress ? "ended" : renewal.kind;
+  const now = new Date();
   return <article className="card" style={{ marginBottom: 24, overflowWrap: "anywhere" }} data-membership={state}>
     <h2>Household membership</h2>
     {Date.parse(sub.accessStarts) > now.getTime() && state !== "ended" && <p>Your membership opens on {ukDay(sub.accessStarts)}.</p>}
-    {state === "renews" && <>
-      <p>It renews on {ukDay(sub.currentPeriodEnd)} at {gbpPence(nextRenewalPence(sub))} a year unless you cancel. We email you before it renews.</p>
-      <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="cancel" />
-        <button className="button button-secondary" type="submit">Cancel renewal</button></form>
-      <p>Cancelling takes one step. Your membership stays open until {ukDay(sub.currentPeriodEnd)} and then stops. Nothing more is charged.</p>
+    {state === "past_due" && <>
+      <p>{renewal.message} Choose “End now” to end your membership straight away and cancel the unpaid renewal.</p>
+      <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="end-now" />
+        <button className="button button-primary" type="submit">End now</button></form>
+      <p>{renewal.control?.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>
     </>}
-    {state === "ends" && <>
-      <p>Your membership will not renew. It ends on {ukDay(sub.currentPeriodEnd)}.</p>
-      <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="resume" />
-        <button className="button button-secondary" type="submit">Keep my membership</button></form>
-    </>}
-    {state === "ended" && <p>Your membership has ended{sub.endedAt ? ` (${ukDay(sub.endedAt)})` : ""}.</p>}
+    {state === "renews" && <p>{renewal.message} {sub.plan === "standard-month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
+    {state === "ends" && <p>{renewal.message}</p>}
+    {!progress && renewal.control && <form action="/api/account/membership" method="post">
+      <input type="hidden" name="action" value={renewal.control.value} />
+      <button className="button button-secondary" type="submit">{renewal.control.label}</button>
+    </form>}
+    {state === "renews" && <p>Cancelling takes one step. Your membership stays open until {ukDay(sub.currentPeriodEnd)} and then stops. Nothing more is charged.</p>}
+    {state === "ended" && <p>{renewal.kind === "ended" ? renewal.message : "Your membership has ended."}</p>}
+    {progress === "complete" && <p role="status">Nothing more will be taken for this membership.</p>}
+    {progress === "pending" && <form action="/api/account/membership" method="post">
+      <p role="alert">Your renewal payment is still due. Finish cancelling it now.</p>
+      <input type="hidden" name="action" value="end-now" />
+      <button className="button button-primary" type="submit">Finish cancelling payment</button>
+    </form>}
     <p><Link href={`/account/receipt?purchase=${sub.intentId}`}>View and print your first receipt</Link></p>
     <h3>Payments</h3>
     {sub.payments.length === 0 && <p>No payment is confirmed yet.</p>}
@@ -80,11 +90,18 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const session = await getAdultSession();
   if (session.status !== "authenticated") redirect("/sign-in");
   let purchases: AccountPurchase[] = []; let unavailable = false; let membership: MemberSubscription | null = null;
+  let progress: EndProgress = null;
   try {
     const db = getDb(); if (!db) throw new Error("unavailable");
     [purchases, membership] = await Promise.all([accountPurchases(db, session.user), memberSubscription(db, session.user)]);
     // The membership's own checkout intent is shown in the membership card, not as a one-off purchase.
     if (membership) purchases = purchases.filter((p) => p.id !== membership!.intentId);
+    // Check for an unfinished void even after the cancellation webhook. A redirect can also beat that webhook.
+    if (membership && (membership.status === "canceled" ||
+        (membership.status === "past_due" && (searchParams?.result === "ended" || searchParams?.result === "held")))) {
+      const config = stripeConfig();
+      if (config) progress = await endNowProgress(config, membership);
+    }
   }
   catch { unavailable = true; }
   // Any browser of this adult still registered in a shared household: always leavable, live or paused.
@@ -97,9 +114,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   let accessNote: string | null = null;
   if (session.user.viaHousehold) {
     // Shared through the household: the paying adult's renewal, cancel and refund controls are theirs alone.
-    accessNote = endsAt && accessOpen(endsAt)
-      ? `Your library access comes from a membership in your household. It runs until ${endDateWords(endsAt)} unless that membership ends sooner. Leaving the household ends it.`
-      : "Your library access came from a membership in your household, and it has ended.";
+    accessNote = renewalState(null, session.user).message;
   } else if (session.user.hasPaidPurchase && !membership) {
     if (endsAt == null) accessNote = "Your library access has no set end date.";
     // The session uses the Unix epoch to deny access when the payment time cannot be read.
@@ -111,11 +126,11 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   return <><SiteHeader /><main><section className="section"><div className="container narrow">
     <h1 className="page-title">Your account</h1><p>Signed in as {session.user.email}.</p>
     {searchParams?.result && RESULTS[searchParams.result] && !leftUnconfirmed && <p role="status">{RESULTS[searchParams.result]}</p>}
-    {(unavailable || searchParams?.result === "held" || leftUnconfirmed) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
+    {(unavailable || searchParams?.result === "held" || leftUnconfirmed || (searchParams?.result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
     <p><Link href="/library">Open your membership</Link></p>
     {SUBSCRIPTION_BILLING_READY && <p data-kw-buy><Link href="/gift">Give a membership or use a gift code</Link></p>}
     <p><Link href="/library/emails">Choose your emails</Link></p>
-    {membership && <Membership sub={membership} />}
+    {membership && <Membership sub={membership} progress={progress} />}
     {!unavailable && !membership && purchases.length === 0 && !(session.user.viaHousehold && endsAt && accessOpen(endsAt)) && <p>No purchase is recorded.<span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span></p>}
     {await Promise.all(purchases.map(async purchase => {
       if (purchase.tier === "gift") return <article className="card" key={purchase.id} data-kw-buy>

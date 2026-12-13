@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { checkedLabel } from "../topics/PlatformEntryPage";
 import { LABELS, type EvidenceCard } from "../../lib/trust/evidence";
+import { servedPath } from "../../lib/release";
 import { getGuide } from "../../lib/guides";
 import { recheckFor } from "../../lib/trust/rechecks";
 import styles from "./Trust.module.css";
@@ -65,7 +66,7 @@ export function EvidenceCardView({ card }: { card: EvidenceCard }) {
       <section className={styles.section} aria-labelledby="used-title">
         <h2 id="used-title" className={styles.h2}>Where KeepWise gives this advice</h2>
         <ul className={styles.prose}>
-          {card.usedIn.map((href) => <li key={href}><Link href={href}>{pageName(href)}</Link></li>)}
+          {card.usedIn.map((href) => <li key={href}>{servedPath(href) ? <Link href={href}>{pageName(href)}</Link> : pageName(href)}</li>)}
         </ul>
         <p className={styles.note}>
           Sources last checked <time dateTime={card.checkedOn}>{checkedLabel(card.checkedOn)}</time>. This card explains the

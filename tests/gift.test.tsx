@@ -3,7 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import GiftPage from "../app/gift/page";
 import { POST } from "../app/api/billing/gift/route";
-import { GIFT_PRICE_PENCE } from "../lib/billing/gift";
+import { GIFT_TERMS } from "../lib/billing/gift";
+import { offer } from "../lib/pricing";
 import { startNowWording } from "../lib/checkout";
 import { safeReturnPath } from "../lib/auth/policy";
 import { isStoreAppBlockedPath } from "../lib/store-app";
@@ -89,6 +90,24 @@ describe("gift page and server actions", () => {
     expect(fixture.rpc.mock.calls.every(([name]) => name === "kws_gifts_for")).toBe(true);
   });
 
+  it("shows the lock before payment and offers only a refund until the deadline", async () => {
+    const gift = { intent, paid_at: "2026-12-11T09:00Z", amount_pence: offer.giftPence,
+      refund_until: "2026-12-30T00:00Z", refundable: true };
+    fixture.rpc.mockResolvedValueOnce({ data: [gift], error: null });
+    const locked = renderToStaticMarkup(await page());
+    expect(locked).toContain("Give a year for £99");
+    expect(locked).toContain(`<strong>${GIFT_TERMS}</strong>`);
+    expect(locked.indexOf(GIFT_TERMS)).toBeLessThan(locked.indexOf("Continue to checkout for £99"));
+    expect(locked).toContain("Gift locked");
+    expect(locked).toContain("30/12/2026");
+    expect(locked).toContain("Refund this unused gift");
+    expect(locked).not.toMatch(/value="(issue|replace)"/);
+    fixture.rpc.mockResolvedValueOnce({ data: [{ ...gift, refundable: false }], error: null });
+    const open = renderToStaticMarkup(await page());
+    expect(open).toContain("Download gift code");
+    expect(open).not.toContain("Refund this unused gift");
+  });
+
   it("requires the same origin, a verified adult and server-owned purchase details", async () => {
     expect((await post("action=refund&intent=" + intent, "https://elsewhere.test")).status).toBe(403);
     expect((await post("action=issue&intent=" + intent + "&buyer=other")).status).toBe(400);
@@ -122,9 +141,9 @@ describe("gift page and server actions", () => {
     fixture.rpc.mockResolvedValueOnce({ error: {} });
     expect((await refund()).headers.get("location")).toContain("held");
     expect(fetch).not.toHaveBeenCalled();
-    fixture.rpc.mockResolvedValue({ data: { payment: "pi_test", amount: GIFT_PRICE_PENCE }, error: null });
+    fixture.rpc.mockResolvedValue({ data: { payment: "pi_test", amount: offer.giftPence }, error: null });
     vi.mocked(fetch).mockRejectedValueOnce(Error("timeout")).mockResolvedValueOnce(Response.json({
-      object: "refund", payment_intent: "pi_test", currency: "gbp", status: "pending", amount: GIFT_PRICE_PENCE,
+      object: "refund", payment_intent: "pi_test", currency: "gbp", status: "pending", amount: offer.giftPence,
     }));
     expect((await refund()).headers.get("location")).toContain("held");
     expect((await refund()).headers.get("location")).toBe("/gift?result=refund");
@@ -133,7 +152,7 @@ describe("gift page and server actions", () => {
     for (const [url, init] of vi.mocked(fetch).mock.calls) {
       expect(url).toBe("https://api.stripe.com/v1/refunds");
       expect(new Headers(init?.headers).get("Idempotency-Key")).toBe("kws-gift-refund-pi_test");
-      expect(new URLSearchParams(String(init?.body)).get("amount")).toBe(String(GIFT_PRICE_PENCE));
+      expect(new URLSearchParams(String(init?.body)).get("amount")).toBe(String(offer.giftPence));
     }
   });
 });

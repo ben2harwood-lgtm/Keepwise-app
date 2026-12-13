@@ -50,20 +50,20 @@ renewal, in time for you to cancel before you are charged.
 
 **5. How long it lasts and renewal.**
 
-**Gift membership.** You pay once and download a one-time code to pass to the recipient. Their household gets
-365 days from the moment they use the code. A gift never renews automatically. We never charge either of you again for it.
+**Gift membership.** You cannot download or use the gift code until your 14-day refund window closes. You can request a full refund on the gift page during that time. This cancels the gift. The recipient gets 365 days from first use. The gift never renews automatically.
 
 **Founding membership.** Your membership starts on the day you pay, and your first year runs for 365 days
 from then. Your membership then renews automatically for another year, and the renewal price is taken on the renewal
-date, unless you cancel before then. Before each renewal we email you with the date, the price and how to cancel. You can
+date, unless you cancel before then. For example, if you pay on 18 December 2026, your first renewal is on
+18 December 2027. If you pay on 8 January 2027, it is on 8 January 2028.
+
+We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel. You can
 cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for
 and is not renewed.
 
 **6. Cancelling and refunds.**
 
-**Gift refunds.** The buyer can get a full refund on the gift page within 14 days of paying, using the UK deadline
-below, while the code is unused. Requesting a refund cancels the code. Once the recipient uses it, this unused
-gift promise ends. Your legal rights are unaffected.
+**Gift refunds.** Your refund window ends at the end of the 14th day after payment, UK time, or at the end of the next working day if that day is a weekend or UK bank holiday. A later refund does not end a gift membership that has already started. Your legal rights are unaffected.
 
 **Founding membership.** You can cancel within 14 days without giving any reason. The 14 days end at the end of
 the 14th day after the day you pay, UK time, or at the end of the next working day if that day is a weekend or a bank
@@ -194,6 +194,6 @@ want to use your information for anything new, we will also email everyone with 
 4. The text promises 12 months, so the live site must run with `MEMBERSHIP_ACCESS_DAYS=365` (lib/membership.ts). Unset, access never ends, which is more than the terms say but not less.
 5. Self-service account deletion (`/account/delete`) is not on the launch list yet, so until it is, a deletion request is handled from an email to [EMAIL].
 6. Stripe's email receipts must be switched on for the live account, because the site itself sends no receipt.
-7. The checkout's key information promises renewal reminders about 30 and again about 7 days before each yearly renewal (`RENEWAL_REMINDER_LINE` in lib/checkout.ts), sent by lib/notices; they must be live before the first renewals (December 2027). Stripe's upcoming-renewal email stays on as a backup.
+7. KeepWise sends both yearly reminders as described in section 5. Follow the [subscription runbook](SUBSCRIPTIONS.md#renewal-reminder-emails). Keep Stripe’s upcoming-renewal and trial-ending emails off.
 8. Live checkout stays shut (`SUBSCRIPTION_BILLING_READY` in lib/checkout.ts) until subscription billing, one-step cancel and the reminders exist.
 9. The privacy notice stays marked draft, with its retention and transfer lines marked provisional, until the provider checks in docs/launch/SUBSCRIPTIONS.md are recorded in `lib/privacy-verification.ts` by a reviewed PR.

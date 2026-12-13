@@ -1,3 +1,6 @@
+import { isStudyBuild, shouldServe } from "./launch";
+import { isPreviewSite } from "./preview";
+
 /**
  * R0 release card (master plan rev 3.2, sections 3 and 3.1): the free site goes online before sales open.
  * With KEEPWISE_RELEASE=r0 only the free pages below are served, and every purchase, billing, sign-in,
@@ -10,7 +13,7 @@
  */
 export const FREE_SITE_PATHS = [
   "/", "/start", "/plan", "/checklist", "/sample", "/emergency", "/terms", "/privacy",
-  "/code-word", "/family-pact", "/first-hour", "/topics", "/everything-we-cover", "/guides", "/trust", "/what-you-get", "/how-it-works",
+  "/code-word", "/first-hour", "/topics", "/everything-we-cover", "/guides", "/trust", "/what-you-get", "/how-it-works",
 ] as const;
 
 /** Free page families served with everything below them: the nine topic areas, the per-platform pages, the free guides and the trust centre. */
@@ -32,4 +35,12 @@ export function isFreeSitePath(pathname: string): boolean {
   if (/^\/[^/]+\.(ico|png|svg|txt|xml|webmanifest)$/.test(path)) return true;
   if (FREE_SITE_PREFIXES.some((p) => path.startsWith(`${p}/`) && /^\/[a-z0-9/-]+$/.test(path))) return true;
   return (FREE_SITE_PATHS as readonly string[]).includes(path);
+}
+
+/** Mirror middleware for internal page links. Keep the original query and fragment on open links. */
+export function servedPath(href: string | undefined, sales: boolean = salesShown()): string | undefined {
+  if (!href || isPreviewSite()) return href;
+  const path = href.split(/[?#]/, 1)[0];
+  if (!sales && !isFreeSitePath(path)) return undefined;
+  return shouldServe(path, process.env.LAUNCH_ALL, false, isStudyBuild()) ? href : undefined;
 }
