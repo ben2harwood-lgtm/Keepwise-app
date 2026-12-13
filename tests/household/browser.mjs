@@ -51,55 +51,89 @@ try {
     await page.goto(`${origin}/`);
     const shot = async (label) => shots && page.screenshot({ path: `${shots}/${name}-${label}.png`, fullPage: true });
 
-    // Question 1: who is at home.
-    await page.getByRole("heading", { name: "Who’s in your household?" }).waitFor();
-    await page.getByRole("button", { name: "Add an adult" }).click();
-    await page.getByRole("button", { name: "Add a child" }).click();
-    await page.getByRole("button", { name: "Add a child" }).click();
-    await page.getByLabel("Child 1").selectOption("11-12");
-    await page.getByRole("button", { name: "Add an older relative" }).click();
-    await page.getByLabel("Older relative 1").selectOption("grandparent");
+    const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+    await page.addScriptTag({ content: axeSource });
+    const question = page.locator('section[aria-labelledby="household-question"]');
+    const button = (label) => page.getByRole("button", { name: label, exact: true });
+    const chip = (group, label) => page.getByRole("group", { name: group, exact: true }).getByRole("button", { name: label, exact: true });
+    const checkQuestion = async (label) => {
+      const count = await question.locator("button, input, select").count();
+      assert.ok(count > 0 && count <= 8, `${count} controls on ${label}`);
+      const issues = await page.evaluate(async () => (await window.axe.run('section[aria-labelledby="household-question"]',
+        { resultTypes: ["violations"] })).violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`));
+      assert.deepEqual(issues, [], `axe on ${label} at ${name}`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+    };
+    const mapSlice = () => page.evaluate(() => JSON.parse(localStorage.getItem("member:slices:v2"))["household-map"]);
+    const who = page.getByRole("heading", { name: "Who would you like to start with?" });
+    await who.waitFor();
+    await checkQuestion("person");
     await shot("1-who");
-    await page.getByRole("button", { name: "Next: what they use" }).click();
-
-    // Question 2: devices and apps for each person.
-    const person = (label) => page.getByRole("group", { name: label });
-    await person("Child 1, age 11 to 12").getByRole("group", { name: "Devices" }).getByRole("button", { name: "iPhone" }).click();
-    await person("Child 1, age 11 to 12").getByRole("group", { name: "Apps and games" }).getByRole("button", { name: "Roblox" }).click();
-    await person("Child 2, age 10 or under").getByRole("group", { name: "Devices" }).getByRole("button", { name: "iPad" }).click();
-    await person("Grandparent").getByRole("group", { name: "Devices" }).getByRole("button", { name: "Landline" }).click();
-    await person("Grandparent").getByRole("group", { name: "Apps and games" }).getByRole("button", { name: "Banking app" }).click();
-    await person("You").getByRole("group", { name: "Devices" }).getByRole("button", { name: "iPhone" }).click();
-    assert.equal(await person("Grandparent").getByRole("button", { name: "Landline" }).getAttribute("aria-pressed"), "true");
+    await button("Child aged 11 to 12").click();
+    await checkQuestion("concern");
+    const concerns = await question.locator("button:not([aria-pressed])").filter({ hasNotText: "Back" }).count();
+    await button("Apps and games").click();
+    await chip("Devices", "iPhone").click();
+    await button("Roblox").click();
+    assert.equal(await question.getByRole("link").count(), 0);
+    // Going back keeps the same person's answers. Switching people must discard even confirmed answers.
+    await button("Back").click();
+    await button("Apps and games").click();
+    assert.equal(await button("Roblox").getAttribute("aria-pressed"), "true");
+    await button("Back").click();
+    await button("Back").click();
+    await button("Child aged 5 to 10").click();
+    await button("Apps and games").click();
+    assert.equal(await question.locator('[aria-pressed="true"]').count(), 0);
+    await question.getByText(/For ages 5 to 10, explore together/).waitFor();
+    const track = question.getByRole("link", { name: /Academy track for ages 8 to 10/ });
+    assert.equal(await track.count(), 0, "no link to a held track");
+    // Preview serves the existing track. Exercise the same journey there with the link open.
+    await page.evaluate(() => { window.process.env.KEEPWISE_PREVIEW = "1"; });
+    await chip("Devices", "iPad").click();
+    assert.equal(await track.getAttribute("href"), "/library/academy/8-10");
+    assert.equal(await button("YouTube").getAttribute("aria-pressed"), "false");
+    assert.ok(concerns + await question.locator("[aria-pressed]").count() <= 8);
+    await checkQuestion("devices");
     await shot("2-use");
-    // Answers follow the person: add a third child with Fortnite, go back, remove them, and nobody inherits Fortnite.
-    await page.getByRole("button", { name: "Back" }).click();
-    await page.getByRole("button", { name: "Add a child" }).click();
-    await page.getByRole("button", { name: "Next: what they use" }).click();
-    await person("Child 3, age 10 or under").getByRole("button", { name: "Fortnite" }).click();
-    await page.getByRole("button", { name: "Back" }).click();
-    await page.getByRole("button", { name: "Remove" }).nth(1).click(); // Child 1 (the adult is the first Remove)
-    await page.getByRole("button", { name: "Next: what they use" }).click();
-    assert.equal(await person("Child 1, age 10 or under").getByRole("button", { name: "iPad" }).getAttribute("aria-pressed"), "true");
-    assert.equal(await person("Child 2, age 10 or under").getByRole("button", { name: "Fortnite" }).getAttribute("aria-pressed"), "true");
-    assert.equal(await person("Child 1, age 10 or under").getByRole("button", { name: "Roblox" }).getAttribute("aria-pressed"), "false");
-    // Put Child 1 (11 to 12, iPhone, Roblox) back for the rest of the walk.
-    await page.getByRole("button", { name: "Back" }).click();
-    await page.getByRole("button", { name: "Remove" }).nth(2).click();
-    await page.getByRole("button", { name: "Add a child" }).click();
-    await page.getByLabel("Child 2").selectOption("11-12");
-    await page.getByRole("button", { name: "Next: what they use" }).click();
-    await person("Child 2, age 11 to 12").getByRole("group", { name: "Devices" }).getByRole("button", { name: "iPhone" }).click();
-    await person("Child 2, age 11 to 12").getByRole("group", { name: "Apps and games" }).getByRole("button", { name: "Roblox" }).click();
-    await page.getByRole("button", { name: "Next: AI tools" }).click();
-
-    // Question 3: AI tools.
-    await person("Child 2, age 11 to 12").getByRole("button", { name: "ChatGPT" }).click();
-    await person("You").getByRole("button", { name: "Gemini" }).click();
-    await page.getByRole("button", { name: "Draw my household map" }).click();
-
-    // The map draws itself, with one thing to do now.
+    await button("YouTube").click();
+    await chip("Devices", "Nintendo Switch").click();
+    assert.equal(await button("Minecraft").getAttribute("aria-pressed"), "false");
+    await chip("Devices", "Nintendo Switch").click();
+    assert.equal(await button("YouTube").getAttribute("aria-pressed"), "false");
+    await button("Draw my household map").click();
     await page.getByRole("heading", { name: "Your household, whole" }).waitFor();
+    const initial = await mapSlice();
+    assert.deepEqual(initial.people.map((p) => p.role), ["you", "child"]);
+    assert.deepEqual(initial.people[0].devices, []);
+    assert.deepEqual(initial.people[1].devices, ["ipad"]);
+    assert.deepEqual(initial.people[1].apps, []);
+    assert.equal(initial.people[1].ageBand, "5-10");
+
+    // Add everyone else afterwards. The full catalogues remain available in the editor.
+    await button("Add an adult").click();
+    await button("Done editing").click();
+    await button("Add a child").click();
+    await page.getByLabel("Age band").selectOption("11-12");
+    await chip("Devices", "iPhone").click();
+    await chip("Apps and games", "Roblox").click();
+    await chip("AI tools", "ChatGPT").click();
+    await button("Done editing").click();
+    await button("Add a child").click();
+    await chip("Apps and games", "Fortnite").click();
+    await button("Remove from the map").click();
+    const children = (await mapSlice()).people.filter((p) => p.role === "child");
+    assert.deepEqual(children.map((p) => [p.devices, p.apps, p.ai]), [[["ipad"], [], []], [["iphone"], ["roblox"], ["chatgpt"]]]);
+    await button("Add an older relative").click();
+    await page.getByLabel("Shown as").selectOption("grandparent");
+    await chip("Devices", "Landline").click();
+    await chip("Apps and games", "Banking app").click();
+    assert.equal(await chip("Devices", "Landline").getAttribute("aria-pressed"), "true");
+    await button("Done editing").click();
+    await button("Edit your details").click();
+    await chip("Devices", "iPhone").click();
+    await chip("AI tools", "Gemini").click();
+    await button("Done editing").click();
     assert.equal(await page.locator("[data-household] h3", { hasText: "Grandparent" }).count() >= 1, true);
     await page.getByRole("heading", { name: "Do one thing now" }).waitFor();
     await shot("3-map");
@@ -130,14 +164,14 @@ try {
     // It is all in the member record in this browser, and survives a reload.
     const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")));
     assert.equal(saved["household-map"].people.length, 5);
-    assert.match(saved["household-marks"].marks.codeword, /^\d{4}-\d{2}-\d{2}\/1@p2$/);
+    assert.match(saved["household-marks"].marks.codeword, /^\d{4}-\d{2}-\d{2}\/1@p3$/);
     assert.equal(JSON.stringify(saved).includes("name"), false);
     await page.reload();
     await page.getByRole("heading", { name: "Your household" }).first().waitFor();
     await page.getByRole("heading", { name: "This week" }).waitFor();
     await shot("4-plan");
 
-    // Edit a person: add an AI tool to Child 2 and see a new action.
+    // Edit a person: add an AI tool to Child 1 and see a new action.
     await page.getByRole("button", { name: "Edit Child 1" }).click();
     await page.getByRole("group", { name: "AI tools" }).getByRole("button", { name: "Gemini" }).click();
     await page.getByRole("button", { name: "Done editing" }).click();
@@ -146,7 +180,6 @@ try {
 
     // axe on the first-run map state and the edited map: no serious or critical issues (the gate's bar).
     await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
-    const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
     await page.addScriptTag({ content: axeSource });
     const found = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] }))
       .violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes[0]?.target}`));
@@ -209,7 +242,7 @@ try {
 
     // Clearing saved choices with the controls below the map clears the map on the same page, and it stays cleared.
     await page.getByRole("button", { name: "Clear saved household choices" }).click();
-    await page.getByRole("heading", { name: "Who’s in your household?" }).waitFor();
+    await who.waitFor();
     assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
 
     assert.deepEqual(outside, []);

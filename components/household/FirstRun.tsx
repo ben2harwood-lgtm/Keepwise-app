@@ -1,126 +1,93 @@
 "use client";
 import React, { useRef, useState } from "react";
-import { AGE_BANDS, AGE_BAND_LABELS, AI_TOOLS, APPS, APP_LABELS, DEVICES, RELATIONS, RELATIONS_FOR, keys } from "../../lib/household/catalogue";
-import { MAX_PEOPLE, personLabel, startMap, toggleIn, type Draft, type HouseholdMap, type Person } from "../../lib/household/state";
+import { AGE_BANDS, AGE_BAND_LABELS, AI_TOOLS, APP_LABELS, DEVICES, keys, type DeviceId } from "../../lib/household/catalogue";
+import { firstMap, firstSuggestion, toggleIn, type FirstConcern, type FirstPerson, type HouseholdMap } from "../../lib/household/state";
+import { servedPath } from "../../lib/release";
 import { Chips } from "./parts";
 import styles from "./household.module.css";
 
-const QUESTIONS = ["Who’s at home", "What they use", "Their AI tools"] as const;
+const QUESTIONS = ["Person", "Concern", "Devices"] as const;
+const CONCERNS = { scams: "Scam calls and messages", apps: "Apps and games", ai: "AI tools" } as const;
+type Answers = { devices: DeviceId[]; confirmed: ReturnType<typeof firstSuggestion> };
+const empty: Answers = { devices: [], confirmed: null };
 
-/** Signature moment: three questions, then the map draws itself. */
 export function FirstRun({ today, onDone }: { today: string; onDone: (map: HouseholdMap) => void }) {
   const [step, setStep] = useState(0);
-  const [draft, setDraft] = useState<Draft>({ adults: [], children: [], older: [] });
-  // Stable identities for each draft person, so answers follow the person, not their position. "You" is 0.
-  const [uids, setUids] = useState<Record<keyof Draft, number[]>>({ adults: [], children: [], older: [] });
-  const nextUid = useRef(1);
-  const [answers, setAnswers] = useState<Record<number, Pick<Person, "devices" | "apps" | "ai">>>({});
-  const [map, setMap] = useState<HouseholdMap | null>(null);
-  const order = [0, ...uids.adults, ...uids.children, ...uids.older];
+  const [who, setWho] = useState<FirstPerson>("you");
+  const [concern, setConcern] = useState<FirstConcern>("scams");
+  const [answers, setAnswers] = useState(empty);
   const heading = useRef<HTMLHeadingElement>(null);
-  const count = 1 + draft.adults.length + draft.children.length + draft.older.length;
-  const full = count >= MAX_PEOPLE;
 
   function go(next: number) {
-    if (next === 1) {
-      // Keep answers already given for people who are still in the draft, matched by identity.
-      const fresh = startMap(draft, today);
-      setMap({ ...fresh, people: fresh.people.map((p, i) => ({ ...p, ...answers[order[i]] })) });
-    }
     setStep(next);
     requestAnimationFrame(() => heading.current?.focus());
   }
-  const setPerson = (id: Person["id"], change: Pick<Partial<Person>, "devices" | "apps" | "ai">) => {
-    if (!map) return;
-    const index = map.people.findIndex((p) => p.id === id);
-    const person = { ...map.people[index], ...change };
-    setMap({ ...map, people: map.people.map((p, i) => i === index ? person : p) });
-    setAnswers({ ...answers, [order[index]]: { devices: person.devices, apps: person.apps, ai: person.ai } });
-  };
-  function editor<K extends keyof Draft>(kind: K) {
-    type Item = Draft[K][number];
-    return {
-      items: draft[kind] as Item[],
-      onSet: (i: number, value: Item) => setDraft({ ...draft, [kind]: draft[kind].map((x, j) => j === i ? value : x) }),
-      onAdd: (value: Item) => {
-        setDraft({ ...draft, [kind]: [...draft[kind], value] });
-        setUids({ ...uids, [kind]: [...uids[kind], nextUid.current++] });
-      },
-      onRemove: (i: number) => {
-        setDraft({ ...draft, [kind]: draft[kind].filter((_, j) => j !== i) });
-        setUids({ ...uids, [kind]: uids[kind].filter((_, j) => j !== i) });
-      },
-    };
+  function choosePerson(person: FirstPerson) {
+    if (person !== who) setAnswers(empty);
+    setWho(person);
+    go(1);
+  }
+  function chooseConcern(next: FirstConcern) {
+    if (next !== concern) setAnswers({ ...answers, confirmed: null });
+    setConcern(next);
+    go(2);
   }
 
   return <section className={styles.glass} aria-labelledby="household-question">
     <ol className={styles.stepper} aria-label="Three questions">
       {QUESTIONS.map((q, i) => <li key={q} aria-current={i === step ? "step" : undefined}>{i + 1}. {q}</li>)}
     </ol>
-
+    <h2 id="household-question" className={styles.question} ref={heading} tabIndex={-1}>
+      {step === 0 ? "Who would you like to start with?" : step === 1 ? "What concerns you most?"
+        : who === "you" ? "Which devices do you use?" : "Which devices do they use?"}
+    </h2>
     {step === 0 && <>
-      <h2 id="household-question" className={styles.question} ref={heading} tabIndex={-1}>Who’s in your household?</h2>
-      <p className={styles.muted}>Include anyone you look out for online, even if they live elsewhere. We never ask for names: people are shown by role and children by age band.</p>
-      <fieldset className={styles.fieldset}><legend>Other adults</legend>
-        <ListEditor {...editor("adults")} options={RELATIONS_FOR.adult} labels={RELATIONS} full={full} noun="adult" />
-      </fieldset>
-      <fieldset className={styles.fieldset}><legend>Children</legend>
-        <ListEditor {...editor("children")} options={AGE_BANDS} labels={AGE_BAND_LABELS} full={full} noun="child" prefix="Age " />
-      </fieldset>
-      <fieldset className={styles.fieldset}><legend>Older relatives</legend>
-        <ListEditor {...editor("older")} options={RELATIONS_FOR.older} labels={RELATIONS} full={full} noun="older relative" />
-      </fieldset>
-      {full && <p className={styles.small}>A map holds up to {MAX_PEOPLE} people.</p>}
-      <div className={styles.actions}><button type="button" className={`button button-primary ${styles.button}`} onClick={() => go(1)}>Next: what they use</button></div>
-    </>}
-
-    {step === 1 && map && <>
-      <h2 id="household-question" className={styles.question} ref={heading} tabIndex={-1}>What does each person use?</h2>
-      <p className={styles.muted}>Tap everything that applies. You can change it any time.</p>
-      {map.people.map((person) => <fieldset key={person.id} className={styles.fieldset}>
-        <legend>{personLabel(map, person)}{person.ageBand ? `, age ${AGE_BAND_LABELS[person.ageBand]}` : ""}</legend>
-        <Chips label="Devices" options={keys(DEVICES)} labels={DEVICES} selected={person.devices}
-          onToggle={(d) => setPerson(person.id, { devices: toggleIn(person.devices, d) })} />
-        <Chips label="Apps and games" options={keys(APPS)} labels={APP_LABELS} selected={person.apps}
-          onToggle={(a) => setPerson(person.id, { apps: toggleIn(person.apps, a) })} />
-      </fieldset>)}
-      <div className={styles.actions}>
-        <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => go(0)}>Back</button>
-        <button type="button" className={`button button-primary ${styles.button}`} onClick={() => go(2)}>Next: AI tools</button>
+      <p className={styles.muted}>Start with one person. You’re always on the map and you can add another person later. No names needed.</p>
+      <div className={styles.chips}>
+        <button type="button" className={styles.chip} onClick={() => choosePerson("you")}>Myself</button>
+        {AGE_BANDS.map((band) => <button key={band} type="button" className={styles.chip} onClick={() => choosePerson(band)}>
+          Child aged {band === "5-10" ? "5 to 10" : AGE_BAND_LABELS[band]}
+        </button>)}
+        <button type="button" className={styles.chip} onClick={() => choosePerson("adult")}>Another adult</button>
+        <button type="button" className={styles.chip} onClick={() => choosePerson("older")}>An older relative</button>
       </div>
     </>}
-
-    {step === 2 && map && <>
-      <h2 id="household-question" className={styles.question} ref={heading} tabIndex={-1}>Who uses AI tools?</h2>
-      <p className={styles.muted}>Chatbots, assistants and AI built into other apps. If you’re not sure, leave it and ask them later.</p>
-      {map.people.map((person) => <fieldset key={person.id} className={styles.fieldset}>
-        <legend>{personLabel(map, person)}{person.ageBand ? `, age ${AGE_BAND_LABELS[person.ageBand]}` : ""}</legend>
-        <Chips label="AI tools" options={keys(AI_TOOLS)} labels={AI_TOOLS} selected={person.ai}
-          onToggle={(t) => setPerson(person.id, { ai: toggleIn(person.ai, t) })} />
-      </fieldset>)}
-      <div className={styles.actions}>
-        <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setStep(1)}>Back</button>
-        <button type="button" className={`button button-primary ${styles.button}`} onClick={() => onDone(map)}>Draw my household map</button>
+    {step === 1 && <>
+      <p className={styles.muted}>Pick one to get started. We won’t save the concern.</p>
+      <div className={styles.chips}>
+        {keys(CONCERNS).map((key) => <button key={key} type="button" className={styles.chip} onClick={() => chooseConcern(key)}>{CONCERNS[key]}</button>)}
       </div>
     </>}
+    {step === 2 && <FirstRunDevices who={who} concern={concern} answers={answers} onChange={setAnswers} />}
+    {step > 0 && <div className={styles.actions}>
+      <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => go(step - 1)}>Back</button>
+      {step === 2 && <button type="button" className={`button button-primary ${styles.button}`}
+        onClick={() => onDone(firstMap(who, answers.devices, answers.confirmed, today))}>Draw my household map</button>}
+    </div>}
   </section>;
 }
 
-function ListEditor<T extends string>({ items, options, labels, full, noun, prefix = "", onSet, onAdd, onRemove }: {
-  items: T[]; options: readonly T[]; labels: Record<T, string>; full: boolean; noun: string; prefix?: string;
-  onSet: (i: number, value: T) => void; onAdd: (value: T) => void; onRemove: (i: number) => void;
+export function FirstRunDevices({ who, concern, answers, onChange }: {
+  who: FirstPerson; concern: FirstConcern; answers: Answers; onChange: (next: Answers) => void;
 }) {
+  const { devices, confirmed } = answers;
+  const track = who === "5-10" && servedPath("/library/academy/8-10");
+  const suggestion = firstSuggestion(who, concern, devices);
+  const choices: DeviceId[] = who === "older" ? ["landline", "basic-phone", "iphone", "android-phone"]
+    : who === "5-10" ? ["ipad", "android-tablet", "switch", "school-device"]
+    : ["iphone", "android-phone", "ipad", "android-tablet"];
+
   return <>
-    {items.map((item, i) => <div key={i} className={styles.row} style={{ marginTop: "var(--kw-space-3)" }}>
-      <label className={styles.rowLabel}>{noun === "child" ? `Child ${i + 1}` : `${noun[0].toUpperCase()}${noun.slice(1)} ${i + 1}`}{" "}
-        <select className={styles.select} value={item} onChange={(e) => onSet(i, e.target.value as T)}>
-          {options.map((o) => <option key={o} value={o}>{prefix}{labels[o]}</option>)}
-        </select>
-      </label>
-      <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => onRemove(i)}>Remove</button>
-    </div>)}
-    <div className={styles.actions} style={{ marginTop: "var(--kw-space-3)" }}>
-      <button type="button" className={`button button-secondary ${styles.button}`} disabled={full} onClick={() => onAdd(options[0])}>Add {noun === "child" ? "a child" : `an ${noun}`}</button>
-    </div>
+    <p className={styles.muted}>Choose any that apply or skip this step. You can edit everything and add other devices on the map.</p>
+    <Chips label="Devices" options={choices} labels={DEVICES} selected={devices} onToggle={(device) => {
+      const next = toggleIn(devices, device);
+      onChange({ devices: next, confirmed: confirmed === firstSuggestion(who, concern, next) ? confirmed : null });
+    }} />
+    {suggestion && <Chips label={who === "you" ? "Only add this if you use it" : "Only add this if they use it"}
+      options={[suggestion]} labels={{ ...APP_LABELS, ...AI_TOOLS }} selected={confirmed ? [confirmed] : []}
+      onToggle={() => onChange({ devices, confirmed: confirmed ? null : suggestion })} />}
+    {concern === "scams" && <p>Start by choosing who to call before acting on an urgent message.</p>}
+    {who === "5-10" && <p>For ages 5 to 10, explore together. {track && <>If your child is 8 to 10, we recommend the{" "}
+      <a href={track} target="_blank" rel="noopener noreferrer">Academy track for ages 8 to 10 (opens in a new tab)</a>.</>}</p>}
   </>;
 }
