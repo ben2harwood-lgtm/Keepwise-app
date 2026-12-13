@@ -273,7 +273,34 @@ const blank = (id: PersonId, role: Role): Person => ({
   id, role, devices: [], apps: [], ai: [], account: "unsure", recovery: "unsure", checksWith: "unsure",
 });
 
-/** Question 1: who is in the household. "You" is always first. */
+export type FirstPerson = Exclude<Role, "child"> | AgeBand;
+export type FirstConcern = "scams" | "apps" | "ai";
+
+/** Suggest one follow-up, never infer actual app or AI use from an age band or device. */
+export function firstSuggestion(who: FirstPerson, concern: FirstConcern, devices: DeviceId[]) {
+  const online = devices.some((d) => d !== "landline" && d !== "basic-phone");
+  if (!online || concern === "scams") return null;
+  if (concern === "ai") return who === "5-10" || who === "11-12" || devices.includes("ipad") ? "voice-assistant" : "chatgpt";
+  if (devices.includes("switch")) return "minecraft";
+  if (who === "5-10") return "youtube";
+  return who === "11-12" ? "roblox" : "whatsapp";
+}
+
+/** Keep the same map format and the maker entry even when someone else is the focus. */
+export function firstMap(who: FirstPerson, devices: DeviceId[], confirmed: ReturnType<typeof firstSuggestion>, today: string): HouseholdMap {
+  const draft: Draft = { adults: [], children: [], older: [] };
+  if (who === "adult") draft.adults.push("other-adult");
+  else if (who === "older") draft.older.push("other-relative");
+  else if (who !== "you") draft.children.push(who);
+  const map = startMap(draft, today);
+  const person = map.people.at(-1)!;
+  person.devices = devices;
+  if (confirmed === "voice-assistant" || confirmed === "chatgpt") person.ai.push(confirmed);
+  else if (confirmed) person.apps.push(confirmed);
+  return map;
+}
+
+/** "You" is always first. */
 export function startMap(draft: Draft, today: string): HouseholdMap {
   const people: Person[] = [blank("p1", "you")];
   const add = (person: Omit<Person, "id">) => {
