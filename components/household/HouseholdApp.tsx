@@ -14,6 +14,7 @@ import { RELATIONS } from "../../lib/household/catalogue";
 import { storeHousehold } from "../../lib/household/store";
 import { markClearedHere, recheckSharing, retryLeave, setViewer, sharingHint, stopSharing, type StopResult } from "../../lib/sync/client";
 import { useSharingHere } from "../../lib/sync/viewer";
+import { FirstPhoneStart } from "./FirstPhoneStart";
 import { FirstRun } from "./FirstRun";
 import { ViewerProvider } from "./viewer";
 import { MapHome } from "./MapHome";
@@ -73,6 +74,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
     setCleared(null);
     return update((member) => {
       if (member.version !== 2) return member;
+      // Another tab may have created the map since the first-run preview was shown.
+      if (!map && next && member.slices[SLICE] !== undefined) throw new Error("Household already started");
       const slices = storeHousehold(member.slices, next);
       return { ...member, slices };
     });
@@ -106,6 +109,10 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
     if (!unlisted) return;
     if (await retryLeave(unlisted, false) === "done") { setUnlisted(null); setCleared("Done. This browser is off the household list."); }
     else setCleared("Still couldn’t reach the household list. Try again when you’re online, or ask another adult to remove this browser.");
+  }
+
+  function start(made: HouseholdMap) {
+    if (ready && loaded && !shared && !pausedHere && !clearedHere && !unknownHere && save(made)) setJustMade(true);
   }
 
   return <div className={styles.root} data-household>
@@ -153,8 +160,9 @@ export function HouseholdApp({ baseSchema, syncOn = false, syncPaused = false, c
           <a className={`button button-secondary ${styles.button}`} href="/library/household/sharing">Open Sharing</a>
         </div>
       </section>
-      : <div aria-busy={!ready || !loaded}>
-        <FirstRun today={todayLocal()} onDone={(made) => { if (ready && loaded && !shared && !pausedHere && !clearedHere && !unknownHere && save(made)) setJustMade(true); }} />
+      : <div className={styles.root} aria-busy={!ready || !loaded}>
+        {ready && loaded && <FirstPhoneStart schema={schema} today={todayLocal()} onDone={start} />}
+        <FirstRun today={todayLocal()} onDone={start} />
       </div>}
     <p role="status" aria-live="polite" className={styles.small}>
       {cleared ?? (message !== "Saved in this browser only." ? message

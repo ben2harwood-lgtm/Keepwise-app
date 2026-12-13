@@ -28,7 +28,9 @@ export function ActionState({ map, action, today }: Props) {
     {again && <span style={{ display: "block" }}>
       <strong>Why we&apos;re asking again</strong>{" "}
       {action.swapped && `You changed this phone on ${formatDay(action.swapped)}. Check it again on the new one.`}
-      {action.status === "recheck" && `It has been ${Math.floor((Date.parse(today) - Date.parse(action.doneOn!)) / (30 * 86400000))} months since the last check.`}
+      {action.status === "recheck" && (action.key.startsWith("agreement:")
+        ? `Last marked complete on ${formatDay(action.doneOn!)}. Review due ${formatDay(action.reviewOn!)}.`
+        : `It has been ${Math.floor((Date.parse(today) - Date.parse(action.doneOn!)) / (30 * 86400000))} months since the last check.`)}
       {action.status === "updated" && !action.swapped && !c && "The guidance has changed since the last check."}
     </span>}
     {c && <span style={{ display: "block" }}>
