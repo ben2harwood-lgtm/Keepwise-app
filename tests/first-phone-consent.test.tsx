@@ -9,6 +9,8 @@ import { publicFacts } from "../lib/first-phone/plan";
 import { BrowserPrivacy } from "../app/account/BrowserPrivacy";
 import { readAnswers, setAnswers } from "../lib/first-phone/browser";
 import { RecheckReminder } from "../components/notices/RecheckReminder";
+import { claims } from "../content/claims/register.json";
+import { checkRenderedClaims } from "../scripts/gate/rendered-claims.mjs";
 
 const push = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
@@ -39,9 +41,30 @@ it("offers an unchecked, shared-browser warning before keeping a plan", () => {
   expect(html).not.toContain('checked=""');
 });
 
-it("warns before the calendar download about the title and link", () => {
-  const html = renderToStaticMarkup(<RecheckReminder title="Guide" path="/guides/test" />);
+const calendarClaim = claims.find(c => c.id === "CLM-033")!;
+const originalStatus = calendarClaim.status;
+afterEach(() => { calendarClaim.status = originalStatus; });
+const reminder = <RecheckReminder title="Guide" path="/guides/test" />;
+
+it("passes the rendered claims gate with the current calendar wording", () => {
+  const copy = renderToStaticMarkup(reminder).replace(/<[^>]+>/g, " ");
+  expect(checkRenderedClaims("/guides/test", copy, claims)).toEqual([]);
+});
+
+it.each(["pending-ben", "withdrawn"])("keeps the download without a %s calendar warning", (status) => {
+  calendarClaim.status = status;
+  const html = renderToStaticMarkup(reminder);
+  expect(html).toContain("Add to my calendar");
+  expect(html).not.toContain(calendarClaim.wording);
+  expect(html).not.toContain("aria-describedby");
+});
+
+it("warns before the calendar download about the title and link once approved", () => {
+  calendarClaim.status = "approved";
+  const html = renderToStaticMarkup(reminder);
   expect(html.split("Add to my calendar")[0]).toMatch(/shared calendar.*guide title and link/i);
+  expect(html).toContain(calendarClaim.wording);
+  expect(html).toMatch(/<p id="([^"]+-warning)">.*<button [^>]*aria-describedby="\1"/);
 });
 
 function browser() {
