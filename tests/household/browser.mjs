@@ -113,20 +113,24 @@ try {
     // Add everyone else afterwards. The full catalogues remain available in the editor.
     await button("Add an adult").click();
     await button("Done editing").click();
+    // A second child starts a separate plan from a short form (devices and apps); AI tools come from the editor.
     await button("Add a child").click();
-    await page.getByLabel("Age band").selectOption("11-12");
-    await chip("Devices", "iPhone").click();
-    await chip("Apps and games", "Roblox").click();
-    await button("Add this child").click();
+    const form = page.getByRole("group", { name: "Start a separate plan for this child" });
+    await form.getByLabel("Age band").selectOption("11-12");
+    await form.getByRole("button", { name: "iPhone", exact: true }).click();
+    await form.getByRole("button", { name: "Roblox", exact: true }).click();
+    await form.getByText("Add this child").click();
     await button("Edit Child 2").click();
     await chip("AI tools", "ChatGPT").click();
     await button("Done editing").click();
     await button("Add a child").click();
-    await page.getByLabel("Age band").selectOption("11-12");
-    await chip("Apps and games", "Fortnite").click();
-    await button("Add this child").click();
+    await form.getByLabel("Age band").selectOption("11-12");
+    await form.getByRole("button", { name: "Fortnite", exact: true }).click();
+    await form.getByText("Add this child").click();
     await button("Edit Child 3").click();
     await button("Remove from the map").click();
+    await button("Add a child").click();
+    await form.getByRole("button", { name: "Cancel" }).click();
     const children = (await mapSlice()).people.filter((p) => p.role === "child");
     assert.deepEqual(children.map((p) => [p.devices, p.apps, p.ai]), [[["ipad"], [], []], [["iphone"], ["roblox"], ["chatgpt"]]]);
     await button("Add an older relative").click();
