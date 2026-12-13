@@ -105,7 +105,7 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
     },
     async noteStartNow(intent, wording) {
       const result = await db.rpc("kws_note_start_now", { intent, wording });
-      if (result.error) throw new Error("checkout_unavailable");
+      if (result.error || result.data?.noted !== true) throw new Error("checkout_unavailable");
     },
     async bindSession(intent, provider_session) {
       const result = await db.rpc("kw005_bind_session", { intent, provider_session });
