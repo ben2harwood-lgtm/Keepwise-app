@@ -61,6 +61,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `claude/member-whats-changed` | Team 8 Content | Astra | 2 | Member guide checks and corrections at `/library/whats-changed`. Off the launch list, second review required |
 | `claude/learning-review-register` | Team 8 Content | Astra | 1 | [Learning Review register](content/course/learning-review-register.md) with all 32 recommendations, owners, dispositions and dates |
 | `claude/course-new-phone-upgrade` | Team 8 Content | Astra | 2 | Session 10 Together: help a grown-up pause before replying, check a saved contact and practise again a week later |
 | `claude/hold-child-routes-1` | Gate and release | Astra | 2 | Hold Academy and the Family AI and Trust Pact in R0 and R1, suppress closed playbook links and check rendered destinations |
