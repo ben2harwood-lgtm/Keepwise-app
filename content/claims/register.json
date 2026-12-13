@@ -162,6 +162,66 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-12",
       "withdrawWhen": "An outside specialist reviews any KeepWise advice; then replace with who reviewed what and when, with their written consent."
+    },
+    {
+      "id": "CLM-012",
+      "wording": "Payment received. Your membership is waiting for confirmation.",
+      "sources": ["lib/billing/membership-state.ts"],
+      "surfaces": ["/plan", "/library", "/checkout/system", "/account", "/account/receipt"],
+      "kind": "access",
+      "evidence": "A paid checkout is verified before kws_bind_subscription, even before its invoice fills in paid_at. See lib/billing/fulfilment.ts, kws_access_window in supabase/migrations/kwn_confirmation.sql and tests/account-view.test.ts.",
+      "scope": "Signed-in buyers awaiting confirmation of a recorded payment.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Payment alone opens membership or a paid record is no longer required for this message."
+    },
+    {
+      "id": "CLM-020",
+      "wording": "“Cancel renewal” stops future renewals at the end of the billing period.",
+      "sources": ["lib/billing/membership-state.ts"],
+      "surfaces": ["/account", "/account/receipt", "/plan", "/library"],
+      "kind": "access",
+      "evidence": "setRenewal in lib/billing/membership-account.ts sets cancel_at_period_end. See tests/account-view.test.ts.",
+      "scope": "Expired access with a live subscription and renewal still enabled.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Cancellation no longer takes effect at period end."
+    },
+    {
+      "id": "CLM-021",
+      "wording": "You have stopped future renewals.",
+      "sources": ["lib/billing/membership-state.ts", "app/account/page.tsx"],
+      "surfaces": ["/account", "/account/receipt", "/plan", "/library"],
+      "kind": "access",
+      "evidence": "memberSubscription reads cancel_at_period_end for the signed-in adult. See tests/account-view.test.ts.",
+      "scope": "Cancellation is scheduled for the end of the current period.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Scheduled cancellation no longer stops future renewals."
+    },
+    {
+      "id": "CLM-022",
+      "wording": "We may still take a payment already due or in progress.",
+      "sources": ["lib/billing/membership-state.ts"],
+      "surfaces": ["/account", "/account/receipt", "/plan", "/library"],
+      "kind": "access",
+      "evidence": "setRenewal schedules cancellation without voiding open invoices or refunding payments. See lib/billing/membership-account.ts.",
+      "scope": "Expired access with a live subscription, whether or not future renewals are cancelled.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Cancelling renewal also cancels payments already due or in progress."
+    },
+    {
+      "id": "CLM-023",
+      "wording": "You can still ask for a full refund.",
+      "sources": ["components/RefundRequest.tsx"],
+      "surfaces": ["/library"],
+      "kind": "access",
+      "evidence": "refundablePurchase in lib/billing/refund.ts uses the promised UK deadline from cancelDeadlines. See tests/refund-request.test.tsx.",
+      "scope": "A signed-in buyer with an unrefunded one-off payment still within the promised period.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The refund promise or eligibility rule changes."
     }
   ]
 }

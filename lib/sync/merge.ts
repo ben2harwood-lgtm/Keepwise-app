@@ -5,7 +5,7 @@
  * latest from another adult. Pure and deterministic. The result is re-read with Team 3's strict
  * readers; if it fails, the remote record is kept whole and the screen says so.
  */
-import { readHouseholdMap, readHouseholdMarks, isPersonId, MAX_CHECK_INS, type StoredMap, type StoredMarks } from "../household/state";
+import { readHouseholdMap, readHouseholdMarks, readMark, writeMark, isPersonId, MAX_CHECK_INS, type StoredMap, type StoredMarks } from "../household/state";
 
 export interface SyncedHousehold { map: StoredMap; marks: StoredMarks }
 export type Notice = "person-kept-theirs" | "kept-theirs";
@@ -16,12 +16,28 @@ export const MAX_LOG = 20;
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const DAY = /^(\d{4}-\d{2}-\d{2})/;
 
-/** Which side wins when both sides changed the same mark: later done day, then later "until" day, then theirs. */
-function markScore(value: string | undefined): string {
-  if (value === undefined) return "";
-  const done = /^(\d{4}-\d{2}-\d{2})\//.exec(value)?.[1] ?? "0000-00-00";
-  const until = />(\d{4}-\d{2}-\d{2})/.exec(value)?.[1] ?? "0000-00-00";
-  return `${done}|${until}`;
+/** Compare days first. On one day each swap beats the preceding check, then its own recheck wins. */
+function markScore(mark: ReturnType<typeof readMark>): string {
+  if (!mark) return "";
+  const day = mark.done?.day ?? mark.reopen?.day ?? "0000-00-00";
+  const score = `${day}|${mark.reopen?.count ?? 0}|${mark.done ? 1 : 0}|${mark.until ?? ""}`;
+  // Break ties between two edits to the same reopen consistently in either direction.
+  return mark.reopen ? `${score}|${writeMark(mark)}` : score;
+}
+
+function mergeMark(base: string | undefined, local: string | undefined, remote: string | undefined) {
+  const merged = three(base, local, remote);
+  if (!merged.clash) return merged.value;
+  const left = readMark(local);
+  const right = readMark(remote);
+  const takeLeft = markScore(left) > markScore(right);
+  const winner = takeLeft ? left : right;
+  const other = takeLeft ? right : left;
+  // Keep an independent assignment (or unassignment) without copying the old phone's check.
+  if (winner?.reopen && other && winner.owner === readMark(base)?.owner) {
+    return writeMark({ ...winner, owner: other.owner });
+  }
+  return takeLeft ? local : remote;
 }
 
 function three<T>(base: T | undefined, local: T | undefined, remote: T | undefined): { value: T | undefined; clash: boolean } {
@@ -94,25 +110,19 @@ export function renumberAll(value: SyncedHousehold, renames: ReadonlyArray<reado
   return renames.reduce((out, [from, to]) => renumber(out, from, to), value);
 }
 
-/**
- * `sent` is what this browser last sent without hearing back (lost answer or failed save): for a tagged person on
- * both sides but missing from the base, their copy there is the common ancestor, so later edits on either side
- * are told apart.
- */
 function moveReplaced(base: SyncedHousehold, mine: SyncedHousehold, remote: SyncedHousehold) {
-  const tag = (value: SyncedHousehold, id: string) => value.map.people.find((person) => person.id === id)?.k;
+  const at = (value: SyncedHousehold, id: string) => value.map.people.find((person) => person.id === id);
   const taken = new Set<string>([...base.map.people, ...mine.map.people, ...remote.map.people].map(({ id }) => id));
   const fresh = () => { let n = 1; while (taken.has(`p${n}`) && n < 99) n += 1; const id = `p${n}`; taken.add(id); return id; };
   for (const person of base.map.people) {
-    if (person.k === undefined) continue;
-    const mineK = tag(mine, person.id); const theirsK = tag(remote, person.id);
-    const mineReplaced = mineK !== undefined && mineK !== person.k;
-    const theirsReplaced = theirsK !== undefined && theirsK !== person.k;
+    const local = at(mine, person.id); const other = at(remote, person.id);
+    const mineReplaced = local && local.k !== person.k;
+    const theirsReplaced = other && other.k !== person.k;
     if (!mineReplaced && !theirsReplaced) continue;
     const ghost = fresh();
     base = renumber(base, person.id, ghost);
-    if (!mineReplaced && mineK !== undefined) mine = renumber(mine, person.id, ghost);
-    if (!theirsReplaced && theirsK !== undefined) remote = renumber(remote, person.id, ghost);
+    if (local && !mineReplaced) mine = renumber(mine, person.id, ghost);
+    if (other && !theirsReplaced) remote = renumber(remote, person.id, ghost);
   }
   return { base, mine, remote };
 }
@@ -120,7 +130,7 @@ function moveReplaced(base: SyncedHousehold, mine: SyncedHousehold, remote: Sync
 export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHousehold, remote: SyncedHousehold, sent?: SyncedHousehold | null): Merged {
   const notices = new Set<Notice>();
   let b = base ?? { map: { ...remote.map, people: [], shared: [], checkIns: [] }, marks: { version: 1, marks: {} } };
-  // A tagged person whose id now holds someone with a different tag on one side was removed there, and a new
+  // A different tag at the same id (even if the old person had no tag) means the old person was removed and a new
   // person was given the id. The old person moves to an unused id in the base and on the side that still has
   // them, so the merge sees a removal (their marks and history go with them) and the new person as an addition:
   // nothing done for one child is ever recorded against another.
@@ -136,13 +146,17 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
   for (const id of new Set([...rp.keys(), ...lp.keys()])) {
     const inBase = bp.has(id);
     if (inBase && (!lp.has(id) || !rp.has(id))) continue;
-    // The same tagged person on both sides but not in the base (this browser's base lagged behind a send): the
-    // copy last sent is their common ancestor. With no such copy, nothing says which is newer: this browser's
-    // copy is kept only when the other side still matches it, otherwise theirs, with a notice.
+    // The remote tag confirms that a send whose reply was lost landed. Its copy is the ancestor even
+    // when this browser has since removed the person. A local-only addition may never have landed.
     const l = lp.get(id); const r = rp.get(id);
-    const ancestor = !inBase && l && r && l.k !== undefined && l.k === r.k
-      ? sent?.map.people.find((person) => person.k === l.k) : undefined;
-    const merged = three(ancestor ? { ...ancestor, id } : bp.get(id), l, r);
+    const ancestor = !inBase && r?.k !== undefined
+      ? sent?.map.people.find((person) => person.k === r.k) : undefined;
+    if (ancestor && !l) continue;
+    // Merge the replacement day independently, only after resolving removals and reused ids.
+    const start = ancestor ? { ...ancestor, id } : bp.get(id);
+    const swapped = l && r && l.k === r.k ? [l.swapped, r.swapped].filter(Boolean).sort().at(-1) : undefined;
+    const withDay = (p: typeof l) => p && swapped ? { ...p, swapped } : p;
+    const merged = three(withDay(start), withDay(l), withDay(r));
     if (merged.clash) notices.add("person-kept-theirs");
     if (merged.value) people.push(merged.value);
   }
@@ -180,9 +194,7 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
   const [bm, lm, rm] = [b.marks.marks, local.marks.marks, remote.marks.marks];
   for (const key of new Set([...Object.keys(rm), ...Object.keys(lm)])) {
     if (!present(key)) continue;
-    let merged = three(bm[key], lm[key], rm[key]).value;
-    const clash = three(bm[key], lm[key], rm[key]).clash;
-    if (clash) merged = markScore(lm[key]) > markScore(rm[key]) ? lm[key] : rm[key];
+    const merged = mergeMark(bm[key], lm[key], rm[key]);
     if (merged === undefined) continue;
     const owner = /@(p\d+)$/.exec(merged)?.[1];
     marks[key] = owner && !ids.has(owner) ? merged.slice(0, -(owner.length + 1)) : merged;

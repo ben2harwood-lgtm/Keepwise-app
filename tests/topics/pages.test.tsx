@@ -2,14 +2,15 @@ import React from "react";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { TopicAreaPage } from "../../components/topics/TopicAreaPage";
 import { PlatformEntryPage } from "../../components/topics/PlatformEntryPage";
 import EverythingWeCoverPage from "../../app/everything-we-cover/page";
 import TopicsPage from "../../app/topics/page";
 import { AREAS } from "../../lib/topics/areas";
 import { getAZEntries, groupByLetter } from "../../lib/topics/a-z";
-import { getGuides } from "../../lib/guides";
+import * as release from "../../lib/release";
+import { getGuides, guideForPlatform, guidesForArea } from "../../lib/guides";
 import { getPlatformEntries } from "../../lib/topics/platforms";
 
 const ROOT = join(__dirname, "../..");
@@ -220,5 +221,89 @@ describe("public topic, app and A to Z rendered pages (KW-AG-105)", () => {
       expect(jumpLinks).toHaveLength(groups.length);
       expect(jumpLinks).toEqual(h2s.map(({ id, letter }) => ({ targetId: id, letter })));
     });
+  });
+});
+
+describe("catalogue availability", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+
+  it.each([
+    { site: "r0", study: "", preview: "" },
+    { site: "r1", study: "", preview: "" },
+    { site: "r1", study: "1", preview: "" },
+    { site: "r1", study: "", preview: "1" },
+  ])("matches the routes served on $site (study=$study, preview=$preview)", ({ site, study, preview }) => {
+    vi.stubEnv("KEEPWISE_RELEASE", site);
+    vi.stubEnv("KEEPWISE_STUDY", study);
+    vi.stubEnv("KEEPWISE_PREVIEW", preview);
+    vi.stubEnv("LAUNCH_ALL", "");
+
+    function check(page: React.ReactElement, publicPaths: string[], memberPaths: string[]) {
+      const main = mainHtml(renderToStaticMarkup(page));
+      const links = internalHrefs(main);
+      for (const href of links) {
+        expect(release.servedPath(href), href).toBe(href);
+        expect(href).not.toMatch(/^\/library/);
+      }
+      const open = publicPaths.filter((path) => release.servedPath(path));
+      for (const path of open) expect(links).toContain(path);
+      if (preview) {
+        expect(main).not.toMatch(/>(Available now|With membership|Planned)</);
+        return;
+      }
+      const available = [...main.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/g)]
+        .filter(([, , body]) => body.includes(">Available now<")).map(([, href]) => href);
+      expect(available).toEqual(open);
+      expect(main.match(/>Available now</g) ?? []).toHaveLength(open.length);
+      expect(main.match(/>With membership</g) ?? []).toHaveLength(memberPaths.filter((path) => release.servedPath(path)).length);
+      expect(main).not.toContain("is in the KeepWise library");
+    }
+
+    check(<TopicsPage />, [], []);
+    check(<EverythingWeCoverPage />, [], []);
+    for (const area of AREAS) {
+      const paths = guidesForArea(area.slug).map((g) => `/guides/${g.slug}`);
+      check(<TopicAreaPage area={area} />, [...paths, ...(area.free ?? []).map((f) => f.href)], area.member ? [area.member.href] : []);
+    }
+    for (const entry of getPlatformEntries()) {
+      check(<PlatformEntryPage entry={entry} />, [`/guides/${guideForPlatform(entry.slug)!.slug}`],
+        [`/library/platforms/${entry.slug}`, "/library/household"]);
+    }
+  });
+
+  it("omits closed entries from both indexes and removes the free guide label with its link", () => {
+    const entry = getPlatformEntries().find((p) => p.slug === "roblox")!;
+    const guidePath = `/guides/${guideForPlatform(entry.slug)!.slug}`;
+    const closed = ["/topics/ai", "/apps/roblox", guidePath];
+    const { servedPath } = release;
+    vi.spyOn(release, "servedPath").mockImplementation((path) =>
+      path && closed.includes(path) ? undefined : servedPath(path));
+    for (const page of [<TopicsPage key="topics" />, <EverythingWeCoverPage key="az" />]) {
+      const links = internalHrefs(mainHtml(renderToStaticMarkup(page)));
+      expect(links).toContain("/topics/scams-and-money");
+      for (const path of closed) expect(links).not.toContain(path);
+    }
+    const app = mainHtml(renderToStaticMarkup(<PlatformEntryPage entry={entry} />));
+    expect(app).not.toContain(guidePath);
+    expect(app).not.toMatch(/Free guide|Available now/);
+    expect(app).not.toMatch(/Full guide|Pointer to the maker’s help|Source consulted|Device-tested/);
+  });
+
+  it("keeps held items unlinked and distinguishes them from live member features", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    vi.stubEnv("KEEPWISE_PREVIEW", "");
+    vi.stubEnv("KEEPWISE_STUDY", "");
+    vi.stubEnv("LAUNCH_ALL", "");
+    const topics = AREAS.map((area) => mainHtml(renderToStaticMarkup(<TopicAreaPage area={area} />))).join("");
+    expect(visibleText(topics)).toContain("With membership Your household map");
+    expect(visibleText(topics)).toContain("With membership Quarterly family check-in");
+    expect(visibleText(topics)).toContain("Planned AI, Fakes and What to Trust");
+    expect(visibleText(topics)).toContain("Planned Age tracks");
+    expect(visibleText(topics)).not.toContain("Planned Set-up guides for the AI apps");
+    expect(internalHrefs(topics)).not.toContain("/family-pact");
+    expect(internalHrefs(topics)).not.toContain("/course");
   });
 });

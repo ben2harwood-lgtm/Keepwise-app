@@ -1,15 +1,62 @@
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 6: Real, changed or can't tell yet. Script: docs/content/course/session-06-real-changed-or-cant-tell-yet.md */
 const WALL = "Put it on the wall";
 const STICKER = "On the wall with a \"made picture\" sticker";
 const TRAY = "Leave it in the tray";
 
+const OPENING: Step[] = [
+  {
+    kind: "choice",
+    title: "An entry for the photo wall",
+    lead: "Your grown-up wants to put this picture in the club’s wildlife photo show. What do you say?",
+    message: { from: "A picture sent round the club", text: "Three white foxes in a row by the pond! Photo by Noor." },
+    options: [
+      ok("“Keep it off the wall for now.”", "You have time to find out where the picture came from."),
+      hmm("“Put it up as a photo.”", "What do you know about how it was made?"),
+      hmm("“Label it a drawing.”", "An unusual scene can still be a photo."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Who could tell you about the picture?",
+    lead: "Who should your grown-up ask how it was made?",
+    contacts: [
+      ok("Noor, club photographer (already saved)", "Noor says, “I put three copies of one fox into a picture for a puzzle.” You can label it as a puzzle picture if Noor agrees."),
+      hmm("The chat that passed it on", "Each person may have seen the same copy. Who made it?"),
+    ],
+  },
+];
+
+const WEEK_LATER: Step[] = [
+  {
+    kind: "choice",
+    title: "A week later",
+    lead: "Your grown-up is about to show a clip at the ice rink awards. What do you say?",
+    message: { from: "Skating fan page", text: "Watch the whole team spin in a perfect star at yesterday’s show!" },
+    options: [
+      hmm("“Tell everyone it’s a trick.”", "A real routine can look surprising."),
+      ok("“Hang on before we play it.”", "What could help you decide whether the team really did that?"),
+      hmm("“Play it as yesterday’s highlight.”", "What tells you which show the clip came from?"),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Where will you ask about the spin?",
+    lead: "Choose who your grown-up calls about the routine.",
+    contacts: [
+      hmm("Fan page (number below the clip)", "The page posted the claim. Who else saw the show?"),
+      ok("Rink manager (already saved)", "The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. You can describe the spin as real."),
+    ],
+  },
+];
+
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
     how: "Sit side by side. The adult reads aloud. About 15 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "We don't decide by looking",
@@ -62,6 +109,7 @@ export const ROUTES: readonly Route[] = [
           ok(STICKER, "Yes. It's made, and we say so."),
         ],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Hold it, then check somewhere else",
@@ -76,6 +124,26 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
+      {
+        kind: "choice",
+        title: "The school mural",
+        lead: "You run the art club feed. A picture shows a huge octopus painted across the school roof. How do you caption it?",
+        message: { from: "Art club inbox", text: "Our new rooftop mural is finished! Picture by Zali." },
+        options: [
+          hmm("Call it a photo of the finished mural", "The picture could show a plan for the roof."),
+          hmm("Label it an AI picture", "An unusual subject doesn’t tell you how the picture was made."),
+          ok("Leave the post in drafts for now", "You can find out what Zali made before choosing the caption."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "How was the picture made?",
+        lead: "Who do you ask about the roof?",
+        contacts: [
+          ok("Zali (already saved)", "Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch if Zali agrees to share it."),
+          hmm("Fan who reposted the picture", "They saw a copy. Who made the image?"),
+        ],
+      },
       {
         kind: "read",
         title: "The four checks",
@@ -130,6 +198,26 @@ export const ROUTES: readonly Route[] = [
         options: [no("Forward", "Who posted it first?"), ok("Hold it", "Yes. Provenance, not pixels.")],
       },
       {
+        kind: "choice",
+        title: "A week later",
+        lead: "You’re picking clips for the end-of-term reel. A ball seems to bounce backwards into a hoop. What do you do?",
+        message: { from: "Trick shot group", text: "One take, no edits. Filmed by Pip at break." },
+        options: [
+          ok("Set it aside until I know how it was filmed", "The bounce alone doesn’t settle whether the clip was reversed."),
+          hmm("Put it in the edited clips section", "A surprising bounce can happen on camera too."),
+          hmm("Use it as the winning one-take shot", "The caption makes that claim. What backs it up?"),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Can you see the full take?",
+        lead: "Who could show you the recording from before the throw?",
+        contacts: [
+          hmm("Account running a trick shot poll", "A vote tells you what people think they saw."),
+          ok("Pip (already saved)", "Pip shows you the continuous original, from setting up the angled board to retrieving the ball. It was a single take. Ask before including it in the reel."),
+        ],
+      },
+      {
         kind: "end",
         title: "Provenance, not pixels",
         body: [
@@ -143,6 +231,26 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first, then walks the adult through a trail. About 20 to 25 minutes.",
     steps: [
+      {
+        kind: "choice",
+        title: "The jacket listing",
+        lead: "You’re selling your old jacket. A friend sends back a brighter version of your listing photo. The frayed cuff looks new. What do you post?",
+        message: { from: "Photo from Bryn", text: "I just sorted the lighting. This one should get you the full asking price." },
+        options: [
+          ok("Hold the listing and compare it with the jacket", "A buyer needs to see the condition of the cuff."),
+          hmm("Use it and mention better lighting", "That doesn’t explain why the wear has disappeared."),
+          hmm("Decide the whole jacket was generated", "A change to one area wouldn’t establish that."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "What changed in the edit?",
+        lead: "Who can walk you through the edits?",
+        contacts: [
+          hmm("Buyer who liked the preview", "They’ve only seen the preview."),
+          ok("Bryn (already saved)", "Bryn opens the edit history. “The clean-up tool filled in those loose threads.” Take a fresh close-up and describe the wear before listing."),
+        ],
+      },
       {
         kind: "choice",
         title: "A politician \"admits\" a scandal",
@@ -175,6 +283,26 @@ export const ROUTES: readonly Route[] = [
         title: "Walk the adult through a trail",
         prompt: "The adult can pick one surprising post from their own feed, if they want to. Walk them through the trail and finish with: \"It looked ____, but the trail showed ____, so I decided ____.\"",
         example: ["The two places to check before you believe a clip: who posted it first, and an independent source that carries it."],
+      },
+      {
+        kind: "choice",
+        title: "A week later",
+        lead: "You’re choosing a clip to audition for a paid dance role. The jump seems to hang in the air. The panel wants normal speed. What do you submit?",
+        message: { from: "Rehearsal file from Esme", text: "Here’s your solo from Tuesday, straight from the camera." },
+        options: [
+          hmm("Send the file because the name says original", "A filename can stay the same after an edit."),
+          ok("Hold the upload until I know the playback speed", "You can compare the clip with the recording before the deadline."),
+          hmm("Speed it up until the jump looks right", "That would alter the performance you’re being asked to show."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "How long was the take?",
+        lead: "Who has the camera file to compare?",
+        contacts: [
+          ok("Esme (already saved)", "Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. You can use the clip as recorded."),
+          hmm("Another applicant who watched the clip", "They can judge the jump by eye, but they don’t have the original."),
+        ],
       },
       {
         kind: "end",

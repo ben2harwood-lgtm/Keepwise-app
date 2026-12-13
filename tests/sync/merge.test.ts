@@ -1,12 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { mergeHousehold, type SyncedHousehold } from "../../lib/sync/merge";
-import { markDone, removePerson, splitHousehold, startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
+import { buildPlan } from "../../lib/household/plan";
+import { addPerson, joinHousehold, markDone, removePerson, replacePhone, setOwner, splitHousehold, startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
 
 const today = "2026-12-07";
 const pack = (map: HouseholdMap): SyncedHousehold => { const [m, marks] = splitHousehold(map); return { map: m, marks }; };
 const base = startMap({ adults: ["partner"], children: ["11-12"], older: ["grandparent"] }, today);
 
 describe("household merge", () => {
+  it("round-trips the bedtime choices separately from the on-phone check", () => {
+    const phone = updatePerson(base, "p3", { devices: ["iphone"] });
+    const rule = updatePerson(phone, "p3", { charge: "parent-room", away: "21:00" });
+    const agreed = mergeHousehold(pack(phone), pack(rule), pack(phone));
+    expect(agreed.notices).toEqual([]);
+    expect(agreed.value).toEqual(pack(rule));
+    const checked = pack(markDone(rule, "bedtime:p3", 1, today));
+    const result = mergeHousehold(agreed.value, checked, agreed.value);
+    expect(result.notices).toEqual([]);
+    expect(result.value).toEqual(checked);
+  });
+
   it("takes each side's separate changes", () => {
     const local = markDone(base, "codeword", 1, today);
     const remote = updatePerson(base, "p2", { devices: ["iphone"] });
@@ -56,6 +69,27 @@ describe("household merge", () => {
 });
 
 describe("household merge: additions and shared things", () => {
+  it("keeps a local removal after a lost reply even if the other adult edited the sent child", () => {
+    const sent = addPerson(base, "child", today);
+    const remote = markDone(updatePerson(sent, "p5", { devices: ["iphone"] }), "checks:p5", 1, today);
+    const { value } = mergeHousehold(pack(base), pack(base), pack(remote), pack(sent));
+    expect(value.map.people).toEqual(base.people);
+    expect(value.marks.marks).toEqual({});
+    expect(value.map.log).toBeUndefined();
+    // A different child who reused that id was never removed here.
+    const replacement = addPerson(base, "child", today);
+    expect(mergeHousehold(pack(base), pack(base), pack(replacement), pack(sent)).value).toEqual(pack(replacement));
+  });
+
+  it("never carries checks or history from an untagged child to a tagged replacement", () => {
+    const start = startMap({ adults: [], children: ["11-12"], older: [] }, today);
+    const mine = markDone(start, "checks:p2", 1, today);
+    const replacement = addPerson(removePerson(start, "p2"), "child", today, "5-10");
+    const { value } = mergeHousehold(pack(start), pack(mine), pack(replacement));
+    expect(value).toEqual(pack(replacement));
+    expect(mergeHousehold(pack(start), pack(replacement), pack(mine)).value).toEqual(pack(replacement));
+  });
+
   it("keeps both people when two adults each add someone from the same base", async () => {
     const { addPerson } = await import("../../lib/household/state");
     const local = markDone(addPerson(base, "child", today, "5-10"), "phone:p5", 1, today);
@@ -114,5 +148,55 @@ describe("household merge: additions and shared things", () => {
     const { value } = mergeHousehold({ map: base, marks: empty }, mine, { map: theirs, marks: empty });
     expect(value.map.people.filter((p) => p.role === "child").map((p) => p.k)).toEqual([younger.k]);
     expect(Object.keys(value.marks.marks).filter((k) => k.startsWith("checks:"))).toEqual([]);
+  });
+});
+
+describe("returning to a synced plan", () => {
+  it("keeps a same-day swap ahead of an owner edit, then honours a fresh check in either merge order", () => {
+    const key = "bedtime:p3";
+    const checked = markDone(updatePerson(base, "p3", { devices: ["iphone"] }), key, 1, today);
+    const assigned = setOwner(checked, key, "p2", today);
+    const swapped = replacePhone(checked, "p3", "android-phone", today);
+    const again = markDone(swapped, key, 1, today);
+    const tomorrow = "2026-12-08";
+    const later = markDone(swapped, key, 1, tomorrow);
+    function bothWays(left: HouseholdMap, right: HouseholdMap, expected: object) {
+      for (const [a, b] of [[left, right], [right, left]]) {
+        const { value, notices } = mergeHousehold(pack(checked), pack(a), pack(b));
+        expect(notices).toEqual([]);
+        const plan = buildPlan(joinHousehold(value.map, value.marks), tomorrow);
+        expect(plan.actions.find(a => a.key === key)).toMatchObject(expected);
+      }
+    }
+    bothWays(swapped, assigned, { status: "updated", swapped: today, owner: "p2" });
+    bothWays(again, swapped, { status: "done", doneOn: today });
+    bothWays(again, assigned, { status: "done", doneOn: today, owner: "p2" });
+    bothWays(later, swapped, { status: "done", doneOn: tomorrow });
+    bothWays(replacePhone(again, "p3", "iphone", today), again, { status: "updated", swapped: today });
+  });
+
+  it("round-trips a swap, bedtime rule and practice through the strict sync reader", async () => {
+    const { contents, readContents } = await import("../../lib/sync/client");
+    const { makeDeviceKeys } = await import("../../lib/sync/crypto");
+    const { tagEveryone } = await import("../../lib/household/state");
+    const map = updatePerson(base, "p3", { devices: ["iphone"], swapped: today, charge: "hall", away: "19:30" });
+    const household = pack(markDone({ ...map, people: tagEveryone(map).people }, "practised:p4", 1, today));
+    const payload = contents(household, [{ d: crypto.randomUUID(), k: (await makeDeviceKeys()).publicKey }]);
+    expect(readContents(JSON.parse(JSON.stringify(payload)))?.household).toEqual(household);
+    payload.map.people[2].swapped = "2026-02-30";
+    expect(readContents(payload)).toBeNull();
+  });
+
+  it("takes the later swap in either direction without overriding unrelated edits or crossing tags", () => {
+    const first = addPerson(base, "child", today);
+    const local = updatePerson(first, "p5", { swapped: "2026-12-11" });
+    const remote = updatePerson(first, "p5", { swapped: today, apps: ["roblox"] });
+    for (const [a, b] of [[local, remote], [remote, local]]) {
+      const result = mergeHousehold(pack(first), pack(a), pack(b));
+      expect(result.value.map.people.at(-1)).toMatchObject({ swapped: "2026-12-11", apps: ["roblox"] });
+      expect(result.notices).toEqual([]);
+    }
+    const replacement = addPerson(removePerson(first, "p5"), "child", today);
+    expect(mergeHousehold(pack(first), pack(local), pack(replacement)).value).toEqual(pack(replacement));
   });
 });

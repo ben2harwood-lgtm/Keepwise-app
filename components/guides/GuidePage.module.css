@@ -95,6 +95,7 @@
   line-height: var(--kw-leading-body);
 }
 
+.meta a,
 .sourceList a,
 .back a,
 .cardLink {

@@ -14,7 +14,9 @@ import { salesShown } from "../../lib/release";
 export const metadata: Metadata = {
   title: "Everything you get",
   description:
-    "One household plan for scams, AI, apps, games, devices, screen time and privacy. Every free tool and every membership feature, with what is available now and what is planned.",
+    salesShown()
+      ? "One household plan for scams, AI, apps, games, devices, screen time and privacy. Every free tool and every membership feature, with what is available now and what is planned."
+      : "Free tools and guides for scams, AI, apps, games, devices, screen time and privacy.",
 };
 
 /** /what-you-get: the whole package, by pillar. Team 7 (Style). Feature list: components/marketing/product.ts. */
@@ -43,7 +45,7 @@ export default function WhatYouGetPage() {
 
         <section className="kw-home-section kw-home-section--tight" aria-label="The whole package, by pillar">
           <div className="container">
-            {showStatus() && <p className="kw-home-note kw-mk-legend">
+            {sales && showStatus() && <p className="kw-home-note kw-mk-legend">
               <span className="kw-mk-now">Available now</span> you can use today.{" "}
               <span className="kw-home-tag">Planned</span> is being built and is not available yet.
             </p>}
