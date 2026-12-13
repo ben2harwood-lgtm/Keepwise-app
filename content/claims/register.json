@@ -162,6 +162,18 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-12",
       "withdrawWhen": "An outside specialist reviews any KeepWise advice; then replace with who reviewed what and when, with their written consent."
+    },
+    {
+      "id": "CLM-012",
+      "wording": "Payment received. Your membership is waiting for confirmation.",
+      "sources": ["lib/billing/membership-state.ts"],
+      "surfaces": ["/plan", "/library", "/checkout/system", "/account", "/account/receipt"],
+      "kind": "access",
+      "evidence": "The signed-in adult has a paid record but no open membership yet. See kws_access_window in supabase/migrations/kwn_confirmation.sql and tests/account-view.test.ts.",
+      "scope": "Signed-in buyers awaiting confirmation of a recorded payment.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Payment alone opens membership or a paid record is no longer required for this message."
     }
   ]
 }

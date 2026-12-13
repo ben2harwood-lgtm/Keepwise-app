@@ -8,10 +8,8 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "../access";
-import { accessOpen, endDateWords } from "../membership";
-import { gbpPence } from "../pricing";
 import { type StripeConfig, stripeRequest, modeObject, list, object, providerId } from "./fulfilment";
-import { expectedPence, refundPaymentsSince, unrefundedSince, type Plan } from "./subscription-events";
+import { refundPaymentsSince, unrefundedSince, type Plan } from "./subscription-events";
 import { refundRight, cancelEnds, type RefundRight } from "./subscription";
 
 export interface MemberPayment {
@@ -28,8 +26,8 @@ const LIVE = ["active", "trialing", "past_due"];
 
 type SubscriptionDetails = Omit<MemberSubscription, "payments">;
 
-/** The adult's latest subscription. The plan and dashboard don't need the payment history. */
-export async function subscriptionDetails(db: SupabaseClient, adult: AccessUser): Promise<SubscriptionDetails | null> {
+/** The adult's latest subscription. */
+async function subscriptionDetails(db: SupabaseClient, adult: AccessUser): Promise<SubscriptionDetails | null> {
   const subs = await db.from("billing_subscriptions")
     .select("id,user_id,intent_id,provider_subscription,plan,status,cancel_at_period_end,access_starts,current_period_end,ended_at,created_at")
     .eq("user_id", adult.id);
@@ -61,44 +59,9 @@ export async function memberSubscription(db: SupabaseClient, adult: AccessUser):
   };
 }
 
-const cancel = { value: "cancel", label: "Cancel renewal" } as const;
-const resume = { value: "resume", label: "Keep my membership" } as const;
-export type RenewalState =
-  | { kind: "renews"; message: string; control: typeof cancel; amount: string; date: string }
-  | { kind: "ends"; message: string; control: typeof resume }
-  | { kind: "past_due"; message: string; control: typeof cancel | typeof resume }
-  | { kind: "ended" | "covered" | "one-off"; message: string; control: null };
-
 export const ukDay = (value: string | Date) => new Date(value).toLocaleDateString("en-GB", {
   day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London",
 });
-
-/** Only the adult's own subscription can offer a billing action. Household access carries no payer details. */
-export function renewalState(sub: SubscriptionDetails | null, adult?: AccessUser): RenewalState {
-  if (!sub) {
-    const end = adult?.accessEndsAt;
-    if (adult?.viaHousehold) return { kind: "covered", control: null, message: end && accessOpen(end)
-      ? `Another adult in your household covers your library access until ${endDateWords(end)} unless their membership ends sooner. Leaving the household ends your access.`
-      : "Your library access came from a membership in your household, and it has ended." };
-    return { kind: "one-off", control: null, message: end ? `Your membership runs until ${endDateWords(end)}.` : "" };
-  }
-  if (sub.endedAt || !LIVE.includes(sub.status)) return { kind: "ended", control: null,
-    message: `Your membership has ended${sub.endedAt ? ` (${ukDay(sub.endedAt)})` : ""}.` };
-  if (sub.status === "past_due") return { kind: "past_due", control: sub.cancelAtPeriodEnd ? resume : cancel,
-    message: "Your renewal payment failed." };
-  const date = ukDay(sub.currentPeriodEnd);
-  if (sub.cancelAtPeriodEnd) return { kind: "ends", control: resume,
-    message: `Your membership will not renew. It ends on ${date}.` };
-  const interval = sub.plan === "standard-month" ? "month" : "year";
-  const amount = gbpPence(nextRenewalPence(sub));
-  return { kind: "renews", control: cancel, amount, date: sub.currentPeriodEnd,
-    message: `It renews on ${date} at ${amount} a ${interval} unless you cancel.` };
-}
-
-/** The amount the next renewal will charge. */
-export function nextRenewalPence(sub: SubscriptionDetails): number {
-  return expectedPence(sub.plan, true);
-}
 
 /** Which right, if any, lets this payment be refunded now, and until when. */
 export function paymentRefund(payment: MemberPayment, now = new Date()): { right: RefundRight; until: Date | null } {
@@ -178,6 +141,11 @@ export async function endNow(config: StripeConfig, sub: MemberSubscription, fetc
   if ((await openInvoices(config, id, fetcher)).length) throw new Error("stripe_invoice_open");
   await refundPaymentsSince(id, startedAt, config, fetcher);
   return providerTime(provider.ended_at, sub.endedAt ?? startedAt.toISOString());
+}
+
+/** Check for an unfinished void even after the webhook. A redirect can also beat that webhook. */
+export function needsEndNowCheck(sub: MemberSubscription, result?: string): boolean {
+  return sub.status === "canceled" || (sub.status === "past_due" && (result === "ended" || result === "held"));
 }
 
 /** A redirect alone cannot confirm that the unpaid renewal was cleared. */
