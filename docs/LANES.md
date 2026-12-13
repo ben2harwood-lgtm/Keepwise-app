@@ -61,7 +61,14 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
-| `household-return-flows` | Team 3 Household | Astra | 2 | Phone replacement, return states, adding a child and callback practice. Team 4 scope limited to merging the replacement day and sync tests. Sharing stays off. |
+| `claude/whatsapp-age-split` | Team 8 Content | Astra | 1 | Split UK WhatsApp advice for ages 11–12 and 13 and over on the app page and in the settings guide |
+| `claude/course-learning-review-all` | Team 8 Content | Astra | 2 | Sessions 1–9 across all ages. Decide first, choose a saved contact and try a different case a week later. Requires separate review and Ben’s wording sign-off. |
+| `claude/live-charging-holds` | Team 2 Money, account and legal | Astra | 2 | Reconcile live-charging holds and check membership redirects and checkout start requests |
+| `claude/evidence-links-guides` | Team 8 Content / Team 10 Trust and sources | Astra | 1 | Link free guides to the evidence behind their advice and check the card destinations |
+| `claude/doorway-first-steps` | Team 8 Content | Astra | 1 | First steps and urgent help links for tablets, Windows PCs and lost phones |
+| `claude/catalogue-honesty-labels` | Team 8 Content | Astra | 1 | Match app, topic and A–Z catalogue labels and links to the routes served in each release |
+| `claude/rendered-claims-proof` | Team 8 Content / Gate and release | Astra | 2 | Check rendered public pages for unapproved claims and unregistered statistics. Second review required. |
+| `claude/member-whats-changed` | Team 8 Content | Astra | 2 | Member guide checks and corrections at `/library/whats-changed`. Off the launch list, second review required |
 | `claude/learning-review-register` | Team 8 Content | Astra | 1 | [Learning Review register](content/course/learning-review-register.md) with all 32 recommendations, owners, dispositions and dates |
 | `claude/course-new-phone-upgrade` | Team 8 Content | Astra | 2 | Session 10 Together: help a grown-up pause before replying, check a saved contact and practise again a week later |
 | `claude/hold-child-routes-1` | Gate and release | Astra | 2 | Hold Academy and the Family AI and Trust Pact in R0 and R1, suppress closed playbook links and check rendered destinations |

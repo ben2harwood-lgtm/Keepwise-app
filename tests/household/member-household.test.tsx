@@ -1,0 +1,275 @@
+import React, { type ReactElement, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MemberHousehold } from "../../components/MemberHousehold";
+import { sliceReaders } from "../../features/_shell/generated-state";
+import { ACADEMY_SLICE, ACTIVITY_KEYS } from "../../lib/academy/progress";
+import { COURSE_PROGRESS_KEY } from "../../lib/course/progress";
+import { STORAGE_KEY } from "../../lib/first-phone/choices";
+import { apps, pairings, steps } from "../../lib/first-phone/facts";
+import { EMPTY_PROGRESS, PROGRESS_KEY, setTick, withProgress } from "../../lib/first-phone/progress";
+import { markDone, startMap, updatePerson } from "../../lib/household/state";
+import { storeHousehold } from "../../lib/household/store";
+import { readBackup, restoreBackup } from "../../lib/member/browser";
+import { getMemberSchema, getTools } from "../../lib/member/content";
+import { emptyBackup, MEMBER_KEY, MEMBER_SLICES_KEY, toolDefaults } from "../../lib/member/state";
+import { EMPTY, PROGRAMMES_SLICE, start } from "../../lib/programmes/state";
+
+// Exercise the real controls in the Node runner, retaining state and refs between renders (as in FIN-T2).
+const hooks = vi.hoisted(() => ({ slots: [] as unknown[], cursor: 0 }));
+vi.mock("react", async (original) => ({
+  ...await original<typeof import("react")>(),
+  useState(initial: unknown) {
+    const i = hooks.cursor++;
+    if (!(i in hooks.slots)) hooks.slots[i] = typeof initial === "function" ? initial() : initial;
+    return [hooks.slots[i], (value: unknown) => { hooks.slots[i] = value; }];
+  },
+  useRef(initial: unknown) {
+    const i = hooks.cursor++;
+    return hooks.slots[i] ??= { current: initial };
+  },
+  useEffect(effect: () => void) {
+    const i = hooks.cursor++;
+    if (!(i in hooks.slots)) hooks.slots[i] = effect();
+  },
+}));
+const sharing = vi.hoisted(() => ({
+  sharingState: vi.fn(), sharingHint: vi.fn(), markClearedHere: vi.fn(),
+}));
+vi.mock("../../lib/sync/client", () => sharing);
+
+const schema = { ...getMemberSchema(), sliceReaders };
+const day = "2026-12-10";
+const courseProgress = JSON.stringify({ version: 1, done: { "the-voice-and-the-ask": day } });
+const all = "Clear everything saved in this browser";
+const mapOnly = "Clear only the household map";
+const bytes = new Map<string, string>();
+const storage = {
+  getItem: vi.fn((key: string) => bytes.get(key) ?? null),
+  setItem: vi.fn((key: string, value: string) => { bytes.set(key, value); }),
+  removeItem: vi.fn((key: string) => { bytes.delete(key); }),
+};
+const network = vi.fn();
+const session = vi.fn();
+function screen() {
+  hooks.cursor = 0;
+  const tree = MemberHousehold({ schema, facts: { apps, pairings, steps }, courses: [], tools: [] });
+  const nodes: ReactElement[] = [];
+  function visit(node: ReactNode) {
+    React.Children.forEach(node, child => {
+      if (!React.isValidElement<{ children: ReactNode }>(child)) return;
+      nodes.push(child);
+      visit(child.props.children);
+    });
+  }
+  visit(tree);
+  return {
+    dialog: renderToStaticMarkup(nodes.find(node => node.type === "dialog")!),
+    status: nodes.find(node => node.props["aria-live"] === "polite")!.props.children,
+    click(label: string) {
+      const button = nodes.find(node => node.type === "button" && node.props.children === label);
+      expect(button, label).toBeDefined();
+      expect(button!.props.disabled).toBeFalsy();
+      return button!.props.onClick();
+    },
+    restore(file: File) {
+      return nodes.find(node => node.props.type === "file")!.props.onChange({ currentTarget: { files: [file] } });
+    },
+  };
+}
+
+beforeEach(() => {
+  hooks.slots = [];
+  bytes.clear();
+  sharing.markClearedHere.mockResolvedValue("private");
+  sharing.sharingState.mockResolvedValue("private");
+  sharing.sharingHint.mockReturnValue(null);
+  vi.stubGlobal("fetch", network);
+  vi.stubGlobal("window", Object.assign(new EventTarget(), { localStorage: storage, fetch: network }));
+  Object.defineProperty(window, "sessionStorage", { get: session });
+  const backup = emptyBackup(schema);
+  if (backup.version !== 2) throw new Error("Expected household slices");
+  backup.choices = { ageBand: "11-12", childPhone: "iphone", parentPhone: "android", apps: ["youtube"] };
+  backup.progress.completed[schema.phoneStepKeys[0]] = day;
+  backup.member.lessons[schema.lessonKeys[0]] = day;
+  backup.member.practice[schema.practice[0].id] = "1";
+  backup.member.tools["gaming-spending"] = toolDefaults(getTools().find(tool => tool.id === "gaming-spending")!);
+  const map = updatePerson(startMap({ adults: [], children: ["11-12"], older: [] }, day), "p2", { ai: ["chatgpt"] });
+  backup.member.slices = storeHousehold({
+    [PROGRAMMES_SLICE]: start(EMPTY, map, "first-ai-app", "p2", "chatgpt", day),
+    [ACADEMY_SLICE]: { version: 1, done: { [ACTIVITY_KEYS[0]]: day } },
+  }, markDone(map, "codeword", 1, day));
+  restoreBackup(backup, schema);
+  bytes.set(COURSE_PROGRESS_KEY, courseProgress);
+  bytes.set("unrelated", "kept");
+  bytes.set("session", "unchanged");
+  screen();
+  vi.clearAllMocks();
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  expect(network).not.toHaveBeenCalled();
+  expect(session).not.toHaveBeenCalled();
+  expect(bytes.get("session")).toBe("unchanged");
+  expect(bytes.get("unrelated")).toBe("kept");
+  for (const method of [storage.getItem, storage.setItem, storage.removeItem]) {
+    const keys = [MEMBER_KEY, MEMBER_SLICES_KEY, STORAGE_KEY, PROGRESS_KEY];
+    if (method !== storage.setItem) keys.push(COURSE_PROGRESS_KEY);
+    for (const [key] of method.mock.calls) expect(keys).toContain(key);
+  }
+});
+
+describe("household clear controls", () => {
+  it("lists the full scope and cancels without touching storage or sharing", () => {
+    const before = new Map(bytes);
+    screen().click(all);
+    const { dialog, click } = screen();
+    for (const text of ["Lessons and progress", "Course progress", "First-phone answers", "Practice", "tools", "household map and its done marks", "Programme progress"]) {
+      expect(dialog).toMatch(new RegExp(`<li>[^<]*${text}`, "i"));
+    }
+    expect(dialog).toContain("You keep both your account and membership");
+    click("Cancel");
+    expect(screen().dialog).not.toContain("Confirm clear");
+    expect(bytes).toEqual(before);
+    expect(storage.setItem).not.toHaveBeenCalled();
+    expect(storage.removeItem).not.toHaveBeenCalled();
+    expect(sharing.sharingState).not.toHaveBeenCalled();
+    expect(sharing.sharingHint).not.toHaveBeenCalled();
+    expect(sharing.markClearedHere).not.toHaveBeenCalled();
+  });
+
+  it("downloads without clearing, clears household and course progress, then restores only the household backup", async () => {
+    const before = readBackup(schema);
+    const click = vi.fn();
+    vi.stubGlobal("document", { createElement: () => ({ click }) });
+    const url = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:fixture");
+    screen().click(all);
+    screen().click("Download first");
+    expect(click).toHaveBeenCalledOnce();
+    expect(readBackup(schema)).toEqual(before);
+    const blob = url.mock.calls[0][0];
+    if (!(blob instanceof Blob)) throw new Error("Expected a JSON download");
+    const file = new File([blob], "household-choices.json");
+    expect(JSON.parse(await file.text())).toEqual(before);
+    expect(bytes.get(COURSE_PROGRESS_KEY)).toBe(courseProgress);
+    await screen().click("Confirm clear everything");
+    expect(bytes.has(COURSE_PROGRESS_KEY)).toBe(false);
+    expect(readBackup(schema)).toEqual(emptyBackup(schema));
+    expect(bytes.has(MEMBER_SLICES_KEY)).toBe(false);
+    expect(bytes.has(STORAGE_KEY)).toBe(false);
+    await screen().restore(file);
+    await screen().click("Replace saved choices");
+    expect(readBackup(schema)).toEqual(before);
+    expect(bytes.has(COURSE_PROGRESS_KEY)).toBe(false);
+  });
+
+  it("clears only the map, its marks and programmes, preserving all other progress and choices", async () => {
+    const before = readBackup(schema);
+    if (before.version !== 2) throw new Error("Expected household slices");
+    expect(Object.keys(before.member.slices).sort()).toEqual(["academy-progress", "household-map", "household-marks", "household-programmes"]);
+    screen().click(mapOnly);
+    expect(screen().dialog).toContain("Programme progress");
+    expect(screen().dialog).not.toMatch(/<li>[^<]*course progress/i);
+    await screen().click("Confirm clear map");
+    expect(bytes.get(COURSE_PROGRESS_KEY)).toBe(courseProgress);
+    expect(storage.getItem).not.toHaveBeenCalledWith(COURSE_PROGRESS_KEY);
+    expect(storage.removeItem).not.toHaveBeenCalledWith(COURSE_PROGRESS_KEY);
+    before.member.slices = storeHousehold(before.member.slices, null);
+    expect(Object.keys(before.member.slices)).toEqual([ACADEMY_SLICE]);
+    expect(readBackup(schema)).toEqual(before);
+  });
+
+  it("keeps both children's first-phone steps on map clear and removes them on full clear", async () => {
+    const first = withProgress({ version: 3, child: 1, completed: {} }, "iphone",
+      setTick(EMPTY_PROGRESS, "today:iphone-family-group", true, day));
+    const plans = withProgress({ ...first, child: 2 }, "iphone", setTick(EMPTY_PROGRESS, "agreement:come-to-me", true, day));
+    restoreBackup({ ...readBackup(schema), progress: plans }, schema);
+    screen().click(mapOnly);
+    await screen().click("Confirm clear map");
+    expect(readBackup(schema).progress).toEqual(plans);
+    screen().click(all);
+    await screen().click("Confirm clear everything");
+    expect(readBackup(schema).progress).toEqual(EMPTY_PROGRESS);
+  });
+
+  it("reports when the browser keeps course progress after clearing household choices", async () => {
+    storage.removeItem.mockImplementation((key) => {
+      if (key !== COURSE_PROGRESS_KEY) bytes.delete(key);
+    });
+    screen().click(all);
+    await screen().click("Confirm clear everything");
+    expect(readBackup(schema)).toEqual(emptyBackup(schema));
+    expect(bytes.get(COURSE_PROGRESS_KEY)).toBe(courseProgress);
+    expect(screen().status).toContain("couldn’t clear course progress");
+  });
+
+  it.each([[all, "Confirm clear everything"], [mapOnly, "Confirm clear map"]])("rolls back a failed write and reports it for %s", async (open, confirm) => {
+    const before = new Map(bytes);
+    const write = storage.setItem.getMockImplementation()!;
+    storage.setItem.mockImplementationOnce(write).mockImplementationOnce(() => { throw new Error("quota"); });
+    screen().click(open);
+    await screen().click(confirm);
+    expect(bytes).toEqual(before);
+    expect(screen().status).toContain("Your previous data was kept");
+  });
+
+  it("refuses an unmarked clear on a shared browser or an unreadable sharing record", async () => {
+    const before = new Map(bytes);
+    sharing.markClearedHere.mockResolvedValueOnce("unknown").mockRejectedValueOnce(new Error("unreadable"));
+    for (const [open, confirm] of [[all, "Confirm clear everything"], [mapOnly, "Confirm clear map"]]) {
+      screen().click(open);
+      await screen().click(confirm);
+      expect(bytes).toEqual(before);
+      expect(screen().status).toContain("Nothing was cleared");
+    }
+    expect(sharing.markClearedHere).toHaveBeenCalledTimes(2);
+    expect(storage.setItem).not.toHaveBeenCalled();
+    expect(storage.removeItem).not.toHaveBeenCalled();
+  });
+
+  it.each(["shared", "unknown"])("refuses to replace saved choices when sharing is %s", async (state) => {
+    const before = new Map(bytes);
+    sharing.sharingState.mockResolvedValueOnce(state);
+    await screen().restore(new File([JSON.stringify(emptyBackup(schema))], "empty.json"));
+    await screen().click("Replace saved choices");
+    expect(screen().status).toContain(state === "shared" ? "Stop sharing" : "nothing was replaced");
+    expect(bytes).toEqual(before);
+    expect(storage.setItem).not.toHaveBeenCalled();
+    expect(storage.removeItem).not.toHaveBeenCalled();
+  });
+
+  it("leaves the record alone while sharing starts or the pause cannot be recorded", async () => {
+    const before = new Map(bytes);
+    sharing.sharingHint.mockReturnValueOnce({ state: "starting" });
+    sharing.markClearedHere.mockResolvedValueOnce("unknown").mockRejectedValueOnce(new Error("blocked"));
+    for (let i = 0; i < 3; i++) {
+      screen().click(all);
+      await screen().click("Confirm clear everything");
+      expect(screen().status).toContain("Nothing was cleared");
+    }
+    expect(sharing.markClearedHere).toHaveBeenCalledTimes(2);
+    expect(bytes).toEqual(before);
+    expect(storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it("reports a sharing pause even when the clear rolls back", async () => {
+    const before = new Map(bytes);
+    sharing.markClearedHere.mockResolvedValueOnce("marked");
+    storage.removeItem.mockImplementationOnce(() => { throw new Error("blocked"); });
+    screen().click(all);
+    await screen().click("Confirm clear everything");
+    expect(bytes).toEqual(before);
+    expect(screen().status).toContain("Your previous data was kept");
+    expect(screen().status).toContain("Sharing is paused");
+    expect(screen().status).toContain("Stop sharing");
+  });
+
+  it.each([[all, "Confirm clear everything"], [mapOnly, "Confirm clear map"]])("marks the sharing pause before writing for %s when supported", async (open, confirm) => {
+    sharing.markClearedHere.mockResolvedValueOnce("marked");
+    screen().click(open);
+    await screen().click(confirm);
+    expect(sharing.markClearedHere.mock.invocationCallOrder[0]).toBeLessThan(storage.setItem.mock.invocationCallOrder[0]);
+    expect(screen().status).toContain("Sharing is paused");
+  });
+});

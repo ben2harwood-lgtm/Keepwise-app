@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "../../../components/SiteHeader";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ session: 
   if (!found) return {};
   return {
     title: `${found.meta.title}: session ${found.meta.number} of ${COURSE_TITLE}`,
-    description: `Session ${found.meta.number} of 10 of ${COURSE_TITLE}, a family course for ages 8 to 18 with an adult. The routine: ${found.content.routine}`,
+    description: `Session ${found.meta.number} of 10 of ${COURSE_TITLE}, a family course for ages 8 to 18 with an adult. Choose what to do, then talk it through together.`,
   };
 }
 
@@ -42,10 +43,10 @@ export default async function CourseSessionPage({ params }: { params: Promise<{ 
         <section className={styles.hero}>
           <div className="narrow">
             <p className={styles.kicker}>
-              <a href="/course">{COURSE_TITLE}</a> · session {meta.number} of 10
+              <Link href="/course" prefetch={false}>{COURSE_TITLE}</Link> · session {meta.number} of 10
             </p>
             <h1 className={styles.title}>{meta.title}</h1>
-            <p className={styles.lede}>The routine your family keeps: {content.routine}</p>
+            <p className={styles.lede}>Let the youngest player choose first. Give them time to decide before you talk it through together.</p>
             <ul className={styles.meta} aria-label="About this session">
               <li>Ages 8 to 18, with an adult</li>
               <li>This exercise doesn&apos;t save or send your answers</li>

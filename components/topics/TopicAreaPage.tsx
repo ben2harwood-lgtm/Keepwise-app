@@ -1,6 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
+import { Tag } from "../marketing/Sections";
+import { showStatus } from "../marketing/product";
 import { SiteFooter } from "../SiteFooter";
 import type { TopicArea } from "../../lib/topics/areas";
 import { servedPath } from "../../lib/release";
@@ -12,14 +14,25 @@ import styles from "./TopicAreaPage.module.css";
  * Shows the area's public wording only: never a member guide body from content/**. Anything not built yet
  * carries a "Planned" tag.
  */
-export function PlannedTag() {
-  return <span className={styles.planned}>Planned</span>;
+export function CatalogueNote({ memberPath, label }: { memberPath?: string; label: string }) {
+  return (
+    <>
+      {showStatus() && (
+        <span className={styles.planned}>{servedPath(memberPath) ? "With membership" : "Planned"}</span>
+      )}{" "}
+      <span>{label}</span>
+    </>
+  );
 }
 
 export function TopicAreaPage({ area }: { area: TopicArea }) {
   const urgent = area.slug === "when-something-happens";
-  const guides = guidesForArea(area.slug);
+  const guides = guidesForArea(area.slug).filter((guide) => servedPath(`/guides/${guide.slug}`));
   const free = area.free?.filter((page) => servedPath(page.href));
+  const planned = showStatus() ? [
+    ...(area.free ?? []).filter((page) => !servedPath(page.href)).map((page) => page.label),
+    ...(area.planned ?? []),
+  ] : [];
   return (
     <>
       <SiteHeader descriptor={area.name} />
@@ -68,7 +81,7 @@ export function TopicAreaPage({ area }: { area: TopicArea }) {
               <ul className={styles.cards}>
                 {guides.map((g) => (
                   <li key={g.slug} className={styles.card}>
-                    <Link className={styles.cardLink} href={`/guides/${g.slug}`}>{g.title}</Link>
+                    <Link className={styles.cardLink} href={`/guides/${g.slug}`}>{g.title}<Tag f={{ status: "now" }} /></Link>
                   </li>
                 ))}
               </ul>
@@ -77,11 +90,11 @@ export function TopicAreaPage({ area }: { area: TopicArea }) {
 
           {free && free.length > 0 && (
             <section aria-labelledby="free-title">
-              <h2 id="free-title" className={styles.h2}>Free now, no account</h2>
+              <h2 id="free-title" className={styles.h2}>Free tools and activities</h2>
               <ul className={styles.cards}>
                 {free.map((f) => (
                   <li key={f.href} className={styles.card}>
-                    <Link className={styles.cardLink} href={f.href}>{f.label}</Link>
+                    <Link className={styles.cardLink} href={f.href}>{f.label}<Tag f={{ status: "now" }} /></Link>
                     <span className={styles.cardNote}>{f.note}</span>
                   </li>
                 ))}
@@ -89,14 +102,15 @@ export function TopicAreaPage({ area }: { area: TopicArea }) {
             </section>
           )}
 
-          {area.planned && area.planned.length > 0 && (
-            <section aria-labelledby="planned-title">
-              <h2 id="planned-title" className={styles.h2}>Coming next</h2>
+          {(area.member || planned.length > 0) && (
+            <section aria-labelledby="more-title">
+              <h2 id="more-title" className={styles.h2}>More in this area</h2>
               <ul className={styles.plannedList}>
-                {area.planned.map((p) => (
-                  <li key={p}>
-                    <PlannedTag /> <span>{p}</span>
-                  </li>
+                {area.member && (
+                  <li><CatalogueNote memberPath={area.member.href} label={area.member.label} /></li>
+                )}
+                {planned.map((label) => (
+                  <li key={label}><CatalogueNote label={label} /></li>
                 ))}
               </ul>
             </section>

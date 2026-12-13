@@ -12,6 +12,7 @@ PR touches. On a push to `ultimate`, or run by hand, it checks every public rout
 | Typecheck, tests, content lint | Green (existing `CI` workflow) | `ci.yml` |
 | Glossary lint, design lint `--strict`, claims register | Green; no raw colours outside the tokens | `gate.yml` job 1 |
 | Claims lint | No "safe/safer", "protected", "guarantee", "detects deepfakes/scams", "AI-proof", no fake urgency, and every percentage, £m/£bn figure, "1 in 4", "3 times more" or "better than" on a public page sits in a register claim that lists that file | `claims-lint.mjs` |
+| Rendered claims | Visible registered wording has Ben's approval. Each statistic falls within approved wording on a listed page. | `rendered-claims.mjs` |
 | Privacy guard | Every network call, cookie, local/session storage key, IndexedDB/Cache name, analytics event and analytics field is on `privacy-allow.json` | `privacy-guard.mjs` |
 | Axe | 0 serious or critical issues at 375px and 1280px, light and dark | `browser.mjs` |
 | Lighthouse, mobile | Performance 95+, Accessibility 100, Best Practices 100, SEO 100 | `browser.mjs` |
@@ -30,6 +31,12 @@ Thresholds live in `config.json`. Raising one is Tier 1. Lowering one, or adding
   build is checked in the same run. Old problems are listed as notes so the page's owner can see them.
 - The claims lint fails on problems in files the PR changed. Older problems elsewhere are listed, and they block the
   next PR that edits that file. Touch a page, bring it to the bar.
+- When the browser job runs, rendered claims checks every signed-out launch page, including every generated slug
+  in the production build. It uses the ordinary launch list even when CI serves drafts. It checks visible body
+  text after loading, without clicking. For `/plan` it supplies fictional answers in a fresh browser context and
+  waits for the plan. Pending and withdrawn wording fails anywhere, including shared components.
+  Each numeric match from the claims lint must occur inside an approved claim on one of its `surfaces`. The
+  script also checks common forbidden product promises. Reviewers still need to judge new wording and paraphrases.
 - A change to the gate itself (`gateSelfCheck` in `config.json`) touches no page, so it checks the front page and a few
   member pages instead, no worse than base. That proves the gate, member sign-in included, still runs.
 - Dynamic routes need a sample URL in `config.json` (`dynamicSamples`); the gate fails until one is added.
@@ -69,6 +76,7 @@ node scripts/gate/routes.mjs --base origin/ultimate
 mkdir -p /tmp/keepwise-gate-tools && cp scripts/gate/tools/package*.json /tmp/keepwise-gate-tools/
 npm ci --prefix /tmp/keepwise-gate-tools
 LAUNCH_ALL=1 npm run build && LAUNCH_ALL=1 npx next start -p 3100 &
+CHROME_PATH=/path/to/chrome node scripts/gate/rendered-claims.mjs --url http://localhost:3100
 CHROME_PATH=/path/to/chrome node scripts/gate/browser.mjs --url http://localhost:3100 --routes /,/pricing
 ```
 
