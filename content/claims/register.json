@@ -234,8 +234,10 @@
       "evidence": "app/guides/page.tsx links to the child-readable notice. The family course remains off the ordinary launch list in lib/launch.ts.",
       "scope": "R0 family use of the public guides.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "The audience or availability of the free guides changes."
+      "status": "approved",
+      "withdrawWhen": "The audience or availability of the free guides changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-014",
@@ -250,8 +252,10 @@
       "evidence": "Household permission in section 11 of docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md, extended to free materials for Ben to approve.",
       "scope": "Household use of free materials.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Use or redistribution terms change."
+      "status": "approved",
+      "withdrawWhen": "Use or redistribution terms change.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-015",
@@ -314,8 +318,10 @@
       "evidence": "lib/first-phone/browser.ts keeps new answers in memory until the plan checkbox is selected. See tests/first-phone-consent.test.tsx.",
       "scope": "First-phone questions, file imports and plans across releases.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Answers or plans are sent to a server or clearing changes."
+      "status": "approved",
+      "withdrawWhen": "Answers or plans are sent to a server or clearing changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-019",
@@ -442,8 +448,10 @@
       "evidence": "app/auth/request/route.ts and lib/legal.ts.",
       "scope": "Account release without sales.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Sign-in eligibility or method changes."
+      "status": "approved",
+      "withdrawWhen": "Sign-in eligibility or method changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-027",
@@ -458,8 +466,10 @@
       "evidence": "lib/legal.ts checks the launch list, Stripe, the checkout window and the sender. See tests/launch-legal.test.tsx.",
       "scope": "Proposed membership when checkout or notice delivery is unavailable.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Membership availability changes."
+      "status": "approved",
+      "withdrawWhen": "Membership availability changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-028",
@@ -506,8 +516,10 @@
       "evidence": "lib/first-phone/browser.ts and components/FirstPhonePlan.tsx.",
       "scope": "First-phone plan.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "The storage choice changes."
+      "status": "approved",
+      "withdrawWhen": "The storage choice changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-031",
@@ -522,8 +534,10 @@
       "evidence": "lib/first-phone/browser.ts uses the existing answers key after opt-in.",
       "scope": "Optional persistence of first-phone answers.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Saving stops being optional."
+      "status": "approved",
+      "withdrawWhen": "Saving stops being optional.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-032",
@@ -538,8 +552,10 @@
       "evidence": "tests/first-phone-consent.test.tsx covers the unchecked control, memory and withdrawal.",
       "scope": "First-phone plan and imported answers.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Persistence, visibility or clearing changes."
+      "status": "approved",
+      "withdrawWhen": "Persistence, visibility or clearing changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-033",
@@ -570,8 +586,10 @@
       "evidence": "ICO right to object guidance, UK GDPR Article 21. Ben to confirm.",
       "scope": "Legitimate-interest processing.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Legal basis or rights change."
+      "status": "approved",
+      "withdrawWhen": "Legal basis or rights change.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-035",
@@ -586,8 +604,10 @@
       "evidence": "ICO right to data portability guidance, UK GDPR Article 20. Ben to confirm.",
       "scope": "Requests by individuals.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Legal basis or rights change."
+      "status": "approved",
+      "withdrawWhen": "Legal basis or rights change.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-036",
@@ -602,8 +622,10 @@
       "evidence": "lib/legal.ts requires matching Cloudflare evidence and a checked retention period.",
       "scope": "Unconfirmed hosting arrangements.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Verification requirements change."
+      "status": "approved",
+      "withdrawWhen": "Verification requirements change.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-037",
@@ -666,8 +688,10 @@
       "evidence": "lib/auth/complete.ts issues the retry cookie with a 3600 second lifetime.",
       "scope": "Pending deletion only.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Cookie purpose or duration changes."
+      "status": "approved",
+      "withdrawWhen": "Cookie purpose or duration changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-041",
@@ -682,8 +706,10 @@
       "evidence": "Proposed account basis in docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md. Ben to confirm.",
       "scope": "Account processing.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Account purposes or basis change."
+      "status": "approved",
+      "withdrawWhen": "Account purposes or basis change.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-042",
