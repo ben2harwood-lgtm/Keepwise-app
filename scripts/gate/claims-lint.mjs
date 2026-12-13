@@ -52,7 +52,7 @@ export const FIGURES = [
   { label: "comparison", re: /\b(?:better|faster|cheaper|smarter|easier|stronger|more\s+accurate)\s+than\b/gi },
 ];
 
-const NEGATION = /\b(?:no|not|never|without|cannot|can't|won't|don't|doesn't|isn't|aren't|nor|none|nothing|neither)\b|n't\b|n’t\b/i;
+export const NEGATION = /\b(?:no|not|never|without|cannot|can't|won't|don't|doesn't|isn't|aren't|nor|none|nothing|neither)\b|n't\b|n’t\b/i;
 
 function walk(dir, out) {
   const abs = join(ROOT, dir);

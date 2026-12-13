@@ -4,7 +4,7 @@ import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { brand } from "../../lib/brand";
-import { legal, legalReady, noticeDetails, syncLive } from "../../lib/legal";
+import { legal, legalReady, noticeDetails, sharingOn, syncLive } from "../../lib/legal";
 import { firstRenewalDate } from "../../lib/checkout";
 import { YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { gbp, pricing } from "../../lib/pricing";
@@ -14,20 +14,20 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Terms, in plain English" };
 
 export default function TermsPage() {
-  const { membership, identity, email } = noticeDetails();
+  const { accounts, membershipProposed, membership, identity, email } = noticeDetails();
   return (
     <>
       <SiteHeader descriptor="Terms" />
       <main>
         <section className="section">
           <div className="container legal-content">
-            {!legalReady() && <p role="status">Draft. These terms are not yet in force.{membership && " Contact details are still to be confirmed."}</p>}
+            {!legalReady() && <p role="status">Draft. These terms are not yet in force.{accounts && " Contact details are still to be confirmed."}</p>}
             <h1 className="page-title">Terms, in plain English</h1>
             {(identity || email) && <section>
               <h2>{membership && "1. "}Who we are.</h2>
               <p>{identity && `${brand.name} is provided by ${identity}.`}{email && ` Contact: ${email}.`}</p>
             </section>}
-            {membership ? <MembershipTerms identity={identity} email={email} /> : <FreeTerms />}
+            {membership ? <MembershipTerms identity={identity} email={email} /> : <FreeTerms accounts={accounts} membershipProposed={membershipProposed} />}
           </div>
         </section>
       </main>
@@ -36,12 +36,16 @@ export default function TermsPage() {
   );
 }
 
-function FreeTerms() {
+function FreeTerms({ accounts, membershipProposed }: { accounts: boolean; membershipProposed: boolean }) {
   return (
     <>
       <section>
         <h2>Using the free site</h2>
-        <p>You can use the guides, checklists and family tools for free. There is no sign-in and we take no payments.</p>
+        {accounts
+          ? <p>Parents and carers aged 18 or over can sign in with an emailed code. Keep your sign-in private.</p>
+          : <p>You can use the guides, checklists and family tools for free. There is no sign-in and we take no payments.</p>}
+        {membershipProposed && <p>Checkout is closed. We plan to offer membership, but you cannot buy it here yet.</p>}
+        {accounts && <DeviceTerms />}
         <p>Parents and carers can use the guides with children. Talk through the steps together before changing a device setting.</p>
       </section>
       <section>
@@ -55,6 +59,10 @@ function FreeTerms() {
       </section>
     </>
   );
+}
+
+function DeviceTerms() {
+  return <p>You can choose to keep your first-phone answers for later. Your answers, plan and progress are held in your browser on the device you used, not on our servers{syncLive() ? ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on" : ""}. {syncLive() ? "Otherwise they" : "They"} do not move to your other devices and we cannot recover them. If you clear your browser&apos;s data they are gone, so print or download your plan if you want to keep it.</p>;
 }
 
 function MembershipTerms({ identity, email }: { identity: string; email: string | null }) {
@@ -86,11 +94,12 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       </section>
       <section>
         <h2>7. Your account.</h2>
+        <p>{sharingOn() ? "While sharing is on, approved adults in your household can use the library with their own sign-ins while the membership lasts." : "Only the paying adult gets library access through this membership. Other adults need their own access to use the library separately."}</p>
         <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household&apos;s use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase, before each renewal (with the date, the price and how to cancel), after each renewal payment (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can&apos;t be turned off while it renews. Any other email, such as a check-in reminder, comes only if you ask for it. We send no marketing emails.</p>
       </section>
       <section>
         <h2>8. Your answers and progress.</h2>
-        <p>The answers you give, your plan and your progress in the library are kept in your browser on the device you used, not on our servers{syncLive() ? ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on" : ""}. {syncLive() ? "Otherwise they" : "They"} do not move to your other devices and we cannot recover them. If you clear your browser&apos;s data they are gone, so print or download your plan if you want to keep it.</p>
+        <DeviceTerms />
       </section>
       <section>
         <h2>9. What {brand.name} is not.</h2>

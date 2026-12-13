@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import TermsPage from "../../app/terms/page";
+import { configureTestSales } from "../setup/legal-sales";
 import EmailsPage from "../../app/library/emails/page";
 import { renewalSummary } from "../../lib/billing/fulfilment";
 import { foundingFirstRenewal, ukDate } from "../../lib/billing/subscription";
@@ -19,7 +19,12 @@ const { earlyDays, lateDays, monthlyGapDays } = DEFAULT_WINDOWS;
 const timing = `about ${earlyDays} days and again about ${lateDays} days before`;
 const runbook = readFileSync("docs/launch/SUBSCRIPTIONS.md", "utf8");
 const notices = readFileSync("docs/notices/NOTICES.md", "utf8");
+vi.resetModules();
+configureTestSales();
+const { default: TermsPage } = await import("../../app/terms/page");
 const terms = renderToStaticMarkup(TermsPage()).split("5. How long it lasts and renewal.")[1].split("</section>")[0];
+
+vi.unstubAllEnvs();
 
 describe("one yearly renewal schedule", () => {
   it("matches the job on both checkout pages, the offer, terms section 5 and email choices", async () => {

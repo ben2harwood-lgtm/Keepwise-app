@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getCourses, getTools, getConversations, getMemberSchema } from "../lib/member/content";
 import { MEMBER_KEY, emptyBackup, parseMember, parseBackupFile, parseBackup, parsePhoneProgress, toolDefaults, validField } from "../lib/member/state";
+import { readAnswers, setAnswers } from "../lib/first-phone/browser";
 import { STORAGE_KEY } from "../lib/first-phone/choices";
 import { PROGRESS_KEY } from "../lib/first-phone/progress";
 import { readBackup, restoreBackup } from "../lib/member/browser";
@@ -96,6 +97,13 @@ describe("actual existing storage contracts", () => {
     storage.setItem.mockImplementationOnce(originalSet).mockImplementationOnce(() => { throw new Error("quota"); });
     expect(() => restoreBackup(emptyBackup(), schema)).toThrow("quota");
     expect(store).toEqual(before);
+  });
+  it("removes temporary first-phone answers on household clear or replacement", () => {
+    setAnswers(filled().choices);
+    expect(readAnswers()).toEqual(filled().choices);
+    expect(readBackup(schema).choices).toBeNull();
+    restoreBackup(emptyBackup(), schema);
+    expect(readAnswers()).toBeNull();
   });
   it("clears the same shared choices rather than saving a second plan", () => {
     restoreBackup(filled(), schema); restoreBackup(emptyBackup(), schema);

@@ -29,7 +29,8 @@ export function RecheckReminder({ title, path }: { title: string; path: string }
       <select id={`${id}-m`} value={months} onChange={(e) => setMonths(Number(e.target.value) as RecheckMonths)}>
         {RECHECK_MONTHS.map((m) => <option key={m} value={m}>{m === 12 ? "a year" : `${m} months`}</option>)}
       </select></p>
-    <button type="button" className="button button-secondary" onClick={download}>Add to my calendar</button>
+    <p id={`${id}-warning`}>Anyone who can see a shared calendar could see the guide title and link. Choose a private calendar if you want to keep the topic private.</p>
+    <button type="button" aria-describedby={`${id}-warning`} className="button button-secondary" onClick={download}>Add to my calendar</button>
     <p role="status" aria-live="polite">{note}</p>
     <p>No email or account needed. KeepWise doesn’t see or keep this reminder.</p>
   </section>;

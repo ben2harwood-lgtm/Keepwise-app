@@ -1,0 +1,96 @@
+import React, { useState } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, expect, it, vi } from "vitest";
+import { FirstPhoneQuestions } from "../components/FirstPhoneQuestions";
+import { FirstPhonePlan, FirstPhonePlanView } from "../components/FirstPhonePlan";
+import { assemblePlan } from "../lib/first-phone/assemble";
+import { STORAGE_KEY, type FirstPhoneChoices } from "../lib/first-phone/choices";
+import { publicFacts } from "../lib/first-phone/plan";
+import { BrowserPrivacy } from "../app/account/BrowserPrivacy";
+import { readAnswers, setAnswers } from "../lib/first-phone/browser";
+import { RecheckReminder } from "../components/notices/RecheckReminder";
+
+const push = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+vi.mock("react", async original => ({
+  ...await original<typeof import("react")>(),
+  useReducer: (_: unknown, initial: unknown) => [initial, vi.fn()],
+  useState: vi.fn((initial: unknown) => [initial, vi.fn()]),
+  useRef: (current: unknown) => ({ current }),
+  useEffect: () => {},
+}));
+afterEach(() => { vi.unstubAllGlobals(); vi.clearAllMocks(); });
+const choices: FirstPhoneChoices = { ageBand: "11-12", childPhone: "iphone", parentPhone: "android", apps: [] };
+
+it("makes a plan without writing answers across visits", () => {
+  const localStorage = { setItem: vi.fn(), removeItem: vi.fn(), getItem: () => null };
+  vi.stubGlobal("window", { localStorage, location: { assign: vi.fn() } });
+  FirstPhoneQuestions().props.onFinish(choices);
+  expect(localStorage.setItem).not.toHaveBeenCalled();
+  expect(push).toHaveBeenCalledWith("/plan");
+});
+
+it("offers an unchecked, shared-browser warning before keeping a plan", () => {
+  const plan = assemblePlan(publicFacts, { ...choices, apps: [] });
+  const html = renderToStaticMarkup(<FirstPhonePlanView plan={plan} isMember={false} onKeep={vi.fn()} />);
+  expect(html).toContain("Keep my answers on this device");
+  expect(html).toContain("Anyone using this browser");
+  expect(html).toContain('type="checkbox"');
+  expect(html).not.toContain('checked=""');
+});
+
+it("warns before the calendar download about the title and link", () => {
+  const html = renderToStaticMarkup(<RecheckReminder title="Guide" path="/guides/test" />);
+  expect(html.split("Add to my calendar")[0]).toMatch(/shared calendar.*guide title and link/i);
+});
+
+function browser() {
+  const data = new Map<string, string>();
+  vi.stubGlobal("window", { localStorage: {
+    getItem: (key: string) => data.get(key) ?? null,
+    setItem: (key: string, value: string) => data.set(key, value),
+    removeItem: (key: string) => data.delete(key),
+  } });
+  return data;
+}
+
+it("resets persistence when loading a file and clears temporary answers from the account", async () => {
+  const data = browser();
+  const plan = assemblePlan(publicFacts, choices);
+  vi.mocked(useState).mockReturnValueOnce([plan, vi.fn()]);
+  const [view, input] = FirstPhonePlan({ facts: publicFacts, isMember: false }).props.children;
+  view.props.onKeep(true);
+  expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual(choices);
+  const replacement = { ...choices, childPhone: "android" };
+  const file = new File([JSON.stringify(replacement)], "answers.json");
+  input.props.onChange({ target: { files: [file] } });
+  await vi.waitFor(() => expect(readAnswers()).toEqual(replacement));
+  expect(data.size).toBe(0);
+  BrowserPrivacy().props.children.find((child: React.ReactElement) => child.type === "button").props.onClick();
+  expect(readAnswers()).toBeNull();
+});
+
+it("keeps only an explicit choice, forgets it on withdrawal, and resets for replacements", async () => {
+  const data = browser();
+  const { answersKept } = await import("../lib/first-phone/browser");
+  setAnswers(choices);
+  expect(readAnswers()).toEqual(choices);
+  expect(data.size).toBe(0);
+  setAnswers(choices, true);
+  expect([...data.keys()]).toEqual([STORAGE_KEY]);
+  vi.resetModules();
+  const reopened = await import("../lib/first-phone/browser");
+  expect(reopened.readAnswers()).toEqual(choices);
+  expect(reopened.answersKept()).toBe(true);
+  reopened.setAnswers(choices, false);
+  expect(reopened.readAnswers()).toEqual(choices);
+  expect(data.size).toBe(0);
+  setAnswers(choices, true);
+  const replacement = { ...choices, ageBand: "13-14" } as const;
+  setAnswers(replacement);
+  expect(answersKept()).toBe(false);
+  expect(readAnswers()).toEqual(replacement);
+  expect(data.size).toBe(0);
+  setAnswers(null);
+  expect(readAnswers()).toBeNull();
+});

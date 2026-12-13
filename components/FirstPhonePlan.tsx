@@ -3,7 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
-import { DEVICE_ONLY_LINE } from "./FirstPhoneQuestions";
+import { answersKept, readAnswers, setAnswers } from "../lib/first-phone/browser";
+import { DEVICE_ONLY_LINE, STORAGE_PROBLEM } from "./FirstPhoneQuestions";
 import {
   assemblePlan,
   formatDay,
@@ -13,7 +14,6 @@ import {
 } from "../lib/first-phone/assemble";
 import {
   MAX_ANSWERS_FILE_CHARS,
-  STORAGE_KEY,
   parseAnswersFile,
   serialiseChoices,
   type FirstPhoneChoices,
@@ -94,6 +94,8 @@ export function FirstPhonePlanView({
   onDownload,
   onLoad,
   onClear,
+  kept = false,
+  onKeep,
 }: {
   plan: Plan<PublicStep>;
   isMember: boolean;
@@ -105,6 +107,8 @@ export function FirstPhonePlanView({
   onDownload?: () => void;
   onLoad?: () => void;
   onClear?: () => void;
+  kept?: boolean;
+  onKeep?: (keep: boolean) => void;
 }) {
   const { pairing } = plan;
   const maker = plan.choices.childPhone === "iphone" ? "Apple" : "Google";
@@ -115,6 +119,11 @@ export function FirstPhonePlanView({
         {plan.summary} <Link href="/start">Change my answers</Link>
       </p>
       <p className="fine">{DEVICE_ONLY_LINE}</p>
+
+      {onKeep && <label>
+        <input type="checkbox" checked={kept} onChange={event => onKeep(event.target.checked)} /> Keep my answers on this device
+        <span className="fine"> Anyone using this browser can see saved answers until you untick this box or clear them. Otherwise they disappear when you reload or close this tab.</span>
+      </label>}
 
       <PairingNote pairing={pairing} maker={maker} />
 
@@ -255,13 +264,14 @@ function todayLocal(): string {
 export function FirstPhonePlan({ facts, isMember, notice = null, sales = true }: { facts: FactSet<PublicStep>; isMember: boolean; notice?: React.ReactNode; sales?: boolean }) {
   const [plan, setPlan] = useState<Plan<PublicStep> | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [kept, setKept] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
   // The plan is made here, on the device, from the saved answers. With none saved, go to the questions.
   useEffect(() => {
     let saved: FirstPhoneChoices | null = null;
     try {
-      saved = parseAnswersFile(window.localStorage.getItem(STORAGE_KEY));
+      saved = readAnswers();
     } catch {
       saved = null;
     }
@@ -269,6 +279,7 @@ export function FirstPhonePlan({ facts, isMember, notice = null, sales = true }:
       window.location.replace("/start");
       return;
     }
+    setKept(answersKept());
     setPlan(assemblePlan(facts, saved, todayLocal()));
   }, [facts]);
 
@@ -292,20 +303,33 @@ export function FirstPhonePlan({ facts, isMember, notice = null, sales = true }:
       setMessage(BAD_FILE_MESSAGE);
       return;
     }
-    try {
-      window.localStorage.setItem(STORAGE_KEY, serialiseChoices(loaded));
-    } catch {
-      // The plan still shows for this visit when the browser will not keep the answers.
-    }
     setPlan(assemblePlan(facts, loaded, todayLocal()));
-    setMessage(LOADED_MESSAGE);
+    setKept(false);
+    try {
+      setAnswers(loaded);
+      setMessage(LOADED_MESSAGE);
+    } catch {
+      setMessage(STORAGE_PROBLEM);
+    }
+  }
+
+  function keepAnswers(keep: boolean) {
+    if (!plan) return;
+    try {
+      setAnswers(plan.choices, keep);
+      setKept(keep);
+      setMessage(null);
+    } catch {
+      setMessage(STORAGE_PROBLEM);
+    }
   }
 
   function clear() {
     try {
-      window.localStorage.removeItem(STORAGE_KEY);
+      setAnswers(null);
     } catch {
-      // Nothing was kept, so there is nothing to clear.
+      setMessage(STORAGE_PROBLEM);
+      return;
     }
     window.location.assign("/start");
   }
@@ -330,6 +354,8 @@ export function FirstPhonePlan({ facts, isMember, notice = null, sales = true }:
         onDownload={download}
         onLoad={() => fileInput.current?.click()}
         onClear={clear}
+        kept={kept}
+        onKeep={keepAnswers}
       />
       <input
         ref={fileInput}

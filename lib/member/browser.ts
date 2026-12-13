@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { forgetTemporaryAnswers } from "../first-phone/browser";
 import { STORAGE_KEY, parseAnswersFile } from "../first-phone/choices";
 import { PROGRESS_KEY } from "../first-phone/progress";
 import type { MemberSchema } from "./types";
@@ -79,6 +80,7 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema): void 
     [STORAGE_KEY, parsed.choices ? JSON.stringify(parsed.choices) : null],
     [PROGRESS_KEY, JSON.stringify(parsed.progress)],
   ]);
+  forgetTemporaryAnswers();
   announce();
 }
 export function updateMember(schema: MemberSchema, change: (current: MemberState) => MemberState): MemberState {

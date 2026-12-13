@@ -1,30 +1,43 @@
 import { brand } from "./brand";
 import { isPreviewSite } from "./preview";
 import { servedPath } from "./release";
-import { verificationComplete } from "./privacy-verification";
+import { validEmail } from "./auth/policy";
+import { stripeConfig } from "./billing/fulfilment";
+import { checkoutOpenNow, liveCheckoutAllowed } from "./checkout";
+import { senderSettings } from "./notices/provider";
+import { PRIVACY_VERIFICATION, VERIFIED_HOST, verificationComplete } from "./privacy-verification";
 import { syncLive as sharingLive, syncDisclosed } from "./sync/switch";
 
 const detail = (value: string | undefined) => value?.trim() || "to be confirmed";
+function supportAddress(value?: string) {
+  const address = value?.trim();
+  return validEmail(address) && !/@example\.com$/i.test(address) ? address : undefined;
+}
 export const legal = {
   name: detail(process.env.NEXT_PUBLIC_LEGAL_NAME),
   address: detail(process.env.NEXT_PUBLIC_LEGAL_ADDRESS),
   icoNumber: detail(process.env.NEXT_PUBLIC_ICO_NUMBER),
   vatLine: process.env.NEXT_PUBLIC_VAT_LINE?.trim() || "",
-  supportEmail: detail(brand.supportEmail.trim() === "hello@example.com" ? undefined : brand.supportEmail),
+  supportEmail: detail(supportAddress(brand.supportEmail)),
   // Ben chose Cloudflare (wrangler.jsonc); the setting stays as an override.
-  hostingProvider: process.env.NEXT_PUBLIC_HOSTING_PROVIDER?.trim() || "Cloudflare",
+  hostingProvider: process.env.NEXT_PUBLIC_HOSTING_PROVIDER?.trim() || VERIFIED_HOST,
   dataProvider: process.env.NEXT_PUBLIC_DATA_PROVIDER?.trim() || "our database and sign-in provider",
   emailSender: process.env.NEXT_PUBLIC_EMAIL_SENDER?.trim() || "our email sender",
 };
 
 /** Follow the same release and launch lists as navigation. Preview has no sign-in or payments. */
 export function noticeDetails() {
-  // This server-side contact override is for the notices only. It cannot open checkout.
-  const support = process.env.SUPPORT_EMAIL?.trim() || legal.supportEmail;
+  const accounts = !isPreviewSite() && !!servedPath("/account");
+  const membershipProposed = accounts && !!servedPath("/checkout/system");
+  // stripeConfig checks the system price too. The local billing adapter and file outbox never open sales.
+  const billing = membershipProposed && canSell() ? stripeConfig() : null;
   return {
     identity: [legal.name, legal.address].filter(value => value !== "to be confirmed").join(", "),
-    email: support === "to be confirmed" || support === "hello@example.com" ? null : support,
-    membership: !isPreviewSite() && !!servedPath("/account") && !!servedPath("/checkout/system"),
+    // This server-side override cannot open checkout.
+    email: supportAddress(process.env.SUPPORT_EMAIL) ?? supportAddress(legal.supportEmail) ?? null,
+    accounts,
+    membershipProposed,
+    membership: !!billing && liveCheckoutAllowed(billing.mode) && checkoutOpenNow() && senderSettings()?.kind === "resend",
     course: !!servedPath("/course"),
   };
 }
@@ -34,7 +47,7 @@ export function noticeDetails() {
  * until every provider check is recorded in lib/privacy-verification.ts (a reviewed PR; there is no setting).
  */
 export function privacyChecked(): boolean {
-  return verificationComplete();
+  return legal.hostingProvider === VERIFIED_HOST && verificationComplete(PRIVACY_VERIFICATION);
 }
 
 /** The privacy notice leaves Draft only with seller details, the ICO registration and every provider check recorded. */

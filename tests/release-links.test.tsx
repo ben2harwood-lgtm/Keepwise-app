@@ -15,6 +15,11 @@ import { MemberFrame } from "../lib/member/ui";
 import LibraryLayout from "../app/library/layout";
 import { Mdx } from "../components/Mdx";
 
+// Static rendering has no mounted App Router. Keep real redirects and fail on navigation during render.
+vi.mock("next/navigation", async original => ({
+  ...await original<typeof import("next/navigation")>(),
+  useRouter: () => ({ push: () => { throw new Error("Unexpected navigation while rendering"); } }),
+}));
 vi.mock("../lib/auth/session", () => ({
   authConfigured: () => false,
   getAdultSession: async () => ({ status: "authenticated", user: { id: "adult", email: "adult@example.invalid", hasPaidPurchase: true } }),
