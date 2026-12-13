@@ -18,7 +18,8 @@ export type MembershipState = { message: string } & (
   | { kind: "active" | "expired"; source: "covered"; control: null }
   | { kind: "cancelling"; source: "automatic"; control: typeof resume }
   | { kind: "past_due"; source: "automatic"; control: Control }
-  | { kind: "ended" | "expired"; source: "automatic"; control: null }
+  | { kind: "ended"; source: "automatic"; control: null }
+  | { kind: "expired"; source: "automatic"; control: Control | null }
   | { kind: "refunded"; source: "automatic" | "manual"; control: null }
 );
 
@@ -79,8 +80,13 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   const control = sub.cancelAtPeriodEnd ? resume : cancel;
   if (sub.status === "past_due") return { kind: "past_due", source: "automatic", control, message: membershipMessages.past_due };
   if (!accessOpen(sub.currentPeriodEnd, now) || !accessOpen(end, now) ||
-      (sub.payments.length && !sub.payments.some(p => accessOpen(p.periodEnd, now)))) return {
-    kind: "expired", source: "automatic", control: null, message: ended };
+      (sub.payments.length && !sub.payments.some(p => accessOpen(p.periodEnd, now)))) {
+    // A delayed renewal payment can leave a live subscription with an expired access window: the adult must still
+    // be able to stop future charges, so billing controls follow the subscription's status, not the access window.
+    const live = sub.status === "active" || sub.status === "trialing";
+    return { kind: "expired", source: "automatic", control: live ? control : null,
+      message: live ? `${ended} If a renewal payment is still on its way, you can cancel renewal to stop any further payment.` : ended };
+  }
   const future = Date.parse(sub.accessStarts) > now;
   if (!adult.hasPaidPurchase || future || sub.status === "incomplete") return {
     kind: "waiting", source: "automatic", control: sub.status === "incomplete" ? null : control,

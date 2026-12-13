@@ -146,6 +146,16 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(await account()).toContain('data-membership-state="active"');
   });
 
+  it("keeps the cancel control when access has expired but the subscription is still live (delayed renewal payment)", () => {
+    const adult = { ...member, accessEndsAt: new Date(now).toISOString(), isCurrent: false };
+    const live = sub({ currentPeriodEnd: new Date(now).toISOString() });
+    expect(membershipState(adult, live)).toMatchObject({ kind: "expired", source: "automatic", control: { value: "cancel" } });
+    expect(membershipState(adult, sub({ currentPeriodEnd: new Date(now).toISOString(), cancelAtPeriodEnd: true })))
+      .toMatchObject({ kind: "expired", control: { value: "resume" } });
+    expect(membershipState(adult, sub({ status: "canceled", currentPeriodEnd: new Date(now).toISOString() })))
+      .toMatchObject({ kind: "ended", control: null });
+  });
+
   it.each([
     ["past_due", { status: "past_due", cancelAtPeriodEnd: true }],
     ["ended", { status: "canceled", endedAt: new Date(now).toISOString() }],
