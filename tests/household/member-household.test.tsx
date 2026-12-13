@@ -2,10 +2,12 @@ import React, { type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemberHousehold } from "../../components/MemberHousehold";
+import { MemberChanges } from "../../components/MemberChanges";
+import { setAnswers } from "../../lib/first-phone/browser";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { ACADEMY_SLICE, ACTIVITY_KEYS } from "../../lib/academy/progress";
 import { COURSE_PROGRESS_KEY } from "../../lib/course/progress";
-import { STORAGE_KEY } from "../../lib/first-phone/choices";
+import { STORAGE_KEY, type FirstPhoneChoices } from "../../lib/first-phone/choices";
 import { apps, pairings, steps } from "../../lib/first-phone/facts";
 import { EMPTY_PROGRESS, PROGRESS_KEY, setTick, withProgress } from "../../lib/first-phone/progress";
 import { markDone, startMap, updatePerson } from "../../lib/household/state";
@@ -64,6 +66,7 @@ function screen() {
   }
   visit(tree);
   return {
+    tree,
     dialog: renderToStaticMarkup(nodes.find(node => node.type === "dialog")!),
     status: nodes.find(node => node.props["aria-live"] === "polite")!.props.children,
     click(label: string) {
@@ -118,6 +121,41 @@ afterEach(() => {
     if (method !== storage.setItem) keys.push(COURSE_PROGRESS_KEY);
     for (const [key] of method.mock.calls) expect(keys).toContain(key);
   }
+});
+
+describe("first-phone answers kept for this visit only", () => {
+  const answers: FirstPhoneChoices = { ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: ["roblox"] };
+  beforeEach(() => {
+    setAnswers(answers);
+    hooks.slots = [];
+    hooks.cursor = 0;
+    vi.clearAllMocks();
+  });
+
+  it("shows the plan and includes the answers in the household download without saving them", async () => {
+    screen();
+    const view = screen();
+    expect(renderToStaticMarkup(view.tree)).toContain("Your set-up and conversation steps");
+    vi.stubGlobal("document", { createElement: () => ({ click: vi.fn() }) });
+    const url = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:fixture");
+    view.click("Download household JSON");
+    const blob = url.mock.calls[0][0];
+    if (!(blob instanceof Blob)) throw new Error("Expected a JSON download");
+    expect(JSON.parse(await blob.text()).choices).toEqual(answers);
+    expect(storage.getItem).not.toHaveBeenCalledWith(STORAGE_KEY);
+    expect(bytes.has(STORAGE_KEY)).toBe(false);
+  });
+
+  it("matches source consultations against the same temporary phone and apps", () => {
+    const source = { id: "one", title: "Matched source", href: "#one", consultedOn: day, childPhone: "android", app: "roblox" };
+    const consultations = [source, { ...source, id: "two", title: "Other source", app: "youtube" }];
+    MemberChanges({ consultations });
+    hooks.cursor = 0;
+    const html = renderToStaticMarkup(MemberChanges({ consultations }));
+    expect(html).toContain("Matched source");
+    expect(html).not.toContain("Other source");
+    expect(storage.getItem).not.toHaveBeenCalledWith(STORAGE_KEY);
+  });
 });
 
 describe("household clear controls", () => {

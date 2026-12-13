@@ -1,6 +1,8 @@
 "use client";
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import { STORAGE_KEY, parseAnswersFile, type FirstPhoneChoices } from "../lib/first-phone/choices";
+import { readAnswers } from "../lib/first-phone/browser";
+import type { FirstPhoneChoices } from "../lib/first-phone/choices";
 import { matchConsultations, type Consultation } from "../lib/member/matching";
 
 /** Only bounded choice filtering lives in the browser; no internal draft update stream is imported. */
@@ -9,7 +11,7 @@ export function MemberChanges({ consultations }: { consultations: Consultation[]
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const load = () => {
-      try { setChoices(parseAnswersFile(window.localStorage.getItem(STORAGE_KEY))); } catch { setChoices(null); }
+      try { setChoices(readAnswers()); } catch { setChoices(null); }
       setReady(true);
     };
     load(); window.addEventListener("storage", load);
@@ -25,6 +27,6 @@ export function MemberChanges({ consultations }: { consultations: Consultation[]
         <a href={item.href} rel="noreferrer">{item.title}</a> — source consulted <time dateTime={item.consultedOn}>{item.consultedOn}</time>.
       </li>)}</ul>}
     <p>Matching happens in this browser. Your choices are not sent to a server. Check current provider help if your screen differs; leave unconfirmed set-up steps open.</p>
-    <p><a href="/library/household">Your household overview</a> · <a href="/library/platforms">Browse all app guides</a></p>
+    <p><Link prefetch={false} href="/library/household">Your household overview</Link> · <Link prefetch={false} href="/library/platforms">Browse all app guides</Link></p>
   </>;
 }

@@ -4,7 +4,8 @@ import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
 import { sliceReaders } from "../../_shell/generated-state";
 import { householdBriefing, type DatedNotice } from "../../household-changes/changes";
-import { STORAGE_KEY, parseAnswersFile, type FirstPhoneChoices } from "../../../lib/first-phone/choices";
+import { readAnswers } from "../../../lib/first-phone/browser";
+import type { FirstPhoneChoices } from "../../../lib/first-phone/choices";
 import type { Consultation } from "../../../lib/member/matching";
 import { readSlice as readHome } from "../../household-home/state";
 import { todayLocal } from "../../../lib/first-phone/progress";
@@ -35,7 +36,7 @@ export function Maintenance({ baseSchema, notices, consultations }: {
   useEffect(() => {
     if (!matching) return;
     const load = () => {
-      try { setChoices(parseAnswersFile(window.localStorage.getItem(STORAGE_KEY))); }
+      try { setChoices(readAnswers()); }
       catch { setChoices(null); }
     };
     load();

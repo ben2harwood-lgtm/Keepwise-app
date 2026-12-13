@@ -22,6 +22,11 @@ import { claims } from "../content/claims/register.json";
 import { checkRenderedClaims } from "../scripts/gate/rendered-claims.mjs";
 import { auditPage, parsePage } from "../scripts/content/free-launch-link-audit.mjs";
 
+// Static rendering has no mounted App Router. Keep real redirects and fail on navigation during render.
+vi.mock("next/navigation", async original => ({
+  ...await original<typeof import("next/navigation")>(),
+  useRouter: () => ({ push: () => { throw new Error("Unexpected navigation while rendering"); } }),
+}));
 vi.mock("../lib/auth/session", () => ({
   authConfigured: () => false,
   getAdultSession: async () => ({ status: "authenticated", user: { id: "adult", email: "adult@example.invalid", hasPaidPurchase: true } }),
