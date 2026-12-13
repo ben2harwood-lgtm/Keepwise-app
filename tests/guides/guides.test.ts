@@ -4,9 +4,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import EmergencyPage from "../../app/emergency/page";
 import AiTopicPage from "../../app/topics/ai/page";
+import { WhyWeAdvise } from "../../components/trust/WhyWeAdvise";
 import { getGuide, getGuides, guideArea, guideForPlatform, guidesForArea } from "../../lib/guides";
 import { getPlatformEntries } from "../../lib/topics/platforms";
 import { AREAS } from "../../lib/topics/areas";
+import { getEvidenceCard } from "../../lib/trust/evidence";
 import config from "../../scripts/gate/config.json";
 
 /** Public free guides (Team 8): every guide is dated, sourced, in a real area, and links only to pages that exist. */
@@ -90,6 +92,43 @@ describe("free guides", () => {
         expect(href.startsWith("/library"), `${g.slug} → ${href}`).toBe(false);
         expect(routeExists(href), `${g.slug} → ${href}`).toBe(true);
       }
+    }
+  });
+
+  it("renders each evidence link once and points to a card that names the guide", () => {
+    const prefix = "/trust/evidence/";
+    for (const { slug } of guides) {
+      const page = `/guides/${slug}`;
+      const html = renderToStaticMarkup(WhyWeAdvise({ page }));
+      const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+      expect(new Set(links).size, page).toBe(links.length);
+      for (const href of links) {
+        expect(href.startsWith(prefix), href).toBe(true);
+        expect(getEvidenceCard(href.slice(prefix.length))?.usedIn, `${page} → ${href}`).toContain(page);
+      }
+    }
+  });
+
+  // Check specific advice independently of usedIn, so removing a link cannot make the test pass.
+  it.each([
+    ["call-back-on-a-number-you-know", "first-android", "first-iphone", "parcel-texts", "whatsapp-settings"],
+    ["check-ai-answers-another-way", "ai-and-schoolwork", "ai-chatbots", "other-ai-apps", "reddit-for-teens", "smart-speakers"],
+    ["code-word-never-replaces-the-callback", "hi-mum-texts", "growing-up-online"],
+    ["dont-trust-how-it-looks-or-sounds", "first-android", "instagram-teen-accounts", "tiktok-family-pairing", "what-a-photo-gives-away"],
+    ["limit-in-game-spending", "fortnite-settings", "game-consoles", "mac-screen-time", "minecraft-settings", "tablets"],
+    ["make-it-easy-to-tell-you", "ai-companions", "cyberbullying", "deepfake-of-your-child", "nudify-apps", "twitch-settings"],
+    ["passkeys-first-then-a-password-manager", "hacked-account-or-lost-phone"],
+    ["phones-out-of-bedrooms-at-night", "screen-time-agreement", "smartwatches"],
+    ["settings-help-talking-matters-more", "broadband-router", "chromebook", "school-devices", "windows-pc", "youtube-settings"],
+    ["stop-when-a-message-rushes-you", "growing-up-online", "steam-families"],
+    ["turn-on-automatic-updates", "broadband-router"],
+    ["turn-on-two-step-verification", "whatsapp-settings"],
+    ["use-family-tools-together", "discord-family-center", "pinterest-and-bereal", "roblox-chat-and-spending", "snapchat-family-center"],
+    ["what-they-do-matters-more-than-minutes", "screen-time-agreement", "tablets"],
+  ])("links to %s from guides giving that advice", (card, ...slugs) => {
+    for (const slug of slugs) {
+      const html = renderToStaticMarkup(WhyWeAdvise({ page: `/guides/${slug}` }));
+      expect(html, slug).toContain(`href="/trust/evidence/${card}"`);
     }
   });
 
