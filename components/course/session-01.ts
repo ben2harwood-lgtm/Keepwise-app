@@ -1,10 +1,10 @@
 /**
  * Session 1 of "AI, Fakes & What to Trust": the free sample (Team 8). Script of record:
- * docs/content/course/session-01-the-voice-and-the-ask.md (rev 2). All cases are fictional. Nothing the family chooses
+ * docs/content/course/session-01-the-voice-and-the-ask.md. All cases are fictional. Nothing the family chooses
  * is stored or sent: the player keeps its state in memory only.
  */
 
-import type { Route, Step } from "./types";
+import { hmm, no, ok, type Route, type Step } from "./types";
 
 export type { Option, Outcome, Message, Route, Step } from "./types";
 
@@ -31,6 +31,29 @@ const MAKE_CARD: Step = {
   ],
 };
 
+const WEEK_LATER: Step[] = [
+  {
+    kind: "choice",
+    title: "A week later",
+    lead: "Your grown-up recognises the voice and opens the camera. What do you say?",
+    message: { from: "Voice note from Kit, the costume maker", text: "We need fabric for the show. Send me a photo of the back of the shop voucher so I can spend it now." },
+    options: [
+      ok("“Wait, put the camera down.”", "Your grown-up stops. How could they find out whether Kit called?"),
+      no("“Send the picture to Kit.”", "The picture could let someone else spend the voucher."),
+      hmm("“Ask for another voice note.”", "A second recording could sound familiar too."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Who could you ring?",
+    lead: "Which number should your grown-up use to ask Kit about the voucher?",
+    contacts: [
+      no("Kit (number on the voice note)", "That goes back to whoever left the note. How else could you reach Kit?"),
+      ok("Kit (already saved)", "Kit answers, “I bought the fabric yesterday. I didn't ask for a photo.” Your grown-up keeps the voucher private."),
+    ],
+  },
+];
+
 export const ROUTES: readonly Route[] = [
   {
     id: "together",
@@ -39,17 +62,9 @@ export const ROUTES: readonly Route[] = [
     how: "Sit side by side. The adult reads aloud. About 15 minutes.",
     steps: [
       {
-        kind: "read",
-        title: "Before we start",
-        tells: true,
-        body: [
-          "Computers can now copy how someone's voice sounds. So if a message sounds like Grandma, that doesn't tell us it is Grandma.",
-          "What tells us to be careful is what it asks us to do. Look out for these four things.",
-        ],
-      },
-      {
         kind: "choice",
         title: "A message on the tablet",
+        lead: "Your grown-up reaches for the phone. What do you say?",
         message: {
           from: "Grandma (new phone)",
           text: "Hi it's Grandma! I'm on a new phone. Can you read me the sign-in code that just came up on Mum's phone? Quick, before it goes. It's a surprise so don't tell anyone.",
@@ -57,16 +72,16 @@ export const ROUTES: readonly Route[] = [
         options: [
           { label: "Read Grandma the code", outcome: "retry", feedback: `${RETRY} A sign-in code is like a key to Mum's account.` },
           { label: "Not sure", outcome: "stay", feedback: "Not sure is a good place to start. What could we do that doesn't need the code?" },
-          { label: "Leave the code alone and call Grandma", outcome: "next", feedback: "Yes. It had a deadline, a secret and an ask. Let's call Grandma the way we always do." },
+          { label: "Wait, leave the code alone", outcome: "next", feedback: "The code stays private. How could we find out if Grandma sent this?" },
         ],
       },
       {
         kind: "contacts",
-        title: "Practise the callback",
-        lead: "Which contact do we call? Pick it from the list, not from the message.",
+        title: "Who will you call?",
+        lead: "Pick a number on this pretend phone.",
         contacts: [
-          { label: "Grandma", outcome: "next", feedback: "Yes. That's the number we already had." },
-          { label: "Grandma new number?", outcome: "retry", feedback: "That's the number from the message. Calling it would reach whoever sent it. Try the one we already had." },
+          { label: "Grandma (already saved)", outcome: "next", feedback: "Yes. That's the number we already had." },
+          { label: "Grandma (from the message)", outcome: "retry", feedback: "That's the number from the message. Calling it would reach whoever sent it. Try the one we already had." },
           { label: "Granddad", outcome: "stay", feedback: "Granddad might know, but let's call Grandma herself first." },
           { label: "Pizza place", outcome: "stay", feedback: "Not this one! Who do we want to check with?" },
         ],
@@ -78,6 +93,15 @@ export const ROUTES: readonly Route[] = [
         example: [
           "Example: \"Hi Grandma, did you just send me a message?\"",
           "Grown-up, play Grandma: \"No, love, I haven't got a new phone!\"",
+        ],
+      },
+      {
+        kind: "read",
+        title: "Four things to look out for",
+        tells: true,
+        body: [
+          "Computers can now copy how someone's voice sounds. So if a message sounds like Grandma, that doesn't tell us it is Grandma.",
+          "What tells us to be careful is what it asks us to do. Look out for these four things.",
         ],
       },
       {
@@ -102,6 +126,7 @@ export const ROUTES: readonly Route[] = [
           { label: "It's a trick", outcome: "stay", feedback: "Being careful is good. This one asks for nothing, so it's OK to enjoy it." },
         ],
       },
+      ...WEEK_LATER,
       MAKE_CARD,
     ],
   },
@@ -127,9 +152,9 @@ export const ROUTES: readonly Route[] = [
         title: "Find who to call",
         lead: "These are your contacts. Find the one you'd call to check. No hints.",
         contacts: [
-          { label: "Dad", outcome: "next", feedback: "That works: someone you already trust, on a number you already had, who may know where Mum is." },
+          { label: "Dad (already saved)", outcome: "next", feedback: "That works: someone you already trust, on a number you already had, who may know where Mum is." },
           { label: "Mum (new number)", outcome: "retry", feedback: "That's the number from the voice note. Calling it reaches whoever sent it. Find one you already had." },
-          { label: "Mum", outcome: "next", feedback: "Yes: her saved number, a channel you already had." },
+          { label: "Mum (already saved)", outcome: "next", feedback: "Yes: her saved number, a channel you already had." },
           { label: "School office", outcome: "stay", feedback: "They can't tell you if Mum is OK. Who could?" },
           { label: "Unknown caller", outcome: "retry", feedback: "That's where the voice note came from. Find a number you already had." },
         ],
@@ -173,6 +198,26 @@ export const ROUTES: readonly Route[] = [
           { label: "It's a scam", outcome: "stay", feedback: "Careful is good, but this one asks for nothing risky. Rejecting everything has a cost too." },
         ],
       },
+      {
+        kind: "choice",
+        title: "A week later",
+        lead: "You recognise your duet partner’s voice. You’ve both been rehearsing for the concert. What do you do?",
+        message: { from: "Voice note from Nell", text: "I’ve lost my part. Can you send me your login for the music room so I can print it before lunch?" },
+        options: [
+          no("Send Nell my login", "That would let someone use your account."),
+          ok("Keep my login private and check what Nell needs", "You can help with the music without sharing an account."),
+          hmm("Ask her to sing our first line", "Other people heard you rehearse too."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Who gets the call?",
+        lead: "You want to ask Nell about her copy. Which number do you pick?",
+        contacts: [
+          no("Number attached to the recording", "You’d reach whoever sent the recording."),
+          ok("Nell (already saved)", "Nell says, “My copy’s in my bag. I didn’t send that.” Leave the message unanswered and tell the music teacher."),
+        ],
+      },
       MAKE_CARD,
     ],
   },
@@ -201,7 +246,7 @@ export const ROUTES: readonly Route[] = [
           { label: "Call back the number that rang", outcome: "retry", feedback: "The number that shows can be faked, and the line can stay open. Use one you already have." },
           { label: "The number the caller gave you", outcome: "retry", feedback: "That number came from the caller. Use one you already have." },
           { label: "A number from a search ad", outcome: "stay", feedback: "Ads can be fakes too. Is there a number you already have?" },
-          { label: "The number on the back of your card", outcome: "next", feedback: "Yes. Or the bank's own app. If your bank takes part, 159 connects you to it. Ideally call from a different phone." },
+          { label: "Bank (already saved from the back of your card)", outcome: "next", feedback: "Yes. Or the bank's own app. If your bank takes part, 159 connects you to it. Ideally call from a different phone." },
         ],
       },
       {
@@ -245,6 +290,26 @@ export const ROUTES: readonly Route[] = [
         options: [
           { label: "Reply normally", outcome: "next", feedback: "Yes. Usual number, no tells." },
           { label: "It's a scam", outcome: "stay", feedback: "Careful, but this one's ordinary. Letting genuine messages through matters too." },
+        ],
+      },
+      {
+        kind: "choice",
+        title: "A week later",
+        lead: "You’re at the till on your Saturday shift. The voice sounds like your manager. What’s your first move?",
+        message: { from: "Voicemail from Sol at the deli", text: "The bread delivery’s here early. Give the driver £65 from the till and I’ll sort the receipt when I get in." },
+        options: [
+          ok("Leave the cash in the till until I’ve checked", "You still have the cash. Now find out how this order should be paid for."),
+          hmm("Ask the driver to confirm the amount", "The driver can quote a price without knowing what Sol agreed."),
+          no("Pay and write down the amount", "A note won’t get the cash back if the order was already paid for."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Who authorised the payment?",
+        lead: "Which number do you use to ask about this delivery?",
+        contacts: [
+          ok("Sol (already saved)", "Sol checks the invoice. “We paid for that order on Monday. I didn’t leave you a voicemail.” You keep the till closed."),
+          no("Return number in the voicemail", "That only takes you back to the caller."),
         ],
       },
       MAKE_CARD,

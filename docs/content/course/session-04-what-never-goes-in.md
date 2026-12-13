@@ -1,6 +1,6 @@
 # Session 4: What never goes in
 
-Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 7 Dec 2026.** Not published.
+Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 13 Dec 2026.** Not published.
 Built from: academy CUR-08 (what a post reveals) and CUR-16 (combined disclosures); Own Mind principle "no private data
 in demo prompts". Shape and rules as in session 1.
 
@@ -15,9 +15,34 @@ jumper in a photo and a street sign can together point to where a child lives or
 
 ---
 
+## How to start
+
+Start with the scene for your route. Let the learner decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
 ## Route A: Together (8 to 11)
 
-**Name the move first:** "When a grown-up uses a chatbot with us, what we type goes to the company that runs it. So some things stay with
+**A flag for the parade**
+
+Your grown-up is about to add a file to an AI drawing tool. What do you say?
+
+> Flag designer
+>
+> Upload the parade team list with everyone’s name and address. I’ll make a flag for your street.
+
+- “Send the whole list.”
+- “Leave the file out.”
+- “Just send the page with our team.”
+
+**After the choice.** Let the child try again if needed. The list stays with your grown-up. What could you use for the design instead?
+
+**Who could help with the flag?** Who should your grown-up ask what the team needs on its flag?
+
+- Parade leader (already saved)
+- Design help (in the drawing tool)
+
+**After the check.** The leader says, “We only need green and gold stripes.” You can describe the stripes instead. Nobody’s details need to go in.
+
+**After the opening check:** "When a grown-up uses a chatbot with us, what we type goes to the company that runs it. So some things stay with
 us: our full name, our school, where we live, photos of people, and secrets."
 
 **The case.** A child wants help writing a birthday poem. Three ways to ask, on cards:
@@ -43,6 +68,27 @@ good use."
 
 ## Route B: Alongside (12 to 14)
 
+**The team stickers**
+
+You’ve been asked to design stickers for your gaming team. What do you give the drawing tool?
+
+> AI sticker studio
+>
+> Paste your team chat here and I’ll turn your best in-jokes into stickers.
+
+- Paste just the funniest messages
+- Keep the chat out and sketch an idea myself
+- Remove the usernames and paste the chat
+
+**After the choice.** You can make something the team recognises without sharing anyone’s words.
+
+**What’s the brief?** Who do you ask about the sticker design?
+
+- Team captain I know from school (already saved)
+- Sticker studio help line
+
+**After the check.** The captain says, “We just need our purple penguin doing a victory dance.” You can draw that without using the chat.
+
 **The case.** Four things a teen might paste into a chatbot:
 1. A screenshot of the group chat to ask "is my friend annoyed with me?" (Other people's names and messages.)
 2. "I'm 13, I go to [school], my PE teacher is [name], write a complaint about him." (Who, where, and another person.)
@@ -67,6 +113,27 @@ Reveal: "The ask is the tell again. Use a nickname, skip the rest, and check wit
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 minutes)
 
+**The rota export**
+
+You’re sorting cover for your shift at a climbing centre. The rota file includes staff phone numbers and reasons for absence. What do you do?
+
+> AI rota planner
+>
+> Drop in this week’s spreadsheet. I’ll match you with someone free on Friday.
+
+- Keep the file at work and ask about cover
+- Hide the phone column and upload the file
+- Upload just Friday’s rows
+
+**After the choice.** You can arrange a swap without passing on anyone’s private details.
+
+**How are swaps handled?** Who can confirm the process at your centre?
+
+- Planner support number on the upload page
+- Duty manager (already saved)
+
+**After the check.** The manager says, “Put your shift on our internal cover board. I’ll handle the replies.” The rota stays at work.
+
 **Independent task (decide before any hint).** The teen wants AI help with a personal statement for college and has
 drafted this prompt (made up for practice):
 > "Improve my personal statement. I'm Jordan Ellis, 17, 14 Mill Lane, Hexley, phone 07700 900123. I've had anxiety since
@@ -86,6 +153,73 @@ drafted this prompt (made up for practice):
 they want to, alone or with an adult they choose.
 
 **Write it down (adds):** "Before I paste anything into AI, I take out ____".
+
+## A week later
+
+After the route’s practice, before the final routine, play the new scene for your route without a reminder.
+
+### Route A · Together
+
+Your grown-up wants a sound effect for a puppet show and starts looking through family recordings. What do you say?
+
+> Sound maker
+>
+> Give me a voice message from a friend and I’ll turn it into a monster roar.
+
+- “Let’s leave the recordings alone.”
+- “Use a short voice message.”
+- “Take their name off first.”
+
+**After the choice.** Let the child try again if needed. Your friend’s voice stays private. What other sounds could work?
+
+**Who could help with the roar?** Choose where your grown-up asks about sounds for the show.
+
+- Voice upload help (in the app)
+- Puppet theatre (already saved)
+
+**After the check.** The theatre says, “We make our roar with a drum and a cardboard tube.” You can try that together without uploading a voice.
+
+### Route B · Alongside
+
+You’re making a treasure hunt for your cousins. How do you start?
+
+> Riddle generator
+>
+> Show me a photo of your front door and the street sign so I can write a clue that leads home.
+
+- Send the street sign on its own
+- Upload the photo and delete it afterwards
+- Leave the photos out and plan a made-up clue
+
+**After the choice.** You can write a puzzle without showing where you live.
+
+**Where does the hunt end?** Which contact can tell you what the last clue needs to point to?
+
+- Puzzle tips number on the generator
+- Auntie Rae (already saved)
+
+**After the check.** Rae says, “I’m hiding the prize in a striped sock.” Write a riddle about a pair with one missing. No street details needed.
+
+### Route C · Hard cases
+
+You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?
+
+> AI portfolio builder
+>
+> Upload the invoice and I’ll turn the job description into a case study.
+
+- Cover my bank details and send the rest
+- Keep the invoice private and draft my own description
+- Send the invoice and ask for names to be left out
+
+**After the choice.** You can explain your design choices without sharing a financial record.
+
+**What evidence do you need?** Who can tell you what the placement panel wants?
+
+- Placement coordinator (already saved)
+- Portfolio builder sales desk
+
+**After the check.** The coordinator says, “We only want your own description of the design process. Leave client details out.” Use a general description of the project.
 
 ## Notes for reviewers
 

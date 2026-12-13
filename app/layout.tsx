@@ -1,5 +1,3 @@
-import { BrowserBoundary } from "@/components/household/BrowserBoundary";
-import { browserSession } from "@/lib/household/browser-session";
 import type { Metadata } from "next";
 import "./globals.css";
 import { brand } from "@/lib/brand";
@@ -28,7 +26,7 @@ export default function RootLayout({
     <html lang="en-GB">
       <body>
         <PreviewBanner />
-        <BrowserBoundary checkAction={browserSession}>{children}</BrowserBoundary>
+        {children}
         <Analytics />
       </body>
     </html>

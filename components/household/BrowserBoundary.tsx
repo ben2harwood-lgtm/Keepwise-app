@@ -7,11 +7,9 @@ import { beginSignOut, lockBrowser, openBrowser, OWNER_KEY, type CheckSession } 
 
 type Props = { children: React.ReactNode; checkAction: CheckSession };
 
-/** Keep public content server-rendered. Include every route that reads the shared browser keys,
- * both sign-out destinations, and the other possible destination of the sign-in callback. */
+/** Recheck on deeper navigations that keep the same route template mounted. */
 export function BrowserBoundary(props: Props) {
   const path = usePathname();
-  if (!/^\/(library|start|plan|course|account|sign-in|checkout)(\/|$)/.test(path)) return props.children;
   return <BrowserGate key={path} {...props} />;
 }
 

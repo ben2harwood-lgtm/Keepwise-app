@@ -23,9 +23,11 @@ export interface TopicArea {
   aiAge: string;
   /** Items that open a public page today, keyed by the item's text. */
   links?: Record<string, string>;
-  /** Free pages that work today, with no account. */
+  /** Public pages that need no account when served. */
   free?: FreePage[];
-  /** In the plan of record but not built yet. Always shown with a "Planned" tag. */
+  /** The route determines availability, but public pages never link into the library. */
+  member?: { href: string; label: string };
+  /** Future items without a destination. */
   planned?: string[];
 }
 
@@ -74,10 +76,9 @@ export const AREAS: readonly TopicArea[] = [
     pillar: "Grow up AI-wise and online-wise",
     aiAge: "Children meet AI in homework, chat apps and photo apps, often before the family has agreed any rules. The place to start is rules you write together.",
     links: { "Homework rules": "/family-pact", Deepfakes: "/guides/deepfake-of-your-child" },
-    free: [PACT],
-    planned: [
-      "AI, Fakes and What to Trust: a family course in short sessions",
-      "Set-up guides for the AI apps children use",
+    free: [
+      PACT,
+      { href: "/course", label: "AI, Fakes and What to Trust", note: "Try the first session of the family course together." },
     ],
   },
   {
@@ -120,7 +121,7 @@ export const AREAS: readonly TopicArea[] = [
       "Pinterest and BeReal": "/apps/pinterest-bereal",
       "AI chatbots": "/apps/ai-chatbots",
     },
-    planned: ["Your household map: each person's apps, linked to their guides"],
+    member: { href: "/library/household", label: "Your household map of who uses which apps and devices" },
   },
   {
     slug: "devices-and-home",
@@ -152,7 +153,7 @@ export const AREAS: readonly TopicArea[] = [
     ],
     pillar: "Set up right and live well",
     aiAge: "Endless feeds and AI companions are built to keep people watching and talking. An agreement the family makes together gives everyone the same limits.",
-    planned: ["Quarterly family check-in: 15 minutes together to look at what changed"],
+    member: { href: "/library/household", label: "Quarterly family check-in to look at what changed" },
   },
   {
     slug: "privacy-and-footprint",
@@ -180,7 +181,7 @@ export const AREAS: readonly TopicArea[] = [
     pillar: "Grow up AI-wise and online-wise",
     aiAge: "Children are growing up with AI at school and in their pockets. Growing up AI-wise means learning, a little more each year, to question what they see and to ask before they act.",
     free: [PACT],
-    planned: ["Age tracks in the family course"],
+    member: { href: "/library/academy", label: "Age tracks in the family academy" },
   },
   {
     slug: "when-something-happens",

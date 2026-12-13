@@ -148,7 +148,10 @@ describe("KW-A8D renewal checkout", () => {
     vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");
     const row = { id: "12345678-1234-4234-8234-123456789abc", user_id: "a1", auth_subject: "subject", tier: "stay-current", amount_pence: 7900,
       currency: "GBP", price_id: "price_system", session_id: null, created_at: new Date().toISOString(), refunded: false, provider_context: null };
-    const rpc = vi.fn(async (name: string) => (name === "kwa8d_create_renewal" ? { data: row, error: null } : { data: null, error: null }));
+    const rpc = vi.fn(async (name: string) => {
+      if (name === "kws_note_start_now") return { data: { noted: true }, error: null };
+      return { data: name === "kwa8d_create_renewal" ? row : null, error: null };
+    });
     const db = { rpc, from: () => ({ select: () => ({ eq: () => ({ single: async () => ({ data: { auth_subject: "subject" }, error: null }) }) }) }) } as unknown as SupabaseClient;
     const user = { ...member, accessEndsAt: new Date(Date.now() + 10 * DAY).toISOString() };
     const createSession: CheckoutIo["createSession"] = async (intent) => ({ id: "cs_test_fixture", url: "https://checkout.stripe.com/c/pay/cs_test_fixture",

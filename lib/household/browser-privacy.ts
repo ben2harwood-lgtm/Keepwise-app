@@ -67,6 +67,11 @@ function savedKeys(): string[] {
 
 async function hasAnonymousChoices() {
   if (savedKeys().length) return true;
+  // A fresh browser needs no sync client. Recheck for a sharing start while IndexedDB was listing databases.
+  if (window.localStorage.length === 0 && typeof indexedDB !== "undefined" && typeof indexedDB.databases === "function") {
+    const databases = await indexedDB.databases().catch(() => null);
+    if (databases?.length === 0 && window.localStorage.length === 0) return false;
+  }
   // A sharing record can outlive its localStorage keys.
   const { sharingState } = await import("../sync/client");
   const sharing = await sharingState();
