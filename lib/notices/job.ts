@@ -40,7 +40,7 @@ export interface RunOptions {
   env?: Record<string, string | undefined>;
   radarIssues?: readonly RadarIssue[];
   /** Quick runs after a payment or one successful membership action. Default: everything. */
-  only?: "confirmations" | { acknowledgement: string };
+  only?: "confirmations" | { acknowledgement: string | null };
 }
 type ExceptionReason = "capped" | "claimed" | "nearMidnight" | "expired" | "failed" | "providerStopped" | "senderOff" | "overdue" | "sentLate";
 export interface RunReport {

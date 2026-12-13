@@ -14,6 +14,7 @@ vi.mock("../lib/billing/account", () => ({ accountPurchases: async () => [] }));
 import { getAdultSession } from "../lib/auth/session";
 import { getDb } from "../lib/db";
 import { POST } from "../app/api/account/membership/route";
+import { POST as runJob } from "../app/api/ops/notices/route";
 import AccountPage from "../app/account/page";
 import { paymentRefund } from "../lib/billing/membership-account";
 
@@ -93,12 +94,20 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
     ] : [] });
     if (path === "/v1/refunds" && method === "POST" && body.get("payment_intent") === "pi_renew") renewalRefunded = true;
     if (path === "/v1/refunds" && method === "POST") return Response.json({ object: "refund", id: "re_1", payment_intent: body.get("payment_intent"),
-      amount: Number(body.get("amount")), currency: "gbp", status: "succeeded" });
+      amount: Number(body.get("amount")), currency: "gbp", status: failures.has("pending") ? "pending" : "succeeded" });
     throw new Error(`unexpected ${method} ${path}`);
   });
   const from = vi.fn((table: string) => ({ select: vi.fn(() => ({ eq: vi.fn(async (_k: string, _v: string) =>
     ({ error: null, data: table === "billing_subscriptions" ? [subRow] : [payRow] })) })) }));
-  const rpc = vi.fn().mockResolvedValue({ data: [{ key: "ack1" }], error: null });
+  let original: string | undefined;
+  const rpc = vi.fn().mockImplementation(async (name, args) => {
+    if (name === "kwn_request_cancellation") {
+      if (!original && !args.allow_new) return { data: [] };
+      original ??= args.sent_at;
+      return { data: [{ key: "ack1", notified_at: original }] };
+    }
+    return { data: true };
+  });
   vi.mocked(getDb).mockReturnValue({ from, rpc } as unknown as SupabaseClient);
   vi.stubGlobal("fetch", fetcher);
   vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", expiresAt: now / 1000 + 600,
@@ -125,46 +134,104 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
 
 describe("KW-S2 account membership actions", () => {
-  it("queues the live cancellation date and payment position, even before the webhook, and never acknowledges resume", async () => {
+  it("queues before Stripe, confirms the live end date and payment position, and never acknowledges resume", async () => {
     const f = fixture();
     f.provider.status = "past_due";
     f.provider.cancel_at = Date.parse("2028-02-01T00:00:00Z") / 1000;
     await post("action=cancel");
+    expect(f.rpc.mock.invocationCallOrder[0]).toBeLessThan(f.fetcher.mock.invocationCallOrder[0]);
+    expect(f.rpc.mock.calls[0]).toEqual(["kwn_request_cancellation", {
+      adult: "adult", sub: "row1", kind: "cancel", channel: "account", sent_at: new Date(now).toISOString(),
+      invoice: null, evidence: null, allow_new: true,
+    }]);
     vi.setSystemTime(now + 60_000);
     await post("action=cancel");
     await post("action=resume");
-    expect(f.rpc).toHaveBeenCalledTimes(2);
-    expect(f.rpc.mock.calls[0]).toEqual(["kwn_record_ack", {
-      adult: "adult", sub: "row1", action: "cancel", ends_at: "2028-02-01T00:00:00.000Z",
-      past_due: true, invoice: null, cancelled_at: now / 1000,
-    }]);
-    expect(f.rpc.mock.calls[1]).toEqual(f.rpc.mock.calls[0]);
+    expect(f.rpc.mock.calls.filter(([name]) => name === "kwn_request_cancellation")).toHaveLength(2);
+    const updates = f.rpc.mock.calls.filter(([name]) => name === "kwn_complete_cancellation");
+    expect(updates).toHaveLength(2);
+    expect(updates[0][1]).toMatchObject({ request_key: "ack1", live_end: "2028-02-01T00:00:00.000Z", unpaid: true });
+    expect(updates[1]).toEqual(updates[0]);
+    expect(f.rpc).toHaveBeenCalledWith("kwn_resume", { adult: "adult", sub: "row1" });
   });
-  it("acknowledges only completed actions, using the original end date when a refund is retried", async () => {
+  it("retains the original notification when refund or void fails after cancellation", async () => {
     const f = fixture({ refundFailsOnce: true });
     await post("action=refund&invoice=in_other");
-    await post("action=refund&invoice=in_first");
     expect(f.rpc).not.toHaveBeenCalled();
+    const send = vi.fn().mockResolvedValue({ id: "ack" });
+    vi.mocked(senderFromEnv).mockReturnValueOnce({ name: "outbox", send });
+    await post("action=refund&invoice=in_first");
+    expect(f.rpc.mock.invocationCallOrder[0]).toBeLessThan(f.fetcher.mock.invocationCallOrder[0]);
+    expect(f.rpc).toHaveBeenCalledTimes(1);
+    expect(f.rpc).toHaveBeenCalledWith("kwn_request_cancellation", expect.objectContaining({
+      kind: "refund", invoice: "in_first", sent_at: new Date(now).toISOString(),
+    }));
+    expect(after).toHaveBeenCalledOnce();
+    f.rpc.mockResolvedValueOnce({ data: [{ key: "ack1", user_id: "adult", email: "adult@example.test",
+      action: "refund", ends_at: new Date(now).toISOString(), amount_pence: 7900, past_due: false }] })
+      .mockResolvedValueOnce({ data: [{ id: "claim", basis_at: new Date(now).toISOString() }] });
+    const callback = vi.mocked(after).mock.calls[0][0] as () => Promise<void>;
+    await callback();
+    expect(send).toHaveBeenCalledOnce();
+    expect(send.mock.calls[0][0].text).toContain("ended on 1 February 2027");
+    expect(send.mock.calls[0][0].text).not.toMatch(/we have requested/i);
     vi.setSystemTime(now + 86_400_000);
     await post("action=refund&invoice=in_first");
-    expect(f.rpc).toHaveBeenCalledWith("kwn_record_ack", expect.objectContaining({
-      action: "refund", invoice: "in_first", ends_at: new Date(now).toISOString(),
-    }));
+    expect(f.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", expect.objectContaining({ request_key: "ack1" }));
     const overdue = pastDue();
     overdue.failures.add("still-open");
     await post("action=end-now");
-    expect(overdue.rpc).not.toHaveBeenCalled();
+    expect(overdue.rpc).toHaveBeenCalledTimes(1);
+    expect(overdue.rpc).toHaveBeenCalledWith("kwn_request_cancellation", expect.objectContaining({
+      kind: "end-now", invoice: null, sent_at: new Date(now + 86_400_000).toISOString(),
+    }));
     overdue.failures.clear();
     await post("action=end-now");
-    expect(overdue.rpc).toHaveBeenCalledWith("kwn_record_ack", expect.objectContaining({
-      action: "end-now", invoice: null, ends_at: new Date(now + 86_400_000).toISOString(),
-    }));
+    expect(overdue.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", expect.objectContaining({ request_key: "ack1" }));
   });
-  it("keeps the success redirect when recording fails or the post-response sender fails", async () => {
+  it("fails closed on a missing or failed durable write and never accepts a browser timestamp", async () => {
     const f = fixture();
-    f.rpc.mockRejectedValueOnce(new Error("database unavailable"));
-    expect((await post("action=cancel")).headers.get("location")).toBe("/account?result=cancelled");
+    f.rpc.mockRejectedValueOnce(new Error("database unavailable")).mockResolvedValueOnce({ data: [] });
+    expect((await post("action=cancel")).headers.get("location")).toBe("/account?result=held");
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
+    expect((await post("action=cancel&sent_at=2026-01-01")).status).toBe(400);
+    expect(f.calls).toHaveLength(0);
     expect(after).not.toHaveBeenCalled();
+  });
+  it("keeps the notice queued if Stripe or the completion write fails and retries at the original time", async () => {
+    const f = fixture({ paidAt: "2027-01-18T12:30:00Z" });
+    f.failures.add("DELETE /v1/subscriptions/sub_mine");
+    await post("action=refund&invoice=in_first");
+    expect(f.rpc).toHaveBeenCalledTimes(1);
+    f.failures.clear();
+    vi.setSystemTime(now + 2 * 86_400_000);
+    f.rpc.mockResolvedValueOnce({ data: [{ key: "ack1", notified_at: new Date(now).toISOString() }] })
+      .mockResolvedValueOnce({ error: { message: "offline" } });
+    await post("action=refund&invoice=in_first");
+    expect(f.provider.status).toBe("canceled");
+    expect(f.calls.filter(c => c.path === "/v1/refunds")).toHaveLength(1);
+    expect(f.rpc.mock.calls.at(-1)?.[0]).toBe("kwn_complete_cancellation");
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=refunded");
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(Array(2).fill("kws-refund-pi_first"));
+  });
+  it("does not let a failed resume record leave an old cancellation able to run after undo", async () => {
+    const f = fixture();
+    f.provider.cancel_at_period_end = true;
+    f.rpc.mockResolvedValueOnce({ error: { message: "offline" } });
+    expect((await post("action=resume")).headers.get("location")).toBe("/account?result=held");
+    expect(f.provider.cancel_at_period_end).toBe(true);
+    expect(f.calls).toHaveLength(0);
+  });
+  it("records the request even when billing is unavailable", async () => {
+    const f = fixture();
+    vi.stubEnv("STRIPE_SECRET_KEY", "");
+    expect((await post("action=cancel")).headers.get("location")).toBe("/account?result=held");
+    expect(f.rpc).toHaveBeenCalledOnce();
+    expect(f.rpc.mock.calls[0][0]).toBe("kwn_request_cancellation");
+    expect(f.calls).toHaveLength(0);
+  });
+  it("keeps the success redirect when the post-response sender fails", async () => {
+    const f = fixture();
     const send = vi.fn().mockRejectedValue(new Error("provider offline"));
     vi.mocked(senderFromEnv).mockReturnValueOnce({ name: "outbox", send });
     const response = await post("action=cancel");
@@ -371,5 +438,86 @@ describe("KW-S2 account membership actions", () => {
     vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "absent", user: null });
     expect((await post("action=cancel")).headers.get("location")).toBe("/sign-in?next=%2Faccount");
     expect(f.calls).toHaveLength(0);
+  });
+});
+
+const secret = "x".repeat(40);
+function scheduled(mode = "send", token = secret) {
+  vi.stubEnv("NOTICES_JOB_SECRET", secret);
+  return runJob(new Request(APP + "/api/ops/notices", {
+    method: "POST", headers: { authorization: "Bearer " + token }, body: JSON.stringify({ mode, only: "cancellations" }),
+  }));
+}
+const work = { key: "case1", user_id: "adult", subscription_id: "row1", action: "refund", invoice_id: "in_first",
+  channel: "email", notified_at: "2027-01-18T12:00:00Z", billing_pending: true, ack_state: "unknown" };
+describe("scheduled cancellation recovery", () => {
+  it("retries a late-read email at the sending time, escalating an ambiguous notice and unresolved refund to Ben", async () => {
+    const f = fixture({ paidAt: "2027-01-15T00:00:00Z", refundFailsOnce: true });
+    const send = vi.fn().mockResolvedValue({ id: "alert" });
+    vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
+    f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ? [work] : name === "kwn_due_acks" ? [] : true }));
+    expect((await scheduled("send", "wrong")).status).toBe(404);
+    expect((await scheduled("dry-run")).status).toBe(200);
+    expect(send).not.toHaveBeenCalled();
+    expect(f.calls).toHaveLength(0);
+    expect((await scheduled()).status).toBe(200);
+    expect(f.calls.map(c => c.method)).toEqual(["GET", "DELETE", "POST"]);
+    expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: "hello@keepwise.uk" }));
+    const body = send.mock.calls[0][0].text;
+    expect(body).toMatch(/case1.*unknown/i);
+    expect(body).toContain("2027-01-19T12:00:00.000Z");
+    expect(body).toContain("2027-02-02T00:00:00.000Z");
+    expect(body).not.toMatch(/in_first|row1|adult/);
+    expect((await scheduled()).status).toBe(200);
+    expect(f.calls.filter(c => c.method === "DELETE")).toHaveLength(1);
+    expect(f.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", expect.objectContaining({ request_key: "case1" }));
+  });
+  it("alerts for failed sends and a postal deadline after the weekend and UK bank holidays, even with billing complete", async () => {
+    vi.setSystemTime(new Date("2026-12-31T22:00:00Z"));
+    const f = fixture();
+    const send = vi.fn().mockResolvedValue({ id: "alert" });
+    vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
+    f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ? [
+      { ...work, billing_pending: false, channel: "post", notified_at: "2026-12-24T16:00:00Z", ack_state: "sent" },
+      { ...work, key: "case2", billing_pending: false, notified_at: "2026-12-31T21:59:00Z", ack_state: "failed" },
+    ] : [] }));
+    expect((await scheduled()).status).toBe(200);
+    expect(f.calls).toHaveLength(0);
+    const text = send.mock.calls.map(([m]) => m.text).join(" ");
+    expect(text).toContain("2027-01-01T00:00:00.000Z");
+    expect(text).toMatch(/case2.*failed/i);
+    send.mockRejectedValue(new Error("mail down"));
+    expect((await scheduled()).status).toBe(503);
+  });
+  it("tracks a pending refund until the verified payment changes, without another POST after success", async () => {
+    const f = fixture({ paidAt: "2027-01-15T00:00:00Z" });
+    f.failures.add("pending");
+    const send = vi.fn().mockResolvedValue({ id: "alert" });
+    vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
+    f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ?
+      [{ ...work, ack_state: "delivered" }] : name === "kwn_due_acks" ? [] : true }));
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 0, needsSupport: 1 });
+    expect(send.mock.calls[0][0].text).toContain("due soon 2027-02-02T00:00:00.000Z");
+    expect(send.mock.calls[0][0].text).not.toContain("acknowledgement delivered");
+    f.payRow.refunded = true;
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });
+    expect(f.calls.filter(c => c.path === "/v1/refunds")).toHaveLength(1);
+  });
+  it("never substitutes the adult's latest membership for the one in a request", async () => {
+    const f = fixture();
+    const send = vi.fn().mockResolvedValue({ id: "alert" });
+    vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
+    f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ?
+      [{ ...work, subscription_id: "older" }] : [] }));
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 0, needsSupport: 1 });
+    expect(f.calls).toHaveLength(0);
+  });
+  it("keeps billing recovery independent of a sender outage or failed notice ledger read", async () => {
+    const f = fixture();
+    vi.mocked(senderFromEnv).mockReturnValue(null);
+    f.rpc.mockImplementation(async name => name === "kwn_due_acks" ? { error: {} } :
+      { data: name === "kwn_cancellation_work" ? [{ ...work, notified_at: "2027-01-29T00:00:00Z" }] : true });
+    expect((await scheduled()).status).toBe(503);
+    expect(f.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", expect.objectContaining({ request_key: "case1" }));
   });
 });

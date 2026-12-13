@@ -513,6 +513,8 @@ describe("kwn_notices", () => {
         expect(grant.ok).toBe(false);
       }
       for (const sig of ["kwn_renewal_support(timestamptz,integer)", "kwn_due_renewals(timestamptz,integer,integer,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
+        "kwn_request_cancellation(uuid,uuid,text,text,timestamptz,text,text,boolean)", "kwn_cancellation_work(timestamptz)",
+        "kwn_complete_cancellation(text,timestamptz,boolean)", "kwn_resume(uuid,uuid)",
         "kwn_record_ack(uuid,uuid,text,timestamptz,boolean,text,bigint)", "kwn_due_acks(timestamptz,text)",
         "kwn_waiting_confirmation(uuid)", "kwn_confirmation_saved(uuid,text,timestamptz)", "kwn_confirmation_given(text)",
         "kwn_purchase_copy(uuid,text)", "kwn_start_request(uuid,timestamptz)", "kwn_delivery_event(text,text,timestamptz)",
@@ -521,6 +523,72 @@ describe("kwn_notices", () => {
         expect(fn.ok).toBe(false);
       }
     }
+  });
+
+  it("queues before billing, deduplicates retries and monitors delivery independently of completion", async () => {
+    const user = await adult();
+    const sub = await subscription(user, { renewsInDays: 30 });
+    const db = createClient(stack.apiUrl, KEYS.service, { auth: { persistSession: false } });
+    const sent = new Date(Date.now() - DAY).toISOString();
+    const args = { adult: user, sub, kind: "cancel", channel: "post", sent_at: sent, evidence: "case-123", invoice: null, allow_new: true };
+    const record = (changes = {}) => db.rpc("kwn_request_cancellation", { ...args, ...changes });
+    for (const changes of [{ adult: await adult() }, { evidence: null }, { channel: "sms" },
+      { sent_at: new Date(Date.now() + DAY).toISOString() }, { kind: "refund", invoice: "in_elsewhere" }])
+      expect((await record(changes)).data).toEqual([]);
+    const { data, error } = await record();
+    expect(error).toBeNull();
+    const key = data[0].key;
+    expect(new Date(data[0].notified_at).toISOString()).toBe(sent);
+    expect((await record({ sent_at: new Date().toISOString() })).data).toEqual(data);
+    const due = () => db.rpc("kwn_due_acks", { at: new Date().toISOString(), only_key: key });
+    expect((await due()).data).toHaveLength(1);
+    const work = async () => (await db.rpc("kwn_cancellation_work", { at: new Date(Date.now() + DAY).toISOString() }))
+      .data.find((r: { key: string }) => r.key === key);
+    expect(await work()).toMatchObject({ channel: "post", billing_pending: true });
+    expect((await db.rpc("kwn_resume", { adult: user, sub })).data).toBe(false);
+    const id = await claim(user, "acknowledgement", key, sent);
+    await rows("select kwn_finish($1,'unknown',null,$2)", [id, sent]);
+    expect(await work()).toMatchObject({ ack_state: "unknown" });
+    expect((await due()).data).toHaveLength(1);
+    expect((await db.rpc("kwn_complete_cancellation", { request_key: key, live_end: at(29), unpaid: true })).data).toBe(true);
+    expect(await work()).toMatchObject({ billing_pending: false, ack_state: "unknown" });
+    expect((await due()).data[0].past_due).toBe(false); // never rewrite a possibly sent email
+    await sendAndDeliver(await claim(user, "acknowledgement", key, new Date().toISOString()), new Date().toISOString());
+    expect(await work()).toMatchObject({ check_end: true, ack_state: "delivered" });
+    await rows("update notice_acknowledgements set check_end=false where key=$1", [key]);
+    expect(await work()).toBeUndefined();
+    expect((await db.rpc("kwn_resume", { adult: user, sub })).data).toBe(true);
+    expect((await record({ channel: "email", evidence: "case-124", sent_at: new Date().toISOString() })).data[0].key).not.toBe(key);
+    await rows("delete from notice_acknowledgements where user_id=$1", [user]);
+  });
+
+  it("uses sending evidence for a late-read renewal stop and keeps the refund job after email delivery", async () => {
+    const user = await adult();
+    const sub = await subscription(user, { renewsInDays: 30 });
+    const invoice = pid("in");
+    const sent = new Date(Date.now() - 3 * DAY).toISOString();
+    const end = new Date(Date.now() - DAY).toISOString();
+    await rows(`insert into billing_payments(invoice_id,subscription_id,payment_id,amount_pence,currency,renewal,paid_at,period_end)
+      values ($1,$2,$3,7900,'GBP',false,now()-interval '10 days',$4)`, [invoice, sub, pid("pi"), end]);
+    const db = createClient(stack.apiUrl, KEYS.service, { auth: { persistSession: false } });
+    const args = { adult: user, sub, channel: "email", sent_at: sent, allow_new: true };
+    const { data: stop } = await db.rpc("kwn_request_cancellation", { ...args, kind: "cancel", evidence: "case-a", invoice: null });
+    const { data: notice } = await db.rpc("kwn_due_acks", { at: new Date().toISOString(), only_key: stop[0].key });
+    expect(new Date(notice[0].ends_at).toISOString()).toBe(end);
+    const refund = { ...args, invoice, kind: "refund", evidence: "case-b" };
+    expect((await db.rpc("kwn_request_cancellation", { ...refund, allow_new: false })).data).toEqual([]);
+    const { data } = await db.rpc("kwn_request_cancellation", refund);
+    const key = data[0].key;
+    expect((await db.rpc("kwn_request_cancellation", { ...refund, sent_at: new Date().toISOString(), allow_new: false })).data).toEqual(data);
+    const { data: due } = await db.rpc("kwn_due_acks", { at: new Date().toISOString(), only_key: key });
+    expect(new Date(due[0].ends_at).toISOString()).toBe(sent);
+    expect(due[0].amount_pence).toBe(7900);
+    const now = new Date().toISOString();
+    await sendAndDeliver(await claim(user, "acknowledgement", key, now), now);
+    const { data: outstanding } = await db.rpc("kwn_cancellation_work", { at: now });
+    expect(outstanding).toContainEqual(expect.objectContaining({ key, billing_pending: true, ack_state: "delivered" }));
+    expect(outstanding).toContainEqual(expect.objectContaining({ key: stop[0].key, check_end: true }));
+    await rows("delete from notice_acknowledgements where user_id=$1", [user]);
   });
 
   it("records each action once, survives overlapping runs and retries, and erases the record with the adult", async () => {

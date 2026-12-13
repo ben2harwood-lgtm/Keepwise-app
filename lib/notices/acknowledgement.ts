@@ -1,34 +1,61 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { after } from "next/server";
 import { appOrigin } from "../auth/policy";
+import { stripeConfig } from "../billing/fulfilment";
+import { endNow, paymentRefund, refundAndEnd, setRenewal, type MemberSubscription } from "../billing/membership-account";
 import { runNotices } from "./job";
 import { senderFromEnv } from "./provider";
 
-type Action =
-  | { action: "cancel"; endsAt: string; pastDue: boolean; cancelledAt: number | null }
-  | { action: "end-now"; endsAt: string }
-  | { action: "refund"; endsAt: string; invoice: string };
+export interface Cancellation {
+  key: string;
+  action: "cancel" | "end-now" | "refund";
+  invoice_id: string | null;
+  notified_at: string;
+}
 
-/** Record before redirecting, even with email off. Only the send runs after the response. */
-export async function acknowledge(db: SupabaseClient, adult: string, sub: string, result: Action) {
-  try {
-    const { data, error } = await db.rpc("kwn_record_ack", {
-      adult, sub, action: result.action, ends_at: result.endsAt,
-      invoice: result.action === "refund" ? result.invoice : null,
-      past_due: result.action === "cancel" && result.pastDue,
-      cancelled_at: result.action === "cancel" ? result.cancelledAt : null,
-    });
-    if (error) throw error;
-    const key = data?.[0]?.key;
-    if (!key) return; // Already recorded, including a concurrent request.
-    const sender = senderFromEnv(); const origin = appOrigin();
-    if (!sender || !origin) return;
-    after(async () => {
-      try { await runNotices(db, sender, { origin, now: new Date(), dryRun: false, only: { acknowledgement: key } }); }
-      catch { /* The scheduled job picks up the recorded action. */ }
-    });
-  } catch {
-    // Stripe has already accepted the action. Never turn success into a billing failure.
-    console.error("notices_acknowledgement_unavailable");
+/** The same provider operations for the initial attempt and scheduled recovery. */
+export async function processCancellation(db: SupabaseClient, sub: MemberSubscription, request: Cancellation) {
+  const config = stripeConfig();
+  if (!config) throw new Error("billing_unavailable");
+  const original = new Date(request.notified_at);
+  let renewal;
+  if (request.action === "cancel") {
+    renewal = await setRenewal(config, sub, true);
+  } else if (request.action === "end-now") {
+    await endNow(config, sub, original);
+  } else {
+    const payment = sub.payments.find(p => p.invoice === request.invoice_id);
+    if (!payment) throw new Error("payment_unknown");
+    // A pending refund stays on the work list until success or a verified refund webhook.
+    if (!payment.refunded && !await refundAndEnd(config, sub, payment, original)) return false;
   }
+  const { error, data } = await db.rpc("kwn_complete_cancellation", {
+    request_key: request.key, live_end: renewal?.endsAt ?? null, unpaid: renewal?.pastDue ?? false,
+  });
+  if (error || data !== true) throw new Error("cancellation_completion_unavailable");
+  return true;
+}
+
+/** The account never supplies an owner, channel or timestamp. The insert IS the queue. */
+export async function requestCancellation(db: SupabaseClient, adult: string, sub: MemberSubscription,
+  action: Cancellation["action"], invoice: string | null, notifiedAt: Date) {
+  const payment = sub.payments.find(p => p.invoice === invoice);
+  if (action === "refund" && !payment) throw new Error("payment_unknown");
+  if (action === "end-now" && !["past_due", "canceled"].includes(sub.status)) throw new Error("membership_not_past_due");
+  const { data, error } = await db.rpc("kwn_request_cancellation", {
+    adult, sub: sub.id, kind: action, channel: "account", sent_at: notifiedAt.toISOString(), invoice, evidence: null,
+    allow_new: !payment || !!paymentRefund(payment, notifiedAt).right,
+  });
+  const row = data?.[0];
+  if (error || !row?.key || !Number.isFinite(Date.parse(row.notified_at))) throw new Error("cancellation_unavailable");
+
+  // Register the quick send before Stripe. Even a crash here leaves the scheduled job both tasks.
+  const sender = senderFromEnv(); const origin = appOrigin();
+  if (sender && origin) {
+    after(async () => {
+      try { await runNotices(db, sender, { origin, now: new Date(), dryRun: false, only: { acknowledgement: row.key } }); }
+      catch { console.error("cancellation_send_unavailable"); }
+    });
+  }
+  await processCancellation(db, sub, { action, invoice_id: invoice, key: row.key, notified_at: row.notified_at });
 }

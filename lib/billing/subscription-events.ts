@@ -270,9 +270,9 @@ export async function refundPaymentsAfterRefund(subscription: string, config: St
 }
 
 /** A retry that paid during end-now is no longer on the list of invoices to void. */
-export async function refundPaymentsSince(subscription: string, startedAt: Date, config: StripeConfig, fetcher: typeof fetch): Promise<void> {
+export async function refundPaymentsSince(subscription: string, startedAt: Date, config: StripeConfig, fetcher: typeof fetch): Promise<boolean> {
   const { charges } = await subscriptionCharges(providerId(subscription, "sub"), config, fetcher);
-  await refundChargesSince(charges, startedAt.toISOString(), config, fetcher);
+  return refundChargesSince(charges, startedAt.toISOString(), config, fetcher);
 }
 
 /** Whether a payment captured since the cutoff is still waiting to be refunded. */
@@ -281,7 +281,8 @@ export async function unrefundedSince(subscription: string, since: Date, config:
   return charges.some((c) => c.created >= since.toISOString());
 }
 
-async function refundChargesSince(charges: SubscriptionCharge[], since: string, config: StripeConfig, fetcher: typeof fetch): Promise<void> {
+async function refundChargesSince(charges: SubscriptionCharge[], since: string, config: StripeConfig, fetcher: typeof fetch): Promise<boolean> {
+  let complete = true;
   const after = charges.filter((c) => c.created >= since);
   if (after.some((c) => c.refunded !== 0)) throw new Error("stripe_partial_refund_held");
   for (const charge of after) {
@@ -290,7 +291,9 @@ async function refundChargesSince(charges: SubscriptionCharge[], since: string, 
     }), `kws-refund-${charge.paymentId}`, fetcher);
     if (refund.object !== "refund" || refund.payment_intent !== charge.paymentId || refund.amount !== charge.amount ||
         refund.currency !== "gbp" || !["succeeded", "pending"].includes(String(refund.status))) throw new Error("stripe_refund");
+    if (refund.status === "pending") complete = false;
   }
+  return complete;
 }
 
 /**

@@ -59,7 +59,8 @@ function accountFixture(start: string) {
   } }) });
   const seen = new Map<string, string>();
   const rpc = vi.fn(async (name: string, { e, digest }: { e: SubscriptionEvent; digest: string }) => {
-    if (name === "kwn_record_ack") return { data: [], error: null }; // The acknowledgement is recorded, nothing is sent.
+    if (name === "kwn_request_cancellation") return { data: [{ key: "ack", notified_at: new Date().toISOString() }], error: null };
+    if (name === "kwn_complete_cancellation" || name === "kwn_resume") return { data: true, error: null };
     if (name !== "kws_apply_event") throw Error("unexpected RPC");
     if (seen.has(e.id)) return { error: seen.get(e.id) !== digest };
     seen.set(e.id, digest);
