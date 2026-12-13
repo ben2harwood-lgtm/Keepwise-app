@@ -164,7 +164,7 @@
       "withdrawWhen": "An outside specialist reviews any KeepWise advice; then replace with who reviewed what and when, with their written consent."
     },
     {
-      "id": "CLM-012",
+      "id": "CLM-048",
       "wording": "KeepWise Family",
       "sources": ["lib/pricing.ts"],
       "surfaces": ["/", "/what-you-get", "/pricing", "/checkout/system", "/terms", "/quiz"],
@@ -176,7 +176,7 @@
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
-      "id": "CLM-013",
+      "id": "CLM-049",
       "wording": "KeepWise Family Plus",
       "sources": ["lib/pricing.ts"],
       "surfaces": ["/", "/what-you-get", "/pricing", "/checkout/system", "/terms", "/quiz"],
@@ -188,7 +188,7 @@
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
-      "id": "CLM-014",
+      "id": "CLM-050",
       "wording": "Your plan renews automatically at the same price unless you cancel.",
       "sources": ["lib/offer.ts"],
       "surfaces": ["/", "/what-you-get", "/pricing"],
@@ -200,7 +200,7 @@
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
-      "id": "CLM-015",
+      "id": "CLM-051",
       "wording": "Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month.",
       "sources": ["lib/offer.ts"],
       "surfaces": ["/terms"],
@@ -212,7 +212,7 @@
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
-      "id": "CLM-016",
+      "id": "CLM-052",
       "wording": "Updates to your plan are included while you are a member.",
       "sources": ["lib/offer.ts", "app/terms/page.tsx"],
       "surfaces": ["/", "/what-you-get", "/terms"],
@@ -224,7 +224,7 @@
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
-      "id": "CLM-017",
+      "id": "CLM-053",
       "wording": "KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year.",
       "sources": ["docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"],
       "surfaces": ["/", "/what-you-get", "/pricing", "/terms", "/quiz"],
@@ -236,7 +236,7 @@
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
-      "id": "CLM-018",
+      "id": "CLM-054",
       "wording": "KeepWise Family costs £99 a year or £11 a month.",
       "sources": ["docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"],
       "surfaces": ["/", "/what-you-get", "/terms", "/quiz"],
@@ -248,7 +248,7 @@
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
-      "id": "CLM-019",
+      "id": "CLM-055",
       "wording": "£99 a year, equivalent to £8.25 a month",
       "sources": ["docs/launch/SUBSCRIPTIONS.md"],
       "surfaces": ["/pricing"],
@@ -260,7 +260,7 @@
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
-      "id": "CLM-020",
+      "id": "CLM-056",
       "wording": "Save £33 a year when you pay annually, equivalent to three months free.",
       "sources": ["docs/launch/SUBSCRIPTIONS.md"],
       "surfaces": ["/pricing"],
@@ -272,7 +272,7 @@
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
-      "id": "CLM-021",
+      "id": "CLM-057",
       "wording": "Cancel any time in one step from your account. Get a full refund within 14 days of every payment, including renewals.",
       "sources": ["lib/offer.ts"],
       "surfaces": ["/pricing", "/checkout/system"],
@@ -284,7 +284,7 @@
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
-      "id": "CLM-022",
+      "id": "CLM-058",
       "wording": "A prepaid year for another household. It unlocks after your 14-day refund window and does not renew automatically.",
       "sources": ["lib/offer.ts"],
       "surfaces": ["/pricing"],
@@ -296,7 +296,7 @@
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
-      "id": "CLM-023",
+      "id": "CLM-059",
       "wording": "Printable instructions for carers and family members, with an AI agreement for each child.",
       "sources": ["lib/offer.ts"],
       "surfaces": ["/pricing"],
@@ -308,7 +308,7 @@
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
-      "id": "CLM-024",
+      "id": "CLM-060",
       "wording": "An Ask your school kit.",
       "sources": ["lib/offer.ts"],
       "surfaces": ["/pricing"],
@@ -320,7 +320,7 @@
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
-      "id": "CLM-025",
+      "id": "CLM-061",
       "wording": "I choose KeepWise Family for a year.",
       "sources": ["lib/checkout.ts"],
       "surfaces": ["/checkout/system"],
@@ -332,7 +332,7 @@
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
-      "id": "CLM-026",
+      "id": "CLM-062",
       "wording": "I choose KeepWise Family for a month.",
       "sources": ["lib/checkout.ts"],
       "surfaces": ["/checkout/system"],
@@ -344,7 +344,7 @@
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
-      "id": "CLM-027",
+      "id": "CLM-063",
       "wording": "I choose KeepWise Family Plus for a year.",
       "sources": ["lib/checkout.ts"],
       "surfaces": ["/checkout/system"],
@@ -356,7 +356,7 @@
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
-      "id": "CLM-028",
+      "id": "CLM-064",
       "wording": "Answer four questions about age, phones and apps to see your first-phone plan. Your answers stay on your device.",
       "sources": ["app/pricing/page.tsx"],
       "surfaces": ["/pricing"],
@@ -368,7 +368,7 @@
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
-      "id": "CLM-029",
+      "id": "CLM-065",
       "wording": "See your first-phone plan for free. Membership starts on the day you pay.",
       "sources": ["app/pricing/page.tsx"],
       "surfaces": ["/pricing"],

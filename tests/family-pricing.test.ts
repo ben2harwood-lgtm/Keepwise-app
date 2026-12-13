@@ -22,7 +22,7 @@ it("keeps the assembled public prices in the claims register", () => {
   expect(pending).toEqual(expect.arrayContaining([planPrices(), annualComparison, annualSaving, paymentTerms, ...plusBenefits]));
   vi.stubEnv("PLUS_ON_SALE", "1");
   try {
-    expect(register.claims.find(claim => claim.id === "CLM-017")?.wording).toBe(planPrices());
+    expect(register.claims.find(claim => claim.id === "CLM-053")?.wording).toBe(planPrices());
   } finally { vi.unstubAllEnvs(); }
 });
 
