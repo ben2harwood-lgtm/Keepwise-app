@@ -9,6 +9,7 @@ import { accountPurchases, refundEligible, type AccountPurchase } from "../../li
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { legal } from "../../lib/legal";
 import { accessOpen, endDateWords } from "../../lib/membership";
+import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { gbp, gbpPence } from "../../lib/pricing";
 import { stripeConfig } from "../../lib/billing/fulfilment";
 import { memberSubscription, renewalState, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
@@ -43,7 +44,7 @@ function Membership({ sub, progress }: { sub: MemberSubscription; progress: EndP
         <button className="button button-primary" type="submit">End now</button></form>
       <p>{renewal.control?.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>
     </>}
-    {state === "renews" && <p>{renewal.message} We email you before it renews.</p>}
+    {state === "renews" && <p>{renewal.message} {sub.plan === "standard-month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
     {state === "ends" && <p>{renewal.message}</p>}
     {!progress && renewal.control && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={renewal.control.value} />

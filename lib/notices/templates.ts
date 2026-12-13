@@ -11,6 +11,7 @@ import { legal, syncLive } from "../legal";
 import { cancelDeadlines } from "../billing/subscription";
 import { ukDate } from "../billing/uk-days.mjs";
 import { START_NOW_VERSIONS } from "../checkout";
+import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./schedule";
 import { offer } from "../offer";
 
 export type Plan = "founding" | "standard-year" | "standard-month";
@@ -241,8 +242,8 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
     ? MEMBERSHIP_INCLUDES.replace("for 12 months", "for each month you pay for").replace("during your 12 months", "while you are a member")
     : MEMBERSHIP_INCLUDES;
   const reminders = monthly
-    ? "We email you a reminder in the 7 days before a renewal, at least once every six months, with the date, the price and how to cancel."
-    : "We email you about 30 days and again about 7 days before each renewal, with the date, the price and how to cancel.";
+    ? MONTHLY_REMINDERS
+    : `We email you ${YEARLY_REMINDER_TIMING} each renewal, with the date, the price and how to cancel.`;
   const request: Block[] = !f.startRequest ? [] : wording
     ? [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start straight away, by ticking: "${wording}" This email confirms that request${acknowledged ? " and acknowledgement" : ""}.` }]
     : [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start your membership straight away, inside your 14 days to cancel.` }];

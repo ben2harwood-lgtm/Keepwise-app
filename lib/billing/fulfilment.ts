@@ -2,6 +2,7 @@
 import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isCheckoutTier, checkoutOpenNow, checkoutSessionExpiry, type CheckoutTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
+import { YEARLY_REMINDER_TIMING } from "../notices/schedule";
 import { membershipAccessDays } from "../membership";
 import { isPreviewSite } from "../preview";
 import { offer, gbpPence } from "../pricing";
@@ -227,7 +228,7 @@ export function checkoutContext(config: StripeConfig, origin: string): string {
  * (Astra round 4), and the exact date is on the KeepWise checkout page and the confirmation.
  */
 export function renewalSummary(): string {
-  return `Your membership starts as soon as you pay. It renews automatically at ${gbpPence(offer.foundingRenewalPence)} a year, 365 days after the day you pay (UK time), unless you cancel. We email you about 30 days and again about 7 days before. Cancel any time from your account page; cancel within 14 days of paying for a full refund.`;
+  return `Your membership starts as soon as you pay. It renews automatically at ${gbpPence(offer.foundingRenewalPence)} a year, 365 days after the day you pay (UK time), unless you cancel. We email you ${YEARLY_REMINDER_TIMING}. Cancel any time from your account page; cancel within 14 days of paying for a full refund.`;
 }
 /** Ordinary checkout creation retries reuse the original idempotency key. */
 async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, origin: string,

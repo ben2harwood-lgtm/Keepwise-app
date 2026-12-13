@@ -25,6 +25,15 @@ describe("off-launch content safety wording", () => {
     }
   });
 
+  it.each(["guides", "playbooks"])("puts the image exception before screenshot advice in cyberbullying %s", (folder) => {
+    const body = read(`content/${folder}/cyberbullying.mdx`);
+    const warning = body.indexOf("nude or sexual image of anyone under 18");
+    expect(warning).toBeGreaterThan(-1);
+    expect(warning).toBeLessThan(body.search(/screenshot/i));
+    expect(body).toMatch(/do not save, screenshot, copy, download or forward/i);
+    expect(body).toMatch(/take screenshots/i);
+  });
+
   it("(b) 17-18 keeps the child routes and never says they no longer apply", () => {
     const conversations = read("content/conversations.mdx");
     const band = read("content/agebands/17-18.mdx");

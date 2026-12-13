@@ -14,7 +14,7 @@ import { salesShown } from "../../lib/release";
 export const metadata: Metadata = {
   title: "How it works",
   description:
-    "Start free tonight with the family code word and the AI pact, make it your household plan, keep it current, and know the first hour if something goes wrong.",
+    "Start free tonight with the family code word and a first-phone plan, make it your household plan, keep it current, and know the first hour if something goes wrong.",
 };
 
 type Step = { n: string; title: string; body: string; items: { name: string; status: "now" | "planned"; href?: string; when?: string }[] };
@@ -23,10 +23,10 @@ const steps: Step[] = [
   {
     n: "1",
     title: "Start free, tonight",
-    body: "No account and no card. Agree the two rules that matter most in the AI age, and see a first-phone plan built from your answers.",
+    body: "No account and no card. Agree a callback rule, and see a first-phone plan built from your answers.",
     items: [
       { name: "Family code word and callback card", status: "now", href: "/code-word" },
-      { name: "Family AI and Trust Pact", status: "now", href: "/family-pact" },
+      { name: "AI and schoolwork guide", status: "now", href: "/guides/ai-and-schoolwork" },
       { name: "First-phone plan", status: "now", href: "/start" },
     ],
   },
