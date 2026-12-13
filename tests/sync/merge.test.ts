@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mergeHousehold, type SyncedHousehold } from "../../lib/sync/merge";
-import { markDone, removePerson, splitHousehold, startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
+import { addPerson, markDone, removePerson, splitHousehold, startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
 
 const today = "2026-12-07";
 const pack = (map: HouseholdMap): SyncedHousehold => { const [m, marks] = splitHousehold(map); return { map: m, marks }; };
@@ -56,6 +56,27 @@ describe("household merge", () => {
 });
 
 describe("household merge: additions and shared things", () => {
+  it("keeps a local removal after a lost reply even if the other adult edited the sent child", () => {
+    const sent = addPerson(base, "child", today);
+    const remote = markDone(updatePerson(sent, "p5", { devices: ["iphone"] }), "checks:p5", 1, today);
+    const { value } = mergeHousehold(pack(base), pack(base), pack(remote), pack(sent));
+    expect(value.map.people).toEqual(base.people);
+    expect(value.marks.marks).toEqual({});
+    expect(value.map.log).toBeUndefined();
+    // A different child who reused that id was never removed here.
+    const replacement = addPerson(base, "child", today);
+    expect(mergeHousehold(pack(base), pack(base), pack(replacement), pack(sent)).value).toEqual(pack(replacement));
+  });
+
+  it("never carries checks or history from an untagged child to a tagged replacement", () => {
+    const start = startMap({ adults: [], children: ["11-12"], older: [] }, today);
+    const mine = markDone(start, "checks:p2", 1, today);
+    const replacement = addPerson(removePerson(start, "p2"), "child", today, "5-10");
+    const { value } = mergeHousehold(pack(start), pack(mine), pack(replacement));
+    expect(value).toEqual(pack(replacement));
+    expect(mergeHousehold(pack(start), pack(replacement), pack(mine)).value).toEqual(pack(replacement));
+  });
+
   it("keeps both people when two adults each add someone from the same base", async () => {
     const { addPerson } = await import("../../lib/household/state");
     const local = markDone(addPerson(base, "child", today, "5-10"), "phone:p5", 1, today);
