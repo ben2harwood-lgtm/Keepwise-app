@@ -2,6 +2,7 @@ import React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
+import { parseEnv } from "node:util";
 import { SiteHeader } from "../components/SiteHeader";
 
 const verified = vi.hoisted(() => ({ value: true }));
@@ -29,6 +30,18 @@ const fixture = () => {
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.resetModules(); });
 
 describe("launch legal settings and copy", () => {
+  it("uses the configured KeepWise inbox for brand and seller contact", async () => {
+    fixture();
+    const settings = parseEnv(readFileSync(".env.example", "utf8"));
+    vi.stubEnv("NEXT_PUBLIC_SUPPORT_EMAIL", settings.NEXT_PUBLIC_SUPPORT_EMAIL);
+    vi.resetModules();
+    const { brand } = await import("../lib/brand");
+    const { legal, canSell } = await import("../lib/legal");
+    expect(brand.supportEmail).toBe("hello@keepwise.uk");
+    expect(legal.supportEmail).toBe(brand.supportEmail);
+    expect(canSell()).toBe(true);
+  });
+
   it("fails closed for each missing seller detail and placeholder email", async () => {
     for (const setting of ["NEXT_PUBLIC_LEGAL_NAME", "NEXT_PUBLIC_LEGAL_ADDRESS", "NEXT_PUBLIC_SUPPORT_EMAIL"]) {
       fixture(); vi.stubEnv(setting, " "); vi.resetModules();
@@ -41,8 +54,11 @@ describe("launch legal settings and copy", () => {
         expect(html).toContain("to be confirmed");
       }
     }
-    fixture(); vi.stubEnv("NEXT_PUBLIC_SUPPORT_EMAIL", "hello@example.com"); vi.resetModules();
-    expect((await import("../lib/legal")).canSell()).toBe(false);
+    for (const email of [undefined, "hello@example.com", " hello@example.com "]) {
+      fixture(); vi.stubEnv("NEXT_PUBLIC_SUPPORT_EMAIL", email); vi.resetModules();
+      const { legalReady, canSell } = await import("../lib/legal");
+      expect(legalReady()).toBe(false); expect(canSell()).toBe(false);
+    }
   });
 
   it("renders the drafted sections with fixture settings and price substituted", async () => {
