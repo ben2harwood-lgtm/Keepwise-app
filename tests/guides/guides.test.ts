@@ -1,12 +1,18 @@
 import fs from "node:fs";
 import path from "node:path";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import AppEntryPage from "../../app/apps/[slug]/page";
 import EmergencyPage from "../../app/emergency/page";
 import AiTopicPage from "../../app/topics/ai/page";
+import { WhyWeAdvise } from "../../components/trust/WhyWeAdvise";
+import { Mdx } from "../../components/Mdx";
 import { getGuide, getGuides, guideArea, guideForPlatform, guidesForArea } from "../../lib/guides";
 import { getPlatformEntries } from "../../lib/topics/platforms";
 import { AREAS } from "../../lib/topics/areas";
+import { getEvidenceCard } from "../../lib/trust/evidence";
 import config from "../../scripts/gate/config.json";
 
 /** Public free guides (Team 8): every guide is dated, sourced, in a real area, and links only to pages that exist. */
@@ -21,6 +27,25 @@ function routeExists(href: string): boolean {
 
 describe("free guides", () => {
   const aiGuides = ["/guides/ai-companions", "/guides/nudify-apps", "/guides/deepfake-of-your-child"];
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it.each([
+    ["tablets", ["iPad", "Screen Time", "Fire", "child profile"]],
+    ["windows-pc", ["school", "personal Microsoft account", "Edge"]],
+    ["hacked-account-or-lost-phone", ["Find My", "Find Hub", "mark it as lost", "block the SIM"]],
+  ] as const)("opens %s with urgent help and device-specific first steps", async (slug, actions) => {
+    vi.stubGlobal("React", React);
+    const remote = Mdx({ source: getGuide(slug)!.body }).props.children;
+    const html = renderToStaticMarkup(await MDXRemote(remote.props));
+    expect(html).toMatch(/^<h2>First steps<\/h2>/);
+    const first = html.split("<h2>")[1];
+    const [help, steps] = first.split("<ol>");
+    expect(help).toContain('href="/emergency"');
+    expect(help).toContain('href="/first-hour"');
+    expect(steps.match(/<li>/g)).toHaveLength(3);
+    for (const action of actions) expect(first).toContain(action);
+  });
 
   it.each(["ai-chatbots", "other-ai-apps", "growing-up-online", "cyberbullying", "snapchat-family-center"])(
     "links from %s to all three AI harm guides",
@@ -93,6 +118,43 @@ describe("free guides", () => {
     }
   });
 
+  it("renders each evidence link once and points to a card that names the guide", () => {
+    const prefix = "/trust/evidence/";
+    for (const { slug } of guides) {
+      const page = `/guides/${slug}`;
+      const html = renderToStaticMarkup(WhyWeAdvise({ page }));
+      const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+      expect(new Set(links).size, page).toBe(links.length);
+      for (const href of links) {
+        expect(href.startsWith(prefix), href).toBe(true);
+        expect(getEvidenceCard(href.slice(prefix.length))?.usedIn, `${page} → ${href}`).toContain(page);
+      }
+    }
+  });
+
+  // Check specific advice independently of usedIn, so removing a link cannot make the test pass.
+  it.each([
+    ["call-back-on-a-number-you-know", "first-android", "first-iphone", "parcel-texts", "whatsapp-settings"],
+    ["check-ai-answers-another-way", "ai-and-schoolwork", "ai-chatbots", "other-ai-apps", "reddit-for-teens", "smart-speakers"],
+    ["code-word-never-replaces-the-callback", "hi-mum-texts", "growing-up-online"],
+    ["dont-trust-how-it-looks-or-sounds", "first-android", "instagram-teen-accounts", "tiktok-family-pairing", "what-a-photo-gives-away"],
+    ["limit-in-game-spending", "fortnite-settings", "game-consoles", "mac-screen-time", "minecraft-settings", "tablets"],
+    ["make-it-easy-to-tell-you", "ai-companions", "cyberbullying", "deepfake-of-your-child", "nudify-apps", "twitch-settings"],
+    ["passkeys-first-then-a-password-manager", "hacked-account-or-lost-phone"],
+    ["phones-out-of-bedrooms-at-night", "screen-time-agreement", "smartwatches"],
+    ["settings-help-talking-matters-more", "broadband-router", "chromebook", "school-devices", "windows-pc", "youtube-settings"],
+    ["stop-when-a-message-rushes-you", "growing-up-online", "steam-families"],
+    ["turn-on-automatic-updates", "broadband-router"],
+    ["turn-on-two-step-verification", "whatsapp-settings"],
+    ["use-family-tools-together", "discord-family-center", "pinterest-and-bereal", "roblox-chat-and-spending", "snapchat-family-center"],
+    ["what-they-do-matters-more-than-minutes", "screen-time-agreement", "tablets"],
+  ])("links to %s from guides giving that advice", (card, ...slugs) => {
+    for (const slug of slugs) {
+      const html = renderToStaticMarkup(WhyWeAdvise({ page: `/guides/${slug}` }));
+      expect(html, slug).toContain(`href="/trust/evidence/${card}"`);
+    }
+  });
+
   it("gives the gate a sample for every guide", () => {
     const samples = (config.dynamicSamples as Record<string, string[]>)["/guides/[slug]"];
     expect(new Set(samples)).toEqual(new Set(guides.map((g) => `/guides/${g.slug}`)));
@@ -112,5 +174,27 @@ describe("free guides", () => {
 
   it("opens the settings guide, not the scam guide, for WhatsApp", () => {
     expect(guideForPlatform("whatsapp")?.slug).toBe("whatsapp-settings");
+  });
+
+  it("reserves the WhatsApp setup steps for ages 13 and over and cites the age rule", () => {
+    const guide = getGuide("whatsapp-settings")!;
+    expect(guide.ageBands).toEqual(["11-12", "13-14", "15-16", "17-18"]);
+    const [younger, older] = guide.body.split("## Ages 13 and over");
+    expect(younger).toContain("## Ages 11–12");
+    expect(younger).toMatch(/parent-managed account.*if WhatsApp offers/i);
+    expect(younger).toContain("wait until they're 13");
+    expect(older).toMatch(/UK.*at least 13.*own WhatsApp account/i);
+    expect(older.match(/^### \d+\./gm)).toHaveLength(6);
+    expect(guide.sourceLinks.map(({ url }) => url)).toContain("https://faq.whatsapp.com/695318248185629");
+    expect(guide.updatedAt).toBe("2026-12-13");
+  });
+
+  it("shows both UK account options on the public WhatsApp app page", async () => {
+    const page = await AppEntryPage({ params: Promise.resolve({ slug: "whatsapp" }) });
+    const html = renderToStaticMarkup(page);
+    expect(html).toMatch(/UK[^<]*11–12[^<]*parent-managed account[^<]*wait until 13/);
+    expect(html).toMatch(/13 and over[^<]*manage their own account/);
+    expect(html).toContain('href="/guides/whatsapp-settings"');
+    expect(html).not.toMatch(/no parental dashboard/i);
   });
 });
