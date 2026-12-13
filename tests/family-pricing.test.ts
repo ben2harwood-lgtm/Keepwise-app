@@ -17,7 +17,7 @@ it.each(terms)("prices %s identically on first payment and renewal", (id, name, 
 });
 
 it("keeps the assembled public prices in the claims register", () => {
-  expect(register.claims.find(claim => claim.id === "CLM-017")?.wording).toBe(planPrices);
+  expect(register.claims.find(claim => claim.id === "CLM-075")?.wording).toBe(planPrices);
 });
 
 it("offers only the approved plans and preserves only known choices across sign-in", () => {

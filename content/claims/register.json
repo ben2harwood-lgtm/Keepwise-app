@@ -164,7 +164,7 @@
       "withdrawWhen": "An outside specialist reviews any KeepWise advice; then replace with who reviewed what and when, with their written consent."
     },
     {
-      "id": "CLM-012",
+      "id": "CLM-070",
       "wording": "KeepWise Family",
       "sources": ["lib/pricing.ts"],
       "surfaces": ["/", "/what-you-get", "/pricing", "/checkout/system", "/terms", "/quiz"],
@@ -176,7 +176,7 @@
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
-      "id": "CLM-013",
+      "id": "CLM-071",
       "wording": "KeepWise Family Plus",
       "sources": ["lib/pricing.ts"],
       "surfaces": ["/", "/what-you-get", "/pricing", "/checkout/system", "/terms", "/quiz"],
@@ -188,7 +188,7 @@
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
-      "id": "CLM-014",
+      "id": "CLM-072",
       "wording": "Your plan renews automatically at the same price unless you cancel.",
       "sources": ["lib/offer.ts"],
       "surfaces": ["/", "/what-you-get", "/pricing"],
@@ -200,7 +200,7 @@
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
-      "id": "CLM-015",
+      "id": "CLM-073",
       "wording": "Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month.",
       "sources": ["lib/offer.ts"],
       "surfaces": ["/terms"],
@@ -212,7 +212,7 @@
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
-      "id": "CLM-016",
+      "id": "CLM-074",
       "wording": "Updates to your plan are included while you are a member.",
       "sources": ["lib/offer.ts", "app/terms/page.tsx"],
       "surfaces": ["/", "/what-you-get", "/terms"],
@@ -224,7 +224,7 @@
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
-      "id": "CLM-017",
+      "id": "CLM-075",
       "wording": "KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year.",
       "sources": ["docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"],
       "surfaces": ["/", "/what-you-get", "/pricing", "/terms", "/quiz"],
@@ -236,7 +236,7 @@
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
-      "id": "CLM-044",
+      "id": "CLM-076",
       "wording": "Your new year starts today. We deduct the unused days on your Family payment.",
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
@@ -248,7 +248,7 @@
       "withdrawWhen": "The upgrade credit, term or reinstatement rule changes."
     },
     {
-      "id": "CLM-045",
+      "id": "CLM-077",
       "wording": "A full refund ends Plus. Family returns only if its own refund window is still open, and only until the original paid period ends. It will not renew.",
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
