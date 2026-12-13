@@ -1,9 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import EmergencyPage from "../../app/emergency/page";
 import AiTopicPage from "../../app/topics/ai/page";
+import { Mdx } from "../../components/Mdx";
 import { getGuide, getGuides, guideArea, guideForPlatform, guidesForArea } from "../../lib/guides";
 import { getPlatformEntries } from "../../lib/topics/platforms";
 import { AREAS } from "../../lib/topics/areas";
@@ -21,6 +24,25 @@ function routeExists(href: string): boolean {
 
 describe("free guides", () => {
   const aiGuides = ["/guides/ai-companions", "/guides/nudify-apps", "/guides/deepfake-of-your-child"];
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it.each([
+    ["tablets", ["iPad", "Screen Time", "Fire", "child profile"]],
+    ["windows-pc", ["school", "personal Microsoft account", "Edge"]],
+    ["hacked-account-or-lost-phone", ["Find My", "Find Hub", "mark it as lost", "block the SIM"]],
+  ] as const)("opens %s with urgent help and device-specific first steps", async (slug, actions) => {
+    vi.stubGlobal("React", React);
+    const remote = Mdx({ source: getGuide(slug)!.body }).props.children;
+    const html = renderToStaticMarkup(await MDXRemote(remote.props));
+    expect(html).toMatch(/^<h2>First steps<\/h2>/);
+    const first = html.split("<h2>")[1];
+    const [help, steps] = first.split("<ol>");
+    expect(help).toContain('href="/emergency"');
+    expect(help).toContain('href="/first-hour"');
+    expect(steps.match(/<li>/g)).toHaveLength(3);
+    for (const action of actions) expect(first).toContain(action);
+  });
 
   it.each(["ai-chatbots", "other-ai-apps", "growing-up-online", "cyberbullying", "snapchat-family-center"])(
     "links from %s to all three AI harm guides",
