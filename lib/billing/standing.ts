@@ -53,7 +53,8 @@ async function purchaseDetails(adult: AccessUser | null, db: SupabaseClient | nu
   if (sub === undefined && own.kind === "expired") return { standing: "closed", state: own }; // No manual renewal on a failed read.
   const state = sub ? membershipState(adult, sub, { own: true }) : own;
   if (state.kind !== "unpaid") {
-    const payment = state.kind === "waiting" ? sub?.payments.find(p => !p.renewal) : sub?.payments[0];
+    const payment = state.kind === "waiting" ? sub?.payments.find(p => !p.renewal)
+      : state.kind === "refunded" ? sub?.payments.find(p => p.refunded) : sub?.payments[0];
     return details(state, payment);
   }
   try {
@@ -80,9 +81,11 @@ async function purchaseDetails(adult: AccessUser | null, db: SupabaseClient | nu
 
 /** Locked pages describe household access too. Checkout itself always uses the adult's own billing. */
 export async function lockedMembership(adult: AccessUser | null): Promise<StandingDetails> {
-  if (adult?.viaHousehold) return details(membershipState(adult, null));
   const db = getDb();
   const found = await purchaseDetails(adult, db, fetch);
+  if (adult?.viaHousehold && !["waiting", "confirming", "pending"].includes(found.standing)) {
+    return details(membershipState(adult, null));
+  }
   if (adult && db && found.standing === "ended") {
     // Only a one-off membership can renew manually. Use its most recent unrefunded payment.
     const purchases = await accountPurchases(db, adult).catch(() => []);

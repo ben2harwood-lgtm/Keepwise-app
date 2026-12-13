@@ -11,7 +11,7 @@ import styles from "../../../components/free-tools/FreeTools.module.css";
 export const metadata: Metadata = {
   title: "The voice and the ask: a free family session",
   description:
-    "Session 1 of AI, Fakes & What to Trust. A free 15 to 20 minute session to play together: practise the callback rule for messages that sound like someone you love.",
+    "Session 1 of AI, Fakes & What to Trust. A free 15 to 20 minute session to play together. What would you do if a message sounded like someone you love?",
 };
 
 /**
@@ -28,7 +28,7 @@ export default function VoiceAndAskPage() {
             <p className={styles.kicker}>Free · about 15 to 20 minutes · no account</p>
             <h1 className={styles.title}>The voice and the ask</h1>
             <p className={styles.lede}>
-              A voice or a name can be copied. What someone asks you to do can&apos;t hide. Play this together and practise one move: check on a number you already have.
+              What would you do if a message sounded like someone you love? Let the youngest player choose first, then talk it through together.
             </p>
             <ul className={styles.meta} aria-label="About this session">
               <li>Session 1 of 10</li>

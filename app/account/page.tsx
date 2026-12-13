@@ -51,9 +51,8 @@ function Membership({ sub, state, progress }: { sub: MemberSubscription; state: 
       <input type="hidden" name="action" value="end-now" />
       <button className="button button-primary" type="submit">Finish cancelling payment</button>
     </form>}
-    {state.kind !== "unpaid" && <p><Link href={`/account/receipt?purchase=${sub.intentId}`}>View and print your first receipt</Link></p>}
-    <h3>Payments</h3>
-    {sub.payments.length === 0 && state.kind === "unpaid" && <p>No payment is confirmed yet.</p>}
+    {sub.payments.some(payment => !payment.renewal) && <p><Link href={`/account/receipt?purchase=${sub.intentId}`}>View and print your first receipt</Link></p>}
+    {sub.payments.length > 0 && <h3>Payments</h3>}
     <ul>{sub.payments.map((payment) => {
       const refund = paymentRefund(payment, now);
       // A refund you asked for in time ends the membership first; if the money step then failed, you can

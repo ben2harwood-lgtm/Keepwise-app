@@ -24,7 +24,8 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
   const details = await lockedMembership(user);
   const { standing } = details;
   // Keep the saved-copy recovery path available even if the billing read failed.
-  const waiting = user && (standing === "waiting" || standing === "none") ? await confirmationWaitingFor(user.id) : null;
+  const waiting = user && (user.viaHousehold || standing === "waiting" || standing === "none")
+    ? await confirmationWaitingFor(user.id) : null;
   if (waiting) {
     // Never put another invoice's deadline beside the copy the adult is about to save.
     const matched = typeof details.payment === "object" && details.payment.invoice === waiting.invoice;

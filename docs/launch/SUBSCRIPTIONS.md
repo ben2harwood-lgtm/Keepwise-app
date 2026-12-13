@@ -1,6 +1,6 @@
 # Auto-renewing memberships: design (wave 1, team 2)
 
-**Status: DESIGN for review (Tier 2).** Nothing here is built yet. The code changes follow it in separate PRs, each with a Codex review.
+**Status (Tier 2).** Founding subscription code is in place. Each PR needs a separate Codex review. Live charging stays off until the launch checks below pass.
 Owner: team 2 (money, account, legal).
 Decided by Ben, 6 Dec 2026 (plan of record, "Membership + Decisions").
 
@@ -190,14 +190,14 @@ Settings and accounts (Ben):
   - for Cloudflare, Stripe, and the database and sign-in provider: where data goes outside the UK, and which safeguard applies to each (UK adequacy, including the UK Extension to the Data Privacy Framework, or the UK Addendum)
   - account retention: the retention job is live and scheduled. Payment records: a plan to remove them after six years.
 
-Live-charging holds (Astra, PR 78+79 rounds 5–6: safe to hold until go-live, block switching live charging on):
+Live-charging holds (Astra, PRs 78 and 79). Ticks show what is built. Hosted proof is still required before live charging.
 
 - [x] "End now" for a `past_due` membership cancels immediately and voids every open invoice for that subscription. The account confirms nothing more will be taken only once Stripe shows none open. An interrupted void can be finished from the account. "Cancel renewal" still stops future renewals only, as the unpaid-renewal notice explains.
-- [ ] Hosted Stripe test-clock journeys for a December and a January contract with real email delivery: purchase, confirmation, both reminders, a failed collection, cancellation and refund. Align the notices runbook during that rehearsal.
-- A refund made outside the account (Stripe's dashboard) ends the subscription too: the webhook ends it after recording the refund (`endRefundedSubscription`), so a refund always ends the membership, as terms s6 says. A renewal Stripe collected before that end is refunded in full as well (`refundPaymentsAfterRefund`, from either webhook, whichever arrives first; Astra round 6), so no household pays for a period its access does not cover. A later payment that is already partly refunded is held (503) for a person.
-- [ ] Pre-go-live legal pass (Astra round 7): once the correction window has closed (`cancelDeadlines` cutoff), the notices' "a later arrival moves the time to cancel" sentence must give the fixed dates instead (`lib/notices/templates.ts`, Team 12).
-- [ ] Pre-go-live legal pass (Astra round 7): `refundPaymentsAfterRefund` compares charge creation times, so refunding an old payment also refunds a renewal already paid and served before that refund. Limit follow-on refunds to payments collected after the refund itself (the refund's own timestamp, or the subscription's end), keeping both webhook orders.
-- [ ] A durable cancellation acknowledgement (CCR 2013 reg 32(4), DMCC Act s261): an email when a member cancels, ends or refunds from the account, saying when the contract ends and what happens to any payment due. Today the account only redirects (Astra round 6).
+- [x] A full refund in the Stripe dashboard also ends the subscription (`endRefundedSubscription`). In either webhook order, `refundPaymentsAfterRefund` compares capture times with the first full refund time (PR 85). It leaves earlier payments alone and refunds payments captured at or after that time. A partial refund on one of those payments still needs manual review (503).
+- [x] The account records a durable email acknowledgement for cancellation, End now and refund before redirecting (PR 99, CCR 2013 reg 32(4), DMCC Act s261). The notices job sends the end date and explains what happens to payments.
+- [x] The notices job schedules both yearly reminders about 30 and 7 days before renewal, with the date, price and cancellation instructions (PR 104).
+- [x] After the correction window closes, purchase confirmations and renewal notices give fixed cancellation deadlines and omit the later-arrival extension (PR 109).
+- [ ] Rehearse December 2026 and January 2027 contracts on hosted Stripe test clocks with approved test inboxes. Verify checkout, purchase confirmation, both reminders on the schedule above, the post-renewal notice, a failed collection, one-step cancellation, End now and refund. Confirm delivery of each acknowledgement and check delivery failure and retry against the [notices runbook](../notices/NOTICES.md).
 - [ ] Sender setup: the Resend domain, signed delivery webhook and sender address (Team 12), so delivery (not acceptance) opens access and starts the cancellation clock.
 - [ ] Monthly plans only: the billing anchor (`lib/pricing.ts`) must give Stripe's next charge date (a 31 January start bills 31 March, not 28 March) before standard monthly memberships are offered. Founding-only sales are unaffected.
 
@@ -215,8 +215,6 @@ Household sharing holds (Astra, PR 76 round 7: merged with sharing switched off 
 - Safe follow-ups: archived-price proofs for bound checkouts, founding future-window wording, date-dependent test fixtures.
 
 Live keys, DNS, publishing, real emails and spending stay with Ben.
-- [ ] Test checkout, reminders and cancellation for a purchase before 1 Jan 2027 and one after (the DMCC subscription rules apply from 1 Jan 2027) in Stripe test mode before switching live.
-- [ ] Apply `kws_start_now.sql`, then check a test checkout leaves a `kws_start_requests` row (the buyer's tick to start straight away, CCR 2013 reg 36). Checkout refuses to continue without it.
-- [ ] Every buyer gets a confirmation on a durable medium straight after paying (CCR 2013 reg 16): the key information, that they asked to start straight away, the 14 days to cancel with its last day, how to cancel, and the model cancellation form (terms section 6). Stripe's receipt alone does not carry these, so this needs a purchase confirmation email (Team 12, `lib/notices`) before live sale. Without it the cancellation period can run on for up to 12 months.
-- [ ] Rehearse the renewal reminders, one-step cancel and the post-renewal notice on a test-clock subscription before sales open (Astra, PR 78), using the timings in the table above, for a December and a January purchase.
+- [ ] Apply `kws_start_now.sql` and verify that a hosted test checkout leaves a `kws_start_requests` row for the buyer's tick to start straight away (CCR 2013 reg 36). Checkout requires `kws_note_start_now` to confirm the write.
+- [ ] Check the purchase confirmation reaches the test inbox straight after payment (CCR 2013 reg 16). Verify the key information, request to start straight away, 14-day cancellation period and last day, cancellation instructions and model form (terms section 6). A Stripe receipt alone is insufficient. Without the confirmation the cancellation period can run on for up to 12 months.
 - [ ] Check the delivery webhook records cancellation details for each payment. Apply the notices migrations in `HOSTED_SETUP_NOTES.md` order and route `renewal_delivery_needs_support` to support.

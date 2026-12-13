@@ -2,8 +2,9 @@ import React from "react";
 import Link from "next/link";
 import { legal } from "../lib/legal";
 import { hasLibraryAccess, type AccessUser } from "../lib/access";
-import { refundMessage } from "../lib/billing/membership-state";
-import { ukDay } from "../lib/billing/membership-account";
+import { refundDeadline, refundMessage } from "../lib/billing/membership-state";
+import { paymentRefund, ukDay, type MemberPayment } from "../lib/billing/membership-account";
+import { cancelEnds } from "../lib/billing/subscription";
 import { lockedMembership, STANDING_WORDS, type Standing, type StandingDetails } from "../lib/billing/standing";
 
 /**
@@ -18,16 +19,35 @@ export function RefundedHelp({ email = legal.supportEmail }: { email?: string })
   );
 }
 
+/** The copy shown for saving counts as delivered today unless an earlier delivery is recorded. */
+function WaitingDeadline({ payment }: { payment: MemberPayment }) {
+  const paidAt = new Date(payment.paidAt);
+  const today = cancelEnds({ paidAt, cancelInfoAt: new Date() });
+  const extended = cancelEnds({ paidAt, cancelInfoAt: null });
+  if (today.getTime() === extended.getTime()) return <p>Refund deadline: {refundDeadline(extended)}.</p>;
+  return <>
+    <p>If you save your confirmation today, your refund deadline is {refundDeadline(today)}.</p>
+    <details>
+      <summary>What if you never receive or save the cancellation information?</summary>
+      <p>Refund deadline: {refundDeadline(extended)}.</p>
+    </details>
+  </>;
+}
+
 /** A payment date and its refund deadline always refer to the same invoice. */
 export function StandingNote({ standing, state, payment }: StandingDetails) {
   if (standing === "none") return null;
-  const dated = state?.kind === "waiting" || state?.kind === "expired";
+  const showMessage = state?.kind === "waiting" || state?.kind === "expired";
   const paidAt = typeof payment === "string" ? payment : payment?.paidAt;
+  const showDeadline = showMessage || (standing === "past_due" && typeof payment === "object" && paymentRefund(payment).right);
   return (
     <div data-standing={standing} data-membership-state={state?.kind ?? (standing === "waiting" ? "waiting" : undefined)}>
-      <p role="status">{dated ? state.message : STANDING_WORDS[standing]}</p>
-      {dated && paidAt && <p>Paid: {ukDay(paidAt)}.</p>}
-      {dated && payment && <p>{refundMessage(payment)}</p>}
+      <p role="status">{showMessage ? state.message : STANDING_WORDS[standing]}</p>
+      {state?.kind === "ended" && state.endedAt && <p>Access ended on {ukDay(state.endedAt)}.</p>}
+      {paidAt && <p>Paid: {ukDay(paidAt)}.</p>}
+      {standing === "waiting" && typeof payment === "object" && !payment.cancelInfoAt && !payment.refunded
+        ? <WaitingDeadline payment={payment} />
+        : showDeadline && payment && <p>{refundMessage(payment)}</p>}
       {standing === "refunded" && <RefundedHelp />}
       <Link className="button button-primary" href="/account">Go to your account</Link>
     </div>

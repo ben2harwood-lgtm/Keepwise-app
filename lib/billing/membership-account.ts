@@ -59,9 +59,7 @@ export async function memberSubscription(db: SupabaseClient, adult: AccessUser):
   };
 }
 
-export const ukDay = (value: string | Date) => new Date(value).toLocaleDateString("en-GB", {
-  day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London",
-});
+export { endDateWords as ukDay } from "../membership";
 
 /** Which right, if any, lets this payment be refunded now, and until when. */
 export function paymentRefund(payment: MemberPayment, now = new Date()): { right: RefundRight; until: Date | null } {

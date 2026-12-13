@@ -169,7 +169,7 @@
       "sources": ["lib/billing/membership-state.ts"],
       "surfaces": ["/plan", "/library", "/checkout/system", "/account", "/account/receipt"],
       "kind": "access",
-      "evidence": "The signed-in adult has a paid record but no open membership yet. See kws_access_window in supabase/migrations/kwn_confirmation.sql and tests/account-view.test.ts.",
+      "evidence": "A paid checkout is verified before kws_bind_subscription, even before its invoice fills in paid_at. See lib/billing/fulfilment.ts, kws_access_window in supabase/migrations/kwn_confirmation.sql and tests/account-view.test.ts.",
       "scope": "Signed-in buyers awaiting confirmation of a recorded payment.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
@@ -190,7 +190,7 @@
     {
       "id": "CLM-014",
       "wording": "Refund deadline:",
-      "sources": ["lib/billing/membership-state.ts"],
+      "sources": ["lib/billing/membership-state.ts", "components/StandingNote.tsx"],
       "surfaces": ["/plan", "/library", "/account", "/account/receipt"],
       "kind": "access",
       "evidence": "The promised end from cancelDeadlines in lib/billing/subscription.ts uses the payment and cancellation information dates. Legacy one-off payments follow commercialRefundEnds. See tests/account-view.test.ts.",
@@ -214,11 +214,11 @@
     {
       "id": "CLM-016",
       "wording": "Access ended on",
-      "sources": ["lib/billing/membership-state.ts"],
+      "sources": ["lib/billing/membership-state.ts", "components/StandingNote.tsx"],
       "surfaces": ["/plan", "/library", "/account", "/account/receipt"],
       "kind": "access",
-      "evidence": "The period end, verified access window and paid invoice periods determine expiry in membershipState. See tests/account-view.test.ts.",
-      "scope": "Expired automatic membership with a known end date.",
+      "evidence": "membershipState uses the recorded end for a terminated subscription and the latest verified period or access end for expiry. See tests/account-view.test.ts.",
+      "scope": "Ended or expired automatic membership with a known end date.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The rule for expiry or the records used to establish access change."
@@ -258,6 +258,78 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The checkout record supplies the payment and notice details needed for the deadline."
+    },
+    {
+      "id": "CLM-020",
+      "wording": "“Cancel renewal” stops future renewals at the end of the billing period.",
+      "sources": ["lib/billing/membership-state.ts"],
+      "surfaces": ["/account", "/account/receipt", "/plan", "/library"],
+      "kind": "access",
+      "evidence": "setRenewal in lib/billing/membership-account.ts sets cancel_at_period_end. See tests/account-view.test.ts.",
+      "scope": "Expired access with a live subscription and renewal still enabled.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Cancellation no longer takes effect at period end."
+    },
+    {
+      "id": "CLM-021",
+      "wording": "You have stopped future renewals.",
+      "sources": ["lib/billing/membership-state.ts", "app/account/page.tsx"],
+      "surfaces": ["/account", "/account/receipt", "/plan", "/library"],
+      "kind": "access",
+      "evidence": "memberSubscription reads cancel_at_period_end for the signed-in adult. See tests/account-view.test.ts.",
+      "scope": "Cancellation is scheduled for the end of the current period.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Scheduled cancellation no longer stops future renewals."
+    },
+    {
+      "id": "CLM-022",
+      "wording": "We may still take a payment already due or in progress.",
+      "sources": ["lib/billing/membership-state.ts"],
+      "surfaces": ["/account", "/account/receipt", "/plan", "/library"],
+      "kind": "access",
+      "evidence": "setRenewal schedules cancellation without voiding open invoices or refunding payments. See lib/billing/membership-account.ts.",
+      "scope": "Expired access with a live subscription, whether or not future renewals are cancelled.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Cancelling renewal also cancels payments already due or in progress."
+    },
+    {
+      "id": "CLM-023",
+      "wording": "You can still ask for a full refund.",
+      "sources": ["components/RefundRequest.tsx"],
+      "surfaces": ["/library"],
+      "kind": "access",
+      "evidence": "refundablePurchase in lib/billing/refund.ts uses the promised UK deadline from cancelDeadlines. See tests/refund-request.test.tsx.",
+      "scope": "A signed-in buyer with an unrefunded one-off payment still within the promised period.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The refund promise or eligibility rule changes."
+    },
+    {
+      "id": "CLM-024",
+      "wording": "If you save your confirmation today, your refund deadline is",
+      "sources": ["components/StandingNote.tsx"],
+      "surfaces": ["/plan", "/library"],
+      "kind": "access",
+      "evidence": "cancelEnds uses the same promised deadline as confirmationFor when the first payment's confirmation is saved today. See tests/account-view.test.ts.",
+      "scope": "The buyer's first invoice is waiting for confirmation with no recorded cancellation information date.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Saving a confirmation no longer counts as delivery or the refund promise changes."
+    },
+    {
+      "id": "CLM-025",
+      "wording": "What if you never receive or save the cancellation information?",
+      "sources": ["components/StandingNote.tsx"],
+      "surfaces": ["/plan", "/library"],
+      "kind": "access",
+      "evidence": "cancelEnds with cancelInfoAt set to null gives the extended deadline. See tests/account-view.test.ts.",
+      "scope": "The extended deadline differs from the deadline for saving the waiting confirmation today.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Missing cancellation information no longer extends the refund period."
     }
   ]
 }
