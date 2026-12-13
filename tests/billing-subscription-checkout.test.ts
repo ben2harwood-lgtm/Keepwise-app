@@ -34,6 +34,8 @@ function fixture() {
   const invoice = { object: "invoice", id: "in_first", livemode: false, status: "paid", currency: "gbp", billing_reason: "subscription_create",
     amount_due: 9900, amount_paid: 9900, amount_remaining: 0,
     parent: { type: "subscription_details", subscription_details: { subscription: "sub_new" } },
+    lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details" },
+      period: { start: seconds - 300, end: subscription.items.data[0].current_period_end } }] },
     payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_first", amount_paid: 9900, currency: "gbp",
       status: "paid", payment: { type: "payment_intent", payment_intent: "pi_first" } }] } };
   const payment = { object: "payment_intent", id: "pi_first", livemode: false, status: "succeeded", amount: 9900, amount_received: 9900,
@@ -99,7 +101,9 @@ describe("membership subscription checkout", () => {
     f.intent.plan = f.row.plan = plan;
     f.intent.amountPence = f.row.amount_pence = f.price.unit_amount = amount;
     f.price.recurring.interval = interval;
-    if (interval === "month") f.subscription.items.data[0].current_period_end = Date.parse("2027-01-20T09:55:00Z") / 1000;
+    if (interval === "month") {
+      f.invoice.lines.data[0].period.end = f.subscription.items.data[0].current_period_end = Date.parse("2027-01-20T09:55:00Z") / 1000;
+    }
     f.item.amount_total = f.item.amount_subtotal = f.session.amount_total = f.session.amount_subtotal = amount;
     f.invoice.amount_paid = f.invoice.amount_due = f.invoice.payments.data[0].amount_paid = amount;
     f.payment.amount = f.payment.amount_received = f.charge.amount = f.charge.amount_captured = f.charge.balance_transaction.amount = amount;

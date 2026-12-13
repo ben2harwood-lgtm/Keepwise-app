@@ -4,7 +4,7 @@ import { createHmac } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { POST } from "../app/api/billing/webhook/route";
 import { stripeConfig } from "../lib/billing/fulfilment";
-import { refundPaymentsAfterRefund } from "../lib/billing/subscription-events";
+import { completeSubscriptionCheckout, refundPaymentsAfterRefund, subscriptionProjection } from "../lib/billing/subscription-events";
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 import { getDb } from "../lib/db";
 
@@ -14,7 +14,7 @@ const secret = "whsec_" + "f".repeat(40);
 const accessStarts = new Date(now - 120_000).toISOString();
 const iso = (s: number) => new Date(s * 1000).toISOString();
 
-function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; bound?: boolean } = {}) {
+function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; bound?: boolean; paidAt?: string } = {}) {
   const renewal = opts.renewal ?? false;
   const amount = opts.amount ?? 9900;
   const lineEnd = seconds + (opts.plan === "family-month" ? 31 : 365) * 86400;
@@ -35,14 +35,14 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
   const refundParts = [refund];
   const subscription = { object: "subscription", id: "sub_fixture", livemode: false, status: "active", currency: "gbp",
     cancel_at_period_end: false, ended_at: null as number | null,
-    items: { object: "list", has_more: false, data: [{ current_period_end: lineEnd }] } };
+    items: { object: "list", has_more: false, data: [{ current_period_end: lineEnd, price: { id: "price_fixture" }, quantity: 1 }] } };
   const invoicePayments = { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_fixture",
     payment: { type: "payment_intent", payment_intent: "pi_sub" } }] };
   const rpc = vi.fn(async (_name: string, _params: { e: Record<string, unknown>; digest: string }) => ({ error: null }));
   const bound = opts.bound ?? true;
   const from = vi.fn((_table: string) => ({ select: vi.fn(() => ({ eq: vi.fn((_k: string, value: string) => ({
     single: vi.fn(async () => bound
-      ? { error: null, data: { plan: opts.plan ?? "family-year", access_starts: accessStarts, provider_subscription: value } }
+      ? { error: null, data: { plan: opts.plan ?? "family-year", access_starts: opts.paidAt ?? accessStarts, provider_subscription: value } }
       : { error: { message: "no rows" }, data: null }),
   })) })) }));
   const db = { from, rpc } as unknown as SupabaseClient;
@@ -63,7 +63,7 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
     throw new Error("unexpected fixture request");
   });
   vi.mocked(getDb).mockReturnValue(db); vi.stubGlobal("fetch", fetcher);
-  return { invoice, payment, charge, refund, refundParts, subscription, invoicePayments, rpc, from, fetcher };
+  return { invoice, payment, charge, refund, refundParts, subscription, invoicePayments, rpc, from, fetcher, db };
 }
 function notification(type: string, object: unknown, id = "evt_sub") {
   return { object: "event", livemode: false, id, created: seconds - 10, type, data: { object } };
@@ -99,7 +99,7 @@ describe("KW-S2 subscription webhooks", () => {
     expect(e).toMatchObject({ kind: "invoice_paid", renewal: true, amountPence: 9900, periodEnd: iso(seconds + 365 * 86400) });
   });
   it.each([
-    ["family-month", 1100, "2027-01-10T11:58:00.000Z"],
+    ["family-month", 1100, "2027-01-10T12:00:00.000Z"],
     ["plus-year", 19900, "2027-12-10T11:58:00.000Z"],
   ] as const)("starts %s at capture and rejects a Family annual charge", async (plan, amount, periodEnd) => {
     const f = fixture({ plan, amount });
@@ -109,10 +109,41 @@ describe("KW-S2 subscription webhooks", () => {
     expect((await POST(signed(paidEvent()))).status).toBe(503);
     expect(wrong.rpc).not.toHaveBeenCalled();
   });
+  it.each([
+    ["2027-08-30T23:30:00.000Z", "2027-09-30T23:30:00.000Z"],
+    ["2027-03-15T10:00:00.000Z", "2027-04-15T10:00:00.000Z"],
+    ["2027-10-15T10:00:00.000Z", "2027-11-15T10:00:00.000Z"],
+  ])("binds and records Stripe's monthly period for a capture at %s", async (paidAt, periodEnd) => {
+    const start = Date.parse(paidAt) / 1000;
+    const end = Date.parse(periodEnd) / 1000;
+    vi.setSystemTime((start + 60) * 1000);
+    const f = fixture({ plan: "family-month", amount: 1100, paidAt });
+    f.charge.created = f.charge.balance_transaction.created = start;
+    f.invoice.lines.data[0].period = { start, end };
+    f.subscription.items.data[0].current_period_end = end;
+    const event = { ...paidEvent(), created: start + 30 };
+    const config = stripeConfig()!;
+    await completeSubscriptionCheckout({ created: event.created }, { subscription: f.subscription.id, invoice: f.invoice.id },
+      { id: "intent_fixture", tier: "system", plan: "family-month", amountPence: 1100, currency: "GBP",
+        priceId: "price_fixture", sessionId: "cs_test_fixture", createdAt: iso(start - 60) }, config, f.db, f.fetcher);
+    const payment = await subscriptionProjection(event, config, f.db, f.fetcher);
+    expect.soft(f.rpc).toHaveBeenCalledWith("kws_bind_subscription", expect.objectContaining({ access_starts: paidAt, period_end: periodEnd }));
+    expect(payment).toMatchObject({ kind: "invoice_paid", renewal: false, paidAt, periodEnd });
+    expect(f.fetcher.mock.calls.some(([, init]) => init?.method === "POST")).toBe(false);
+  });
   it("charges £199 for a Family Plus renewal", async () => {
     const f = fixture({ plan: "plus-year", amount: 19900, renewal: true });
     expect((await POST(signed(paidEvent()))).status).toBe(204);
     expect(f.rpc.mock.calls[0][1].e).toMatchObject({ renewal: true, amountPence: 19900 });
+  });
+  it.each([
+    ["no subscription line", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data = []; }],
+    ["two subscription lines", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data.push(f.invoice.lines.data[0]); }],
+    ["a period ending at capture", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data[0].period.end = f.charge.balance_transaction.created; }],
+  ] as const)("holds a first monthly invoice with %s", async (_label, change) => {
+    const f = fixture({ plan: "family-month", amount: 1100 }); change(f);
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
   });
   it("a Family monthly plan must charge £11", async () => {
     const f = fixture({ plan: "family-month", amount: 1100, renewal: true });
