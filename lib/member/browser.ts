@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import { checkMember, currentAccount } from "../household/browser-privacy";
+import { belongsToAccount, sealBackup } from "../household/backup";
 import { STORAGE_KEY, parseAnswersFile } from "../first-phone/choices";
 import { PROGRESS_KEY } from "../first-phone/progress";
 import type { MemberSchema } from "./types";
@@ -15,6 +17,7 @@ function announce() {
 }
 
 export function readMember(schema: MemberSchema): MemberState {
+  checkMember();
   const storage = window.localStorage;
   const raw = storage.getItem(MEMBER_KEY);
   if (raw !== null && raw.length > MAX_MEMBER_FILE_CHARS) throw new Error("Invalid saved choices");
@@ -56,6 +59,7 @@ function memberEntries(member: MemberState): StorageEntry[] {
   return entries;
 }
 function replaceEntries(entries: readonly StorageEntry[]): void {
+  checkMember();
   const storage = window.localStorage;
   const before = entries.map(([key]) => [key, storage.getItem(key)] as const);
   function write([key, value]: StorageEntry) {
@@ -74,6 +78,9 @@ function replaceEntries(entries: readonly StorageEntry[]): void {
 export function restoreBackup(backup: MemberBackup, schema: MemberSchema): void {
   const parsed = parseBackup(backup, schema);
   if (!parsed) throw new Error("Invalid backup");
+  if (checkMember() && !belongsToAccount(backup) && JSON.stringify(parsed) !== JSON.stringify(emptyBackup(schema))) {
+    throw new Error("Invalid backup account");
+  }
   replaceEntries([
     ...memberEntries(parsed.member),
     [STORAGE_KEY, parsed.choices ? JSON.stringify(parsed.choices) : null],
@@ -95,7 +102,17 @@ export function updateMember(schema: MemberSchema, change: (current: MemberState
 export function downloadBackup(backup: MemberBackup, schema: MemberSchema) {
   const parsed = parseBackup(backup, schema);
   if (!parsed) throw new Error("Invalid backup");
-  const url = URL.createObjectURL(new Blob([JSON.stringify(parsed, null, 2)], { type: "application/json" }));
+  const account = checkMember();
+  if (JSON.stringify(readBackup(schema)) !== JSON.stringify(parsed)) throw new Error("Saved choices changed");
+  // Existing standalone tools use the plain file contract. A signed-in page always seals its download.
+  if (!account) return saveFile(JSON.stringify(parsed, null, 2));
+  return sealBackup(parsed).then((file) => {
+    if (currentAccount() !== account) throw new Error("Account changed");
+    saveFile(file);
+  });
+}
+function saveFile(file: string) {
+  const url = URL.createObjectURL(new Blob([file], { type: "application/json" }));
   const anchor = document.createElement("a");
   anchor.href = url; anchor.download = "household-choices.json"; anchor.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);

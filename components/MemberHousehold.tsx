@@ -1,10 +1,13 @@
 "use client";
+import Link from "next/link";
 import { memberButton } from "../lib/member/ui";
 import React, { useEffect, useRef, useState } from "react";
 import { assemblePlan, type FactSet } from "../lib/first-phone/assemble";
 import { EMPTY_PROGRESS, migrateProgress, progressFor, todayLocal } from "../lib/first-phone/progress";
 import type { Course, MemberSchema, Tool } from "../lib/member/types";
-import { MAX_MEMBER_FILE_CHARS, emptyBackup, parseBackupFile, type MemberBackup } from "../lib/member/state";
+import { currentAccount, verifyAccount } from "../lib/household/browser-privacy";
+import { MAX_DOWNLOAD_BYTES, openBackup } from "../lib/household/backup";
+import { emptyBackup, type MemberBackup } from "../lib/member/state";
 import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup } from "../lib/member/browser";
 import { PairingNote } from "./FirstPhonePlan";
 import { CONVERSATION_STAGES, isTicked, keysFor, tickLine } from "./FirstPhoneWalkthrough";
@@ -40,6 +43,8 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
   const progress = plans && phone ? progressFor(plans, phone) : EMPTY_PROGRESS;
   /** A shared household plan is never replaced from a file: the next sync would read it as edits for every adult. */
   async function refusedWhileSharing(): Promise<boolean> {
+    try { await verifyAccount(); }
+    catch { setMessage("Sign in again before restoring a download."); return true; }
     const { sharingState } = await import("../lib/sync/client");
     const state = await sharingState().catch(() => "unknown" as const);
     if (state === "private") return false;
@@ -83,17 +88,22 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
     <section><h2>Saved sheets and practice</h2>
       <p>Continue a sheet or explore another fictional opening. There are no grades.</p>
       <ul>{tools.filter((tool) => backup.member.tools[tool.id]).map((tool) => <li key={tool.id}><a href={`/library/tools/${tool.id}`}>{tool.title}</a></li>)}</ul>
-      <p>{Object.keys(backup.member.practice).length ? "Fictional openings are saved for your next visit." : "No fictional openings chosen yet."} <a href="/library/practice">Open practice</a></p>
+      <p>{Object.keys(backup.member.practice).length ? "Fictional openings are saved for your next visit." : "No fictional openings chosen yet."} <Link href="/library/practice">Open practice</Link></p>
       <p><a href="/library/whats-changing">Match source consultations to your saved first-phone choices</a></p>
     </section>
     <section className="no-print"><h2>Download and restore</h2>
-      <p>A download includes first-phone answers, dated set-up ticks, completed lessons, tool choices and fictional branch choices. Restoring replaces those saved choices in this browser. Keep your download somewhere private.</p>
+      <p>A download includes first-phone answers, dated set-up ticks, completed lessons, tool choices and fictional branch choices. Restoring replaces those saved choices in this browser. Keep your download somewhere private. Signing out hides saved choices and tries to clear them from this browser. Files you have downloaded stay on your device. Only this account can restore a new household download here.</p>
       {schema.sliceReaders && <p>{slices.length > 0
         ? `The download also includes saved choices for ${slices.map((slug) => slug.replace(/-/g, " ")).join(", ")}.`
         : "There are no saved choices from additional tools in this browser."}</p>}
       <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
-        <button type="button" style={memberButton} className="button button-primary" disabled={!ready} onClick={() => {
-          try { const current = readBackup(schema); downloadBackup(current, schema); setBackup(current); setMessage("Download prepared from your saved choices."); }
+        <button type="button" style={memberButton} className="button button-primary" disabled={!ready} onClick={async () => {
+          try {
+            currentAccount();
+            const current = readBackup(schema);
+            await downloadBackup(current, schema);
+            setBackup(current); setMessage("Download prepared from your saved choices.");
+          }
           catch { setMessage("Could not download valid saved choices. Nothing was changed."); }
         }}>Download household JSON</button>
         <button type="button" style={memberButton} className="button button-secondary" onClick={() => file.current?.click()}>Restore household JSON</button>
@@ -120,12 +130,13 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
           if (!selected) return;
           const sequence = ++selection.current;
           setPendingBackup(null);
-          if (selected.size > MAX_MEMBER_FILE_CHARS) { setMessage("That file is too large. Nothing was loaded."); return; }
+          if (selected.size > MAX_DOWNLOAD_BYTES) { setMessage("That file is too large. Nothing was loaded."); return; }
           try {
             const text = await selected.text();
             if (sequence !== selection.current) return;
-            const parsed = parseBackupFile(text, schema);
-            if (!parsed) { setMessage("That file contains unsupported fields or values. Nothing was loaded."); return; }
+            const parsed = await openBackup(text, schema);
+            if (sequence !== selection.current) return;
+            if (!parsed) { setMessage("Choose a household download made with this account. Older files without an account link cannot be restored here."); return; }
             if (schema.sliceReaders) {
               setPendingBackup(parsed);
               setMessage("Download ready to preview.");
