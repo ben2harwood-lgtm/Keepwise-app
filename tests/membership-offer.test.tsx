@@ -21,7 +21,7 @@ vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ st
 import { getAdultSession } from "../lib/auth/session";
 afterEach(() => { vi.unstubAllEnvs(); vi.clearAllMocks(); });
 const ROOT = join(__dirname, "..");
-const pricingHtml = renderToStaticMarkup(PricingPage());
+const pricingHtml = renderToStaticMarkup(await PricingPage());
 const homeHtml = renderToStaticMarkup(HomePage());
 const checkoutHtml = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
 const emergencyHtml = renderToStaticMarkup(EmergencyPage());

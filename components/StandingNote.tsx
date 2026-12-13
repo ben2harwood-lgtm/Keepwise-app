@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { legal } from "../lib/legal";
 import { hasLibraryAccess, type AccessUser } from "../lib/access";
-import { purchaseStanding, STANDING_WORDS, type Standing } from "../lib/billing/standing";
+import { lockedStanding, STANDING_WORDS, type Standing } from "../lib/billing/standing";
 
 /**
  * The next step for a parent whose membership was refunded (KW-STAGE-END N2): the support contact from
@@ -28,7 +28,7 @@ export function StandingNote({ standing }: { standing: Exclude<Standing, "none" 
 }
 
 /** For /plan: the note to show a signed-in adult who is not a member but has a purchase under way or refunded. */
-export async function planNotice(user: AccessUser | null, standing: (u: AccessUser) => Promise<Standing> = purchaseStanding): Promise<React.ReactNode> {
+export async function planNotice(user: AccessUser | null, standing: (u: AccessUser) => Promise<Standing> = lockedStanding): Promise<React.ReactNode> {
   if (!user || hasLibraryAccess(user)) return null;
   const found = await standing(user);
   return found === "none" || found === "member" ? null : <StandingNote standing={found} />;

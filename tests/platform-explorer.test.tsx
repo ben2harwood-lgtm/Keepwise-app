@@ -47,6 +47,9 @@ describe("local editorial catalogue filtering", () => {
     expect(html).toContain("Source last-updated: Unknown");
     expect(html).toContain('<time dateTime="2026-11-12">2026-11-12</time>');
     expect(html).toContain("Provider help");
+    expect(html).toContain("Pointer to the maker’s help");
+    expect(html).toContain("Source consulted");
+    expect(html).not.toMatch(/Full guide|Device-tested/);
     expect(html).toContain("No review date or test date is recorded");
   });
 
@@ -126,6 +129,8 @@ describe("rendered native controls and evidence limits", () => {
     expect(html).not.toContain('href="/library/platforms/roblox"');
     expect(html).toContain('<time dateTime="2026-06-21">2026-06-21</time>');
     expect(html).toContain("not current verification");
+    expect(html).toContain("Full guide");
+    expect(markup({ query: "roblox" })).not.toMatch(/Source consulted|Device-tested|Pointer to the maker/);
     expect(html).toContain("Review and device testing are not established from guide metadata");
     expect(html).toContain("Source attributions: Ofcom, NSPCC");
     expect(html).toContain("Guide-age coverage: 11-12, 13-14, 15-16, 17-18");
