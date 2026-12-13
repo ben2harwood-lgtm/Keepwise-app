@@ -29,6 +29,7 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 22. `supabase/migrations/kwn_renewal_support.sql` (unresolved reminder counts for support, before running the daily notices job)
 23. `supabase/migrations/kws_retention_followup.sql` (apply after files 15, 17 and 21 to lock households, cover and devices in order when leaving. Each real retention run records `MEMBERSHIP_ACCESS_DAYS` for legacy cover and deletes abandoned sign-ups after 24 months)
 24. `supabase/migrations/kws_family_plans.sql` (plan binding, entitlement tiers, paid periods and reminder schedule)
+25. `supabase/migrations/kws_plus_upgrade.sql` (apply after file 24 for Family upgrades and refund reinstatement)
 
 - Files 2 to 6 cannot be run twice; a second run stops with an error and changes nothing.
 - Files 3 to 5 name the hosted service's roles `anon`, `authenticated` and `service_role`. They exist on the hosted service.

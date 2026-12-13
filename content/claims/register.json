@@ -234,6 +234,30 @@
       "owner": "Team 2",
       "status": "pending-ben",
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
+    },
+    {
+      "id": "CLM-044",
+      "wording": "Your new year starts today. We deduct the unused days on your Family payment.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "access",
+      "evidence": "Team 2 E4. See docs/launch/SUBSCRIPTIONS.md, tests/membership-actions.test.ts and tests-db/subscriptions.test.ts.",
+      "scope": "Family to Family Plus upgrades in test mode only. Live checkout remains closed.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The upgrade credit, term or reinstatement rule changes."
+    },
+    {
+      "id": "CLM-045",
+      "wording": "A full refund ends Plus. Family returns only if its own refund window is still open, and only until the original paid period ends. It will not renew.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "access",
+      "evidence": "Team 2 E4. See docs/launch/SUBSCRIPTIONS.md, tests/membership-actions.test.ts and tests-db/subscriptions.test.ts.",
+      "scope": "Family to Family Plus upgrades in test mode only. Live checkout remains closed.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The upgrade credit, term or reinstatement rule changes."
     }
   ]
 }

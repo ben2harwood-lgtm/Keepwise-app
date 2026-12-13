@@ -7,6 +7,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createHash, randomUUID } from "node:crypto";
 import { createServer, type AddressInfo } from "node:net";
 import path from "node:path";
+import { readFileSync } from "node:fs";
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { createClient } from "@supabase/supabase-js";
 
@@ -62,6 +63,10 @@ const ago = (days: number) => new Date(Date.now() - days * 86_400_000).toISOStri
 const window = async (user: string) => rows<{ access_starts: Date; access_ends: Date }>("select * from kws_access_window($1)", [user]);
 
 describe("kws_subscriptions", () => {
+  it("keeps access during an upgrade, blocks past_due, and restores only eligible Family time on a Plus refund", async () => {
+    await stack.sql(readFileSync("tests-db/plus-upgrade.sql", "utf8"));
+  });
+
   it.each([
     ["family-year", 9900, "family", "2026-01-31"],
     ["family-month", 1100, "family", "2025-02-28"],
@@ -421,6 +426,8 @@ describe("kws_subscriptions", () => {
       expect(fn.ok).toBe(false);
       const [create] = await rows<{ ok: boolean }>("select has_function_privilege($1, 'kws_create_intent(uuid,text,text,integer,text)', 'execute') as ok", [role]);
       expect(create.ok).toBe(false);
+      const [upgrade] = await rows<{ ok: boolean }>("select has_function_privilege($1, 'kws_prepare_upgrade(uuid,text,date,integer,text,text)', 'execute') as ok", [role]);
+      expect(upgrade.ok).toBe(false);
     }
   });
 });

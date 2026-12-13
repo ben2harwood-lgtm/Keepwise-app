@@ -1,0 +1,75 @@
+-- Use the deployment functions and a real confirmation, without a provider or a network connection.
+do $$
+declare subject uuid; adult uuid; i billing_intents; s billing_subscriptions; family text; plus text;
+  starts timestamptz; stops timestamptz; changed timestamptz; refunded timestamptz;
+  paid jsonb; refund jsonb; cancel jsonb; ends timestamptz; restore boolean; wording text;
+begin
+  foreach restore in array array[true,false] loop
+    subject := gen_random_uuid();
+    family := 'in_' || replace(subject::text, '-', '');
+    plus := family || 'plus';
+    starts := now() - (case when restore then interval '5 days' else interval '30 days' end);
+    stops := starts + interval '365 days';
+    changed := now();
+    refunded := changed + interval '10 seconds';
+    insert into users(email, auth_subject) values (subject::text || '@example.test', subject) returning id into adult;
+    i := kws_create_intent(subject, 'family-year', 'price_family', 9900, repeat('a',64));
+    perform kw005_bind_session(i.id, 'cs_test_' || family);
+    s := kws_bind_subscription(i.id, 'sub_' || substr(family, 4), i.plan, starts, stops, starts);
+    paid := jsonb_build_object('version',1,'id','evt_' || family,'kind','invoice_paid','subscription',s.provider_subscription,
+      'invoice',family,'paymentId','pi_' || family,'amountPence',9900,'currency','GBP','renewal',false,
+      'paidAt',starts,'occurredAt',starts,'periodEnd',stops);
+    perform kws_apply_event(paid, repeat('a',64));
+    insert into kws_start_requests(intent_id, requested_at, wording) values (i.id, starts - interval '1 minute',
+      case when kwn_start_wording_fits('2026-12-11.2', starts) then '2026-12-11.2' else '2027-01-01.1' end);
+    perform kwn_confirmation_saved(adult, family, starts);
+    wording := case when kwn_start_wording_fits('2026-12-11.2', now()) then '2026-12-11.2' else '2027-01-01.1' end;
+    set local role service_role;
+    update billing_subscriptions set status = 'past_due' where id = s.id;
+    begin
+      perform kws_prepare_upgrade(s.id, family, (now() at time zone 'Europe/London')::date, 11000, 'price_plus', wording);
+      raise exception 'accepted past_due';
+    exception when raise_exception then
+      if sqlerrm <> 'upgrade_unavailable' then raise; end if;
+    end;
+    update billing_subscriptions set status = 'active' where id = s.id;
+    perform kws_prepare_upgrade(s.id, family, (now() at time zone 'Europe/London')::date, 11000, 'price_plus', wording);
+    select access_ends into ends from kws_access_window(adult);
+    if ends is distinct from stops then raise exception 'gap while collecting'; end if;
+    paid := paid || jsonb_build_object('id','evt_' || plus,'invoice',plus,'paymentId','pi_' || plus,'renewal',true,
+      'paidAt',changed,'occurredAt',changed,'periodEnd',changed + interval '1 year','familyInvoice',family,'amountPence',11000);
+    perform kws_apply_event(paid, repeat('b',64));
+    perform kws_apply_event(paid, repeat('b',64));
+    select * into strict s from billing_subscriptions where intent_id = i.id;
+    select access_ends into ends from kws_access_window(adult);
+    if ends is distinct from changed + interval '1 year' or s.entitlement_tier <> 'plus' or s.checkout_plan <> 'family-year'
+      or (select count(*) from billing_payments where subscription_id = s.id) <> 2 then raise exception 'wrong Plus term'; end if;
+
+    if not exists(select 1 from kwn_due_confirmations(changed) where invoice_id = plus and plan = 'plus-year' and amount_pence = 11000)
+      or not exists(select 1 from kwn_purchase_copy(adult, family) where plan = 'family-year')
+      or exists(select 1 from kwn_due_cooling_off(stops, 7) where subscription_id = s.id)
+      or not exists(select 1 from kwn_due_renewals(ends - interval '2 days', 30, 7, 175)
+        where subscription_id = s.id and plan = 'plus-year' and anchor_at = ends) then
+      raise exception 'wrong notice or receipt';
+    end if;
+
+    refund := jsonb_build_object('version',1,'id','evt_refund' || plus,'kind','invoice_refunded','subscription',s.provider_subscription,
+      'invoice',plus,'paymentId','pi_' || plus,'occurredAt',refunded,
+      'family',jsonb_build_object('invoice',family,'cancelInfoAt',starts,'restore',restore));
+    cancel := jsonb_build_object('version',1,'id','evt_cancel' || plus,'kind','subscription_state','subscription',s.provider_subscription,
+      'status','canceled','endedAt',refunded,'occurredAt',refunded,'periodEnd',s.current_period_end,'cancelAtPeriodEnd',false);
+    if restore then perform kws_apply_event(cancel, repeat('c',64)); end if;
+    perform kws_apply_event(refund, repeat('d',64));
+    perform kws_apply_event(cancel, repeat('c',64));
+    perform kws_apply_event(paid || jsonb_build_object('id','evt_late' || plus), repeat('e',64));
+    select * into strict s from billing_subscriptions where intent_id = i.id;
+    select access_ends into ends from kws_access_window(adult);
+    if ends is distinct from (case when restore then stops else refunded end) or s.entitlement_tier <> 'family'
+      or s.status <> 'canceled' or not s.cancel_at_period_end then raise exception 'wrong refund outcome'; end if;
+    if restore then
+      perform kws_apply_event(refund || jsonb_build_object('id','evt_refund' || family,'invoice',family,'paymentId','pi_' || family), repeat('f',64));
+      if exists(select 1 from kws_access_window(adult)) then raise exception 'refunded Family still open'; end if;
+    end if;
+    reset role;
+  end loop;
+end $$;

@@ -3,6 +3,8 @@ import { getAdultSession } from "../../../../lib/auth/session";
 import { AUTH_HEADERS, readAuthForm, sameOriginPost } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
 import { stripeConfig } from "../../../../lib/billing/fulfilment";
+import { upgradeToPlus } from "../../../../lib/billing/upgrade";
+import { START_NOW_FIELD } from "../../../../lib/checkout";
 import { acknowledge } from "../../../../lib/notices/acknowledgement";
 import { memberSubscription, setRenewal, endNow, refundAndEnd } from "../../../../lib/billing/membership-account";
 export const dynamic = "force-dynamic";
@@ -15,7 +17,9 @@ export async function POST(request: Request): Promise<Response> {
   const action = form.get("action") ?? "";
   const keys = [...form.keys()];
   const shapeOk = form.getAll("action").length === 1 && (["cancel", "resume", "end-now"].includes(action)
-    ? keys.length === 1 : action === "refund" && keys.length === 2 && form.getAll("invoice").length === 1);
+    ? keys.length === 1
+    : action === "upgrade" ? keys.length === 3 && form.has("quote") && form.has(START_NOW_FIELD)
+    : action === "refund" && keys.length === 2 && form.getAll("invoice").length === 1);
   if (!shapeOk) return new Response("Invalid request", { status: 400, headers: AUTH_HEADERS });
   try {
     const session = await getAdultSession();
@@ -27,6 +31,11 @@ export async function POST(request: Request): Promise<Response> {
     // Ownership comes only from our records for this signed-in adult; the form names nothing else.
     const sub = await memberSubscription(db, session.user);
     if (!sub) return back("held");
+    if (action === "upgrade") {
+      if (session.user.viaHousehold || !session.user.isCurrent || !session.user.hasPaidPurchase) return back("held");
+      await upgradeToPlus(db, config, sub, form.get("quote")!, form.get(START_NOW_FIELD)!);
+      return back("upgrading");
+    }
     if (action === "end-now") {
       const endsAt = await endNow(config, sub);
       await acknowledge(db, session.user.id, sub.id, { action, endsAt });
@@ -37,7 +46,7 @@ export async function POST(request: Request): Promise<Response> {
       if (!payment) return back("held");
       const endsAt = await refundAndEnd(config, sub, payment);
       await acknowledge(db, session.user.id, sub.id, { action, endsAt, invoice: payment.invoice });
-      return back("refunded");
+      return back(payment.invoice === sub.upgradeInvoice ? "plus-refund" : "refunded");
     }
     const renewal = await setRenewal(config, sub, action === "cancel");
     if (action === "cancel") await acknowledge(db, session.user.id, sub.id, { action, ...renewal });

@@ -14,6 +14,37 @@ All three plans renew automatically unless cancelled. Access starts at payment. 
 Every payment, including each renewal, carries our 14-day full refund promise alongside statutory rights.
 The seller is FRM Systems, 27 Ambleside Gardens, HA9 8TL. The ICO and seller readiness checks still apply.
 
+## Upgrading Family to Family Plus (E4, Tier 2)
+
+Live checkout remains closed. Apply `kws_plus_upgrade.sql` after `kws_family_plans.sql`.
+The account offer requires Stripe test mode, seller readiness, `PLUS_ON_SALE=1` and the
+two-tier pricing variant (the default). Only the payer of an active, renewing Family
+subscription can upgrade. A failed collection (`past_due`), cancellation, expiry, refund or
+household-only access blocks it. A payer who has stopped renewal must choose to resume first.
+
+- Use the latest paid Family invoice. Divide the unused UK calendar days by the actual UK
+  days in that paid period, including short months. Multiply by the pence captured, round
+  once to the nearest penny and cap at the amount paid. The upgrade day counts towards the
+  credit. Deduct this credit from the configured annual Plus price. A changed quote needs
+  a new confirmation.
+- Record the quote and start request before one idempotent Stripe subscription update.
+  Replace the existing item, restart its annual billing cycle, disable automatic proration
+  and include the credit on the same invoice. A failed collection leaves Family in place.
+  Keep the existing paid window while the signed webhook verifies the change invoice, both
+  amounts, the annual period and the capture. The payment and tier switch commit together.
+  The original checkout and first receipt remain Family. Only the upgrade payment is reduced.
+  Subsequent Plus renewals use the full annual price.
+- A **full refund of the net upgrade payment** ends Plus and cancels Stripe renewal.
+  At the time the final refund succeeds, check the credited Family invoice against its own
+  `refundRight`, including any extension for late cancellation information. Only if that
+  invoice is unrefunded, still paid through and inside its own refund window does Family
+  return. Access then ends on its original date without another charge or automatic renewal.
+  Otherwise no access is reinstated. Refunding the restored Family payment also ends that
+  access. Partial and pending refunds are held for reconciliation.
+- Before live approval, rehearse both Family plans in Stripe test mode, including a declined
+  upgrade, a duplicate submission, the two refund outcomes and the first full-price renewal.
+  Verify the reset anniversary over a leap day, the net invoice, confirmation and reminder emails.
+
 ## The law we build to from day one
 
 The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected to commence in 2027; sources differ between January and spring. We build to them now:

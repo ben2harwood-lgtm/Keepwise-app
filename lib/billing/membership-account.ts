@@ -21,6 +21,7 @@ export interface MemberPayment {
 }
 export interface MemberSubscription {
   id: string; intentId: string; providerSubscription: string; plan: Plan; status: string; cancelAtPeriodEnd: boolean;
+  checkoutPlan?: Plan; upgradeInvoice?: string | null;
   accessStarts: string; currentPeriodEnd: string; endedAt: string | null; payments: MemberPayment[];
 }
 
@@ -31,7 +32,7 @@ type SubscriptionDetails = Omit<MemberSubscription, "payments">;
 /** The adult's latest subscription. The plan and dashboard don't need the payment history. */
 export async function subscriptionDetails(db: SupabaseClient, adult: AccessUser): Promise<SubscriptionDetails | null> {
   const subs = await db.from("billing_subscriptions")
-    .select("id,user_id,intent_id,provider_subscription,plan,status,cancel_at_period_end,access_starts,current_period_end,ended_at,created_at")
+    .select("id,user_id,intent_id,provider_subscription,plan,checkout_plan,upgrade_invoice,status,cancel_at_period_end,access_starts,current_period_end,ended_at,created_at")
     .eq("user_id", adult.id);
   if (subs.error || !Array.isArray(subs.data)) throw new Error("membership_unavailable");
   const rows = subs.data.filter((row) => row.user_id === adult.id)
@@ -41,6 +42,7 @@ export async function subscriptionDetails(db: SupabaseClient, adult: AccessUser)
   if (!isPlan(row.plan)) throw new Error("membership_unavailable");
   return {
     id: row.id, intentId: row.intent_id, providerSubscription: row.provider_subscription, plan: row.plan, status: row.status,
+    checkoutPlan: row.checkout_plan ?? row.plan, upgradeInvoice: row.upgrade_invoice ?? null,
     cancelAtPeriodEnd: row.cancel_at_period_end === true, accessStarts: row.access_starts, currentPeriodEnd: row.current_period_end,
     endedAt: row.ended_at ?? null,
   };
@@ -82,6 +84,9 @@ export function renewalState(sub: SubscriptionDetails | null, adult?: AccessUser
       ? `Another adult in your household covers your library access until ${endDateWords(end)} unless their membership ends sooner. Leaving the household ends your access.`
       : "Your library access came from a membership in your household, and it has ended." };
     return { kind: "one-off", control: null, message: end ? `Your membership runs until ${endDateWords(end)}.` : "" };
+  }
+  if (sub.upgradeInvoice && sub.status === "canceled" && sub.plan !== "plus-year" && sub.endedAt && accessOpen(sub.endedAt)) {
+    return { kind: "covered", control: null, message: `Your Family membership runs until ${ukDay(sub.endedAt)}. It will not renew.` };
   }
   if (sub.endedAt || !LIVE.includes(sub.status)) return { kind: "ended", control: null,
     message: `Your membership has ended${sub.endedAt ? ` (${ukDay(sub.endedAt)})` : ""}.` };

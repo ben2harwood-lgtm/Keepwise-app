@@ -32,7 +32,7 @@ export default async function ReceiptPage(props: { searchParams: Promise<{ purch
   return <><SiteHeader /><main><section className="section"><div className="container narrow" style={{ overflowWrap: "anywhere" }}>
     <h1 className="page-title">Purchase receipt</h1><p>{legal.name} · {legal.address} · {legal.supportEmail}</p>
     <p>Account: {session.user.email}</p><p>Reference: {purchase.id}</p>
-    <p>{mine ? plans[mine.plan].name : purchase.tier === "system" ? "Household membership" : "Membership renewal"} · {gbpPence(first?.amountPence ?? purchase.amount_pence)} {purchase.currency}</p>
+    <p>{mine ? plans[mine.checkoutPlan ?? mine.plan].name : purchase.tier === "system" ? "Household membership" : "Membership renewal"} · {gbpPence(first?.amountPence ?? purchase.amount_pence)} {purchase.currency}</p>
     <p>Paid: {ukDay(first?.paidAt ?? purchase.paid_at!)} · {paidThrough ? <>Paid until: {ukDay(paidThrough)}{renewsAtPeriodEnd ? ", when it renews unless you cancel before then" : ""}</> : "Paid-until date: shown once the payment is confirmed"}</p>
     {renewal && <p>{renewsAtPeriodEnd ? `Your next payment is ${renewal.amount}.` : renewal.message}</p>}
     <p>Status: {purchase.refunded ? "Refund confirmed" : "Paid"}</p>
