@@ -218,8 +218,10 @@
       "evidence": "lib/release.ts and middleware.ts close sign-in, accounts and billing. See tests/r0/free-site.test.tsx.",
       "scope": "R0 free site.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "R0 opens sign-in, charges or stops serving the free tools."
+      "status": "approved",
+      "withdrawWhen": "R0 opens sign-in, charges or stops serving the free tools.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-013",
@@ -286,8 +288,10 @@
       "evidence": "lib/release.ts, middleware.ts and tests/r0/free-site.test.tsx block account creation and checkout.",
       "scope": "R0 free site.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "The free release opens sign-in or payment routes."
+      "status": "approved",
+      "withdrawWhen": "The free release opens sign-in or payment routes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-017",
@@ -302,8 +306,10 @@
       "evidence": "Page requests in middleware.ts and the technical details described in the membership privacy draft. Ben to confirm the purpose and legal basis before release.",
       "scope": "Free page requests only. No assertion about provider logs or retention.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "The purposes or request data change."
+      "status": "approved",
+      "withdrawWhen": "The purposes or request data change.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-018",
@@ -336,8 +342,10 @@
       "evidence": "components/free-tools/CodeWordBuilder.tsx keeps entries in component state.",
       "scope": "Free callback card before printing or downloading.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "The card starts storing or transmitting entries."
+      "status": "approved",
+      "withdrawWhen": "The card starts storing or transmitting entries.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-020",
@@ -352,8 +360,10 @@
       "evidence": "components/notices/RecheckReminder.tsx builds a calendar file in the browser.",
       "scope": "Free guide recheck reminders.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "The guide reminder needs a server, email or sign-in."
+      "status": "approved",
+      "withdrawWhen": "The guide reminder needs a server, email or sign-in.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-021",
@@ -368,8 +378,10 @@
       "evidence": "components/Analytics.tsx stays inactive with /api/events absent from lib/launch.ts. See tests/launch-legal.test.tsx and the privacy guard. Ben to confirm hosting settings.",
       "scope": "R0 application code.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Tracking, advertising or the analytics route is enabled."
+      "status": "approved",
+      "withdrawWhen": "Tracking, advertising or the analytics route is enabled.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-022",
@@ -400,8 +412,10 @@
       "evidence": "app/guides/page.tsx and components/guides/GuidePage.tsx serve guides without collecting identity.",
       "scope": "Public guides in both ordinary releases.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Reading a guide requires sign-in or personal details."
+      "status": "approved",
+      "withdrawWhen": "Reading a guide requires sign-in or personal details.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-024",
