@@ -25,6 +25,8 @@ export interface AccessUser {
   accessEndsAt?: string | null;
   /** KW-S2: when an auto-renewing membership's access opens (founding: the payment time since 11 Dec 2026). Absent: already open. */
   accessStartsAt?: string | null;
+  /** A redeemed gift supplies this access window. Its expiry is never a billing date. */
+  viaGift?: boolean;
   /** KW-S2: access comes from another adult's membership in the same approved sync household, not their own. */
   viaHousehold?: boolean;
   /**

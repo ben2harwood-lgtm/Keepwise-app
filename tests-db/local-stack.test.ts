@@ -1261,6 +1261,7 @@ describe("prepaid gift memberships", () => {
     expect((await redeem(adult.id)).error).toBeNull();
     const member = (await adultFor(recipient))!;
     expect(hasLibraryAccess(member)).toBe(true);
+    expect(member.viaGift).toBe(true);
     expect(Date.parse(member.accessStartsAt!)).toBeGreaterThanOrEqual(before);
     expect(Date.parse(member.accessEndsAt!) - Date.parse(member.accessStartsAt!)).toBe(365 * 86_400_000);
     expect((await redeem(adult.id)).error).toBeTruthy();

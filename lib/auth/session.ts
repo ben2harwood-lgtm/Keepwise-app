@@ -21,8 +21,8 @@ export interface SessionIo {
   verify(token: string): Promise<VerifiedIdentity | null>;
   findAdult(subject: string): Promise<AdultIdentity | null>;
   accessRows(userId: string): Promise<{ purchases: PurchaseAccessRow[]; subscriptions: SubscriptionAccessRow[]; renewals?: RenewalAccessRow[];
-    /** KW-S2: the auto-renewing membership's access window (kws_access_window), when one exists. */
-    membership?: { access_starts: string; access_ends: string } | null;
+    /** The adult's subscription or redeemed gift window (kws_access_window). */
+    membership?: { access_starts: string; access_ends: string; via_gift?: boolean } | null;
     /** The whole-household window (kws_household_window): another adult's membership, shared through an approved sync household. */
     household?: { access_starts: string; access_ends: string } | null }>;
 }
@@ -161,6 +161,7 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
         // Paid means THEIR OWN payment: a household member who never paid can still buy, and is never told to renew.
         hasPaidPurchase: shared ? Boolean(own) || hasPaidPurchase : true, isCurrent: isOpen(window),
         accessStartsAt: new Date(window.access_starts).toISOString(), accessEndsAt: new Date(window.access_ends).toISOString(),
+        ...(!shared && own?.via_gift === true ? { viaGift: true } : {}),
         ...(shared ? { viaHousehold: true, ...(own ? { ownAccessEndsAt: new Date(own.access_ends).toISOString() }
           : hasPaidPurchase ? { ownAccessEndsAt: accessEndsAt } : {}) } : {}),
       } };
@@ -195,7 +196,7 @@ export async function getAdultSession(): Promise<AdultSession> {
           syncLive() ? db.rpc("kws_household_window", { adult: userId }) : Promise.resolve({ data: [], error: null }),
         ]);
         if (purchases.error || subscriptions.error || renewals?.error || membership.error) throw new Error("access_unavailable");
-        const windowRows = (membership.data ?? []) as { access_starts: string; access_ends: string }[];
+        const windowRows = (membership.data ?? []) as { access_starts: string; access_ends: string; via_gift?: boolean }[];
         // Sync is a separate migration: only a missing household function means "no household window". Any other
         // failure makes the session unavailable rather than quietly locking a household member out.
         const missing = household.error && ["PGRST202", "42883"].includes(String(household.error.code ?? ""));

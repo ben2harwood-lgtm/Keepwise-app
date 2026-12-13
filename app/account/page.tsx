@@ -118,6 +118,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {SUBSCRIPTION_BILLING_READY && <p data-kw-buy><Link href="/gift">Give a membership or use a gift code</Link></p>}
     <p><Link href="/library/emails">Choose your emails</Link></p>
     {membership && <Membership sub={membership} state={own} progress={progress} />}
+    {membership && session.user.viaGift && session.user.accessEndsAt &&
+      <p>Your gift covers library access until {ukDay(session.user.accessEndsAt)}. It does not renew.</p>}
     {!unavailable && state.kind === "unpaid" && !membership && purchases.length === 0 && <p>No purchase is recorded.<span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span></p>}
     {await Promise.all(purchases.map(async purchase => {
       if (purchase.tier === "gift") return <article className="card" key={purchase.id} data-kw-buy>
