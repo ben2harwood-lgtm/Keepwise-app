@@ -5,7 +5,7 @@
  * latest from another adult. Pure and deterministic. The result is re-read with Team 3's strict
  * readers; if it fails, the remote record is kept whole and the screen says so.
  */
-import { readHouseholdMap, readHouseholdMarks, isPersonId, MAX_CHECK_INS, type StoredMap, type StoredMarks } from "../household/state";
+import { readHouseholdMap, readHouseholdMarks, readMark, writeMark, isPersonId, MAX_CHECK_INS, type StoredMap, type StoredMarks } from "../household/state";
 
 export interface SyncedHousehold { map: StoredMap; marks: StoredMarks }
 export type Notice = "person-kept-theirs" | "kept-theirs";
@@ -16,12 +16,28 @@ export const MAX_LOG = 20;
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const DAY = /^(\d{4}-\d{2}-\d{2})/;
 
-/** Which side wins when both sides changed the same mark: later done day, then later "until" day, then theirs. */
-function markScore(value: string | undefined): string {
-  if (value === undefined) return "";
-  const done = /^(\d{4}-\d{2}-\d{2})\//.exec(value)?.[1] ?? "0000-00-00";
-  const until = />(\d{4}-\d{2}-\d{2})/.exec(value)?.[1] ?? "0000-00-00";
-  return `${done}|${until}`;
+/** Compare days first. On one day each swap beats the preceding check, then its own recheck wins. */
+function markScore(mark: ReturnType<typeof readMark>): string {
+  if (!mark) return "";
+  const day = mark.done?.day ?? mark.reopen?.day ?? "0000-00-00";
+  const score = `${day}|${mark.reopen?.count ?? 0}|${mark.done ? 1 : 0}|${mark.until ?? ""}`;
+  // Break ties between two edits to the same reopen consistently in either direction.
+  return mark.reopen ? `${score}|${writeMark(mark)}` : score;
+}
+
+function mergeMark(base: string | undefined, local: string | undefined, remote: string | undefined) {
+  const merged = three(base, local, remote);
+  if (!merged.clash) return merged.value;
+  const left = readMark(local);
+  const right = readMark(remote);
+  const takeLeft = markScore(left) > markScore(right);
+  const winner = takeLeft ? left : right;
+  const other = takeLeft ? right : left;
+  // Keep an independent assignment (or unassignment) without copying the old phone's check.
+  if (winner?.reopen && other && winner.owner === readMark(base)?.owner) {
+    return writeMark({ ...winner, owner: other.owner });
+  }
+  return takeLeft ? local : remote;
 }
 
 function three<T>(base: T | undefined, local: T | undefined, remote: T | undefined): { value: T | undefined; clash: boolean } {
@@ -136,7 +152,11 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
     const ancestor = !inBase && r?.k !== undefined
       ? sent?.map.people.find((person) => person.k === r.k) : undefined;
     if (ancestor && !l) continue;
-    const merged = three(ancestor ? { ...ancestor, id } : bp.get(id), l, r);
+    // Merge the replacement day independently, only after resolving removals and reused ids.
+    const start = ancestor ? { ...ancestor, id } : bp.get(id);
+    const swapped = l && r && l.k === r.k ? [l.swapped, r.swapped].filter(Boolean).sort().at(-1) : undefined;
+    const withDay = (p: typeof l) => p && swapped ? { ...p, swapped } : p;
+    const merged = three(withDay(start), withDay(l), withDay(r));
     if (merged.clash) notices.add("person-kept-theirs");
     if (merged.value) people.push(merged.value);
   }
@@ -174,9 +194,7 @@ export function mergeHousehold(base: SyncedHousehold | null, mine: SyncedHouseho
   const [bm, lm, rm] = [b.marks.marks, local.marks.marks, remote.marks.marks];
   for (const key of new Set([...Object.keys(rm), ...Object.keys(lm)])) {
     if (!present(key)) continue;
-    let merged = three(bm[key], lm[key], rm[key]).value;
-    const clash = three(bm[key], lm[key], rm[key]).clash;
-    if (clash) merged = markScore(lm[key]) > markScore(rm[key]) ? lm[key] : rm[key];
+    const merged = mergeMark(bm[key], lm[key], rm[key]);
     if (merged === undefined) continue;
     const owner = /@(p\d+)$/.exec(merged)?.[1];
     marks[key] = owner && !ids.has(owner) ? merged.slice(0, -(owner.length + 1)) : merged;

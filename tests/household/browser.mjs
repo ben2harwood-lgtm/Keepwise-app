@@ -156,11 +156,55 @@ try {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.ok(overflow <= 0, `sideways scroll of ${overflow}px at ${name}`);
 
+    // Both entry points ask only about the new child, without changing the first two children's marks.
+    const readSlices = () => page.evaluate(() => JSON.parse(localStorage.getItem("member:slices:v2")));
+    const whole = page.getByRole("region", { name: "Your whole plan" });
+    await whole.getByRole("listitem").filter({ hasText: "Run the phone settings check with Child 2" }).getByText("Mark done").click();
+    const beforeAdding = await readSlices();
+    const mapRegion = page.getByRole("region", { name: "The map", exact: true });
+    const childCard = mapRegion.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Child 2" }) });
+    for (const different of [true, false]) {
+      if (different) {
+        await childCard.getByRole("button", { name: "Got a new phone?" }).click();
+        assert.ok(await childCard.getByLabel("Same person, new phone").isChecked());
+        await childCard.getByLabel("Someone different").check();
+      } else await mapRegion.getByRole("button", { name: "Add a child" }).click();
+      const childForm = page.getByRole("group", { name: "Start a separate plan for this child" });
+      assert.equal(await childForm.getByRole("group", { name: "AI tools" }).count(), 0);
+      assert.ok(await childForm.getByText("Add this child").isDisabled());
+      await childForm.getByLabel("Age band").selectOption("13-14");
+      await childForm.getByRole("button", { name: "Android phone" }).click();
+      await childForm.getByRole("button", { name: "Minecraft" }).click();
+      await childForm.getByText("Add this child").click();
+    }
+    const added = await readSlices();
+    assert.deepEqual(added["household-map"].people.slice(0, 5), beforeAdding["household-map"].people);
+    assert.equal(JSON.stringify(added["household-marks"]), JSON.stringify(beforeAdding["household-marks"]));
+    for (const child of added["household-map"].people.slice(5)) {
+      assert.deepEqual(child.devices, ["android-phone"]);
+      assert.deepEqual(child.apps, ["minecraft"]);
+      assert.equal(child.ageBand, "13-14");
+    }
+    await whole.getByText("Go through Minecraft with Child 4").waitFor();
+    await whole.getByText("Still to do").click();
+    await page.emulateMedia({ media: "print" });
+    await whole.getByText("Marked complete by Partner", { exact: true }).waitFor();
+    await whole.getByText("Marked complete by you", { exact: true }).waitFor();
+    await whole.getByText("Still to check", { exact: true }).first().waitFor();
+    await mapRegion.getByText("Main account: Not answered yet").first().waitFor();
+    await page.emulateMedia({ media: "screen" });
+
     // The relative view: a large-type page for the grandparent, with no numbers or code word on it.
     await page.getByRole("button", { name: "Open the view for your grandparent" }).click();
     const relativeView = page.getByRole("region", { name: "If a call, text or message feels wrong" });
     await relativeView.getByText("I check with").waitFor();
-    await relativeView.getByText("On your map, who they check with isn’t decided yet").waitFor();
+    await relativeView.getByRole("definition").filter({ hasText: "Not answered yet" }).waitFor();
+    await relativeView.getByText("Call back using a number you already know.", { exact: true }).waitFor();
+    await relativeView.getByRole("button", { name: "We practised together" }).click();
+    const practised = await readSlices();
+    assert.deepEqual(practised["household-map"], added["household-map"]);
+    assert.equal(practised["household-marks"].marks["practised:p5"], added["household-map"].madeOn + "/1");
+    await relativeView.getByText("Practised together on").waitFor();
     await shot("4b-relative");
     await page.addScriptTag({ content: axeSource });
     const foundRelative = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] }))
@@ -169,6 +213,8 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 0, `relative view scrolls sideways at ${name}`);
     // Printed, only the relative view shows: its text is visible and the rest of the page is hidden.
     await page.emulateMedia({ media: "print" });
+    await relativeView.getByText("Practised together on").waitFor();
+    await relativeView.getByText("Call back using a number you already know.", { exact: true }).waitFor();
     const printed = await page.evaluate(() => ({
       title: getComputedStyle(document.getElementById("relative-title")).visibility,
       line: getComputedStyle(document.querySelector("[data-relative-view] dd")).visibility,
@@ -186,14 +232,30 @@ try {
       const partner = { id: "p2", role: "adult", relation: "partner", devices: [], apps: [], ai: [], account: "unsure", recovery: "unsure", checksWith: "p1" };
       const child = { id: "p3", role: "child", ageBand: "11-12", bandOn: day(400), devices: ["iphone"], apps: [], ai: [], account: "apple", recovery: "p1", checksWith: "p1" };
       const map = { version: 1, madeOn: day(120), people: [you, partner, child], shared: [], checkIns: [] };
-      const marks = { version: 1, marks: { codeword: `${day(200)}/1` } };
+      const marks = { version: 1, marks: { codeword: `${day(200)}/1`, "phone:p3": `${day(1)}/1`, "pact:p3": `${day(1)}/1` } };
       localStorage.setItem("member:slices:v2", JSON.stringify({ "household-map": map, "household-marks": marks }));
     });
     await page.reload();
     const checkIn = page.getByRole("region", { name: "Time for your family check-in" });
     await checkIn.waitFor();
     await checkIn.getByRole("link", { name: "Agree a family code word and the callback rule" }).waitFor();
+    await checkIn.getByText(/It has been 6 months/).waitFor();
     await checkIn.getByRole("button", { name: "Yes, still right" }).click();
+    const beforeSwap = await readSlices();
+    const onlyChild = mapRegion.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Your child" }) });
+    await onlyChild.getByText("Got a new phone?").click();
+    await onlyChild.getByRole("button", { name: "Android phone" }).click();
+    const swapped = await readSlices();
+    assert.deepEqual(swapped["household-map"].people[2].devices, ["android-phone"]);
+    assert.equal(swapped["household-map"].people[2].swapped, swapped["household-map"].people[2].bandOn);
+    assert.deepEqual(swapped["household-marks"], beforeSwap["household-marks"]);
+    const why = /You changed this phone on .+\. Check it again on the new one\./;
+    await week.getByText(why).waitFor();
+    await page.emulateMedia({ media: "print" });
+    await whole.getByText(why).waitFor();
+    await whole.getByText("Why we're asking again", { exact: true }).first().waitFor();
+    await whole.getByText("Marked complete by you").waitFor();
+    await page.emulateMedia({ media: "screen" });
     await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
     await page.addScriptTag({ content: axeSource });
     const found2 = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] }))
@@ -206,6 +268,33 @@ try {
     assert.equal(after.checkIns.length, 1);
     assert.equal(after.people[2].bandOn, after.checkIns[0]);
     assert.deepEqual(found2, [], `axe on the check-in at ${name}`);
+
+    // Agreeing and printing a rule leave the phone check open.
+    const bedtime = week.getByRole("article").filter({ hasText: "Where will the phone charge overnight?" });
+    const bedtimeKey = "bedtime:p3";
+    await bedtime.getByLabel("Overnight charging place").selectOption("kitchen");
+    await bedtime.getByLabel("Phone away on school nights").selectOption("20:30");
+    await bedtime.getByText("Still to check", { exact: true }).waitFor();
+    assert.equal(await bedtime.getByRole("button", { name: "Mark done" }).count(), 0);
+    await page.emulateMedia({ media: "print" });
+    await whole.getByText("Phone away at 20:30 on school nights, charging in the kitchen").waitFor();
+    await whole.getByText("Downtime still to check").waitFor();
+    await page.emulateMedia({ media: "screen" });
+    assert.deepEqual((await readSlices())["household-marks"], beforeSwap["household-marks"]);
+    await bedtime.getByRole("button", { name: "I can't check it now" }).click();
+    const back = new Date(after.checkIns[0]);
+    back.setUTCDate(back.getUTCDate() + 7);
+    assert.equal((await readSlices())["household-marks"].marks[bedtimeKey], ">" + back.toISOString().slice(0, 10));
+    await whole.getByText("Set aside for now").click();
+    const deferred = whole.getByRole("listitem").filter({ hasText: "Where will the phone charge overnight?" });
+    await deferred.getByText("Downtime still to check").waitFor();
+    assert.equal(await deferred.getByRole("link").getAttribute("href"), "/library/platforms/google-family-link");
+    await deferred.getByText("Bring back").click();
+    await bedtime.getByRole("button", { name: "I checked Downtime on the phone" }).click();
+    assert.equal((await readSlices())["household-marks"].marks[bedtimeKey], after.checkIns[0] + "/1");
+    await page.emulateMedia({ media: "print" });
+    await whole.getByText("Downtime checked on").waitFor();
+    await page.emulateMedia({ media: "screen" });
 
     // Clearing saved choices with the controls below the map clears the map on the same page, and it stays cleared.
     const clearAll = page.getByRole("button", { name: "Clear everything saved in this browser" });
