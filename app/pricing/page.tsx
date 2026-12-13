@@ -1,8 +1,11 @@
 import React from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { BuyBox } from "../../components/BuyBox";
+import { getCurrentUser } from "../../lib/access";
+import { lockedStanding } from "../../lib/billing/standing";
 import { brand } from "../../lib/brand";
 import { offer } from "../../lib/offer";
 
@@ -11,8 +14,10 @@ export const metadata: Metadata = {
   description: offer.priceLine,
 };
 
-/** /pricing: exactly one offer box, one buy button. Every customer-facing string comes from lib/offer.ts. */
-export default function PricingPage() {
+export const dynamic = "force-dynamic";
+
+export default async function PricingPage() {
+  const standing = await lockedStanding(await getCurrentUser());
   return (
     <>
       <SiteHeader descriptor="Pricing" />
@@ -30,14 +35,16 @@ export default function PricingPage() {
               <h2>{brand.name} household membership</h2>
               <div className="price">{offer.price}</div>
               <p>{offer.priceLine}</p>
+              <p>{offer.startLine}</p>
               <ol>
                 {offer.youGet.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
               </ol>
               <p className="fine">{offer.refund}</p>
-              <BuyBox withFree={false} />
+              {standing === "none" && <BuyBox withFree={false} />}
             </article>
+            {standing !== "none" && <p><Link className="button button-primary" href="/account">Go to your account</Link></p>}
           </div>
         </section>
       </main>

@@ -2,7 +2,9 @@ import React from "react";
 import Link from "next/link";
 import { legal } from "../lib/legal";
 import { hasLibraryAccess, type AccessUser } from "../lib/access";
-import { lockedStanding, STANDING_WORDS, type Standing } from "../lib/billing/standing";
+import { refundMessage } from "../lib/billing/membership-state";
+import { ukDay } from "../lib/billing/membership-account";
+import { lockedMembership, STANDING_WORDS, type Standing, type StandingDetails } from "../lib/billing/standing";
 
 /**
  * The next step for a parent whose membership was refunded (KW-STAGE-END N2): the support contact from
@@ -16,20 +18,25 @@ export function RefundedHelp({ email = legal.supportEmail }: { email?: string })
   );
 }
 
-/** Refunded, pending or confirming: the same plain words as the checkout page, and no buy link (KW-STAGE-END N1). */
-export function StandingNote({ standing }: { standing: Exclude<Standing, "none" | "member"> }) {
+/** A payment date and its refund deadline always refer to the same invoice. */
+export function StandingNote({ standing, state, payment }: StandingDetails) {
+  if (standing === "none") return null;
+  const dated = state?.kind === "waiting" || state?.kind === "expired";
+  const paidAt = typeof payment === "string" ? payment : payment?.paidAt;
   return (
-    <div data-standing={standing}>
-      <p role="status">{STANDING_WORDS[standing]}</p>
+    <div data-standing={standing} data-membership-state={state?.kind ?? (standing === "waiting" ? "waiting" : undefined)}>
+      <p role="status">{dated ? state.message : STANDING_WORDS[standing]}</p>
+      {dated && paidAt && <p>Paid: {ukDay(paidAt)}.</p>}
+      {dated && payment && <p>{refundMessage(payment)}</p>}
       {standing === "refunded" && <RefundedHelp />}
       <Link className="button button-primary" href="/account">Go to your account</Link>
     </div>
   );
 }
 
-/** For /plan: the note to show a signed-in adult who is not a member but has a purchase under way or refunded. */
-export async function planNotice(user: AccessUser | null, standing: (u: AccessUser) => Promise<Standing> = lockedStanding): Promise<React.ReactNode> {
+/** For /plan: show the purchase already under way instead of a second buy box. */
+export async function planNotice(user: AccessUser | null, standing?: (u: AccessUser) => Promise<Standing>): Promise<React.ReactNode> {
   if (!user || hasLibraryAccess(user)) return null;
-  const found = await standing(user);
-  return found === "none" || found === "member" ? null : <StandingNote standing={found} />;
+  const found = standing ? { standing: await standing(user) } : await lockedMembership(user);
+  return found.standing === "none" ? null : <StandingNote {...found} />;
 }

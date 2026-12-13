@@ -174,6 +174,90 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "Payment alone opens membership or a paid record is no longer required for this message."
+    },
+    {
+      "id": "CLM-013",
+      "wording": "Your membership starts the day you pay, and your first year runs for 365 days from then.",
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
+      "kind": "access",
+      "evidence": "foundingAccessStart and foundingFirstRenewal in lib/billing/subscription.ts set the first period from payment. See tests/subscription-rules.test.ts and tests/membership-offer.test.tsx.",
+      "scope": "First year of the household offer. Library access still requires confirmation and the request to start.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The start or duration of the first paid period changes."
+    },
+    {
+      "id": "CLM-014",
+      "wording": "Refund deadline:",
+      "sources": ["lib/billing/membership-state.ts"],
+      "surfaces": ["/plan", "/library", "/account", "/account/receipt"],
+      "kind": "access",
+      "evidence": "The promised end from cancelDeadlines in lib/billing/subscription.ts uses the payment and cancellation information dates. Legacy one-off payments follow commercialRefundEnds. See tests/account-view.test.ts.",
+      "scope": "The signed-in adult's own payment, through the end of the displayed UK day. Without recorded delivery the date is conditional on the information never arriving.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The refund promise, delivery rule or account eligibility calculation changes."
+    },
+    {
+      "id": "CLM-015",
+      "wording": "no payment is recorded and there is no refund deadline.",
+      "sources": ["lib/billing/membership-state.ts"],
+      "surfaces": ["/library", "/account"],
+      "kind": "access",
+      "evidence": "The unpaid membership state has no recorded payment to start a refund period. See tests/account-view.test.ts.",
+      "scope": "Signed-in adults without a paid membership at the date shown.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Refund periods can begin before payment or an unpaid state can include a recorded payment."
+    },
+    {
+      "id": "CLM-016",
+      "wording": "Access ended on",
+      "sources": ["lib/billing/membership-state.ts"],
+      "surfaces": ["/plan", "/library", "/account", "/account/receipt"],
+      "kind": "access",
+      "evidence": "The period end, verified access window and paid invoice periods determine expiry in membershipState. See tests/account-view.test.ts.",
+      "scope": "Expired automatic membership with a known end date.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The rule for expiry or the records used to establish access change."
+    },
+    {
+      "id": "CLM-017",
+      "wording": "This date applies if you never receive or save the cancellation information. Check your account again once you have it.",
+      "sources": ["lib/billing/membership-state.ts"],
+      "surfaces": ["/plan", "/library", "/account", "/account/receipt"],
+      "kind": "access",
+      "evidence": "cancelDeadlines in lib/billing/subscription.ts returns the longest period when cancelInfoAt is null. The confirmation and delivery functions in kwn_confirmation.sql record receipt.",
+      "scope": "An invoice without a recorded cancellation information date.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Delivery or saving a confirmation no longer affects refund deadlines."
+    },
+    {
+      "id": "CLM-018",
+      "wording": "Your household library access ended on",
+      "sources": ["lib/billing/membership-state.ts"],
+      "surfaces": ["/plan", "/library", "/account"],
+      "kind": "access",
+      "evidence": "lib/auth/session.ts supplies the end of the shared household window. The membership state uses that end without exposing the paying adult's records.",
+      "scope": "Covered adults whose household access has expired.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Household access no longer ends with the shared window."
+    },
+    {
+      "id": "CLM-019",
+      "wording": "We cannot confirm the refund deadline yet.",
+      "sources": ["lib/billing/membership-state.ts"],
+      "surfaces": ["/plan", "/library", "/account", "/account/receipt"],
+      "kind": "access",
+      "evidence": "The paid checkout has no matching invoice in memberSubscription yet. See tests/account-view.test.ts.",
+      "scope": "Paid subscription checkouts waiting for invoice details.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The checkout record supplies the payment and notice details needed for the deadline."
     }
   ]
 }
