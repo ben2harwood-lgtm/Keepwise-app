@@ -25,7 +25,9 @@ describe("existing repository version observation without fabricated provenance"
       expect(source.fileHash).toBe(sha(source.id));
       expect(source.bodyHash).toBe(createHash("sha256").update(matter(raw).content).digest("hex"));
       expect(source).toMatchObject({ version: null, review: "unknown", reviewedHash: null, publication: "unknown", eligible: false });
-      if (UPDATED_2026_12_11.includes(source.id)) {
+      if (source.id === "content/platforms/whatsapp.mdx") {
+        expect(source.declaredUpdatedAt).toBe("2026-12-13");
+      } else if (UPDATED_2026_12_11.includes(source.id)) {
         expect(source.declaredUpdatedAt).toBe("2026-12-11");
       } else if (source.id === "content/playbooks/screen-time-sleep.mdx") {
         expect(source.declaredUpdatedAt).toBe("2026-12-03");

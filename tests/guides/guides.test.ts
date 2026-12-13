@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import AppEntryPage from "../../app/apps/[slug]/page";
 import EmergencyPage from "../../app/emergency/page";
 import AiTopicPage from "../../app/topics/ai/page";
 import { getGuide, getGuides, guideArea, guideForPlatform, guidesForArea } from "../../lib/guides";
@@ -112,5 +113,27 @@ describe("free guides", () => {
 
   it("opens the settings guide, not the scam guide, for WhatsApp", () => {
     expect(guideForPlatform("whatsapp")?.slug).toBe("whatsapp-settings");
+  });
+
+  it("reserves the WhatsApp setup steps for ages 13 and over and cites the age rule", () => {
+    const guide = getGuide("whatsapp-settings")!;
+    expect(guide.ageBands).toEqual(["11-12", "13-14", "15-16", "17-18"]);
+    const [younger, older] = guide.body.split("## Ages 13 and over");
+    expect(younger).toContain("## Ages 11–12");
+    expect(younger).toMatch(/parent-managed account.*if WhatsApp offers/i);
+    expect(younger).toContain("wait until they're 13");
+    expect(older).toMatch(/UK.*at least 13.*own WhatsApp account/i);
+    expect(older.match(/^### \d+\./gm)).toHaveLength(6);
+    expect(guide.sourceLinks.map(({ url }) => url)).toContain("https://faq.whatsapp.com/695318248185629");
+    expect(guide.updatedAt).toBe("2026-12-13");
+  });
+
+  it("shows both UK account options on the public WhatsApp app page", async () => {
+    const page = await AppEntryPage({ params: Promise.resolve({ slug: "whatsapp" }) });
+    const html = renderToStaticMarkup(page);
+    expect(html).toMatch(/UK[^<]*11–12[^<]*parent-managed account[^<]*wait until 13/);
+    expect(html).toMatch(/13 and over[^<]*manage their own account/);
+    expect(html).toContain('href="/guides/whatsapp-settings"');
+    expect(html).not.toMatch(/no parental dashboard/i);
   });
 });
