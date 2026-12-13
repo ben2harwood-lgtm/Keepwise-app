@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useState, type CSSProperties } from "react";
 import type { PlatformCatalogueEntry } from "../lib/catalogue";
 
@@ -30,7 +31,7 @@ const inputStyle: CSSProperties = { width: "100%", minWidth: 0, minHeight: 44, f
 /** Existing hub embeds a link; the sole search lives on /library/platforms. */
 export function PlatformExplorer({ catalogue, indexPage = false }: { catalogue: readonly PlatformCatalogueEntry[]; indexPage?: boolean }) {
   const [filters, setFilters] = useState<ExplorerFilters>({ ...emptyExplorerFilters });
-  if (!indexPage) return <p><a href="/library/platforms">Browse and search all {catalogue.length} app guides</a></p>;
+  if (!indexPage) return <p><Link href="/library/platforms" prefetch={false}>Browse and search all {catalogue.length} app guides</Link></p>;
   return <PlatformExplorerView catalogue={catalogue} filters={filters} onChange={setFilters} />;
 }
 
@@ -94,7 +95,7 @@ export function PlatformExplorerView({ catalogue, filters, onChange }: {
             privacy defaults, purchases and family controls. Record the source and date for your own decision;
             this catalogue cannot verify those facts or recommend an equivalent alternative.</p>
           <p><a href="/library/first-phone">Open the first phone walkthrough</a> for the existing setup checklist, or
-            <a href="/library/practice"> use fictional conversation practice</a> to discuss what your family wants to check.</p>
+            <Link href="/library/practice" prefetch={false}> use fictional conversation practice</Link> to discuss what your family wants to check.</p>
         </aside>
       </div>
     </section>
@@ -106,11 +107,13 @@ function GuideCard({ entry }: { entry: PlatformCatalogueEntry }) {
   return (
     <article className="card" style={{ minWidth: 0, overflowWrap: "anywhere" }}>
       <h3><a href={entry.guideHref}>{entry.title}</a></h3>
+      {entry.coverage === "existing-guide" && <p>Full guide</p>}
       <p>{entry.summary}</p>
       <p>Guide-age coverage: {entry.guideAgeBands.join(", ") || "Unknown"}.</p>
       <p>Guide topic tags: {entry.topicTags.join(", ") || "Unknown"}.</p>
-      {entry.source.sourceConsultedOn && <p>Source consulted: <time dateTime={entry.source.sourceConsultedOn}>{entry.source.sourceConsultedOn}</time>.
-        {" "}<a href={entry.source.providerUrl} rel="noreferrer">Provider help</a>. Prepared 12 November 2026.</p>}
+      {entry.source.providerUrl && <p>Pointer to the maker’s help · <a href={entry.source.providerUrl} rel="noreferrer">Provider help for {entry.title}</a></p>}
+      {entry.source.sourceConsultedOn && <p>Source consulted <time dateTime={entry.source.sourceConsultedOn}>{entry.source.sourceConsultedOn}</time>.
+        Prepared 12 November 2026.</p>}
       <p>Source last-updated: {entry.source.declaredUpdatedAt
         ? <time dateTime={entry.source.declaredUpdatedAt}>{entry.source.declaredUpdatedAt}</time> : "Unknown"} — not current verification.</p>
       <p>Source attributions: {entry.source.sourceAttributions.join(", ") || "Unknown"}.</p>

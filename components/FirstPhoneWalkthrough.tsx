@@ -12,7 +12,8 @@ import {
   type FirstPhonePlan as Plan,
   type PublicStep,
 } from "../lib/first-phone/assemble";
-import { STORAGE_KEY, parseAnswersFile, type ChildPhone } from "../lib/first-phone/choices";
+import { readAnswers } from "../lib/first-phone/browser";
+import { type ChildPhone } from "../lib/first-phone/choices";
 import type { Step } from "../lib/first-phone/facts";
 import {
   CHILD_NUMBERS,
@@ -451,7 +452,7 @@ export function FirstPhoneWalkthroughView({
 /** Builds the plan from the answers saved on this device, or null when there are none. */
 export function readSavedPlan(facts: FactSet<Step>, today: string): Plan<Step> | null {
   try {
-    const saved = parseAnswersFile(window.localStorage.getItem(STORAGE_KEY));
+    const saved = readAnswers();
     return saved ? assemblePlan(facts, saved, today) : null;
   } catch {
     return null;

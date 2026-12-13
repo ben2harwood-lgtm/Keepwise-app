@@ -94,13 +94,13 @@ export default function HowItWorksPage() {
                     <h2 className="kw-mk-step__title">{s.title}</h2>
                     <p className="kw-mk-step__body">{s.body}</p>
                     <ul className="kw-mk-list kw-mk-list--inline">
-                      {s.items.map((it) => {
+                      {s.items.filter((it) => sales || it.status === "now").map((it) => {
                         const href = it.status === "now" ? served(it.href) : undefined;
                         return (
                           <li key={it.name} data-status={showStatus() ? it.status : "now"}>
                             <span className="kw-mk-list__name">
                               {href ? <Link href={href} prefetch={false}>{it.name}</Link> : it.name}
-                              <Tag f={it} />
+                              <Tag f={it} linked={sales || !!href} />
                             </span>
                           </li>
                         );

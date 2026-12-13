@@ -1,0 +1,1 @@
+| `claude/course-front-door` | Team 8 Content | Astra | 2 | Course entry, age routes and restart, one suggested round and a matching guide. Off the launch list pending independent review and Ben’s wording sign-off. |

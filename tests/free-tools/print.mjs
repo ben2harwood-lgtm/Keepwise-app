@@ -1,0 +1,55 @@
+// Run with node tests/free-tools/print.mjs. Render the actual pages and styles without a server.
+import assert from "node:assert/strict";
+import { build } from "esbuild";
+import { chromium } from "playwright-core";
+
+const browser = await chromium.launch({
+  executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
+  args: process.argv.slice(2),
+});
+try {
+  const page = await browser.newPage();
+  for (const route of ["/first-hour", "/emergency"]) {
+    const { outputFiles } = await build({
+      bundle: true, write: false, outdir: "out",
+      define: { "process.env.NODE_ENV": '"production"' },
+      banner: { js: "var process = { env: {} };" },
+      stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
+        import "./app/globals.css";
+        import React from "react";
+        import { createRoot } from "react-dom/client";
+        import Page from "./app${route}/page";
+        createRoot(document.getElementById("root")).render(<Page />);
+      ` },
+    });
+    const css = outputFiles.find(file => file.path.endsWith(".css")).text;
+    const js = outputFiles.find(file => file.path.endsWith(".js")).text;
+    await page.emulateMedia({ media: "screen" });
+    await page.setContent(`<!doctype html><html lang="en-GB"><style>${css}</style><div id="root"></div></html>`);
+    await page.addScriptTag({ content: js });
+    await page.locator("header nav").waitFor();
+    const firstHour = route === "/first-hour";
+    // Seven steps plus the other incidents, or eight emergency contacts.
+    const sections = page.locator(firstHour ? "main section[id], section[aria-labelledby=other]" : "main article");
+    const screenText = await sections.allInnerTexts();
+    assert.equal(screenText.length, 8, route);
+
+    await page.emulateMedia({ media: "print" });
+    const text = await page.locator("body").innerText();
+    assert.match(text, /^If [^\n]+call 999/, route);
+    assert.match(text, firstHour ? /Stop all contact.*Call your bank.*159/s : /Sextortion or blackmail.*101 now/s);
+    assert.match(text, /Last checked/);
+    assert.doesNotMatch(text, /nothing to (buy|sell)|everything here is free/i);
+    const chrome = page.locator("header, nav, button, footer a, [data-kw-buy]");
+    assert.equal(await chrome.filter({ visible: true }).count(), 0, route);
+    assert.deepEqual(await sections.filter({ visible: true }).allInnerTexts(), screenText, route);
+
+    // Chromium emits a /Page object per sheet and a separate /Pages tree.
+    const pdf = await page.pdf({ format: "A4", preferCSSPageSize: true });
+    const count = pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+    assert.ok(count >= 1 && count <= 2, `${route} printed ${count} pages`);
+    console.log(`${route}: ${count} A4 pages`);
+  }
+} finally {
+  await browser.close();
+}

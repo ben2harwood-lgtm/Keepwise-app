@@ -33,7 +33,19 @@ describe("feature status labels", () => {
     expect(html).not.toContain("Future course");
   });
 
+  it("omits unbuilt features on R0 while keeping the free tools and their links", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0");
+    vi.stubEnv("KEEPWISE_PREVIEW", "");
+    for (const html of detailPages()) {
+      expect(html).not.toMatch(/Scam radar|Check a message|Family AI and Trust Pact|AI, Fakes and What to Trust|Seven moments/);
+      expect(html).toContain('href="/first-hour"');
+      expect(html).toContain('href="/code-word"');
+      expect(html).toContain("Available now");
+    }
+  });
+
   it("labels unbuilt features on both public detail pages", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
     vi.stubEnv("KEEPWISE_PREVIEW", "");
     for (const html of detailPages()) {
       expect(html).toContain(">Planned<");

@@ -101,7 +101,8 @@ same steps (approve it from your first device).
   - **marks**: per action key; a side that changed since the base wins; if both changed, the later
     done day wins, then the later "until" day.
   - **people**: per person id, the same rule; if both changed one person, the other adult's
-    version is kept and the screen says so in one line. A removal wins over an edit. Two adults who each
+    version is kept and the screen says so in one line. For the same person the optional phone
+    replacement day (`swapped`) merges independently, keeping the later day. A removal wins over an edit. Two adults who each
     add someone from the same base get the same first free id; this browser's addition is moved to a
     fresh id, with its marks, owner suffixes, links and log entries, before merging.
   - **shared**: three-way set merge against the base, so an uncontested removal stays removed.
