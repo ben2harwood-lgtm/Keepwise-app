@@ -48,6 +48,6 @@ export function renewalOpen(endsAt: string | null | undefined, now = Date.now())
 }
 
 /** The end date in plain words, for example "15 November 2027". Shown only when the setting is on. */
-export function endDateWords(endsAt: string): string {
-  return new Date(endsAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+export function endDateWords(endsAt: string | Date): string {
+  return new Date(endsAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 }

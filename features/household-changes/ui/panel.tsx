@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import { parseAnswersFile, STORAGE_KEY, type FirstPhoneChoices } from "../../../lib/first-phone/choices";
+import { readAnswers } from "../../../lib/first-phone/browser";
+import type { FirstPhoneChoices } from "../../../lib/first-phone/choices";
 import { todayLocal } from "../../../lib/first-phone/progress";
 import { matchConsultations, type Consultation } from "../../../lib/member/matching";
 import { householdBriefing, type DatedNotice } from "../changes";
@@ -28,7 +30,7 @@ export function ChangePanel({ consultations, notices, health }: {
   useEffect(() => {
     if (!briefing) return;
     function load() {
-      try { setChoices(parseAnswersFile(window.localStorage.getItem(STORAGE_KEY))); }
+      try { setChoices(readAnswers()); }
       catch { setChoices(null); }
       setReadChoices(true);
     }
@@ -76,7 +78,7 @@ export function ChangePanel({ consultations, notices, health }: {
       {!!matches.length && <ul>{matches.map((item) => <li key={item.id}><a href={item.href} rel="noreferrer">{item.title}</a>
         {" · "}<time dateTime={item.consultedOn}>{item.consultedOn}</time>
       </li>)}</ul>}
-      <p><a href="/library/whats-changing">Open the first-phone source record</a></p>
+      <p><Link prefetch={false} href="/library/whats-changing">Open the first-phone source record</Link></p>
     </section>
     <section aria-labelledby="household-review">
       <h2 id="household-review">Plan a review</h2>
@@ -90,7 +92,7 @@ export function ChangePanel({ consultations, notices, health }: {
         {Object.entries(reviewEvents).map(([id, [label]]) => <option key={id} value={id}>{label}</option>)}
       </select>
       <div role="status">{prompt && <p>{prompt.action} Suggested recheck <time dateTime={prompt.reviewOn}>{prompt.reviewOn}</time>.</p>}</div>
-      <p><a href="/library/first-phone">Open your first-phone walkthrough</a></p>
+      <p><Link prefetch={false} href="/library/first-phone">Open your first-phone walkthrough</Link></p>
     </section>
     <section aria-labelledby="household-provider">
       <h2 id="household-provider">Provider connection</h2>

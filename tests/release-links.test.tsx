@@ -4,7 +4,7 @@ import { NextRequest } from "next/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { middleware } from "../middleware";
 import { isLaunchPath } from "../lib/launch";
-import { isFreeSitePath } from "../lib/release";
+import { FREE_SITE_PATHS, isFreeSitePath } from "../lib/release";
 import { brand } from "../lib/brand";
 import { byType } from "../lib/content";
 import { getPlatformCatalogue } from "../lib/catalogue";
@@ -14,7 +14,19 @@ import { getEvidenceCards } from "../lib/trust/evidence";
 import { MemberFrame } from "../lib/member/ui";
 import LibraryLayout from "../app/library/layout";
 import { Mdx } from "../components/Mdx";
+import { sitemapPaths } from "../app/sitemap";
+import { FirstPhonePlanView } from "../components/FirstPhonePlan";
+import { assemblePlan } from "../lib/first-phone/assemble";
+import { publicFacts } from "../lib/first-phone/plan";
+import { claims } from "../content/claims/register.json";
+import { checkRenderedClaims } from "../scripts/gate/rendered-claims.mjs";
+import { auditPage, parsePage } from "../scripts/content/free-launch-link-audit.mjs";
 
+// Static rendering has no mounted App Router. Keep real redirects and fail on navigation during render.
+vi.mock("next/navigation", async original => ({
+  ...await original<typeof import("next/navigation")>(),
+  useRouter: () => ({ push: () => { throw new Error("Unexpected navigation while rendering"); } }),
+}));
 vi.mock("../lib/auth/session", () => ({
   authConfigured: () => false,
   getAdultSession: async () => ({ status: "authenticated", user: { id: "adult", email: "adult@example.invalid", hasPaidPurchase: true } }),
@@ -139,6 +151,9 @@ it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", 
   expect(paths.has("/checkout/system")).toBe(release === "r1");
   expect(paths.has("/library/platforms/tiktok")).toBe(release === "r1");
   expect(paths.has("/guides/first-iphone")).toBe(true);
+  if (release === "r0") {
+    for (const path of [...FREE_SITE_PATHS, ...sitemapPaths(false)]) expect(paths.has(path), path).toBe(true);
+  }
   // The member dashboard also serves two agreement screens selected by query.
   const screens = [...paths];
   if (release === "r1") screens.push("/library?agreement=shorts", "/library?agreement=bedtime");
@@ -152,13 +167,18 @@ it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", 
     if (path === "/account/receipt") searchParams.set("purchase", "test");
     let page = await Page({ params: Promise.resolve({ slug, tier: slug }), searchParams: Promise.resolve(Object.fromEntries(searchParams)) });
     if (screen === "/library") page = await (page.type as () => Promise<ReactElement>)();
-    const html = renderToStaticMarkup(path.startsWith("/library") ? <LibraryLayout>{page}</LibraryLayout> : page);
-    for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)) {
-      const url = new URL(href, origin + path);
-      if (url.origin !== origin) continue;
-      const target = url.pathname.replace(/\/+$/, "") || "/";
-      if (!paths.has(target) && !(target.startsWith("/api/") && status(target) === 200)) failures.push(`${screen} -> ${href}`);
+    let html = renderToStaticMarkup(path.startsWith("/library") ? <LibraryLayout>{page}</LibraryLayout> : page);
+    // The server sends the waiting state. Also check the plan assembled in the browser after /start.
+    if (release === "r0" && path === "/plan") {
+      const plan = assemblePlan(publicFacts, { ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: [] });
+      html += renderToStaticMarkup(<FirstPhonePlanView plan={plan} isMember={false} sales={false} />);
     }
+    const served = (target: string) => paths.has(target) || (target.startsWith("/api/") && status(target) === 200);
+    const document = parsePage(html);
+    failures.push(...auditPage(screen, document, origin, served, release === "r0"));
+    // The browser gate runs the ordinary launch build. Check R0-specific copy here too.
+    if (release === "r0") failures.push(...checkRenderedClaims(screen, document.structuredText, claims));
   }
   expect(failures).toEqual([]);
+  if (release === "r0") console.log(`R0 launch audit passed on ${screens.length} pages.`);
 });

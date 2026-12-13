@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { sliceReaders } from "../../_shell/generated-state";
-import { STORAGE_KEY, parseAnswersFile } from "../../../lib/first-phone/choices";
+import { readAnswers } from "../../../lib/first-phone/browser";
 import { EMPTY_PROGRESS, progressFor, todayLocal } from "../../../lib/first-phone/progress";
 import { readSavedProgress } from "../../../components/FirstPhoneWalkthrough";
 import { useMember } from "../../../lib/member/browser";
@@ -29,7 +29,7 @@ export function HouseholdHome({ baseSchema, facts, consultations }: Pick<PhoneCo
     if (!showPhone) return;
     function load() {
       try {
-        const choices = parseAnswersFile(window.localStorage.getItem(STORAGE_KEY));
+        const choices = readAnswers();
         setPhone({
           choices,
           progress: choices ? progressFor(readSavedProgress(facts, choices.childPhone).plans, choices.childPhone) : EMPTY_PROGRESS,

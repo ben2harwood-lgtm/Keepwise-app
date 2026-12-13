@@ -124,7 +124,10 @@ function nativeFixture() {
     return Response.json(session);
   });
   const single = vi.fn(async () => ({ data: { auth_subject: "subject" }, error: null }));
-  const rpc = vi.fn(async (name: string) => { actions.push(name); return { data: row, error: null }; });
+  const rpc = vi.fn(async (name: string) => {
+    actions.push(name);
+    return { data: name === "kws_note_start_now" ? { noted: true } : row, error: null };
+  });
   const db = { from: vi.fn(() => ({ select: vi.fn(() => ({ eq: vi.fn(() => ({ single })) })) })), rpc } as unknown as SupabaseClient;
   return { intent, row, price, session, item, actions, fetcher, rpc, db };
 }
@@ -183,6 +186,21 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     await expect(create(gift)).rejects.toThrow("stripe_session");
   });
 
+  it.each([
+    ["the kws_start_requests table is missing", { data: null, error: { code: "42P01", message: 'relation "kws_start_requests" does not exist' } }],
+    ["the start request is unconfirmed", { data: null, error: null }],
+    ["the start request was not recorded", { data: { noted: false }, error: null }],
+  ] as const)("refuses checkout before contacting Stripe when %s", async (_, result) => {
+    nativeEnv(); const f = nativeFixture();
+    const rpc = vi.fn(async (name: string) => name === "kws_note_start_now" ? result : f.rpc(name));
+    vi.mocked(getDb).mockReturnValue({ ...f.db, rpc } as unknown as SupabaseClient);
+    vi.stubGlobal("fetch", f.fetcher);
+
+    expectRefused(await POST(nativePost()));
+    expect(rpc).toHaveBeenCalledWith("kws_note_start_now", { intent: INTENT_ID, wording: startNowWording().version });
+    expect(rpc.mock.calls.map(([name]) => name)).toEqual(["kwa8b_create_intent", "kws_note_start_now"]);
+    expect(f.fetcher).not.toHaveBeenCalled();
+  });
   it("uses the payment-mode renewal package only for an adult with paid base", async () => {
     nativeEnv(); const f = nativeFixture();
     vi.stubEnv("STRIPE_PRICE_MEMBERSHIP", "price_renewal");
@@ -403,6 +421,7 @@ describe("KW-A8C abandoned checkout at today's price", () => {
     });
     let retired = false;
     const rpc = vi.fn(async (name: string) => {
+      if (name === "kws_note_start_now") return f.rpc(name);
       f.actions.push(name); if (name === "kwa8b_retire_intent") retired = true;
       return { data: retired ? fresh : bound, error: null };
     });
@@ -562,6 +581,7 @@ describe("KW-A9 rehearsal repairs at the checkout route", () => {
     });
     let retired = false;
     const rpc = vi.fn(async (name: string) => {
+      if (name === "kws_note_start_now") return f.rpc(name);
       if (name === "kwa8b_retire_intent") retired = true;
       return { data: retired ? { ...f.row, id: FRESH } : { ...f.row, session_id: "cs_test_fixture" }, error: null };
     });

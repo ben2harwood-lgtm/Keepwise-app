@@ -5,8 +5,12 @@
     {
       "id": "CLM-001",
       "wording": "Your answers and your plan stay on your own device.",
-      "sources": ["lib/offer.ts"],
-      "surfaces": ["/"],
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/"
+      ],
       "kind": "privacy",
       "evidence": "Launch rule 3. /plan builds the plan in the browser from answers kept on the device and receives only public facts (app/plan/page.tsx, components/FirstPhonePlan.tsx). Tests: tests/questionnaire-pii.test.ts, tests/no-child-pii.test.ts, tests/first-phone-plan.test.tsx.",
       "scope": "The free first-phone questions and plan, on the browser where they were entered. Does not cover member accounts or purchase records, which are held on our servers.",
@@ -19,8 +23,12 @@
     {
       "id": "CLM-002",
       "wording": "We ask for age band, devices and apps only. No child names, no school, no screenshots.",
-      "sources": ["lib/offer.ts"],
-      "surfaces": ["/"],
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/"
+      ],
       "kind": "privacy",
       "evidence": "Launch rule 3; questionnaire fields in lib/first-phone and components/FirstPhoneQuestions.tsx; tests/questionnaire-pii.test.ts and tests/no-child-pii.test.ts enforce no child identifiers.",
       "scope": "The first-phone questions only.",
@@ -33,8 +41,12 @@
     {
       "id": "CLM-003",
       "wording": "It isn't monitoring software, emergency help, or a guarantee.",
-      "sources": ["lib/offer.ts"],
-      "surfaces": ["/"],
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/"
+      ],
       "kind": "boundary",
       "evidence": "Product scope: no monitoring, no incident handling (launch rules 2 and 5).",
       "scope": "Whole product.",
@@ -47,8 +59,12 @@
     {
       "id": "CLM-004",
       "wording": "Each step links to Apple's or Google's own instructions and, where one exists, a check you run yourself.",
-      "sources": ["lib/offer.ts"],
-      "surfaces": ["/"],
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/"
+      ],
       "kind": "sources",
       "evidence": "Launch rule 8; every first-phone step carries a source URL and last-checked date (lib/first-phone/plan.ts); tests/first-phone-plan.test.tsx.",
       "scope": "First-phone set-up steps for iPhone and Android.",
@@ -61,8 +77,12 @@
     {
       "id": "CLM-005",
       "wording": "Free to use · no sign-in",
-      "sources": ["app/checklist/page.tsx"],
-      "surfaces": ["/checklist"],
+      "sources": [
+        "app/checklist/page.tsx"
+      ],
+      "surfaces": [
+        "/checklist"
+      ],
       "kind": "access",
       "evidence": "/checklist is a static server page with no account check (app/checklist/page.tsx); on the R0 list in lib/release.ts.",
       "scope": "The First Phone checklist page.",
@@ -75,8 +95,12 @@
     {
       "id": "CLM-006",
       "wording": "This sample uses made-up household choices. It does not read or replace your saved answers.",
-      "sources": ["app/sample/page.tsx"],
-      "surfaces": ["/sample"],
+      "sources": [
+        "app/sample/page.tsx"
+      ],
+      "surfaces": [
+        "/sample"
+      ],
       "kind": "privacy",
       "evidence": "app/sample/page.tsx builds the plan from fixed fictional choices on the server and reads no browser storage.",
       "scope": "The sample page.",
@@ -89,8 +113,12 @@
     {
       "id": "CLM-007",
       "wording": "We don&apos;t monitor, investigate,",
-      "sources": ["app/emergency/page.tsx"],
-      "surfaces": ["/emergency"],
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
       "kind": "boundary",
       "evidence": "Launch rule 5; /emergency is a static signpost to official services and is hash-pinned with lib/signpost.ts.",
       "scope": "Emergency signpost. Full sentence on the page: we don't monitor, investigate, or intervene.",
@@ -124,8 +152,12 @@
     {
       "id": "CLM-009",
       "wording": "No app, phone or games company pays us to appear or to be recommended, and our guides carry no affiliate links.",
-      "sources": ["app/trust/page.tsx"],
-      "surfaces": ["/trust"],
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
       "kind": "boundary",
       "evidence": "Revenue is membership only (lib/pricing.ts, lib/offer.ts). Repo search 7 Dec 2026 of content/, app/ and components/ found no affiliate, referral or tracking parameters on outbound links (only an advice mention of influencers' affiliate links in content/playbooks/crypto-finance.mdx). Ben to confirm no commercial arrangement with any app, phone or games company.",
       "scope": "KeepWise's own income and the links in its public guides, as of the trust page edition date.",
@@ -138,8 +170,14 @@
     {
       "id": "CLM-010",
       "wording": "We fix or withdraw a wrong set-up step within",
-      "sources": ["app/trust/page.tsx", "app/trust/corrections/page.tsx"],
-      "surfaces": ["/trust", "/trust/corrections"],
+      "sources": [
+        "app/trust/page.tsx",
+        "app/trust/corrections/page.tsx"
+      ],
+      "surfaces": [
+        "/trust",
+        "/trust/corrections"
+      ],
       "kind": "boundary",
       "evidence": "Plan of record KW166 correction promise: a wrong set-up step is fixed or withdrawn within 48 hours of confirmation (lib/trust/corrections.ts CORRECTION_PROMISE_HOURS). Process: docs/trust/CORRECTIONS.md; correction drill proves it.",
       "scope": "Set-up steps in published free guides and member guides, counted from when KeepWise confirms the step is wrong, not from the first report.",
@@ -152,8 +190,12 @@
     {
       "id": "CLM-011",
       "wording": "No outside specialist has reviewed our advice yet.",
-      "sources": ["app/trust/page.tsx"],
-      "surfaces": ["/trust"],
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
       "kind": "sources",
       "evidence": "Project record 7 Dec 2026: specialist reviewers are AI agents; a solicitor and paid outside reviews come after revenue. No adviser has given written consent (G5).",
       "scope": "All KeepWise advice, as of the trust page edition date.",
@@ -162,6 +204,622 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-12",
       "withdrawWhen": "An outside specialist reviews any KeepWise advice; then replace with who reviewed what and when, with their written consent."
+    },
+    {
+      "id": "CLM-012",
+      "wording": "You can use the guides, checklists and family tools for free. There is no sign-in and we take no payments.",
+      "sources": [
+        "app/terms/page.tsx"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "access",
+      "evidence": "lib/release.ts and middleware.ts close sign-in, accounts and billing. See tests/r0/free-site.test.tsx.",
+      "scope": "R0 free site.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "R0 opens sign-in, charges or stops serving the free tools."
+    },
+    {
+      "id": "CLM-013",
+      "wording": "Parents and carers can use the guides with children.",
+      "sources": [
+        "app/terms/page.tsx"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "boundary",
+      "evidence": "app/guides/page.tsx links to the child-readable notice. The family course remains off the ordinary launch list in lib/launch.ts.",
+      "scope": "R0 family use of the public guides.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "The audience or availability of the free guides changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
+    },
+    {
+      "id": "CLM-014",
+      "wording": "You may print or download the materials for your household and share them with people who look after your child.",
+      "sources": [
+        "app/terms/page.tsx"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "boundary",
+      "evidence": "Household permission in section 11 of docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md, extended to free materials for Ben to approve.",
+      "scope": "Household use of free materials.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Use or redistribution terms change.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
+    },
+    {
+      "id": "CLM-015",
+      "wording": "Accounts and memberships are for parents and carers aged 18 or over. Children can use the guides with an adult. We do not create child accounts.",
+      "sources": [
+        "app/terms/page.tsx"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "access",
+      "evidence": "Adult declaration in app/sign-in/page.tsx and app/auth/request/route.ts. See the membership draft sections 3 and 7.",
+      "scope": "Membership release.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The account holder or child access rules change."
+    },
+    {
+      "id": "CLM-016",
+      "wording": "You browse for free without signing in. We do not create an account or take payment details.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "access",
+      "evidence": "lib/release.ts, middleware.ts and tests/r0/free-site.test.tsx block account creation and checkout.",
+      "scope": "R0 free site.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The free release opens sign-in or payment routes."
+    },
+    {
+      "id": "CLM-017",
+      "wording": "We use your internet address, the page you request and the time of the request to deliver pages and help prevent misuse.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Page requests in middleware.ts and the technical details described in the membership privacy draft. Ben to confirm the purpose and legal basis before release.",
+      "scope": "Free page requests only. No assertion about provider logs or retention.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purposes or request data change."
+    },
+    {
+      "id": "CLM-018",
+      "wording": "Your browser makes your first-phone plan from your answers. We do not receive your answers or plan. New answers, including those loaded from a file, disappear when you reload or close this tab unless you tick “Keep my answers on this device”. This is optional and off by default. Anyone using this browser can see saved answers. They stay until you replace them, untick the box, choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/first-phone/browser.ts keeps new answers in memory until the plan checkbox is selected. See tests/first-phone-consent.test.tsx.",
+      "scope": "First-phone questions, file imports and plans across releases.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Answers or plans are sent to a server or clearing changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
+    },
+    {
+      "id": "CLM-019",
+      "wording": "Names and numbers you type on the callback card stay on the page. We do not save or receive them.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "components/free-tools/CodeWordBuilder.tsx keeps entries in component state.",
+      "scope": "Free callback card before printing or downloading.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The card starts storing or transmitting entries."
+    },
+    {
+      "id": "CLM-020",
+      "wording": "Your browser makes guide reminders as calendar files. We do not receive them.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "components/notices/RecheckReminder.tsx builds a calendar file in the browser.",
+      "scope": "Free guide recheck reminders.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The guide reminder needs a server, email or sign-in."
+    },
+    {
+      "id": "CLM-021",
+      "wording": "We do not use advertising or tracking cookies.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "components/Analytics.tsx stays inactive with /api/events absent from lib/launch.ts. See tests/launch-legal.test.tsx and the privacy guard. Ben to confirm hosting settings.",
+      "scope": "R0 application code.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Tracking, advertising or the analytics route is enabled."
+    },
+    {
+      "id": "CLM-022",
+      "wording": "We use your email address and message to answer your question. Our legal basis is our legitimate interest in helping people who contact us. The people answering your question and our email provider handle the correspondence. We keep it until your question and any follow-up or complaint are resolved, then delete it. Please leave out children’s personal details.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Proposed support policy in docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md. Ben to confirm recipients, basis and deletion before release.",
+      "scope": "Enquiries sent to the configured support address.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Email is used for another purpose or support arrangements change."
+    },
+    {
+      "id": "CLM-023",
+      "wording": "You can read the guides without telling us who you are.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/guides/page.tsx and components/guides/GuidePage.tsx serve guides without collecting identity.",
+      "scope": "Public guides in both ordinary releases.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Reading a guide requires sign-in or personal details."
+    },
+    {
+      "id": "CLM-024",
+      "wording": "We email sign-in codes, membership confirmations, renewal reminders and important changes to your account, our terms or this notice.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/auth/request/route.ts, lib/notices/templates.ts and the subscription runbook. Ben to confirm readiness before publication.",
+      "scope": "Membership release only.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Email purposes, scheduling or availability change."
+    },
+    {
+      "id": "CLM-025",
+      "wording": "Request logs and log exports are off.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/privacy-verification.ts requires live dashboard evidence and retention terms. tests/launch-legal.test.tsx checks suppression while incomplete.",
+      "scope": "Cloudflare hosting only after provider checks are complete.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Logging or export settings change, or the recorded evidence no longer applies."
+    },
+    {
+      "id": "CLM-026",
+      "wording": "Parents and carers aged 18 or over can sign in with an emailed code. Keep your sign-in private.",
+      "sources": [
+        "app/terms/page.tsx"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "access",
+      "evidence": "app/auth/request/route.ts and lib/legal.ts.",
+      "scope": "Account release without sales.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Sign-in eligibility or method changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
+    },
+    {
+      "id": "CLM-027",
+      "wording": "Checkout is closed. We plan to offer membership, but you cannot buy it here yet.",
+      "sources": [
+        "app/terms/page.tsx"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "access",
+      "evidence": "lib/legal.ts checks the launch list, Stripe, the checkout window and the sender. See tests/launch-legal.test.tsx.",
+      "scope": "Proposed membership when checkout or notice delivery is unavailable.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Membership availability changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
+    },
+    {
+      "id": "CLM-028",
+      "wording": "Only the paying adult gets library access through this membership. Other adults need their own access to use the library separately.",
+      "sources": [
+        "app/terms/page.tsx"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "access",
+      "evidence": "lib/auth/session.ts reads the household access window only when lib/sync/switch.ts enables sharing.",
+      "scope": "Sharing off or paused.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Household entitlements change."
+    },
+    {
+      "id": "CLM-029",
+      "wording": "While sharing is on, approved adults in your household can use the library with their own sign-ins while the membership lasts.",
+      "sources": [
+        "app/terms/page.tsx"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "access",
+      "evidence": "lib/auth/session.ts reads the household access window only when lib/sync/switch.ts enables sharing.",
+      "scope": "Live household sharing only.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Household entitlements change."
+    },
+    {
+      "id": "CLM-030",
+      "wording": "You can choose to keep your first-phone answers for later.",
+      "sources": [
+        "app/terms/page.tsx"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/first-phone/browser.ts and components/FirstPhonePlan.tsx.",
+      "scope": "First-phone plan.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "The storage choice changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
+    },
+    {
+      "id": "CLM-031",
+      "wording": "Keep my answers on this device",
+      "sources": [
+        "components/FirstPhonePlan.tsx"
+      ],
+      "surfaces": [
+        "/plan"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/first-phone/browser.ts uses the existing answers key after opt-in.",
+      "scope": "Optional persistence of first-phone answers.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Saving stops being optional.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
+    },
+    {
+      "id": "CLM-032",
+      "wording": "Anyone using this browser can see saved answers until you untick this box or clear them. Otherwise they disappear when you reload or close this tab.",
+      "sources": [
+        "components/FirstPhonePlan.tsx"
+      ],
+      "surfaces": [
+        "/plan"
+      ],
+      "kind": "privacy",
+      "evidence": "tests/first-phone-consent.test.tsx covers the unchecked control, memory and withdrawal.",
+      "scope": "First-phone plan and imported answers.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Persistence, visibility or clearing changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
+    },
+    {
+      "id": "CLM-033",
+      "wording": "Anyone who can see a shared calendar could see the guide title and link. Choose a private calendar if you want to keep the topic private.",
+      "sources": [
+        "components/notices/RecheckReminder.tsx"
+      ],
+      "surfaces": [
+        "/guides/[slug]"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/notices/ics.ts includes the guide title and URL.",
+      "scope": "Guide calendar downloads.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Calendar file content changes."
+    },
+    {
+      "id": "CLM-034",
+      "wording": "You can object to any use of your information based on our legitimate interests. Tell us how it affects you so we can consider your circumstances.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "ICO right to object guidance, UK GDPR Article 21. Ben to confirm.",
+      "scope": "Legitimate-interest processing.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Legal basis or rights change.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
+    },
+    {
+      "id": "CLM-035",
+      "wording": "You can ask to see, correct or delete what we hold or restrict how we use it. You can ask for a portable copy of information you gave us when we process it automatically on the basis of consent or a contract.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "ICO right to data portability guidance, UK GDPR Article 20. Ben to confirm.",
+      "scope": "Requests by individuals.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Legal basis or rights change.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
+    },
+    {
+      "id": "CLM-036",
+      "wording": "We have not yet confirmed who handles request details, how long they are kept or whether they are handled outside the UK.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/legal.ts requires matching Cloudflare evidence and a checked retention period.",
+      "scope": "Unconfirmed hosting arrangements.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Verification requirements change.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
+    },
+    {
+      "id": "CLM-037",
+      "wording": "The provider keeps request details for up to {days} {days === 1 ? \"day\" : \"days\"}. Processing outside the UK and safeguards: {PRIVACY_VERIFICATION.transfers.cloudflare}.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/privacy-verification.ts requires the maximum period and public transfer disclosure. Ben must record the actual terms before publication.",
+      "scope": "Verified Cloudflare hosting only.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Hosting, transfers or retention change."
+    },
+    {
+      "id": "CLM-038",
+      "wording": "We record whether and when you opt in to check-in reminders or the weekly scam radar. We rely on your consent for these optional emails. You can withdraw it in email settings or unsubscribe at any time.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/notices/choices.ts and supabase/migrations/kwn_notices.sql record opt-in times and allow unsubscribe.",
+      "scope": "Optional member email preferences.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Optional emails or consent records change."
+    },
+    {
+      "id": "CLM-039",
+      "wording": "Our email provider tells us the message reference and when an email was delivered or bounced. We use these records to retry failed notices and work out your cancellation deadline if required information arrived late. We keep your email choices and delivery records until your account is deleted.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "supabase/migrations/kwn_confirmation.sql records provider events and applies delivery dates to cancellation windows. kwn_notices.sql links records to account deletion.",
+      "scope": "Delivery and bounce records for member notices.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The provider, delivery records, retention or cancellation rules change."
+    },
+    {
+      "id": "CLM-040",
+      "wording": "If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/auth/complete.ts issues the retry cookie with a 3600 second lifetime.",
+      "scope": "Pending deletion only.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Cookie purpose or duration changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
+    },
+    {
+      "id": "CLM-041",
+      "wording": "We use your details to run your account and keep the site secure (legitimate interests).",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Proposed account basis in docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md. Ben to confirm.",
+      "scope": "Account processing.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Account purposes or basis change.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
+    },
+    {
+      "id": "CLM-042",
+      "wording": "We provide your membership under our contract and keep payment and delivery records to meet our tax and consumer law obligations.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Proposed legal basis in docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md and delivery records in kwn_confirmation.sql. Ben to confirm.",
+      "scope": "Membership release only.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Payment or delivery record requirements change."
+    },
+    {
+      "id": "CLM-043",
+      "wording": "Payment received. Your membership is waiting for confirmation.",
+      "sources": [
+        "lib/billing/membership-state.ts"
+      ],
+      "surfaces": [
+        "/plan",
+        "/library",
+        "/checkout/system",
+        "/account",
+        "/account/receipt"
+      ],
+      "kind": "access",
+      "evidence": "A paid checkout is verified before kws_bind_subscription, even before its invoice fills in paid_at. See lib/billing/fulfilment.ts, kws_access_window in supabase/migrations/kwn_confirmation.sql and tests/account-view.test.ts.",
+      "scope": "Signed-in buyers awaiting confirmation of a recorded payment.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Payment alone opens membership or a paid record is no longer required for this message."
+    },
+    {
+      "id": "CLM-044",
+      "wording": "“Cancel renewal” stops future renewals at the end of the billing period.",
+      "sources": [
+        "lib/billing/membership-state.ts"
+      ],
+      "surfaces": [
+        "/account",
+        "/account/receipt",
+        "/plan",
+        "/library"
+      ],
+      "kind": "access",
+      "evidence": "setRenewal in lib/billing/membership-account.ts sets cancel_at_period_end. See tests/account-view.test.ts.",
+      "scope": "Expired access with a live subscription and renewal still enabled.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Cancellation no longer takes effect at period end."
+    },
+    {
+      "id": "CLM-045",
+      "wording": "You have stopped future renewals.",
+      "sources": [
+        "lib/billing/membership-state.ts",
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account",
+        "/account/receipt",
+        "/plan",
+        "/library"
+      ],
+      "kind": "access",
+      "evidence": "memberSubscription reads cancel_at_period_end for the signed-in adult. See tests/account-view.test.ts.",
+      "scope": "Cancellation is scheduled for the end of the current period.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Scheduled cancellation no longer stops future renewals."
+    },
+    {
+      "id": "CLM-046",
+      "wording": "We may still take a payment already due or in progress.",
+      "sources": [
+        "lib/billing/membership-state.ts"
+      ],
+      "surfaces": [
+        "/account",
+        "/account/receipt",
+        "/plan",
+        "/library"
+      ],
+      "kind": "access",
+      "evidence": "setRenewal schedules cancellation without voiding open invoices or refunding payments. See lib/billing/membership-account.ts.",
+      "scope": "Expired access with a live subscription, whether or not future renewals are cancelled.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Cancelling renewal also cancels payments already due or in progress."
+    },
+    {
+      "id": "CLM-047",
+      "wording": "You can still ask for a full refund.",
+      "sources": [
+        "components/RefundRequest.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "access",
+      "evidence": "refundablePurchase in lib/billing/refund.ts uses the promised UK deadline from cancelDeadlines. See tests/refund-request.test.tsx.",
+      "scope": "A signed-in buyer with an unrefunded one-off payment still within the promised period.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The refund promise or eligibility rule changes."
     },
     {
       "id": "CLM-087",

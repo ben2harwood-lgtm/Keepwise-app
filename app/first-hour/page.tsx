@@ -67,12 +67,12 @@ export default function FirstHourPage() {
         </div>
       </aside>
 
-      <main className={styles.page}>
+      <main className={`${styles.page} ${styles.firstHour}`}>
         <section className={styles.hero}>
           <div className="narrow">
-            <p className={styles.kicker}>Free · no account · nothing to buy</p>
+            <p className={`${styles.kicker} ${styles.screenOnly}`}>Free · no account · nothing to buy</p>
             <h1 className={styles.title}>The first hour after a scam</h1>
-            <p className={styles.lede}>
+            <p className={`${styles.lede} ${styles.screenOnly}`}>
               Take a breath. You are far from alone, and it is not your fault: in 2025, people and businesses in the UK lost £576.4 million to scams that tricked them into sending money. Work through these steps in order. Most take a few minutes.
             </p>
             <nav aria-label="Steps on this page" className={styles.screenOnly}>
@@ -158,7 +158,7 @@ export default function FirstHourPage() {
                 <strong>A bank transfer you were tricked into making.</strong> Since October 2024, UK banks and payment firms have had to reimburse many victims of these scams when the money went by Faster Payments or CHAPS, up to £85,000 per claim. They can take off up to £100, and they can refuse in a few cases, such as gross negligence, which is a high bar. Neither applies if something about your circumstances made it harder for you to protect yourself from the scam, so tell your bank if that was true for you.
               </li>
               <li>
-                <strong>A card payment.</strong> Ask your card provider about a chargeback. If you paid at least part of it on a credit card and the item's cash price was more than £100 and no more than £30,000, Section 75 of the Consumer Credit Act may also help.
+                <strong>A card payment.</strong> Ask your card provider about a chargeback. If you paid at least part of it on a credit card and the item&apos;s cash price was more than £100 and no more than £30,000, Section 75 of the Consumer Credit Act may also help.
               </li>
               <li>
                 <strong>A payment you didn&apos;t make or agree to.</strong> Different rules apply. Tell your bank it was taken without your permission.
