@@ -175,7 +175,7 @@ const MEMBER_CARDS = [
 
 /**
  * Show the same membership status as the plan, including the legacy one-off renewal window.
- * The refund request shows only within 14 days of a paid, unrefunded purchase (KW-REFUND-REQ).
+ * The refund request shows only during the promised UK refund window (KW-REFUND-REQ).
  */
 async function MemberHome() {
   const user = await getCurrentUser();

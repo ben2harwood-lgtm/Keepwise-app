@@ -4,7 +4,7 @@ import { BuyBox } from "./BuyBox";
 import { getCurrentUser } from "../lib/access";
 import { checkoutConfig } from "../lib/checkout";
 import { offer } from "../lib/offer";
-import { purchaseStanding, STANDING_WORDS, type Standing } from "../lib/billing/standing";
+import { lockedStanding, STANDING_WORDS, type Standing } from "../lib/billing/standing";
 import { RefundedHelp } from "./StandingNote";
 import { endDateWords } from "../lib/membership";
 import { RENEWAL_PATH } from "../lib/launch";
@@ -20,9 +20,11 @@ import { ConfirmationDownload, ConfirmationGate } from "./notices/ConfirmationGa
 export async function LibraryLocked({ returned = false }: { returned?: boolean } = {}) {
   const user = await getCurrentUser();
   // Team 12: a paid membership opens once its purchase confirmation has been given (CCR 2013 reg 16(4)(b)).
-  const waiting = user ? await confirmationWaitingFor(user.id) : null;
+  const standing = await lockedStanding(user);
+  // Keep the saved-copy recovery path available even if the billing read failed.
+  const waiting = user && (user.viaHousehold || standing === "waiting" || standing === "none")
+    ? await confirmationWaitingFor(user.id) : null;
   if (waiting) return <ConfirmationGate waiting={waiting} />;
-  const standing = await purchaseStanding(user);
   // A refunded buyer keeps their record of the purchase.
   const record = user && standing === "refunded" ? await latestPurchaseCopyFor(user.id) : null;
   return <LibraryLockedView record={record?.invoice ?? null} email={user?.email ?? null} returned={returned} standing={standing}
