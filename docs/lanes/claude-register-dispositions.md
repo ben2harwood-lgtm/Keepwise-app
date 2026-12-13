@@ -1,0 +1,1 @@
+| `claude/register-dispositions` | Team 8 Content | Astra | 1 | Record decisions and reasons for recommendations 1–25 in the [Learning Review register](../content/course/learning-review-register.md) |
