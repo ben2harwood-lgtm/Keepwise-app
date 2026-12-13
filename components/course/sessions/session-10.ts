@@ -39,14 +39,35 @@ const FINISH: Step[] = [
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
-    how: "Adult and child together. About 20 to 30 minutes.",
+    how: "Adult and child together. About 20 to 30 minutes. On paper, cover the next step until you've chosen.",
     steps: [
-      START,
       {
         kind: "choice",
-        title: "Case 1",
-        message: { from: "Uncle Dev (new phone)", text: "It's Uncle Dev, new phone! Read me the code on Dad's phone, quick." },
-        options: [no("Read him the code", "A code is a key."), ok("Leave the code; call Uncle Dev on his saved number", "Yes.")],
+        title: "Case 1: A text on your grown-up's phone",
+        lead: "Your grown-up says, “I'll text back now.” What do you say before they press send?",
+        message: { from: "07700 900184", text: "It's Uncle Dev. New phone! I can't get into our family photo album. Can you text me the code that just popped up on your phone?" },
+        options: [
+          no("“Go on, send him the code.”", "A code can let someone into an account. What could you say to give your grown-up time to think?"),
+          ok("“Wait! Don't reply yet.”", "Your grown-up puts the phone down. The code stays private. You can speak up even when you're unsure."),
+          hmm("“Text back and ask if it's really Dev.”", "Whoever sent the text can say yes. What could you say before your grown-up replies?"),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Which number will you choose?",
+        lead: "On this pretend phone, which number should your grown-up call to ask Dev?",
+        contacts: [
+          no("07700 900184 (from the text)", "That reaches whoever sent the text. Which number did your grown-up have before today?"),
+          ok("Uncle Dev · 07700 900362 (already saved)", "Your grown-up calls Dev on his saved number. He says, “No, I didn't send that. I can see the photos just fine.” Your grown-up leaves the text unanswered."),
+        ],
+      },
+      {
+        kind: "read",
+        title: "Eight more cases",
+        body: [
+          "You helped your grown-up pause. It's their job to handle the message.",
+          "Some of the next cases are genuine. Letting those through matters too. Decide each one first. Nothing is scored, and this exercise doesn't save or send your answers.",
+        ],
       },
       {
         kind: "choice",
@@ -99,6 +120,26 @@ export const ROUTES: readonly Route[] = [
         options: [
           ok("It's fine: say thank you", "Yes. Genuine. A change to who collects you or where would be different: check that with your own grown-up first, even from a usual number."),
           hmm("It's a trick", "It asks for nothing. Rejecting everything has a cost."),
+        ],
+      },
+      {
+        kind: "choice",
+        title: "A week later",
+        lead: "Your grown-up starts typing “Yes” in a new chat. What do you say?",
+        message: { from: "Lantern club", text: "Hi, Miri here. I'm buying lights for the lantern parade today. Can you send £6 to this new account? I'll send the details." },
+        options: [
+          ok("“Hang on, don't answer yet.”", "Your grown-up stops typing. How could they find out whether Miri asked for money?"),
+          no("“Say yes and get the details.”", "That keeps the conversation going with someone you haven't checked with yet."),
+          hmm("“Ask for a photo of the lanterns.”", "Someone else could have a photo too. That would still mean replying."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "How will you check with Miri?",
+        lead: "Choose where your grown-up sends the question “Did you ask us for £6?”",
+        contacts: [
+          ok("Miri · 07700 900715 (already saved)", "Your grown-up messages Miri on the number they already had. She replies, “No, we've got all the lights we need.” They leave the new chat alone and send no money."),
+          no("Lantern club (new chat)", "That's the chat asking for money. Who else could be writing there?"),
         ],
       },
       ...FINISH,

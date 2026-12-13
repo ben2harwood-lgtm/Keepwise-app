@@ -61,6 +61,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `claude/course-new-phone-upgrade` | Team 8 Content | Astra | 2 | Session 10 Together: help a grown-up pause before replying, check a saved contact and practise again a week later |
 | `claude/hold-child-routes-1` | Gate and release | Astra | 2 | Hold Academy and the Family AI and Trust Pact in R0 and R1, suppress closed playbook links and check rendered destinations |
 | `claude/exception-first-1` | Teams 6, 8 and 11 | Astra | 2 | Draft only. Put the image exception first in the academy, first hour and cyberbullying advice. Ben must review the wording before merge. |
 | `claude/renewal-timing-aligned` | Team 2 Money, account and legal | Astra | 2 | B5 shared yearly reminder schedule, renewal dates and delivery failure reporting |
