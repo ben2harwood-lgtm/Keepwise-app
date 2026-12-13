@@ -6,8 +6,9 @@ import { SiteFooter } from "../../../components/SiteFooter";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { canSell } from "../../../lib/legal";
 import { brand } from "../../../lib/brand";
-import { checkoutConfig, foundingKeyInfo, isCheckoutTier, liveCheckoutAllowed, START_NOW_FIELD, startNowWording, checkoutOpenNow } from "../../../lib/checkout";
+import { checkoutConfig, checkoutPath, keyInfo, isCheckoutTier, liveCheckoutAllowed, START_NOW_FIELD, startNowWording, checkoutOpenNow } from "../../../lib/checkout";
 
+import { gbpPence, isPlan, plans } from "../../../lib/pricing";
 import { localBillingUrl } from "../../../lib/billing/local";
 import { getAdultSession } from "../../../lib/auth/session";
 import { ownEndsAt } from "../../../lib/access";
@@ -22,28 +23,33 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(props: {
   params: Promise<{ tier: string }>;
+  searchParams?: Promise<{ plan?: string | string[] }>;
 }): Promise<Metadata> {
   const params = await props.params;
   if (!isCheckoutTier(params.tier)) return { title: "Checkout" };
-  return { title: `${checkoutConfig(params.tier).label} checkout` };
+  const plan = (await props.searchParams)?.plan ?? "family-year";
+  if (!isPlan(plan)) return { title: "Checkout" };
+  return { title: `${checkoutConfig(params.tier, plan).label} checkout` };
 }
 
-export default async function CheckoutPage(props: { params: Promise<{ tier: string }>; searchParams?: Promise<{ refused?: string | string[] }> }) {
+export default async function CheckoutPage(props: { params: Promise<{ tier: string }>; searchParams?: Promise<{ plan?: string | string[]; refused?: string | string[] }> }) {
   const params = await props.params;
   const searchParams = await props.searchParams;
   if (!isCheckoutTier(params.tier)) notFound();
 
-  const config = checkoutConfig(params.tier);
+  const plan = searchParams?.plan ?? "family-year";
+  if (!isPlan(plan) || (params.tier !== "system" && searchParams?.plan !== undefined)) notFound();
+  const config = checkoutConfig(params.tier, plan);
   const billing = stripeConfig();
-  const local = Boolean(localBillingUrl()) && params.tier === "system";
-  const ready = canSell() && (Boolean(billing) || local) && (local || stripePriceId(params.tier) !== null) && (local || liveCheckoutAllowed(billing?.mode));
+  const local = Boolean(localBillingUrl()) && params.tier === "system" && plan === "family-year";
+  const ready = canSell() && (Boolean(billing) || local) && (local || stripePriceId(params.tier, plan) !== null) && (local || liveCheckoutAllowed(billing?.mode));
   let standing: Standing = "none";
   // KW-A8D renewal: why it is not offered (null when it is), and when access ends (only while the setting is on).
   let renewalNote: string | null = null;
   let endsAt: string | null = null;
   if (ready) {
     const session = await getAdultSession();
-    if (session.status !== "authenticated") redirect(`/sign-in?next=${encodeURIComponent(`/checkout/${params.tier}`)}`);
+    if (session.status !== "authenticated") redirect(`/sign-in?next=${encodeURIComponent(checkoutPath(params.tier, plan))}`);
     // Already a member, refunded or a payment under way: no second checkout is offered (KW-A9).
     if (params.tier === "system") standing = await purchaseStanding(session.user);
     else {
@@ -109,13 +115,20 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
               </p>
             </article> : <article className="card">
               <h2>{available ? "Your membership" : "Before this goes live"}</h2>
+              {params.tier === "system" && <nav aria-label="Choose your membership">
+                {Object.keys(plans).filter(isPlan).map(id => <p key={id}>
+                  <Link href={checkoutPath("system", id)} aria-current={id === plan ? "page" : undefined}>
+                    {plans[id].name} · {gbpPence(plans[id].pence)} a {plans[id].interval}
+                  </Link>
+                </p>)}
+              </nav>}
               <p>{config.note}</p>
               {renewalStart && <p data-renewal-start>{renewalStart}</p>}
               {available ? <>
                 <p>{offer.refund}</p>
                 {params.tier === "system" && <section data-key-info aria-labelledby="key-info-heading">
                   <h3 id="key-info-heading">Key information before you pay</h3>
-                  <ul>{foundingKeyInfo(now).map(line => <li key={line}>{line}</li>)}</ul>
+                  <ul>{keyInfo(now, plan).map(line => <li key={line}>{line}</li>)}</ul>
                 </section>}
                 <p className="fine">{offer.boundary}. If you have a current concern, contact{" "}
                   {concernLinks.map((link, index) => <span key={link.href}>
@@ -135,6 +148,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
               {available && !checkoutOpenNow(now) && <p data-checkout-paused>Checkout pauses for the last few minutes of 31 December while the new year’s terms start. Please come back after midnight. Nothing has been charged.</p>}
               {available && checkoutOpenNow(now) && <form action={local ? "/api/billing/local" : "/api/billing/checkout"} method="post" data-kw-buy>
                 <input type="hidden" name={local ? "action" : "tier"} value={local ? "start" : params.tier} />
+                {!local && params.tier === "system" && <input type="hidden" name="plan" value={plan} />}
                 <p className="start-now">
                   <label><input type="checkbox" name={START_NOW_FIELD} value={startNow.version} required data-start-now />{" "}{startNow.label}</label>
                 </p>

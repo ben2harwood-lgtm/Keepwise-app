@@ -7,10 +7,10 @@ const origin = "https://keepwise.example";
 const day = (offset: number) => new Date(Date.UTC(2028, 6, 1 + offset, 7));
 // 00:15 on 1 July in London. Using the UTC date would move every deadline a day early.
 const renewal = "2028-06-30T23:15:00Z";
-const member = (key: string) => ({ key, user_id: key, email: `${key}@example.test`, plan: "standard-year",
+const member = (key: string) => ({ key, user_id: key, email: `${key}@example.test`, plan: "family-year",
   contract_made: "2027-07-01T00:00:00Z", renews_at: renewal });
 const purchase = (key: string, now: Date) => ({ ...member(key), paid_at: now.toISOString(),
-  amount_pence: expectedPence("standard-year", false), renews_at: "2029-07-01T00:00:00Z" });
+  amount_pence: expectedPence("family-year"), renews_at: "2029-07-01T00:00:00Z" });
 const cooling = (key: string) => ({ ...member(key), renewed_at: renewal, period_end: "2029-07-01T00:00:00Z" });
 
 // Stand in for the due RPCs and ledger. A refused attempt stays due. An accepted one gets a delivery event.
@@ -86,7 +86,7 @@ describe("renewal capacity", () => {
       { ...member("early"), kind: "renewal_early", renews_at: day(30).toISOString() },
       { ...member("lastEarly"), kind: "renewal_early", renews_at: day(8).toISOString() },
       { ...member("later"), kind: "renewal_late", renews_at: day(6).toISOString() },
-      { ...member("monthly"), kind: "renewal_monthly", plan: "standard-month", renews_at: day(2).toISOString() },
+      { ...member("monthly"), kind: "renewal_monthly", plan: "family-month", renews_at: day(2).toISOString() },
       { ...member("tomorrow"), kind: "renewal_late", renews_at: day(1).toISOString() },
     ];
     const report = await run(0, { cap: 3 });

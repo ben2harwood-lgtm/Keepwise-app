@@ -198,8 +198,8 @@ describe("configured native Stripe route with mocked fetch/DB only", () => {
     const f = fixture(); expect((await POST(signed(notification(type, { object: "subscription", id: "sub_fixture" })))).status).toBe(503);
     expect(f.rpc).not.toHaveBeenCalled(); expect(f.fetcher).not.toHaveBeenCalled();
   });
-  it("turning the founding coupon on later still reconciles one-off purchases and their refunds", async () => {
-    vi.stubEnv("STRIPE_COUPON_FOUNDING", "founding-first-year");
+  it("switching to recurring prices still reconciles one-off purchases and their refunds", async () => {
+    vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_newyear");
     const f = fixture(); expect((await POST(signed())).status).toBe(204);
     Object.assign(f.charge, { amount_refunded: 7900, refunded: true });
     expect((await POST(signed(notification("charge.refunded", { object: "charge", id: "ch_fixture", livemode: false }, "evt_refund")))).status).toBe(204);

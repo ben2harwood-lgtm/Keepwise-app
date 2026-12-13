@@ -10,7 +10,7 @@ import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { legal } from "../../lib/legal";
 import { accessOpen, endDateWords } from "../../lib/membership";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
-import { gbp, gbpPence } from "../../lib/pricing";
+import { gbp, gbpPence, plans } from "../../lib/pricing";
 import { stripeConfig } from "../../lib/billing/fulfilment";
 import { memberSubscription, renewalState, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
 import { BrowserPrivacy } from "./BrowserPrivacy";
@@ -36,7 +36,7 @@ function Membership({ sub, progress }: { sub: MemberSubscription; progress: EndP
   const state = progress ? "ended" : renewal.kind;
   const now = new Date();
   return <article className="card" style={{ marginBottom: 24, overflowWrap: "anywhere" }} data-membership={state}>
-    <h2>Household membership</h2>
+    <h2>{plans[sub.plan].name}</h2>
     {Date.parse(sub.accessStarts) > now.getTime() && state !== "ended" && <p>Your membership opens on {ukDay(sub.accessStarts)}.</p>}
     {state === "past_due" && <>
       <p>{renewal.message} Choose “End now” to end your membership straight away and cancel the unpaid renewal.</p>
@@ -44,7 +44,7 @@ function Membership({ sub, progress }: { sub: MemberSubscription; progress: EndP
         <button className="button button-primary" type="submit">End now</button></form>
       <p>{renewal.control?.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>
     </>}
-    {state === "renews" && <p>{renewal.message} {sub.plan === "standard-month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
+    {state === "renews" && <p>{renewal.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
     {state === "ends" && <p>{renewal.message}</p>}
     {!progress && renewal.control && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={renewal.control.value} />
@@ -69,7 +69,7 @@ function Membership({ sub, progress }: { sub: MemberSubscription; progress: EndP
       const unfinished = !payment.refunded && !refund.right && state === "ended" && Number.isFinite(ended) &&
         ended >= Date.parse(payment.paidAt) && paymentRefund(payment, new Date(ended)).right !== null;
       return <li key={payment.invoice}>
-        <p>{gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.renewal ? ", renewal" : ", first year"}. {payment.refunded ? "Refunded." : ""}</p>
+        <p>{gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.renewal ? ", renewal" : `, first ${plans[sub.plan].interval}`}. {payment.refunded ? "Refunded." : ""}</p>
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
           <p>You can cancel and have this payment back in full until {refundDeadline(refund.until)}, the end of your 14 days to cancel. A refund ends your membership straight away.</p>
@@ -138,7 +138,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
         catch { refundUnavailable = true; }
       }
       return <article className="card" key={purchase.id} style={{ marginBottom: 24, overflowWrap: "anywhere" }}>
-        <h2>{purchase.tier === "system" ? "Household membership" : "Renewal"}</h2>
+        <h2>{membership?.intentId === purchase.id ? plans[membership.plan].name : purchase.tier === "system" ? "Household membership" : "Renewal"}</h2>
         <p>{gbp(purchase.amount_pence / 100)} {purchase.currency}</p>
         <p>Purchase reference: {purchase.id}</p>
         {purchase.paid_at ? <><p><Link href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p><p>Paid: {date(purchase.paid_at)}. Stored paid-through date: {date(purchase.period_end)}.</p>

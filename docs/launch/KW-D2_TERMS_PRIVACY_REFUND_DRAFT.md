@@ -34,27 +34,25 @@ full-refund promise stays, so nobody loses money by asking to start. Refunds are
 
 **1. Who we are.** [NAME] is provided by [LEGAL NAME], [ADDRESS]. Contact: [EMAIL].
 
-**2. What you are buying.** One membership for your household, for 12 months. It opens the member library: a first-phone
+**2. What you are buying.** One membership for your household. It opens the member library: a first-phone
 plan made from your answers, with set-up steps for iPhone and Android that link to Apple's and Google's own
 instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to
 apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a
-household planner; guides to common risks; and dated updates on what has changed. Anything we add during your 12 months
-is included.
+household planner; guides to common risks; and dated updates on what has changed. Updates to your plan are included while you are a member.
 
 **3. Who it is for.** Adults aged 18 or over who are parents or carers. Nothing on [NAME] is for a child to use, and no
 child account is created.
 
-**4. Price and payment.** Founding membership: £79 for your first year, then £99 a year. [VAT LINE] Payment is taken by
+**4. Price and payment.** KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year. [VAT LINE] Payment is taken by
 Stripe; we never see or hold your card details. If we ever change the renewal price, we will tell you before your next
 renewal, in time for you to cancel before you are charged.
 
-**5. How long it lasts and renewal.** Your membership starts on the day you pay, and your first year runs for 365 days
-from then. Your membership then renews automatically for another year, and the renewal price is taken on the renewal
-date, unless you cancel before then. For example, if you pay on 18 December 2026, your first renewal is on
+**5. How long it lasts and renewal.** Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month. Your membership then renews automatically for another year or month on your chosen plan, and the renewal price is taken on the renewal
+date, unless you cancel before then. For example, if you pay yearly on 18 December 2026, your first renewal is on
 18 December 2027. If you pay on 8 January 2027, it is on 8 January 2028.
 
-We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel. You can
-cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for
+We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel. On the monthly plan, we email you a reminder in the 7 days before a renewal, at least once every six months, with the date, the price and how to cancel. You can
+cancel at any time from your account page in one step. Your membership then runs to the end of the period you have paid for
 and is not renewed.
 
 **6. Cancelling and refunds.** You can cancel within 14 days without giving any reason. The 14 days end at the end of
@@ -68,7 +66,7 @@ the whole membership. Either way, our own promise applies: if you cancel in time
 with nothing taken off for the days you have used it, and your membership ends straight away. To cancel, choose "Refund
 this payment" next to the payment on your account page, or tell us clearly that you want to cancel, by email to [EMAIL]
 or by post to [LEGAL NAME], [ADDRESS]. You can use the model cancellation form below, but you don't have to. You only
-need to send your message before the 14 days end. We promise the same for every renewal payment: cancel by the end of
+need to send your message before the 14 days end. We promise the same for every monthly or yearly renewal payment: cancel by the end of
 the 14th day after the day it is taken and we refund that renewal in full, and your membership ends. If you bought your
 membership on or after 1 January 2027, the law also gives you a right to cancel within 14 days after each yearly renewal
 (to the end of the 14th day after the renewal day) without giving a reason; under that right a refund can be reduced for
@@ -82,7 +80,7 @@ you send this form on paper): ______. Date: ______.
 
 **7. Your account.** You sign in with a code we email to you, so keep access to that email address. The membership is
 for your household's use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase,
-before each renewal (with the date, the price and how to cancel), after each renewal payment (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can't be turned off while it renews. Any other email, such as a check-in reminder, comes
+before renewals as described in section 5 (with the date, the price and how to cancel), after each renewal payment (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can't be turned off while it renews. Any other email, such as a check-in reminder, comes
 only if you ask for it. Your payment receipt comes from Stripe. We send no marketing emails.
 
 **8. Your answers and progress.** The answers you give, your plan and your progress in the library are kept in your
@@ -104,7 +102,7 @@ site, or use it to harm anyone. If something you do breaks this, we will tell yo
 put it right. Only if it carries on, or if it is serious (such as reselling the content or attacking the site), may we
 close your membership. If we do, we will refund the unused part.
 
-**12. Changes.** We may improve or correct the content. If we ever stop the service during your 12 months we will refund
+**12. Changes.** We may improve or correct the content. If we ever stop the service during the period you have paid for we will refund
 the unused part. If we change these terms, the terms you agreed to when you paid still apply until that membership ends.
 
 **13. Our responsibility to you.** We are responsible for our own content, including our instructions. If the
@@ -183,9 +181,9 @@ want to use your information for anything new, we will also email everyone with 
 1. Ben fills the blanks and approves the wording.
 2. The site's `/terms` and `/privacy` pages are replaced with the approved text (a small build job once approved).
 3. The pages still say "draft" until then, and the buy button stays on the honest "not open yet" page.
-4. The text promises 12 months, so the live site must run with `MEMBERSHIP_ACCESS_DAYS=365` (lib/membership.ts). Unset, access never ends, which is more than the terms say but not less.
+4. Check that the paid subscription window starts at payment and lasts 365 days for annual plans or one calendar month for monthly Family. Keep `MEMBERSHIP_ACCESS_DAYS=365` for legacy one-off purchases. Subscription access uses the paid invoice period.
 5. Self-service account deletion (`/account/delete`) is not on the launch list yet, so until it is, a deletion request is handled from an email to [EMAIL].
 6. Stripe's email receipts must be switched on for the live account, because the site itself sends no receipt.
-7. KeepWise sends both yearly reminders as described in section 5. Follow the [subscription runbook](SUBSCRIPTIONS.md#renewal-reminder-emails). Keep Stripe’s upcoming-renewal and trial-ending emails off.
-8. Live checkout stays shut (`SUBSCRIPTION_BILLING_READY` in lib/checkout.ts) until subscription billing, one-step cancel and the reminders exist.
+7. KeepWise sends the yearly and monthly reminders as described in section 5. Follow the [subscription runbook](SUBSCRIPTIONS.md#renewal-reminder-emails). Keep Stripe’s upcoming-renewal and trial-ending emails off.
+8. Live checkout stays shut (`SUBSCRIPTION_BILLING_READY` in lib/checkout.ts) pending the 8 January readiness review and explicit approval to open sales.
 9. The privacy notice stays marked draft, with its retention and transfer lines marked provisional, until the provider checks in docs/launch/SUBSCRIPTIONS.md are recorded in `lib/privacy-verification.ts` by a reviewed PR.

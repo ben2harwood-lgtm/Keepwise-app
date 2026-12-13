@@ -22,11 +22,11 @@ describe.each([
   },
 ])("$cohort cancellation dates", (c) => {
   const confirmation = (deliveredAt: Date) => purchaseConfirmation({
-    origin, plan: "founding", paidAt: at(c.purchase), pence: 7900, renewsAt: at(c.renewal),
+    origin, plan: "family-year", paidAt: at(c.purchase), pence: 9900, renewsAt: at(c.renewal),
     renewalPence: 9900, startRequest: null, deliveredAt,
   });
   const renewal = (deliveredAt: Date) => coolingOffNotice({
-    origin, plan: "founding", contractMade: at(c.purchase), renewedAt: at(c.renewal),
+    origin, plan: "family-year", contractMade: at(c.purchase), renewedAt: at(c.renewal),
     paidAt: at(c.renewal), pence: 9900, periodEnd: at(c.next), deliveredAt,
   });
 

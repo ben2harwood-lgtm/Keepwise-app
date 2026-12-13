@@ -7,29 +7,13 @@ export const FIRST_YEAR_DAYS = 365;
 export const COMMERCIAL_REFUND_DAYS = 14;
 export const COOLING_OFF_DAYS = 14;
 
-/** When founding access opens: the moment the buyer pays (Ben, 11 Dec 2026: charge on the day access starts). */
-export function foundingAccessStart(paidAt: Date): Date {
-  return paidAt;
-}
-
-/**
- * The first renewal of a founding membership: 365 UK calendar days after the UK day access opens, at the
- * same UK clock time. So the date a buyer sees at checkout on a given UK day is the date they get, whatever
- * time of that day they pay and whatever the clocks or a leap day do. The one rule for checkout, binding
- * and the first invoice (lib/billing/subscription-events.ts).
- */
-export function foundingFirstRenewal(paidAt: Date): Date {
-  const opens = foundingAccessStart(paidAt);
-  const day = ukDate(opens);
-  const intoDay = opens.getTime() - startOfUkDay(day).getTime();
-  const renewalDay = addDays(day, FIRST_YEAR_DAYS);
+/** The paid period starts at capture. Keep the renewal on the UK day shown at checkout. */
+export function firstRenewal(paidAt: Date, interval: "month" | "year" = "year"): Date {
+  const day = ukDate(paidAt);
+  const intoDay = paidAt.getTime() - startOfUkDay(day).getTime();
+  const renewalDay = interval === "month" ? addMonths(day, 1) : addDays(day, FIRST_YEAR_DAYS);
   // A 25-hour day (clocks back) could push a late payment past midnight: keep it on the renewal day.
   return new Date(Math.min(startOfUkDay(renewalDay).getTime() + intoDay, endOfUkDay(renewalDay).getTime() - 60_000));
-}
-
-/** UK calendar date of the first renewal for a payment made now (the date checkout shows: foundingFirstRenewal). */
-export function foundingFirstRenewalDay(now: Date): string {
-  return ukDate(foundingFirstRenewal(now));
 }
 
 import { addDays, endOfUkDay, refundDayEnds, startOfUkDay, ukBankHolidays, ukDate, workingDayFrom, UK_EXTRA_BANK_HOLIDAYS } from "./uk-days.mjs";

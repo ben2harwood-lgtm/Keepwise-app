@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
 
-FORBIDDEN="LAUNCH_ALL MEMBERSHIP_ACCESS_DAYS KEEPWISE_RELEASE NEXT_PUBLIC_PLAUSIBLE_DOMAIN KEEPWISE_PREVIEW LIBRARY_PREVIEW STRIPE_COUPON_FOUNDING"
+FORBIDDEN="LAUNCH_ALL MEMBERSHIP_ACCESS_DAYS KEEPWISE_RELEASE NEXT_PUBLIC_PLAUSIBLE_DOMAIN KEEPWISE_PREVIEW LIBRARY_PREVIEW STRIPE_PRICE_MONTH STRIPE_PRICE_PLUS_YEAR"
 refuse_set() { # checked after every source of settings is loaded
   for bad in $FORBIDDEN; do
     if [ -n "${!bad:-}" ]; then echo "Refusing: $bad is set ($1). The study build must not set it (protocol, deploy settings)." >&2; exit 1; fi

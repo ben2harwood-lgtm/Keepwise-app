@@ -28,7 +28,7 @@ import ReceiptPage from "../app/account/receipt/page";
 const now = Date.parse("2027-06-01T12:00:00Z");
 const member: AccessUser = { id: "adult", email: "adult@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false };
 const purchase: AccountPurchase = {
-  id: "intent", tier: "system", amount_pence: 7900, currency: "GBP", paid_at: "2027-05-01T12:00:00Z",
+  id: "intent", tier: "system", amount_pence: 9900, currency: "GBP", paid_at: "2027-05-01T12:00:00Z",
   period_end: "2028-05-01T12:00:00Z", refunded: false, session_id: null,
 };
 
@@ -98,9 +98,9 @@ it("labels a renewal receipt with its original purchase type and amount", async 
 it("an auto-renewing receipt shows the verified first period's end, not the checkout's one-calendar-year estimate (Astra, PR 78)", async () => {
   // Paid 1 March 2027: 365 days on is 29 February 2028, a day before the checkout's estimate of 1 March 2028.
   vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, paid_at: "2027-03-01T10:00:00Z", period_end: "2028-03-01T10:00:00Z" }]);
-  vi.mocked(memberSubscription).mockResolvedValueOnce({ id: "s", intentId: purchase.id, providerSubscription: "sub_x", plan: "founding",
+  vi.mocked(memberSubscription).mockResolvedValueOnce({ id: "s", intentId: purchase.id, providerSubscription: "sub_x", plan: "family-year",
     status: "active", cancelAtPeriodEnd: false, accessStarts: "2027-03-01T10:00:00Z", currentPeriodEnd: "2028-02-29T10:00:00Z", endedAt: null,
-    payments: [{ invoice: "in_1", paymentId: "pi_1", amountPence: 7900, renewal: false, paidAt: "2027-03-01T10:00:00Z",
+    payments: [{ invoice: "in_1", paymentId: "pi_1", amountPence: 9900, renewal: false, paidAt: "2027-03-01T10:00:00Z",
       periodEnd: "2028-02-29T10:00:00Z", refunded: false, cancelInfoAt: "2027-03-01T10:01:00Z" }] });
   const receipt = renderToStaticMarkup(await ReceiptPage({ searchParams: Promise.resolve({ purchase: purchase.id }) }));
   expect(receipt).toContain("Paid until: 29 February 2028, when it renews unless you cancel before then");
@@ -109,17 +109,30 @@ it("an auto-renewing receipt shows the verified first period's end, not the chec
 
 describe("KW-S2 auto-renewing membership on the account page", () => {
   const sub = (over: Partial<MemberSubscription> = {}): MemberSubscription => ({
-    id: "s", intentId: "intent", providerSubscription: "sub_x", plan: "founding", status: "active", cancelAtPeriodEnd: false,
+    id: "s", intentId: "intent", providerSubscription: "sub_x", plan: "family-year", status: "active", cancelAtPeriodEnd: false,
     accessStarts: "2027-01-18T00:00:00Z", currentPeriodEnd: "2028-01-18T00:00:00Z", endedAt: null,
-    payments: [{ invoice: "in_1", paymentId: "pi_1", amountPence: 7900, renewal: false, paidAt: "2027-05-25T12:00:00Z",
+    payments: [{ invoice: "in_1", paymentId: "pi_1", amountPence: 9900, renewal: false, paidAt: "2027-05-25T12:00:00Z",
       periodEnd: "2028-01-18T00:00:00Z", refunded: false, cancelInfoAt: "2027-05-25T12:01:00Z" }], ...over });
+  it.each([
+    ["family-year", "KeepWise Family", 9900, "2028-05-24"],
+    ["family-month", "KeepWise Family", 1100, "2027-06-25"],
+    ["plus-year", "KeepWise Family Plus", 19900, "2028-05-24"],
+  ] as const)("shows the paid and next amounts on the %s receipt", async (plan, name, amount, end) => {
+    vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, amount_pence: amount }]);
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ plan, currentPeriodEnd: end,
+      payments: [{ ...sub().payments[0], amountPence: amount, periodEnd: end }] }));
+    const receipt = await receiptForPurchase();
+    expect(receipt).toContain(`${name} · £${amount / 100} GBP`);
+    expect(receipt).toContain(`Your next payment is £${amount / 100}.`);
+  });
+
   it.each([
     { cancelAtPeriodEnd: false, action: "Cancel renewal", other: "Keep my membership" },
     { cancelAtPeriodEnd: true, action: "Keep my membership", other: "Cancel renewal" },
   ])("shows $action consistently, even inside the old checkout renewal window", async ({ cancelAtPeriodEnd, action, other }) => {
     const end = "2027-06-10T23:30:00Z";
     signIn({ ...member, accessEndsAt: end });
-    const annual = sub({ plan: "standard-year", cancelAtPeriodEnd, currentPeriodEnd: end,
+    const annual = sub({ plan: "family-year", cancelAtPeriodEnd, currentPeriodEnd: end,
       payments: [{ ...sub().payments[0], periodEnd: end }] });
     vi.mocked(memberSubscription).mockResolvedValue(annual);
     vi.mocked(subscriptionDetails).mockResolvedValue(annual);
@@ -131,7 +144,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       expect(html).not.toContain(other);
       expect(html).not.toContain("/checkout/stay-current");
       expect(html).toContain(cancelAtPeriodEnd ? "It ends on 11 June 2027." :
-        `It renews on 11 June 2027 at ${gbpPence(offer.standardYearPence)} a year`);
+        `It renews on 11 June 2027 at ${gbpPence(offer.systemPence)} a year`);
       if (cancelAtPeriodEnd) expect(html).not.toContain("It renews on");
     }
     const receipt = await receiptForPurchase();
@@ -141,7 +154,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       expect(receipt).toContain("Your membership will not renew.");
     } else {
       expect(receipt).toContain("when it renews unless you cancel before then");
-      expect(receipt).toContain(`Your next payment is ${gbpPence(offer.standardYearPence)}.`);
+      expect(receipt).toContain(`Your next payment is ${gbpPence(offer.systemPence)}.`);
     }
   });
 
@@ -188,7 +201,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).toContain(`about ${DEFAULT_WINDOWS.earlyDays} days and again about ${DEFAULT_WINDOWS.lateDays} days before each yearly renewal`);
   });
   it("never promises the two yearly emails to a monthly member", async () => {
-    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "standard-month" }));
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "family-month" }));
     const html = await account();
     expect(html).toContain(`in the ${DEFAULT_WINDOWS.lateDays} days before a renewal`);
     expect(html).not.toContain("each yearly renewal");

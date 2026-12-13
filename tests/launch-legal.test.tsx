@@ -52,7 +52,7 @@ describe("launch legal settings and copy", () => {
     vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Fixture Mail");
     const { legalReady, canSell } = await import("../lib/legal");
     expect(legalReady()).toBe(true); expect(canSell()).toBe(true);
-    const { gbp, pricing } = await import("../lib/pricing");
+    const { gbpPence, expectedPence } = await import("../lib/pricing");
     const draft = readFileSync("docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md", "utf8");
     for (const [path, start, end] of [
       ["../app/terms/page", "## Terms, in plain English", "## Privacy notice"],
@@ -69,7 +69,7 @@ describe("launch legal settings and copy", () => {
         "[NAME]": "Fixture Brand", "Keepwise": "Fixture Brand", "[LEGAL NAME]": "Fixture Seller Ltd", "[ADDRESS]": "1 Example Street, Test Town",
         "[EMAIL]": "support@fixture.example", "[ICO NUMBER]": "FIXTURE-ICO", "[VAT LINE]": "Fixture VAT wording",
         "[HOSTING PROVIDER]": "Fixture Hosting", "[DATABASE AND SIGN-IN PROVIDER]": "Fixture Data",
-        "[EMAIL SENDER]": "Fixture Mail", "£79": gbp(pricing.system), "£99": gbp(pricing.foundingRenewal),
+        "[EMAIL SENDER]": "Fixture Mail", "£99": gbpPence(expectedPence("family-year")), "£11": gbpPence(expectedPence("family-month")), "£199": gbpPence(expectedPence("plus-year")),
       })) expected = expected.split(key).join(value);
       expect(text(html)).toContain(expected.replace(/\s+/g, " ").trim());
     }

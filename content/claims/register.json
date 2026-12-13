@@ -162,6 +162,78 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-12",
       "withdrawWhen": "An outside specialist reviews any KeepWise advice; then replace with who reviewed what and when, with their written consent."
+    },
+    {
+      "id": "CLM-012",
+      "wording": "KeepWise Family",
+      "sources": ["lib/pricing.ts"],
+      "surfaces": ["/", "/what-you-get", "/pricing", "/checkout/system", "/terms", "/quiz"],
+      "kind": "access",
+      "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
+      "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
+    },
+    {
+      "id": "CLM-013",
+      "wording": "KeepWise Family Plus",
+      "sources": ["lib/pricing.ts"],
+      "surfaces": ["/", "/what-you-get", "/pricing", "/checkout/system", "/terms", "/quiz"],
+      "kind": "access",
+      "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
+      "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
+    },
+    {
+      "id": "CLM-014",
+      "wording": "Your plan renews automatically at the same price unless you cancel.",
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/", "/what-you-get", "/pricing"],
+      "kind": "access",
+      "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
+      "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
+    },
+    {
+      "id": "CLM-015",
+      "wording": "Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month.",
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/terms"],
+      "kind": "access",
+      "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
+      "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
+    },
+    {
+      "id": "CLM-016",
+      "wording": "Updates to your plan are included while you are a member.",
+      "sources": ["lib/offer.ts", "app/terms/page.tsx"],
+      "surfaces": ["/", "/what-you-get", "/terms"],
+      "kind": "access",
+      "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
+      "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
+    },
+    {
+      "id": "CLM-017",
+      "wording": "KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year.",
+      "sources": ["docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"],
+      "surfaces": ["/", "/what-you-get", "/pricing", "/terms", "/quiz"],
+      "kind": "access",
+      "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
+      "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     }
   ]
 }

@@ -11,13 +11,13 @@ import { getDb } from "../lib/db";
 const now = Date.parse("2026-12-10T12:00:00.000Z");
 const seconds = now / 1000;
 const secret = "whsec_" + "f".repeat(40);
-const accessStarts = "2027-01-18T00:00:00.000Z";
+const accessStarts = new Date(now - 120_000).toISOString();
 const iso = (s: number) => new Date(s * 1000).toISOString();
 
 function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; bound?: boolean } = {}) {
   const renewal = opts.renewal ?? false;
-  const amount = opts.amount ?? (renewal ? 9900 : 7900);
-  const lineEnd = seconds + 365 * 86400;
+  const amount = opts.amount ?? 9900;
+  const lineEnd = seconds + (opts.plan === "family-month" ? 31 : 365) * 86400;
   const invoice = { object: "invoice", id: "in_fixture", livemode: false, status: "paid", currency: "gbp",
     billing_reason: renewal ? "subscription_cycle" : "subscription_create",
     amount_due: amount, amount_paid: amount, amount_remaining: 0,
@@ -42,7 +42,7 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
   const bound = opts.bound ?? true;
   const from = vi.fn((_table: string) => ({ select: vi.fn(() => ({ eq: vi.fn((_k: string, value: string) => ({
     single: vi.fn(async () => bound
-      ? { error: null, data: { plan: opts.plan ?? "founding", access_starts: accessStarts, provider_subscription: value } }
+      ? { error: null, data: { plan: opts.plan ?? "family-year", access_starts: accessStarts, provider_subscription: value } }
       : { error: { message: "no rows" }, data: null }),
   })) })) }));
   const db = { from, rpc } as unknown as SupabaseClient;
@@ -82,14 +82,14 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
 
 describe("KW-S2 subscription webhooks", () => {
-  it("records a founding first payment of £79 with a first year that runs 365 days from 18 January 2027", async () => {
+  it("records a Family first payment of £99 with a first year that runs 365 days from capture", async () => {
     const f = fixture();
     expect((await POST(signed(paidEvent()))).status).toBe(204);
     expect(f.rpc).toHaveBeenCalledTimes(1);
     expect(f.rpc).toHaveBeenCalledWith("kws_apply_event", { e: {
       version: 1, id: "evt_sub", kind: "invoice_paid", occurredAt: iso(seconds - 10), subscription: "sub_fixture",
-      invoice: "in_fixture", paymentId: "pi_sub", amountPence: 7900, currency: "GBP", renewal: false,
-      paidAt: iso(seconds - 120), periodEnd: "2028-01-18T00:00:00.000Z",
+      invoice: "in_fixture", paymentId: "pi_sub", amountPence: 9900, currency: "GBP", renewal: false,
+      paidAt: iso(seconds - 120), periodEnd: iso(seconds - 120 + 365 * 86400),
     }, digest: expect.stringMatching(/^[a-f0-9]{64}$/) });
   });
   it("records a £99 renewal with the paid period taken from the invoice line", async () => {
@@ -98,10 +98,26 @@ describe("KW-S2 subscription webhooks", () => {
     const e = f.rpc.mock.calls[0][1].e;
     expect(e).toMatchObject({ kind: "invoice_paid", renewal: true, amountPence: 9900, periodEnd: iso(seconds + 365 * 86400) });
   });
-  it("a standard monthly plan must charge £9.99", async () => {
-    const f = fixture({ plan: "standard-month", amount: 999, renewal: true });
+  it.each([
+    ["family-month", 1100, "2027-01-10T11:58:00.000Z"],
+    ["plus-year", 19900, "2027-12-10T11:58:00.000Z"],
+  ] as const)("starts %s at capture and rejects a Family annual charge", async (plan, amount, periodEnd) => {
+    const f = fixture({ plan, amount });
     expect((await POST(signed(paidEvent()))).status).toBe(204);
-    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ amountPence: 999 });
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ paidAt: accessStarts, periodEnd, amountPence: amount, renewal: false });
+    const wrong = fixture({ plan, amount: 9900 });
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(wrong.rpc).not.toHaveBeenCalled();
+  });
+  it("charges £199 for a Family Plus renewal", async () => {
+    const f = fixture({ plan: "plus-year", amount: 19900, renewal: true });
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ renewal: true, amountPence: 19900 });
+  });
+  it("a Family monthly plan must charge £11", async () => {
+    const f = fixture({ plan: "family-month", amount: 1100, renewal: true });
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ amountPence: 1100, periodEnd: iso(seconds + 31 * 86400) });
   });
   it("acknowledges a £0 trial invoice without recording anything", async () => {
     const f = fixture(); Object.assign(f.invoice, { amount_due: 0, amount_paid: 0, billing_reason: "subscription_update" });
@@ -109,7 +125,7 @@ describe("KW-S2 subscription webhooks", () => {
     expect(f.rpc).not.toHaveBeenCalled();
   });
   it.each([
-    ["a founding first invoice at the renewal price", (f: ReturnType<typeof fixture>) => Object.assign(f.invoice, { amount_due: 9900, amount_paid: 9900 })],
+    ["a discounted first invoice", (f: ReturnType<typeof fixture>) => Object.assign(f.invoice, { amount_due: 7900, amount_paid: 7900 })],
     ["an invoice that is not paid", (f: ReturnType<typeof fixture>) => { f.invoice.status = "open"; }],
     ["an invoice for a reason we do not sell", (f: ReturnType<typeof fixture>) => { f.invoice.billing_reason = "manual"; }],
     ["an invoice with no subscription parent", (f: ReturnType<typeof fixture>) => { (f.invoice as Record<string, unknown>).parent = { type: "quote_details" }; }],
@@ -152,12 +168,12 @@ describe("KW-S2 subscription webhooks", () => {
   it("a retry after the payment was refunded keeps the same digest", async () => {
     const f = fixture();
     await POST(signed(paidEvent()));
-    Object.assign(f.charge, { refunded: true, amount_refunded: 7900 });
+    Object.assign(f.charge, { refunded: true, amount_refunded: 9900 });
     await POST(signed(paidEvent()));
     expect(f.rpc.mock.calls[0][1].digest).toBe(f.rpc.mock.calls[1][1].digest);
   });
   it("routes a full refund of a subscription payment to its invoice (invoice-bound refund adapter)", async () => {
-    const f = fixture(); Object.assign(f.charge, { refunded: true, amount_refunded: 7900 });
+    const f = fixture(); Object.assign(f.charge, { refunded: true, amount_refunded: 9900 });
     for (const [type, object] of [["charge.refunded", { object: "charge", id: "ch_sub", livemode: false }],
       ["refund.created", { object: "refund", id: "re_sub" }]] as const) {
       f.rpc.mockClear();
@@ -169,7 +185,7 @@ describe("KW-S2 subscription webhooks", () => {
     }
   });
   it("a refund made outside the account (Stripe dashboard, rehearsal) also ends the subscription, after it is recorded (Astra round 5)", async () => {
-    const f = fixture(); Object.assign(f.charge, { refunded: true, amount_refunded: 7900 });
+    const f = fixture(); Object.assign(f.charge, { refunded: true, amount_refunded: 9900 });
     expect((await POST(signed(notification("charge.refunded", { object: "charge", id: "ch_sub", livemode: false })))).status).toBe(204);
     const ends = f.fetcher.mock.calls.filter(([, init]) => init?.method === "DELETE");
     expect(ends).toHaveLength(1);
@@ -180,7 +196,7 @@ describe("KW-S2 subscription webhooks", () => {
     expect(f.fetcher.mock.calls.filter(([, init]) => init?.method === "DELETE")).toHaveLength(1);
   });
   it("if ending the subscription fails, the webhook answers 503 so Stripe retries", async () => {
-    const f = fixture(); Object.assign(f.charge, { refunded: true, amount_refunded: 7900 });
+    const f = fixture(); Object.assign(f.charge, { refunded: true, amount_refunded: 9900 });
     const real = f.fetcher.getMockImplementation()!;
     f.fetcher.mockImplementation(async (input, init) => init?.method === "DELETE" ? new Response("{}", { status: 500 }) : real(input, init));
     expect((await POST(signed(notification("charge.refunded", { object: "charge", id: "ch_sub", livemode: false })))).status).toBe(503);
@@ -188,17 +204,17 @@ describe("KW-S2 subscription webhooks", () => {
   it("holds a partial or pending refund of a subscription payment", async () => {
     const f = fixture(); Object.assign(f.charge, { refunded: false, amount_refunded: 2000 });
     expect((await POST(signed(notification("charge.refunded", { object: "charge", id: "ch_sub", livemode: false })))).status).toBe(503);
-    Object.assign(f.charge, { refunded: true, amount_refunded: 7900 }); f.refund.status = "pending";
+    Object.assign(f.charge, { refunded: true, amount_refunded: 9900 }); f.refund.status = "pending";
     expect((await POST(signed(notification("refund.updated", { object: "refund", id: "re_sub" })))).status).toBe(503);
     expect(f.rpc).not.toHaveBeenCalled();
   });
 });
 
 describe("a renewal collected across a refund made outside the account is refunded too, whichever webhook comes first (Astra, PR 78 round 6)", () => {
-  /** The fixture's first payment (pi_sub, £79) plus a £99 renewal (pi_renew). */
+  /** The fixture's first payment (pi_sub, £99) plus a £99 renewal (pi_renew). */
   function withRenewal(opts: { firstRefunded: boolean; renewalRefunded?: number; renewalAt?: number }) {
     const f = fixture();
-    if (opts.firstRefunded) Object.assign(f.charge, { refunded: true, amount_refunded: 7900 });
+    if (opts.firstRefunded) Object.assign(f.charge, { refunded: true, amount_refunded: 9900 });
     const renewalInvoice = { ...f.invoice, id: "in_renew", billing_reason: "subscription_cycle", amount_due: 9900, amount_paid: 9900,
       payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", id: "inpay_renew", invoice: "in_renew",
         amount_paid: 9900, currency: "gbp", status: "paid", payment: { type: "payment_intent", payment_intent: "pi_renew" } }] } };
@@ -276,7 +292,7 @@ describe("a renewal collected across a refund made outside the account is refund
   });
   it("leaves a renewal between the two parts of a full refund alone", async () => {
     const f = withRenewal({ firstRefunded: true, renewalAt: seconds - 45 });
-    f.refund.amount = 4900;
+    f.refund.amount = 6900;
     f.refundParts.push({ ...f.refund, id: "re_earlier", amount: 3000, created: seconds - 60 });
     expect((await POST(signed(refundEvent()))).status).toBe(204);
     expect(f.rpc.mock.calls[0][1].e.occurredAt).toBe(iso(seconds - 30));

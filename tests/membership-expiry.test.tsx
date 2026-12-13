@@ -114,7 +114,7 @@ describe("KW-A8D renewal checkout", () => {
   const member = { id: "a1", email: "adult@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false };
   function io(user: AccessUser): CheckoutIo {
     return { adult: vi.fn(async () => user),
-      createIntent: vi.fn(async (_id, tier) => ({ id: "intent", tier, amountPence: 7900, currency: "GBP" as const, priceId: "price_system", sessionId: null, createdAt: new Date().toISOString() })),
+      createIntent: vi.fn(async (_id, tier) => ({ id: "intent", tier, amountPence: 9900, currency: "GBP" as const, priceId: "price_system", sessionId: null, createdAt: new Date().toISOString() })),
       createSession: vi.fn(async (intent) => ({ id: "cs_test_fixture", url: "https://checkout.stripe.com/c/pay/cs_test_fixture", intentId: intent.id, tier: intent.tier, amountPence: intent.amountPence, currency: intent.currency })),
       bindSession: vi.fn(async () => {}), noteStartNow: vi.fn(async () => {}),
     };
@@ -146,7 +146,7 @@ describe("KW-A8D renewal checkout", () => {
     vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "");
     expect(stripePriceId("stay-current")).toBeNull(); // setting off: unchanged, the dormant renewal price only
     vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", "365");
-    const row = { id: "12345678-1234-4234-8234-123456789abc", user_id: "a1", auth_subject: "subject", tier: "stay-current", amount_pence: 7900,
+    const row = { id: "12345678-1234-4234-8234-123456789abc", user_id: "a1", auth_subject: "subject", tier: "stay-current", amount_pence: 9900,
       currency: "GBP", price_id: "price_system", session_id: null, created_at: new Date().toISOString(), refunded: false, provider_context: null };
     const rpc = vi.fn(async (name: string) => (name === "kwa8d_create_renewal" ? { data: row, error: null } : { data: null, error: null }));
     const db = { rpc, from: () => ({ select: () => ({ eq: () => ({ single: async () => ({ data: { auth_subject: "subject" }, error: null }) }) }) }) } as unknown as SupabaseClient;
@@ -154,7 +154,7 @@ describe("KW-A8D renewal checkout", () => {
     const createSession: CheckoutIo["createSession"] = async (intent) => ({ id: "cs_test_fixture", url: "https://checkout.stripe.com/c/pay/cs_test_fixture",
       intentId: intent.id, tier: intent.tier, amountPence: intent.amountPence, currency: intent.currency });
     await prepareCheckout("stay-current", databaseCheckoutIo(db, user, createSession, "price_system"));
-    expect(rpc).toHaveBeenCalledWith("kwa8d_create_renewal", { context_digest: null, subject: "subject", provider_price: "price_system", amount: 7900 });
+    expect(rpc).toHaveBeenCalledWith("kwa8d_create_renewal", { context_digest: null, subject: "subject", provider_price: "price_system", amount: 9900 });
     expect(rpc).toHaveBeenCalledWith("kw005_bind_session", { intent: row.id, provider_session: "cs_test_fixture" });
   });
 

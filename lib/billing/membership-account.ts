@@ -9,7 +9,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "../access";
 import { accessOpen, endDateWords } from "../membership";
-import { gbpPence } from "../pricing";
+import { gbpPence, isPlan, plans } from "../pricing";
 import { type StripeConfig, stripeRequest, modeObject, list, object, providerId } from "./fulfilment";
 import { expectedPence, refundPaymentsSince, unrefundedSince, type Plan } from "./subscription-events";
 import { refundRight, cancelEnds, type RefundRight } from "./subscription";
@@ -38,6 +38,7 @@ export async function subscriptionDetails(db: SupabaseClient, adult: AccessUser)
     .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
   const row = rows[0];
   if (!row) return null;
+  if (!isPlan(row.plan)) throw new Error("membership_unavailable");
   return {
     id: row.id, intentId: row.intent_id, providerSubscription: row.provider_subscription, plan: row.plan, status: row.status,
     cancelAtPeriodEnd: row.cancel_at_period_end === true, accessStarts: row.access_starts, currentPeriodEnd: row.current_period_end,
@@ -89,7 +90,7 @@ export function renewalState(sub: SubscriptionDetails | null, adult?: AccessUser
   const date = ukDay(sub.currentPeriodEnd);
   if (sub.cancelAtPeriodEnd) return { kind: "ends", control: resume,
     message: `Your membership will not renew. It ends on ${date}.` };
-  const interval = sub.plan === "standard-month" ? "month" : "year";
+  const interval = plans[sub.plan].interval;
   const amount = gbpPence(nextRenewalPence(sub));
   return { kind: "renews", control: cancel, amount, date: sub.currentPeriodEnd,
     message: `It renews on ${date} at ${amount} a ${interval} unless you cancel.` };
@@ -97,7 +98,7 @@ export function renewalState(sub: SubscriptionDetails | null, adult?: AccessUser
 
 /** The amount the next renewal will charge. */
 export function nextRenewalPence(sub: SubscriptionDetails): number {
-  return expectedPence(sub.plan, true);
+  return expectedPence(sub.plan);
 }
 
 /** Which right, if any, lets this payment be refunded now, and until when. */

@@ -23,9 +23,9 @@ const APP = "https://keepwise.test";
 type RenewalCapture = { at: number | null; refunded?: number };
 function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolean; refundFailsOnce?: boolean; capture?: RenewalCapture } = {}) {
   const subRow = { id: "row1", user_id: opts.otherAdult ? "someone-else" : "adult", intent_id: "intent", provider_subscription: "sub_mine",
-    plan: "founding", status: "active", cancel_at_period_end: false, access_starts: "2027-01-18T00:00:00Z",
+    plan: "family-year", status: "active", cancel_at_period_end: false, access_starts: "2027-01-18T00:00:00Z",
     current_period_end: "2028-01-18T00:00:00Z", ended_at: null as string | null, created_at: "2026-12-20T10:00:00Z" };
-  const payRow = { subscription_id: "row1", invoice_id: "in_first", payment_id: "pi_first", amount_pence: opts.renewal ? 9900 : 7900,
+  const payRow = { subscription_id: "row1", invoice_id: "in_first", payment_id: "pi_first", amount_pence: 9900,
     renewal: opts.renewal ?? false, paid_at: opts.paidAt ?? "2027-01-25T12:00:00Z", period_end: "2028-01-18T00:00:00Z", refunded: false, cancel_info_at: opts.paidAt ?? "2027-01-25T12:00:00Z" };
   const provider = { object: "subscription", id: "sub_mine", livemode: false, status: "active", ended_at: null as number | null,
     cancel_at_period_end: false, cancel_at: null as number | null, canceled_at: null as number | null,
@@ -201,7 +201,7 @@ describe("KW-S2 account membership actions", () => {
     const order = f.calls.filter((c) => c.method !== "GET").map((c) => `${c.method} ${c.path}`);
     expect(order).toEqual(["DELETE /v1/subscriptions/sub_mine", "POST /v1/refunds"]);
     const refund = f.calls.find((c) => c.path === "/v1/refunds")!;
-    expect(Object.fromEntries(refund.body)).toEqual({ payment_intent: "pi_first", amount: "7900", reason: "requested_by_customer" });
+    expect(Object.fromEntries(refund.body)).toEqual({ payment_intent: "pi_first", amount: "9900", reason: "requested_by_customer" });
     expect(refund.key).toBe("kws-refund-pi_first");
     // A retry does not end anything twice and reuses the same refund key.
     await post("action=refund&invoice=in_first");

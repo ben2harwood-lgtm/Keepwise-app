@@ -5,8 +5,8 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { brand } from "../../lib/brand";
 import { legal, legalReady, syncLive } from "../../lib/legal";
 import { firstRenewalDate } from "../../lib/checkout";
-import { YEARLY_REMINDERS } from "../../lib/notices/schedule";
-import { gbp, pricing } from "../../lib/pricing";
+import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
+import { membershipStart, planPrices } from "../../lib/offer";
 
 // Built on each request, so it always matches the running site's switches (household sharing).
 export const dynamic = "force-dynamic";
@@ -27,7 +27,7 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>2. What you are buying.</h2>
-              <p>One membership for your household, for 12 months. It opens the member library: a first-phone plan made from your answers, with set-up steps for iPhone and Android that link to Apple&apos;s and Google&apos;s own instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a household planner; guides to common risks; and dated updates on what has changed. Anything we add during your 12 months is included.</p>
+              <p>One membership for your household. It opens the member library: a first-phone plan made from your answers, with set-up steps for iPhone and Android that link to Apple&apos;s and Google&apos;s own instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a household planner; guides to common risks; and dated updates on what has changed. Updates to your plan are included while you are a member.</p>
             </section>
             <section>
               <h2>3. Who it is for.</h2>
@@ -35,22 +35,22 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>4. Price and payment.</h2>
-              <p>Founding membership: {gbp(pricing.system)} for your first year, then {gbp(pricing.foundingRenewal)} a year. {legal.vatLine} Payment is taken by Stripe; we never see or hold your card details. If we ever change the renewal price, we will tell you before your next renewal, in time for you to cancel before you are charged.</p>
+              <p>{planPrices} {legal.vatLine} Payment is taken by Stripe; we never see or hold your card details. If we ever change the renewal price, we will tell you before your next renewal, in time for you to cancel before you are charged.</p>
             </section>
             <section>
               <h2>5. How long it lasts and renewal.</h2>
-              <p>Your membership starts on the day you pay, and your first year runs for 365 days from then. Your membership then renews automatically for another year, and the renewal price is taken on the renewal date, unless you cancel before then.</p>
-              <p>For example, if you pay on 18 December 2026, your first renewal is on {firstRenewalDate(new Date("2026-12-18T12:00:00Z"))}. If you pay on 8 January 2027, it is on {firstRenewalDate(new Date("2027-01-08T12:00:00Z"))}.</p>
-              <p>{YEARLY_REMINDERS} You can cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for and is not renewed.</p>
+              <p>{membershipStart} Your membership then renews automatically for another year or month on your chosen plan, and the renewal price is taken on the renewal date, unless you cancel before then.</p>
+              <p>For example, if you pay yearly on 18 December 2026, your first renewal is on {firstRenewalDate(new Date("2026-12-18T12:00:00Z"))}. If you pay on 8 January 2027, it is on {firstRenewalDate(new Date("2027-01-08T12:00:00Z"))}.</p>
+              <p>{YEARLY_REMINDERS} On the monthly plan, {MONTHLY_REMINDERS.replace("We", "we")} You can cancel at any time from your account page in one step. Your membership then runs to the end of the period you have paid for and is not renewed.</p>
             </section>
             <section>
               <h2>6. Cancelling and refunds.</h2>
-              <p>You can cancel within 14 days without giving any reason. The 14 days end at the end of the 14th day after the day you pay, UK time, or at the end of the next working day if that day is a weekend or a bank holiday anywhere in the UK: if you pay on 3 December 2026, you can cancel until the end of 17 December; if you pay on 11 December 2026, until the end of 29 December; if you pay on 18 December 2026, until the end of 5 January 2027. At checkout you ask us to start your membership straight away, so it opens during those 14 days. If you buy before 1 January 2027, you also acknowledge that once the library and downloads open, the law&apos;s right to cancel does not apply to that digital content. If you buy on or after 1 January 2027, you keep your legal right to cancel within the 14 days for the whole membership. Either way, our own promise applies: if you cancel in time, we refund the whole payment, with nothing taken off for the days you have used it, and your membership ends straight away. To cancel, choose &quot;Refund this payment&quot; next to the payment on your account page, or tell us clearly that you want to cancel, by email to {legal.supportEmail} or by post to {legal.name}, {legal.address}. You can use the model cancellation form below, but you don&apos;t have to. You only need to send your message before the 14 days end. We promise the same for every renewal payment: cancel by the end of the 14th day after the day it is taken and we refund that renewal in full, and your membership ends. If you bought your membership on or after 1 January 2027, the law also gives you a right to cancel within 14 days after each yearly renewal (to the end of the 14th day after the renewal day) without giving a reason; under that right a refund can be reduced for the days you have used, but our promise gives you the whole renewal payment back. If we are late sending you the cancellation details for a payment, you have longer to cancel it, as the law says. These are on top of your legal rights in section 13.</p>
+              <p>You can cancel within 14 days without giving any reason. The 14 days end at the end of the 14th day after the day you pay, UK time, or at the end of the next working day if that day is a weekend or a bank holiday anywhere in the UK: if you pay on 3 December 2026, you can cancel until the end of 17 December; if you pay on 11 December 2026, until the end of 29 December; if you pay on 18 December 2026, until the end of 5 January 2027. At checkout you ask us to start your membership straight away, so it opens during those 14 days. If you buy before 1 January 2027, you also acknowledge that once the library and downloads open, the law&apos;s right to cancel does not apply to that digital content. If you buy on or after 1 January 2027, you keep your legal right to cancel within the 14 days for the whole membership. Either way, our own promise applies: if you cancel in time, we refund the whole payment, with nothing taken off for the days you have used it, and your membership ends straight away. To cancel, choose &quot;Refund this payment&quot; next to the payment on your account page, or tell us clearly that you want to cancel, by email to {legal.supportEmail} or by post to {legal.name}, {legal.address}. You can use the model cancellation form below, but you don&apos;t have to. You only need to send your message before the 14 days end. We promise the same for every monthly or yearly renewal payment: cancel by the end of the 14th day after the day it is taken and we refund that renewal in full, and your membership ends. If you bought your membership on or after 1 January 2027, the law also gives you a right to cancel within 14 days after each yearly renewal (to the end of the 14th day after the renewal day) without giving a reason; under that right a refund can be reduced for the days you have used, but our promise gives you the whole renewal payment back. If we are late sending you the cancellation details for a payment, you have longer to cancel it, as the law says. These are on top of your legal rights in section 13.</p>
               <p id="cancellation-form">Model cancellation form. To {legal.name}, {legal.address}, {legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: {brand.name} membership. Ordered on: ______. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.</p>
             </section>
             <section>
               <h2>7. Your account.</h2>
-              <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household&apos;s use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase, before each renewal (with the date, the price and how to cancel), after each renewal payment (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can&apos;t be turned off while it renews. Any other email, such as a check-in reminder, comes only if you ask for it. Your payment receipt comes from Stripe. We send no marketing emails.</p>
+              <p>You sign in with a code we email to you, so keep access to that email address. The membership is for your household&apos;s use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase, before renewals as described in section 5 (with the date, the price and how to cancel), after each renewal payment (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can&apos;t be turned off while it renews. Any other email, such as a check-in reminder, comes only if you ask for it. Your payment receipt comes from Stripe. We send no marketing emails.</p>
             </section>
             <section>
               <h2>8. Your answers and progress.</h2>
@@ -70,7 +70,7 @@ export default function TermsPage() {
             </section>
             <section>
               <h2>12. Changes.</h2>
-              <p>We may improve or correct the content. If we ever stop the service during your 12 months we will refund the unused part. If we change these terms, the terms you agreed to when you paid still apply until that membership ends.</p>
+              <p>We may improve or correct the content. If we ever stop the service during the period you have paid for we will refund the unused part. If we change these terms, the terms you agreed to when you paid still apply until that membership ends.</p>
             </section>
             <section>
               <h2>13. Our responsibility to you.</h2>

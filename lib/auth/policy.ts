@@ -25,13 +25,14 @@ export function appOrigin(): string | null {
   } catch { return null; }
 }
 
-/** Known application destinations only; query/hash data never rides a login. */
+/** Only known destinations, including the two fixed alternatives to annual Family. */
 export function safeReturnPath(value: unknown): string {
   if (typeof value !== "string" || value.length > 512 || !value.startsWith("/") ||
       value.startsWith("//") || /[\\\u0000-\u001f\u007f]/.test(value)) return "/library";
   try {
     const url = new URL(value, "https://keepwise.invalid");
     const path = url.pathname;
+    if (value === "/checkout/system?plan=family-month" || value === "/checkout/system?plan=plus-year") return value;
     if (url.origin !== "https://keepwise.invalid" || !/^\/[a-zA-Z0-9/_-]*$/.test(path)) return "/library";
     return path === "/library" || path.startsWith("/library/") || path === "/start" ||
       path === "/plan" || path === "/checkout/system" ? path : "/library";
