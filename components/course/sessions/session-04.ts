@@ -1,11 +1,59 @@
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 4: What never goes in. Script: docs/content/course/session-04-what-never-goes-in.md */
+
+const OPENING: Step[] = [
+  {
+    kind: "choice",
+    title: "A flag for the parade",
+    lead: "Your grown-up is about to add a file to an AI drawing tool. What do you say?",
+    message: { from: "Flag designer", text: "Upload the parade team list with everyone’s name and address. I’ll make a flag for your street." },
+    options: [
+      hmm("“Send the whole list.”", "That gives the tool everyone’s home address. What does a flag need?"),
+      ok("“Leave the file out.”", "The list stays with your grown-up. What could you use for the design instead?"),
+      hmm("“Just send the page with our team.”", "That page still has people’s names and addresses."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Who could help with the flag?",
+    lead: "Who should your grown-up ask what the team needs on its flag?",
+    contacts: [
+      ok("Parade leader (already saved)", "The leader says, “We only need green and gold stripes.” You can describe the stripes instead. Nobody’s details need to go in."),
+      hmm("Design help (in the drawing tool)", "That takes you back to the tool asking for the list. Who knows your team?"),
+    ],
+  },
+];
+
+const WEEK_LATER: Step[] = [
+  {
+    kind: "choice",
+    title: "A week later",
+    lead: "Your grown-up wants a sound effect for a puppet show and starts looking through family recordings. What do you say?",
+    message: { from: "Sound maker", text: "Give me a voice message from a friend and I’ll turn it into a monster roar." },
+    options: [
+      ok("“Let’s leave the recordings alone.”", "Your friend’s voice stays private. What other sounds could work?"),
+      hmm("“Use a short voice message.”", "A short clip still has your friend’s voice in it."),
+      hmm("“Take their name off first.”", "The voice and the words would still go to the app."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Who could help with the roar?",
+    lead: "Choose where your grown-up asks about sounds for the show.",
+    contacts: [
+      hmm("Voice upload help (in the app)", "That’s the same app asking for a recording. Who else knows the show?"),
+      ok("Puppet theatre (already saved)", "The theatre says, “We make our roar with a drum and a cardboard tube.” You can try that together without uploading a voice."),
+    ],
+  },
+];
+
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
     how: "Sit side by side. The adult reads aloud. About 15 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "Some things stay with us",
@@ -44,6 +92,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "Say three to five things that never go in, in your own words. The grown-up writes them on paper.",
         example: ["Example: \"My full name. My school. Where I live. Photos of people. Secrets.\""],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Stick it by the screen",
@@ -58,6 +107,26 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
+      {
+        kind: "choice",
+        title: "The team stickers",
+        lead: "You’ve been asked to design stickers for your gaming team. What do you give the drawing tool?",
+        message: { from: "AI sticker studio", text: "Paste your team chat here and I’ll turn your best in-jokes into stickers." },
+        options: [
+          hmm("Paste just the funniest messages", "A joke can still give away something private about a teammate."),
+          ok("Keep the chat out and sketch an idea myself", "You can make something the team recognises without sharing anyone’s words."),
+          hmm("Remove the usernames and paste the chat", "People can give away names and places inside messages too."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "What’s the brief?",
+        lead: "Who do you ask about the sticker design?",
+        contacts: [
+          ok("Team captain I know from school (already saved)", "The captain says, “We just need our purple penguin doing a victory dance.” You can draw that without using the chat."),
+          hmm("Sticker studio help line", "The tool can explain what it accepts. Who knows what your team asked for?"),
+        ],
+      },
       {
         kind: "choice",
         title: "1. A screenshot of the group chat",
@@ -105,6 +174,26 @@ export const ROUTES: readonly Route[] = [
         ],
       },
       {
+        kind: "choice",
+        title: "A week later",
+        lead: "You’re making a treasure hunt for your cousins. How do you start?",
+        message: { from: "Riddle generator", text: "Show me a photo of your front door and the street sign so I can write a clue that leads home." },
+        options: [
+          hmm("Send the street sign on its own", "That still gives away part of where you live."),
+          hmm("Upload the photo and delete it afterwards", "Taking it off your phone won’t undo the upload."),
+          ok("Leave the photos out and plan a made-up clue", "You can write a puzzle without showing where you live."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Where does the hunt end?",
+        lead: "Which contact can tell you what the last clue needs to point to?",
+        contacts: [
+          hmm("Puzzle tips number on the generator", "That service doesn’t know the family plan."),
+          ok("Auntie Rae (already saved)", "Rae says, “I’m hiding the prize in a striped sock.” Write a riddle about a pair with one missing. No street details needed."),
+        ],
+      },
+      {
         kind: "end",
         title: "Does the AI need this to help me?",
         body: [
@@ -118,6 +207,26 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first. About 20 minutes.",
     steps: [
+      {
+        kind: "choice",
+        title: "The rota export",
+        lead: "You’re sorting cover for your shift at a climbing centre. The rota file includes staff phone numbers and reasons for absence. What do you do?",
+        message: { from: "AI rota planner", text: "Drop in this week’s spreadsheet. I’ll match you with someone free on Friday." },
+        options: [
+          ok("Keep the file at work and ask about cover", "You can arrange a swap without passing on anyone’s private details."),
+          hmm("Hide the phone column and upload the file", "The file still includes reasons people are away."),
+          hmm("Upload just Friday’s rows", "That still shares other people’s information."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "How are swaps handled?",
+        lead: "Who can confirm the process at your centre?",
+        contacts: [
+          hmm("Planner support number on the upload page", "They don’t set your workplace rules."),
+          ok("Duty manager (already saved)", "The manager says, “Put your shift on our internal cover board. I’ll handle the replies.” The rota stays at work."),
+        ],
+      },
       {
         kind: "read",
         title: "A personal statement prompt",
@@ -169,6 +278,26 @@ export const ROUTES: readonly Route[] = [
         body: [
           "On a sample settings screen (not your own app), look for where chat history and \"use my chats to improve the service\" would be switched. Settings differ by app and change over time.",
           "You can skip this. Check your own app later only if you want to, alone or with an adult you choose.",
+        ],
+      },
+      {
+        kind: "choice",
+        title: "A week later",
+        lead: "You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?",
+        message: { from: "AI portfolio builder", text: "Upload the invoice and I’ll turn the job description into a case study." },
+        options: [
+          hmm("Cover my bank details and send the rest", "That still gives the tool the client’s address."),
+          ok("Keep the invoice private and draft my own description", "You can explain your design choices without sharing a financial record."),
+          hmm("Send the invoice and ask for names to be left out", "The tool would receive the original before producing the draft."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "What evidence do you need?",
+        lead: "Who can tell you what the placement panel wants?",
+        contacts: [
+          ok("Placement coordinator (already saved)", "The coordinator says, “We only want your own description of the design process. Leave client details out.” Use a general description of the project."),
+          hmm("Portfolio builder sales desk", "They can describe the tool. The panel decides what belongs in your application."),
         ],
       },
       {
