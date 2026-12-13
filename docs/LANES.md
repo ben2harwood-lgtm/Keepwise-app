@@ -62,6 +62,8 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
 | `claude/live-charging-holds` | Team 2 Money, account and legal | Astra | 2 | Reconcile live-charging holds and check membership redirects and checkout start requests |
+| `claude/evidence-links-guides` | Team 8 Content / Team 10 Trust and sources | Astra | 1 | Link free guides to the evidence behind their advice and check the card destinations |
+| `claude/doorway-first-steps` | Team 8 Content | Astra | 1 | First steps and urgent help links for tablets, Windows PCs and lost phones |
 | `claude/catalogue-honesty-labels` | Team 8 Content | Astra | 1 | Match app, topic and A–Z catalogue labels and links to the routes served in each release |
 | `claude/rendered-claims-proof` | Team 8 Content / Gate and release | Astra | 2 | Check rendered public pages for unapproved claims and unregistered statistics. Second review required. |
 | `claude/member-whats-changed` | Team 8 Content | Astra | 2 | Member guide checks and corrections at `/library/whats-changed`. Off the launch list, second review required |
