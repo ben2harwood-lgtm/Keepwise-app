@@ -661,7 +661,7 @@
     },
     {
       "id": "CLM-039",
-      "wording": "Our email provider tells us the message reference and when an email was delivered or bounced. We use these records to retry failed notices and work out your cancellation deadline if required information arrived late. We keep your email choices and delivery records until your account is deleted.",
+      "wording": "Our email provider tells us the message reference and when an email was sent, delivered or bounced. We use these records to retry failed notices and work out your legal cancellation deadline and the last day of our refund promise. We keep your email choices and delivery records until your account is deleted.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -669,8 +669,8 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "supabase/migrations/kwn_confirmation.sql records provider events and applies delivery dates to cancellation windows. kwn_notices.sql links records to account deletion.",
-      "scope": "Delivery and bounce records for member notices.",
+      "evidence": "supabase/migrations/kwn_cancellation_dates.sql separates signed send and delivery events for cancellation and refund dates. kwn_notices.sql links records to account deletion.",
+      "scope": "Dispatch, delivery and bounce records for member notices.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The provider, delivery records, retention or cancellation rules change."
@@ -820,6 +820,22 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The refund promise or eligibility rule changes."
+    },
+    {
+      "id": "CLM-130",
+      "wording": "Our refund promise lets you cancel and have this payment back in full until",
+      "sources": [
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account"
+      ],
+      "kind": "access",
+      "evidence": "lib/billing/subscription.ts applies the payment promise and any longer statutory period. See tests/subscription-rules.test.ts and tests/membership-actions.test.ts.",
+      "scope": "An unrefunded membership payment within the full refund period shown on the account.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The promise, deadline rules or account refund action changes."
     }
   ]
 }

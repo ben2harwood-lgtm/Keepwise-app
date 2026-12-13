@@ -149,7 +149,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
         {membership ? <>
           <p>We email sign-in codes, membership confirmations, renewal reminders and important changes to your account, our terms or this notice. We send no marketing emails.</p>
           <p>We record whether and when you opt in to check-in reminders or the weekly scam radar. We rely on your consent for these optional emails. You can withdraw it in email settings or unsubscribe at any time.</p>
-          <p>Our email provider tells us the message reference and when an email was delivered or bounced. We use these records to retry failed notices and work out your cancellation deadline if required information arrived late. We keep your email choices and delivery records until your account is deleted.</p>
+          <p>Our email provider tells us the message reference and when an email was sent, delivered or bounced. We use these records to retry failed notices and work out your legal cancellation deadline and the last day of our refund promise. We keep your email choices and delivery records until your account is deleted.</p>
         </> : <p>We email you a code to sign in.</p>}
       </section>
       <section>

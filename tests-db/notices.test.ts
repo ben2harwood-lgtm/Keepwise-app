@@ -253,11 +253,15 @@ describe("kwn_notices", () => {
     expect(u1.paid_at).toBeNull();
     expect(u1.invoice_id).toBeNull();
     // Sent, then the payment lands: the payment takes the notice's send time as when the cancellation details arrived.
-    await sendAndDeliver(await claim(unpaid, "cooling_off", u1.key), NOW.toISOString());
+    const mail = await sendAndDeliver(await claim(unpaid, "cooling_off", u1.key, at(-1)), at(-1), NOW.toISOString());
+    await rows("select kwn_delivery_event($1,'sent',$2)", [mail, at(-1)]);
     expect(await due(unpaid)).toHaveLength(0);
     const [late] = await pay(subU, true, at(0.5), at(364));
     expect((await rows<{ cancel_info_at: Date }>("select cancel_info_at from billing_payments where invoice_id = $1",
       [late.invoice_id]))[0].cancel_info_at.toISOString()).toBe(NOW.toISOString());
+
+    const [dates] = await rows("select * from kwn_payment_dates where invoice_id = $1", [late.invoice_id]);
+    expect(dates).toMatchObject({ renewed_at: new Date(at(-1)), paid_at: new Date(at(0.5)), dispatched_at: new Date(at(-1)), cancel_info_at: NOW });
 
     // Paid on the day: the notice carries the payment, and sending it notes cancel_info_at on that payment.
     const paid = await adult(); const subP = await subscription(paid, { status: "active", renewsInDays: 363 });
@@ -312,12 +316,21 @@ describe("kwn_notices", () => {
     const first = pid("em");
     await rows("select kwn_finish($1, 'sent', $3, $2)", [await claim(u, "purchase_confirmation", p.invoice_id), NOW.toISOString(), first]);
     expect(await due()).toHaveLength(0);
+    const dispatch = async () => (await rows<{ dispatched_at: Date | null }>(
+      "select dispatched_at from kwn_payment_dates where invoice_id=$1", [p.invoice_id]))[0].dispatched_at;
+    expect(await dispatch()).toBeNull();
+    await rows("select kwn_delivery_event($1,'sent',$2)", [first, NOW.toISOString()]);
+    expect(await dispatch()).toEqual(NOW);
     // Bounced: due again, and claimable after the usual pause.
     expect((await rows<{ ok: boolean }>("select kwn_delivery_event($1, 'bounced', $2) as ok", [first, at(0.001)]))[0].ok).toBe(true);
     expect(await due(at(0.002))).toHaveLength(1);
+    expect(await dispatch()).toBeNull();
     const second = pid("em");
     await rows("select kwn_finish($1, 'sent', $3, $2)", [await claim(u, "purchase_confirmation", p.invoice_id, at(0.01)), at(0.01), second]);
-    // Accepted, then nothing for 24 hours: due again and claimable.
+    // A dispatch on a different UK day cannot prove a correctly dated correction.
+    await rows("select kwn_delivery_event($1,'sent',$2)", [second, at(1.01)]);
+    expect(await dispatch()).toBeNull();
+    // Accepted, then no delivery for 24 hours: due again and claimable.
     expect(await due(at(0.5))).toHaveLength(0);
     expect(await due(at(1.02))).toHaveLength(1);
     const third = await claim(u, "purchase_confirmation", p.invoice_id, at(1.02));
@@ -506,13 +519,44 @@ describe("kwn_notices", () => {
     expect((await dueAt("2027-12-04T08:00:00Z")).map((r) => r.kind)).toEqual(["renewal_late"]);
   });
 
+  it("keeps formation and the matching start request through delayed capture, dispatch and delivery", async () => {
+    const user = await adult();
+    const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
+      period_start, period_end, session_id) select $1, auth_subject, 'system', 'price_madeup', 7900, now(), now() + interval '1 year', $2
+      from users where id = $1 returning id`, [user, pid("cs_test")]);
+    const order = "2026-12-31T23:59:58.000Z"; const provider = pid("sub");
+    const bind = (made: string) => rows<{ id: string }>(`select * from kws_bind_subscription($1,$2,'founding',
+      '2027-01-01 00:05Z','2028-01-01 00:05Z','2027-01-01 00:06Z',$3)`, [intent.id, provider, made]);
+    const [{ id }] = await bind(order);
+    expect((await bind(order))[0].id).toBe(id);
+    await expect(bind("2027-01-01T00:00:00Z")).rejects.toThrow(/conflict/);
+    await rows(`insert into kws_start_requests(intent_id, requested_at, wording) values
+      ($1,'2026-12-31 23:58Z','2026-12-11.2'), ($1,'2027-01-01 00:01Z','2027-01-01.1')`, [intent.id]);
+    const invoice = pid("in");
+    await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
+      values ($1, $2, $3, 7900, 'GBP', false, '2027-01-01 00:05Z', '2028-01-01 00:05Z')`, [invoice, id, pid("pi")]);
+    const copy = async () => (await rows<{ contract_made: Date; start_wording: string; dispatched_at: Date | null; cancel_info_at: Date | null }>(
+      "select * from kwn_purchase_copy($1,null)", [user]))[0];
+    expect(await copy()).toMatchObject({ contract_made: new Date(order), start_wording: "2026-12-11.2" });
+    const when = "2027-12-31T23:40:00Z"; const mail = pid("em");
+    const send = await claim(user, "purchase_confirmation", invoice, when);
+    await rows("select kwn_delivery_event($1,'sent',$2)", [mail, when]);
+    await rows("select kwn_finish($1,'sent',$2,$3)", [send, mail, when]);
+    expect(await copy()).toMatchObject({ dispatched_at: new Date(when), cancel_info_at: null });
+    expect(await rows("select * from kws_access_window($1)", [user])).toHaveLength(0);
+    const arrived = "2028-01-01T00:02:00Z";
+    await rows("select kwn_delivery_event($1,'delivered',$2)", [mail, arrived]);
+    expect(await copy()).toMatchObject({ dispatched_at: new Date(when), cancel_info_at: new Date(arrived) });
+    expect(await rows("select * from kws_access_window($1)", [user])).toHaveLength(1);
+  });
+
   it("is service-only", async () => {
     for (const role of ["anon", "authenticated"]) {
-      for (const table of ["notice_choices", "notice_sends", "notice_deliveries", "notice_events_waiting", "notice_acknowledgements"]) {
+      for (const table of ["kwn_payment_dates", "notice_choices", "notice_sends", "notice_deliveries", "notice_events_waiting", "notice_acknowledgements"]) {
         const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, $2, 'select') as ok", [role, table]);
         expect(grant.ok).toBe(false);
       }
-      for (const sig of ["kwn_renewal_support(timestamptz,integer)", "kwn_due_renewals(timestamptz,integer,integer,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
+      for (const sig of ["kwn_dispatch(text,text)", "kws_bind_subscription(uuid,text,text,timestamptz,timestamptz,timestamptz,timestamptz)", "kwn_renewal_support(timestamptz,integer)", "kwn_due_renewals(timestamptz,integer,integer,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
         "kwn_record_ack(uuid,uuid,text,timestamptz,boolean,text,bigint)", "kwn_due_acks(timestamptz,text)",
         "kwn_waiting_confirmation(uuid)", "kwn_confirmation_saved(uuid,text,timestamptz)", "kwn_confirmation_given(text)",
         "kwn_purchase_copy(uuid,text)", "kwn_start_request(uuid,timestamptz)", "kwn_delivery_event(text,text,timestamptz)",

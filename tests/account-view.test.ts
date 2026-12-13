@@ -399,6 +399,15 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).toContain(`It renews on ${date} at £99 a year unless you cancel.`);
     expect(html).toContain(`about ${DEFAULT_WINDOWS.earlyDays} days and again about ${DEFAULT_WINDOWS.lateDays} days before each yearly renewal`);
   });
+  it("separates the statutory end from the later payment promise", async () => {
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ payments: [{ ...sub().payments[0],
+      contractMade: "2027-05-20T12:00:00Z", dispatchedAt: "2027-05-20T12:01:00Z" }] }));
+    const html = await account();
+    expect(html).toContain("Legal cancellation deadline");
+    expect(html).toContain("the end of 3 June 2027 (UK time)");
+    expect(html).toContain("Our refund promise");
+    expect(html).toContain("the end of 8 June 2027 (UK time)");
+  });
   it("never promises the two yearly emails to a monthly member", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "standard-month" }));
     const html = await account();
