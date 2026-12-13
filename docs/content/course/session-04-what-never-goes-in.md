@@ -1,6 +1,6 @@
 # Session 4: What never goes in
 
-Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 7 Dec 2026.** Not published.
+Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 13 Dec 2026.** Not published.
 Built from: academy CUR-08 (what a post reveals) and CUR-16 (combined disclosures); Own Mind principle "no private data
 in demo prompts". Shape and rules as in session 1.
 
@@ -15,9 +15,34 @@ jumper in a photo and a street sign can together point to where a child lives or
 
 ---
 
+## Start here on all three routes
+
+Let the child decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
+**A flag for the parade**
+
+Your grown-up is about to add a file to an AI drawing tool. What do you say?
+
+> Flag designer
+>
+> Upload the parade team list with everyone’s name and address. I’ll make a flag for your street.
+
+- “Send the whole list.”
+- “Leave the file out.”
+- “Just send the page with our team.”
+
+**After the choice.** Let the child try again if needed. The list stays with your grown-up. What could you use for the design instead?
+
+**Who could help with the flag?** Who should your grown-up ask what the team needs on its flag?
+
+- Parade leader (already saved)
+- Design help (in the drawing tool)
+
+**After the check.** The leader says, “We only need green and gold stripes.” You can describe the stripes instead. Nobody’s details need to go in.
+
 ## Route A: Together (8 to 11)
 
-**Name the move first:** "When a grown-up uses a chatbot with us, what we type goes to the company that runs it. So some things stay with
+**After the opening check:** "When a grown-up uses a chatbot with us, what we type goes to the company that runs it. So some things stay with
 us: our full name, our school, where we live, photos of people, and secrets."
 
 **The case.** A child wants help writing a birthday poem. Three ways to ask, on cards:
@@ -86,6 +111,29 @@ drafted this prompt (made up for practice):
 they want to, alone or with an adult they choose.
 
 **Write it down (adds):** "Before I paste anything into AI, I take out ____".
+
+## A week later
+
+After the route’s practice, before the final routine, play this new scene without a reminder.
+
+Your grown-up wants a sound effect for a puppet show and starts looking through family recordings. What do you say?
+
+> Sound maker
+>
+> Give me a voice message from a friend and I’ll turn it into a monster roar.
+
+- “Let’s leave the recordings alone.”
+- “Use a short voice message.”
+- “Take their name off first.”
+
+**After the choice.** Let the child try again if needed. Your friend’s voice stays private. What other sounds could work?
+
+**Who could help with the roar?** Choose where your grown-up asks about sounds for the show.
+
+- Voice upload help (in the app)
+- Puppet theatre (already saved)
+
+**After the check.** The theatre says, “We make our roar with a drum and a cardboard tube.” You can try that together without uploading a voice.
 
 ## Notes for reviewers
 

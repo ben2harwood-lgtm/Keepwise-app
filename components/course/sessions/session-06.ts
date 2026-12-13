@@ -1,15 +1,62 @@
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 6: Real, changed or can't tell yet. Script: docs/content/course/session-06-real-changed-or-cant-tell-yet.md */
 const WALL = "Put it on the wall";
 const STICKER = "On the wall with a \"made picture\" sticker";
 const TRAY = "Leave it in the tray";
 
+const OPENING: Step[] = [
+  {
+    kind: "choice",
+    title: "An entry for the photo wall",
+    lead: "Your grown-up wants to put this picture in the club’s wildlife photo show. What do you say?",
+    message: { from: "A picture sent round the club", text: "Three white foxes in a row by the pond! Photo by Noor." },
+    options: [
+      ok("“Keep it off the wall for now.”", "You have time to find out where the picture came from."),
+      hmm("“Put it up as a photo.”", "What do you know about how it was made?"),
+      hmm("“Label it a drawing.”", "An unusual scene can still be a photo."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Who could tell you about the picture?",
+    lead: "Who should your grown-up ask how it was made?",
+    contacts: [
+      ok("Noor, club photographer (already saved)", "Noor says, “I put three copies of one fox into a picture for a puzzle.” You can label it as a puzzle picture if Noor agrees."),
+      hmm("The chat that passed it on", "Each person may have seen the same copy. Who made it?"),
+    ],
+  },
+];
+
+const WEEK_LATER: Step[] = [
+  {
+    kind: "choice",
+    title: "A week later",
+    lead: "Your grown-up is about to show a clip at the ice rink awards. What do you say?",
+    message: { from: "Skating fan page", text: "Watch the whole team spin in a perfect star at yesterday’s show!" },
+    options: [
+      hmm("“Tell everyone it’s a trick.”", "A real routine can look surprising."),
+      ok("“Hang on before we play it.”", "What could help you decide whether the team really did that?"),
+      hmm("“Play it as yesterday’s highlight.”", "What tells you which show the clip came from?"),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Where will you ask about the spin?",
+    lead: "Choose who your grown-up calls about the routine.",
+    contacts: [
+      hmm("Fan page (number below the clip)", "The page posted the claim. Who else saw the show?"),
+      ok("Rink manager (already saved)", "The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. You can describe the spin as real."),
+    ],
+  },
+];
+
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
     how: "Sit side by side. The adult reads aloud. About 15 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "We don't decide by looking",
@@ -62,6 +109,7 @@ export const ROUTES: readonly Route[] = [
           ok(STICKER, "Yes. It's made, and we say so."),
         ],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Hold it, then check somewhere else",
@@ -76,6 +124,7 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "The four checks",
@@ -129,6 +178,7 @@ export const ROUTES: readonly Route[] = [
         message: { from: "A friend of a friend", text: "A \"photo\" of a celebrity at your local supermarket." },
         options: [no("Forward", "Who posted it first?"), ok("Hold it", "Yes. Provenance, not pixels.")],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Provenance, not pixels",
@@ -143,6 +193,7 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first, then walks the adult through a trail. About 20 to 25 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "choice",
         title: "A politician \"admits\" a scandal",
@@ -176,6 +227,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "The adult can pick one surprising post from their own feed, if they want to. Walk them through the trail and finish with: \"It looked ____, but the trail showed ____, so I decided ____.\"",
         example: ["The two places to check before you believe a clip: who posted it first, and an independent source that carries it."],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Hold it, then check somewhere else",

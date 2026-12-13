@@ -1,6 +1,6 @@
 # Session 9: When you can't tell
 
-Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, rev 2, 7 Dec 2026.** Not published.
+Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 13 Dec 2026.** Not published.
 Built from: academy CUR-05 (online identity can be uncertain) and CUR-12 (ask what help is wanted); Own Mind rules
 "asking for help is always free" and "a drill that fails everything is not careful, it is broken". Shape and rules
 as in session 1. The adult reads [For the adult running a session](README.md#for-the-adult-running-a-session) first.
@@ -20,9 +20,34 @@ the home.
 
 ---
 
+## Start here on all three routes
+
+Let the child decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
+**The badge order**
+
+Your grown-up is about to reply. Neither of you knows who runs this chat. What do you say?
+
+> New badge group
+>
+> We missed you off the order. Send a picture of your club card and we’ll add you.
+
+- “Wait, can we get some help?”
+- “Send the picture.”
+- “Tell everyone it’s a trick.”
+
+**After the choice.** Let the child try again if needed. You can ask for help even if you don’t know who wrote it. The card stays put.
+
+**Who could help with the order?** Pick someone your grown-up could call.
+
+- Badge group helper (new chat)
+- Club leader (already saved)
+
+**After the check.** The leader says, “I don’t know who set up that group. I’ll ask at the club.” You can leave the question open and keep the card private.
+
 ## Route A: Together (8 to 11)
 
-**Name the move first:** "Sometimes we just can't tell. That's OK. Then we ask someone we trust. I'm glad when you ask
+**After the opening check:** "Sometimes we just can't tell. That's OK. Then we ask someone we trust. I'm glad when you ask
 me. And if I'm not the right person, or I'm not around, there are other people you can ask too."
 
 **The case (decide each before any hint):** ask a grown-up · do it · ignore it.
@@ -81,6 +106,29 @@ ask, and how can we check on a number we already have?"
 
 **Write it down (adds):** "When someone asks me, I'll say ____." · "My trusted adult outside home is ____" (private,
 optional).
+
+## A week later
+
+After the route’s practice, before the final routine, play this new scene without a reminder.
+
+You and your grown-up have been looking for help with a broken bike. Your grown-up starts typing. What do you say?
+
+> A new name on the repair board
+>
+> I can collect the bike. Tell me when everyone will be out.
+
+- “Ask them to send a picture of their van.”
+- “Hold on, let’s ask someone together.”
+- “Tell them when we’re out.”
+
+**After the choice.** Let the child try again if needed. You don’t need to work this out alone. Your grown-up leaves the message unanswered.
+
+**Who can help you decide?** Choose where your grown-up asks about the offer.
+
+- Auntie Sal at the bike workshop (already saved)
+- Repair helper (number under the offer)
+
+**After the check.** Sal says, “I can’t tell who wrote it either. Let’s ask at the workshop together.” Nobody needs to give out the family’s plans.
 
 ## Notes for reviewers
 

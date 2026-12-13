@@ -1,6 +1,6 @@
 # Session 6: Real, changed or can't tell yet
 
-Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 7 Dec 2026.** Not published.
+Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 13 Dec 2026.** Not published.
 Built from: Own Mind L27 "Real, Changed or Can't Tell Yet?" and the B2-C1 deepfake cards; academy CUR-03. Shape and
 rules as in session 1.
 
@@ -16,9 +16,34 @@ where it came from and whether anyone else trustworthy has it. "Can't tell yet" 
 
 ---
 
+## Start here on all three routes
+
+Let the child decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
+**An entry for the photo wall**
+
+Your grown-up wants to put this picture in the club’s wildlife photo show. What do you say?
+
+> A picture sent round the club
+>
+> Three white foxes in a row by the pond! Photo by Noor.
+
+- “Keep it off the wall for now.”
+- “Put it up as a photo.”
+- “Label it a drawing.”
+
+**After the choice.** Let the child try again if needed. You have time to find out where the picture came from.
+
+**Who could tell you about the picture?** Who should your grown-up ask how it was made?
+
+- Noor, club photographer (already saved)
+- The chat that passed it on
+
+**After the check.** Noor says, “I put three copies of one fox into a picture for a puzzle.” You can label it as a puzzle picture if Noor agrees.
+
 ## Route A: Together (8 to 11)
 
-**Name the move first:** "Computers can make pictures that look completely real. And real photos can look
+**After the opening check:** "Computers can make pictures that look completely real. And real photos can look
 too good to be true. So we don't decide by looking. We ask: who shared it first? Does anyone else we trust have it?"
 
 **The case.** A class "nature wall" with three empty frames, and four pictures:
@@ -83,6 +108,29 @@ the trail.
 **Write it down (adds):** "The two places I check before I believe a clip: ____".
 
 **Tonight, off-screen (all routes):** next time a surprising picture arrives, say "can't tell yet" out loud and hold it.
+
+## A week later
+
+After the route’s practice, before the final routine, play this new scene without a reminder.
+
+Your grown-up is about to show a clip at the ice rink awards. What do you say?
+
+> Skating fan page
+>
+> Watch the whole team spin in a perfect star at yesterday’s show!
+
+- “Tell everyone it’s a trick.”
+- “Hang on before we play it.”
+- “Play it as yesterday’s highlight.”
+
+**After the choice.** Let the child try again if needed. What could help you decide whether the team really did that?
+
+**Where will you ask about the spin?** Choose who your grown-up calls about the routine.
+
+- Fan page (number below the clip)
+- Rink manager (already saved)
+
+**After the check.** The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. You can describe the spin as real.
 
 ## Notes for reviewers
 

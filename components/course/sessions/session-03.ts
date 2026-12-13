@@ -1,4 +1,4 @@
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 3: A source can exist and still not back the claim. Script: docs/content/course/session-03-a-source-can-exist.md */
 const SRC_A = { from: "Source A (made-up study summary)", text: "The trial ran for eight weeks and included 120 participants aged 13 to 15. Pupils reported enjoying reading more." };
@@ -10,11 +10,57 @@ const REF_3 = {
   text: "An article about a school's Ofsted report. It mentions the school's uniform and, separately, its anti-bullying work, without linking them.",
 };
 
+const OPENING: Step[] = [
+  {
+    kind: "choice",
+    title: "A notice for the swap table",
+    lead: "Your grown-up is about to post this in the family group. What do you say?",
+    message: { from: "Swap table chat", text: "Bring any toy to the swap. It says so on the stall list!" },
+    options: [
+      ok("“Hold on before you post.”", "You’ve got time to find the exact words on the list."),
+      hmm("“Tell everyone to bring toys.”", "Which toys does the list actually mention?"),
+      hmm("“Tell them the swap is off.”", "Nothing here says the event is off."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Where will you ask?",
+    lead: "Your grown-up wants to hear the stall list. Pick a contact.",
+    contacts: [
+      hmm("The person who posted in the chat", "They’ve told you what they think it means. Who wrote the list?"),
+      ok("Swap organiser (already saved)", "The organiser reads, “Toy stall for wooden puzzles only.” Tell the family they can bring wooden puzzles. Other toys aren’t on this list."),
+    ],
+  },
+];
+
+const WEEK_LATER: Step[] = [
+  {
+    kind: "choice",
+    title: "A week later",
+    lead: "Your grown-up has a pen ready to write the headline for your club magazine. What do you suggest?",
+    message: { from: "Garden group post", text: "Every seed in the club garden grew! See the gardeners’ notebook." },
+    options: [
+      hmm("“Write ‘Every seed grew!’”", "Does the notebook cover the whole garden?"),
+      ok("“Leave space for the headline.”", "You can choose the words once you know what the gardeners counted."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Who will you ask about the seeds?",
+    lead: "Where should your grown-up ask to hear the notebook entry?",
+    contacts: [
+      ok("Club gardener (already saved)", "The gardener reads, “Every bean in the blue pot grew.” That’s a headline you can use. The entry says nothing about the other pots."),
+      hmm("Replies under the garden post", "More people repeating a headline won’t tell you what the notebook says."),
+    ],
+  },
+];
+
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
     how: "Sit side by side. The adult reads aloud. About 15 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "Open the book",
@@ -50,6 +96,7 @@ export const ROUTES: readonly Route[] = [
           hmm("It's a trick", "Checking is good, and this one checks out. The calendar says the same."),
         ],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Check the source says what the answer says",
@@ -64,6 +111,7 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "A chatbot answer for science homework",
@@ -109,6 +157,7 @@ export const ROUTES: readonly Route[] = [
           hmm("It's fake", "The study is real. The caption just says more than it does."),
         ],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "A source can exist and still not back the claim",
@@ -123,6 +172,7 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first, then explains it to the adult. About 20 to 25 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "A coursework paragraph with three references",
@@ -166,6 +216,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "In one sentence, tell the adult why [3] doesn't count.",
         example: ["Example: \"The article talks about uniform and about bullying, but it never says one affects the other.\""],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Your check before a reference goes in",

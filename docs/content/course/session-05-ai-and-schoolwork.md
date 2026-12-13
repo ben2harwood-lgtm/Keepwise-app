@@ -1,6 +1,6 @@
 # Session 5: AI and schoolwork
 
-Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 7 Dec 2026.** Not published.
+Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 13 Dec 2026.** Not published.
 Built from: KeepWise guide "AI and schoolwork" (/guides/ai-and-schoolwork); Own Mind L46 room rules ("For [this task],
 may I use AI to [this one thing]?", "AI helped with...; the rest is mine."); JCQ guidance on AI use in assessments
 (https://jcq.org.uk/exams-office/malpractice/artificial-intelligence). Shape and rules as in session 1.
@@ -14,9 +14,34 @@ assessed work with it can break the rules. When unsure, ask the person in charge
 
 ---
 
+## Start here on all three routes
+
+Let the child decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
+**The map project**
+
+Your grown-up is about to open an AI tool for your map project. What do you say?
+
+> Homework group
+>
+> We can get AI to write all the labels for our maps. Everyone’s doing it.
+
+- “Let it write the labels.”
+- “Let it write half of them.”
+- “Let’s wait before we use it.”
+
+**After the choice.** Let the child try again if needed. You can ask what the rules are for this particular project.
+
+**Who sets the rules for the map?** Where should your grown-up send the question about labels?
+
+- The homework group chat
+- Class teacher (already saved in the school app)
+
+**After the check.** The teacher says, “You can use AI to explain map symbols. Write your own labels.” Try explaining one symbol to your grown-up first.
+
 ## Route A: Together (8 to 11)
 
-**Name the move first:** "AI can help us learn, like a helper that explains. But homework is for our brain to do the
+**After the opening check:** "AI can help us learn, like a helper that explains. But homework is for our brain to do the
 work. So the rule is: try first, then ask the helper to explain, then do it ourselves."
 
 **The case.** Three homework moments:
@@ -86,6 +111,29 @@ tomorrow: "For [this task], may I use AI to [this one thing]?"
 **Write it down (adds):** "For coursework I will ____ before using AI, and I'll keep ____."
 
 **Tonight, off-screen (all routes):** ask the teacher, or look on the school's website, for its AI rule.
+
+## A week later
+
+After the route’s practice, before the final routine, play this new scene without a reminder.
+
+Your grown-up has an idea for your music homework. What do you say?
+
+> A suggestion at home
+>
+> How about we get AI to quiz us on the names of the instruments?
+
+- “Let’s find out if that’s allowed.”
+- “Start the quiz now.”
+- “AI is banned for all homework.”
+
+**After the choice.** Let the child try again if needed. The rule for a quiz might be different from the rule for written work.
+
+**Where will you ask about the quiz?** Pick a contact for your grown-up.
+
+- Music teacher (already saved in the school app)
+- The AI tool’s help chat
+
+**After the check.** The teacher says, “Practice questions are fine. Give your own answers.” Try naming an instrument and explaining how it makes a sound.
 
 ## Notes for reviewers
 

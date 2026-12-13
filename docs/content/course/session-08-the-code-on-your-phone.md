@@ -1,6 +1,6 @@
 # Session 8: The code on your phone
 
-Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 7 Dec 2026.** Not published.
+Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 13 Dec 2026.** Not published.
 Built from: Own Mind L45 "Read the Ask, Not the Polish"; KeepWise guides "Hi Mum" texts and parcel texts; academy
 CUR-04. Shape and rules as in session 1.
 
@@ -16,9 +16,34 @@ decides.
 
 ---
 
+## Start here on all three routes
+
+Let the child decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
+**The pottery booking**
+
+Your grown-up is about to text back. What do you say?
+
+> Clay Shed bookings
+>
+> To keep your place at the wheel, reply with the sign-in code we just sent.
+
+- “Text them the code.”
+- “Text back to ask which class.”
+- “Wait, don’t reply.”
+
+**After the choice.** Let the child try again if needed. The code stays private. Your grown-up can deal with the booking.
+
+**Which number will you choose?** Where should your grown-up ask about the pottery class?
+
+- Clay Shed desk (already saved)
+- Clay Shed bookings (number on the text)
+
+**After the check.** The desk says, “Your place is booked. We didn’t ask for a code.” Your grown-up leaves the text alone and keeps the code private.
+
 ## Route A: Together (8 to 11)
 
-**Name the move first:** "Some messages pretend to be from a company or someone we know. They can look very real now.
+**After the opening check:** "Some messages pretend to be from a company or someone we know. They can look very real now.
 So we don't go by the logo and colours. We read what it wants us to do."
 
 **The case.** A message on a parent's phone, with a parcel company logo: "Your parcel is waiting. Pay £1.49 within 12
@@ -76,6 +101,29 @@ what to do and where to check.
 card, or 159 where the bank takes part.)
 
 **Tonight, off-screen (all routes):** adults show children where the real delivery and bank apps are on their phones.
+
+## A week later
+
+After the route’s practice, before the final routine, play this new scene without a reminder.
+
+Your grown-up has a finger over the link. What do you say?
+
+> Crown hire notice
+>
+> Your crown is overdue. Pay the extra hire fee here today.
+
+- “Hang on, leave it alone.”
+- “Open it to see the bill.”
+- “Reply and ask how much.”
+
+**After the choice.** Let the child try again if needed. Your grown-up puts the phone down. What could they do about the crown?
+
+**How will you ask about the crown?** Choose who your grown-up rings about the hire fee.
+
+- Hire fees (number in the notice)
+- Wardrobe hire shop (already saved)
+
+**After the check.** The shop checks the returns book. “We got the crown back on Monday. There’s nothing to pay.” Your grown-up leaves the link alone.
 
 ## Notes for reviewers
 

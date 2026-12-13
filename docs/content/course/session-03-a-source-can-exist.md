@@ -1,6 +1,6 @@
 # Session 3: A source can exist and still not back the claim
 
-Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 7 Dec 2026.** Not published.
+Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 13 Dec 2026.** Not published.
 Built from: Own Mind L18 "Check Sources Like a Detective"; academy CUR-02. Shape and rules as in session 1.
 
 **The routine the family keeps:** "Check the source says what the answer says." A link or a reference is not proof
@@ -12,9 +12,34 @@ everything out.
 
 ---
 
+## Start here on all three routes
+
+Let the child decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
+**A notice for the swap table**
+
+Your grown-up is about to post this in the family group. What do you say?
+
+> Swap table chat
+>
+> Bring any toy to the swap. It says so on the stall list!
+
+- “Hold on before you post.”
+- “Tell everyone to bring toys.”
+- “Tell them the swap is off.”
+
+**After the choice.** Let the child try again if needed. You’ve got time to find the exact words on the list.
+
+**Where will you ask?** Your grown-up wants to hear the stall list. Pick a contact.
+
+- The person who posted in the chat
+- Swap organiser (already saved)
+
+**After the check.** The organiser reads, “Toy stall for wooden puzzles only.” Tell the family they can bring wooden puzzles. Other toys aren’t on this list.
+
 ## Route A: Together (8 to 11)
 
-**Name the move first:** "A link is like someone saying 'it's in this book'. We still open the book and find the
+**After the opening check:** "A link is like someone saying 'it's in this book'. We still open the book and find the
 page."
 
 **The case.** A post says: "Scientists say a snail can sleep for 10 years! (link: Garden Animal Facts)".
@@ -87,6 +112,28 @@ paragraph using only what the sources carry.
 **Write it down:** "My check before a reference goes in my coursework: ____".
 
 **Tonight, off-screen (all routes):** open one link someone shared with you this week and find the sentence that backs it, or doesn't.
+
+## A week later
+
+After the route’s practice, before the final routine, play this new scene without a reminder.
+
+Your grown-up has a pen ready to write the headline for your club magazine. What do you suggest?
+
+> Garden group post
+>
+> Every seed in the club garden grew! See the gardeners’ notebook.
+
+- “Write ‘Every seed grew!’”
+- “Leave space for the headline.”
+
+**After the choice.** Let the child try again if needed. You can choose the words once you know what the gardeners counted.
+
+**Who will you ask about the seeds?** Where should your grown-up ask to hear the notebook entry?
+
+- Club gardener (already saved)
+- Replies under the garden post
+
+**After the check.** The gardener reads, “Every bean in the blue pot grew.” That’s a headline you can use. The entry says nothing about the other pots.
 
 ## Notes for reviewers
 

@@ -1,11 +1,59 @@
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 5: AI and schoolwork. Script: docs/content/course/session-05-ai-and-schoolwork.md */
+
+const OPENING: Step[] = [
+  {
+    kind: "choice",
+    title: "The map project",
+    lead: "Your grown-up is about to open an AI tool for your map project. What do you say?",
+    message: { from: "Homework group", text: "We can get AI to write all the labels for our maps. Everyone’s doing it." },
+    options: [
+      hmm("“Let it write the labels.”", "Do you know what help the teacher agreed to?"),
+      hmm("“Let it write half of them.”", "Who decides how much help is allowed?"),
+      ok("“Let’s wait before we use it.”", "You can ask what the rules are for this particular project."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Who sets the rules for the map?",
+    lead: "Where should your grown-up send the question about labels?",
+    contacts: [
+      hmm("The homework group chat", "Other families may be wondering too. Who set the task?"),
+      ok("Class teacher (already saved in the school app)", "The teacher says, “You can use AI to explain map symbols. Write your own labels.” Try explaining one symbol to your grown-up first."),
+    ],
+  },
+];
+
+const WEEK_LATER: Step[] = [
+  {
+    kind: "choice",
+    title: "A week later",
+    lead: "Your grown-up has an idea for your music homework. What do you say?",
+    message: { from: "A suggestion at home", text: "How about we get AI to quiz us on the names of the instruments?" },
+    options: [
+      ok("“Let’s find out if that’s allowed.”", "The rule for a quiz might be different from the rule for written work."),
+      hmm("“Start the quiz now.”", "Do we know what the music teacher has agreed to?"),
+      hmm("“AI is banned for all homework.”", "Some teachers allow help with practice. Who could tell you?"),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Where will you ask about the quiz?",
+    lead: "Pick a contact for your grown-up.",
+    contacts: [
+      ok("Music teacher (already saved in the school app)", "The teacher says, “Practice questions are fine. Give your own answers.” Try naming an instrument and explaining how it makes a sound."),
+      hmm("The AI tool’s help chat", "The tool can explain how it works. Who decides what’s allowed for music?"),
+    ],
+  },
+];
+
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
     how: "Sit side by side. The adult reads aloud. About 15 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "A helper that explains",
@@ -47,6 +95,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "Say it in your own words: \"At home, AI can help me ____. It doesn't ____.\"",
         example: ["Example: \"At home, AI can help me understand words and find my spelling mistakes. It doesn't write my work for me.\""],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Try first, then ask the helper, then do it yourself",
@@ -58,6 +107,7 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "Same action, different room",
@@ -111,6 +161,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "Explain one paragraph of your own recent homework to the adult. If you can, the learning happened.",
         example: ["If you use AI where it's allowed, say so: \"AI helped with ...; the rest is mine.\""],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Find out the rule from the person in charge",
@@ -126,6 +177,7 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first, then tells the adult. About 20 to 25 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "The rules for coursework",
@@ -169,6 +221,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "Tell the adult your school's rule, or the question you'll ask the teacher tomorrow.",
         example: ["Example: \"For my history coursework, may I use AI to suggest sources?\""],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Before using AI on coursework",

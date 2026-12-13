@@ -1,14 +1,61 @@
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 2: AI writes, it doesn't know. Script of record: docs/content/course/session-02-ai-writes-it-doesnt-know.md */
 const CATALOGUE = { from: "Library catalogue (practice)", text: "Journal of Teen Studies: issues 2019 to 2023. No article by Smith and Patel in 2021." };
 const HEALTH = { from: "Health page (practice)", text: "Teenagers need plenty of sleep; a regular bedtime and screens out of the bedroom can help." };
+
+const OPENING: Step[] = [
+  {
+    kind: "choice",
+    title: "The quiz sheet",
+    lead: "Your grown-up is about to print the answer sheet for the town quiz. What do you say?",
+    message: { from: "Quiz chatbot", text: "The first boat built at Reed Yard was called Blue Plum. See Reed Yard Logbook, page 8." },
+    options: [
+      hmm("“Print Blue Plum.”", "A page number can sound convincing. Has anyone seen that page?"),
+      ok("“Leave that answer blank for now.”", "There’s room to fill it in later. Where could you find the words in the logbook?"),
+      hmm("“Ask the chatbot to say it again.”", "It could give you the same name twice without having read the book."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Who has the logbook?",
+    lead: "Your grown-up wants to hear what page 8 says. Who should they ring?",
+    contacts: [
+      ok("Reed Yard archive (already saved)", "The archivist reads, “Our first boat, Red Finch, set sail today.” Use Red Finch and name the logbook."),
+      hmm("Quiz help (number suggested by the chatbot)", "The number came from the same answer as the boat’s name. Who keeps the original book?"),
+    ],
+  },
+];
+
+const WEEK_LATER: Step[] = [
+  {
+    kind: "choice",
+    title: "A week later",
+    lead: "You’re helping make a radio show. Your grown-up is about to read this out. What do you say?",
+    message: { from: "AI script writer", text: "The bell at Moss Hall was made from old teaspoons, according to the hall’s guide." },
+    options: [
+      hmm("“Say it was made from spoons.”", "Changing a word still leaves a claim about the metal."),
+      hmm("“Say the story is wrong.”", "We haven’t seen the guide yet. It could be right."),
+      ok("“Keep that line for later.”", "You have time to find out what the guide actually says."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Who can read you the guide?",
+    lead: "Choose a call for your grown-up to make.",
+    contacts: [
+      hmm("Guide orders (number suggested by the AI)", "That number is part of the script too. Where else could you go?"),
+      ok("Moss Hall desk (already saved)", "The guide on the desk says, “Local families gave old teaspoons to make this bell.” Now you can use the line and say where you found it."),
+    ],
+  },
+];
 
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
     how: "Sit side by side. The adult reads aloud. About 15 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "A word machine",
@@ -59,6 +106,7 @@ export const ROUTES: readonly Route[] = [
           ok("Bananas grow on big plants that look like trees", "Yes. The source corrects the chatbot, so we use what the source says."),
         ],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Rule two: find it before you use it",
@@ -73,6 +121,7 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "choice",
         title: "A history briefing",
@@ -144,6 +193,7 @@ export const ROUTES: readonly Route[] = [
           hmm("Throw it all out", "Some of it is backed by the card. Throwing out true things has a cost too."),
         ],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Find it before you use it",
@@ -158,6 +208,7 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first, then shows the adult. About 20 to 25 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "An AI answer for an essay on phones and sleep",
@@ -203,6 +254,7 @@ export const ROUTES: readonly Route[] = [
           hmm("\"Phones after 10pm cost teens two hours of sleep.\"", "That's the unverified claim again."),
         ],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Your rule for citations from AI",

@@ -1,11 +1,58 @@
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 7: Who posted it first. Script: docs/content/course/session-07-who-posted-it-first.md */
+
+const OPENING: Step[] = [
+  {
+    kind: "choice",
+    title: "The missing banner",
+    lead: "Your grown-up is about to pass this on to the street group. What do you say?",
+    message: { from: "A forwarded appeal", text: "Help find our missing rainbow banner before tonight’s fair! Picture from the hall committee." },
+    options: [
+      hmm("“Ask the neighbours to search.”", "When did the committee need help?"),
+      ok("“Wait before you send it on.”", "You can find out when the appeal began."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Where did the appeal start?",
+    lead: "Who should your grown-up ask for the first notice?",
+    contacts: [
+      hmm("The last person to forward it", "They may only know when they got their copy."),
+      ok("Hall committee (already saved)", "The committee finds last June’s appeal and the update that evening, “Banner found!” There’s no search to pass on today."),
+    ],
+  },
+];
+
+const WEEK_LATER: Step[] = [
+  {
+    kind: "choice",
+    title: "A week later",
+    lead: "Your grown-up wants to put this clip on the village page. What do you say?",
+    message: { from: "A video in a walking group", text: "Look at the new rope bridge over our stream! Film by Pine Path Walks." },
+    options: [
+      ok("“Let’s leave it off the page for now.”", "You can look for the original caption before you decide."),
+      hmm("“Post it with our village name.”", "What connects this bridge to your village?"),
+      hmm("“Say the bridge is made up.”", "The clip could show a real bridge."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Who knows where it was filmed?",
+    lead: "Where should your grown-up ask for the first post?",
+    contacts: [
+      ok("Pine Path Walks (already saved)", "Pine Path Walks sends the original, “Opening day at Fern Gorge.” That’s in another county. Leave it off the village page."),
+      hmm("Comments under the shared clip", "The comments are about this copy. Who filmed it?"),
+    ],
+  },
+];
+
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
     how: "Sit side by side. The adult reads aloud. About 15 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "A real picture with a wrong label",
@@ -35,6 +82,7 @@ export const ROUTES: readonly Route[] = [
         message: { from: "The school's own page", text: "Snow day! School closed today. (with a photo of the playground)" },
         options: [ok("This one's right", "Yes. The school posted it itself, today."), hmm("It's an old photo", "The school posted it itself, today. Some surprising things are true.")],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Trace it back before sharing it on",
@@ -49,6 +97,7 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "choice",
         title: "A queue at the station",
@@ -92,6 +141,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "Say your steps out loud before you see ours.",
         example: ["Example: \"Find the first time it appeared, read what it said then, and check where it was.\""],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Trace it back",
@@ -106,6 +156,7 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first. About 20 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "\"Head teacher bans phones forever\"",
@@ -137,6 +188,7 @@ export const ROUTES: readonly Route[] = [
           ok("Delete it, say so, and share the correction", "Yes. Correcting yourself is what careful people do."),
         ],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "When I'm the one who shared something wrong",

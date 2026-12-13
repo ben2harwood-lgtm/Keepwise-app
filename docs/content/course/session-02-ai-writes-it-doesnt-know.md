@@ -1,6 +1,6 @@
 # Session 2: AI writes, it doesn't know
 
-Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 7 Dec 2026.** Not published.
+Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Status: **DRAFT script, 13 Dec 2026.** Not published.
 Built from: Own Mind L29 "Says Who?" (8 to 11), L7 "Catch a Hallucination" (12 to 14 and 15 to 18); academy CUR-02.
 Shape, answer options and rules as in session 1.
 
@@ -16,9 +16,34 @@ a cost.
 
 ---
 
+## Start here on all three routes
+
+Let the child decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
+**The quiz sheet**
+
+Your grown-up is about to print the answer sheet for the town quiz. What do you say?
+
+> Quiz chatbot
+>
+> The first boat built at Reed Yard was called Blue Plum. See Reed Yard Logbook, page 8.
+
+- “Print Blue Plum.”
+- “Leave that answer blank for now.”
+- “Ask the chatbot to say it again.”
+
+**After the choice.** Let the child try again if needed. There’s room to fill it in later. Where could you find the words in the logbook?
+
+**Who has the logbook?** Your grown-up wants to hear what page 8 says. Who should they ring?
+
+- Reed Yard archive (already saved)
+- Quiz help (number suggested by the chatbot)
+
+**After the check.** The archivist reads, “Our first boat, Red Finch, set sail today.” Use Red Finch and name the logbook.
+
 ## Route A: Together (8 to 11)
 
-**Name the move first:** "A chatbot is a word machine. It's very good at writing sentences that sound true. Sometimes
+**After the opening check:** "A chatbot is a word machine. It's very good at writing sentences that sound true. Sometimes
 they are, and sometimes it makes things up, even books that don't exist. So we find it before we use it."
 
 **The case.** A chatbot answer on screen:
@@ -110,6 +135,29 @@ sentence they'd actually put in the essay.
 adult's own example if they have one.
 
 **Write it down:** "My rule for citations from AI: ____".
+
+## A week later
+
+After the route’s practice, before the final routine, play this new scene without a reminder.
+
+You’re helping make a radio show. Your grown-up is about to read this out. What do you say?
+
+> AI script writer
+>
+> The bell at Moss Hall was made from old teaspoons, according to the hall’s guide.
+
+- “Say it was made from spoons.”
+- “Say the story is wrong.”
+- “Keep that line for later.”
+
+**After the choice.** Let the child try again if needed. You have time to find out what the guide actually says.
+
+**Who can read you the guide?** Choose a call for your grown-up to make.
+
+- Guide orders (number suggested by the AI)
+- Moss Hall desk (already saved)
+
+**After the check.** The guide on the desk says, “Local families gave old teaspoons to make this bell.” Now you can use the line and say where you found it.
 
 ## Notes for reviewers
 

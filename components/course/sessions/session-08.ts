@@ -1,11 +1,59 @@
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 8: The code on your phone. Script: docs/content/course/session-08-the-code-on-your-phone.md */
+
+const OPENING: Step[] = [
+  {
+    kind: "choice",
+    title: "The pottery booking",
+    lead: "Your grown-up is about to text back. What do you say?",
+    message: { from: "Clay Shed bookings", text: "To keep your place at the wheel, reply with the sign-in code we just sent." },
+    options: [
+      no("“Text them the code.”", "A sign-in code could let someone into the account."),
+      hmm("“Text back to ask which class.”", "That keeps the conversation going with whoever sent the text."),
+      ok("“Wait, don’t reply.”", "The code stays private. Your grown-up can deal with the booking."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Which number will you choose?",
+    lead: "Where should your grown-up ask about the pottery class?",
+    contacts: [
+      ok("Clay Shed desk (already saved)", "The desk says, “Your place is booked. We didn’t ask for a code.” Your grown-up leaves the text alone and keeps the code private."),
+      no("Clay Shed bookings (number on the text)", "That reaches the sender. Is there another way to reach the desk?"),
+    ],
+  },
+];
+
+const WEEK_LATER: Step[] = [
+  {
+    kind: "choice",
+    title: "A week later",
+    lead: "Your grown-up has a finger over the link. What do you say?",
+    message: { from: "Crown hire notice", text: "Your crown is overdue. Pay the extra hire fee here today." },
+    options: [
+      ok("“Hang on, leave it alone.”", "Your grown-up puts the phone down. What could they do about the crown?"),
+      no("“Open it to see the bill.”", "That takes you to a page chosen by the sender."),
+      hmm("“Reply and ask how much.”", "That would mean trusting the sender to tell you what you owe."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "How will you ask about the crown?",
+    lead: "Choose who your grown-up rings about the hire fee.",
+    contacts: [
+      no("Hire fees (number in the notice)", "That number came with the request for money. Where else could you ask?"),
+      ok("Wardrobe hire shop (already saved)", "The shop checks the returns book. “We got the crown back on Monday. There’s nothing to pay.” Your grown-up leaves the link alone."),
+    ],
+  },
+];
+
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
     how: "Sit side by side. The adult reads aloud. About 15 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "Read what it wants",
@@ -31,6 +79,7 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Football club", text: "Football cancelled tonight, the hall is flooded. Updates on the club website as normal." },
         options: [ok("That's fine", "Yes. Urgent, but it asks for nothing."), hmm("It's a trick", "It's urgent, but what does it ask you to do? Nothing.")],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "If a message wants money or a code",
@@ -45,6 +94,7 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "Read the ask, not the polish",
@@ -98,6 +148,7 @@ export const ROUTES: readonly Route[] = [
           ok("Check in the game itself", "Yes. The ask is log in, the deadline is 1 hour, and the link came from inside the message."),
         ],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "A code by text is a key",
@@ -112,6 +163,7 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first, then shows the adult. About 20 to 25 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "choice",
         title: "Message 1",
@@ -152,6 +204,7 @@ export const ROUTES: readonly Route[] = [
           { label: "Wait and see", outcome: "stay", feedback: "Quick action helps. Who can act on your account?" },
         ],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Never act on a link or number the message gave you",

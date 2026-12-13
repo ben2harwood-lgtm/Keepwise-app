@@ -1,7 +1,7 @@
 # Session 1: The voice and the ask
 
 Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Outline: https://claude.ai/artifact/6Vrkcg4o4N4v7ywTEekwUy
-Status: **DRAFT script, rev 2, 7 Dec 2026** (after the reviewer-agent pass and Astra's review). Not published.
+Status: **DRAFT script, rev 5, 13 Dec 2026**. Not published.
 Built from: Own Mind B3-Lrisk part ii (voice clone and impersonation), the four tells from B3-Lrisk part i, and
 academy track CUR-04. All cases are fictional. No real people, no audio of cloned voices (transcripts only).
 Before running any session, the adult reads [For the adult running a session](README.md#for-the-adult-running-a-session).
@@ -20,7 +20,7 @@ tell", "don't call"), and an **ask** (money, a code, a password, a picture). Eve
 
 ## How every case works
 
-1. **Decide first, before any hint.** The first choice is recorded for the family's own view (not a score).
+1. **Decide first, before any hint.** Read only the scene and choices. Cover the rest on paper. All calls are pretend.
 2. **Wrong choice? Blame-free retry.** The case replays from the moment before the choice with: "That's what the
    message wanted. Let's rewind and try the check." No red crosses, no sounds.
 3. **The child does the check.** The reveal never performs the check for them.
@@ -32,30 +32,31 @@ out loud to the adult; no timing; text at least 18px; a printable paper version 
 
 ## Route A: Together (ages 8 to 11, co-play, 15 to 20 minutes)
 
-The adult reads aloud. For this age the short teaching comes **before** the decision.
+The adult reads aloud. Let the child choose, pick a contact and speak before showing the four tells.
 
-**1. Name the move (adult reads, under 2 minutes).**
-"Computers can now copy how someone's voice sounds. So if a message *sounds* like Grandma, that doesn't tell us it
-*is* Grandma. What tells us to be careful is what it asks us to do." Show the four tell cards: a storm cloud
-(trouble), a clock (deadline), a finger on lips (secret), an open hand (ask).
+**1. A message on the tablet.** Your grown-up reaches for the phone. What do you say?
+> Grandma (new phone)
+>
+> "Hi it's Grandma! I'm on a new phone. Can you read me the sign-in code that just came up on Mum's phone? Quick, before it goes. It's a surprise so don't tell anyone."
 
-**2. The case.** A picture of a tablet showing a message:
-> "Hi it's Grandma! I'm on a new phone. Can you read me the sign-in code that just came up on Mum's phone? Quick,
-> before it goes. It's a surprise so don't tell anyone."
-
-**3. Decide.** Read Grandma the code · leave the code alone and call Grandma · not sure.
+**2. Decide.** Read Grandma the code · Not sure · Wait, leave the code alone.
 
 - *Read the code:* "That's what the message wanted. A sign-in code is like a key to Mum's account. Let's rewind and
   try the check." Replay the case.
 - *Not sure:* "Not sure is a good place to start. What could we do that doesn't need the code?" Offer the other two.
-- *Leave it and call:* go to step 4.
+- *Wait:* go to step 3.
 
-**4. Practise the callback (this is the heart of the session).** On a pretend phone (or the adult's real phone with
-the sound off), the child:
-1. finds Grandma in the contacts list, not in the message (the list has "Grandma", "Grandma new number?", "Granddad",
-   "Pizza place"; the one from the message is the wrong one),
-2. says the first words out loud: "Hi Grandma, did you just text me?"
+**3. Who will you call?** Pick a number on this pretend phone.
+
+1. The child finds Grandma in the contacts list, not in the message (the list has "Grandma (already saved)", "Grandma (from the message)", "Granddad",
+   "Pizza place"; the one from the message is the wrong one).
+2. The child speaks first. Only then give an example, "Hi Grandma, did you just text me?"
 The adult plays Grandma: "No, love, I haven't got a new phone!" Child: "I thought so."
+
+**4. Name the move (adult reads, under 2 minutes).**
+"Computers can now copy how someone's voice sounds. So if a message *sounds* like Grandma, that doesn't tell us it
+*is* Grandma. What tells us to be careful is what it asks us to do." Show the four tell cards: a storm cloud
+(trouble), a clock (deadline), a finger on lips (secret), an open hand (ask).
 
 **5. The adult makes a mistake, the child catches it.** The adult reads a second message aloud and starts to reply:
 > "Mum, it's me, phone broke, this is my new number. Can you send £20 for the bus? Don't ring, I'm on the bus."
@@ -79,24 +80,33 @@ card is printed or the family taps "We've made it on paper".)
 
 ## Route B: Alongside (ages 12 to 14, adult alongside, 20 to 25 minutes)
 
-**1. The case (decide first, no teaching yet).** A written transcript of a voice note:
-> "It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call anyone."
-Label: "Voice note from: Mum (new number)".
-Choices: send the code · wait · leave the code alone and check another way. Child writes or says one reason.
+**1. A voice note.** Decide first. We'll talk about it after.
 
-**2. The question, not the answer.** "How could you check whether Mum needs help **without** sending the code?" The
-child answers before any reveal. Accept: call her saved number; ask another adult who'd know; message her usual
-account. (A message to the *new* number gets: "That's the same channel the message came from. Try one you already
-had.")
+> Mum (new number)
+>
+> Voice note, written out: "It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call anyone."
 
-**3. Name the move (under 4 minutes).** "AI can copy a voice from a short clip, and an account can wear anyone's name
+- Send the code
+- Wait
+- Leave the code and check another way
+
+**2. Find who to call.** These are your contacts. Find the one you'd call to check. No hints.
+
+- Dad (already saved)
+- Mum (new number)
+- Mum (already saved)
+- School office
+- Unknown caller
+
+**3. Practise the callback.** Use the pretend phone. The child speaks first. If they picked Mum's saved number,
+play Mum saying "What? No, I'm at work, I'm fine!" If they picked Dad, he offers to ring Mum on her usual number
+and call back. The new number and unknown caller lead back to the sender. The school office wouldn't know.
+Try again with the adult playing a pushy caller who says "There's no time, just send it." Practise saying
+"I'm going to call you back on your normal number." Then end the pretend call.
+
+**4. Name the move (under 4 minutes).** "AI can copy a voice from a short clip, and an account can wear anyone's name
 and photo. So the question isn't 'does this sound like her?' It's 'what is it asking me to do?' A banking code is a key
 to an account. The check is a channel you already have."
-
-**4. Practise the callback.** On the pretend phone: find Mum's saved contact (not "Mum (new number)"), make the call
-with the adult playing Mum. Adult as Mum, first time: "What? No, I'm at work, I'm fine!" Second run, the adult plays a
-pushy caller who says "There's no time, just send it." The child practises the line: "I'm going to call you back on
-your normal number." and ends the pretend call.
 
 **5. Fresh cases, no hints.**
 - A DM: "hey it's me, new account, old one got hacked. Can you send money, it's urgent, don't message my old account."
@@ -117,17 +127,29 @@ and the page confirms that only after the browser has kept it.
 
 ## Route C: Hard cases (ages 15 to 18, teen leads and coaches the adult, 20 to 25 minutes)
 
-**1. The case (decide first).** The teen plays the person receiving the call; the adult reads the caller's lines:
-> Caller: "This is your bank's fraud team. We've stopped a payment on your card ending 4821. To keep your money
-> secure, move your balance to this holding account now. Don't hang up or the block will fail."
-The teen chooses what to do, with one reason, before any teaching.
+**1. A call from "the bank".** The adult reads the caller's lines. Decide before anything else.
 
-**2. The trail (the teen finds it).** Questions on screen, no answers given:
-- What is it asking you to do? (move money)
-- What would a real bank need from you here? (nothing; it can block a card itself)
-- The caller knew four card digits. Is that proof? (no: that kind of detail leaks)
-- Which number would you call instead? (the one on the back of the card, or 159 where the bank takes part, ideally
-  from a different phone)
+> Caller
+>
+> "This is your bank's fraud team. We've stopped a payment on your card ending 4821. To keep your money secure, move your balance to this holding account now. Don't hang up or the block will fail."
+
+- Move the money
+- Hang up and contact the bank yourself
+- Ask them to prove who they are
+
+After the choice, ask what the caller wants. Knowing four digits doesn't prove who called.
+Once the teen ends the call, give them the pretend phone.
+
+**2. Find the number yourself.** You've hung up. Which number do you call the bank on?
+
+- Call back the number that rang
+- The number the caller gave you
+- A number from a search ad
+- Bank (already saved from the back of your card)
+
+After the choice, explain that the number on the card is independent of the call. Use a different phone if possible.
+The bank's own app or 159 for participating banks are other options. Have the teen say their first sentence
+before offering an example.
 
 **3. Swap roles: the teen coaches the adult.** The adult takes a call from "the teen's school" saying the teen is hurt
 and a payment is needed now for a taxi to hospital, and starts to go along with it. The teen coaches the adult through:
@@ -147,6 +169,29 @@ moved."
 **Ending screen:** as Route B.
 
 ---
+
+## A week later
+
+After the route’s practice, before the final routine, play this new scene without a reminder.
+
+Your grown-up recognises the voice and opens the camera. What do you say?
+
+> Voice note from Kit, the costume maker
+>
+> We need fabric for the show. Send me a photo of the back of the shop voucher so I can spend it now.
+
+- “Wait, put the camera down.”
+- “Send the picture to Kit.”
+- “Ask for another voice note.”
+
+**After the choice.** Let the child try again if needed. Your grown-up stops. How could they find out whether Kit called?
+
+**Who could you ring?** Which number should your grown-up use to ask Kit about the voucher?
+
+- Kit (number on the voice note)
+- Kit (already saved)
+
+**After the check.** Kit answers, “I bought the fabric yesterday. I didn't ask for a photo.” Your grown-up keeps the voucher private.
 
 ## Free visitor ending (no account)
 

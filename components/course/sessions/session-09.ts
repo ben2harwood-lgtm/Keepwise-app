@@ -1,14 +1,61 @@
-import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route } from "../types";
+import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 9: When you can't tell. Script: docs/content/course/session-09-when-you-cant-tell.md */
 const HELP =
   "Any grown-up you trust counts, at home or not: a parent or carer, a teacher, a relative, a family friend, a club leader, or Childline (0800 1111). The list stays on your paper, and you choose whether to show it.";
+
+const OPENING: Step[] = [
+  {
+    kind: "choice",
+    title: "The badge order",
+    lead: "Your grown-up is about to reply. Neither of you knows who runs this chat. What do you say?",
+    message: { from: "New badge group", text: "We missed you off the order. Send a picture of your club card and we’ll add you." },
+    options: [
+      ok("“Wait, can we get some help?”", "You can ask for help even if you don’t know who wrote it. The card stays put."),
+      no("“Send the picture.”", "That gives someone you don’t know the details on your card."),
+      hmm("“Tell everyone it’s a trick.”", "You don’t know that. Who could help you work it out?"),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Who could help with the order?",
+    lead: "Pick someone your grown-up could call.",
+    contacts: [
+      hmm("Badge group helper (new chat)", "You’re still in the chat you weren’t sure about. Who do you already know?"),
+      ok("Club leader (already saved)", "The leader says, “I don’t know who set up that group. I’ll ask at the club.” You can leave the question open and keep the card private."),
+    ],
+  },
+];
+
+const WEEK_LATER: Step[] = [
+  {
+    kind: "choice",
+    title: "A week later",
+    lead: "You and your grown-up have been looking for help with a broken bike. Your grown-up starts typing. What do you say?",
+    message: { from: "A new name on the repair board", text: "I can collect the bike. Tell me when everyone will be out." },
+    options: [
+      hmm("“Ask them to send a picture of their van.”", "A picture won’t tell you who you’re talking to."),
+      ok("“Hold on, let’s ask someone together.”", "You don’t need to work this out alone. Your grown-up leaves the message unanswered."),
+      no("“Tell them when we’re out.”", "That would tell a stranger when nobody’s home."),
+    ],
+  },
+  {
+    kind: "contacts",
+    title: "Who can help you decide?",
+    lead: "Choose where your grown-up asks about the offer.",
+    contacts: [
+      ok("Auntie Sal at the bike workshop (already saved)", "Sal says, “I can’t tell who wrote it either. Let’s ask at the workshop together.” Nobody needs to give out the family’s plans."),
+      hmm("Repair helper (number under the offer)", "That takes you back to the same offer. Who else could you ask?"),
+    ],
+  },
+];
 
 export const ROUTES: readonly Route[] = [
   {
     ...TOGETHER,
     how: "Sit side by side. The adult reads aloud. About 15 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "read",
         title: "Sometimes we just can't tell",
@@ -44,6 +91,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "Name one or two people you could ask. They don't have to live with you.",
         example: [HELP],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "When I can't tell, I ask",
@@ -55,6 +103,7 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. Five messages, no timer. About 20 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "choice",
         title: "1. A parent's saved number",
@@ -102,6 +151,7 @@ export const ROUTES: readonly Route[] = [
         prompt: "Say: \"When I can't tell, I ask ____ by ____. If they're not around or not the right person, I ask ____.\"",
         example: [HELP],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "Ask someone you trust",
@@ -113,6 +163,7 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "This time you're the one being asked. The adult plays each family member. About 20 minutes.",
     steps: [
+      ...OPENING,
       {
         kind: "choice",
         title: "A younger sibling asks you",
@@ -150,6 +201,7 @@ export const ROUTES: readonly Route[] = [
           "Your trusted adult outside home is yours to name, privately, if you want to.",
         ],
       },
+      ...WEEK_LATER,
       {
         kind: "end",
         title: "When someone asks me",
