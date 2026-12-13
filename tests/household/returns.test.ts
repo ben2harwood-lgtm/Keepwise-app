@@ -4,7 +4,7 @@ import { allActions, buildPlan } from "../../lib/household/plan";
 import {
   MAX_CHECK_INS, MAX_LOG, MAX_MAP_CHARS, MAX_MARKS, MAX_PEOPLE, MARKS_SLICE, SLICE,
   addPerson, joinHousehold, markDone, readHouseholdMap, readHouseholdMarks, removePerson,
-  replacePhone, setLater, setOwner, splitHousehold, startMap, tagEveryone, updatePerson, type HouseholdMap,
+  replacePhone, setLater, setOwner, splitHousehold, startMap, tagEveryone, undoDone, updatePerson, type HouseholdMap,
 } from "../../lib/household/state";
 import { storeHousehold } from "../../lib/household/store";
 
@@ -54,14 +54,39 @@ describe("returning to a household", () => {
     let changed = save(replacePhone(map, "p3", "iphone", today));
     expect(changed.people[2].swapped).toBe(today);
     const after = buildPlan(changed, today);
-    expect(after.actions.filter(a => a.status === "open").map(a => a.key)).toEqual(deviceChecks);
+    expect(after.actions.filter(a => a.status === "updated").map(a => a.key)).toEqual(deviceChecks);
     expect(after.done).toBe(before.done - deviceChecks.length);
-    expect(changed.marks["phone:p3"]).toBe("@p2");
+    expect(changed.marks["phone:p3"]).toBe(`${today}/r@p2`);
+    for (const key of deviceChecks) {
+      expect(after.actions.find(a => a.key === key)).toMatchObject({ status: "updated", swapped: today });
+    }
     for (const a of after.actions) {
       if (deviceChecks.includes(a.key)) changed = markDone(changed, a.key, a.v, today);
       else expect(changed.marks[a.key]).toBe(map.marks[a.key]);
     }
     expect(buildPlan(save(changed), today).done).toBe(before.done);
+  });
+
+  it("keeps old marks readable and restricts reopen markers to dated device checks", () => {
+    const marks = { "phone:p3": `${today}/12>2026-12-18@p2`, codeword: "@p1", router: ">2027-01-01" };
+    expect(readHouseholdMarks({ version: 1, marks })?.marks).toEqual(marks);
+    for (const value of [`${today}/`, `${today}/0r`, `${today}/rr`, `${today}/r0`, "2026-02-30/r", "r@p2"]) {
+      expect(readHouseholdMarks({ version: 1, marks: { "phone:p3": value } })).toBeNull();
+    }
+    expect(readHouseholdMarks({ version: 1, marks: { codeword: `${today}/r` } })).toBeNull();
+  });
+
+  it("keeps the reopen through deferral, expiry, assignment and undo", () => {
+    const key = "bedtime:p3";
+    const swapped = replacePhone(checkedFamily(today), "p3", "iphone", today);
+    const assigned = setOwner(swapped, key, "p2", today);
+    const later = save(setLater(assigned, key, "2026-12-14", today));
+    expect(later.marks[key]).toBe(`${today}/r>2026-12-14@p2`);
+    expect(buildPlan(later, today).actions.find(a => a.key === key)?.status).toBe("later");
+    expect(save(setLater(later, "codeword", null, "2026-12-14")).marks[key]).toBe(`${today}/r@p2`);
+    const done = save(markDone(later, key, 1, today));
+    expect(done.marks[key]).toBe(`${today}/1r@p2`);
+    expect(save(undoDone(done, key)).marks[key]).toBe(`${today}/r@p2`);
   });
 
   it("handles same-model replacements, two phones, and checks made on or after the swap", () => {
@@ -89,9 +114,9 @@ describe("returning to a household", () => {
     expect(after.actions.map(a => a.status)).toEqual(["updated", "updated", "done"]);
     for (const a of checks) map = markDone(map, a.key, 1, today);
     const swapped = replacePhone(map, "p3", "iphone", today);
-    expect(buildPlan(swapped, today, checks).actions.map(a => a.status)).toEqual(["open", "open", "done"]);
+    expect(buildPlan(swapped, today, checks).actions.map(a => a.status)).toEqual(["updated", "updated", "done"]);
     const checked = markDone(swapped, "downtime:p3", 1, today);
-    expect(buildPlan(checked, today, checks).actions.map(a => a.status)).toEqual(["done", "open", "done"]);
+    expect(buildPlan(checked, today, checks).actions.map(a => a.status)).toEqual(["done", "updated", "done"]);
   });
 
   it("offers one bedtime check per child or teenager with a smartphone", () => {
@@ -202,5 +227,17 @@ describe("returning to a household", () => {
     expect(Object.keys(map.marks).length).toBeLessThanOrEqual(MAX_MARKS);
     for (const slice of splitHousehold(map)) expect(JSON.stringify(slice).length).toBeLessThanOrEqual(MAX_MAP_CHARS);
     expect(save(map)).toEqual(map);
+    // Repeat the swap to exercise the longest marks, including the same-day counter.
+    for (let swap = 1; swap <= 2; swap++) {
+      for (const p of map.people) map = replacePhone(map, p.id, "iphone", today, "iphone");
+      expect(JSON.stringify(splitHousehold(map)[1]).length).toBeLessThanOrEqual(MAX_MAP_CHARS);
+      expect(save(map)).toEqual(map);
+      for (const a of buildPlan(map, today).actions) {
+        if (a.swapped) map = setLater(markDone(map, a.key, a.v, today), a.key, "2027-12-11");
+      }
+      expect(JSON.stringify(splitHousehold(map)[1]).length).toBeLessThanOrEqual(MAX_MAP_CHARS);
+      expect(save(map)).toEqual(map);
+    }
+    if (!older) expect(map.marks["bedtime:p91"]).toBe(`${today}/1r2>2027-12-11@p90`);
   });
 });

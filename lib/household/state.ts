@@ -59,10 +59,12 @@ export type Owner = { key: string; owner: PersonId };
 /**
  * Marks, keyed by action: "<day>/<version>" when done, ">"<day> when set aside until a day, "@<person>" when an
  * adult has taken it on, or any of them together in that order ("2026-12-07/1>2027-01-04@p2").
- * Compact on purpose: every action of the largest household fits.
+ * On the same day, /1 (done) precedes /r (phone replaced), then /1r (checked again, version 1).
+ * A second replacement uses /r2, then /1r2. One digit per check keeps even the largest
+ * fully assigned and deferred household inside the slice limit. The count resets daily.
  */
 export type Marks = Record<string, string>;
-const MARK = /^(?:(\d{4}-\d{2}-\d{2})\/([1-9]\d?))?(?:>(\d{4}-\d{2}-\d{2}))?(?:@(p[1-9]\d?))?$/;
+const MARK = /^(?:(\d{4}-\d{2}-\d{2})\/([1-9]\d?)?(r[2-9]?)?)?(?:>(\d{4}-\d{2}-\d{2}))?(?:@(p[1-9]\d?))?$/;
 
 /**
  * The household record: "<day> <what> <action>" or "<day> own <action> <person>". What the adult marked or decided,
@@ -176,18 +178,26 @@ export function readHouseholdMap(value: unknown): StoredMap | null {
   return JSON.stringify(map).length <= MAX_MAP_CHARS ? map : null;
 }
 
-type Mark = { done?: { day: string; v: number }; until?: string; owner?: PersonId };
-function readMark(value: unknown): Mark | null {
+type Mark = { done?: { day: string; v: number }; reopen?: { day: string; count: number }; until?: string; owner?: PersonId };
+export function readMark(value: unknown): Mark | null {
   if (typeof value !== "string" || value === "") return null;
   const match = MARK.exec(value);
-  if (!match || (match[1] !== undefined && !validDay(match[1])) || (match[3] !== undefined && !validDay(match[3]))) return null;
+  if (!match) return null;
+  const [, day, version, reopen, until, owner] = match;
+  if (day && (!validDay(day) || (!version && !reopen))) return null;
+  if (until && !validDay(until)) return null;
   return {
-    ...(match[1] ? { done: { day: match[1], v: Number(match[2]) } } : {}),
-    ...(match[3] ? { until: match[3] } : {}),
-    ...(match[4] ? { owner: match[4] as PersonId } : {}),
+    ...(version && { done: { day, v: Number(version) } }),
+    ...(reopen && { reopen: { day, count: Number(reopen.slice(1) || 1) } }),
+    ...(until && { until }),
+    ...(owner && { owner: owner as PersonId }),
   };
 }
-const writeMark = ({ done, until, owner }: Mark) => `${done ? `${done.day}/${done.v}` : ""}${until ? `>${until}` : ""}${owner ? `@${owner}` : ""}`;
+export function writeMark({ done, reopen, until, owner }: Mark): string {
+  const day = done?.day ?? reopen?.day;
+  const swap = reopen ? `r${reopen.count === 1 ? "" : reopen.count}` : "";
+  return `${day ? `${day}/${done?.v ?? ""}${swap}` : ""}${until ? `>${until}` : ""}${owner ? `@${owner}` : ""}`;
+}
 
 export function readLogEntry(value: unknown): LogEntry | null {
   if (typeof value !== "string") return null;
@@ -210,7 +220,9 @@ export function readHouseholdMarks(value: unknown): StoredMarks | null {
       const keys = Reflect.ownKeys(marks);
       return keys.length <= MAX_MARKS && keys.every((key) => {
         const property = Object.getOwnPropertyDescriptor(marks, key);
-        return typeof key === "string" && isActionKey(key) && !!property?.enumerable && "value" in property && readMark(property.value) !== null;
+        if (typeof key !== "string" || !isActionKey(key) || !property?.enumerable || !("value" in property)) return false;
+        const mark = readMark(property.value);
+        return mark !== null && (!mark.reopen || !!deviceCheckPerson(key));
       });
     },
   });
@@ -353,10 +365,13 @@ export function replacePhone(map: HouseholdMap, id: PersonId, phone: NewPhone, t
   const previous = old ?? person.devices.find(isMobile);
   const devices = previous ? person.devices.map(d => d === previous ? phone : d) : [...person.devices, phone];
   let next = updatePerson(map, id, { devices: [...new Set(devices)], swapped: today });
-  // The plan can date older checks against swapped, but can't order two events on the same day.
+  // Older completions keep their history via swapped. Same-day checks need an explicit
+  // reopen so a concurrent owner edit cannot restore the old completion during sync.
   for (const { key, day } of doneMarks(map)) {
     if (day === today && deviceCheckPerson(key) === id) {
-      next = changeMark(next, key, ({ until, owner }) => ({ until, owner }));
+      next = changeMark(next, key, ({ reopen, until, owner }) => ({
+        reopen: { day: today, count: Math.min(9, (reopen?.count ?? 0) + 1) }, until, owner,
+      }));
     }
   }
   return next;
@@ -411,7 +426,9 @@ export function setOwner(map: HouseholdMap, key: string, owner: PersonId | null,
 
 /** Mark an action done today, which also ends any set-aside. */
 export function markDone(map: HouseholdMap, key: string, v: number, today: string): HouseholdMap {
-  const next = changeMark(map, key, ({ owner }) => ({ done: { day: today, v }, owner }));
+  const next = changeMark(map, key, ({ owner, reopen }) => ({
+    done: { day: today, v }, reopen: reopen?.day === today ? reopen : undefined, owner,
+  }));
   // Callback practice stays in the marks slice only, without a second entry in the map log.
   return key.startsWith("practised:") ? next : record(next, { day: today, what: "done", key });
 }
@@ -419,7 +436,7 @@ export function markDone(map: HouseholdMap, key: string, v: number, today: strin
 /** Undo a done mark. The record drops that day's "done" entry too, so it never shows something that was taken back. */
 export function undoDone(map: HouseholdMap, key: string): HouseholdMap {
   const day = readMark(map.marks[key])?.done?.day;
-  const next = changeMark(map, key, ({ until, owner }) => ({ until, owner }));
+  const next = changeMark(map, key, mark => ({ ...mark, done: undefined }));
   if (!day || !next.log) return next;
   const gone = writeLog({ day, what: "done", key });
   const at = next.log.lastIndexOf(gone);
@@ -430,9 +447,9 @@ export function undoDone(map: HouseholdMap, key: string): HouseholdMap {
 export function setLater(map: HouseholdMap, key: string, until: string | null, today?: string): HouseholdMap {
   let next = map;
   if (today) {
-    for (const old of laterMarks(map)) if (old.until <= today) next = changeMark(next, old.key, ({ done, owner }) => ({ done, owner }));
+    for (const old of laterMarks(map)) if (old.until <= today) next = changeMark(next, old.key, mark => ({ ...mark, until: undefined }));
   }
-  next = changeMark(next, key, ({ done, owner }) => ({ done, until: until ?? undefined, owner }));
+  next = changeMark(next, key, mark => ({ ...mark, until: until ?? undefined }));
   return until && today ? record(next, { day: today, what: "later", key }) : next;
 }
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mergeHousehold, type SyncedHousehold } from "../../lib/sync/merge";
-import { addPerson, markDone, removePerson, splitHousehold, startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
+import { buildPlan } from "../../lib/household/plan";
+import { addPerson, joinHousehold, markDone, removePerson, replacePhone, setOwner, splitHousehold, startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
 
 const today = "2026-12-07";
 const pack = (map: HouseholdMap): SyncedHousehold => { const [m, marks] = splitHousehold(map); return { map: m, marks }; };
@@ -151,6 +152,29 @@ describe("household merge: additions and shared things", () => {
 });
 
 describe("returning to a synced plan", () => {
+  it("keeps a same-day swap ahead of an owner edit, then honours a fresh check in either merge order", () => {
+    const key = "bedtime:p3";
+    const checked = markDone(updatePerson(base, "p3", { devices: ["iphone"] }), key, 1, today);
+    const assigned = setOwner(checked, key, "p2", today);
+    const swapped = replacePhone(checked, "p3", "android-phone", today);
+    const again = markDone(swapped, key, 1, today);
+    const tomorrow = "2026-12-08";
+    const later = markDone(swapped, key, 1, tomorrow);
+    function bothWays(left: HouseholdMap, right: HouseholdMap, expected: object) {
+      for (const [a, b] of [[left, right], [right, left]]) {
+        const { value, notices } = mergeHousehold(pack(checked), pack(a), pack(b));
+        expect(notices).toEqual([]);
+        const plan = buildPlan(joinHousehold(value.map, value.marks), tomorrow);
+        expect(plan.actions.find(a => a.key === key)).toMatchObject(expected);
+      }
+    }
+    bothWays(swapped, assigned, { status: "updated", swapped: today, owner: "p2" });
+    bothWays(again, swapped, { status: "done", doneOn: today });
+    bothWays(again, assigned, { status: "done", doneOn: today, owner: "p2" });
+    bothWays(later, swapped, { status: "done", doneOn: tomorrow });
+    bothWays(replacePhone(again, "p3", "iphone", today), again, { status: "updated", swapped: today });
+  });
+
   it("round-trips a swap, bedtime rule and practice through the strict sync reader", async () => {
     const { contents, readContents } = await import("../../lib/sync/client");
     const { makeDeviceKeys } = await import("../../lib/sync/crypto");

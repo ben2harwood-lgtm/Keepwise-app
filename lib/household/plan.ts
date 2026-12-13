@@ -1,7 +1,7 @@
 /**
  * The personalised household plan: every action the map calls for, and the three for this week.
  *
- * Actions are worked out from the map each time, never stored. Only "done on <day>" and "later until <day>" marks
+ * Actions are worked out from the map each time, never stored. Only their compact marks
  * are stored (lib/household/state.ts). An action comes back as a recheck when its review interval passes, or when
  * its guidance changes (its version goes up), so the plan keeps itself current. Copy rules: calm, specific,
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
@@ -9,7 +9,7 @@
 import type { ProgrammeId } from "../programmes/catalogue";
 import { getCorrections, type Correction } from "../trust/corrections";
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, isMobile, type AccountId } from "./catalogue";
-import { addDays, deviceCheckPerson, doneMarks, isActionKey, isViewer, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
+import { addDays, deviceCheckPerson, isActionKey, isViewer, readMark, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
 export type Pillar = "spot" | "setup" | "grow";
 export type AnswerField = "checksWith" | "recovery" | "account";
@@ -356,29 +356,30 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
     return latest?.action === "withdrawn" ? latest : undefined;
   };
   const note = (fix: Correction | undefined) => fix && { correction: { id: fix.id, title: fix.title, action: fix.action, what: fix.what, fixedOn: fix.fixedOn } };
-  const dones = new Map(doneMarks(map).map((d) => [d.key, d]));
-  const laters = new Map(laterMarks(map).map((l) => [l.key, l]));
-  const owned = new Map(ownerMarks(map).map((o) => [o.key, o.owner]));
   const planned = actions.map((action): PlannedAction => {
-    const owner = owned.get(action.key);
-    return owner ? { ...plan(action), owner } : plan(action);
+    const mark = readMark(map.marks[action.key]);
+    const result = plan(action, mark);
+    return mark?.owner ? { ...result, owner: mark.owner } : result;
   });
-  function plan(action: Action): PlannedAction {
-    const done = dones.get(action.key);
-    const later = laters.get(action.key);
-    const deferred = later && later.until > today ? later.until : undefined;
+  function plan(action: Action, mark: ReturnType<typeof readMark>): PlannedAction {
+    const { done, reopen, until } = mark ?? {};
+    const deferred = until && until > today ? until : undefined;
     const withdrawn = note(withdrawnFor(action)) ?? {};
+    const id = deviceCheckPerson(action.key);
+    const swapped = id && map.people.find(p => p.id === id)?.swapped;
     if (done) {
       const reviewOn = addDays(done.day, action.review);
       const fix = correctionFor(action, done.day);
-      const id = deviceCheckPerson(action.key);
-      const swapped = id && map.people.find(p => p.id === id)?.swapped;
       const newPhone = swapped && done.day < swapped ? swapped : undefined;
       const status: Status = done.v < action.v || fix || newPhone ? "updated" : reviewOn <= today ? "recheck" : "done";
       const why = { ...(note(fix) ?? withdrawn), ...(newPhone && { swapped: newPhone }) };
       // "Not this week" on a recheck sets it aside without losing when it was last done.
       if (status !== "done" && deferred) return { ...action, status: "later", doneOn: done.day, reviewOn, laterUntil: deferred, ...why };
       return { ...action, status, doneOn: done.day, reviewOn, ...why };
+    }
+    if (reopen) {
+      const why = { ...withdrawn, swapped: swapped || reopen.day };
+      return deferred ? { ...action, status: "later", laterUntil: deferred, ...why } : { ...action, status: "updated", ...why };
     }
     if (deferred) return { ...action, status: "later", laterUntil: deferred, ...withdrawn };
     return { ...action, status: "open", ...withdrawn };
