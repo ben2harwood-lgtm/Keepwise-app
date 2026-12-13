@@ -2,14 +2,14 @@
  * The personalised household plan: every action the map calls for, and the three for this week.
  *
  * Actions are worked out from the map each time, never stored. Only "done on <day>" and "later until <day>" marks
- * are stored (lib/household/state.ts). An action comes back as a recheck when its review interval passes, or when
- * its guidance changes (its version goes up), so the plan keeps itself current. Copy rules: calm, specific,
+ * are stored (lib/household/state.ts). A completed action comes back when the map adds something it covers,
+ * its review interval passes or its guidance changes. Copy rules: calm, specific,
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
 import type { ProgrammeId } from "../programmes/catalogue";
 import { getCorrections, type Correction } from "../trust/corrections";
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, type AccountId } from "./catalogue";
-import { addDays, doneMarks, isActionKey, isViewer, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
+import { MAP_RECHECK, addDays, doneMarks, isActionKey, isViewer, laterMarks, ownerMarks, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
 export type Pillar = "spot" | "setup" | "grow";
 export type AnswerField = "checksWith" | "recovery" | "account";
@@ -37,6 +37,8 @@ export interface Action {
 export type Status = "open" | "later" | "done" | "recheck" | "updated";
 export interface PlannedAction extends Action {
   status: Status; doneOn?: string; reviewOn?: string; laterUntil?: string;
+  /** What changed on the map since this was last marked done. */
+  mapChange?: string;
   /** The adult who took it on, if anyone has. */
   owner?: PersonId;
   /** The guide this action links to was corrected or withdrawn after it was done (public correction log, KW166). */
@@ -185,8 +187,9 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
       steps: ["Open the walkthrough with the phone in hand.", "Go through each setting together, ticking as you go."],
       link: { href: "/library/first-phone", label: "Open the set-up walkthrough" },
     });
-    const tablet = person.devices.find((d) => d === "ipad" || d === "android-tablet");
-    if (tablet && !person.devices.some((d) => PHONES.includes(d))) actions.push({
+    // Keep the tablet check when a phone is added. The latest tablet determines which guide to open.
+    const tablet = person.devices.filter((d) => d === "ipad" || d === "android-tablet").at(-1);
+    if (tablet) actions.push({
       key: `tablet:${person.id}`, programme: "new-device", v: 1, pillar: "setup", people, weight: 56, review: 180, minutes: 20,
       title: `Check the ${DEVICES[tablet]} settings with ${label}`,
       why: "A tablet uses the same family controls as a phone.",
@@ -311,7 +314,17 @@ export function allActions(map: HouseholdMap, viewer?: PersonId | null): Action[
   return [...householdActions(map), ...map.people.flatMap((person) => personActions(map, person, viewer))];
 }
 
-/** `actions` is for tests that need a newer guidance version than the live one. */
+function mapChangeReason(key: string): string {
+  switch (key.split(":")[0]) {
+    case "codeword": return "Someone joined the map. Go through the code word and callback rule with them.";
+    case "ai":
+    case "aiadult": return "An AI tool was added. Check that your rules cover the new tool.";
+    case "app":
+    case "bank": return "An app was added. Check it together.";
+    default: return "A device was added. Repeat this check for the new device.";
+  }
+}
+
 /** The page a link points at, without any #section or ?query. */
 const pageOf = (href: string) => href.split(/[?#]/)[0];
 
@@ -346,8 +359,9 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
     if (done) {
       const reviewOn = addDays(done.day, action.review);
       const fix = correctionFor(action, done.day);
-      const status: Status = done.v < action.v || fix ? "updated" : reviewOn <= today ? "recheck" : "done";
-      const why = note(fix) ?? withdrawn;
+      const changed = done.v === MAP_RECHECK;
+      const status: Status = done.v < action.v || fix ? "updated" : changed || reviewOn <= today ? "recheck" : "done";
+      const why = { ...(note(fix) ?? withdrawn), ...(changed && { mapChange: mapChangeReason(action.key) }) };
       // "Not this week" on a recheck sets it aside without losing when it was last done.
       if (status !== "done" && deferred) return { ...action, status: "later", doneOn: done.day, reviewOn, laterUntil: deferred, ...why };
       return { ...action, status, doneOn: done.day, reviewOn, ...why };

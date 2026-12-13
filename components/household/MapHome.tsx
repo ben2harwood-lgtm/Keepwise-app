@@ -199,6 +199,17 @@ function CorrectionNote({ action, inline }: { action: PlannedAction; inline?: bo
 }
 const withdrawn = (action: PlannedAction) => action.correction?.action === "withdrawn";
 
+function RecheckNote({ action }: { action: PlannedAction }) {
+  const { shared, pausedHere, unknownHere, clearedHere } = usePageFlags();
+  if (!action.mapChange || !action.doneOn) return null;
+  // Shared marks record who took a task on, not which adult marked it complete.
+  const byYou = shared || pausedHere || unknownHere || clearedHere ? "" : " by you";
+  return <span style={{ display: "block" }}>
+    <strong>Why we&apos;re asking again</strong> {action.mapChange}
+    <span className={styles.small} style={{ display: "block" }}>Last marked complete{byYou} on {formatDay(action.doneOn)}</span>
+  </span>;
+}
+
 function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: PlannedAction; today: string; save: Apply }) {
   const person = action.answer && map.people.find((p) => p.id === action.answer!.person);
   return <article className={styles.task}>
@@ -211,6 +222,7 @@ function ActionCard({ map, action, today, save }: { map: HouseholdMap; action: P
         About {action.minutes} min
       </span>
     </div>
+    <RecheckNote action={action} />
     <CorrectionNote action={action} />
     <p style={{ margin: 0 }}>{action.why}</p>
     {!withdrawn(action) && <ol className={styles.steps}>{action.steps.map((s) => <li key={s}>{s}</li>)}</ol>}
@@ -259,6 +271,7 @@ function PlanList({ title, items, map, today, save, open }: { title: string; ite
           {a.answer && a.status === "open" && "· answer it on the map"}
           {ownerWords(map, a, viewing)}
         </span>
+        <RecheckNote action={a} />
         {a.correction && <CorrectionNote action={a} inline />}
       </span>
       <span className={styles.noPrint}>

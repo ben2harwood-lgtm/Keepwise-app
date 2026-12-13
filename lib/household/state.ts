@@ -9,7 +9,7 @@
  */
 import { list, oneOf, readRecord, uniqueTextList, validDay } from "../../contracts/primitives";
 import {
-  ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, DEVICES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, keys,
+  ACCOUNTS, AGE_BANDS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, keys,
   type AccountId, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Relation, type Role, type SharedId,
 } from "./catalogue";
 
@@ -291,13 +291,24 @@ function personTag(): string {
   return Array.from(bytes, (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
 }
 
+// Reserve the last two-digit mark version for a completed check whose scope grew.
+// Marking it done again writes the current guidance version, even on the same day.
+export const MAP_RECHECK = 99;
+
+function reopen(map: HouseholdMap, key: string): HouseholdMap {
+  const mark = readMark(map.marks[key]);
+  if (!mark?.done || mark.done.v === MAP_RECHECK) return map;
+  const value = writeMark({ ...mark, done: { ...mark.done, v: MAP_RECHECK } });
+  return { ...map, marks: { ...map.marks, [key]: value } };
+}
+
 export function addPerson(map: HouseholdMap, role: Exclude<Role, "you">, today: string, detail?: Relation | AgeBand): HouseholdMap {
   const id = nextPersonId(map);
   if (!id) return map;
   const person: Person = { ...blank(id, role), k: personTag() };
   if (role === "child") Object.assign(person, { ageBand: (detail as AgeBand) ?? AGE_BANDS[0], bandOn: today });
   else person.relation = (detail as Relation) ?? RELATIONS_FOR[role][0];
-  return { ...map, people: [...map.people, person] };
+  return reopen({ ...map, people: [...map.people, person] }, "codeword");
 }
 
 /** Removing someone also forgets their done actions and resets anyone who pointed at them. */
@@ -326,12 +337,33 @@ export function removePerson(map: HouseholdMap, id: PersonId): HouseholdMap {
 }
 
 export function updatePerson(map: HouseholdMap, id: PersonId, change: Partial<Omit<Person, "id" | "role">>): HouseholdMap {
-  return { ...map, people: map.people.map((person) => {
-    if (person.id !== id) return person;
-    // A different main account has its own recovery details: they haven't been checked yet.
-    const accountChanged = change.account !== undefined && change.account !== person.account && change.recovery === undefined;
-    return { ...person, ...change, ...(accountChanged ? { recovery: "unsure" as const } : {}) };
-  }) };
+  const person = map.people.find((p) => p.id === id);
+  if (!person) return map;
+  // A different main account has its own recovery details: they haven't been checked yet.
+  const accountChanged = change.account !== undefined && change.account !== person.account && change.recovery === undefined;
+  const updated = { ...person, ...change, ...(accountChanged ? { recovery: "unsure" as const } : {}) };
+  let next = { ...map, people: map.people.map((p) => p.id === id ? updated : p) };
+
+  // Only additions extend a check. A pact or school rule still holds for another AI tool.
+  if (updated.ai.some((tool) => !person.ai.includes(tool))) {
+    next = reopen(next, person.role === "child" ? `ai:${id}` : `aiadult:${id}`);
+  }
+  for (const device of updated.devices) {
+    if (person.devices.includes(device)) continue;
+    if (person.role === "older" && (PHONES.includes(device) || device === "landline" || device === "basic-phone")) {
+      next = reopen(next, `calls:${id}`);
+    }
+    if (person.role !== "child") continue;
+    if (PHONES.includes(device)) next = reopen(next, `phone:${id}`);
+    if (device === "ipad" || device === "android-tablet") next = reopen(next, `tablet:${id}`);
+    if (CONSOLES.includes(device)) next = reopen(next, `console:${id}`);
+    if (device === "school-device") next = reopen(next, `schooldev:${id}`);
+  }
+  // Apps have individual keys. An existing mark can still be present before pruning or after sync.
+  for (const app of updated.apps) {
+    if (!person.apps.includes(app)) next = reopen(next, app === "banking" ? `bank:${id}` : `app:${id}:${app}`);
+  }
+  return next;
 }
 
 export function toggleIn<T extends string>(items: readonly T[], item: T): T[] {

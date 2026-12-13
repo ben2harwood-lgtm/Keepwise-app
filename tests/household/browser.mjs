@@ -137,12 +137,28 @@ try {
     await page.getByRole("heading", { name: "This week" }).waitFor();
     await shot("4-plan");
 
-    // Edit a person: add an AI tool to Child 2 and see a new action.
+    // Edit a person: add an AI tool to Child 1 and see a new action.
     await page.getByRole("button", { name: "Edit Child 1" }).click();
     await page.getByRole("group", { name: "AI tools" }).getByRole("button", { name: "Gemini" }).click();
     await page.getByRole("button", { name: "Done editing" }).click();
     await page.getByText("Still to do").click();
     await page.getByRole("link", { name: "Look at Child 1’s AI tools together" }).waitFor();
+
+    // Finish Child 2’s check, then add a second tool the following day.
+    const whole = page.getByRole("region", { name: "Your whole plan" });
+    const aiCheck = whole.getByRole("listitem").filter({ hasText: "Look at Child 2’s AI tools together" });
+    await aiCheck.getByRole("button", { name: "Mark done" }).click();
+    const lastDay = await page.evaluate(() => new Date().toLocaleDateString("en-GB", { dateStyle: "long" }));
+    await page.clock.setFixedTime(new Date(Date.now() + 86400000));
+    await page.reload();
+    await page.getByRole("button", { name: "Edit Child 2" }).click();
+    await page.getByRole("group", { name: "AI tools" }).getByRole("button", { name: "Copilot" }).click();
+    await page.getByRole("button", { name: "Done editing" }).click();
+    await page.reload();
+    await whole.getByText("Still to do").click();
+    await aiCheck.getByText("Why we're asking again", { exact: true }).waitFor();
+    await aiCheck.getByText(`Last marked complete by you on ${lastDay}`, { exact: true }).waitFor();
+    assert.equal(await whole.getByText("Why we're asking again").count(), 1);
 
     // axe on the first-run map state and the edited map: no serious or critical issues (the gate's bar).
     await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
