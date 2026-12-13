@@ -1,5 +1,5 @@
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./notices/schedule";
-import { gbpPence, plans, type Plan } from "./pricing";
+import { gbpPence, isOfferedPlan, plans, type Plan } from "./pricing";
 import { DMCC_SUBSCRIPTIONS_START, firstRenewal, startOfUkDay, ukDate } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ownEndsAt, type AccessUser } from "./access";
@@ -45,7 +45,8 @@ export interface CheckoutIo {
 export async function prepareCheckout(tier: CheckoutTier, io: CheckoutIo, startWording = startNowWording().version, now = new Date(), plan: Plan = "family-year"): Promise<string> {
   // The tick must be in the wording in force now (startNowWording), and the checkout must close before the contract
   // rules change at the next boundary (checkoutOpenNow), so a buyer always pays under the words they were shown.
-  if (startWording !== startNowWording(now).version || !checkoutOpenNow(now)) throw new Error("checkout_wording");
+  if (!isOfferedPlan(plan)) throw new Error("checkout_denied");
+  if (startWording !== startNowWording(now, plan).version || !checkoutOpenNow(now)) throw new Error("checkout_wording");
   const adult = await io.adult();
   if (!adult || (tier === "stay-current" && (plan !== "family-year" || !adult.hasPaidPurchase)) ||
       (tier === "system" && adult.hasPaidPurchase)) throw new Error("checkout_denied");
@@ -113,7 +114,7 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
     },
     async noteStartNow(intent, wording) {
       const result = await db.rpc("kws_note_start_now", { intent, wording });
-      if (result.error) throw new Error("checkout_unavailable");
+      if (result.error || result.data?.noted !== true) throw new Error("checkout_unavailable");
     },
     async bindSession(intent, provider_session) {
       const result = await db.rpc("kw005_bind_session", { intent, provider_session });
@@ -170,7 +171,7 @@ export const START_NOW_FIELD = "start_now";
  * and downloads) that opens at once, so the express request to start (CCR 2013 reg 36) comes with the
  * acknowledgement for digital content (reg 37), and our own promise is kept separate so nobody loses money.
  */
-export const START_NOW_DECEMBER = {
+const originalDecember = {
   version: "2026-12-11.2",
   label: "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel, and that once the library and downloads open, the law’s right to cancel does not apply to that digital content. KeepWise’s own promise still applies: if I cancel within the 14 days, I get the whole payment back.",
 } as const;
@@ -180,19 +181,35 @@ export const START_NOW_DECEMBER = {
  * content alone (reg 7), and the membership mixes a service with content, so the buyer keeps the right. The tick is
  * only the request to start straight away.
  */
-export const START_NOW_JANUARY = {
+const originalJanuary = {
   version: "2027-01-01.1",
   label: "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel. I keep my legal right to cancel within those 14 days, and KeepWise’s own promise means I get the whole payment back if I do.",
 } as const;
-/** The tick in force at a moment (UK calendar): the form posts its version, and checkout refuses any other. */
-export function startNowWording(now = new Date()): { version: string; label: string } {
-  return ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? START_NOW_JANUARY : START_NOW_DECEMBER;
+// Keep each recorded label immutable. The database accepts date.revision values only.
+// These are the choices the buyer ticked, including the billing period for Family.
+function planTicks(choice: string, december: string, january: string) {
+  return {
+    december: { version: december, label: `${choice} ${originalDecember.label}` },
+    january: { version: january, label: `${choice} ${originalJanuary.label}` },
+  };
 }
-/** Every tick wording ever shown, by version (the purchase confirmation quotes the one the buyer ticked). */
-export const START_NOW_VERSIONS: Readonly<Record<string, string>> = {
-  [START_NOW_DECEMBER.version]: START_NOW_DECEMBER.label,
-  [START_NOW_JANUARY.version]: START_NOW_JANUARY.label,
+const ticks = {
+  "family-year": planTicks("I choose KeepWise Family for a year.", "2026-12-13.1", "2027-01-01.2"),
+  "family-month": planTicks("I choose KeepWise Family for a month.", "2026-12-13.2", "2027-01-01.3"),
+  "plus-year": planTicks("I choose KeepWise Family Plus for a year.", "2026-12-13.3", "2027-01-01.4"),
 };
+export const START_NOW_DECEMBER = ticks["family-year"].december;
+export const START_NOW_JANUARY = ticks["family-year"].january;
+
+/** The tick in force for this plan at a moment (UK calendar). */
+export function startNowWording(now = new Date(), plan: Plan = "family-year") {
+  return ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? ticks[plan].january : ticks[plan].december;
+}
+/** Purchase confirmations must still quote the original, pre-plan wording. */
+export const START_NOW_VERSIONS: Readonly<Record<string, string>> = Object.fromEntries(
+  [originalDecember, originalJanuary, ...Object.values(ticks).flatMap(pair => [pair.december, pair.january])]
+    .map(({ version, label }) => [version, label]),
+);
 /** Minutes a Stripe Checkout Session must stay open at the least (Stripe: expires_at at least 30 minutes ahead). */
 const MIN_SESSION_MINUTES = 45;
 /**

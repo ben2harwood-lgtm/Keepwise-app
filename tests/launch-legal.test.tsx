@@ -47,6 +47,7 @@ describe("launch legal settings and copy", () => {
 
   it("renders the drafted sections with fixture settings and price substituted", async () => {
     fixture();
+    vi.stubEnv("PLUS_ON_SALE", "1");
     vi.stubEnv("NEXT_PUBLIC_HOSTING_PROVIDER", "Fixture Hosting");
     vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Fixture Data");
     vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Fixture Mail");

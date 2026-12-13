@@ -1,6 +1,7 @@
 import { expect, it, vi } from "vitest";
 import { plans, expectedPence, isPlan } from "../lib/pricing";
-import { planPrices } from "../lib/offer";
+import { annualComparison, annualSaving, paymentTerms, planPrices, plusBenefits } from "../lib/offer";
+import { startNowWording, START_NOW_VERSIONS } from "../lib/checkout";
 import register from "../content/claims/register.json";
 import { safeReturnPath } from "../lib/auth/policy";
 import { setupTestPrices } from "../scripts/hosted-rehearsal/stripe-test-setup.mjs";
@@ -17,7 +18,31 @@ it.each(terms)("prices %s identically on first payment and renewal", (id, name, 
 });
 
 it("keeps the assembled public prices in the claims register", () => {
-  expect(register.claims.find(claim => claim.id === "CLM-017")?.wording).toBe(planPrices);
+  const pending = register.claims.filter(claim => claim.status === "pending-ben").map(claim => claim.wording);
+  expect(pending).toEqual(expect.arrayContaining([planPrices(), annualComparison, annualSaving, paymentTerms, ...plusBenefits]));
+  vi.stubEnv("PLUS_ON_SALE", "1");
+  try {
+    expect(register.claims.find(claim => claim.id === "CLM-017")?.wording).toBe(planPrices());
+  } finally { vi.unstubAllEnvs(); }
+});
+
+it("has six distinct, storable consent versions and keeps the original words for confirmations", () => {
+  const versions = new Set<string>();
+  for (const [plan, name, , interval] of terms) {
+    for (const date of ["2026-12-31T23:00Z", "2027-01-01T00:00Z"]) {
+      const { version, label } = startNowWording(new Date(date), plan);
+      expect(version).toMatch(/^\d{4}-\d{2}-\d{2}\.\d+$/);
+      expect(label).toContain(`I choose ${name} for a ${interval}.`);
+      expect(label.includes("does not apply")).toBe(date.startsWith("2026"));
+      expect(START_NOW_VERSIONS[version]).toBe(label);
+      versions.add(version);
+    }
+  }
+  expect(versions.size).toBe(6);
+  for (const old of ["2026-12-11.2", "2027-01-01.1"]) {
+    expect(versions.has(old)).toBe(false);
+    expect(START_NOW_VERSIONS[old]).toMatch(/^Please start my membership/);
+  }
 });
 
 it("offers only the approved plans and preserves only known choices across sign-in", () => {

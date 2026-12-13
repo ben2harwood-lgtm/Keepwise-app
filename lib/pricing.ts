@@ -8,6 +8,12 @@ export type Plan = keyof typeof plans;
 export function isPlan(value: unknown): value is Plan {
   return typeof value === "string" && Object.prototype.hasOwnProperty.call(plans, value);
 }
+/** New offers only. Existing subscriptions and receipts still recognise all plans. */
+export function isOfferedPlan(value: unknown): value is Plan {
+  if (!isPlan(value)) return false;
+  if (plans[value].tier === "family") return true;
+  return process.env.PLUS_ON_SALE === "1" && (process.env.PRICING_VARIANT ?? "two-tier") === "two-tier";
+}
 export function expectedPence(plan: Plan): number {
   return plans[plan].pence;
 }

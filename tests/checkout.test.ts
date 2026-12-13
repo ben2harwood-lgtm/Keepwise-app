@@ -124,7 +124,10 @@ function nativeFixture() {
     return Response.json(session);
   });
   const single = vi.fn(async () => ({ data: { auth_subject: "subject" }, error: null }));
-  const rpc = vi.fn(async (name: string) => { actions.push(name); return { data: row, error: null }; });
+  const rpc = vi.fn(async (name: string) => {
+    actions.push(name);
+    return { data: name === "kws_note_start_now" ? { noted: true } : row, error: null };
+  });
   const db = { from: vi.fn(() => ({ select: vi.fn(() => ({ eq: vi.fn(() => ({ single })) })) })), rpc } as unknown as SupabaseClient;
   function legacy() {
     row.plan = intent.plan = null;
@@ -150,6 +153,7 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     ["plus-year", 19900, "year", "STRIPE_PRICE_PLUS_YEAR"],
   ] as const)("takes %s from form to stored intent and provider", async (plan, amount, interval, setting) => {
     nativeEnv(); const f = nativeFixture();
+    vi.stubEnv("PLUS_ON_SALE", "1");
     vi.stubEnv(setting, "price_selected");
     f.row.plan = plan;
     f.row.price_id = f.price.id = "price_selected";
@@ -157,13 +161,34 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     f.row.amount_pence = f.price.unit_amount = f.item.amount_total = f.item.amount_subtotal = amount;
     f.session.amount_subtotal = f.session.amount_total = amount;
     vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
-    const req = () => nativePost("system", `&plan=${plan}&start_now=${startNowWording().version}`);
+    const wording = startNowWording(new Date(), plan).version;
+    const req = () => nativePost("system", `&plan=${plan}&start_now=${wording}`);
+    const other = startNowWording(new Date(), plan === "family-year" ? "family-month" : "family-year");
+    expect((await POST(nativePost("system", `&plan=${plan}&start_now=${other.version}`))).headers.get("location")).toContain("refused=changed");
+    expect(f.rpc).not.toHaveBeenCalled();
+    expect(f.fetcher).not.toHaveBeenCalled();
     expect((await POST(req())).headers.get("location")).toBe(f.session.url);
+    expect(f.rpc).toHaveBeenCalledWith("kws_note_start_now", { intent: INTENT_ID, wording });
     expect(f.rpc).toHaveBeenCalledWith("kws_create_intent", expect.objectContaining({ selected_plan: plan, amount, provider_price: "price_selected" }));
     f.fetcher.mockClear();
     f.row.plan = plan === "plus-year" ? "family-year" : "plus-year";
     expect((await POST(req())).headers.get("location")).toContain("refused=1");
     expect(f.fetcher).not.toHaveBeenCalled();
+  });
+  it.each([["0", "two-tier"], ["1", "family-only"]])("rejects hidden Plus before reading the account (%s, %s)", async (flag, variant) => {
+    nativeEnv();
+    vi.stubEnv("PLUS_ON_SALE", flag);
+    vi.stubEnv("PRICING_VARIANT", variant);
+    vi.stubEnv("STRIPE_PRICE_PLUS_YEAR", "price_plus");
+    vi.mocked(getAdultSession).mockClear();
+    const now = new Date();
+    const version = startNowWording(now, "plus-year").version;
+    const response = await POST(nativePost("system", `&plan=plus-year&start_now=${version}`));
+    expect(response.status).toBe(400);
+    expect(getAdultSession).not.toHaveBeenCalled();
+    const adapter = io();
+    await expect(prepareCheckout("system", adapter, version, now, "plus-year")).rejects.toThrow("checkout_denied");
+    expect(adapter.adult).not.toHaveBeenCalled();
   });
   it.each(["plus-month", "founding", "constructor", "family-year&plan=plus-year"])("refuses invalid or ambiguous plan %s", async plan => {
     nativeEnv(); const f = nativeFixture(); vi.mocked(getDb).mockReturnValue(f.db);
@@ -191,6 +216,21 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     expect(body.get("mode")).toBe("subscription");
     expect(body.get("success_url")).toBe("https://keepwise.test/library?checkout=returned");
     expect(body.has("customer_email")).toBe(false); expect(String(create[1]?.body)).not.toContain("subject");
+  });
+  it.each([
+    ["the kws_start_requests table is missing", { data: null, error: { code: "42P01", message: 'relation "kws_start_requests" does not exist' } }],
+    ["the start request is unconfirmed", { data: null, error: null }],
+    ["the start request was not recorded", { data: { noted: false }, error: null }],
+  ] as const)("refuses checkout before contacting Stripe when %s", async (_, result) => {
+    nativeEnv(); const f = nativeFixture();
+    const rpc = vi.fn(async (name: string) => name === "kws_note_start_now" ? result : f.rpc(name));
+    vi.mocked(getDb).mockReturnValue({ ...f.db, rpc } as unknown as SupabaseClient);
+    vi.stubGlobal("fetch", f.fetcher);
+
+    expectRefused(await POST(nativePost()));
+    expect(rpc).toHaveBeenCalledWith("kws_note_start_now", { intent: INTENT_ID, wording: startNowWording().version });
+    expect(rpc.mock.calls.map(([name]) => name)).toEqual(["kws_create_intent", "kws_note_start_now"]);
+    expect(f.fetcher).not.toHaveBeenCalled();
   });
   it("uses the payment-mode renewal package only for an adult with paid base", async () => {
     nativeEnv(); const f = nativeFixture();
@@ -413,6 +453,7 @@ describe("KW-A8C abandoned checkout at today's price", () => {
     });
     let retired = false;
     const rpc = vi.fn(async (name: string) => {
+      if (name === "kws_note_start_now") return f.rpc(name);
       f.actions.push(name); if (name === "kwa8b_retire_intent") retired = true;
       return { data: retired ? fresh : bound, error: null };
     });
@@ -574,6 +615,7 @@ describe("KW-A9 rehearsal repairs at the checkout route", () => {
     });
     let retired = false;
     const rpc = vi.fn(async (name: string) => {
+      if (name === "kws_note_start_now") return f.rpc(name);
       if (name === "kwa8b_retire_intent") retired = true;
       if (retired) Object.assign(f.price, { type: "recurring", recurring: { interval: "year", interval_count: 1, usage_type: "licensed" } });
       return { data: retired ? { ...f.row, id: FRESH, plan: "family-year" } : { ...f.row, session_id: "cs_test_fixture" }, error: null };
