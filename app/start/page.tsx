@@ -15,13 +15,16 @@ export default function StartPage() {
   return (
     <>
       <SiteHeader descriptor="First-phone plan" />
-      <main>
+      <main id="no-plan" className="group">
         <section className="page-hero fp-hero">
           <div className="container narrow">
             <p className="eyebrow">Free to see</p>
-            <h1 className="fp-title">Four questions, then your first-phone plan.</h1>
+            <h1 className="fp-title">
+              <span className="group-target:hidden">Start your first-phone plan</span>
+              <span className="hidden group-target:inline">No first-phone plan on this device yet</span>
+            </h1>
             <p className="fp-lede">
-              We ask for age band, phones and apps only. No names, no birthdays, no school.
+              Answer four questions about age band, phones and apps. No names, no birthdays, no school.
             </p>
           </div>
         </section>

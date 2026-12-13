@@ -1,0 +1,1 @@
+| `claude/emergency-links-and-headings` | Team 8 Content | Astra | 1 | Link the emergency scam card to first-hour help and distinguish the first-phone questions, missing plan and saved plan headings. |

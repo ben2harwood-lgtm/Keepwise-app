@@ -99,6 +99,13 @@ export async function lockedStanding(adult: AccessUser | null): Promise<Standing
   return (await lockedMembership(adult)).standing;
 }
 
+/** Locked pages describe household access too. Checkout itself always uses the adult's own billing. */
+export async function lockedStanding(adult: AccessUser | null): Promise<Standing> {
+  const own = await purchaseStanding(adult);
+  if (!adult?.viaHousehold || own === "waiting" || own === "confirming" || own === "pending") return own;
+  return standingFor(membershipState(adult, null));
+}
+
 /** Plain words for each standing, shared by the locked library and the checkout page. */
 export const STANDING_WORDS: Record<Exclude<Standing, "none">, string> = {
   closed: membershipMessages.ended,

@@ -5,8 +5,12 @@
     {
       "id": "CLM-001",
       "wording": "Your answers and your plan stay on your own device.",
-      "sources": ["lib/offer.ts"],
-      "surfaces": ["/"],
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/"
+      ],
       "kind": "privacy",
       "evidence": "Launch rule 3. /plan builds the plan in the browser from answers kept on the device and receives only public facts (app/plan/page.tsx, components/FirstPhonePlan.tsx). Tests: tests/questionnaire-pii.test.ts, tests/no-child-pii.test.ts, tests/first-phone-plan.test.tsx.",
       "scope": "The free first-phone questions and plan, on the browser where they were entered. Does not cover member accounts or purchase records, which are held on our servers.",
@@ -19,8 +23,12 @@
     {
       "id": "CLM-002",
       "wording": "We ask for age band, devices and apps only. No child names, no school, no screenshots.",
-      "sources": ["lib/offer.ts"],
-      "surfaces": ["/"],
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/"
+      ],
       "kind": "privacy",
       "evidence": "Launch rule 3; questionnaire fields in lib/first-phone and components/FirstPhoneQuestions.tsx; tests/questionnaire-pii.test.ts and tests/no-child-pii.test.ts enforce no child identifiers.",
       "scope": "The first-phone questions only.",
@@ -33,8 +41,12 @@
     {
       "id": "CLM-003",
       "wording": "It isn't monitoring software, emergency help, or a guarantee.",
-      "sources": ["lib/offer.ts"],
-      "surfaces": ["/"],
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/"
+      ],
       "kind": "boundary",
       "evidence": "Product scope: no monitoring, no incident handling (launch rules 2 and 5).",
       "scope": "Whole product.",
@@ -47,8 +59,12 @@
     {
       "id": "CLM-004",
       "wording": "Each step links to Apple's or Google's own instructions and, where one exists, a check you run yourself.",
-      "sources": ["lib/offer.ts"],
-      "surfaces": ["/"],
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/"
+      ],
       "kind": "sources",
       "evidence": "Launch rule 8; every first-phone step carries a source URL and last-checked date (lib/first-phone/plan.ts); tests/first-phone-plan.test.tsx.",
       "scope": "First-phone set-up steps for iPhone and Android.",
@@ -61,8 +77,12 @@
     {
       "id": "CLM-005",
       "wording": "Free to use · no sign-in",
-      "sources": ["app/checklist/page.tsx"],
-      "surfaces": ["/checklist"],
+      "sources": [
+        "app/checklist/page.tsx"
+      ],
+      "surfaces": [
+        "/checklist"
+      ],
       "kind": "access",
       "evidence": "/checklist is a static server page with no account check (app/checklist/page.tsx); on the R0 list in lib/release.ts.",
       "scope": "The First Phone checklist page.",
@@ -75,8 +95,12 @@
     {
       "id": "CLM-006",
       "wording": "This sample uses made-up household choices. It does not read or replace your saved answers.",
-      "sources": ["app/sample/page.tsx"],
-      "surfaces": ["/sample"],
+      "sources": [
+        "app/sample/page.tsx"
+      ],
+      "surfaces": [
+        "/sample"
+      ],
       "kind": "privacy",
       "evidence": "app/sample/page.tsx builds the plan from fixed fictional choices on the server and reads no browser storage.",
       "scope": "The sample page.",
@@ -89,8 +113,12 @@
     {
       "id": "CLM-007",
       "wording": "We don&apos;t monitor, investigate,",
-      "sources": ["app/emergency/page.tsx"],
-      "surfaces": ["/emergency"],
+      "sources": [
+        "app/emergency/page.tsx"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
       "kind": "boundary",
       "evidence": "Launch rule 5; /emergency is a static signpost to official services and is hash-pinned with lib/signpost.ts.",
       "scope": "Emergency signpost. Full sentence on the page: we don't monitor, investigate, or intervene.",
@@ -124,8 +152,12 @@
     {
       "id": "CLM-009",
       "wording": "No app, phone or games company pays us to appear or to be recommended, and our guides carry no affiliate links.",
-      "sources": ["app/trust/page.tsx"],
-      "surfaces": ["/trust"],
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
       "kind": "boundary",
       "evidence": "Revenue is membership only (lib/pricing.ts, lib/offer.ts). Repo search 7 Dec 2026 of content/, app/ and components/ found no affiliate, referral or tracking parameters on outbound links (only an advice mention of influencers' affiliate links in content/playbooks/crypto-finance.mdx). Ben to confirm no commercial arrangement with any app, phone or games company.",
       "scope": "KeepWise's own income and the links in its public guides, as of the trust page edition date.",
@@ -138,8 +170,14 @@
     {
       "id": "CLM-010",
       "wording": "We fix or withdraw a wrong set-up step within",
-      "sources": ["app/trust/page.tsx", "app/trust/corrections/page.tsx"],
-      "surfaces": ["/trust", "/trust/corrections"],
+      "sources": [
+        "app/trust/page.tsx",
+        "app/trust/corrections/page.tsx"
+      ],
+      "surfaces": [
+        "/trust",
+        "/trust/corrections"
+      ],
       "kind": "boundary",
       "evidence": "Plan of record KW166 correction promise: a wrong set-up step is fixed or withdrawn within 48 hours of confirmation (lib/trust/corrections.ts CORRECTION_PROMISE_HOURS). Process: docs/trust/CORRECTIONS.md; correction drill proves it.",
       "scope": "Set-up steps in published free guides and member guides, counted from when KeepWise confirms the step is wrong, not from the first report.",
@@ -152,8 +190,12 @@
     {
       "id": "CLM-011",
       "wording": "No outside specialist has reviewed our advice yet.",
-      "sources": ["app/trust/page.tsx"],
-      "surfaces": ["/trust"],
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
       "kind": "sources",
       "evidence": "Project record 7 Dec 2026: specialist reviewers are AI agents; a solicitor and paid outside reviews come after revenue. No adviser has given written consent (G5).",
       "scope": "All KeepWise advice, as of the trust page edition date.",

@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useEffect, useReducer, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { readAnswers, setAnswers } from "../lib/first-phone/browser";
+import React, { useEffect, useReducer, useRef } from "react";
 import {
   AGE_BANDS,
   AGE_BAND_LABELS,
@@ -11,10 +13,7 @@ import {
   NO_APPS_LABEL,
   PARENT_PHONES,
   PARENT_PHONE_LABELS,
-  STORAGE_KEY,
-  parseAnswersFile,
   parseChoices,
-  serialiseChoices,
   type AgeBand,
   type AppId,
   type ChildPhone,
@@ -24,7 +23,7 @@ import {
 
 /**
  * The four first-phone questions (KW-A2), one screen each. The answers are kept on this device only
- * (localStorage) and are never sent anywhere: this file makes no request of any kind.
+ * and are never sent anywhere: this file makes no request of any kind.
  */
 
 export const DEVICE_ONLY_LINE = "Your answers stay on this device. We never receive them.";
@@ -215,20 +214,20 @@ export function FirstPhoneQuestionsView({
 }
 
 export const STORAGE_PROBLEM =
-  "This browser would not keep your answers, so the plan cannot be shown. Turn off private browsing or allow site storage, then try again.";
+  "This browser could not change saved answers. Check the site data in your browser settings.";
 
 export function FirstPhoneQuestions() {
   const [state, dispatch] = useReducer(questionsReducer, initialQuestionsState);
-  const [problem, setProblem] = useState<string | null>(null);
+  const router = useRouter();
   const lastStep = useRef(0);
 
   // Start from the answers already kept on this device, if there are any.
   useEffect(() => {
     try {
-      const saved = parseAnswersFile(window.localStorage.getItem(STORAGE_KEY));
+      const saved = readAnswers();
       if (saved) dispatch({ type: "restore", choices: saved });
     } catch {
-      // Storage is blocked: the questions still work; finishing explains the problem.
+      // Blocked storage does not prevent making a temporary plan.
     }
   }, []);
 
@@ -241,13 +240,12 @@ export function FirstPhoneQuestions() {
 
   function finish(choices: FirstPhoneChoices) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, serialiseChoices(choices));
+      setAnswers(choices);
     } catch {
-      setProblem(STORAGE_PROBLEM);
-      return;
+      // The answers are still available in memory when storage is blocked.
     }
-    window.location.assign("/plan");
+    router.push("/plan");
   }
 
-  return <FirstPhoneQuestionsView state={state} onAction={dispatch} onFinish={finish} problem={problem} />;
+  return <FirstPhoneQuestionsView state={state} onAction={dispatch} onFinish={finish} />;
 }

@@ -1,12 +1,21 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import HomePage from "../app/page";
+import EmergencyPage from "../app/emergency/page";
 import { shouldServe } from "../lib/launch";
 import { isFreeSitePath } from "../lib/release";
 
 afterEach(() => { vi.unstubAllEnvs(); });
 
 const links = (html: string) => [...html.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]);
+
+it("links straight from the emergency scam card to free first-hour help", () => {
+  const html = renderToStaticMarkup(EmergencyPage());
+  const card = html.split("</article>").find((part) => part.includes("A scam, fraud, or money lost")) ?? "";
+  expect(card).toMatch(/href="\/first-hour"[^>]*>What to do in the first hour after a scam<\/a>/);
+  expect(links(card)).toEqual(["/first-hour"]);
+  expect(isFreeSitePath("/first-hour")).toBe(true);
+});
 
 /** Team 7: the homepage never links to a page this deployment would 404. */
 describe("home links", () => {
