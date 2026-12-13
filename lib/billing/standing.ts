@@ -4,27 +4,46 @@
  * provider lookups; any doubt answers "none", and the checkout route still refuses a duplicate itself.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ownEndsAt, type AccessUser } from "../access";
+import type { AccessUser } from "../access";
 import { getDb } from "../db";
 import { stripeConfig, stripeRequest } from "./fulfilment";
-import { accessOpen } from "../membership";
+import { memberSubscription } from "./membership-account";
+import { membershipMessages, membershipState, type MembershipState } from "./membership-state";
 
 /**
  * member: paid. ended: paid, but the access period (MEMBERSHIP_ACCESS_DAYS, KW-A8D) has passed; renewal is offered.
  * refunded: closed, cannot buy again here. confirming: paid, notice not stored yet. pending: still being processed.
  */
-export type Standing = "member" | "ended" | "refunded" | "confirming" | "pending" | "none";
+export type Standing = "member" | "ended" | "refunded" | "confirming" | "pending" | "none" | "closed" | "past_due" | "waiting";
+
+/** Checkout wording is a projection of the adult's own membership, never their household cover. */
+function standingFor(state: MembershipState): Standing {
+  switch (state.kind) {
+    case "unpaid": return "none";
+    case "active": case "cancelling": return "member";
+    case "expired": return state.source === "manual" ? "ended" : "closed";
+    case "ended": return "closed";
+    case "waiting": return state.source === "covered" ? "member" : "waiting";
+    default: return state.kind;
+  }
+}
 
 export async function purchaseStanding(adult: AccessUser | null, db: SupabaseClient | null = getDb(),
   fetcher: typeof fetch = fetch): Promise<Standing> {
   if (!adult) return "none";
-  if (adult.hasPaidPurchase) return accessOpen(ownEndsAt(adult)) ? "member" : "ended";
-  if (!db) return "none";
+  const own = membershipState(adult, null, { own: true });
+  if (!db || (own.kind === "active" && !adult.accessStartsAt)) return standingFor(own);
+  // A subscription can be waiting for confirmation or closed even without an open session window.
+  const sub = await memberSubscription(db, adult).catch(() => undefined);
+  if (sub === undefined && own.kind === "expired") return "closed"; // No manual renewal on a failed read.
+  const state = sub ? membershipState(adult, sub, { own: true }) : own;
+  if (state.kind !== "unpaid") return standingFor(state);
   try {
     const rows = await db.from("billing_intents").select("id,session_id,refunded,retired_at,paid_at")
       .eq("user_id", adult.id).eq("tier", "system");
     if (rows.error || !rows.data) return "none";
-    if (rows.data.some(row => row.refunded)) return "refunded";
+    const purchase = rows.data.find(row => row.refunded || (row.paid_at && !row.retired_at));
+    if (purchase) return standingFor(membershipState(adult, sub ?? null, { purchase, own: true }));
     const open = rows.data.find(row => !row.retired_at && !row.paid_at && typeof row.session_id === "string");
     const config = stripeConfig();
     if (!open || !config || !open.session_id.startsWith(`cs_${config.mode}_`)) return "none";
@@ -40,8 +59,18 @@ export async function purchaseStanding(adult: AccessUser | null, db: SupabaseCli
   } catch { return "none"; }
 }
 
+/** Locked pages describe household access too. Checkout itself always uses the adult's own billing. */
+export async function lockedStanding(adult: AccessUser | null): Promise<Standing> {
+  const own = await purchaseStanding(adult);
+  if (!adult?.viaHousehold || own === "waiting" || own === "confirming" || own === "pending") return own;
+  return standingFor(membershipState(adult, null));
+}
+
 /** Plain words for each standing, shared by the locked library and the checkout page. */
 export const STANDING_WORDS: Record<Exclude<Standing, "none">, string> = {
+  closed: membershipMessages.ended,
+  past_due: membershipMessages.past_due,
+  waiting: membershipMessages.waiting,
   member: "This account already has the membership. There is nothing more to pay.",
   ended: "This account's membership has ended. You can start it again with one payment.",
   refunded: "This account's membership was refunded, so the members' pages are closed. It cannot be bought again here.",
