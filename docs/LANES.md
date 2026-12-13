@@ -62,6 +62,9 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
 | `household-return-flows` | Team 3 Household | Astra | 2 | Phone replacement, return states, adding a child and callback practice. Team 4 scope limited to merging the replacement day and sync tests. Sharing stays off. |
+| `claude/hold-child-routes-1` | Gate and release | Astra | 2 | Hold Academy and the Family AI and Trust Pact in R0 and R1, suppress closed playbook links and check rendered destinations |
+| `claude/exception-first-1` | Teams 6, 8 and 11 | Astra | 2 | Draft only. Put the image exception first in the academy, first hour and cyberbullying advice. Ben must review the wording before merge. |
+| `claude/renewal-timing-aligned` | Team 2 Money, account and legal | Astra | 2 | B5 shared yearly reminder schedule, renewal dates and delivery failure reporting |
 | `claude/first-phone-date-permission-1` | Team 8 Content / Team 3 Household | Astra | 2 | Share the first-phone re-check date and make app agreements opt-in and age-aware |
 | `claude/cancel-acknowledgement` | Team 2, notices | Astra | 2 | Email acknowledgements for cancellation, immediate ending and refunds through the notices job |
 | `claude/first-phone-check-promise-1` | Team 8 Content | Astra | 1 | Show what each free first-phone step can confirm and where there is no check |

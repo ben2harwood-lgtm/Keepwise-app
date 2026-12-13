@@ -68,7 +68,7 @@ export function CheckIn({ map, plan, today, save, onEdit }: {
         <li className={styles.task}>
           <h3 className={styles.h3}>4. One AI-wise conversation</h3>
           <p style={{ margin: 0 }}>Ask what AI tools everyone has used lately, and whether your pact still fits.</p>
-          <p style={{ margin: 0 }}><Link href="/family-pact">Revisit your pact</Link></p>
+          <p style={{ margin: 0 }}><Link href="/guides/ai-and-schoolwork">Review your rules for AI and schoolwork</Link></p>
         </li>
       </ol>
       <div className={`${styles.actions} ${styles.noPrint}`}>

@@ -25,7 +25,7 @@ The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected t
    - how often it renews
    - how to cancel
 2. **Renewal reminders** on a durable medium (email), with the date, the price and how to cancel.
-   - Yearly plans get **two** separately timed reminders (s259(6)–(8)): an earlier additional notice, and a second one shortly before renewal. The exact windows follow the commencement regulations, and both are configurable.
+   - Yearly plans get **two** separately timed reminders (s259(6)–(8)): an earlier additional notice, and a second one shortly before renewal. The schedule below applies to both founding cohorts.
    - Monthly plans get a reminder every six months.
 3. **One-step online cancel**, at any time, from the account page. No call and no retention maze.
 4. **Fresh cooling-off after a yearly renewal (s264–266).**
@@ -73,32 +73,25 @@ Stripe's "trial offers" feature, which charges a different price for the first p
 
 ## Renewal reminder emails
 
-The site has no email sender apart from sign-in codes, so there are two ways to send reminders:
-- **A. Stripe's own "upcoming renewal" emails** (Billing settings), with the number of days set to fit the rules. This is quick and needs no new code. The risk is that Stripe's template may not carry everything the new rules require (price, date and how to cancel).
-- **B. Our own reminder email** through the sign-in provider's email sender. It is a scheduled job, with wording we control. It needs a cron, and email setup that Ben owns.
+KeepWise sends both reminders via the daily notices job. We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel.
+This is the only reminder schedule. Keep Stripe’s upcoming-renewal and trial-ending emails off. Leave payment receipts on.
+The founding payment starts a paid year even though Stripe uses `trial_end` to set the first renewal date.
 
-**Decided (Ben, 6 Dec 19:37):** A for the founding sale; B before the first renewal reminder is due.
+Use the UK payment day, never a common start date. These examples follow `foundingFirstRenewal` (365 UK days)
+and `DEFAULT_WINDOWS` in `lib/notices/schedule.ts`. The schedule test checks the dates and wording against the job.
 
-**Timing (corrected, Astra PR 78 rounds 1 and 2):** access starts at payment, so the first renewals come one year
-after the sale opens, not in January 2028. A purchase on 11 Dec 2026 renews on **11 Dec 2027**
-(`foundingFirstRenewal`: 365 UK days after the payment day), so B's 30-day reminder for it goes on **11 Nov 2027**.
-B must be live and rehearsed before the first 30-day window of the first sale day.
+| Paid and started | First renewal | Early email | Second email |
+|---|---|---|---|
+| 11 December 2026 | 11 December 2027 | 11 November 2027 | 4 December 2027 |
+| 18 December 2026 | 18 December 2027 | 18 November 2027 | 11 December 2027 |
+| 8 January 2027 | 8 January 2028 | 9 December 2027 | 1 January 2028 |
 
-**Which notices each buyer gets** (checkout must say no more than this; checked before sales open):
-
-| Notice | December 2026 contracts | Contracts from 1 Jan 2027 |
-|---|---|---|
-| Purchase confirmation with cancellation details and model form (CCR reg 16) | Team 12, before live sale | same |
-| Renewal reminder | Stripe's email 15 days before, until B is live; then B at 30 and 7 days | same |
-| Post-renewal notice (cancel within 14 days, full refund) | B, as our own promise | B, as the statutory s266 notice |
-
-Checkout says "about 30 days and again about 7 days before each yearly renewal" (`RENEWAL_REMINDER_LINE`), the same
-words as the purchase confirmation: B sends both, and must be live before the first renewals (December 2027). Stripe's
-15-day email stays on as a backup. Each notice that carries cancellation details is recorded with `kws_note_cancel_info` once sent; until
-then the account keeps the refund open for longer (`cancelEnds`), as the law requires when the details are late.
-
-B sends: both reminders, the post-renewal notice when a renewal is paid, the immediate-cancel confirmation, and the
-purchase confirmation.
+Before opening sales, rehearse both cohorts, including delivery failure and retry. Follow the
+[notices runbook](../notices/NOTICES.md) for scheduling, delivery events and support alerts.
+Each buyer also gets a purchase confirmation with cancellation details and the model form. The separate
+post-renewal notice explains the 14 days to cancel for a full refund, our promise for December contracts
+and the s266 notice for contracts from 1 January 2027. Delivery of cancellation details is recorded in
+`billing_payments.cancel_info_at`. Late delivery can extend the deadline (`cancelEnds`).
 
 ## Wording changes (need Ben's approval)
 
@@ -113,7 +106,7 @@ purchase confirmation.
 2. Migration and webhook projection for subscriptions, on a local PostgreSQL stand-in with tests.
 3. Checkout in subscription mode (founding and standard), with the first-renewal date move.
 4. One-step cancel and undo on the account page, refunds for each payment (invoice-bound refund adapter), and immediate cooling-off cancellation with the calendar-day deadline.
-5. Reminder emails: A now. B (two annual reminders, the post-renewal notice and confirmations) before the first renewal reminder window (11 Nov 2027 for an 11 Dec 2026 purchase).
+5. Rehearse KeepWise confirmations, reminders and post-renewal notices before sales open.
 
 ### As built: steps 2 and 3 (founding only)
 
@@ -185,7 +178,7 @@ Code (Team 2):
 
 Settings and accounts (Ben):
 - [ ] Stripe test keys and webhook secret for the rehearsal, then live ones
-- [ ] Stripe: £99 yearly price, a £20 `once` coupon, email receipts on, and upcoming-renewal reminders on with the gap set to 15 days
+- [ ] Stripe: £99 yearly price, a £20 `once` coupon, email receipts on. Keep Stripe’s upcoming-renewal and trial-ending emails off.
 - [ ] Seller details at deploy: FRM Systems, 27 Ambleside Gardens, HA9 8TL, VAT line blank. ICO registration number and support email still to come.
 - [ ] Apply `kws_subscriptions.sql`, then `kws_erasure.sql`, then `kws_retention.sql`, then (after the sync migrations) `kws_household_access.sql`, `kws_household_leave.sql`, `kws_inactive_retention.sql` and `kws_retention_cover.sql`, before deploying the code. The full order is in `HOSTED_SETUP_NOTES.md`.
 - [ ] Apply `kws_retention_cover.sql` before `/api/sync` is ever served: cover lost before it is applied cannot be known (on install it notes everyone's current cover).
@@ -210,9 +203,15 @@ Live-charging holds (Astra, PR 78+79 rounds 5–6: safe to hold until go-live, b
 
 Household sharing holds (Astra, PR 76 round 7: merged with sharing switched off at launch):
 
-- [ ] BLOCKS switching sharing on (`SYNC_LIVE`): edits or backup restores while a start is pending must never be sent under "kept in this browser only" wording (a recovery-contact edit was reproduced), and a reused adult identity (a recycled person id) must never show a relative as "You". Follow-up PR.
+- [ ] BLOCKS switching sharing on (`SYNC_LIVE`): edits or backup restores while a start is pending must never be sent under "kept in this browser only" wording (a recovery-contact edit was reproduced), and a reused adult identity (a recycled person id) must never show a relative as "You". Partly fixed in PR 82 (Astra PASS WITH NOTES, but the four holds below are reproduced and still open): the starting window renews its note every minute and a start whose beats lapsed is undone (`start_interrupted`); a file restore is refused while any window is starting; each browser remembers the role and relation of the person it chose (`viewerAs`) and asks again when a synced map gives that id to someone else.
 - [ ] BLOCKS serving `/api/sync` at all: `kws_retention_cover.sql` applied first (its install step notes current cover; cover lost before it cannot be known).
-- [ ] BLOCKS claiming full retention coverage: abandoned auth-only sign-ups (an email kept too long) and legacy one-off cover with an end date (a joiner kept too long). Follow-up PR.
+- [ ] BLOCKS claiming full retention coverage: abandoned auth-only sign-ups (an email kept too long) and legacy one-off cover with an end date (a joiner kept too long). Partly fixed in PR 82 (see hold 4 below): `kws_retention_followup.sql` mirrors `MEMBERSHIP_ACCESS_DAYS` (written by each real retention run) and ends legacy cover by the app's own rule; `kws_lapsed_signins` / `kws_erase_signin` delete sign-in accounts with no account row 24 months after they were made or last used, under the row's lock. The hosted rehearsal must confirm the service can delete `auth.users` rows from SQL (Supabase allows it; check before switching erase mode on).
+- [ ] BLOCKS switching sharing on, Astra PR 82 review (/mnt/project-files/astra-pr82-review.md), reproduced at 51f0e98:
+  1. An already-open household page can still send a private edit while a start is pending (`lib/sync/client.ts` 446-486 and 509-512; `HouseholdApp.tsx` 68).
+  2. A delayed restore check can overwrite an enrolled plan.
+  3. A stale "You" selection can stick to the wrong adult.
+  4. Legacy cover can be worked out from a stale `kws_settings` mirror.
+- [ ] Go-live: run the hosted deletion rehearsal (erase mode, including `auth.users` deletes from SQL) and apply the cover migration (`kws_retention_cover.sql`, then `kws_retention_followup.sql`) before serving `/api/sync`.
 - Safe follow-ups: archived-price proofs for bound checkouts, founding future-window wording, date-dependent test fixtures.
 
 Live keys, DNS, publishing, real emails and spending stay with Ben.
@@ -220,4 +219,4 @@ Live keys, DNS, publishing, real emails and spending stay with Ben.
 - [ ] Apply `kws_start_now.sql`, then check a test checkout leaves a `kws_start_requests` row (the buyer's tick to start straight away, CCR 2013 reg 36). Checkout refuses to continue without it.
 - [ ] Every buyer gets a confirmation on a durable medium straight after paying (CCR 2013 reg 16): the key information, that they asked to start straight away, the 14 days to cancel with its last day, how to cancel, and the model cancellation form (terms section 6). Stripe's receipt alone does not carry these, so this needs a purchase confirmation email (Team 12, `lib/notices`) before live sale. Without it the cancellation period can run on for up to 12 months.
 - [ ] Rehearse the renewal reminders, one-step cancel and the post-renewal notice on a test-clock subscription before sales open (Astra, PR 78), using the timings in the table above, for a December and a January purchase.
-- [ ] Team 12's notices call `kws_note_cancel_info` for each payment once its cancellation details are sent (apply `kws_start_now.sql` first).
+- [ ] Check the delivery webhook records cancellation details for each payment. Apply the notices migrations in `HOSTED_SETUP_NOTES.md` order and route `renewal_delivery_needs_support` to support.

@@ -31,6 +31,7 @@ function ledger() {
     },
     async rpc(name: string, args: Record<string, string>) {
       switch (name) {
+        case "kwn_renewal_support": return { data: [] };
         case "kwn_due_acks": return { data: [] };
         case "kwn_due_confirmations": return { data: due.bought.filter(r => !accepted.has("purchase_confirmation/" + r.key)) };
         case "kwn_due_renewals":

@@ -34,9 +34,9 @@ const choices = [
   {
     label: "An AI rule",
     title: "A new app or AI tool at home",
-    body: "Agree the family's AI rule together, then print it for the fridge.",
-    href: "/family-pact",
-    cta: "Agree a family AI rule",
+    body: "Check the school’s rules and agree how your family will use AI for homework.",
+    href: "/guides/ai-and-schoolwork",
+    cta: "Read the AI and schoolwork guide",
   },
   {
     label: "Helping a relative",
