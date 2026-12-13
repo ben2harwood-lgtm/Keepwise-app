@@ -1,8 +1,5 @@
 "use client";
 
-import { STORAGE_KEY } from "../first-phone/choices";
-import { PROGRESS_KEY } from "../first-phone/progress";
-import { COURSE_PROGRESS_KEY } from "../course/progress";
 import type { browserSession } from "./browser-session";
 
 export type CheckSession = typeof browserSession;
@@ -55,18 +52,26 @@ export function currentAccount() {
   return active;
 }
 
-function savedKeys(): string[] {
+// Only an adoption or clear needs the first-phone and course storage keys.
+async function choiceKeys() {
+  const [{ STORAGE_KEY }, { PROGRESS_KEY }, { COURSE_PROGRESS_KEY }] = await Promise.all([
+    import("../first-phone/choices"), import("../first-phone/progress"), import("../course/progress"),
+  ]);
+  return [STORAGE_KEY, PROGRESS_KEY, COURSE_PROGRESS_KEY];
+}
+
+function savedKeys(choices: string[]): string[] {
   const storage = window.localStorage;
   const keys: string[] = [];
   for (let i = 0; i < storage.length; i++) {
     const key = storage.key(i);
-    if (key && (key.startsWith("member:") || key === STORAGE_KEY || key === PROGRESS_KEY || key === COURSE_PROGRESS_KEY)) keys.push(key);
+    if (key && (key.startsWith("member:") || choices.includes(key))) keys.push(key);
   }
   return keys;
 }
 
 async function hasAnonymousChoices() {
-  if (savedKeys().length) return true;
+  if (window.localStorage.length && savedKeys(await choiceKeys()).length) return true;
   // A fresh browser needs no sync client. Recheck for a sharing start while IndexedDB was listing databases.
   if (window.localStorage.length === 0 && typeof indexedDB !== "undefined" && typeof indexedDB.databases === "function") {
     const databases = await indexedDB.databases().catch(() => null);
@@ -82,14 +87,14 @@ async function hasAnonymousChoices() {
 async function clearSavedChoices() {
   // A failed or interrupted clear must never turn the remaining keys into anonymous choices.
   window.localStorage.setItem(OWNER_KEY, CLEARING);
-  const { markClearedHere, forgetDevice } = await import("../sync/client");
+  const [{ markClearedHere, forgetDevice }, choices] = await Promise.all([import("../sync/client"), choiceKeys()]);
   const marked = await markClearedHere();
   if (marked === "unknown") throw new Error("Sharing unavailable");
   // The sharing database also holds a readable merge base, a viewer and this browser's keys.
   if (marked === "marked") await forgetDevice();
   if (owner() !== CLEARING) throw new Error("Account changed");
-  for (const key of savedKeys()) window.localStorage.removeItem(key);
-  if (savedKeys().length) throw new Error("Could not clear saved choices");
+  for (const key of savedKeys(choices)) window.localStorage.removeItem(key);
+  if (savedKeys(choices).length) throw new Error("Could not clear saved choices");
 }
 
 type Choice = "attach" | "discard";

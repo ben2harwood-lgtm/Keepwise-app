@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { beginSignOut, lockBrowser, openBrowser, OWNER_KEY, type CheckSession } from "../../lib/household/browser-privacy";
 
@@ -13,7 +12,20 @@ export function BrowserBoundary(props: Props) {
   return <BrowserGate key={path} {...props} />;
 }
 
+// Server HTML contains no browser choices. Keep it in place, but hold hydration
+// (including every child's storage effects) until this navigation's check passes.
+function pageHold() {
+  let release!: () => void;
+  const checked = new Promise<void>((resolve) => { release = resolve; });
+  const Page = lazy(async () => {
+    await checked;
+    return { default: ({ children }: React.PropsWithChildren) => children };
+  });
+  return { Page, release };
+}
+
 export function BrowserGate({ children, checkAction }: Props) {
+  const [{ Page, release }] = useState(pageHold);
   const [state, setState] = useState<"checking" | "ready" | "blocked" | "expired">("checking");
   const [choose, setChoose] = useState<((answer: "attach" | "discard") => void) | null>(null);
   useEffect(() => {
@@ -51,10 +63,12 @@ export function BrowserGate({ children, checkAction }: Props) {
       }), signedOut);
       if (gone) return;
       if (account === "expired") {
-        setState(pathname === "/sign-in" || pathname === "/account/delete" ? "ready" : "expired");
-        return;
-      }
-      if (account) timer = window.setTimeout(reload, account.expires - Date.now());
+        if (pathname !== "/sign-in" && pathname !== "/account/delete") {
+          setState("expired");
+          return;
+        }
+      } else if (account) timer = window.setTimeout(reload, account.expires - Date.now());
+      release();
       setState("ready");
     }
     // Never revive a cached React tree.
@@ -73,14 +87,20 @@ export function BrowserGate({ children, checkAction }: Props) {
       window.removeEventListener("pageshow", back);
       window.removeEventListener("storage", changed);
     };
-  }, [checkAction]);
+  }, [checkAction, release]);
 
-  if (state === "ready") return children;
+  if (!choose && (state === "checking" || state === "ready")) {
+    return <div style={{ display: "contents" }} {...{ inert: state === "checking" || undefined }}>
+      <Suspense fallback={<p role="status">Checking saved choices…</p>}>
+        {typeof window === "undefined" ? children : <Page>{children}</Page>}
+      </Suspense>
+    </div>;
+  }
   return <main className="section"><div className="container narrow">
     {state === "expired" ? <>
       <h1>Sign in to continue</h1>
       <p>Saved choices are hidden because the session ended.</p>
-      <Link className="button button-primary" href="/sign-in">Sign in</Link>
+      <a className="button button-primary" href="/sign-in">Sign in</a>
     </> : state === "blocked" ? <>
       <h1>Saved choices are unavailable</h1>
       <p>We couldn’t check this browser or finish clearing it. Try again before using saved choices here.</p>
