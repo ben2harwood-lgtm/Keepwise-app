@@ -5,7 +5,7 @@ import { Tag } from "../marketing/Sections";
 import { showStatus } from "../marketing/product";
 import { SiteFooter } from "../SiteFooter";
 import type { TopicArea } from "../../lib/topics/areas";
-import { servedPath } from "../../lib/release";
+import { isFreeSiteOnly, servedPath } from "../../lib/release";
 import { guidesForArea } from "../../lib/guides";
 import styles from "./TopicAreaPage.module.css";
 
@@ -102,7 +102,7 @@ export function TopicAreaPage({ area }: { area: TopicArea }) {
             </section>
           )}
 
-          {(area.member || planned.length > 0) && (
+          {!isFreeSiteOnly() && (area.member || planned.length > 0) && (
             <section aria-labelledby="more-title">
               <h2 id="more-title" className={styles.h2}>More in this area</h2>
               <ul className={styles.plannedList}>
