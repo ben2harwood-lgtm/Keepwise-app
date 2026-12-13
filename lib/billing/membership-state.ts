@@ -71,32 +71,38 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   const intent = purchase?.id === sub.intentId ? purchase : null;
   if (intent?.refunded || sub.payments.some(p => p.refunded)) return {
     kind: "refunded", source: "automatic", control: null, message: ended };
-  if (!sub.payments.length && !intent?.paid_at) {
-    return { kind: "unpaid", source: "none", control: null, message: "" };
-  }
   if (facts.endedNow || sub.endedAt || !["active", "trialing", "past_due", "incomplete"].includes(sub.status)) return {
     kind: "ended", source: "automatic", control: null,
     message: sub.endedAt ? `Your membership has ended (${ukDay(sub.endedAt)}).` : ended };
   const control = sub.cancelAtPeriodEnd ? resume : cancel;
   if (sub.status === "past_due") return { kind: "past_due", source: "automatic", control, message: membershipMessages.past_due };
-  if (!accessOpen(sub.currentPeriodEnd, now) || !accessOpen(end, now) ||
-      (sub.payments.length && !sub.payments.some(p => accessOpen(p.periodEnd, now)))) {
+  // Only a verified paid checkout binds a subscription. The first invoice fills in paid_at later.
+  if (!sub.payments.length && !intent?.paid_at) return {
+    kind: "waiting", source: "automatic", control: sub.status === "incomplete" ? null : control, message: waiting };
+
+  // The window, paid invoices and subscription updates can arrive in any order. Never use household dates here.
+  const periodEnd = [end, ...sub.payments.map(p => p.periodEnd)].reduce<string>((latest, value) =>
+    value && Date.parse(value) > Date.parse(latest) ? value : latest, sub.currentPeriodEnd);
+  if (!accessOpen(periodEnd, now)) {
     // A delayed renewal payment can leave a live subscription with an expired access window: the adult must still
     // be able to stop future charges, so billing controls follow the subscription's status, not the access window.
     const live = sub.status === "active" || sub.status === "trialing";
+    const guidance = sub.cancelAtPeriodEnd
+      ? "You have stopped future renewals."
+      : "“Cancel renewal” stops future renewals at the end of the billing period.";
     return { kind: "expired", source: "automatic", control: live ? control : null,
-      message: live ? `${ended} If a renewal payment is still on its way, you can cancel renewal to stop any further payment.` : ended };
+      message: live ? `${ended} ${guidance} We may still take a payment already due or in progress.` : ended };
   }
   const future = Date.parse(sub.accessStarts) > now;
-  if (!adult.hasPaidPurchase || future || sub.status === "incomplete") return {
+  if (!adult.hasPaidPurchase || future) return {
     kind: "waiting", source: "automatic", control: sub.status === "incomplete" ? null : control,
     message: future ? `Your membership opens on ${ukDay(sub.accessStarts)}.` : waiting };
-  const date = ukDay(sub.currentPeriodEnd);
+  const date = ukDay(periodEnd);
   if (sub.cancelAtPeriodEnd) return { kind: "cancelling", source: "automatic", control: resume,
     message: `Your membership will not renew. It ends on ${date}.` };
   const interval = sub.plan === "standard-month" ? "month" : "year";
   const amount = gbpPence(expectedPence(sub.plan, true));
-  return { kind: "active", source: "automatic", control: cancel, amount, date: sub.currentPeriodEnd,
+  return { kind: "active", source: "automatic", control: cancel, amount, date: periodEnd,
     message: `It renews on ${date} at ${amount} a ${interval} unless you cancel.` };
 }
 

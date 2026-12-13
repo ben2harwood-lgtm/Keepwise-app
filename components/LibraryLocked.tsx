@@ -22,7 +22,8 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
   // Team 12: a paid membership opens once its purchase confirmation has been given (CCR 2013 reg 16(4)(b)).
   const standing = await lockedStanding(user);
   // Keep the saved-copy recovery path available even if the billing read failed.
-  const waiting = user && (standing === "waiting" || standing === "none") ? await confirmationWaitingFor(user.id) : null;
+  const waiting = user && (user.viaHousehold || standing === "waiting" || standing === "none")
+    ? await confirmationWaitingFor(user.id) : null;
   if (waiting) return <ConfirmationGate waiting={waiting} />;
   // A refunded buyer keeps their record of the purchase.
   const record = user && standing === "refunded" ? await latestPurchaseCopyFor(user.id) : null;

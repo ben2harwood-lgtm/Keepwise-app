@@ -4,10 +4,11 @@ import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { brand } from "../../lib/brand";
+import { servedPath } from "../../lib/release";
 import { AREAS } from "../../lib/topics/areas";
 import styles from "../../components/topics/TopicAreaPage.module.css";
 
-const LEAD = "Nine areas of family online life, each with guides you can use straight away.";
+const LEAD = "Browse guides and tools for nine areas of family online life.";
 const RANGE = "Scams and AI fakes are the sharpest new worry. Apps, games, devices, screen time and privacy matter just as much, so they are all here too.";
 
 export const metadata: Metadata = {
@@ -30,7 +31,7 @@ export default function TopicsPage() {
         </section>
         <div className={`container ${styles.body}`}>
           <ul className={styles.areas}>
-            {AREAS.map((a) => (
+            {AREAS.filter((a) => servedPath(`/topics/${a.slug}`)).map((a) => (
               <li key={a.slug} className={styles.area}>
                 <Link className={styles.areaLink} href={`/topics/${a.slug}`}>
                   <span className={styles.areaName}>{a.name}</span>

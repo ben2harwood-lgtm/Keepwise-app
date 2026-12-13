@@ -11,6 +11,7 @@ import { legal } from "../../lib/legal";
 import { membershipState, renewalMarker, type MembershipState } from "../../lib/billing/membership-state";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { gbp, gbpPence } from "../../lib/pricing";
+import { ukDate } from "../../lib/billing/subscription";
 import { stripeConfig } from "../../lib/billing/fulfilment";
 import { memberSubscription, needsEndNowCheck, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
 import { BrowserPrivacy } from "./BrowserPrivacy";
@@ -18,7 +19,7 @@ import { syncDisclosed } from "../../lib/sync/switch";
 import { householdBrowsers } from "../../lib/sync/leave";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
-const date = (value: string) => new Date(value).toISOString().slice(0, 10);
+const date = (value: string) => ukDate(new Date(value));
 /** The refund deadline as a person reads it: the last UK day for cooling-off, the exact UK time otherwise. */
 function refundDeadline(until: Date): string {
   return `the end of ${ukDay(new Date(until.getTime() - 1))} (UK time)`;
@@ -55,9 +56,8 @@ function Membership({ sub, state, progress }: { sub: MemberSubscription; state: 
       <input type="hidden" name="action" value="end-now" />
       <button className="button button-primary" type="submit">Finish cancelling payment</button>
     </form>}
-    {state.kind !== "unpaid" && <p><Link href={`/account/receipt?purchase=${sub.intentId}`}>View and print your first receipt</Link></p>}
-    <h3>Payments</h3>
-    {sub.payments.length === 0 && <p>No payment is confirmed yet.</p>}
+    {sub.payments.some(payment => !payment.renewal) && <p><Link href={`/account/receipt?purchase=${sub.intentId}`}>View and print your first receipt</Link></p>}
+    {sub.payments.length > 0 && <h3>Payments</h3>}
     <ul>{sub.payments.map((payment) => {
       const refund = paymentRefund(payment, now);
       // A refund you asked for in time ends the membership first; if the money step then failed, you can
