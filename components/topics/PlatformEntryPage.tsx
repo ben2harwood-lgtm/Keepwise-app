@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
-import { servedPath } from "../../lib/release";
+import { isFreeSiteOnly, servedPath } from "../../lib/release";
 import { Tag } from "../marketing/Sections";
 import { areaFor, type PlatformEntry } from "../../lib/topics/platforms";
 import { guideForPlatform } from "../../lib/guides";
@@ -30,6 +30,7 @@ export function checkedLabel(isoDate: string): string {
 
 export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
   const area = areaFor(entry);
+  const freeOnly = isFreeSiteOnly();
   const isApps = area.slug === "apps-games-and-social";
   const guide = guideForPlatform(entry.slug);
   const guideHref = guide && servedPath(`/guides/${guide.slug}`);
@@ -72,21 +73,25 @@ export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
           )}
 
           <div className={`kw-glass ${styles.panel}`}>
-            <p className={styles.panelText}>
-              <CatalogueNote memberPath={`/library/platforms/${entry.slug}`} label={`Step-by-step guide to ${entry.name} settings`} />
-            </p>
+            {!freeOnly && (
+              <p className={styles.panelText}>
+                <CatalogueNote memberPath={`/library/platforms/${entry.slug}`} label={`Step-by-step guide to ${entry.name} settings`} />
+              </p>
+            )}
             <div className={styles.actions}>
               <Link className="button button-secondary" href="/sample">See a sample plan</Link>
               <Link className="button button-primary" href="/start">Start the free check</Link>
             </div>
           </div>
 
-          <section aria-labelledby="household-title">
-            <h2 id="household-title" className={styles.h2}>Your household map</h2>
-            <p className={styles.plannedLine}>
-              <CatalogueNote memberPath="/library/household" label="A place to record who uses which apps and devices" />
-            </p>
-          </section>
+          {!freeOnly && (
+            <section aria-labelledby="household-title">
+              <h2 id="household-title" className={styles.h2}>Your household map</h2>
+              <p className={styles.plannedLine}>
+                <CatalogueNote memberPath="/library/household" label="A place to record who uses which apps and devices" />
+              </p>
+            </section>
+          )}
 
           <p className={styles.back}>
             <Link href={`/topics/${area.slug}`}>{isApps ? "All apps and games" : `More in ${area.name}`}</Link>
