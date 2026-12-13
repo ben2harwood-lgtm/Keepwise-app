@@ -1,5 +1,6 @@
 /** Team 12 unit tests: sender settings, the Resend adapter, unsubscribe links, periods, email words and the job. */
 import { describe, expect, it, vi, afterEach, beforeEach } from "vitest";
+import { companyDisclosure, stubCompany } from "../helpers/company";
 import { senderSettings, resendSender, SendFailed, optInEmailsReady, type EmailMessage, type EmailSender } from "../../lib/notices/provider";
 import { readUnsubscribe, unsubscribeQuery, unsubscribeToken } from "../../lib/notices/tokens";
 import { ukQuarter, ukWeek, startOfUkDay } from "../../lib/notices/periods";
@@ -212,13 +213,18 @@ describe("email words", () => {
 
 describe("purchase confirmation and contracts made before 2027", () => {
   afterEach(() => vi.unstubAllEnvs());
-  it("carries the start-now request, the last day to cancel, how to cancel and the model form, all in the email", () => {
-    vi.stubEnv("NEXT_PUBLIC_LEGAL_NAME", "FRM Systems");
-    vi.stubEnv("NEXT_PUBLIC_LEGAL_ADDRESS", "1 Fictional Street, Test Town");
+  it("carries the start-now request, the last day to cancel, how to cancel and the model form, all in the email", async () => {
+    stubCompany();
+    vi.stubEnv("NEXT_PUBLIC_LEGAL_NAME", "Fictional & Co Ltd");
+    const { purchaseConfirmation } = await import("../../lib/notices/templates");
     const r = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "founding", paidAt: new Date("2026-12-11T15:30:00Z"), deliveredAt: new Date("2026-12-11T15:30:00Z"),
       pence: 7900, renewsAt: new Date("2027-12-11T15:30:00Z"), renewalPence: 9900,
       startRequest: { wording: START_NOW_WORDING_VERSION, at: new Date("2026-12-11T15:28:00Z") } });
     expect(r.subject).toBe("Your KeepWise membership: confirmation and your 14 days to cancel");
+    const seller = companyDisclosure.replace("Fixture Seller Ltd", "Fictional & Co Ltd");
+    expect(r.text.split("\n--\n")[1]).toContain(seller);
+    expect(r.html.split("<hr")[1]).toContain(seller.replace("&", "&#38;"));
+    expect(r.text).toContain("Model cancellation form. To Fictional & Co Ltd, 1 Example Street, Test Town, support@fixture.example");
     expect(r.text).toContain("You paid £79 (about £6.58 a month) on 11 December 2026 for your first year");
     expect(r.text).toContain(`At checkout on 11 December 2026 you asked us to start straight away, by ticking: "${START_NOW_LABEL}"`);
     expect(r.text).toContain("This email confirms that request and acknowledgement.");

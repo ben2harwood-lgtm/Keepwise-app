@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
-import { legal, legalReady, privacyChecked, privacyNoticeReady, retentionRunning, sharingOn, syncLive } from "../../lib/legal";
+import { legal, privacyChecked, privacyNoticeReady, retentionRunning, sellerDisclosure, sharingOn, syncLive } from "../../lib/legal";
 
 export const metadata: Metadata = { title: "Privacy notice, in plain English" };
 // Built on each request, so what it says about household sharing always matches what the running site serves.
@@ -19,7 +19,8 @@ export default function PrivacyPage() {
             <h1 className="page-title">Privacy notice, in plain English</h1>
             <section>
               <h2>Who is responsible.</h2>
-              <p>{legal.name}, {legal.address}. ICO registration: {legal.icoNumber}. For anything about your information, email {legal.supportEmail}.</p>
+              <p>The data controller is {sellerDisclosure}</p>
+              <p>ICO registration in the company&apos;s name: {legal.icoNumber}.</p>
             </section>
             <section>
               <h2>What we hold about you (the adult).</h2>

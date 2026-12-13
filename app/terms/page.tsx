@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { brand } from "../../lib/brand";
-import { legal, legalReady, syncLive } from "../../lib/legal";
+import { legal, legalReady, sellerDisclosure, syncLive } from "../../lib/legal";
 import { firstRenewalDate } from "../../lib/checkout";
 import { YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { gbp, pricing } from "../../lib/pricing";
@@ -23,7 +23,7 @@ export default function TermsPage() {
             <h1 className="page-title">Terms, in plain English</h1>
             <section>
               <h2>1. Who we are.</h2>
-              <p>{brand.name} is provided by {legal.name}, {legal.address}. Contact: {legal.supportEmail}.</p>
+              <p>{brand.name} is provided by {sellerDisclosure}</p>
             </section>
             <section>
               <h2>2. What you are buying.</h2>

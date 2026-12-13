@@ -7,7 +7,7 @@ import { PrintButton } from "../../checklist/PrintButton";
 import { accountPurchases } from "../../../lib/billing/account";
 import { getAdultSession } from "../../../lib/auth/session";
 import { getDb } from "../../../lib/db";
-import { legal } from "../../../lib/legal";
+import { sellerDisclosure } from "../../../lib/legal";
 import { gbp } from "../../../lib/pricing";
 import { memberSubscription, renewalState, ukDay } from "../../../lib/billing/membership-account";
 
@@ -31,7 +31,7 @@ export default async function ReceiptPage(props: { searchParams: Promise<{ purch
   // A legacy one-off purchase keeps its own period; if the membership can't be read, no date rather than a guess.
   const paidThrough = first ? first.periodEnd : mine || unread ? null : purchase.period_end;
   return <><SiteHeader /><main><section className="section"><div className="container narrow" style={{ overflowWrap: "anywhere" }}>
-    <h1 className="page-title">Purchase receipt</h1><p>{legal.name} · {legal.address} · {legal.supportEmail}</p>
+    <h1 className="page-title">Purchase receipt</h1><p>Seller: {sellerDisclosure}</p>
     <p>Account: {session.user.email}</p><p>Reference: {purchase.id}</p>
     <p>{purchase.tier === "system" ? "Household membership" : "Membership renewal"} · {gbp(purchase.amount_pence / 100)} {purchase.currency}</p>
     <p>Paid: {ukDay(first?.paidAt ?? purchase.paid_at!)} · {paidThrough ? <>Paid until: {ukDay(paidThrough)}{renewsAtPeriodEnd ? ", when it renews unless you cancel before then" : ""}</> : "Paid-until date: shown once the payment is confirmed"}</p>

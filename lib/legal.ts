@@ -5,7 +5,11 @@ import { syncLive as sharingLive, syncDisclosed } from "./sync/switch";
 const detail = (value: string | undefined) => value?.trim() || "to be confirmed";
 export const legal = {
   name: detail(process.env.NEXT_PUBLIC_LEGAL_NAME),
+  companyNumber: detail(process.env.NEXT_PUBLIC_COMPANY_NUMBER),
+  registeredIn: process.env.NEXT_PUBLIC_REGISTERED_IN?.trim() || "England and Wales",
+  registeredOffice: detail(process.env.NEXT_PUBLIC_REGISTERED_OFFICE),
   address: detail(process.env.NEXT_PUBLIC_LEGAL_ADDRESS),
+  // The ICO registration must be in the selling company's name.
   icoNumber: detail(process.env.NEXT_PUBLIC_ICO_NUMBER),
   vatLine: process.env.NEXT_PUBLIC_VAT_LINE?.trim() || "",
   supportEmail: detail(brand.supportEmail.trim() === "hello@example.com" ? undefined : brand.supportEmail),
@@ -14,6 +18,11 @@ export const legal = {
   dataProvider: process.env.NEXT_PUBLIC_DATA_PROVIDER?.trim() || "our database and sign-in provider",
   emailSender: process.env.NEXT_PUBLIC_EMAIL_SENDER?.trim() || "our email sender",
 };
+
+/** Plain text shared by the website, printable receipts and both email formats. */
+export const sellerDisclosure = `${legal.name}, registered in ${legal.registeredIn} under company number ${legal.companyNumber}. `
+  + `Registered office: ${legal.registeredOffice}. Trading address: ${legal.address}. Email: ${legal.supportEmail}.`
+  + (legal.vatLine ? ` ${legal.vatLine}` : "");
 
 /**
  * The privacy notice's retention periods and transfer safeguards stay provisional, and the notice stays a draft,
@@ -29,7 +38,8 @@ export function privacyNoticeReady(): boolean {
 }
 
 export function legalReady(): boolean {
-  return [legal.name, legal.address, legal.supportEmail].every(value => value !== "to be confirmed");
+  return [legal.name, legal.companyNumber, legal.registeredIn, legal.registeredOffice, legal.address, legal.supportEmail]
+    .every(value => value !== "to be confirmed");
 }
 
 // Seller readiness only; provider configuration and launch approval remain separate gates.

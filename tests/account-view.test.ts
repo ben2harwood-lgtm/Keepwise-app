@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import { companyDisclosure, stubCompany } from "./helpers/company";
 import type { AccessUser } from "../lib/access";
 import type { AccountPurchase } from "../lib/billing/account";
 
@@ -86,6 +87,13 @@ it("does not describe a live self-service refund window or access period on a re
   expect(hosted).not.toContain("self-service refund window has ended");
   vi.mocked(localBillingUrl).mockReturnValue("http://127.0.0.1:54321");
   expect(await account()).toContain("self-service refund window has ended");
+});
+
+it("prints the company's registration, separate trading address, email and VAT line on the receipt", async () => {
+  stubCompany();
+  const Receipt = (await import("../app/account/receipt/page")).default;
+  const receipt = renderToStaticMarkup(await Receipt({ searchParams: Promise.resolve({ purchase: purchase.id }) }));
+  expect(receipt).toContain(`Seller: ${companyDisclosure}`);
 });
 
 it("labels a renewal receipt with its original purchase type and amount", async () => {

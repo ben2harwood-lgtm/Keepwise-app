@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { SiteHeader } from "../../../components/SiteHeader";
-import { canSell } from "../../../lib/legal";
+import { canSell, sellerDisclosure } from "../../../lib/legal";
 import { brand } from "../../../lib/brand";
 import { checkoutConfig, foundingKeyInfo, isCheckoutTier, liveCheckoutAllowed, START_NOW_FIELD, startNowWording, checkoutOpenNow } from "../../../lib/checkout";
 
@@ -93,6 +93,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
               <span className="chip">Sign-in required</span>
               <span className="chip chip-copper">18+ parent/carer confirmation required</span>
             </div>
+            <p className="fine">Seller: {sellerDisclosure}</p>
           </div>
         </section>
 

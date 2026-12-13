@@ -7,7 +7,7 @@
  * the family's own device); no tracking pixels or tracked links.
  */
 import { gbpPence } from "../pricing";
-import { legal, syncLive } from "../legal";
+import { legal, sellerDisclosure, syncLive } from "../legal";
 import { cancelDeadlines } from "../billing/subscription";
 import { ukDate } from "../billing/uk-days.mjs";
 import { START_NOW_VERSIONS } from "../checkout";
@@ -29,7 +29,7 @@ type Block = { p: string; strong?: boolean } | { link: string; label: string };
 function footer(reason: string, unsubscribe?: string): Block[] {
   const blocks: Block[] = [{ p: reason }];
   if (unsubscribe) blocks.push({ link: unsubscribe, label: "Stop these emails" });
-  blocks.push({ p: `KeepWise is run by ${legal.name}, ${legal.address}. Questions: ${legal.supportEmail}.` });
+  blocks.push({ p: `KeepWise is run by ${sellerDisclosure}` });
   return blocks;
 }
 
