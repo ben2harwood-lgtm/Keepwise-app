@@ -6,28 +6,16 @@ import { isFreeSiteOnly, servedPath } from "../../lib/release";
 import { Tag } from "../marketing/Sections";
 import { areaFor, type PlatformEntry } from "../../lib/topics/platforms";
 import { guideForPlatform } from "../../lib/guides";
+import { GuideLabels, ReaderAges, checkedLabel } from "../guides/GuideLabels";
 import { CatalogueNote } from "./TopicAreaPage";
 import styles from "./PlatformEntryPage.module.css";
+
+export { ageBandLabel, checkedLabel } from "../guides/GuideLabels";
 
 /**
  * Public per-platform entry page (brief KW-AG-102). Server component, no client JavaScript.
  * Shows only the member guide's title and frontmatter summary, plus its area's AI-age line, the free public guide for this platform (content/guides, Team 8) and availability notes. The full member guide stays in the library.
  */
-
-/** "13-14" → "13 to 14". */
-export function ageBandLabel(band: string): string {
-  return band.replace("-", " to ");
-}
-
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-
-/** "2026-06-20" → "20 June 2026" (UK style, no time zone shift). */
-export function checkedLabel(isoDate: string): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
-  if (!m) return isoDate;
-  return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
-}
-
 export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
   const area = areaFor(entry);
   const freeOnly = isFreeSiteOnly();
@@ -46,10 +34,10 @@ export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
             <h1 className={styles.title}>{entry.title}</h1>
             <p className={styles.lede}>{entry.summary}</p>
             <ul className={styles.meta}>
-              {entry.ageBands.length > 0 && <li>Suits ages: {entry.ageBands.map(ageBandLabel).join(", ")}</li>}
+              <ReaderAges bands={entry.ageBands} platform={entry.slug} />
               {entry.updatedAt && (
                 <li>
-                  Last checked: <time dateTime={entry.updatedAt}>{checkedLabel(entry.updatedAt)}</time>
+                  Entry updated <time dateTime={entry.updatedAt}>{checkedLabel(entry.updatedAt)}</time>
                 </li>
               )}
             </ul>
@@ -69,6 +57,7 @@ export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
                 <Link href={guideHref}>{guide.title}<Tag f={{ status: "now" }} /></Link>
               </p>
               <p className={styles.panelText}>{guide.summary}</p>
+              <GuideLabels guide={guide} />
             </section>
           )}
 
