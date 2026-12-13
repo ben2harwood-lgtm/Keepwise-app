@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { forgetTemporaryAnswers } from "../first-phone/browser";
-import { STORAGE_KEY, parseAnswersFile } from "../first-phone/choices";
+import { forgetTemporaryAnswers, readAnswers } from "../first-phone/browser";
+import { STORAGE_KEY } from "../first-phone/choices";
 import { PROGRESS_KEY } from "../first-phone/progress";
 import type { MemberSchema } from "./types";
 import { MEMBER_CHANGE_EVENT } from "./change-event";
@@ -32,10 +32,8 @@ export function readMember(schema: MemberSchema): MemberState {
   return member;
 }
 function backupFor(member: MemberState, schema: MemberSchema): MemberBackup {
-  const storedChoices = window.localStorage.getItem(STORAGE_KEY);
+  const choices = readAnswers();
   const storedProgress = window.localStorage.getItem(PROGRESS_KEY);
-  const choices = storedChoices === null ? null : parseAnswersFile(storedChoices);
-  if (storedChoices !== null && !choices) throw new Error("Invalid saved choices");
   if (storedProgress !== null && storedProgress.length > MAX_MEMBER_FILE_CHARS) throw new Error("Invalid saved choices");
   const backup = parseBackup({
     version: member.version, member, choices,

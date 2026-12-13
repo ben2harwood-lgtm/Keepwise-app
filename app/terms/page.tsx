@@ -13,8 +13,8 @@ import { gbp, pricing } from "../../lib/pricing";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Terms, in plain English" };
 
-export default function TermsPage() {
-  const { accounts, membershipProposed, membership, identity, email } = noticeDetails();
+export default async function TermsPage() {
+  const { accounts, membershipProposed, membership, identity, email } = await noticeDetails();
   return (
     <>
       <SiteHeader descriptor="Terms" />

@@ -18,7 +18,7 @@ describe("privacy notice: household sharing", () => {
     expect(syncPaused("1", undefined, "r0", undefined)).toBe(false);
     expect(syncPaused("1", undefined, undefined, "1")).toBe(false);
     expect(syncPaused(undefined, undefined, undefined, undefined)).toBe(false);
-    const html = renderToStaticMarkup(<Page />);
+    const html = renderToStaticMarkup(await Page());
     expect(html).not.toContain("household-sharing");
     expect(html).not.toContain("The one exception is the household plan");
   });
@@ -28,7 +28,7 @@ describe("privacy notice: household sharing", () => {
   it("says what is stored and seen, who can do what, what leaving does, and why", async () => {
     vi.stubEnv("LAUNCH_ALL", "1");
     const { default: Page } = await import("../app/privacy/page");
-    const html = renderToStaticMarkup(<Page />);
+    const html = renderToStaticMarkup(await Page());
     expect(html).toContain('id="household-sharing"');
     for (const words of [
       "We cannot read the plan", "We can see which accounts share a household", "which account made it", "when it was used",
@@ -63,8 +63,8 @@ describe("privacy notice: household sharing", () => {
       for (const k of SWITCHES) vi.stubEnv(k, env[k] ?? "");
       const { default: Privacy } = await import("../app/privacy/page");
       const { default: Terms } = await import("../app/terms/page");
-      const privacy = renderToStaticMarkup(<Privacy />);
-      const terms = renderToStaticMarkup(<Terms />);
+      const privacy = renderToStaticMarkup(await Privacy());
+      const terms = renderToStaticMarkup(await Terms());
       expect(privacy.includes('id="household-sharing"'), JSON.stringify(env)).toBe(shown);
       expect(privacy.includes("Sharing is paused"), JSON.stringify(env)).toBe(paused);
       expect(terms.includes("unless you choose to share your household plan"), JSON.stringify(env)).toBe(shown);
@@ -80,7 +80,7 @@ describe("privacy notice: household sharing", () => {
       vi.resetModules(); vi.unstubAllEnvs();
       vi.stubEnv("RETENTION_JOB_SECRET", "x".repeat(32)); vi.stubEnv("RETENTION_ERASE", erase);
       const { default: Page } = await import("../app/privacy/page");
-      const html = renderToStaticMarkup(<Page />);
+      const html = renderToStaticMarkup(await Page());
       expect(html.includes("This runs automatically once a month."), erase).toBe(running);
       expect(html.includes("That is not running yet"), erase).toBe(!running);
       expect(html).toContain("we keep the date it ended and wait at least 24 months from then too");
@@ -88,7 +88,7 @@ describe("privacy notice: household sharing", () => {
   });
   it("states the retention rule (household cover, last sign-in, accounts with no membership of their own), on or off", async () => {
     const { default: Page } = await import("../app/privacy/page");
-    const html = renderToStaticMarkup(<Page />).replace(/&#x27;/g, "'");
+    const html = renderToStaticMarkup(await Page()).replace(/&#x27;/g, "'");
     expect(html).toContain("never while a membership, your own or your household's, covers you");
     expect(html).toContain("24 months after your membership ends or after your last sign-in, whichever is later");
     expect(html).toContain("24 months after it was made or last signed in to, whichever is later");

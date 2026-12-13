@@ -1,11 +1,15 @@
 import React from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { SiteHeader } from "../components/SiteHeader";
 import { configureTestSales } from "./setup/legal-sales";
 
 const verified = vi.hoisted(() => ({ value: true }));
+const account = vi.hoisted(() => ({ session: vi.fn(), purchases: vi.fn() }));
+vi.mock("../lib/auth/session", () => ({ getAdultSession: account.session }));
+vi.mock("../lib/db", () => ({ getDb: () => ({}) }));
+vi.mock("../lib/billing/account", () => ({ accountPurchases: account.purchases }));
 vi.mock("../lib/privacy-verification", async (original) => {
   const actual = await original<typeof import("../lib/privacy-verification")>();
   const full = {
@@ -25,6 +29,10 @@ vi.mock("react", async (original) => ({
 
 const text = (html: string) => html.replace(/<[^>]*>/g, " ")
   .replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+beforeEach(() => {
+  account.session.mockReset().mockResolvedValue({ status: "absent", user: null });
+  account.purchases.mockReset().mockResolvedValue([]);
+});
 const fixture = () => {
   vi.resetModules();
   for (const key of ["KEEPWISE_RELEASE", "KEEPWISE_PREVIEW", "KEEPWISE_STUDY", "LAUNCH_ALL", "SYNC_PAUSED",
@@ -41,7 +49,7 @@ afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.resetModules(); 
 async function notices() {
   const { default: Terms } = await import("../app/terms/page");
   const { default: Privacy } = await import("../app/privacy/page");
-  return { terms: renderToStaticMarkup(Terms()), privacy: renderToStaticMarkup(Privacy()) };
+  return { terms: renderToStaticMarkup(await Terms()), privacy: renderToStaticMarkup(await Privacy()) };
 }
 
 // Snapshot the legal copy paragraph by paragraph, independently of shared navigation and styling.
@@ -121,7 +129,34 @@ describe("legal notices by release", () => {
     expect(terms + privacy).not.toMatch(/renewal reminders|renews automatically|cancellation-form|Your purchase and membership|Stripe|six years|£79/i);
   });
 
-  it("withholds the paid wording during the same year-end pause as checkout", async () => {
+  it.each([
+    ["paying member", { hasPaidPurchase: true }, []],
+    ["household member", { viaHousehold: true, isCurrent: true }, []],
+    ["former buyer", { hasPaidPurchase: false }, [{ paid_at: "2026-11-01", refunded: true }]],
+  ] as const)("keeps the terms and payment disclosures for a %s with checkout closed", async (_, access, purchases) => {
+    fixture();
+    vi.stubEnv("BILLING_MODE", "off");
+    account.session.mockResolvedValue({ status: "authenticated", user: { id: "adult", ...access } });
+    account.purchases.mockResolvedValue(purchases);
+    const { terms, privacy } = await notices();
+    expect(terms).toContain('id="cancellation-form"');
+    expect(terms).toContain("Cancelling and refunds");
+    expect(terms).not.toContain("We plan to offer membership");
+    expect(privacy).toContain("Your purchase and membership");
+    expect(privacy).toContain("Payment records:");
+    expect(privacy).toContain("Stripe");
+  });
+
+  it("keeps closed sales wording for an account without a purchase record", async () => {
+    fixture();
+    vi.stubEnv("BILLING_MODE", "off");
+    account.session.mockResolvedValue({ status: "authenticated", user: { id: "adult", hasPaidPurchase: false } });
+    const { terms, privacy } = await notices();
+    expect(terms).toContain("Checkout is closed");
+    expect(terms + privacy).not.toMatch(/cancellation-form|Your purchase and membership|Stripe/);
+  });
+
+  it("keeps the year-end checkout pause separate from existing members' notices", async () => {
     fixture();
     vi.useFakeTimers({ toFake: ["Date"] });
     try {
@@ -129,6 +164,12 @@ describe("legal notices by release", () => {
       const { terms, privacy } = await notices();
       expect(terms).toContain("Checkout is closed");
       expect(privacy).not.toContain("Your purchase and membership");
+      account.session.mockResolvedValue({ status: "authenticated", user: { id: "adult", hasPaidPurchase: true } });
+      const member = await notices();
+      expect(member.terms).toContain('id="cancellation-form"');
+      expect(member.privacy).toContain("Your purchase and membership");
+      expect(account.purchases).not.toHaveBeenCalled();
+      account.session.mockResolvedValue({ status: "absent", user: null });
       vi.setSystemTime(new Date("2027-01-01T00:00:00Z"));
       expect((await notices()).terms).toContain('id="cancellation-form"');
     } finally {
@@ -167,6 +208,7 @@ describe("legal notices by release", () => {
     vi.stubEnv("KEEPWISE_STUDY", "1");
     const { terms, privacy } = await notices();
     expect(terms + privacy).not.toMatch(/family course|membership|Stripe|sign-in code|renewal|certificate|household-sharing|our database/i);
+    expect(account.session).not.toHaveBeenCalled();
     expect(privacy).toContain("Cloudflare");
     expect(privacy).toContain('id="children"');
   });
@@ -196,7 +238,7 @@ describe("launch legal settings and copy", () => {
       expect(legalReady()).toBe(false); expect(canSell()).toBe(false);
       for (const path of ["../app/terms/page", "../app/privacy/page"]) {
         const Page = (await import(path)).default;
-        const html = renderToStaticMarkup(Page());
+        const html = renderToStaticMarkup(await Page());
         expect(html).toContain("Draft. These terms are not yet in force.");
         expect(html).toContain("to be confirmed");
       }
@@ -219,7 +261,7 @@ describe("launch legal settings and copy", () => {
       ["../app/privacy/page", "## Privacy notice, in plain English", "## Before this is published"],
     ]) {
       const Page = (await import(path)).default;
-      const html = renderToStaticMarkup(Page());
+      const html = renderToStaticMarkup(await Page());
       expect(html).not.toContain("Draft. These terms are not yet in force.");
       let expected = draft.split(start)[1].split(end)[0]
         .replace(/\[TO CONFIRM AT BUILD:.*?\]/s, "").replace(/ \[Confirm.*?\]/gs, "")
@@ -243,7 +285,7 @@ describe("launch legal settings and copy", () => {
     const { legal, canSell } = await import("../lib/legal");
     expect(canSell()).toBe(true); expect(legal.vatLine).toBe("");
     const Page = (await import("../app/privacy/page")).default;
-    const html = text(renderToStaticMarkup(Page()));
+    const html = text(renderToStaticMarkup(await Page()));
     for (const name of ["Cloudflare", "our database and sign-in provider", "our email sender"]) expect(html).toContain(name);
     expect(html).not.toMatch(/visits|counted|TO CONFIRM|\[Confirm/);
   });
@@ -252,7 +294,7 @@ describe("launch legal settings and copy", () => {
     fixture();
     vi.stubEnv("KEEPWISE_STUDY", "1");
     const Page = (await import("../app/privacy/page")).default;
-    const html = renderToStaticMarkup(Page());
+    const html = renderToStaticMarkup(await Page());
     expect(html).toContain('id="children"');
     const kids = text(html.split('id="children"')[1].split("</section>")[0]);
     for (const phrase of ["without an account", "We don't save them or send them anywhere", "Forget progress on this device",
@@ -264,18 +306,18 @@ describe("launch legal settings and copy", () => {
   it("keeps the notice in draft, and marks retention and transfers provisional, until the provider checks are done", async () => {
     fixture(); verified.value = false;
     const Page = (await import("../app/privacy/page")).default;
-    const html = text(renderToStaticMarkup(Page()));
+    const html = text(renderToStaticMarkup(await Page()));
     expect(html).toContain("Draft. These terms are not yet in force.");
     expect(html).toContain("provisional until we have checked them with each provider");
     expect(html.match(/Provisional until checked:/g)).toHaveLength(2);
     verified.value = true; vi.resetModules();
-    const checked = text(renderToStaticMarkup((await import("../app/privacy/page")).default()));
+    const checked = text(renderToStaticMarkup(await (await import("../app/privacy/page")).default()));
     expect(checked).not.toMatch(/Draft\.|[Pp]rovisional/);
   });
 
   it("keeps the privacy notice in draft while the ICO number alone is missing", async () => {
     fixture(); verified.value = true; vi.stubEnv("NEXT_PUBLIC_ICO_NUMBER", "");
-    const html = text(renderToStaticMarkup((await import("../app/privacy/page")).default()));
+    const html = text(renderToStaticMarkup(await (await import("../app/privacy/page")).default()));
     expect(html).toContain("Draft. These terms are not yet in force."); expect(html).not.toMatch(/[Pp]rovisional/);
   });
 
@@ -315,7 +357,7 @@ it("analytics touches no storage, network or third-party script when the event r
 it("keeps build notes off the public pages and lists the launch conditions the wording depends on", async () => {
   const Terms = (await import("../app/terms/page")).default;
   const Privacy = (await import("../app/privacy/page")).default;
-  for (const html of [Terms(), Privacy()].map(page => text(renderToStaticMarkup(page)))) {
+  for (const html of [await Terms(), await Privacy()].map(page => text(renderToStaticMarkup(page)))) {
     expect(html).not.toMatch(/local candidate|rehearsal|not automated/i);
   }
   const draft = readFileSync("docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md", "utf8");

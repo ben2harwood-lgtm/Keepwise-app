@@ -9,8 +9,8 @@ export const metadata: Metadata = { title: "Privacy notice, in plain English" };
 // Built on each request, to match the release, contact settings and household sharing.
 export const dynamic = "force-dynamic";
 
-export default function PrivacyPage() {
-  const { accounts, membership, course, email, identity } = noticeDetails();
+export default async function PrivacyPage() {
+  const { accounts, membership, course, email, identity } = await noticeDetails();
   const checked = privacyChecked();
   return (
     <>

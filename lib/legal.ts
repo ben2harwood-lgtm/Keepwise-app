@@ -2,8 +2,11 @@ import { brand } from "./brand";
 import { isPreviewSite } from "./preview";
 import { servedPath } from "./release";
 import { validEmail } from "./auth/policy";
+import { getCurrentUser } from "./access";
+import { accountPurchases } from "./billing/account";
 import { stripeConfig } from "./billing/fulfilment";
 import { checkoutOpenNow, liveCheckoutAllowed } from "./checkout";
+import { getDb } from "./db";
 import { senderSettings } from "./notices/provider";
 import { PRIVACY_VERIFICATION, VERIFIED_HOST, verificationComplete } from "./privacy-verification";
 import { syncLive as sharingLive, syncDisclosed } from "./sync/switch";
@@ -25,19 +28,34 @@ export const legal = {
   emailSender: process.env.NEXT_PUBLIC_EMAIL_SENDER?.trim() || "our email sender",
 };
 
+/** A closed checkout doesn't end existing memberships or erase past purchases, including refunds. */
+async function hasMembershipOrPurchase() {
+  const user = await getCurrentUser();
+  if (!user) return false;
+  if (user.hasPaidPurchase || user.viaHousehold) return true;
+  const db = getDb();
+  if (!db) return false;
+  try {
+    return (await accountPurchases(db, user)).length > 0;
+  } catch {
+    return false;
+  }
+}
+
 /** Follow the same release and launch lists as navigation. Preview has no sign-in or payments. */
-export function noticeDetails() {
+export async function noticeDetails() {
   const accounts = !isPreviewSite() && !!servedPath("/account");
   const membershipProposed = accounts && !!servedPath("/checkout/system");
   // stripeConfig checks the system price too. The local billing adapter and file outbox never open sales.
   const billing = membershipProposed && canSell() ? stripeConfig() : null;
+  const salesOpen = !!billing && liveCheckoutAllowed(billing.mode) && checkoutOpenNow() && senderSettings()?.kind === "resend";
   return {
     identity: [legal.name, legal.address].filter(value => value !== "to be confirmed").join(", "),
     // This server-side override cannot open checkout.
     email: supportAddress(process.env.SUPPORT_EMAIL) ?? supportAddress(legal.supportEmail) ?? null,
     accounts,
     membershipProposed,
-    membership: !!billing && liveCheckoutAllowed(billing.mode) && checkoutOpenNow() && senderSettings()?.kind === "resend",
+    membership: salesOpen || (accounts && await hasMembershipOrPurchase()),
     course: !!servedPath("/course"),
   };
 }

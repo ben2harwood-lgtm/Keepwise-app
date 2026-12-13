@@ -6,7 +6,13 @@ import { STORAGE_KEY, parseAnswersFile, serialiseChoices, type FirstPhoneChoices
 let temporary: FirstPhoneChoices | null = null;
 
 export function readAnswers() {
-  return temporary ?? parseAnswersFile(window.localStorage.getItem(STORAGE_KEY));
+  if (temporary) return temporary;
+  const stored = window.localStorage.getItem(STORAGE_KEY);
+  if (stored === null) return null;
+  // A backup must not silently omit a corrupt saved record.
+  const answers = parseAnswersFile(stored);
+  if (!answers) throw new Error("Invalid saved choices");
+  return answers;
 }
 
 export function answersKept() {

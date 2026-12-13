@@ -22,7 +22,7 @@ const notices = readFileSync("docs/notices/NOTICES.md", "utf8");
 vi.resetModules();
 configureTestSales();
 const { default: TermsPage } = await import("../../app/terms/page");
-const terms = renderToStaticMarkup(TermsPage()).split("5. How long it lasts and renewal.")[1].split("</section>")[0];
+const terms = renderToStaticMarkup(await TermsPage()).split("5. How long it lasts and renewal.")[1].split("</section>")[0];
 
 vi.unstubAllEnvs();
 

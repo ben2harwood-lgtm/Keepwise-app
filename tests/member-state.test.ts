@@ -101,9 +101,12 @@ describe("actual existing storage contracts", () => {
   it("removes temporary first-phone answers on household clear or replacement", () => {
     setAnswers(filled().choices);
     expect(readAnswers()).toEqual(filled().choices);
-    expect(readBackup(schema).choices).toBeNull();
+    expect(readBackup(schema).choices).toEqual(filled().choices);
+    expect(storage.getItem).not.toHaveBeenCalledWith(STORAGE_KEY);
+    expect(store.has(STORAGE_KEY)).toBe(false);
     restoreBackup(emptyBackup(), schema);
     expect(readAnswers()).toBeNull();
+    expect(readBackup(schema).choices).toBeNull();
   });
   it("clears the same shared choices rather than saving a second plan", () => {
     restoreBackup(filled(), schema); restoreBackup(emptyBackup(), schema);
