@@ -140,6 +140,9 @@ export default function EmergencyPage() {
                 If money moved through a bank account, contact the bank
                 immediately.
               </p>
+              <p>
+                <Link href="/first-hour">What to do in the first hour after a scam</Link>
+              </p>
             </article>
 
             <article className="emergency-card">
