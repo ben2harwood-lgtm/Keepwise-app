@@ -19,6 +19,16 @@ for (const { number, id } of COURSE_SESSIONS.filter((s) => s.number < 10)) {
     const routes = number === 1 ? sample : SESSION_ROUTES[id].routes;
     const script = readFileSync(`docs/content/course/session-0${number}-${id}.md`, "utf8").replace(/\s+/g, " ");
 
+    it("gives all three routes distinct opening and week-later cases", () => {
+      const cases = routes.flatMap(({ steps }) => {
+        const opening = steps[0];
+        const later = steps.find((step) => step.title === "A week later");
+        if (opening.kind !== "choice" || later?.kind !== "choice") throw new Error("Expected two decisions");
+        return [opening.message!.text, later.message!.text];
+      });
+      expect(new Set(cases).size).toBe(6);
+    });
+
     it("keeps the routine and the cases out of the introduction", async () => {
       const page = number === 1 ? SamplePage() : await SessionPage({ params });
       const meta = number === 1 ? metadata : await generateMetadata({ params });

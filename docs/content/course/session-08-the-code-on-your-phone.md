@@ -16,9 +16,11 @@ decides.
 
 ---
 
-## Start here on all three routes
+## How to start
 
-Let the child decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+Start with the scene for your route. Let the learner decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
+## Route A: Together (8 to 11)
 
 **The pottery booking**
 
@@ -41,8 +43,6 @@ Your grown-up is about to text back. What do you say?
 
 **After the check.** The desk says, “Your place is booked. We didn’t ask for a code.” Your grown-up leaves the text alone and keeps the code private.
 
-## Route A: Together (8 to 11)
-
 **After the opening check:** "Some messages pretend to be from a company or someone we know. They can look very real now.
 So we don't go by the logo and colours. We read what it wants us to do."
 
@@ -59,6 +59,27 @@ Reveal: "Urgent, but it asks for nothing. That's fine."
 ---
 
 ## Route B: Alongside (12 to 14)
+
+**The team stream**
+
+You’re due to commentate on a school match. A sign-in code arrives while you’re eating lunch. What do you do?
+
+> Broadcast crew message
+>
+> We’re testing the microphones. Send over the code on your phone so we can add you to the stream.
+
+- Send the code to the crew
+- Ask for a picture of the microphones first
+- Keep the code to myself and check the setup
+
+**After the choice.** You can sort out your place on the stream without sharing a code.
+
+**Who runs the broadcast?** Which number do you use to ask about the test?
+
+- School media club (already saved)
+- Setup number in the message
+
+**After the check.** The club lead says, “We test the mics in the hall. You’re already on the list. We didn’t ask for a code.” Tell the lead about the message.
 
 **The case.** Four messages (from the Own Mind pack):
 - A: "Your parcel is held. Pay a £1.49 redelivery fee within 12 hours using the link below."
@@ -85,6 +106,27 @@ deadline (1 hour), link from inside the message. Check in the game itself.
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
 
+**A sale on your account**
+
+You’ve sold a keyboard for £140. A text arrives as you’re packing it, followed by a sign-in code. What do you do?
+
+> Marketplace payout desk
+>
+> Your buyer has paid. Read us the code to release your first payout and clear the item for dispatch.
+
+- Ask the buyer for a payment screenshot
+- Keep the code private and hold the parcel
+- Give the desk the code
+
+**After the choice.** You still have the keyboard. Check the sale independently before sending it.
+
+**Has the payment arrived?** Which number do you use to check the order?
+
+- Payout number supplied in the text
+- Marketplace support (already saved)
+
+**After the check.** Support checks your order. “Payment is still pending. We didn’t send that text.” Keep the keyboard until your own seller account confirms payment.
+
 **Independent task (decide before any hint).** Four messages. For each: write the ask in one sentence, then choose
 what to do and where to check.
 
@@ -104,7 +146,9 @@ card, or 159 where the bank takes part.)
 
 ## A week later
 
-After the route’s practice, before the final routine, play this new scene without a reminder.
+After the route’s practice, before the final routine, play the new scene for your route without a reminder.
+
+### Route A · Together
 
 Your grown-up has a finger over the link. What do you say?
 
@@ -124,6 +168,48 @@ Your grown-up has a finger over the link. What do you say?
 - Wardrobe hire shop (already saved)
 
 **After the check.** The shop checks the returns book. “We got the crown back on Monday. There’s nothing to pay.” Your grown-up leaves the link alone.
+
+### Route B · Alongside
+
+You’ve been collecting points in the library reading challenge. You’re one book away from the next level. What now?
+
+> Reading trail alert
+>
+> Your points expire at five. Use this link to sign in and move them to your new card.
+
+- Leave the link alone and check my points elsewhere
+- Sign in through the alert
+- Reply asking how many points I have
+
+**After the choice.** You can find out what happens to your points without opening that link.
+
+**What happens to the points?** Where do you ask about the change of card?
+
+- Card transfer line in the alert
+- Reading challenge desk (already saved)
+
+**After the check.** The desk checks your record. “Your card is current and your points carry on until July. There’s no transfer today.” Leave the link unopened.
+
+### Route C · Hard cases
+
+Your first wages from a new café job are due tomorrow. You get a message that knows your start date. What’s your move?
+
+> Café payroll update
+>
+> Your bank details didn’t transfer to the new system. Enter them again on this link by noon for tomorrow’s pay run.
+
+- Use the link before noon
+- Reply with the date of my first shift as a test
+- Leave the form closed and contact work separately
+
+**After the choice.** You can ask about tomorrow’s pay without entering any details.
+
+**What’s happening with payroll?** Which contact do you choose?
+
+- Café payroll office (already saved)
+- New payroll line at the foot of the message
+
+**After the check.** Payroll confirms your details are on file and tomorrow’s pay is scheduled. They haven’t changed systems. Report the message to your manager.
 
 ## Notes for reviewers
 

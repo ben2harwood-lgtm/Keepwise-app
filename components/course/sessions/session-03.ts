@@ -111,7 +111,26 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
-      ...OPENING,
+      {
+        kind: "choice",
+        title: "The band list",
+        lead: "You’re organising a band for the school showcase. A friend sends this. What do you tell the others?",
+        message: { from: "Band chat", text: "We can all bring an extra guest. It says “guest places” on the performers’ sheet." },
+        options: [
+          ok("Wait before promising anyone a seat", "You need to know how many places the sheet allows."),
+          hmm("Invite one guest each", "“Guest places” doesn’t say how the seats are shared out."),
+          hmm("Tell everyone guests can’t come", "There may be places. Find out who gets them."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "What does the sheet say?",
+        lead: "Where do you ask for the full line about guests?",
+        contacts: [
+          hmm("Friend who quoted the two words", "They’ve only passed on part of the line. Who issued it?"),
+          ok("Showcase organiser (already saved)", "The organiser reads, “Two guest places per band.” You have two places between you, even with five people in the band."),
+        ],
+      },
       {
         kind: "read",
         title: "A chatbot answer for science homework",
@@ -157,7 +176,26 @@ export const ROUTES: readonly Route[] = [
           hmm("It's fake", "The study is real. The caption just says more than it does."),
         ],
       },
-      ...WEEK_LATER,
+      {
+        kind: "choice",
+        title: "A week later",
+        lead: "You want to enter your comic in a local exhibition. What do you do with this advice?",
+        message: { from: "Drawing club post", text: "They take black and white comics too. Look at the entry form under “Colour”." },
+        options: [
+          hmm("Start colouring it in just in case", "That could take hours. Does the form require colour?"),
+          ok("Hold off changing the pages until I know the rule", "The heading tells you where to look. You still need the line beneath it."),
+          hmm("Send it in because the heading matches", "The heading alone doesn’t say which entries count."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Which entries count?",
+        lead: "Choose who to ask for the exact wording.",
+        contacts: [
+          ok("Exhibition team (already saved)", "They read, “Colour or black and white artwork welcome.” Your comic fits the rule as it is."),
+          hmm("Another account sharing the drawing club post", "A second share gives you the same claim again."),
+        ],
+      },
       {
         kind: "end",
         title: "A source can exist and still not back the claim",
@@ -172,7 +210,26 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first, then explains it to the adult. About 20 to 25 minutes.",
     steps: [
-      ...OPENING,
+      {
+        kind: "choice",
+        title: "The tools allowance",
+        lead: "You’re about to spend £90 on tools for your apprenticeship. What do you do?",
+        message: { from: "Trainee forum", text: "Buy the kit yourself and claim it back. The starter handbook has a whole page on equipment costs." },
+        options: [
+          hmm("Buy the kit and keep my receipt", "A receipt proves what you spent. Will this purchase qualify?"),
+          hmm("Assume I have to pay for everything", "The page may offer help on specific terms."),
+          ok("Wait before spending my own money", "Find the sentence that covers buying your own tools."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Whose terms apply?",
+        lead: "Who can read you the rule for your intake?",
+        contacts: [
+          ok("Apprenticeship office (already saved)", "The office reads, “We pay suppliers directly for approved kits. We cannot refund personal purchases.” Order through the office instead."),
+          hmm("Kit shop recommended in the thread", "The seller can price the tools. Your training provider sets the terms."),
+        ],
+      },
       {
         kind: "read",
         title: "A coursework paragraph with three references",
@@ -216,7 +273,26 @@ export const ROUTES: readonly Route[] = [
         prompt: "In one sentence, tell the adult why [3] doesn't count.",
         example: ["Example: \"The article talks about uniform and about bullying, but it never says one affects the other.\""],
       },
-      ...WEEK_LATER,
+      {
+        kind: "choice",
+        title: "A week later",
+        lead: "You’re deciding whether to sell your handmade badges at a night market. Should you budget for a table?",
+        message: { from: "Stallholders’ chat", text: "Your pitch fee covers a folding table. Check the equipment section of the booking terms." },
+        options: [
+          ok("Leave the table cost open for now", "You need the part that says what comes with your pitch."),
+          hmm("Spend the table money on more stock", "The section might list equipment you can hire separately."),
+          hmm("Book a table elsewhere straight away", "You could end up paying twice."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "What comes with the pitch?",
+        lead: "Where can you get the exact terms for your booking?",
+        contacts: [
+          hmm("Seller who went to last year’s event", "Their booking may have had different terms."),
+          ok("Night market bookings (already saved)", "They read, “One folding table included with every indoor pitch.” Your confirmation says indoor, so you can take table hire off your budget."),
+        ],
+      },
       {
         kind: "end",
         title: "Your check before a reference goes in",

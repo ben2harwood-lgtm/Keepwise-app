@@ -20,9 +20,11 @@ the home.
 
 ---
 
-## Start here on all three routes
+## How to start
 
-Let the child decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+Start with the scene for your route. Let the learner decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
+## Route A: Together (8 to 11)
 
 **The badge order**
 
@@ -45,8 +47,6 @@ Your grown-up is about to reply. Neither of you knows who runs this chat. What d
 
 **After the check.** The leader says, “I don’t know who set up that group. I’ll ask at the club.” You can leave the question open and keep the card private.
 
-## Route A: Together (8 to 11)
-
 **After the opening check:** "Sometimes we just can't tell. That's OK. Then we ask someone we trust. I'm glad when you ask
 me. And if I'm not the right person, or I'm not around, there are other people you can ask too."
 
@@ -64,6 +64,27 @@ fine, and at least one outside the home is a good idea. The child can keep this 
 ---
 
 ## Route B: Alongside (12 to 14)
+
+**The last bus**
+
+Your team is travelling home after a tournament. Two different pick-up times are going round. What do you do?
+
+> New travel chat
+>
+> The bus is leaving early. Come round to the side gate on your own and we’ll tick you off.
+
+- Stay with the team and ask for help
+- Go to the side gate to see who’s there
+- Ask the chat to vote on the time
+
+**After the choice.** You don’t have to work out who wrote it on your own.
+
+**Who knows the plan?** Which contact can help you settle this while you stay with the group?
+
+- Number in the new chat
+- Team manager (already saved)
+
+**After the check.** The manager says, “Stay together in the hall. I’ll come in and take everyone to the bus.” Show the manager the message when they arrive.
 
 **The case: a practice set of five messages, no timer.** The teen decides each one first.
 
@@ -93,6 +114,27 @@ ____ (outside home)."
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 minutes)
 
+**The spare key**
+
+You’re finishing a paid pet-sitting job. The owner is away and you’ve had two different instructions for returning the key. What do you do?
+
+> Message signed “the neighbour”
+>
+> I’ve come to collect the flat key. The owner said to leave it under the planter if I miss you.
+
+- Ask what the cat is called
+- Put the key under the planter
+- Keep the key with me and ask the owner
+
+**After the choice.** You can wait for clear instructions before handing over access.
+
+**Who can authorise a handover?** Which number do you choose?
+
+- Flat owner (already saved)
+- Owner’s number supplied by the neighbour
+
+**After the check.** The owner says, “I haven’t arranged a collection. Keep the key for our usual handover tomorrow.” Follow that plan and leave the message unanswered.
+
 **Independent task:** the teen is the person being asked. Three family members bring messages (the adult plays them):
 
 | Who asks | Their message | Expected reply from the teen |
@@ -109,7 +151,9 @@ optional).
 
 ## A week later
 
-After the route’s practice, before the final routine, play this new scene without a reminder.
+After the route’s practice, before the final routine, play the new scene for your route without a reminder.
+
+### Route A · Together
 
 You and your grown-up have been looking for help with a broken bike. Your grown-up starts typing. What do you say?
 
@@ -129,6 +173,48 @@ You and your grown-up have been looking for help with a broken bike. Your grown-
 - Repair helper (number under the offer)
 
 **After the check.** Sal says, “I can’t tell who wrote it either. Let’s ask at the workshop together.” Nobody needs to give out the family’s plans.
+
+### Route B · Alongside
+
+You sent a short story to the school magazine. An account you don’t recognise knows the title. What do you do?
+
+> Page proofs account
+>
+> We’ve put your story on page six. Can you confirm the pen name you want under it?
+
+- Tell the group someone stole my story
+- Wait and ask someone on the magazine team
+- Send my full name so there’s no mix-up
+
+**After the choice.** You can check who’s working on the page before replying.
+
+**Who’s editing page six?** Where do you ask about the proof?
+
+- Magazine teacher (already saved)
+- Contact in the account bio
+
+**After the check.** The teacher confirms the account belongs to the editor and shows you page six. You give the teacher just your chosen pen name.
+
+### Route C · Hard cases
+
+You’ve paid a deposit for a daytime course. You’d prefer evenings, but your new shift clashes with the first evening class. What do you decide?
+
+> Workshop waiting list
+>
+> A place has opened up on the evening course. We can move your deposit if you let us know today.
+
+- Keep my booking while I ask about the offer
+- Cancel my shift straight away
+- Dismiss it because I don’t know the sender
+
+**After the choice.** You can find out what’s available before giving up a place or changing shifts.
+
+**Can the deposit move?** Who can check your booking and the waiting list?
+
+- Enquiries number in the offer
+- Training centre bookings (already saved)
+
+**After the check.** Bookings confirms the evening place is yours if you want it and the deposit transfers in full. Check your rota and decide with the centre whether to switch.
 
 ## Notes for reviewers
 

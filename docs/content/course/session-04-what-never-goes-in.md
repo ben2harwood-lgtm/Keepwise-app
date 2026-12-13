@@ -15,9 +15,11 @@ jumper in a photo and a street sign can together point to where a child lives or
 
 ---
 
-## Start here on all three routes
+## How to start
 
-Let the child decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+Start with the scene for your route. Let the learner decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
+## Route A: Together (8 to 11)
 
 **A flag for the parade**
 
@@ -39,8 +41,6 @@ Your grown-up is about to add a file to an AI drawing tool. What do you say?
 - Design help (in the drawing tool)
 
 **After the check.** The leader says, “We only need green and gold stripes.” You can describe the stripes instead. Nobody’s details need to go in.
-
-## Route A: Together (8 to 11)
 
 **After the opening check:** "When a grown-up uses a chatbot with us, what we type goes to the company that runs it. So some things stay with
 us: our full name, our school, where we live, photos of people, and secrets."
@@ -68,6 +68,27 @@ good use."
 
 ## Route B: Alongside (12 to 14)
 
+**The team stickers**
+
+You’ve been asked to design stickers for your gaming team. What do you give the drawing tool?
+
+> AI sticker studio
+>
+> Paste your team chat here and I’ll turn your best in-jokes into stickers.
+
+- Paste just the funniest messages
+- Keep the chat out and sketch an idea myself
+- Remove the usernames and paste the chat
+
+**After the choice.** You can make something the team recognises without sharing anyone’s words.
+
+**What’s the brief?** Who do you ask about the sticker design?
+
+- Team captain I know from school (already saved)
+- Sticker studio help line
+
+**After the check.** The captain says, “We just need our purple penguin doing a victory dance.” You can draw that without using the chat.
+
 **The case.** Four things a teen might paste into a chatbot:
 1. A screenshot of the group chat to ask "is my friend annoyed with me?" (Other people's names and messages.)
 2. "I'm 13, I go to [school], my PE teacher is [name], write a complaint about him." (Who, where, and another person.)
@@ -92,6 +113,27 @@ Reveal: "The ask is the tell again. Use a nickname, skip the rest, and check wit
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 minutes)
 
+**The rota export**
+
+You’re sorting cover for your shift at a climbing centre. The rota file includes staff phone numbers and reasons for absence. What do you do?
+
+> AI rota planner
+>
+> Drop in this week’s spreadsheet. I’ll match you with someone free on Friday.
+
+- Keep the file at work and ask about cover
+- Hide the phone column and upload the file
+- Upload just Friday’s rows
+
+**After the choice.** You can arrange a swap without passing on anyone’s private details.
+
+**How are swaps handled?** Who can confirm the process at your centre?
+
+- Planner support number on the upload page
+- Duty manager (already saved)
+
+**After the check.** The manager says, “Put your shift on our internal cover board. I’ll handle the replies.” The rota stays at work.
+
 **Independent task (decide before any hint).** The teen wants AI help with a personal statement for college and has
 drafted this prompt (made up for practice):
 > "Improve my personal statement. I'm Jordan Ellis, 17, 14 Mill Lane, Hexley, phone 07700 900123. I've had anxiety since
@@ -114,7 +156,9 @@ they want to, alone or with an adult they choose.
 
 ## A week later
 
-After the route’s practice, before the final routine, play this new scene without a reminder.
+After the route’s practice, before the final routine, play the new scene for your route without a reminder.
+
+### Route A · Together
 
 Your grown-up wants a sound effect for a puppet show and starts looking through family recordings. What do you say?
 
@@ -134,6 +178,48 @@ Your grown-up wants a sound effect for a puppet show and starts looking through 
 - Puppet theatre (already saved)
 
 **After the check.** The theatre says, “We make our roar with a drum and a cardboard tube.” You can try that together without uploading a voice.
+
+### Route B · Alongside
+
+You’re making a treasure hunt for your cousins. How do you start?
+
+> Riddle generator
+>
+> Show me a photo of your front door and the street sign so I can write a clue that leads home.
+
+- Send the street sign on its own
+- Upload the photo and delete it afterwards
+- Leave the photos out and plan a made-up clue
+
+**After the choice.** You can write a puzzle without showing where you live.
+
+**Where does the hunt end?** Which contact can tell you what the last clue needs to point to?
+
+- Puzzle tips number on the generator
+- Auntie Rae (already saved)
+
+**After the check.** Rae says, “I’m hiding the prize in a striped sock.” Write a riddle about a pair with one missing. No street details needed.
+
+### Route C · Hard cases
+
+You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?
+
+> AI portfolio builder
+>
+> Upload the invoice and I’ll turn the job description into a case study.
+
+- Cover my bank details and send the rest
+- Keep the invoice private and draft my own description
+- Send the invoice and ask for names to be left out
+
+**After the choice.** You can explain your design choices without sharing a financial record.
+
+**What evidence do you need?** Who can tell you what the placement panel wants?
+
+- Placement coordinator (already saved)
+- Portfolio builder sales desk
+
+**After the check.** The coordinator says, “We only want your own description of the design process. Leave client details out.” Use a general description of the project.
 
 ## Notes for reviewers
 

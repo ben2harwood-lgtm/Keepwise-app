@@ -94,7 +94,26 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
-      ...OPENING,
+      {
+        kind: "choice",
+        title: "The team stream",
+        lead: "You’re due to commentate on a school match. A sign-in code arrives while you’re eating lunch. What do you do?",
+        message: { from: "Broadcast crew message", text: "We’re testing the microphones. Send over the code on your phone so we can add you to the stream." },
+        options: [
+          no("Send the code to the crew", "Someone could use it to sign in as you."),
+          hmm("Ask for a picture of the microphones first", "A picture of the kit won’t tell you who wants access."),
+          ok("Keep the code to myself and check the setup", "You can sort out your place on the stream without sharing a code."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Who runs the broadcast?",
+        lead: "Which number do you use to ask about the test?",
+        contacts: [
+          ok("School media club (already saved)", "The club lead says, “We test the mics in the hall. You’re already on the list. We didn’t ask for a code.” Tell the lead about the message."),
+          no("Setup number in the message", "The sender chose that number too."),
+        ],
+      },
       {
         kind: "read",
         title: "Read the ask, not the polish",
@@ -148,7 +167,26 @@ export const ROUTES: readonly Route[] = [
           ok("Check in the game itself", "Yes. The ask is log in, the deadline is 1 hour, and the link came from inside the message."),
         ],
       },
-      ...WEEK_LATER,
+      {
+        kind: "choice",
+        title: "A week later",
+        lead: "You’ve been collecting points in the library reading challenge. You’re one book away from the next level. What now?",
+        message: { from: "Reading trail alert", text: "Your points expire at five. Use this link to sign in and move them to your new card." },
+        options: [
+          ok("Leave the link alone and check my points elsewhere", "You can find out what happens to your points without opening that link."),
+          no("Sign in through the alert", "You could give your login to whoever made the page."),
+          hmm("Reply asking how many points I have", "A convincing answer still wouldn’t tell you where the link goes."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "What happens to the points?",
+        lead: "Where do you ask about the change of card?",
+        contacts: [
+          no("Card transfer line in the alert", "That number comes from the same alert as the link."),
+          ok("Reading challenge desk (already saved)", "The desk checks your record. “Your card is current and your points carry on until July. There’s no transfer today.” Leave the link unopened."),
+        ],
+      },
       {
         kind: "end",
         title: "A code by text is a key",
@@ -163,7 +201,26 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first, then shows the adult. About 20 to 25 minutes.",
     steps: [
-      ...OPENING,
+      {
+        kind: "choice",
+        title: "A sale on your account",
+        lead: "You’ve sold a keyboard for £140. A text arrives as you’re packing it, followed by a sign-in code. What do you do?",
+        message: { from: "Marketplace payout desk", text: "Your buyer has paid. Read us the code to release your first payout and clear the item for dispatch." },
+        options: [
+          hmm("Ask the buyer for a payment screenshot", "A picture from the buyer won’t confirm a credit to your account."),
+          ok("Keep the code private and hold the parcel", "You still have the keyboard. Check the sale independently before sending it."),
+          no("Give the desk the code", "It could let someone sign in to your account."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Has the payment arrived?",
+        lead: "Which number do you use to check the order?",
+        contacts: [
+          no("Payout number supplied in the text", "That takes you back to the people asking for the code."),
+          ok("Marketplace support (already saved)", "Support checks your order. “Payment is still pending. We didn’t send that text.” Keep the keyboard until your own seller account confirms payment."),
+        ],
+      },
       {
         kind: "choice",
         title: "Message 1",
@@ -204,7 +261,26 @@ export const ROUTES: readonly Route[] = [
           { label: "Wait and see", outcome: "stay", feedback: "Quick action helps. Who can act on your account?" },
         ],
       },
-      ...WEEK_LATER,
+      {
+        kind: "choice",
+        title: "A week later",
+        lead: "Your first wages from a new café job are due tomorrow. You get a message that knows your start date. What’s your move?",
+        message: { from: "Café payroll update", text: "Your bank details didn’t transfer to the new system. Enter them again on this link by noon for tomorrow’s pay run." },
+        options: [
+          no("Use the link before noon", "You’d be giving bank details to a page chosen by the sender."),
+          hmm("Reply with the date of my first shift as a test", "The sender already knows that date. A reply stays in the same conversation."),
+          ok("Leave the form closed and contact work separately", "You can ask about tomorrow’s pay without entering any details."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "What’s happening with payroll?",
+        lead: "Which contact do you choose?",
+        contacts: [
+          ok("Café payroll office (already saved)", "Payroll confirms your details are on file and tomorrow’s pay is scheduled. They haven’t changed systems. Report the message to your manager."),
+          no("New payroll line at the foot of the message", "That number came with the form you’re checking."),
+        ],
+      },
       {
         kind: "end",
         title: "Never act on a link or number the message gave you",

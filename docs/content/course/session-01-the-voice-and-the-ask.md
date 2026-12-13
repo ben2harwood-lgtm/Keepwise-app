@@ -172,7 +172,9 @@ moved."
 
 ## A week later
 
-After the route’s practice, before the final routine, play this new scene without a reminder.
+After the route’s practice, before the final routine, play the new scene for your route without a reminder.
+
+### Route A · Together
 
 Your grown-up recognises the voice and opens the camera. What do you say?
 
@@ -192,6 +194,48 @@ Your grown-up recognises the voice and opens the camera. What do you say?
 - Kit (already saved)
 
 **After the check.** Kit answers, “I bought the fabric yesterday. I didn't ask for a photo.” Your grown-up keeps the voucher private.
+
+### Route B · Alongside
+
+You recognise your duet partner’s voice. You’ve both been rehearsing for the concert. What do you do?
+
+> Voice note from Nell
+>
+> I’ve lost my part. Can you send me your login for the music room so I can print it before lunch?
+
+- Send Nell my login
+- Keep my login private and check what Nell needs
+- Ask her to sing our first line
+
+**After the choice.** You can help with the music without sharing an account.
+
+**Who gets the call?** You want to ask Nell about her copy. Which number do you pick?
+
+- Number attached to the recording
+- Nell (already saved)
+
+**After the check.** Nell says, “My copy’s in my bag. I didn’t send that.” Leave the message unanswered and tell the music teacher.
+
+### Route C · Hard cases
+
+You’re at the till on your Saturday shift. The voice sounds like your manager. What’s your first move?
+
+> Voicemail from Sol at the deli
+>
+> The bread delivery’s here early. Give the driver £65 from the till and I’ll sort the receipt when I get in.
+
+- Leave the cash in the till until I’ve checked
+- Ask the driver to confirm the amount
+- Pay and write down the amount
+
+**After the choice.** You still have the cash. Now find out how this order should be paid for.
+
+**Who authorised the payment?** Which number do you use to ask about this delivery?
+
+- Sol (already saved)
+- Return number in the voicemail
+
+**After the check.** Sol checks the invoice. “We paid for that order on Monday. I didn’t leave you a voicemail.” You keep the till closed.
 
 ## Free visitor ending (no account)
 

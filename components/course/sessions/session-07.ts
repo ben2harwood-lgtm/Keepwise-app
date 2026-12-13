@@ -97,7 +97,26 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
-      ...OPENING,
+      {
+        kind: "choice",
+        title: "The rehearsal room",
+        lead: "You’re about to tell the cast where to meet. A screenshot lands in the group. What do you send?",
+        message: { from: "Drama chat screenshot", text: "Rehearsal has moved to the gym today. From the Lantern Players noticeboard." },
+        options: [
+          hmm("Tell everyone to head to the gym", "The screenshot doesn’t show which day “today” means."),
+          ok("Wait before announcing a change", "You need the date and the group named in the first notice."),
+          hmm("Count how many friends have the screenshot", "They could all have copies of the same post."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "When did it first go up?",
+        lead: "Who can find the original notice?",
+        contacts: [
+          hmm("Last person to share the screenshot", "They can tell you when they received it. Who posted it first?"),
+          ok("Lantern Players director (already saved)", "The director finds last Tuesday’s post about a dress rehearsal. Today’s cast list still says studio. Send the current notice to the cast."),
+        ],
+      },
       {
         kind: "choice",
         title: "A queue at the station",
@@ -141,7 +160,26 @@ export const ROUTES: readonly Route[] = [
         prompt: "Say your steps out loud before you see ours.",
         example: ["Example: \"Find the first time it appeared, read what it said then, and check where it was.\""],
       },
-      ...WEEK_LATER,
+      {
+        kind: "choice",
+        title: "A week later",
+        lead: "A clip shows boxes of graphic novels being unpacked. Your friends want to head over after school. What do you do?",
+        message: { from: "Readers’ group repost", text: "Free comic swap at Pebble Branch this afternoon! Bring a book." },
+        options: [
+          hmm("Tell everyone the boxes prove it’s today", "A box of books doesn’t tell you when the swap runs."),
+          hmm("Say it’s an old video", "You don’t have a date for the recording yet."),
+          ok("Hold off making plans until I find the first post", "You want the branch, date and time together."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Where did the clip start?",
+        lead: "Who can show you the first upload?",
+        contacts: [
+          ok("Pebble Branch librarian (already saved)", "The librarian shows you the branch’s original post from this morning. It names your branch and gives today’s swap time as four. You can share that post."),
+          hmm("Reader who added the music", "They made a version of the clip. Who announced the event?"),
+        ],
+      },
       {
         kind: "end",
         title: "Trace it back",
@@ -156,7 +194,26 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first. About 20 minutes.",
     steps: [
-      ...OPENING,
+      {
+        kind: "choice",
+        title: "The job advert",
+        lead: "You’d have to give up a regular shift to attend an open interview. A cropped advert is circulating. What do you do?",
+        message: { from: "Local vacancies feed", text: "Walk-in interviews this Saturday for paid floor staff at Mallow Stage. Original advert by the theatre." },
+        options: [
+          ok("Keep my shift while I trace the advert", "A repost can make an old opening look current."),
+          hmm("Give up my shift and go along", "You’d lose pay if the interviews have already happened."),
+          hmm("Ask how many people plan to go", "Other applicants may be relying on the same crop."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Which Saturday?",
+        lead: "Who can find the first advert with its full date?",
+        contacts: [
+          ok("Mallow Stage staffing office (already saved)", "The office opens its original advert. It was for last summer’s festival and the posts are filled. Keep your shift."),
+          hmm("Vacancies feed tip line", "They can date the repost. You need the employer’s original date."),
+        ],
+      },
       {
         kind: "read",
         title: "\"Head teacher bans phones forever\"",
@@ -188,7 +245,26 @@ export const ROUTES: readonly Route[] = [
           ok("Delete it, say so, and share the correction", "Yes. Correcting yourself is what careful people do."),
         ],
       },
-      ...WEEK_LATER,
+      {
+        kind: "choice",
+        title: "A week later",
+        lead: "You’ve paid for a pitch at a record fair. You’re about to book a van when a cropped map appears. What’s your move?",
+        message: { from: "Vinyl sellers’ thread", text: "All traders now unload at West Quay instead of the main gate. Map from the fair organisers." },
+        options: [
+          hmm("Tell the driver to use West Quay", "The map might belong to another event."),
+          ok("Hold the booking until I find the map in context", "The full notice should tell you which fair and which traders it covers."),
+          hmm("Use the main gate because it’s on my first invoice", "The organisers might have issued an update since then."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "What did the organisers post?",
+        lead: "Which contact can trace the map to its first publication?",
+        contacts: [
+          hmm("Driver who shared the crop", "The driver has the same partial map."),
+          ok("Record fair office (already saved)", "The office shows you this morning’s full update for your fair. West Quay is for all traders, including your pitch. Use that address for the booking."),
+        ],
+      },
       {
         kind: "end",
         title: "When I'm the one who shared something wrong",

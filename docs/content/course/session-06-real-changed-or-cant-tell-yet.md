@@ -16,9 +16,11 @@ where it came from and whether anyone else trustworthy has it. "Can't tell yet" 
 
 ---
 
-## Start here on all three routes
+## How to start
 
-Let the child decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+Start with the scene for your route. Let the learner decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
+## Route A: Together (8 to 11)
 
 **An entry for the photo wall**
 
@@ -40,8 +42,6 @@ Your grown-up wants to put this picture in the club’s wildlife photo show. Wha
 - The chat that passed it on
 
 **After the check.** Noor says, “I put three copies of one fox into a picture for a puzzle.” You can label it as a puzzle picture if Noor agrees.
-
-## Route A: Together (8 to 11)
 
 **After the opening check:** "Computers can make pictures that look completely real. And real photos can look
 too good to be true. So we don't decide by looking. We ask: who shared it first? Does anyone else we trust have it?"
@@ -69,6 +69,27 @@ it". 4 on the wall. 5 on the wall with the "made picture" sticker: it's made, an
 
 ## Route B: Alongside (12 to 14)
 
+**The school mural**
+
+You run the art club feed. A picture shows a huge octopus painted across the school roof. How do you caption it?
+
+> Art club inbox
+>
+> Our new rooftop mural is finished! Picture by Zali.
+
+- Call it a photo of the finished mural
+- Label it an AI picture
+- Leave the post in drafts for now
+
+**After the choice.** You can find out what Zali made before choosing the caption.
+
+**How was the picture made?** Who do you ask about the roof?
+
+- Zali (already saved)
+- Fan who reposted the picture
+
+**After the check.** Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch if Zali agrees to share it.
+
 **The case.** Four posts in a group chat:
 1. A famous footballer "announcing" a transfer, from an account with an odd name; no sports news outlet has it.
 2. "SCHOOL CLOSED TOMORROW" with the school crest, forwarded twice; nothing on the school's website.
@@ -92,6 +113,27 @@ Defence line the teen writes: "It looked ____, but the trail showed ____, so I d
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
 
+**The jacket listing**
+
+You’re selling your old jacket. A friend sends back a brighter version of your listing photo. The frayed cuff looks new. What do you post?
+
+> Photo from Bryn
+>
+> I just sorted the lighting. This one should get you the full asking price.
+
+- Hold the listing and compare it with the jacket
+- Use it and mention better lighting
+- Decide the whole jacket was generated
+
+**After the choice.** A buyer needs to see the condition of the cuff.
+
+**What changed in the edit?** Who can walk you through the edits?
+
+- Buyer who liked the preview
+- Bryn (already saved)
+
+**After the check.** Bryn opens the edit history. “The clean-up tool filled in those loose threads.” Take a fresh close-up and describe the wear before listing.
+
 **Independent task (decide before any hint).** Three posts, each with a "trail" the teen can open (first post, other
 places it appears, who carries it). The teen rules: share · hold · it's genuine, and writes the line "It looked ____,
 but the trail showed ____, so I decided ____."
@@ -111,7 +153,9 @@ the trail.
 
 ## A week later
 
-After the route’s practice, before the final routine, play this new scene without a reminder.
+After the route’s practice, before the final routine, play the new scene for your route without a reminder.
+
+### Route A · Together
 
 Your grown-up is about to show a clip at the ice rink awards. What do you say?
 
@@ -131,6 +175,48 @@ Your grown-up is about to show a clip at the ice rink awards. What do you say?
 - Rink manager (already saved)
 
 **After the check.** The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. You can describe the spin as real.
+
+### Route B · Alongside
+
+You’re picking clips for the end-of-term reel. A ball seems to bounce backwards into a hoop. What do you do?
+
+> Trick shot group
+>
+> One take, no edits. Filmed by Pip at break.
+
+- Set it aside until I know how it was filmed
+- Put it in the edited clips section
+- Use it as the winning one-take shot
+
+**After the choice.** The bounce alone doesn’t settle whether the clip was reversed.
+
+**Can you see the full take?** Who could show you the recording from before the throw?
+
+- Account running a trick shot poll
+- Pip (already saved)
+
+**After the check.** Pip shows you the continuous original, from setting up the angled board to retrieving the ball. It was a single take. Ask before including it in the reel.
+
+### Route C · Hard cases
+
+You’re choosing a clip to audition for a paid dance role. The jump seems to hang in the air. The panel wants normal speed. What do you submit?
+
+> Rehearsal file from Esme
+>
+> Here’s your solo from Tuesday, straight from the camera.
+
+- Send the file because the name says original
+- Hold the upload until I know the playback speed
+- Speed it up until the jump looks right
+
+**After the choice.** You can compare the clip with the recording before the deadline.
+
+**How long was the take?** Who has the camera file to compare?
+
+- Esme (already saved)
+- Another applicant who watched the clip
+
+**After the check.** Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. You can use the clip as recorded.
 
 ## Notes for reviewers
 

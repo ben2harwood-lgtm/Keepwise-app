@@ -107,7 +107,26 @@ export const ROUTES: readonly Route[] = [
     ...ALONGSIDE,
     how: "The young person leads, with an adult alongside. About 20 minutes.",
     steps: [
-      ...OPENING,
+      {
+        kind: "choice",
+        title: "The missing verse",
+        lead: "You’ve written most of a poem for English. What do you do with this suggestion?",
+        message: { from: "Writing group chat", text: "Let AI finish the last verse. We’re allowed help with rhymes, remember?" },
+        options: [
+          hmm("Use a generated verse and credit the tool", "Giving credit doesn’t settle whether the verse has to be yours."),
+          ok("Keep my draft and find out what help is allowed", "Asking for a rhyme and handing in a whole verse are different tasks."),
+          hmm("Change a few words in the suggested verse", "Who would have chosen the images and written the lines?"),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "What did the teacher set?",
+        lead: "Where do you ask about the poetry task?",
+        contacts: [
+          hmm("Friend doing a different English project", "Their class may have a different brief."),
+          ok("English department (already saved)", "Your teacher says, “You can use the class rhyme list. Write every line yourself, without AI.” Read your draft aloud and try your own ending."),
+        ],
+      },
       {
         kind: "read",
         title: "Same action, different room",
@@ -161,7 +180,26 @@ export const ROUTES: readonly Route[] = [
         prompt: "Explain one paragraph of your own recent homework to the adult. If you can, the learning happened.",
         example: ["If you use AI where it's allowed, say so: \"AI helped with ...; the rest is mine.\""],
       },
-      ...WEEK_LATER,
+      {
+        kind: "choice",
+        title: "A week later",
+        lead: "Your partner wants to practise for a French speaking task. How do you respond?",
+        message: { from: "Revision partner", text: "Could we get the school’s AI tutor to ask us surprise questions on hobbies?" },
+        options: [
+          ok("Check the practice rules before we start", "You can still practise together while you find out."),
+          hmm("Get it to write our replies as well", "You’d be rehearsing someone else’s sentences."),
+          hmm("Tell my partner no practice tools are allowed", "The teacher might allow some kinds of practice."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "What counts as practice?",
+        lead: "Who can explain the rules for this task?",
+        contacts: [
+          ok("Languages teacher (already saved)", "The teacher says, “Yes to practice questions in the school tool. Make up your own answers.” Try replying aloud without a script."),
+          hmm("Pupil who sat last term’s test", "They can describe their test. You need the instructions for yours."),
+        ],
+      },
       {
         kind: "end",
         title: "Find out the rule from the person in charge",
@@ -177,7 +215,26 @@ export const ROUTES: readonly Route[] = [
     ...HARD_CASES,
     how: "The young person works it out first, then tells the adult. About 20 to 25 minutes.",
     steps: [
-      ...OPENING,
+      {
+        kind: "choice",
+        title: "The assessed prototype",
+        lead: "Your design qualification depends partly on showing how your prototype changed. A coursemate sends this tip. What’s your next step?",
+        message: { from: "Studio group", text: "Give AI your build notes and let it write the evaluation. We’re allowed to use it for planning." },
+        options: [
+          hmm("Submit the generated evaluation with a credit", "A credit won’t show that you made the judgements being assessed."),
+          hmm("Use its conclusions in my own words", "The reasoning would still come from the tool."),
+          ok("Draft my own evaluation and check the brief", "You can explain which change worked and why you made it."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "Where’s the boundary?",
+        lead: "Who can clarify the assessment conditions?",
+        contacts: [
+          ok("Design course leader (already saved)", "The leader reads the brief. “AI may suggest a timetable only. All evaluation must be your own.” Use your test results to explain one change."),
+          hmm("Graduate who posted a sample evaluation", "A previous submission can’t tell you this year’s rules."),
+        ],
+      },
       {
         kind: "read",
         title: "The rules for coursework",
@@ -221,7 +278,26 @@ export const ROUTES: readonly Route[] = [
         prompt: "Tell the adult your school's rule, or the question you'll ask the teacher tomorrow.",
         example: ["Example: \"For my history coursework, may I use AI to suggest sources?\""],
       },
-      ...WEEK_LATER,
+      {
+        kind: "choice",
+        title: "A week later",
+        lead: "Your college is grading a live business pitch. You have one evening to rehearse. What do you do?",
+        message: { from: "Pitch partner", text: "The college AI tool can play a sceptical investor. Shall we get it to challenge our costs?" },
+        options: [
+          hmm("Let it rewrite the cost slide first", "The figures and the argument are part of your pitch."),
+          ok("Find out which rehearsal help the course permits", "There’s a difference between facing a question and having a tool answer it."),
+          hmm("Drop the rehearsal because AI came up", "You can still challenge each other’s figures."),
+        ],
+      },
+      {
+        kind: "contacts",
+        title: "What’s allowed in rehearsal?",
+        lead: "Whose answer applies to your pitch?",
+        contacts: [
+          hmm("Tool provider’s training line", "The provider knows the features. Your course sets the assessment rules."),
+          ok("Business tutor (already saved)", "Your tutor says, “Practice questions are allowed. Log the tool use and answer from your own calculations.” Rehearse explaining where your costs came from."),
+        ],
+      },
       {
         kind: "end",
         title: "Before using AI on coursework",

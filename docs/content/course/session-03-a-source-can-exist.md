@@ -12,9 +12,11 @@ everything out.
 
 ---
 
-## Start here on all three routes
+## How to start
 
-Let the child decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+Start with the scene for your route. Let the learner decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+
+## Route A: Together (8 to 11)
 
 **A notice for the swap table**
 
@@ -36,8 +38,6 @@ Your grown-up is about to post this in the family group. What do you say?
 - Swap organiser (already saved)
 
 **After the check.** The organiser reads, “Toy stall for wooden puzzles only.” Tell the family they can bring wooden puzzles. Other toys aren’t on this list.
-
-## Route A: Together (8 to 11)
 
 **After the opening check:** "A link is like someone saying 'it's in this book'. We still open the book and find the
 page."
@@ -61,6 +61,27 @@ The calendar card says "Sports day: this Friday." Reveal: "This one matches. Goo
 ---
 
 ## Route B: Alongside (12 to 14)
+
+**The band list**
+
+You’re organising a band for the school showcase. A friend sends this. What do you tell the others?
+
+> Band chat
+>
+> We can all bring an extra guest. It says “guest places” on the performers’ sheet.
+
+- Wait before promising anyone a seat
+- Invite one guest each
+- Tell everyone guests can’t come
+
+**After the choice.** You need to know how many places the sheet allows.
+
+**What does the sheet say?** Where do you ask for the full line about guests?
+
+- Friend who quoted the two words
+- Showcase organiser (already saved)
+
+**After the check.** The organiser reads, “Two guest places per band.” You have two places between you, even with five people in the band.
 
 **The case.** A chatbot answer for a science homework:
 > "A study found that an eight-week programme of 10-minute daily reading improved exam results for teenagers by a
@@ -87,6 +108,27 @@ trained dog learned the names of over 1,000 toys." Reveal: narrow it to one trai
 ---
 
 ## Route C: Hard cases (15 to 18, teen leads, 20 to 25 minutes)
+
+**The tools allowance**
+
+You’re about to spend £90 on tools for your apprenticeship. What do you do?
+
+> Trainee forum
+>
+> Buy the kit yourself and claim it back. The starter handbook has a whole page on equipment costs.
+
+- Buy the kit and keep my receipt
+- Assume I have to pay for everything
+- Wait before spending my own money
+
+**After the choice.** Find the sentence that covers buying your own tools.
+
+**Whose terms apply?** Who can read you the rule for your intake?
+
+- Apprenticeship office (already saved)
+- Kit shop recommended in the thread
+
+**After the check.** The office reads, “We pay suppliers directly for approved kits. We cannot refund personal purchases.” Order through the office instead.
 
 **Independent task (decide before any hint).** A coursework paragraph an AI drafted, with three references (all made up
 for practice):
@@ -115,7 +157,9 @@ paragraph using only what the sources carry.
 
 ## A week later
 
-After the route’s practice, before the final routine, play this new scene without a reminder.
+After the route’s practice, before the final routine, play the new scene for your route without a reminder.
+
+### Route A · Together
 
 Your grown-up has a pen ready to write the headline for your club magazine. What do you suggest?
 
@@ -134,6 +178,48 @@ Your grown-up has a pen ready to write the headline for your club magazine. What
 - Replies under the garden post
 
 **After the check.** The gardener reads, “Every bean in the blue pot grew.” That’s a headline you can use. The entry says nothing about the other pots.
+
+### Route B · Alongside
+
+You want to enter your comic in a local exhibition. What do you do with this advice?
+
+> Drawing club post
+>
+> They take black and white comics too. Look at the entry form under “Colour”.
+
+- Start colouring it in just in case
+- Hold off changing the pages until I know the rule
+- Send it in because the heading matches
+
+**After the choice.** The heading tells you where to look. You still need the line beneath it.
+
+**Which entries count?** Choose who to ask for the exact wording.
+
+- Exhibition team (already saved)
+- Another account sharing the drawing club post
+
+**After the check.** They read, “Colour or black and white artwork welcome.” Your comic fits the rule as it is.
+
+### Route C · Hard cases
+
+You’re deciding whether to sell your handmade badges at a night market. Should you budget for a table?
+
+> Stallholders’ chat
+>
+> Your pitch fee covers a folding table. Check the equipment section of the booking terms.
+
+- Leave the table cost open for now
+- Spend the table money on more stock
+- Book a table elsewhere straight away
+
+**After the choice.** You need the part that says what comes with your pitch.
+
+**What comes with the pitch?** Where can you get the exact terms for your booking?
+
+- Seller who went to last year’s event
+- Night market bookings (already saved)
+
+**After the check.** They read, “One folding table included with every indoor pitch.” Your confirmation says indoor, so you can take table hire off your budget.
 
 ## Notes for reviewers
 
