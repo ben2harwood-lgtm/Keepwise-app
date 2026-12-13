@@ -266,7 +266,7 @@ export function FirstPhonePlan({ facts, isMember, notice = null, sales = true }:
       saved = null;
     }
     if (!saved) {
-      window.location.replace("/start");
+      window.location.replace("/start#no-plan");
       return;
     }
     setPlan(assemblePlan(facts, saved, todayLocal()));
