@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Privacy notice, in plain English" };
 export const dynamic = "force-dynamic";
 
 export default async function PrivacyPage() {
-  const { accounts, membership, course, email, identity } = await noticeDetails();
+  const { accounts, membership, course, email, identity, seller } = await noticeDetails();
   const checked = privacyChecked();
   return (
     <>
@@ -26,7 +26,10 @@ export default async function PrivacyPage() {
             <h1 className="page-title">Privacy notice, in plain English</h1>
             {(identity || email || legal.icoNumber !== "to be confirmed") && <section>
               <h2>Who is responsible.</h2>
-              <p>{identity && `${identity}.`}{legal.icoNumber !== "to be confirmed" && ` ICO registration: ${legal.icoNumber}.`}{email && ` For anything about your information, email ${email}.`}</p>
+              {seller
+                ? <p>The data controller is {seller}</p>
+                : <p>{identity && `${identity}.`}{email && ` For anything about your information, email ${email}.`}</p>}
+              {legal.icoNumber !== "to be confirmed" && <p>ICO registration in the company&apos;s name: {legal.icoNumber}.</p>}
             </section>}
             {accounts
               ? <AccountPrivacy checked={checked} membership={membership} course={course} email={email} />

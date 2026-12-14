@@ -4,8 +4,8 @@ Status (7 Dec 2026): code and unsigned CI builds ready. Store accounts not creat
 
 ## What Ben does (spends money or signs agreements)
 
-1. Apple Developer Program, £79 a year. As an organisation (needs a D-U-N-S number, free, 1 to 2 weeks) if FRM
-   Systems is a limited company, so the store shows the company name; otherwise as an individual (shows his name).
+1. Apple Developer Program, £79 a year. Enrol as the organisation named in `NEXT_PUBLIC_LEGAL_NAME`
+   (needs a D-U-N-S number, free, 1 to 2 weeks) so the store shows the company name.
 2. Google Play Console, US$25 once. Personal accounts made after 13 Nov 2023 must run a closed test with at least 12
    testers opted in for 14 days in a row before production. Organisation accounts (D-U-N-S) skip that.
 3. Create the App Store Connect API key and the Play service account, and add them as GitHub repository secrets

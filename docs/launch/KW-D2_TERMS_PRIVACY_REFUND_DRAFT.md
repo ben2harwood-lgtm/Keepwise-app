@@ -9,10 +9,13 @@ solicitor reads this before the first sale is Ben's call; the July rule said one
 | Blank | What is needed |
 |---|---|
 | [NAME] | The product name: Keepwise (Ben, 14 Nov), filled in from the brand setting |
-| [LEGAL NAME] | The company or person that sells it |
-| [ADDRESS] | A contact address (the law requires one for online sales) |
-| [EMAIL] | A support address on the new web address |
-| [ICO NUMBER] | The seller's data protection registration with the ICO, if it has one. If not, registering is a short online form with a yearly fee, and it is Ben's to do |
+| [LEGAL NAME] | The limited company's full name (`NEXT_PUBLIC_LEGAL_NAME`) |
+| [COMPANY NUMBER] | Registered company number (`NEXT_PUBLIC_COMPANY_NUMBER`), including any leading zeros |
+| [REGISTERED IN] | Place of registration (`NEXT_PUBLIC_REGISTERED_IN`, defaults to England and Wales) |
+| [REGISTERED OFFICE] | The company's registered office (`NEXT_PUBLIC_REGISTERED_OFFICE`) |
+| [ADDRESS] | Trading address for correspondence and cancellations (`NEXT_PUBLIC_LEGAL_ADDRESS`) |
+| [EMAIL] | Support address (`NEXT_PUBLIC_SUPPORT_EMAIL`) |
+| [ICO NUMBER] | ICO registration number in the company's name (`NEXT_PUBLIC_ICO_NUMBER`) |
 | [VAT LINE] | "Prices include VAT" if the seller is VAT registered; otherwise leave the line out |
 
 ## Refund wording (shown beside the price and in the terms)
@@ -40,7 +43,8 @@ the existing public support setting. The override cannot satisfy checkout readin
 
 ## Terms, in plain English
 
-**1. Who we are.** [NAME] is provided by [LEGAL NAME], [ADDRESS]. Contact: [EMAIL].
+**1. Who we are.** [NAME] is provided by [LEGAL NAME], registered in [REGISTERED IN] under company number [COMPANY NUMBER].
+Registered office: [REGISTERED OFFICE]. Trading address: [ADDRESS]. Email: [EMAIL]. [VAT LINE]
 
 **2. What you are buying.** One membership for your household, for 12 months. It opens the member library: a first-phone
 plan made from your answers, with set-up steps for iPhone and Android that link to Apple's and Google's own
@@ -130,7 +134,10 @@ governed by the law of England and Wales. [Confirm if the seller is based elsewh
 
 ## Privacy notice, in plain English
 
-**Who is responsible.** [LEGAL NAME], [ADDRESS]. ICO registration: [ICO NUMBER]. For anything about your information, email [EMAIL].
+**Who is responsible.** The data controller is [LEGAL NAME], registered in [REGISTERED IN] under company number [COMPANY NUMBER].
+Registered office: [REGISTERED OFFICE]. Trading address: [ADDRESS]. Email: [EMAIL]. [VAT LINE]
+
+ICO registration in the company's name: [ICO NUMBER].
 
 **What we hold about you (the adult).**
 - Your email address, so you can sign in.
