@@ -37,8 +37,11 @@ Run everything from a clone of `Keepwise-app` on branch `ultimate`, on your Mac.
 6. Copy the project URL, the publishable key (`sb_publishable_…`) and the secret key (`sb_secret_…`).
 
 ## 3. Fill `scripts/study/study.env`
-`SUPABASE_URL`, `STRIPE_PRICE_SYSTEM` and `NEXT_PUBLIC_LEGAL_ADDRESS` (checkout stays closed without the seller address).
-Add `NEXT_PUBLIC_ICO_NUMBER` once registered. No secrets go in this file.
+Fill `SUPABASE_URL` and `STRIPE_PRICE_SYSTEM`. Before building, export `NEXT_PUBLIC_LEGAL_NAME`,
+`NEXT_PUBLIC_COMPANY_NUMBER`, `NEXT_PUBLIC_REGISTERED_OFFICE` and `NEXT_PUBLIC_LEGAL_ADDRESS` (trading address)
+in the shell. Checkout stays closed without all four. Set `NEXT_PUBLIC_REGISTERED_IN` if the company is registered
+outside England and Wales. Export `NEXT_PUBLIC_ICO_NUMBER` once registered in the company's name and
+`NEXT_PUBLIC_VAT_LINE` if applicable. Keep company details and secrets out of the tracked file.
 
 ## 4. Deploy (one command)
 `npx wrangler login` once (your Cloudflare account), then `bash scripts/study/deploy.sh`. It refuses `LAUNCH_ALL`,
