@@ -514,7 +514,8 @@ describe("kwn_notices", () => {
       }
       for (const sig of ["kwn_renewal_support(timestamptz,integer)", "kwn_due_renewals(timestamptz,integer,integer,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
         "kwn_request_cancellation(uuid,uuid,text,text,timestamptz,text,text,boolean)", "kwn_cancellation_work(timestamptz)",
-        "kwn_complete_cancellation(text,timestamptz,boolean)", "kwn_resume(uuid,uuid)",
+        "kwn_complete_cancellation(text,timestamptz,boolean)", "kwn_resume(uuid,uuid,uuid)",
+        "kwn_claim_renewal(uuid,uuid,text)", "kwn_release_renewal(uuid,uuid)",
         "kwn_record_ack(uuid,uuid,text,timestamptz,boolean,text,bigint)", "kwn_due_acks(timestamptz,text)",
         "kwn_waiting_confirmation(uuid)", "kwn_confirmation_saved(uuid,text,timestamptz)", "kwn_confirmation_given(text)",
         "kwn_purchase_copy(uuid,text)", "kwn_start_request(uuid,timestamptz)", "kwn_delivery_event(text,text,timestamptz)",
@@ -545,7 +546,7 @@ describe("kwn_notices", () => {
     const work = async () => (await db.rpc("kwn_cancellation_work", { at: new Date(Date.now() + DAY).toISOString() }))
       .data.find((r: { key: string }) => r.key === key);
     expect(await work()).toMatchObject({ channel: "post", billing_pending: true });
-    expect((await db.rpc("kwn_resume", { adult: user, sub })).data).toBe(false);
+    expect((await db.rpc("kwn_resume", { adult: user, sub, claim_id: randomUUID() })).data).toBe(false);
     const id = await claim(user, "acknowledgement", key, sent);
     await rows("select kwn_finish($1,'unknown',null,$2)", [id, sent]);
     expect(await work()).toMatchObject({ ack_state: "unknown" });
@@ -557,8 +558,41 @@ describe("kwn_notices", () => {
     expect(await work()).toMatchObject({ check_end: true, ack_state: "delivered" });
     await rows("update notice_acknowledgements set check_end=false where key=$1", [key]);
     expect(await work()).toBeUndefined();
-    expect((await db.rpc("kwn_resume", { adult: user, sub })).data).toBe(true);
+    expect((await db.rpc("kwn_resume", { adult: user, sub, claim_id: randomUUID() })).data).toBe(true);
     expect((await record({ channel: "email", evidence: "case-124", sent_at: new Date().toISOString() })).data[0].key).not.toBe(key);
+    await rows("delete from notice_acknowledgements where user_id=$1", [user]);
+  });
+
+  it("serialises renewal changes and rejects stale work even after a new cancellation", async () => {
+    const user = await adult();
+    const sub = await subscription(user, { renewsInDays: 30 });
+    const db = createClient(stack.apiUrl, KEYS.service, { auth: { persistSession: false } });
+    const record = async () => (await db.rpc("kwn_request_cancellation", { adult: user, sub, kind: "cancel",
+      channel: "account", sent_at: new Date().toISOString(), evidence: null, invoice: null, allow_new: true })).data[0].key;
+    const acquire = (request_key: string, claim_id: string) => db.rpc("kwn_claim_renewal", { sub, request_key, claim_id });
+    const release = (claim_id: string) => db.rpc("kwn_release_renewal", { sub, claim_id });
+    const resume = (claim_id: string) => db.rpc("kwn_resume", { adult: user, sub, claim_id });
+    const key = await record();
+    const first = randomUUID(), undo = randomUUID(), next = randomUUID();
+    expect((await acquire(key, first)).data).toBe(true);
+    expect((await db.rpc("kwn_complete_cancellation", { request_key: key, live_end: at(30), unpaid: false })).data).toBe(true);
+    expect((await resume(undo)).data).toBe(false);
+    expect((await release(first)).data).toBe(true);
+    expect((await resume(undo)).data).toBe(true);
+    const newKey = await record();
+    expect(newKey).not.toBe(key);
+    expect((await release(first)).data).toBe(false);
+    expect(await acquire(newKey, next)).toMatchObject({ data: null, error: null });
+    expect((await release(undo)).data).toBe(true);
+    expect((await acquire(key, first)).data).toBe(false);
+    expect((await acquire(newKey, next)).data).toBe(true);
+    await rows("update billing_subscriptions set renewal_claimed_at=now()-interval '1 hour' where id=$1", [sub]);
+    expect((await acquire(newKey, first)).data).toBe(true);
+    expect((await release(next)).data).toBe(false);
+    expect((await release(first)).data).toBe(true);
+    // A withdrawn request must stay out of recovery even without a completion timestamp.
+    await rows("update notice_acknowledgements set resumed_at=now() where key=$1", [newKey]);
+    expect((await acquire(newKey, next)).data).toBe(false);
     await rows("delete from notice_acknowledgements where user_id=$1", [user]);
   });
 

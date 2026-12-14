@@ -3,7 +3,7 @@ import { getAdultSession } from "../../../../lib/auth/session";
 import { AUTH_HEADERS, readAuthForm, sameOriginPost } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
 import { stripeConfig } from "../../../../lib/billing/fulfilment";
-import { requestCancellation } from "../../../../lib/notices/acknowledgement";
+import { requestCancellation, withRenewalClaim } from "../../../../lib/notices/acknowledgement";
 import { memberSubscription, setRenewal } from "../../../../lib/billing/membership-account";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -31,9 +31,7 @@ export async function POST(request: Request): Promise<Response> {
     if (action === "resume") {
       const config = stripeConfig();
       if (!config) return back("held");
-      const { data, error } = await db.rpc("kwn_resume", { adult: session.user.id, sub: sub.id });
-      if (error || data !== true) return back("held");
-      await setRenewal(config, sub, false);
+      await withRenewalClaim(db, sub.id, { adult: session.user.id }, () => setRenewal(config, sub, false));
       return back("resumed");
     }
     if (action !== "cancel" && action !== "end-now" && action !== "refund") return back("held");

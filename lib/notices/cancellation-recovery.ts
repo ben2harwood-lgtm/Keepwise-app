@@ -71,9 +71,10 @@ export async function recoverCancellations(db: SupabaseClient, sender: EmailSend
     if (pending && !dryRun) {
       try {
         const sub = await memberSubscription(db, { id: row.user_id }, row.subscription_id);
-        if (sub && await processCancellation(db, sub, row, "recovery")) {
-          pending = false;
-          recovered++;
+        if (sub) {
+          const result = await processCancellation(db, sub, row, "recovery");
+          pending = result === false;
+          if (result === true) recovered++;
         }
       } catch { /* Leave the original notice open for retry and alert below. */ }
     }

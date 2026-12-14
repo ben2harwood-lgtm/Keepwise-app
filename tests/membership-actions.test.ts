@@ -157,7 +157,7 @@ describe("KW-S2 account membership actions", () => {
     expect(updates).toHaveLength(2);
     expect(updates[0][1]).toMatchObject({ request_key: "ack1", live_end: "2028-02-01T00:00:00.000Z", unpaid: true });
     expect(updates[1]).toEqual(updates[0]);
-    expect(f.rpc).toHaveBeenCalledWith("kwn_resume", { adult: "adult", sub: "row1" });
+    expect(f.rpc).toHaveBeenCalledWith("kwn_resume", { adult: "adult", sub: "row1", claim_id: expect.any(String) });
   });
   it("retains the original notification when refund or void fails after cancellation", async () => {
     const f = fixture({ refundFailsOnce: true });
@@ -456,6 +456,39 @@ function scheduled(mode = "send", token = secret) {
 const work = { key: "case1", user_id: "adult", subscription_id: "row1", action: "refund", invoice_id: "in_first",
   channel: "email", notified_at: "2027-01-18T12:00:00Z", billing_pending: true, ack_state: "unknown" };
 describe("scheduled cancellation recovery", () => {
+  it("leaves Stripe alone when the member resumes after the work list was read", async () => {
+    const f = fixture();
+    const send = vi.fn();
+    vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
+    let resumed = false;
+    f.rpc.mockImplementation(async (name, args) => {
+      if (name === "kwn_due_acks") return { data: [] };
+      if (name === "kwn_cancellation_work") {
+        const snapshot = { ...work, action: "cancel", invoice_id: null, ack_state: "delivered" };
+        // The initial cancellation finishes and the member undoes it before recovery gets the snapshot.
+        f.provider.cancel_at_period_end = true;
+        const response = await post("action=resume");
+        resumed = response.headers.get("location") === "/account?result=resumed";
+        return { data: [snapshot] };
+      }
+      if (name === "kwn_claim_renewal" && args.request_key === work.key) return { data: !resumed };
+      if (name === "kwn_complete_cancellation") return { data: !resumed };
+      return { data: true };
+    });
+    const result = await (await scheduled()).json();
+    expect(resumed).toBe(true);
+    expect(f.provider.cancel_at_period_end).toBe(false);
+    expect(f.calls.map(c => c.method)).toEqual(["GET", "POST"]);
+    const undo = f.rpc.mock.calls.findIndex(([name]) => name === "kwn_resume");
+    const release = f.rpc.mock.calls.findIndex(([name]) => name === "kwn_release_renewal");
+    expect(f.rpc.mock.invocationCallOrder[undo]).toBeLessThan(f.fetcher.mock.invocationCallOrder[0]);
+    expect(f.rpc.mock.invocationCallOrder[release]).toBeGreaterThan(f.fetcher.mock.invocationCallOrder[1]);
+    expect(f.rpc.mock.calls[release][1]).toEqual({ sub: "row1", claim_id: f.rpc.mock.calls[undo][1].claim_id });
+    expect(f.rpc).toHaveBeenCalledWith("kwn_claim_renewal", { sub: "row1", request_key: work.key, claim_id: expect.any(String) });
+    expect(f.rpc.mock.calls.some(([name]) => name === "kwn_complete_cancellation")).toBe(false);
+    expect(result).toMatchObject({ recovered: 0, needsSupport: 0 });
+    expect(send).not.toHaveBeenCalled();
+  });
   async function queuedDuringOutage(action: "cancel" | "end-now" | "refund", capture: RenewalCapture, mailDown = false) {
     const f = action === "end-now" || capture.outstanding ? pastDue(capture) : fixture({ capture });
     const invoice = action === "refund" ? "in_first" : null;
@@ -464,8 +497,14 @@ describe("scheduled cancellation recovery", () => {
     f.failures.add("GET /v1/subscriptions/sub_mine");
     const response = await post(invoice ? "action=refund&invoice=in_first" : `action=${action}`);
     expect(response.headers.get("location")).toBe("/account?result=held");
-    expect(f.rpc).toHaveBeenCalledOnce();
+    expect(f.rpc.mock.calls.map(([name]) => name)).toEqual(action === "cancel"
+      ? ["kwn_request_cancellation", "kwn_claim_renewal", "kwn_release_renewal"] : ["kwn_request_cancellation"]);
     expect(f.rpc).toHaveBeenCalledWith("kwn_request_cancellation", expect.objectContaining({ kind: action, invoice }));
+    if (action === "cancel") {
+      expect(f.rpc.mock.invocationCallOrder[1]).toBeLessThan(f.fetcher.mock.invocationCallOrder[0]);
+      expect(f.rpc.mock.invocationCallOrder[2]).toBeGreaterThan(f.fetcher.mock.invocationCallOrder[0]);
+      expect(f.rpc.mock.calls[2][1]).toEqual({ sub: "row1", claim_id: f.rpc.mock.calls[1][1].claim_id });
+    }
     f.failures.clear();
     f.invoices[0].status = "paid";
     f.provider.status = f.subRow.status = "active";

@@ -1,7 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { randomUUID } from "node:crypto";
 import { after } from "next/server";
 import { appOrigin } from "../auth/policy";
-import { stripeConfig } from "../billing/fulfilment";
+import { stripeConfig, type StripeConfig } from "../billing/fulfilment";
 import { endNow, paymentRefund, refundAndEnd, setRenewal, type MemberSubscription } from "../billing/membership-account";
 import { refundPaymentsSince } from "../billing/subscription-events";
 import { runNotices } from "./job";
@@ -14,11 +15,33 @@ export interface Cancellation {
   notified_at: string;
 }
 
+/** Only the holder may change renewal. A stale work item needs neither billing nor a retry. */
+export async function withRenewalClaim<T>(db: SupabaseClient, sub: string, change: { adult: string } | { request_key: string },
+  run: () => Promise<T>) {
+  const claim = { sub, claim_id: randomUUID() };
+  const resume = "adult" in change;
+  const { data, error } = await db.rpc(resume ? "kwn_resume" : "kwn_claim_renewal", { ...claim, ...change });
+  if (!error && !resume && data === false) return null;
+  if (error || data !== true) throw new Error("renewal_claim_unavailable");
+  try {
+    return await run();
+  } finally {
+    const released = await db.rpc("kwn_release_renewal", claim);
+    if (released.error || released.data !== true) throw new Error("renewal_release_unavailable");
+  }
+}
+
 /** The same provider operations for the initial attempt and scheduled recovery. */
 export async function processCancellation(db: SupabaseClient, sub: MemberSubscription, request: Cancellation,
   attempt: "initial" | "recovery" = "initial") {
   const config = stripeConfig();
   if (!config) throw new Error("billing_unavailable");
+  const apply = () => applyCancellation(db, sub, request, attempt, config);
+  return request.action === "cancel" ? withRenewalClaim(db, sub.id, { request_key: request.key }, apply) : apply();
+}
+
+async function applyCancellation(db: SupabaseClient, sub: MemberSubscription, request: Cancellation,
+  attempt: "initial" | "recovery", config: StripeConfig) {
   const original = new Date(request.notified_at);
   let renewal;
   if (request.action === "cancel") {

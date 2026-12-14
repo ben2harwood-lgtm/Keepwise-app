@@ -23,6 +23,7 @@ const FUNCTIONS = ["kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_mem
   // Team 12 notices (supabase/migrations/kwn_notices.sql).
   "kwn_record_ack", "kwn_due_acks",
   "kwn_request_cancellation", "kwn_complete_cancellation", "kwn_resume", "kwn_cancellation_work",
+  "kwn_claim_renewal", "kwn_release_renewal",
   "kwn_set_choices", "kwn_unsubscribe", "kwn_due_renewals", "kwn_renewal_support", "kwn_due_cooling_off", "kwn_due_optin", "kwn_claim", "kwn_finish", "kwn_due_confirmations", "kwn_waiting_confirmation", "kwn_confirmation_saved", "kwn_purchase_copy", "kwn_delivery_event",
   // Team 4 sync (supabase/migrations/kwsync_household.sql).
   "kwsync_create", "kwsync_state", "kwsync_recovery", "kwsync_recover", "kwsync_put", "kwsync_invite", "kwsync_cancel_invites",

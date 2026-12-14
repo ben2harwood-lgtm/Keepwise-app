@@ -79,14 +79,42 @@ begin
   return true;
 end $$;
 
+-- An RPC's row lock ends before Stripe is called. Keep a token on the subscription
+-- across that call, with a crash timeout well beyond Stripe's two 10-second requests.
+alter table billing_subscriptions add column renewal_claim uuid, add column renewal_claimed_at timestamptz;
+
+-- A null key is for resume. Return false for obsolete work and null for a busy subscription.
+create function kwn_claim_renewal(sub uuid, claim_id uuid, request_key text) returns boolean
+language plpgsql set search_path = public, pg_temp as $$
+begin
+  perform 1 from billing_subscriptions b where b.id = sub and (b.renewal_claim is null
+    or b.renewal_claimed_at < clock_timestamp() - interval '5 minutes') for update;
+  if not found or claim_id is null then return null; end if;
+  if request_key is not null and not exists (
+    select from notice_acknowledgements a where a.subscription_id = sub and a.key = request_key
+      and a.action = 'cancel' and a.resumed_at is null and a.completed_at is null
+  ) then return false; end if;
+  update billing_subscriptions set renewal_claim = claim_id, renewal_claimed_at = clock_timestamp() where id = sub;
+  return true;
+end $$;
+
+create function kwn_release_renewal(sub uuid, claim_id uuid) returns boolean
+language plpgsql set search_path = public, pg_temp as $$
+begin
+  update billing_subscriptions set renewal_claim = null, renewal_claimed_at = null
+    where id = sub and renewal_claim = claim_id;
+  return found;
+end $$;
+
 -- Undo takes the prior cancellation out of recovery, retaining the notice and its delivery history.
-create function kwn_resume(adult uuid, sub uuid) returns boolean
+create function kwn_resume(adult uuid, sub uuid, claim_id uuid) returns boolean
 language plpgsql set search_path = public, pg_temp as $$
 begin
   perform 1 from billing_subscriptions b where b.id = sub and b.user_id = adult for update;
   if not found then return false; end if;
   if exists (select from notice_acknowledgements a where a.subscription_id = sub
     and a.resumed_at is null and a.completed_at is null) then return false; end if;
+  if kwn_claim_renewal(sub, claim_id, null) is not true then return false; end if;
   update notice_acknowledgements a set resumed_at = now()
     where a.subscription_id = sub and a.user_id = adult and a.action = 'cancel' and a.resumed_at is null;
   return true;
@@ -126,9 +154,11 @@ language sql stable set search_path = public, pg_temp as $$
 $$;
 
 revoke all on function kwn_request_cancellation(uuid,uuid,text,text,timestamptz,text,text,boolean),
-  kwn_complete_cancellation(text,timestamptz,boolean), kwn_resume(uuid,uuid), kwn_cancellation_work(timestamptz)
+  kwn_complete_cancellation(text,timestamptz,boolean), kwn_resume(uuid,uuid,uuid), kwn_cancellation_work(timestamptz),
+  kwn_claim_renewal(uuid,uuid,text), kwn_release_renewal(uuid,uuid)
   from public, anon, authenticated;
 grant execute on function kwn_request_cancellation(uuid,uuid,text,text,timestamptz,text,text,boolean),
-  kwn_complete_cancellation(text,timestamptz,boolean), kwn_resume(uuid,uuid), kwn_cancellation_work(timestamptz)
+  kwn_complete_cancellation(text,timestamptz,boolean), kwn_resume(uuid,uuid,uuid), kwn_cancellation_work(timestamptz),
+  kwn_claim_renewal(uuid,uuid,text), kwn_release_renewal(uuid,uuid)
   to service_role;
 commit;
