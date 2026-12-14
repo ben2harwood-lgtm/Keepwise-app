@@ -46,6 +46,7 @@ describe("KW-A1 membership offer", () => {
     const t = text(pricingHtml);
     expect(t).toContain(`Get the membership, ${gbp(pricing.system)} a year`);
     expect(t).toContain(offer.priceLine);
+    expect(t).toContain(offer.startLine);
     expect(t).toContain(offer.refund);
     for (const line of offer.youGet) expect(t).toContain(line);
   });

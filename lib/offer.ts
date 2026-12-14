@@ -21,6 +21,7 @@ export const offer = {
   ],
   alsoIncluded: "Updates to your plan are included while you are a member.",
   priceLine: `${planPrices} Your plan renews automatically at the same price unless you cancel. ${YEARLY_REMINDERS} If you pay monthly, ${MONTHLY_REMINDERS.replace("We", "we")} Cancel any time from your account.`,
+  startLine: "Your membership starts the day you pay, and your first year runs for 365 days from then. If you pay monthly, your first month lasts one calendar month.",
   refund: "14-day refund if it isn't for you.",
   data:
     "We ask for age band, devices and apps only. No child names, no school, no screenshots. Your answers and your plan stay on your own device.",
