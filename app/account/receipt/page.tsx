@@ -29,6 +29,7 @@ export default async function ReceiptPage(props: { searchParams: Promise<{ purch
     <p>{purchase.tier === "system" ? "Household membership" : "Membership renewal"} · {gbp(purchase.amount_pence / 100)} {purchase.currency}</p>
     <p>Paid: {ukDay(receipt.paidAt)} · {receipt.paidThrough ? <>Paid until: {ukDay(receipt.paidThrough)}{receipt.renews ? ", when it renews unless you cancel before then" : ""}</> : "Paid-until date: shown once the payment is confirmed"}</p>
     {receipt.message && <p>{receipt.message}</p>}
+    {receipt.refund && <p>{receipt.refund}</p>}
     <p>Status: {receipt.refunded ? "Refund confirmed" : "Paid"}</p>
     {purchase.session_id?.startsWith("cs_test_local_") && <p>Fictional local payment. This is a rehearsal receipt.</p>}
     <p><PrintButton /></p><Link href="/account">Back to your account</Link>
