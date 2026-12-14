@@ -97,6 +97,33 @@ describe("kws_subscriptions", () => {
     expect(await rows("select period_end from billing_intents where id=$1", [intent.id])).toEqual([{ period_end: new Date(end) }]);
   });
 
+  it.each([
+    ["2027-08-30T23:30:00Z", "2027-09-30T23:30:00Z"],
+    ["2025-08-30T23:30:00Z", "2025-09-30T23:30:00Z"],
+    ["2025-03-15T23:30:00Z", "2025-04-15T23:30:00Z"],
+  ])("keeps the provider's monthly period starting at %s through payment and access", async (start, periodEnd) => {
+    const subject = randomUUID();
+    const subscription = id("sub");
+    await rows("insert into users(email, auth_subject) values ($1,$2)", [`month-${subject}@example.test`, subject]);
+    const [intent] = await rows<{ id: string; user_id: string }>(
+      "select * from kws_create_intent($1,'family-month','price_fixture',1100,null)", [subject]);
+    await rows("select kw005_bind_session($1,$2)", [intent.id, id("cs_test")]);
+    await rows("select kws_bind_subscription($1,$2,'family-month',$3,$4,now())", [intent.id, subscription, start, periodEnd]);
+
+    // The RPC uses the bound start for the period and rejects future events. Also exercise the same capture in 2025.
+    const paidAt = new Date(Math.min(Date.parse(start), Date.now())).toISOString();
+    const paid = { id: id("evt"), kind: "invoice_paid", subscription, invoice: id("in"), paymentId: id("pi"),
+      amountPence: 1100, currency: "GBP", renewal: false, paidAt, occurredAt: paidAt, periodEnd };
+    for (const days of [1, 365]) {
+      const invalidEnd = new Date(Date.parse(start) + days * 86_400_000).toISOString();
+      await expect(apply({ ...paid, periodEnd: invalidEnd })).rejects.toThrow(/billing_intents_paid_period/);
+    }
+    await apply(paid);
+    expect(await rows("select period_start, period_end from billing_intents where id=$1", [intent.id]))
+      .toEqual([{ period_start: new Date(start), period_end: new Date(periodEnd) }]);
+    expect(await window(intent.user_id)).toEqual([{ access_starts: new Date(start), access_ends: new Date(periodEnd) }]);
+  });
+
   it("binds once per intent and per subscription, idempotently", async () => {
     const a = await adultWithIntent(); const sub = id("sub");
     await bind(a.intent, sub);

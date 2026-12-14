@@ -23,11 +23,17 @@ begin
   execute format('alter table billing_intents drop constraint %I', rule);
 end $$;
 alter table billing_intents add constraint billing_intents_paid_period check (
-  -- Existing purchases and pre-migration intents have an exact calendar year.
-  period_end = period_start + interval '1 year'
-  or (plan is not null and (period_end at time zone 'Europe/London')::date =
-    case when plan = 'family-month' then ((period_start at time zone 'Europe/London') + interval '1 month')::date
-         else (period_start at time zone 'Europe/London')::date + 365 end)
+  case
+    -- The invoice sets the end. Capture can follow the start of the provider's 28–31 day cycle.
+    when plan = 'family-month' and paid_at is not null then
+      period_end - period_start > interval '27 days' and period_end - period_start <= interval '31 days'
+    -- Existing purchases and pre-migration intents have an exact calendar year.
+    when period_end = period_start + interval '1 year' then true
+    when plan = 'family-month' then (period_end at time zone 'Europe/London')::date =
+      ((period_start at time zone 'Europe/London') + interval '1 month')::date
+    else plan is not null and (period_end at time zone 'Europe/London')::date =
+      (period_start at time zone 'Europe/London')::date + 365
+  end
 );
 
 -- Reuse the existing allocation lock and checks. Never assign a new plan or context to a previous opportunity.
