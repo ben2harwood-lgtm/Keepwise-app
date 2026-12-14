@@ -25,7 +25,7 @@ export async function processCancellation(db: SupabaseClient, sub: MemberSubscri
     renewal = await setRenewal(config, sub, true);
     // A retry can already see the renewed period locally. Check Stripe even if both dates agree.
     if (attempt === "recovery" || Date.parse(renewal.endsAt) > Date.parse(sub.currentPeriodEnd)) {
-      if (!await refundPaymentsSince(sub.providerSubscription, original, config, fetch)) return false;
+      if (!await refundPaymentsSince(sub.providerSubscription, original, config, fetch, "new-renewals")) return false;
     }
   } else if (request.action === "end-now") {
     await endNow(config, sub, original, fetch, attempt);

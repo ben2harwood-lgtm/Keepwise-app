@@ -21,7 +21,7 @@ import { paymentRefund } from "../lib/billing/membership-account";
 const now = Date.parse("2027-02-01T12:00:00.000Z");
 const APP = "https://keepwise.test";
 
-type RenewalCapture = { at: number | null; refunded?: number };
+type RenewalCapture = { at: number | null; refunded?: number; outstanding?: boolean };
 function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolean; refundFailsOnce?: boolean; capture?: RenewalCapture } = {}) {
   const subRow = { id: "row1", user_id: opts.otherAdult ? "someone-else" : "adult", intent_id: "intent", provider_subscription: "sub_mine",
     plan: "founding", status: "active", cancel_at_period_end: false, access_starts: "2027-01-18T00:00:00Z",
@@ -32,11 +32,15 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
     cancel_at_period_end: false, cancel_at: null as number | null, canceled_at: null as number | null,
     cancellation_details: { comment: null as string | null } };
   let refundFails = opts.refundFailsOnce ?? false;
-  const invoices = ["in_renewal", "in_older"].map((id) => ({
-    object: "invoice", id, livemode: false, status: "open",
-    parent: { type: "subscription_details", subscription_details: { subscription: "sub_mine" } },
-  }));
   const { capture } = opts;
+  const invoices = ["in_renewal", "in_older"].map((id) => {
+    const start = now / 1000 + (id === "in_older" || capture?.outstanding ? -3600 : 1);
+    return {
+      object: "invoice", id, livemode: false, status: "open", billing_reason: "subscription_cycle", created: start,
+      lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details" }, period: { start } }] },
+      parent: { type: "subscription_details", subscription_details: { subscription: "sub_mine" } },
+    };
+  });
   if (capture && capture.at !== null && capture.at < now / 1000) invoices[0].status = "paid";
   const failures = new Set<string>();
   let renewalRefunded = false;
@@ -65,22 +69,23 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
       if (query.get("status") === "paid" && query.get("expand[]") === "data.payments") {
         return Response.json({ object: "list", has_more: false, data: invoices.filter((i) => i.status === "paid").map((i) => ({
           ...i, amount_paid: 9900, payments: { object: "list", has_more: false, data: [
-            { status: "paid", payment: { type: "payment_intent", payment_intent: "pi_renew" } },
+            { status: "paid", payment: { type: "payment_intent", payment_intent: i.id === "in_older" ? "pi_older" : "pi_renew" } },
           ] },
         })) });
       }
       if (query.get("status") !== "open") throw new Error("wrong invoice scope");
       return Response.json({ object: "list", has_more: false, data: invoices.filter((invoice) => invoice.status === "open") });
     }
-    if (capture && path === "/v1/payment_intents/pi_renew") return Response.json({
-      object: "payment_intent", id: "pi_renew", livemode: false, latest_charge: "ch_renew",
+    const suffix = path.endsWith("_older") ? "older" : "renew";
+    if (capture && path === `/v1/payment_intents/pi_${suffix}`) return Response.json({
+      object: "payment_intent", id: `pi_${suffix}`, livemode: false, latest_charge: `ch_${suffix}`,
     });
-    if (capture && path === "/v1/charges/ch_renew") return Response.json({
-      object: "charge", id: "ch_renew", livemode: false, payment_intent: "pi_renew", created: now / 1000 - 60,
+    if (capture && path === `/v1/charges/ch_${suffix}`) return Response.json({
+      object: "charge", id: `ch_${suffix}`, livemode: false, payment_intent: `pi_${suffix}`, created: now / 1000 - 60,
       status: "succeeded", paid: true, captured: true, amount: 9900, amount_captured: 9900, currency: "gbp",
       refunded: renewalRefunded, amount_refunded: renewalRefunded ? 9900 : capture.refunded ?? 0,
       balance_transaction: new URL(String(input)).searchParams.get("expand[]") === "balance_transaction" ? {
-        object: "balance_transaction", source: "ch_renew", type: "charge", amount: 9900, currency: "gbp", created: capture.at,
+        object: "balance_transaction", source: `ch_${suffix}`, type: "charge", amount: 9900, currency: "gbp", created: capture.at,
       } : "txn_renew",
     });
     const invoice = invoices.find((i) => path === `/v1/invoices/${i.id}/void`);
@@ -452,10 +457,10 @@ const work = { key: "case1", user_id: "adult", subscription_id: "row1", action: 
   channel: "email", notified_at: "2027-01-18T12:00:00Z", billing_pending: true, ack_state: "unknown" };
 describe("scheduled cancellation recovery", () => {
   async function queuedDuringOutage(action: "cancel" | "end-now" | "refund", capture: RenewalCapture, mailDown = false) {
-    const f = action === "end-now" ? pastDue(capture) : fixture({ capture });
+    const f = action === "end-now" || capture.outstanding ? pastDue(capture) : fixture({ capture });
     const invoice = action === "refund" ? "in_first" : null;
     if (mailDown) vi.mocked(senderFromEnv).mockReturnValue(null);
-    if (action === "cancel") f.subRow.current_period_end = new Date(now + 1000).toISOString();
+    if (action === "cancel" && !capture.outstanding) f.subRow.current_period_end = new Date(now + 1000).toISOString();
     f.failures.add("GET /v1/subscriptions/sub_mine");
     const response = await post(invoice ? "action=refund&invoice=in_first" : `action=${action}`);
     expect(response.headers.get("location")).toBe("/account?result=held");
@@ -465,7 +470,7 @@ describe("scheduled cancellation recovery", () => {
     f.invoices[0].status = "paid";
     f.provider.status = f.subRow.status = "active";
     if (action === "cancel") {
-      f.subRow.current_period_end = "2028-02-01T12:00:01.000Z";
+      if (!capture.outstanding) f.subRow.current_period_end = "2028-02-01T12:00:01.000Z";
       f.provider.cancel_at = Date.parse(f.subRow.current_period_end) / 1000;
     }
     vi.setSystemTime(now + 2000);
@@ -476,6 +481,34 @@ describe("scheduled cancellation recovery", () => {
     f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ? [row] : name === "kwn_due_acks" ? [] : true }));
     return { ...f, send };
   }
+  it("keeps a past-due membership through period end when Stripe collects after cancel renewal", async () => {
+    const f = await queuedDuringOutage("cancel", { at: now / 1000 + 1, outstanding: true });
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });
+    expect(f.calls.some(c => c.path === "/v1/refunds" || c.method === "DELETE")).toBe(false);
+    expect(f.provider).toMatchObject({ status: "active", cancel_at_period_end: true, ended_at: null });
+    expect(f.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", {
+      request_key: "ack1", live_end: "2028-01-18T00:00:00.000Z", unpaid: false,
+    });
+  });
+  it("refunds only the new renewal when Stripe collects both invoices after cancel renewal", async () => {
+    const f = await queuedDuringOutage("cancel", { at: now / 1000 + 1 });
+    f.invoices[1].status = "paid";
+    f.invoices[1].created = now / 1000 + 1; // Late invoice for a period already under way.
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(["kws-refund-pi_renew"]);
+  });
+  it("leaves an invoice created before cancellation alone even if its period starts later", async () => {
+    const f = await queuedDuringOutage("cancel", { at: now / 1000 + 1 });
+    f.invoices[0].created = now / 1000 - 1;
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });
+    expect(f.calls.some(c => c.path === "/v1/refunds")).toBe(false);
+  });
+  it("flags a renewal starting exactly at notification without refunding it automatically", async () => {
+    const f = await queuedDuringOutage("cancel", { at: now / 1000 + 1 });
+    f.invoices[0].lines.data[0].period.start = now / 1000;
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 0, needsSupport: 1 });
+    expect(f.calls.some(c => c.path === "/v1/refunds")).toBe(false);
+  });
   it.each(["cancel", "end-now", "refund"] as const)("refunds the intervening renewal before completing %s with email down", async action => {
     const f = await queuedDuringOutage(action, { at: now / 1000 + 1 }, true);
     expect((await scheduled()).status).toBe(503); // Mail is still unavailable.
@@ -501,7 +534,7 @@ describe("scheduled cancellation recovery", () => {
     expect(f.send).toHaveBeenCalledWith(expect.objectContaining({ to: "hello@keepwise.uk", text: expect.stringContaining("ack1") }));
   });
   it("honours a queued end-now after Stripe collects the overdue renewal and the membership becomes active", async () => {
-    const f = await queuedDuringOutage("end-now", { at: now / 1000 + 1 });
+    const f = await queuedDuringOutage("end-now", { at: now / 1000 + 1, outstanding: true });
     expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });
     expect(f.provider.status).toBe("canceled");
     expect(f.provider.cancellation_details.comment).toBe(`kws-end-now:${now / 1000}`);
