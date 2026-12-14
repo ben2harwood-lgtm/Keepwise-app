@@ -147,7 +147,8 @@ function assess(input) {
   check(new Set(remedies.map(item => item.id)).size === remedies.length, "unique remedy IDs");
   const options = remedies.filter(item => item.status !== "expired");
   // SCR 28 and 31: choose one remedy. Keep the other calculations for audit.
-  options.sort((a, b) => b.liabilityPence - a.liabilityPence || b.refundPence - a.refundPence);
+  const remainingPence = item => item.refundPence + item.voidPence;
+  options.sort((a, b) => remainingPence(b) - remainingPence(a) || b.refundPence - a.refundPence);
   const selected = choice ? options.find(item => item.id === choice.id) : options[0];
   if (choice) check(reference(choice.evidence) && selected, "customer choice and evidence");
   if (!selected) return { status: "review-other-rights", remedies, selected: null };

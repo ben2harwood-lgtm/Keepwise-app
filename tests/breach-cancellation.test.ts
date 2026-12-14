@@ -107,6 +107,15 @@ it("compares relief including unpaid sums, respects a documented choice and appl
   });
 });
 
+it("prefers an unrefunded 1100p remedy over the 100p left on a 9900p invoice", () => {
+  const record = assess({
+    invoices: [initial, { ...july, amountPence: 9900, refundedPence: 9800 }, { ...august, cooling: "missing" }],
+    breaches: [{ ...missed, delay: { through: july.liableAt, evidence: "assessment-27" } }],
+  });
+  expect(record.remedies).toContainEqual(expect.objectContaining({ id: "missed", liabilityPence: 9900, refundPence: 100 }));
+  expect(record.selected).toMatchObject({ id: "cooling:in_08", refundPence: 1100 });
+});
+
 it("compares extended initial and qualifying renewal cooling-off across invoices without stacking remedies", () => {
   const invoices = [{ ...initial, cooling: "missing" }, july, { ...august, cooling: "missing" }, september];
   expect(assess({ invoices }).selected).toMatchObject({ id: "cooling:in_first", refundPence: 10100, voidPence: 1100 });
