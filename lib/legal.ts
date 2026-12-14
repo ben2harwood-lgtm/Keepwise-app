@@ -12,8 +12,7 @@ import { PRIVACY_VERIFICATION, VERIFIED_HOST, verificationComplete } from "./pri
 import { syncLive as sharingLive, syncDisclosed } from "./sync/switch";
 
 const detail = (value: string | undefined) => value?.trim() || "to be confirmed";
-function supportAddress(value?: string) {
-  const address = value?.trim();
+function supportAddress(address?: string) {
   return validEmail(address) && !/@example\.com$/i.test(address) ? address : undefined;
 }
 export const legal = {
@@ -63,7 +62,7 @@ export async function noticeDetails() {
   const billing = membershipProposed && canSell() ? stripeConfig() : null;
   const salesOpen = !!billing && liveCheckoutAllowed(billing.mode) && checkoutOpenNow() && senderSettings()?.kind === "resend";
   // This server-side override cannot open checkout.
-  const email = supportAddress(process.env.SUPPORT_EMAIL) ?? supportAddress(legal.supportEmail) ?? null;
+  const email = supportAddress(process.env.SUPPORT_EMAIL?.trim()) ?? supportAddress(legal.supportEmail) ?? null;
   return {
     identity: [legal.name, legal.address].filter(value => value !== "to be confirmed").join(", "),
     seller: companyReady() ? companyDisclosure(email) : null,

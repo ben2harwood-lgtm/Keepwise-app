@@ -81,7 +81,7 @@ The email must link to that address with two things added, exactly:
 | `SUPABASE_SERVICE_ROLE_KEY` | Project secret key (`sb_secret_…`), or legacy `service_role` key. Use the server-only setting for database access and sign-out. |
 | `APP_URL` (or `NEXT_PUBLIC_APP_URL`) | The app's own address: origin only, https in production. Used to build links and to check form posts. |
 | `NEXT_PUBLIC_BRAND_NAME`, `NEXT_PUBLIC_BRAND_DESCRIPTOR`, `NEXT_PUBLIC_CURRENCY_STAMP` | Name, strapline and date stamp shown on pages. |
-| `NEXT_PUBLIC_SUPPORT_EMAIL` | Required contact email. Set to hello@keepwise.uk for the public site. |
+| `NEXT_PUBLIC_SUPPORT_EMAIL` | Set to `hello@keepwise.uk` at build time. `lib/brand.ts` reads it as `brand.supportEmail`. Checkout stays closed if the address is missing, blank, padded with whitespace or a placeholder such as `hello@example.com`. |
 | `NEXT_PUBLIC_LEGAL_NAME` | Full registered name of the limited company. Missing required seller settings keep the legal pages in draft and checkout closed. |
 | `NEXT_PUBLIC_COMPANY_NUMBER` | Required company registration number, including any leading zeros. |
 | `NEXT_PUBLIC_REGISTERED_IN` | Place of registration. Defaults to England and Wales. |
