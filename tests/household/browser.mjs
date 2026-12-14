@@ -18,6 +18,20 @@ const { outputFiles } = await build({
   loader: { ".module.css": "local-css" },
   define: { "process.env.NODE_ENV": '"production"' },
   banner: { js: "var process = { env: {} };" },
+  plugins: [{ name: "household-navigation", setup(builder) {
+    builder.onResolve({ filter: /^next\/navigation$/ }, () => ({ path: "router", namespace: "household" }));
+    builder.onLoad({ filter: /.*/, namespace: "household" }, () => ({
+      contents: `
+        function push(href) {
+          // Like Next, keep the temporary answers in memory until the plan offers the choice to save.
+          if (href !== "/plan") return location.assign(href);
+          history.pushState(null, "", href);
+          window.dispatchEvent(new PopStateEvent("popstate"));
+        }
+        export const useRouter = () => ({ push, replace: href => location.assign(href) });
+      `,
+    }));
+  } }],
   stdin: { resolveDir: root, contents: `
     import React from "react";
     import { createRoot } from "react-dom/client";
@@ -39,9 +53,11 @@ const { outputFiles } = await build({
       "/library/first-phone/pack": React.createElement(FirstPhonePack, { facts, signpost: "Help" }),
     };
     // As on /library/household: the map, then the download, restore and clear controls for the whole member record.
-    root.render(pages[location.pathname] ?? React.createElement(React.Fragment, null,
+    const render = () => root.render(pages[location.pathname] ?? React.createElement(React.Fragment, null,
       React.createElement(HouseholdApp, { baseSchema, syncOn: true }),
       React.createElement(HouseholdWithSlices, { schema: baseSchema, facts, courses: [], tools: [] })));
+    window.addEventListener("popstate", render);
+    render();
   ` },
 });
 const script = outputFiles.find((f) => f.path.endsWith(".js")).text;
@@ -391,7 +407,11 @@ try {
     await page.clock.setFixedTime(new Date("2026-12-01T12:00:00Z"));
     await page.goto(origin + "/start");
     for (const answer of ["11 to 12", "iPhone", "Android", "Roblox", "See my plan"]) await button(answer).click();
+    assert.equal(page.url(), origin + "/plan");
     await page.locator("[data-plan]").getByText(/You use an Android phone/).waitFor();
+    const keep = page.getByRole("checkbox", { name: /^Keep my answers on this device/ });
+    assert.equal(await keep.isChecked(), false);
+    await keep.check();
     await page.goto(origin + "/");
     const preview = page.getByRole("region", { name: "Start with your free first-phone plan" });
     await preview.getByText(/Child aged 11 to 12 · iPhone · Your phone: Android phone/).waitFor();
