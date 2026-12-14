@@ -14,6 +14,9 @@ export interface PurchaseAccessRow { user_id: string; tier: string; status: stri
 /** KW-A8D: a renewal payment (billing_intents, tier stay-current). Read only while MEMBERSHIP_ACCESS_DAYS is set. */
 export interface RenewalAccessRow { user_id: string; paid_at: string | null; refunded: boolean }
 export interface SubscriptionAccessRow { user_id: string; status: string; current_period_end: string | null }
+interface MembershipWindow {
+  access_starts: string; access_ends: string; via_gift?: boolean; subscription_ends?: string | null;
+}
 export type AdultSession =
   | { status: "authenticated"; user: AccessUser; expiresAt: number }
   | { status: "absent" | "expired" | "invalid" | "unlinked" | "unavailable"; user: null };
@@ -22,7 +25,7 @@ export interface SessionIo {
   findAdult(subject: string): Promise<AdultIdentity | null>;
   accessRows(userId: string): Promise<{ purchases: PurchaseAccessRow[]; subscriptions: SubscriptionAccessRow[]; renewals?: RenewalAccessRow[];
     /** The adult's subscription or redeemed gift window (kws_access_window). */
-    membership?: { access_starts: string; access_ends: string; via_gift?: boolean } | null;
+    membership?: MembershipWindow | null;
     /** The whole-household window (kws_household_window): another adult's membership, shared through an approved sync household. */
     household?: { access_starts: string; access_ends: string } | null }>;
 }
@@ -156,14 +159,17 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
     else if (own) window = own;
     else if (household && !hasPaidPurchase) { window = household; shared = true; }
     if (window) {
+      // Gift and household cover grant access but never count as the adult's own payment.
+      const viaGift = !shared && own?.via_gift === true;
+      const subscriptionEnd = own?.via_gift ? own.subscription_ends : own?.access_ends;
+      const paid = hasPaidPurchase || Boolean(subscriptionEnd);
       return { status: "authenticated", expiresAt: expiry, user: {
         id: adult.id, email: verified.email, isAdmin: adult.is_admin === true,
-        // Paid means THEIR OWN payment: a household member who never paid can still buy, and is never told to renew.
-        hasPaidPurchase: shared ? Boolean(own) || hasPaidPurchase : true, isCurrent: isOpen(window),
+        hasPaidPurchase: paid, isCurrent: isOpen(window),
         accessStartsAt: new Date(window.access_starts).toISOString(), accessEndsAt: new Date(window.access_ends).toISOString(),
-        ...(!shared && own?.via_gift === true ? { viaGift: true } : {}),
-        ...(shared ? { viaHousehold: true, ...(own ? { ownAccessEndsAt: new Date(own.access_ends).toISOString() }
-          : hasPaidPurchase ? { ownAccessEndsAt: accessEndsAt } : {}) } : {}),
+        ...(viaGift ? { viaGift: true } : {}),
+        ...(shared ? { viaHousehold: true } : {}),
+        ...(paid && (shared || viaGift) ? { ownAccessEndsAt: subscriptionEnd ? new Date(subscriptionEnd).toISOString() : accessEndsAt } : {}),
       } };
     }
     return { status: "authenticated", expiresAt: expiry, user: {
@@ -196,7 +202,7 @@ export async function getAdultSession(): Promise<AdultSession> {
           syncLive() ? db.rpc("kws_household_window", { adult: userId }) : Promise.resolve({ data: [], error: null }),
         ]);
         if (purchases.error || subscriptions.error || renewals?.error || membership.error) throw new Error("access_unavailable");
-        const windowRows = (membership.data ?? []) as { access_starts: string; access_ends: string; via_gift?: boolean }[];
+        const windowRows = (membership.data ?? []) as MembershipWindow[];
         // Sync is a separate migration: only a missing household function means "no household window". Any other
         // failure makes the session unavailable rather than quietly locking a household member out.
         const missing = household.error && ["PGRST202", "42883"].includes(String(household.error.code ?? ""));

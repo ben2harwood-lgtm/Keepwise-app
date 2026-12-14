@@ -271,10 +271,12 @@ grant execute on function kws_gifts_for(uuid,text), kws_issue_gift(uuid,uuid,tex
 -- Preserve kwn_confirmation's complete subscription checks. Include only open
 -- gifts, so an expired gift alone never makes a non-payer a renewal customer.
 alter function kws_access_window(uuid) rename to kws_subscription_window;
-create function kws_access_window(adult uuid) returns table(access_starts timestamptz, access_ends timestamptz, via_gift boolean)
+create function kws_access_window(adult uuid) returns table(access_starts timestamptz, access_ends timestamptz, via_gift boolean, subscription_ends timestamptz)
 language sql stable set search_path = public, pg_temp set timezone = 'UTC' as $$
-  select w.* from (
-    select s.*, false from kws_subscription_window(adult) s
+  -- A longer gift can win access without hiding the adult's own paid subscription.
+  with subscription as (select * from kws_subscription_window(adult))
+  select w.*, (select s.access_ends from subscription s) from (
+    select s.*, false from subscription s
     union all
     select g.redeemed_at, g.redeemed_at + interval '365 days', true
     -- Once redeemed, a later financial refund cannot revoke the recipient's year.

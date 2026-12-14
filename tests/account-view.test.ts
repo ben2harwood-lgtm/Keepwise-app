@@ -130,6 +130,16 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       periodEnd: "2028-01-18T00:00:00Z", refunded: false, cancelInfoAt: "2027-05-25T12:01:00Z" }], ...over });
   const expiresNow = new Date(now).toISOString();
   const expired = sub({ currentPeriodEnd: expiresNow, payments: [{ ...sub().payments[0], periodEnd: expiresNow }] });
+  it("offers a first purchase instead of renewal near the end of gift-only cover", async () => {
+    signIn({ ...member, hasPaidPurchase: false, viaGift: true, accessEndsAt: "2027-06-06T12:00:00Z" });
+    vi.mocked(accountPurchases).mockResolvedValue([]);
+    for (const html of [await account(), ...await memberPages()]) {
+      expect(html).toContain("Your gift covers library access until 6 June 2027.");
+      expect(html).toContain('href="/checkout/system"');
+      expect(html).not.toContain("/checkout/stay-current");
+    }
+  });
+
   it("keeps Stripe's renewal date when a subscriber redeems a longer gift", async () => {
     vi.mocked(memberSubscription).mockResolvedValue(sub());
     const recipient = { ...member, viaGift: true, accessStartsAt: expiresNow, accessEndsAt: "2028-05-31T12:00:00Z" };

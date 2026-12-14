@@ -32,7 +32,7 @@ export const legal = {
 async function hasMembershipOrPurchase() {
   const user = await getCurrentUser();
   if (!user) return false;
-  if (user.hasPaidPurchase || user.viaHousehold) return true;
+  if (user.hasPaidPurchase || user.viaHousehold || user.viaGift) return true;
   const db = getDb();
   if (!db) return false;
   try {

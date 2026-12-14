@@ -1269,6 +1269,10 @@ describe("prepaid gift memberships", () => {
     expect((await redeem(details.buyer)).error).toBeTruthy();
     expect((await db.rpc("kws_refund_gift", details)).error).toBeTruthy();
     expect((await stack.sql("select * from billing_subscriptions where intent_id=$1", [details.intent])).rows).toEqual([]);
+    await stack.sql("update kws_gifts set redeemed_at=now()-interval '360 days' where intent_id=$1", [details.intent]);
+    const nearExpiry = (await adultFor(recipient))!;
+    expect(nearExpiry).toMatchObject({ viaGift: true, hasPaidPurchase: false, isCurrent: true });
+    expect(await startPurchase(nearExpiry)).toMatchObject({ tier: "system" });
     await stack.sql("update kws_gifts set redeemed_at=now()-interval '366 days' where intent_id=$1", [details.intent]);
     expect(hasLibraryAccess(await adultFor(recipient))).toBe(false);
   });
