@@ -89,6 +89,7 @@ function FreePrivacy({ checked, email }: { checked: boolean; email: string | nul
         <p>You browse for free without signing in. We do not create an account or take payment details.</p>
         <p>We use your internet address, the page you request and the time of the request to deliver pages and help prevent misuse. Our legal basis is our legitimate interest in running the site and keeping it secure.</p>
         <HostingDetails checked={checked} email={email} />
+        {checked && <p>Email: {PRIVACY_VERIFICATION.transfers.emailSender}.</p>}
       </section>
       <section>
         <h2>What stays on your device</h2>

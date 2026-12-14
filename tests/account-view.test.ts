@@ -131,6 +131,8 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, paid_at: null, session_id: "cs_test_first" }]);
     vi.mocked(memberSubscription).mockResolvedValue(bound);
     expect(membershipState(adult, bound)).toMatchObject({ kind: "waiting", control: null });
+    // An older access window cannot expire a new binding before its first invoice arrives.
+    expect(membershipState({ ...member, accessEndsAt: expiresNow }, bound)).toMatchObject({ kind: "waiting", control: null });
     const html = await account();
     expect(html).toContain("Payment received.");
     expect(html).not.toMatch(/unpaid|No payment is confirmed|account\/receipt|checkout\//);
@@ -172,11 +174,51 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       expect(html).not.toMatch(/has ended|ended on 2 June 2027|when it renews/);
     }
     expect(await receiptForPurchase()).toContain("Paid until: 2 June 2027");
-    // Each source can be the first to advance.
+    // Either the invoice or the verified access window can be the first to advance.
     expect(membershipState(adult, { ...annual, payments: [first] })).toMatchObject({ kind: "active", date: end });
     expect(membershipState({ ...adult, accessEndsAt: oldEnd }, annual)).toMatchObject({ kind: "active", date: end });
     expect(membershipState({ ...adult, accessEndsAt: oldEnd }, { ...annual, payments: [first], currentPeriodEnd: end }))
-      .toMatchObject({ kind: "active", date: end });
+      .toMatchObject({ kind: "expired", control: { value: "cancel" } });
+  });
+
+  it.each([false, true])("keeps access expired when the schedule advances before payment (cancelled %s)", async cancelAtPeriodEnd => {
+    vi.setSystemTime(new Date("2027-06-02T13:00:00Z"));
+    const oldEnd = "2027-06-02T12:00:00Z";
+    const first = { ...sub().payments[0], paidAt: "2026-06-02T12:00:00Z", periodEnd: oldEnd };
+    const adult = { ...member, accessStartsAt: first.paidAt, accessEndsAt: oldEnd, isCurrent: false };
+    signIn(adult);
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ accessStarts: first.paidAt, cancelAtPeriodEnd,
+      currentPeriodEnd: "2028-06-02T12:00:00Z", payments: [first] }));
+    expect(hasLibraryAccess(adult)).toBe(false);
+    for (const page of [await account(), await receiptForPurchase(), ...await lockedPages(adult)]) {
+      expect(page).toContain('data-membership-state="expired"');
+      expect(page).toContain("Access ended on 2 June 2027.");
+      expect(page).toContain("already due or in progress");
+      expect(page).not.toMatch(/Nothing more is charged|nothing more to pay|It renews on|when it renews|2 June 2028/);
+    }
+    expect(await account()).toContain(cancelAtPeriodEnd ? ">Keep my membership</button>" : ">Cancel renewal</button>");
+  });
+
+  it.each(["2027-06-02", "2028-06-02"])("a paid renewal supersedes stale past_due with schedule ending %s", async schedule => {
+    vi.setSystemTime(new Date("2027-06-02T13:00:00Z"));
+    const first = { ...sub().payments[0], paidAt: "2026-06-02T12:00:00Z", periodEnd: "2027-06-02T12:00:00Z" };
+    const renewal = { ...first, renewal: true, invoice: "in_2", paidAt: first.periodEnd, periodEnd: "2028-06-02T12:00:00Z" };
+    const adult = { ...member, accessStartsAt: first.paidAt, accessEndsAt: renewal.periodEnd };
+    signIn(adult);
+    const annual = sub({ status: "past_due", accessStarts: first.paidAt, currentPeriodEnd: schedule + "T12:00:00Z",
+      payments: [renewal, first] });
+    vi.mocked(memberSubscription).mockResolvedValue(annual);
+    expect(hasLibraryAccess(adult)).toBe(true);
+    for (const page of [await account(), await receiptForPurchase(), ...await memberPages()]) {
+      expect(page).toContain("It renews on 2 June 2028");
+      expect(page).not.toMatch(/renewal payment failed|End now/);
+    }
+    expect(membershipState(adult, { ...annual, cancelAtPeriodEnd: true })).toMatchObject({ kind: "cancelling" });
+    // The session window comes from paid invoices too, even if the separate payments read lags.
+    expect(membershipState(adult, { ...annual, payments: [first] })).toMatchObject({ kind: "active", date: renewal.periodEnd });
+    expect(membershipState(adult, { ...annual, currentPeriodEnd: "2029-06-02T12:00:00Z" })).toMatchObject({ kind: "past_due" });
+    vi.setSystemTime(new Date(renewal.periodEnd));
+    expect(membershipState(adult, annual)).toMatchObject({ kind: "past_due" });
   });
 
   it("recovers only the buyer's confirmation despite expired household cover, even on a billing read failure", async () => {
@@ -429,6 +471,21 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     for (const html of await lockedPages(adult)) expect(html).toContain("31 May 2027");
   });
 
+  it("shows an ended membership's eligible refund on both locked screens until the UK deadline", async () => {
+    vi.setSystemTime(new Date("2027-06-02T13:00:00Z"));
+    const adult = { ...member, accessEndsAt: "2027-05-30T23:30:00Z", isCurrent: false };
+    signIn(adult);
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ status: "canceled", endedAt: adult.accessEndsAt }));
+    expect(await account()).toContain("Refund this payment");
+    for (const page of await lockedPages(adult)) {
+      expect(page).toContain("Access ended on 31 May 2027.");
+      expect(page).toContain("Paid: 25 May 2027.");
+      expect(page).toContain("Refund deadline: the end of 8 June 2027 (UK time).");
+    }
+    vi.setSystemTime(new Date("2027-06-08T23:00:00Z"));
+    for (const page of await lockedPages(adult)) expect(page).not.toContain("Refund deadline");
+  });
+
   it("dates the last paid invoice after a failed renewal and shows its deadline only while eligible", async () => {
     const adult = { ...member, accessEndsAt: expiresNow, isCurrent: false };
     signIn(adult);
@@ -604,6 +661,8 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).toContain(">Refund this payment</button>");
   });
   it.each([false, true])("offers End now after a failed renewal, including when cancellation is scheduled (%s)", async (cancelAtPeriodEnd) => {
+    expect(membershipState(member, sub({ status: "past_due", cancelAtPeriodEnd, payments: [] })))
+      .toMatchObject({ kind: "past_due", control: { value: cancelAtPeriodEnd ? "resume" : "cancel" } });
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ status: "past_due", cancelAtPeriodEnd }));
     const html = await account();
     expect(html).toContain("Your renewal payment failed.");

@@ -97,14 +97,24 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
     kind: "ended", source: "automatic", control: null, endedAt: sub.endedAt,
     message: sub.endedAt ? `Your membership has ended (${ukDay(sub.endedAt)}).` : ended };
   const control = sub.cancelAtPeriodEnd ? resume : cancel;
-  if (sub.status === "past_due") return { kind: "past_due", source: "automatic", control, message: membershipMessages.past_due };
+  // The adult's own window and the invoice list both come from paid invoices. Until
+  // this subscription has an invoice, an older window may belong to a previous purchase.
+  let periodEnd = sub.payments.length ? end : null;
+  for (const payment of sub.payments) {
+    if (!periodEnd || Date.parse(payment.periodEnd) > Date.parse(periodEnd)) periodEnd = payment.periodEnd;
+  }
+  if (sub.status === "past_due") {
+    // Only an extension beyond the first period that covers this renewal supersedes a failure.
+    const first = sub.payments.find(p => !p.renewal);
+    const paidThrough = periodEnd ? Date.parse(periodEnd) : 0;
+    const paidRenewal = paidThrough > now && paidThrough >= Date.parse(sub.currentPeriodEnd) &&
+      (!first || paidThrough > Date.parse(first.periodEnd));
+    if (!paidRenewal) return { kind: "past_due", source: "automatic", control, message: membershipMessages.past_due };
+  }
   // Only a verified paid checkout binds a subscription. The first invoice fills in paid_at later.
-  if (!sub.payments.length && !intent?.paid_at) return {
-    kind: "waiting", source: "automatic", control: sub.status === "incomplete" ? null : control, message: waiting };
-
-  // The window, paid invoices and subscription updates can arrive in any order. Never use household dates here.
-  const periodEnd = [end, ...sub.payments.map(p => p.periodEnd)].reduce<string>((latest, value) =>
-    value && Date.parse(value) > Date.parse(latest) ? value : latest, sub.currentPeriodEnd);
+  if (!periodEnd) return {
+    kind: "waiting", source: "automatic", control: sub.status === "incomplete" ? null : control,
+    message: intent?.paid_at ? `${waiting} Paid on ${ukDay(intent.paid_at)}. We cannot confirm the refund deadline yet.` : waiting };
   if (!accessOpen(periodEnd, now)) {
     const base = Date.parse(periodEnd) > 0 ? `${ended} Access ended on ${ukDay(periodEnd)}.` : ended;
     // A delayed renewal payment can leave a live subscription with an expired access window: the adult must still
@@ -117,13 +127,9 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
       message: live ? `${base} ${guidance} We may still take a payment already due or in progress.` : base };
   }
   const future = Date.parse(sub.accessStarts) > now;
-  if (!adult.hasPaidPurchase || future) {
-    // A paid checkout can arrive before its invoice. It cannot tell us when cancellation information arrived.
-    const pendingInvoice = !sub.payments.length && intent?.paid_at;
-    return { kind: "waiting", source: "automatic", control: sub.status === "incomplete" ? null : control,
-      message: future ? `Your membership opens on ${ukDay(sub.accessStarts)}.`
-        : pendingInvoice ? `${waiting} Paid on ${ukDay(pendingInvoice)}. We cannot confirm the refund deadline yet.` : waiting };
-  }
+  if (!adult.hasPaidPurchase || future) return {
+    kind: "waiting", source: "automatic", control: sub.status === "incomplete" ? null : control,
+    message: future ? `Your membership opens on ${ukDay(sub.accessStarts)}.` : waiting };
   const date = ukDay(periodEnd);
   if (sub.cancelAtPeriodEnd) return { kind: "cancelling", source: "automatic", control: resume,
     message: `Your membership will not renew. It ends on ${date}.` };
@@ -149,8 +155,8 @@ export function receiptMembership(adult: AccessUser, purchase: AccountPurchase, 
   // A refunded manual renewal removes that extension only. The session still owns the base purchase's end.
   const base = purchase.tier === "system" ? purchase : undefined;
   const state = sub === undefined || (sub && !mine) ? null : membershipState(adult, mine, { purchase: base, own: true });
-  const renews = state?.kind === "active" && state.source === "automatic" && !!first &&
-    Date.parse(first.periodEnd) === Date.parse(state.date);
+  const renews = state?.kind === "active" && state.source === "automatic" && !!mine && !!first &&
+    Date.parse(first.periodEnd) === Date.parse(state.date) && Date.parse(mine.currentPeriodEnd) <= Date.parse(first.periodEnd);
   return {
     state,
     paidAt: first?.paidAt ?? purchase.paid_at!,

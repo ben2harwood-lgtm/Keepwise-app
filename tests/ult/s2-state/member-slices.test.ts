@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { restoreTemporaryAnswers } from "../../../lib/first-phone/browser";
 import { PROGRESS_KEY } from "../../../lib/first-phone/progress";
 import { STORAGE_KEY } from "../../../lib/first-phone/choices";
 import {
@@ -97,6 +98,7 @@ describe("existing browser records and optional v2 slices", () => {
   let setItem: ReturnType<typeof vi.fn<(key: string, value: string) => void>>;
   let getItem: ReturnType<typeof vi.fn<(key: string) => string | null>>;
   beforeEach(() => {
+    restoreTemporaryAnswers(null);
     store = new Map();
     setItem = vi.fn((key, value) => { store.set(key, value); });
     getItem = vi.fn((key) => store.get(key) ?? null);
@@ -109,12 +111,13 @@ describe("existing browser records and optional v2 slices", () => {
     vi.useRealTimers();
   });
 
-  it("reads an old browser without a migration write", () => {
+  it("keeps old member and progress records while removing unconsented answers", () => {
     store.set(MEMBER_KEY, JSON.stringify(fixture.member));
     store.set(STORAGE_KEY, JSON.stringify(fixture.choices));
     store.set(PROGRESS_KEY, JSON.stringify(fixture.progress));
-    expect(readBackup(schema)).toEqual(sliced({}));
-    expect(readBackup(legacySchema)).toEqual(fixture);
+    expect(readBackup(schema)).toEqual({ ...sliced({}), choices: null });
+    expect(readBackup(legacySchema)).toEqual({ ...fixture, choices: null });
+    expect(store.has(STORAGE_KEY)).toBe(false);
     expect(setItem).not.toHaveBeenCalled();
   });
 

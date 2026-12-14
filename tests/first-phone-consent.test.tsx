@@ -7,7 +7,7 @@ import { assemblePlan } from "../lib/first-phone/assemble";
 import { STORAGE_KEY, type FirstPhoneChoices } from "../lib/first-phone/choices";
 import { publicFacts } from "../lib/first-phone/plan";
 import { BrowserPrivacy } from "../app/account/BrowserPrivacy";
-import { readAnswers, setAnswers } from "../lib/first-phone/browser";
+import { answersKept, readAnswers, setAnswers } from "../lib/first-phone/browser";
 import { RecheckReminder } from "../components/notices/RecheckReminder";
 import { claims } from "../content/claims/register.json";
 import { checkRenderedClaims } from "../scripts/gate/rendered-claims.mjs";
@@ -77,13 +77,23 @@ function browser() {
   return data;
 }
 
+it("does not show legacy auto-saved answers or infer consent from them", async () => {
+  const data = browser();
+  data.set(STORAGE_KEY, JSON.stringify(choices, null, 2));
+  vi.resetModules();
+  const reopened = await import("../lib/first-phone/browser");
+  expect(reopened.readAnswers()).toBeNull();
+  expect(reopened.answersKept()).toBe(false);
+  expect(data.has(STORAGE_KEY)).toBe(false);
+});
+
 it("resets persistence when loading a file and clears temporary answers from the account", async () => {
   const data = browser();
   const plan = assemblePlan(publicFacts, choices);
   vi.mocked(useState).mockReturnValueOnce([plan, vi.fn()]);
   const [view, input] = FirstPhonePlan({ facts: publicFacts, isMember: false }).props.children;
   view.props.onKeep(true);
-  expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual(choices);
+  expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual({ keep: true, choices });
   const replacement = { ...choices, childPhone: "android" };
   const file = new File([JSON.stringify(replacement)], "answers.json");
   input.props.onChange({ target: { files: [file] } });
@@ -95,7 +105,6 @@ it("resets persistence when loading a file and clears temporary answers from the
 
 it("keeps only an explicit choice, forgets it on withdrawal, and resets for replacements", async () => {
   const data = browser();
-  const { answersKept } = await import("../lib/first-phone/browser");
   setAnswers(choices);
   expect(readAnswers()).toEqual(choices);
   expect(data.size).toBe(0);
