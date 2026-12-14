@@ -8,7 +8,7 @@ import { getDb } from "../../lib/db";
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { legal } from "../../lib/legal";
-import { membershipState, renewalMarker, type MembershipState } from "../../lib/billing/membership-state";
+import { membershipState, refundDeadline, refundMessage, renewalMarker, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { gbp, gbpPence } from "../../lib/pricing";
 import { ukDate } from "../../lib/billing/subscription";
@@ -19,11 +19,6 @@ import { syncDisclosed } from "../../lib/sync/switch";
 import { householdBrowsers } from "../../lib/sync/leave";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
-const date = (value: string) => ukDate(new Date(value));
-/** The refund deadline as a person reads it: the last UK day for cooling-off, the exact UK time otherwise. */
-function refundDeadline(until: Date): string {
-  return `the end of ${ukDay(new Date(until.getTime() - 1))} (UK time)`;
-}
 const RESULTS: Record<string, string> = {
   cancelled: "Done. Your membership will not renew. It stays open until the end of the period you have paid for, and you can undo this until then.",
   resumed: "Done. Your membership will renew as before.",
@@ -37,6 +32,7 @@ function Membership({ sub, state, progress }: { sub: MemberSubscription; state: 
   const now = new Date();
   return <article className="card" style={{ marginBottom: 24, overflowWrap: "anywhere" }} data-membership={renewalMarker(state)} data-membership-state={state.kind}>
     <h2>Household membership</h2>
+    {state.kind === "unpaid" && <p>{unpaidMessage()}</p>}
     {state.message && !renews && state.kind !== "past_due" && <p>{state.message}</p>}
     {state.kind === "past_due" && <>
       <p>{state.message} Choose “End now” to end your membership straight away and cancel the unpaid renewal.</p>
@@ -68,9 +64,10 @@ function Membership({ sub, state, progress }: { sub: MemberSubscription; state: 
       return <li key={payment.invoice}>
         <p>{gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.renewal ? ", renewal" : ", first year"}. {payment.refunded ? "Refunded." : ""}</p>
         {!payment.refunded && refund.statutory && <p>Legal cancellation deadline – {refundDeadline(refund.statutory)}.</p>}
+        {!payment.refunded && (!refund.right || !payment.cancelInfoAt) && <p>{refundMessage(payment)}</p>}
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
-          <p>Our refund promise lets you cancel and have this payment back in full until {refundDeadline(refund.until)}{payment.cancelInfoAt ? ", the end of your 14 days to cancel." : ". This date may change when you receive your cancellation details."} A refund ends your membership straight away.</p>
+          <p>{payment.cancelInfoAt && <>Our refund promise lets you cancel and have this payment back in full until {refundDeadline(refund.until)}, the end of your 14 days to cancel. </>}A refund ends your membership straight away.</p>
           <button className="button button-secondary" type="submit">Refund this payment</button>
         </form>}
         {unfinished && <form action="/api/account/membership" method="post">
@@ -114,10 +111,11 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     <h1 className="page-title">Your account</h1><p>Signed in as {session.user.email}.</p>
     {searchParams?.result && RESULTS[searchParams.result] && !leftUnconfirmed && <p role="status">{RESULTS[searchParams.result]}</p>}
     {(unavailable || searchParams?.result === "held" || leftUnconfirmed || (searchParams?.result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
-    <p><Link href="/library">Open your membership</Link></p>
+    <p><Link href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
     <p><Link href="/library/emails">Choose your emails</Link></p>
     {membership && <Membership sub={membership} state={own} progress={progress} />}
-    {!unavailable && state.kind === "unpaid" && !membership && purchases.length === 0 && <p>No purchase is recorded.<span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span></p>}
+    {!unavailable && state.kind === "unpaid" && !membership && <p>{unpaidMessage()}
+      {purchases.length === 0 && <span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span>}</p>}
     {await Promise.all(purchases.map(async purchase => {
       let status = purchase.refunded ? "confirmed" : "none";
       let refundUnavailable = false;
@@ -129,7 +127,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
         <h2>{purchase.tier === "system" ? "Household membership" : "Renewal"}</h2>
         <p>{gbp(purchase.amount_pence / 100)} {purchase.currency}</p>
         <p>Purchase reference: {purchase.id}</p>
-        {purchase.paid_at ? <><p><Link href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p><p>Paid: {date(purchase.paid_at)}. Stored paid-through date: {date(purchase.period_end)}.</p>
+        {purchase.paid_at ? <><p><Link href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p><p>Paid: {ukDay(purchase.paid_at)}. Stored paid-through date: {ukDay(purchase.period_end)}.</p>
+          {!purchase.refunded && !membership && <p>{refundMessage(purchase.paid_at)}</p>}
           {purchase.refunded && <p>Refund confirmed. This purchase no longer grants membership access.</p>}
           {status === "pending" && <p role="status">Your refund request has been submitted and is pending. Membership closes when the refund is confirmed.</p>}
           {refundUnavailable && <p role="status">Refund status is unavailable. Reload before trying again.</p>}
@@ -140,7 +139,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
             </form>}
           {local && !purchase.refunded && !refundEligible(purchase) && status !== "pending" && <p>The 14-day self-service refund window has ended.</p>}
           {!local && <p>Self-service provider refunds are not enabled in this candidate. Payment questions: {legal.supportEmail}.</p>}
-        </> : <><p>Payment has not been confirmed. Access has not been granted.</p>{local && <form action="/api/billing/local" method="post">
+        </> : <><p>Payment has not been confirmed. Access has not been granted.</p>{local && state.kind === "unpaid" && <form action="/api/billing/local" method="post">
           <input type="hidden" name="action" value="pay" /><button className="button button-primary">Complete fictional payment</button>
         </form>}</>}
       </article>;

@@ -26,7 +26,7 @@ import { gbpPence, offer } from "../lib/pricing";
 import PlanPage from "../app/plan/page";
 import PricingPage from "../app/pricing/page";
 import LibraryHubPage from "../app/library/page";
-import { DEFAULT_WINDOWS } from "../lib/notices/job";
+import { confirmationFor, DEFAULT_WINDOWS } from "../lib/notices/job";
 import AccountPage from "../app/account/page";
 import ReceiptPage from "../app/account/receipt/page";
 
@@ -61,6 +61,11 @@ async function memberPages() {
   const home = await LibraryHubPage({});
   const memberHome = home.type as () => Promise<JSX.Element>;
   return [renderToStaticMarkup(await PlanPage()), renderToStaticMarkup(await memberHome())];
+}
+
+async function lockedPages(adult: AccessUser) {
+  // The plan only mounts its server-provided notice after reading this browser's saved answers.
+  return [renderToStaticMarkup(await planNotice(adult)), (await memberPages())[1]];
 }
 
 async function receiptForPurchase() {
@@ -245,6 +250,151 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(await account()).toContain('data-membership-state="active"');
   });
 
+  it("dates an unpaid account without inventing a refund period or a receipt", async () => {
+    signIn({ ...member, hasPaidPurchase: false, isCurrent: false });
+    vi.mocked(accountPurchases).mockResolvedValue([]);
+    vi.setSystemTime(new Date("2027-06-01T23:30:00Z"));
+    const locked = (await memberPages())[1];
+    for (const page of [locked, await account()]) {
+      expect(page).toContain('data-membership-state="unpaid"');
+      expect(page).toContain("As of 2 June 2027, no payment is recorded and there is no refund deadline.");
+      expect(page).not.toMatch(/Refund this payment|Paid:|account\/receipt/);
+    }
+    expect(locked).toContain('href="/account"');
+    expect(locked).toContain('href="/checkout/system"');
+    await expect(receiptForPurchase()).rejects.toThrow(/404/);
+  });
+
+  it.each([
+    [null, "8 June 2028"],
+    ["2027-05-30T22:30:00Z", "14 June 2027"], // a late notice, then a Sunday
+  ])("keeps the waiting screen, account and receipt together for cancellation information at %s", async (cancelInfoAt, lastDay) => {
+    const adult = { ...member, hasPaidPurchase: false, isCurrent: false };
+    signIn(adult);
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ payments: [{ ...sub().payments[0], cancelInfoAt }] }));
+    vi.mocked(confirmationWaitingFor).mockResolvedValue({
+      invoice: "in_1", rendered: { text: "Confirmation copy", html: "", subject: "Confirmation" },
+    });
+    const [plan, locked] = await lockedPages(adult);
+    expect(locked).toContain("Save my confirmation");
+    expect(locked).toContain("Confirmation copy");
+    const receipt = await receiptForPurchase();
+    for (const page of [locked, plan, receipt]) {
+      expect(page).toContain('href="/account"');
+      expect(page).toContain("Paid: 25 May 2027");
+    }
+    for (const page of [locked, plan, receipt, await account()]) {
+      expect(page).toContain('data-membership-state="waiting"');
+      expect(page).toContain("Your membership is waiting for confirmation.");
+      expect(page).toContain(`the end of ${lastDay} (UK time)`);
+      expect(page.includes("if you never receive or save")).toBe(cancelInfoAt === null);
+      expect(page).not.toMatch(/data-buy-box|href="\/checkout\/|data-member-home/);
+    }
+    expect(await account()).toContain("Refund this payment");
+  });
+
+  it("leads with the saved-today deadline from the confirmation and separates the undelivered case", async () => {
+    vi.setSystemTime(new Date("2027-06-02T12:00:00Z"));
+    const adult = { ...member, hasPaidPurchase: false, isCurrent: false };
+    signIn(adult);
+    const payment = { ...sub().payments[0], cancelInfoAt: null };
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ payments: [payment] }));
+    const rendered = confirmationFor("https://keepwise.example", {
+      plan: "founding", amount_pence: payment.amountPence, paid_at: payment.paidAt, renews_at: payment.periodEnd,
+      contract_made: payment.paidAt, dispatched_at: null, info_duty_met: null,
+      start_wording: null, start_requested_at: null, cancel_info_at: null,
+    });
+    expect(rendered.text).toContain("16 June 2027");
+    vi.mocked(confirmationWaitingFor).mockResolvedValue({ invoice: payment.invoice, rendered });
+    for (const html of await lockedPages(adult)) {
+      expect(html).toMatch(/If you save your confirmation today[^<]*16 June 2027 \(UK time\)\.<\/p>/);
+      expect(html.indexOf("16 June 2027")).toBeLessThan(html.indexOf("8 June 2028"));
+      expect(html).toMatch(/<details>.*if you never receive or save.*8 June 2028.*<\/details>/i);
+    }
+  });
+
+  it("dates a paid checkout before its invoice arrives without guessing a deadline or asking for payment", async () => {
+    signIn({ ...member, hasPaidPurchase: false, isCurrent: false });
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ status: "incomplete", payments: [] }));
+    for (const page of [await account(), await receiptForPurchase()]) {
+      expect(page).toContain('data-membership-state="waiting"');
+      expect(page).toContain("Paid on 1 May 2027. We cannot confirm the refund deadline yet.");
+      expect(page).not.toMatch(/No payment is confirmed|Refund deadline:|href="\/checkout\//);
+    }
+  });
+
+  it("never attaches another invoice's refund deadline to the saved confirmation", async () => {
+    signIn({ ...member, hasPaidPurchase: false, isCurrent: false });
+    vi.mocked(memberSubscription).mockResolvedValue(sub());
+    vi.mocked(confirmationWaitingFor).mockResolvedValue({
+      invoice: "another", rendered: { text: "Confirmation copy", html: "", subject: "Confirmation" },
+    });
+    const locked = (await memberPages())[1];
+    expect(locked).toContain('data-membership-state="waiting"');
+    expect(locked).toContain("Save my confirmation");
+    expect(locked).toContain('href="/account"');
+    expect(locked).not.toMatch(/8 June 2027|data-buy-box/);
+  });
+
+  it("keeps the dated expiry and past refund deadline visible without offering a second checkout", async () => {
+    const end = "2027-05-30T23:30:00Z";
+    const adult = { ...member, accessEndsAt: end, isCurrent: false };
+    signIn(adult);
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ currentPeriodEnd: end, payments: [{ ...sub().payments[0],
+      paidAt: purchase.paid_at!, cancelInfoAt: purchase.paid_at, periodEnd: end }] }));
+    for (const page of [await account(), await receiptForPurchase(), ...await lockedPages(adult)]) {
+      expect(page).toContain('data-membership-state="expired"');
+      expect(page).toContain("Access ended on 31 May 2027.");
+      expect(page).toContain("Refund deadline: the end of 17 May 2027 (UK time).");
+      expect(page).not.toMatch(/Refund this payment|data-buy-box|href="\/checkout\//);
+    }
+  });
+
+  it("keeps the first receipt's deadline independent of a newer renewal, a refund or an unavailable subscription", async () => {
+    const first = sub().payments[0];
+    const renewal = { ...first, invoice: "in_2", renewal: true, paidAt: "2027-05-31", cancelInfoAt: "2027-05-31" };
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ payments: [renewal, first] }));
+    const receipt = await receiptForPurchase();
+    expect(receipt).toContain("Refund deadline: the end of 8 June 2027 (UK time).");
+    expect(receipt).not.toContain("14 June 2027");
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ payments: [{ ...first, refunded: true }] }))
+      .mockResolvedValueOnce(sub({ intentId: "other" })).mockRejectedValueOnce(new Error("unavailable"));
+    for (const page of [await receiptForPurchase(), await receiptForPurchase(), await receiptForPurchase()]) {
+      expect(page).not.toContain("Refund deadline:");
+    }
+  });
+
+  it("dates expired household access without borrowing the payer's refund details", async () => {
+    const adult = { ...member, viaHousehold: true, hasPaidPurchase: false, isCurrent: false, accessEndsAt: "2027-05-30T23:30:00Z" };
+    signIn(adult);
+    vi.mocked(accountPurchases).mockResolvedValue([]);
+    for (const page of [await account(), ...await lockedPages(adult)]) {
+      expect(page).toContain("Your household library access ended on 31 May 2027.");
+      expect(page).not.toMatch(/Refund deadline:|Paid:|href="\/checkout\//);
+    }
+  });
+
+  it("uses the one-off payment window for an expired manual membership", async () => {
+    const adult = { ...member, accessEndsAt: "2027-05-31", isCurrent: false };
+    signIn(adult);
+    for (const page of [await account(), await receiptForPurchase(), ...await lockedPages(adult)]) {
+      expect(page).toContain("Your library access ended on 31 May 2027.");
+      expect(page).toContain("Refund deadline: the end of 17 May 2027 (UK time).");
+      expect(page).not.toContain("/checkout/system");
+    }
+  });
+
+  it("sends members to their account from pricing, including while they wait and when another adult covers access", async () => {
+    for (const user of [member, { ...member, hasPaidPurchase: false, viaHousehold: true, accessEndsAt: "2027-07-01" },
+      { ...member, hasPaidPurchase: false, isCurrent: false }]) {
+      signIn(user);
+      vi.mocked(memberSubscription).mockResolvedValue(sub());
+      const pricing = renderToStaticMarkup(await PricingPage());
+      expect(pricing).toContain("Go to your account");
+      expect(pricing).not.toMatch(/data-buy-box|href="\/checkout\//);
+    }
+  });
+
   it("keeps the cancel control when access has expired but the subscription is still live (delayed renewal payment)", () => {
     const adult = { ...member, accessEndsAt: new Date(now).toISOString(), isCurrent: false };
     expect(membershipState(adult, expired)).toMatchObject({ kind: "expired", source: "automatic", control: { value: "cancel" } });
@@ -270,6 +420,44 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     for (const html of [renderToStaticMarkup(await planNotice(adult)), (await memberPages())[1]]) {
       expect(html).toContain(kind === "past_due" ? "Your renewal payment failed." : "Your membership has ended.");
       expect(html).not.toMatch(/stay-current|data-buy-box/);
+    }
+  });
+
+  it("shows the actual UK end date on both locked screens for a cancelled subscription", async () => {
+    const adult = { ...member, accessEndsAt: "2027-05-30T23:30:00Z", isCurrent: false };
+    signIn(adult);
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ status: "canceled", endedAt: adult.accessEndsAt }));
+    for (const html of await lockedPages(adult)) expect(html).toContain("31 May 2027");
+  });
+
+  it("dates the last paid invoice after a failed renewal and shows its deadline only while eligible", async () => {
+    const adult = { ...member, accessEndsAt: expiresNow, isCurrent: false };
+    signIn(adult);
+    const first = sub().payments[0];
+    const renewal = { ...first, renewal: true, invoice: "in_2", paidAt: "2027-05-30T23:30:00Z", cancelInfoAt: "2027-05-31" };
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ status: "past_due", payments: [renewal, first] }));
+    for (const html of await lockedPages(adult)) {
+      expect(html).toContain("Paid: 31 May 2027.");
+      expect(html).toContain("Refund deadline: the end of 14 June 2027 (UK time).");
+      expect(html).not.toContain("8 June 2027");
+    }
+    vi.setSystemTime(new Date("2027-06-14T23:00:00Z"));
+    for (const html of await lockedPages(adult)) {
+      expect(html).toContain("Paid: 31 May 2027.");
+      expect(html).not.toContain("Refund deadline");
+    }
+  });
+
+  it("dates the refunded payment without offering another refund on either locked screen", async () => {
+    const adult = { ...member, hasPaidPurchase: false, isCurrent: false };
+    signIn(adult);
+    const first = sub().payments[0];
+    const renewal = { ...first, invoice: "in_2", renewal: true, paidAt: "2027-05-31", refunded: true };
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ payments: [renewal, first] }));
+    for (const html of await lockedPages(adult)) {
+      expect(html).toContain("Paid: 31 May 2027.");
+      expect(html).toContain("data-refund-help");
+      expect(html).not.toMatch(/Refund deadline|Refund this payment|25 May 2027/);
     }
   });
 

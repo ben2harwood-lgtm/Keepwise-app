@@ -3,7 +3,8 @@ import { ownEndsAt, type AccessUser } from "../access";
 import { accessOpen, endDateWords, renewalOpen } from "../membership";
 import { gbpPence } from "../pricing";
 import type { AccountPurchase } from "./account";
-import { ukDay, type MemberSubscription } from "./membership-account";
+import { ukDay, type MemberPayment, type MemberSubscription } from "./membership-account";
+import { cancelDeadlines, commercialRefundEnds } from "./subscription";
 import { expectedPence } from "./subscription-events";
 
 const cancel = { value: "cancel", label: "Cancel renewal" } as const;
@@ -18,7 +19,7 @@ export type MembershipState = { message: string } & (
   | { kind: "active" | "expired"; source: "covered"; control: null }
   | { kind: "cancelling"; source: "automatic"; control: typeof resume }
   | { kind: "past_due"; source: "automatic"; control: Control }
-  | { kind: "ended"; source: "automatic"; control: null }
+  | { kind: "ended"; source: "automatic"; control: null; endedAt: string | null }
   | { kind: "expired"; source: "automatic"; control: Control | null }
   | { kind: "refunded"; source: "automatic" | "manual"; control: null }
 );
@@ -39,6 +40,26 @@ export const membershipMessages = {
 };
 const { waiting, ended } = membershipMessages;
 
+export function unpaidMessage() {
+  return `As of ${ukDay(new Date())}, no payment is recorded and there is no refund deadline.`;
+}
+
+export function refundDeadline(until: Date): string {
+  return `the end of ${ukDay(new Date(until.getTime() - 1))} (UK time)`;
+}
+
+/** Keep the last UK day visible after the refund button closes. One-off payments have
+ * no subscription notice and follow the same commercial window as refundEligible. */
+export function refundMessage(payment: MemberPayment | string) {
+  if (typeof payment !== "string" && payment.refunded) return null;
+  const until = typeof payment === "string" ? commercialRefundEnds(new Date(payment)) : cancelDeadlines({
+    paidAt: new Date(payment.paidAt), renewal: payment.renewal,
+    cancelInfoAt: payment.cancelInfoAt ? new Date(payment.cancelInfoAt) : null,
+  }).promised;
+  const pending = typeof payment !== "string" && !payment.cancelInfoAt;
+  return `Refund deadline: ${refundDeadline(until)}.${pending ? " This date applies if you never receive or save the cancellation information. Check your account again once you have it." : ""}`;
+}
+
 /** The session window opens only after confirmation (email or saved copy) and the required start request.
  * A paid invoice without that window must never be treated as either unpaid or already open. */
 export function membershipState(adult: AccessUser, sub: MemberSubscription | null, facts: Facts = {}): MembershipState {
@@ -46,7 +67,8 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   if (adult.viaHousehold && !facts.own) {
     const end = adult.accessEndsAt;
     if (!end || !accessOpen(end, now)) return { kind: "expired", source: "covered", control: null,
-      message: "Your library access came from a membership in your household, and it has ended." };
+      message: end && Date.parse(end) > 0 ? `Your household library access ended on ${ukDay(end)}.`
+        : "Your library access came from a membership in your household, and it has ended." };
     if (adult.accessStartsAt && Date.parse(adult.accessStartsAt) > now) return {
       kind: "waiting", source: "covered", control: null, message: `Your membership opens on ${ukDay(adult.accessStartsAt)}.` };
     return { kind: "active", source: "covered", control: null,
@@ -72,7 +94,7 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   if (intent?.refunded || sub.payments.some(p => p.refunded)) return {
     kind: "refunded", source: "automatic", control: null, message: ended };
   if (facts.endedNow || sub.endedAt || !["active", "trialing", "past_due", "incomplete"].includes(sub.status)) return {
-    kind: "ended", source: "automatic", control: null,
+    kind: "ended", source: "automatic", control: null, endedAt: sub.endedAt,
     message: sub.endedAt ? `Your membership has ended (${ukDay(sub.endedAt)}).` : ended };
   const control = sub.cancelAtPeriodEnd ? resume : cancel;
   if (sub.status === "past_due") return { kind: "past_due", source: "automatic", control, message: membershipMessages.past_due };
@@ -84,6 +106,7 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   const periodEnd = [end, ...sub.payments.map(p => p.periodEnd)].reduce<string>((latest, value) =>
     value && Date.parse(value) > Date.parse(latest) ? value : latest, sub.currentPeriodEnd);
   if (!accessOpen(periodEnd, now)) {
+    const base = Date.parse(periodEnd) > 0 ? `${ended} Access ended on ${ukDay(periodEnd)}.` : ended;
     // A delayed renewal payment can leave a live subscription with an expired access window: the adult must still
     // be able to stop future charges, so billing controls follow the subscription's status, not the access window.
     const live = sub.status === "active" || sub.status === "trialing";
@@ -91,12 +114,16 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
       ? "You have stopped future renewals."
       : "“Cancel renewal” stops future renewals at the end of the billing period.";
     return { kind: "expired", source: "automatic", control: live ? control : null,
-      message: live ? `${ended} ${guidance} We may still take a payment already due or in progress.` : ended };
+      message: live ? `${base} ${guidance} We may still take a payment already due or in progress.` : base };
   }
   const future = Date.parse(sub.accessStarts) > now;
-  if (!adult.hasPaidPurchase || future) return {
-    kind: "waiting", source: "automatic", control: sub.status === "incomplete" ? null : control,
-    message: future ? `Your membership opens on ${ukDay(sub.accessStarts)}.` : waiting };
+  if (!adult.hasPaidPurchase || future) {
+    // A paid checkout can arrive before its invoice. It cannot tell us when cancellation information arrived.
+    const pendingInvoice = !sub.payments.length && intent?.paid_at;
+    return { kind: "waiting", source: "automatic", control: sub.status === "incomplete" ? null : control,
+      message: future ? `Your membership opens on ${ukDay(sub.accessStarts)}.`
+        : pendingInvoice ? `${waiting} Paid on ${ukDay(pendingInvoice)}. We cannot confirm the refund deadline yet.` : waiting };
+  }
   const date = ukDay(periodEnd);
   if (sub.cancelAtPeriodEnd) return { kind: "cancelling", source: "automatic", control: resume,
     message: `Your membership will not renew. It ends on ${date}.` };
@@ -129,7 +156,9 @@ export function receiptMembership(adult: AccessUser, purchase: AccountPurchase, 
     paidAt: first?.paidAt ?? purchase.paid_at!,
     paidThrough: first?.periodEnd ?? (mine || sub === undefined ? null : purchase.period_end),
     refunded: purchase.refunded || first?.refunded === true,
+    refund: purchase.refunded ? null : first ? refundMessage(first)
+      : sub === null && purchase.paid_at ? refundMessage(purchase.paid_at) : null,
     renews,
-    message: mine && !first ? null : renews ? `Your next payment is ${state.amount}.` : state?.message,
+    message: mine && !first && state?.kind !== "waiting" && state?.kind !== "expired" ? null : renews ? `Your next payment is ${state.amount}.` : state?.message,
   };
 }

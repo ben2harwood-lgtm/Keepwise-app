@@ -218,8 +218,10 @@
       "evidence": "lib/release.ts and middleware.ts close sign-in, accounts and billing. See tests/r0/free-site.test.tsx.",
       "scope": "R0 free site.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "R0 opens sign-in, charges or stops serving the free tools."
+      "status": "approved",
+      "withdrawWhen": "R0 opens sign-in, charges or stops serving the free tools.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-013",
@@ -286,8 +288,10 @@
       "evidence": "lib/release.ts, middleware.ts and tests/r0/free-site.test.tsx block account creation and checkout.",
       "scope": "R0 free site.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "The free release opens sign-in or payment routes."
+      "status": "approved",
+      "withdrawWhen": "The free release opens sign-in or payment routes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-017",
@@ -302,8 +306,10 @@
       "evidence": "Page requests in middleware.ts and the technical details described in the membership privacy draft. Ben to confirm the purpose and legal basis before release.",
       "scope": "Free page requests only. No assertion about provider logs or retention.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "The purposes or request data change."
+      "status": "approved",
+      "withdrawWhen": "The purposes or request data change.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-018",
@@ -336,8 +342,10 @@
       "evidence": "components/free-tools/CodeWordBuilder.tsx keeps entries in component state.",
       "scope": "Free callback card before printing or downloading.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "The card starts storing or transmitting entries."
+      "status": "approved",
+      "withdrawWhen": "The card starts storing or transmitting entries.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-020",
@@ -352,8 +360,10 @@
       "evidence": "components/notices/RecheckReminder.tsx builds a calendar file in the browser.",
       "scope": "Free guide recheck reminders.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "The guide reminder needs a server, email or sign-in."
+      "status": "approved",
+      "withdrawWhen": "The guide reminder needs a server, email or sign-in.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-021",
@@ -368,8 +378,10 @@
       "evidence": "components/Analytics.tsx stays inactive with /api/events absent from lib/launch.ts. See tests/launch-legal.test.tsx and the privacy guard. Ben to confirm hosting settings.",
       "scope": "R0 application code.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Tracking, advertising or the analytics route is enabled."
+      "status": "approved",
+      "withdrawWhen": "Tracking, advertising or the analytics route is enabled.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-022",
@@ -400,8 +412,10 @@
       "evidence": "app/guides/page.tsx and components/guides/GuidePage.tsx serve guides without collecting identity.",
       "scope": "Public guides in both ordinary releases.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Reading a guide requires sign-in or personal details."
+      "status": "approved",
+      "withdrawWhen": "Reading a guide requires sign-in or personal details.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-13"
     },
     {
       "id": "CLM-024",
@@ -744,8 +758,10 @@
       "evidence": "A paid checkout is verified before kws_bind_subscription, even before its invoice fills in paid_at. See lib/billing/fulfilment.ts, kws_access_window in supabase/migrations/kwn_confirmation.sql and tests/account-view.test.ts.",
       "scope": "Signed-in buyers awaiting confirmation of a recorded payment.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Payment alone opens membership or a paid record is no longer required for this message."
+      "status": "approved",
+      "withdrawWhen": "Payment alone opens membership or a paid record is no longer required for this message.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-14"
     },
     {
       "id": "CLM-044",
@@ -763,8 +779,10 @@
       "evidence": "setRenewal in lib/billing/membership-account.ts sets cancel_at_period_end. See tests/account-view.test.ts.",
       "scope": "Expired access with a live subscription and renewal still enabled.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Cancellation no longer takes effect at period end."
+      "status": "approved",
+      "withdrawWhen": "Cancellation no longer takes effect at period end.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-14"
     },
     {
       "id": "CLM-045",
@@ -783,8 +801,10 @@
       "evidence": "memberSubscription reads cancel_at_period_end for the signed-in adult. See tests/account-view.test.ts.",
       "scope": "Cancellation is scheduled for the end of the current period.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Scheduled cancellation no longer stops future renewals."
+      "status": "approved",
+      "withdrawWhen": "Scheduled cancellation no longer stops future renewals.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-14"
     },
     {
       "id": "CLM-046",
@@ -802,8 +822,10 @@
       "evidence": "setRenewal schedules cancellation without voiding open invoices or refunding payments. See lib/billing/membership-account.ts.",
       "scope": "Expired access with a live subscription, whether or not future renewals are cancelled.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Cancelling renewal also cancels payments already due or in progress."
+      "status": "approved",
+      "withdrawWhen": "Cancelling renewal also cancels payments already due or in progress.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-14"
     },
     {
       "id": "CLM-047",
@@ -818,8 +840,191 @@
       "evidence": "refundablePurchase in lib/billing/refund.ts uses the promised UK deadline from cancelDeadlines. See tests/refund-request.test.tsx.",
       "scope": "A signed-in buyer with an unrefunded one-off payment still within the promised period.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "The refund promise or eligibility rule changes."
+      "status": "approved",
+      "withdrawWhen": "The refund promise or eligibility rule changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-14"
+    },
+    {
+      "id": "CLM-048",
+      "wording": "Your membership starts the day you pay, and your first year runs for 365 days from then.",
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/pricing"
+      ],
+      "kind": "access",
+      "evidence": "foundingAccessStart and foundingFirstRenewal in lib/billing/subscription.ts set the first period from payment. See tests/subscription-rules.test.ts and tests/membership-offer.test.tsx.",
+      "scope": "First year of the household offer. Library access still requires confirmation and the request to start.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "The start or duration of the first paid period changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-14"
+    },
+    {
+      "id": "CLM-049",
+      "wording": "Refund deadline:",
+      "sources": [
+        "lib/billing/membership-state.ts",
+        "components/StandingNote.tsx"
+      ],
+      "surfaces": [
+        "/plan",
+        "/library",
+        "/account",
+        "/account/receipt"
+      ],
+      "kind": "access",
+      "evidence": "The promised end from cancelDeadlines in lib/billing/subscription.ts uses the payment and cancellation information dates. Legacy one-off payments follow commercialRefundEnds. See tests/account-view.test.ts.",
+      "scope": "The signed-in adult's own payment, through the end of the displayed UK day. Without recorded delivery the date is conditional on the information never arriving.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "The refund promise, delivery rule or account eligibility calculation changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-14"
+    },
+    {
+      "id": "CLM-050",
+      "wording": "no payment is recorded and there is no refund deadline.",
+      "sources": [
+        "lib/billing/membership-state.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/account"
+      ],
+      "kind": "access",
+      "evidence": "The unpaid membership state has no recorded payment to start a refund period. See tests/account-view.test.ts.",
+      "scope": "Signed-in adults without a paid membership at the date shown.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Refund periods can begin before payment or an unpaid state can include a recorded payment.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-14"
+    },
+    {
+      "id": "CLM-051",
+      "wording": "Access ended on",
+      "sources": [
+        "lib/billing/membership-state.ts",
+        "components/StandingNote.tsx"
+      ],
+      "surfaces": [
+        "/plan",
+        "/library",
+        "/account",
+        "/account/receipt"
+      ],
+      "kind": "access",
+      "evidence": "membershipState uses the recorded end for a terminated subscription and the latest verified period or access end for expiry. See tests/account-view.test.ts.",
+      "scope": "Ended or expired automatic membership with a known end date.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "The rule for expiry or the records used to establish access change.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-14"
+    },
+    {
+      "id": "CLM-052",
+      "wording": "This date applies if you never receive or save the cancellation information. Check your account again once you have it.",
+      "sources": [
+        "lib/billing/membership-state.ts"
+      ],
+      "surfaces": [
+        "/plan",
+        "/library",
+        "/account",
+        "/account/receipt"
+      ],
+      "kind": "access",
+      "evidence": "cancelDeadlines in lib/billing/subscription.ts returns the longest period when cancelInfoAt is null. The confirmation and delivery functions in kwn_confirmation.sql record receipt.",
+      "scope": "An invoice without a recorded cancellation information date.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Delivery or saving a confirmation no longer affects refund deadlines.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-14"
+    },
+    {
+      "id": "CLM-053",
+      "wording": "Your household library access ended on",
+      "sources": [
+        "lib/billing/membership-state.ts"
+      ],
+      "surfaces": [
+        "/plan",
+        "/library",
+        "/account"
+      ],
+      "kind": "access",
+      "evidence": "lib/auth/session.ts supplies the end of the shared household window. The membership state uses that end without exposing the paying adult's records.",
+      "scope": "Covered adults whose household access has expired.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Household access no longer ends with the shared window.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-14"
+    },
+    {
+      "id": "CLM-054",
+      "wording": "We cannot confirm the refund deadline yet.",
+      "sources": [
+        "lib/billing/membership-state.ts"
+      ],
+      "surfaces": [
+        "/plan",
+        "/library",
+        "/account",
+        "/account/receipt"
+      ],
+      "kind": "access",
+      "evidence": "The paid checkout has no matching invoice in memberSubscription yet. See tests/account-view.test.ts.",
+      "scope": "Paid subscription checkouts waiting for invoice details.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "The checkout record supplies the payment and notice details needed for the deadline.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-14"
+    },
+    {
+      "id": "CLM-055",
+      "wording": "If you save your confirmation today, your refund deadline is",
+      "sources": [
+        "components/StandingNote.tsx"
+      ],
+      "surfaces": [
+        "/plan",
+        "/library"
+      ],
+      "kind": "access",
+      "evidence": "cancelEnds uses the same promised deadline as confirmationFor when the first payment's confirmation is saved today. See tests/account-view.test.ts.",
+      "scope": "The buyer's first invoice is waiting for confirmation with no recorded cancellation information date.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Saving a confirmation no longer counts as delivery or the refund promise changes.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-14"
+    },
+    {
+      "id": "CLM-056",
+      "wording": "What if you never receive or save the cancellation information?",
+      "sources": [
+        "components/StandingNote.tsx"
+      ],
+      "surfaces": [
+        "/plan",
+        "/library"
+      ],
+      "kind": "access",
+      "evidence": "cancelEnds with cancelInfoAt set to null gives the extended deadline. See tests/account-view.test.ts.",
+      "scope": "The extended deadline differs from the deadline for saving the waiting confirmation today.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "withdrawWhen": "Missing cancellation information no longer extends the refund period.",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-14"
     },
     {
       "id": "CLM-130",
