@@ -9,7 +9,7 @@ Do them in this order. Each step says what it unlocks.
 Send each answer to the Keepwise coordinator chat. Words in quotes are ready to send as they are; change them if you want something else.
 
 1. ~~Trade mark search~~ done 16 Nov by the coordinator through TMview (UK data included): no UK mark for Keepwise in any class; one EU mark for baby monitors and similar devices (class 9, 2021) that has no UK effect. Note: `full-steam/coordinator/keepwise-trademark-search-2026-11-16.md`. Optional: file your own UK application (IPO fee). Then buy the web addresses (classes 9, 41, 42) and buy keepwise.uk and getkeepwise.co.uk. Then send: "Domain bought".
-2. Set up the support email on the new domain and give the ICO number, or register at ico.org.uk. Then send: "Support email is ___, ICO number is ___".
+2. Check that you can receive and reply at `hello@keepwise.uk`. Give the ICO number or register at ico.org.uk.
 3. ~~Commercial terms~~ Access for a year, renew by buying again: decided 15 Nov and built. Price £79 confirmed 15 Nov.
 4. Terms, privacy and refund pages. Send: "D2 terms approved", or say what to change.
 5. July rule. Send: "July rule lifted for the skeleton", or name who reads.
@@ -23,7 +23,10 @@ Send each answer to the Keepwise coordinator chat. Words in quotes are ready to 
    Unlocks: the site address.
 2. **Seller details.** Seller confirmed 15 Nov: FRM SYSTEMS LTD (company 17364736, England and Wales), 27 Ambleside
    Gardens, Wembley, HA9 8TL. These go into the hosting settings `NEXT_PUBLIC_LEGAL_NAME` and `NEXT_PUBLIC_LEGAL_ADDRESS`
-   at switch-on; no code change. Still yours: a support email address (on the new domain, so after step 1) and the ICO
+   before the build. Set `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk` in the Cloudflare build settings.
+   Ben is the sole support owner, with no deputy yet. Before paid sales, publish staffed hours and time
+   [the five support cases](SUBSCRIPTIONS.md#support-staffed-hours-and-a-demonstrated-deputy-handover) with Ben alone.
+   Keep sales within what Ben can support. You still need the ICO
    registration number (the public register shows nothing for FRM SYSTEMS, so give the number or register at ico.org.uk,
    which has a yearly fee). 15 Nov: not ICO-registered yet, so leave `NEXT_PUBLIC_ICO_NUMBER` blank and claim no registration anywhere. VAT: not registered, so leave `NEXT_PUBLIC_VAT_LINE` unset (no VAT line, no "prices include VAT"). Setting the seller name, address and support email clears the technical seller-readiness
    gate. Live sales still require approval of the terms, privacy and refund wording, resolution of the July safeguarding
