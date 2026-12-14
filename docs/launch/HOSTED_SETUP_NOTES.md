@@ -80,7 +80,8 @@ The email must link to that address with two things added, exactly:
 | `SUPABASE_ANON_KEY` (or `NEXT_PUBLIC_SUPABASE_ANON_KEY`) | Project publishable key (`sb_publishable_…`), or legacy `anon` key. Used for sign-in and session checks. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Project secret key (`sb_secret_…`), or legacy `service_role` key. Use the server-only setting for database access and sign-out. |
 | `APP_URL` (or `NEXT_PUBLIC_APP_URL`) | The app's own address: origin only, https in production. Used to build links and to check form posts. |
-| `NEXT_PUBLIC_BRAND_NAME`, `NEXT_PUBLIC_BRAND_DESCRIPTOR`, `NEXT_PUBLIC_SUPPORT_EMAIL`, `NEXT_PUBLIC_CURRENCY_STAMP` | Name, strapline, support address and date stamp shown on pages. |
+| `NEXT_PUBLIC_BRAND_NAME`, `NEXT_PUBLIC_BRAND_DESCRIPTOR`, `NEXT_PUBLIC_CURRENCY_STAMP` | Name, strapline and date stamp shown on pages. |
+| `NEXT_PUBLIC_SUPPORT_EMAIL` | Set to `hello@keepwise.uk` at build time. `lib/brand.ts` reads it as `brand.supportEmail`. An unset or blank value or the placeholder `hello@example.com` keeps checkout closed. |
 | `NEXT_PUBLIC_LEGAL_NAME` | Seller name; missing details keep legal pages in draft and checkout closed. |
 | `NEXT_PUBLIC_LEGAL_ADDRESS` | Seller contact address. |
 | `NEXT_PUBLIC_ICO_NUMBER` | ICO registration, if applicable. |

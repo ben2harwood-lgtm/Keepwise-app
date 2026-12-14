@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("../lib/guard", () => ({ canAccessLibrary: vi.fn(async () => false) }));
 
 import { canAccessLibrary } from "../lib/guard";
@@ -591,6 +592,18 @@ describe("KW-A2 /plan", () => {
     expect((planModule as { dynamic?: string }).dynamic).toBe("force-dynamic");
   });
 
+  it("has one distinct heading for the questions, the missing plan and the saved plan", async () => {
+    const start = renderToStaticMarkup(StartPage());
+    const plan = renderToStaticMarkup(await PlanPage());
+    const headings = (html: string) => html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/g) ?? [];
+    const questions = headings(start);
+    expect(questions).toHaveLength(1);
+    expect(start).toContain('<main id="no-plan" class="group">');
+    expect(questions[0]).toContain('class="group-target:hidden">Start your first-phone plan</span>');
+    expect(questions[0]).toContain('class="hidden group-target:inline">No first-phone plan on this device yet</span>');
+    expect(headings(plan).map((heading) => text(heading).trim())).toEqual(["Before you hand it over"]);
+  });
+
   it("with no saved answers the page shows no plan, only the way to /start", async () => {
     const html = renderToStaticMarkup(await PlanPage());
     expect(canAccessLibrary).toHaveBeenCalled();
@@ -599,7 +612,7 @@ describe("KW-A2 /plan", () => {
     expect(html).not.toContain("data-pairing");
     expect(text(html)).toContain("Before you hand it over");
     const src = read("components/FirstPhonePlan.tsx");
-    expect(src).toMatch(/if \(!saved\) \{\s*window\.location\.replace\("\/start"\);/);
+    expect(src).toMatch(/if \(!saved\) \{\s*window\.location\.replace\("\/start#no-plan"\);/);
   });
 
   it("shows the pairing note first, in its own box, then steps with title, purpose and time", () => {
