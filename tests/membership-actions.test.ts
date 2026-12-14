@@ -119,7 +119,7 @@ async function follow(response: Response) {
 }
 
 async function renewalInstructions(paidAt: Date | null) {
-  const notice = coolingOffNotice({ origin: APP, plan: "founding", contractMade: new Date("2026-02-01T12:00:00Z"),
+  const notice = coolingOffNotice({ origin: APP, plan: "family-year", contractMade: new Date("2026-02-01T12:00:00Z"),
     renewedAt: new Date(now), deliveredAt: new Date(now), periodEnd: new Date("2028-02-01T12:00:00Z"), paidAt, pence: 9900 });
   const html = renderToStaticMarkup(await AccountPage({}));
   const forms = html.split('action="/api/account/membership"').slice(1).map((part) => part.split("</form>")[0]);
