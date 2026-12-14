@@ -154,6 +154,8 @@ The runner writes private JSON under `.local-stack/hosted-rehearsal/` and prints
 
 ### Before `SUBSCRIPTION_BILLING_READY` can be switched on (live sales)
 
+- [ ] Before applying `kws_family_plans.sql`, delete any paid `standard-month` or `standard-year` sandbox subscriptions and their linked intents. Recreate test data on the new plans if needed before launch. The migration stops and reports counts for `billing_subscriptions` and `billing_intents` if either still shows a payment.
+
 Code (Team 2):
 - [x] Subscription records, verified webhooks and the invoice-bound refund adapter (PR 8)
 - [x] Full-price subscription checkout for Family and Family Plus

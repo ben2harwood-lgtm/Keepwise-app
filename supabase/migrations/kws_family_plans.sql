@@ -1,6 +1,23 @@
 -- Team 2 E1. Apply after kws_retention_followup.sql. Keep the original amounts and one-off purchases.
 begin;
 
+-- A plan rename cannot change a Stripe price or repair an old monthly intent's year-long period.
+-- Keep payment writes out between this check and the plan changes.
+lock table billing_subscriptions, billing_intents, billing_payments in share mode;
+do $$
+declare paid_subscriptions bigint; paid_intents bigint;
+begin
+  select count(*) filter (where exists (select 1 from billing_payments p where p.subscription_id = s.id)),
+         count(i.paid_at)
+    into paid_subscriptions, paid_intents
+    from billing_subscriptions s join billing_intents i on i.id = s.intent_id
+    where s.plan in ('standard-month', 'standard-year');
+  if paid_subscriptions > 0 or paid_intents > 0 then
+    raise exception 'Cannot migrate paid standard-month or standard-year rows: billing_subscriptions=%, billing_intents=%',
+      paid_subscriptions, paid_intents;
+  end if;
+end $$;
+
 alter table billing_intents
   add column plan text check (plan is null or (plan in ('family-year','family-month','plus-year') and tier = 'system')),
   add column entitlement_tier text generated always as
