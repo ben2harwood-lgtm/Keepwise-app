@@ -91,6 +91,7 @@ type Fixture = {
   refund?: Record<string, unknown>;
   finalRefund?: Record<string, unknown>;
   paidAt?: string;
+  adjustedRenewal?: boolean;
   wrongPeriod?: boolean;
   wrongMarker?: boolean;
   leakedIdentity?: boolean;
@@ -220,6 +221,10 @@ function clockFixture(account: ReturnType<typeof accountFixture>, options: Fixtu
 function setup(options: Fixture = {}) {
   const account = accountFixture(options.cohort ? starts[options.cohort] : options.paidAt ?? "2026-12-18T12:00:00Z");
   const { post, sub, provider, row, payments, rpc } = account;
+  if (options.adjustedRenewal) {
+    sub.status = "trialing";
+    Object.assign(provider, { status: sub.status, trial_end: provider.items.data[0].current_period_end });
+  }
   const clock = options.cohort ? clockFixture(account, options) : null;
   const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Europe/London" });
   const open = () => paid && !erased && !refunded && hasLibraryAccess({ ...account.user, accessStartsAt: sub.access_starts,
@@ -409,7 +414,7 @@ function setup(options: Fixture = {}) {
   vi.stubEnv("REHEARSAL_STRIPE_TEST_KEY", "sk_test_Fixture");
   vi.stubEnv("REHEARSAL_ACCESS_SIGN_IN", "");
   const log = vi.spyOn(console, "log").mockImplementation(() => {});
-  return { page, fetcher, log, formInputs, submit, post, get, provider, clock, payments, rpc };
+  return { page, fetcher, log, formInputs, submit, post, get, provider, sub, clock, payments, rpc };
 }
 
 let evidence: string | undefined;
@@ -434,6 +439,28 @@ async function runRehearsal(...args: string[]) {
 }
 
 describe("hosted runner payment evidence", () => {
+  it("accepts a paid annual subscription marked trialing after first renewal reconciliation", async () => {
+    const { log } = setup({ adjustedRenewal: true });
+    await runRehearsal();
+    expect(log).toHaveBeenCalledWith("Summary: 5 pass, 0 fail, 0 skip");
+  });
+
+  it.each(["canceled", "incomplete"])("rejects a %s Stripe subscription before refund", async status => {
+    const { provider, log, post } = setup();
+    provider.status = status;
+    await runRehearsal();
+    expect(log).toHaveBeenCalledWith("FAIL paid home - Stripe membership is not running");
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  it.each(["canceled", "incomplete"])("rejects a %s ledger subscription before refund", async status => {
+    const { sub, log, post } = setup();
+    sub.status = status;
+    await runRehearsal();
+    expect(log).toHaveBeenCalledWith("FAIL paid home - billing_payments and subscription did not settle");
+    expect(post).not.toHaveBeenCalled();
+  });
+
   it.each([false, true])("proves paid and refunded outcomes with the embedded Stripe form %s", async embeddedPayment => {
     const { page, fetcher, log, formInputs, submit } = setup({ embeddedPayment,
       paidAt: embeddedPayment ? starts.january : "2026-12-18T12:00:00Z" });
@@ -562,6 +589,12 @@ describe("hosted runner payment evidence", () => {
 });
 
 describe("hosted subscription test clocks", () => {
+  it("accepts a trialing annual subscription before scheduled cancellation", async () => {
+    const { log } = setup({ cohort: "midnight", adjustedRenewal: true });
+    await runRehearsal("--clock=midnight");
+    expect(log).toHaveBeenCalledWith("Summary: 2 pass, 0 fail, 0 skip");
+  });
+
   it("expires a December checkout at UK midnight and reopens with January wording", () => {
     const midnight = new Date(starts.midnight);
     const before = new Date(midnight.getTime() - 1000);

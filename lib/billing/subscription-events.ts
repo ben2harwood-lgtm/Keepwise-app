@@ -16,7 +16,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { expectedPence, isPlan, plans, type Plan } from "../pricing";
 export { expectedPence, type Plan } from "../pricing";
 import type { CheckoutIntent } from "../checkout";
-import { firstRenewal } from "./subscription";
+import { firstRenewal, isRunningSubscriptionStatus } from "./subscription";
 import { type StripeConfig, stripeRequest, object, providerId, modeObject, refundModeMatches, timestamp, list } from "./fulfilment";
 
 export const SUBSCRIPTION_EVENT_TYPES = ["invoice.paid", "invoice.payment_failed",
@@ -341,7 +341,7 @@ export async function completeSubscriptionCheckout(event: Record<string, unknown
   const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${subscriptionId}`, undefined, undefined, fetcher), "subscription", config);
   const items = list(sub.items);
   if (!isPlan(intent.plan) || intent.amountPence !== expectedPence(intent.plan) ||
-      sub.id !== subscriptionId || (sub.status !== "active" && sub.status !== "trialing") || sub.currency !== "gbp" ||
+      sub.id !== subscriptionId || !isRunningSubscriptionStatus(sub.status) || sub.currency !== "gbp" ||
       items.length !== 1 || object(items[0].price).id !== intent.priceId || items[0].quantity !== 1) throw new Error("stripe_subscription");
   const invoice = await fetchInvoice(providerId(session.invoice ?? sub.latest_invoice, "in"), config, fetcher);
   const invoiceId = providerId(invoice.id, "in");

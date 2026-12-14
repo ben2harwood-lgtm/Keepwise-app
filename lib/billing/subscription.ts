@@ -7,6 +7,11 @@ export const FIRST_YEAR_DAYS = 365;
 export const COMMERCIAL_REFUND_DAYS = 14;
 export const COOLING_OFF_DAYS = 14;
 
+/** Stripe can mark a paid annual subscription as trialing to align its first renewal. */
+export function isRunningSubscriptionStatus(status: unknown): status is "active" | "trialing" {
+  return status === "active" || status === "trialing";
+}
+
 /** The paid period starts at capture. Keep the renewal on the UK day shown at checkout. */
 export function firstRenewal(paidAt: Date, interval: "month" | "year" = "year"): Date {
   const day = ukDate(paidAt);
