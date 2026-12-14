@@ -180,6 +180,7 @@ Code (Team 2):
 - [x] Subscription records, verified webhooks and the invoice-bound refund adapter (PR 8)
 - [x] Founding subscription checkout with the once-only coupon and the first-renewal move (PR 8)
 - [x] One-step cancel, undo and refunds with the UK cooling-off deadline (PR 11)
+- [x] G5 [Support script](BREACH_CANCELLATION.md) records breach dates and 12-month limits and compares multi-invoice remedies beyond the ordinary refund window (`tests/breach-cancellation.test.ts`). AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
 - [x] Erasure for subscribers
 - [x] Retention: remove accounts 24 months after an auto-renewing membership ends (`kws_retention.sql`, `/api/ops/retention`), switched off until the secret and schedule are set
 - [ ] A hosted test-mode rehearsal against real Stripe test objects: buy, webhook, renewal (test clock), cancel, refund
