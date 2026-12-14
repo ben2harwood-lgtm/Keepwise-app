@@ -62,19 +62,17 @@ begin
     returning a.key, a.notified_at;
 end $$;
 
--- Prefer the live period end on ordinary cancellation. Never change the words under
--- an existing delivery key. Immediate cancellation takes effect at notification.
+-- Keep the period end recorded at notification, even if mail was down through a renewal.
 create function kwn_complete_cancellation(request_key text, live_end timestamptz, unpaid boolean)
 returns boolean language plpgsql set search_path = public, pg_temp as $$
 begin
   update notice_acknowledgements a set completed_at = coalesce(a.completed_at, now())
     where a.key = request_key and a.subscription_id is not null and a.resumed_at is null;
   if not found then return false; end if;
-  update notice_acknowledgements a set ends_at = live_end, past_due = unpaid
-    where a.key = request_key and a.action = 'cancel' and live_end is not null
+  update notice_acknowledgements a set past_due = unpaid
+    where a.key = request_key and a.action = 'cancel' and a.ends_at = live_end
       and not a.check_end and not exists (select from notice_sends n where n.kind = 'acknowledgement' and n.key = a.key);
-  -- If a prior attempt might already have sent a different date or payment position,
-  -- have Ben issue a correction. Do not silently clear it on a later retry.
+  -- Flag a changed period or a possibly sent payment position for Ben, including on retries.
   update notice_acknowledgements a set check_end = true
     where a.key = request_key and a.action = 'cancel' and live_end is not null
       and (a.ends_at <> live_end or a.past_due <> unpaid);

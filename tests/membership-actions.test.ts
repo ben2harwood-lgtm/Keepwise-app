@@ -451,25 +451,55 @@ function scheduled(mode = "send", token = secret) {
 const work = { key: "case1", user_id: "adult", subscription_id: "row1", action: "refund", invoice_id: "in_first",
   channel: "email", notified_at: "2027-01-18T12:00:00Z", billing_pending: true, ack_state: "unknown" };
 describe("scheduled cancellation recovery", () => {
-  async function queuedDuringOutage(action: "end-now" | "refund", capture: RenewalCapture) {
+  async function queuedDuringOutage(action: "cancel" | "end-now" | "refund", capture: RenewalCapture, mailDown = false) {
     const f = action === "end-now" ? pastDue(capture) : fixture({ capture });
     const invoice = action === "refund" ? "in_first" : null;
+    if (mailDown) vi.mocked(senderFromEnv).mockReturnValue(null);
+    if (action === "cancel") f.subRow.current_period_end = new Date(now + 1000).toISOString();
     f.failures.add("GET /v1/subscriptions/sub_mine");
-    const response = await post(invoice ? "action=refund&invoice=in_first" : "action=end-now");
+    const response = await post(invoice ? "action=refund&invoice=in_first" : `action=${action}`);
     expect(response.headers.get("location")).toBe("/account?result=held");
     expect(f.rpc).toHaveBeenCalledOnce();
     expect(f.rpc).toHaveBeenCalledWith("kwn_request_cancellation", expect.objectContaining({ kind: action, invoice }));
     f.failures.clear();
     f.invoices[0].status = "paid";
     f.provider.status = f.subRow.status = "active";
+    if (action === "cancel") {
+      f.subRow.current_period_end = "2028-02-01T12:00:01.000Z";
+      f.provider.cancel_at = Date.parse(f.subRow.current_period_end) / 1000;
+    }
     vi.setSystemTime(now + 2000);
     const send = vi.fn().mockResolvedValue({ id: "alert" });
-    vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
+    if (!mailDown) vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
     const row = { ...work, key: "ack1", channel: "account", action, invoice_id: invoice,
-      notified_at: new Date(now).toISOString(), ack_state: "delivered" };
+      notified_at: new Date(now).toISOString(), ack_state: mailDown ? "queued" : "delivered" };
     f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ? [row] : name === "kwn_due_acks" ? [] : true }));
     return { ...f, send };
   }
+  it.each(["cancel", "end-now", "refund"] as const)("refunds the intervening renewal before completing %s with email down", async action => {
+    const f = await queuedDuringOutage(action, { at: now / 1000 + 1 }, true);
+    expect((await scheduled()).status).toBe(503); // Mail is still unavailable.
+    expect(f.rpc.mock.calls.some(([name]) => name === "kwn_claim")).toBe(false);
+    const refunds = f.calls.filter(c => c.path === "/v1/refunds" && c.method === "POST");
+    expect(refunds.map(c => c.key)).toEqual(action === "refund" ? ["kws-refund-pi_first", "kws-refund-pi_renew"] : ["kws-refund-pi_renew"]);
+    const renewal = f.calls.findIndex(c => c.key === "kws-refund-pi_renew");
+    const completion = f.rpc.mock.calls.findIndex(([name]) => name === "kwn_complete_cancellation");
+    expect(f.rpc.mock.invocationCallOrder[completion]).toBeGreaterThan(f.fetcher.mock.invocationCallOrder[renewal]);
+  });
+  it("uses the queued date when the member retries cancel before the scheduler", async () => {
+    const f = await queuedDuringOutage("cancel", { at: now / 1000 + 1 }, true);
+    f.rpc.mockResolvedValueOnce({ data: [{ key: "ack1", notified_at: new Date(now).toISOString() }] });
+    expect((await post("action=cancel")).headers.get("location")).toBe("/account?result=cancelled");
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(["kws-refund-pi_renew"]);
+    expect(f.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", { request_key: "ack1", live_end: f.subRow.current_period_end, unpaid: false });
+  });
+  it("keeps a renewal stop open for support when the intervening refund is pending", async () => {
+    const f = await queuedDuringOutage("cancel", { at: now / 1000 + 1 });
+    f.failures.add("pending");
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 0, needsSupport: 1 });
+    expect(f.rpc.mock.calls.some(([name]) => name === "kwn_complete_cancellation")).toBe(false);
+    expect(f.send).toHaveBeenCalledWith(expect.objectContaining({ to: "hello@keepwise.uk", text: expect.stringContaining("ack1") }));
+  });
   it("honours a queued end-now after Stripe collects the overdue renewal and the membership becomes active", async () => {
     const f = await queuedDuringOutage("end-now", { at: now / 1000 + 1 });
     expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });

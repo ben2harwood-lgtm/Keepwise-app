@@ -269,10 +269,11 @@ export async function refundPaymentsAfterRefund(subscription: string, config: St
   return firstRefund.paymentId;
 }
 
-/** A retry that paid during end-now is no longer on the list of invoices to void. */
-export async function refundPaymentsSince(subscription: string, startedAt: Date, config: StripeConfig, fetcher: typeof fetch): Promise<boolean> {
+/** For every cancellation, include the notification second because Stripe dates captures to whole seconds. */
+export async function refundPaymentsSince(subscription: string, notifiedAt: Date, config: StripeConfig, fetcher: typeof fetch): Promise<boolean> {
+  const since = timestamp(Math.floor(notifiedAt.getTime() / 1000));
   const { charges } = await subscriptionCharges(providerId(subscription, "sub"), config, fetcher);
-  return refundChargesSince(charges, startedAt.toISOString(), config, fetcher);
+  return refundChargesSince(charges, since, config, fetcher);
 }
 
 /** Whether a payment captured since the cutoff is still waiting to be refunded. */

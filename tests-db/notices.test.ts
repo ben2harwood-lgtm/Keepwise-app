@@ -562,6 +562,23 @@ describe("kwn_notices", () => {
     await rows("delete from notice_acknowledgements where user_id=$1", [user]);
   });
 
+  it("keeps the original period end and flags a renewal even when no acknowledgement was attempted", async () => {
+    const user = await adult();
+    const sub = await subscription(user, { renewsInDays: 1, status: "active" });
+    const db = createClient(stack.apiUrl, KEYS.service, { auth: { persistSession: false } });
+    const { data } = await db.rpc("kwn_request_cancellation", { adult: user, sub, kind: "cancel", channel: "account",
+      sent_at: new Date().toISOString(), evidence: null, invoice: null, allow_new: true });
+    const key = data[0].key;
+    await rows("update billing_subscriptions set current_period_end=$2 where id=$1", [sub, at(366)]);
+    expect(await rows("select 1 from notice_sends where key=$1", [key])).toEqual([]);
+    expect((await db.rpc("kwn_complete_cancellation", { request_key: key, live_end: at(366), unpaid: false })).data).toBe(true);
+    const { data: due } = await db.rpc("kwn_due_acks", { at: at(2), only_key: key });
+    expect(new Date(due[0].ends_at).toISOString()).toBe(at(1));
+    const { data: work } = await db.rpc("kwn_cancellation_work", { at: at(2) });
+    expect(work).toContainEqual(expect.objectContaining({ key, check_end: true, billing_pending: false, ack_state: "queued" }));
+    await rows("delete from notice_acknowledgements where user_id=$1", [user]);
+  });
+
   it("uses sending evidence for a late-read renewal stop and keeps the refund job after email delivery", async () => {
     const user = await adult();
     const sub = await subscription(user, { renewsInDays: 30 });

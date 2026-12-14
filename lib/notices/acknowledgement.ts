@@ -23,6 +23,10 @@ export async function processCancellation(db: SupabaseClient, sub: MemberSubscri
   let renewal;
   if (request.action === "cancel") {
     renewal = await setRenewal(config, sub, true);
+    // A retry can already see the renewed period locally. Check Stripe even if both dates agree.
+    if (attempt === "recovery" || Date.parse(renewal.endsAt) > Date.parse(sub.currentPeriodEnd)) {
+      if (!await refundPaymentsSince(sub.providerSubscription, original, config, fetch)) return false;
+    }
   } else if (request.action === "end-now") {
     await endNow(config, sub, original, fetch, attempt);
   } else {
@@ -30,8 +34,6 @@ export async function processCancellation(db: SupabaseClient, sub: MemberSubscri
     if (!payment) throw new Error("payment_unknown");
     // A pending refund stays on the work list until success or a verified refund webhook.
     if (!payment.refunded && !await refundAndEnd(config, sub, payment, original)) return false;
-    // Stripe timestamps captures to the second. Include the notification second, even on a webhook-confirmed retry.
-    original.setUTCMilliseconds(0);
     if (!await refundPaymentsSince(sub.providerSubscription, original, config, fetch)) return false;
   }
   const { error, data } = await db.rpc("kwn_complete_cancellation", {
@@ -62,5 +64,8 @@ export async function requestCancellation(db: SupabaseClient, adult: string, sub
       catch { console.error("cancellation_send_unavailable"); }
     });
   }
-  await processCancellation(db, sub, { action, invoice_id: invoice, key: row.key, notified_at: row.notified_at });
+  // An account resubmission can recover a queued renewal stop before the scheduler runs.
+  const retry = action === "cancel" && Date.parse(row.notified_at) < notifiedAt.getTime();
+  await processCancellation(db, sub, { action, invoice_id: invoice, key: row.key, notified_at: row.notified_at },
+    retry ? "recovery" : "initial");
 }
