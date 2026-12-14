@@ -14,6 +14,7 @@ Decided by Ben, 6 Dec 2026 (plan of record, "Membership + Decisions").
 | Refund | In full within 14 days of **payment**, for any reason, plus statutory rights. This applies to every payment, renewals included. |
 | Seller | FRM Systems, 27 Ambleside Gardens, HA9 8TL. Not VAT registered. ICO registration is pending, and the site cannot go live until it is done. |
 | Wording | "Does not renew by itself" is removed everywhere. |
+| Legal review of the 1 Jan 2027 subscription rules | AI review until revenue; solicitor review after revenue (Ben, 13 Dec) |
 
 ## The law we build to from day one
 
@@ -166,6 +167,13 @@ A provider clock does not move the app or PostgreSQL clock. Hosted clock runs ne
 
 The runner writes private JSON under `.local-stack/hosted-rehearsal/` and prints the path. Share only the redacted step results. Files labelled `fake` or `sign-in` cannot establish hosted payment, webhook delivery or email delivery.
 
+### Support: staffed hours and a demonstrated deputy handover
+
+**Accepted hold (Ben, 13 Dec 2026).** Ben is the sole support owner for `hello@keepwise.uk`. There is no deputy yet and no handover has been demonstrated. Limit paid sales to what Ben can support alone.
+
+- [ ] Before paid sales, publish the hours Ben staffs the inbox.
+- [ ] Before paid sales, time all five cases with Ben alone using made-up data. Cover a paying member locked out, a refund, lost browser data, incorrect advice and safeguarding misdirection. Track the oldest unresolved case, escalation and recovery. Use billing references only and record no family incident details.
+
 ### Before `SUBSCRIPTION_BILLING_READY` can be switched on (live sales)
 
 Code (Team 2):
@@ -179,7 +187,7 @@ Code (Team 2):
 Settings and accounts (Ben):
 - [ ] Stripe test keys and webhook secret for the rehearsal, then live ones
 - [ ] Stripe: £99 yearly price, a £20 `once` coupon, email receipts on. Keep Stripe’s upcoming-renewal and trial-ending emails off.
-- [ ] Seller details at deploy: FRM Systems, 27 Ambleside Gardens, HA9 8TL, VAT line blank. ICO registration number and support email still to come.
+- [ ] Seller details at deploy: FRM Systems, 27 Ambleside Gardens, HA9 8TL, VAT line blank. ICO registration number still to come. Set `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk` before building.
 - [ ] Apply `kws_subscriptions.sql`, then `kws_erasure.sql`, then `kws_retention.sql`, then (after the sync migrations) `kws_household_access.sql`, `kws_household_leave.sql`, `kws_inactive_retention.sql` and `kws_retention_cover.sql`, before deploying the code. The full order is in `HOSTED_SETUP_NOTES.md`.
 - [ ] Apply `kws_retention_cover.sql` before `/api/sync` is ever served: cover lost before it is applied cannot be known (on install it notes everyone's current cover).
 - [x] Legacy one-off memberships (a paid checkout with no subscription, or a paid purchase) count as open household cover in `kws_household_cover` until refunded or deleted (their end depends on `MEMBERSHIP_ACCESS_DAYS`, which the database can't see; unset means access never ends), and refunds or deletions of them note cover first (triggers on `billing_intents` and `purchases`), so their joiners are kept like any other. No sync household can predate `kws_retention_cover.sql` if the item above is followed.
