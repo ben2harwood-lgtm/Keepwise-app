@@ -35,6 +35,7 @@ export default async function PricingPage() {
               <h2>{brand.name} household membership</h2>
               <div className="price">{offer.price}</div>
               <p>{offer.priceLine}</p>
+              <p>{offer.startLine}</p>
               <ol>
                 {offer.youGet.map((line) => (
                   <li key={line}>{line}</li>
