@@ -182,8 +182,14 @@ describe("email words", () => {
     expect(r.text).toContain("It started on 5 January 2028 and ends at the end of 19 January 2028");
     expect(r.text).toContain("Our refund promise runs for 14 days after we take payment");
     expect(r.subject).not.toContain("you can cancel until");
-    expect(r.text).toContain('choose "Cancel renewal"');
-    // The account's "Cancel renewal" does not stop a payment already due, so the notice must not promise it does.
+    for (const body of [r.text, r.html.replace(/&#34;/g, '"')]) {
+      expect(body).toContain('To cancel this unpaid renewal, open your account page and choose "End now".');
+      expect(body).toContain("This ends your membership straight away and stops future renewals. You no longer owe this payment.");
+      expect(body).toContain('"Cancel renewal" only stops future renewals. This payment is still due');
+      expect(body).not.toContain('choose "Cancel renewal"');
+      expect(body).toContain("If the payment goes through while we end your membership, we automatically refund the full £99 to your card.");
+      expect(body).toContain("If you have already paid by the time you open your account");
+    }
     expect(r.text).not.toContain("nothing more is taken");
     expect(r.text).toContain('choose "Refund this payment" next to it on your account page within 14 days of the day it is taken');
     expect(r.text).not.toContain("choose \"Refund this payment\" next to this renewal");
