@@ -116,18 +116,21 @@ async function openInvoices(config: StripeConfig, id: string, fetcher: typeof fe
   });
 }
 
-/** The cancellation webhook can arrive before voiding finishes. Only our own accepted request can be retried. */
-export async function endNow(config: StripeConfig, sub: MemberSubscription, notifiedAt: Date, fetcher: typeof fetch = fetch): Promise<string> {
+/** Only the scheduler can retry a queued end-now after the failed renewal has been collected. */
+export async function endNow(config: StripeConfig, sub: MemberSubscription, notifiedAt: Date,
+  fetcher: typeof fetch = fetch, attempt: "initial" | "recovery" = "initial"): Promise<string> {
   const pastDue = sub.status === "past_due" && !sub.endedAt;
-  if (!pastDue && sub.status !== "canceled") throw new Error("membership_not_past_due");
+  if (attempt !== "recovery" && !pastDue && sub.status !== "canceled") throw new Error("membership_not_past_due");
   const startedAt = new Date(notifiedAt);
   startedAt.setUTCMilliseconds(0); // Stripe dates captures to the second. Include the starting second.
   let provider = await liveSubscription(config, sub, fetcher);
   const id = sub.providerSubscription;
-  const accepted = endNowCutoff(provider);
-  if (accepted) startedAt.setTime(accepted.getTime());
-  else {
-    if (!pastDue || provider.status !== "past_due" || provider.ended_at !== null) throw new Error("membership_not_past_due");
+  if (attempt !== "recovery") {
+    const accepted = endNowCutoff(provider);
+    if (accepted) startedAt.setTime(accepted.getTime());
+    else if (!pastDue || provider.status !== "past_due" || provider.ended_at !== null) throw new Error("membership_not_past_due");
+  }
+  if (provider.status !== "canceled" && provider.status !== "incomplete_expired") {
     provider = await cancelImmediately(config, id, `${END_NOW}:${Math.floor(startedAt.getTime() / 1000)}`, fetcher);
   }
   // A void is terminal. Re-list on retry instead of replaying a cached Stripe v1 error with a fixed key.

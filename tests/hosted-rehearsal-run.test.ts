@@ -382,6 +382,29 @@ function setup(options: Fixture = {}) {
     }
     const refund = { id: "re_Fixture", object: "refund", status: "succeeded", amount, currency: "gbp",
       charge: "ch_Fixture", payment_intent: payment };
+    // The account reconciles Stripe captures before completing the request. This case has only the refunded invoice.
+    if (refunded && url.pathname === "/v1/invoices" && url.searchParams.get("subscription") === subscription &&
+        url.searchParams.get("status") === "paid" && url.searchParams.get("expand[]") === "data.payments") {
+      return Response.json({ object: "list", has_more: false, data: [{
+        object: "invoice", id: invoice, livemode: false, status: "paid", amount_paid: amount,
+        parent: { type: "subscription_details", subscription_details: { subscription } },
+        payments: { object: "list", has_more: false, data: [
+          { status: "paid", payment: { type: "payment_intent", payment_intent: payment } },
+        ] },
+      }] });
+    }
+    if (refunded && url.pathname === "/v1/payment_intents/" + payment && !url.search) {
+      return Response.json({ object: "payment_intent", id: payment, livemode: false, latest_charge: refund.charge });
+    }
+    if (refunded && url.pathname === "/v1/charges/" + refund.charge && url.searchParams.get("expand[]") === "balance_transaction") {
+      return Response.json({ object: "charge", id: refund.charge, livemode: false, payment_intent: payment, amount, currency: "gbp",
+        status: "succeeded", paid: true, captured: true, amount_captured: amount, refunded, amount_refunded: amount,
+        balance_transaction: { object: "balance_transaction", source: refund.charge, type: "charge", amount, currency: "gbp",
+          created: Date.parse(row.paid_at) / 1000 } });
+    }
+    if (refunded && url.pathname === "/v1/refunds" && url.searchParams.get("charge") === refund.charge) {
+      return Response.json({ object: "list", has_more: false, data: [{ ...refund, created: Date.now() / 1000 }] });
+    }
     // Only the real membership route may write to Stripe.
     if (url.pathname === "/v1/refunds" && optionsInit?.method === "POST") {
       if (provider.cancellation_details.comment !== "kws-refund:" + payment ||
@@ -557,7 +580,10 @@ describe("hosted runner payment evidence", () => {
   it("checks the same refund again when Stripe's original acknowledgement is pending", async () => {
     const { fetcher, log } = setup({ refund: { status: "pending" } });
     await runRehearsal();
-    expect(fetcher.mock.calls.filter(([target]) => target.includes("/v1/payment_intents/" + payment))).toHaveLength(2);
+    const reads = fetcher.mock.calls.filter(([target]) => target.includes("/v1/payment_intents/" + payment));
+    expect(reads.map(([target]) => new URL(target).searchParams.get("expand[]"))).toEqual([
+      null, "latest_charge.refunds", "latest_charge.refunds",
+    ]);
     expect(log).toHaveBeenCalledWith("Summary: 5 pass, 0 fail, 0 skip");
   });
 });

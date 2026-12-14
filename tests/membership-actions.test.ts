@@ -451,6 +451,64 @@ function scheduled(mode = "send", token = secret) {
 const work = { key: "case1", user_id: "adult", subscription_id: "row1", action: "refund", invoice_id: "in_first",
   channel: "email", notified_at: "2027-01-18T12:00:00Z", billing_pending: true, ack_state: "unknown" };
 describe("scheduled cancellation recovery", () => {
+  async function queuedDuringOutage(action: "end-now" | "refund", capture: RenewalCapture) {
+    const f = action === "end-now" ? pastDue(capture) : fixture({ capture });
+    const invoice = action === "refund" ? "in_first" : null;
+    f.failures.add("GET /v1/subscriptions/sub_mine");
+    const response = await post(invoice ? "action=refund&invoice=in_first" : "action=end-now");
+    expect(response.headers.get("location")).toBe("/account?result=held");
+    expect(f.rpc).toHaveBeenCalledOnce();
+    expect(f.rpc).toHaveBeenCalledWith("kwn_request_cancellation", expect.objectContaining({ kind: action, invoice }));
+    f.failures.clear();
+    f.invoices[0].status = "paid";
+    f.provider.status = f.subRow.status = "active";
+    vi.setSystemTime(now + 2000);
+    const send = vi.fn().mockResolvedValue({ id: "alert" });
+    vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
+    const row = { ...work, key: "ack1", channel: "account", action, invoice_id: invoice,
+      notified_at: new Date(now).toISOString(), ack_state: "delivered" };
+    f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ? [row] : name === "kwn_due_acks" ? [] : true }));
+    return { ...f, send };
+  }
+  it("honours a queued end-now after Stripe collects the overdue renewal and the membership becomes active", async () => {
+    const f = await queuedDuringOutage("end-now", { at: now / 1000 + 1 });
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });
+    expect(f.provider.status).toBe("canceled");
+    expect(f.provider.cancellation_details.comment).toBe(`kws-end-now:${now / 1000}`);
+    expect(f.invoices[1].status).toBe("void");
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(["kws-refund-pi_renew"]);
+    expect(f.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", expect.objectContaining({ request_key: "ack1" }));
+  });
+  it("refunds the requested invoice and a renewal captured between notification and recovery", async () => {
+    const f = await queuedDuringOutage("refund", { at: now / 1000 + 1 });
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(["kws-refund-pi_first", "kws-refund-pi_renew"]);
+    expect(f.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", expect.objectContaining({ request_key: "ack1" }));
+  });
+  it("leaves an earlier charge alone when reconciling a queued refund", async () => {
+    const f = await queuedDuringOutage("refund", { at: now / 1000 - 1 });
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(["kws-refund-pi_first"]);
+  });
+  it("keeps a pending follow-on refund open after the requested refund is confirmed", async () => {
+    const f = await queuedDuringOutage("refund", { at: now / 1000 + 1 });
+    f.payRow.refunded = true;
+    f.provider.status = "canceled";
+    f.failures.add("pending");
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 0, needsSupport: 1 });
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(["kws-refund-pi_renew"]);
+    expect(f.rpc.mock.calls.some(([name]) => name === "kwn_complete_cancellation")).toBe(false);
+  });
+  it("keeps an unverifiable later charge open and alerts Ben even after the requested refund is confirmed", async () => {
+    const f = await queuedDuringOutage("refund", { at: null });
+    f.payRow.refunded = true;
+    f.provider.status = "canceled";
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 0, needsSupport: 1 });
+    expect(f.rpc.mock.calls.some(([name]) => name === "kwn_complete_cancellation")).toBe(false);
+    expect(f.send).toHaveBeenCalledWith(expect.objectContaining({
+      to: "hello@keepwise.uk", text: expect.stringMatching(/ack1.*check cancellation and refund/),
+    }));
+  });
   it("retries a late-read email at the sending time, escalating an ambiguous notice and unresolved refund to Ben", async () => {
     const f = fixture({ paidAt: "2027-01-15T00:00:00Z", refundFailsOnce: true });
     const send = vi.fn().mockResolvedValue({ id: "alert" });

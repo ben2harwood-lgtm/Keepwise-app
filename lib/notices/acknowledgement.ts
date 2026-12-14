@@ -3,6 +3,7 @@ import { after } from "next/server";
 import { appOrigin } from "../auth/policy";
 import { stripeConfig } from "../billing/fulfilment";
 import { endNow, paymentRefund, refundAndEnd, setRenewal, type MemberSubscription } from "../billing/membership-account";
+import { refundPaymentsSince } from "../billing/subscription-events";
 import { runNotices } from "./job";
 import { senderFromEnv } from "./provider";
 
@@ -14,7 +15,8 @@ export interface Cancellation {
 }
 
 /** The same provider operations for the initial attempt and scheduled recovery. */
-export async function processCancellation(db: SupabaseClient, sub: MemberSubscription, request: Cancellation) {
+export async function processCancellation(db: SupabaseClient, sub: MemberSubscription, request: Cancellation,
+  attempt: "initial" | "recovery" = "initial") {
   const config = stripeConfig();
   if (!config) throw new Error("billing_unavailable");
   const original = new Date(request.notified_at);
@@ -22,12 +24,15 @@ export async function processCancellation(db: SupabaseClient, sub: MemberSubscri
   if (request.action === "cancel") {
     renewal = await setRenewal(config, sub, true);
   } else if (request.action === "end-now") {
-    await endNow(config, sub, original);
+    await endNow(config, sub, original, fetch, attempt);
   } else {
     const payment = sub.payments.find(p => p.invoice === request.invoice_id);
     if (!payment) throw new Error("payment_unknown");
     // A pending refund stays on the work list until success or a verified refund webhook.
     if (!payment.refunded && !await refundAndEnd(config, sub, payment, original)) return false;
+    // Stripe timestamps captures to the second. Include the notification second, even on a webhook-confirmed retry.
+    original.setUTCMilliseconds(0);
+    if (!await refundPaymentsSince(sub.providerSubscription, original, config, fetch)) return false;
   }
   const { error, data } = await db.rpc("kwn_complete_cancellation", {
     request_key: request.key, live_end: renewal?.endsAt ?? null, unpaid: renewal?.pastDue ?? false,
