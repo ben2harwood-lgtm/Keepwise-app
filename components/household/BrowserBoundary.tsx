@@ -2,7 +2,12 @@
 
 import React, { lazy, Suspense, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { beginSignOut, lockBrowser, openBrowser, OWNER_KEY, type CheckSession } from "../../lib/household/browser-privacy";
+import { beginSignOut, lockBrowser, openBrowser, OWNER_KEY, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
+
+// A failed connection must still leave the retry and sign-out controls available.
+const BrowserPrompt = lazy(() => import("./BrowserPrompt").catch(() => ({ default: Blocked })));
+// Keep the footer below the fold while a long server-rendered page streams in.
+const checking = <div role="status" style={{ minHeight: "100vh" }}>Checking saved choices…</div>;
 
 type Props = { children: React.ReactNode; checkAction: CheckSession };
 
@@ -27,7 +32,7 @@ function pageHold() {
 export function BrowserGate({ children, checkAction }: Props) {
   const [{ Page, release }] = useState(pageHold);
   const [state, setState] = useState<"checking" | "ready" | "blocked" | "expired">("checking");
-  const [choose, setChoose] = useState<((answer: "attach" | "discard") => void) | null>(null);
+  const [choose, setChoose] = useState<((answer: Choice) => void) | null>(null);
   useEffect(() => {
     let gone = false;
     let timer: number | undefined;
@@ -59,7 +64,7 @@ export function BrowserGate({ children, checkAction }: Props) {
         (pathname === "/account/delete" && params.get("state") === "done");
       const account = await openBrowser(checkAction, () => new Promise((resolve, reject) => {
         cancel = reject;
-        setChoose(() => resolve);
+        setChoose(() => (answer: Choice) => { setChoose(null); resolve(answer); });
       }), signedOut);
       if (gone) return;
       if (account === "expired") {
@@ -91,28 +96,24 @@ export function BrowserGate({ children, checkAction }: Props) {
 
   if (!choose && (state === "checking" || state === "ready")) {
     return <div style={{ display: "contents" }} {...{ inert: state === "checking" || undefined }}>
-      <Suspense fallback={<p role="status">Checking saved choices…</p>}>
+      <Suspense fallback={checking}>
         {typeof window === "undefined" ? children : <Page>{children}</Page>}
       </Suspense>
     </div>;
   }
+  if (state === "blocked") return <Blocked />;
+  return <Suspense fallback={checking}>
+    <BrowserPrompt choose={choose} />
+  </Suspense>;
+}
+
+function Blocked() {
   return <main className="section"><div className="container narrow">
-    {state === "expired" ? <>
-      <h1>Sign in to continue</h1>
-      <p>Saved choices are hidden because the session ended.</p>
-      <a className="button button-primary" href="/sign-in">Sign in</a>
-    </> : state === "blocked" ? <>
-      <h1>Saved choices are unavailable</h1>
-      <p>We couldn’t check this browser or finish clearing it. Try again before using saved choices here.</p>
-      <button className="button button-primary" onClick={() => window.location.reload()}>Try again</button>
-    </> : choose ? <>
-      <h1>Are the choices saved in this browser yours?</h1>
-      <p>Only include choices you made yourself. Starting fresh removes the saved choices and progress from this browser.</p>
-      <button className="button button-primary" onClick={() => { setChoose(null); choose("attach"); }}>Use my saved choices</button>{" "}
-      <button className="button button-secondary" onClick={() => { setChoose(null); choose("discard"); }}>Clear and start fresh</button>
-    </> : <p role="status">Checking saved choices…</p>}
-    {(state === "blocked" || choose) && <form action="/auth/sign-out" method="post">
+    <h1>Saved choices are unavailable</h1>
+    <p>We couldn’t check this browser or finish clearing it. Try again before using saved choices here.</p>
+    <button className="button button-primary" onClick={() => window.location.reload()}>Try again</button>
+    <form action="/auth/sign-out" method="post">
       <button className="button button-secondary" type="submit">Sign out</button>
-    </form>}
+    </form>
   </div></main>;
 }
