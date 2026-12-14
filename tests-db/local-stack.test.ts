@@ -34,6 +34,7 @@ import { EMAIL_COOKIE, FLOW_COOKIE, SESSION_COOKIE } from "../lib/auth/policy";
 import { checkoutConfig, databaseCheckoutIo, prepareCheckout, startNowWording, type CheckoutIo } from "../lib/checkout";
 import { eventHash, parseBillingEvent, persistBillingEvent, nativeTerminalUnpaid, type BillingEvent } from "../lib/billing/fulfilment";
 import { STRIPE_API_VERSION } from "../lib/billing/stripe-api-version.mjs";
+import { firstRenewal } from "../lib/billing/subscription";
 import { eraseAccount, finishErasure, receiptHash } from "../lib/account-erasure";
 import { confirmBilling, type ConfirmationContext } from "../lib/billing/confirmation";
 import { FakeConfirmationSender } from "../tests/helpers/fake-confirmation-sender";
@@ -607,7 +608,8 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
       if (route === "/v1/subscriptions/sub_first") return Response.json({
         id: "sub_first", object: "subscription", livemode: false, currency: "gbp", latest_invoice: invoice.id,
         status: init?.method === "DELETE" ? "canceled" : "active",
-        items: { object: "list", has_more: false, data: [{ price: { id: "price_newfixture" }, quantity: 1 }] } });
+        items: { object: "list", has_more: false, data: [{ price: { id: "price_newfixture" }, quantity: 1,
+          current_period_end: firstRenewal(new Date(now * 1000)).getTime() / 1000 }] } });
       if (route === "/v1/invoices/in_first") return Response.json(invoice);
       if (route === "/v1/invoices") return Response.json({ object: "list", has_more: false, data: [invoice] });
       if (route === "/v1/invoice_payments") return Response.json(invoice.payments);
