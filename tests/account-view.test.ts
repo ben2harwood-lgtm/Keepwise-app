@@ -358,6 +358,22 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     }
   });
 
+  it("shows the extended refund deadline on the receipt and closed account window when delivery has no dispatch", async () => {
+    const paidAt = "2027-01-05T12:00:00Z";
+    const payment = { ...sub().payments[0], contractMade: paidAt, paidAt, dispatchedAt: null, cancelInfoAt: paidAt };
+    vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, paid_at: paidAt }]);
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ payments: [payment] }));
+
+    const deadline = "Refund deadline: the end of 18 January 2028 (UK time).";
+    expect.soft(await receiptForPurchase()).toContain(deadline);
+    vi.setSystemTime(new Date("2028-01-18T23:59:59Z"));
+    expect(await account()).toContain("Refund this payment");
+    vi.setSystemTime(new Date("2028-01-19T00:00:00Z"));
+    const closed = await account();
+    expect(closed).not.toContain("Refund this payment");
+    expect(closed).toContain(deadline);
+  });
+
   it("keeps the first receipt's deadline independent of a newer renewal, a refund or an unavailable subscription", async () => {
     const first = sub().payments[0];
     const renewal = { ...first, invoice: "in_2", renewal: true, paidAt: "2027-05-31", cancelInfoAt: "2027-05-31" };

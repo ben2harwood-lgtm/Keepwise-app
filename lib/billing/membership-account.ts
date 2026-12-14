@@ -68,14 +68,17 @@ export async function memberSubscription(db: SupabaseClient, adult: AccessUser):
 
 export { endDateWords as ukDay } from "../membership";
 
-/** Which right, if any, lets this payment be refunded now, and until when. */
-export function paymentRefund(payment: MemberPayment, now = new Date()) {
-  const period = { paidAt: new Date(payment.paidAt), renewal: payment.renewal, refunded: payment.refunded,
+export function paymentPeriod(payment: MemberPayment) {
+  return { paidAt: new Date(payment.paidAt), renewal: payment.renewal, refunded: payment.refunded,
     contractMade: payment.contractMade ? new Date(payment.contractMade) : undefined, plan: payment.plan,
     renewedAt: payment.renewedAt ? new Date(payment.renewedAt) : undefined, infoDutyMet: payment.infoDutyMet,
     dispatchedAt: payment.dispatchedAt == null ? payment.dispatchedAt : new Date(payment.dispatchedAt),
     cancelInfoAt: payment.cancelInfoAt ? new Date(payment.cancelInfoAt) : null };
-  return refundWindow(period, now);
+}
+
+/** Which right, if any, lets this payment be refunded now, and until when. */
+export function paymentRefund(payment: MemberPayment, now = new Date()) {
+  return refundWindow(paymentPeriod(payment), now);
 }
 
 async function liveSubscription(config: StripeConfig, sub: MemberSubscription, fetcher: typeof fetch) {
