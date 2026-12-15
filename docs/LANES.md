@@ -62,6 +62,9 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
 | `astra/kw-rel-list` | Build thread / Gate and release | Astra | 1 | Match the R0 release card to the free routes and check the list for drift |
+| `astra/kw-doorways` | Team 7 Style / Team 6 Free tools | Codex | 1 | Link directly to tablet, Windows and lost phone guides from home and signpost phone recovery before the scam steps |
+| `astra/kw-closed-links` | Team 8 Content | Astra | 1 | Remove prompts to read closed playbooks in platform guides and verify all ten destinations stay closed |
+| `astra/kw-catalogue` | Team 8 Content | Codex | 1 | Show guide evidence in the free catalogue, separate dated sources from further reading and clarify WhatsApp reader ages |
 | `claude/whatsapp-age-split` | Team 8 Content | Astra | 1 | Split UK WhatsApp advice for ages 11–12 and 13 and over on the app page and in the settings guide |
 | `claude/course-learning-review-all` | Team 8 Content | Astra | 2 | Sessions 1–9 across all ages. Decide first, choose a saved contact and try a different case a week later. Requires separate review and Ben’s wording sign-off. |
 | `claude/live-charging-holds` | Team 2 Money, account and legal | Astra | 2 | Reconcile live-charging holds and check membership redirects and checkout start requests |
