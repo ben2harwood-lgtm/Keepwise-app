@@ -5,11 +5,12 @@ import { configureTestSales } from "../setup/legal-sales";
 import EmailsPage from "../../app/library/emails/page";
 import { renewalSummary } from "../../lib/billing/fulfilment";
 import { foundingFirstRenewal, ukDate } from "../../lib/billing/subscription";
+import { expectedPence } from "../../lib/billing/subscription-events";
 import { addDays } from "../../lib/billing/uk-days.mjs";
 import { checkoutConfig, foundingKeyInfo, RENEWAL_REMINDER_LINE } from "../../lib/checkout";
 import { offer } from "../../lib/offer";
 import { confirmationFor, DEFAULT_WINDOWS } from "../../lib/notices/job";
-import { ukDay } from "../../lib/notices/templates";
+import { renewalReminder, ukDay } from "../../lib/notices/templates";
 
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: async () =>
   ({ status: "authenticated", user: { id: "adult", email: "adult@example.test" } }) }));
@@ -32,6 +33,7 @@ describe("one yearly renewal schedule", () => {
     const emails = renderToStaticMarkup(await EmailsPage({}));
     for (const line of [checkoutConfig("system").note, RENEWAL_REMINDER_LINE, renewalSummary(), offer.priceLine, terms, emails]) {
       expect(line).toContain(timing);
+      expect(line).not.toMatch(/\b15[ -]days?\b|Stripe.{0,40}reminder/i);
     }
     expect(emails).toContain(`in the ${lateDays} days before a renewal`);
   });
@@ -61,6 +63,16 @@ describe("one yearly renewal schedule", () => {
     for (const body of [mail.text, mail.html]) {
       expect(body).toContain(timing);
       expect(body).toContain(`renews automatically on ${expected} at £99`);
+      expect(body).not.toMatch(/\b15[ -]days?\b|Stripe.{0,40}reminder/i);
+    }
+    for (const stage of ["early", "late"] as const) {
+      const reminder = renewalReminder({ origin: "https://keepwise.example", plan: "founding",
+        contractMade: paid, renewsAt: renews, pence: expectedPence("founding", true), stage });
+      for (const body of [reminder.text, reminder.html]) {
+        expect(body).toContain(`renews on ${expected}. On that day we will take £99`);
+        expect(body).toContain(`cancel from your account page before ${expected}`);
+        expect(body).toContain("https://keepwise.example/account");
+      }
     }
   });
 

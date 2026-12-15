@@ -378,7 +378,8 @@ describe("radar issues", () => {
 });
 
 /** A fake database answering the job's RPCs from lists. */
-function fakeDb(due: { support?: unknown[]; acks?: unknown[]; renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[] }) {
+function fakeDb(due: { support?: unknown[]; acks?: unknown[]; renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[] },
+  onClaim?: () => void) {
   const calls: { name: string; args: Record<string, unknown> }[] = [];
   let ids = 0;
   const db = { from: () => ({ select: () => ({ gte: () => ({ count: 0, error: null }) }) }),
@@ -390,7 +391,10 @@ function fakeDb(due: { support?: unknown[]; acks?: unknown[]; renewals?: unknown
     if (name === "kwn_due_renewals") return { data: due.renewals ?? [], error: null };
     if (name === "kwn_due_cooling_off") return { data: due.cooling ?? [], error: null };
     if (name === "kwn_due_optin") return { data: (args.what === "checkin" ? due.checkin : due.radar) ?? [], error: null };
-    if (name === "kwn_claim") return { data: [{ id: `claim-${++ids}`, attempt: 1, basis_at: "2027-12-20T07:00:00Z" }], error: null };
+    if (name === "kwn_claim") {
+      onClaim?.();
+      return { data: [{ id: `claim-${++ids}`, attempt: 1, basis_at: "2027-12-20T07:00:00Z" }], error: null };
+    }
     if (name === "kwn_finish") return { data: null, error: null };
     return { data: null, error: { message: "unknown" } };
   } };
@@ -445,6 +449,43 @@ describe("notices job", () => {
     expect(sent[0].idempotencyKey).toBe(`claim-1:${Date.parse("2027-12-20T07:00:00Z")}`);
   });
   const options = { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: { NOTICES_TOKEN_SECRET: SECRET } };
+  it.each([
+    ["renewal_early", "founding", "2028-07-08T16:00:00Z"],
+    ["renewal_late", "standard-year", "2028-07-01T16:00:00Z"],
+    ["renewal_monthly", "standard-month", "2028-07-01T16:00:00Z"],
+  ])("reports an expired %s retry without claiming it or using the last slot", async (kind, plan, renews_at) => {
+    // Just after UK midnight. The early window has closed or today is the charge day.
+    const now = new Date("2028-06-30T23:01:00Z");
+    vi.setSystemTime(now);
+    const stale = { ...renewalRow(1), kind, plan, renews_at };
+    const valid = { ...renewalRow(2), renews_at: "2028-07-02T16:00:00Z" };
+    const support = [{ kind, unresolved: 1 }];
+    const { db, calls } = fakeDb({ renewals: [stale, valid], support });
+    const send = vi.fn(async (_message: EmailMessage) => ({ id: "accepted" }));
+    for (const dryRun of [true, false]) {
+      const report = await runNotices(db, { name: "outbox", send }, { ...options, now, dryRun, cap: 1 });
+      expect(report.exceptions).toEqual([{ kind, key: stale.key, lastSafeDay: "2028-06-30", reason: "expired" }]);
+      expect(report.skipped.expired).toBe(1);
+      expect(report.skipped.capped).toBe(0);
+      expect(report.renewalSupport).toEqual(support);
+    }
+    expect(calls.filter(c => c.name === "kwn_claim").map(c => c.args.send_key)).toEqual([valid.key]);
+    expect(send).toHaveBeenCalledTimes(1);
+    for (const body of [send.mock.calls[0][0].text, send.mock.calls[0][0].html]) {
+      expect(body).toContain("cancel from your account page before 2 July 2028");
+    }
+  });
+  it("closes a claim without sending when the UK renewal day starts during the claim", async () => {
+    const now = new Date("2028-06-30T22:59:59Z");
+    vi.setSystemTime(now);
+    const row = { ...renewalRow(1), renews_at: "2028-07-01T16:00:00Z" };
+    const { db, calls } = fakeDb({ renewals: [row] }, () => vi.setSystemTime(new Date("2028-06-30T23:00:00Z")));
+    const send = vi.fn();
+    const report = await runNotices(db, { name: "outbox", send }, { ...options, now });
+    expect(send).not.toHaveBeenCalled();
+    expect(calls.find(c => c.name === "kwn_finish")?.args).toMatchObject({ send: "claim-1", outcome: "failed", provider: null });
+    expect(report.exceptions).toEqual([{ kind: row.kind, key: row.key, lastSafeDay: "2028-06-30", reason: "expired" }]);
+  });
   it("keeps purchases first under the cap, and a quick acknowledgement asks only for its own action", async () => {
     const ack = { user_id: USER, email: "parent@example.test", key: "end-now:sub", action: "end-now",
       ends_at: NOW.toISOString(), past_due: false, amount_pence: null };
