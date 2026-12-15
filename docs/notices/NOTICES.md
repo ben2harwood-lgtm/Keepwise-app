@@ -104,7 +104,9 @@ with Ben alone. Keep paid sales within what one person can support.
    what will remain after the available slots, assuming successful claims and sends. In a send run it counts
    everything left unsent, including retries and rows after a provider stop. `sent` means accepted. Verify
    delivery separately in `notice_sends.delivered_at` and the provider events.
-2. Save the `exceptions` from each run in the restricted operations record. Each entry gives `kind`, ledger
+2. Route the scheduled endpoint's `notice_deadline_exceptions` error to support. It logs only the count
+   on send runs, including notices capped before a ledger row exists. Save the `exceptions` from each
+   run in the restricted operations record. Each entry gives `kind`, ledger
    `key`, UK `lastSafeDay` and `reason`, without an email address. Dry runs predict last-day overflow
    and flag already missed deadlines even when the job has room to catch up (`overdue`).
    Send runs list unsent items on or past the last safe day, plus late sends (`sentLate`) and expired
@@ -122,10 +124,18 @@ with Ben alone. Keep paid sales within what one person can support.
 
 **300 renewals on one UK day.** Even with no competing email, at least 210 cooling-off notices need
 intervention at the 90 cap. Arrange capacity before that date. In `tests/notices-capacity.test.ts` three
-purchases a day compete with 300 renewals. Both reminder waves clear inside their windows despite a refusal
-and a 429. On renewal day the dry run predicts 213 outstanding. One further refusal leaves 86 cooling-off
-notices sent and 214 named exceptions. The test verifies recovery over the following three days. Those
-late sends still missed the first-day deadline.
+purchases a day compete with 300 renewals. Both yearly reminder waves clear inside their windows despite
+a refusal and a 429. A separate cohort of 300 eligible monthly reminders also clears by the day before
+renewal. On renewal day the dry run predicts 213 outstanding. One further refusal leaves 86 cooling-off
+notices sent and 214 named exceptions. The test matches each exception to a simulated late delivery over
+the following three days. All 214 missed the renewal-day deadline. The default capacity fails this case.
+
+**Offline handover drill.** Give the person taking over the restricted exception list and the time of
+the last attempt. After the retry delay, check usage again. In this fixture 89 acceptances leave one
+slot, so a rerun still leaves 213 at risk. Escalate before the deadline. With a hypothetical budget of
+303 acceptances that day, a rerun can retry exactly the 214 outstanding keys. Even when the backlog is
+zero, one delivery event is still pending. Reconcile each key with its delivery time before closing it.
+The larger budget exists only in the test. Actual capacity and a staffed handover remain unproven.
 
 ## Deadlines that must not slip
 

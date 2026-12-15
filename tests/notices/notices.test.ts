@@ -515,6 +515,27 @@ describe("notices job", () => {
       expect(send).not.toHaveBeenCalled();
     } finally { vi.restoreAllMocks(); vi.unstubAllEnvs(); }
   });
+  it("alerts on last-day overflow even without ledger failures, keeping keys in the protected response", async () => {
+    const renewals = Array.from({ length: 300 }, (_, i) => ({ ...renewalRow(i), renews_at: "2027-12-21T08:00:00Z" }));
+    const { db } = fakeDb({ renewals });
+    const alert = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(database, "getDb").mockReturnValue(db);
+    vi.spyOn(provider, "senderFromEnv").mockReturnValue({ name: "outbox", async send(m) { return { id: m.idempotencyKey }; } });
+    vi.stubEnv("NOTICES_JOB_SECRET", SECRET);
+    vi.stubEnv("APP_URL", options.origin);
+    const run = (mode: string) => runScheduledNotices(new Request(`${options.origin}/api/ops/notices`, {
+      method: "POST", headers: { Authorization: `Bearer ${SECRET}` }, body: JSON.stringify({ mode }),
+    }));
+    try {
+      expect((await (await run("dry-run")).json()).exceptions).toHaveLength(210);
+      expect(alert).not.toHaveBeenCalled();
+      const report = await (await run("send")).json();
+      expect(report.renewalSupport).toEqual([]);
+      expect(report.exceptions).toEqual(renewals.slice(90).map(({ key }) =>
+        ({ key, kind: "renewal_late", reason: "capped", lastSafeDay: "2027-12-20" })));
+      expect(alert.mock.calls).toEqual([["notice_deadline_exceptions", 210]]);
+    } finally { vi.restoreAllMocks(); vi.unstubAllEnvs(); }
+  });
   it("respects the daily cap, statutory first, and records each outcome", async () => {
     const { db, calls } = fakeDb({ renewals: [renewalRow(1), renewalRow(2)], checkin: [{ user_id: USER, email: "c@example.test", key: `${USER}:2027-Q4` }] });
     const sent: EmailMessage[] = [];
