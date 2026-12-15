@@ -8,7 +8,7 @@ What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, rout
 | Email | Who gets it | Can they turn it off? | Why |
 | --- | --- | --- | --- |
 | Sign-in code | Anyone signing in | No (they asked for it) | Sent by the sign-in provider from its own template (`sign-in-email.html` here) |
-| Cancellation acknowledgement | The paying adult after cancelling renewal, ending immediately or requesting a successful refund | No | A record of the end date and what happens to payments (CCR reg 32(4), DMCC s261) |
+| Cancellation acknowledgement | The paying adult on cancelling renewal, ending immediately or requesting a refund | No | A record of the end date and what happens to payments (CCR reg 32(4), DMCC s261) |
 | Purchase confirmation | Every buyer, straight after the first payment (the webhook asks for it; a 15-minute run retries; it stays due until sent, even after a refund) | No | CCR 2013 reg 16: what the membership is (terms s2), prices, the request to start straight away in the words the buyer ticked, the 14-day cancellation period with its last day, how to cancel, the model cancellation form, limits and complaints. The membership opens only once it has been delivered, or the buyer has saved the copy the library shows while it waits (reg 16(4)(b)). Without it the cancellation period can run for up to 12 months |
 | Renewal reminder, early | Yearly members, on the first reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
 | Renewal reminder, second | Yearly members, on the second reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 |
@@ -77,11 +77,54 @@ try works its words out afresh (new key), and none starts in the last 10 minutes
 stays due from the renewal date until it is sent; a late one states the later cancellation deadline. A refused
 key also stops the run.
 
-The membership route records each completed action in `notice_acknowledgements` (`kwn_ack.sql`) before redirecting.
-The job tries that acknowledgement immediately after the response. The daily run picks up missed sends,
-refusals and bounces. An accepted acknowledgement is never repeated just because its delivery event is missing.
-Check uncertain outcomes in `notice_sends` against the provider after 23 hours, when automatic retries stop.
-If `notices_acknowledgement_unavailable` appears in the server log, check that the action was recorded.
+## Cancellations
+
+Apply `kwn_cancellation.sql` after `kwn_ack.sql`. The membership route queues the dated notice in
+`notice_acknowledgements` before Stripe, then attempts billing and asks for an immediate send after the response.
+A failed initial write holds the request without calling Stripe. Later failures leave the original request in the queue.
+The notification time determines an immediate end. Cancelling future renewal uses the period end.
+
+**Ben owns support at hello@keepwise.uk.** Check incoming mail and post daily, including weekends.
+Accept any clear decision. No form or account visit is required. Match the sender to the paying adult and the
+correct subscription and invoice. Keep the original message or postmark securely with the case. Use its sending
+time with an explicit offset, even when read later. Keep just the opaque case reference in the database.
+Check the refund window at that time. Resolve uncertain dates, identity or intervening charges promptly with
+the customer. Preserve the earliest evidence and never restart a deadline on a retry.
+
+From a trusted service session call the following function with bound parameters. Never expose it or the
+service key to a browser. Choose `cancel` for stopping renewal, `end-now` for ending an unpaid renewal, or
+`refund` for cancelling a paid period with a refund. Supply the invoice only for a refund, otherwise null.
+Use `email` or `post` for the channel. The final true permits a new case after the checks above.
+
+```sql
+select * from kwn_request_cancellation(
+  :adult_uuid, :subscription_uuid, :action, :channel, :sent_at, :invoice, :case_reference, true
+);
+```
+
+Check the returned key and original time. For no row or conflicting evidence, investigate immediately and
+acknowledge manually using the best verified date. Check for a prior record before retrying. After recording,
+run the authenticated `POST /api/ops/notices` with `{"mode":"send","only":"cancellations"}` immediately.
+Schedule this same run every five minutes before enabling sales. Test first with `mode` set to `dry-run`,
+then use only the isolated test provider and approved inboxes. Dry runs make no billing or email changes.
+
+- The job retries outstanding billing on the exact subscription using the original time and payment key.
+  A pending refund stays open until provider success or verified refund evidence. Check Stripe for captures,
+  open invoices and refunds before intervening. Never issue a duplicate refund. Return any overpayment to
+  the original card. Confirm the outcome in Stripe and rerun the job.
+- The job retries refused or ambiguous acknowledgements with backoff. A timeout reuses the same key inside
+  23 hours, then gets a fresh key. Accepted mail waits for delivery or bounce. For missing delivery check the
+  provider and promptly send a durable copy by a verified alternative if needed. Keep evidence in the case.
+- Aim for immediate acknowledgement. Monitor 24 hours from account or email notification and the end of
+  the third UK working day after posting. Refund without delay, tracking the end of the 14th UK day after
+  notification. Alerts include failed or uncertain sends, unresolved billing, unconfirmed acknowledgements
+  within six hours of the limit, and refunds within 48 hours. Identical alerts share a key for six hours.
+- Use the alert key to check `notice_acknowledgements` and `notice_sends`. For `check_end`, reconcile the
+  end date and any charges since notification, send a dated correction if needed and clear that flag only
+  after recording the evidence. Never mark email delivered by hand.
+- Monitor missed runs, non-2xx responses and `cancellation_needs_support` independently of the sender.
+  Route these to Ben even if email is down. Inspect `select * from kwn_cancellation_work(now())` privately.
+  No deputy is assumed. Rehearse sender failure, a lost completion write and recovery before live charging.
 
 The notices tables store no email address. The job reads `users.email` at send time. Erasure deletes
 the `users` row and cascades to the choices, action records, sends and deliveries.

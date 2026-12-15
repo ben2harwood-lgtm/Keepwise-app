@@ -344,12 +344,12 @@ export function acknowledgement(f: {
     if (f.amountPence === null) throw new Error("notices_refund_amount");
     return render("KeepWise: your cancellation and refund", "We received your cancellation", [
       ended,
-      { p: `We have requested a full refund of ${gbpPence(f.amountPence)} to the card you paid with. Refunds usually take 5 to 10 working days to arrive. No future renewal payments are due.` },
+      { p: `You have asked for a full refund of ${gbpPence(f.amountPence)} to the card you paid with. This confirms your request. Once issued, refunds usually take 5 to 10 working days to arrive. No future renewal payments are due.` },
     ], foot);
   }
   return render("KeepWise: your membership has ended", "We received your cancellation", [
     ended,
-    { p: "Your unpaid renewal has been cancelled. Nothing more is due. If a renewal payment went through while we were ending your membership, we have requested a refund to your card." },
+    { p: "Your unpaid renewal has been cancelled. Nothing more is due. If a renewal payment went through while we were ending your membership, we will refund it to your card." },
   ], foot);
 }
 
