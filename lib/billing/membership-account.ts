@@ -10,11 +10,16 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "../access";
 import { type StripeConfig, stripeRequest, modeObject, list, object, providerId } from "./fulfilment";
 import { refundPaymentsSince, unrefundedSince, type Plan } from "./subscription-events";
-import { refundRight, cancelEnds, type RefundRight } from "./subscription";
+import { refundWindow } from "./subscription";
 
 export interface MemberPayment {
   invoice: string; paymentId: string; amountPence: number; renewal: boolean; paidAt: string; periodEnd: string; refunded: boolean;
-  /** When this payment's cancellation information was sent on a durable medium (null: not yet). */
+  contractMade?: string;
+  renewedAt?: string | null;
+  plan?: Plan;
+  dispatchedAt?: string | null;
+  infoDutyMet?: boolean | null;
+  /** Actual delivery or saved copy, independent of dispatch. */
   cancelInfoAt: string | null;
 }
 export interface MemberSubscription {
@@ -47,13 +52,15 @@ async function subscriptionDetails(db: SupabaseClient, adult: Pick<AccessUser, "
 export async function memberSubscription(db: SupabaseClient, adult: Pick<AccessUser, "id">, subscriptionId?: string): Promise<MemberSubscription | null> {
   const sub = await subscriptionDetails(db, adult, subscriptionId);
   if (!sub) return null;
-  const pays = await db.from("billing_payments")
-    .select("subscription_id,invoice_id,payment_id,amount_pence,renewal,paid_at,period_end,refunded,cancel_info_at").eq("subscription_id", sub.id);
+  const pays = await db.from("kwn_payment_dates")
+    .select("subscription_id,invoice_id,payment_id,amount_pence,renewal,paid_at,period_end,refunded,cancel_info_at,contract_made,renewed_at,dispatched_at,info_duty_met").eq("subscription_id", sub.id);
   if (pays.error || !Array.isArray(pays.data)) throw new Error("membership_unavailable");
   return {
     ...sub,
     payments: pays.data.filter((p) => p.subscription_id === sub.id).map((p) => ({
       invoice: p.invoice_id, paymentId: p.payment_id, amountPence: p.amount_pence, renewal: p.renewal === true,
+      contractMade: p.contract_made, plan: sub.plan, renewedAt: p.renewed_at,
+      dispatchedAt: p.dispatched_at, infoDutyMet: p.info_duty_met,
       paidAt: p.paid_at, periodEnd: p.period_end, refunded: p.refunded === true, cancelInfoAt: p.cancel_info_at ?? null,
     })).sort((a, b) => Date.parse(b.paidAt) - Date.parse(a.paidAt)),
   };
@@ -61,13 +68,17 @@ export async function memberSubscription(db: SupabaseClient, adult: Pick<AccessU
 
 export { endDateWords as ukDay } from "../membership";
 
-/** Which right, if any, lets this payment be refunded now, and until when. */
-export function paymentRefund(payment: MemberPayment, now = new Date()): { right: RefundRight; until: Date | null } {
-  const period = { paidAt: new Date(payment.paidAt), renewal: payment.renewal, refunded: payment.refunded,
+export function paymentPeriod(payment: MemberPayment) {
+  return { paidAt: new Date(payment.paidAt), renewal: payment.renewal, refunded: payment.refunded,
+    contractMade: payment.contractMade ? new Date(payment.contractMade) : undefined, plan: payment.plan,
+    renewedAt: payment.renewedAt ? new Date(payment.renewedAt) : undefined, infoDutyMet: payment.infoDutyMet,
+    dispatchedAt: payment.dispatchedAt == null ? payment.dispatchedAt : new Date(payment.dispatchedAt),
     cancelInfoAt: payment.cancelInfoAt ? new Date(payment.cancelInfoAt) : null };
-  const right = refundRight(period, now);
-  if (!right) return { right: null, until: null };
-  return { right, until: cancelEnds(period) };
+}
+
+/** Which right, if any, lets this payment be refunded now, and until when. */
+export function paymentRefund(payment: MemberPayment, now = new Date()) {
+  return refundWindow(paymentPeriod(payment), now);
 }
 
 async function liveSubscription(config: StripeConfig, sub: MemberSubscription, fetcher: typeof fetch) {

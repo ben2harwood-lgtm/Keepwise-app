@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { after } from "next/server";
 import { senderFromEnv } from "../lib/notices/provider";
+import { coolingOffNotice } from "../lib/notices/templates";
 vi.mock("next/server", () => ({ after: vi.fn() }));
 vi.mock("../lib/notices/provider", async (original) => ({
   ...await original<typeof import("../lib/notices/provider")>(), senderFromEnv: vi.fn(),
@@ -129,6 +130,27 @@ const post = (body: string, origin = APP) => POST(new Request(`${APP}/api/accoun
 async function follow(response: Response) {
   const result = new URL(response.headers.get("location")!, APP).searchParams.get("result")!;
   return renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
+}
+
+async function renewalInstructions(paidAt: Date | null) {
+  const notice = coolingOffNotice({ origin: APP, plan: "founding", contractMade: new Date("2026-02-01T12:00:00Z"),
+    renewedAt: new Date(now), deliveredAt: new Date(now), periodEnd: new Date("2028-02-01T12:00:00Z"), paidAt, pence: 9900 });
+  const html = renderToStaticMarkup(await AccountPage({}));
+  const forms = html.split('action="/api/account/membership"').slice(1).map((part) => part.split("</form>")[0]);
+  function checkButton(action: string, label: string) {
+    const form = forms.find((part) => part.includes(`name="action" value="${action}"`));
+    expect(form).toContain(`>${label}</button>`);
+    expect(notice.text).toContain(`"${label}"`);
+    return form;
+  }
+  if (paidAt) {
+    expect(checkButton("refund", "Refund this payment")).toContain('name="invoice" value="in_first"');
+    expect(notice.text).not.toMatch(/End now|Cancel renewal/);
+  } else {
+    checkButton("end-now", "End now");
+    checkButton("cancel", "Cancel renewal");
+  }
+  return notice.text;
 }
 
 beforeEach(() => {
@@ -311,10 +333,20 @@ describe("KW-S2 account membership actions", () => {
     expect(f.calls.filter((c) => c.method !== "GET")).toHaveLength(0);
   });
   it("can cancel and resume while Stripe retries a failed renewal (past_due)", async () => {
-    const f = fixture(); f.provider.status = "past_due";
+    const f = pastDue();
+    expect(await renewalInstructions(null)).toContain('"Cancel renewal" only stops future renewals');
     expect((await post("action=cancel")).headers.get("location")).toBe("/account?result=cancelled");
     expect(f.provider.cancel_at_period_end).toBe(true);
+    expect(f.invoices.map((i) => i.status)).toEqual(["open", "open"]);
     expect((await post("action=resume")).headers.get("location")).toBe("/account?result=resumed");
+  });
+  it("directs an already-paid renewal to its account refund button, which ends and refunds in full", async () => {
+    const f = fixture({ renewal: true, paidAt: new Date(now).toISOString() });
+    expect(await renewalInstructions(new Date(f.payRow.paid_at))).toContain('choose "Refund this payment" next to this renewal');
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=refunded");
+    expect(f.provider.status).toBe("canceled");
+    const refund = f.calls.find((c) => c.path === "/v1/refunds")!;
+    expect(Object.fromEntries(refund.body)).toMatchObject({ payment_intent: f.payRow.payment_id, amount: "9900" });
   });
   it("refuses end-now for an active membership or a renewal that recovered at Stripe", async () => {
     const f = fixture();
@@ -346,8 +378,10 @@ describe("KW-S2 account membership actions", () => {
   it.each([0, 1])("refunds a renewal captured %i seconds after end-now starts, even if the charge was created earlier", async (delay) => {
     vi.setSystemTime(now + 500); // Stripe reports whole seconds, including the second the request began.
     const f = pastDue({ at: now / 1000 + delay });
+    expect(await renewalInstructions(null)).toContain("automatically refund the full £99");
     const response = await post("action=end-now");
     expect(response.headers.get("location")).toBe("/account?result=ended");
+    expect(f.provider.status).toBe("canceled");
     expect(f.invoices.map((i) => i.status)).toEqual(["paid", "void"]);
     const posts = f.calls.filter((c) => c.method === "POST");
     expect(posts.map((c) => c.path)).toEqual(["/v1/invoices/in_older/void", "/v1/refunds"]);
@@ -433,6 +467,19 @@ describe("KW-S2 account membership actions", () => {
     const f = fixture({ paidAt: "2027-01-10T12:00:00Z" });
     expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
     expect(f.calls.filter((c) => c.method !== "GET")).toHaveLength(0);
+  });
+  it("maps delayed collection and earlier notice evidence from the ledger to the account and refund action", async () => {
+    const f = fixture({ renewal: true, paidAt: "2028-01-25T12:00:00Z" });
+    Object.assign(f.payRow, { contract_made: "2027-01-05T12:00:00Z", renewed_at: "2028-01-05T12:00:00Z",
+      dispatched_at: "2028-01-05T12:01:00Z", cancel_info_at: "2028-01-06T12:01:00Z", period_end: "2029-01-05T12:00:00Z" });
+    vi.setSystemTime(new Date("2028-02-08T23:59:59Z"));
+    const html = renderToStaticMarkup(await AccountPage({}));
+    expect(html).toContain("the end of 19 January 2028 (UK time)");
+    expect(html).toContain("the end of 8 February 2028 (UK time)");
+    expect(html).toContain(">Refund this payment</button>");
+    vi.setSystemTime(new Date("2028-02-09T00:00:00Z"));
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
+    expect(f.calls.filter(c => c.method !== "GET")).toHaveLength(0);
   });
   it("a renewal can be refunded to the end of the 14th UK day after it, even after 14 x 24 hours", () => {
     const payment = { invoice: "in_r", paymentId: "pi_r", amountPence: 9900, renewal: true, paidAt: "2028-01-18T22:30:00Z",

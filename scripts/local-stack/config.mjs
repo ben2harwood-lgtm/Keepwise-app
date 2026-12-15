@@ -48,4 +48,5 @@ export const SQL_FILES = [
   "supabase/migrations/kwn_ack.sql",
   "supabase/migrations/kwn_cancellation.sql",
   "supabase/migrations/kws_retention_followup.sql",
+  "supabase/migrations/kwn_cancellation_dates.sql",
 ];

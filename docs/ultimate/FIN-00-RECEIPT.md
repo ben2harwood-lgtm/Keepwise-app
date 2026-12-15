@@ -269,7 +269,7 @@ Verbatim snapshot from the approved specification above, including historical pa
 
 # KeepWise — Ultimate Whole-Family Build Plan
 
-**Planning edition: 27 November 2026 · Owner: Ben / FRM Systems LTD**
+**Planning edition: 27 November 2026 · Owner: Ben / the company named in `NEXT_PUBLIC_LEGAL_NAME`**
 
 **Purpose:** build a commercially credible family online-safety platform that helps people understand risks, take practical action, check what can actually be checked, practise difficult decisions and recover when something goes wrong.
 
@@ -460,7 +460,7 @@ Select the next implementation candidate from observed benefit, difficulty, revi
 
 A cryptographically authenticated family request channel could bind a request to an enrolled device, but compromised devices, coercion, recovery and adoption create substantial work. It cannot prove that a request is wise or freely made. Keep it as research until it beats a simple independently verified callback routine.
 
-Likewise, a universal AI-agent enforcement proxy, whole-device surveillance, bank-transaction blocking, identity proof from a photograph, automatic fraud reimbursement, community incident reporting and live child counselling need capabilities or operations outside the owned core. Do not add them simply to inflate the word “ultimate.” Useful specialist handoffs can cover needs that FRM should not pretend to deliver itself.
+Likewise, a universal AI-agent enforcement proxy, whole-device surveillance, bank-transaction blocking, identity proof from a photograph, automatic fraud reimbursement, community incident reporting and live child counselling need capabilities or operations outside the owned core. Do not add them simply to inflate the word “ultimate.” Useful specialist handoffs can cover needs that the company should not pretend to deliver itself.
 
 ### Research inputs for these proposals
 
@@ -946,9 +946,9 @@ Start with existing tooling and a locally operated prototype. A publicly distrib
 | 1:30–2:30 | Show a clearly labelled prior unfiltered lab run, its repair card and its subsequent retest | The failed-setting-to-repair-to-recheck loop without risky live setup changes |
 | 2:30–3:30 | Deliberately produce an inconclusive result in the authorised demo environment, or use an explicitly labelled fault fixture if the venue cannot support a live failure | Honest failure handling; a network error cannot become reassurance |
 | 3:30–4:30 | Open the repair card's source, applicability rule, version, owner and real review record | How appropriateness and human accountability work without per-plan manual review |
-| 4:30–5:00 | Show the separate untested browser status and the next validation gates | Limits are visible; ask whether this evidence addresses Ian's concern and which membership route fits FRM |
+| 4:30–5:00 | Show the separate untested browser status and the next validation gates | Limits are visible; ask whether this evidence addresses Ian's concern and which membership route fits the company |
 
-Do not imply a simulated probe is live, that an intended reviewer has approved content, that OSTIA has endorsed the product, or that the demonstration itself resolves FRM's membership eligibility.
+Do not imply a simulated probe is live, that an intended reviewer has approved content, that OSTIA has endorsed the product, or that the demonstration itself resolves the company's membership eligibility.
 
 ### Primary sources
 
@@ -1624,7 +1624,7 @@ W71 owns editorial mapping and production of these extension briefs; the underly
 
 The **W01–W71** identifiers below belong to this plan. They are not new entries in the live queue. The current coordinator should reconcile them with accepted historical jobs, then create only the residual work. A package is an outcome; split it into bounded implementation jobs wherever it touches more than one ownership area or cannot be independently reviewed. The detailed protection, scam and curriculum sections supply the lower-level requirements.
 
-**Lane abbreviations:** C = coordinator/architecture; A = mechanism builder; B = experience/content builder; E = content editor with accountable human review; Q = independent checker. These are roles, not claims that FRM has employees. Ben remains the accountable product owner. Assign actual people to consequential content review before claiming it happened. A second AI model is an independent code checker, not a safeguarding professional or accredited reviewer.
+**Lane abbreviations:** C = coordinator/architecture; A = mechanism builder; B = experience/content builder; E = content editor with accountable human review; Q = independent checker. These are roles, not claims that the company has employees. Ben remains the accountable product owner. Assign actual people to consequential content review before claiming it happened. A second AI model is an independent code checker, not a safeguarding professional or accredited reviewer.
 
 All packages inherit the following completion standard: pinned base and candidate commits; relevant existing tests; meaningful failure tests; no regression in access/privacy; accessible complete journey; current sources for consequential content; explicit unsupported states; measured evidence appropriate to the claim; checker disposition; disable/rollback route. A row's evidence column adds its distinctive requirement. Passing code checks does not publish a capability.
 
@@ -1819,17 +1819,17 @@ For the award/evidence pack, retain the product problem, tested design choices, 
 
 **Group distribution:** school, employer and community access codes; facilitator resources; authorised policy distribution and aggregated participation only where privacy thresholds are met. Sponsorship does not buy access to private family plans or individual child answers. Suppress small cohorts and prevent repeated filters from revealing individuals.
 
-**Specialist services:** expert setup, incident help, removal and restoration/insurance only after a real service design, provider agreement, jurisdiction review and support/cost plan. FRM cannot claim to deliver a specialist team it does not have. Keep customer handoff, consent, responsibilities and complaints routes explicit.
+**Specialist services:** expert setup, incident help, removal and restoration/insurance only after a real service design, provider agreement, jurisdiction review and support/cost plan. The company cannot claim to deliver a specialist team it does not have. Keep customer handoff, consent, responsibilities and complaints routes explicit.
 
 Follow Ben's no-spend-before-revenue constraint for development. Use local processing, compiled content, existing authorized tools, synthetic providers and feature flags. Track expected hosting/database/email/media/provider/support costs even where early quotas are free. Add hard limits and graceful unavailable states. Do not open paid subscriptions as an incidental implementation step. Physical-device and competent human review gaps remain explicit until solved; an AI-generated review does not erase the cost or responsibility.
 
 ## OSTIA evidence and the external explanation
 
-Ian responded to the narrower proposed guide. The useful response is evidence of what the broader product actually does and how advice is controlled. OSTIA's current form includes device-level protection, network filtering, age-appropriate experiences, disinformation and professional services; those labels do not automatically admit a guidance product or a new prototype. Full membership also considers the company's principal business. FRM should not assert that test success makes its wider portfolio eligible.
+Ian responded to the narrower proposed guide. The useful response is evidence of what the broader product actually does and how advice is controlled. OSTIA's current form includes device-level protection, network filtering, age-appropriate experiences, disinformation and professional services; those labels do not automatically admit a guidance product or a new prototype. Full membership also considers the company's principal business. The company should not assert that test success makes its wider portfolio eligible.
 
 Keep an inspectable demonstration pack: exact build; benign test definition; observed/absent/inconclusive outcomes; limitations; repair/retest; source and rule trace; accountable reviewer record; independent test evidence; correction/withdrawal example. The detailed five-minute demonstration is in the protection section. Present the rest of KeepWise as a broader roadmap with explicit release status, not as already functioning protection.
 
-Suggested discussion question, for Ben's later use: **“Would this demonstration address your concern about the safety mechanism and the appropriateness of the advice, and would Associate membership or Community Partner be the suitable route for FRM?”** This plan does not send it, apply, consent to publication or claim an endorsement.
+Suggested discussion question, for Ben's later use: **“Would this demonstration address your concern about the safety mechanism and the appropriateness of the advice, and would Associate membership or Community Partner be the suitable route for our company?”** This plan does not send it, apply, consent to publication or claim an endorsement.
 
 ## Decisions to settle during the first implementation checkpoint
 
