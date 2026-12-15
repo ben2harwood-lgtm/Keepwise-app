@@ -1027,7 +1027,6 @@
       "approvedOn": "2026-12-14"
     },
     {
-<<<<<<< HEAD
       "id": "CLM-087",
       "wording": "You cannot download or use the gift code until your 14-day refund window closes. You can request a full refund on the gift page during that time. This cancels the gift. The recipient gets 365 days from first use. The gift never renews automatically.",
       "sources": ["lib/billing/gift.ts"],
@@ -1050,7 +1049,8 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The UK cancellation deadline or the effect of a refund on redeemed gifts changes."
-=======
+    },
+    {
       "id": "CLM-130",
       "wording": "Our refund promise lets you cancel and have this payment back in full until",
       "sources": [
@@ -1081,7 +1081,6 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "Payments captured during immediate cancellation are no longer refunded to the original card."
->>>>>>> origin/ultimate
     }
   ]
 }

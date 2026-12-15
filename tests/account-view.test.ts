@@ -98,7 +98,6 @@ it("does not describe a live self-service refund window or access period on a re
   expect(await account()).toContain("self-service refund window has ended");
 });
 
-<<<<<<< HEAD
 it("keeps a prepaid gift separate from the buyer’s membership and renewal dates", async () => {
   vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, tier: "gift" }]);
   const html = await account();
@@ -108,13 +107,13 @@ it("keeps a prepaid gift separate from the buyer’s membership and renewal date
   expect(receipt).toContain("Gift membership");
   expect(receipt).toContain("365 days from redemption. No automatic renewal.");
   expect(receipt).not.toContain("Paid until:");
-=======
+});
+
 it("prints the company's registration, separate trading address, email and VAT line on the receipt", async () => {
   stubCompany();
   const Receipt = (await import("../app/account/receipt/page")).default;
   const receipt = renderToStaticMarkup(await Receipt({ searchParams: Promise.resolve({ purchase: purchase.id }) }));
   expect(receipt).toContain(`Seller: ${companyDisclosure}`);
->>>>>>> origin/ultimate
 });
 
 it("labels a renewal receipt with its original purchase type and amount", async () => {
