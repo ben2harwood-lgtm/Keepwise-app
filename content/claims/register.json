@@ -1039,6 +1039,22 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The promise, deadline rules or account refund action changes."
+    },
+    {
+      "id": "CLM-160",
+      "wording": "If a renewal payment went through while we were ending your membership, we will refund it to your card.",
+      "sources": [
+        "lib/notices/templates.ts"
+      ],
+      "surfaces": [
+        "Cancellation acknowledgement email"
+      ],
+      "kind": "access",
+      "evidence": "endNow and refundPaymentsSince check captured payments from the original notification. See tests/membership-actions.test.ts.",
+      "scope": "End now after a failed renewal, including a payment collected during cancellation.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Payments captured during immediate cancellation are no longer refunded to the original card."
     }
   ]
 }

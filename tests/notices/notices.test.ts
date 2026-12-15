@@ -481,7 +481,12 @@ describe("notices job", () => {
       expect(body).toContain("1 July 2027");
       expect(body.toLowerCase()).toContain(status);
       expect(body.toLowerCase()).toContain(payment);
-      if (action === "refund") expect(body).toContain("5 to 10 working days");
+      if (action === "refund") {
+        expect(body).toContain("5 to 10 working days");
+        expect(body).toContain("You have asked for a full refund");
+      }
+      if (action === "end-now") expect(body).toContain("we will refund it to your card");
+      expect(body).not.toMatch(/we have requested/i);
       if (past_due) expect(body).not.toMatch(/no further payment/i);
       expect(body).not.toMatch(/opaque|unsubscribe|<img/i);
     }
