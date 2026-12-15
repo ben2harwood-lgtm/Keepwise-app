@@ -73,6 +73,9 @@ export default function FirstHourPage() {
             <p className={`${styles.kicker} ${styles.screenOnly}`}>Free · no account · nothing to buy</p>
             <h1 className={styles.title}>The first hour after a scam</h1>
             <p className={`${styles.lede} ${styles.screenOnly}`}>
+              <Link href="/guides/hacked-account-or-lost-phone" prefetch={false}>Lost phone or hacked account? Start here.</Link>
+            </p>
+            <p className={`${styles.lede} ${styles.screenOnly}`}>
               Take a breath. You are far from alone, and it is not your fault: in 2025, people and businesses in the UK lost £576.4 million to scams that tricked them into sending money. Work through these steps in order. Most take a few minutes.
             </p>
             <nav aria-label="Steps on this page" className={styles.screenOnly}>
@@ -197,7 +200,7 @@ export default function FirstHourPage() {
               </p>
               <h3 className={styles.legend}>A phone is lost or stolen</h3>
               <p>
-                From another device, use Apple&apos;s Find My or Google&apos;s Find Hub to lock or erase it. Call your mobile network to block the SIM. If it was stolen, report it to the police on <span className={styles.number}>101</span>. Then change your email and banking passwords.
+                From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost. Call your mobile network to block the SIM even if you couldn&apos;t lock the phone. If it was stolen, report it to the police on <span className={styles.number}>101</span>. Then change your email and banking passwords.
               </p>
               <h3 className={styles.legend}>A private or intimate image has been shared</h3>
               <p>
