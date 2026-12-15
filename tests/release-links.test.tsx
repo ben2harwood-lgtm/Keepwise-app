@@ -4,7 +4,7 @@ import { NextRequest } from "next/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { middleware } from "../middleware";
 import { isLaunchPath } from "../lib/launch";
-import { FREE_SITE_PATHS, isFreeSitePath } from "../lib/release";
+import { FREE_SITE_PATHS, FREE_SITE_PREFIXES, isFreeSitePath } from "../lib/release";
 import { brand } from "../lib/brand";
 import { byType } from "../lib/content";
 import { getPlatformCatalogue } from "../lib/catalogue";
@@ -105,6 +105,32 @@ describe("child-facing and closed pages", () => {
     const links = playbookLinks();
     expect(links).toHaveLength(25);
     expect(new Set(links).size).toBe(10);
+
+    vi.stubEnv("LAUNCH_ALL", "");
+    for (const release of ["r0", "r1"]) {
+      vi.stubEnv("KEEPWISE_RELEASE", release);
+      expect(playbookLinks(), release).toEqual([]);
+      for (const href of new Set(links)) expect(status(href), href).toBe(404);
+    }
+  });
+
+  it("does not direct members to read a playbook when only its topic is shown", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    for (const { slug, body } of byType("platform")) {
+      if (!body.includes("/library/playbooks/")) continue;
+      const page = parsePage(renderToStaticMarkup(<Mdx source={body} />));
+      const topics = page.querySelectorAll("h2").find((heading: { text: string }) => heading.text === "Related topics");
+      const list = topics?.nextElementSibling;
+      expect(list?.tagName, slug).toBe("UL");
+      vi.stubEnv("LAUNCH_ALL", "1");
+      const linked = parsePage(renderToStaticMarkup(<Mdx source={body} />));
+      vi.stubEnv("LAUNCH_ALL", "");
+      const playbooks = linked.querySelectorAll('a[href^="/library/playbooks/"]');
+      expect(playbooks.length, slug).toBeGreaterThan(0);
+      for (const link of playbooks) {
+        expect(list?.text, slug).toContain(link.text);
+      }
+    }
   });
 
   it("keeps link text, live deep links and external links, restoring held links only when served", () => {
@@ -153,6 +179,9 @@ it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", 
   expect(paths.has("/guides/first-iphone")).toBe(true);
   if (release === "r0") {
     for (const path of [...FREE_SITE_PATHS, ...sitemapPaths(false)]) expect(paths.has(path), path).toBe(true);
+    for (const prefix of FREE_SITE_PREFIXES) {
+      expect([...paths].some(path => path.startsWith(prefix + "/")), `No pages audited under ${prefix}/`).toBe(true);
+    }
   }
   // The member dashboard also serves two agreement screens selected by query.
   const screens = [...paths];

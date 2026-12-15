@@ -8,7 +8,7 @@ import styles from "../../components/free-tools/FreeTools.module.css";
 export const metadata: Metadata = {
   title: "The first hour after a scam",
   description:
-    "Been scammed, or think you might have been? Calm steps in order: call your bank or 159, secure your accounts, keep evidence, report it, and what rules may apply. Free, no account.",
+    "Been scammed, or think you might have been? How to call your bank or 159, secure your accounts, write down what happened and report it. Free, no account.",
 };
 
 /**
@@ -24,11 +24,13 @@ const STEPS = [
   { id: "stop", title: "Stop all contact" },
   { id: "bank", title: "Call your bank" },
   { id: "secure", title: "Secure your accounts" },
-  { id: "evidence", title: "Keep the evidence" },
+  { id: "evidence", title: "Write down what happened" },
   { id: "report", title: "Report it" },
   { id: "rules", title: "What rules may apply" },
   { id: "family", title: "Tell your family" },
 ] as const;
+
+const IMAGE_WARNING = "Never screenshot, save or forward a nude or sexual image of anyone under 18, even as evidence.";
 
 function Step({ n, id, title, children }: { n: number; id: string; title: string; children: React.ReactNode }) {
   return (
@@ -72,6 +74,9 @@ export default function FirstHourPage() {
           <div className="narrow">
             <p className={`${styles.kicker} ${styles.screenOnly}`}>Free · no account · nothing to buy</p>
             <h1 className={styles.title}>The first hour after a scam</h1>
+            <p className={`${styles.lede} ${styles.screenOnly}`}>
+              <Link href="/guides/hacked-account-or-lost-phone" prefetch={false}>Lost phone or hacked account? Start here.</Link>
+            </p>
             <p className={`${styles.lede} ${styles.screenOnly}`}>
               Take a breath. You are far from alone, and it is not your fault: in 2025, people and businesses in the UK lost £576.4 million to scams that tricked them into sending money. Work through these steps in order. Most take a few minutes.
             </p>
@@ -122,15 +127,15 @@ export default function FirstHourPage() {
             </ul>
           </Step>
 
-          <Step n={4} id="evidence" title="Keep the evidence">
+          <Step n={4} id="evidence" title={STEPS[3].title}>
             <div className={styles.callout}>
               <p>
-                <strong>One exception.</strong> Never screenshot, save or forward a nude or sexual image of anyone under 18, even as evidence. Go to the <Link href="/emergency">emergency signpost</Link> instead.
+                <strong>{IMAGE_WARNING}</strong> Go to the <Link href="/emergency">emergency signpost</Link> instead.
               </p>
             </div>
             <p className={styles.doFirst}>Don&apos;t delete other evidence yet. Write down what happened while it&apos;s fresh.</p>
             <ul>
-              <li>Screenshot the messages, the profile and any website address only if the image is not visible.</li>
+              <li><strong>Only if no image is visible:</strong> Screenshot the messages, the profile and any website address.</li>
               <li>Note the number that called you, the time, and the account details you paid.</li>
               <li>Keep emails, receipts and bank statements together.</li>
             </ul>
@@ -145,6 +150,7 @@ export default function FirstHourPage() {
               <li>
                 <strong>Scotland:</strong> call Police Scotland on <span className={styles.number}>101</span>.
               </li>
+              <li><strong>{IMAGE_WARNING}</strong> Only forward messages that contain text alone.</li>
               <li>Forward a scam text to <span className={styles.number}>7726</span>. It&apos;s free.</li>
               <li>Forward a scam email to <a href="mailto:report@phishing.gov.uk">report@phishing.gov.uk</a>.</li>
               <li>If it started on a website, app or social media, report the account there too.</li>
@@ -197,7 +203,7 @@ export default function FirstHourPage() {
               </p>
               <h3 className={styles.legend}>A phone is lost or stolen</h3>
               <p>
-                From another device, use Apple&apos;s Find My or Google&apos;s Find Hub to lock or erase it. Call your mobile network to block the SIM. If it was stolen, report it to the police on <span className={styles.number}>101</span>. Then change your email and banking passwords.
+                From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost. Call your mobile network to block the SIM even if you couldn&apos;t lock the phone. If it was stolen, report it to the police on <span className={styles.number}>101</span>. Then change your email and banking passwords.
               </p>
               <h3 className={styles.legend}>A private or intimate image has been shared</h3>
               <p>
