@@ -1079,6 +1079,30 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "Payments captured during immediate cancellation are no longer refunded to the original card."
+    },
+    {
+      "id": "CLM-170",
+      "wording": "Three-minute sample",
+      "sources": ["components/course/sample.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper"],
+      "kind": "access",
+      "evidence": "Learning Review register item 26. The sample has two short messages, one contact choice and a private discussion prompt. Three minutes is a design target awaiting a timed walk.",
+      "scope": "Optional Session 1 sample on screen and paper. No time limit or claim about completion.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The activity changes or timing checks do not support the estimate."
+    },
+    {
+      "id": "CLM-171",
+      "wording": "Fictional practice. No call or message is sent.",
+      "sources": ["components/course/sample.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
+      "kind": "boundary",
+      "evidence": "SessionPlayer uses button selections and in-memory feedback. PaperSession prints fictional choices. Tests in tests/course/front-door.test.tsx and tests/course/practice.test.ts.",
+      "scope": "Practice choices in the family course, excluding separate help links and actions outside the exercise.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "Any practice choice can contact someone or hand off to a calling or messaging app."
     }
   ]
 }
