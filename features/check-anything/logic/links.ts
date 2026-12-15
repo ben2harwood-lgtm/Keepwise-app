@@ -181,6 +181,16 @@ export function findLinks(text: string): { start: number; end: number; text: str
         continue;
       }
     }
+    // "https://paypal.com(foo)@evil.example": brackets and quotes are valid in user-info, so a "(" or "'" that ends the
+    // match inside the authority hides where the address really goes. Read the whole authority (Codex review, e89682c).
+    if (explicit && /^[()'"]/.test(text.slice(start + value.length, start + value.length + 1))) {
+      const run = /^[^\s<>]+/u.exec(text.slice(start))?.[0] ?? value;
+      const authority = run.replace(/^https?:\/\//i, "").split(/[/?#]/)[0];
+      if (authority.includes("@") && run.length > value.length) {
+        value = run;
+        LINK.lastIndex = start + value.length;
+      }
+    }
     // "paypal.com%2eevil.example" or "paypal.com\u200b.evil.example": an escape or invisible character right
     // after the matched host would end the match at the official-looking part. Read the whole run instead.
     if (!explicit && (HOST_BREAKER.test(text[start + value.length] ?? "") || HOST_JOINER.test(text.slice(start + value.length, start + value.length + 2))
