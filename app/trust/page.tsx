@@ -5,7 +5,7 @@ import { TrustShell } from "../../components/trust/TrustShell";
 import { claims } from "../../content/claims/register.json";
 import { validDay } from "../../contracts/primitives";
 import { FRESHNESS_DAYS } from "../../lib/trust/freshness";
-import { salesShown } from "../../lib/release";
+import { salesShown, servedPath } from "../../lib/release";
 import { legal } from "../../lib/legal";
 import styles from "../../components/trust/Trust.module.css";
 
@@ -153,7 +153,9 @@ export default function TrustPage() {
                 {approved("CLM-009", INDEPENDENCE) && ` ${INDEPENDENCE}`}
               </p>
               <p>
-                See {salesShown() && <><Link href="/pricing">what membership costs</Link> and </>}<Link href="/privacy">how we handle your data</Link>.
+                See {salesShown() && servedPath("/pricing") && (
+                  <span data-kw-buy><Link href="/pricing">what membership costs</Link> and </span>
+                )}<Link href="/privacy">how we handle your data</Link>.
               </p>
             </div>
           </section>

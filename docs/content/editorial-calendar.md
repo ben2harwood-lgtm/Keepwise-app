@@ -9,7 +9,15 @@ node scripts/content/stale-report.mjs
 node scripts/content/stale-report.mjs 2026-12-13
 ```
 
-Each row gives the content type and slug, kind, `updatedAt`, window, next due date, status and annual check count. Public and member articles can share a slug. Check both versions separately.
+## Editorial capacity and currency
+
+Use the **Exposed articles** total to plan work for the ordinary release lists. It counts a platform article once even when its summary appears on a public app page and its body is in the member library. Check both copies. A separate free guide with the same slug has its own row. The group totals and final annual figure also include off-list articles. These are route checks against the checkout, with no deployment or access check.
+
+**Team 8 Content** owns the review queue. Assign a named editor before relying on capacity. Include first reviews for every `UNKNOWN` item and time for corrections in addition to the annual projection. Ben still needs to confirm staffing and cover. If the team cannot cover an item, flag it to Ben for a scope decision before further exposure.
+
+**Evidence** counts source links with valid consultation dates on or before the chosen day. Attributions alone give no consultation date. A missing, invalid or future article date leaves the schedule unknown. Neither a consultation nor an edit proves that someone checked every step. The report flags open rechecks and failed fetches from the current watcher files, even on upcoming rows. A quiet or absent watcher run provides no assurance.
+
+**Withdrawal** follows the [Team 10 corrections process](../trust/CORRECTIONS.md). Investigate overdue items, evidence gaps, watcher flags and reader reports. If advice is unsupported and there is no sourced correction, withdraw the affected step or article through a reviewed change, including any public summary. The row highlights what to look for by guide kind. Log published corrections and withdrawals with Team 10. The report changes no pages or release settings.
 
 ## Work to schedule on 13 December 2026
 
@@ -19,11 +27,11 @@ Each row gives the content type and slug, kind, `updatedAt`, window, next due da
 | Overdue since September | Member setup and scam articles | 11 |
 | By 17 December | Family articles dated 20 June | 13 |
 | By 18 December | Family articles dated 21 June | 7 |
-| 9–10 February 2027 | First public reviews, starting with `ai-companions` and `nudify-apps` | 5 |
+| 9–10 February 2027 | First free guide reviews, starting with `ai-companions` and `nudify-apps` | 5 |
 | 7–13 March 2027 | Public setup and scam guides plus December platform updates | 35 |
 | 1–11 June 2027 | Family guides and member articles updated in December | 12 |
 
-These are the next deadlines for the 37 public guides and 51 member MDX articles. All 16 overdue items are in the member library. Rerun the report after each round to pick up repeat checks.
+These are the next deadlines for the 37 public guides and 51 member MDX articles. Of the 16 overdue member articles, ten also supply public app summaries. Rerun the report after each round to pick up repeat checks.
 
 **Annual workload** for 13 December 2026 through 12 December 2027 is 337 checks, split between 146 public and 191 member checks. The projection counts one catch-up today per overdue article, then repeats at the full window. Other checks start on the due date. It counts no missed cycles retrospectively.
 
