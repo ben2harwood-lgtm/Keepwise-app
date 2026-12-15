@@ -174,7 +174,10 @@ export function SessionPlayer({
             <a href="/emergency">see what to do now</a>.
           </p>
           <p>
-            Prefer paper? <a href={paperHref}>Print the whole session</a>.
+            <strong>Read together</strong> on screen. <strong>Listen</strong> {canSpeak
+              ? "by choosing Read aloud on each step to hear this device read it"
+              : "as you take turns, or ask someone to read to you"}.
+            {" "}<a href={paperHref}>Print the {routes.length === 1 ? "practice round" : "session"} on paper</a>.
           </p>
         </div>
       </section>
