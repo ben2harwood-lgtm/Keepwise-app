@@ -7,6 +7,15 @@ lock table billing_subscriptions, billing_intents, billing_payments in share mod
 do $$
 declare paid_subscriptions bigint; paid_intents bigint;
 begin
+  -- A bound checkout can still be waiting for its first invoice.paid.
+  if exists (select 1 from billing_subscriptions where plan = 'founding') then
+    raise exception 'Cannot migrate founding subscriptions';
+  end if;
+  -- Intents have no plan yet. Treat every system intent at the old founding price as a possible match.
+  if exists (select 1 from billing_intents where tier = 'system' and amount_pence = 7900) then
+    raise exception 'Cannot migrate possible founding checkout intents';
+  end if;
+
   select count(*) filter (where exists (select 1 from billing_payments p where p.subscription_id = s.id)),
          count(i.paid_at)
     into paid_subscriptions, paid_intents

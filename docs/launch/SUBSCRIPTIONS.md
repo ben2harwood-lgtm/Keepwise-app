@@ -164,6 +164,7 @@ The runner writes private JSON under `.local-stack/hosted-rehearsal/` and prints
 
 ### Before `SUBSCRIPTION_BILLING_READY` can be switched on (live sales)
 
+- [ ] Before applying `kws_family_plans.sql`, confirm there are no `founding` subscriptions or founding checkout intents, paid or unpaid. This includes bound checkouts awaiting their first `invoice.paid`. Intents have no plan column yet, so any £79 `system` intent also stops the migration, even without a subscription.
 - [ ] Before applying `kws_family_plans.sql`, delete any paid `standard-month` or `standard-year` sandbox subscriptions and their linked intents. Recreate test data on the new plans if needed before launch. The migration stops and reports counts for `billing_subscriptions` and `billing_intents` if either still shows a payment.
 
 Code (Team 2):

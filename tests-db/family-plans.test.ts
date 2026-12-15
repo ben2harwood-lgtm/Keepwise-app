@@ -26,16 +26,31 @@ beforeEach(async () => {
 });
 afterEach(async () => { await stack?.stop(); });
 
-async function checkout(plan: "standard-month" | "standard-year") {
-  await stack.sql(`with adult as (
+async function checkoutIntent(amount: number) {
+  const result = await stack.sql(`with adult as (
       insert into users(email, auth_subject) values ('old@example.test', gen_random_uuid()) returning *
-    ), intent as (
-      insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id)
-      select id, auth_subject, 'system', 'price_old', $1, '2025-01-01', '2026-01-01', 'cs_test_old' from adult returning id
     )
-    select kws_bind_subscription(id, 'sub_old', $2, '2025-01-01', $3, now()) from intent`,
-    [plan === "standard-month" ? 999 : 9900, plan, plan === "standard-month" ? "2025-02-01" : "2026-01-01"]);
+    insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id)
+    select id, auth_subject, 'system', 'price_old', $1, '2025-01-01', '2026-01-01', 'cs_test_old' from adult returning id`, [amount]);
+  return result.rows[0].id;
 }
+
+async function checkout(plan: "founding" | "standard-month" | "standard-year") {
+  const intent = await checkoutIntent({ founding: 7900, "standard-month": 999, "standard-year": 9900 }[plan]);
+  await stack.sql("select kws_bind_subscription($1, 'sub_old', $2, '2025-01-01', $3, now())",
+    [intent, plan, plan === "standard-month" ? "2025-02-01" : "2026-01-01"]);
+}
+
+it("refuses a bound founding checkout still awaiting its first invoice.paid", async () => {
+  await checkout("founding");
+  await expect(stack.sql(sql)).rejects.toThrow("Cannot migrate founding subscriptions");
+});
+
+it.each(["unpaid", "paid"])("refuses %s founding intents without a subscription", async (state) => {
+  await checkoutIntent(7900);
+  if (state === "paid") await stack.sql("update billing_intents set paid_at = period_start, payment_id = 'pi_old'");
+  await expect(stack.sql(sql)).rejects.toThrow("Cannot migrate possible founding checkout intents");
+});
 
 it("refuses a paid monthly checkout with the old year-long intent period", async () => {
   await checkout("standard-month");
