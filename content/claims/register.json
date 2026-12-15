@@ -1131,7 +1131,9 @@
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Annual Family payment divided by twelve. The annual payment is shown in full.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
@@ -1143,7 +1145,9 @@
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Twelve monthly Family payments less one annual payment. No trial or deferred payment.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
@@ -1155,7 +1159,9 @@
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "All three membership plans. See the full deadlines in the terms.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
@@ -1167,7 +1173,9 @@
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Plus only. Requires the prepaid year and refund lock checks before enabling Plus.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
@@ -1179,7 +1187,9 @@
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Plus only. Requires the family handover generator to pass review.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
@@ -1191,7 +1201,9 @@
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Plus only. Requires the school kit to pass review.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
@@ -1203,7 +1215,9 @@
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Annual Family start request, before both versions of the cancellation wording.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
@@ -1215,7 +1229,9 @@
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Monthly Family start request, before both versions of the cancellation wording.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
@@ -1227,7 +1243,9 @@
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Annual Family Plus start request, before both versions of the cancellation wording.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
@@ -1239,7 +1257,9 @@
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "The free first-phone questions and plan at /start and /plan.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
@@ -1251,7 +1271,9 @@
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Free first-phone plan and paid membership start date.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "The plan, feature, price, payment terms or checkout wording changes."
     },
     {
