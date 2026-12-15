@@ -195,7 +195,7 @@ export function findLinks(text: string): { start: number; end: number; text: str
     // begins with ".label" or "@host" continues the address. A plain line break before ordinary words still ends the link.
     for (;;) {
       const rest = text.slice(start + value.length);
-      const breaks = /^[\t\r\n]+(?=\.[\p{L}\p{N}]|@[\p{L}\p{N}])/u.exec(rest)?.[0];
+      const breaks = /^[\t\r\n]+(?=\.[\p{L}\p{N}]|@[\p{L}\p{N}]|:[^\s<>"'()/?#@]*@)/u.exec(rest)?.[0];
       const seg = breaks ? /^[^\s<>"'()]+/u.exec(rest.slice(breaks.length))?.[0] : undefined;
       if (!breaks || !seg) break;
       value += breaks + seg;
