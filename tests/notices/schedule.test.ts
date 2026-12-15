@@ -4,9 +4,9 @@ import { describe, expect, it, vi } from "vitest";
 import { configureTestSales } from "../setup/legal-sales";
 import EmailsPage from "../../app/library/emails/page";
 import { renewalSummary } from "../../lib/billing/fulfilment";
-import { foundingFirstRenewal, ukDate } from "../../lib/billing/subscription";
+import { firstRenewal, ukDate } from "../../lib/billing/subscription";
 import { addDays } from "../../lib/billing/uk-days.mjs";
-import { checkoutConfig, foundingKeyInfo, RENEWAL_REMINDER_LINE } from "../../lib/checkout";
+import { checkoutConfig, keyInfo, RENEWAL_REMINDER_LINE } from "../../lib/checkout";
 import { offer } from "../../lib/offer";
 import { confirmationFor, DEFAULT_WINDOWS } from "../../lib/notices/job";
 import { ukDay } from "../../lib/notices/templates";
@@ -50,12 +50,12 @@ describe("one yearly renewal schedule", () => {
     ["2027-01-08", "8 January 2028"],
   ])("shows the actual first renewal for a %s payment in checkout, terms and both mail formats", (start, expected) => {
     const paid = new Date(`${start}T15:30:00Z`);
-    const renews = foundingFirstRenewal(paid);
-    const info = foundingKeyInfo(paid);
+    const renews = firstRenewal(paid);
+    const info = keyInfo(paid);
     expect(info).toContain(RENEWAL_REMINDER_LINE);
     expect(info.join(" ")).toContain(`First renewal: ${expected} if you pay before midnight`);
     expect(terms).toContain(expected);
-    const mail = confirmationFor("https://keepwise.example", { plan: "founding", amount_pence: 7900,
+    const mail = confirmationFor("https://keepwise.example", { plan: "family-year", amount_pence: 9900,
       contract_made: paid.toISOString(), dispatched_at: null, cancel_info_at: null, info_duty_met: null,
       paid_at: paid.toISOString(), renews_at: renews.toISOString(), start_wording: null, start_requested_at: null }, paid);
     for (const body of [mail.text, mail.html]) {
@@ -66,7 +66,7 @@ describe("one yearly renewal schedule", () => {
 
   it.each(["2026-12-11", "2026-12-18", "2027-01-08"])("checks both runbook reminder dates for %s against the billing calendar", start => {
     const paid = new Date(`${start}T12:00:00Z`);
-    const renewal = foundingFirstRenewal(paid);
+    const renewal = firstRenewal(paid);
     const before = (days: number) => ukDay(new Date(`${addDays(ukDate(renewal), -days)}T12:00:00Z`));
     expect(runbook).toContain(`| ${ukDay(paid)} | ${ukDay(renewal)} | ${before(earlyDays)} | ${before(lateDays)} |`);
   });

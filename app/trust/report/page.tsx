@@ -9,7 +9,7 @@ import { getLastWatchRun, getRechecks } from "../../../lib/trust/rechecks";
 import { getEvidenceCards } from "../../../lib/trust/evidence";
 import styles from "../../../components/trust/Trust.module.css";
 
-const LEDE = "Once a year, everything we corrected, what we tested and what outsiders have checked. This first edition covers the time before founding memberships open.";
+const LEDE = "Once a year, everything we corrected, what we tested and what outsiders have checked. This first edition covers the time before memberships open.";
 
 export const metadata: Metadata = {
   title: "Transparency report",
@@ -97,13 +97,13 @@ export default function ReportPage() {
       <section className={`kw-glass ${styles.panel}`} aria-labelledby="r-complaints">
         <h2 id="r-complaints" className={styles.h2}>Complaints</h2>
         <p className={styles.prose}>
-          Founding memberships haven&rsquo;t opened yet, so there is nothing to report. From the first year of
+          Memberships haven&rsquo;t opened yet, so there is nothing to report. From the first year of
           memberships we will report how many complaints we received, what they were about and what we changed.
         </p>
       </section>
       <p className={styles.note}>
         Figures worked out on <time dateTime={today}>{checkedLabel(today)}</time>. Next full edition one year after
-        founding memberships open.
+        memberships open.
       </p>
     </TrustShell>
   );

@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { ukBankHolidays, cancelDeadlines, cancelEnds, coolingOffEnds, workingDayFrom, commercialRefundEnds, endOfUkDay, foundingAccessStart, foundingFirstRenewal, foundingFirstRenewalDay, refundRight, ukDate } from "../lib/billing/subscription";
+import { ukBankHolidays, cancelDeadlines, cancelEnds, coolingOffEnds, workingDayFrom, commercialRefundEnds, endOfUkDay, firstRenewal, refundRight, ukDate } from "../lib/billing/subscription";
 
 const at = (iso: string) => new Date(iso);
 
-describe("founding first year (Ben, 11 Dec: charge on the day access starts)", () => {
+const firstRenewalDay = (date: Date) => new Date(Date.parse(ukDate(date)) + 365 * 86_400_000).toISOString().slice(0, 10);
+
+describe("annual membership (Ben, 11 Dec: charge on the day access starts)", () => {
   it("opens at payment and runs 365 days, for December buyers too", () => {
-    expect(foundingAccessStart(at("2026-12-18T10:00:00Z")).toISOString()).toBe("2026-12-18T10:00:00.000Z");
-    expect(foundingFirstRenewal(at("2026-12-18T10:00:00Z")).toISOString()).toBe("2027-12-18T10:00:00.000Z");
+    expect(firstRenewal(at("2027-01-31T10:00:00Z"), "month").toISOString()).toBe("2027-02-28T10:00:00.000Z");
+    expect(firstRenewal(at("2026-12-18T10:00:00Z")).toISOString()).toBe("2027-12-18T10:00:00.000Z");
   });
   it("a December payment's 14-day refund window covers days of open access", () => {
     const paid = at("2026-12-18T10:00:00Z");
@@ -15,26 +17,26 @@ describe("founding first year (Ben, 11 Dec: charge on the day access starts)", (
     // to the end of Tue 5 Jan.
     expect(refundRight({ paidAt: paid, renewal: false, refunded: false, cancelInfoAt: paid }, at("2027-01-05T23:59:00Z"))).toBe("commercial");
     expect(refundRight({ paidAt: paid, renewal: false, refunded: false, cancelInfoAt: paid }, at("2027-01-06T00:00:00Z"))).toBeNull();
-    expect(foundingAccessStart(paid).getTime()).toBeLessThanOrEqual(paid.getTime());
+    expect(firstRenewal(paid)).toEqual(at("2027-12-18T10:00:00Z"));
   });
   it("runs from the payment for later buyers, 365 UK days on, at the same UK clock time", () => {
-    expect(foundingFirstRenewal(at("2027-03-01T09:30:00Z")).toISOString()).toBe("2028-02-29T09:30:00.000Z");
+    expect(firstRenewal(at("2027-03-01T09:30:00Z")).toISOString()).toBe("2028-02-29T09:30:00.000Z");
     // Summer: 10:00 BST stays 10:00 BST.
-    expect(foundingFirstRenewal(at("2027-07-01T09:00:00Z")).toISOString()).toBe("2028-06-30T09:00:00.000Z");
+    expect(firstRenewal(at("2027-07-01T09:00:00Z")).toISOString()).toBe("2028-06-30T09:00:00.000Z");
   });
   it("gives the date checkout showed that UK day, whatever time the buyer pays (Astra, PR 78)", () => {
     // Checkout opened 09:00 GMT on 27 March 2027 shows 26 March 2028; paying at 23:30 GMT that day must match,
     // although 365 x 24 hours later is already 27 March in BST.
-    expect(foundingFirstRenewalDay(at("2027-03-27T09:00:00Z"))).toBe("2028-03-26");
+    expect(firstRenewalDay(at("2027-03-27T09:00:00Z"))).toBe("2028-03-26");
     for (const paid of ["2027-03-27T00:00:00Z", "2027-03-27T09:00:00Z", "2027-03-27T23:30:00Z"]) {
-      expect(ukDate(foundingFirstRenewal(at(paid)))).toBe("2028-03-26");
+      expect(ukDate(firstRenewal(at(paid)))).toBe("2028-03-26");
     }
     // A 25-hour day (clocks back, 31 Oct 2027): paying at 23:30 GMT still renews on the shown day.
-    expect(ukDate(foundingFirstRenewal(at("2027-10-31T23:30:00Z")))).toBe(foundingFirstRenewalDay(at("2027-10-31T23:30:00Z")));
+    expect(ukDate(firstRenewal(at("2027-10-31T23:30:00Z")))).toBe(firstRenewalDay(at("2027-10-31T23:30:00Z")));
     // Every hour of a year: the renewal falls on the day shown, never earlier than 364 days on.
     for (let t = Date.parse("2027-01-01T00:00:00Z"); t < Date.parse("2028-01-01T00:00:00Z"); t += 3_600_000) {
-      const renewal = foundingFirstRenewal(new Date(t));
-      expect(ukDate(renewal)).toBe(foundingFirstRenewalDay(new Date(t)));
+      const renewal = firstRenewal(new Date(t));
+      expect(ukDate(renewal)).toBe(firstRenewalDay(new Date(t)));
       expect(renewal.getTime() - t).toBeGreaterThan(364 * 86_400_000);
     }
   });
@@ -112,11 +114,11 @@ describe("the period to cancel runs on when the cancellation details are late (C
 });
 
 describe("checkout's renewal date is the date charged", () => {
-  it("is the same calculation (foundingFirstRenewalDay reads foundingFirstRenewal)", () => {
+  it("is the same calculation (firstRenewalDay reads firstRenewal)", () => {
     for (const paid of ["2027-03-27T23:59:00Z", "2027-03-28T00:05:00Z", "2026-12-11T10:00:00Z"]) {
-      expect(foundingFirstRenewalDay(at(paid))).toBe(ukDate(foundingFirstRenewal(at(paid))));
+      expect(firstRenewalDay(at(paid))).toBe(ukDate(firstRenewal(at(paid))));
     }
-    expect(foundingFirstRenewalDay(at("2026-12-11T10:00:00Z"))).toBe("2027-12-11");
+    expect(firstRenewalDay(at("2026-12-11T10:00:00Z"))).toBe("2027-12-11");
   });
 });
 
@@ -241,10 +243,10 @@ describe("the original contract, liability, capture, compliant dispatch and deli
     expect(cancelDeadlines({ ...late, dispatchedAt: null, infoDutyMet: false }).statutory).toEqual(endOfUkDay("2028-01-18"));
   });
   it("takes annual liability before collection, without creating a statutory renewal for December or ordinary monthly contracts", () => {
-    const renewal = { ...first, renewal: true, plan: "founding" as const, renewedAt: day("2028-01-05"),
+    const renewal = { ...first, renewal: true, plan: "family-year" as const, renewedAt: day("2028-01-05"),
       paidAt: day("2028-01-25"), dispatchedAt: day("2028-01-05"), cancelInfoAt: day("2028-01-06") };
     expect(cancelDeadlines(renewal)).toMatchObject({ statutory: endOfUkDay("2028-01-19"), promised: endOfUkDay("2028-02-08") });
-    for (const period of [{ ...renewal, contractMade: day("2026-12-31") }, { ...renewal, plan: "standard-month" as const }]) {
+    for (const period of [{ ...renewal, contractMade: day("2026-12-31") }, { ...renewal, plan: "family-month" as const }]) {
       expect(cancelDeadlines(period)).toMatchObject({ statutory: null, promised: endOfUkDay("2028-02-08") });
     }
   });

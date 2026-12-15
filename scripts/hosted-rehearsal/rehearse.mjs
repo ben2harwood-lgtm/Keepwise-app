@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { createInterface } from "node:readline/promises";
 import { Writable } from "node:stream";
-import { foundingFirstRenewal } from "../../lib/billing/subscription.ts";
+import { firstRenewal, isRunningSubscriptionStatus } from "../../lib/billing/subscription.ts";
 import { gbpPence, offer } from "../../lib/pricing.ts";
 import { STRIPE_API_VERSION } from "../../lib/billing/stripe-api-version.mjs";
 import { rehearsalSettings, isClosedCheckoutPage, isRehearsalSignIn, isTestCheckoutPage, isTestStripeCheckout } from "./settings.mjs";
@@ -66,11 +66,11 @@ async function stripeSubscription(id, key) {
 }
 
 async function sessionPayment(session, key) {
-  // Moving trial_end creates a later £0 invoice. Refund only the checkout's own paid first invoice.
+  // Refund only the checkout's own paid first invoice.
   requireTest(session.payment_intent === null && typeof session.invoice === "string" && /^in_[A-Za-z0-9]+$/.test(session.invoice),
     "Stripe did not name the checkout's first invoice");
   const sub = await stripeSubscription(session.subscription, key);
-  check(["active", "trialing"].includes(sub.status) && sub.ended_at === null, "Stripe membership is not running");
+  check(isRunningSubscriptionStatus(sub.status) && sub.ended_at === null, "Stripe membership is not running");
   const payments = await stripe(`invoice_payments?invoice=${session.invoice}&limit=2`, key);
   const paid = payments.data?.filter(p => p.status === "paid");
   requireTest(payments.object === "list" && payments.has_more === false && paid?.length === 1 &&
@@ -158,12 +158,12 @@ async function checkAccount(page, request, settings, paid, refunded) {
     row = await ledgerPayment(settings, paid.invoice);
     const sub = row.billing_subscriptions;
     return row.refunded === refunded && (refunded ? sub.status === "canceled" && !!sub.ended_at :
-      ["active", "trialing"].includes(sub.status) && sub.ended_at === null);
+      isRunningSubscriptionStatus(sub.status) && sub.ended_at === null);
   }, "billing_payments and subscription did not settle");
   const bound = row.billing_subscriptions;
   check(bound.intent_id === paid.client_reference_id && bound.provider_subscription === paid.subscription &&
     row.payment_id === paid.payment_intent && row.amount_pence === paid.amount_total && row.currency === offer.currency &&
-    row.renewal === false && Date.parse(row.period_end) === foundingFirstRenewal(new Date(row.paid_at)).getTime() &&
+    row.renewal === false && Date.parse(row.period_end) === firstRenewal(new Date(row.paid_at)).getTime() &&
     (refunded ? Number.isFinite(Date.parse(row.refunded_at)) : row.refunded_at === null), "ledger disagrees with checkout");
 
   const { purchases, subscriptions, payments, refunds } = await accountExport(request, settings);
@@ -196,7 +196,7 @@ async function checkReceipt(page, settings, paid, row, status) {
     await page.getByRole("heading", { name: "Purchase receipt", exact: true }).isVisible() &&
     await page.getByText(`Account: ${settings.email.toLowerCase()}`, { exact: true }).isVisible() &&
     await page.getByText(`Reference: ${paid.client_reference_id}`, { exact: true }).isVisible() &&
-    await page.getByText(`Household membership · ${gbpPence(paid.amount_total)} GBP`, { exact: true }).isVisible() &&
+    await page.getByText(`KeepWise Family · ${gbpPence(paid.amount_total)} GBP`, { exact: true }).isVisible() &&
     await page.getByText(`Paid: ${ukDay(row.paid_at)} · Paid until: ${ukDay(row.period_end)}`).isVisible() &&
     await page.getByText(`Status: ${status}`, { exact: true }).isVisible(),
   `the matching account receipt did not show ${status.toLowerCase()}`);
@@ -260,18 +260,18 @@ async function bindClock(page, settings, subscription, start) {
 
 async function clockJourney(page, request, settings, cohort) {
   const start = new Date(starts[cohort]);
-  const due = foundingFirstRenewal(start).getTime() / 1000;
+  const due = firstRenewal(start).getTime() / 1000;
   const initial = await accountExport(request, settings);
   const first = initial.payments[0], sub = initial.subscriptions[0];
   requireTest(initial.subscriptions.length === 1 && initial.payments.length === 1 && !initial.refunds.length &&
-    first.subscription_id === sub.id && sub.plan === "founding" && first.renewal === false && first.refunded === false &&
+    first.subscription_id === sub.id && sub.plan === "family-year" && first.renewal === false && first.refunded === false &&
     first.amount_pence === offer.systemPence && Date.parse(first.paid_at) === start.getTime() && Date.parse(first.period_end) === due * 1000,
-  "use the matching fresh founding test-clock account");
+  "use the matching fresh annual Family test-clock account");
   const row = await ledgerPayment(settings, first.invoice_id);
   const id = row.billing_subscriptions.provider_subscription;
   const provider = await stripeSubscription(id, settings.key);
   requireTest(row.subscription_id === sub.id && row.payment_id === first.payment_id && row.billing_subscriptions.intent_id === sub.intent_id &&
-    ["active", "trialing"].includes(provider.status) && provider.cancel_at_period_end === false &&
+    isRunningSubscriptionStatus(provider.status) && provider.cancel_at_period_end === false &&
     provider.items?.data?.[0]?.current_period_end === due, "membership does not match the test-clock ledger");
   const advance = await bindClock(page, settings, provider, start.getTime() / 1000);
   const action = (action, result) => membershipAction(request, settings.appUrl, { action }, result);
@@ -332,7 +332,7 @@ async function clockJourney(page, request, settings, cohort) {
     const renewal = account.payments.find(p => p.renewal);
     const end = Date.parse("2028-12-31T23:59:00Z") / 1000;
     check(renewal?.subscription_id === sub.id && renewal.invoice_id !== first.invoice_id && renewal.payment_id !== first.payment_id &&
-      renewal.amount_pence === offer.foundingRenewalPence && renewal.refunded === false && Date.parse(renewal.period_end) === end * 1000,
+      renewal.amount_pence === offer.systemPence && renewal.refunded === false && Date.parse(renewal.period_end) === end * 1000,
     "expected exactly one paid renewal covering leap day");
     await advance(Date.parse("2028-02-29T12:00:00Z") / 1000);
     await access(true);
@@ -441,9 +441,9 @@ async function run(settings, authOnly, cohort, steps) {
     // No form input until all four test-mode checks, including this fresh lookup, pass.
     const open = await stripeSession(sessionId, settings.key);
     requireTest(open.status === "open", "Stripe session is not open");
-    // A founding subscription: Stripe's own page must show the renewal summary before anything is paid.
+    // An annual Family subscription: Stripe's own page must show the renewal summary before anything is paid.
     requireTest(open.amount_total === offer.systemPence && open.currency === "gbp", "unexpected checkout price");
-    check((await page.locator("body").innerText()).includes(`It renews automatically at ${gbpPence(offer.foundingRenewalPence)} a year, 365 days after the day you pay`),
+    check((await page.locator("body").innerText()).includes(`It renews automatically at ${gbpPence(offer.systemPence)} a year, 365 days after the day you pay`),
       "Stripe's page did not show the renewal summary");
     const form = await stripePaymentForm(page);
     requireTest(isTestStripeCheckout(page.url()) === sessionId, "the Stripe test session changed before card entry");
