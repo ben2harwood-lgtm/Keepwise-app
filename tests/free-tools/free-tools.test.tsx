@@ -8,7 +8,7 @@ import { middleware } from "../../middleware";
 import { isFreeSitePath } from "../../lib/release";
 import CodeWordPage from "../../app/code-word/page";
 import FamilyPactPage from "../../app/family-pact/page";
-import FirstHourPage from "../../app/first-hour/page";
+import FirstHourPage, { metadata } from "../../app/first-hour/page";
 import { suggestWord, CALLBACK_RULE } from "../../components/free-tools/CodeWordBuilder";
 import { PACT_SECTIONS, defaultsFor } from "../../components/free-tools/pact-content";
 
@@ -92,6 +92,17 @@ describe("the first hour after a scam", () => {
   const html = render().firstHour;
   const text = html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/\s+/g, " ");
 
+  it("offers lost phone help before the scam instructions", () => {
+    const intro = html.split('aria-label="Steps on this page"')[0];
+    expect(intro).toMatch(/href="\/guides\/hacked-account-or-lost-phone"[^>]*>Lost phone/i);
+  });
+
+  it("starts the lost phone panel with locking the device, without suggesting an immediate erase", () => {
+    const help = text.split("A phone is lost or stolen")[1].split("A private or intimate image")[0];
+    expect(help).toMatch(/lock.*Find My.*iPhone.*Find Hub.*Android.*block the SIM/);
+    expect(help).not.toMatch(/erase/i);
+  });
+
   it("is ungated and non-monetised, like the emergency signpost", () => {
     const src = readFileSync(join(ROOT, "app/first-hour/page.tsx"), "utf8");
     expect(src).not.toMatch(/<SiteHeader\b/);
@@ -124,5 +135,14 @@ describe("the first hour after a scam", () => {
   it("keeps the under-18 image exception next to the evidence advice", () => {
     expect(text).toMatch(/Never screenshot, save or forward a nude or sexual image of anyone under 18/);
     expect(text.indexOf("Never screenshot")).toBeLessThan(text.indexOf("Screenshot the messages"));
+  });
+  it("doesn't prompt copying in the preview, step list or heading before the warning", () => {
+    const before = text.split("Never screenshot")[0];
+    expect(`${metadata.description} ${before}`).not.toMatch(/keep (the )?evidence|screenshot|save (the )?messages/i);
+    expect(text).toMatch(/Only if no image is visible: Screenshot the messages/);
+  });
+  it("also warns people who jump straight to reporting", () => {
+    const report = html.split('id="report"')[1].split("</section>")[0];
+    expect(report).toMatch(/Never screenshot, save or forward a nude or sexual image of anyone under 18.*Forward a scam text.*Forward a scam email/s);
   });
 });
