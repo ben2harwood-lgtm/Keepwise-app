@@ -3,11 +3,28 @@ import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { Mdx } from "../Mdx";
-import { GuideLabels, ReaderAges } from "./GuideLabels";
+import { GuideDetails, checkedLabel, recordedDay } from "./GuideLabels";
 import { RecheckReminder } from "../notices/RecheckReminder";
 import { guideArea, type Guide } from "../../lib/guides";
 import { WhyWeAdvise } from "../trust/WhyWeAdvise";
 import styles from "./GuidePage.module.css";
+
+function SourceList({ heading, links }: { heading: string; links: Guide["sourceLinks"] }) {
+  if (!links.length) return null;
+  return (
+    <>
+      <h2 className={styles.h2}>{heading}</h2>
+      <ul className={styles.sourceList}>
+        {links.map((s) => (
+          <li key={s.url}>
+            <a href={s.url} rel="noopener noreferrer">{s.title}</a>
+            {recordedDay(s.consultedOn) && <> · <time dateTime={s.consultedOn}>{checkedLabel(s.consultedOn)}</time></>}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
 
 /**
  * A public guide, /guides/[slug] (Team 8). Server component, no client JavaScript. Calm product copy: the guide body,
@@ -32,11 +49,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
             </p>
             <h1 className={styles.title}>{guide.title}</h1>
             <p className={styles.lede}>{guide.summary}</p>
-            <ul className={styles.meta}>
-              <li>{guide.kind}</li>
-              <ReaderAges bands={guide.ageBands} platform={guide.platforms.length === 1 ? guide.platforms[0] : undefined} />
-            </ul>
-            <GuideLabels guide={guide} />
+            <GuideDetails guide={guide} />
           </div>
         </section>
 
@@ -46,15 +59,9 @@ export function GuidePage({ guide }: { guide: Guide }) {
           </article>
 
           {guide.sourceLinks.length > 0 && (
-            <section className={`kw-glass ${styles.sources}`} aria-labelledby="sources-title">
-              <h2 id="sources-title" className={styles.h2}>Checked against</h2>
-              <ul className={styles.sourceList}>
-                {guide.sourceLinks.map((s) => (
-                  <li key={s.url}>
-                    <a href={s.url} rel="noopener noreferrer">{s.title}</a>
-                  </li>
-                ))}
-              </ul>
+            <section id="sources-title" className={`kw-glass ${styles.sources}`} aria-label="Guide sources">
+              <SourceList heading="Checked against" links={guide.sourceLinks.filter((s) => recordedDay(s.consultedOn))} />
+              <SourceList heading="Further reading" links={guide.sourceLinks.filter((s) => !recordedDay(s.consultedOn))} />
               <p className={styles.note}>
                 Menus and services change. If what you see differs, the official page is the one to follow.
               </p>
