@@ -45,8 +45,7 @@ export default function WhatYouGetPage() {
         <section className="kw-home-section kw-home-section--tight" aria-label="The whole package, by pillar">
           <div className="container">
             {sales && showStatus() && <p className="kw-home-note kw-mk-legend">
-              <span className="kw-mk-now">Available now</span> you can use today.{" "}
-              <span className="kw-home-tag">Planned</span> is being built and is not available yet.
+              Items marked <span className="kw-home-tag">Planned</span> are being built and are not available yet.
             </p>}
             <FullOffer />
           </div>
