@@ -1,11 +1,18 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import WhatsChangedPage from "../../app/library/whats-changed/page";
+import WhatsChangingPage from "../../app/library/whats-changing/page";
 import { claims } from "../../content/claims/register.json";
 import { requireLibraryAccess } from "../../lib/guard";
 import * as guides from "../../lib/guides";
+import { allActions, buildPlan } from "../../lib/household/plan";
+import { finishCheckIn, markDone, setLater, startMap, type HouseholdMap } from "../../lib/household/state";
+import { storeHousehold } from "../../lib/household/store";
 import { shouldServe } from "../../lib/launch";
+import * as member from "../../lib/member/browser";
+import { emptyMember } from "../../lib/member/state";
 import { isFreeSitePath } from "../../lib/release";
+import * as sharing from "../../lib/sync/viewer";
 import * as corrections from "../../lib/trust/corrections";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 
@@ -31,6 +38,104 @@ afterEach(() => {
   entries.length = 0;
   vi.useRealTimers();
   vi.restoreAllMocks();
+});
+
+describe("the dashboard’s What’s changed destination", () => {
+  const yesterday = "2026-12-11";
+  const today = "2026-12-12";
+  const family = (madeOn = yesterday) => startMap({ adults: [], children: ["11-12"], older: [] }, madeOn);
+
+  async function renderDashboard(map: HouseholdMap | null, message = "") {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(`${today}T12:00:00Z`));
+    const update = vi.fn();
+    vi.spyOn(member, "useMember").mockReturnValue({
+      state: { ...emptyMember(), version: 2, slices: storeHousehold({}, map) }, ready: true, message, update,
+    });
+    const html = renderToStaticMarkup(await WhatsChangingPage());
+    expect(update).not.toHaveBeenCalled();
+    expect(html).toContain("Source consultations for your saved choices");
+    expect(html).not.toContain("local candidate");
+    expect(checkRenderedClaims("/library/whats-changing", html.replace(/<[^>]+>/g, " "), claims)).toEqual([]);
+    return html;
+  }
+
+  it("shows a dated source repair that reopens a completed task in the test household", async () => {
+    // Test log only. The fix date is from docs/content/guides-qa-2026-12.md, section 4, row 2 (ca31f38).
+    const guide = guides.getGuide("ai-and-schoolwork")!;
+    const fix: corrections.Correction = {
+      id: "COR-001", page: `/guides/${guide.slug}`, title: guide.title, action: "corrected",
+      reportedOn: today, confirmedOn: today, fixedOn: today,
+      what: "We replaced the link to the coursework briefing with the Ofqual lesson plan.",
+      why: "The briefing was removed from the GOV.UK collection.",
+    };
+    expect(guide.sourceLinks.some(source => source.url.includes("lesson-plan-ai-and-your-coursework"))).toBe(true);
+    const map = markDone(family(), "pact:p2", 1, yesterday);
+    const task = () => buildPlan(map, today).actions.find(a => a.key === "pact:p2");
+    expect(task()?.status).toBe("done");
+    entries.push(fix);
+    expect(corrections.checkCorrections(entries)).toEqual([]);
+    expect(task()).toMatchObject({ status: "updated", correction: { id: fix.id, fixedOn: today } });
+    const html = await renderDashboard(map);
+    expect(html).toContain(`href="${fix.page}">${fix.title}</a>`);
+    expect(html).toContain('<strong>Corrected</strong> on <time dateTime="2026-12-12">12 December 2026</time>');
+    expect(html).toContain(fix.what);
+    expect(html).toContain(fix.why);
+    expect(html).not.toMatch(/No reviewed change announcements|Next household task|haven’t corrected/);
+  });
+
+  it("shows the next open task after a completed one, ignoring future corrections", async () => {
+    entries.push({ ...householdCorrection, fixedOn: "2026-12-13" });
+    const html = await renderDashboard(markDone(family(), "codeword", 1, yesterday));
+    expect(html).toContain("haven’t corrected or withdrawn");
+    expect(html).toContain("Next household task");
+    expect(html).toContain('href="/library/household#this-week">Choose who you would check with</a>');
+    expect(html).not.toContain("Agree a family code word");
+    expect(html).not.toContain(householdCorrection.what);
+  });
+
+  it("shows the first deferred task with its date when nothing is open", async () => {
+    let map = family();
+    for (const action of allActions(map)) {
+      map = setLater(map, action.key, action.key === "firsthour" ? "2026-12-15" : "2026-12-19");
+    }
+    const html = await renderDashboard(map);
+    expect(html).toContain("Read the first-hour steps once");
+    expect(html).toContain('<time dateTime="2026-12-15">15 December 2026</time>');
+  });
+
+  it("dates an overdue recheck from the completion mark", async () => {
+    const map = markDone(family("2026-06-14"), "codeword", 1, "2026-06-14");
+    const html = await renderDashboard(finishCheckIn(map, yesterday));
+    expect(html).toContain('href="/library/household#this-week">Agree a family code word and the callback rule</a>');
+    expect(html).toContain('Overdue since <time dateTime="2026-12-11">11 December 2026</time>');
+  });
+
+  it("shows the quarterly check-in when all reviews are further away", async () => {
+    let map = family();
+    for (const action of allActions(map)) map = markDone(map, action.key, action.v, yesterday);
+    const html = await renderDashboard(map);
+    expect(html).toContain('href="/library/household#check-in">Family check-in</a>');
+    expect(html).toContain('<time dateTime="2027-03-12">12 March 2027</time>');
+  });
+
+  it("offers a starting point without guessing a task for a missing map", async () => {
+    const html = await renderDashboard(null);
+    expect(html).toContain('href="/library/household">Make your household map</a>');
+    expect(html).not.toContain("Next household task");
+  });
+
+  it("withholds tasks while the shared household viewer is unresolved", async () => {
+    vi.spyOn(sharing, "useSharingHere").mockReturnValue({ loaded: true, shared: true, viewer: null, unchosen: true });
+    const html = await renderDashboard(family());
+    expect(html).not.toMatch(/Next household task|Agree a family code word|Make your household map/);
+  });
+
+  it("does not show a stale task after a failed read", async () => {
+    const html = await renderDashboard(family(), "Saved choices could not be read.");
+    expect(html).toContain('href="/library/household">Open your household plan</a>');
+    expect(html).not.toMatch(/Next household task|Agree a family code word|Make your household map/);
+  });
 });
 
 describe("member guide changes", () => {

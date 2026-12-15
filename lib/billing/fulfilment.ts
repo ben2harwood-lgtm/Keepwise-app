@@ -1,8 +1,10 @@
 /** Server-only native Stripe integration. Explicit mode. Auto-renewing memberships: ./subscription-events.ts. */
 import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { checkoutPath, isCheckoutTier, checkoutOpenNow, checkoutSessionExpiry, type CheckoutTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
+import { checkoutPath, isBillingTier, checkoutOpenNow, checkoutSessionExpiry, type BillingTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "../notices/schedule";
+import { cancelDeadlines } from "./subscription";
+import { GIFT_TERMS } from "./gift";
 import { membershipAccessDays } from "../membership";
 import { isPreviewSite } from "../preview";
 import { expectedPence, gbpPence, isPlan, plans, type Plan } from "../pricing";
@@ -12,7 +14,7 @@ import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProj
 export const BILLING_KINDS = ["paid", "refunded", "failed", "abandoned", "canceled", "reactivated"] as const;
 export interface BillingEvent {
   version: 1; id: string; intentId: string; sessionId: string; paymentId: string | null;
-  tier: CheckoutTier; amountPence: number; currency: "GBP";
+  tier: BillingTier; amountPence: number; currency: "GBP";
   kind: typeof BILLING_KINDS[number]; occurredAt: string; capturedAt: string | null;
 }
 const keys = ["version", "id", "intentId", "sessionId", "paymentId", "tier", "amountPence", "currency", "kind", "occurredAt", "capturedAt"];
@@ -20,7 +22,7 @@ export function parseBillingEvent(input: unknown, now = Date.now()): BillingEven
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("invalid_event");
   const e = input as BillingEvent;
   if (Object.keys(e).length !== keys.length || Object.keys(e).some(k => !keys.includes(k)) ||
-      e.version !== 1 || !isCheckoutTier(e.tier) || !BILLING_KINDS.includes(e.kind) ||
+      e.version !== 1 || !isBillingTier(e.tier) || !BILLING_KINDS.includes(e.kind) ||
       e.currency !== "GBP" || !validAmount(e.amountPence) ||
       !/^evt_[A-Za-z0-9_]{1,120}$/.test(e.id) || !/^cs_[A-Za-z0-9_]{1,120}$/.test(e.sessionId) ||
       !(e.paymentId === null && ["failed", "abandoned"].includes(e.kind) ||
@@ -67,7 +69,15 @@ export async function readBillingBody(request: Request): Promise<string> {
   return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.concat(chunks));
 }
 export async function persistBillingEvent(db: SupabaseClient, event: BillingEvent, sourceDigest = eventHash(event)): Promise<void> {
-  const result = await db.rpc("kw005_apply_event", { e: event, digest: sourceDigest });
+  // Gift buyers acknowledge the refund terms before payment. Use the verified
+  // capture day for on-time information, never the webhook delivery date.
+  const e: BillingEvent & { giftRefundUntil?: string } = { ...event };
+  if (event.tier === "gift" && event.capturedAt) {
+    const paidAt = new Date(event.capturedAt);
+    const { promised } = cancelDeadlines({ paidAt, cancelInfoAt: paidAt });
+    e.giftRefundUntil = promised.toISOString();
+  }
+  const result = await db.rpc("kw005_apply_event", { e, digest: sourceDigest });
   if (result.error) throw new Error("billing_unavailable");
 }
 
@@ -87,10 +97,10 @@ function validAmount(amount: unknown): amount is number {
   return typeof amount === "number" && Number.isSafeInteger(amount) && amount >= 100 && amount <= 100000;
 }
 function sessionPrefix(config: StripeConfig): string { return `cs_${config.mode}`; }
-export function stripePriceId(tier: CheckoutTier, plan: Plan = "family-year"): string | null {
+export function stripePriceId(tier: BillingTier, plan: Plan = "family-year"): string | null {
   // KW-A8D: a renewal is the same membership, so with an access period set it uses the membership price
   // unless the dormant July renewal price is set.
-  const price = (tier === "system"
+  const price = (tier === "gift" ? process.env.STRIPE_PRICE_GIFT : tier === "system"
     ? plan === "plus-year" ? process.env.STRIPE_PRICE_PLUS_YEAR
       : plan === "family-month" ? process.env.STRIPE_PRICE_MONTH : process.env.STRIPE_PRICE_SYSTEM
     : process.env.STRIPE_PRICE_MEMBERSHIP || (membershipAccessDays() !== null ? process.env.STRIPE_PRICE_SYSTEM : undefined)) ?? "";
@@ -189,7 +199,7 @@ export function renewalSummary(plan: Plan = "family-year"): string {
 /** Ordinary checkout creation retries reuse the original idempotency key. */
 async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, origin: string,
   fetcher: typeof fetch): Promise<Record<string, unknown>> {
-  if (!isCheckoutTier(intent.tier) || !validAmount(intent.amountPence) || intent.currency !== "GBP") {
+  if (!isBillingTier(intent.tier) || !validAmount(intent.amountPence) || intent.currency !== "GBP") {
     throw new Error("stripe_package");
   }
   providerId(intent.priceId, "price");
@@ -211,10 +221,14 @@ async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, ori
     const body = new URLSearchParams({ mode: recurring ? "subscription" : "payment", client_reference_id: intent.id,
       "line_items[0][price]": intent.priceId, "line_items[0][quantity]": "1",
       "allowed_payment_method_types[0]": "card",
-      success_url: `${origin}/library?checkout=returned`, cancel_url: origin + checkoutPath(intent.tier, intent.plan ?? undefined),
+      success_url: `${origin}/library?checkout=returned`, cancel_url: intent.tier === "gift" ? `${origin}/gift` : origin + checkoutPath(intent.tier, intent.plan ?? undefined),
     });
     if (intent.plan) body.set("custom_text[submit][message]", renewalSummary(intent.plan));
     else body.set("payment_intent_data[capture_method]", "automatic");
+    if (intent.tier === "gift") {
+      body.set("success_url", `${origin}/gift?result=returned`);
+      body.set("custom_text[submit][message]", GIFT_TERMS);
+    }
     // A session created before the new contract rules start (UK midnight, 1 January 2027) closes at that midnight
     // (lib/checkout.ts checkoutSessionExpiry), counted from when it is actually created: a checkout made on
     // 30 December and retried on 31 December still closes at midnight (Astra round 4). Too close to midnight, none
@@ -275,7 +289,7 @@ interface BoundIntent extends CheckoutIntent { paymentId: string | null }
 async function boundIntent(db: SupabaseClient, sessionId: string): Promise<BoundIntent> {
   const result = await db.from("billing_intents").select("*").eq("session_id", sessionId).single();
   const row = result.data;
-  if (result.error || !row || row.session_id !== sessionId || !isCheckoutTier(row.tier) ||
+  if (result.error || !row || row.session_id !== sessionId || !isBillingTier(row.tier) ||
       !validAmount(row.amount_pence) || row.currency !== "GBP") throw new Error("billing_binding");
   if (row.erased_at !== null && row.erased_at !== undefined && row.user_id === null && row.auth_subject === null) {
     return { id: row.id, tier: row.tier, plan: row.plan, amountPence: row.amount_pence, currency: row.currency,

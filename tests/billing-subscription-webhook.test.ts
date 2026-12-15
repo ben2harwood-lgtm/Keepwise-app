@@ -33,7 +33,7 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
   const refund = { object: "refund", id: "re_sub", charge: "ch_sub", payment_intent: "pi_sub", amount, status: "succeeded",
     currency: "gbp", created: seconds - 30 };
   const refundParts = [refund];
-  const subscription = { object: "subscription", id: "sub_fixture", livemode: false, status: "active", currency: "gbp",
+  const subscription = { object: "subscription", id: "sub_fixture", created: Date.parse(opts.paidAt ?? accessStarts) / 1000, livemode: false, status: "active", currency: "gbp",
     cancel_at_period_end: false, ended_at: null as number | null,
     items: { object: "list", has_more: false, data: [{ current_period_end: lineEnd, price: { id: "price_fixture" }, quantity: 1 }] } };
   const invoicePayments = { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_fixture",

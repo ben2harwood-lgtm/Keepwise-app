@@ -28,8 +28,8 @@ function fixture() {
     total_details: { amount_discount: 0, amount_tax: 0, amount_shipping: 0 },
     status: "open", payment_status: "unpaid", url: "https://checkout.stripe.com/c/pay/cs_test_sub" };
   const item = { price, quantity: 1, currency: "gbp", amount_subtotal: 9900, amount_total: 9900, amount_discount: 0, amount_tax: 0 };
-  const subscription = { object: "subscription", id: "sub_new", livemode: false, status: "active", currency: "gbp",
-    latest_invoice: "in_first",
+  const subscription = { object: "subscription", id: "sub_new", created: seconds - 310, livemode: false, status: "active", currency: "gbp",
+    latest_invoice: "in_first", trial_end: null as number | null,
     items: { object: "list", has_more: false, data: [{ price: { id: "price_year" }, quantity: 1, current_period_end: Date.parse(RENEWAL_ISO) / 1000 }] } };
   const invoice = { object: "invoice", id: "in_first", livemode: false, status: "paid", currency: "gbp", billing_reason: "subscription_create",
     amount_due: 9900, amount_paid: 9900, amount_remaining: 0,
@@ -76,12 +76,12 @@ function fixture() {
   vi.mocked(getDb).mockReturnValue(db); vi.stubGlobal("fetch", fetcher);
   return { intent, row, price, session, item, subscription, invoice, payment, charge, posts, fetcher, rpc };
 }
-function completed(type = "checkout.session.completed") {
-  const event = { object: "event", livemode: false, id: "evt_done", created: seconds - 30, type,
+function completed(type = "checkout.session.completed", created = seconds - 30) {
+  const event = { object: "event", livemode: false, id: "evt_done", created, type,
     data: { object: { object: "checkout.session", id: "cs_test_sub", livemode: false } } };
-  const body = JSON.stringify(event);
+  const body = JSON.stringify(event); const t = Date.now() / 1000;
   return new Request("https://keepwise.test/api/billing/webhook", { method: "POST", body, headers: {
-    "Stripe-Signature": `t=${seconds},v1=${createHmac("sha256", secret).update(`${seconds}.${body}`).digest("hex")}` } });
+    "Stripe-Signature": `t=${t},v1=${createHmac("sha256", secret).update(`${t}.${body}`).digest("hex")}` } });
 }
 function paidSession(f: ReturnType<typeof fixture>) {
   Object.assign(f.session, { status: "complete", payment_status: "paid", subscription: "sub_new", invoice: "in_first" });
@@ -159,7 +159,7 @@ describe("membership subscription checkout", () => {
     expect((await POST(completed())).status).toBe(204);
     expect(f.rpc).toHaveBeenCalledTimes(1);
     expect(f.rpc).toHaveBeenCalledWith("kws_bind_subscription", { intent: INTENT_ID, provider_subscription: "sub_new", plan: "family-year",
-      access_starts: PAID_ISO, period_end: RENEWAL_ISO, observed_at: new Date((seconds - 30) * 1000).toISOString() });
+      contract_made: new Date(f.subscription.created * 1000).toISOString(), access_starts: PAID_ISO, period_end: RENEWAL_ISO, observed_at: new Date((seconds - 30) * 1000).toISOString() });
     expect(f.posts).toHaveLength(0);
   });
   it("a change to the price setting does not strand a paid subscription checkout", async () => {
@@ -167,11 +167,21 @@ describe("membership subscription checkout", () => {
     expect((await POST(completed())).status).toBe(204);
     expect(f.rpc).toHaveBeenCalledWith("kws_bind_subscription", expect.objectContaining({ provider_subscription: "sub_new" }));
   });
+  it("binds the December subscription order even when capture and checkout notification cross UK midnight", async () => {
+    const f = fixture(); paidSession(f);
+    f.subscription.created = Date.parse("2026-12-31T23:59:58Z") / 1000;
+    const paid = Date.parse("2027-01-01T00:02:00Z") / 1000;
+    vi.setSystemTime((paid + 60) * 1000);
+    f.charge.balance_transaction.created = paid;
+    expect((await POST(completed("checkout.session.completed", paid + 30))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1]).toMatchObject({ contract_made: "2026-12-31T23:59:58.000Z", access_starts: "2027-01-01T00:02:00.000Z" });
+  });
   it("a buyer after 1 January 2027 (DMCC subscription rules in force) also gets 365 days from their payment", async () => {
     vi.setSystemTime(Date.parse("2027-03-01T10:00:00.000Z"));
     const f = fixture(); paidSession(f);
     const paid = Date.parse("2027-03-01T09:55:00.000Z") / 1000; f.charge.balance_transaction.created = paid;
     f.subscription.items.data[0].current_period_end = Date.parse("2028-03-01T09:55:00Z") / 1000;
+    f.subscription.created = paid - 1;
     const event = { object: "event", livemode: false, id: "evt_done", created: paid + 60, type: "checkout.session.completed",
       data: { object: { object: "checkout.session", id: "cs_test_sub", livemode: false } } };
     const body = JSON.stringify(event); const t = Date.now() / 1000;
@@ -211,6 +221,7 @@ describe("membership subscription checkout", () => {
   });
   it.each([
     ["a first invoice for another amount", (f: ReturnType<typeof fixture>) => { f.invoice.amount_paid = 7900; }],
+    ["a subscription with no valid order timestamp", (f: ReturnType<typeof fixture>) => { f.subscription.created = 0; }],
     ["a subscription on another price", (f: ReturnType<typeof fixture>) => { f.subscription.items.data[0].price.id = "price_other"; }],
     ["a trial without a matching first renewal", (f: ReturnType<typeof fixture>) => { f.subscription.status = "trialing"; }],
     ["a later billing cycle", (f: ReturnType<typeof fixture>) => {

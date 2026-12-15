@@ -5,7 +5,7 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { BuyBox } from "../../components/BuyBox";
 import { FullOffer, Moments, WhyNow } from "../../components/marketing/Sections";
-import { servedPath } from "../../components/marketing/served";
+import { servedPath, showMembershipToday } from "../../components/marketing/served";
 import { showStatus } from "../../components/marketing/product";
 import { brand } from "../../lib/brand";
 import { offer } from "../../lib/offer";
@@ -22,7 +22,6 @@ export const metadata: Metadata = {
 /** /what-you-get: the whole package, by pillar. Team 7 (Style). Feature list: components/marketing/product.ts. */
 export default function WhatYouGetPage() {
   const sales = salesShown();
-  const served = (p: string | undefined) => servedPath(p, sales);
   return (
     <>
       <SiteHeader descriptor="Everything you get" />
@@ -49,14 +48,14 @@ export default function WhatYouGetPage() {
               <span className="kw-mk-now">Available now</span> you can use today.{" "}
               <span className="kw-home-tag">Planned</span> is being built and is not available yet.
             </p>}
-            <FullOffer served={served} />
+            <FullOffer />
           </div>
         </section>
 
         <WhyNow />
-        <Moments served={served} />
+        <Moments />
 
-        <section className="kw-home-section" aria-labelledby="kw-wyg-today">
+        {showMembershipToday() && <section className="kw-home-section" aria-labelledby="kw-wyg-today">
           <div className="container narrow">
             <div className="kw-glass kw-home-card">
               <h2 id="kw-wyg-today" className="kw-home-card__title">{sales ? "What membership gives you today" : "What you get today"}</h2>
@@ -69,12 +68,12 @@ export default function WhatYouGetPage() {
                 <p className="kw-home-fine">{offer.refund}</p>
               </div>}
               <BuyBox sales={sales} />
-              {served("/how-it-works") && (
+              {servedPath("/how-it-works") && (
                 <p className="kw-home-more"><Link href="/how-it-works" prefetch={false}>How it works <span aria-hidden="true">→</span></Link></p>
               )}
             </div>
           </div>
-        </section>
+        </section>}
       </main>
       <SiteFooter />
     </>

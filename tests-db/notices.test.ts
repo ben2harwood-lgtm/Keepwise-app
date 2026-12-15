@@ -254,11 +254,15 @@ describe("kwn_notices", () => {
     expect(u1.paid_at).toBeNull();
     expect(u1.invoice_id).toBeNull();
     // Sent, then the payment lands: the payment takes the notice's send time as when the cancellation details arrived.
-    await sendAndDeliver(await claim(unpaid, "cooling_off", u1.key), NOW.toISOString());
+    const mail = await sendAndDeliver(await claim(unpaid, "cooling_off", u1.key, at(-1)), at(-1), NOW.toISOString());
+    await rows("select kwn_delivery_event($1,'sent',$2)", [mail, at(-1)]);
     expect(await due(unpaid)).toHaveLength(0);
     const [late] = await pay(subU, true, at(0.5), at(364));
     expect((await rows<{ cancel_info_at: Date }>("select cancel_info_at from billing_payments where invoice_id = $1",
       [late.invoice_id]))[0].cancel_info_at.toISOString()).toBe(NOW.toISOString());
+
+    const [dates] = await rows("select * from kwn_payment_dates where invoice_id = $1", [late.invoice_id]);
+    expect(dates).toMatchObject({ renewed_at: new Date(at(-1)), paid_at: new Date(at(0.5)), dispatched_at: new Date(at(-1)), cancel_info_at: NOW });
 
     // Paid on the day: the notice carries the payment, and sending it notes cancel_info_at on that payment.
     const paid = await adult(); const subP = await subscription(paid, { status: "active", renewsInDays: 363 });
@@ -313,12 +317,21 @@ describe("kwn_notices", () => {
     const first = pid("em");
     await rows("select kwn_finish($1, 'sent', $3, $2)", [await claim(u, "purchase_confirmation", p.invoice_id), NOW.toISOString(), first]);
     expect(await due()).toHaveLength(0);
+    const dispatch = async () => (await rows<{ dispatched_at: Date | null }>(
+      "select dispatched_at from kwn_payment_dates where invoice_id=$1", [p.invoice_id]))[0].dispatched_at;
+    expect(await dispatch()).toBeNull();
+    await rows("select kwn_delivery_event($1,'sent',$2)", [first, NOW.toISOString()]);
+    expect(await dispatch()).toEqual(NOW);
     // Bounced: due again, and claimable after the usual pause.
     expect((await rows<{ ok: boolean }>("select kwn_delivery_event($1, 'bounced', $2) as ok", [first, at(0.001)]))[0].ok).toBe(true);
     expect(await due(at(0.002))).toHaveLength(1);
+    expect(await dispatch()).toBeNull();
     const second = pid("em");
     await rows("select kwn_finish($1, 'sent', $3, $2)", [await claim(u, "purchase_confirmation", p.invoice_id, at(0.01)), at(0.01), second]);
-    // Accepted, then nothing for 24 hours: due again and claimable.
+    // A dispatch on a different UK day cannot prove a correctly dated correction.
+    await rows("select kwn_delivery_event($1,'sent',$2)", [second, at(1.01)]);
+    expect(await dispatch()).toBeNull();
+    // Accepted, then no delivery for 24 hours: due again and claimable.
     expect(await due(at(0.5))).toHaveLength(0);
     expect(await due(at(1.02))).toHaveLength(1);
     const third = await claim(u, "purchase_confirmation", p.invoice_id, at(1.02));
@@ -507,13 +520,47 @@ describe("kwn_notices", () => {
     expect((await dueAt("2027-12-04T08:00:00Z")).map((r) => r.kind)).toEqual(["renewal_late"]);
   });
 
+  it("keeps formation and the matching start request through delayed capture, dispatch and delivery", async () => {
+    const user = await adult();
+    const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, plan, price_id, amount_pence,
+      period_start, period_end, session_id) select $1, auth_subject, 'system', 'family-year', 'price_madeup', 9900, now(), now() + interval '1 year', $2
+      from users where id = $1 returning id`, [user, pid("cs_test")]);
+    const order = "2026-12-31T23:59:58.000Z"; const provider = pid("sub");
+    const bind = (made: string) => rows<{ id: string }>(`select * from kws_bind_subscription($1,$2,'family-year',
+      '2027-01-01 00:05Z','2028-01-01 00:05Z','2027-01-01 00:06Z',$3)`, [intent.id, provider, made]);
+    const [{ id }] = await bind(order);
+    expect((await bind(order))[0].id).toBe(id);
+    await expect(bind("2027-01-01T00:00:00Z")).rejects.toThrow(/conflict/);
+    await rows(`insert into kws_start_requests(intent_id, requested_at, wording) values
+      ($1,'2026-12-31 23:58Z','2026-12-11.2'), ($1,'2027-01-01 00:01Z','2027-01-01.1')`, [intent.id]);
+    const invoice = pid("in");
+    await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
+      values ($1, $2, $3, 9900, 'GBP', false, '2027-01-01 00:05Z', '2028-01-01 00:05Z')`, [invoice, id, pid("pi")]);
+    const copy = async () => (await rows<{ contract_made: Date; start_wording: string; dispatched_at: Date | null; cancel_info_at: Date | null }>(
+      "select * from kwn_purchase_copy($1,null)", [user]))[0];
+    expect(await copy()).toMatchObject({ contract_made: new Date(order), start_wording: "2026-12-11.2" });
+    const when = "2027-12-31T23:40:00Z"; const mail = pid("em");
+    const send = await claim(user, "purchase_confirmation", invoice, when);
+    await rows("select kwn_delivery_event($1,'sent',$2)", [mail, when]);
+    await rows("select kwn_finish($1,'sent',$2,$3)", [send, mail, when]);
+    expect(await copy()).toMatchObject({ dispatched_at: new Date(when), cancel_info_at: null });
+    expect(await rows("select * from kws_access_window($1)", [user])).toHaveLength(0);
+    const arrived = "2028-01-01T00:02:00Z";
+    await rows("select kwn_delivery_event($1,'delivered',$2)", [mail, arrived]);
+    expect(await copy()).toMatchObject({ dispatched_at: new Date(when), cancel_info_at: new Date(arrived) });
+    expect(await rows("select * from kws_access_window($1)", [user])).toHaveLength(1);
+  });
+
   it("is service-only", async () => {
     for (const role of ["anon", "authenticated"]) {
-      for (const table of ["notice_choices", "notice_sends", "notice_deliveries", "notice_events_waiting", "notice_acknowledgements"]) {
+      for (const table of ["kwn_payment_dates", "notice_choices", "notice_sends", "notice_deliveries", "notice_events_waiting", "notice_acknowledgements"]) {
         const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, $2, 'select') as ok", [role, table]);
         expect(grant.ok).toBe(false);
       }
-      for (const sig of ["kwn_renewal_support(timestamptz,integer)", "kwn_due_renewals(timestamptz,integer,integer,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
+      for (const sig of ["kwn_dispatch(text,text)", "kws_bind_subscription(uuid,text,text,timestamptz,timestamptz,timestamptz,timestamptz)", "kwn_renewal_support(timestamptz,integer)", "kwn_due_renewals(timestamptz,integer,integer,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
+        "kwn_request_cancellation(uuid,uuid,text,text,timestamptz,text,text,boolean)", "kwn_cancellation_work(timestamptz)",
+        "kwn_complete_cancellation(text,timestamptz,boolean)", "kwn_resume(uuid,uuid,uuid)",
+        "kwn_claim_renewal(uuid,uuid,text)", "kwn_release_renewal(uuid,uuid)",
         "kwn_record_ack(uuid,uuid,text,timestamptz,boolean,text,bigint)", "kwn_due_acks(timestamptz,text)",
         "kwn_waiting_confirmation(uuid)", "kwn_confirmation_saved(uuid,text,timestamptz)", "kwn_confirmation_given(text)",
         "kwn_purchase_copy(uuid,text)", "kwn_start_request(uuid,timestamptz)", "kwn_delivery_event(text,text,timestamptz)",
@@ -522,6 +569,122 @@ describe("kwn_notices", () => {
         expect(fn.ok).toBe(false);
       }
     }
+  });
+
+  it("queues before billing, deduplicates retries and monitors delivery independently of completion", async () => {
+    const user = await adult();
+    const sub = await subscription(user, { renewsInDays: 30 });
+    const db = createClient(stack.apiUrl, KEYS.service, { auth: { persistSession: false } });
+    const sent = new Date(Date.now() - DAY).toISOString();
+    const args = { adult: user, sub, kind: "cancel", channel: "post", sent_at: sent, evidence: "case-123", invoice: null, allow_new: true };
+    const record = (changes = {}) => db.rpc("kwn_request_cancellation", { ...args, ...changes });
+    for (const changes of [{ adult: await adult() }, { evidence: null }, { channel: "sms" },
+      { sent_at: new Date(Date.now() + DAY).toISOString() }, { kind: "refund", invoice: "in_elsewhere" }])
+      expect((await record(changes)).data).toEqual([]);
+    const { data, error } = await record();
+    expect(error).toBeNull();
+    const key = data[0].key;
+    expect(new Date(data[0].notified_at).toISOString()).toBe(sent);
+    expect((await record({ sent_at: new Date().toISOString() })).data).toEqual(data);
+    const due = () => db.rpc("kwn_due_acks", { at: new Date().toISOString(), only_key: key });
+    expect((await due()).data).toHaveLength(1);
+    const work = async () => (await db.rpc("kwn_cancellation_work", { at: new Date(Date.now() + DAY).toISOString() }))
+      .data.find((r: { key: string }) => r.key === key);
+    expect(await work()).toMatchObject({ channel: "post", billing_pending: true });
+    expect((await db.rpc("kwn_resume", { adult: user, sub, claim_id: randomUUID() })).data).toBe(false);
+    const id = await claim(user, "acknowledgement", key, sent);
+    await rows("select kwn_finish($1,'unknown',null,$2)", [id, sent]);
+    expect(await work()).toMatchObject({ ack_state: "unknown" });
+    expect((await due()).data).toHaveLength(1);
+    expect((await db.rpc("kwn_complete_cancellation", { request_key: key, live_end: at(29), unpaid: true })).data).toBe(true);
+    expect(await work()).toMatchObject({ billing_pending: false, ack_state: "unknown" });
+    expect((await due()).data[0].past_due).toBe(false); // never rewrite a possibly sent email
+    await sendAndDeliver(await claim(user, "acknowledgement", key, new Date().toISOString()), new Date().toISOString());
+    expect(await work()).toMatchObject({ check_end: true, ack_state: "delivered" });
+    await rows("update notice_acknowledgements set check_end=false where key=$1", [key]);
+    expect(await work()).toBeUndefined();
+    expect((await db.rpc("kwn_resume", { adult: user, sub, claim_id: randomUUID() })).data).toBe(true);
+    expect((await record({ channel: "email", evidence: "case-124", sent_at: new Date().toISOString() })).data[0].key).not.toBe(key);
+    await rows("delete from notice_acknowledgements where user_id=$1", [user]);
+  });
+
+  it("serialises renewal changes and rejects stale work even after a new cancellation", async () => {
+    const user = await adult();
+    const sub = await subscription(user, { renewsInDays: 30 });
+    const db = createClient(stack.apiUrl, KEYS.service, { auth: { persistSession: false } });
+    const record = async () => (await db.rpc("kwn_request_cancellation", { adult: user, sub, kind: "cancel",
+      channel: "account", sent_at: new Date().toISOString(), evidence: null, invoice: null, allow_new: true })).data[0].key;
+    const acquire = (request_key: string, claim_id: string) => db.rpc("kwn_claim_renewal", { sub, request_key, claim_id });
+    const release = (claim_id: string) => db.rpc("kwn_release_renewal", { sub, claim_id });
+    const resume = (claim_id: string) => db.rpc("kwn_resume", { adult: user, sub, claim_id });
+    const key = await record();
+    const first = randomUUID(), undo = randomUUID(), next = randomUUID();
+    expect((await acquire(key, first)).data).toBe(true);
+    expect((await db.rpc("kwn_complete_cancellation", { request_key: key, live_end: at(30), unpaid: false })).data).toBe(true);
+    expect((await resume(undo)).data).toBe(false);
+    expect((await release(first)).data).toBe(true);
+    expect((await resume(undo)).data).toBe(true);
+    const newKey = await record();
+    expect(newKey).not.toBe(key);
+    expect((await release(first)).data).toBe(false);
+    expect(await acquire(newKey, next)).toMatchObject({ data: null, error: null });
+    expect((await release(undo)).data).toBe(true);
+    expect((await acquire(key, first)).data).toBe(false);
+    expect((await acquire(newKey, next)).data).toBe(true);
+    await rows("update billing_subscriptions set renewal_claimed_at=now()-interval '1 hour' where id=$1", [sub]);
+    expect((await acquire(newKey, first)).data).toBe(true);
+    expect((await release(next)).data).toBe(false);
+    expect((await release(first)).data).toBe(true);
+    // A withdrawn request must stay out of recovery even without a completion timestamp.
+    await rows("update notice_acknowledgements set resumed_at=now() where key=$1", [newKey]);
+    expect((await acquire(newKey, next)).data).toBe(false);
+    await rows("delete from notice_acknowledgements where user_id=$1", [user]);
+  });
+
+  it("keeps the original period end and flags a renewal even when no acknowledgement was attempted", async () => {
+    const user = await adult();
+    const sub = await subscription(user, { renewsInDays: 1, status: "active" });
+    const db = createClient(stack.apiUrl, KEYS.service, { auth: { persistSession: false } });
+    const { data } = await db.rpc("kwn_request_cancellation", { adult: user, sub, kind: "cancel", channel: "account",
+      sent_at: new Date().toISOString(), evidence: null, invoice: null, allow_new: true });
+    const key = data[0].key;
+    await rows("update billing_subscriptions set current_period_end=$2 where id=$1", [sub, at(366)]);
+    expect(await rows("select 1 from notice_sends where key=$1", [key])).toEqual([]);
+    expect((await db.rpc("kwn_complete_cancellation", { request_key: key, live_end: at(366), unpaid: false })).data).toBe(true);
+    const { data: due } = await db.rpc("kwn_due_acks", { at: at(2), only_key: key });
+    expect(new Date(due[0].ends_at).toISOString()).toBe(at(1));
+    const { data: work } = await db.rpc("kwn_cancellation_work", { at: at(2) });
+    expect(work).toContainEqual(expect.objectContaining({ key, check_end: true, billing_pending: false, ack_state: "queued" }));
+    await rows("delete from notice_acknowledgements where user_id=$1", [user]);
+  });
+
+  it("uses sending evidence for a late-read renewal stop and keeps the refund job after email delivery", async () => {
+    const user = await adult();
+    const sub = await subscription(user, { renewsInDays: 30 });
+    const invoice = pid("in");
+    const sent = new Date(Date.now() - 3 * DAY).toISOString();
+    const end = new Date(Date.now() - DAY).toISOString();
+    await rows(`insert into billing_payments(invoice_id,subscription_id,payment_id,amount_pence,currency,renewal,paid_at,period_end)
+      values ($1,$2,$3,7900,'GBP',false,now()-interval '10 days',$4)`, [invoice, sub, pid("pi"), end]);
+    const db = createClient(stack.apiUrl, KEYS.service, { auth: { persistSession: false } });
+    const args = { adult: user, sub, channel: "email", sent_at: sent, allow_new: true };
+    const { data: stop } = await db.rpc("kwn_request_cancellation", { ...args, kind: "cancel", evidence: "case-a", invoice: null });
+    const { data: notice } = await db.rpc("kwn_due_acks", { at: new Date().toISOString(), only_key: stop[0].key });
+    expect(new Date(notice[0].ends_at).toISOString()).toBe(end);
+    const refund = { ...args, invoice, kind: "refund", evidence: "case-b" };
+    expect((await db.rpc("kwn_request_cancellation", { ...refund, allow_new: false })).data).toEqual([]);
+    const { data } = await db.rpc("kwn_request_cancellation", refund);
+    const key = data[0].key;
+    expect((await db.rpc("kwn_request_cancellation", { ...refund, sent_at: new Date().toISOString(), allow_new: false })).data).toEqual(data);
+    const { data: due } = await db.rpc("kwn_due_acks", { at: new Date().toISOString(), only_key: key });
+    expect(new Date(due[0].ends_at).toISOString()).toBe(sent);
+    expect(due[0].amount_pence).toBe(7900);
+    const now = new Date().toISOString();
+    await sendAndDeliver(await claim(user, "acknowledgement", key, now), now);
+    const { data: outstanding } = await db.rpc("kwn_cancellation_work", { at: now });
+    expect(outstanding).toContainEqual(expect.objectContaining({ key, billing_pending: true, ack_state: "delivered" }));
+    expect(outstanding).toContainEqual(expect.objectContaining({ key: stop[0].key, check_end: true }));
+    await rows("delete from notice_acknowledgements where user_id=$1", [user]);
   });
 
   it("records each action once, survives overlapping runs and retries, and erases the record with the adult", async () => {

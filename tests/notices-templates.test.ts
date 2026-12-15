@@ -30,18 +30,21 @@ describe.each([
     paidAt: at(c.renewal), pence: 9900, periodEnd: at(c.next), deliveredAt,
   });
 
-  it("keeps the arrival sentence through the last UK day of each correction window", () => {
+  it("never promises a restart on arrival after the final correction day", () => {
     for (const email of [confirmation(at(c.renewal)), renewal(at(c.next))]) {
-      expect(email.text).toContain(arrival);
-      expect(email.html).toContain(arrival);
+      expect(email.text).not.toContain(arrival);
+      expect(email.html).not.toContain(arrival);
     }
   });
 
   it("keeps the arrival sentence and recalculates the promise for a delayed delivery", () => {
     const purchase = confirmation(at(c.delayed));
     const notice = renewal(at(c.delayedRenewal));
-    for (const body of [purchase.text, purchase.html, notice.text, notice.html]) {
-      expect(body).toContain("your time to cancel runs from the day it arrives");
+    for (const [email, cutoff] of [[purchase, c.renewal], [notice, c.next]] as const) {
+      const lastDay = at(cutoff).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Europe/London" });
+      for (const body of [email.text, email.html]) {
+        expect(body).toContain(`but no later than ${lastDay}, our promise gives you 14 days after it arrives`);
+      }
     }
     expect(purchase.text).toContain(`until the end of ${c.delayedPromise} (UK time)`);
     expect(notice.text).toContain(`until the end of ${c.delayedRenewalPromise}`);
@@ -74,4 +77,50 @@ describe.each([
       else expect(body).not.toMatch(/Under the law|law requires|cooling-off period/);
     }
   });
+});
+
+it("confirms the extension with the legal dispatch date and the later payment or delivery promise", () => {
+  const email = purchaseConfirmation({ origin, plan: "family-year", contractMade: at("2027-01-05"), paidAt: at("2027-01-11"),
+    dispatchedAt: at("2027-01-25"), deliveredAt: at("2027-01-26"), infoDutyMet: false,
+    renewsAt: at("2028-01-11"), pence: 9900, renewalPence: 9900, startRequest: null });
+  for (const body of [email.text, email.html]) {
+    expect(body).toContain("legal cancellation period has been extended");
+    expect(body).toContain("under the law is 7 February 2027");
+    expect(body).toContain("until the end of 9 February 2027");
+    expect(body).toContain("Ordered on: 5 January 2027");
+  }
+});
+
+it("states both deadlines when collection follows liability and the notice was on time", () => {
+  const email = coolingOffNotice({ origin, plan: "family-year", contractMade: at("2027-01-05"), renewedAt: at("2028-01-05"),
+    paidAt: at("2028-01-25"), dispatchedAt: at("2028-01-05"), deliveredAt: at("2028-01-06"), pence: 9900, periodEnd: at("2029-01-05") });
+  expect(email.text).toContain("19 January 2028");
+  expect(email.text).toContain("8 February 2028");
+  expect(email.text).not.toContain("has been extended");
+});
+
+it("retains the December cohort and dates the order even if the first charge was in January", () => {
+  const email = purchaseConfirmation({ origin, plan: "family-year", contractMade: at("2026-12-31"), paidAt: at("2027-01-01"),
+    dispatchedAt: at("2027-01-01"), deliveredAt: at("2027-01-01"), infoDutyMet: true,
+    renewsAt: at("2028-01-01"), pence: 9900, renewalPence: 9900,
+    startRequest: { wording: "2026-12-11.2", at: at("2026-12-31") } });
+  expect(email.text).toContain("Ordered on: 31 December 2026");
+  expect(email.text).toContain("under the law is 14 January 2027");
+  expect(email.text).toContain("until the end of 15 January 2027");
+  expect(email.text).toContain("request and acknowledgement");
+  expect(email.text).not.toMatch(/legal cancellation period has been extended|after each yearly renewal \(to the end/);
+});
+
+it("the last eligible dispatch remains true on next-day delivery", () => {
+  const facts = { origin, plan: "family-year" as const, contractMade: at("2027-01-05"), renewedAt: at("2028-01-05"),
+    paidAt: at("2028-01-05"), dispatchedAt: at("2029-01-05"), pence: 9900, periodEnd: at("2029-01-05") };
+  for (const deliveredAt of [at("2029-01-05"), at("2029-01-06")]) {
+    const email = coolingOffNotice({ ...facts, deliveredAt });
+    for (const body of [email.text, email.html]) {
+      expect(body).toContain("legal cancellation period has been extended");
+      expect(body).toContain("18 January 2029");
+      expect(body).toContain("19 January 2029");
+      expect(body).not.toMatch(/counting today|If this email reaches you/);
+    }
+  }
 });
