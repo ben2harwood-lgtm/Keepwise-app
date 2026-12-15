@@ -179,13 +179,11 @@
         "/trust/corrections"
       ],
       "kind": "boundary",
-      "evidence": "Plan of record KW166 correction promise: a wrong set-up step is fixed or withdrawn within 48 hours of confirmation (lib/trust/corrections.ts CORRECTION_PROMISE_HOURS). Process: docs/trust/CORRECTIONS.md; correction drill proves it.",
+      "evidence": "Ben approved the 48-hour wording on 2026-12-12. Withdrawn pending named cover and a timed drill with independent verification and previously printed copies (docs/trust/DRILL.md).",
       "scope": "Set-up steps in published free guides and member guides, counted from when KeepWise confirms the step is wrong, not from the first report.",
       "owner": "Team 10 Trust and sources",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-12",
-      "withdrawWhen": "A correction drill or a real correction misses the 48-hour window, or nobody is available to act on reports (for example the founder is away with no cover)."
+      "status": "withdrawn",
+      "withdrawWhen": "A drill lacks evidence or misses the four-hour withdrawal or offline check, a real correction misses the 48-hour window, or cover is unavailable."
     },
     {
       "id": "CLM-011",

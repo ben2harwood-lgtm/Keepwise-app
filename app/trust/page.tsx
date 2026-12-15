@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { TrustShell } from "../../components/trust/TrustShell";
-import { CORRECTION_PROMISE_HOURS } from "../../lib/trust/corrections";
 import { FRESHNESS_DAYS } from "../../lib/trust/freshness";
 import { salesShown } from "../../lib/release";
 import { legal } from "../../lib/legal";
@@ -114,9 +113,8 @@ export default function TrustPage() {
             <h2 id="q-wrong" className={styles.h2}>6. What happens when you get something wrong?</h2>
             <div className={styles.prose}>
               <p>
-                We fix or withdraw a wrong set-up step within {CORRECTION_PROMISE_HOURS} hours of confirming it, and
-                record what changed, why and when in the <Link href="/trust/corrections">correction log</Link>. We
-                never quietly rewrite published advice.
+                For corrections and withdrawals, see the <Link href="/trust/corrections">correction log</Link> for
+                what changed, why and when.
               </p>
               <p>
                 {email ? (
