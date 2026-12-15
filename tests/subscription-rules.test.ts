@@ -5,6 +5,15 @@ const at = (iso: string) => new Date(iso);
 
 const firstRenewalDay = (date: Date) => new Date(Date.parse(ukDate(date)) + 365 * 86_400_000).toISOString().slice(0, 10);
 
+it.each([
+  ["2027-03-15T23:30Z", "2027-04-16"],
+  ["2027-10-15T23:30Z", "2027-11-15"],
+  ["2027-08-30T23:30Z", "2027-10-01"],
+  ["2028-01-31T12:00Z", "2028-02-29"],
+])("shows the UK date of Stripe's monthly cycle from %s", (start, day) => {
+  expect(ukDate(firstRenewal(at(start), "month"))).toBe(day);
+});
+
 describe("annual membership (Ben, 11 Dec: charge on the day access starts)", () => {
   it("opens at payment and runs 365 days, for December buyers too", () => {
     expect(firstRenewal(at("2027-01-31T10:00:00Z"), "month").toISOString()).toBe("2027-02-28T10:00:00.000Z");

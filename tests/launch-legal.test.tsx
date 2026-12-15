@@ -261,10 +261,13 @@ describe("launch legal settings and copy", () => {
     }
   });
 
-  it("keeps pending gift terms off the public page while checkout is closed", async () => {
+  it("shows monthly Family and annual-only Plus terms while keeping pending gift terms off the public page", async () => {
     fixture();
     const Terms = (await import("../app/terms/page")).default;
     const html = text(renderToStaticMarkup(await Terms()));
+    expect(html).toContain("Family Plus is annual only.");
+    expect(html).toContain("Minimum commitment: £11 for one month.");
+    expect(html).toContain("original billing day");
     expect(html).not.toContain("Gift membership.");
     expect(html).not.toContain("Gift refunds.");
   });

@@ -17,6 +17,11 @@ const iso = (s: number) => new Date(s * 1000).toISOString();
 function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; bound?: boolean; paidAt?: string } = {}) {
   const renewal = opts.renewal ?? false;
   const amount = opts.amount ?? 9900;
+  const monthly = opts.plan === "family-month";
+  const anchor = opts.paidAt ?? (monthly ? iso(renewal ? seconds - 30 * 86400 : seconds) : accessStarts);
+  const price = { object: "price", id: "price_fixture", type: "recurring", livemode: false, currency: "gbp",
+    unit_amount: amount, recurring: { interval: monthly ? "month" : "year", interval_count: 1, usage_type: "licensed" },
+    billing_scheme: "per_unit", transform_quantity: null };
   const lineEnd = seconds + (opts.plan === "family-month" ? 31 : 365) * 86400;
   const invoice = { object: "invoice", id: "in_fixture", livemode: false, status: "paid", currency: "gbp",
     billing_reason: renewal ? "subscription_cycle" : "subscription_create",
@@ -24,7 +29,8 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
     parent: { type: "subscription_details", subscription_details: { subscription: "sub_fixture" } },
     payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", id: "inpay_fixture", invoice: "in_fixture",
       amount_paid: amount, currency: "gbp", status: "paid", payment: { type: "payment_intent", payment_intent: "pi_sub" } }] },
-    lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details" }, period: { start: seconds, end: lineEnd } }] } };
+    lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details", subscription_item_details: { proration: false } },
+      pricing: { type: "price_details", price_details: { price: price.id } }, amount, currency: "gbp", quantity: 1, period: { start: seconds, end: lineEnd } }] } };
   const payment = { object: "payment_intent", id: "pi_sub", livemode: false, amount, amount_received: amount, currency: "gbp",
     status: "succeeded", latest_charge: "ch_sub" };
   const charge = { object: "charge", id: "ch_sub", livemode: false, payment_intent: "pi_sub", amount, amount_captured: amount,
@@ -33,16 +39,17 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
   const refund = { object: "refund", id: "re_sub", charge: "ch_sub", payment_intent: "pi_sub", amount, status: "succeeded",
     currency: "gbp", created: seconds - 30 };
   const refundParts = [refund];
-  const subscription = { object: "subscription", id: "sub_fixture", created: Date.parse(opts.paidAt ?? accessStarts) / 1000, livemode: false, status: "active", currency: "gbp",
+  const subscription = { object: "subscription", id: "sub_fixture", created: Date.parse(anchor) / 1000, billing_cycle_anchor: Date.parse(anchor) / 1000, livemode: false, status: "active", currency: "gbp",
     cancel_at_period_end: false, ended_at: null as number | null,
-    items: { object: "list", has_more: false, data: [{ current_period_end: lineEnd, price: { id: "price_fixture" }, quantity: 1 }] } };
+    items: { object: "list", has_more: false, data: [{ current_period_start: monthly && !renewal ? Date.parse(anchor) / 1000 : seconds, current_period_end: lineEnd, price, quantity: 1 }] } };
   const invoicePayments = { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_fixture",
     payment: { type: "payment_intent", payment_intent: "pi_sub" } }] };
   const rpc = vi.fn(async (_name: string, _params: { e: Record<string, unknown>; digest: string }) => ({ error: null }));
   const bound = opts.bound ?? true;
   const from = vi.fn((_table: string) => ({ select: vi.fn(() => ({ eq: vi.fn((_k: string, value: string) => ({
     single: vi.fn(async () => bound
-      ? { error: null, data: { plan: opts.plan ?? "family-year", access_starts: opts.paidAt ?? accessStarts, provider_subscription: value } }
+      ? { error: null, data: { plan: opts.plan ?? "family-year", access_starts: opts.paidAt ?? accessStarts, contract_made: anchor,
+          billing_intents: { price_id: "price_fixture" }, provider_subscription: value } }
       : { error: { message: "no rows" }, data: null }),
   })) })) }));
   const db = { from, rpc } as unknown as SupabaseClient;
@@ -143,12 +150,65 @@ describe("KW-S2 subscription webhooks", () => {
     expect(payment).toMatchObject({ kind: "invoice_paid", renewal: false, paidAt, periodEnd });
     expect(f.fetcher.mock.calls.some(([, init]) => init?.method === "POST")).toBe(false);
   });
+  it.each([
+    ["2027-01-28", "2027-02-28", "2027-03-28"],
+    ["2027-01-29", "2027-02-28", "2027-03-29"],
+    ["2027-01-30", "2027-02-28", "2027-03-30"],
+    ["2027-01-31", "2027-02-28", "2027-03-31"],
+    ["2028-01-31", "2028-02-29", "2028-03-31"],
+    ["2028-02-29", "2029-02-28", "2029-03-29"],
+  ])("reconciles late collection against the original %s anchor", async (first, start, end) => {
+    const stamp = (day: string) => Date.parse(day + "T23:30:00Z") / 1000;
+    const f = fixture({ plan: "family-month", amount: 1100, renewal: true, paidAt: iso(stamp(first)) });
+    const captured = stamp(start) + 2 * 86400;
+    vi.setSystemTime((captured + 60) * 1000);
+    f.charge.balance_transaction.created = captured;
+    const period = f.invoice.lines.data[0].period = { start: stamp(start), end: stamp(end) };
+    const event = { ...paidEvent(), created: captured + 10 };
+    expect((await POST(signed(event))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ paidAt: iso(captured), periodEnd: iso(stamp(end)), amountPence: 1100 });
+    f.rpc.mockClear();
+    period.end -= 86400;
+    expect((await POST(signed(event))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+  it.each(["family-month", "plus-year"])("rejects a silent interval or price swap on %s", async plan => {
+    const f = fixture({ plan, amount: plan === "family-month" ? 1100 : 19900, renewal: true });
+    f.subscription.items.data[0].price.recurring.interval = plan === "family-month" ? "year" : "month";
+    const state = notification("customer.subscription.updated", f.subscription);
+    expect((await POST(signed(state))).status).toBe(503);
+    f.invoice.lines.data[0].pricing.price_details.price = "price_other";
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+  it.each(["family-month", "plus-year"])("rejects a %s invoice for the opposite interval at the right total", async plan => {
+    const f = fixture({ plan, amount: plan === "family-month" ? 1100 : 19900, renewal: true });
+    f.invoice.lines.data[0].period.end = seconds + (plan === "family-month" ? 365 : 31) * 86400;
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+  it("holds a monthly collection before its UK renewal day and accepts a failed collection only as state", async () => {
+    const f = fixture({ plan: "family-month", amount: 1100, renewal: true });
+    f.charge.balance_transaction.created = seconds - 86400;
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+    f.subscription.status = "past_due";
+    const failed = notification("invoice.payment_failed", f.invoice);
+    expect((await POST(signed(failed))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ kind: "subscription_state", status: "past_due" });
+    f.subscription.items.data[0].price.id = "price_other";
+    expect((await POST(signed(failed))).status).toBe(503);
+    expect(f.rpc).toHaveBeenCalledTimes(1);
+  });
   it("charges £199 for a Family Plus renewal", async () => {
     const f = fixture({ plan: "plus-year", amount: 19900, renewal: true });
     expect((await POST(signed(paidEvent()))).status).toBe(204);
     expect(f.rpc.mock.calls[0][1].e).toMatchObject({ renewal: true, amountPence: 19900 });
   });
   it.each([
+    ["the wrong price", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data[0].pricing.price_details.price = "price_wrong"; }],
+    ["a prorated line", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data[0].parent.subscription_item_details.proration = true; }],
+    ["an extra unit", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data[0].quantity = 2; }],
     ["no subscription line", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data = []; }],
     ["two subscription lines", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data.push(f.invoice.lines.data[0]); }],
     ["a period ending at capture", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data[0].period.end = f.charge.balance_transaction.created; }],

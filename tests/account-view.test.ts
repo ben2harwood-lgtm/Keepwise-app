@@ -667,9 +667,13 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).toContain("the end of 8 June 2027 (UK time)");
   });
   it("never promises the two yearly emails to a monthly member", async () => {
-    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "family-month" }));
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "family-month", currentPeriodEnd: "2027-06-25T12:00:00Z",
+      payments: [{ ...sub().payments[0], amountPence: 1100, periodEnd: "2027-06-25T12:00:00Z" }] }));
     const html = await account();
     expect(html).toContain(`in the ${DEFAULT_WINDOWS.lateDays} days before a renewal`);
+    expect(html).toContain("£11 a month");
+    expect(html).toContain("original billing day");
+    expect(html).toContain("first month");
     expect(html).not.toContain("each yearly renewal");
   });
   it("shows the renewal date and price with a one-step cancel, and hides the duplicate one-off card", async () => {

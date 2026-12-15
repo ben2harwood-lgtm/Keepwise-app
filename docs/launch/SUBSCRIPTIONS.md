@@ -203,6 +203,7 @@ Live-charging holds (Astra, PRs 78 and 79). Ticks show what is built. Hosted pro
 - [x] After the correction window closes, purchase confirmations and renewal notices give fixed cancellation deadlines and omit the later-arrival extension (PR 109).
 - [ ] Rehearse December 2026 and January 2027 contracts on hosted Stripe test clocks with approved test inboxes. Verify checkout, purchase confirmation, both reminders on the schedule above, the post-renewal notice, a failed collection, one-step cancellation, End now and refund. Confirm delivery of each acknowledgement and check delivery failure and retry against the [notices runbook](../notices/NOTICES.md).
 - [ ] Sender setup: the Resend domain, signed delivery webhook and sender address (Team 12), so delivery (not acceptance) opens access and starts the cancellation clock.
+- [x] G7 local tests with mocked Stripe cover £11 monthly Family checkout, invoice and subscription checks, the original billing day through short months, leap years and UK clock changes, plan-specific wording, annual-only Plus and explicit plan switches. AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
 - [ ] Verify with a Stripe test clock that monthly reminders retain the original billing day after February (31 January, 28 February, 31 March).
 
 Household sharing holds (Astra, PR 76 round 7: merged with sharing switched off at launch):

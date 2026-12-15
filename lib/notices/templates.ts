@@ -8,11 +8,11 @@
  */
 import { gbpPence, plans, type Plan } from "../pricing";
 import { legal, sellerDisclosure, syncLive } from "../legal";
-import { cancelDeadlines, underDmcc, startOfUkDay, DMCC_SUBSCRIPTIONS_START } from "../billing/subscription";
+import { followingRenewal, cancelDeadlines, underDmcc, startOfUkDay, DMCC_SUBSCRIPTIONS_START } from "../billing/subscription";
 import { ukDate } from "../billing/uk-days.mjs";
 import { START_NOW_VERSIONS } from "../checkout";
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./schedule";
-import { offer } from "../offer";
+import { monthlyBilling, monthlyMinimum, offer } from "../offer";
 
 export type { Plan } from "../pricing";
 export interface Rendered { subject: string; text: string; html: string }
@@ -64,22 +64,11 @@ export interface RenewalFacts {
   origin: string; plan: Plan; renewsAt: Date; pence: number; stage: "early" | "late" | "monthly"; contractMade: Date;
   /** The previous charge (refunded later or not), so the reminder can state it and any change (DMCC Act 2024 Sch 23 paras 32-33). */
   lastPaid?: { pence: number; at: Date; refunded?: boolean } | null;
-  /** The billing anchor (the original payment for monthly plans), so the following renewal keeps its day after a short month. */
+  /** The billing anchor (the verified Stripe order time for monthly plans), so the following renewal keeps its day after a short month. */
   anchor?: Date | null;
 }
 
-/**
- * The renewal after the one a reminder announces (Sch 23 para 38). Stripe keeps the billing anchor: the
- * anchor's day of the month at its time, or the month's last day when that day doesn't exist, and back to
- * the anchor's day afterwards (31 Jan, 28 Feb, 31 Mar). Monthly plans use the original payment day.
- */
-export function followingRenewal(renewsAt: Date, monthly: boolean, anchor: Date = renewsAt): Date {
-  const y = renewsAt.getUTCFullYear() + (monthly ? 0 : 1);
-  const m = renewsAt.getUTCMonth() + (monthly ? 1 : 0);
-  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-  return new Date(Date.UTC(y, m, Math.min(anchor.getUTCDate(), last), anchor.getUTCHours(), anchor.getUTCMinutes(),
-    anchor.getUTCSeconds(), anchor.getUTCMilliseconds()));
-}
+export { followingRenewal } from "../billing/subscription";
 
 function lastPaymentLine(last: { pence: number; at: Date; refunded?: boolean }, next: number): string {
   const was = last.refunded
@@ -262,6 +251,7 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
       ? `You paid ${price}${perMonth(f.pence)} on ${paid} for ${first} of ${plans[f.plan].name}.`
       : `Thank you. You paid ${price}${perMonth(f.pence)} on ${paid} for ${first} of ${plans[f.plan].name}. It started straight away, when your payment went through.`, strong: true },
   ];
+  if (monthly) body.push({ p: `${monthlyMinimum} ${monthlyBilling}` });
   if (f.refunded) {
     // The buyer's record: the outcome first, then the contract as it stood when they paid, in the past tense.
     body.push(

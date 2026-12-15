@@ -12,11 +12,21 @@ export function isRunningSubscriptionStatus(status: unknown): status is "active"
   return status === "active" || status === "trialing";
 }
 
+/** Stripe cycles in UTC. Always clamp the original day, never the previous month's shortened day. */
+export function followingRenewal(renewsAt: Date, monthly: boolean, anchor: Date = renewsAt): Date {
+  const y = renewsAt.getUTCFullYear() + (monthly ? 0 : 1);
+  const m = renewsAt.getUTCMonth() + (monthly ? 1 : 0);
+  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m, Math.min(anchor.getUTCDate(), last), anchor.getUTCHours(), anchor.getUTCMinutes(),
+    anchor.getUTCSeconds(), anchor.getUTCMilliseconds()));
+}
+
 /** The paid period starts at capture. Keep the renewal on the UK day shown at checkout. */
 export function firstRenewal(paidAt: Date, interval: "month" | "year" = "year"): Date {
+  if (interval === "month") return followingRenewal(paidAt, true);
   const day = ukDate(paidAt);
   const intoDay = paidAt.getTime() - startOfUkDay(day).getTime();
-  const renewalDay = interval === "month" ? addMonths(day, 1) : addDays(day, FIRST_YEAR_DAYS);
+  const renewalDay = addDays(day, FIRST_YEAR_DAYS);
   // A 25-hour day (clocks back) could push a late payment past midnight: keep it on the renewal day.
   return new Date(Math.min(startOfUkDay(renewalDay).getTime() + intoDay, endOfUkDay(renewalDay).getTime() - 60_000));
 }

@@ -8,7 +8,7 @@ import { legal, legalReady, noticeDetails, sharingOn, syncLive } from "../../lib
 import { firstRenewalDate, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
 import { GIFT_REFUNDS, GIFT_TERMS } from "../../lib/billing/gift";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
-import { membershipStart, planPrices } from "../../lib/offer";
+import { membershipStart, monthlyBilling, monthlyMinimum, planPrices } from "../../lib/offer";
 
 // Built on each request, to match the release, contact settings and household sharing.
 export const dynamic = "force-dynamic";
@@ -82,13 +82,14 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       </section>
       <section>
         <h2>4. Price and payment.</h2>
-        <p>{planPrices} {legal.vatLine} If we ever change the renewal price, we will tell you before your next renewal, in time for you to cancel before you are charged.</p>
+        <p>{planPrices} Family Plus is annual only. {legal.vatLine} If we ever change the renewal price, we will tell you before your next renewal, in time for you to cancel before you are charged.</p>
       </section>
       <section>
         <h2>5. How long it lasts and renewal.</h2>
         {SUBSCRIPTION_BILLING_READY && <p><strong>Gift membership.</strong> {GIFT_TERMS}</p>}
         <p>{SUBSCRIPTION_BILLING_READY && <strong>Family and Family Plus. </strong>}{membershipStart} Your membership then renews automatically for another year or month on your chosen plan, and the renewal price is taken on the renewal date, unless you cancel before then.</p>
         <p>For example, if you pay yearly on 18 December 2026, your first renewal is on {firstRenewalDate(new Date("2026-12-18T12:00:00Z"))}. If you pay on 8 January 2027, it is on {firstRenewalDate(new Date("2027-01-08T12:00:00Z"))}.</p>
+        <p>Monthly Family. {monthlyMinimum} {monthlyBilling}</p>
         <p>{YEARLY_REMINDERS} On the monthly plan, {MONTHLY_REMINDERS.replace("We", "we")} You can cancel at any time from your account page in one step. Your membership then runs to the end of the period you have paid for and is not renewed.</p>
       </section>
       <section>

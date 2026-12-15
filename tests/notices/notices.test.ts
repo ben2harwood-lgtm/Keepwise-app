@@ -314,6 +314,10 @@ describe("purchase confirmation and contracts made before 2027", () => {
     expect(refunded.text).toContain("the law also gives you a right to cancel within 14 days after each yearly renewal");
     const monthly = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "family-month", paidAt: new Date("2027-03-01T10:00:00Z"), deliveredAt: new Date("2027-03-01T10:00:00Z"),
       pence: 1100, renewsAt: new Date("2027-04-01T10:00:00Z"), renewalPence: 1100, startRequest: null });
+    expect(monthly.text).toContain("Minimum commitment: £11 for one month.");
+    expect(monthly.text).toContain("original billing day");
+    expect(monthly.text).toContain("on 1 April 2027 at £11, and then every month");
+    expect(monthly.text).not.toContain("each yearly renewal");
     expect(monthly.text).toContain("in the 7 days before a renewal, at least once every six months");
     expect(monthly.text).not.toMatch(/30 days|about £|12 months/);
   });
@@ -403,6 +407,14 @@ describe("notices job", () => {
   // Sends look at the real clock (never inside the last 10 minutes of a UK day): pin it to midday.
   beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2027-12-20T12:00:00Z")); });
   afterEach(() => { vi.useRealTimers(); });
+  it("uses the original order clock after February even when capture came later", async () => {
+    const { db } = fakeDb({ renewals: [{ ...renewalRow(1), plan: "family-month", kind: "renewal_monthly",
+      contract_made: "2028-01-31T22:59:00Z", anchor_at: "2028-01-31T23:01:00Z", renews_at: "2028-02-29T22:59:00Z" }] });
+    const sent: EmailMessage[] = [];
+    await runNotices(db, { name: "outbox", async send(message) { sent.push(message); return { id: "test" }; } },
+      { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: {} });
+    expect(sent[0].text).toContain("the renewal after this one is on 31 March 2028");
+  });
   it.each([
     ["family-year", "KeepWise Family", "year", "£99"],
     ["family-month", "KeepWise Family", "month", "£11"],

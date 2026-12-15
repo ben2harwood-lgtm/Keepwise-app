@@ -32,13 +32,13 @@ export async function generateMetadata(props: {
   return { title: `${checkoutConfig(params.tier, plan).label} checkout` };
 }
 
-export default async function CheckoutPage(props: { params: Promise<{ tier: string }>; searchParams?: Promise<{ plan?: string | string[]; refused?: string | string[] }> }) {
+export default async function CheckoutPage(props: { params: Promise<{ tier: string }>; searchParams?: Promise<{ plan?: string | string[]; interval?: string | string[]; refused?: string | string[] }> }) {
   const params = await props.params;
   const searchParams = await props.searchParams;
   if (!isCheckoutTier(params.tier)) notFound();
 
   const plan = searchParams?.plan ?? "family-year";
-  if (!isPlan(plan) || (params.tier !== "system" && searchParams?.plan !== undefined)) notFound();
+  if (!isPlan(plan) || searchParams?.interval !== undefined || (params.tier !== "system" && searchParams?.plan !== undefined)) notFound();
   const config = checkoutConfig(params.tier, plan);
   const billing = stripeConfig();
   const local = Boolean(localBillingUrl()) && params.tier === "system" && plan === "family-year";

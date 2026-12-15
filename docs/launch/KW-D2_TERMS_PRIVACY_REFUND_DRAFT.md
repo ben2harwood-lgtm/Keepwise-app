@@ -54,7 +54,7 @@ household planner; guides to common risks; and dated updates on what has changed
 
 **3. Who it is for.** Accounts and memberships are for parents and carers aged 18 or over. Children can use the guides with an adult. We do not create child accounts.
 
-**4. Price and payment.** KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year. [VAT LINE] If we ever change the renewal price, we will tell you before your next
+**4. Price and payment.** KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year. Family Plus is annual only. [VAT LINE] If we ever change the renewal price, we will tell you before your next
 renewal, in time for you to cancel before you are charged.
 
 **5. How long it lasts and renewal.**
@@ -64,6 +64,8 @@ renewal, in time for you to cancel before you are charged.
 **Family and Family Plus.** Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month. Your membership then renews automatically for another year or month on your chosen plan, and the renewal price is taken on the renewal
 date, unless you cancel before then. For example, if you pay yearly on 18 December 2026, your first renewal is on
 18 December 2027. If you pay on 8 January 2027, it is on 8 January 2028.
+
+Monthly Family. Minimum commitment: £11 for one month. Monthly billing follows your original billing day and time in GMT. In shorter months we use the last day, then return to your usual day when possible. During British Summer Time, a late evening renewal can fall on the next UK date.
 
 We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel. On the monthly plan, we email you a reminder in the 7 days before a renewal, at least once every six months, with the date, the price and how to cancel. You can
 cancel at any time from your account page in one step. Your membership then runs to the end of the period you have paid for

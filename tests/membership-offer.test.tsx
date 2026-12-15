@@ -231,11 +231,18 @@ describe("KW-A8B checkout page", () => {
         expect(html).toContain(`name="plan" value="${plan}"`);
         expect(text(html)).toContain(`Today: you pay ${amount} for your first ${interval}`);
         if (interval === "month") {
+          expect(text(html)).toContain("Minimum commitment: £11 for one month.");
+          expect(text(html)).toContain("original billing day");
           expect(text(html)).toContain("at least once every six months");
           expect(text(html)).not.toContain("after each yearly renewal");
         }
       }
     }
+  });
+
+  it.each(["plus-month", "plus-year", "family-year"])("never turns a monthly %s request into annual checkout", async plan => {
+    const props = { params: Promise.resolve({ tier: "system" }), searchParams: Promise.resolve({ plan, interval: "month" }) };
+    await expect(CheckoutPage(props)).rejects.toThrow(/404/);
   });
 
   it("live checkout stays closed until subscription billing lands, because the offer promises renewal and cancel", async () => {

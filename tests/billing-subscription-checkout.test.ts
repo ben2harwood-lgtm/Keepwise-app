@@ -29,12 +29,13 @@ function fixture() {
     status: "open", payment_status: "unpaid", url: "https://checkout.stripe.com/c/pay/cs_test_sub" };
   const item = { price, quantity: 1, currency: "gbp", amount_subtotal: 9900, amount_total: 9900, amount_discount: 0, amount_tax: 0 };
   const subscription = { object: "subscription", id: "sub_new", created: seconds - 310, livemode: false, status: "active", currency: "gbp",
-    latest_invoice: "in_first", trial_end: null as number | null,
-    items: { object: "list", has_more: false, data: [{ price: { id: "price_year" }, quantity: 1, current_period_end: Date.parse(RENEWAL_ISO) / 1000 }] } };
+    latest_invoice: "in_first", billing_cycle_anchor: seconds - 310, trial_end: null as number | null,
+    items: { object: "list", has_more: false, data: [{ price: { ...price }, quantity: 1, current_period_start: seconds - 300, current_period_end: Date.parse(RENEWAL_ISO) / 1000 }] } };
   const invoice = { object: "invoice", id: "in_first", livemode: false, status: "paid", currency: "gbp", billing_reason: "subscription_create",
     amount_due: 9900, amount_paid: 9900, amount_remaining: 0,
     parent: { type: "subscription_details", subscription_details: { subscription: "sub_new" } },
-    lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details" },
+    lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details", subscription_item_details: { proration: false } },
+      amount: 9900, quantity: 1, currency: "gbp", pricing: { type: "price_details", price_details: { price: price.id } },
       period: { start: seconds - 300, end: subscription.items.data[0].current_period_end } }] },
     payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_first", amount_paid: 9900, currency: "gbp",
       status: "paid", payment: { type: "payment_intent", payment_intent: "pi_first" } }] } };
@@ -93,23 +94,36 @@ beforeEach(() => {
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
 
+function planFixture(plan: NonNullable<CheckoutIntent["plan"]>, amount: number, interval: string) {
+  const f = fixture();
+  f.intent.plan = f.row.plan = plan;
+  f.intent.amountPence = f.row.amount_pence = f.price.unit_amount = amount;
+  f.price.recurring.interval = interval;
+  f.subscription.items.data[0].price.recurring = { ...f.price.recurring };
+  f.invoice.lines.data[0].amount = f.subscription.items.data[0].price.unit_amount = amount;
+  if (interval === "month") {
+    f.subscription.created = f.subscription.billing_cycle_anchor = f.subscription.items.data[0].current_period_start = seconds - 300;
+    f.invoice.lines.data[0].period.end = f.subscription.items.data[0].current_period_end = Date.parse("2027-01-20T09:55:00Z") / 1000;
+  }
+  f.item.amount_total = f.item.amount_subtotal = f.session.amount_total = f.session.amount_subtotal = amount;
+  f.invoice.amount_paid = f.invoice.amount_due = f.invoice.payments.data[0].amount_paid = amount;
+  f.payment.amount = f.payment.amount_received = f.charge.amount = f.charge.amount_captured = f.charge.balance_transaction.amount = amount;
+  return f;
+}
+
 describe("membership subscription checkout", () => {
   it.each([
     ["family-year", 9900, "year"], ["family-month", 1100, "month"], ["plus-year", 19900, "year"],
   ] as const)("creates and binds %s at list price with no discounts or subscription edits", async (plan, amount, interval) => {
-    const f = fixture();
-    f.intent.plan = f.row.plan = plan;
-    f.intent.amountPence = f.row.amount_pence = f.price.unit_amount = amount;
-    f.price.recurring.interval = interval;
-    if (interval === "month") {
-      f.invoice.lines.data[0].period.end = f.subscription.items.data[0].current_period_end = Date.parse("2027-01-20T09:55:00Z") / 1000;
-    }
-    f.item.amount_total = f.item.amount_subtotal = f.session.amount_total = f.session.amount_subtotal = amount;
-    f.invoice.amount_paid = f.invoice.amount_due = f.invoice.payments.data[0].amount_paid = amount;
-    f.payment.amount = f.payment.amount_received = f.charge.amount = f.charge.amount_captured = f.charge.balance_transaction.amount = amount;
+    const f = planFixture(plan, amount, interval);
     const created = await nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher)(f.intent);
     expect(created.amountPence).toBe(amount);
     expect(f.posts[0].body.get("custom_text[submit][message]")).toContain(`£${amount / 100} a ${interval}`);
+    if (interval === "month") {
+      const summary = f.posts[0].body.get("custom_text[submit][message]")!;
+      expect(summary).toContain("original billing day");
+      expect(summary).toContain("Minimum commitment: £11 for one month.");
+    }
     expect(f.posts[0].body.has("discounts[0][coupon]")).toBe(false);
     paidSession(f);
     expect((await POST(completed())).status).toBe(204);
@@ -118,6 +132,24 @@ describe("membership subscription checkout", () => {
       plan, access_starts: PAID_ISO, period_end: interval === "month" ? "2027-01-20T09:55:00.000Z" : RENEWAL_ISO,
     }));
     expect(f.posts).toHaveLength(1);
+  });
+  it.each(["month", "short period"])("rejects Plus with a provider %s even at £199", async change => {
+    const f = planFixture("plus-year", 19900, "year"); paidSession(f);
+    const item = f.subscription.items.data[0];
+    if (change === "month") item.price.recurring.interval = "month";
+    else item.current_period_end = item.current_period_start + 31 * 86400;
+    expect((await POST(completed())).status).toBe(503);
+    expect(f.posts).toHaveLength(0);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+  it.each(["anchor", "period", "price"])("holds conflicting monthly %s evidence before binding", async field => {
+    const f = planFixture("family-month", 1100, "month"); paidSession(f);
+    const item = f.subscription.items.data[0];
+    if (field === "anchor") f.subscription.billing_cycle_anchor -= 86400;
+    if (field === "period") item.current_period_end += 86400;
+    if (field === "price") item.price.recurring = { ...item.price.recurring, interval: "year" };
+    expect((await POST(completed())).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
   });
   it("creates a card-only subscription-mode session on the yearly price", async () => {
     const f = fixture();

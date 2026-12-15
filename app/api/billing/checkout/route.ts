@@ -42,8 +42,13 @@ export async function POST(request: Request): Promise<Response> {
     if (ticked !== startNowWording(now).version || !checkoutOpenNow(now)) return refused(refusal + "changed");
     let destination: string;
     try {
+      // Legacy annual forms can resume their own session, but cannot replace another choice.
+      const retire = nativeTerminalUnpaid(config, origin);
       destination = await prepareCheckout(tier, databaseCheckoutIo(db, session.user,
-        nativeCheckoutSession(config, origin), priceId, nativeTerminalUnpaid(config, origin), checkoutContext(config, origin)), ticked, now, plan);
+        nativeCheckoutSession(config, origin), priceId, (intent, replacement) => {
+          if (replacement && !form.has("plan")) throw new Error("checkout_denied");
+          return retire(intent, replacement);
+        }, checkoutContext(config, origin)), ticked, now, plan);
     } catch { return refused(back); }
     return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: destination } });
   } catch {

@@ -468,6 +468,29 @@ describe("changing plan during subscription checkout", () => {
     const submit = () => POST(nativePost("system", `&plan=plus-year&start_now=${startNowWording().version}`));
     return { old, next, submit, rpc, actions };
   }
+  function switchFromMonthly() {
+    const change = switchPlan();
+    const { old } = change;
+    old.row.plan = "family-month";
+    old.price.recurring.interval = "month";
+    old.row.amount_pence = old.price.unit_amount = old.item.amount_total = old.item.amount_subtotal = 1100;
+    old.session.amount_subtotal = old.session.amount_total = 1100;
+    return change;
+  }
+  it("never treats an omitted choice as consent to switch monthly Family to annual", async () => {
+    const { actions } = switchFromMonthly();
+    expect((await POST(nativePost())).headers.get("location")).toContain("refused=1");
+    expect(actions).toEqual(["kws_create_intent"]);
+  });
+  it("allows an explicit switch from monthly Family to annual Plus only on a yearly price", async () => {
+    const { submit, old, next } = switchFromMonthly();
+    expect((await submit()).headers.get("location")).toBe(next.session.url);
+    expect(old.session.status).toBe("expired");
+    const other = switchFromMonthly();
+    other.next.price.recurring.interval = "month";
+    expect((await other.submit()).headers.get("location")).toBe("/checkout/system?plan=plus-year&refused=1");
+    expect(other.actions).not.toContain("POST /v1/checkout/sessions");
+  });
   it("expires and verifies the open unpaid session before allocating the new plan", async () => {
     const { next, submit, rpc, actions } = switchPlan();
     expect((await submit()).headers.get("location")).toBe(next.session.url);

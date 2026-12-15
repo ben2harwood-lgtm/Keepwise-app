@@ -1163,6 +1163,63 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "Payments captured during immediate cancellation are no longer refunded to the original card."
+    },
+    {
+      "id": "CLM-170",
+      "wording": "Monthly billing follows your original billing day and time in GMT. In shorter months we use the last day, then return to your usual day when possible. During British Summer Time, a late evening renewal can fall on the next UK date.",
+      "sources": [
+        "lib/offer.ts",
+        "docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"
+      ],
+      "surfaces": [
+        "/terms",
+        "/checkout/system",
+        "Stripe Checkout",
+        "/account",
+        "Purchase confirmation email"
+      ],
+      "kind": "access",
+      "evidence": "G7. See lib/pricing.ts, tests/billing-subscription-checkout.test.ts, tests/billing-subscription-webhook.test.ts and tests/launch-legal.test.tsx. Hosted checks remain open.",
+      "scope": "Monthly Family, including the return to the original day after February.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The price, interval, cancellation rules or Stripe billing schedule changes."
+    },
+    {
+      "id": "CLM-171",
+      "wording": "Minimum commitment: £11 for one month.",
+      "sources": [
+        "docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"
+      ],
+      "surfaces": [
+        "/terms",
+        "/checkout/system",
+        "Stripe Checkout",
+        "Purchase confirmation email"
+      ],
+      "kind": "access",
+      "evidence": "G7. See lib/pricing.ts, tests/billing-subscription-checkout.test.ts, tests/billing-subscription-webhook.test.ts and tests/launch-legal.test.tsx. Hosted checks remain open.",
+      "scope": "Full-price monthly Family with cancellation before the next renewal.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The price, interval, cancellation rules or Stripe billing schedule changes."
+    },
+    {
+      "id": "CLM-172",
+      "wording": "Family Plus is annual only.",
+      "sources": [
+        "app/terms/page.tsx",
+        "docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"
+      ],
+      "surfaces": [
+        "/terms"
+      ],
+      "kind": "access",
+      "evidence": "G7. See lib/pricing.ts, tests/billing-subscription-checkout.test.ts, tests/billing-subscription-webhook.test.ts and tests/launch-legal.test.tsx. Hosted checks remain open.",
+      "scope": "Family Plus, available only on the annual interval.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The price, interval, cancellation rules or Stripe billing schedule changes."
     }
   ]
 }
