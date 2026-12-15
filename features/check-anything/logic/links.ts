@@ -188,6 +188,12 @@ export function findLinks(text: string): { start: number; end: number; text: str
       value = /^[^\s<>"'()]+/u.exec(text.slice(start))?.[0] ?? value;
       LINK.lastIndex = start + value.length;
     }
+    // "💳paypal.com": a symbol right before the host is part of the host a browser reads, so take it in.
+    let from = start;
+    if (!explicit) {
+      const symbols = /[\p{So}\p{Sk}]+$/u.exec(text.slice(0, start))?.[0] ?? "";
+      if (symbols) { from = start - symbols.length; value = symbols + value; }
+    }
     value = trimProse(value);
     // The dotted-host and file-name heuristics apply only to scheme-free text; explicit web addresses are
     // parsed as written, so dotless IP hosts such as https://[2001:db8::1]/ or https://2130706433/ are kept.
@@ -199,7 +205,7 @@ export function findLinks(text: string): { start: number; end: number; text: str
       found.truncated = true;
       break;
     }
-    found.push({ start, end: start + value.length, text: value });
+    found.push({ start: from, end: from + value.length, text: value });
   }
   return found;
 }

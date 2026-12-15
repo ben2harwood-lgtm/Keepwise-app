@@ -244,16 +244,31 @@ const SCAM_ADVICE = /\b(?:will|would|do(?:es)?|shall) (?:never|not) (?:ask|call|
 // Typing or giving over a login, code or card details is never calmed by a callback line in the same sentence.
 const HANDS_OVER = /\b(?:type|enter|give|tell|send|share|confirm|provide|input|fill in)\b[^.!?\n]{0,40}\b(?:login|log-in|password|passcode|pin|code|card|details|account number|sort code|memorable)\b/i;
 
+// An everyday code (WiFi, door, postcode) calms only the ask that is about it: the ask sits right next to the code, with
+// no login, card or account words between them. A later "and your postcode" never calms an earlier bank-login ask
+// (Codex review, edbd644).
+const RISKY_SPAN = /\b(?:log-?in|sign-?in|password|passcode|pin|card|bank|account|sort code|memorable|security|verification|otp)\b/i;
+function everydayNear(text: string, sentence: string, at: number): boolean {
+  const base = text.lastIndexOf(sentence, at);
+  const local = at - (base < 0 ? 0 : base);
+  for (const match of sentence.matchAll(new RegExp(EVERYDAY_CODE.source, "gi"))) {
+    const from = match.index ?? 0;
+    const to = from + match[0].length;
+    const span = from >= local ? sentence.slice(local, from) : sentence.slice(to, local);
+    if ((from >= local ? from - local <= 45 : local - to <= 25) && !RISKY_SPAN.test(span)) return true;
+  }
+  return false;
+}
+
 function calmMessage(input: string, links: LinkResult[], found: number[], filtered: (readonly [number, number])[]): boolean {
   if (links.some((link) => link.level === "warning" || link.level === "check")) return false;
   const text = input.replace(/[‘’ʼ]/g, "'");
   const places = [...[...text.matchAll(FLOOR_ASK)].map((match) => match.index ?? 0), ...found, ...filtered.map(([start]) => start)];
-  const everydayCode = new RegExp(EVERYDAY_CODE.source, "i");
   const advice = !links.length && SCAM_ADVICE.test(text);
   return places.length > 0 && places.every((at) => {
     const sentence = sentenceAround(text, at);
     return filtered.some(([start, end]) => at >= start && at < end)
-      || (!links.length && everydayCode.test(sentence))
+      || (!links.length && everydayNear(text, sentence, at))
       || (SAFE_CALLBACK.test(sentence) && !HANDS_OVER.test(sentence))
       || (advice && (SCAM_ADVICE.test(sentence) || /^\W*if (?:someone|anyone|they|it|you get|you're|you are)\b/i.test(sentence)))
       || skippedAsk(text, at) || (WRITER_PAYS.test(sentence) && !/\b(?:you|your|yours|u|ur)\b/i.test(sentence));
