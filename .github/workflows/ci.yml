@@ -2,13 +2,12 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, ultimate]
   pull_request:
 
 # Guardrails are hard build constraints (spec §2 / §10.3). CI is green only when
-# the content lint, the no-child-PII / structural guardrail tests, typecheck, and
-# the production build all pass. No secrets are required: the app builds and the
-# suite runs with the DB/analytics/Stripe layers un-configured (they no-op).
+# content lint, guardrails, typecheck, unit and database tests, and the build pass.
+# Database tests start embedded PostgreSQL and a local stand-in. No secrets needed.
 jobs:
   build-and-guardrails:
     runs-on: ubuntu-latest
@@ -36,6 +35,12 @@ jobs:
 
       - name: Guardrail + unit tests
         run: npm test
+
+      - name: Database tests (embedded PostgreSQL, no skips)
+        timeout-minutes: 20
+        run: |
+          npm run test:db -- --no-cache --reporter=default --reporter=json --outputFile="$RUNNER_TEMP/db-results.json"
+          node scripts/gate/check-db-results.mjs "$RUNNER_TEMP/db-results.json"
 
       - name: Production build
         run: npm run build
