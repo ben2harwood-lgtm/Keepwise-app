@@ -15,6 +15,8 @@ export interface AccessUser {
   email: string;
   /** True when a paid, non-refunded purchase exists (spec §6). */
   hasPaidPurchase: boolean;
+  /** The adult has their own subscription window, even if a gift or household covers access for longer. */
+  hasSubscriptionWindow?: boolean;
   /** Within 12 months of purchase OR an active subscription (spec §6). */
   isCurrent: boolean;
   isAdmin: boolean;

@@ -634,6 +634,33 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     for (const html of await memberPages()) expect(html).not.toMatch(/stay-current|Keep my membership|Cancel renewal/);
   });
 
+  it("never falls back to a one-off prompt when a session has a subscription but its billing row is missing", async () => {
+    const subscriber = { ...member, hasSubscriptionWindow: true, accessStartsAt: "2026-06-11", accessEndsAt: "2027-06-11" };
+    signIn(subscriber);
+    for (const html of await memberPages()) {
+      expect(html).toContain('href="/account"');
+      expect(html).not.toMatch(/stay-current|data-membership="one-off"|Cancel renewal|Keep my membership/);
+    }
+    const lapsed = { ...subscriber, accessEndsAt: expiresNow, isCurrent: false };
+    signIn(lapsed);
+    for (const html of await lockedPages(lapsed)) {
+      expect(html).toContain('href="/account"');
+      expect(html).not.toMatch(/stay-current|Renew the membership/);
+    }
+  });
+
+  it("offers one manual renewal on both member pages from the 30-day boundary", async () => {
+    const end = now + 30 * 86_400_000;
+    signIn({ ...member, accessEndsAt: new Date(end + 1).toISOString() });
+    for (const html of await memberPages()) expect(html).not.toContain("/checkout/stay-current");
+    vi.setSystemTime(now + 1);
+    for (const html of await memberPages()) {
+      expect(html.match(/href="\/checkout\/stay-current"/g)).toHaveLength(1);
+      expect(html).toContain("Renew the membership");
+      expect(html).not.toMatch(/Cancel renewal|Keep my membership/);
+    }
+  });
+
   it.each([
     ["2026-12-18", "2027-12-18", "18 December 2027"],
     ["2027-01-08", "2028-01-08", "8 January 2028"],
