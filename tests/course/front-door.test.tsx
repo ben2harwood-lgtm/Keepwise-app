@@ -163,3 +163,26 @@ describe("course front door", () => {
     expect(page.html()).not.toContain("Restart this session?");
   });
 });
+
+it("links three invitations to the same round and private parent prompts", () => {
+  const page = mount(CoursePath);
+  page.select("age-route", "together");
+  const html = page.html();
+  const invitations = html.split('aria-label="Ways to start"')[1]?.split("</nav>")[0];
+  expect(invitations?.match(/href="[^"]+"/g)).toEqual(['href="#suggestion"', 'href="#prediction"', 'href="#rehearsal"']);
+  for (const id of ["suggestion", "prediction", "rehearsal"]) expect(html).toContain('id="' + id + '"');
+  expect(html).toContain("What do you think your child will choose");
+  expect(html).toContain("Swap roles");
+  expect(html).not.toMatch(/<input|<textarea/);
+  expect(page.storage.setItem).not.toHaveBeenCalled();
+});
+
+it("offers the same case to read together, listen to or take on paper before play", () => {
+  const page = mount(player, "#route-together");
+  const intro = page.html();
+  expect(intro).toContain("Read together");
+  expect(intro).toContain("Listen");
+  expect(intro).toContain("ask someone to read");
+  expect(intro).toContain('href="/paper"');
+  expect(intro).not.toContain("Read aloud</button>");
+});
