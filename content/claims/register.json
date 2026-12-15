@@ -1163,6 +1163,114 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "Payments captured during immediate cancellation are no longer refunded to the original card."
+    },
+    {
+      "id": "CLM-161",
+      "wording": "Minimum commitment is the first paid period, subject to your cancellation and refund rights.",
+      "sources": [
+        "lib/checkout.ts"
+      ],
+      "surfaces": [
+        "/checkout/system",
+        "/terms",
+        "Purchase confirmation"
+      ],
+      "kind": "access",
+      "evidence": "The plan interval and firstRenewal in lib/billing/subscription.ts determine the first period. The account can stop renewal during it.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The minimum term or refund policy changes."
+    },
+    {
+      "id": "CLM-162",
+      "wording": "No minimum notice is needed. Cancel before the renewal date to avoid the next payment.",
+      "sources": [
+        "lib/checkout.ts"
+      ],
+      "surfaces": [
+        "/checkout/system",
+        "/terms",
+        "Purchase confirmation"
+      ],
+      "kind": "access",
+      "evidence": "The account offers one-step cancellation at period end. See tests/membership-actions.test.ts and the renewal reminder in lib/notices/templates.ts.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The cancellation deadline or effect of cancelling changes."
+    },
+    {
+      "id": "CLM-163",
+      "wording": "Price changes apply only at renewal. We email you the new price in time to cancel.",
+      "sources": [
+        "lib/checkout.ts"
+      ],
+      "surfaces": [
+        "/checkout/system",
+        "/terms",
+        "Purchase confirmation"
+      ],
+      "kind": "access",
+      "evidence": "Terms sections 4 and 7 cover advance notice and account emails. Ben must confirm the process before any price change, including months without a routine reminder.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The notice method, timing or renewal price policy changes."
+    },
+    {
+      "id": "CLM-164",
+      "wording": "We accept card payments only, in pounds sterling.",
+      "sources": [
+        "lib/legal.ts"
+      ],
+      "surfaces": [
+        "/checkout/system",
+        "/terms",
+        "Purchase confirmation"
+      ],
+      "kind": "access",
+      "evidence": "lib/billing/fulfilment.ts requests only card payments and verifies GBP prices.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The payment methods or currency change."
+    },
+    {
+      "id": "CLM-165",
+      "wording": "Online only, for one household. The buyer must be a parent or carer aged 18 or over.",
+      "sources": [
+        "lib/legal.ts"
+      ],
+      "surfaces": [
+        "/checkout/system",
+        "/terms",
+        "Purchase confirmation"
+      ],
+      "kind": "access",
+      "evidence": "Membership terms sections 2, 3 and 7 and the adult checkout session requirement.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Eligibility, delivery or household access changes."
+    },
+    {
+      "id": "CLM-166",
+      "wording": "You need an up-to-date web browser and an internet connection to use the library. You need access to your email for sign-in codes.",
+      "sources": [
+        "lib/legal.ts"
+      ],
+      "surfaces": [
+        "/checkout/system",
+        "/terms",
+        "Purchase confirmation"
+      ],
+      "kind": "access",
+      "evidence": "The online library uses a browser and the sign-in flow uses an emailed code. See terms sections 7 and 8.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
     }
   ]
 }

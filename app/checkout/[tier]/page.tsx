@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { SiteHeader } from "../../../components/SiteHeader";
-import { canSell, sellerDisclosure } from "../../../lib/legal";
+import { canSell, libraryRequirements, paymentMethod, sellerDisclosure, supplyLimits } from "../../../lib/legal";
 import { brand } from "../../../lib/brand";
 import { checkoutConfig, checkoutPath, keyInfo, isCheckoutTier, liveCheckoutAllowed, START_NOW_FIELD, startNowWording, checkoutOpenNow } from "../../../lib/checkout";
 
@@ -116,6 +116,10 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
               </p>
             </article> : <article className="card">
               <h2>{available ? "Your membership" : "Before this goes live"}</h2>
+              {available && params.tier === "system" && <>
+                <p>{paymentMethod} {supplyLimits}</p>
+                <p>{libraryRequirements}</p>
+              </>}
               {params.tier === "system" && <nav aria-label="Choose your membership">
                 {Object.keys(plans).filter(isPlan).map(id => <p key={id}>
                   <Link href={checkoutPath("system", id)} aria-current={id === plan ? "page" : undefined}>
@@ -127,10 +131,6 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
               {renewalStart && <p data-renewal-start>{renewalStart}</p>}
               {available ? <>
                 <p>{offer.refund}</p>
-                {params.tier === "system" && <section data-key-info aria-labelledby="key-info-heading">
-                  <h3 id="key-info-heading">Key information before you pay</h3>
-                  <ul>{keyInfo(now, plan).map(line => <li key={line}>{line}</li>)}</ul>
-                </section>}
                 <p className="fine">{offer.boundary}. If you have a current concern, contact{" "}
                   {concernLinks.map((link, index) => <span key={link.href}>
                     {index > 0 && " or "}<a href={link.href} rel="noopener noreferrer">{link.label}</a>
@@ -146,6 +146,13 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 Do not collect child names, school details, screenshots, messages,
                 account handles or incident details in the payment flow.
               </p>
+              {available && params.tier === "system" && <section className="card" data-key-info aria-labelledby="key-info-heading"
+                style={{ marginBlock: 24, padding: 20 }}>
+                <h3 id="key-info-heading">Key information before you pay</h3>
+                <ul style={{ display: "grid", gap: 12, marginBottom: 16 }}>{keyInfo(now, plan).map(line => <li key={line}>{line}</li>)}</ul>
+                <p>Read the full terms on <Link href="/terms#cancelling">cancelling and refunds</Link> and{" "}
+                  <Link href="/terms#consumer-rights">your consumer rights</Link>.</p>
+              </section>}
               {available && !checkoutOpenNow(now) && <p data-checkout-paused>Checkout pauses for the last few minutes of 31 December while the new year’s terms start. Please come back after midnight. Nothing has been charged.</p>}
               {available && checkoutOpenNow(now) && <form action={local ? "/api/billing/local" : "/api/billing/checkout"} method="post" data-kw-buy>
                 <input type="hidden" name={local ? "action" : "tier"} value={local ? "start" : params.tier} />
