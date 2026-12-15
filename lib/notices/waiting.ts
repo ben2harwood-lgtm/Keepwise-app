@@ -5,13 +5,13 @@
  * it waits. This reads the waiting confirmation and records a saved copy.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { confirmationFor } from "./job";
+import { confirmationFor, type NoticeDates } from "./job";
 import type { Rendered } from "./templates";
 
 export interface WaitingConfirmation { invoice: string; rendered: Rendered }
 
-interface WaitingRow { invoice_id: string; plan: string; amount_pence: number; paid_at: string; renews_at: string;
-  start_wording: string | null; start_requested_at: string | null; cancel_info_at: string | null }
+interface WaitingRow extends NoticeDates { invoice_id: string; plan: string; amount_pence: number; paid_at: string; renews_at: string;
+  start_wording: string | null; start_requested_at: string | null }
 
 /** The signed-in adult's first payment still waiting for its confirmation, or null. Throws if the database fails. */
 export async function waitingConfirmation(db: SupabaseClient, adult: string, origin: string): Promise<WaitingConfirmation | null> {

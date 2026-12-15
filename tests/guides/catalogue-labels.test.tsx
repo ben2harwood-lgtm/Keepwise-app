@@ -6,6 +6,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import * as mdx from "../../components/Mdx";
 import { claims } from "../../content/claims/register.json";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
+import GuidesIndex from "../../app/guides/page";
 import PlatformPage from "../../app/library/platforms/[slug]/page";
 import { GuidePage } from "../../components/guides/GuidePage";
 import { GuideLabels } from "../../components/guides/GuideLabels";
@@ -13,6 +14,7 @@ import { PlatformEntryPage } from "../../components/topics/PlatformEntryPage";
 import { getGuide, getGuides, type Guide } from "../../lib/guides";
 import { getPlatformEntries, getPlatformEntry } from "../../lib/topics/platforms";
 import { apps } from "../../lib/first-phone/facts";
+import * as release from "../../lib/release";
 
 vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
 
@@ -40,10 +42,52 @@ describe("catalogue evidence labels", () => {
       const copy = html.replace(/<\/(?:header|h[1-6]|p|li|section|div)>/g, "\n").replace(/<[^>]+>/g, " ");
       expect(checkRenderedClaims(route, copy, claims), route).toEqual([]);
     }
+    check("/guides", renderToStaticMarkup(<GuidesIndex />));
     for (const entry of getPlatformEntries()) {
       check(`/apps/${entry.slug}`, renderToStaticMarkup(<PlatformEntryPage entry={entry} />));
     }
     for (const guide of getGuides()) check(`/guides/${guide.slug}`, await renderGuide(guide));
+  });
+
+  it("shows evidence only for guides the catalogue can open", () => {
+    const { servedPath } = release;
+    vi.spyOn(release, "servedPath").mockImplementation((path) =>
+      path === "/guides/whatsapp-settings" ? undefined : servedPath(path));
+    const index = renderToStaticMarkup(<GuidesIndex />);
+    expect(index.includes('href="/guides/whatsapp-settings"')).toBe(false);
+    expect(index).toContain('href="/guides/roblox-chat-and-spending"');
+    expect(index.match(/>Full guide</g)).toHaveLength(getGuides().length - 1);
+    expect(index).not.toContain("Device-tested");
+  });
+
+  it("pairs WhatsApp reader ages with the UK rule for independent use and a conditional fallback", async () => {
+    const guide = getGuide("whatsapp-settings")!;
+    const index = renderToStaticMarkup(<GuidesIndex />);
+    const card = index.split('href="/guides/whatsapp-settings"')[1].split("</details>")[0];
+    const app = renderToStaticMarkup(<PlatformEntryPage entry={getPlatformEntry("whatsapp")!} />);
+    for (const html of [card, app, await renderGuide(guide)]) {
+      expect(html).toContain("Reader ages 11 to 12, 13 to 14");
+      expect(html).toContain('href="https://www.whatsapp.com/legal/terms-of-service-uk"');
+      expect(html).toContain("UK terms say 13 or over to use it on your own");
+      expect(html).toMatch(/Check whether a parent-managed account is available in the UK.*wait until 13/);
+      expect(html).toContain("Pointer to the maker’s help");
+      expect(html).toContain('Source consulted <time dateTime="2026-12-12">');
+      expect(html).not.toContain("Device-tested");
+    }
+  });
+
+  it("keeps undated and future sources out of Checked against", async () => {
+    const help = { title: "Help page", url: "https://example.org/help", makerHelp: true };
+    const later = { title: "Other page", url: "https://example.org/later", consultedOn: "2999-01-01" };
+    const dated = { title: "Terms", url: "https://example.org/terms", consultedOn: "2026-11-01" };
+    const html = await renderGuide({ ...roblox, sourceLinks: [help, dated, later] });
+    const checked = html.split("Checked against</h2>")[1].split("</ul>")[0];
+    expect(checked).toContain(dated.url);
+    expect(checked).not.toContain(help.url);
+    expect(checked).not.toContain(later.url);
+    const undated = await renderGuide({ ...roblox, sourceLinks: [help, later] });
+    expect(undated).toContain(later.url);
+    expect(undated).not.toMatch(/Checked against|Source consulted|Device-tested/);
   });
 
   it("ties each dated source to the recorded audit and makes no current device claim", () => {
