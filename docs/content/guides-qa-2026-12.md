@@ -208,3 +208,120 @@ Local `curl -L` with a browser user agent returned DNS errors. I opened the addr
 | 89 | [Apple photo location metadata](https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web) | Updated the short link to the full article. Both denying Camera location access and omitting location when sharing are covered. |
 | 90 | [Internet Matters WhatsApp guide](https://www.internetmatters.org/resources/whatsapp-safety-a-how-to-guide-for-parents/) | Updated the advice link and added [WhatsApp UK terms](https://www.whatsapp.com/legal/terms-of-service-uk). Limited the age statement to setting up one’s own account and removed the blanket dashboard claim. [WhatsApp’s rollout page](https://www.whatsapp.com/parentalcontrols) does not confirm UK availability. Removed the absolute assurance about two-step verification. |
 | 92 | [Internet Matters Windows 11 guide](https://www.internetmatters.org/parental-controls/smartphones-and-other-devices/windows-11-parental-controls/) | Updated to the www address with trailing slash. The child account, personal sign-in and time limit instructions remain supported. |
+
+## 5. Latest automated link check
+
+Run `node scripts/content/check-guide-links.mjs` from the repository root to refresh the table below.
+In GitHub Actions, choose **Check guide links** and **Run workflow**, then download **guide-link-report**.
+The workflow leaves the repository unchanged.
+
+Each distinct address appears once with every guide that cites it. Arrows show HTTP redirects.
+`ENOTFOUND` means the runner could not resolve the hostname.
+A response alone cannot confirm the advice. If a request fails, try the link in a browser before changing a guide.
+
+<!-- guide-link-results:start -->
+Checked 100 distinct URLs across 37 guides. Received HTTP responses from 0.
+
+| Checked (UTC) | HTTP status | Guide | Source |
+| --- | --- | --- | --- |
+| 2026-12-13 | Unverified (ENOTFOUND) | `ai-and-schoolwork` | <https://www.jcq.org.uk/knowledge-hub/ai-use-in-assessments-your-role-in-protecting-the-integrity-of-qualifications/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `ai-and-schoolwork` | <https://www.gov.uk/government/publications/ai-in-coursework-resources-for-schools/lesson-plan-ai-and-your-coursework-accessible--2> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `ai-chatbots` | <https://openai.com/index/introducing-parental-controls/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `ai-chatbots`, `ai-companions` | <https://help.openai.com/en/articles/12315553-managing-parental-controls-in-chatgpt> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `ai-chatbots`, `first-android` | <https://support.google.com/gemini/answer/16109150?hl=en-GB> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `ai-companions` | <https://www.gov.uk/government/consultations/growing-up-in-the-online-world-a-national-consultation/outcome/growing-up-in-the-online-world-progress-statement> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `ai-companions` | <https://help.replika.com/hc/en-us/articles/360046490691-How-do-I-update-my-birthday-or-age> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `ai-companions` | <https://blog.character.ai/an-update-on-changes-to-our-under-18-experience/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `ai-companions` | <https://about.fb.com/news/2025/10/teen-ai-safety-approach/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `ai-companions` | <https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `ai-companions`, `deepfake-of-your-child` | <https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-parent/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `broadband-router` | <https://saferinternet.org.uk/guide-and-resource/parental-controls-offered-by-your-home-internet-provider> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `broadband-router` | <https://www.bt.com/help/broadband/manage-service/how-to-keep-your-family-safe-online-with-bt-parental-controls-an> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `chromebook` | <https://support.google.com/chromebook/answer/7680868?hl=en> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `chromebook` | <https://support.google.com/families/answer/9055704?hl=en> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `cyberbullying` | <https://www.nspcc.org.uk/advice-for-families/dealing-with-bullying/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `cyberbullying` | <https://www.childline.org.uk/info-advice/bullying-abuse-safety/types-bullying/bullying-cyberbullying/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `deepfake-of-your-child`, `nudify-apps` | <https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `deepfake-of-your-child` | <https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `deepfake-of-your-child` | <https://www.iwf.org.uk/en/uk-report/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `deepfake-of-your-child` | <https://www.nspcc.org.uk/keeping-children-safe/reporting-abuse/what-to-do-child-reveals-abuse/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `deepfake-of-your-child` | <https://www.nspcc.org.uk/about-us/our-services/nspcc-helpline> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `discord-family-center` | <https://discord.com/safety/family-center-is-getting-an-update> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `discord-family-center` | <https://discord.com/blog/safer-for-teens-same-discord-for-adults> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `discord-family-center` | <https://discord.com/safety/adapting-discord-for-the-uk-online-safety-act> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `discord-family-center`, `growing-up-online`, `instagram-teen-accounts`, `pinterest-and-bereal`, `reddit-for-teens`, `snapchat-family-center`, `tiktok-family-pairing`, `twitch-settings`, `youtube-settings` | <https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `first-android` | <https://support.google.com/families/answer/7101025> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `first-android` | <https://support.google.com/families/answer/9055704> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `first-android` | <https://support.google.com/families/answer/7106787> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `first-iphone` | <https://support.apple.com/en-us/102617> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `first-iphone`, `tablets` | <https://support.apple.com/en-gb/108806> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `first-iphone` | <https://www.apple.com/uk/newsroom/2025/06/apple-expands-tools-to-help-parents-protect-kids-and-teens-online/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `fortnite-settings` | <https://safety.epicgames.com/parental-controls> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `fortnite-settings` | <https://safety.epicgames.com/cabined-accounts> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `game-consoles` | <https://www.playstation.com/en-gb/support/account/ps-family-app/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `game-consoles` | <https://www.nintendo.com/en-gb/Support/Parental-Controls/Parental-Controls-for-Nintendo-Switch-2-and-Nintendo-Switch-Overview-FAQ-1494768.html> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `game-consoles` | <https://www.xbox.com/en-GB/family-hub> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `growing-up-online` | <https://www.gov.uk/government/news/whats-changing-for-children-on-social-media-from-25-july-2025> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `growing-up-online` | <https://www.ofcom.org.uk/online-safety/protecting-children/new-rules-for-a-safer-generation-of-children-online> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `growing-up-online`, `hacked-account-or-lost-phone` | <https://www.ncsc.gov.uk/news/ncsc-leave-passwords-in-the-past-passkeys-are-the-future> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `hacked-account-or-lost-phone` | <https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `hacked-account-or-lost-phone` | <https://support.apple.com/en-gb/101593> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `hacked-account-or-lost-phone` | <https://support.google.com/android/answer/6160491> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `hacked-account-or-lost-phone` | <https://www.ofcom.org.uk/phones-and-broadband/mobile-phones/lost-or-stolen-phone> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `hacked-account-or-lost-phone` | <https://www.psni.police.uk/safety-and-support/keeping-safe/protecting-yourself/out-and-about/protect-your-mobile-phone-and> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `hi-mum-texts`, `whatsapp-settings` | <https://www.psni.police.uk/safety-and-support/keeping-safe/scams-and-fraud/whatsapp-family-impersonation-scam> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `hi-mum-texts`, `parcel-texts` | <https://www.reportfraud.police.uk/news/report-fraud-service-goes-live/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `hi-mum-texts` | <https://stopscamsuk.org.uk/our-programmes/159-phone-number/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `instagram-teen-accounts` | <https://about.fb.com/news/2026/04/instagram-expands-teen-accounts-inspired-by-13-content-ratings/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `instagram-teen-accounts` | <https://techcrunch.com/2024/09/17/instagram-tightens-restrictions-on-teen-accounts-putting-parents-in-control/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `instagram-teen-accounts` | <https://familycenter.meta.com/uk/our-products/instagram/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `mac-screen-time` | <https://support.apple.com/en-gb/guide/child-safety/kmp239668ukx/web> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `mac-screen-time` | <https://support.apple.com/guide/child-safety/whats-new-with-parental-controls-k6zl0kw9zbgr/web> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `minecraft-settings` | <https://www.minecraft.net/en-us/article/parental-controls> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `minecraft-settings` | <https://support.microsoft.com/en-us/family-safety/get-the-microsoft-family-safety-app> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `nudify-apps` | <https://www.cps.gov.uk/prosecution-guidance/indecent-and-prohibited-images-children> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `nudify-apps` | <https://www.legislation.gov.uk/ukpga/2025/18/section/138> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `nudify-apps` | <https://www.iwf.org.uk/news-media/news/hundreds-of-british-under-18s-reporting-nude-or-sexual-imagery-of-themselves-say-its-faked-or-manipulated/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `nudify-apps` | <https://www.gov.uk/government/publications/sharing-nudes-and-semi-nudes-advice-for-education-settings-working-with-children-and-young-people/sharing-nudes-and-semi-nudes-how-to-respond-to-an-incident-overview> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `other-ai-apps` | <https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-young-people> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `other-ai-apps` | <https://www.anthropic.com/legal/consumer-terms> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `other-ai-apps` | <https://techcrunch.com/2026/01/23/meta-pauses-teen-access-to-ai-characters-ahead-of-new-version/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `parcel-texts` | <https://www.royalmail.com/help/scam-protection> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `parcel-texts` | <https://www.ncsc.gov.uk/guidance/scam-missed-parcel-sms-messages> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `pinterest-and-bereal` | <https://help.pinterest.com/en/article/teen-safety-options> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `pinterest-and-bereal` | <https://help.bereal.com/hc/en-us/articles/10444893090205-Audience> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `pinterest-and-bereal` | <https://bereal.com/child-safety> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `pinterest-and-bereal` | <https://help.bereal.com/hc/en-us/articles/7531343765405-Share-your-Location> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `pinterest-and-bereal` | <https://help.bereal.com/hc/en-us/articles/7350386715165--Time-to-BeReal> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `reddit-for-teens` | <https://www.engadget.com/social-media/reddit-begins-age-verification-checks-for-uk-users-134516723.html> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `reddit-for-teens` | <https://www.engadget.com/social-media/reddit-fined-196-million-over-age-verification-checks-in-the-uk-173705048.html> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `roblox-chat-and-spending` | <https://about.roblox.com/newsroom/2026/01/roblox-age-checks-required-to-chat> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `roblox-chat-and-spending` | <https://about.roblox.com/newsroom/2026/05/what-families-should-know-roblox-kids-select> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `roblox-chat-and-spending` | <https://about.roblox.com/age-estimation> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `school-devices` | <https://www.gov.uk/guidance/safeguarding-devices> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `school-devices` | <https://www.gov.uk/guidance/meeting-digital-and-technology-standards-in-schools-and-colleges/filtering-and-monitoring-core-standard> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `screen-time-agreement`, `what-a-photo-gives-away` | <https://www.gov.uk/government/publications/uk-cmo-commentary-on-screen-time-and-social-media-map-of-reviews> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `screen-time-agreement` | <https://www.rcpch.ac.uk/resources/screen-time-online-harms-resources-members> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `smart-speakers` | <https://digprjsurvey.amazon.co.uk/csad/help/node/GAA2RYUEDNT5ZSNK> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `smart-speakers` | <https://support.google.com/googlehome/answer/16686287> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `smartwatches` | <https://support.apple.com/en-au/109036> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `smartwatches` | <https://www.apple.com/uk/watch/cellular/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `snapchat-family-center` | <https://parents.snapchat.com/family-center?lang=en-US> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `snapchat-family-center` | <https://newsroom.snap.com/deeper-insights-with-family-center> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `steam-families` | <https://help.steampowered.com/en/faqs/view/054C-3167-DD7F-49D4> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `steam-families` | <https://www.pcworld.com/article/2270024/steam-family-feature-offers-better-sharing-and-parental-controls.html> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `tablets` | <https://www.aboutamazon.co.uk/news/devices/set-parental-controls-using-amazon-parent-dashboard> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `tiktok-family-pairing` | <https://newsroom.tiktok.com/new-ways-we-are-supporting-parents-and-helping-teens-build-balanced-digital-habits-uk?lang=en-GB> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `tiktok-family-pairing` | <https://techcrunch.com/2020/04/16/tiktok-to-launch-parental-controls-globally-disable-direct-messaging-for-users-under-16/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `twitch-settings` | <https://connectsafely.org/twitch/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `twitch-settings` | <https://blog.twitch.tv/en/2023/06/20/introducing-content-classification-labels> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `twitch-settings` | <https://www.tubefilter.com/2024/05/22/twitch-sexual-explicit-violent-content-classification-guidelines/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `what-a-photo-gives-away` | <https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `whatsapp-settings` | <https://faq.whatsapp.com/695318248185629> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `whatsapp-settings` | <https://www.internetmatters.org/resources/whatsapp-safety-a-how-to-guide-for-parents/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `whatsapp-settings` | <https://www.whatsapp.com/legal/terms-of-service-uk> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `windows-pc` | <https://support.microsoft.com/en-gb/family-safety/filter-websites-and-searches-using-microsoft-family-safety> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `windows-pc` | <https://www.internetmatters.org/parental-controls/smartphones-and-other-devices/windows-11-parental-controls/> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `youtube-settings` | <https://support.google.com/youtube/answer/15253498?hl=en-GB> |
+| 2026-12-13 | Unverified (ENOTFOUND) | `youtube-settings` | <https://support.google.com/youtube/answer/13877231?hl=en-gb> |
+<!-- guide-link-results:end -->

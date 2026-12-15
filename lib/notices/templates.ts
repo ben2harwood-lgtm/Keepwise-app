@@ -7,7 +7,7 @@
  * the family's own device); no tracking pixels or tracked links.
  */
 import { gbpPence, plans, type Plan } from "../pricing";
-import { legal, syncLive } from "../legal";
+import { legal, sellerDisclosure, syncLive } from "../legal";
 import { cancelDeadlines } from "../billing/subscription";
 import { ukDate } from "../billing/uk-days.mjs";
 import { START_NOW_VERSIONS } from "../checkout";
@@ -29,7 +29,7 @@ type Block = { p: string; strong?: boolean } | { link: string; label: string };
 function footer(reason: string, unsubscribe?: string): Block[] {
   const blocks: Block[] = [{ p: reason }];
   if (unsubscribe) blocks.push({ link: unsubscribe, label: "Stop these emails" });
-  blocks.push({ p: `KeepWise is run by ${legal.name}, ${legal.address}. Questions: ${legal.supportEmail}.` });
+  blocks.push({ p: `KeepWise is run by ${sellerDisclosure}` });
   return blocks;
 }
 
@@ -175,12 +175,20 @@ export function coolingOffNotice(f: CoolingOffFacts): Rendered {
     body.push({ p: `We promise you 14 days to change your mind after every renewal, without giving a reason. ${period}${laterArrival}`, strong: true });
   }
   body.push(
-    { p: f.paidAt ? "To cancel, open your account page and choose \"Refund this payment\" next to this renewal. It takes one step." : "To cancel, open your account page and choose \"Cancel renewal\"." },
-    { link: `${f.origin}/account`, label: "Open your account" },
     { p: f.paidAt
-      ? `If you cancel by the end of ${promiseDay}, you get the whole ${price} back, with nothing taken off, to the card you paid with. Your membership ends when you cancel. Refunds usually take 5 to 10 working days to arrive.`
-      : `Your card may still be charged for this renewal after that, because the payment was already due. If it is, choose "Refund this payment" next to it on your account page within 14 days of the day it is taken (your account page shows the last day). You get the whole ${price} back, with nothing taken off, and your membership ends then.` },
+      ? 'To cancel, open your account page and choose "Refund this payment" next to this renewal. It takes one step.'
+      : 'To cancel this unpaid renewal, open your account page and choose "End now". This ends your membership straight away and stops future renewals. You no longer owe this payment.' },
+    { link: `${f.origin}/account`, label: "Open your account" },
   );
+  if (f.paidAt) {
+    body.push({ p: `If you cancel by the end of ${promiseDay}, you get the whole ${price} back, with nothing taken off, to the card you paid with. Your membership ends when you cancel. Refunds usually take 5 to 10 working days to arrive.` });
+  } else {
+    body.push(
+      { p: '"Cancel renewal" only stops future renewals. This payment is still due if you use that button alone.' },
+      { p: `If the payment goes through while we end your membership, we automatically refund the full ${price} to your card.` },
+      { p: `If you have already paid by the time you open your account, find the renewal payment. To cancel, choose "Refund this payment" next to it on your account page within 14 days of the day it is taken (your account page shows the last day). You get the whole ${price} back, with nothing taken off, and your membership ends then.` },
+    );
+  }
   if (statutory) body.push({ p: "Under the law alone a refund could be reduced for the days you have used; our promise gives you the whole renewal payment back." });
   body.push({ p: "If you want to keep your membership, you don't need to do anything." });
   return render(`Your KeepWise membership has renewed: you can cancel until ${promiseDay}`, "Your membership has renewed", body,

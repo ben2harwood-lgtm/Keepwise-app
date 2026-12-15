@@ -59,6 +59,8 @@ export function SessionPlayer({
   dataId: string;
 }) {
   const [route, setRoute] = useState<Route | null>(null);
+  const [preferred, setPreferred] = useState<RouteSummary>();
+  const [changing, setChanging] = useState(false);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<Picked>(null);
   const [revealed, setRevealed] = useState(false);
@@ -66,6 +68,16 @@ export function SessionPlayer({
   const canSpeak = voice !== null;
   const heading = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
+
+  // Keep the introduction and adult guidance before the first decision, even for a preselected route.
+  useEffect(() => {
+    if (routes.length === 1) return;
+    const match = routes.find((item) => window.location.hash === `#route-${item.id}`);
+    if (match) {
+      setPreferred(match);
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    }
+  }, [routes]);
 
   useEffect(() => {
     if (!("speechSynthesis" in window)) return;
@@ -84,10 +96,12 @@ export function SessionPlayer({
     // Move focus to the new step's heading, but not on first page load.
     if (!started.current) return;
     heading.current?.focus();
-  }, [route, index, canSpeak]);
+  }, [route, index, canSpeak, changing]);
 
   function chooseRoute(next: RouteSummary | null) {
     started.current = true;
+    setChanging(false);
+    setPreferred(undefined);
     setRoute(next ? loadRoute(dataId, next.id) : null);
     setIndex(0);
     setPicked(null);
@@ -111,18 +125,37 @@ export function SessionPlayer({
     synth.speak(utterance);
   }
 
-  if (!route) {
+  if (!route || changing) {
     return (
       <section className={`kw-glass ${styles.panel}`} aria-labelledby="choose-route">
         <h2 id="choose-route" ref={heading} tabIndex={-1} className={styles.stepTitle}>
-          Who&apos;s doing this together?
+          {changing ? "Restart this session?" : preferred ? "Ready to start?" : "Who’s doing this together?"}
         </h2>
-        <p className={styles.text}>Pick the route that fits the youngest person taking part. You can switch at any time.</p>
+        {changing && route ? (
+          <>
+            <p className={styles.text}>
+              Pick an age route to start this session again at step 1. Your answers will clear.
+              Any sessions you’ve marked finished will stay ticked.
+            </p>
+            <button type="button" className={styles.textButton} onClick={() => setChanging(false)}>
+              Keep playing {route.name} at step {index + 1}
+            </button>
+          </>
+        ) : preferred ? (
+          <button type="button" className={styles.textButton} onClick={() => {
+            setPreferred(undefined);
+            heading.current?.focus();
+          }}>
+            Choose a different age route
+          </button>
+        ) : (
+          <p className={styles.text}>Pick the route that fits the youngest person taking part. You can switch at any time.</p>
+        )}
         <ul className={styles.routes}>
-          {routes.map((option) => (
+          {(preferred ? [preferred] : routes).map((option) => (
             <li key={option.id}>
               <button type="button" className={styles.routeButton} onClick={() => chooseRoute(option)}>
-                <span className={styles.routeName}>{option.name}</span>
+                <span className={styles.routeName}>{changing ? "Restart on " : preferred ? "Start " : ""}{option.name}</span>
                 <span className={styles.routeAges}>{option.ages}</span>
                 <span className={styles.routeHow}>{option.how}</span>
               </button>
@@ -166,9 +199,15 @@ export function SessionPlayer({
               Skip this step
             </button>
           )}
-          <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
-            Change route
-          </button>
+          {routes.length === 1 ? (
+            <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
+              Change route
+            </button>
+          ) : step.kind !== "end" && (
+            <button type="button" className={styles.textButton} onClick={() => setChanging(true)}>
+              Change route or restart
+            </button>
+          )}
         </div>
       </div>
       <div className={styles.bar} aria-hidden="true">

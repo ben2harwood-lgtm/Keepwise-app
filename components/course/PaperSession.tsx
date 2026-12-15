@@ -77,7 +77,7 @@ export function PaperSession({
             <p className={styles.kicker}>Session {number} of 10 · paper version</p>
             <h1 className={styles.title}>{title}, on paper</h1>
             <p className={styles.lede}>
-              Every case from all three routes. Open your route, read it aloud together, decide first, then check the answers at the end of the route. Printing includes all three routes{children ? " and the extras at the end" : ""}.
+              Every case from all three routes. Open your route, cover the next step and let the youngest player decide first. Then check the answers at the end of the route. Printing includes all three routes{children ? " and the extras at the end" : ""}.
             </p>
             <div className={styles.noPrint}>
               <PrintSession />
@@ -92,19 +92,6 @@ export function PaperSession({
             </p>
           </section>
 
-          {tells && (
-            <section className={styles.block} aria-labelledby="tells">
-              <h2 id="tells" className={styles.h2}>Four things to look out for</h2>
-              <ul className={styles.tells}>
-                {TELLS.map((tell) => (
-                  <li key={tell.name}>
-                    <strong>{tell.name}:</strong> {tell.note}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
           {/*
             The routes are long and fully static, so they go in as escaped HTML (React skips hydrating them), and
             each starts closed: laying out all three at once cost more than the gate's 200 ms blocking budget.
@@ -112,9 +99,20 @@ export function PaperSession({
           */}
           <div dangerouslySetInnerHTML={{ __html: routes.map(routeHtml).join("") }} />
 
-          {children}
-
-
+          {tells ? (
+            <details className={styles.block}>
+              <summary className={styles.summary}>After the cases</summary>
+              <h2 className={styles.h2}>Four things to look out for</h2>
+              <ul className={styles.tells}>
+                {TELLS.map((tell) => (
+                  <li key={tell.name}>
+                    <strong>{tell.name}:</strong> {tell.note}
+                  </li>
+                ))}
+              </ul>
+              {children}
+            </details>
+          ) : children}
         </div>
   );
 }

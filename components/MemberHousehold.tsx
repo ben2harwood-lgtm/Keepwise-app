@@ -143,7 +143,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
           {keysFor(plan).map((key) => <li key={key}>{taskLabels.get(key)} — {isTicked(progress, key) ? tickLine(progress.completed[key]) : "Still open."}</li>)}
         </ul>
       </>}
-      <p><a href="/plan">Open your plan</a> · <a href="/library/first-phone">Continue set-up</a> · <a href="/library/first-phone/pack">Print the unified handover pack</a></p>
+      <p><Link prefetch={false} href="/plan">Open your plan</Link> · <Link prefetch={false} href="/library/first-phone">Continue set-up</Link> · <Link prefetch={false} href="/library/first-phone/pack">Print the unified handover pack</Link></p>
       <p>The pack keeps its agreement checkboxes for that printout only. They are not saved or included in the JSON download.</p>
     </section>
     <section><h2>Lessons you marked complete</h2>
@@ -158,7 +158,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
       <p>Continue a sheet or explore another fictional opening. There are no grades.</p>
       <ul>{tools.filter((tool) => backup.member.tools[tool.id]).map((tool) => <li key={tool.id}><a href={`/library/tools/${tool.id}`}>{tool.title}</a></li>)}</ul>
       <p>{Object.keys(backup.member.practice).length ? "Fictional openings are saved for your next visit." : "No fictional openings chosen yet."} <Link href="/library/practice" prefetch={false}>Open practice</Link></p>
-      <p><a href="/library/whats-changing">Match source consultations to your saved first-phone choices</a></p>
+      <p><Link prefetch={false} href="/library/whats-changing">Match source consultations to your saved first-phone choices</Link></p>
     </section>
     <section className="no-print"><h2>Download and restore</h2>
       <p>A download includes first-phone answers, dated set-up ticks, completed lessons, tool choices and fictional branch choices. Restoring replaces those saved choices in this browser. Keep your download somewhere private.</p>

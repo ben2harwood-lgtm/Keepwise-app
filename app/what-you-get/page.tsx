@@ -14,7 +14,9 @@ import { salesShown } from "../../lib/release";
 export const metadata: Metadata = {
   title: "Everything you get",
   description:
-    "One household plan for scams, AI, apps, games, devices, screen time and privacy. Every free tool and every membership feature, with what is available now and what is planned.",
+    salesShown()
+      ? "One household plan for scams, AI, apps, games, devices, screen time and privacy. Every free tool and every membership feature, with what is available now and what is planned."
+      : "Free tools and guides for scams, AI, apps, games, devices, screen time and privacy.",
 };
 
 /** /what-you-get: the whole package, by pillar. Team 7 (Style). Feature list: components/marketing/product.ts. */
@@ -43,7 +45,7 @@ export default function WhatYouGetPage() {
 
         <section className="kw-home-section kw-home-section--tight" aria-label="The whole package, by pillar">
           <div className="container">
-            {showStatus() && <p className="kw-home-note kw-mk-legend">
+            {sales && showStatus() && <p className="kw-home-note kw-mk-legend">
               <span className="kw-mk-now">Available now</span> you can use today.{" "}
               <span className="kw-home-tag">Planned</span> is being built and is not available yet.
             </p>}
@@ -61,7 +63,7 @@ export default function WhatYouGetPage() {
               <ol className="kw-home-checks">
                 {offer.youGet.map((line) => <li key={line}>{line}</li>)}
               </ol>
-              <p className="kw-home-fine">{offer.alsoIncluded}</p>
+              {sales && <p className="kw-home-fine">{offer.alsoIncluded}</p>}
               {sales && <div data-kw-buy>
                 <p className="kw-home-price__line">{offer.priceLine}</p>
                 <p className="kw-home-fine">{offer.refund}</p>

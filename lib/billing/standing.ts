@@ -4,44 +4,106 @@
  * provider lookups; any doubt answers "none", and the checkout route still refuses a duplicate itself.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ownEndsAt, type AccessUser } from "../access";
+import type { AccessUser } from "../access";
 import { getDb } from "../db";
 import { stripeConfig, stripeRequest } from "./fulfilment";
-import { accessOpen } from "../membership";
+import { accountPurchases } from "./account";
+import { memberSubscription, type MemberPayment } from "./membership-account";
+import { membershipMessages, membershipState, type MembershipState } from "./membership-state";
 
 /**
  * member: paid. ended: paid, but the access period (MEMBERSHIP_ACCESS_DAYS, KW-A8D) has passed; renewal is offered.
  * refunded: closed, cannot buy again here. confirming: paid, notice not stored yet. pending: still being processed.
  */
-export type Standing = "member" | "ended" | "refunded" | "confirming" | "pending" | "none";
+export type Standing = "member" | "ended" | "refunded" | "confirming" | "pending" | "none" | "closed" | "past_due" | "waiting";
+
+/** Checkout wording is a projection of the adult's own membership, never their household cover. */
+function standingFor(state: MembershipState): Standing {
+  switch (state.kind) {
+    case "unpaid": return "none";
+    case "active": case "cancelling": return "member";
+    case "expired": return state.source === "manual" ? "ended" : "closed";
+    case "ended": return "closed";
+    case "waiting": return state.source === "covered" ? "member" : "waiting";
+    default: return state.kind;
+  }
+}
 
 export async function purchaseStanding(adult: AccessUser | null, db: SupabaseClient | null = getDb(),
   fetcher: typeof fetch = fetch): Promise<Standing> {
-  if (!adult) return "none";
-  if (adult.hasPaidPurchase) return accessOpen(ownEndsAt(adult)) ? "member" : "ended";
-  if (!db) return "none";
+  return (await purchaseDetails(adult, db, fetcher)).standing;
+}
+
+export interface StandingDetails {
+  standing: Standing;
+  state?: MembershipState;
+  payment?: MemberPayment | string;
+}
+
+function details(state: MembershipState, payment?: MemberPayment | string): StandingDetails {
+  return { standing: standingFor(state), state, payment };
+}
+
+async function purchaseDetails(adult: AccessUser | null, db: SupabaseClient | null, fetcher: typeof fetch): Promise<StandingDetails> {
+  if (!adult) return { standing: "none" };
+  const own = membershipState(adult, null, { own: true });
+  if (!db || (own.kind === "active" && !adult.accessStartsAt)) return details(own);
+  // A subscription can be waiting for confirmation or closed even without an open session window.
+  const sub = await memberSubscription(db, adult).catch(() => undefined);
+  if (sub === undefined && own.kind === "expired") return { standing: "closed", state: own }; // No manual renewal on a failed read.
+  const state = sub ? membershipState(adult, sub, { own: true }) : own;
+  if (state.kind !== "unpaid") {
+    const payment = state.kind === "waiting" ? sub?.payments.find(p => !p.renewal)
+      : state.kind === "refunded" ? sub?.payments.find(p => p.refunded) : sub?.payments[0];
+    return details(state, payment);
+  }
   try {
     const rows = await db.from("billing_intents").select("id,session_id,refunded,retired_at,paid_at")
       .eq("user_id", adult.id).eq("tier", "system");
-    if (rows.error || !rows.data) return "none";
-    if (rows.data.some(row => row.refunded)) return "refunded";
+    if (rows.error || !rows.data) return details(state);
+    const purchase = rows.data.find(row => row.refunded || (row.paid_at && !row.retired_at));
+    if (purchase) return details(membershipState(adult, sub ?? null, { purchase, own: true }),
+      sub === null ? purchase.paid_at : undefined);
     const open = rows.data.find(row => !row.retired_at && !row.paid_at && typeof row.session_id === "string");
     const config = stripeConfig();
-    if (!open || !config || !open.session_id.startsWith(`cs_${config.mode}_`)) return "none";
+    if (!open || !config || !open.session_id.startsWith(`cs_${config.mode}_`)) return details(state);
     const session = await stripeRequest(config, `/v1/checkout/sessions/${open.session_id}`, undefined, undefined, fetcher);
     const live = config.mode === "live";
     if (session.object !== "checkout.session" || session.livemode !== live || session.id !== open.session_id ||
-        session.client_reference_id !== open.id || session.status !== "complete") return "none";
-    if (session.payment_status === "paid") return "confirming";
-    if (session.payment_status !== "unpaid" || typeof session.payment_intent !== "string" || !/^pi_[A-Za-z0-9_]{1,120}$/.test(session.payment_intent)) return "none";
+        session.client_reference_id !== open.id || session.status !== "complete") return details(state);
+    if (session.payment_status === "paid") return { standing: "confirming" };
+    if (session.payment_status !== "unpaid" || typeof session.payment_intent !== "string" || !/^pi_[A-Za-z0-9_]{1,120}$/.test(session.payment_intent)) return details(state);
     const payment = await stripeRequest(config, `/v1/payment_intents/${session.payment_intent}`, undefined, undefined, fetcher);
-    return payment.object === "payment_intent" && payment.livemode === live && payment.id === session.payment_intent &&
-      payment.status === "processing" ? "pending" : "none";
-  } catch { return "none"; }
+    return { standing: payment.object === "payment_intent" && payment.livemode === live && payment.id === session.payment_intent &&
+      payment.status === "processing" ? "pending" : "none" };
+  } catch { return details(state); }
+}
+
+/** Locked pages describe household access too. Checkout itself always uses the adult's own billing. */
+export async function lockedMembership(adult: AccessUser | null): Promise<StandingDetails> {
+  const db = getDb();
+  const found = await purchaseDetails(adult, db, fetch);
+  if (adult?.viaHousehold && !["waiting", "confirming", "pending"].includes(found.standing)) {
+    return details(membershipState(adult, null));
+  }
+  if (adult && db && found.standing === "ended") {
+    // Only a one-off membership can renew manually. Use its most recent unrefunded payment.
+    const purchases = await accountPurchases(db, adult).catch(() => []);
+    const paid = purchases.flatMap(p => p.paid_at && !p.refunded ? [p.paid_at] : []);
+    found.payment = paid.sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  }
+  return found;
+}
+
+export async function lockedStanding(adult: AccessUser | null): Promise<Standing> {
+  return (await lockedMembership(adult)).standing;
 }
 
 /** Plain words for each standing, shared by the locked library and the checkout page. */
 export const STANDING_WORDS: Record<Exclude<Standing, "none">, string> = {
+  closed: membershipMessages.ended,
+  past_due: membershipMessages.past_due,
+  waiting: membershipMessages.waiting,
   member: "This account already has the membership. There is nothing more to pay.",
   ended: "This account's membership has ended. You can start it again with one payment.",
   refunded: "This account's membership was refunded, so the members' pages are closed. It cannot be bought again here.",

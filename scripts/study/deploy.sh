@@ -26,8 +26,10 @@ set -a; . scripts/study/study.env; set +a
 refuse_set "scripts/study/study.env"
 export KEEPWISE_STUDY=1 CI=true NEXT_TELEMETRY_DISABLED=1 WRANGLER_SEND_METRICS=false
 missing=()
-for need in NEXT_PUBLIC_LEGAL_ADDRESS SUPABASE_URL STRIPE_PRICE_SYSTEM; do [ -n "${!need:-}" ] || missing+=("$need"); done
-if [ ${#missing[@]} -gt 0 ] && [ $DRY -eq 0 ]; then echo "Fill these in scripts/study/study.env first: ${missing[*]}" >&2; exit 1; fi
+for need in NEXT_PUBLIC_LEGAL_NAME NEXT_PUBLIC_COMPANY_NUMBER NEXT_PUBLIC_REGISTERED_OFFICE NEXT_PUBLIC_LEGAL_ADDRESS SUPABASE_URL STRIPE_PRICE_SYSTEM; do
+  [ -n "${!need:-}" ] || missing+=("$need")
+done
+if [ ${#missing[@]} -gt 0 ] && [ $DRY -eq 0 ]; then echo "Set these before deploying (see docs/study/STUDY-DEPLOY.md): ${missing[*]}" >&2; exit 1; fi
 case "${SUPABASE_URL:-https://x.supabase.co}" in https://*.supabase.co) ;; *) echo "SUPABASE_URL must be https://<ref>.supabase.co" >&2; exit 1;; esac
 
 npm ci --no-audit --no-fund

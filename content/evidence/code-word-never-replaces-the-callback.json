@@ -19,6 +19,10 @@
     "How long a code word stays private once a family has used it."
   ],
   "usedIn": [
+    "/guides/first-android",
+    "/guides/first-iphone",
+    "/guides/growing-up-online",
+    "/guides/hi-mum-texts",
     "/code-word",
     "/family-pact"
   ],

@@ -9,10 +9,13 @@ solicitor reads this before the first sale is Ben's call; the July rule said one
 | Blank | What is needed |
 |---|---|
 | [NAME] | The product name: Keepwise (Ben, 14 Nov), filled in from the brand setting |
-| [LEGAL NAME] | The company or person that sells it |
-| [ADDRESS] | A contact address (the law requires one for online sales) |
-| [EMAIL] | A support address on the new web address |
-| [ICO NUMBER] | The seller's data protection registration with the ICO, if it has one. If not, registering is a short online form with a yearly fee, and it is Ben's to do |
+| [LEGAL NAME] | The limited company's full name (`NEXT_PUBLIC_LEGAL_NAME`) |
+| [COMPANY NUMBER] | Registered company number (`NEXT_PUBLIC_COMPANY_NUMBER`), including any leading zeros |
+| [REGISTERED IN] | Place of registration (`NEXT_PUBLIC_REGISTERED_IN`, defaults to England and Wales) |
+| [REGISTERED OFFICE] | The company's registered office (`NEXT_PUBLIC_REGISTERED_OFFICE`) |
+| [ADDRESS] | Trading address for correspondence and cancellations (`NEXT_PUBLIC_LEGAL_ADDRESS`) |
+| [EMAIL] | Support address (`NEXT_PUBLIC_SUPPORT_EMAIL`) |
+| [ICO NUMBER] | ICO registration number in the company's name (`NEXT_PUBLIC_ICO_NUMBER`) |
 | [VAT LINE] | "Prices include VAT" if the seller is VAT registered; otherwise leave the line out |
 
 ## Refund wording (shown beside the price and in the terms)
@@ -30,9 +33,18 @@ alone, and the membership mixes a service with content. The box posts the versio
 (`startNowWording` in lib/checkout.ts), checkout refuses any other, and the tick is recorded with the checkout. Our own
 full-refund promise stays, so nobody loses money by asking to start. Refunds are one step from the account page.
 
+The membership draft below assumes checkout and notice delivery are open, provider checks are complete and the family course is open for study.
+When checkout or notice delivery is unavailable, the account pages describe sign-in without offering a sale. The local payment adapter and file outbox do not qualify.
+The transfer blanks are public wording from the reviewed provider record. The hosting period is its maximum number of days. Evidence references stay private.
+Ben must confirm the support recipients, basis and deletion practice before publication.
+The ordinary launch omits the course. R0 has its own free-site wording in the two pages. Before provider checks
+are complete, the pages withhold provider arrangements. The notices use `SUPPORT_EMAIL` if valid and not a placeholder, otherwise
+the existing public support setting. The override cannot satisfy checkout readiness.
+
 ## Terms, in plain English
 
-**1. Who we are.** [NAME] is provided by [LEGAL NAME], [ADDRESS]. Contact: [EMAIL].
+**1. Who we are.** [NAME] is provided by [LEGAL NAME], registered in [REGISTERED IN] under company number [COMPANY NUMBER].
+Registered office: [REGISTERED OFFICE]. Trading address: [ADDRESS]. Email: [EMAIL]. [VAT LINE]
 
 **2. What you are buying.** One membership for your household. It opens the member library: a first-phone
 plan made from your answers, with set-up steps for iPhone and Android that link to Apple's and Google's own
@@ -40,11 +52,9 @@ instructions; a printable pack with a checklist, a family agreement, conversatio
 apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a
 household planner; guides to common risks; and dated updates on what has changed. Updates to your plan are included while you are a member.
 
-**3. Who it is for.** Adults aged 18 or over who are parents or carers. Nothing on [NAME] is for a child to use, and no
-child account is created.
+**3. Who it is for.** Accounts and memberships are for parents and carers aged 18 or over. Children can use the guides with an adult. We do not create child accounts.
 
-**4. Price and payment.** KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year. [VAT LINE] Payment is taken by
-Stripe; we never see or hold your card details. If we ever change the renewal price, we will tell you before your next
+**4. Price and payment.** KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year. [VAT LINE] If we ever change the renewal price, we will tell you before your next
 renewal, in time for you to cancel before you are charged.
 
 **5. How long it lasts and renewal.** Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month. Your membership then renews automatically for another year or month on your chosen plan, and the renewal price is taken on the renewal
@@ -78,12 +88,14 @@ Model cancellation form. To [LEGAL NAME], [ADDRESS], [EMAIL]: I hereby give noti
 supply of the following service: [NAME] membership. Ordered on: ______. Name: ______. Address: ______. Signature (only if
 you send this form on paper): ______. Date: ______.
 
-**7. Your account.** You sign in with a code we email to you, so keep access to that email address. The membership is
+**7. Your account.** Only the paying adult gets library access through this membership. Other adults need their own access to use the library separately.
+
+You sign in with a code we email to you, so keep access to that email address. The membership is
 for your household's use. Each adult keeps their own sign-in private, and children use the material with an adult. We email you to sign you in, to confirm your purchase,
 before renewals as described in section 5 (with the date, the price and how to cancel), after each renewal payment (about your 14 days to change your mind) and, rarely, to tell you about an important change to your account, these terms or our privacy notice. These emails are part of your membership, so they can't be turned off while it renews. Any other email, such as a check-in reminder, comes
-only if you ask for it. Your payment receipt comes from Stripe. We send no marketing emails.
+only if you ask for it. We send no marketing emails.
 
-**8. Your answers and progress.** The answers you give, your plan and your progress in the library are kept in your
+**8. Your answers and progress.** You can choose to keep your first-phone answers for later. Your answers, plan and progress are held in your
 browser on the device you used, not on our servers. [Confirm at build: while household sharing is served (or paused), the page adds after "servers": ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on", and the next sentence starts "Otherwise they".] They do not move to your other devices and we cannot recover them.
 If you clear your browser's data they are gone, so print or download your plan if you want to keep it.
 
@@ -120,7 +132,10 @@ governed by the law of England and Wales. [Confirm if the seller is based elsewh
 
 ## Privacy notice, in plain English
 
-**Who is responsible.** [LEGAL NAME], [ADDRESS]. ICO registration: [ICO NUMBER]. For anything about your information, email [EMAIL].
+**Who is responsible.** The data controller is [LEGAL NAME], registered in [REGISTERED IN] under company number [COMPANY NUMBER].
+Registered office: [REGISTERED OFFICE]. Trading address: [ADDRESS]. Email: [EMAIL]. [VAT LINE]
+
+ICO registration in the company's name: [ICO NUMBER].
 
 **What we hold about you (the adult).**
 - Your email address, so you can sign in.
@@ -129,49 +144,56 @@ governed by the law of England and Wales. [Confirm if the seller is based elsewh
 - That you ticked "I am an adult signing in to my own account".
 - Ordinary technical details [HOSTING PROVIDER] handles when any page is opened, such as the time of a request and the internet address it came from. It uses them to deliver the page and to stop attacks. We have not switched on request logs or log exports in our site's configuration.
 
-**What we get from Stripe.** When a payment is made or refunded, Stripe tells us the amount, the date and its reference. When your membership changes, for example when renewal is switched off or the membership ends, Stripe tells us the new status and the dates. Stripe holds your card details; we never see them.
+**What we get from Stripe.** When a payment is made or refunded, Stripe tells us the amount, the date and its reference. When your membership changes, for example when renewal is switched off or the membership ends, Stripe tells us the new status and the dates.
 
-**What stays on your device.** Your answers to the questions (age band, phones and apps), your first-phone plan, your progress in
-the library, which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to
+**What stays on your device.** Your browser makes your first-phone plan from your answers. We do not receive your answers or plan.
+New answers, including those loaded from a file, disappear when you reload or close this tab unless you tick “Keep my answers on this device”.
+This is optional and off by default. Anyone using this browser can see saved answers. They stay until you replace them, untick the box,
+choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate.
+
+Your progress in the library, including which family course sessions you chose to mark finished, and anything you note in the household planner are kept in your browser on your device. They are not sent to
 us and we cannot see them. [Confirm at build: while household sharing is served (or paused), the page adds ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically", and a full "If you share your household plan" section follows.] Clearing this site's data in your browser removes what is kept there.
 
-**What we never collect about a child.** A child's name, date of birth, school, photos, messages or account names. The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them.
+**About children.** The first-phone questions do not ask for a child's name, date of birth, school, photos, messages or account names. The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them.
 
-**Emails we send.** Sign-in codes and, rarely, a message about an important change to your account, our terms or this notice. Your payment receipt is emailed by Stripe. We send no marketing emails.
+**Emails we send.** We email sign-in codes, membership confirmations, renewal reminders and important changes to your account, our terms or this notice. We send no marketing emails.
 
-**Cookies.** One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. No advertising or tracking cookies.
+We record whether and when you opt in to check-in reminders or the weekly scam radar. We rely on your consent for these optional emails. You can withdraw it in email settings or unsubscribe at any time.
+
+Our email provider tells us the message reference and when an email was delivered or bounced. We use these records to retry failed notices and work out your cancellation deadline if required information arrived late. We keep your email choices and delivery records until your account is deleted.
+
+**Cookies.** One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour. No advertising or tracking cookies.
 [TO CONFIRM AT BUILD: whether page visits are counted at launch, and if so say here that it is done without cookies and
 without storing who you are.]
 
-**Why we hold it and the legal basis.** To give you the membership you paid for (contract). To keep payment records the
-tax rules require (legal obligation). To keep the site secure (legitimate interests). We send no marketing emails.
+**Why we hold it and the legal basis.** We use your details to run your account and keep the site secure (legitimate interests). We provide your membership under our contract and keep payment and delivery records to meet our tax and consumer law obligations. We send no marketing emails.
 
-**Who else handles it for us.** Stripe (payments). [HOSTING PROVIDER] (runs the site). [DATABASE AND SIGN-IN PROVIDER]
-(holds your account and sends the sign-in email, through [EMAIL SENDER]). Some of these companies process data outside
-the UK, including in the United States. Where they do, we rely on UK adequacy regulations (for example the UK Extension
-to the EU-US Data Privacy Framework, for companies signed up to it) or on the UK International Data Transfer Addendum to the
-standard contractual clauses. Email [EMAIL] for details or a copy. [Confirm each provider's name and location once Ben has chosen them.]
+**Who else handles it for us.** [HOSTING PROVIDER] runs the site. Request logs and log exports are off. The provider keeps request details for up to [RETENTION DAYS] days. Processing outside the UK and safeguards: [HOSTING TRANSFER]. Email [EMAIL] for details or a copy of the safeguards.
+
+Stripe (payments). [DATABASE AND SIGN-IN PROVIDER] (holds your account and sends the sign-in email, through [EMAIL SENDER]). Processing outside the UK and safeguards for accounts: [ACCOUNT TRANSFER]. Email: [EMAIL TRANSFER]. Payments: [PAYMENT TRANSFER]. Email [EMAIL] for details or a copy. [Confirm each provider's name and location once Ben has chosen them.]
 
 **How long we keep it.** Your account: until you ask us to delete it, which you can do at any time. We plan to also delete
 accounts automatically, but never while a membership, your own or your household's, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. If a household membership covered you and that cover ends (for example you leave, are removed, or it is refunded or ends), we keep the date it ended and wait at least 24 months from then too. That is not running yet, and we will update this notice when it
-is. Payment records: our policy is to keep them for six years, as tax rules require, even if you delete your account. Technical details of a request: [HOSTING PROVIDER] keeps
-them for as long as it needs them to deliver pages and stop attacks. If we ever switch on request logs, we will update this notice first and keep them for no more than 7 days.
+is. Payment records: our policy is to keep them for six years, as tax rules require, even if you delete your account.
 
-**Your rights.** You can ask to see, correct or delete what we hold, to restrict or object to how we use it, and to get a copy
-to take elsewhere. Your account page
+**If you contact us** We use your email address and message to answer your question. Our legal basis is our legitimate interest in helping people who contact us. The people answering your question and our email provider handle the correspondence. We keep it until your question and any follow-up or complaint are resolved, then delete it. Please leave out children’s personal details.
+
+**Your right to object** You can object to any use of your information based on our legitimate interests. Tell us how it affects you so we can consider your circumstances. Email [EMAIL].
+
+**Your rights.** You can ask to see, correct or delete what we hold or restrict how we use it. You can ask for a portable copy of information you gave us when we process it automatically on the basis of consent or a contract. Your account page
 lets you download your email address and purchase details. You can complain to the Information Commissioner's Office
 (ico.org.uk) if you are unhappy with how we handle it. Email [EMAIL].
 
 **For children: the family course and the guides.** Accounts and memberships are for adults. You can use the family
 course and the guides without an account. This part is written for you.
-- We don't ask who you are, and we never collect your name, age, school, where you live, photos or messages.
+- We don't ask for your name, school, photos or messages to play a session.
 - When you play a session, your answers stay on the screen. They are gone when you close the page. We don't save them or send them anywhere.
 - If you press "Mark session finished on this device", this device remembers which sessions are done and on what day. Nothing else. "Forget progress on this device" wipes it.
 - You can leave the certificate blank. If you type names, they stay on this page. We don't keep them or send them anywhere. Anyone with access to the PDF or printer may see them.
 - Read aloud only uses a voice that is built into your device. If your device doesn't have one, the button is hidden.
 - Like every website, the company that runs our site, [HOSTING PROVIDER], sees your device's internet address when a page opens. It uses this to send you the page and to stop attacks. We have not switched on request logs in our site's settings.
 - You have the same rights over your information as adults do. To ask us anything about it, you or an adult you trust can email [EMAIL].
-- If something in a session worries you, stop and tell an adult you trust. You can also talk to Childline for free on 0800 1111.
+- If something here worries you, stop and tell an adult you trust. You can also talk to Childline for free on 0800 1111.
 
 **Changes to this notice.** If we change what we hold or why, we will update this page before the change happens. If we
 want to use your information for anything new, we will also email everyone with an account before we start.

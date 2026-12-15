@@ -60,6 +60,17 @@ describe("KW-A9 purchase standing (server side, read-only)", () => {
     configure(); const { db, fetcher } = fakes([bound], { payment_status: "paid" });
     expect(await purchaseStanding(adult, db, fetcher)).toBe("confirming");
   });
+  it.each(["family-year", "family-month", "plus-year"])("a paid %s binding survives a provider outage before the invoice sets paid_at", async plan => {
+    configure();
+    const subscription = { id: "s", intent_id: bound.id, user_id: adult.id, plan, status: "incomplete",
+      provider_subscription: "sub_first", access_starts: "2027-05-25", current_period_end: "2028-05-25" };
+    const db = { from: (table: string) => ({ select: () => ({ eq: () => table === "billing_intents"
+      ? { eq: () => ({ data: [bound] }) }
+      : { data: table === "billing_subscriptions" ? [subscription] : [] } }) }) } as unknown as SupabaseClient;
+    const offline = vi.fn(async () => { throw Error("offline"); });
+    expect(await purchaseStanding(adult, db, offline)).toBe("waiting");
+    expect(offline).not.toHaveBeenCalled();
+  });
   it.each([
     ["an open checkout", { status: "open", payment_intent: null }, {}],
     ["a failed payment", {}, { status: "requires_payment_method" }],

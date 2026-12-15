@@ -28,6 +28,7 @@ export const offer = {
   whatItIs:
     "One household membership. Answer a few questions and get your first-phone plan straight away: what to set up, what to check and what to agree, in order, before you hand the phone over.",
   price,
+  startLine: "Your membership starts the day you pay, and your first year runs for 365 days from then.",
   youGet: [
     "A first-phone plan made from your answers, on screen at once.",
     "Step-by-step set-up for iPhone and Android. Each step links to Apple's or Google's own instructions and, where one exists, a check you run yourself.",

@@ -21,7 +21,7 @@ vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ st
 import { getAdultSession } from "../lib/auth/session";
 afterEach(() => { vi.unstubAllEnvs(); vi.clearAllMocks(); });
 const ROOT = join(__dirname, "..");
-const pricingHtml = renderToStaticMarkup(PricingPage());
+const pricingHtml = renderToStaticMarkup(await PricingPage());
 const homeHtml = renderToStaticMarkup(HomePage());
 const checkoutHtml = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
 const emergencyHtml = renderToStaticMarkup(EmergencyPage());
@@ -37,7 +37,7 @@ describe("KW-A1 membership offer", () => {
     expect(offer.price).toBe(gbp(pricing.system));
   });
 
-  it("offers Free and both Family payment intervals by default, without a Plus teaser", () => {
+  it("offers Free and both Family payment intervals by default, without a Plus teaser", async () => {
     expect(pricingHtml.match(/data-offer/g)).toHaveLength(1);
     expect(pricingHtml.match(/data-buy(?![-\w])/g)).toHaveLength(2);
     expect(pricingHtml.match(/href="\/checkout\//g)).toHaveLength(2);
@@ -51,17 +51,20 @@ describe("KW-A1 membership offer", () => {
     expect(t).toContain("Choose Family at £11 a month");
     expect(pricingHtml).toContain("<strong>£99 a year, equivalent to £8.25 a month</strong>");
     expect(t).toContain("Save £33 a year when you pay annually, equivalent to three months free.");
+    expect(t).toContain(offer.startLine);
+    expect(t).toContain("Get a full refund within 14 days of every payment, including renewals.");
+    expect(pricingMetadata().description).toBe(offer.priceLine);
     for (const line of offer.youGet) expect(t).toContain(line);
-    for (const html of [pricingHtml, pricingMetadata().description, homeHtml, checkoutHtml, renderToStaticMarkup(TermsPage())]) {
+    for (const html of [pricingHtml, pricingMetadata().description, homeHtml, checkoutHtml, renderToStaticMarkup(await TermsPage())]) {
       expect(html).not.toMatch(/Family Plus|£199|plus-year/);
     }
   });
 
-  it("shows dates, automatic charges, reminders, cancellation and refunds before the first decision", () => {
+  it("shows dates, automatic charges, reminders, cancellation and refunds before the first decision", async () => {
     vi.useFakeTimers({ now: new Date("2027-01-31T15:00:00Z"), toFake: ["Date"] });
     try {
       vi.stubEnv("PLUS_ON_SALE", "1");
-      const html = renderToStaticMarkup(PricingPage());
+      const html = renderToStaticMarkup(await PricingPage());
       expect(html).toContain("card-grid");
       expect(html.match(/data-offer/g)).toHaveLength(2);
       expect(html.match(/data-buy(?![-\w])/g)).toHaveLength(3);
@@ -89,7 +92,7 @@ describe("KW-A1 membership offer", () => {
     vi.stubEnv("PLUS_ON_SALE", flag);
     vi.stubEnv("PRICING_VARIANT", variant);
     const props = { params: Promise.resolve({ tier: "system" }), searchParams: Promise.resolve({ plan: "plus-year" }) };
-    expect(renderToStaticMarkup(PricingPage())).not.toMatch(/Family Plus|£199|plus-year/);
+    expect(renderToStaticMarkup(await PricingPage())).not.toMatch(/Family Plus|£199|plus-year/);
     expect(renderToStaticMarkup(await CheckoutPage({ params: props.params }))).not.toMatch(/Family Plus|£199|plus-year/);
     expect(pricingMetadata().description).not.toMatch(/Family Plus|£199/);
     expect(await checkoutMetadata(props)).toEqual({ title: "Checkout" });
@@ -122,7 +125,7 @@ describe("KW-A1 membership offer", () => {
     }
   });
 
-  it("none of the dead July / founding wording or banned words appears", () => {
+  it("none of the dead July / founding wording or banned words appears", async () => {
     const dead = [
       /£49/, /£29/, /founder/i, /ben harwood/i, /working days/i, /first 30 families/i,
       /30 november/i, /concierge/i, /stay current/i, /in minutes/i, /\bsnapchat\b/i, /\binstagram\b/i,
@@ -133,7 +136,7 @@ describe("KW-A1 membership offer", () => {
       /checked by a person/i, /editor-?reviewed/i, /\bscore\b/i, /\bstreak\b/i, /\bbadge\b/i, /testimonial/i,
       /countdown/i, /\bdiscount\b/i,
     ];
-    for (const html of [homeHtml, pricingHtml, checkoutHtml, emergencyHtml, renderToStaticMarkup(TermsPage()), renderToStaticMarkup(PrivacyPage())]) {
+    for (const html of [homeHtml, pricingHtml, checkoutHtml, emergencyHtml, renderToStaticMarkup(await TermsPage()), renderToStaticMarkup(await PrivacyPage())]) {
       const t = text(html);
       // The emergency signpost legitimately names blackmail, sextortion and so on, so it gets the banned-word list only.
       const res = html === emergencyHtml ? banned : [...dead, ...banned];

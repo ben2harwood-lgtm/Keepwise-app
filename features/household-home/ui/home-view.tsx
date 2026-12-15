@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React from "react";
 import { formatDay } from "../../../lib/first-phone/assemble";
 import { memberButton, memberInput } from "../../../lib/member/ui";
@@ -52,13 +53,13 @@ export function HouseholdHomeView({
     {home.event && <section aria-labelledby="family-actions">
       <h2 id="family-actions">Next action</h2>
       {programme.next
-        ? <p><a href={programme.next.href}>{programme.next.title}</a> {programme.next.why}</p>
+        ? <p><Link prefetch={false} href={programme.next.href}>{programme.next.title}</Link> {programme.next.why}</p>
         : <p>You have marked all the actions in this plan.</p>}
       {programme.gap && <p>{programme.gap}</p>}
       <h3>Your plan</h3>
       <ol>
         {programme.actions.map((item) => <li key={item.task.id}>
-          <p><a href={item.href}>{item.title}</a><br />{item.why}</p>
+          <p><Link prefetch={false} href={item.href}>{item.title}</Link><br />{item.why}</p>
           {item.task.state === "needs-recheck" && <p>Recheck this action{item.task.reviewDate ? <>: its review date was <time dateTime={item.task.reviewDate}>{formatDay(item.task.reviewDate)}</time></> : " using the current revision"}.</p>}
           {item.localId && <button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
             onClick={() => { if (item.localId) onToggle(item.localId); }}>
@@ -82,7 +83,7 @@ export function HouseholdHomeView({
         </ul>
       </>}
       {programme.consultation && <p>
-        <a href="/library/whats-changing">Source consultations for your choices</a><br />
+        <Link prefetch={false} href="/library/whats-changing">Source consultations for your choices</Link><br />
         {programme.consultation.title} · <time dateTime={programme.consultation.consultedOn}>
           {formatDay(programme.consultation.consultedOn)}
         </time>
@@ -115,7 +116,7 @@ export function HouseholdHomeView({
       </details>
     </section>
     <nav aria-label="Open a household tool">
-      <a href="/library/tools">Open tools</a> · <a href="/library/courses">Learn and practise</a>
+      <Link prefetch={false} href="/library/tools">Open tools</Link> · <Link prefetch={false} href="/library/courses">Learn and practise</Link>
     </nav>
   </>;
 }

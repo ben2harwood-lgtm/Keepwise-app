@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
+import styles from "./print.module.css";
 
 export const metadata: Metadata = {
   title: "Emergency signpost — who to contact right now",
@@ -38,13 +39,13 @@ export default function EmergencyPage() {
         </div>
       </header>
 
-      <div className="emergency-band">
+      <div className={`emergency-band ${styles.urgent}`}>
         <div className="container">
           If a child is in immediate danger, call 999 now.
         </div>
       </div>
 
-      <main>
+      <main className={styles.sheet}>
         <section className="page-hero">
           <div className="container">
             <p className="eyebrow" style={{ color: "var(--emergency)" }}>
@@ -140,6 +141,9 @@ export default function EmergencyPage() {
                 If money moved through a bank account, contact the bank
                 immediately.
               </p>
+              <p>
+                <Link href="/first-hour">What to do in the first hour after a scam</Link>
+              </p>
             </article>
 
             <article className="emergency-card">
@@ -219,7 +223,7 @@ export default function EmergencyPage() {
           </div>
         </section>
 
-        <section className="section section-soft">
+        <section className="section section-soft no-print">
           <div className="container narrow">
             <h2 className="section-title">There&apos;s nothing to sell you here.</h2>
             <p className="page-lede" style={{ fontSize: 19 }}>
@@ -236,7 +240,7 @@ export default function EmergencyPage() {
         </section>
       </main>
 
-      <footer className="footer">
+      <footer className={`footer ${styles.sources}`}>
         <div className="container footer-grid">
           <p>
             Last checked 3 July 2026 against the National Crime Agency / CEOP,
@@ -248,7 +252,7 @@ export default function EmergencyPage() {
             not an emergency service, safeguarding authority, legal adviser or
             clinical service.
           </p>
-          <p>
+          <p className="no-print">
             <Link href="/">Home</Link>
             {" / "}
             <Link href="/privacy">Privacy</Link>

@@ -81,6 +81,10 @@
 .list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--kw-space-2); padding: var(--kw-space-3) 0; border-bottom: 1px solid var(--kw-color-border); }
 .celebrate { margin: 0; font-weight: 700; color: var(--kw-color-accent); }
 
+/* A closed group still prints its full list, including state and reason. */
+@media screen {
+  .collapsed { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .person { animation: none; }
 }
