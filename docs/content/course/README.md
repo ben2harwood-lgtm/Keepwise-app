@@ -10,10 +10,20 @@ in the player's memory. Step data: `components/course/session-01.ts` and `compon
 with the scripts.
 
 **Sign-off (decided by Ben, 7 Dec 2026):** Ben is the course's named educator and safeguarding lead and signs off each
-session. Family testing (ages 8 to 18, with parental consent and child assent) happens once the course is finished,
-against `assessment.md`. Before launch each session also passes the reviewer agents (safeguarding, educator,
-accessibility) and the 10/10 checks. Copy never says "expert reviewed". Child-alone versions wait for the safeguarding
-review (G2) and the KW152 children's privacy assessment.
+session. Family testing (ages 8 to 18) waits until the course is finished. Copy never says "expert reviewed".
+
+### Before involving children
+
+1. **Recruitment is on hold.** Finish the course and have adults check the sessions first. Before inviting children,
+   Ben must confirm the testing sequence and record the safeguarding, age suitability, education, accessibility and
+   privacy reviews for the proposed study. A working study site or a session pilot does not authorise recruitment.
+2. **Before each session**, obtain parental consent and the child's own assent. Explain that either can stop
+   immediately, without giving a reason. If either declines or changes their mind, stop. Follow the
+   [assessment plan](assessment.md) and keep observations anonymous.
+3. **Before release**, check the results for each age route. Each session still needs Ben's sign-off, the safeguarding,
+   educator and accessibility reviewer checks and the 10/10 checks. Keep the course out of R0 and R1 pending
+   safeguarding, audience and privacy decisions. Child-alone versions also wait for G2 and the KW152 children's
+   privacy assessment.
 
 | # | Session | File |
 | --- | --- | --- |
