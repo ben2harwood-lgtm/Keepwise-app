@@ -1,4 +1,19 @@
 import data from "../../content/watch/rechecks.json";
+import state from "../../content/watch/state.json";
+
+interface WatchRun {
+  on: string;
+  total: number;
+  firstRecorded: number;
+  compared: number;
+  failures: { url: string; status: number; pages: string[] }[];
+  lastSuccessOn: string | null;
+}
+
+/** Older fingerprint files have no record of which fetches succeeded. */
+export function getLastWatchRun(): WatchRun | undefined {
+  return (state as { lastRun?: WatchRun }).lastRun;
+}
 
 /**
  * Open rechecks raised by the source watcher (KW167, scripts/sources/watch.mjs). A page listed here relies on an
