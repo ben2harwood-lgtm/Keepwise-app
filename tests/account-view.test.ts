@@ -309,6 +309,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     vi.mocked(memberSubscription).mockResolvedValue(sub({ payments: [payment] }));
     const rendered = confirmationFor("https://keepwise.example", {
       plan: "founding", amount_pence: payment.amountPence, paid_at: payment.paidAt, renews_at: payment.periodEnd,
+      contract_made: payment.paidAt, dispatched_at: null, info_duty_met: null,
       start_wording: null, start_requested_at: null, cancel_info_at: null,
     });
     expect(rendered.text).toContain("16 June 2027");
@@ -355,6 +356,22 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       expect(page).toContain("Refund deadline: the end of 17 May 2027 (UK time).");
       expect(page).not.toMatch(/Refund this payment|data-buy-box|href="\/checkout\//);
     }
+  });
+
+  it("shows the extended refund deadline on the receipt and closed account window when delivery has no dispatch", async () => {
+    const paidAt = "2027-01-05T12:00:00Z";
+    const payment = { ...sub().payments[0], contractMade: paidAt, paidAt, dispatchedAt: null, cancelInfoAt: paidAt };
+    vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, paid_at: paidAt }]);
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ payments: [payment] }));
+
+    const deadline = "Refund deadline: the end of 18 January 2028 (UK time).";
+    expect.soft(await receiptForPurchase()).toContain(deadline);
+    vi.setSystemTime(new Date("2028-01-18T23:59:59Z"));
+    expect(await account()).toContain("Refund this payment");
+    vi.setSystemTime(new Date("2028-01-19T00:00:00Z"));
+    const closed = await account();
+    expect(closed).not.toContain("Refund this payment");
+    expect(closed).toContain(deadline);
   });
 
   it("keeps the first receipt's deadline independent of a newer renewal, a refund or an unavailable subscription", async () => {
@@ -593,6 +610,15 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     const html = await account();
     expect(html).toContain(`It renews on ${date} at £99 a year unless you cancel.`);
     expect(html).toContain(`about ${DEFAULT_WINDOWS.earlyDays} days and again about ${DEFAULT_WINDOWS.lateDays} days before each yearly renewal`);
+  });
+  it("separates the statutory end from the later payment promise", async () => {
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ payments: [{ ...sub().payments[0],
+      contractMade: "2027-05-20T12:00:00Z", dispatchedAt: "2027-05-20T12:01:00Z" }] }));
+    const html = await account();
+    expect(html).toContain("Legal cancellation deadline");
+    expect(html).toContain("the end of 3 June 2027 (UK time)");
+    expect(html).toContain("Our refund promise");
+    expect(html).toContain("the end of 8 June 2027 (UK time)");
   });
   it("never promises the two yearly emails to a monthly member", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "standard-month" }));

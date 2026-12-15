@@ -9,7 +9,7 @@ What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, rout
 | --- | --- | --- | --- |
 | Sign-in code | Anyone signing in | No (they asked for it) | Sent by the sign-in provider from its own template (`sign-in-email.html` here) |
 | Cancellation acknowledgement | The paying adult after cancelling renewal, ending immediately or requesting a successful refund | No | A record of the end date and what happens to payments (CCR reg 32(4), DMCC s261) |
-| Purchase confirmation | Every buyer, straight after the first payment (the webhook asks for it; a 15-minute run retries; it stays due until sent, even after a refund) | No | CCR 2013 reg 16: what the membership is (terms s2), prices, the request to start straight away in the words the buyer ticked, the 14-day cancellation period with its last day, how to cancel, the model cancellation form, limits and complaints. The membership opens only once it has been sent, or the buyer has saved the copy the library shows while it waits (reg 16(4)(b)). Without it the cancellation period can run for up to 12 months |
+| Purchase confirmation | Every buyer, straight after the first payment (the webhook asks for it; a 15-minute run retries; it stays due until sent, even after a refund) | No | CCR 2013 reg 16: what the membership is (terms s2), prices, the request to start straight away in the words the buyer ticked, the 14-day cancellation period with its last day, how to cancel, the model cancellation form, limits and complaints. The membership opens only once it has been delivered, or the buyer has saved the copy the library shows while it waits (reg 16(4)(b)). Without it the cancellation period can run for up to 12 months |
 | Renewal reminder, early | Yearly members, on the first reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
 | Renewal reminder, second | Yearly members, on the second reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 |
 | Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, at most once in about six months (175 days) | No, while the membership renews | DMCC Act 2024 s259 (at least every six months) |
@@ -26,7 +26,13 @@ pixels or tracked links; statutory facts (date, price, how often, how to cancel)
 The subscription rules apply to contracts made on or after 1 January 2027 (DBT draft guidance). For a
 membership bought before then (December 2026 founders) the renewal reminders and the 14 days after a renewal
 are our own promise (terms s6), and their emails say so instead of "the law requires it"
-(`underDmcc` in `lib/notices/templates.ts`, contract date from `kwn_contract_made`).
+(`underDmcc` in `lib/billing/subscription.ts`, contract date from `kwn_contract_made`).
+
+Use `kwn_payment_dates` to check the original order, renewal liability, capture, dispatch and delivery.
+A recorded determination in `info_duty_met` takes precedence over timing. With no determination, the
+calculation protects the extended period unless there is evidence of timely provision. Investigate missing
+dispatch events, bounces and corrections sent on a different UK date from the dated notice. An on-screen
+copy counts when saved. A later delivery can extend the commercial promise within the correction window.
 
 We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel.
 Both emails come from KeepWise. The job uses UK calendar days and `DEFAULT_WINDOWS` in `lib/notices/schedule.ts`.
@@ -149,11 +155,10 @@ late sends still missed the first-day deadline.
    - `NOTICES_FROM=KeepWise <hello@keepwise.uk>` and `NOTICES_REPLY_TO=hello@keepwise.uk`
    - `RESEND_API_KEY` (secret)
    - `RESEND_WEBHOOK_SECRET` (secret, `whsec_...`): in Resend, add a webhook to
-     `https://keepwise.uk/api/notices/events` for the events `email.delivered` and `email.bounced`, and copy
-     its signing secret here. Required: without it the sender stays off, because a notice counts as given
-     only when Resend reports it delivered. Delivery opens a new member's library (with the purchase
-     confirmation) and starts their 14 days to cancel; a bounce sends the notice again; an email accepted
-     but not reported delivered within 24 hours is sent again.
+     `https://keepwise.uk/api/notices/events` for `email.sent`, `email.delivered` and `email.bounced`, and copy
+     its signing secret here. Without the secret the sender stays off. The signed send event records
+     electronic dispatch. Delivery of the purchase confirmation opens access. A bounce reopens the
+     notice and an accepted required email without delivery is retried after 24 hours.
    - `NOTICES_TOKEN_SECRET` (secret, 32+ random characters; signs the unsubscribe links. Changing it breaks
      links already sent)
    - `NOTICES_JOB_SECRET` (secret, 32+ random characters)
