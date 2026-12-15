@@ -126,10 +126,12 @@ export function SessionPlayer({
   }
 
   if (!route || changing) {
+    const sample = sessionId === "the-voice-and-the-ask" && routes.length > 1;
+    const question = sample ? "Youngest player’s age?" : "Who’s doing this together?";
     return (
       <section className={`kw-glass ${styles.panel}`} aria-labelledby="choose-route">
         <h2 id="choose-route" ref={heading} tabIndex={-1} className={styles.stepTitle}>
-          {changing ? "Restart this session?" : preferred ? "Ready to start?" : "Who’s doing this together?"}
+          {changing ? "Restart this session?" : preferred ? "Ready to start?" : question}
         </h2>
         {changing && route ? (
           <>
@@ -148,7 +150,7 @@ export function SessionPlayer({
           }}>
             Choose a different age route
           </button>
-        ) : (
+        ) : !sample && (
           <p className={styles.text}>Pick the route that fits the youngest person taking part. You can switch at any time.</p>
         )}
         <ul className={styles.routes}>
@@ -163,6 +165,9 @@ export function SessionPlayer({
           ))}
         </ul>
         <div className={styles.before}>
+          {sample && (
+            <p>Let the youngest player choose first, then talk it through together. You can switch routes at any time.</p>
+          )}
           <p>
             <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up.
           </p>
@@ -174,6 +179,7 @@ export function SessionPlayer({
           <p>
             Prefer paper? <a href={paperHref}>Print the whole session</a>.
           </p>
+          {sample && <p>No account needed. This exercise doesn’t save or send your answers.</p>}
         </div>
       </section>
     );

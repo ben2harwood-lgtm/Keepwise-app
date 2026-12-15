@@ -27,8 +27,6 @@ vi.mock("react", async (original) => ({
 }));
 
 afterEach(() => {
-  hooks.mounted = false;
-  hooks.values = [];
   vi.unstubAllGlobals();
 });
 
@@ -38,6 +36,8 @@ function elements(node: ReactNode): ReactElement[] {
 }
 
 function mount(component: () => ReactElement, hash = "", done = {}) {
+  hooks.mounted = false;
+  hooks.values = [];
   const storage = { getItem: () => JSON.stringify({ version: 1, done }), setItem: vi.fn(), removeItem: vi.fn() };
   vi.stubGlobal("window", {
     addEventListener: vi.fn(), localStorage: storage, location: { hash, pathname: "/course/test", search: "" },
@@ -140,6 +140,32 @@ describe("course front door", () => {
     expect(page.html()).toContain("Hard cases · Step 1");
     expect(page.storage.setItem).not.toHaveBeenCalled();
     expect(page.storage.removeItem).not.toHaveBeenCalled();
+  });
+
+  it("offers all three age routes with playing instructions before the first case", () => {
+    const opening = mount(player).html();
+    expect(opening).toContain("Youngest player’s age?");
+    const choices = opening.match(/<button\b.*?<\/button>/gs) ?? [];
+    expect(choices).toHaveLength(3);
+    ROUTES.forEach(({ name, ages, how }, i) => {
+      expect(choices[i]).toContain(name);
+      expect(choices[i]).toContain(ages);
+      expect(choices[i]).toContain(how);
+    });
+    expect(opening).toContain("Before you start");
+    expect(opening).toContain("This exercise doesn’t save or send your answers");
+    expect(opening).toContain('href="/paper"');
+  });
+
+  it.each(ROUTES)("starts the same $name case from the age picker and its direct link", (route) => {
+    const page = mount(player);
+    page.click(route.ages);
+    const firstCase = page.html();
+    expect(firstCase).toContain(route.steps[0].title.replace(/"/g, "&quot;"));
+
+    const direct = mount(player, `#route-${route.id}`);
+    direct.click(`Start ${route.name}`);
+    expect(direct.html()).toBe(firstCase);
   });
 
   it("offers every route for an unknown fragment", () => {

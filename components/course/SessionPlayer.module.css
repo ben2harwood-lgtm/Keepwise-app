@@ -113,6 +113,88 @@
   line-height: var(--kw-leading-body);
 }
 
+/* Session 1 shares the player with the other sessions and the Academy. */
+.intro {
+  display: grid;
+  gap: var(--kw-space-1);
+  padding-block: var(--kw-space-3);
+}
+
+.intro p,
+.intro h1 {
+  margin: 0;
+  line-height: var(--kw-leading-title);
+}
+
+.intro h1 {
+  color: var(--kw-color-text-strong);
+  font: 700 var(--kw-text-title-2) / var(--kw-leading-title) var(--kw-font-display);
+  letter-spacing: var(--kw-tracking-title);
+}
+
+.sample .routes {
+  grid-template-columns: 1fr;
+  gap: var(--kw-space-2);
+  margin-top: var(--kw-space-2);
+}
+
+.sample .routeButton {
+  grid-template-columns: 1fr 1fr 2fr;
+  align-items: baseline;
+  padding: var(--kw-space-2) var(--kw-space-3);
+  line-height: var(--kw-leading-title);
+  border-color: var(--kw-color-text-muted);
+}
+
+.sample .routeButton:hover {
+  background: var(--kw-color-accent-soft);
+}
+
+.sample .routeName,
+.sample .routeAges {
+  font-size: var(--kw-text-body);
+}
+
+.sample .routeHow {
+  line-height: var(--kw-leading-title);
+}
+
+.sample button,
+.sample .actions a {
+  min-height: 48px;
+}
+
+/* Leave space above keyboard focus for the wrapping preview strip and its outline. */
+.sample :is(button, a, [tabindex]) {
+  scroll-margin-block: var(--kw-space-7) var(--kw-space-2);
+}
+
+.sample :is(button, a):focus-visible {
+  outline: 3px solid var(--kw-color-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .sample .panel {
+    padding: var(--kw-space-3);
+  }
+
+  .sample .panel:has(.routes) .stepTitle {
+    font-size: var(--kw-text-title-3);
+    margin-bottom: var(--kw-space-2);
+  }
+
+  .sample .routeButton {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .sample .routeHow {
+    flex-basis: 100%;
+  }
+}
+
 /* Made-up message */
 
 .message {
