@@ -90,8 +90,7 @@ export default function ReportPage() {
       <section className={`kw-glass ${styles.panel}`} aria-labelledby="r-outside">
         <h2 id="r-outside" className={styles.h2}>Outside checks</h2>
         <p className={styles.prose}>
-          No outside security test, accessibility audit or specialist review has taken place yet. Each one will be
-          listed here with who did it, when, and what they found.
+          <Link href="/trust#q-who">Who writes and checks our advice</Link>.
         </p>
       </section>
       <section className={`kw-glass ${styles.panel}`} aria-labelledby="r-complaints">
