@@ -77,11 +77,21 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        title: "Who will you call?",
+        title: "How will you reach Grandma?",
         lead: "Pick a number on this pretend phone.",
         contacts: [
-          { label: "Grandma (already saved)", outcome: "next", feedback: "Yes. That's the number we already had." },
-          { label: "Grandma (from the message)", outcome: "retry", feedback: "That's the number from the message. Calling it would reach whoever sent it. Try the one we already had." },
+          {
+            label: "Grandma (already saved)",
+            playerLabel: "Call Grandma (saved before today)",
+            outcome: "next",
+            feedback: "Grandma answers on the number you saved before today. What will you ask her?",
+          },
+          {
+            label: "Grandma (from the message)",
+            playerLabel: "Reply to the new number in the message",
+            outcome: "retry",
+            feedback: "Your reply goes to whoever sent the message. You still don’t know if it’s Grandma. Which number did you have before today?",
+          },
           { label: "Granddad", outcome: "stay", feedback: "Granddad might know, but let's call Grandma herself first." },
           { label: "Pizza place", outcome: "stay", feedback: "Not this one! Who do we want to check with?" },
         ],
