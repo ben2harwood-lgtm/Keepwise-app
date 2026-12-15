@@ -1,7 +1,6 @@
 /**
  * Team 12: the email provider's delivery events (Resend webhooks, signed the Svix way). Accepting an email
- * is not delivering it: only a "delivered" event lets a notice count as given (it opens the membership after
- * a purchase confirmation and starts the clock to cancel), and a "bounced" event sends the notice again.
+ * is not delivering it: a dated "sent" records dispatch, a "delivered" opens access, and a "bounced" event sends the notice again.
  * Every other event is ignored.
  */
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -28,16 +27,17 @@ export function verifyEvent(secret: string, headers: { id: string | null; timest
   return false;
 }
 
-export interface DeliveryEvent { providerId: string; event: "delivered" | "bounced"; at: Date }
+export interface DeliveryEvent { providerId: string; event: "sent" | "delivered" | "bounced"; at: Date }
 
 /** The delivery event in a verified body, or null for any event we don't act on. */
 export function deliveryEvent(body: string): DeliveryEvent | null {
   let parsed: unknown;
   try { parsed = JSON.parse(body); } catch { return null; }
   const e = parsed as { type?: unknown; created_at?: unknown; data?: { email_id?: unknown } } | null;
-  const event = e?.type === "email.delivered" ? "delivered" : e?.type === "email.bounced" ? "bounced" : null;
+  const event = e?.type === "email.sent" ? "sent" : e?.type === "email.delivered" ? "delivered" : e?.type === "email.bounced" ? "bounced" : null;
   const providerId = e?.data?.email_id;
   if (!event || typeof providerId !== "string" || !/^[A-Za-z0-9_-]{1,120}$/.test(providerId)) return null;
   const at = typeof e?.created_at === "string" ? new Date(e.created_at) : new Date(NaN);
+  if (event !== "bounced" && Number.isNaN(at.getTime())) return null;
   return { providerId, event, at: Number.isNaN(at.getTime()) ? new Date() : at };
 }
