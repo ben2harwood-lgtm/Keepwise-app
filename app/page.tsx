@@ -7,7 +7,7 @@ import { BuyBox } from "../components/BuyBox";
 import { brand } from "../lib/brand";
 import { offer } from "../lib/offer";
 import { salesShown } from "../lib/release";
-import { servedPath } from "../components/marketing/served";
+import { servedPath, showMembershipToday } from "../components/marketing/served";
 import { FullOffer, WhyNow } from "../components/marketing/Sections";
 
 /*
@@ -83,7 +83,6 @@ function FakeTextExample() {
 
 export default function HomePage() {
   const sales = salesShown();
-  const served = (p: string | undefined) => servedPath(p, sales);
   return (
     <>
       <SiteHeader descriptor="For families" />
@@ -125,7 +124,7 @@ export default function HomePage() {
                 Would everyone in your family know what to check, and who to call back? {brand.name} gives your
                 household one plan, from a child&apos;s first phone to a grandparent&apos;s landline.
               </p>
-              {served("/everything-we-cover") && (
+              {servedPath("/everything-we-cover") && (
                 <p className="kw-home-more">
                   <Link href="/everything-we-cover" prefetch={false}>Everything we cover, A to Z <span aria-hidden="true">→</span></Link>
                 </p>
@@ -150,8 +149,8 @@ export default function HomePage() {
                 wrong, for everyone from a first phone to a grandparent. One plan, one place.
               </p>
             </div>
-            <FullOffer served={served} compact />
-            {served("/what-you-get") && (
+            <FullOffer compact />
+            {servedPath("/what-you-get") && (
               <p className="kw-home-more">
                 <Link href="/what-you-get" prefetch={false}>See everything you get <span aria-hidden="true">→</span></Link>
               </p>
@@ -176,7 +175,7 @@ export default function HomePage() {
         </section>
 
         {/* Membership today */}
-        <section className="kw-home-section" aria-labelledby="kw-today-title">
+        {showMembershipToday() && <section className="kw-home-section" aria-labelledby="kw-today-title">
           <div className="container kw-home-split">
             <div>
               <p className="kw-home-label">Membership today</p>
@@ -198,7 +197,7 @@ export default function HomePage() {
               <p className="kw-home-fine">{offer.alsoIncluded}</p>
             </div>
           </div>
-        </section>
+        </section>}
 
         {/* How we work */}
         <section className="kw-home-section kw-home-section--raised" aria-labelledby="kw-trust-title">
