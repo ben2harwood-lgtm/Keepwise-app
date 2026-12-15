@@ -164,3 +164,23 @@ describe("first-phone plans in this browser", () => {
     ]) expect(parseBackupFile(JSON.stringify({ ...backup, progress: invalid }), schema)).toBeNull();
   });
 });
+
+it("resumes at the first gap after reopening in another stage, without completing the gap", () => {
+  browser();
+  const start = readSavedProgress(facts, "iphone");
+  const partial = setTick({ ...complete, activeStage: "checkin" }, keys[1], false, day);
+  saveProgress(start, withProgress(start.plans, "iphone", partial));
+  const reopened = readSavedProgress(facts, "iphone");
+  const progress = progressFor(reopened.plans, "iphone");
+  const onStage = vi.fn();
+  const view = FirstPhoneWalkthroughView({ plan, progress, onStage });
+  const html = renderToStaticMarkup(view);
+  expect(html).toContain("20 of 21 marked complete");
+  expect(html).toContain("Resume at " + plan.steps[1].title);
+  expect(html).not.toContain("data-record");
+  const resume = view.props.children.flatMap((c: React.ReactElement) => c?.props?.children)
+    .find((c: React.ReactElement) => c?.props?.["data-resume"]);
+  resume.props.onClick();
+  expect(onStage).toHaveBeenCalledWith("today", "first-phone-today-iphone-family-group");
+  expect(progressFor(readSavedProgress(facts, "iphone").plans, "iphone")).toEqual(partial);
+});

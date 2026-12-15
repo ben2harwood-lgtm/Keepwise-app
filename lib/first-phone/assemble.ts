@@ -64,6 +64,21 @@ export interface FirstPhonePlan<S extends PublicStep = Step> {
 
 export const PLAN_TITLE = "Before you hand it over";
 
+/** Flag the route described by the step, without guessing what other equipment the parent has. */
+export function stepRequirement(pairing: Pairing, id: string): string | null {
+  if (id.endsWith("-charging-spot") || id === "iphone-date-of-birth") return null;
+  if (pairing.childPhone === "iphone" && pairing.parentPhone !== "iphone") {
+    return "Only follow these instructions if you can use your own iPhone for Family Sharing.";
+  }
+  if (id === "android-contacts" && pairing.parentPhone !== "android") {
+    return "Only follow these instructions from a parent’s Android device.";
+  }
+  if (pairing.parentPhone === "none") {
+    return "Only follow these instructions if you can use the Family Link app as a parent.";
+  }
+  return null;
+}
+
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",

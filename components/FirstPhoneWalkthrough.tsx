@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { brand } from "../lib/brand";
-import { PairingNote } from "./FirstPhonePlan";
+import { PairingNote, StepGuidance } from "./FirstPhonePlan";
 import {
   addDays,
   assemblePlan,
@@ -201,12 +201,14 @@ export function recheckFor(plan: Plan<Step>, progress: Progress) {
 
 function SetupStep({
   step,
+  pairing,
   index,
   maker,
   progress,
   onToggle,
 }: {
   step: Step;
+  pairing: Plan<Step>["pairing"];
   index: number;
   maker: "Apple" | "Google";
   progress: Progress;
@@ -224,40 +226,42 @@ function SetupStep({
           <span>{index + 1}</span>
           {step.title}
         </label>
-        <p className="first-phone-label">What it is for</p>
-        <p>{step.whatItIsFor}</p>
-        {step.how.length > 0 && (
-          <>
-            <p className="first-phone-label">How to do it</p>
-            <ol className="first-phone-list">
-              {step.how.map((line) => <li key={line}>{line}</li>)}
-            </ol>
-          </>
-        )}
-        <p>
-          <a href={step.source} target="_blank" rel="noreferrer" data-source>
-            Open {maker}&apos;s instructions
-          </a>
-        </p>
-        <p className="first-phone-label">What this cannot do</p>
-        <ul className="first-phone-list" data-limit>
-          {step.limit.map((line) => <li key={line}>{line}</li>)}
-        </ul>
-        <p className="first-phone-label">Check it worked</p>
-        <p data-check>{step.check}</p>
-        {firstHelp && (
+        <StepGuidance pairing={pairing} id={step.id}>
+          <p className="first-phone-label">What it is for</p>
+          <p>{step.whatItIsFor}</p>
+          {step.how.length > 0 && (
+            <>
+              <p className="first-phone-label">How to do it</p>
+              <ol className="first-phone-list">
+                {step.how.map((line) => <li key={line}>{line}</li>)}
+              </ol>
+            </>
+          )}
           <p>
-            <a href={firstHelp.url} target="_blank" rel="noreferrer" data-help>
-              My screen looks different
+            <a href={step.source} target="_blank" rel="noreferrer" data-source>
+              Open {maker}&apos;s instructions
             </a>
-            {moreHelp.map((page) => (
-              <span key={page.url}>
-                {" · "}
-                <a href={page.url} target="_blank" rel="noreferrer">{page.label}</a>
-              </span>
-            ))}
           </p>
-        )}
+          <p className="first-phone-label">What this cannot do</p>
+          <ul className="first-phone-list" data-limit>
+            {step.limit.map((line) => <li key={line}>{line}</li>)}
+          </ul>
+          <p className="first-phone-label">Check it worked</p>
+          <p data-check>{step.check}</p>
+          {firstHelp && (
+            <p>
+              <a href={firstHelp.url} target="_blank" rel="noreferrer" data-help>
+                My screen looks different
+              </a>
+              {moreHelp.map((page) => (
+                <span key={page.url}>
+                  {" · "}
+                  <a href={page.url} target="_blank" rel="noreferrer">{page.label}</a>
+                </span>
+              ))}
+            </p>
+          )}
+        </StepGuidance>
         {ticked && <p className="first-phone-ticked" data-ticked>{tickLine(progress.completed[key])}</p>}
       </div>
     </div>
@@ -279,7 +283,7 @@ export function FirstPhoneWalkthroughView({
   onChild?: (child: ChildNumber) => void;
   unsaved?: boolean;
   onToggle?: (key: string, checked: boolean) => void;
-  onStage?: (stage: StageId) => void;
+  onStage?: (stage: StageId, target?: string) => void;
 }) {
   const toggle = onToggle ?? (() => undefined);
   const goTo = onStage ?? (() => undefined);
@@ -291,13 +295,16 @@ export function FirstPhoneWalkthroughView({
   const setupMinutes = plan.steps.reduce((sum, step) => sum + step.minutes, 0);
 
   const tabs = [
-    { id: TODAY_STAGE.id, tab: TODAY_STAGE.tab, keys: plan.steps.map((s) => taskKey("today", s.id)) },
+    { id: TODAY_STAGE.id, tab: TODAY_STAGE.tab, tasks: plan.steps },
     ...CONVERSATION_STAGES.map((stage) => ({
       id: stage.id,
       tab: stage.tab,
-      keys: stage.tasks.map((t) => taskKey(stage.id, t.id)),
+      tasks: stage.tasks,
     })),
   ];
+
+  const next = tabs.flatMap(stage => stage.tasks.map(task => ({ stage: stage.id, task })))
+    .find(({ stage, task }) => !isTicked(progress, taskKey(stage, task.id)));
 
   return (
     <div className="first-phone-tool" data-walkthrough>
@@ -324,12 +331,22 @@ export function FirstPhoneWalkthroughView({
         <div className="first-phone-total" aria-live="polite">
           <span data-progress>{done} of {total} marked complete</span>
         </div>
+        {next && (
+          <button
+            type="button"
+            className="button button-secondary"
+            data-resume={next.task.id}
+            onClick={() => goTo(next.stage, `first-phone-${next.stage}-${next.task.id}`)}
+          >
+            Resume at {next.task.title}
+          </button>
+        )}
         {!allComplete && <p><strong>30-day re-check</strong> {recheck}</p>}
       </div>
 
       <div className="first-phone-tabs" aria-label="Walkthrough stages">
         {tabs.map((stage) => {
-          const stageDone = stage.keys.filter((key) => isTicked(progress, key)).length;
+          const stageDone = stage.tasks.filter(task => isTicked(progress, taskKey(stage.id, task.id))).length;
           const selected = activeStage === stage.id;
           return (
             <button
@@ -340,7 +357,7 @@ export function FirstPhoneWalkthroughView({
               onClick={() => goTo(stage.id)}
             >
               <span>{stage.tab}</span>
-              <small>{stageDone === stage.keys.length ? "Complete" : `${stageDone} of ${stage.keys.length}`}</small>
+              <small>{stageDone === stage.tasks.length ? "Complete" : `${stageDone} of ${stage.tasks.length}`}</small>
             </button>
           );
         })}
@@ -388,10 +405,11 @@ export function FirstPhoneWalkthroughView({
               <span className="chip chip-quiet">About {setupMinutes} minutes</span>
             </div>
             <p className="first-phone-intro">{TODAY_STAGE.intro}</p>
+            <p className="fp-note">Unsure or interrupted? Leave that step unticked. When you return, choose the same child and phone, then use Resume to find the first unfinished step.</p>
             {plan.pairing.stepsNote && <p className="fp-note">{plan.pairing.stepsNote}</p>}
             <div className="first-phone-tasks">
               {plan.steps.map((step, index) => (
-                <SetupStep key={step.id} step={step} index={index} maker={maker} progress={progress} onToggle={toggle} />
+                <SetupStep key={step.id} step={step} pairing={plan.pairing} index={index} maker={maker} progress={progress} onToggle={toggle} />
               ))}
             </div>
             <p className="fine">Times are our own rough estimates.</p>
@@ -541,9 +559,13 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
       onChild={(child) => save({ ...plans, child })}
       unsaved={saved.unsaved}
       onToggle={(key, checked) => save(withProgress(plans, phone, setTick(progress, key, checked, todayLocal())))}
-      onStage={(stage) => {
+      onStage={(stage, target) => {
         save(withProgress(plans, phone, { ...progress, activeStage: stage }));
-        document.getElementById("first-phone-stage-title")?.scrollIntoView({ block: "start" });
+        if (target) {
+          requestAnimationFrame(() => document.getElementById(target)?.focus());
+        } else {
+          document.getElementById("first-phone-stage-title")?.scrollIntoView({ block: "start" });
+        }
       }}
     />
   );

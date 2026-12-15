@@ -30,10 +30,12 @@ import {
   RECHECK_LINE,
   SignpostBlock,
 } from "../components/FirstPhonePack";
-import { buildFirstPhonePlan } from "../lib/first-phone/plan";
+import { FirstPhonePlanView } from "../components/FirstPhonePlan";
+import { assemblePlan } from "../lib/first-phone/assemble";
+import { buildFirstPhonePlan, publicFacts } from "../lib/first-phone/plan";
 import { apps, pairings } from "../lib/first-phone/facts";
 import { formatDay } from "../lib/first-phone/assemble";
-import { AGE_BANDS, type FirstPhoneChoices } from "../lib/first-phone/choices";
+import { AGE_BANDS, AGE_BAND_LABELS, CHILD_PHONES, PARENT_PHONES, type FirstPhoneChoices } from "../lib/first-phone/choices";
 import {
   EMPTY_PROGRESS,
   PROGRESS_KEY,
@@ -379,4 +381,75 @@ describe("member home and launch list", () => {
     expect(src.indexOf(gate)).toBeGreaterThan(src.indexOf("canAccessLibrary())) return <LibraryLocked"));
     expect(src.indexOf(gate)).toBeLessThan(src.indexOf("const platforms = getPlatformCatalogue()"));
   });
+});
+
+describe("first-phone equipment × age × app", () => {
+  const cases = PARENT_PHONES.flatMap(parentPhone => CHILD_PHONES.flatMap(childPhone =>
+    AGE_BANDS.flatMap(ageBand => apps.map(app => ({ parentPhone, childPhone, ageBand, app })))));
+
+  it("covers 390 distinct plans", () => {
+    expect(new Set(cases.map(c => [c.parentPhone, c.childPhone, c.ageBand, c.app.id].join("/"))).size).toBe(390);
+  });
+
+  it.each(cases)("$parentPhone → $childPhone, $ageBand, $app.id", ({ parentPhone, childPhone, ageBand, app }) => {
+    const choices = { parentPhone, childPhone, ageBand, apps: [app.id] };
+    const p = buildFirstPhonePlan(choices, "2026-12-15");
+    expect(p.pairing.id).toBe(`${parentPhone}-${childPhone}`);
+    const free = renderToStaticMarkup(
+      <FirstPhonePlanView plan={assemblePlan(publicFacts, choices)} isMember={false} sales={false} />,
+    );
+    const member = walk(p);
+    const progress = setTick(EMPTY_PROGRESS, taskKey("today", p.steps[0].id), true, "2026-12-15");
+    const paper = printPack(p, progress);
+    const printed = text(paper);
+    expect(printed).toContain(p.pairing.title);
+    expect(printed).toContain("20 steps left");
+    expect(printed).toContain("Provisional");
+    expect(paper.match(/data-pack-step=/g)).toHaveLength(10);
+    for (const line of [app.ageLine, ...app.conditions, ...(app.notSaid ? [app.notSaid.text] : [])]) {
+      expect(text(free)).toContain(line);
+      expect(printed).toContain(line);
+    }
+    expect(printed).toContain(`Your age band is ${AGE_BAND_LABELS[ageBand]}.`);
+    const wait = app.minAge === 13 && ["5-10", "11-12"].includes(ageBand);
+    const label = wait ? "minimum age 13. We’ll wait before deciding." : "we set it up together and look at its privacy settings together.";
+    expect(paper).toContain(`type="checkbox"/><label for="pack-child-5">${app.name}: ${label}</label>`);
+
+    // Apple family controls assume the parent's Apple device. Family Link assumes
+    // the parent app, and Google's contacts route specifically says Android.
+    const conditional = p.steps.filter(({ id }) => {
+      if (id.endsWith("-charging-spot") || id === "iphone-date-of-birth") return false;
+      if (childPhone === "iphone") return parentPhone !== "iphone";
+      return parentPhone === "none" || (parentPhone === "iphone" && id === "android-contacts");
+    }).map(s => s.id);
+    for (const html of [free, member, paper]) {
+      expect([...html.matchAll(/data-conditional="([^"]+)"/g)].map(m => m[1])).toEqual(conditional);
+    }
+    for (const [i, step] of p.steps.entries()) {
+      expect(step.id).toMatch(new RegExp(`^${childPhone}-`));
+      const start = paper.indexOf(`data-pack-step="${step.id}"`);
+      expect(start).toBeGreaterThan(-1);
+      const row = text(paper.slice(start, paper.indexOf("</li>", start)));
+      expect(row).toContain(step.title);
+      expect(row).toContain(i === 0 ? "Marked complete by you on 15 December 2026" : "Still to do");
+      if (conditional.includes(step.id)) {
+        expect(row).not.toContain(step.check);
+        expect(row).toContain("Only follow");
+      } else {
+        expect(row).toContain(step.check);
+      }
+      expect(text(free)).not.toContain(step.check);
+    }
+  });
+});
+
+it("lists unfinished conversations even after all phone steps are ticked", () => {
+  const keys = keysFor(plan);
+  const progress = keys.slice(0, -1).reduce((p, key) => setTick(p, key, true, "2026-12-15"), EMPTY_PROGRESS);
+  const paper = text(printPack(plan, progress));
+  expect(paper).toContain("1 step left");
+  expect(paper).toContain("Still to do · Repeat the come-to-me promise");
+  const done = setTick(progress, keys[keys.length - 1], true, "2026-12-15");
+  expect(text(printPack(plan, done))).not.toContain("Still to do");
+  expect(walk(plan, done)).not.toContain("Resume at");
 });

@@ -117,3 +117,19 @@ it("keeps only an explicit choice, forgets it on withdrawal, and resets for repl
   setAnswers(null);
   expect(readAnswers()).toBeNull();
 });
+
+it("recovers a downloaded plan at the start without keeping it, and rejects bad files before navigation", async () => {
+  const data = browser();
+  setAnswers(null);
+  const start = FirstPhoneQuestions();
+  expect(renderToStaticMarkup(start)).toContain("Load my answers");
+  const load = start.props.onLoad;
+  await load(new File(["{}"], "answers.json"));
+  await load(new File([" ".repeat(2001)], "large.json"));
+  expect(push).not.toHaveBeenCalled();
+  expect(readAnswers()).toBeNull();
+  await load(new File([JSON.stringify(choices)], "answers.json"));
+  expect(push).toHaveBeenCalledWith("/plan");
+  expect(readAnswers()).toEqual(choices);
+  expect(data.size).toBe(0);
+});

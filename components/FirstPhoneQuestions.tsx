@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { readAnswers, setAnswers } from "../lib/first-phone/browser";
-import React, { useEffect, useReducer, useRef } from "react";
+import React, { useEffect, useReducer, useRef, useState } from "react";
 import {
   AGE_BANDS,
   AGE_BAND_LABELS,
@@ -10,9 +11,11 @@ import {
   APP_LABELS,
   CHILD_PHONES,
   CHILD_PHONE_LABELS,
+  MAX_ANSWERS_FILE_CHARS,
   NO_APPS_LABEL,
   PARENT_PHONES,
   PARENT_PHONE_LABELS,
+  parseAnswersFile,
   parseChoices,
   type AgeBand,
   type AppId,
@@ -27,6 +30,36 @@ import {
  */
 
 export const DEVICE_ONLY_LINE = "Your answers stay on this device. We never receive them.";
+export const CHARGING_PROMPT = "Choose a charging spot together outside the bedrooms. What time will everyone put their phones there tonight?";
+export const BAD_FILE_MESSAGE = "That file is not a first-phone answers file. Nothing was loaded.";
+
+export async function readAnswersFile(file: File) {
+  if (file.size > MAX_ANSWERS_FILE_CHARS) return null;
+  try {
+    return parseAnswersFile(await file.text());
+  } catch {
+    return null;
+  }
+}
+
+function LoadAnswers({ onLoad }: { onLoad: (file: File) => void }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details className="fp-more" onToggle={event => setOpen(event.currentTarget.open)}>
+      <summary>Load my answers from a file</summary>
+      {open && (
+        <label>
+          Choose your first-phone answers file
+          <input type="file" accept="application/json,.json" onChange={event => {
+            const file = event.target.files?.[0];
+            if (file) onLoad(file);
+            event.target.value = "";
+          }} />
+        </label>
+      )}
+    </details>
+  );
+}
 
 export const QUESTIONS = [
   "How old is the child who is getting the phone?",
@@ -37,6 +70,7 @@ export const QUESTIONS = [
 
 export interface QuestionsState {
   step: number;
+  restored?: boolean;
   ageBand: AgeBand | null;
   childPhone: ChildPhone | null;
   parentPhone: ParentPhone | null;
@@ -80,6 +114,7 @@ export function questionsReducer(state: QuestionsState, action: QuestionsAction)
     case "restore":
       return {
         step: 0,
+        restored: true,
         ageBand: action.choices.ageBand,
         childPhone: action.choices.childPhone,
         parentPhone: action.choices.parentPhone,
@@ -117,11 +152,13 @@ export function FirstPhoneQuestionsView({
   state,
   onAction,
   onFinish,
+  onLoad,
   problem,
 }: {
   state: QuestionsState;
   onAction: (action: QuestionsAction) => void;
   onFinish: (choices: FirstPhoneChoices) => void;
+  onLoad?: (file: File) => void;
   problem?: string | null;
 }) {
   const { step } = state;
@@ -132,6 +169,9 @@ export function FirstPhoneQuestionsView({
       <h2 className="fp-question" id="fp-question" tabIndex={-1}>
         {QUESTIONS[step]}
       </h2>
+      {step === 0 && state.restored && <p><Link href="/plan">Return to my previous plan</Link></p>}
+      {step === 0 && !state.restored && onLoad && <LoadAnswers onLoad={onLoad} />}
+      {step === 0 && problem && <p className="fp-problem" role="alert">{problem}</p>}
       {step === 3 && <p className="fp-hint">Tap every one that applies.</p>}
 
       {step === 0 && (
@@ -187,6 +227,18 @@ export function FirstPhoneQuestionsView({
         </div>
       )}
 
+      {step < 3 && (
+        <details key={step} className="fp-more">
+          <summary>Not sure yet?</summary>
+          <p>
+            {step === 0
+              ? "Check the age band with the child’s parent or carer before choosing."
+              : "Check the model on the box or receipt with the maker. If neither option fits, leave the question open."}
+          </p>
+          <p>While you check, try this together. {CHARGING_PROMPT}</p>
+          <a href="#fp-question">Back to the question</a>
+        </details>
+      )}
       <div className="fp-nav">
         <button
           type="button"
@@ -207,7 +259,6 @@ export function FirstPhoneQuestionsView({
           </button>
         )}
       </div>
-      {problem && <p className="fp-problem" role="alert">{problem}</p>}
       <p className="fine">{DEVICE_ONLY_LINE}</p>
     </div>
   );
@@ -218,6 +269,7 @@ export const STORAGE_PROBLEM =
 
 export function FirstPhoneQuestions() {
   const [state, dispatch] = useReducer(questionsReducer, initialQuestionsState);
+  const [problem, setProblem] = useState<string | null>(null);
   const router = useRouter();
   const lastStep = useRef(0);
 
@@ -247,5 +299,11 @@ export function FirstPhoneQuestions() {
     router.push("/plan");
   }
 
-  return <FirstPhoneQuestionsView state={state} onAction={dispatch} onFinish={finish} />;
+  async function load(file: File) {
+    const choices = await readAnswersFile(file);
+    if (choices) finish(choices);
+    else setProblem(BAD_FILE_MESSAGE);
+  }
+
+  return <FirstPhoneQuestionsView state={state} onAction={dispatch} onFinish={finish} onLoad={load} problem={problem} />;
 }

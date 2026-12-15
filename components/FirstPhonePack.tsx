@@ -13,7 +13,7 @@ import {
   recheckFor,
   tickLine,
 } from "./FirstPhoneWalkthrough";
-import { formatDay, type FactSet, type FirstPhonePlan as Plan, type PlanAppLine } from "../lib/first-phone/assemble";
+import { formatDay, stepRequirement, type FactSet, type FirstPhonePlan as Plan, type PlanAppLine } from "../lib/first-phone/assemble";
 import type { AgeBand } from "../lib/first-phone/choices";
 import type { Step } from "../lib/first-phone/facts";
 import { progressFor, taskKey, todayLocal, type ChildNumber, type PhonePlans, type Progress } from "../lib/first-phone/progress";
@@ -92,6 +92,7 @@ export function FirstPhonePackView({
   onPrint?: () => void;
 }) {
   const review = recheckFor(plan, progress);
+  const left = review.total - review.done;
   const childLines = [...CHILD_LINES, ...plan.apps.map((app) => appAgreementLine(app, plan.choices.ageBand))];
   const tickAgreement = onAgreementTick ?? (() => undefined);
 
@@ -132,24 +133,48 @@ export function FirstPhonePackView({
       <section className="pack-section" data-pack-section="checklist">
         <h2 className="fp-heading">Your first-phone checklist for Child {child}</h2>
         <p className="fp-summary">{plan.summary}</p>
+        <p><strong>{left} {left === 1 ? "step" : "steps"} left</strong> across set-up and conversations. Leave anything you’re unsure about unticked.</p>
         <PairingNote pairing={plan.pairing} maker={makerOf(plan)} />
+        {plan.pairing.stepsNote && <p className="fp-note">{plan.pairing.stepsNote}</p>}
         <ol className="pack-checklist">
           {plan.steps.map((step) => {
             const key = taskKey("today", step.id);
             const ticked = isTicked(progress, key);
+            const requirement = stepRequirement(plan.pairing, step.id);
             return (
               <li key={step.id} data-pack-step={step.id}>
                 <Box on={ticked} />
                 <div>
                   <strong>{step.title}</strong>
-                  <p>{ticked ? tickLine(progress.completed[key]) : ""}</p>
-                  <p className="fine">Check it worked: {step.check}</p>
+                  <p>{ticked ? tickLine(progress.completed[key]) : <strong>Still to do</strong>}</p>
+                  {requirement ? (
+                    <p data-conditional={step.id}>{requirement} See the limits above.</p>
+                  ) : (
+                    <p className="fine">{step.checkQuestion && "Check it worked: "}{step.check}</p>
+                  )}
                   <p className="fine pack-url">Source: {step.source}</p>
                 </div>
               </li>
             );
           })}
         </ol>
+        {plan.apps.length > 0 && (
+          <>
+            <h3>Before you agree on apps</h3>
+            <p>Check the conditions for your child’s age and account. Leave the app unticked if you’re unsure.</p>
+            <ul className="fp-list">
+              {plan.apps.map(app => (
+                <li key={app.id}>
+                  <strong>{app.name}</strong> {app.line} {app.conditions.join(" ")}
+                  {app.notSaid && (
+                    <p>{app.notSaid.text} <a href={app.notSaid.link.url} rel="noopener noreferrer">{app.notSaid.link.label}</a></p>
+                  )}
+                  <p className="fine pack-url">Source: {app.source}</p>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         <p className="fine">Sources last checked {formatDay(plan.lastChecked)}</p>
       </section>
 
@@ -172,7 +197,14 @@ export function FirstPhonePackView({
           <div key={stage.id}>
             <h3>{stage.tab}</h3>
             <ul className="fp-list">
-              {stage.tasks.map((task) => <li key={task.id}>{task.title}</li>)}
+              {stage.tasks.map((task) => {
+                const key = taskKey(stage.id, task.id);
+                return (
+                  <li key={task.id}>
+                    {isTicked(progress, key) ? tickLine(progress.completed[key]) : <strong>Still to do</strong>} · {task.title}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))}

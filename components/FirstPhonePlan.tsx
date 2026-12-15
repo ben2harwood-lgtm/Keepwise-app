@@ -4,17 +4,16 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
 import { answersKept, readAnswers, setAnswers } from "../lib/first-phone/browser";
-import { DEVICE_ONLY_LINE, STORAGE_PROBLEM } from "./FirstPhoneQuestions";
+import { BAD_FILE_MESSAGE, CHARGING_PROMPT, DEVICE_ONLY_LINE, STORAGE_PROBLEM, readAnswersFile } from "./FirstPhoneQuestions";
 import {
   assemblePlan,
   formatDay,
+  stepRequirement,
   type FactSet,
   type FirstPhonePlan as Plan,
   type PublicStep,
 } from "../lib/first-phone/assemble";
 import {
-  MAX_ANSWERS_FILE_CHARS,
-  parseAnswersFile,
   serialiseChoices,
   type FirstPhoneChoices,
 } from "../lib/first-phone/choices";
@@ -29,7 +28,7 @@ import type { NotSaid, Pairing } from "../lib/first-phone/facts";
 export const MEMBER_LINE =
   "Membership shows you how to do each step and run the checks where available. It also includes your family agreement and printable pack.";
 export const ANSWERS_FILE_NAME = "first-phone-answers.json";
-export const BAD_FILE_MESSAGE = "That file is not a first-phone answers file. Nothing was loaded.";
+export { BAD_FILE_MESSAGE };
 export const LOADED_MESSAGE = "Answers loaded from your file.";
 
 function host(url: string): string {
@@ -85,6 +84,17 @@ export function PairingNote({ pairing, maker }: { pairing: Pairing; maker: "Appl
   );
 }
 
+export function StepGuidance({ pairing, id, children }: { pairing: Pairing; id: string; children: React.ReactNode }) {
+  const requirement = stepRequirement(pairing, id);
+  if (!requirement) return <>{children}</>;
+  return (
+    <details className="fp-more" data-conditional={id}>
+      <summary>{requirement} Show for reference</summary>
+      {children}
+    </details>
+  );
+}
+
 export function FirstPhonePlanView({
   plan,
   isMember,
@@ -127,6 +137,15 @@ export function FirstPhonePlanView({
 
       <PairingNote pairing={pairing} maker={maker} />
 
+      {!isMember && (
+        <section className="fp-box">
+          <h2>Try this together tonight</h2>
+          <p>{CHARGING_PROMPT}</p>
+          {plan.apps.length > 0 && <p><a href="#fp-apps-title">Check the age rules for your apps</a> before deciding together.</p>}
+          <p>Stopping here? <a href="#fp-answers-title">Download your answers</a> or use the keep option above.</p>
+        </section>
+      )}
+
       <section data-steps aria-labelledby="fp-steps-title">
         <h2 className="fp-heading" id="fp-steps-title">Your steps, in order</h2>
         {pairing.stepsNote && <p className="fp-note">{pairing.stepsNote}</p>}
@@ -134,9 +153,11 @@ export function FirstPhonePlanView({
           {plan.steps.map((step) => (
             <li className="fp-step" key={step.id}>
               <h3>{step.title}</h3>
-              <p>{step.whatItIsFor}</p>
-              <p>{step.checkQuestion ?? `There is no check for this step in the ${maker} guidance we used.`}</p>
-              <p className="fp-time">About {step.minutes} minutes</p>
+              <StepGuidance pairing={pairing} id={step.id}>
+                <p>{step.whatItIsFor}</p>
+                <p>{step.checkQuestion ?? `There is no check for this step in the ${maker} guidance we used.`}</p>
+                <p className="fp-time">About {step.minutes} minutes</p>
+              </StepGuidance>
             </li>
           ))}
         </ol>
@@ -298,7 +319,7 @@ export function FirstPhonePlan({ facts, isMember, notice = null, sales = true }:
 
   async function load(file: File | undefined) {
     if (!file) return;
-    const loaded = file.size > MAX_ANSWERS_FILE_CHARS ? null : parseAnswersFile(await file.text());
+    const loaded = await readAnswersFile(file);
     if (!loaded) {
       setMessage(BAD_FILE_MESSAGE);
       return;

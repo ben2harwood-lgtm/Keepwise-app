@@ -745,3 +745,26 @@ describe("KW-A2 the answers never leave the device", () => {
     expect(read("app/plan/page.tsx")).toMatch(/await canAccessLibrary\(\)/);
   });
 });
+
+it("offers help without guessing an age or phone, and returns to a previous plan without resubmitting", () => {
+  const h = harness();
+  for (const answer of ["11 to 12", "iPhone", "Android"]) {
+    expect(h.html()).toContain("<summary>Not sure");
+    expect(text(h.html())).toContain("charging spot");
+    expect(choicesFrom(h.state())).toBeNull();
+    expect(h.finished()).toBeNull();
+    h.click(answer);
+  }
+  const restored = harness(questionsReducer(initialQuestionsState, { type: "restore", choices: good }));
+  expect(restored.html()).toContain('href="/plan"');
+  expect(restored.finished()).toBeNull();
+  expect(harness().html()).not.toContain('href="/plan"');
+});
+
+it("gives a signed-out family something to do even with no apps and sales closed", () => {
+  const plan = assemblePlan(publicFacts, { ...good, apps: [] });
+  const html = renderToStaticMarkup(<FirstPhonePlanView plan={plan} isMember={false} sales={false} />);
+  expect(text(html)).toContain("charging spot");
+  expect(html).toContain('href="#fp-answers-title"');
+  expect(html).not.toMatch(/href="\/(?:checkout|library)\//);
+});
