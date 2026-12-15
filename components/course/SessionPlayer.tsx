@@ -189,6 +189,11 @@ export function SessionPlayer({
           {route.name} · Step {index + 1} of {total}
         </p>
         <div className={styles.tools}>
+          {sessionId === "the-voice-and-the-ask" && (
+            <button type="button" className="button button-secondary" onClick={() => chooseRoute(null)}>
+              Stop
+            </button>
+          )}
           {canSpeak && (
             <button type="button" className={styles.textButton} onClick={() => speak(stepSpeech(step, revealed, picked?.option.feedback))}>
               Read aloud

@@ -39,6 +39,26 @@ for (const { number, id } of COURSE_SESSIONS.filter((s) => s.number < 10)) {
     });
 
     if (number === 1) {
+      it("gives the adult prompts on paper and aloud without reading out the answers", () => {
+        const together = renderToStaticMarkup(SamplePaper()).split('id="route-together"')[1].split("</details>")[0];
+        const [questions, answers] = text(together).split("Answers for the adult: Together");
+        for (const step of sample[0].steps.slice(4, 6)) {
+          if (step.kind !== "choice" || !step.message || !step.lead) throw new Error("Expected a message and adult prompt");
+          expect(step.lead).toMatch(/adult/i);
+          expect(step.lead).toContain("made-up message");
+          expect(questions).toContain(step.lead);
+          expect(questions).toContain(`${step.message.from} (made up)`);
+          expect(script).toContain(step.lead);
+          const spoken = stepSpeech(step, false);
+          expect(spoken).toContain(step.lead);
+          expect(spoken).toContain(`Made up. ${step.message.from}`);
+          const right = step.options.find((option) => option.outcome === "next")!;
+          expect(spoken).not.toContain(right.feedback);
+          expect(questions).not.toContain(right.feedback);
+          expect(answers).toContain(right.feedback);
+        }
+      });
+
       it("keeps the clues and callback card closed on the sample paper page", () => {
         const paper = renderToStaticMarkup(SamplePaper());
         const closed = paper.split(/<details[^>]*>/);
