@@ -32,7 +32,51 @@ describe("off-launch content safety wording", () => {
     expect(warning).toBeLessThan(body.search(/screenshot/i));
     expect(body).toMatch(/do not save, screenshot, copy, download or forward/i);
     expect(body).toMatch(/take screenshots/i);
+    expect(body.slice(0, warning)).not.toMatch(/keep the evidence|show you anything/i);
+    expect(body).toMatch(/For text-only messages[^.]*take screenshots/i);
   });
+
+  it.each([
+    "content/playbooks/grooming.mdx", "content/playbooks/sextortion.mdx",
+    "content/playbooks/sexting-nudes.mdx", "content/playbooks/ai-nudify.mdx",
+    "content/playbooks/disclosure-scripts.mdx",
+    "blocks/concern/concern.grooming.11-16.mdx", "blocks/concern/concern.sextortion.13-18.mdx",
+    "blocks/concern/concern.fake-images.13-16.mdx",
+    "content/agebands/11-12.mdx", "content/agebands/13-14.mdx",
+    "32_AgeBand_Cards_and_Weekend_Checklists.md", "33_Printable_AgeBand_Cards.html",
+    "34_Threat_Playbook_Cards.md", "34_Threat_Playbook_Cards_print.html",
+    "29_Masterclass_Scripts.md",
+  ])("never leads a step or standalone caption with screenshot advice in %s", (file) => {
+    const text = read(file).replace(/<[^>]+>|\*+/g, "");
+    const steps = text.split("\n").filter(line => /screenshot/i.test(line));
+    expect(steps.length).toBeGreaterThan(0);
+    for (const step of steps) {
+      expect(step.split(/screenshot/i)[0]).toMatch(/do not save, $/i);
+      expect(step).toMatch(/do not save, screenshot, copy, download or forward (it|the image itself)\./i);
+      expect(step).not.toMatch(/don't delete anything|screenshot first|screenshot (the |any )?threats/i);
+    }
+  });
+
+  it("keeps the same exception on the cyberbullying source card and its printable copy", () => {
+    for (const file of ["34_Threat_Playbook_Cards.md", "34_Threat_Playbook_Cards_print.html"]) {
+      const card = read(file).split("Cyberbullying &")[1].split("Official sources")[0];
+      expect(card).toContain("If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward it.");
+      expect(card).toContain("Note usernames and links instead.");
+    }
+  });
+
+  it("keeps the offline emergency card free of any request to copy the image", () => {
+    const offline = read("mobile/www/emergency.html");
+    const warning = "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image of an under-18.";
+    expect(offline).toContain(warning);
+    expect(offline.replace(warning, "")).not.toMatch(/screenshot|save the image|forward the image/i);
+  });
+
+  it.each(["guides/hi-mum-texts", "playbooks/crypto-finance", "playbooks/scams-money-muling", "playbooks/doxxing-swatting"])(
+    "does not tell families to capture a whole chat in %s", (slug) => {
+      expect(read(`content/${slug}.mdx`)).not.toMatch(/screenshot first|screenshots of the (chat|offer)|stop, screenshot/i);
+    },
+  );
 
   it("(b) 17-18 keeps the child routes and never says they no longer apply", () => {
     const conversations = read("content/conversations.mdx");

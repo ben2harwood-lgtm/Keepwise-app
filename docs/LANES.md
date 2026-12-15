@@ -17,12 +17,24 @@ owner instead. Add your in-flight work to the "In flight" table at the bottom in
 
 ## Review tiers (KeepWise only)
 
-- **Tier 1** (copy, static pages, layout, styling, tokens, tests/CI): merges on green CI.
+- **Tier 1** (copy, static pages, layout, styling, tokens, tests/CI): merges on green CI, subject to the emergency wording rule below.
 - **Tier 2** (payments, checkout, auth, personal data, storage/sync, security/privacy, scam checker logic, and
   **legal, offer and refund wording**): needs a review by a different model from the builder before merge.
   Claude-built Tier 2 work is reviewed by Codex (`@codex review`); Codex-built Tier 2 work is reviewed by Claude or Astra.
   Work Antigravity does with Opus inside counts as Claude for this rule: it is not a second-model review of Claude's work.
 - State the tier in every PR description.
+
+### Emergency wording (all tiers)
+
+**Green CI alone never clears emergency wording, even in Tier 1.** This applies wherever a change adds, edits,
+removes or reorders instructions about when to act, who to contact or what to do first, including banners, plans,
+print and offline copies.
+
+Before merge, a human editor other than the author must check the final wording in context against current official
+sources. Check urgency and the order of actions, who each service covers, numbers, links and opening hours across
+affected copies. Record the source links, check date and named editor's sign-off in the PR. Hold the merge until
+all details are verified. Any further edit to the emergency wording requires a fresh check and sign-off.
+Existing Tier 2, safeguarding and Ben approval requirements still apply.
 
 ## Lanes and file ownership
 
@@ -62,6 +74,21 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
 | `astra/kw-lr-stop` | Team 8 Content | Codex | 1 | [Learning Review pilot stopping rules](content/course/assessment.md#learning-review-pilot), offline check and independent assessment limits |
+| `astra/kw-avail-state` | Team 1 Gate and release | Astra | 1 | Resolve marketing links and labels from the release lists and build flags. Keep independent route checks. |
+| `astra/kw-capacity` | Team 12 Notices and email | Codex | 2 | Rehearse 300 simultaneous renewals, deadline alerts and recovery offline |
+| `astra/kw-lr-register` | Team 8 Content | Codex | 1 | Complete the [Learning Review register](content/course/learning-review-register.md) with reasons, deferred session adaptations and a genuine-case balance review |
+| `astra/kw-emergency-rule` | Coordination | Astra bridge (Codex) | 1 | Require editorial sign-off for emergency wording in the review rules and PR template |
+| `astra/kw-lr-table` | Team 8 Content | Astra | 1 | [Session 1 decision table and day-seven paper practice](content/course/decision-table.md#session-1--the-voice-and-the-ask). Independent callback review pending. No player changes. |
+| `astra/kw-child-routes` | Team 1 Gate and release / Team 11 Academy / Team 8 Content | Codex | 2 | Keep child-facing routes out of R0 and R1 builds and clarify the hold on recruiting children |
+| `astra/kw-whats-changed` | Team 8 Content | Codex | 1 (brief), 2 review | Member corrections and next household task on the dashboard’s existing updates route. Read-only household plan, separate review before merge. |
+| `astra/kw-release-auth` | Team 1 Gate and release | Codex | 1 | Reject superseded release orders and require independent review evidence for sensitive wording |
+| `astra/kw-correction` | Team 10 Trust and sources | Codex | 2 | Withdraw the correction deadline pending a timed drill and report source check coverage and failures |
+| `astra/kw-copy-first` | Teams 6, 8 and 11 | Codex | 2 | Follow-up to #107. Put the image warning before copying advice across web, scripts and cards. Check Academy scoring, print and offline wording. Exact copy and independent safeguarding review pending. |
+| `astra/kw-radar` | Team 12 Notices and email | Codex | 1 | Hide weekly radar sign-up until an editor, the next issue and cover are confirmed. Separate notices review required. |
+| `astra/kw-rel-list` | Build thread / Gate and release | Astra | 1 | Match the R0 release card to the free routes and check the list for drift |
+| `astra/kw-doorways` | Team 7 Style / Team 6 Free tools | Codex | 1 | Link directly to tablet, Windows and lost phone guides from home and signpost phone recovery before the scam steps |
+| `astra/kw-closed-links` | Team 8 Content | Astra | 1 | Remove prompts to read closed playbooks in platform guides and verify all ten destinations stay closed |
+| `astra/kw-catalogue` | Team 8 Content | Codex | 1 | Show guide evidence in the free catalogue, separate dated sources from further reading and clarify WhatsApp reader ages |
 | `claude/whatsapp-age-split` | Team 8 Content | Astra | 1 | Split UK WhatsApp advice for ages 11–12 and 13 and over on the app page and in the settings guide |
 | `claude/course-learning-review-all` | Team 8 Content | Astra | 2 | Sessions 1–9 across all ages. Decide first, choose a saved contact and try a different case a week later. Requires separate review and Ben’s wording sign-off. |
 | `claude/live-charging-holds` | Team 2 Money, account and legal | Astra | 2 | Reconcile live-charging holds and check membership redirects and checkout start requests |

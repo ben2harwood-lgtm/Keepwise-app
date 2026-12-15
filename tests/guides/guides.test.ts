@@ -9,6 +9,7 @@ import EmergencyPage from "../../app/emergency/page";
 import AiTopicPage from "../../app/topics/ai/page";
 import { WhyWeAdvise } from "../../components/trust/WhyWeAdvise";
 import { Mdx } from "../../components/Mdx";
+import { getPlaybookOrModule } from "../../lib/content";
 import { getGuide, getGuides, guideArea, guideForPlatform, guidesForArea } from "../../lib/guides";
 import { getPlatformEntries } from "../../lib/topics/platforms";
 import { AREAS } from "../../lib/topics/areas";
@@ -29,6 +30,19 @@ describe("free guides", () => {
   const aiGuides = ["/guides/ai-companions", "/guides/nudify-apps", "/guides/deepfake-of-your-child"];
 
   afterEach(() => vi.unstubAllGlobals());
+
+  it("renders the warning before any text-only screenshot step in both cyberbullying articles", async () => {
+    vi.stubGlobal("React", React);
+    for (const doc of [getGuide("cyberbullying")!, getPlaybookOrModule("cyberbullying")!]) {
+      const remote = Mdx({ source: doc.body }).props.children;
+      const html = renderToStaticMarkup(await MDXRemote(remote.props));
+      const warning = "<strong>If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward it.</strong>";
+      expect(html).toContain(warning);
+      const [before, after] = html.split(warning);
+      expect(before).not.toMatch(/screenshot|keep the evidence/i);
+      expect(after).toMatch(/Note usernames and links instead\..*For text-only messages[^.]*no image visible, take screenshots/s);
+    }
+  });
 
   it.each([
     ["tablets", ["iPad", "Screen Time", "Fire", "child profile"]],
