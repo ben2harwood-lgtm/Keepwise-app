@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Privacy notice, in plain English" };
 export const dynamic = "force-dynamic";
 
 export default async function PrivacyPage() {
-  const { accounts, membership, course, email, identity } = await noticeDetails();
+  const { accounts, membership, course, email, identity, seller } = await noticeDetails();
   const checked = privacyChecked();
   return (
     <>
@@ -26,7 +26,10 @@ export default async function PrivacyPage() {
             <h1 className="page-title">Privacy notice, in plain English</h1>
             {(identity || email || legal.icoNumber !== "to be confirmed") && <section>
               <h2>Who is responsible.</h2>
-              <p>{identity && `${identity}.`}{legal.icoNumber !== "to be confirmed" && ` ICO registration: ${legal.icoNumber}.`}{email && ` For anything about your information, email ${email}.`}</p>
+              {seller
+                ? <p>The data controller is {seller}</p>
+                : <p>{identity && `${identity}.`}{email && ` For anything about your information, email ${email}.`}</p>}
+              {legal.icoNumber !== "to be confirmed" && <p>ICO registration in the company&apos;s name: {legal.icoNumber}.</p>}
             </section>}
             {accounts
               ? <AccountPrivacy checked={checked} membership={membership} course={course} email={email} />
@@ -149,7 +152,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
         {membership ? <>
           <p>We email sign-in codes, membership confirmations, renewal reminders and important changes to your account, our terms or this notice. We send no marketing emails.</p>
           <p>We record whether and when you opt in to check-in reminders or the weekly scam radar. We rely on your consent for these optional emails. You can withdraw it in email settings or unsubscribe at any time.</p>
-          <p>Our email provider tells us the message reference and when an email was delivered or bounced. We use these records to retry failed notices and work out your cancellation deadline if required information arrived late. We keep your email choices and delivery records until your account is deleted.</p>
+          <p>Our email provider tells us the message reference and when an email was sent, delivered or bounced. We use these records to retry failed notices and work out your legal cancellation deadline and the last day of our refund promise. We keep your email choices and delivery records until your account is deleted.</p>
         </> : <p>We email you a code to sign in.</p>}
       </section>
       <section>

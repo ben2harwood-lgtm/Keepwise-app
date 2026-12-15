@@ -23,15 +23,32 @@ export function ReaderAges({ bands, platform }: { bands: string[]; platform?: st
   return (
     <>
       {bands.length > 0 && <li>Reader ages {bands.map(ageBandLabel).join(", ")}</li>}
-      {app ? (
+      {app?.id === "whatsapp" && bands.length > 0 ? (
+        <li>
+          <a href={app.source} rel="noopener noreferrer">{app.ageLine}</a>{" "}
+          Under 13? Check whether a parent-managed account is available in the UK. If in doubt, wait until 13.
+        </li>
+      ) : app ? (
         <li><a href={app.source} rel="noopener noreferrer">Check {app.name}’s minimum age and account rules</a></li>
       ) : platform && <li>Check the provider’s own minimum age before opening an account.</li>}
     </>
   );
 }
 
-function recordedDay(value: unknown): value is string {
+export function recordedDay(value: unknown): value is string {
   return validDay(value) && value <= new Date().toISOString().slice(0, 10);
+}
+
+export function GuideDetails({ guide }: { guide: Guide }) {
+  return (
+    <>
+      <ul className={styles.meta}>
+        <li>{guide.kind}</li>
+        <ReaderAges bands={guide.ageBands} platform={guide.platforms.length === 1 ? guide.platforms[0] : undefined} />
+      </ul>
+      <GuideLabels guide={guide} />
+    </>
+  );
 }
 
 /** Only the named source carries a consultation date. A help link alone says nothing about testing. */

@@ -3,8 +3,8 @@ import { ownEndsAt, type AccessUser } from "../access";
 import { accessOpen, endDateWords, renewalOpen } from "../membership";
 import { gbpPence } from "../pricing";
 import type { AccountPurchase } from "./account";
-import { ukDay, type MemberPayment, type MemberSubscription } from "./membership-account";
-import { cancelDeadlines, commercialRefundEnds } from "./subscription";
+import { paymentPeriod, ukDay, type MemberPayment, type MemberSubscription } from "./membership-account";
+import { cancelEnds, commercialRefundEnds } from "./subscription";
 import { expectedPence } from "./subscription-events";
 
 const cancel = { value: "cancel", label: "Cancel renewal" } as const;
@@ -52,10 +52,7 @@ export function refundDeadline(until: Date): string {
  * no subscription notice and follow the same commercial window as refundEligible. */
 export function refundMessage(payment: MemberPayment | string) {
   if (typeof payment !== "string" && payment.refunded) return null;
-  const until = typeof payment === "string" ? commercialRefundEnds(new Date(payment)) : cancelDeadlines({
-    paidAt: new Date(payment.paidAt), renewal: payment.renewal,
-    cancelInfoAt: payment.cancelInfoAt ? new Date(payment.cancelInfoAt) : null,
-  }).promised;
+  const until = typeof payment === "string" ? commercialRefundEnds(new Date(payment)) : cancelEnds(paymentPeriod(payment));
   const pending = typeof payment !== "string" && !payment.cancelInfoAt;
   return `Refund deadline: ${refundDeadline(until)}.${pending ? " This date applies if you never receive or save the cancellation information. Check your account again once you have it." : ""}`;
 }

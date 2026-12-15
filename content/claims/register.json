@@ -675,7 +675,7 @@
     },
     {
       "id": "CLM-039",
-      "wording": "Our email provider tells us the message reference and when an email was delivered or bounced. We use these records to retry failed notices and work out your cancellation deadline if required information arrived late. We keep your email choices and delivery records until your account is deleted.",
+      "wording": "Our email provider tells us the message reference and when an email was sent, delivered or bounced. We use these records to retry failed notices and work out your legal cancellation deadline and the last day of our refund promise. We keep your email choices and delivery records until your account is deleted.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -683,8 +683,8 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "supabase/migrations/kwn_confirmation.sql records provider events and applies delivery dates to cancellation windows. kwn_notices.sql links records to account deletion.",
-      "scope": "Delivery and bounce records for member notices.",
+      "evidence": "supabase/migrations/kwn_cancellation_dates.sql separates signed send and delivery events for cancellation and refund dates. kwn_notices.sql links records to account deletion.",
+      "scope": "Dispatch, delivery and bounce records for member notices.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The provider, delivery records, retention or cancellation rules change."
@@ -1027,6 +1027,7 @@
       "approvedOn": "2026-12-14"
     },
     {
+<<<<<<< HEAD
       "id": "CLM-087",
       "wording": "You cannot download or use the gift code until your 14-day refund window closes. You can request a full refund on the gift page during that time. This cancels the gift. The recipient gets 365 days from first use. The gift never renews automatically.",
       "sources": ["lib/billing/gift.ts"],
@@ -1049,6 +1050,38 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The UK cancellation deadline or the effect of a refund on redeemed gifts changes."
+=======
+      "id": "CLM-130",
+      "wording": "Our refund promise lets you cancel and have this payment back in full until",
+      "sources": [
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account"
+      ],
+      "kind": "access",
+      "evidence": "lib/billing/subscription.ts applies the payment promise and any longer statutory period. See tests/subscription-rules.test.ts and tests/membership-actions.test.ts.",
+      "scope": "An unrefunded membership payment within the full refund period shown on the account.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The promise, deadline rules or account refund action changes."
+    },
+    {
+      "id": "CLM-160",
+      "wording": "If a renewal payment went through while we were ending your membership, we will refund it to your card.",
+      "sources": [
+        "lib/notices/templates.ts"
+      ],
+      "surfaces": [
+        "Cancellation acknowledgement email"
+      ],
+      "kind": "access",
+      "evidence": "endNow and refundPaymentsSince check captured payments from the original notification. See tests/membership-actions.test.ts.",
+      "scope": "End now after a failed renewal, including a payment collected during cancellation.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Payments captured during immediate cancellation are no longer refunded to the original card."
+>>>>>>> origin/ultimate
     }
   ]
 }
