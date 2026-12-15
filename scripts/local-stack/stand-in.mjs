@@ -18,10 +18,13 @@ import path from "node:path";
 
 const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs"];
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
-const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "notice_choices"];
+const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "kwn_payment_dates", "notice_choices"];
 const FUNCTIONS = ["kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kws_set_access_days", "kws_lapsed_signins", "kws_erase_signin", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households",
+  "kws_gifts_for", "kws_issue_gift", "kws_redeem_gift", "kws_refund_gift",
   // Team 12 notices (supabase/migrations/kwn_notices.sql).
   "kwn_record_ack", "kwn_due_acks",
+  "kwn_request_cancellation", "kwn_complete_cancellation", "kwn_resume", "kwn_cancellation_work",
+  "kwn_claim_renewal", "kwn_release_renewal",
   "kwn_set_choices", "kwn_unsubscribe", "kwn_due_renewals", "kwn_renewal_support", "kwn_due_cooling_off", "kwn_due_optin", "kwn_claim", "kwn_finish", "kwn_due_confirmations", "kwn_waiting_confirmation", "kwn_confirmation_saved", "kwn_purchase_copy", "kwn_delivery_event",
   // Team 4 sync (supabase/migrations/kwsync_household.sql).
   "kwsync_create", "kwsync_state", "kwsync_recovery", "kwsync_recover", "kwsync_put", "kwsync_invite", "kwsync_cancel_invites",
@@ -270,8 +273,8 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       : fn.types[i].endsWith("[]") && Array.isArray(args[arg]) ? args[arg].map(String) : String(args[arg]));
     const call = `public."${name}"(${fn.names.map((arg, i) => `"${arg}" := $${i + 1}::${fn.types[i]}`).join(", ")})`;
     if (fn.returns === "void") { await asRole(role, `select ${call}`, values); return { status: 204 }; }
-    // Like PostgREST: a json or jsonb result is answered as itself; a row type as an object.
-    if (!fn.many && (fn.returns === "jsonb" || fn.returns === "json")) {
+    // Like PostgREST: return JSON and boolean scalars directly. row_to_json requires a record.
+    if (!fn.many && ["jsonb", "json", "boolean"].includes(fn.returns)) {
       const scalar = await asRole(role, `select (${call})::text as body`, values);
       return { status: 200, body: JSON.parse(scalar.rows[0].body) };
     }

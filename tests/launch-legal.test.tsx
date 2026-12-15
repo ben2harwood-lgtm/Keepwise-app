@@ -262,8 +262,22 @@ describe("launch legal settings and copy", () => {
     }
   });
 
-  it("renders the drafted sections with fixture settings and price substituted", async () => {
+  it("keeps pending gift terms off the public page while checkout is closed", async () => {
     fixture();
+    const Terms = (await import("../app/terms/page")).default;
+    const html = text(renderToStaticMarkup(await Terms()));
+    expect(html).not.toContain("Gift membership.");
+    expect(html).not.toContain("Gift refunds.");
+  });
+
+  it("renders the drafted sections with fixture settings and price substituted", async ({ onTestFinished }) => {
+    fixture();
+    // Render the entire draft, including both gated gift paragraphs.
+    vi.doMock("../lib/checkout", async () => ({
+      ...await vi.importActual<typeof import("../lib/checkout")>("../lib/checkout"),
+      SUBSCRIPTION_BILLING_READY: true,
+    }));
+    onTestFinished(() => vi.doUnmock("../lib/checkout"));
     vi.stubEnv("KEEPWISE_STUDY", "1"); // The full draft includes the study-only family course.
     vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Fixture Data");
     vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Fixture Mail");

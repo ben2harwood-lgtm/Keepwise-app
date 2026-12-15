@@ -5,6 +5,7 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { getAdultSession } from "../../lib/auth/session";
 import { getDb } from "../../lib/db";
+import { SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { legal } from "../../lib/legal";
@@ -63,10 +64,11 @@ function Membership({ sub, state, progress }: { sub: MemberSubscription; state: 
         ended >= Date.parse(payment.paidAt) && paymentRefund(payment, new Date(ended)).right !== null;
       return <li key={payment.invoice}>
         <p>{gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.renewal ? ", renewal" : ", first year"}. {payment.refunded ? "Refunded." : ""}</p>
+        {!payment.refunded && refund.statutory && <p>Legal cancellation deadline – {refundDeadline(refund.statutory)}.</p>}
         {!payment.refunded && (!refund.right || !payment.cancelInfoAt) && <p>{refundMessage(payment)}</p>}
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
-          <p>{payment.cancelInfoAt && <>You can cancel and have this payment back in full until {refundDeadline(refund.until)}, the end of your 14 days to cancel. </>}A refund ends your membership straight away.</p>
+          <p>{payment.cancelInfoAt && <>Our refund promise lets you cancel and have this payment back in full until {refundDeadline(refund.until)}, the end of your 14 days to cancel. </>}A refund ends your membership straight away.</p>
           <button className="button button-secondary" type="submit">Refund this payment</button>
         </form>}
         {unfinished && <form action="/api/account/membership" method="post">
@@ -111,11 +113,20 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {searchParams?.result && RESULTS[searchParams.result] && !leftUnconfirmed && <p role="status">{RESULTS[searchParams.result]}</p>}
     {(unavailable || searchParams?.result === "held" || leftUnconfirmed || (searchParams?.result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
     <p><Link href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
+    {SUBSCRIPTION_BILLING_READY && <p data-kw-buy><Link href="/gift">Give a membership or use a gift code</Link></p>}
     <p><Link href="/library/emails">Choose your emails</Link></p>
     {membership && <Membership sub={membership} state={own} progress={progress} />}
-    {!unavailable && state.kind === "unpaid" && !membership && <p>{unpaidMessage()}
+    {session.user.viaGift && session.user.accessEndsAt &&
+      <p>Your gift covers library access until {ukDay(session.user.accessEndsAt)}. It does not renew.</p>}
+    {!unavailable && state.kind === "unpaid" && !membership && !purchases.some(p => p.tier === "gift" && p.paid_at) && <p>{unpaidMessage()}
       {purchases.length === 0 && <span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span>}</p>}
     {await Promise.all(purchases.map(async purchase => {
+      if (purchase.tier === "gift") return <article className="card" key={purchase.id} data-kw-buy>
+        <h2>Gift membership</h2>
+        <p>{gbp(purchase.amount_pence / 100)} · {purchase.refunded ? "Refunded" : purchase.paid_at ? "Paid" : "Payment not confirmed"}</p>
+        {purchase.paid_at && <p><Link href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p>}
+        {SUBSCRIPTION_BILLING_READY && !purchase.refunded && <Link href="/gift">Manage your gifts</Link>}
+      </article>;
       let status = purchase.refunded ? "confirmed" : "none";
       let refundUnavailable = false;
       if (local && purchase.paid_at && !purchase.refunded) {

@@ -98,6 +98,17 @@ it("does not describe a live self-service refund window or access period on a re
   expect(await account()).toContain("self-service refund window has ended");
 });
 
+it("keeps a prepaid gift separate from the buyer’s membership and renewal dates", async () => {
+  vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, tier: "gift" }]);
+  const html = await account();
+  expect(html).toContain("Gift membership");
+  expect(html).not.toContain("Stored paid-through date");
+  const receipt = renderToStaticMarkup(await ReceiptPage({ searchParams: Promise.resolve({ purchase: purchase.id }) }));
+  expect(receipt).toContain("Gift membership");
+  expect(receipt).toContain("365 days from redemption. No automatic renewal.");
+  expect(receipt).not.toContain("Paid until:");
+});
+
 it("prints the company's registration, separate trading address, email and VAT line on the receipt", async () => {
   stubCompany();
   const Receipt = (await import("../app/account/receipt/page")).default;
@@ -132,6 +143,28 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       periodEnd: "2028-01-18T00:00:00Z", refunded: false, cancelInfoAt: "2027-05-25T12:01:00Z" }], ...over });
   const expiresNow = new Date(now).toISOString();
   const expired = sub({ currentPeriodEnd: expiresNow, payments: [{ ...sub().payments[0], periodEnd: expiresNow }] });
+  it("offers a first purchase instead of renewal near the end of gift-only cover", async () => {
+    signIn({ ...member, hasPaidPurchase: false, viaGift: true, accessEndsAt: "2027-06-06T12:00:00Z" });
+    vi.mocked(accountPurchases).mockResolvedValue([]);
+    for (const html of [await account(), ...await memberPages()]) {
+      expect(html).toContain("Your gift covers library access until 6 June 2027.");
+      expect(html).toContain('href="/checkout/system"');
+      expect(html).not.toContain("/checkout/stay-current");
+    }
+  });
+
+  it("keeps Stripe's renewal date when a subscriber redeems a longer gift", async () => {
+    vi.mocked(memberSubscription).mockResolvedValue(sub());
+    const recipient = { ...member, viaGift: true, accessStartsAt: expiresNow, accessEndsAt: "2028-05-31T12:00:00Z" };
+    signIn(recipient);
+    const html = await account();
+    expect(html).toContain("It renews on 18 January 2028 at £99 a year unless you cancel.");
+    expect(html).not.toContain("It renews on 31 May 2028");
+    expect(html).toContain("Your gift covers library access until 31 May 2028.");
+    vi.setSystemTime(new Date("2028-02-01T12:00:00Z"));
+    expect(hasLibraryAccess(recipient)).toBe(true);
+  });
+
   it("keeps the verified checkout waiting from binding through invoice projection until access opens", async () => {
     const adult = { ...member, hasPaidPurchase: false, isCurrent: false };
     signIn(adult);
@@ -309,6 +342,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     vi.mocked(memberSubscription).mockResolvedValue(sub({ payments: [payment] }));
     const rendered = confirmationFor("https://keepwise.example", {
       plan: "founding", amount_pence: payment.amountPence, paid_at: payment.paidAt, renews_at: payment.periodEnd,
+      contract_made: payment.paidAt, dispatched_at: null, info_duty_met: null,
       start_wording: null, start_requested_at: null, cancel_info_at: null,
     });
     expect(rendered.text).toContain("16 June 2027");
@@ -355,6 +389,22 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       expect(page).toContain("Refund deadline: the end of 17 May 2027 (UK time).");
       expect(page).not.toMatch(/Refund this payment|data-buy-box|href="\/checkout\//);
     }
+  });
+
+  it("shows the extended refund deadline on the receipt and closed account window when delivery has no dispatch", async () => {
+    const paidAt = "2027-01-05T12:00:00Z";
+    const payment = { ...sub().payments[0], contractMade: paidAt, paidAt, dispatchedAt: null, cancelInfoAt: paidAt };
+    vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, paid_at: paidAt }]);
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ payments: [payment] }));
+
+    const deadline = "Refund deadline: the end of 18 January 2028 (UK time).";
+    expect.soft(await receiptForPurchase()).toContain(deadline);
+    vi.setSystemTime(new Date("2028-01-18T23:59:59Z"));
+    expect(await account()).toContain("Refund this payment");
+    vi.setSystemTime(new Date("2028-01-19T00:00:00Z"));
+    const closed = await account();
+    expect(closed).not.toContain("Refund this payment");
+    expect(closed).toContain(deadline);
   });
 
   it("keeps the first receipt's deadline independent of a newer renewal, a refund or an unavailable subscription", async () => {
@@ -593,6 +643,15 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     const html = await account();
     expect(html).toContain(`It renews on ${date} at £99 a year unless you cancel.`);
     expect(html).toContain(`about ${DEFAULT_WINDOWS.earlyDays} days and again about ${DEFAULT_WINDOWS.lateDays} days before each yearly renewal`);
+  });
+  it("separates the statutory end from the later payment promise", async () => {
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ payments: [{ ...sub().payments[0],
+      contractMade: "2027-05-20T12:00:00Z", dispatchedAt: "2027-05-20T12:01:00Z" }] }));
+    const html = await account();
+    expect(html).toContain("Legal cancellation deadline");
+    expect(html).toContain("the end of 3 June 2027 (UK time)");
+    expect(html).toContain("Our refund promise");
+    expect(html).toContain("the end of 8 June 2027 (UK time)");
   });
   it("never promises the two yearly emails to a monthly member", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "standard-month" }));

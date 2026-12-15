@@ -46,10 +46,12 @@ The adult reads aloud. Let the child choose, pick a contact and speak before sho
 - *Not sure:* "Not sure is a good place to start. What could we do that doesn't need the code?" Offer the other two.
 - *Wait:* go to step 3.
 
-**3. Who will you call?** Pick a number on this pretend phone.
+**3. How will you reach Grandma?** Pick a number on this pretend phone.
 
-1. The child finds Grandma in the contacts list, not in the message (the list has "Grandma (already saved)", "Grandma (from the message)", "Granddad",
-   "Pizza place"; the one from the message is the wrong one).
+1. The paper list has "Grandma (already saved)", "Grandma (from the message)", "Granddad" and "Pizza place".
+   The player and Read aloud name the two actions. "Reply to the new number in the message" reaches whoever
+   sent the message. Ask which number the child had before today and let them try again.
+   With "Call Grandma (saved before today)", Grandma answers.
 2. The child speaks first. Only then give an example, "Hi Grandma, did you just text me?"
 The adult plays Grandma: "No, love, I haven't got a new phone!" Child: "I thought so."
 

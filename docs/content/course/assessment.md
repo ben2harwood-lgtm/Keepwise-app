@@ -3,6 +3,36 @@
 Status: **DRAFT, 7 Dec 2026.** Pass marks and sample sizes below are fixed **before** any testing, as the plan of record
 and Astra's review require. Changing them after data arrives needs Ben's sign-off and a note in this file.
 
+## Learning Review pilot
+
+The pilot cannot replace the independent formal course assessment. Use it to find problems with the
+[practice cases](decision-table.md). Keep pilot observations and one-week practice out of formal results
+and panel counts. The panel still needs 120 households across three routes (40 each for Together, Alongside
+and Hard cases), unseen immediate cases and the sealed unseen four-week test. Apply every pass mark below
+to each route separately. Pilot results cannot waive a missed mark or support an effectiveness claim.
+
+**Stop expansion immediately** if any of these occurs, even on one route or in one format.
+
+- **Harmful misconception** — for example, a learner takes away the rule that a familiar voice proves who called.
+- **Blocked access** — for example, someone cannot choose a contact using their screen reader.
+- **Repeated confusion between simulation and reality** — for example, participants repeatedly think a practice
+  choice sends a real message. Clarify the first incident straight away and include it in later reviews.
+
+Do not add families, routes or sessions while stopped. Tell Team 8 which step needs attention, correct it
+and recheck the affected route and format before reconsidering expansion. Keep the [existing sign-off
+and safeguarding checks](README.md) in place. Anyone can stop at any time.
+
+Review the whole pilot to date after each sitting and before widening it. Use only aggregate findings.
+Do not enter names, answers or disclosures. For example, this check stops expansion for blocked access.
+
+```sh
+node scripts/learning-review.mjs harmful=no blocked=yes confusion=none
+```
+
+Use `yes` or `no` for harmful misconceptions and blocked access, and `none`, `once` or `repeated` for confusion.
+If a finding is unknown, leave it out. A known stop takes priority (exit 1). Incomplete or invalid findings
+hold expansion (exit 2). Exit 0 means no stop was reported. It grants no expansion or launch approval.
+
 ## What we measure
 
 The lead measure is the plan of record's: **appropriate unaided action on an unfamiliar case**, right after a session
