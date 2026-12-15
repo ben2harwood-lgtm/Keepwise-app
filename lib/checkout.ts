@@ -1,6 +1,6 @@
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./notices/schedule";
 import { gbpPence, isPlan, offer, plans, type Plan } from "./pricing";
-import { DMCC_SUBSCRIPTIONS_START, firstRenewal, startOfUkDay, ukDate } from "./billing/subscription";
+import { DMCC_SUBSCRIPTIONS_START, firstRenewal, startOfUkDay, ukDate, underDmcc } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ownEndsAt, type AccessUser } from "./access";
 import { membershipAccessDays, renewalOpen } from "./membership";
@@ -147,6 +147,28 @@ export function firstRenewalDate(paidAt: Date, interval: "year" | "month" = "yea
   return firstRenewal(paidAt, interval).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 }
 
+// These terms also travel with the purchase in both formats of the durable confirmation.
+export const PAYMENT_AND_SUPPLY = "Card payments only. We supply the membership online only to parents and carers aged 18 or over for one household. There is no physical delivery, delivery charge or deposit.";
+export const DIGITAL_ACCESS = "You need an up-to-date web browser with JavaScript, an internet connection and access to email for your sign-in code. Use a phone, tablet or computer. Allow browser storage to save progress and use the print option to print or save a PDF. Each adult keeps their own sign-in private.";
+export const PRICE_CHANGE = "If we ever change the renewal price, we tell you before your next renewal. We email the new amount and date in time for you to cancel. The new price applies only at renewal. We do not change your payment frequency.";
+export const CANCEL_NOTICE = "No notice period applies. Choose “Cancel renewal” in your account before the renewal date to avoid the next charge. Access continues until the paid period ends. Any payment already due remains payable.";
+export const INITIAL_RIGHT = "Your legal cooling-off period starts when you enter the contract. You can cancel without giving a reason until the end of the 14th day after the day you enter the contract.";
+export const DECEMBER_CONTENT = "If you ask us to start immediately, you acknowledge that once the library and downloads open, the right to cancel does not apply to that digital content. You can still cancel the service.";
+export const JANUARY_CONTENT = "Starting straight away does not affect this right for the whole membership.";
+export const REMEDIES = "Under the Consumer Rights Act 2015 we must provide the service with reasonable care and skill. Digital content must be as described, of satisfactory quality and fit for its agreed purpose. You can ask us to repeat a faulty service or provide a repair or replacement for faulty digital content at no cost. If that is impossible or we cannot do it within a reasonable time without significant inconvenience, you may be entitled to a price reduction, up to a full refund.";
+export const WORKING_DAY = "If the 14th day after payment falls on a weekend or a bank holiday anywhere in the UK, our full refund promise runs until the end of the next working day.";
+export const CANCELLATION_EFFECT = "The law may allow a deduction for service already provided at your request. Under our promise we make no deduction. Cancellation during cooling-off ends access immediately. We refund the original card without undue delay and within 14 days of hearing from you. For an unpaid renewal, choose “End now” to cancel the payment as well.";
+
+export function monthlyEquivalent(pence: number, interval: "year" | "month") {
+  return interval === "year" ? ` (about ${gbpPence(Math.round(pence / 12))} a month)` : "";
+}
+
+// The confirmation uses the amount actually paid, even if the plan price has since changed.
+export function minimumCommitment(plan: Plan, pence: number = plans[plan].pence) {
+  const { interval } = plans[plan];
+  return `${gbpPence(pence)} for one ${interval}${monthlyEquivalent(pence, interval)}`;
+}
+
 /**
  * The key information shown together before payment, separate from the full terms
  * (DMCC Act 2024 s256, Schedule 23). Monthly equivalents are rounded to the penny.
@@ -154,20 +176,23 @@ export function firstRenewalDate(paidAt: Date, interval: "year" | "month" = "yea
 export function keyInfo(now = new Date(), plan: Plan = "family-year"): string[] {
   const { interval, pence } = plans[plan];
   const yearly = interval === "year";
-  const equivalent = yearly ? ` (about ${gbpPence(Math.round(pence / 12))} a month)` : "";
+  const dmcc = underDmcc(now);
+  const equivalent = monthlyEquivalent(pence, interval);
   const renews = firstRenewalDate(now, interval);
   const timing = yearly ? ", and a day later if you pay after it: always 365 days after the day you pay" : ", one calendar month after payment";
   return [
     `Today: you pay ${gbpPence(pence)} for your first ${interval}${equivalent}.`,
+    `Minimum commitment: ${minimumCommitment(plan)}. You can stop renewal immediately.`,
     `Starts: today. Your membership opens as soon as the payment goes through, and your first ${interval} runs for ${yearly ? "365 days" : "one calendar month"} from then.`,
-    `First renewal: ${renews} if you pay before midnight tonight (UK time)${timing}, at ${gbpPence(pence)}${equivalent}. It then renews automatically every ${interval} unless you cancel. If we ever change the renewal price, we tell you before your next renewal, in time to cancel before you are charged.`,
+    `First renewal: ${renews} if you pay before midnight tonight (UK time)${timing}, at ${gbpPence(pence)}${equivalent}. It then renews automatically every ${interval} unless you cancel. You owe each payment on the renewal date.`,
+    PRICE_CHANGE,
     yearly ? RENEWAL_REMINDER_LINE : MONTHLY_REMINDERS,
-    `Cancel: any time, in one step, from your account page. Your membership then runs to the end of the ${interval} you have paid for and is not renewed.`,
+    `Cancel: any time, in one step, from your account page. ${CANCEL_NOTICE}`,
+    `${INITIAL_RIGHT} ${dmcc ? JANUARY_CONTENT : DECEMBER_CONTENT}`,
     `Refunds: you can cancel within 14 days of paying, by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back, whether or not you have used it. We promise the same after every ${interval}ly renewal. This is on top of your rights under UK consumer law.`,
     // Contracts made from 1 January 2027 have the statutory renewal cooling-off period (DMCC Act 2024 s265; the
     // 2026 Regulations): stated for them (Schedule 23), and never claimed for a December contract.
-    ...(yearly && ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? [RENEWAL_COOLING_OFF_LINE] : []),
-    "Household: one membership covers your household. Each adult keeps their own sign-in private, and children use the material with an adult.",
+    ...(yearly && dmcc ? [RENEWAL_COOLING_OFF_LINE] : []),
   ];
 }
 

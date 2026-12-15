@@ -14,7 +14,8 @@ solicitor reads this before the first sale is Ben's call; the July rule said one
 | [REGISTERED IN] | Place of registration (`NEXT_PUBLIC_REGISTERED_IN`, defaults to England and Wales) |
 | [REGISTERED OFFICE] | The company's registered office (`NEXT_PUBLIC_REGISTERED_OFFICE`) |
 | [ADDRESS] | Trading address for correspondence and cancellations (`NEXT_PUBLIC_LEGAL_ADDRESS`) |
-| [EMAIL] | Support address (`NEXT_PUBLIC_SUPPORT_EMAIL`) |
+| [EMAIL] | Support address (`NEXT_PUBLIC_SUPPORT_EMAIL`, hello@keepwise.uk for live sales) |
+| Service address and telephone | Include `NEXT_PUBLIC_SERVICE_ADDRESS` if different and `NEXT_PUBLIC_BUSINESS_PHONE` if used. |
 | [ICO NUMBER] | ICO registration number in the company's name (`NEXT_PUBLIC_ICO_NUMBER`) |
 | [VAT LINE] | "Prices include VAT" if the seller is VAT registered; otherwise leave the line out |
 
@@ -54,43 +55,39 @@ household planner; guides to common risks; and dated updates on what has changed
 
 **3. Who it is for.** Accounts and memberships are for parents and carers aged 18 or over. Children can use the guides with an adult. We do not create child accounts.
 
-**4. Price and payment.** KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year. [VAT LINE] If we ever change the renewal price, we will tell you before your next
-renewal, in time for you to cancel before you are charged.
+**4. Price and payment.** Card payments only. We supply the membership online only to parents and carers aged 18 or over for one household. There is no physical delivery, delivery charge or deposit. You need an up-to-date web browser with JavaScript, an internet connection and access to email for your sign-in code. Use a phone, tablet or computer. Allow browser storage to save progress and use the print option to print or save a PDF. Each adult keeps their own sign-in private.
+
+KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year. [VAT LINE]
+
+Minimum commitment for Family is £99 for one year (about £8.25 a month) or £11 for one month. For Family Plus it is £199 for one year (about £16.58 a month). You can stop renewal immediately.
+
+If we ever change the renewal price, we tell you before your next renewal. We email the new amount and date in time for you to cancel. The new price applies only at renewal. We do not change your payment frequency.
 
 **5. How long it lasts and renewal.**
 
 **Gift membership.** You cannot download or use the gift code until your 14-day refund window closes. You can request a full refund on the gift page during that time. This cancels the gift. The recipient gets 365 days from first use. The gift never renews automatically.
 
-**Family and Family Plus.** Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month. Your membership then renews automatically for another year or month on your chosen plan, and the renewal price is taken on the renewal
-date, unless you cancel before then. For example, if you pay yearly on 18 December 2026, your first renewal is on
+**Family and Family Plus.** Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month. Your membership renews automatically every month or year on your chosen plan unless you cancel. We charge the same amount to your card on each renewal date unless we have told you about a price change as set out in section 4. For example, if you pay yearly on 18 December 2026, your first renewal is on
 18 December 2027. If you pay on 8 January 2027, it is on 8 January 2028.
 
 We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel. On the monthly plan, we email you a reminder in the 7 days before a renewal, at least once every six months, with the date, the price and how to cancel. You can
-cancel at any time from your account page in one step. Your membership then runs to the end of the period you have paid for
-and is not renewed.
+cancel at any time from your account page in one step. No notice period applies. Choose “Cancel renewal” in your account before the renewal date to avoid the next charge. Access continues until the paid period ends. Any payment already due remains payable.
 
 **6. Cancelling and refunds.**
 
 **Gift refunds.** Your refund window ends at the end of the 14th day after payment, UK time, or at the end of the next working day if that day is a weekend or UK bank holiday. A later refund does not end a gift membership that has already started. Your legal rights are unaffected.
 
-**Family and Family Plus.** You can cancel within 14 days without giving any reason. The 14 days end at the end of
-the 14th day after the day you pay, UK time, or at the end of the next working day if that day is a weekend or a bank
-holiday anywhere in the UK: if you pay on 3 December 2026, you can cancel until the end of 17 December; if you pay on
-11 December 2026, until the end of 29 December; if you pay on 18 December 2026, until the end of 5 January 2027. At
-checkout you ask us to start your membership straight away, so it opens during those 14 days. If you buy before 1
-January 2027, you also acknowledge that once the library and downloads open, the law's right to cancel does not apply to
-that digital content. If you buy on or after 1 January 2027, you keep your legal right to cancel within the 14 days for
-the whole membership. Either way, our own promise applies: if you cancel in time, we refund the whole payment,
-with nothing taken off for the days you have used it, and your membership ends straight away. To cancel, choose "Refund
-this payment" next to the payment on your account page, or tell us clearly that you want to cancel, by email to [EMAIL]
-or by post to [LEGAL NAME], [ADDRESS]. You can use the model cancellation form below, but you don't have to. You only
-need to send your message before the 14 days end. We promise the same for every monthly or yearly renewal payment: cancel by the end of
-the 14th day after the day it is taken and we refund that renewal in full, and your membership ends. If you bought your
-membership on or after 1 January 2027, the law also gives you a right to cancel within 14 days after each yearly renewal
-(to the end of the 14th day after the renewal day) without giving a reason; under that right a refund can be reduced for
-the days you have used, but our promise gives you the whole renewal payment back. If we are late sending you the
-cancellation details for a payment, you have longer to cancel it, as the law says. These are on top of your legal rights
-in section 13.
+**Family and Family Plus.** Your legal cooling-off period starts when you enter the contract. You can cancel without giving a reason until the end of the 14th day after the day you enter the contract. At checkout you ask us to start straight away.
+
+For contracts made before 1 January 2027, the service and digital content have different rules. If you ask us to start immediately, you acknowledge that once the library and downloads open, the right to cancel does not apply to that digital content. You can still cancel the service. For contracts made from 1 January 2027, the rules cover both together. Starting straight away does not affect this right for the whole membership.
+
+For contracts made from 1 January 2027, the law also lets you cancel without a reason from each yearly renewal until the end of the 14th day after that renewal. This extra legal right does not apply to monthly renewals.
+
+Our promise covers your first payment and every monthly or yearly renewal. Cancel for a full refund by the end of the 14th day after payment, UK time. If the 14th day after payment falls on a weekend or a bank holiday anywhere in the UK, our full refund promise runs until the end of the next working day. For example, if you pay on 3 December 2026, you can cancel until the end of 17 December. Paying on 11 December gives you until 29 December and paying on 18 December gives you until 5 January 2027.
+
+To cancel, choose "Refund this payment" next to the payment on your account page or tell us clearly that you want to cancel, by email to [EMAIL] or by post to [LEGAL NAME], [ADDRESS]. You can use the model cancellation form below. Send your message by the deadline. If we fail to give you the required information, you may have longer to cancel.
+
+The law may allow a deduction for service already provided at your request. Under our promise we make no deduction. Cancellation during cooling-off ends access immediately. We refund the original card without undue delay and within 14 days of hearing from you. For an unpaid renewal, choose “End now” to cancel the payment as well. See section 13 for your rights if something goes wrong.
 
 Model cancellation form. To [LEGAL NAME], [ADDRESS], [EMAIL]: I hereby give notice that I cancel my contract for the
 supply of the following service: [NAME] membership. Ordered on: ______. Name: ______. Address: ______. Signature (only if
@@ -125,7 +122,9 @@ close your membership. If we do, we will refund the unused part.
 **12. Changes.** We may improve or correct the content. If we ever stop the service during the period you have paid for we will refund
 the unused part. If we change these terms, the terms you agreed to when you paid still apply until that membership ends.
 
-**13. Our responsibility to you.** We are responsible for our own content, including our instructions. If the
+**13. Our responsibility to you.** Under the Consumer Rights Act 2015 we must provide the service with reasonable care and skill. Digital content must be as described, of satisfactory quality and fit for its agreed purpose. You can ask us to repeat a faulty service or provide a repair or replacement for faulty digital content at no cost. If that is impossible or we cannot do it within a reasonable time without significant inconvenience, you may be entitled to a price reduction, up to a full refund.
+
+We are responsible for our own content, including our instructions. If the
 service is not as described, or our content is wrong or does not work properly, tell us and we will put it right. If we
 cannot, or it would take too long or cause you real inconvenience, you can have some or all of your money back, as UK
 consumer law provides. We are not responsible for changes a phone, app or game maker makes

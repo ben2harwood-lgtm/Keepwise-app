@@ -5,7 +5,10 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { brand } from "../../lib/brand";
 import { legal, legalReady, noticeDetails, sharingOn, syncLive } from "../../lib/legal";
-import { firstRenewalDate, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
+import {
+  CANCEL_NOTICE, CANCELLATION_EFFECT, DECEMBER_CONTENT, DIGITAL_ACCESS, firstRenewalDate, INITIAL_RIGHT,
+  JANUARY_CONTENT, minimumCommitment, PAYMENT_AND_SUPPLY, PRICE_CHANGE, REMEDIES, SUBSCRIPTION_BILLING_READY, WORKING_DAY,
+} from "../../lib/checkout";
 import { GIFT_REFUNDS, GIFT_TERMS } from "../../lib/billing/gift";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { membershipStart, planPrices } from "../../lib/offer";
@@ -82,19 +85,27 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       </section>
       <section>
         <h2>4. Price and payment.</h2>
-        <p>{planPrices} {legal.vatLine} If we ever change the renewal price, we will tell you before your next renewal, in time for you to cancel before you are charged.</p>
+        <p>{PAYMENT_AND_SUPPLY} {DIGITAL_ACCESS}</p>
+        <p>{planPrices} {legal.vatLine}</p>
+        <p>Minimum commitment for Family is {minimumCommitment("family-year")} or {minimumCommitment("family-month")}. For Family Plus it is {minimumCommitment("plus-year")}. You can stop renewal immediately.</p>
+        <p>{PRICE_CHANGE}</p>
       </section>
       <section>
         <h2>5. How long it lasts and renewal.</h2>
         {SUBSCRIPTION_BILLING_READY && <p><strong>Gift membership.</strong> {GIFT_TERMS}</p>}
-        <p>{SUBSCRIPTION_BILLING_READY && <strong>Family and Family Plus. </strong>}{membershipStart} Your membership then renews automatically for another year or month on your chosen plan, and the renewal price is taken on the renewal date, unless you cancel before then.</p>
+        <p>{SUBSCRIPTION_BILLING_READY && <strong>Family and Family Plus. </strong>}{membershipStart} Your membership renews automatically every month or year on your chosen plan unless you cancel. We charge the same amount to your card on each renewal date unless we have told you about a price change as set out in section 4.</p>
         <p>For example, if you pay yearly on 18 December 2026, your first renewal is on {firstRenewalDate(new Date("2026-12-18T12:00:00Z"))}. If you pay on 8 January 2027, it is on {firstRenewalDate(new Date("2027-01-08T12:00:00Z"))}.</p>
-        <p>{YEARLY_REMINDERS} On the monthly plan, {MONTHLY_REMINDERS.replace("We", "we")} You can cancel at any time from your account page in one step. Your membership then runs to the end of the period you have paid for and is not renewed.</p>
+        <p>{YEARLY_REMINDERS} On the monthly plan, {MONTHLY_REMINDERS.replace("We", "we")} You can cancel at any time from your account page in one step. {CANCEL_NOTICE}</p>
       </section>
       <section>
-        <h2>6. Cancelling and refunds.</h2>
+        <h2 id="cancellation">6. Cancelling and refunds.</h2>
         {SUBSCRIPTION_BILLING_READY && <p><strong>Gift refunds.</strong> {GIFT_REFUNDS}</p>}
-        <p>{SUBSCRIPTION_BILLING_READY && <strong>Family and Family Plus. </strong>}You can cancel within 14 days without giving any reason. The 14 days end at the end of the 14th day after the day you pay, UK time, or at the end of the next working day if that day is a weekend or a bank holiday anywhere in the UK: if you pay on 3 December 2026, you can cancel until the end of 17 December; if you pay on 11 December 2026, until the end of 29 December; if you pay on 18 December 2026, until the end of 5 January 2027. At checkout you ask us to start your membership straight away, so it opens during those 14 days. If you buy before 1 January 2027, you also acknowledge that once the library and downloads open, the law&apos;s right to cancel does not apply to that digital content. If you buy on or after 1 January 2027, you keep your legal right to cancel within the 14 days for the whole membership. Either way, our own promise applies: if you cancel in time, we refund the whole payment, with nothing taken off for the days you have used it, and your membership ends straight away. To cancel, choose &quot;Refund this payment&quot; next to the payment on your account page, or tell us clearly that you want to cancel{contact && `, ${contact}`}. You can use the model cancellation form below, but you don&apos;t have to. You only need to send your message before the 14 days end. We promise the same for every monthly or yearly renewal payment: cancel by the end of the 14th day after the day it is taken and we refund that renewal in full, and your membership ends. If you bought your membership on or after 1 January 2027, the law also gives you a right to cancel within 14 days after each yearly renewal (to the end of the 14th day after the renewal day) without giving a reason; under that right a refund can be reduced for the days you have used, but our promise gives you the whole renewal payment back. If we are late sending you the cancellation details for a payment, you have longer to cancel it, as the law says. These are on top of your legal rights in section 13.</p>
+        <p>{SUBSCRIPTION_BILLING_READY && <strong>Family and Family Plus. </strong>}{INITIAL_RIGHT} At checkout you ask us to start straight away.</p>
+        <p>For contracts made before 1 January 2027, the service and digital content have different rules. {DECEMBER_CONTENT} For contracts made from 1 January 2027, the rules cover both together. {JANUARY_CONTENT}</p>
+        <p>For contracts made from 1 January 2027, the law also lets you cancel without a reason from each yearly renewal until the end of the 14th day after that renewal. This extra legal right does not apply to monthly renewals.</p>
+        <p>Our promise covers your first payment and every monthly or yearly renewal. Cancel for a full refund by the end of the 14th day after payment, UK time. {WORKING_DAY} For example, if you pay on 3 December 2026, you can cancel until the end of 17 December. Paying on 11 December gives you until 29 December and paying on 18 December gives you until 5 January 2027.</p>
+        <p>To cancel, choose &quot;Refund this payment&quot; next to the payment on your account page or tell us clearly that you want to cancel{contact && `, ${contact}`}. You can use the model cancellation form below. Send your message by the deadline. If we fail to give you the required information, you may have longer to cancel.</p>
+        <p>{CANCELLATION_EFFECT} See section 13 for your rights if something goes wrong.</p>
         <p id="cancellation-form">Model cancellation form. To {[identity, email].filter(Boolean).join(", ") || "______"}: I hereby give notice that I cancel my contract for the supply of the following service: {brand.name} membership. Ordered on: ______. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.</p>
       </section>
       <section>
@@ -124,6 +135,7 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       </section>
       <section>
         <h2>13. Our responsibility to you.</h2>
+        <p>{REMEDIES}</p>
         <p>We are responsible for our own content, including our instructions. If the service is not as described, or our content is wrong or does not work properly, tell us and we will put it right. If we cannot, or it would take too long or cause you real inconvenience, you can have some or all of your money back, as UK consumer law provides. We are not responsible for changes a phone, app or game maker makes after the date we last checked a step, or for losses we could not have foreseen. Nothing in these terms limits our responsibility where the law does not allow it, such as for fraud or for death or personal injury caused by our negligence.</p>
       </section>
       <section>

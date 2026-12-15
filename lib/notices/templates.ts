@@ -10,7 +10,10 @@ import { gbpPence, plans, type Plan } from "../pricing";
 import { legal, sellerDisclosure, syncLive } from "../legal";
 import { cancelDeadlines, underDmcc, startOfUkDay, DMCC_SUBSCRIPTIONS_START } from "../billing/subscription";
 import { ukDate } from "../billing/uk-days.mjs";
-import { START_NOW_VERSIONS } from "../checkout";
+import {
+  CANCEL_NOTICE, CANCELLATION_EFFECT, DECEMBER_CONTENT, DIGITAL_ACCESS, INITIAL_RIGHT, JANUARY_CONTENT,
+  minimumCommitment, monthlyEquivalent, PAYMENT_AND_SUPPLY, PRICE_CHANGE, REMEDIES, START_NOW_VERSIONS, WORKING_DAY,
+} from "../checkout";
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./schedule";
 import { offer } from "../offer";
 
@@ -242,19 +245,33 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   const renews = ukDay(f.renewsAt); const renewal = gbpPence(f.renewalPence);
   const monthly = plans[f.plan].interval === "month"; const every = monthly ? "month" : "year";
   const first = monthly ? "your first month" : "your first year";
-  const perMonth = (pence: number) => monthly ? "" : ` (about ${gbpPence(Math.round(pence / 12))} a month)`;
+  const perMonth = (pence: number) => monthlyEquivalent(pence, every);
   const wording = f.startRequest ? START_NOW_WORDINGS[f.startRequest.wording] : undefined;
   // The loss-of-rights acknowledgement only ever applies to a contract made before 1 Jan 2027.
-  const acknowledged = !!wording && /does not apply/.test(wording) && !underDmcc(contract);
+  const dmcc = underDmcc(contract);
+  const acknowledged = !!wording && /does not apply/.test(wording) && !dmcc;
   const reminders = monthly
     ? MONTHLY_REMINDERS
     : `We email you ${YEARLY_REMINDER_TIMING} each renewal, with the date, the price and how to cancel.`;
   const request: Block[] = !f.startRequest ? [] : wording
     ? [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start straight away, by ticking: "${wording}" This email confirms that request${acknowledged ? " and acknowledgement" : ""}.` }]
     : [{ p: `At checkout on ${ukDay(f.startRequest.at)} you asked us to start your membership straight away, inside your 14 days to cancel.` }];
-  const storage: Block = { p: `Where your answers are kept: the answers you give, your plan and your progress in the library stay in your browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone, so print or download your plan if you want to keep it.${syncLive() ? " The exception is the household plan if you choose to share it with other adults in your household: it is locked on your device and shared through our servers, as our privacy notice explains." : ""} You need an up-to-date web browser and an internet connection to use the library.` };
+  const storage: Block = { p: `Where your answers are kept: the answers you give, your plan and your progress in the library stay in your browser on the device you used, not on our servers. They do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone, so print or download your plan if you want to keep it.${syncLive() ? " The exception is the household plan if you choose to share it with other adults in your household: it is locked on your device and shared through our servers, as our privacy notice explains." : ""}` };
   const notThis: Block = { p: "What KeepWise is not: it is not monitoring software, not emergency help, and not legal, medical or safeguarding advice. If a child is in immediate danger, call 999." };
-  const renewalRight = !monthly && underDmcc(contract)
+  const contractDetails: Block[] = [
+    { p: `Minimum commitment: ${minimumCommitment(f.plan, f.pence)}. ${PAYMENT_AND_SUPPLY}` },
+    { p: DIGITAL_ACCESS },
+    storage,
+    notThis,
+    { p: `You can stop renewal immediately in one step from your account page. ${CANCEL_NOTICE}` },
+  ];
+  const rights: Block[] = [
+    { p: `${INITIAL_RIGHT} ${dmcc ? JANUARY_CONTENT : acknowledged ? DECEMBER_CONTENT : ""}`.trim() },
+    { p: WORKING_DAY },
+    { p: CANCELLATION_EFFECT },
+    { p: REMEDIES },
+  ];
+  const renewalRight = !monthly && dmcc
     ? " Because you bought on or after 1 January 2027, the law also gives you a right to cancel within 14 days after each yearly renewal (to the end of the 14th day after the renewal day) without giving a reason. Under that right a refund can be reduced for the days you have used, but our promise gives you the whole renewal payment back."
     : "";
   const body: Block[] = [
@@ -270,10 +287,10 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
       { p: "We have since refunded this payment in full, and your membership ended when we did: it no longer opens the library and it will not renew. If a renewal payment was taken while the refund was going through, we refund that too.", strong: true },
       { p: "The contract as it stood when you paid, for your records:", strong: true },
       { p: `What you bought: ${MEMBERSHIP_INCLUDES}` },
-      storage,
-      notThis,
-      { p: `Renewal: it was to renew automatically on ${renews} at ${renewal}${perMonth(f.renewalPence)}, and then every ${every} at that price, unless cancelled. ${reminders.replace("We email you", "We were to email you")} If we changed the renewal price, we were to tell you before the next renewal, in time to cancel.` },
+      ...contractDetails,
+      { p: `Renewal: it was to renew automatically on ${renews} at ${renewal}${perMonth(f.renewalPence)}, and then every ${every} at that price, unless cancelled. ${reminders.replace("We email you", "We were to email you")} If we changed the renewal price, we were to tell you before the next renewal, in time to cancel. The email would give the new amount and date. Only renewal prices could change, never the payment frequency.` },
       ...request,
+      ...rights,
       { p: `${legalDeadline} Under our promise you could cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time), for a full refund, by choosing "Refund this payment" on your account page, or by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}.` },
       { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise membership. Ordered on: ${ukDay(contract)}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },
       { p: `After each ${monthly ? "renewal" : "yearly renewal"}: we promise 14 days to cancel it for a full refund of that renewal.${renewalRight} All of this is on top of your rights under UK consumer law.` },
@@ -290,12 +307,11 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   if (standing) body.push({ p: `${standing} The rest of this email is your contract as it was when you paid.`, strong: true });
   body.push(
     { p: `What you have bought: ${MEMBERSHIP_INCLUDES}` },
-    storage,
-    notThis,
-    { p: `Renewal: your membership renews automatically on ${renews} at ${renewal}${perMonth(f.renewalPence)}, and then every ${every} at that price, unless you cancel. ${reminders} If we ever change the renewal price, we tell you before your next renewal, in time to cancel.` },
-    { p: `Cancel any time, in one step, from your account page. Your membership then runs to ${renews} and is not renewed.` },
+    ...contractDetails,
+    { p: `Renewal: your membership renews automatically on ${renews} at ${renewal}${perMonth(f.renewalPence)}, and then every ${every} at that price, unless you cancel. ${reminders} ${PRICE_CHANGE}` },
     { p: "Your right to cancel", strong: true },
     ...request,
+    ...rights,
   );
   if (expired) {
     const outcome = fixed

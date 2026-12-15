@@ -27,7 +27,7 @@ Redemption starts 365 days of household access without creating or changing a su
 
 ## The law we build to from day one
 
-The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected to commence in 2027; sources differ between January and spring. We build to them now:
+- [x] G1 `tests/subscription-disclosures.test.tsx` compares checkout, terms and both confirmation formats for all three plans before and from 1 January 2027 using fixture company details and `hello@keepwise.uk`. Verify commencement, real seller details and hosted checkout and delivery before live charging. AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
 
 1. **Before payment**, the checkout shows clearly:
    - that the membership renews automatically

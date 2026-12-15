@@ -21,6 +21,8 @@ export const legal = {
   registeredIn: process.env.NEXT_PUBLIC_REGISTERED_IN?.trim() || "England and Wales",
   registeredOffice: detail(process.env.NEXT_PUBLIC_REGISTERED_OFFICE),
   address: detail(process.env.NEXT_PUBLIC_LEGAL_ADDRESS),
+  serviceAddress: process.env.NEXT_PUBLIC_SERVICE_ADDRESS?.trim(),
+  businessPhone: process.env.NEXT_PUBLIC_BUSINESS_PHONE?.trim(),
   // The ICO registration must be in the selling company's name.
   icoNumber: detail(process.env.NEXT_PUBLIC_ICO_NUMBER),
   vatLine: process.env.NEXT_PUBLIC_VAT_LINE?.trim() || "",
@@ -35,6 +37,8 @@ export const legal = {
 function companyDisclosure(email: string | null) {
   return `${legal.name}, registered in ${legal.registeredIn} under company number ${legal.companyNumber}. `
     + `Registered office: ${legal.registeredOffice}. Trading address: ${legal.address}.`
+    + (legal.serviceAddress ? ` Service address: ${legal.serviceAddress}.` : "")
+    + (legal.businessPhone ? ` Telephone: ${legal.businessPhone}.` : "")
     + (email ? ` Email: ${email}.` : "")
     + (legal.vatLine ? ` ${legal.vatLine}` : "");
 }
@@ -98,7 +102,12 @@ export function legalReady(): boolean {
 
 // Seller readiness only; provider configuration and launch approval remain separate gates.
 export function canSell(): boolean {
-  return legalReady();
+  if (!legalReady()) return false;
+  // A test seller can use fixture contact details. Never rely on a default jurisdiction for a real sale.
+  if (stripeConfig()?.mode !== "live") return true;
+  const override = supportAddress(process.env.SUPPORT_EMAIL?.trim());
+  return !!process.env.NEXT_PUBLIC_REGISTERED_IN?.trim() && legal.supportEmail === "hello@keepwise.uk"
+    && (!override || override === legal.supportEmail);
 }
 
 /** Household sharing is described on the legal pages while it is live or paused (lib/sync/switch.ts). */

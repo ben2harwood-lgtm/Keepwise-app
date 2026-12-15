@@ -290,7 +290,7 @@ describe("KW-A8B checkout page", () => {
 });
 
 describe("membership key information (Ben, 11 Dec: charge on the day access starts)", () => {
-  it("shows the whole bargain: today's total, start today, first renewal date and price, reminders, cancel, refunds, household", async () => {
+  it("shows the whole bargain: today's total, start today, first renewal date and price, reminders, cancel and refunds separately from household details", async () => {
     const { keyInfo, RENEWAL_REMINDER_LINE } = await import("../lib/checkout");
     const december = keyInfo(new Date("2026-12-18T10:00:00Z")).join(" ");
     expect(december).toContain("you pay £99 for your first year (about £8.25 a month)");
@@ -307,7 +307,7 @@ describe("membership key information (Ben, 11 Dec: charge on the day access star
     expect(december).toContain("If we ever change the renewal price, we tell you before your next renewal");
     expect(december).not.toContain("at that price");
     expect(december).toContain("on top of your rights under UK consumer law");
-    expect(december).toContain("Each adult keeps their own sign-in private");
+    expect(december).not.toMatch(/household|sign-in/i);
     expect(december).not.toMatch(/January 2027|opens on|refund window starts today/);
     // After the DMCC subscription rules start (1 Jan 2027): the same bargain, dated from that day.
     const february = keyInfo(new Date("2027-02-01T10:00:00Z")).join(" ");
