@@ -40,6 +40,8 @@ export async function POST(request: Request) {
     const report = await runNotices(db, sender, { origin, now: new Date(), dryRun: mode === "dry-run",
       ...(only === "confirmations" ? { only } : {}) });
     if (!report.dryRun && report.renewalSupport?.length) console.error("renewal_delivery_needs_support", report.renewalSupport);
+    // Capped notices may have no ledger row. Keep the affected keys in the authenticated response.
+    if (!report.dryRun && report.exceptions.length) console.error("notice_deadline_exceptions", report.exceptions.length);
     return Response.json(report, { headers: AUTH_HEADERS });
   } catch {
     return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
