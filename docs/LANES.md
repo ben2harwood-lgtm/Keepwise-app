@@ -17,12 +17,24 @@ owner instead. Add your in-flight work to the "In flight" table at the bottom in
 
 ## Review tiers (KeepWise only)
 
-- **Tier 1** (copy, static pages, layout, styling, tokens, tests/CI): merges on green CI.
+- **Tier 1** (copy, static pages, layout, styling, tokens, tests/CI): merges on green CI, subject to the emergency wording rule below.
 - **Tier 2** (payments, checkout, auth, personal data, storage/sync, security/privacy, scam checker logic, and
   **legal, offer and refund wording**): needs a review by a different model from the builder before merge.
   Claude-built Tier 2 work is reviewed by Codex (`@codex review`); Codex-built Tier 2 work is reviewed by Claude or Astra.
   Work Antigravity does with Opus inside counts as Claude for this rule: it is not a second-model review of Claude's work.
 - State the tier in every PR description.
+
+### Emergency wording (all tiers)
+
+**Green CI alone never clears emergency wording, even in Tier 1.** This applies wherever a change adds, edits,
+removes or reorders instructions about when to act, who to contact or what to do first, including banners, plans,
+print and offline copies.
+
+Before merge, a human editor other than the author must check the final wording in context against current official
+sources. Check urgency and the order of actions, who each service covers, numbers, links and opening hours across
+affected copies. Record the source links, check date and named editor's sign-off in the PR. Hold the merge until
+all details are verified. Any further edit to the emergency wording requires a fresh check and sign-off.
+Existing Tier 2, safeguarding and Ben approval requirements still apply.
 
 ## Lanes and file ownership
 
@@ -61,6 +73,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `astra/kw-emergency-rule` | Coordination | Astra bridge (Codex) | 1 | Require editorial sign-off for emergency wording in the review rules and PR template |
 | `claude/whatsapp-age-split` | Team 8 Content | Astra | 1 | Split UK WhatsApp advice for ages 11–12 and 13 and over on the app page and in the settings guide |
 | `claude/course-learning-review-all` | Team 8 Content | Astra | 2 | Sessions 1–9 across all ages. Decide first, choose a saved contact and try a different case a week later. Requires separate review and Ben’s wording sign-off. |
 | `claude/live-charging-holds` | Team 2 Money, account and legal | Astra | 2 | Reconcile live-charging holds and check membership redirects and checkout start requests |
