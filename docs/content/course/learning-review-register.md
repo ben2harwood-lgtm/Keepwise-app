@@ -6,6 +6,7 @@ The numbers follow the 32 “For KeepWise” recommendations in *A lesson famili
 Team 8 Content owns the course review. The date records when the disposition was entered.
 Rows 1–25 record the decisions in the 13 December Team 8 brief. The reasons summarise the Learning Review.
 Rows 26–32 are confirmed as proposed. These decisions concern the proposals only.
+Apply the [pilot stopping rules](assessment.md#learning-review-pilot) before expanding practice.
 The [course sign-off and launch checks](README.md) still apply.
 
 | # | Example | Recommendation for KeepWise | Owner | Disposition | Date |
