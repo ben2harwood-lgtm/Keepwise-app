@@ -46,10 +46,8 @@ async function applyCancellation(db: SupabaseClient, sub: MemberSubscription, re
   let renewal;
   if (request.action === "cancel") {
     renewal = await setRenewal(config, sub, true);
-    // A retry can already see the renewed period locally. Check Stripe even if both dates agree.
-    if (attempt === "recovery" || Date.parse(renewal.endsAt) > Date.parse(sub.currentPeriodEnd)) {
-      if (!await refundPaymentsSince(sub.providerSubscription, original, config, fetch, "new-renewals")) return false;
-    }
+    // A webhook can advance the local period after notification, even before the first billing read.
+    if (!await refundPaymentsSince(sub.providerSubscription, original, config, fetch, "new-renewals")) return false;
   } else if (request.action === "end-now") {
     await endNow(config, sub, original, fetch, attempt);
   } else {
@@ -87,8 +85,5 @@ export async function requestCancellation(db: SupabaseClient, adult: string, sub
       catch { console.error("cancellation_send_unavailable"); }
     });
   }
-  // An account resubmission can recover a queued renewal stop before the scheduler runs.
-  const retry = action === "cancel" && Date.parse(row.notified_at) < notifiedAt.getTime();
-  await processCancellation(db, sub, { action, invoice_id: invoice, key: row.key, notified_at: row.notified_at },
-    retry ? "recovery" : "initial");
+  await processCancellation(db, sub, { action, invoice_id: invoice, key: row.key, notified_at: row.notified_at });
 }

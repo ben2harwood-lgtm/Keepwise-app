@@ -262,6 +262,22 @@ describe("KW-S2 account membership actions", () => {
     expect(f.provider.cancel_at_period_end).toBe(false);
     expect(f.calls.some((c) => c.method === "DELETE" || c.path === "/v1/refunds")).toBe(false);
   });
+  it("refunds only the new renewal when its webhook lands between notification and the first billing read", async () => {
+    const f = fixture({ capture: { at: now / 1000 + 1 } });
+    f.subRow.current_period_end = new Date(now + 1000).toISOString();
+    const cancellation = post("action=cancel");
+
+    // The route has captured notifiedAt and is awaiting the form. Both invoices are collected.
+    vi.setSystemTime(now + 2000);
+    f.invoices[0].status = f.invoices[1].status = "paid";
+    f.subRow.current_period_end = "2028-02-01T12:00:01.000Z";
+    f.provider.cancel_at = Date.parse(f.subRow.current_period_end) / 1000;
+
+    await cancellation;
+    expect(f.rpc).toHaveBeenCalledWith("kwn_request_cancellation", expect.objectContaining({ sent_at: new Date(now).toISOString() }));
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.key)).toEqual(["kws-refund-pi_renew"]);
+    expect(f.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", { request_key: "ack1", live_end: f.subRow.current_period_end, unpaid: false });
+  });
   it("cancelling twice sends one change", async () => {
     const f = fixture();
     await post("action=cancel"); await post("action=cancel");

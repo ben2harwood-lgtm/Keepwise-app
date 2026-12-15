@@ -147,9 +147,9 @@ function clockFixture(account: ReturnType<typeof accountFixture>, options: Fixtu
   const next = Date.parse("2028-12-31T23:59:00Z") / 1000;
   const price = offer.foundingRenewalPence;
   const renewal = { object: "invoice", id: "in_Next", livemode: false, currency: "gbp", billing_reason: "subscription_cycle",
-    status: "draft", amount_due: price, amount_paid: price, amount_remaining: 0,
+    status: "draft", created: due, amount_due: price, amount_paid: price, amount_remaining: 0,
     parent: { type: "subscription_details", subscription_details: { subscription } },
-    lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details" }, period: { end: next } }] },
+    lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details" }, period: { start: due, end: next } }] },
     payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_Next", status: "paid",
       amount_paid: price, currency: "gbp", payment: { type: "payment_intent", payment_intent: "pi_Next" } }] } };
   async function deliver(id: string, type: string, created = clock.frozen_time) {
