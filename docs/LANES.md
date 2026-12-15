@@ -61,6 +61,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `astra/kw-lr-table` | Team 8 Content | Astra | 1 | [Session 1 decision table and day-seven paper practice](content/course/decision-table.md#session-1--the-voice-and-the-ask). Independent callback review pending. No player changes. |
 | `astra/kw-child-routes` | Team 1 Gate and release / Team 11 Academy / Team 8 Content | Codex | 2 | Keep child-facing routes out of R0 and R1 builds and clarify the hold on recruiting children |
 | `astra/kw-whats-changed` | Team 8 Content | Codex | 1 (brief), 2 review | Member corrections and next household task on the dashboard’s existing updates route. Read-only household plan, separate review before merge. |
 | `astra/kw-release-auth` | Team 1 Gate and release | Codex | 1 | Reject superseded release orders and require independent review evidence for sensitive wording |
