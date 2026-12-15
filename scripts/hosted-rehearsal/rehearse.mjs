@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { createInterface } from "node:readline/promises";
 import { Writable } from "node:stream";
-import { firstRenewal } from "../../lib/billing/subscription.ts";
+import { firstRenewal, isRunningSubscriptionStatus } from "../../lib/billing/subscription.ts";
 import { gbpPence, offer } from "../../lib/pricing.ts";
 import { STRIPE_API_VERSION } from "../../lib/billing/stripe-api-version.mjs";
 import { rehearsalSettings, isClosedCheckoutPage, isRehearsalSignIn, isTestCheckoutPage, isTestStripeCheckout } from "./settings.mjs";
@@ -70,7 +70,7 @@ async function sessionPayment(session, key) {
   requireTest(session.payment_intent === null && typeof session.invoice === "string" && /^in_[A-Za-z0-9]+$/.test(session.invoice),
     "Stripe did not name the checkout's first invoice");
   const sub = await stripeSubscription(session.subscription, key);
-  check(sub.status === "active" && sub.ended_at === null, "Stripe membership is not running");
+  check(isRunningSubscriptionStatus(sub.status) && sub.ended_at === null, "Stripe membership is not running");
   const payments = await stripe(`invoice_payments?invoice=${session.invoice}&limit=2`, key);
   const paid = payments.data?.filter(p => p.status === "paid");
   requireTest(payments.object === "list" && payments.has_more === false && paid?.length === 1 &&
@@ -158,7 +158,7 @@ async function checkAccount(page, request, settings, paid, refunded) {
     row = await ledgerPayment(settings, paid.invoice);
     const sub = row.billing_subscriptions;
     return row.refunded === refunded && (refunded ? sub.status === "canceled" && !!sub.ended_at :
-      sub.status === "active" && sub.ended_at === null);
+      isRunningSubscriptionStatus(sub.status) && sub.ended_at === null);
   }, "billing_payments and subscription did not settle");
   const bound = row.billing_subscriptions;
   check(bound.intent_id === paid.client_reference_id && bound.provider_subscription === paid.subscription &&
@@ -271,7 +271,7 @@ async function clockJourney(page, request, settings, cohort) {
   const id = row.billing_subscriptions.provider_subscription;
   const provider = await stripeSubscription(id, settings.key);
   requireTest(row.subscription_id === sub.id && row.payment_id === first.payment_id && row.billing_subscriptions.intent_id === sub.intent_id &&
-    provider.status === "active" && provider.cancel_at_period_end === false &&
+    isRunningSubscriptionStatus(provider.status) && provider.cancel_at_period_end === false &&
     provider.items?.data?.[0]?.current_period_end === due, "membership does not match the test-clock ledger");
   const advance = await bindClock(page, settings, provider, start.getTime() / 1000);
   const action = (action, result) => membershipAction(request, settings.appUrl, { action }, result);

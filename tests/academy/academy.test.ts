@@ -1,4 +1,8 @@
 import { existsSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { PaperActivity } from "../../components/academy/PaperActivity";
+import { stepSpeech } from "../../components/course/SessionPlayer";
 import { isLaunchPath } from "../../lib/launch";
 import { describe, expect, it } from "vitest";
 import { sliceReaders } from "../../features/_shell/generated-state";
@@ -112,6 +116,14 @@ describe("academy tracks", () => {
     expect(accepted.join(" ")).not.toMatch(/screenshot|save|keep|copy|forward/i);
     expect(chat.lead).toContain("Don’t keep, save or forward");
     expect(steps.find((s) => s.kind === "say")?.example.join(" ")).not.toMatch(/screenshot|here’s a copy/i);
+
+    const paper = renderToStaticMarkup(createElement(PaperActivity, { title: activity.title, steps }));
+    const [questions, answers] = paper.split("Answers</h3>");
+    for (const text of [questions, stepSpeech(chat, false)]) {
+      expect(text).toMatch(/Don’t keep, save or forward J’s picture.*Take a screenshot/s);
+    }
+    expect(answers).toContain("Tell a grown-up you trust what happened");
+    expect(answers).not.toMatch(/screenshot|save|keep|copy|forward/i);
   });
 
   it("keeps to the copy rules and the topics cleared before the safeguarding review", () => {

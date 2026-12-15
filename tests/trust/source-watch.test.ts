@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { MATERIAL_BITS, clearRecheck, collectSources, distance, figuresHash, pageDocuments, pageFigures, isPrivateAddress, isWatchableUrl, pageText, runWatch, simhash } from "../../scripts/sources/watch.mjs";
+import { MATERIAL_BITS, clearRecheck, collectSources, distance, figuresHash, formatReport, pageDocuments, pageFigures, isPrivateAddress, isWatchableUrl, pageText, runWatch, simhash } from "../../scripts/sources/watch.mjs";
 import { recheckFor } from "../../lib/trust/rechecks";
 
 type Fp = { fingerprint?: string; pendingFingerprint?: string; figures?: string; pendingFigures?: string; documents?: string; pendingDocuments?: string };
@@ -67,6 +67,58 @@ describe("fetch safety (Neon review)", () => {
 });
 
 describe("watch run", () => {
+  it("distinguishes first records from comparisons and retains the last full fetch across failures", async () => {
+    const root = sandbox();
+    const fetchPage = async () => ({ status: 200, html: PAGE });
+    const first = await runWatch({ root, fetchPage, today: "2026-12-07" });
+    expect(first.state.lastRun).toMatchObject({
+      on: "2026-12-07", total: 1, firstRecorded: 1, compared: 0, failures: [], lastSuccessOn: "2026-12-07",
+    });
+    save(root, first);
+
+    fs.writeFileSync(path.join(root, "content/guides/other.mdx"), '---\nslug: other\nsourceLinks:\n  - title: "Other"\n    url: "https://example.org/other"\n---\n');
+    const partial = await runWatch({ root, today: "2026-12-08", fetchPage: async (url: string) =>
+      url.endsWith("/other") ? fetchPage() : { status: 503, html: PAGE } });
+    expect(partial.state.lastRun).toMatchObject({
+      on: "2026-12-08", total: 2, firstRecorded: 1, compared: 0, lastSuccessOn: "2026-12-07",
+      failures: [{ url: "https://example.gov.uk/scam-texts", status: 503, pages: ["/guides/parcel-texts"] }],
+    });
+    expect(src(partial)).toEqual(src(first));
+    const report = formatReport(partial.report, partial.rechecks);
+    expect(report).toContain("1 of 2 fetched");
+    expect(report).toContain("0 compared");
+    expect(report).toContain("1 failed");
+    expect(report).toContain("2026-12-07");
+    expect(report).toContain("HTTP 503) → /guides/parcel-texts");
+    save(root, partial);
+    const recovered = await runWatch({ root, fetchPage, today: "2026-12-09" });
+    expect(recovered.state.lastRun).toMatchObject({ compared: 2, firstRecorded: 0, failures: [], lastSuccessOn: "2026-12-09" });
+  });
+
+  it("never counts an empty inventory or failed first fetch as a success", async () => {
+    const root = sandbox();
+    const fetchPage = async () => { throw new Error("offline"); };
+    const failed = await runWatch({ root, fetchPage });
+    expect(failed.state.lastRun).toMatchObject({ total: 1, compared: 0, firstRecorded: 0, lastSuccessOn: null });
+    expect(formatReport(failed.report, failed.rechecks)).toContain("0 of 1 fetched");
+    fs.writeFileSync(path.join(root, "content/guides/parcel-texts.mdx"), "---\nslug: parcel-texts\n---\n");
+    const empty = await runWatch({ root, fetchPage });
+    expect(empty.state.lastRun).toMatchObject({ total: 0, lastSuccessOn: null });
+  });
+
+  it("keeps the pages awaiting review and adds new dependencies even when the next fetch fails", async () => {
+    const root = sandbox();
+    const url = "https://example.gov.uk/scam-texts";
+    save(root, {
+      state: { sources: {} },
+      rechecks: { rechecks: [{ url, raisedOn: "2026-12-07", pages: ["/guides/previous"] }] },
+    });
+    const out = await runWatch({ root, fetchPage: async () => ({ status: 200, html: " " }), today: "2026-12-08" });
+    expect(out.report.unreachable).toHaveLength(1);
+    expect(out.rechecks.rechecks[0].pages).toEqual(["/guides/parcel-texts", "/guides/previous"]);
+    expect(formatReport(out.report, out.rechecks)).toContain(`Still open since 2026-12-07: ${url} → /guides/parcel-texts, /guides/previous`);
+  });
+
   it("collects frontmatter source links only, with the pages that rely on them", () => {
     const s = collectSources(sandbox());
     expect([...s.keys()]).toEqual(["https://example.gov.uk/scam-texts"]);

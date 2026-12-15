@@ -20,7 +20,7 @@ export function expectedPence(plan: Plan): number {
 
 // Existing /checkout/system links and the local rehearsal use annual Family.
 export const offer = {
-  currency: "GBP", systemPence: expectedPence("family-year"), renewalPence: expectedPence("family-year"),
+  currency: "GBP", systemPence: expectedPence("family-year"), renewalPence: expectedPence("family-year"), giftPence: 9900,
   initialUpdatesMonths: 12, renewalMonths: 12,
   taxTreatment: "pending-review", renewalMethod: "automatic",
   cancellationTerms: "pending-review",

@@ -56,6 +56,7 @@ describe("one yearly renewal schedule", () => {
     expect(info.join(" ")).toContain(`First renewal: ${expected} if you pay before midnight`);
     expect(terms).toContain(expected);
     const mail = confirmationFor("https://keepwise.example", { plan: "family-year", amount_pence: 9900,
+      contract_made: paid.toISOString(), dispatched_at: null, cancel_info_at: null, info_duty_met: null,
       paid_at: paid.toISOString(), renews_at: renews.toISOString(), start_wording: null, start_requested_at: null }, paid);
     for (const body of [mail.text, mail.html]) {
       expect(body).toContain(timing);

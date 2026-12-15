@@ -26,9 +26,9 @@ export default async function ReceiptPage(props: { searchParams: Promise<{ purch
   return <><SiteHeader /><main data-membership-state={receipt.state?.kind}><section className="section"><div className="container narrow" style={{ overflowWrap: "anywhere" }}>
     <h1 className="page-title">Purchase receipt</h1><p>Seller: {sellerDisclosure}</p>
     <p>Account: {session.user.email}</p><p>Reference: {purchase.id}</p>
-    <p>{receipt.plan ? plans[receipt.plan].name : purchase.tier === "system" ? "Household membership" : "Membership renewal"} · {gbpPence(receipt.amountPence)} {purchase.currency}</p>
-    <p>Paid: {ukDay(receipt.paidAt)} · {receipt.paidThrough ? <>Paid until: {ukDay(receipt.paidThrough)}{receipt.renews ? ", when it renews unless you cancel before then" : ""}</> : "Paid-until date: shown once the payment is confirmed"}</p>
-    {receipt.message && <p>{receipt.message}</p>}
+    <p>{purchase.tier === "gift" ? "Gift membership" : receipt.plan ? plans[receipt.plan].name : purchase.tier === "system" ? "Household membership" : "Membership renewal"} · {gbpPence(receipt.amountPence)} {purchase.currency}</p>
+    <p>Paid: {ukDay(receipt.paidAt)} · {purchase.tier === "gift" ? "365 days from redemption. No automatic renewal." : receipt.paidThrough ? <>Paid until: {ukDay(receipt.paidThrough)}{receipt.renews ? ", when it renews unless you cancel before then" : ""}</> : "Paid-until date: shown once the payment is confirmed"}</p>
+    {purchase.tier !== "gift" && receipt.message && <p>{receipt.message}</p>}
     {receipt.refund && <p>{receipt.refund}</p>}
     <p>Status: {receipt.refunded ? "Refund confirmed" : "Paid"}</p>
     {purchase.session_id?.startsWith("cs_test_local_") && <p>Fictional local payment. This is a rehearsal receipt.</p>}

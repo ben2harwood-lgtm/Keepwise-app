@@ -217,6 +217,29 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     expect(body.get("success_url")).toBe("https://keepwise.test/library?checkout=returned");
     expect(body.has("customer_email")).toBe(false); expect(String(create[1]?.body)).not.toContain("subject");
   });
+  it("keeps gift checkout separate and uses only one-off Stripe terms even with the founding coupon set", async () => {
+    nativeEnv(); const f = nativeFixture();
+    vi.stubEnv("STRIPE_COUPON_FOUNDING", "founding");
+    expect((await POST(nativePost("gift"))).status).toBe(400);
+    await expect(prepareCheckout("gift", io())).rejects.toThrow("checkout_denied");
+    f.legacy();
+    const gift = { ...f.intent, tier: "gift" as const, priceId: "price_gift", amountPence: checkoutConfig("gift").amountPence };
+    expect(gift.amountPence).toBe(9900);
+    f.price.id = gift.priceId;
+    f.price.unit_amount = f.session.amount_total = f.session.amount_subtotal = f.item.amount_total = f.item.amount_subtotal = gift.amountPence;
+    const create = nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher);
+    await create(gift);
+    const body = new URLSearchParams(String(f.fetcher.mock.calls.find(([, init]) => init?.method === "POST")![1]?.body));
+    expect(body.get("mode")).toBe("payment");
+    expect(body.get("line_items[0][price]")).toBe(gift.priceId);
+    expect(body.get("custom_text[submit][message]")).toContain("cannot download or use the gift code until your 14-day refund window closes");
+    expect(body.get("custom_text[submit][message]")).toContain("never renews automatically");
+    expect(body.has("discounts[0][coupon]")).toBe(false);
+    expect(body.get("success_url")).toBe("https://keepwise.test/gift?result=returned");
+    f.session.mode = "subscription";
+    await expect(create(gift)).rejects.toThrow("stripe_session");
+  });
+
   it.each([
     ["the kws_start_requests table is missing", { data: null, error: { code: "42P01", message: 'relation "kws_start_requests" does not exist' } }],
     ["the start request is unconfirmed", { data: null, error: null }],
@@ -433,6 +456,82 @@ describe("KW-A8B mode and price-transition fixtures", () => {
     await expect(terminal({ ...f.intent, sessionId: f.session.id })).rejects.toThrow("ambiguous network outcome");
     expect(f.fetcher.mock.calls).toHaveLength(1);
     expect(f.fetcher.mock.calls[0][1]?.method).toBe("GET");
+  });
+});
+describe("changing plan during subscription checkout", () => {
+  function switchPlan(onExpire?: (session: ReturnType<typeof nativeFixture>["session"]) => Response) {
+    nativeEnv(); vi.stubEnv("PLUS_ON_SALE", "1"); vi.stubEnv("STRIPE_PRICE_PLUS_YEAR", "price_plus");
+    const old = nativeFixture(), next = nativeFixture();
+    const id = "87654321-4321-4321-8321-cba987654321";
+    Object.assign(old.row, { session_id: old.session.id });
+    Object.assign(next.row, { id, plan: "plus-year", price_id: "price_plus", amount_pence: 19900 });
+    Object.assign(next.session, { id: "cs_test_plus", client_reference_id: id, amount_total: 19900, amount_subtotal: 19900,
+      url: "https://checkout.stripe.com/c/pay/cs_test_plus" });
+    Object.assign(next.price, { id: "price_plus", unit_amount: 19900 });
+    next.item.amount_total = next.item.amount_subtotal = 19900;
+    const actions: string[] = [];
+    let retired = false;
+    const rpc = vi.fn(async (name: string) => {
+      actions.push(name);
+      if (name === "kwa8b_retire_intent") retired = true;
+      return (retired ? next : old).rpc(name);
+    });
+    vi.mocked(getDb).mockReturnValue({ ...old.db, rpc } as unknown as SupabaseClient);
+    vi.stubGlobal("fetch", async (input: string, init: RequestInit) => {
+      const path = new URL(input).pathname;
+      actions.push(init.method + " " + path);
+      if (path === "/v1/checkout/sessions/cs_test_fixture/expire" && init.method === "POST") {
+        if (onExpire) return onExpire(old.session);
+        old.session.status = "expired";
+        return Response.json(old.session);
+      }
+      return (retired ? next : old).fetcher(input, init);
+    });
+    const submit = () => POST(nativePost("system", `&plan=plus-year&start_now=${startNowWording(new Date(), "plus-year").version}`));
+    return { old, next, submit, rpc, actions };
+  }
+  it("expires and verifies the open unpaid session before allocating the new plan", async () => {
+    const { next, submit, rpc, actions } = switchPlan();
+    expect((await submit()).headers.get("location")).toBe(next.session.url);
+    expect(actions).toEqual(["kws_create_intent", "GET /v1/checkout/sessions/cs_test_fixture",
+      "GET /v1/checkout/sessions/cs_test_fixture/line_items", "POST /v1/checkout/sessions/cs_test_fixture/expire",
+      "GET /v1/checkout/sessions/cs_test_fixture", "GET /v1/checkout/sessions/cs_test_fixture/line_items",
+      "kwa8b_retire_intent", "kws_create_intent", "kws_note_start_now", "GET /v1/prices/price_plus",
+      "POST /v1/checkout/sessions", "GET /v1/checkout/sessions/cs_test_plus/line_items", "kw005_bind_session"]);
+    expect(rpc).toHaveBeenCalledWith("kwa8b_retire_intent", { intent: INTENT_ID, provider_session: "cs_test_fixture" });
+    expect(rpc).toHaveBeenCalledWith("kw005_bind_session", { intent: next.row.id, provider_session: next.session.id });
+  });
+  it.each([{ status: "complete", payment_status: "paid" }, { status: "complete", payment_status: "unpaid" },
+    { payment_intent: "pi_processing" }, { subscription: "sub_pending" }, { invoice: "in_pending" },
+    { status: "expired", invoice: "in_pending" }, { client_reference_id: "other" }])
+  ("never expires or replaces a paid, in-flight or mismatched checkout %j", async patch => {
+    const { old, submit, rpc, actions } = switchPlan();
+    Object.assign(old.session, patch);
+    expect((await submit()).headers.get("location")).toContain("refused=1");
+    expect(actions.some(a => a.startsWith("POST"))).toBe(false);
+    expect(rpc).toHaveBeenCalledTimes(1);
+  });
+  it("holds a locally paid intent even if Stripe would report an open session", async () => {
+    const { old, submit, actions } = switchPlan();
+    Object.assign(old.row, { paid_at: new Date().toISOString() });
+    expect((await submit()).headers.get("location")).toContain("refused=1");
+    expect(actions).toEqual(["kws_create_intent"]);
+  });
+  it("refuses replacement when a fresh read contradicts the expiry response", async () => {
+    const { submit, rpc } = switchPlan(session => {
+      const expired = Response.json({ ...session, status: "expired" });
+      Object.assign(session, { status: "complete", payment_status: "paid", subscription: "sub_paid" });
+      return expired;
+    });
+    expect((await submit()).headers.get("location")).toContain("refused=1");
+    expect(rpc).toHaveBeenCalledTimes(1);
+  });
+  it.each([{ status: "open" }, { status: "complete", payment_status: "paid" }, { status: "complete", subscription: "sub_pending" }])
+  ("never replaces a checkout when expiry races with payment or fails %j", async patch => {
+    const { submit, rpc, actions } = switchPlan(session => Response.json(Object.assign(session, patch)));
+    expect((await submit()).headers.get("location")).toContain("refused=1");
+    expect(actions).toContain("POST /v1/checkout/sessions/cs_test_fixture/expire");
+    expect(rpc).toHaveBeenCalledTimes(1);
   });
 });
 describe("KW-A8C abandoned checkout at today's price", () => {

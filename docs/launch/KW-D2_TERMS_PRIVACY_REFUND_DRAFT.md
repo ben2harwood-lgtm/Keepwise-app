@@ -57,7 +57,11 @@ household planner; guides to common risks; and dated updates on what has changed
 **4. Price and payment.** KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year. [VAT LINE] If we ever change the renewal price, we will tell you before your next
 renewal, in time for you to cancel before you are charged.
 
-**5. How long it lasts and renewal.** Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month. Your membership then renews automatically for another year or month on your chosen plan, and the renewal price is taken on the renewal
+**5. How long it lasts and renewal.**
+
+**Gift membership.** You cannot download or use the gift code until your 14-day refund window closes. You can request a full refund on the gift page during that time. This cancels the gift. The recipient gets 365 days from first use. The gift never renews automatically.
+
+**Family and Family Plus.** Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month. Your membership then renews automatically for another year or month on your chosen plan, and the renewal price is taken on the renewal
 date, unless you cancel before then. For example, if you pay yearly on 18 December 2026, your first renewal is on
 18 December 2027. If you pay on 8 January 2027, it is on 8 January 2028.
 
@@ -65,7 +69,11 @@ We email you about 30 days and again about 7 days before each yearly renewal, wi
 cancel at any time from your account page in one step. Your membership then runs to the end of the period you have paid for
 and is not renewed.
 
-**6. Cancelling and refunds.** You can cancel within 14 days without giving any reason. The 14 days end at the end of
+**6. Cancelling and refunds.**
+
+**Gift refunds.** Your refund window ends at the end of the 14th day after payment, UK time, or at the end of the next working day if that day is a weekend or UK bank holiday. A later refund does not end a gift membership that has already started. Your legal rights are unaffected.
+
+**Family and Family Plus.** You can cancel within 14 days without giving any reason. The 14 days end at the end of
 the 14th day after the day you pay, UK time, or at the end of the next working day if that day is a weekend or a bank
 holiday anywhere in the UK: if you pay on 3 December 2026, you can cancel until the end of 17 December; if you pay on
 11 December 2026, until the end of 29 December; if you pay on 18 December 2026, until the end of 5 January 2027. At
@@ -160,7 +168,7 @@ us and we cannot see them. [Confirm at build: while household sharing is served 
 
 We record whether and when you opt in to check-in reminders or the weekly scam radar. We rely on your consent for these optional emails. You can withdraw it in email settings or unsubscribe at any time.
 
-Our email provider tells us the message reference and when an email was delivered or bounced. We use these records to retry failed notices and work out your cancellation deadline if required information arrived late. We keep your email choices and delivery records until your account is deleted.
+Our email provider tells us the message reference and when an email was sent, delivered or bounced. We use these records to retry failed notices and work out your legal cancellation deadline and the last day of our refund promise. We keep your email choices and delivery records until your account is deleted.
 
 **Cookies.** One cookie keeps you signed in, for up to an hour. Two more last ten minutes while you sign in; one of them holds the email address you typed, so the code from the email works. These are needed for signing in, so we do not ask before setting them. If account deletion is unfinished, a receipt cookie lets you resume it for up to one hour. No advertising or tracking cookies.
 [TO CONFIRM AT BUILD: whether page visits are counted at launch, and if so say here that it is done without cookies and

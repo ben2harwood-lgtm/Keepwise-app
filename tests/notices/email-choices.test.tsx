@@ -1,0 +1,92 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import EmailsPage from "../../app/library/emails/page";
+import { POST } from "../../app/api/notices/choices/route";
+import { readUnsubscribe } from "../../lib/notices/tokens";
+
+const adult = "0b7e3c1a-9a4f-4c4e-8f6a-2d3e4f5a6b7c";
+const origin = "https://keepwise.example";
+const db = {
+  from: vi.fn().mockReturnThis(), select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(),
+  maybeSingle: vi.fn(), update: vi.fn().mockReturnThis(), is: vi.fn().mockReturnThis(),
+  rpc: vi.fn().mockResolvedValue({ error: null }),
+};
+vi.mock("../../lib/auth/session", () => ({ getAdultSession: async () =>
+  ({ status: "authenticated", user: { id: adult, email: "adult@example.test" } }) }));
+vi.mock("../../lib/db", () => ({ getDb: () => db }));
+
+function save(body: string) {
+  return POST(new Request(origin + "/api/notices/choices", {
+    method: "POST", headers: { origin }, body: new URLSearchParams(body),
+  }));
+}
+
+describe("weekly radar sign-up hold", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.stubEnv("APP_URL", origin);
+    vi.stubEnv("NOTICES_SENDER", "outbox");
+    vi.stubEnv("NOTICES_FROM", "mail@example.test");
+    vi.stubEnv("NOTICES_TOKEN_SECRET", "s".repeat(40));
+    db.maybeSingle.mockResolvedValue({ data: null, error: null });
+  });
+  afterEach(() => { vi.unstubAllEnvs(); });
+
+  it("offers only quarterly reminders when the sender is ready", async () => {
+    const html = renderToStaticMarkup(await EmailsPage({}));
+    expect(html).toContain('name="checkin"');
+    expect(html).not.toMatch(/radar|week/i);
+  });
+
+  it("does not promise radar when the sender is off", async () => {
+    vi.stubEnv("NOTICES_SENDER", "");
+    const html = renderToStaticMarkup(await EmailsPage({}));
+    expect(html).toContain("Quarterly check-in reminders");
+    expect(html).not.toMatch(/radar|week|type="checkbox"/i);
+  });
+
+  it("rejects an old form with radar ticked before writing any choice", async () => {
+    expect((await save("form=emails&checkin=on&radar=on")).status).toBe(400);
+    expect(db.rpc).not.toHaveBeenCalled();
+    expect(db.update).not.toHaveBeenCalled();
+  });
+
+  it("still lets members start and stop check-ins", async () => {
+    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=saved");
+    expect(db.rpc).toHaveBeenCalledWith("kwn_set_choices", { adult, checkin: true, radar: false, at: expect.any(String) });
+    expect((await save("form=emails")).headers.get("location")).toBe("/library/emails?result=saved");
+    expect(db.rpc).toHaveBeenCalledWith("kwn_unsubscribe", { adult, what: "checkin", at: expect.any(String) });
+  });
+
+  it("retains a signed way to withdraw an existing radar choice without offering sign-up", async () => {
+    db.maybeSingle.mockResolvedValue({ data: { radar_since: "2026-12-01" } });
+    const html = renderToStaticMarkup(await EmailsPage({}));
+    expect(html).not.toContain('name="radar"');
+    const query = html.match(/href="\/emails\/unsubscribe\?([^"]+)"/)?.[1];
+    const params = new URLSearchParams(query?.replace(/&amp;/g, "&"));
+    expect(readUnsubscribe(Object.fromEntries(params))).toEqual({ userId: adult, kind: "radar" });
+  });
+
+  it("never clears or re-grants an existing radar choice when starting check-ins", async () => {
+    db.maybeSingle.mockResolvedValue({ data: { radar_since: "2026-12-01" } });
+    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=saved");
+    expect(db.rpc).not.toHaveBeenCalled();
+    expect(db.update).toHaveBeenCalledWith({ checkin_since: expect.any(String), updated_at: expect.any(String) });
+    expect(db.eq).toHaveBeenLastCalledWith("user_id", adult);
+    expect(db.is).toHaveBeenCalledWith("checkin_since", null);
+  });
+
+  it("leaves both timestamps alone when check-ins are already on", async () => {
+    db.maybeSingle.mockResolvedValue({ data: { checkin_since: "2026-11-01", radar_since: "2026-12-01" } });
+    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=saved");
+    expect(db.rpc).not.toHaveBeenCalled();
+    expect(db.update).not.toHaveBeenCalled();
+  });
+
+  it("holds the save if existing consent cannot be read", async () => {
+    db.maybeSingle.mockResolvedValue({ error: { message: "unavailable" } });
+    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=held");
+    expect(db.rpc).not.toHaveBeenCalled();
+    expect(db.update).not.toHaveBeenCalled();
+  });
+});

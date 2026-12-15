@@ -1,10 +1,10 @@
 /** Display only. Library access still requires the verified window in lib/access.ts. */
 import { ownEndsAt, type AccessUser } from "../access";
 import { accessOpen, endDateWords, renewalOpen } from "../membership";
-import { expectedPence, gbpPence, plans } from "../pricing";
+import { gbpPence, plans } from "../pricing";
 import type { AccountPurchase } from "./account";
-import { ukDay, type MemberPayment, type MemberSubscription } from "./membership-account";
-import { cancelDeadlines, commercialRefundEnds } from "./subscription";
+import { paymentPeriod, ukDay, type MemberPayment, type MemberSubscription } from "./membership-account";
+import { cancelEnds, commercialRefundEnds } from "./subscription";
 
 const cancel = { value: "cancel", label: "Cancel renewal" } as const;
 const resume = { value: "resume", label: "Keep my membership" } as const;
@@ -51,10 +51,7 @@ export function refundDeadline(until: Date): string {
  * no subscription notice and follow the same commercial window as refundEligible. */
 export function refundMessage(payment: MemberPayment | string) {
   if (typeof payment !== "string" && payment.refunded) return null;
-  const until = typeof payment === "string" ? commercialRefundEnds(new Date(payment)) : cancelDeadlines({
-    paidAt: new Date(payment.paidAt), renewal: payment.renewal,
-    cancelInfoAt: payment.cancelInfoAt ? new Date(payment.cancelInfoAt) : null,
-  }).promised;
+  const until = typeof payment === "string" ? commercialRefundEnds(new Date(payment)) : cancelEnds(paymentPeriod(payment));
   const pending = typeof payment !== "string" && !payment.cancelInfoAt;
   return `Refund deadline: ${refundDeadline(until)}.${pending ? " This date applies if you never receive or save the cancellation information. Check your account again once you have it." : ""}`;
 }
@@ -101,8 +98,8 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   if (!sub.payments.length && !intent?.paid_at) return {
     kind: "waiting", source: "automatic", control: sub.status === "incomplete" ? null : control, message: waiting };
 
-  // The window, paid invoices and subscription updates can arrive in any order. Never use household dates here.
-  const periodEnd = [end, ...sub.payments.map(p => p.periodEnd)].reduce<string>((latest, value) =>
+  // The subscription window can advance before the invoice or status read. Gift cover never advances billing.
+  const periodEnd = [adult.viaGift ? null : end, ...sub.payments.map(p => p.periodEnd)].reduce<string>((latest, value) =>
     value && Date.parse(value) > Date.parse(latest) ? value : latest, sub.currentPeriodEnd);
   if (!accessOpen(periodEnd, now)) {
     const base = Date.parse(periodEnd) > 0 ? `${ended} Access ended on ${ukDay(periodEnd)}.` : ended;
@@ -126,8 +123,8 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   const date = ukDay(periodEnd);
   if (sub.cancelAtPeriodEnd) return { kind: "cancelling", source: "automatic", control: resume,
     message: `Your membership will not renew. It ends on ${date}.` };
-  const interval = plans[sub.plan].interval;
-  const amount = gbpPence(expectedPence(sub.plan));
+  const { interval, pence } = plans[sub.plan];
+  const amount = gbpPence(pence);
   return { kind: "active", source: "automatic", control: cancel, amount, date: periodEnd,
     message: `It renews on ${date} at ${amount} a ${interval} unless you cancel.` };
 }

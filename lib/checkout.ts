@@ -1,5 +1,5 @@
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./notices/schedule";
-import { gbpPence, isOfferedPlan, plans, type Plan } from "./pricing";
+import { gbpPence, isOfferedPlan, isPlan, offer, plans, type Plan } from "./pricing";
 import { DMCC_SUBSCRIPTIONS_START, firstRenewal, startOfUkDay, ukDate } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ownEndsAt, type AccessUser } from "./access";
@@ -13,7 +13,16 @@ export function isCheckoutTier(value: string): value is CheckoutTier {
 export function checkoutPath(tier: CheckoutTier, plan: Plan = "family-year") {
   return `/checkout/${tier}${plan === "family-year" ? "" : `?plan=${plan}`}`;
 }
-export function checkoutConfig(tier: CheckoutTier, plan: Plan = "family-year") {
+// A gift uses the same intent and verified payment path, but never the ordinary checkout page or POST.
+export type BillingTier = CheckoutTier | "gift";
+export function isBillingTier(value: string): value is BillingTier {
+  return value === "gift" || isCheckoutTier(value);
+}
+export function checkoutConfig(tier: BillingTier, plan: Plan = "family-year") {
+  if (tier === "gift") return {
+    tier, label: "Gift membership", price: gbpPence(offer.giftPence), amountPence: offer.giftPence,
+    note: "One payment for 365 days from redemption. No automatic renewal.", available: false,
+  };
   const { name, pence, interval } = plans[plan];
   const price = gbpPence(pence);
   const reminders = interval === "month" ? MONTHLY_REMINDERS : `We email you ${YEARLY_REMINDER_TIMING} each renewal.`;
@@ -29,20 +38,21 @@ export function checkoutConfig(tier: CheckoutTier, plan: Plan = "family-year") {
   };
 }
 export interface CheckoutIntent {
-  id: string; tier: CheckoutTier; plan?: Plan | null; amountPence: number; currency: "GBP";
+  id: string; tier: BillingTier; plan?: Plan | null; amountPence: number; currency: "GBP";
   priceId: string; sessionId: string | null; createdAt: string; providerContext?: string | null;
 }
 export interface CheckoutIo {
   adult(): Promise<AccessUser | null>;
-  createIntent(userId: string, tier: CheckoutTier, plan?: Plan): Promise<CheckoutIntent>;
+  createIntent(userId: string, tier: BillingTier, plan?: Plan): Promise<CheckoutIntent>;
   /** Trusted server adapter: idempotency key = intent.id; never accept browser metadata. */
-  createSession(intent: CheckoutIntent): Promise<{ id: string; url: string; intentId: string; tier: CheckoutTier; amountPence: number; currency: "GBP" }>;
+  createSession(intent: CheckoutIntent): Promise<{ id: string; url: string; intentId: string; tier: BillingTier; amountPence: number; currency: "GBP" }>;
   bindSession(intentId: string, sessionId: string): Promise<void>;
   /** Records the buyer's express request to start straight away, in the wording they were shown, against the checkout. */
   noteStartNow(intentId: string, wording: string): Promise<void>;
 }
 /** Redirect only after durable session binding. The native adapter verifies provider mode and terms. */
-export async function prepareCheckout(tier: CheckoutTier, io: CheckoutIo, startWording = startNowWording().version, now = new Date(), plan: Plan = "family-year"): Promise<string> {
+export async function prepareCheckout(tier: BillingTier, io: CheckoutIo, startWording = startNowWording().version, now = new Date(), plan: Plan = "family-year"): Promise<string> {
+  if (tier === "gift" && !SUBSCRIPTION_BILLING_READY) throw new Error("checkout_denied");
   // The tick must be in the wording in force now (startNowWording), and the checkout must close before the contract
   // rules change at the next boundary (checkoutOpenNow), so a buyer always pays under the words they were shown.
   if (!isOfferedPlan(plan)) throw new Error("checkout_denied");
@@ -70,7 +80,7 @@ export async function prepareCheckout(tier: CheckoutTier, io: CheckoutIo, startW
 
 /** Only pass an adult returned by verified server auth. No browser user id enters here. */
 export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
-  createSession: CheckoutIo["createSession"], priceId: string, terminalUnpaid?: (intent: CheckoutIntent) => Promise<string>, providerContext?: string): CheckoutIo {
+  createSession: CheckoutIo["createSession"], priceId: string, terminalUnpaid?: (intent: CheckoutIntent, replacement?: Plan) => Promise<string>, providerContext?: string): CheckoutIo {
   return {
     adult: async () => adult, createSession,
     async createIntent(userId, tier, plan: Plan = "family-year") {
@@ -83,7 +93,7 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
         const result = tier === "system"
           ? await db.rpc("kws_create_intent", { context_digest: providerContext ?? null, subject: identity.data.auth_subject,
             selected_plan: plan, provider_price: priceId, amount: plans[plan].pence })
-          : membershipAccessDays() !== null
+          : tier === "stay-current" && membershipAccessDays() !== null
           ? await db.rpc("kwa8d_create_renewal", { context_digest: providerContext ?? null, subject: identity.data.auth_subject,
             provider_price: priceId, amount: checkoutConfig(tier).amountPence })
           : await db.rpc(providerContext ? "kwa8b_create_intent" : "kw005_create_intent", { ...(providerContext ? { context_digest: providerContext } : {}), subject: identity.data.auth_subject, package: tier,
@@ -100,12 +110,14 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
         if (current && !retirable) return intent;
         if (!retirable) throw new Error("intent_recovery_required");
         let provider_session: string;
-        try { provider_session = await terminalUnpaid(intent); } catch (error) {
+        const changingPlan = tier === "system" && isPlan(intent.plan) && intent.plan !== plan;
+        if (changingPlan && (row.paid_at || row.payment_id)) throw new Error("intent_recovery_required");
+        try { provider_session = await terminalUnpaid(intent, changingPlan ? plan : undefined); } catch (error) {
           // Today's price, session not proven expired+unpaid (open or paid): reuse it unchanged.
           if (current && error instanceof Error && error.message === "intent_recovery_required") return intent;
           throw error;
         }
-        // Terminal verification is read-only and must confirm the existing exact binding.
+        // Only retire the exact binding verified by Stripe.
         if (provider_session !== intent.sessionId) throw new Error("intent_recovery_required");
         const retired = await db.rpc("kwa8b_retire_intent", { intent: intent.id, provider_session });
         if (retired.error) throw new Error("intent_recovery_required");

@@ -1,8 +1,7 @@
 # KeepWise Family and Family Plus subscriptions
 
 **Team 2, Tier 2. Live checkout stays closed pending the 8 January readiness review.**
-Ben approved the prices on 13 December 2026. Public wording is pending Ben’s approval.
-Each PR needs a separate Codex review. Live charging stays off until the launch checks below pass.
+Ben approved the prices on 13 December 2026. Public wording is pending Ben’s approval. Each PR needs a separate Codex review. Live charging requires all the launch checks below.
 
 | Plan | ID | First payment and renewal | Test price setting | Stripe lookup key |
 |---|---|---|---|---|
@@ -14,6 +13,17 @@ All three plans renew automatically unless cancelled. Access starts at payment. 
 365 UK days for either annual plan and one calendar month for monthly Family.
 Every payment, including each renewal, carries our 14-day full refund promise alongside statutory rights.
 The seller is the limited company named by `NEXT_PUBLIC_LEGAL_NAME`. The site cannot go live until the ICO registration is in the company's name.
+Ben agreed on 13 December to AI review of the new subscription rules until revenue and solicitor review after revenue.
+
+## Standalone gift membership (Ben, 13 December)
+
+A gift costs £99 once and never auto-renews. Use a one-time GBP Stripe price matching `offer.giftPence` in `lib/pricing.ts` for `STRIPE_PRICE_GIFT`. The founding coupon never applies. Apply `kws_gift.sql` after `kws_retention_followup.sql`. Both `/gift` and its POST stay closed while `SUBSCRIPTION_BILLING_READY` is false, including in test mode. Checkout remains on hold for the 8 January readiness review.
+
+The buyer acknowledges the lock before payment, and Stripe repeats it beside the payment button. For this one-off purchase the cancellation terms are shown before capture, so the server uses the on-time deadline from `cancelDeadlines({ paidAt, cancelInfoAt: paidAt }).promised`. It records the deadline once from verified capture. The window runs to the end of the 14th UK day after payment, extended to the next working day for weekends and UK bank holidays. Until then the database denies issue, replacement and redemption.
+
+A full refund request during the window cancels the unused gift before contacting Stripe. A pending request stays locked and can be retried with the same key after the deadline. Only a verified refund event marks the payment refunded. At the deadline, a gift with no refund or pending request becomes available for download on `/gift`. Only the code hash is stored. Replacement invalidates the previous code.
+
+Redemption starts 365 days of household access without creating or changing a subscription. **A later provider refund records the financial reversal but cannot revoke a redeemed gift or shorten the recipient’s year.** An unused code is cancelled on refund. Erasure detaches the buyer or recipient without reopening a spent code or ending another household’s gift.
 
 ## Pricing page and checkout
 
@@ -49,7 +59,7 @@ The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected t
    - **Notice (s266).** On the first day of the period, or as soon as practicable, a separate cooling-off notice is sent. It explains the right, the dates, how to cancel and what is refunded. Stripe's receipt or renewal email does not count as this notice.
 5. **Refunds paid within 14 days** of the request.
 
-**Access starts at payment** (Ben, 11 Dec 2026, replacing the 6 Dec 18 Jan 2027 start). Nobody pays now for access later, so every 14-day refund window runs while access is open. Checkout shows the whole bargain beside the buy button (`keyInfo`): today's total, start today, first renewal date, amount and frequency, reminders, how to cancel, refunds (our promise for every payment, on top of statutory rights; no statutory renewal right is claimed for contracts made before 1 Jan 2027), and who the household is. Below it, an unticked, required box records the buyer's express request to start straight away (`startNowWording`, stored in `kws_start_requests`). The 14 days to cancel any payment end at the end of the 14th UK day after the day of payment (`commercialRefundEnds`); the first paid period uses `firstRenewal` in `lib/billing/subscription.ts`.
+**Subscription access starts at payment** (Ben, 11 Dec 2026, replacing the 6 Dec 18 Jan 2027 start). The standalone gift follows the lock rule above. Checkout shows the whole bargain beside the buy button (`keyInfo`): today's total, start today, first renewal date, amount and frequency, reminders, how to cancel, refunds (our promise for every payment, on top of statutory rights; no statutory renewal right is claimed for contracts made before 1 Jan 2027), and who the household is. Below it, an unticked, required box records the buyer's express request to start straight away (`startNowWording`, stored in `kws_start_requests`). The 14 days to cancel any payment end at the end of the 14th UK day after the day of payment (`commercialRefundEnds`); the first paid period uses `firstRenewal` in `lib/billing/subscription.ts`.
 
 ## Stripe Billing
 
@@ -60,12 +70,15 @@ prints the three price ID settings. It does not enable checkout.
 Checkout uses one recurring GBP price in subscription mode. The plan in `lib/pricing.ts` determines the
 price and interval. Before redirect, check the stored intent, price ID, amount, interval and line item.
 No discount, tax or shipping adjustment is allowed. Checkout completion verifies the subscription and
-captured first invoice and binds them to that intent. It makes no changes to Stripe’s billing schedule.
+captured first invoice. If the first annual renewal differs from the promised period, checkout aligns
+Stripe’s schedule with `firstRenewal` without proration and verifies the result before binding the subscription.
+A change of plan requires verified expiry of the previous unpaid session before a new checkout can open.
 
 Apply `kws_family_plans.sql` last in the order in HOSTED_SETUP_NOTES.md. It adds the plan to
 `billing_intents` and derives `entitlement_tier` (`family` or `plus`) on both the intent and subscription.
 A subscription must match its intent’s plan. Only a verified paid window with the required confirmation
 opens access. A pending intent alone grants nothing. Historical amounts and one-off receipts remain intact.
+Install the new `kws_bind_subscription` overload from `kws_family_plans.sql` before deploying the webhook.
 
 - **Access.**
   - Access comes from our own records, not from the browser.
@@ -167,6 +180,9 @@ The runner writes private JSON under `.local-stack/hosted-rehearsal/` and prints
 
 ### Before `SUBSCRIPTION_BILLING_READY` can be switched on (live sales)
 
+- [ ] Before applying `kws_family_plans.sql`, confirm there are no `founding` subscriptions or founding checkout intents, paid or unpaid. This includes bound checkouts awaiting their first `invoice.paid`. Intents have no plan column yet, so any £79 `system` intent also stops the migration, even without a subscription.
+- [ ] Before applying `kws_family_plans.sql`, delete any paid `standard-month` or `standard-year` sandbox subscriptions and their linked intents. Recreate test data on the new plans if needed before launch. The migration stops and reports counts for `billing_subscriptions` and `billing_intents` if either still shows a payment.
+
 Code (Team 2):
 - [x] Subscription records, verified webhooks and the invoice-bound refund adapter (PR 8)
 - [x] Full-price subscription checkout for Family and Family Plus
@@ -197,8 +213,9 @@ Live-charging holds (Astra, PRs 78 and 79). Ticks show what is built. Hosted pro
 - [x] "End now" for a `past_due` membership cancels immediately and voids every open invoice for that subscription. The account confirms nothing more will be taken only once Stripe shows none open. An interrupted void can be finished from the account. "Cancel renewal" still stops future renewals only, as the unpaid-renewal notice explains.
 - [x] G2 cooling-off email matches the account controls in tests with mocked Stripe. “End now” clears the unpaid renewal and automatically refunds a payment taken during cancellation. “Cancel renewal” alone leaves it due. Paid renewals use “Refund this payment”. AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
 - [x] A full refund in the Stripe dashboard also ends the subscription (`endRefundedSubscription`). In either webhook order, `refundPaymentsAfterRefund` compares capture times with the first full refund time (PR 85). It leaves earlier payments alone and refunds payments captured at or after that time. A partial refund on one of those payments still needs manual review (503).
-- [x] The account records a durable email acknowledgement for cancellation, End now and refund before redirecting (PR 99, CCR 2013 reg 32(4), DMCC Act s261). The notices job sends the end date and explains what happens to payments.
+- [x] G6 tests cover recording cancellation before Stripe, independent acknowledgement retries, refund recovery and deadline alerts to Ben. See the [email and postal procedure](../notices/NOTICES.md#cancellations). Hosted rehearsal remains open. AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
 - [x] The notices job schedules both yearly reminders about 30 and 7 days before renewal, with the date, price and cancellation instructions (PR 104).
+- [x] G3 local tests cover the original order across midnight, renewal liability, delayed capture, dispatch and delivery, separate statutory and promised dates, and the leap-year correction cutoff. AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
 - [x] After the correction window closes, purchase confirmations and renewal notices give fixed cancellation deadlines and omit the later-arrival extension (PR 109).
 - [ ] Rehearse December 2026 and January 2027 contracts on hosted Stripe test clocks with approved test inboxes. Verify checkout, purchase confirmation, both reminders on the schedule above, the post-renewal notice, a failed collection, one-step cancellation, End now and refund. Confirm delivery of each acknowledgement and check delivery failure and retry against the [notices runbook](../notices/NOTICES.md).
 - [ ] Sender setup: the Resend domain, signed delivery webhook and sender address (Team 12), so delivery (not acceptance) opens access and starts the cancellation clock.

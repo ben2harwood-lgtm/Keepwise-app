@@ -32,6 +32,7 @@ function database(fail?: string) {
     billing_intents: [intent],
     billing_subscriptions: [sub],
     billing_payments: [first, renewal, refunded],
+    get kwn_payment_dates() { return this.billing_payments; },
   };
   const from = vi.fn((table: string) => ({
     select: (columns: string) => ({

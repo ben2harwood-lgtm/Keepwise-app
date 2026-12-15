@@ -59,7 +59,9 @@ function accountFixture(start: string) {
   } }) });
   const seen = new Map<string, string>();
   const rpc = vi.fn(async (name: string, { e, digest }: { e: SubscriptionEvent; digest: string }) => {
-    if (name === "kwn_record_ack") return { data: [], error: null }; // The acknowledgement is recorded, nothing is sent.
+    if (name === "kwn_request_cancellation") return { data: [{ key: "ack", notified_at: new Date().toISOString() }], error: null };
+    if (name === "kwn_complete_cancellation" || name === "kwn_resume") return { data: true, error: null };
+    if (name === "kwn_claim_renewal" || name === "kwn_release_renewal") return { data: true, error: null };
     if (name !== "kws_apply_event") throw Error("unexpected RPC");
     if (seen.has(e.id)) return { error: seen.get(e.id) !== digest };
     seen.set(e.id, digest);
@@ -91,6 +93,7 @@ type Fixture = {
   refund?: Record<string, unknown>;
   finalRefund?: Record<string, unknown>;
   paidAt?: string;
+  adjustedRenewal?: boolean;
   wrongPeriod?: boolean;
   wrongMarker?: boolean;
   leakedIdentity?: boolean;
@@ -145,9 +148,9 @@ function clockFixture(account: ReturnType<typeof accountFixture>, options: Fixtu
   const next = Date.parse("2028-12-31T23:59:00Z") / 1000;
   const price = offer.systemPence;
   const renewal = { object: "invoice", id: "in_Next", livemode: false, currency: "gbp", billing_reason: "subscription_cycle",
-    status: "draft", amount_due: price, amount_paid: price, amount_remaining: 0,
+    status: "draft", created: due, amount_due: price, amount_paid: price, amount_remaining: 0,
     parent: { type: "subscription_details", subscription_details: { subscription } },
-    lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details" }, period: { end: next } }] },
+    lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details" }, period: { start: due, end: next } }] },
     payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_Next", status: "paid",
       amount_paid: price, currency: "gbp", payment: { type: "payment_intent", payment_intent: "pi_Next" } }] } };
   async function deliver(id: string, type: string, created = clock.frozen_time) {
@@ -220,6 +223,10 @@ function clockFixture(account: ReturnType<typeof accountFixture>, options: Fixtu
 function setup(options: Fixture = {}) {
   const account = accountFixture(options.cohort ? starts[options.cohort] : options.paidAt ?? "2026-12-18T12:00:00Z");
   const { post, sub, provider, row, payments, rpc } = account;
+  if (options.adjustedRenewal) {
+    sub.status = "trialing";
+    Object.assign(provider, { status: sub.status, trial_end: provider.items.data[0].current_period_end });
+  }
   const clock = options.cohort ? clockFixture(account, options) : null;
   const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Europe/London" });
   const open = () => paid && !erased && !refunded && hasLibraryAccess({ ...account.user, accessStartsAt: sub.access_starts,
@@ -381,6 +388,29 @@ function setup(options: Fixture = {}) {
     }
     const refund = { id: "re_Fixture", object: "refund", status: "succeeded", amount, currency: "gbp",
       charge: "ch_Fixture", payment_intent: payment };
+    // The account reconciles Stripe captures before completing the request. This case has only the refunded invoice.
+    if (refunded && url.pathname === "/v1/invoices" && url.searchParams.get("subscription") === subscription &&
+        url.searchParams.get("status") === "paid" && url.searchParams.get("expand[]") === "data.payments") {
+      return Response.json({ object: "list", has_more: false, data: [{
+        object: "invoice", id: invoice, livemode: false, status: "paid", amount_paid: amount,
+        parent: { type: "subscription_details", subscription_details: { subscription } },
+        payments: { object: "list", has_more: false, data: [
+          { status: "paid", payment: { type: "payment_intent", payment_intent: payment } },
+        ] },
+      }] });
+    }
+    if (refunded && url.pathname === "/v1/payment_intents/" + payment && !url.search) {
+      return Response.json({ object: "payment_intent", id: payment, livemode: false, latest_charge: refund.charge });
+    }
+    if (refunded && url.pathname === "/v1/charges/" + refund.charge && url.searchParams.get("expand[]") === "balance_transaction") {
+      return Response.json({ object: "charge", id: refund.charge, livemode: false, payment_intent: payment, amount, currency: "gbp",
+        status: "succeeded", paid: true, captured: true, amount_captured: amount, refunded, amount_refunded: amount,
+        balance_transaction: { object: "balance_transaction", source: refund.charge, type: "charge", amount, currency: "gbp",
+          created: Date.parse(row.paid_at) / 1000 } });
+    }
+    if (refunded && url.pathname === "/v1/refunds" && url.searchParams.get("charge") === refund.charge) {
+      return Response.json({ object: "list", has_more: false, data: [{ ...refund, created: Date.now() / 1000 }] });
+    }
     // Only the real membership route may write to Stripe.
     if (url.pathname === "/v1/refunds" && optionsInit?.method === "POST") {
       if (provider.cancellation_details.comment !== "kws-refund:" + payment ||
@@ -409,7 +439,7 @@ function setup(options: Fixture = {}) {
   vi.stubEnv("REHEARSAL_STRIPE_TEST_KEY", "sk_test_Fixture");
   vi.stubEnv("REHEARSAL_ACCESS_SIGN_IN", "");
   const log = vi.spyOn(console, "log").mockImplementation(() => {});
-  return { page, fetcher, log, formInputs, submit, post, get, provider, clock, payments, rpc };
+  return { page, fetcher, log, formInputs, submit, post, get, provider, sub, clock, payments, rpc };
 }
 
 let evidence: string | undefined;
@@ -434,6 +464,28 @@ async function runRehearsal(...args: string[]) {
 }
 
 describe("hosted runner payment evidence", () => {
+  it("accepts a paid annual subscription marked trialing after first renewal reconciliation", async () => {
+    const { log } = setup({ adjustedRenewal: true });
+    await runRehearsal();
+    expect(log).toHaveBeenCalledWith("Summary: 5 pass, 0 fail, 0 skip");
+  });
+
+  it.each(["canceled", "incomplete"])("rejects a %s Stripe subscription before refund", async status => {
+    const { provider, log, post } = setup();
+    provider.status = status;
+    await runRehearsal();
+    expect(log).toHaveBeenCalledWith("FAIL paid home - Stripe membership is not running");
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  it.each(["canceled", "incomplete"])("rejects a %s ledger subscription before refund", async status => {
+    const { sub, log, post } = setup();
+    sub.status = status;
+    await runRehearsal();
+    expect(log).toHaveBeenCalledWith("FAIL paid home - billing_payments and subscription did not settle");
+    expect(post).not.toHaveBeenCalled();
+  });
+
   it.each([false, true])("proves paid and refunded outcomes with the embedded Stripe form %s", async embeddedPayment => {
     const { page, fetcher, log, formInputs, submit } = setup({ embeddedPayment,
       paidAt: embeddedPayment ? starts.january : "2026-12-18T12:00:00Z" });
@@ -556,12 +608,21 @@ describe("hosted runner payment evidence", () => {
   it("checks the same refund again when Stripe's original acknowledgement is pending", async () => {
     const { fetcher, log } = setup({ refund: { status: "pending" } });
     await runRehearsal();
-    expect(fetcher.mock.calls.filter(([target]) => target.includes("/v1/payment_intents/" + payment))).toHaveLength(2);
+    const reads = fetcher.mock.calls.filter(([target]) => target.includes("/v1/payment_intents/" + payment));
+    expect(reads.map(([target]) => new URL(target).searchParams.get("expand[]"))).toEqual([
+      null, "latest_charge.refunds", "latest_charge.refunds",
+    ]);
     expect(log).toHaveBeenCalledWith("Summary: 5 pass, 0 fail, 0 skip");
   });
 });
 
 describe("hosted subscription test clocks", () => {
+  it("accepts a trialing annual subscription before scheduled cancellation", async () => {
+    const { log } = setup({ cohort: "midnight", adjustedRenewal: true });
+    await runRehearsal("--clock=midnight");
+    expect(log).toHaveBeenCalledWith("Summary: 2 pass, 0 fail, 0 skip");
+  });
+
   it("expires a December checkout at UK midnight and reopens with January wording", () => {
     const midnight = new Date(starts.midnight);
     const before = new Date(midnight.getTime() - 1000);

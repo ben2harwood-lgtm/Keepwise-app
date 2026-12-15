@@ -62,6 +62,7 @@ describe("legal notices by release", () => {
     fixture();
     verified.value = false;
     vi.stubEnv("KEEPWISE_RELEASE", release);
+    vi.stubEnv("PLUS_ON_SALE", "1");
     vi.stubEnv("SUPPORT_EMAIL", "  notices@fixture.example  ");
     vi.stubEnv("NEXT_PUBLIC_HOSTING_PROVIDER", "Fixture Hosting");
     vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Fixture Data");
@@ -79,9 +80,8 @@ describe("legal notices by release", () => {
       expect(privacy).toContain("Clear my answers from this device");
       expect(privacy).toContain("callback card");
     } else {
-      const { gbpPence, expectedPence } = await import("../lib/pricing");
-      expect(terms).toContain(gbpPence(expectedPence("family-year")));
-      expect(terms).toContain(gbpPence(expectedPence("family-month")));
+      const { planPrices } = await import("../lib/offer");
+      expect(terms).toContain(planPrices());
       expect(terms).toContain('id="cancellation-form"');
       expect(privacy).toContain("Your purchase and membership");
     }
@@ -262,8 +262,22 @@ describe("launch legal settings and copy", () => {
     }
   });
 
-  it("renders the drafted sections with fixture settings and price substituted", async () => {
+  it("keeps pending gift terms off the public page while checkout is closed", async () => {
     fixture();
+    const Terms = (await import("../app/terms/page")).default;
+    const html = text(renderToStaticMarkup(await Terms()));
+    expect(html).not.toContain("Gift membership.");
+    expect(html).not.toContain("Gift refunds.");
+  });
+
+  it("renders the drafted sections with fixture settings and price substituted", async ({ onTestFinished }) => {
+    fixture();
+    // Render the entire draft, including both gated gift paragraphs.
+    vi.doMock("../lib/checkout", async () => ({
+      ...await vi.importActual<typeof import("../lib/checkout")>("../lib/checkout"),
+      SUBSCRIPTION_BILLING_READY: true,
+    }));
+    onTestFinished(() => vi.doUnmock("../lib/checkout"));
     vi.stubEnv("PLUS_ON_SALE", "1");
     vi.stubEnv("KEEPWISE_STUDY", "1"); // The full draft includes the study-only family course.
     vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Fixture Data");
