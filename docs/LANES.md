@@ -61,6 +61,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `astra/kw-radar` | Team 12 Notices and email | Codex | 1 | Hide weekly radar sign-up until an editor, the next issue and cover are confirmed. Separate notices review required. |
 | `astra/kw-rel-list` | Build thread / Gate and release | Astra | 1 | Match the R0 release card to the free routes and check the list for drift |
 | `astra/kw-doorways` | Team 7 Style / Team 6 Free tools | Codex | 1 | Link directly to tablet, Windows and lost phone guides from home and signpost phone recovery before the scam steps |
 | `astra/kw-closed-links` | Team 8 Content | Astra | 1 | Remove prompts to read closed playbooks in platform guides and verify all ten destinations stay closed |
