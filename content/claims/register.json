@@ -1035,7 +1035,9 @@
       "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
       "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
@@ -1047,7 +1049,9 @@
       "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
       "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
@@ -1059,7 +1063,9 @@
       "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
       "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
@@ -1071,7 +1077,9 @@
       "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
       "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
@@ -1083,7 +1091,9 @@
       "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
       "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     },
     {
@@ -1095,7 +1105,9 @@
       "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
       "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-15",
       "withdrawWhen": "Plan name, access, price, billing interval or renewal terms change."
     }
   ]
