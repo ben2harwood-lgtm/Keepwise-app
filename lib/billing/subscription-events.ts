@@ -286,7 +286,7 @@ export async function refundPaymentsSince(subscription: string, notifiedAt: Date
   scope: "all" | "new-renewals" = "all"): Promise<boolean> {
   const since = timestamp(Math.floor(notifiedAt.getTime() / 1000));
   const { charges } = await subscriptionCharges(providerId(subscription, "sub"), config, fetcher,
-    scope === "new-renewals" ? notifiedAt.toISOString() : undefined);
+    scope === "new-renewals" ? since : undefined);
   return refundChargesSince(charges, since, config, fetcher);
 }
 

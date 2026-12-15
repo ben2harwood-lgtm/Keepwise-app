@@ -558,6 +558,7 @@ describe("scheduled cancellation recovery", () => {
     if (mailDown) vi.mocked(senderFromEnv).mockReturnValue(null);
     if (action === "cancel" && !capture.outstanding) f.subRow.current_period_end = new Date(now + 1000).toISOString();
     f.failures.add("GET /v1/subscriptions/sub_mine");
+    const notifiedAt = new Date().toISOString();
     const response = await post(invoice ? "action=refund&invoice=in_first" : `action=${action}`);
     expect(response.headers.get("location")).toBe("/account?result=held");
     expect(f.rpc.mock.calls.map(([name]) => name)).toEqual(action === "cancel"
@@ -579,7 +580,7 @@ describe("scheduled cancellation recovery", () => {
     const send = vi.fn().mockResolvedValue({ id: "alert" });
     if (!mailDown) vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
     const row = { ...work, key: "ack1", channel: "account", action, invoice_id: invoice,
-      notified_at: new Date(now).toISOString(), ack_state: mailDown ? "queued" : "delivered" };
+      notified_at: notifiedAt, ack_state: mailDown ? "queued" : "delivered" };
     f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ? [row] : name === "kwn_due_acks" ? [] : true }));
     return { ...f, send };
   }
@@ -607,6 +608,14 @@ describe("scheduled cancellation recovery", () => {
   });
   it("flags a renewal starting exactly at notification without refunding it automatically", async () => {
     const f = await queuedDuringOutage("cancel", { at: now / 1000 + 1 });
+    f.invoices[0].lines.data[0].period.start = now / 1000;
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 0, needsSupport: 1 });
+    expect(f.calls.some(c => c.path === "/v1/refunds")).toBe(false);
+  });
+  it("flags a renewal created in the same second as a cancellation notified 500ms into that second", async () => {
+    vi.setSystemTime(now + 500);
+    const f = await queuedDuringOutage("cancel", { at: now / 1000 + 1 });
+    f.invoices[0].created = now / 1000;
     f.invoices[0].lines.data[0].period.start = now / 1000;
     expect(await (await scheduled()).json()).toMatchObject({ recovered: 0, needsSupport: 1 });
     expect(f.calls.some(c => c.path === "/v1/refunds")).toBe(false);
