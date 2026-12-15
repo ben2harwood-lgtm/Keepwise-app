@@ -15,7 +15,11 @@ What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, rout
 | Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, at most once in about six months (175 days) | No, while the membership renews | DMCC Act 2024 s259 (at least every six months) |
 | Renewal cooling-off notice | Anyone whose membership has just renewed, from the renewal date (paid yet or not) until the notice is sent; never once the renewal is refunded or the membership has ended | No | DMCC Act 2024 s266 for yearly contracts made from 1 Jan 2027 (a separate notice on the first day of the cooling-off period); our own promise for earlier contracts and monthly renewals, and the email says so |
 | Family check-in reminder | Members who ticked it, once a quarter | Yes: `/library/emails` or the link in each email (RFC 8058 one-click) | Opt-in |
-| Weekly scam radar | Members who ticked it, once a week, only when that week's issue exists | Yes, as above | Opt-in |
+| Weekly scam radar | Sign-up closed. Existing choices are retained. The job requires a valid issue for the current UK week. | Yes, as above | Opt-in |
+
+Keep radar off the choices form and reject radar submissions until Team 12 confirms a named editor,
+cover and a valid issue for the next UK week. The first eligible week starts after sign-up.
+Adding an issue to `RADAR_ISSUES` alone does not reopen sign-up.
 
 Rules: no marketing; no household content in any email (the plan stays on the family's device); no tracking
 pixels or tracked links; statutory facts (date, price, how often, how to cancel) come first and stand out.
@@ -168,7 +172,7 @@ late sends still missed the first-day deadline.
 7. Team 2 updates the privacy notice: the opt-in emails, Resend as the email sender, and that we keep a record of
    which notices were sent (deleted with the account).
 
-Until step 3, `/library/emails` says the optional emails are coming soon and the job answers `sender_off`.
+Until step 3, `/library/emails` shows quarterly reminders as unavailable and the job answers `sender_off`.
 
 For development, `NOTICES_SENDER=outbox` writes each email as a JSON file in `.local-stack/notices-outbox`
 (never in production).
