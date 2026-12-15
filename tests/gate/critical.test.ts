@@ -1,6 +1,10 @@
 import { resolve } from "node:path";
-import { expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { expect, it, vi } from "vitest";
+import { claims } from "../../content/claims/register.json";
 import { checkCritical } from "../../scripts/gate/critical.mjs";
+import { memberServerEnv } from "../../scripts/gate/member.mjs";
+import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 import { sitemapPaths } from "../../app/sitemap";
 import { releaseWalk } from "../../scripts/gate/release";
 
@@ -31,6 +35,23 @@ it("rejects missing, empty and unsuccessful critical runs", () => {
 
 const manifest = Object.fromEntries(sitemapPaths(true).map(route => [route, {}]));
 const flags = { KEEPWISE_RELEASE: "r0", KEEPWISE_PREVIEW: "", KEEPWISE_STUDY: "", LAUNCH_ALL: "" };
+
+it("keeps the signed-out R1 privacy notice free of the member stack's seller settings", async ({ onTestFinished }) => {
+  onTestFinished(() => { vi.unstubAllEnvs(); vi.resetModules(); });
+  const keys = { SUPABASE_ANON_KEY: "anon", SUPABASE_SERVICE_ROLE_KEY: "service" };
+  const env = memberServerEnv({
+    ...keys, BILLING_MODE: "off", LOCAL_BILLING: "1", NEXT_PUBLIC_SUPPORT_EMAIL: "help@example.test",
+  }, "https://127.0.0.1:3102", "fixture.pem");
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  vi.stubEnv("SUPPORT_EMAIL", undefined);
+  vi.stubEnv("NEXT_PUBLIC_SUPPORT_EMAIL", undefined);
+  for (const [name, value] of Object.entries(env)) vi.stubEnv(name, String(value));
+  vi.resetModules();
+  const { default: Privacy } = await import("../../app/privacy/page");
+  const copy = renderToStaticMarkup(await Privacy()).replace(/<[^>]+>/g, " ");
+  expect(checkRenderedClaims("/privacy", copy, claims)).toEqual([]);
+  expect(env).toEqual({ ...keys, BILLING_MODE: "off", SUPABASE_URL: "https://127.0.0.1:3102", NODE_EXTRA_CA_CERTS: "fixture.pem" });
+});
 
 it.each(["r0", "r1"])("walks the %s sitemap and checks the right exclusions", release => {
   const { open, closed } = releaseWalk(release, { ...flags, KEEPWISE_RELEASE: release }, manifest);
