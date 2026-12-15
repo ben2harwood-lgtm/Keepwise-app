@@ -61,6 +61,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `astra/kw-correction` | Team 10 Trust and sources | Codex | 2 | Withdraw the correction deadline pending a timed drill and report source check coverage and failures |
 | `claude/whatsapp-age-split` | Team 8 Content | Astra | 1 | Split UK WhatsApp advice for ages 11–12 and 13 and over on the app page and in the settings guide |
 | `claude/course-learning-review-all` | Team 8 Content | Astra | 2 | Sessions 1–9 across all ages. Decide first, choose a saved contact and try a different case a week later. Requires separate review and Ben’s wording sign-off. |
 | `claude/live-charging-holds` | Team 2 Money, account and legal | Astra | 2 | Reconcile live-charging holds and check membership redirects and checkout start requests |
