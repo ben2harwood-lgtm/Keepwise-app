@@ -61,6 +61,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `astra/kw-release-auth` | Team 1 Gate and release | Codex | 1 | Reject superseded release orders and require independent review evidence for sensitive wording |
 | `astra/kw-correction` | Team 10 Trust and sources | Codex | 2 | Withdraw the correction deadline pending a timed drill and report source check coverage and failures |
 | `astra/kw-copy-first` | Teams 6, 8 and 11 | Codex | 2 | Follow-up to #107. Put the image warning before copying advice across web, scripts and cards. Check Academy scoring, print and offline wording. Exact copy and independent safeguarding review pending. |
 | `astra/kw-radar` | Team 12 Notices and email | Codex | 1 | Hide weekly radar sign-up until an editor, the next issue and cover are confirmed. Separate notices review required. |
