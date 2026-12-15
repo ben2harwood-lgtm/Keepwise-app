@@ -365,9 +365,12 @@ export async function completeSubscriptionCheckout(event: Record<string, unknown
     const bound = await boundSubscription(db, subscriptionId);
     accessStarts = new Date(bound.access_starts);
   }
+  // The verified subscription is created for the order. Its timestamp survives a delayed
+  // capture, an async success notification and a retry after the first renewal has moved.
+  const contractMade = timestamp(sub.created);
   const firstRenewal = foundingFirstRenewal(accessStarts);
   const bind = await db.rpc("kws_bind_subscription", { intent: intent.id, provider_subscription: subscriptionId, plan: "founding",
-    access_starts: accessStarts.toISOString(), period_end: firstRenewal.toISOString(), observed_at: timestamp(event.created) });
+    contract_made: contractMade, access_starts: accessStarts.toISOString(), period_end: firstRenewal.toISOString(), observed_at: timestamp(event.created) });
   if (bind.error) throw new Error("subscription_binding");
   const renewalSeconds = Math.floor(firstRenewal.getTime() / 1000);
   if (sub.trial_end === renewalSeconds) return;

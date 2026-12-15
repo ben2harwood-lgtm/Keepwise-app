@@ -380,6 +380,19 @@ describe("KW-S2 account membership actions", () => {
     expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
     expect(f.calls.filter((c) => c.method !== "GET")).toHaveLength(0);
   });
+  it("maps delayed collection and earlier notice evidence from the ledger to the account and refund action", async () => {
+    const f = fixture({ renewal: true, paidAt: "2028-01-25T12:00:00Z" });
+    Object.assign(f.payRow, { contract_made: "2027-01-05T12:00:00Z", renewed_at: "2028-01-05T12:00:00Z",
+      dispatched_at: "2028-01-05T12:01:00Z", cancel_info_at: "2028-01-06T12:01:00Z", period_end: "2029-01-05T12:00:00Z" });
+    vi.setSystemTime(new Date("2028-02-08T23:59:59Z"));
+    const html = renderToStaticMarkup(await AccountPage({}));
+    expect(html).toContain("the end of 19 January 2028 (UK time)");
+    expect(html).toContain("the end of 8 February 2028 (UK time)");
+    expect(html).toContain(">Refund this payment</button>");
+    vi.setSystemTime(new Date("2028-02-09T00:00:00Z"));
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
+    expect(f.calls.filter(c => c.method !== "GET")).toHaveLength(0);
+  });
   it("a renewal can be refunded to the end of the 14th UK day after it, even after 14 x 24 hours", () => {
     const payment = { invoice: "in_r", paymentId: "pi_r", amountPence: 9900, renewal: true, paidAt: "2028-01-18T22:30:00Z",
       periodEnd: "2029-01-18T00:00:00Z", refunded: false, cancelInfoAt: "2028-01-18T22:31:00Z" };
