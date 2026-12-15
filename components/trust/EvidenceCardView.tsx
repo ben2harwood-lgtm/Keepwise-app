@@ -66,7 +66,9 @@ export function EvidenceCardView({ card }: { card: EvidenceCard }) {
       <section className={styles.section} aria-labelledby="used-title">
         <h2 id="used-title" className={styles.h2}>Where KeepWise gives this advice</h2>
         <ul className={styles.prose}>
-          {card.usedIn.map((href) => <li key={href}>{servedPath(href) ? <Link href={href}>{pageName(href)}</Link> : pageName(href)}</li>)}
+          {card.usedIn.filter((href) => servedPath(href)).map((href) => (
+            <li key={href}><Link href={href}>{pageName(href)}</Link></li>
+          ))}
         </ul>
         <p className={styles.note}>
           Sources last checked <time dateTime={card.checkedOn}>{checkedLabel(card.checkedOn)}</time>. This card explains the

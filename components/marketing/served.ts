@@ -21,7 +21,7 @@ function displayItem<T extends Availability>(item: T, currentOnly: boolean): Dis
   }
 
   // Preview may include a mock-up without a page. Public lists require a served destination.
-  const destination = servedPath(item.href ?? item.memberPath);
+  const destination = servedPath(item.access === "member" ? item.href ?? item.memberPath : item.href);
   if (!destination && labels) return;
   const status = item.access === "member" ? "member" : "now";
   return { item, status: labels ? status : undefined, href: item.href && destination };
