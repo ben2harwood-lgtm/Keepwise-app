@@ -25,7 +25,7 @@ Someone obtains (or claims to have) a nude or intimate image and threatens to sh
 ## If it is already happening
 Stay calm. This is not your child's fault, and paying tends to invite more demands. Sextortion can leave a young person feeling trapped, ashamed or in crisis — keep them company and take any talk of self-harm seriously.
 1. **Stop all contact.** Don't pay.
-2. **Don't delete anything** — it's evidence. Deactivate rather than delete accounts. Screenshot the threats.
+2. **Do not save, screenshot, copy, download or forward the image itself.** Write down the words of any threat. Deactivate rather than delete accounts.
 3. **Tell a trusted adult.**
 4. **Report to CEOP:** ceop.police.uk/Safety-Centre · call **101**, or **999** if your child is at immediate risk.
 5. **To get an image removed (under-18):** Report Remove (Childline + IWF) — **childline.org.uk/remove**.
@@ -57,7 +57,7 @@ AI tools that take an ordinary photo of a child and generate a fake nude or sexu
 ## Reduce the exposure
 
 - Keep social profiles private and limit who can see and download your child's photos — review settings together (see /library/platforms; menus move, so check the platform's own official settings page)
-- Agree early they can show you anything without losing the device — silence usually comes from fear of confiscation
+- Agree early they can tell you anything without losing the device — silence usually comes from fear of confiscation
 - Talk through what to do if a faked image of them or a friend appears, before it happens (see /library/conversations)
 - Reinforce that a faked image is never the child's fault and is the other person's wrongdoing
 
@@ -65,7 +65,7 @@ AI tools that take an ordinary photo of a child and generate a fake nude or sexu
 
 Stay calm. This is the other person's crime, not your child's fault.
 
-1. Don't pay anyone, and don't delete anything — keep it as evidence (deactivate rather than delete accounts).
+1. Don't pay anyone. Do not save, screenshot, copy, download or forward the image itself. Note usernames and links instead. Deactivate rather than delete accounts.
 2. Report the image to **Report Remove** (Childline + Internet Watch Foundation), which helps under-18s get a nude image — including fake/AI-generated "nudify" ones — removed or pre-emptively blocked: **childline.org.uk/remove**. You can also use **Take It Down** (NCMEC): takeitdown.ncmec.org
 3. Report it to the platform where it appeared.
 4. If someone is threatening to share an image, or an adult is involved, report to **CEOP**: ceop.police.uk/Safety-Centre · call **101**, or **999** if your child is at immediate risk.
@@ -203,7 +203,7 @@ Bullying through phones, games and social media — nasty group chats, exclusion
 - Unexplained anger or tears
 
 ## Reduce the exposure
-- Agree early that they can show you anything **without losing the device** — fear of confiscation is the single biggest reason teens stay silent (the most evidence-aligned move).
+- Agree early that they can tell you anything **without losing the device** — fear of confiscation is the single biggest reason teens stay silent (the most evidence-aligned move).
 - Set up blocking and reporting on each app *together*. Menus move — check your app's current path against the official help pages. See `/library/platforms`.
 - Model not retaliating, and keep group-chat drama in perspective. See `/library/conversations/bullying-group-chat`.
 - Know the school's anti-bullying policy before you need it.
@@ -211,7 +211,7 @@ Bullying through phones, games and social media — nasty group chats, exclusion
 *UK picture: 39% of 8–17s have experienced bullying; of those, 84% experienced it on a device. Prevalence roughly doubles from age 11 to 15. Bullying was the single biggest reason children contacted Childline (6,617 sessions in 2024/25). Sources: Ofcom; NSPCC/Childline.*
 
 ## If it is already happening
-1. **Screenshot first — don't delete.** Evidence vanishes when you block.
+1. **If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward it.** Note usernames and links instead.
 2. **Then block and report in-app.**
 3. **Don't reply or retaliate.**
 4. **Tell the school** if classmates are involved — schools have a duty to prevent bullying and can act even when it happens off-site.
@@ -357,7 +357,7 @@ Young people creating or sharing nude/sexual images of themselves — often cons
 
 ## If it is already happening
 1. **Stay calm — do not blame the child.** Their fear of your reaction is exactly what predators exploit.
-2. **Screenshot threats** (don't delete) — but do **not** save or forward the image itself.
+2. **Do not save, screenshot, copy, download or forward the image itself.** Write down the words of any threat.
 3. **Use Report Remove** (childline.org.uk/remove) — an under-18 can report their own nude image to have it taken down and pre-emptively blocked.
 4. **Report the platform.** If an adult, or coercion/blackmail, is involved → **CEOP** (ceop.police.uk/Safety-Centre) and **101**, or **999** if a child is at immediate risk.
 5. **Reassure:** children are **not** prosecuted for being a victim.
@@ -549,7 +549,7 @@ Live video on platforms like Twitch, YouTube Live and TikTok Live: no editing, r
 Coercion to stream is grooming/sextortion. Stay calm and route it to the right place.
 
 1. **If a child is in immediate danger, call 999 now.**
-2. Stop the contact. Don't delete anything — it's evidence.
+2. Stop the contact. If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward it. Note usernames and links instead.
 3. Report online child sexual abuse and grooming to **CEOP**: ceop.police.uk/Safety-Centre · or call the police on **101** (**999** if at immediate risk).
 4. To remove a nude image of an under-18: **Report Remove** (Childline + Internet Watch Foundation) — childline.org.uk/remove
 5. If your child is distressed or at risk: Childline 0800 1111 · Shout (text) 85258 · Samaritans 116 123 · full list Bearings/emergency.

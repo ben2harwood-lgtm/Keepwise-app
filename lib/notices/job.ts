@@ -40,7 +40,7 @@ export interface RunOptions {
   env?: Record<string, string | undefined>;
   radarIssues?: readonly RadarIssue[];
   /** Quick runs after a payment or one successful membership action. Default: everything. */
-  only?: "confirmations" | { acknowledgement: string };
+  only?: "confirmations" | { acknowledgement: string | null };
 }
 type ExceptionReason = "capped" | "claimed" | "nearMidnight" | "expired" | "failed" | "providerStopped" | "senderOff" | "overdue" | "sentLate";
 export interface RunReport {
@@ -54,6 +54,20 @@ export interface RunReport {
   /** Undelivered reminders needing support, including previous runs. Omitted on confirmation-only runs. */
   renewalSupport?: { kind: NoticeKind; unresolved: number }[];
   skipped: { capped: number; claimed: number; noUnsubscribeLink: number; noRadarIssue: boolean; nearMidnight: number; expired: number };
+}
+
+export interface NoticeDates {
+  contract_made: string;
+  dispatched_at: string | null;
+  cancel_info_at: string | null;
+  info_duty_met: boolean | null;
+}
+
+// A retry uses any proven earlier dispatch, even if the original has not yet arrived.
+function noticeTiming(row: NoticeDates, basis: Date) {
+  return { contractMade: new Date(row.contract_made), asOf: basis, infoDutyMet: row.info_duty_met,
+    dispatchedAt: row.dispatched_at ? new Date(row.dispatched_at) : basis,
+    deliveredAt: row.cancel_info_at ? new Date(row.cancel_info_at) : basis };
 }
 
 interface Due { kind: NoticeKind; userId: string; email: string; key: string; lastSafeDay?: string; render: (basis: Date) => Rendered | null; optIn?: OptInKind }
@@ -90,7 +104,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
 
   // 0. Purchase confirmations (CCR reg 16; not a choice), first: they are due at once.
   if (!options.only || options.only === "confirmations") {
-    const bought = await rpc<{ user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; renews_at: string;
+    const bought = await rpc<NoticeDates & { user_id: string; email: string; plan: string; amount_pence: number; paid_at: string; renews_at: string;
       key: string; refunded: boolean; start_wording: string | null; start_requested_at: string | null }>(db, "kwn_due_confirmations", { at });
     for (const r of bought) due.push({ kind: "purchase_confirmation", userId: r.user_id, email: r.email, key: r.key,
       lastSafeDay: ukDate(new Date(r.paid_at)), render: (basis) => confirmationFor(origin, r, basis) });
@@ -122,24 +136,26 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
         anchor: r.anchor_at ? new Date(r.anchor_at) : null }) });
   }
   // 2. Renewal cooling-off notices, from the renewal date (statutory for yearly contracts from 1 Jan 2027).
-  const renewed = await rpc<{ user_id: string; email: string; plan: string; renewed_at: string; period_end: string; amount_pence: number | null;
-    paid_at: string | null; key: string; contract_made: string; cancel_info_at: string | null }>(db, "kwn_due_cooling_off",
+  const renewed = await rpc<NoticeDates & { user_id: string; email: string; plan: string; renewed_at: string; period_end: string; amount_pence: number | null;
+    paid_at: string | null; key: string }>(db, "kwn_due_cooling_off",
     { at, within_days: w.coolingOffWithinDays });
   for (const r of renewed) {
     const p = plan(r.plan);
     // Past every deadline (a correction more than 12 months late): nothing left to cancel, so no notice.
-    const ends = cancelDeadlines({ paidAt: new Date(r.renewed_at), cancelInfoAt: r.cancel_info_at ? new Date(r.cancel_info_at) : now,
-      renewal: true });
-    const lastSafeDay = ukDate(new Date(r.renewed_at));
+    const renewedAt = new Date(r.renewed_at);
+    const paidAt = r.paid_at ? new Date(r.paid_at) : null;
+    const timing = noticeTiming(r, now);
+    const ends = cancelDeadlines({ ...timing, plan: p, renewedAt, paidAt: paidAt ?? renewedAt,
+      cancelInfoAt: timing.deliveredAt, renewal: true });
+    const lastSafeDay = ukDate(renewedAt);
     if (ends.promised.getTime() <= now.getTime()) {
       report.skipped.expired += 1;
       report.exceptions.push({ kind: "cooling_off", key: r.key, lastSafeDay, reason: "expired" });
       continue;
     }
     due.push({ kind: "cooling_off", lastSafeDay, userId: r.user_id, email: r.email, key: r.key,
-      render: (basis) => coolingOffNotice({ origin, plan: p, renewedAt: new Date(r.renewed_at), pence: r.amount_pence ?? expectedPence(p, true),
-        paidAt: r.paid_at ? new Date(r.paid_at) : null, periodEnd: new Date(r.period_end), contractMade: new Date(r.contract_made),
-        deliveredAt: r.cancel_info_at ? new Date(r.cancel_info_at) : basis }) });
+      render: (basis) => coolingOffNotice({ origin, plan: p, renewedAt, paidAt, pence: r.amount_pence ?? expectedPence(p, true),
+        periodEnd: new Date(r.period_end), ...noticeTiming(r, basis) }) });
   }
   // 3. Opt-in: quarterly check-in reminder.
   const quarter = ukQuarter(now);
@@ -176,20 +192,19 @@ const membershipState = (v: string | null | undefined) =>
   v === "ended" || v === "ending" || v === "collecting" ? v : "renews" as const;
 
 /** The confirmation for one first payment, from a kwn_due_confirmations or kwn_waiting_confirmation row. */
-export function confirmationFor(origin: string, r: { plan: string; amount_pence: number; paid_at: string; renews_at: string;
-  refunded?: boolean; membership?: string | null; membership_until?: string | null; start_wording: string | null; start_requested_at: string | null; cancel_info_at?: string | null },
+export function confirmationFor(origin: string, r: NoticeDates & { plan: string; amount_pence: number; paid_at: string; renews_at: string;
+  refunded?: boolean; membership?: string | null; membership_until?: string | null; start_wording: string | null; start_requested_at: string | null },
   basis = new Date()): Rendered {
   const p = plan(r.plan);
   return purchaseConfirmation({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, renewsAt: new Date(r.renews_at),
     renewalPence: expectedPence(p, true), refunded: r.refunded === true,
     membership: { state: membershipState(r.membership), until: r.membership_until ? new Date(r.membership_until) : null },
-    // basis: when this send (or on-screen copy) counts as reaching the buyer, unless an earlier one already has.
-    deliveredAt: r.cancel_info_at ? new Date(r.cancel_info_at) : basis,
+    ...noticeTiming(r, basis),
     startRequest: r.start_wording && r.start_requested_at ? { wording: r.start_wording, at: new Date(r.start_requested_at) } : null });
 }
 
-/** Notices whose words give a deadline counted from the day they reach the member. */
-const COUNTS_FROM_DELIVERY = new Set<NoticeKind>(["purchase_confirmation", "cooling_off"]);
+/** Notices that quote deadlines based on the day of dispatch. */
+const DATED_NOTICES = new Set<NoticeKind>(["purchase_confirmation", "cooling_off"]);
 /** True in the last 10 minutes of a UK day, longer than a claim, a render and a send take. */
 export const nearUkMidnight = (now: Date) => ukDate(now) !== ukDate(new Date(now.getTime() + 10 * 60_000));
 
@@ -250,9 +265,9 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     // Leave room under Resend's default 10 requests/second team limit. Wait before taking a lease.
     const wait = nextSend - Date.now();
     if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
-    // A deadline counted from the day of delivery must name the day it actually arrives: don't start one
+    // Keep the rendered correction date on the day of dispatch: don't start one
     // that could straddle UK midnight (it waits for the next run, a few minutes later).
-    if (COUNTS_FROM_DELIVERY.has(d.kind) && nearUkMidnight(new Date())) { report.skipped.nearMidnight += 1; pending(d, "nearMidnight"); continue; }
+    if (DATED_NOTICES.has(d.kind) && nearUkMidnight(new Date())) { report.skipped.nearMidnight += 1; pending(d, "nearMidnight"); continue; }
     const [claimed] = await rpc<{ id: string; basis_at: string }>(db, "kwn_claim",
       { adult: d.userId, what: d.kind, send_key: d.key, at: new Date().toISOString(), lease_minutes: LEASE_MINUTES,
         window_hours: IDEMPOTENCY_WINDOW_HOURS });
@@ -271,7 +286,11 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
         headers, idempotencyKey: `${claim}:${basis.getTime()}` });
       await rpcValue(db, "kwn_finish", { send: claim, outcome: "sent", provider: result.id, at: new Date().toISOString() });
       // Delivery normally arrives later as the provider's event (POST /api/notices/events).
-      if (result.delivered) await rpcValue(db, "kwn_delivery_event", { provider: result.id, event: "delivered", at: new Date().toISOString() });
+      if (result.delivered) {
+        const at = new Date().toISOString();
+        await rpcValue(db, "kwn_delivery_event", { provider: result.id, event: "sent", at });
+        await rpcValue(db, "kwn_delivery_event", { provider: result.id, event: "delivered", at });
+      }
       report.sent[d.kind] += 1;
       reportLate(d);
     } catch (error) {
