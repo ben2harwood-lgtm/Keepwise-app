@@ -7,7 +7,7 @@ import { PrintButton } from "../../checklist/PrintButton";
 import { accountPurchases } from "../../../lib/billing/account";
 import { getAdultSession } from "../../../lib/auth/session";
 import { getDb } from "../../../lib/db";
-import { legal } from "../../../lib/legal";
+import { sellerDisclosure } from "../../../lib/legal";
 import { gbpPence, plans } from "../../../lib/pricing";
 import { receiptMembership } from "../../../lib/billing/membership-state";
 import { memberSubscription, ukDay } from "../../../lib/billing/membership-account";
@@ -24,7 +24,7 @@ export default async function ReceiptPage(props: { searchParams: Promise<{ purch
   const sub = await memberSubscription(db, session.user).catch(() => undefined);
   const receipt = receiptMembership(session.user, purchase, sub);
   return <><SiteHeader /><main data-membership-state={receipt.state?.kind}><section className="section"><div className="container narrow" style={{ overflowWrap: "anywhere" }}>
-    <h1 className="page-title">Purchase receipt</h1><p>{legal.name} · {legal.address} · {legal.supportEmail}</p>
+    <h1 className="page-title">Purchase receipt</h1><p>Seller: {sellerDisclosure}</p>
     <p>Account: {session.user.email}</p><p>Reference: {purchase.id}</p>
     <p>{receipt.plan ? plans[receipt.plan].name : purchase.tier === "system" ? "Household membership" : "Membership renewal"} · {gbpPence(receipt.amountPence)} {purchase.currency}</p>
     <p>Paid: {ukDay(receipt.paidAt)} · {receipt.paidThrough ? <>Paid until: {ukDay(receipt.paidThrough)}{receipt.renews ? ", when it renews unless you cancel before then" : ""}</> : "Paid-until date: shown once the payment is confirmed"}</p>

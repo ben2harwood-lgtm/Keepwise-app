@@ -12,7 +12,7 @@ Ben approved the prices on 13 December 2026. Public wording is pending Ben’s a
 All three plans renew automatically unless cancelled. Access starts at payment. The first period is
 365 UK days for either annual plan and one calendar month for monthly Family.
 Every payment, including each renewal, carries our 14-day full refund promise alongside statutory rights.
-The seller is FRM Systems, 27 Ambleside Gardens, HA9 8TL. The seller is not VAT registered. ICO registration is pending and required before launch.
+The seller is the limited company named by `NEXT_PUBLIC_LEGAL_NAME`. The site cannot go live until the ICO registration is in the company's name.
 Ben agreed on 13 December to AI review of the new subscription rules until revenue and solicitor review after revenue.
 
 ## The law we build to from day one
@@ -168,7 +168,7 @@ Code (Team 2):
 Settings and accounts (Ben):
 - [ ] Stripe test keys and webhook secret for the rehearsal, then live ones
 - [ ] Stripe: all three test prices above, email receipts on. Keep Stripe’s upcoming-renewal and trial-ending emails off.
-- [ ] Seller details at deploy: FRM Systems, 27 Ambleside Gardens, HA9 8TL, VAT line blank. ICO registration number still to come. Set `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk` before building.
+- [ ] Check the [seller settings](HOSTED_SETUP_NOTES.md) and set `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk` before building. Confirm the company name, number, place of registration, registered office, trading address, support email and any VAT wording on checkout, terms, privacy, receipts and notice emails. Check the company's ICO number on the privacy notice.
 - [ ] Apply `kws_subscriptions.sql`, then `kws_erasure.sql`, then `kws_retention.sql`, then (after the sync migrations) `kws_household_access.sql`, `kws_household_leave.sql`, `kws_inactive_retention.sql` and `kws_retention_cover.sql`, before deploying the code. The full order is in `HOSTED_SETUP_NOTES.md`.
 - [ ] Apply `kws_retention_cover.sql` before `/api/sync` is ever served: cover lost before it is applied cannot be known (on install it notes everyone's current cover).
 - [x] Legacy one-off memberships (a paid checkout with no subscription, or a paid purchase) count as open household cover in `kws_household_cover` until refunded or deleted (their end depends on `MEMBERSHIP_ACCESS_DAYS`, which the database can't see; unset means access never ends), and refunds or deletions of them note cover first (triggers on `billing_intents` and `purchases`), so their joiners are kept like any other. No sync household can predate `kws_retention_cover.sql` if the item above is followed.

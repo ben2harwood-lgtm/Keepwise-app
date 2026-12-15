@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Terms, in plain English" };
 
 export default async function TermsPage() {
-  const { accounts, membershipProposed, membership, identity, email } = await noticeDetails();
+  const { accounts, membershipProposed, membership, identity, seller, email } = await noticeDetails();
   return (
     <>
       <SiteHeader descriptor="Terms" />
@@ -25,7 +25,9 @@ export default async function TermsPage() {
             <h1 className="page-title">Terms, in plain English</h1>
             {(identity || email) && <section>
               <h2>{membership && "1. "}Who we are.</h2>
-              <p>{identity && `${brand.name} is provided by ${identity}.`}{email && ` Contact: ${email}.`}</p>
+              {seller
+                ? <p>{brand.name} is provided by {seller}</p>
+                : <p>{identity && `${brand.name} is provided by ${identity}.`}{email && ` Contact: ${email}.`}</p>}
             </section>}
             {membership ? <MembershipTerms identity={identity} email={email} /> : <FreeTerms accounts={accounts} membershipProposed={membershipProposed} />}
           </div>

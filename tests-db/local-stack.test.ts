@@ -21,6 +21,7 @@ vi.mock("next/headers", () => ({
 vi.mock("next/cache", () => ({ unstable_noStore: () => {} }));
 // KW-A9: the checkout route now refuses without seller details. Made-up details, set before the app loads.
 vi.hoisted(() => Object.assign(process.env, { NEXT_PUBLIC_LEGAL_NAME: "Made-up Seller Ltd",
+  NEXT_PUBLIC_COMPANY_NUMBER: "TEST0002", NEXT_PUBLIC_REGISTERED_OFFICE: "2 Made-up Street, Nowhere",
   NEXT_PUBLIC_LEGAL_ADDRESS: "1 Made-up Street, Nowhere", NEXT_PUBLIC_SUPPORT_EMAIL: "help@example.test" }));
 
 import { startStack } from "../scripts/local-stack/stack.mjs";
