@@ -4,6 +4,7 @@ import { createHmac } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getAdultSession } from "../lib/auth/session";
 import { getDb } from "../lib/db";
+import { GET as exportAccount } from "../app/api/account/export/route";
 import { POST } from "../app/api/account/membership/route";
 import { POST as webhook } from "../app/api/billing/webhook/route";
 import { gbpPence, offer } from "../lib/pricing";
@@ -54,6 +55,12 @@ function accountFixture(start: string) {
   const user = { id: "adult", email, hasPaidPurchase: true, isCurrent: true, isAdmin: false };
   vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", expiresAt: Date.now() / 1000 + 3600, user });
   const from = (table: string) => ({ select: () => ({ eq: () => {
+    if (table === "users") return { single: () => ({ data: { id: user.id, auth_subject: sub.auth_subject }, error: null }) };
+    if (table === "billing_intents") return { data: [{
+      id: intent, user_id: user.id, auth_subject: sub.auth_subject, tier: "system", session_id: session,
+      payment_id: payment, amount_pence: amount, currency: "GBP", paid_at: start, period_end: end,
+      refunded: row.refunded, retired_at: null,
+    }], error: null };
     const data = table === "billing_subscriptions" ? [sub] : payments;
     return { data, error: null, single: () => ({ data: data[0], error: null }) };
   } }) });
@@ -343,10 +350,16 @@ function setup(options: Fixture = {}) {
   const get = vi.fn(async (target: string) => {
     if (target === app + "/sign-in") return { ok: (): boolean => true, text: async () => '<form action="/auth/sign-out">' };
     if (target !== app + "/api/account/export") throw Error("unexpected GET");
-    const data = { email, purchases: paid ? [{ id: intent, amount_pence: amount, currency: "GBP", session_id: session,
-      paid_at: row.paid_at, period_end: options.wrongPeriod ? row.paid_at : row.period_end, refunded }] : [], subscriptions: paid ? [sub] : [], payments: paid ? payments : [],
-      refunds: refunded && !options.staleExport ? [row] : [] };
-    return { ok: () => !erased, status: () => erased ? 401 : 200, json: async () => options.noB1 ? { email, purchases: [] } : data };
+    // Exercise the actual download against the same ledger as membership actions and webhook retries.
+    const response = erased ? new Response(null, { status: 401 }) : paid ? await exportAccount()
+      : Response.json({ email, purchases: [], subscriptions: [], payments: [], refunds: [] });
+    return { ok: () => response.ok, status: () => response.status, json: async () => {
+      if (options.noB1) return { email, purchases: [] };
+      const data = await response.json();
+      if (paid && options.wrongPeriod) data.purchases[0].period_end = row.paid_at;
+      if (options.staleExport) data.refunds = [];
+      return data;
+    } };
   });
   if (options.held) post.mockResolvedValue({ status: () => 303, headers: () => ({ location: "/account?result=held" }) });
   mocks.launch.mockResolvedValue({ newContext: async () => ({
@@ -617,6 +630,14 @@ describe("hosted subscription test clocks", () => {
       expect(events.filter(e => e.id === "evt_paid")).toHaveLength(2);
       expect(payments).toHaveLength(2);
       expect(payments[1]).toMatchObject({ renewal: true, amount_pence: offer.foundingRenewalPence, period_end: "2028-12-31T23:59:00.000Z" });
+      const renewal = clock!.renewal;
+      const exported = await (await exportAccount()).json();
+      expect(exported.payments).toMatchObject([
+        { invoice_id: renewal.id, payment_id: renewal.payments.data[0].payment.payment_intent,
+          amount_pence: renewal.amount_paid, renewal: true },
+        { invoice_id: invoice, payment_id: payment, amount_pence: amount, renewal: false },
+      ]);
+      expect(exported.refunds).toEqual([]);
     } else if (cohort === "january") {
       expect(actions).toEqual(["end-now"]);
       expect(clock!.renewal.status).toBe("void");
