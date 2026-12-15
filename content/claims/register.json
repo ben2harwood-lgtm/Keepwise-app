@@ -1025,6 +1025,30 @@
       "approvedOn": "2026-12-14"
     },
     {
+      "id": "CLM-087",
+      "wording": "You cannot download or use the gift code until your 14-day refund window closes. You can request a full refund on the gift page during that time. This cancels the gift. The recipient gets 365 days from first use. The gift never renews automatically.",
+      "sources": ["lib/billing/gift.ts"],
+      "surfaces": ["/gift", "/terms", "Stripe Checkout"],
+      "kind": "access",
+      "evidence": "Team 2 E3, 13 Dec 2026. lib/pricing.ts sets the standalone gift price. supabase/migrations/kws_gift.sql enforces the lock and redemption period. Tests in tests-db/local-stack.test.ts, tests/checkout.test.ts and tests/gift.test.tsx.",
+      "scope": "Standalone £99 prepaid gift. UK refund deadline from verified payment, including working-day extensions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The gift price, refund window, code availability, access period or renewal rule changes."
+    },
+    {
+      "id": "CLM-088",
+      "wording": "Your refund window ends at the end of the 14th day after payment, UK time, or at the end of the next working day if that day is a weekend or UK bank holiday. A later refund does not end a gift membership that has already started. Your legal rights are unaffected.",
+      "sources": ["lib/billing/gift.ts"],
+      "surfaces": ["/gift", "/terms"],
+      "kind": "access",
+      "evidence": "Team 2 E3. lib/billing/subscription.ts computes the promised UK deadline. tests-db/local-stack.test.ts checks that a later provider refund preserves the redeemed year.",
+      "scope": "Standalone gifts only. The buyer acknowledges the cancellation terms before payment.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The UK cancellation deadline or the effect of a refund on redeemed gifts changes."
+    },
+    {
       "id": "CLM-130",
       "wording": "Our refund promise lets you cancel and have this payment back in full until",
       "sources": [

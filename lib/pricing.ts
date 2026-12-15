@@ -3,13 +3,13 @@
  * (via `gbp(pricing.system)`); never type a price into a page.
  * Founding household membership (Ben, 6 Dec 2026): 7900 pence for the first year. Access starts on the day
  * the buyer pays and the first year runs 365 days from then (Ben, 11 Dec 2026: "Charge on the day access
- * starts"; sales open only once the site is ready, so nobody pays now for access later). Every membership renews
+ * starts"). A standalone gift never renews. Subscriptions renew
  * automatically; founding renews at foundingRenewalPence (a setting, default the standard year).
  * Standard plans: 999 pence a month or 9900 a year (not shown during the founding sale).
  * Design: docs/launch/SUBSCRIPTIONS.md.
  */
 export const offer = {
-  currency: "GBP", systemPence: 7900, renewalPence: 7900,
+  currency: "GBP", systemPence: 7900, renewalPence: 7900, giftPence: 9900,
   foundingRenewalPence: 9900, standardYearPence: 9900, standardMonthPence: 999,
   initialUpdatesMonths: 12, renewalMonths: 12,
   taxTreatment: "pending-review", renewalMethod: "automatic",

@@ -98,6 +98,17 @@ it("does not describe a live self-service refund window or access period on a re
   expect(await account()).toContain("self-service refund window has ended");
 });
 
+it("keeps a prepaid gift separate from the buyer’s membership and renewal dates", async () => {
+  vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, tier: "gift" }]);
+  const html = await account();
+  expect(html).toContain("Gift membership");
+  expect(html).not.toContain("Stored paid-through date");
+  const receipt = renderToStaticMarkup(await ReceiptPage({ searchParams: Promise.resolve({ purchase: purchase.id }) }));
+  expect(receipt).toContain("Gift membership");
+  expect(receipt).toContain("365 days from redemption. No automatic renewal.");
+  expect(receipt).not.toContain("Paid until:");
+});
+
 it("prints the company's registration, separate trading address, email and VAT line on the receipt", async () => {
   stubCompany();
   const Receipt = (await import("../app/account/receipt/page")).default;
@@ -132,6 +143,28 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       periodEnd: "2028-01-18T00:00:00Z", refunded: false, cancelInfoAt: "2027-05-25T12:01:00Z" }], ...over });
   const expiresNow = new Date(now).toISOString();
   const expired = sub({ currentPeriodEnd: expiresNow, payments: [{ ...sub().payments[0], periodEnd: expiresNow }] });
+  it("offers a first purchase instead of renewal near the end of gift-only cover", async () => {
+    signIn({ ...member, hasPaidPurchase: false, viaGift: true, accessEndsAt: "2027-06-06T12:00:00Z" });
+    vi.mocked(accountPurchases).mockResolvedValue([]);
+    for (const html of [await account(), ...await memberPages()]) {
+      expect(html).toContain("Your gift covers library access until 6 June 2027.");
+      expect(html).toContain('href="/checkout/system"');
+      expect(html).not.toContain("/checkout/stay-current");
+    }
+  });
+
+  it("keeps Stripe's renewal date when a subscriber redeems a longer gift", async () => {
+    vi.mocked(memberSubscription).mockResolvedValue(sub());
+    const recipient = { ...member, viaGift: true, accessStartsAt: expiresNow, accessEndsAt: "2028-05-31T12:00:00Z" };
+    signIn(recipient);
+    const html = await account();
+    expect(html).toContain("It renews on 18 January 2028 at £99 a year unless you cancel.");
+    expect(html).not.toContain("It renews on 31 May 2028");
+    expect(html).toContain("Your gift covers library access until 31 May 2028.");
+    vi.setSystemTime(new Date("2028-02-01T12:00:00Z"));
+    expect(hasLibraryAccess(recipient)).toBe(true);
+  });
+
   it("keeps the verified checkout waiting from binding through invoice projection until access opens", async () => {
     const adult = { ...member, hasPaidPurchase: false, isCurrent: false };
     signIn(adult);

@@ -99,8 +99,8 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   if (!sub.payments.length && !intent?.paid_at) return {
     kind: "waiting", source: "automatic", control: sub.status === "incomplete" ? null : control, message: waiting };
 
-  // The window, paid invoices and subscription updates can arrive in any order. Never use household dates here.
-  const periodEnd = [end, ...sub.payments.map(p => p.periodEnd)].reduce<string>((latest, value) =>
+  // The subscription window can advance before the invoice or status read. Gift cover never advances billing.
+  const periodEnd = [adult.viaGift ? null : end, ...sub.payments.map(p => p.periodEnd)].reduce<string>((latest, value) =>
     value && Date.parse(value) > Date.parse(latest) ? value : latest, sub.currentPeriodEnd);
   if (!accessOpen(periodEnd, now)) {
     const base = Date.parse(periodEnd) > 0 ? `${ended} Access ended on ${ukDay(periodEnd)}.` : ended;

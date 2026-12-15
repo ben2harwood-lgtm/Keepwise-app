@@ -9,12 +9,22 @@ Decided by Ben, 6 Dec 2026 (plan of record, "Membership + Decisions").
 | Item | Decision |
 |---|---|
 | Founding membership | £79 for the first year. Access starts at payment and the year runs 365 days from then (Ben, 11 Dec 2026: "Charge on the day access starts"; sales open only when the ready gate passes). |
-| Renewal | Every membership auto-renews, founding included. Founding renews at £99/yr unless Ben sets a founding renewal price, so the renewal price is a setting. |
+| Renewal | Subscriptions renew automatically. Prepaid gifts are excluded. Founding renews at £99/yr unless Ben sets a founding renewal price, so the renewal price is a setting. |
 | Standard price | £9.99/month or £99/year. Not shown during the founding sale. |
 | Refund | In full within 14 days of **payment**, for any reason, plus statutory rights. This applies to every payment, renewals included. |
 | Seller | The limited company named by `NEXT_PUBLIC_LEGAL_NAME`. The site cannot go live until the ICO registration is in the company's name. |
 | Wording | "Does not renew by itself" is removed everywhere. |
 | Legal review of the 1 Jan 2027 subscription rules | AI review until revenue; solicitor review after revenue (Ben, 13 Dec) |
+
+## Standalone gift membership (Ben, 13 December)
+
+A gift costs £99 once and never auto-renews. Use a one-time GBP Stripe price matching `offer.giftPence` in `lib/pricing.ts` for `STRIPE_PRICE_GIFT`. The founding coupon never applies. Apply `kws_gift.sql` after `kws_retention_followup.sql`. Both `/gift` and its POST stay closed while `SUBSCRIPTION_BILLING_READY` is false, including in test mode. Checkout remains on hold for the 8 January readiness review.
+
+The buyer acknowledges the lock before payment, and Stripe repeats it beside the payment button. For this one-off purchase the cancellation terms are shown before capture, so the server uses the on-time deadline from `cancelDeadlines({ paidAt, cancelInfoAt: paidAt }).promised`. It records the deadline once from verified capture. The window runs to the end of the 14th UK day after payment, extended to the next working day for weekends and UK bank holidays. Until then the database denies issue, replacement and redemption.
+
+A full refund request during the window cancels the unused gift before contacting Stripe. A pending request stays locked and can be retried with the same key after the deadline. Only a verified refund event marks the payment refunded. At the deadline, a gift with no refund or pending request becomes available for download on `/gift`. Only the code hash is stored. Replacement invalidates the previous code.
+
+Redemption starts 365 days of household access without creating or changing a subscription. **A later provider refund records the financial reversal but cannot revoke a redeemed gift or shorten the recipient’s year.** An unused code is cancelled on refund. Erasure detaches the buyer or recipient without reopening a spent code or ending another household’s gift.
 
 ## The law we build to from day one
 
@@ -35,7 +45,7 @@ The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected t
    - **Notice (s266).** On the first day of the period, or as soon as practicable, a separate cooling-off notice is sent. It explains the right, the dates, how to cancel and what is refunded. Stripe's receipt or renewal email does not count as this notice.
 5. **Refunds paid within 14 days** of the request.
 
-**Access starts at payment** (Ben, 11 Dec 2026, replacing the 6 Dec 18 Jan 2027 start). Nobody pays now for access later, so every 14-day refund window runs while access is open. Checkout shows the whole bargain beside the buy button (`foundingKeyInfo`): today's total, start today, first renewal date and £99, yearly frequency, reminders, how to cancel, refunds (our promise for every payment, on top of statutory rights; no statutory renewal right is claimed for contracts made before 1 Jan 2027), and who the household is. Below it, an unticked, required box records the buyer's express request to start straight away (`START_NOW_LABEL`, stored in `kws_start_requests`). The 14 days to cancel any payment end at the end of the 14th UK day after the day of payment (`commercialRefundEnds`); the first renewal is 365 UK days after the payment day at the same clock time (`foundingFirstRenewal`), so the date shown at checkout is the date charged.
+**Subscription access starts at payment** (Ben, 11 Dec 2026, replacing the 6 Dec 18 Jan 2027 start). The standalone gift follows the lock rule above. Checkout shows the whole bargain beside the buy button (`foundingKeyInfo`): today's total, start today, first renewal date and £99, yearly frequency, reminders, how to cancel, refunds (our promise for every payment, on top of statutory rights; no statutory renewal right is claimed for contracts made before 1 Jan 2027), and who the household is. Below it, an unticked, required box records the buyer's express request to start straight away (`START_NOW_LABEL`, stored in `kws_start_requests`). The 14 days to cancel any payment end at the end of the 14th UK day after the day of payment (`commercialRefundEnds`); the first renewal is 365 UK days after the payment day at the same clock time (`foundingFirstRenewal`), so the date shown at checkout is the date charged.
 
 ## Approach: Stripe Billing subscriptions (generally available features only)
 

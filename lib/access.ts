@@ -2,7 +2,7 @@
  * Library access control — the single source of truth (spec §6:
  * `hasLibraryAccess(user)`). DEFAULT-DENY.
  *
- * Access = the verified adult has a paid System `purchases` row. Missing auth
+ * Access comes from a paid membership, a redeemed gift or household cover. Missing auth
  * configuration/session or failed verification returns null. LIBRARY_PREVIEW
  * remains a viewing-only helper; it never creates an authenticated identity.
  */
@@ -25,18 +25,19 @@ export interface AccessUser {
   accessEndsAt?: string | null;
   /** KW-S2: when an auto-renewing membership's access opens (founding: the payment time since 11 Dec 2026). Absent: already open. */
   accessStartsAt?: string | null;
+  /** A redeemed gift supplies this access window. Its expiry is never a billing date. */
+  viaGift?: boolean;
   /** KW-S2: access comes from another adult's membership in the same approved sync household, not their own. */
   viaHousehold?: boolean;
   /**
-   * KW-S2: with viaHousehold, when the adult's OWN membership ends (absent: they have none). accessEndsAt is the
-   * household's, which their own billing standing and renewal must never borrow.
+   * When a gift or household supplies access, keep the adult's own paid end separate for billing.
    */
   ownAccessEndsAt?: string | null;
 }
 
-/** When the adult's own membership ends, for their own billing standing and renewal (never a co-member's date). */
+/** When the adult's own membership ends, never a gift or co-member's date. */
 export function ownEndsAt(user: AccessUser): string | null {
-  return user.viaHousehold ? user.ownAccessEndsAt ?? null : user.accessEndsAt ?? null;
+  return user.viaHousehold || user.viaGift ? user.ownAccessEndsAt ?? null : user.accessEndsAt ?? null;
 }
 
 /** Access has started: no start time, or the start is not in the future. */
@@ -61,7 +62,7 @@ function previewUnlocked(): boolean {
 export function hasLibraryAccess(user: AccessUser | null | undefined): boolean {
   if (previewUnlocked()) return true;
   if (!user) return false;
-  return (user.hasPaidPurchase || user.viaHousehold === true) && accessStarted(user) && accessOpen(user.accessEndsAt);
+  return (user.hasPaidPurchase || user.viaHousehold === true || user.viaGift === true) && accessStarted(user) && accessOpen(user.accessEndsAt);
 }
 
 /** "Current" entitlement: briefings/alerts/refreshed content (spec §6). */
@@ -70,7 +71,7 @@ export function hasCurrentEntitlement(
 ): boolean {
   if (previewUnlocked()) return true;
   if (!user) return false;
-  return (user.hasPaidPurchase || user.viaHousehold === true) && user.isCurrent && accessStarted(user) && accessOpen(user.accessEndsAt);
+  return user.isCurrent && hasLibraryAccess(user);
 }
 
 /**

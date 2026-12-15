@@ -58,7 +58,11 @@ is included.
 **4. Price and payment.** Founding membership: £79 for your first year, then £99 a year. [VAT LINE] If we ever change the renewal price, we will tell you before your next
 renewal, in time for you to cancel before you are charged.
 
-**5. How long it lasts and renewal.** Your membership starts on the day you pay, and your first year runs for 365 days
+**5. How long it lasts and renewal.**
+
+**Gift membership.** You cannot download or use the gift code until your 14-day refund window closes. You can request a full refund on the gift page during that time. This cancels the gift. The recipient gets 365 days from first use. The gift never renews automatically.
+
+**Founding membership.** Your membership starts on the day you pay, and your first year runs for 365 days
 from then. Your membership then renews automatically for another year, and the renewal price is taken on the renewal
 date, unless you cancel before then. For example, if you pay on 18 December 2026, your first renewal is on
 18 December 2027. If you pay on 8 January 2027, it is on 8 January 2028.
@@ -67,7 +71,11 @@ We email you about 30 days and again about 7 days before each yearly renewal, wi
 cancel at any time from your account page in one step. Your membership then runs to the end of the year you have paid for
 and is not renewed.
 
-**6. Cancelling and refunds.** You can cancel within 14 days without giving any reason. The 14 days end at the end of
+**6. Cancelling and refunds.**
+
+**Gift refunds.** Your refund window ends at the end of the 14th day after payment, UK time, or at the end of the next working day if that day is a weekend or UK bank holiday. A later refund does not end a gift membership that has already started. Your legal rights are unaffected.
+
+**Founding membership.** You can cancel within 14 days without giving any reason. The 14 days end at the end of
 the 14th day after the day you pay, UK time, or at the end of the next working day if that day is a weekend or a bank
 holiday anywhere in the UK: if you pay on 3 December 2026, you can cancel until the end of 17 December; if you pay on
 11 December 2026, until the end of 29 December; if you pay on 18 December 2026, until the end of 5 January 2027. At
