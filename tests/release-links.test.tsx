@@ -4,7 +4,7 @@ import { NextRequest } from "next/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { middleware } from "../middleware";
 import { isLaunchPath } from "../lib/launch";
-import { FREE_SITE_PATHS, isFreeSitePath } from "../lib/release";
+import { FREE_SITE_PATHS, FREE_SITE_PREFIXES, isFreeSitePath } from "../lib/release";
 import { brand } from "../lib/brand";
 import { byType } from "../lib/content";
 import { getPlatformCatalogue } from "../lib/catalogue";
@@ -179,6 +179,9 @@ it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", 
   expect(paths.has("/guides/first-iphone")).toBe(true);
   if (release === "r0") {
     for (const path of [...FREE_SITE_PATHS, ...sitemapPaths(false)]) expect(paths.has(path), path).toBe(true);
+    for (const prefix of FREE_SITE_PREFIXES) {
+      expect([...paths].some(path => path.startsWith(prefix + "/")), `No pages audited under ${prefix}/`).toBe(true);
+    }
   }
   // The member dashboard also serves two agreement screens selected by query.
   const screens = [...paths];
