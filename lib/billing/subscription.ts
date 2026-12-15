@@ -111,7 +111,7 @@ export function cancelDeadlines(period: CancellationPeriod) {
   const givenDay = given && ukDate(given);
   // A later copy does not undo compliance. Without a separate determination,
   // honour the extension unless there is evidence of timely provision.
-  const timely = givenDay === startDay || (sent && ukDate(sent) === startDay);
+  const timely = givenDay === startDay;
   const breached = !(infoDutyMet ?? timely);
   let statutory = qualifying ? ordinary : null;
   if (statutory && breached) {

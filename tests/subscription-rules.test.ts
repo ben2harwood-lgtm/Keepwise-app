@@ -222,6 +222,16 @@ describe("the original contract, liability, capture, compliant dispatch and deli
     expect(cancelDeadlines({ contractMade: paidAt, paidAt, dispatchedAt: null, cancelInfoAt: paidAt })).toMatchObject({
       statutory: endOfUkDay("2026-12-29"), promised: endOfUkDay("2026-12-29"), extended: false });
   });
+  it.each([day("2026-12-15"), undefined])("counts from December receipt with dispatchedAt=%s", (dispatchedAt) => {
+    const paidAt = day("2026-12-15");
+    const period = { contractMade: paidAt, paidAt, dispatchedAt, cancelInfoAt: day("2026-12-20"), infoDutyMet: null };
+    expect(cancelDeadlines(period).statutory).toEqual(endOfUkDay("2027-01-03"));
+  });
+  it("uses same-day dispatch for a January contract despite later receipt", () => {
+    const paidAt = day("2027-01-01");
+    const period = { contractMade: paidAt, paidAt, dispatchedAt: paidAt, cancelInfoAt: day("2027-01-06"), infoDutyMet: null };
+    expect(cancelDeadlines(period).statutory).toEqual(endOfUkDay("2027-01-15"));
+  });
   it("does not count delivery as a compliant SCR correction or infer a breach from a late copy alone", () => {
     const late = { ...first, dispatchedAt: day("2027-01-25"), cancelInfoAt: day("2027-01-26") };
     expect(cancelDeadlines({ ...late, infoDutyMet: true }).statutory).toEqual(endOfUkDay("2027-01-19"));
