@@ -1,0 +1,1 @@
+| `claude/legal-3` | Team 2 Money, account and legal | Astra | 2 | G3 separates order, renewal liability, capture, dispatch and delivery for cancellation and refund deadlines. Live charging stays closed pending independent review and hosted checks. |
