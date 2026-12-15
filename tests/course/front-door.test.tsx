@@ -2,7 +2,7 @@ import React, { Children, isValidElement, type ReactElement, type ReactNode } fr
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CoursePath } from "../../components/course/CoursePath";
-import { SessionPlayer } from "../../components/course/SessionPlayer";
+import { SessionPlayer, stepSpeech } from "../../components/course/SessionPlayer";
 import { summaries } from "../../components/course/SessionData";
 import { ROUTES } from "../../components/course/session-01";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
@@ -67,6 +67,56 @@ function mount(component: () => ReactElement, hash = "", done = {}) {
 
 const player = (routes = ROUTES) => SessionPlayer({
   sessionId: "the-voice-and-the-ask", routes: summaries(routes), paperHref: "/paper", dataId: "session-data",
+});
+
+describe("Together contact book", () => {
+  const saved = "Call Grandma (saved before today)";
+  const reply = "Reply to the new number in the message";
+  const sender = "Your reply goes to whoever sent the message.";
+  const grandma = "Grandma answers on the number you saved before today.";
+
+  it("gives the same clues on the buttons and in Read aloud before revealing either destination", () => {
+    const page = mount(player);
+    page.click("Together");
+    page.click("Wait, leave the code alone");
+    page.click("Continue");
+    const html = page.html();
+    const speech = stepSpeech(ROUTES[0].steps[1], false);
+    const buttons = html.match(/<button\b[^>]*>.*?<\/button>/g) ?? [];
+    for (const label of [saved, reply]) {
+      expect(html).toContain(`<span>${label}</span></button>`);
+      const tile = buttons.find(button => button.includes(label));
+      expect(tile).toContain('aria-hidden="true">G</span>');
+      expect(tile).not.toMatch(/aria-label(?:ledby)?=/);
+      expect(speech).toContain(label);
+    }
+    for (const outcome of [sender, grandma]) {
+      expect(html).not.toContain(outcome);
+      expect(speech).not.toContain(outcome);
+    }
+  });
+
+  it("shows who gets the reply, clears it on rewind and lets the family call Grandma", () => {
+    vi.stubGlobal("requestAnimationFrame", (run: FrameRequestCallback) => run(0));
+    const page = mount(player);
+    page.click("Together");
+    page.click("Skip this step");
+    page.click(reply);
+    expect(page.html()).toContain(sender);
+    expect(page.html()).toContain('aria-live="polite" aria-atomic="true"');
+    expect(page.html()).not.toContain(grandma);
+    expect(page.html()).not.toContain("Continue");
+    page.click("Rewind and try again");
+    expect(page.html()).not.toContain(sender);
+    expect(page.html()).not.toContain('aria-pressed="true"');
+    page.click(saved);
+    expect(page.html()).toContain(grandma);
+    expect(page.html()).not.toContain(sender);
+    expect(page.html()).not.toContain("Rewind and try again");
+    page.click("Continue");
+    expect(page.html()).toContain("What will you say?");
+    expect(page.storage.setItem).not.toHaveBeenCalled();
+  });
 });
 
 describe("course front door", () => {

@@ -15,6 +15,8 @@ import styles from "./SessionPlayer.module.css";
 
 type Picked = { label: string; option: Option } | null;
 
+const playerLabel = (option: Option) => option.playerLabel ?? option.label;
+
 /** Everything on a step, in reading order, for read aloud. */
 export function stepSpeech(step: Step, revealed: boolean, feedback?: string): string {
   const parts: string[] = [step.title];
@@ -24,9 +26,9 @@ export function stepSpeech(step: Step, revealed: boolean, feedback?: string): st
   if (step.kind === "choice") {
     if (step.lead) parts.push(step.lead);
     if (step.message) parts.push(`Made up. ${step.message.from}: ${step.message.text}`);
-    parts.push("What do you do?", ...step.options.map((o) => `${o.label}.`));
+    parts.push("What do you do?", ...step.options.map((o) => `${playerLabel(o)}.`));
   }
-  if (step.kind === "contacts") parts.push(step.lead, "Contacts:", ...step.contacts.map((o) => `${o.label}.`));
+  if (step.kind === "contacts") parts.push(step.lead, "Contacts:", ...step.contacts.map((o) => `${playerLabel(o)}.`));
   if (step.kind === "say") parts.push(step.prompt, ...(revealed ? step.example : []));
   if (feedback) parts.push(feedback);
   return parts.join(" ");
@@ -367,12 +369,12 @@ function StepBody({
                 {option.label.charAt(0)}
               </span>
             )}
-            <span>{option.label}</span>
+            <span>{playerLabel(option)}</span>
           </button>
         ))}
       </div>
 
-      <div aria-live="polite" className={styles.live}>
+      <div aria-live="polite" aria-atomic="true">
         {picked && (
           <div className={`${styles.feedback} ${styles[picked.option.outcome]}`}>
             <p>{picked.option.feedback}</p>

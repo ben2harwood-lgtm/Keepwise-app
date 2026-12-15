@@ -7,6 +7,7 @@ Team 8 Content owns this register. The date is the original decision date. Rows 
 the 13 December Team 8 decisions. Rows 26–32 were “Confirmed as proposed”, recorded here as
 **Adopted** with editorial reasons added on 15 December 2026. These decisions cover the proposals.
 Implementation, family testing and [course sign-off](README.md) are separate.
+Apply the [pilot stopping rules](assessment.md#learning-review-pilot) before expanding practice.
 
 | # | Example | Recommendation for KeepWise | Owner | Disposition | Reason | Date |
 | --- | --- | --- | --- | --- | --- | --- |
