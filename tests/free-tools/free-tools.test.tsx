@@ -92,6 +92,17 @@ describe("the first hour after a scam", () => {
   const html = render().firstHour;
   const text = html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/\s+/g, " ");
 
+  it("offers lost phone help before the scam instructions", () => {
+    const intro = html.split('aria-label="Steps on this page"')[0];
+    expect(intro).toMatch(/href="\/guides\/hacked-account-or-lost-phone"[^>]*>Lost phone/i);
+  });
+
+  it("starts the lost phone panel with locking the device, without suggesting an immediate erase", () => {
+    const help = text.split("A phone is lost or stolen")[1].split("A private or intimate image")[0];
+    expect(help).toMatch(/lock.*Find My.*iPhone.*Find Hub.*Android.*block the SIM/);
+    expect(help).not.toMatch(/erase/i);
+  });
+
   it("is ungated and non-monetised, like the emergency signpost", () => {
     const src = readFileSync(join(ROOT, "app/first-hour/page.tsx"), "utf8");
     expect(src).not.toMatch(/<SiteHeader\b/);
