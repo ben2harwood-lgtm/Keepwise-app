@@ -16,8 +16,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { expectedPence, isPlan, plans, type Plan } from "../pricing";
 export { expectedPence, type Plan } from "../pricing";
 import type { CheckoutIntent } from "../checkout";
-import { firstRenewal, isRunningSubscriptionStatus } from "./subscription";
-import { type StripeConfig, stripeRequest, object, providerId, modeObject, refundModeMatches, timestamp, list } from "./fulfilment";
+import { billingDate, firstRenewal, isRunningSubscriptionStatus } from "./subscription";
+import { type StripeConfig, validatePrice, stripeRequest, object, providerId, modeObject, refundModeMatches, timestamp, list } from "./fulfilment";
 
 export const SUBSCRIPTION_EVENT_TYPES = ["invoice.paid", "invoice.payment_failed",
   "customer.subscription.updated", "customer.subscription.deleted"] as const;
@@ -60,27 +60,52 @@ async function fetchInvoice(id: string, config: StripeConfig, fetcher: typeof fe
   return invoice;
 }
 
-async function boundSubscription(db: SupabaseClient, subscription: string): Promise<{ plan: Plan; access_starts: string }> {
-  const result = await db.from("billing_subscriptions").select("plan,access_starts,provider_subscription")
+interface Binding { plan: Plan; priceId: string; accessStarts: string; contractMade: string }
+
+async function boundSubscription(db: SupabaseClient, subscription: string): Promise<Binding> {
+  // Use the price actually bought, even after a change to the environment settings.
+  const { data, error } = await db.from("billing_subscriptions")
+    .select("plan,access_starts,contract_made,provider_subscription,billing_intents!billing_subscriptions_intent_id_fkey(price_id)")
     .eq("provider_subscription", subscription).single();
-  const row = result.data as { plan: Plan; access_starts: string; provider_subscription: string } | null;
-  // Not bound yet (checkout completion still in flight): hold so Stripe retries.
-  if (result.error || !row || row.provider_subscription !== subscription ||
-      !isPlan(row.plan) || !Number.isFinite(Date.parse(row.access_starts))) {
-    throw new Error("subscription_binding");
+  if (error || !data || data.provider_subscription !== subscription || !isPlan(data.plan) ||
+      !Number.isFinite(Date.parse(data.access_starts))) throw new Error("subscription_binding");
+  return { plan: data.plan, accessStarts: data.access_starts, contractMade: data.contract_made,
+    priceId: providerId(object(data.billing_intents).price_id, "price") };
+}
+
+function subscriptionItem(sub: Record<string, unknown>, plan: Plan, priceId: string, config: StripeConfig) {
+  const items = list(sub.items);
+  if (items.length !== 1 || items[0].quantity !== 1 || sub.currency !== "gbp") throw new Error("stripe_subscription_items");
+  validatePrice(items[0].price, { plan, priceId, amountPence: expectedPence(plan) }, config, true);
+  return items[0];
+}
+
+/** Compare both boundaries with the original day, even after a short February. */
+function checkMonthlyPeriod(anchor: Date, start: Date, end: Date) {
+  if (start < anchor || billingDate(anchor, start, 0).getTime() !== start.getTime() ||
+      billingDate(anchor, start, 1).getTime() !== end.getTime()) throw new Error("stripe_invoice_period");
+}
+
+async function verifiedSubscription(id: string, bound: Binding, config: StripeConfig, fetcher: typeof fetch) {
+  const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${id}`, undefined, undefined, fetcher), "subscription", config);
+  if (sub.id !== id || !STATUSES.includes(String(sub.status)) || typeof sub.cancel_at_period_end !== "boolean") {
+    throw new Error("stripe_subscription");
   }
-  return row;
+  const item = subscriptionItem(sub, bound.plan, bound.priceId, config);
+  if (bound.plan === "family-month") {
+    const anchor = new Date(bound.contractMade);
+    if (instant(sub.billing_cycle_anchor) !== anchor.toISOString()) throw new Error("stripe_monthly_anchor");
+    checkMonthlyPeriod(anchor, new Date(instant(item.current_period_start)), new Date(instant(item.current_period_end)));
+  }
+  return { sub, item, cancelAtPeriodEnd: sub.cancel_at_period_end };
 }
 
 async function stateProjection(eventId: string, occurredAt: string, subscriptionId: string, config: StripeConfig,
-  fetcher: typeof fetch): Promise<SubscriptionState> {
-  const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${subscriptionId}`, undefined, undefined, fetcher), "subscription", config);
-  if (sub.id !== subscriptionId || !STATUSES.includes(String(sub.status)) || typeof sub.cancel_at_period_end !== "boolean" ||
-      sub.currency !== "gbp") throw new Error("stripe_subscription");
-  const items = list(sub.items);
-  if (items.length !== 1) throw new Error("stripe_subscription_items");
+  db: SupabaseClient, fetcher: typeof fetch): Promise<SubscriptionState> {
+  const bound = await boundSubscription(db, subscriptionId);
+  const { sub, item, cancelAtPeriodEnd } = await verifiedSubscription(subscriptionId, bound, config, fetcher);
   return { version: 1, id: eventId, kind: "subscription_state", occurredAt, subscription: subscriptionId,
-    status: String(sub.status), periodEnd: instant(items[0].current_period_end), cancelAtPeriodEnd: sub.cancel_at_period_end,
+    status: String(sub.status), periodEnd: instant(item.current_period_end), cancelAtPeriodEnd,
     endedAt: sub.ended_at === null ? null : instant(sub.ended_at) };
 }
 
@@ -116,16 +141,35 @@ async function verifiedInvoicePayment(invoice: Record<string, unknown>, invoiceI
   return { paymentId, paidAt: captureTime(charge) };
 }
 
-/** Only the first annual period is adjusted to 365 UK days. The invoice keeps the original cycle on replay. */
-function paidPeriodEnd(invoice: Record<string, unknown>, plan: Plan, paidAt: string): string {
-  let periodEnd: string;
-  if (invoice.billing_reason === "subscription_create" && plans[plan].interval === "year") {
-    periodEnd = firstRenewal(new Date(paidAt)).toISOString();
-  } else {
-    periodEnd = instant(subscriptionPeriod(invoice).end);
+/** An invoice total alone cannot distinguish a full plan period from adjustments or a plan switch. */
+function paidPeriodEnd(invoice: Record<string, unknown>, bound: Omit<Binding, "accessStarts">, paidAt: string): string {
+  const lines = list(invoice.lines);
+  if (lines.length !== 1) throw new Error("stripe_invoice_lines");
+  const line = lines[0];
+  const parent = object(line.parent);
+  const pricing = object(line.pricing);
+  if (parent.type !== "subscription_item_details" || object(parent.subscription_item_details).proration !== false ||
+      pricing.type !== "price_details" || object(pricing.price_details).price !== bound.priceId ||
+      line.quantity !== 1 || line.currency !== "gbp" || line.amount !== expectedPence(bound.plan)) {
+    throw new Error("stripe_invoice_line");
   }
-  if (Date.parse(periodEnd) <= Date.parse(paidAt)) throw new Error("stripe_invoice_period");
-  return periodEnd;
+  const first = invoice.billing_reason === "subscription_create";
+  const period = object(line.period);
+  const start = new Date(instant(period.start));
+  const end = new Date(instant(period.end));
+  if (end <= start || end <= new Date(paidAt)) throw new Error("stripe_invoice_period");
+  if (bound.plan === "family-month") {
+    // No custom anchor or trial on monthly checkout. Capture can be later than the order.
+    const anchor = new Date(bound.contractMade);
+    if (first !== (start.getTime() === anchor.getTime())) throw new Error("stripe_invoice_period");
+    checkMonthlyPeriod(anchor, start, end);
+    return end.toISOString();
+  }
+  if (bound.plan === "plus-year" && ![365, 366].includes((end.getTime() - start.getTime()) / 86_400_000)) {
+    throw new Error("stripe_invoice_period");
+  }
+  // Only the first annual period is adjusted. The invoice keeps its original cycle on replay.
+  return first ? firstRenewal(new Date(paidAt)).toISOString() : end.toISOString();
 }
 
 async function paidProjection(eventId: string, occurredAt: string, invoice: Record<string, unknown>, config: StripeConfig,
@@ -143,8 +187,13 @@ async function paidProjection(eventId: string, occurredAt: string, invoice: Reco
 
   const { paymentId, paidAt } = await verifiedInvoicePayment(invoice, invoiceId, amount, config, fetcher);
 
-  if (!renewal && Date.parse(bound.access_starts) !== Date.parse(paidAt)) throw new Error("subscription_binding");
-  const periodEnd = paidPeriodEnd(invoice, bound.plan, paidAt);
+  if (!renewal && Date.parse(bound.accessStarts) !== Date.parse(paidAt)) throw new Error("subscription_binding");
+  const periodEnd = paidPeriodEnd(invoice, bound, paidAt);
+  if (renewal) {
+    // A replay can be older than the current cycle, never later.
+    const { item } = await verifiedSubscription(subscription, bound, config, fetcher);
+    if (bound.plan === "family-month" && periodEnd > instant(item.current_period_end)) throw new Error("stripe_invoice_period");
+  }
   return { version: 1, id: eventId, kind: "invoice_paid", occurredAt, subscription, invoice: invoiceId, paymentId,
     amountPence: amount, currency: "GBP", renewal, paidAt, periodEnd };
 }
@@ -332,11 +381,11 @@ export async function subscriptionProjection(event: Record<string, unknown>, con
     if (type === "invoice.paid") return paidProjection(eventId, occurredAt, invoice, config, db, fetcher);
     // A failed renewal changes nothing by itself; the subscription's own state (past_due, then
     // unpaid or canceled) is what we record.
-    return stateProjection(eventId, occurredAt, invoiceSubscription(invoice), config, fetcher);
+    return stateProjection(eventId, occurredAt, invoiceSubscription(invoice), config, db, fetcher);
   }
   if (type === "customer.subscription.updated" || type === "customer.subscription.deleted") {
     if (notification.object !== "subscription" || notification.livemode !== (config.mode === "live")) throw new Error("stripe_notification");
-    return stateProjection(eventId, occurredAt, providerId(notification.id, "sub"), config, fetcher);
+    return stateProjection(eventId, occurredAt, providerId(notification.id, "sub"), config, db, fetcher);
   }
   throw new Error("stripe_unsupported_event");
 }
@@ -358,10 +407,9 @@ export async function completeSubscriptionCheckout(event: Record<string, unknown
   const subscriptionId = providerId(session.subscription, "sub");
   const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${subscriptionId}`, undefined, undefined, fetcher), "subscription", config);
   const contractMade = timestamp(sub.created);
-  const items = list(sub.items);
   if (!isPlan(intent.plan) || intent.amountPence !== expectedPence(intent.plan) ||
-      sub.id !== subscriptionId || !isRunningSubscriptionStatus(sub.status) || sub.currency !== "gbp" ||
-      items.length !== 1 || object(items[0].price).id !== intent.priceId || items[0].quantity !== 1) throw new Error("stripe_subscription");
+      sub.id !== subscriptionId || !isRunningSubscriptionStatus(sub.status)) throw new Error("stripe_subscription");
+  const item = subscriptionItem(sub, intent.plan, intent.priceId, config);
   const invoice = await fetchInvoice(providerId(session.invoice ?? sub.latest_invoice, "in"), config, fetcher);
   const invoiceId = providerId(invoice.id, "in");
   if (invoice.billing_reason !== "subscription_create" || invoiceSubscription(invoice) !== subscriptionId ||
@@ -369,26 +417,26 @@ export async function completeSubscriptionCheckout(event: Record<string, unknown
       invoice.amount_due !== intent.amountPence || invoice.amount_remaining !== 0) throw new Error("stripe_invoice");
   const { paidAt } = await verifiedInvoicePayment(invoice, invoiceId, intent.amountPence, config, fetcher);
   const { interval } = plans[intent.plan];
-  const periodEnd = paidPeriodEnd(invoice, intent.plan, paidAt);
+  const periodEnd = paidPeriodEnd(invoice, { plan: intent.plan, priceId: intent.priceId, contractMade }, paidAt);
+  if (interval === "month" && (instant(sub.billing_cycle_anchor) !== contractMade ||
+      instant(item.current_period_start) !== contractMade || instant(item.current_period_end) !== periodEnd)) throw new Error("stripe_first_renewal");
   let runningStatus = sub.status;
   // Stripe's calendar anniversary can differ from the 365 UK days promised at checkout.
   // Never move a later cycle on a webhook replay.
   const end = Date.parse(periodEnd) / 1000;
-  if (sub.status === "trialing" && (interval !== "year" || sub.trial_end !== end || items[0].current_period_end !== end)) {
+  if (sub.status === "trialing" && (interval !== "year" || sub.trial_end !== end || item.current_period_end !== end)) {
     throw new Error("stripe_first_renewal");
   }
-  if (interval === "year" && items[0].current_period_end !== end) {
-    if (sub.latest_invoice !== invoiceId || instant(items[0].current_period_end) <= paidAt || end <= Date.now() / 1000) {
+  if (interval === "year" && item.current_period_end !== end) {
+    if (sub.latest_invoice !== invoiceId || instant(item.current_period_end) <= paidAt || end <= Date.now() / 1000) {
       throw new Error("stripe_first_renewal");
     }
     const moved = modeObject(await stripeRequest(config, `/v1/subscriptions/${subscriptionId}`,
       new URLSearchParams({ trial_end: String(end), proration_behavior: "none" }),
       `kws-first-renewal-${subscriptionId}-${end}`, fetcher), "subscription", config);
-    const updated = list(moved.items);
+    const updated = subscriptionItem(moved, intent.plan, intent.priceId, config);
     if (moved.id !== subscriptionId || moved.status !== "trialing" || moved.currency !== "gbp" ||
-        moved.trial_end !== end || updated.length !== 1 ||
-        updated[0].current_period_end !== end || object(updated[0].price).id !== intent.priceId ||
-        updated[0].quantity !== 1) throw new Error("stripe_first_renewal");
+        moved.trial_end !== end || updated.current_period_end !== end) throw new Error("stripe_first_renewal");
     runningStatus = moved.status;
   }
   const bind = await db.rpc("kws_bind_subscription", { intent: intent.id, provider_subscription: subscriptionId, plan: intent.plan,

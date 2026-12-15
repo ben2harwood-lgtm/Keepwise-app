@@ -1,5 +1,6 @@
 /** KW-S2: Stripe subscription events through the real webhook route, with mocked Stripe and database only. */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { recurringPrice, subscriptionLine } from "./helpers/subscription-line";
 import { createHmac } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { POST } from "../app/api/billing/webhook/route";
@@ -18,13 +19,15 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
   const renewal = opts.renewal ?? false;
   const amount = opts.amount ?? 9900;
   const lineEnd = seconds + (opts.plan === "family-month" ? 31 : 365) * 86400;
+  const anchor = opts.paidAt ? Date.parse(opts.paidAt) / 1000 : renewal ? seconds - 30 * 86400 : seconds;
+  const price = recurringPrice("price_fixture", amount, opts.plan === "family-month" ? "month" : "year");
   const invoice = { object: "invoice", id: "in_fixture", livemode: false, status: "paid", currency: "gbp",
     billing_reason: renewal ? "subscription_cycle" : "subscription_create",
     amount_due: amount, amount_paid: amount, amount_remaining: 0,
     parent: { type: "subscription_details", subscription_details: { subscription: "sub_fixture" } },
     payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", id: "inpay_fixture", invoice: "in_fixture",
       amount_paid: amount, currency: "gbp", status: "paid", payment: { type: "payment_intent", payment_intent: "pi_sub" } }] },
-    lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details" }, period: { start: seconds, end: lineEnd } }] } };
+    lines: { object: "list", has_more: false, data: [subscriptionLine(price.id, amount, seconds, lineEnd)] } };
   const payment = { object: "payment_intent", id: "pi_sub", livemode: false, amount, amount_received: amount, currency: "gbp",
     status: "succeeded", latest_charge: "ch_sub" };
   const charge = { object: "charge", id: "ch_sub", livemode: false, payment_intent: "pi_sub", amount, amount_captured: amount,
@@ -33,16 +36,17 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
   const refund = { object: "refund", id: "re_sub", charge: "ch_sub", payment_intent: "pi_sub", amount, status: "succeeded",
     currency: "gbp", created: seconds - 30 };
   const refundParts = [refund];
-  const subscription = { object: "subscription", id: "sub_fixture", created: Date.parse(opts.paidAt ?? accessStarts) / 1000, livemode: false, status: "active", currency: "gbp",
+  const subscription = { object: "subscription", id: "sub_fixture", created: anchor, billing_cycle_anchor: anchor, livemode: false, status: "active", currency: "gbp",
     cancel_at_period_end: false, ended_at: null as number | null,
-    items: { object: "list", has_more: false, data: [{ current_period_end: lineEnd, price: { id: "price_fixture" }, quantity: 1 }] } };
+    items: { object: "list", has_more: false, data: [{ current_period_start: renewal ? seconds : anchor, current_period_end: lineEnd, price, quantity: 1 }] } };
   const invoicePayments = { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_fixture",
     payment: { type: "payment_intent", payment_intent: "pi_sub" } }] };
   const rpc = vi.fn(async (_name: string, _params: { e: Record<string, unknown>; digest: string }) => ({ error: null }));
   const bound = opts.bound ?? true;
   const from = vi.fn((_table: string) => ({ select: vi.fn(() => ({ eq: vi.fn((_k: string, value: string) => ({
     single: vi.fn(async () => bound
-      ? { error: null, data: { plan: opts.plan ?? "family-year", access_starts: opts.paidAt ?? accessStarts, provider_subscription: value } }
+      ? { error: null, data: { plan: opts.plan ?? "family-year", access_starts: opts.paidAt ?? (renewal ? iso(anchor) : accessStarts), provider_subscription: value,
+          contract_made: iso(anchor), billing_intents: { price_id: "price_fixture" } } }
       : { error: { message: "no rows" }, data: null }),
   })) })) }));
   const db = { from, rpc } as unknown as SupabaseClient;
@@ -365,4 +369,78 @@ describe("a renewal collected across a refund made outside the account is refund
       ? new Response("{}", { status: 500 }) : real(input, init));
     expect((await POST(signed(refundEvent()))).status).toBe(503);
   });
+});
+
+describe("G7 billing intervals", () => {
+  it.each([
+    ["another price", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data[0].pricing.price_details.price = "price_other"; }],
+    ["a second, unrelated line", (f: ReturnType<typeof fixture>) => {
+      f.invoice.lines.data.push({ ...f.invoice.lines.data[0], parent: { type: "invoice_item_details", subscription_item_details: { proration: false } } });
+    }],
+    ["a proration", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data[0].parent.subscription_item_details.proration = true; }],
+    ["two units", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data[0].quantity = 2; }],
+    ["a balancing adjustment", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data[0].amount = 1099; }],
+    ["an annual period", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data[0].period.end = seconds + 365 * 86400; }],
+    ["a shifted start", (f: ReturnType<typeof fixture>) => { f.invoice.lines.data[0].period.start += 86400; }],
+  ] as const)("holds £11 with %s before writing", async (_, change) => {
+    for (const renewal of [false, true]) {
+      const f = fixture({ renewal, plan: "family-month", amount: 1100 });
+      change(f);
+      expect((await POST(signed(paidEvent()))).status).toBe(503);
+      expect(f.rpc).not.toHaveBeenCalled();
+    }
+  });
+
+  it.each([
+    ["2027-01-31T10:00Z", "2027-02-28T10:00Z", "2027-03-31T10:00Z"],
+    ["2028-01-31T23:30Z", "2028-02-29T23:30Z", "2028-03-31T23:30Z"],
+    ["2027-08-30T23:30Z", "2027-09-30T23:30Z", "2027-10-30T23:30Z"],
+  ])("keeps the original UTC anchor %s despite short months, clock changes and delayed collection", async (paidAt, start, end) => {
+    const f = fixture({ renewal: true, plan: "family-month", amount: 1100, paidAt });
+    const period = f.invoice.lines.data[0].period;
+    period.start = Date.parse(start) / 1000;
+    f.subscription.items.data[0].current_period_start = period.start;
+    period.end = f.subscription.items.data[0].current_period_end = Date.parse(end) / 1000;
+    f.charge.balance_transaction.created = period.start + 86400;
+    vi.setSystemTime((period.start + 86500) * 1000);
+    const event = { ...paidEvent(), created: period.start + 86460 };
+    expect((await POST(signed(event))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ amountPence: 1100, renewal: true, periodEnd: iso(period.end) });
+    f.rpc.mockClear();
+    period.end -= 86400;
+    expect((await POST(signed(event))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+
+  it.each([["plus-year", 19900, "month"], ["family-month", 1100, "year"]] as const)(
+    "rejects a provider switch from %s to %s pence per %s", async (plan, amount, interval) => {
+      const f = fixture({ plan, amount, renewal: true });
+      f.subscription.items.data[0].price.recurring.interval = interval;
+      expect((await POST(signed(notification("customer.subscription.updated", f.subscription)))).status).toBe(503);
+      expect((await POST(signed(paidEvent()))).status).toBe(503);
+      expect(f.rpc).not.toHaveBeenCalled();
+    });
+});
+
+it.each([false, true])("holds a £199 Plus invoice covering just one month (renewal %s)", async renewal => {
+  const f = fixture({ plan: "plus-year", amount: 19900, renewal });
+  f.invoice.lines.data[0].period.end = seconds + 31 * 86400;
+  expect((await POST(signed(paidEvent()))).status).toBe(503);
+  expect(f.rpc).not.toHaveBeenCalled();
+});
+
+it("holds an annual-length provider cycle even on a monthly price", async () => {
+  const f = fixture({ plan: "family-month", amount: 1100 });
+  f.subscription.items.data[0].current_period_end = seconds + 365 * 86400;
+  expect((await POST(signed(notification("customer.subscription.updated", f.subscription)))).status).toBe(503);
+  expect(f.rpc).not.toHaveBeenCalled();
+});
+
+it("never grants another month beyond the verified provider period", async () => {
+  const f = fixture({ renewal: true, plan: "family-month", amount: 1100 });
+  const item = f.subscription.items.data[0];
+  item.current_period_start = f.subscription.billing_cycle_anchor;
+  item.current_period_end = seconds;
+  expect((await POST(signed(paidEvent()))).status).toBe(503);
+  expect(f.rpc).not.toHaveBeenCalled();
 });

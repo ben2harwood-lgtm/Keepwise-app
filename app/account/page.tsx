@@ -10,6 +10,7 @@ import { accountPurchases, refundEligible, type AccountPurchase } from "../../li
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { legal } from "../../lib/legal";
 import { membershipState, refundDeadline, refundMessage, renewalMarker, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
+import { MONTHLY_BILLING } from "../../lib/offer";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { gbp, gbpPence, plans } from "../../lib/pricing";
 import { ukDate } from "../../lib/billing/subscription";
@@ -42,6 +43,7 @@ function Membership({ sub, state, progress }: { sub: MemberSubscription; state: 
       <p>{state.control.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>
     </>}
     {renews && <p>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
+    {renews && sub.plan === "family-month" && <p>{MONTHLY_BILLING}</p>}
     {state.control && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={state.control.value} />
       <button className="button button-secondary" type="submit">{state.control.label}</button>

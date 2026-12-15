@@ -1,6 +1,6 @@
 import { sameOriginPost, readAuthForm, AUTH_HEADERS, appOrigin } from "../../../../lib/auth/policy";
 import { getAdultSession } from "../../../../lib/auth/session";
-import { isPlan } from "../../../../lib/pricing";
+import { isPlan, plans } from "../../../../lib/pricing";
 import { checkoutPath, isCheckoutTier, prepareCheckout, databaseCheckoutIo, liveCheckoutAllowed, START_NOW_FIELD, START_NOW_VERSIONS, startNowWording, checkoutOpenNow } from "../../../../lib/checkout";
 import { getDb } from "../../../../lib/db";
 import { canSell } from "../../../../lib/legal";
@@ -16,8 +16,10 @@ export async function POST(request: Request): Promise<Response> {
     const form = await readAuthForm(request);
     const tier = form.get("tier") ?? "";
     const plan = form.get("plan") ?? "family-year";
+    const interval = form.get("interval");
     if (!isCheckoutTier(tier) || !isPlan(plan) || form.getAll("plan").length > 1 || (tier !== "system" && form.has("plan")) ||
-        [...form.keys()].some(k => k !== "tier" && k !== "plan" && k !== START_NOW_FIELD) || form.getAll("tier").length !== 1 ||
+        form.getAll("interval").length > 1 || (interval !== null && (!form.has("plan") || interval !== plans[plan].interval)) ||
+        [...form.keys()].some(k => k !== "tier" && k !== "plan" && k !== "interval" && k !== START_NOW_FIELD) || form.getAll("tier").length !== 1 ||
         form.getAll(START_NOW_FIELD).length > 1) {
       return new Response("Invalid checkout", { status: 400, headers: AUTH_HEADERS });
     }
@@ -43,7 +45,7 @@ export async function POST(request: Request): Promise<Response> {
     let destination: string;
     try {
       destination = await prepareCheckout(tier, databaseCheckoutIo(db, session.user,
-        nativeCheckoutSession(config, origin), priceId, nativeTerminalUnpaid(config, origin), checkoutContext(config, origin)), ticked, now, plan);
+        nativeCheckoutSession(config, origin), priceId, nativeTerminalUnpaid(config, origin), checkoutContext(config, origin), interval), ticked, now, plan);
     } catch { return refused(back); }
     return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: destination } });
   } catch {

@@ -468,6 +468,20 @@ describe("changing plan during subscription checkout", () => {
     const submit = () => POST(nativePost("system", `&plan=plus-year&start_now=${startNowWording().version}`));
     return { old, next, submit, rpc, actions };
   }
+  it("requires the new interval before replacing an unpaid monthly session with Plus", async () => {
+    const { old, next, submit, actions } = switchPlan();
+    Object.assign(old.row, { plan: "family-month", amount_pence: 1100 });
+    old.price.recurring.interval = "month";
+    old.price.unit_amount = old.item.amount_total = old.item.amount_subtotal = 1100;
+    old.session.amount_total = old.session.amount_subtotal = 1100;
+    expect((await submit()).headers.get("location")).toContain("refused=1");
+    expect(actions).toEqual(["kws_create_intent"]);
+    const confirm = (interval: string) => POST(nativePost("system", `&plan=plus-year&interval=${interval}&start_now=${startNowWording().version}`));
+    expect((await confirm("month")).status).toBe(400);
+    expect((await confirm("year&interval=month")).status).toBe(400);
+    expect((await confirm("year")).headers.get("location")).toBe(next.session.url);
+    expect(actions.indexOf("kwa8b_retire_intent")).toBeLessThan(actions.indexOf("kws_note_start_now"));
+  });
   it("expires and verifies the open unpaid session before allocating the new plan", async () => {
     const { next, submit, rpc, actions } = switchPlan();
     expect((await submit()).headers.get("location")).toBe(next.session.url);

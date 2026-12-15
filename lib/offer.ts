@@ -7,6 +7,7 @@ import { gbpPence, plans } from "./pricing";
  */
 const price = gbpPence(plans["family-year"].pence);
 export const planPrices = `${plans["family-year"].name} costs ${price} a year or ${gbpPence(plans["family-month"].pence)} a month. ${plans["plus-year"].name} costs ${gbpPence(plans["plus-year"].pence)} a year.`;
+export const MONTHLY_BILLING = "Monthly Family renews on the original billing day in UTC. If a month is shorter, we use its last day and return to the original day when possible. We show dates in UK time, so the date can shift when UK clocks change.";
 export const membershipStart = "Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month.";
 
 export const offer = {

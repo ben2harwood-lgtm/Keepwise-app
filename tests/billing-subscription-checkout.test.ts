@@ -1,5 +1,6 @@
 /** KW-S2 step 3: full-price membership subscriptions (mocked Stripe and database). */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { recurringPrice, subscriptionLine } from "./helpers/subscription-line";
 import { createHmac } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { POST } from "../app/api/billing/webhook/route";
@@ -29,13 +30,12 @@ function fixture() {
     status: "open", payment_status: "unpaid", url: "https://checkout.stripe.com/c/pay/cs_test_sub" };
   const item = { price, quantity: 1, currency: "gbp", amount_subtotal: 9900, amount_total: 9900, amount_discount: 0, amount_tax: 0 };
   const subscription = { object: "subscription", id: "sub_new", created: seconds - 310, livemode: false, status: "active", currency: "gbp",
-    latest_invoice: "in_first", trial_end: null as number | null,
-    items: { object: "list", has_more: false, data: [{ price: { id: "price_year" }, quantity: 1, current_period_end: Date.parse(RENEWAL_ISO) / 1000 }] } };
+    billing_cycle_anchor: seconds - 300, latest_invoice: "in_first", trial_end: null as number | null,
+    items: { object: "list", has_more: false, data: [{ price: recurringPrice("price_year", 9900, "year"), quantity: 1, current_period_start: seconds - 300, current_period_end: Date.parse(RENEWAL_ISO) / 1000 }] } };
   const invoice = { object: "invoice", id: "in_first", livemode: false, status: "paid", currency: "gbp", billing_reason: "subscription_create",
     amount_due: 9900, amount_paid: 9900, amount_remaining: 0,
     parent: { type: "subscription_details", subscription_details: { subscription: "sub_new" } },
-    lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details" },
-      period: { start: seconds - 300, end: subscription.items.data[0].current_period_end } }] },
+    lines: { object: "list", has_more: false, data: [subscriptionLine("price_year", 9900, seconds - 300, subscription.items.data[0].current_period_end)] },
     payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_first", amount_paid: 9900, currency: "gbp",
       status: "paid", payment: { type: "payment_intent", payment_intent: "pi_first" } }] } };
   const payment = { object: "payment_intent", id: "pi_first", livemode: false, status: "succeeded", amount: 9900, amount_received: 9900,
@@ -93,20 +93,28 @@ beforeEach(() => {
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
 
+function planFixture(plan: NonNullable<CheckoutIntent["plan"]>, amount: number, interval: string) {
+  const f = fixture();
+  f.intent.plan = f.row.plan = plan;
+  f.intent.amountPence = f.row.amount_pence = f.price.unit_amount = amount;
+  f.price.recurring.interval = interval;
+  f.subscription.items.data[0].price = recurringPrice(f.price.id, amount, interval);
+  f.invoice.lines.data[0].amount = amount;
+  if (interval === "month") {
+    f.subscription.created = f.subscription.billing_cycle_anchor;
+    f.invoice.lines.data[0].period.end = f.subscription.items.data[0].current_period_end = Date.parse("2027-01-20T09:55:00Z") / 1000;
+  }
+  f.item.amount_total = f.item.amount_subtotal = f.session.amount_total = f.session.amount_subtotal = amount;
+  f.invoice.amount_paid = f.invoice.amount_due = f.invoice.payments.data[0].amount_paid = amount;
+  f.payment.amount = f.payment.amount_received = f.charge.amount = f.charge.amount_captured = f.charge.balance_transaction.amount = amount;
+  return f;
+}
+
 describe("membership subscription checkout", () => {
   it.each([
     ["family-year", 9900, "year"], ["family-month", 1100, "month"], ["plus-year", 19900, "year"],
   ] as const)("creates and binds %s at list price with no discounts or subscription edits", async (plan, amount, interval) => {
-    const f = fixture();
-    f.intent.plan = f.row.plan = plan;
-    f.intent.amountPence = f.row.amount_pence = f.price.unit_amount = amount;
-    f.price.recurring.interval = interval;
-    if (interval === "month") {
-      f.invoice.lines.data[0].period.end = f.subscription.items.data[0].current_period_end = Date.parse("2027-01-20T09:55:00Z") / 1000;
-    }
-    f.item.amount_total = f.item.amount_subtotal = f.session.amount_total = f.session.amount_subtotal = amount;
-    f.invoice.amount_paid = f.invoice.amount_due = f.invoice.payments.data[0].amount_paid = amount;
-    f.payment.amount = f.payment.amount_received = f.charge.amount = f.charge.amount_captured = f.charge.balance_transaction.amount = amount;
+    const f = planFixture(plan, amount, interval);
     const created = await nativeCheckoutSession(stripeConfig()!, "https://keepwise.test", f.fetcher)(f.intent);
     expect(created.amountPence).toBe(amount);
     expect(f.posts[0].body.get("custom_text[submit][message]")).toContain(`£${amount / 100} a ${interval}`);
@@ -243,4 +251,18 @@ describe("membership subscription checkout", () => {
     expect((await POST(completed("checkout.session.expired"))).status).toBe(204);
     expect(f.rpc).not.toHaveBeenCalled(); expect(f.posts).toHaveLength(0);
   });
+});
+
+it.each(["interval", "invoice", "period", "anchor", "start"])("holds a paid monthly checkout with mismatched %s before binding", async mismatch => {
+  const f = planFixture("family-month", 1100, "month");
+  paidSession(f);
+  const item = f.subscription.items.data[0];
+  if (mismatch === "interval") item.price.recurring.interval = "year";
+  if (mismatch === "start") item.current_period_start += 86400;
+  if (mismatch === "period") item.current_period_end += 86400;
+  if (mismatch === "invoice") f.invoice.lines.data[0].pricing.price_details.price = "price_other";
+  if (mismatch === "anchor") f.subscription.billing_cycle_anchor += 86400;
+  expect((await POST(completed())).status).toBe(503);
+  expect(f.rpc).not.toHaveBeenCalled();
+  expect(f.posts).toHaveLength(0);
 });

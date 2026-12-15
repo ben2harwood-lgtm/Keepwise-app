@@ -8,7 +8,7 @@ import { legal, legalReady, noticeDetails, sharingOn, syncLive } from "../../lib
 import { firstRenewalDate, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
 import { GIFT_REFUNDS, GIFT_TERMS } from "../../lib/billing/gift";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
-import { membershipStart, planPrices } from "../../lib/offer";
+import { membershipStart, planPrices, MONTHLY_BILLING } from "../../lib/offer";
 
 // Built on each request, to match the release, contact settings and household sharing.
 export const dynamic = "force-dynamic";
@@ -134,6 +134,15 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
         <h2>15. Your legal rights.</h2>
         <p>Nothing in these terms takes away rights you have under UK consumer law. These terms are governed by the law of England and Wales.</p>
       </section>
+      <aside aria-label="Billing dates">
+        <h3>Billing dates at a glance</h3>
+        <dl>
+          <dt>Family monthly</dt>
+          <dd>{MONTHLY_BILLING}</dd>
+          <dt>Family Plus</dt>
+          <dd>Family Plus is available yearly only.</dd>
+        </dl>
+      </aside>
     </>
   );
 }

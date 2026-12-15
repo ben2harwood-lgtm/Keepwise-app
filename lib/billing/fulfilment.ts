@@ -98,6 +98,7 @@ function validAmount(amount: unknown): amount is number {
 }
 function sessionPrefix(config: StripeConfig): string { return `cs_${config.mode}`; }
 export function stripePriceId(tier: BillingTier, plan: Plan = "family-year"): string | null {
+  if (!isPlan(plan)) return null;
   // KW-A8D: a renewal is the same membership, so with an access period set it uses the membership price
   // unless the dormant July renewal price is set.
   const price = (tier === "gift" ? process.env.STRIPE_PRICE_GIFT : tier === "system"
@@ -151,7 +152,7 @@ export function list(value: unknown): Record<string, unknown>[] {
   if (result.object !== "list" || result.has_more !== false || !Array.isArray(result.data)) throw new Error("stripe_list");
   return result.data.map(object);
 }
-function validatePrice(value: unknown, intent: CheckoutIntent, config: StripeConfig, recurring: boolean, requireActive = false): void {
+export function validatePrice(value: unknown, intent: Pick<CheckoutIntent, "plan" | "priceId" | "amountPence">, config: StripeConfig, recurring: boolean, requireActive = false): void {
   const price = modeObject(value, "price", config);
   const termsMatch = recurring
     ? isPlan(intent.plan) && price.type === "recurring" && object(price.recurring).interval === plans[intent.plan].interval && object(price.recurring).interval_count === 1 &&
@@ -192,9 +193,9 @@ export function checkoutContext(config: StripeConfig, origin: string): string {
 /** Stripe can stay open past midnight, so give the rule here and the date on our checkout and receipt. */
 export function renewalSummary(plan: Plan = "family-year"): string {
   const { pence, interval } = plans[plan];
-  const timing = interval === "year" ? "365 days" : "one calendar month";
+  const timing = interval === "year" ? "365 days after the day you pay (UK time)" : "one calendar month from the start of your subscription (UTC)";
   const reminder = interval === "year" ? `We email you ${YEARLY_REMINDER_TIMING}.` : MONTHLY_REMINDERS;
-  return `Your membership starts as soon as you pay. It renews automatically at ${gbpPence(pence)} a ${interval}, ${timing} after the day you pay (UK time), unless you cancel. ${reminder} Cancel any time from your account page; cancel within 14 days of paying for a full refund.`;
+  return `Your membership starts as soon as you pay. It renews automatically at ${gbpPence(pence)} a ${interval}, ${timing}, unless you cancel. ${reminder} Cancel any time from your account page; cancel within 14 days of paying for a full refund.`;
 }
 /** Ordinary checkout creation retries reuse the original idempotency key. */
 async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, origin: string,

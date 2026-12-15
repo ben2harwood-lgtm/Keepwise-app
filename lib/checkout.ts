@@ -1,5 +1,6 @@
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./notices/schedule";
 import { gbpPence, isPlan, offer, plans, type Plan } from "./pricing";
+import { MONTHLY_BILLING } from "./offer";
 import { DMCC_SUBSCRIPTIONS_START, firstRenewal, startOfUkDay, ukDate } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ownEndsAt, type AccessUser } from "./access";
@@ -52,7 +53,7 @@ export interface CheckoutIo {
 }
 /** Redirect only after durable session binding. The native adapter verifies provider mode and terms. */
 export async function prepareCheckout(tier: BillingTier, io: CheckoutIo, startWording = startNowWording().version, now = new Date(), plan: Plan = "family-year"): Promise<string> {
-  if (tier === "gift" && !SUBSCRIPTION_BILLING_READY) throw new Error("checkout_denied");
+  if (!isPlan(plan) || (tier === "gift" && !SUBSCRIPTION_BILLING_READY)) throw new Error("checkout_denied");
   // The tick must be in the wording in force now (startNowWording), and the checkout must close before the contract
   // rules change at the next boundary (checkoutOpenNow), so a buyer always pays under the words they were shown.
   if (startWording !== startNowWording(now).version || !checkoutOpenNow(now)) throw new Error("checkout_wording");
@@ -79,7 +80,8 @@ export async function prepareCheckout(tier: BillingTier, io: CheckoutIo, startWo
 
 /** Only pass an adult returned by verified server auth. No browser user id enters here. */
 export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
-  createSession: CheckoutIo["createSession"], priceId: string, terminalUnpaid?: (intent: CheckoutIntent, replacement?: Plan) => Promise<string>, providerContext?: string): CheckoutIo {
+  createSession: CheckoutIo["createSession"], priceId: string, terminalUnpaid?: (intent: CheckoutIntent, replacement?: Plan) => Promise<string>, providerContext?: string,
+  confirmedInterval: "year" | "month" | null = null): CheckoutIo {
   return {
     adult: async () => adult, createSession,
     async createIntent(userId, tier, plan: Plan = "family-year") {
@@ -109,6 +111,9 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
         if (current && !retirable) return intent;
         if (!retirable) throw new Error("intent_recovery_required");
         let provider_session: string;
+        // A legacy POST may omit the plan and default to yearly. Never let that retire a monthly session.
+        if (tier === "system" && isPlan(intent.plan) && plans[intent.plan].interval !== plans[plan].interval &&
+            confirmedInterval !== plans[plan].interval) throw new Error("checkout_interval");
         const changingPlan = tier === "system" && isPlan(intent.plan) && intent.plan !== plan;
         if (changingPlan && (row.paid_at || row.payment_id)) throw new Error("intent_recovery_required");
         try { provider_session = await terminalUnpaid(intent, changingPlan ? plan : undefined); } catch (error) {
@@ -156,12 +161,16 @@ export function keyInfo(now = new Date(), plan: Plan = "family-year"): string[] 
   const yearly = interval === "year";
   const equivalent = yearly ? ` (about ${gbpPence(Math.round(pence / 12))} a month)` : "";
   const renews = firstRenewalDate(now, interval);
-  const timing = yearly ? ", and a day later if you pay after it: always 365 days after the day you pay" : ", one calendar month after payment";
+  const timing = yearly
+    ? `${renews} if you pay before midnight tonight (UK time), and a day later if you pay after it: always 365 days after the day you pay`
+    : `${renews} (UK time) if you start now`;
   return [
     `Today: you pay ${gbpPence(pence)} for your first ${interval}${equivalent}.`,
-    `Starts: today. Your membership opens as soon as the payment goes through, and your first ${interval} runs for ${yearly ? "365 days" : "one calendar month"} from then.`,
-    `First renewal: ${renews} if you pay before midnight tonight (UK time)${timing}, at ${gbpPence(pence)}${equivalent}. It then renews automatically every ${interval} unless you cancel. If we ever change the renewal price, we tell you before your next renewal, in time to cancel before you are charged.`,
-    yearly ? RENEWAL_REMINDER_LINE : MONTHLY_REMINDERS,
+    yearly
+      ? "Starts: today. Your membership opens as soon as the payment goes through, and your first year runs for 365 days from then."
+      : "Starts: today. Your membership opens as soon as the payment goes through. Your first billing month runs from the start of your subscription.",
+    `First renewal: ${timing}, at ${gbpPence(pence)}${equivalent}. It then renews automatically every ${interval} unless you cancel. If we ever change the renewal price, we tell you before your next renewal, in time to cancel before you are charged.`,
+    ...(yearly ? [RENEWAL_REMINDER_LINE] : [MONTHLY_BILLING, MONTHLY_REMINDERS]),
     `Cancel: any time, in one step, from your account page. Your membership then runs to the end of the ${interval} you have paid for and is not renewed.`,
     `Refunds: you can cancel within 14 days of paying, by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back, whether or not you have used it. We promise the same after every ${interval}ly renewal. This is on top of your rights under UK consumer law.`,
     // Contracts made from 1 January 2027 have the statutory renewal cooling-off period (DMCC Act 2024 s265; the
