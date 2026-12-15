@@ -105,6 +105,32 @@ describe("child-facing and closed pages", () => {
     const links = playbookLinks();
     expect(links).toHaveLength(25);
     expect(new Set(links).size).toBe(10);
+
+    vi.stubEnv("LAUNCH_ALL", "");
+    for (const release of ["r0", "r1"]) {
+      vi.stubEnv("KEEPWISE_RELEASE", release);
+      expect(playbookLinks(), release).toEqual([]);
+      for (const href of new Set(links)) expect(status(href), href).toBe(404);
+    }
+  });
+
+  it("does not direct members to read a playbook when only its topic is shown", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    for (const { slug, body } of byType("platform")) {
+      if (!body.includes("/library/playbooks/")) continue;
+      const page = parsePage(renderToStaticMarkup(<Mdx source={body} />));
+      const topics = page.querySelectorAll("h2").find((heading: { text: string }) => heading.text === "Related topics");
+      const list = topics?.nextElementSibling;
+      expect(list?.tagName, slug).toBe("UL");
+      vi.stubEnv("LAUNCH_ALL", "1");
+      const linked = parsePage(renderToStaticMarkup(<Mdx source={body} />));
+      vi.stubEnv("LAUNCH_ALL", "");
+      const playbooks = linked.querySelectorAll('a[href^="/library/playbooks/"]');
+      expect(playbooks.length, slug).toBeGreaterThan(0);
+      for (const link of playbooks) {
+        expect(list?.text, slug).toContain(link.text);
+      }
+    }
   });
 
   it("keeps link text, live deep links and external links, restoring held links only when served", () => {
