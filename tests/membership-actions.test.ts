@@ -584,6 +584,17 @@ describe("scheduled cancellation recovery", () => {
     f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ? [row] : name === "kwn_due_acks" ? [] : true }));
     return { ...f, send };
   }
+  it("reconciles charges and completes a queued renewal stop after Stripe has ended the subscription", async () => {
+    const f = await queuedDuringOutage("cancel", { at: now / 1000 + 1 });
+    f.provider.status = "canceled";
+    f.provider.ended_at = now / 1000 + 2;
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });
+    expect(f.calls.filter(c => c.method !== "GET").map(c => c.key)).toEqual(["kws-refund-pi_renew"]);
+    expect(f.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", { request_key: "ack1", live_end: null, unpaid: false });
+    const refund = f.calls.findIndex(c => c.key === "kws-refund-pi_renew");
+    const completion = f.rpc.mock.calls.findIndex(([name]) => name === "kwn_complete_cancellation");
+    expect(f.rpc.mock.invocationCallOrder[completion]).toBeGreaterThan(f.fetcher.mock.invocationCallOrder[refund]);
+  });
   it("keeps a past-due membership through period end when Stripe collects after cancel renewal", async () => {
     const f = await queuedDuringOutage("cancel", { at: now / 1000 + 1, outstanding: true });
     expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });

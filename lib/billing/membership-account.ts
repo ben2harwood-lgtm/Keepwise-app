@@ -173,8 +173,10 @@ export async function endNowProgress(config: StripeConfig, sub: MemberSubscripti
  * paid period and then stops, or carries on renewing. Setting the same value twice is harmless.
  */
 export async function setRenewal(config: StripeConfig, sub: MemberSubscription, cancel: boolean,
-  fetcher: typeof fetch = fetch) {
+  fetcher: typeof fetch = fetch, attempt: "initial" | "recovery" = "initial") {
   const provider = await liveSubscription(config, sub, fetcher);
+  // A queued stop can outlive the subscription. Recovery still has to reconcile later charges.
+  if (cancel && attempt === "recovery" && provider.status === "canceled") return null;
   // past_due is still running (Stripe is retrying a failed renewal), so it can be cancelled or resumed too.
   if (!LIVE.includes(String(provider.status)) || provider.ended_at !== null) throw new Error("membership_not_live");
   const updated = provider.cancel_at_period_end === cancel ? provider : modeObject(await stripeRequest(config, `/v1/subscriptions/${sub.providerSubscription}`,

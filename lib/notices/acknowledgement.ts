@@ -45,7 +45,7 @@ async function applyCancellation(db: SupabaseClient, sub: MemberSubscription, re
   const original = new Date(request.notified_at);
   let renewal;
   if (request.action === "cancel") {
-    renewal = await setRenewal(config, sub, true);
+    renewal = await setRenewal(config, sub, true, fetch, attempt);
     // A webhook can advance the local period after notification, even before the first billing read.
     if (!await refundPaymentsSince(sub.providerSubscription, original, config, fetch, "new-renewals")) return false;
   } else if (request.action === "end-now") {
