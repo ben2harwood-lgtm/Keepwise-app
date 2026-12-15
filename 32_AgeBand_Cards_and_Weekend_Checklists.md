@@ -64,7 +64,7 @@ Starting secondary school brings a jump in varied use — YouTube, WhatsApp, gam
 - **Strangers / early grooming** — who messages them, and what to do ([/library/conversations/strangers-grooming](/library/conversations/strangers-grooming)).
 
 ### If something's wrong
-You're hands-on now — sit with them, screenshot, and block/report together. **Report abuse or grooming to CEOP (CEOP-NCA): ceop.police.uk/safety-centre.** **Worried about a child? NSPCC: 0808 800 5000.** **Childline (for them): 0800 1111.** **Nude images of an under-18 shared or threatened — Report Remove (IWF/Childline).** In immediate danger, call **999**. See [/emergency](/emergency).
+Sit with them. If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward it. Note usernames and links instead. Block and report together. **Report abuse or grooming to CEOP (CEOP-NCA): ceop.police.uk/safety-centre.** **Worried about a child? NSPCC: 0808 800 5000.** **Childline (for them): 0800 1111.** **Nude images of an under-18 shared or threatened — Report Remove (IWF/Childline).** In immediate danger, call **999**. See [/emergency](/emergency).
 
 ---
 
@@ -100,7 +100,7 @@ They've hit the 13+ minimum, so Instagram, Snapchat and TikTok arrive fast — a
 - **AI chatbots & companions, plus screen-time set together** — agree limits collaboratively, not imposed. → `/library/conversations`
 
 ### If something's wrong
-**Immediate danger: call 999.** Nude image of an under-18 shared or threatened: **Childline Report Remove** (childline.org.uk/remove) and **Childline 0800 1111**. Online sexual pressure or grooming: **CEOP** (ceop.police.uk/Safety-Centre). General worry: **NSPCC 0808 800 5000**. Full routing: **Bearings/emergency**. For sextortion: *stop, don't pay, don't delete, screenshot, block, tell — and report.*
+**Immediate danger: call 999.** Nude image of an under-18 shared or threatened: **Childline Report Remove** (childline.org.uk/remove) and **Childline 0800 1111**. Online sexual pressure or grooming: **CEOP** (ceop.police.uk/Safety-Centre). General worry: **NSPCC 0808 800 5000**. Full routing: **Bearings/emergency**. For sextortion: *stop and don't pay. Do not save, screenshot, copy, download or forward the image itself. Tell a trusted adult, block and report.*
 
 ---
 
