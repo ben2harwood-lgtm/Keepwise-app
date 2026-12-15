@@ -63,10 +63,11 @@ function Membership({ sub, state, progress }: { sub: MemberSubscription; state: 
         ended >= Date.parse(payment.paidAt) && paymentRefund(payment, new Date(ended)).right !== null;
       return <li key={payment.invoice}>
         <p>{gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.renewal ? ", renewal" : ", first year"}. {payment.refunded ? "Refunded." : ""}</p>
+        {!payment.refunded && refund.statutory && <p>Legal cancellation deadline – {refundDeadline(refund.statutory)}.</p>}
         {!payment.refunded && (!refund.right || !payment.cancelInfoAt) && <p>{refundMessage(payment)}</p>}
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
-          <p>{payment.cancelInfoAt && <>You can cancel and have this payment back in full until {refundDeadline(refund.until)}, the end of your 14 days to cancel. </>}A refund ends your membership straight away.</p>
+          <p>{payment.cancelInfoAt && <>Our refund promise lets you cancel and have this payment back in full until {refundDeadline(refund.until)}, the end of your 14 days to cancel. </>}A refund ends your membership straight away.</p>
           <button className="button button-secondary" type="submit">Refund this payment</button>
         </form>}
         {unfinished && <form action="/api/account/membership" method="post">

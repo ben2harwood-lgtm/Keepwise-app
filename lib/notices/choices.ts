@@ -10,8 +10,16 @@ export async function readChoices(db: SupabaseClient, userId: string): Promise<N
   return { checkin: Boolean(data?.checkin_since), radar: Boolean(data?.radar_since) };
 }
 
-export async function saveChoices(db: SupabaseClient, userId: string, choices: NoticeChoices, now = new Date()): Promise<void> {
-  const { error } = await db.rpc("kwn_set_choices", { adult: userId, checkin: choices.checkin, radar: choices.radar, at: now.toISOString() });
+export async function saveCheckin(db: SupabaseClient, userId: string, checkin: boolean, now = new Date()): Promise<void> {
+  if (!checkin) return unsubscribe(db, userId, "checkin", now);
+  const current = await readChoices(db, userId);
+  if (current.checkin) return;
+  const at = now.toISOString();
+  // The two-choice RPC would either clear radar or risk undoing a concurrent unsubscribe.
+  // For an existing radar subscriber, set only the missing check-in timestamp.
+  const { error } = current.radar
+    ? await db.from("notice_choices").update({ checkin_since: at, updated_at: at }).eq("user_id", userId).is("checkin_since", null)
+    : await db.rpc("kwn_set_choices", { adult: userId, checkin: true, radar: false, at });
   if (error) throw new Error("notices_choices");
 }
 
