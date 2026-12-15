@@ -85,6 +85,26 @@ end $$;
 revoke all on function kws_create_intent(uuid,text,text,integer,text) from public, anon, authenticated;
 grant execute on function kws_create_intent(uuid,text,text,integer,text) to service_role;
 
+-- Activation can predate checkout completion. Fill the binding's placeholder in the
+-- same transaction, without replacing a newer state or reviving a cancelled subscription.
+create function kws_bind_subscription(intent uuid, provider_subscription text, plan text,
+  access_starts timestamptz, period_end timestamptz, observed_at timestamptz, contract_made timestamptz, running_status text)
+returns billing_subscriptions language plpgsql set search_path = public, pg_temp as $$
+declare s billing_subscriptions;
+begin
+  if running_status is null or running_status not in ('active','trialing') then raise exception 'invalid_status'; end if;
+  s := kws_bind_subscription(intent, provider_subscription, plan, access_starts, period_end, observed_at, contract_made);
+  if s.status = 'incomplete' then
+    update billing_subscriptions set status = running_status, status_at = observed_at
+      where id = s.id and status = 'incomplete' and status_at <= observed_at;
+    select * into strict s from billing_subscriptions where id = s.id;
+  end if;
+  return s;
+end $$;
+revoke all on function kws_bind_subscription(uuid,text,text,timestamptz,timestamptz,timestamptz,timestamptz,text)
+  from public, anon, authenticated;
+grant execute on function kws_bind_subscription(uuid,text,text,timestamptz,timestamptz,timestamptz,timestamptz,text) to service_role;
+
 -- Apply one verified projection event. Same id + same digest is a no-op; same id + other digest fails.
 -- State events apply only if not older than the stored state, so out-of-order delivery cannot revive
 -- a cancelled subscription. A refund is terminal for its payment.

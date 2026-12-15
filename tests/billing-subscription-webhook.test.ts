@@ -70,8 +70,9 @@ function notification(type: string, object: unknown, id = "evt_sub") {
 }
 function signed(event: unknown) {
   const body = JSON.stringify(event);
+  const t = Date.now() / 1000;
   return new Request("https://keepwise.test/api/billing/webhook", { method: "POST", body, headers: {
-    "Stripe-Signature": `t=${seconds},v1=${createHmac("sha256", secret).update(`${seconds}.${body}`).digest("hex")}` } });
+    "Stripe-Signature": `t=${t},v1=${createHmac("sha256", secret).update(`${t}.${body}`).digest("hex")}` } });
 }
 const paidEvent = () => notification("invoice.paid", { object: "invoice", id: "in_fixture", livemode: false });
 beforeEach(() => {
@@ -123,9 +124,20 @@ describe("KW-S2 subscription webhooks", () => {
     f.subscription.items.data[0].current_period_end = end;
     const event = { ...paidEvent(), created: start + 30 };
     const config = stripeConfig()!;
+    // Activation arrives one second before checkout, while there is no binding yet.
+    const activation = { ...notification("customer.subscription.updated", f.subscription, "evt_active"), created: event.created - 1 };
+    f.rpc.mockRejectedValueOnce(new Error("unbound subscription"));
+    expect((await POST(signed(activation))).status).toBe(503);
     await completeSubscriptionCheckout({ created: event.created }, { subscription: f.subscription.id, invoice: f.invoice.id },
       { id: "intent_fixture", tier: "system", plan: "family-month", amountPence: 1100, currency: "GBP",
         priceId: "price_fixture", sessionId: "cs_test_fixture", createdAt: iso(start - 60) }, config, f.db, f.fetcher);
+    expect((await POST(signed(activation))).status).toBe(204);
+    expect(f.rpc).toHaveBeenLastCalledWith("kws_apply_event", expect.objectContaining({
+      e: expect.objectContaining({ id: "evt_active", status: "active", occurredAt: iso(activation.created) }),
+    }));
+    expect(f.rpc).toHaveBeenCalledWith("kws_bind_subscription", expect.objectContaining({
+      running_status: "active", observed_at: iso(event.created),
+    }));
     const payment = await subscriptionProjection(event, config, f.db, f.fetcher);
     expect.soft(f.rpc).toHaveBeenCalledWith("kws_bind_subscription", expect.objectContaining({ access_starts: paidAt, period_end: periodEnd }));
     expect(payment).toMatchObject({ kind: "invoice_paid", renewal: false, paidAt, periodEnd });

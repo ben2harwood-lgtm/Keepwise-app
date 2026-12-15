@@ -114,6 +114,7 @@ describe("membership subscription checkout", () => {
     paidSession(f);
     expect((await POST(completed())).status).toBe(204);
     expect(f.rpc).toHaveBeenCalledWith("kws_bind_subscription", expect.objectContaining({
+      running_status: "active",
       plan, access_starts: PAID_ISO, period_end: interval === "month" ? "2027-01-20T09:55:00.000Z" : RENEWAL_ISO,
     }));
     expect(f.posts).toHaveLength(1);
@@ -159,6 +160,7 @@ describe("membership subscription checkout", () => {
     expect((await POST(completed())).status).toBe(204);
     expect(f.rpc).toHaveBeenCalledTimes(1);
     expect(f.rpc).toHaveBeenCalledWith("kws_bind_subscription", { intent: INTENT_ID, provider_subscription: "sub_new", plan: "family-year",
+      running_status: "active",
       contract_made: new Date(f.subscription.created * 1000).toISOString(), access_starts: PAID_ISO, period_end: RENEWAL_ISO, observed_at: new Date((seconds - 30) * 1000).toISOString() });
     expect(f.posts).toHaveLength(0);
   });
@@ -196,10 +198,12 @@ describe("membership subscription checkout", () => {
     expect(Object.fromEntries(f.posts[0].body)).toEqual({ trial_end: String(end), proration_behavior: "none" });
     expect(f.posts[0].key).toBe(`kws-first-renewal-sub_new-${end}`);
     expect(f.subscription.items.data[0].current_period_end).toBe(end);
+    expect(f.rpc.mock.calls[0][1].running_status).toBe("trialing");
     f.subscription.latest_invoice = "in_zero";
     expect((await POST(request())).status).toBe(204);
     expect(f.posts).toHaveLength(1);
     expect(f.rpc.mock.calls[1][1]).toEqual(expect.objectContaining({ period_end: "2028-02-29T09:55:00.000Z" }));
+    expect(f.rpc.mock.calls[1][1].running_status).toBe("trialing");
   });
   it("holds the binding if Stripe does not confirm the corrected first renewal", async () => {
     const f = fixture(); paidSession(f);

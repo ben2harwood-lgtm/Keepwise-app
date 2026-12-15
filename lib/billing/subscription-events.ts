@@ -370,6 +370,7 @@ export async function completeSubscriptionCheckout(event: Record<string, unknown
   const { paidAt } = await verifiedInvoicePayment(invoice, invoiceId, intent.amountPence, config, fetcher);
   const { interval } = plans[intent.plan];
   const periodEnd = paidPeriodEnd(invoice, intent.plan, paidAt);
+  let runningStatus = sub.status;
   // Stripe's calendar anniversary can differ from the 365 UK days promised at checkout.
   // Never move a later cycle on a webhook replay.
   const end = Date.parse(periodEnd) / 1000;
@@ -388,8 +389,10 @@ export async function completeSubscriptionCheckout(event: Record<string, unknown
         moved.trial_end !== end || updated.length !== 1 ||
         updated[0].current_period_end !== end || object(updated[0].price).id !== intent.priceId ||
         updated[0].quantity !== 1) throw new Error("stripe_first_renewal");
+    runningStatus = moved.status;
   }
   const bind = await db.rpc("kws_bind_subscription", { intent: intent.id, provider_subscription: subscriptionId, plan: intent.plan,
+    running_status: runningStatus,
     contract_made: contractMade, access_starts: paidAt, period_end: periodEnd, observed_at: timestamp(event.created) });
   if (bind.error) throw new Error("subscription_binding");
 }
