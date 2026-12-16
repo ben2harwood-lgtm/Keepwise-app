@@ -528,6 +528,10 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
     const invoice = { id: "in_first", object: "invoice", livemode: false, status: "paid", currency: "gbp",
       billing_reason: "subscription_create", amount_due: PRICE, amount_paid: PRICE, amount_remaining: 0,
       parent: { type: "subscription_details", subscription_details: { subscription: "sub_first" } },
+      lines: { object: "list", has_more: false, data: [{ amount: PRICE, currency: "gbp", quantity: 1,
+        parent: { type: "subscription_item_details", subscription_item_details: { proration: false } },
+        pricing: { type: "price_details", price_details: { price: "price_newfixture" } },
+        period: { start: now, end: now + 366 * 86_400 } }] },
       payments: { object: "list", has_more: false, data: [invoicePayment] } };
     const paymentFor = (payment: string) => {
       const session = [...sessions.values()].find(s => s.subscription === "sub_first" && payment === "pi_first");
@@ -610,7 +614,7 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
       if (route === "/v1/subscriptions/sub_first") return Response.json({
         id: "sub_first", object: "subscription", created: now, livemode: false, currency: "gbp", latest_invoice: invoice.id,
         status: init?.method === "DELETE" ? "canceled" : "active",
-        items: { object: "list", has_more: false, data: [{ price: { id: "price_newfixture" }, quantity: 1,
+        items: { object: "list", has_more: false, data: [{ price: priceObject("price_newfixture"), quantity: 1,
           current_period_end: firstRenewal(new Date(now * 1000)).getTime() / 1000 }] } });
       if (route === "/v1/invoices/in_first") return Response.json(invoice);
       if (route === "/v1/invoices") return Response.json({ object: "list", has_more: false, data: [invoice] });
