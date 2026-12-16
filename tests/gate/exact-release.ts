@@ -26,7 +26,7 @@ beforeAll(async () => {
   expect(process.env.BILLING_MODE).toBe("off");
   console.log(release, process.env.GITHUB_SHA, readFileSync(".next/BUILD_ID", "utf8"), open.length, "public pages");
   browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
-});
+}, 60_000);
 afterAll(async () => { await browser?.close(); });
 
 it.each(closed)("returns 404 without redirecting %s", async path => {

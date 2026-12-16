@@ -7,8 +7,10 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createHash, randomUUID } from "node:crypto";
 import { createServer, type AddressInfo } from "node:net";
 import path from "node:path";
+import { readFileSync } from "node:fs";
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { createClient } from "@supabase/supabase-js";
+import { startNowWording, upgradeStartWording } from "../lib/checkout";
 
 
 let stack: Awaited<ReturnType<typeof startStack>>;
@@ -59,9 +61,40 @@ insert into kws_start_requests(intent_id, requested_at, wording)
   from billing_payments p join billing_subscriptions s on s.id = p.subscription_id where not p.renewal and s.intent_id is not null
     and not exists (select 1 from kws_start_requests r where r.intent_id = s.intent_id and r.requested_at <= p.paid_at)`;
 const ago = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
-const window = async (user: string) => rows<{ access_starts: Date; access_ends: Date }>("select * from kws_access_window($1)", [user]);
+async function window(user: string) {
+  const windows = await rows<{ access_starts: Date; access_ends: Date; via_gift: boolean; subscription_ends: Date }>(
+    "select * from kws_access_window($1)", [user]);
+  // These adults own their subscriptions. Check the gift metadata as well as the exact paid period.
+  return windows.map(({ via_gift, subscription_ends, ...period }) => {
+    expect(via_gift).toBe(false);
+    expect(subscription_ends).toEqual(period.access_ends);
+    return period;
+  });
+}
 
 describe("kws_subscriptions", () => {
+  it.each(["2026-12-31T23:59:59Z", "2027-01-01T00:00:00Z"])("matches the checkout plan and UK wording at %s", async (at) => {
+    const date = new Date(at);
+    const other = new Date(date.getUTCFullYear() === 2026 ? "2027-01-01" : "2026-12-31");
+    for (const plan of ["family-year", "family-month", "plus-year"] as const) {
+      const wording = startNowWording(date, plan).version;
+      const wrongPlan = plan === "family-year" ? "plus-year" : "family-year";
+      expect(await rows(`select kwn_start_wording_fits($1,$2,$3) as matching,
+        kwn_start_wording_fits($1,$2,$4) as mismatched,
+        kwn_start_wording_fits($1,$5,$3) as stale,
+        kwn_start_wording_fits($1,$2) as gift,
+        kwn_start_wording_fits($1,$2,'upgrade') as checkout_for_upgrade,
+        kwn_start_wording_fits($6,$2,'upgrade') as upgrade`,
+      [wording, at, plan, wrongPlan, other, upgradeStartWording(date).version])).toEqual([{
+        matching: true, mismatched: false, stale: false, gift: plan === "family-year", checkout_for_upgrade: false, upgrade: true,
+      }]);
+    }
+  });
+
+  it("keeps access during an upgrade, blocks past_due, and restores only eligible Family time on a Plus refund", async () => {
+    await stack.sql(readFileSync("tests-db/plus-upgrade.sql", "utf8"));
+  });
+
   it.each([
     ["family-year", 9900, "family", "2026-01-31"],
     ["family-month", 1100, "family", "2025-02-28"],
@@ -473,6 +506,8 @@ describe("kws_subscriptions", () => {
       const [binding] = await rows<{ ok: boolean }>(`select has_function_privilege($1,
         'kws_bind_subscription(uuid,text,text,timestamptz,timestamptz,timestamptz,timestamptz,text)', 'execute') as ok`, [role]);
       expect(binding.ok).toBe(false);
+      const [upgrade] = await rows<{ ok: boolean }>("select has_function_privilege($1, 'kws_prepare_upgrade(uuid,text,date,integer,text,text)', 'execute') as ok", [role]);
+      expect(upgrade.ok).toBe(false);
     }
   });
 });
