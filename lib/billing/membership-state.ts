@@ -1,7 +1,7 @@
 /** Display only. Library access still requires the verified window in lib/access.ts. */
 import { ownEndsAt, type AccessUser } from "../access";
 import { accessOpen, endDateWords, renewalOpen } from "../membership";
-import { gbpPence, plans } from "../pricing";
+import { expectedPence, gbpPence, plans } from "../pricing";
 import type { AccountPurchase } from "./account";
 import { paymentPeriod, ukDay, type MemberPayment, type MemberSubscription } from "./membership-account";
 import { cancelEnds, commercialRefundEnds } from "./subscription";
@@ -54,6 +54,31 @@ export function refundMessage(payment: MemberPayment | string) {
   const until = typeof payment === "string" ? commercialRefundEnds(new Date(payment)) : cancelEnds(paymentPeriod(payment));
   const pending = typeof payment !== "string" && !payment.cancelInfoAt;
   return `Refund deadline: ${refundDeadline(until)}.${pending ? " This date applies if you never receive or save the cancellation information. Check your account again once you have it." : ""}`;
+}
+
+function renewalAmount(sub: MemberSubscription): string | null {
+  const first = sub.payments.find(p => !p.renewal);
+  if (!first || !Number.isSafeInteger(first.amountPence) || first.amountPence <= 0) return null;
+  if (!sub.upgradeInvoice) {
+    return sub.payments.every(p => p.amountPence === first.amountPence && (!p.plan || p.plan === sub.plan))
+      ? gbpPence(first.amountPence) : null;
+  }
+
+  // The webhook verifies the full Plus price before applying the Family credit.
+  // Only the named upgrade invoice records the net amount.
+  const upgrade = sub.payments.find(p => p.invoice === sub.upgradeInvoice);
+  const full = expectedPence("plus-year");
+  if (sub.plan !== "plus-year" || !first.plan || first.plan === "plus-year" ||
+      (sub.checkoutPlan && sub.checkoutPlan !== first.plan) ||
+      !upgrade?.renewal || upgrade.plan !== sub.plan || !Number.isSafeInteger(upgrade.amountPence) ||
+      upgrade.amountPence <= 0 || upgrade.amountPence > full || full - upgrade.amountPence > first.amountPence) return null;
+
+  const consistent = sub.payments.every(p => {
+    if (p.invoice === sub.upgradeInvoice) return p === upgrade;
+    if (p.plan === first.plan) return p.amountPence === first.amountPence;
+    return p.plan === sub.plan && p.renewal && p.amountPence === full;
+  });
+  return consistent ? gbpPence(full) : null;
 }
 
 /** The session window opens only after confirmation (email or saved copy) and the required start request.
@@ -131,10 +156,7 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
     message: `Your membership will not renew. It ends on ${date}.` };
   // Same-price renewal follows the paid offer. A missing or conflicting invoice
   // cannot establish the amount, but must never remove the cancellation control.
-  const first = sub.payments.find(p => !p.renewal);
-  const amount = first && Number.isSafeInteger(first.amountPence) && first.amountPence > 0 &&
-    sub.payments.every(p => p.amountPence === first.amountPence && (!p.plan || p.plan === sub.plan))
-    ? gbpPence(first.amountPence) : null;
+  const amount = renewalAmount(sub);
   const price = amount ? ` at ${amount} a ${plans[sub.plan].interval}` : "";
   return { kind: "active", source: "automatic", control: cancel, amount, date: periodEnd,
     message: `It renews on ${date}${price} unless you cancel.` };
