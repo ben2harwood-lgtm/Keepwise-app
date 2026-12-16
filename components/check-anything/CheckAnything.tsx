@@ -35,11 +35,6 @@ export const VERDICT_COPY: Record<Exclude<Verdict, "could-not-check">, { title: 
   },
 };
 
-const COULD_NOT_CHECK = {
-  title: "We couldn't check this",
-  line: "Check it another way, using the steps below.",
-};
-
 const TEXT_ISSUES: Record<string, string> = {
   "empty-input": "Paste or type the message first.",
   "input-too-long": "That's longer than we can check. Paste the part that asks you to do something.",
@@ -414,20 +409,54 @@ export function CheckAnything() {
   );
 }
 
-function MessageResult({ outcome, text, headingRef }: {
+function VerdictSummary({ looked, limit, action }: { looked: string; limit: string; action: string }) {
+  return (
+    <div className={styles.summary}>
+      <p><strong>What I looked at</strong> {looked}</p>
+      <p><strong>What I could not check</strong> {limit}</p>
+      <p><strong>Do this now</strong> {action}</p>
+    </div>
+  );
+}
+
+function messageScope({ textIssue, links, coverage, signals }: CheckOutcome) {
+  if (textIssue === "empty-input") return "No message text was entered.";
+  if (links.length) return "The web addresses I found and any words I could read.";
+  if (coverage === "none" && !signals.length) return "I tried to read the message but the check did not finish.";
+  if (coverage !== "complete" || textIssue) return "Only the part of the message I could read.";
+  return "The words in the message.";
+}
+
+function messageAction({ textIssue, signals, links }: CheckOutcome) {
+  const has = (id: SignalId) => signals.some((signal) => signal.id === id);
+  if (has("image-threat") || has("asks-for-images")) return "Do not reply. Tell an adult you trust.";
+  if (has("family-new-number")) return "Call them on the number you've always had.";
+  if (has("payment-alert") || has("safe-account")) return "Ring your bank on the number on your card.";
+  if (links.length) return "Open the app yourself or type the web address you already know.";
+  if (textIssue === "empty-input") return TEXT_ISSUES[textIssue];
+  return MESSAGE_NEXT_STEP;
+}
+
+export function MessageResult({ outcome, text, headingRef }: {
   outcome: CheckOutcome; text: string; headingRef: React.Ref<HTMLHeadingElement>;
 }) {
-  const copy = outcome.verdict === "could-not-check" ? COULD_NOT_CHECK : VERDICT_COPY[outcome.verdict];
+  const unreadable = outcome.coverage === "none" && !outcome.signals.length
+    && ["input-too-long", "unsupported-language", "unsupported-format", "insufficient-context"].includes(outcome.textIssue ?? "");
+  const title = outcome.verdict === "could-not-check"
+    ? (unreadable ? "We couldn't check this" : "Check incomplete")
+    : VERDICT_COPY[outcome.verdict].title;
   const issue = outcome.textIssue && TEXT_ISSUES[outcome.textIssue];
   const asks = outcome.requests.length > 0;
   return (
     <section className={`${styles.result} ${styles[outcome.verdict]}`} aria-live="polite" data-verdict={outcome.verdict}>
-      <h2 ref={headingRef} tabIndex={-1} className={styles.verdict}>{copy.title}</h2>
-      <p>{copy.line}</p>
-      {outcome.textIssue && outcome.verdict !== "could-not-check" && outcome.verdict !== "nothing-matched" && (
-        <p>{issue ?? "We couldn't check all of the words, so there may be more to check."}</p>
-      )}
-      {outcome.verdict === "could-not-check" && <p>{issue ?? "Something stopped the check from finishing."}</p>}
+      <h2 ref={headingRef} tabIndex={-1} className={styles.verdict}>{title}</h2>
+      <VerdictSummary
+        looked={messageScope(outcome)}
+        limit={outcome.links.length ? "Who sent the message or who runs the site." : "Who sent the message."}
+        action={messageAction(outcome)}
+      />
+      {outcome.textIssue && outcome.textIssue !== "empty-input" && <p>{issue ?? "Something stopped the check from finishing."}</p>}
+      {outcome.verdict !== "could-not-check" && <p>{VERDICT_COPY[outcome.verdict].line}</p>}
 
       {(asks || outcome.links.length > 0 || outcome.signals.length > 0) && (
         <>
@@ -474,7 +503,6 @@ function NextSteps({ actions, family }: { actions: string[]; family: boolean }) 
       <h3 className={styles.h3}>What to do now</h3>
       <ol className={styles.steps}>
         <li>Don&apos;t reply, call, or tap anything in the message.</li>
-        <li>{MESSAGE_NEXT_STEP}</li>
         <li className={family ? styles.stepStrong : undefined}>
           If it says it&apos;s family or a friend, call them on the number you&apos;ve always had. A family code word helps, but it never replaces calling back.
         </li>
@@ -484,18 +512,21 @@ function NextSteps({ actions, family }: { actions: string[]; family: boolean }) 
   );
 }
 
-function CallResult({ verdict }: { verdict: Exclude<ReturnType<typeof callVerdict>, "unanswered"> }) {
+export function CallResult({ verdict }: { verdict: Exclude<ReturnType<typeof callVerdict>, "unanswered"> }) {
   const copy = VERDICT_COPY[verdict];
   return (
     <section className={`${styles.result} ${styles[verdict]}`} aria-live="polite" data-verdict={verdict}>
       <h3 className={styles.verdict}>{copy.title}</h3>
+      <VerdictSummary
+        looked="Your answers about the call or voice note."
+        limit="Who called or whose voice you heard."
+        action={`Hang up, or don't reply to the voice note. ${CALL_NEXT_STEP}`}
+      />
       <p>{verdict === "nothing-matched"
         ? "Nothing you've told us matches the usual signs. If they ask for money or codes later, check another way first."
         : "This sounds like the kind of call scammers make. It might still be genuine, so check another way before you do anything."}</p>
       <h4 className={styles.h3}>What to do now</h4>
       <ol className={styles.steps}>
-        <li>Hang up, or don&apos;t reply to the voice note. Someone genuine won&apos;t mind.</li>
-        <li>{CALL_NEXT_STEP}</li>
         <li>If you can, use a different phone to call back.</li>
         <li>A voice you know can be copied from a short clip. Hearing their voice isn&apos;t proof on its own.</li>
         <li>Ask for your family code word if you have one. It helps, but it never replaces calling back.</li>

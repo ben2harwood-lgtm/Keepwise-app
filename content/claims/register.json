@@ -162,6 +162,196 @@
       "approvedBy": null,
       "approvedOn": null,
       "withdrawWhen": "An outside specialist reviews any KeepWise advice; then replace with who reviewed what and when, with their written consent."
+    },
+    {
+      "id": "CLM-012",
+      "wording": "What I looked at",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "Summary label for the input used.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-013",
+      "wording": "What I could not check",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "Summary label for identity limits.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-014",
+      "wording": "Do this now",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "Summary label for the independent step.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-015",
+      "wording": "Check incomplete",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "Partial or interrupted check, including a shortened share.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-016",
+      "wording": "No message text was entered.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "Empty input only.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-017",
+      "wording": "The web addresses I found and any words I could read.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "At least one address was examined. The destination was not visited.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-018",
+      "wording": "I tried to read the message but the check did not finish.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "No text coverage and no independent findings.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-019",
+      "wording": "Only the part of the message I could read.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "Partial text, including shortened shares and low confidence screenshot text.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-020",
+      "wording": "The words in the message.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "Message text or transcribed screenshot text.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-021",
+      "wording": "Who sent the message or who runs the site.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "Sender and site identity remain unknown.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-022",
+      "wording": "Who sent the message.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "Message content cannot establish sender identity.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-023",
+      "wording": "Do not reply. Tell an adult you trust.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "Private image requests or threats.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-024",
+      "wording": "Call them on the number you've always had.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "Family member claiming a new number.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-025",
+      "wording": "Ring your bank on the number on your card.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "Payment alerts and requests to move money to another account.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-026",
+      "wording": "Open the app yourself or type the web address you already know.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "Independent check for a link.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-027",
+      "wording": "Call the person or organisation on a number you already know.",
+      "sources": ["features/check-anything/ui/next-step.ts"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
+      "scope": "Default independent check for a message.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-028",
+      "wording": "Your answers about the call or voice note.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
+      "scope": "Answers to the call questions only.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-029",
+      "wording": "Who called or whose voice you heard.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
+      "scope": "Caller and voice identity remain unknown.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-030",
+      "wording": "Hang up, or don't reply to the voice note.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
+      "scope": "First step before the existing callback advice.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The checker inputs, limits or recommended action change."
     }
   ]
 }

@@ -1,0 +1,76 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { CallResult, MessageResult } from "../../components/check-anything/CheckAnything";
+import { checkText, type CheckOptions } from "../../features/check-anything/logic/check";
+import { checkMode, checkRelease } from "../../features/check-anything/release";
+
+function message(text: string, options: Partial<CheckOptions> = {}) {
+  const outcome = checkText(text, checkRelease, { today: "2026-12-08", mode: checkMode, ...options });
+  return renderToStaticMarkup(<MessageResult outcome={outcome} text={text} headingRef={null} />);
+}
+
+function summary(html: string) {
+  const rows = [...html.matchAll(/<p><strong>(.*?)<\/strong> (.+?)<\/p>/g)];
+  expect(rows.map((row) => row[1])).toEqual(["What I looked at", "What I could not check", "Do this now"]);
+  const lines = rows.map((row) => row[2]);
+  expect(lines.join(" ")).not.toMatch(/\b(safe|protected|guarantee)\b|can.t verify/i);
+  return lines;
+}
+
+describe("Checker verdict summaries", () => {
+  it.each([
+    ["Hi Mum this is my new number. Can you send me £300?", "check-first", /number you.*always had/i],
+    ["https://bit.ly/3xYz", "second-look", /open .*app yourself/i],
+    ["See you at 6 for tea", "nothing-matched", /number you already know/i],
+    ["", "could-not-check", /paste or type/i],
+  ] as const)("gives a concrete action for %s", (text, verdict, action) => {
+    const html = message(text);
+    expect(html).toContain('data-verdict="' + verdict + '"');
+    const [looked, limit, now] = summary(html);
+    expect(looked).toMatch(text.startsWith("https") ? /address/i : text ? /words/i : /no .*text/i);
+    expect(limit).toMatch(text.startsWith("https") ? /who runs/i : /who sent/i);
+    expect(now).toMatch(action);
+  });
+
+  it.each(["check-first", "second-look", "nothing-matched"] as const)("uses answers and a callback for %s calls", (verdict) => {
+    const [looked, limit, now] = summary(renderToStaticMarkup(<CallResult verdict={verdict} />));
+    expect(looked).toMatch(/your answers/i);
+    expect(limit).toMatch(/who called/i);
+    expect(now).toMatch(/call .*number you already have/i);
+  });
+
+  it("distinguishes incomplete checks from unreadable or overlong text", () => {
+    const text = "See you at 6 for tea";
+    for (const options of [{ partOfMessage: true }, { screenshot: { confidence: 20 } }]) {
+      const html = message(text, options);
+      expect(html).toContain("Check incomplete");
+      expect(summary(html)[0]).toMatch(/part/i);
+      expect(html).toMatch(/first part of this message|part of the picture/i);
+    }
+    for (const input of ["x".repeat(20_000), "Привет, это мой новый номер"]) {
+      const html = message(input);
+      expect(html).toContain("We couldn&#x27;t check this");
+      expect(summary(html)[2]).toMatch(/paste|number you already know/i);
+    }
+  });
+
+  it("keeps the link warning when the words are unreadable", () => {
+    const html = message("Привет, это мой новый номер https://paypa1.com/login");
+    expect(html).toContain('data-verdict="check-first"');
+    expect(summary(html)[0]).toMatch(/address/i);
+    expect(html).toContain("only read messages in English");
+  });
+
+  it("acknowledges a link check even when the message was too long", () => {
+    const html = message("see you at the match on saturday ".repeat(260) + " https://example.com");
+    expect(html).toContain("Check incomplete");
+    expect(summary(html)[0]).toMatch(/address/i);
+    expect(html).toContain("longer than we can check");
+  });
+
+  it("prioritises specific advice over a link", () => {
+    expect(summary(message("Did you make a payment of £300? https://example.com"))[2]).toMatch(/number on your card/i);
+    expect(summary(message("Send private photos at https://example.com"))[2]).toMatch(/tell an adult you trust/i);
+  });
+});

@@ -35,6 +35,7 @@
   border: 1px solid var(--kw-color-border); border-left-width: 6px; background: var(--kw-color-surface); min-width: 0;
 }
 .result p { margin: 0.5rem 0 0; }
+.summary strong { margin-right: 0.25rem; color: var(--kw-color-text-strong); }
 .verdict { margin: 0; font-size: 1.375rem; color: var(--kw-color-text-strong); }
 .verdict:focus { outline: none; }
 .verdict:focus-visible { outline: 3px solid var(--kw-color-focus); outline-offset: 2px; }
