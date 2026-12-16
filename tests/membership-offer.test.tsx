@@ -213,10 +213,10 @@ describe("KW-A8B checkout page", () => {
     vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_fixture");
   }
   it.each([
-    ["family-year", "KeepWise Family", "£99", "year"],
-    ["family-month", "KeepWise Family", "£11", "month"],
-    ["plus-year", "KeepWise Family Plus", "£199", "year"],
-  ])("shows the %s terms and refuses live payment", async (plan, name, amount, interval) => {
+    ["family-year", "KeepWise Family", "£99", "year", " (about £8.25 a month)"],
+    ["family-month", "KeepWise Family", "£11", "month", ""],
+    ["plus-year", "KeepWise Family Plus", "£199", "year", " (about £16.58 a month)"],
+  ])("shows the %s terms and refuses live payment", async (plan, name, amount, interval, equivalent) => {
     const props = { params: Promise.resolve({ tier: "system" }), searchParams: Promise.resolve({ plan }) };
     for (const mode of ["test", "live"] as const) {
       configure(mode);
@@ -230,6 +230,10 @@ describe("KW-A8B checkout page", () => {
       } else {
         expect(html).toContain(`name="plan" value="${plan}"`);
         expect(text(html)).toContain(`Today: you pay ${amount} for your first ${interval}`);
+        const key = text(html.match(/<section[^>]*data-key-info[^>]*>.*?<\/section>/s)?.[0] ?? "");
+        expect(key).toContain(`Today: you pay ${amount} for your first ${interval}${equivalent}.`);
+        expect(key).toContain("Minimum commitment is the first paid period, subject to your cancellation and refund rights.");
+        expect(key).toContain("Household: one membership covers your household. Each adult keeps their own sign-in private");
         if (interval === "month") {
           expect(text(html)).toContain("at least once every six months");
           expect(text(html)).not.toContain("after each yearly renewal");
