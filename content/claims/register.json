@@ -1407,7 +1407,9 @@
       "evidence": "The plan interval and firstRenewal in lib/billing/subscription.ts determine the first period. The account can stop renewal during it.",
       "scope": "Family and Family Plus subscriptions.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
       "withdrawWhen": "The minimum term or refund policy changes."
     },
     {
@@ -1425,7 +1427,9 @@
       "evidence": "The account offers one-step cancellation at period end. See tests/membership-actions.test.ts and the renewal reminder in lib/notices/templates.ts.",
       "scope": "Family and Family Plus subscriptions.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
       "withdrawWhen": "The cancellation deadline or effect of cancelling changes."
     },
     {
@@ -1443,7 +1447,9 @@
       "evidence": "Terms sections 4 and 7 cover advance notice and account emails. Ben must confirm the process before any price change, including months without a routine reminder.",
       "scope": "Family and Family Plus subscriptions.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
       "withdrawWhen": "The notice method, timing or renewal price policy changes."
     },
     {
@@ -1461,7 +1467,9 @@
       "evidence": "lib/billing/fulfilment.ts requests only card payments and verifies GBP prices.",
       "scope": "Family and Family Plus subscriptions.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
       "withdrawWhen": "The payment methods or currency change."
     },
     {
@@ -1479,7 +1487,9 @@
       "evidence": "Membership terms sections 2, 3 and 7 and the adult checkout session requirement.",
       "scope": "Family and Family Plus subscriptions.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
       "withdrawWhen": "Eligibility, delivery or household access changes."
     },
     {
@@ -1497,7 +1507,9 @@
       "evidence": "The online library uses a browser and the sign-in flow uses an emailed code. See terms sections 7 and 8.",
       "scope": "Family and Family Plus subscriptions.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
       "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
     }
   ]
