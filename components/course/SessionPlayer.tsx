@@ -151,11 +151,30 @@ export function SessionPlayer({
   );
 
   if (!route || changing) {
+    const question = offersSample ? "Youngest player’s age?" : "Who’s doing this together?";
+    const showAgesFirst = offersSample && !changing && !preferred;
+    const guidance = (
+      <>
+        {course && (
+          <p className={styles.text}>
+            {PRACTICE} Read together or silently. You can point instead of speaking and stop without saying why.
+          </p>
+        )}
+        {offersSample && !changing && (
+          <div className={styles.sample}>
+            <button type="button" className="button button-primary" onClick={() => chooseRoute(SAMPLE)}>
+              {SAMPLE.name}
+            </button>
+            <a href={`${paperHref}#sample`}>Sample on paper</a>
+          </div>
+        )}
+      </>
+    );
     return (
       <section className={styles.panel} aria-labelledby="choose-route">
         {controls}
         <h2 id="choose-route" ref={heading} tabIndex={-1} className={styles.stepTitle}>
-          {changing ? "Restart this session?" : preferred ? "Ready to start?" : "Who’s doing this together?"}
+          {changing ? "Restart this session?" : preferred ? "Ready to start?" : question}
         </h2>
         {changing && route ? (
           <>
@@ -174,22 +193,10 @@ export function SessionPlayer({
           }}>
             Choose a different age route
           </button>
-        ) : (
+        ) : !offersSample && (
           <p className={styles.text}>Pick the route that fits the youngest person taking part. You can switch at any time.</p>
         )}
-        {course && (
-          <p className={styles.text}>
-            {PRACTICE} Read together or silently. You can point instead of speaking and stop without saying why.
-          </p>
-        )}
-        {offersSample && !changing && (
-          <div className={styles.sample}>
-            <button type="button" className="button button-primary" onClick={() => chooseRoute(SAMPLE)}>
-              {SAMPLE.name}
-            </button>
-            <a href={`${paperHref}#sample`}>Sample on paper</a>
-          </div>
-        )}
+        {!showAgesFirst && guidance}
         <ul className={styles.routes}>
           {(preferred ? [preferred] : routes).map((option) => (
             <li key={option.id}>
@@ -201,7 +208,11 @@ export function SessionPlayer({
             </li>
           ))}
         </ul>
+        {showAgesFirst && guidance}
         <div className={styles.before}>
+          {offersSample && (
+            <p>Let the youngest player choose first, then talk it through together. You can switch routes at any time.</p>
+          )}
           <p>
             <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up.
           </p>
@@ -216,6 +227,7 @@ export function SessionPlayer({
               : "as you take turns, or ask someone to read to you"}.
             {" "}<a href={paperHref}>Print the {routes.length === 1 ? "practice round" : "session"} on paper</a>.
           </p>
+          {offersSample && <p>No account needed. This exercise doesn’t save or send your answers.</p>}
         </div>
       </section>
     );
