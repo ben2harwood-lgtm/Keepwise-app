@@ -12,11 +12,15 @@ import { claims } from "../../content/claims/register.json";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 
 // Exercise the actual controls in the node test environment. Run mount effects once.
-const hooks = vi.hoisted(() => ({ values: [] as unknown[], cursor: 0, mounted: false }));
+const hooks = vi.hoisted(() => ({ values: [] as unknown[], cursor: 0, mounted: false, cleanups: [] as (() => void)[] }));
 vi.mock("react", async (original) => ({
   ...await original<typeof import("react")>(),
-  useRef: (current: unknown) => ({ current }),
-  useEffect: (effect: () => void) => { if (!hooks.mounted) effect(); },
+  useRef: (current: unknown) => hooks.values[hooks.cursor++] ??= { current },
+  useEffect: (effect: () => void | (() => void)) => {
+    if (hooks.mounted) return;
+    const cleanup = effect();
+    if (cleanup) hooks.cleanups.push(cleanup);
+  },
   useState: (initial: unknown) => {
     const i = hooks.cursor++;
     if (!(i in hooks.values)) hooks.values[i] = initial;
@@ -26,9 +30,14 @@ vi.mock("react", async (original) => ({
   },
 }));
 
-afterEach(() => {
+function unmount() {
+  hooks.cleanups.splice(0).forEach((cleanup) => cleanup());
   hooks.mounted = false;
   hooks.values = [];
+}
+
+afterEach(() => {
+  unmount();
   vi.unstubAllGlobals();
 });
 
@@ -37,10 +46,11 @@ function elements(node: ReactNode): ReactElement[] {
     ? [child, ...elements(child.props.children)] : []);
 }
 
-function mount(component: () => ReactElement, hash = "", done = {}) {
+function mount(component: () => ReactElement, hash = "", done = {}, speechSynthesis?: unknown) {
   const storage = { getItem: () => JSON.stringify({ version: 1, done }), setItem: vi.fn(), removeItem: vi.fn() };
   vi.stubGlobal("window", {
-    addEventListener: vi.fn(), localStorage: storage, location: { hash, pathname: "/course/test", search: "" },
+    ...(speechSynthesis ? { speechSynthesis } : {}),
+    addEventListener: vi.fn(), removeEventListener: vi.fn(), localStorage: storage, location: { hash, pathname: "/course/test", search: "" },
     history: { replaceState: vi.fn() },
   });
   vi.stubGlobal("document", { getElementById: () => ({ textContent: JSON.stringify(ROUTES) }) });
@@ -69,11 +79,132 @@ const player = (routes = ROUTES) => SessionPlayer({
   sessionId: "the-voice-and-the-ask", routes: summaries(routes), paperHref: "/paper", dataId: "session-data",
 });
 
+function withSpeech() {
+  const local = { localService: true, lang: "en-GB" };
+  const remote = { localService: false, lang: "en-GB" };
+  const speech = {
+    getVoices: vi.fn(() => [remote, { localService: true, lang: "en-US" }, local]),
+    speak: vi.fn<(utterance: SpeechSynthesisUtterance) => void>(),
+    pause: vi.fn(), resume: vi.fn(), cancel: vi.fn(),
+    addEventListener: vi.fn(), removeEventListener: vi.fn(),
+  };
+  vi.stubGlobal("SpeechSynthesisUtterance", vi.fn((text: string) => ({ text })));
+  return { page: mount(player, "", {}, speech), speech, local, remote };
+}
+
 describe("Together contact book", () => {
   const saved = "Call Grandma (saved before today)";
   const reply = "Reply to the new number in the message";
   const sender = "Your reply goes to whoever sent the message.";
   const grandma = "Grandma answers on the number you saved before today.";
+
+  it("text first: works through both destinations even if the voice list fails", () => {
+    const speech = {
+      getVoices: () => { throw new Error("Voice list unavailable"); },
+      addEventListener: vi.fn(), removeEventListener: vi.fn(), speak: vi.fn(), cancel: vi.fn(),
+      pause: vi.fn(), resume: vi.fn(),
+    };
+    vi.stubGlobal("SpeechSynthesisUtterance", vi.fn());
+    vi.stubGlobal("requestAnimationFrame", (run: FrameRequestCallback) => run(0));
+    const page = mount(player, "", {}, speech);
+    expect(page.html()).toContain('href="/paper"');
+    page.click("Together");
+    page.click("Wait, leave the code alone");
+    page.click("Continue");
+    expect(page.html()).not.toMatch(/Read aloud|<audio|<video/);
+    expect(page.html()).not.toContain(grandma);
+    page.click(reply);
+    expect(page.html()).toContain(sender);
+    page.click("Rewind and try again");
+    page.click(saved);
+    expect(page.html()).toContain(grandma);
+    expect(SpeechSynthesisUtterance).not.toHaveBeenCalled();
+    expect(speech.speak).not.toHaveBeenCalled();
+    expect(speech.cancel).not.toHaveBeenCalled();
+    expect(page.storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it("optional audio: reads the same choices on request and only gives feedback after a choice", () => {
+    const { page, speech, local } = withSpeech();
+    page.click("Together");
+    page.click("Wait, leave the code alone");
+    page.click("Continue");
+    const before = page.html();
+    expect(before).not.toMatch(/<audio|<video/);
+    expect(SpeechSynthesisUtterance).not.toHaveBeenCalled();
+    expect(speech.speak).not.toHaveBeenCalled();
+    expect(speech.cancel).not.toHaveBeenCalled();
+    page.click("Read aloud");
+    const first = speech.speak.mock.calls[0][0];
+    expect(first.voice).toBe(local);
+    expect(first.text).toBe(stepSpeech(ROUTES[0].steps[1], false));
+    for (const label of [saved, reply]) {
+      expect(before).toContain(label);
+      expect(first.text).toContain(label);
+    }
+    for (const outcome of [sender, grandma]) expect(first.text).not.toContain(outcome);
+    page.click("Pause");
+    expect(speech.pause).toHaveBeenCalledOnce();
+    page.click("Resume");
+    expect(speech.resume).toHaveBeenCalledOnce();
+    page.click("Replay");
+    expect(speech.cancel).toHaveBeenCalledOnce();
+    expect(speech.speak.mock.calls[1][0].text).toBe(first.text);
+    first.onend?.call(first, {} as SpeechSynthesisEvent);
+    page.click("Stop");
+    expect(speech.cancel).toHaveBeenCalledTimes(2);
+    expect(page.html()).not.toContain("Pause");
+    page.click(saved);
+    expect(page.html()).toContain(grandma);
+    expect(speech.speak).toHaveBeenCalledTimes(2);
+    page.click("Read aloud");
+    const last = speech.speak.mock.calls[2][0];
+    expect(last.text).toContain(grandma);
+    expect(last.text).not.toContain(sender);
+    last.onend!.call(last, {} as SpeechSynthesisEvent);
+    expect(page.html()).not.toContain("Stop");
+    expect(page.storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it("rechecks the voice on request and never falls back to a remote voice", () => {
+    const { page, speech, remote } = withSpeech();
+    page.click("Together");
+    speech.getVoices.mockReturnValue([remote]);
+    page.click("Read aloud");
+    expect(speech.speak).not.toHaveBeenCalled();
+    expect(page.html()).not.toContain("Read aloud</button>");
+    page.click("Wait, leave the code alone");
+    expect(page.html()).toContain("Continue");
+  });
+
+  it("keeps the exercise usable if playback fails or pause stops working", () => {
+    const { page, speech } = withSpeech();
+    page.click("Together");
+    page.click("Read aloud");
+    const first = speech.speak.mock.calls[0][0];
+    first.onerror!.call(first, {} as SpeechSynthesisErrorEvent);
+    expect(page.html()).toContain('role="status"');
+    expect(page.html()).not.toContain("Pause");
+    page.click("Read aloud");
+    speech.pause.mockImplementation(() => { throw new Error("No pause"); });
+    page.click("Pause");
+    expect(speech.cancel).toHaveBeenCalledOnce();
+    expect(page.html()).toContain("Voice unavailable");
+    page.click("Wait, leave the code alone");
+    expect(page.html()).toContain("Continue");
+  });
+
+  it("stops a paused reading on unmount and releases the voice listener", () => {
+    const { page, speech } = withSpeech();
+    page.click("Together");
+    page.click("Read aloud");
+    page.click("Pause");
+    Object.assign(speech, { paused: true });
+    unmount();
+    expect(speech.cancel).toHaveBeenCalledOnce();
+    expect(speech.resume).toHaveBeenCalledOnce();
+    expect(speech.removeEventListener).toHaveBeenCalledWith("voiceschanged", speech.addEventListener.mock.calls[0][1]);
+  });
 
   it("gives the same clues on the buttons and in Read aloud before revealing either destination", () => {
     const page = mount(player);

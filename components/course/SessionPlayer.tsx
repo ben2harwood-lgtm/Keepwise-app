@@ -17,6 +17,15 @@ type Picked = { label: string; option: Option } | null;
 
 const playerLabel = (option: Option) => option.playerLabel ?? option.label;
 
+function localVoice(synth: SpeechSynthesis) {
+  try {
+    const local = synth.getVoices().filter((voice) => voice.localService === true);
+    return local.find((voice) => voice.lang === "en-GB") ?? local.find((voice) => /^en(-|$)/i.test(voice.lang)) ?? null;
+  } catch {
+    return null;
+  }
+}
+
 /** Everything on a step, in reading order, for read aloud. */
 export function stepSpeech(step: Step, revealed: boolean, feedback?: string): string {
   const parts: string[] = [step.title];
@@ -32,6 +41,106 @@ export function stepSpeech(step: Step, revealed: boolean, feedback?: string): st
   if (step.kind === "say") parts.push(step.prompt, ...(revealed ? step.example : []));
   if (feedback) parts.push(feedback);
   return parts.join(" ");
+}
+
+/** Check availability without creating speech. Only a button press may start a reading. */
+function useReadAloud(step: Step | undefined, picked: Picked, revealed: boolean) {
+  const [available, setAvailable] = useState(false);
+  const [state, setState] = useState<"idle" | "playing" | "paused" | "failed">("idle");
+  const reading = useRef<SpeechSynthesisUtterance | null>(null);
+  const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const synth = window.speechSynthesis;
+    if (!synth || typeof SpeechSynthesisUtterance !== "function") return;
+    if (![synth.speak, synth.cancel, synth.pause, synth.resume].every((method) => typeof method === "function")) return;
+    const check = () => {
+      const found = localVoice(synth) !== null;
+      setAvailable(found);
+      if (!found && reading.current) {
+        cancel();
+        setState("failed");
+      }
+    };
+    check();
+    synth.addEventListener?.("voiceschanged", check);
+    return () => synth.removeEventListener?.("voiceschanged", check);
+  }, []);
+
+  // The speech queue belongs to the whole page. Leave it alone unless we started a reading.
+  function cancel() {
+    if (!reading.current) return;
+    reading.current = null;
+    const synth = window.speechSynthesis;
+    try {
+      synth.cancel();
+      if (synth.paused) synth.resume();
+    } catch {
+      // An unavailable speech engine must not block a choice or navigation.
+    }
+  }
+
+  useEffect(() => {
+    setState("idle");
+    return cancel;
+  }, [step, picked, revealed]);
+
+  function play() {
+    if (!step) return;
+    cancel();
+    const synth = window.speechSynthesis;
+    const voice = localVoice(synth);
+    if (!voice) {
+      setAvailable(false);
+      setState("failed");
+      return;
+    }
+    try {
+      const utterance = new SpeechSynthesisUtterance(stepSpeech(step, revealed, picked?.option.feedback));
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+      utterance.rate = 0.95;
+      // A cancelled reading can report its end after Replay has started another.
+      function finish(result: "idle" | "failed") {
+        if (reading.current !== utterance) return;
+        reading.current = null;
+        if (button.current?.parentElement?.contains(document.activeElement)) button.current.focus();
+        setState(result);
+      }
+      utterance.onend = () => finish("idle");
+      utterance.onerror = () => finish("failed");
+      reading.current = utterance;
+      setState("playing");
+      synth.speak(utterance);
+    } catch {
+      cancel();
+      setState("failed");
+    }
+  }
+
+  function togglePause() {
+    if (!reading.current) return;
+    try {
+      if (state === "paused") window.speechSynthesis.resume();
+      else window.speechSynthesis.pause();
+      setState(state === "paused" ? "playing" : "paused");
+    } catch {
+      cancel();
+      setState("failed");
+      button.current?.focus();
+    }
+  }
+
+  function stop() {
+    cancel();
+    setState("idle");
+    button.current?.focus();
+  }
+
+  return {
+    available, button, play, togglePause, stop,
+    active: state === "playing" || state === "paused", paused: state === "paused", failed: state === "failed",
+  };
 }
 
 export type RouteSummary = Pick<Route, "id" | "name" | "ages" | "how">;
@@ -66,8 +175,7 @@ export function SessionPlayer({
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<Picked>(null);
   const [revealed, setRevealed] = useState(false);
-  const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
-  const canSpeak = voice !== null;
+  const reading = useReadAloud(changing ? undefined : route?.steps[index], picked, revealed);
   const heading = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
 
@@ -82,23 +190,10 @@ export function SessionPlayer({
   }, [routes]);
 
   useEffect(() => {
-    if (!("speechSynthesis" in window)) return;
-    const synth = window.speechSynthesis;
-    const pick = () => {
-      const local = synth.getVoices().filter((v) => v.localService);
-      setVoice(local.find((v) => v.lang === "en-GB") ?? local.find((v) => v.lang.startsWith("en")) ?? null);
-    };
-    pick();
-    synth.addEventListener("voiceschanged", pick);
-    return () => synth.removeEventListener("voiceschanged", pick);
-  }, []);
-
-  useEffect(() => {
-    if (canSpeak) window.speechSynthesis.cancel();
     // Move focus to the new step's heading, but not on first page load.
     if (!started.current) return;
     heading.current?.focus();
-  }, [route, index, canSpeak, changing]);
+  }, [route, index, changing]);
 
   function chooseRoute(next: RouteSummary | null) {
     started.current = true;
@@ -114,17 +209,6 @@ export function SessionPlayer({
     setIndex((value) => value + 1);
     setPicked(null);
     setRevealed(false);
-  }
-
-  function speak(text: string) {
-    const synth = window.speechSynthesis;
-    synth.cancel();
-    if (!voice) return;
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.voice = voice;
-    utterance.lang = voice.lang;
-    utterance.rate = 0.95;
-    synth.speak(utterance);
   }
 
   if (!route || changing) {
@@ -174,7 +258,7 @@ export function SessionPlayer({
             <a href="/emergency">see what to do now</a>.
           </p>
           <p>
-            <strong>Read together</strong> on screen. <strong>Listen</strong> {canSpeak
+            <strong>Read together</strong> on screen. <strong>Listen</strong> {reading.available
               ? "by choosing Read aloud on each step to hear this device read it"
               : "as you take turns, or ask someone to read to you"}.
             {" "}<a href={paperHref}>Print the {routes.length === 1 ? "practice round" : "session"} on paper</a>.
@@ -194,11 +278,22 @@ export function SessionPlayer({
           {route.name} · Step {index + 1} of {total}
         </p>
         <div className={styles.tools}>
-          {canSpeak && (
-            <button type="button" className={styles.textButton} onClick={() => speak(stepSpeech(step, revealed, picked?.option.feedback))}>
-              Read aloud
-            </button>
+          {reading.available && (
+            <div className={styles.tools} role="group" aria-label="Read aloud with this device">
+              <button type="button" ref={reading.button} className={styles.textButton} onClick={reading.play}>
+                {reading.active ? "Replay" : "Read aloud"}
+              </button>
+              {reading.active && (
+                <>
+                  <button type="button" className={styles.textButton} onClick={reading.togglePause}>
+                    {reading.paused ? "Resume" : "Pause"}
+                  </button>
+                  <button type="button" className={styles.textButton} onClick={reading.stop}>Stop</button>
+                </>
+              )}
+            </div>
           )}
+          {reading.failed && <span role="status">Voice unavailable. You can keep reading on screen.</span>}
           {step.kind !== "end" && (
             <button type="button" className={styles.textButton} onClick={advance}>
               Skip this step
