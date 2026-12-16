@@ -1640,6 +1640,27 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "First Phone answers or progress move to different storage or the clear action changes."
+    },
+    {
+      "id": "CLM-232",
+      "wording": "Copy this page link",
+      "sources": [
+        "components/free-tools/SharePageButton.tsx"
+      ],
+      "surfaces": [
+        "/code-word",
+        "/first-hour",
+        "/checklist",
+        "/sample",
+        "/guides/[slug]",
+        "/emergency"
+      ],
+      "kind": "privacy",
+      "evidence": "SharePageButton displays a read-only URL when native sharing is unavailable. tests/free-tools/what-next.test.tsx checks the fallback URL.",
+      "scope": "F2 manual copy option for the public page link.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The copy option or its URL changes."
     }
   ]
 }
