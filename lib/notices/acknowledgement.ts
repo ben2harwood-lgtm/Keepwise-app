@@ -74,8 +74,9 @@ export async function requestCancellation(db: SupabaseClient, adult: string, sub
     adult, sub: sub.id, kind: action, channel: "account", sent_at: notifiedAt.toISOString(), invoice, evidence: null,
     allow_new: !payment || !!paymentRefund(payment, notifiedAt).right,
   });
-  const row = data?.[0];
-  if (error || !row?.key || !Number.isFinite(Date.parse(row.notified_at))) throw new Error("cancellation_unavailable");
+  const row = Array.isArray(data) && data.length === 1 ? data[0] : null;
+  if (error || typeof row?.key !== "string" || !row.key.trim() ||
+      typeof row.notified_at !== "string" || !Number.isFinite(Date.parse(row.notified_at))) throw new Error("cancellation_unavailable");
 
   // Register the quick send before Stripe. Even a crash here leaves the scheduled job both tasks.
   const sender = senderFromEnv(); const origin = appOrigin();
@@ -85,5 +86,5 @@ export async function requestCancellation(db: SupabaseClient, adult: string, sub
       catch { console.error("cancellation_send_unavailable"); }
     });
   }
-  await processCancellation(db, sub, { action, invoice_id: invoice, key: row.key, notified_at: row.notified_at });
+  return processCancellation(db, sub, { action, invoice_id: invoice, key: row.key, notified_at: row.notified_at });
 }
