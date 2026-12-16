@@ -11,6 +11,7 @@ const preview = process.env.KEEPWISE_PREVIEW ?? "";
 const baseConfig = {
   reactStrictMode: true,
   env: {
+    KEEPWISE_PWA: process.env.KEEPWISE_PWA ?? "",
     KEEPWISE_RELEASE: release, KEEPWISE_STUDY: study, KEEPWISE_PREVIEW: preview,
     // A runtime switch must never widen an ordinary build. All-routes QA still needs the flag at runtime.
     ...(launchAll ? {} : { LAUNCH_ALL: "" }),
