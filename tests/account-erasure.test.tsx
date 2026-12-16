@@ -136,6 +136,32 @@ describe("adult account erasure", () => {
     expect(response.headers.get("location")).toContain("state=done");
     expect(rpc).not.toHaveBeenCalled(); expect(provider).toHaveBeenCalledWith(SUBJECT);
   });
+  it("does not retry another adult's receipt over a verified unlinked session", async () => {
+    mocks.session.mockResolvedValue({ status: "unlinked", user: null });
+    const response = await POST(request("confirm=delete", APP, `kw_adult_session=old-provider-token; ${ERASURE_COOKIE}=${receipt}`));
+    expect(response.status).toBe(401);
+    expect(provider).not.toHaveBeenCalled();
+    expect(rpc).not.toHaveBeenCalled();
+  });
+  it("never turns a conflicting retry into a fresh deletion of the signed-in adult", async () => {
+    const response = await POST(request("confirm=delete", APP, `${ERASURE_COOKIE}=${receipt}`));
+    expect(response.status).toBe(401);
+    expect(rpc).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
+  });
+  it("allows a retry when the receipt and still-verified unlinked session agree", async () => {
+    mocks.session.mockResolvedValue({ status: "unlinked", user: null });
+    const response = await POST(request("confirm=delete", APP, `kw_adult_session=old-provider-token; ${ERASURE_COOKIE}=${erasureReceipt(SUBJECT)}`));
+    expect(response.headers.get("location")).toContain("state=done");
+    expect(provider).toHaveBeenCalledWith(SUBJECT);
+    expect(rpc).not.toHaveBeenCalled();
+  });
+  it("does not use a receipt over a session that cannot be checked", async () => {
+    mocks.session.mockResolvedValue({ status: "unavailable", user: null });
+    const response = await POST(request("confirm=delete", APP, `kw_adult_session=unknown; ${ERASURE_COOKIE}=${receipt}`));
+    expect(response.headers.get("location")).toContain("state=retry");
+    expect(provider).not.toHaveBeenCalled();
+  });
   it("does not announce completion when acknowledging provider deletion fails", async () => {
     acknowledgementFails = true;
     const response = await POST(request());
@@ -164,6 +190,9 @@ describe("adult account erasure", () => {
     mocks.session.mockResolvedValue({ status: "absent", user: null });
     expect(renderToStaticMarkup(await Page({ searchParams: Promise.resolve({ state: "done" }) }))).not.toContain("Your account has been deleted");
     mocks.cookie = receipt; job = { subject: null };
+    expect(renderToStaticMarkup(await Page({}))).toContain("Choices, plans and downloaded files saved on your own devices remain there.");
     expect(renderToStaticMarkup(await Page({}))).toContain("Your account has been deleted");
+    mocks.session.mockResolvedValue({ status: "unlinked", user: null });
+    expect(renderToStaticMarkup(await Page({}))).not.toContain("Your account has been deleted");
   });
 });

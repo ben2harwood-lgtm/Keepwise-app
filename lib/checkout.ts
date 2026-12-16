@@ -104,7 +104,9 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
             row.tier !== tier || row.currency !== "GBP") throw new Error("checkout_binding");
         const intent: CheckoutIntent = { id: row.id, tier: row.tier, plan: row.plan, amountPence: row.amount_pence, currency: row.currency,
           priceId: row.price_id, sessionId: row.session_id, createdAt: row.created_at, providerContext: row.provider_context };
-        const current = (tier !== "system" || row.plan === plan) && row.price_id === priceId && row.amount_pence === checkoutConfig(tier, plan).amountPence;
+        // Old sessions remain readable for terminal proof, but cannot take a new acceptance.
+        const sameOffer = tier !== "system" || (row.plan === plan && (row.provider_context ?? null) === (providerContext ?? null));
+        const current = sameOffer && row.price_id === priceId && row.amount_pence === checkoutConfig(tier, plan).amountPence;
         // KW-A8C/KW-A8D: an abandoned renewal is retired the same way as an abandoned first purchase.
         const retirable = !attempt && !!terminalUnpaid && !!intent.sessionId;
         if (current && !retirable) return intent;

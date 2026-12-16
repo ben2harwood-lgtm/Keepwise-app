@@ -21,14 +21,6 @@ import { syncDisclosed } from "../../lib/sync/switch";
 import { householdBrowsers } from "../../lib/sync/leave";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
-const RESULTS: Record<string, string> = {
-  upgrading: "We are checking your upgrade payment. Reload your account in a moment. You do not need to pay again.",
-  "plus-refund": "We have requested your Family Plus refund. Reload your account to check your Family access.",
-  cancelled: "Done. Your membership will not renew. It stays open until the end of the period you have paid for, and you can undo this until then.",
-  resumed: "Done. Your membership will renew as before.",
-  left: "Done. This account has left every shared household and its browsers are no longer listed on our server. The other adults keep their copy of the shared plan. The plan and keys stay on each of your browsers until you stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site's data there.",
-  refunded: "Done. Your refund is on its way to the card you paid with and your membership has ended. Refunds usually take 5 to 10 working days to arrive.",
-};
 
 const PLUS_REFUND = "A full refund ends Plus. Family returns only if its own refund window is still open, and only until the original paid period ends. It will not renew.";
 type EndProgress = Awaited<ReturnType<typeof endNowProgress>>;
@@ -120,20 +112,42 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // Any browser of this adult still registered in a shared household: always leavable, live or paused.
   let browsers = 0;
   if (syncDisclosed()) { const db = getDb(); if (db) browsers = await householdBrowsers(db, session.user.id).catch(() => -1); }
-  // "Left" is only confirmed when the server shows no browsers left for this account now.
-  const leftUnconfirmed = searchParams?.result === "left" && browsers !== 0;
   const local = Boolean(localBillingUrl());
   const purchase = purchases.find(p => membership ? p.id === membership.intentId : p.tier === "system");
   const state = membershipState(session.user, membership, { purchase, endedNow: !!progress });
   // A covered adult can still manage their own previous subscription. Never borrow the payer's controls.
   const own = membership && state.source === "covered"
     ? membershipState(session.user, membership, { purchase, own: true, endedNow: !!progress }) : state;
+  // A redirect can be replayed or arrive before the billing webhook. Confirm against this adult's records.
+  const result = searchParams?.result;
+  const renewable = own.control && membership?.status !== "incomplete" ? membership : null;
+  const confirmed = !unavailable && (
+    (result === "left" && browsers === 0) ||
+    (result === "cancelled" && renewable?.cancelAtPeriodEnd === true) ||
+    (result === "resumed" && renewable?.cancelAtPeriodEnd === false) ||
+    (result === "refunded" && own.source === "automatic" && own.kind === "refunded")
+  );
+  const messages: Record<string, string> = {
+    cancelled: own.kind === "cancelling"
+      ? "Done. Your membership will not renew. It stays open until the end of the period you have paid for, and you can undo this until then."
+      : "Done. Your automatic renewal is off.",
+    resumed: own.kind === "active" ? "Done. Your membership will renew as before." : "Done. Your automatic renewal is on.",
+    left: "Done. This account has left every shared household and its browsers are no longer listed on our server. The other adults keep their copy of the shared plan. The plan and keys stay on each of your browsers until you stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site's data there.",
+    refunded: "Done. Your refund is on its way to the card you paid with and your membership has ended. Refunds usually take 5 to 10 working days to arrive.",
+  };
+  // Informational only: these promise no outcome, so they need no confirmation from our records.
+  const progressNotes: Record<string, string> = {
+    upgrading: "We are checking your upgrade payment. Reload your account in a moment. You do not need to pay again.",
+    "plus-refund": "We have requested your Family Plus refund. Reload your account to check your Family access.",
+  };
+  const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
   if (membership) purchases = purchases.filter(p => p.id !== membership.intentId);
   const accessNote = state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   return <><SiteHeader /><main data-membership-state={unavailable ? undefined : state.kind}><section className="section"><div className="container narrow">
     <h1 className="page-title">Your account</h1><p>Signed in as {session.user.email}.</p>
-    {searchParams?.result && RESULTS[searchParams.result] && !leftUnconfirmed && <p role="status">{RESULTS[searchParams.result]}</p>}
-    {(unavailable || searchParams?.result === "held" || leftUnconfirmed || (searchParams?.result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
+    {confirmed && <p role="status">{messages[result]}</p>}
+    {result && Object.prototype.hasOwnProperty.call(progressNotes, result) && <p role="status">{progressNotes[result]}</p>}
+    {(unavailable || result === "held" || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
     <p><Link href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
     {SUBSCRIPTION_BILLING_READY && <p data-kw-buy><Link href="/gift">Give a membership or use a gift code</Link></p>}
     <p><Link href="/library/emails">Choose your emails</Link></p>
@@ -188,6 +202,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
         <button className="button button-secondary" type="submit">Leave shared households</button></form>
     </>}
     <h2>Privacy controls</h2>
+    <p>Signing out leaves saved plans and progress in this browser. Anyone using the same browser profile may see them. Remove downloaded copies separately.</p>
     <p><a href="/api/account/export">Download account and purchase details</a>. This contains your email and purchase records only.</p>
     <p>Your household answers and plan stay in your browser. <Link href="/plan">Open your plan</Link> to download or clear your answers. Keep a copy before clearing browser data.</p>
     <BrowserPrivacy />
