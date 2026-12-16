@@ -1391,6 +1391,90 @@
       "owner": "Team 2",
       "status": "pending-ben",
       "withdrawWhen": "Family restoration, the access end date or the renewal rule changes."
+    },
+    {
+      "id": "CLM-172",
+      "wording": "Where do our phones go at bedtime?",
+      "sources": ["components/MemberExample.tsx"],
+      "surfaces": ["/member-example"],
+      "kind": "comparison",
+      "evidence": "Overnight charging task in lib/first-phone/facts.ts.",
+      "scope": "Closed comparison only. No testimonial or claim of a member outcome.",
+      "owner": "kw-member-example",
+      "status": "pending-ben",
+      "withdrawWhen": "The task, example, offer or publication scope changes."
+    },
+    {
+      "id": "CLM-173",
+      "wording": "Free task",
+      "sources": ["components/MemberExample.tsx"],
+      "surfaces": ["/member-example"],
+      "kind": "comparison",
+      "evidence": "Free First Phone checklist in app/checklist/page.tsx.",
+      "scope": "Closed comparison only. No testimonial or claim of a member outcome.",
+      "owner": "kw-member-example",
+      "status": "pending-ben",
+      "withdrawWhen": "The task, example, offer or publication scope changes."
+    },
+    {
+      "id": "CLM-174",
+      "wording": "Agree where the phone charges and how to stop at bedtime. Pick a time and a spot outside the bedrooms that work for adults too.",
+      "sources": ["components/MemberExample.tsx"],
+      "surfaces": ["/member-example"],
+      "kind": "comparison",
+      "evidence": "Before handing it over in app/checklist/page.tsx.",
+      "scope": "Closed comparison only. No testimonial or claim of a member outcome.",
+      "owner": "kw-member-example",
+      "status": "pending-ben",
+      "withdrawWhen": "The task, example, offer or publication scope changes."
+    },
+    {
+      "id": "CLM-175",
+      "wording": "Fictional member example",
+      "sources": ["components/MemberExample.tsx"],
+      "surfaces": ["/member-example"],
+      "kind": "comparison",
+      "evidence": "Illustrative household agreement in components/MemberExample.tsx. See tests/member-example.test.tsx.",
+      "scope": "Closed comparison only. No testimonial or claim of a member outcome.",
+      "owner": "kw-member-example",
+      "status": "pending-ben",
+      "withdrawWhen": "The task, example, offer or publication scope changes."
+    },
+    {
+      "id": "CLM-176",
+      "wording": "Completed by the made-up Willow household",
+      "sources": ["components/MemberExample.tsx"],
+      "surfaces": ["/member-example"],
+      "kind": "comparison",
+      "evidence": "The household is invented for this example. No member records are used.",
+      "scope": "Closed comparison only. No testimonial or claim of a member outcome.",
+      "owner": "kw-member-example",
+      "status": "pending-ben",
+      "withdrawWhen": "The task, example, offer or publication scope changes."
+    },
+    {
+      "id": "CLM-177",
+      "wording": "Last night we put all three phones on the kitchen shelf to charge at 9 pm. On Sunday we’ll check together how the first week went.",
+      "sources": ["components/MemberExample.tsx"],
+      "surfaces": ["/member-example"],
+      "kind": "comparison",
+      "evidence": "Fictional response to the bedtime task in app/checklist/page.tsx and lib/household/plan.ts.",
+      "scope": "Closed comparison only. No testimonial or claim of a member outcome.",
+      "owner": "kw-member-example",
+      "status": "pending-ben",
+      "withdrawWhen": "The task, example, offer or publication scope changes."
+    },
+    {
+      "id": "CLM-178",
+      "wording": "Membership cost and renewal",
+      "sources": ["components/MemberExample.tsx"],
+      "surfaces": ["/member-example"],
+      "kind": "comparison",
+      "evidence": "Heading for the approved wording in CLM-063 or CLM-062, CLM-059 and CLM-066.",
+      "scope": "Closed comparison only. No testimonial or claim of a member outcome.",
+      "owner": "kw-member-example",
+      "status": "pending-ben",
+      "withdrawWhen": "The task, example, offer or publication scope changes."
     }
   ]
 }
