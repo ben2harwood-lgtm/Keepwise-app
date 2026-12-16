@@ -44,6 +44,45 @@ Age routes: A Together (8 to 11, co-play), B Alongside (12 to 14), C Hard cases 
 `ben2harwood-lgtm/next-gen-learning-platform` (branch `integration/own-mind-reconciled-2026-08-21`) and the academy
 tracks in `content/academy/`.
 
+## Learning Review · 60-second demonstration
+
+Internal walkthrough of session 1, Together, step 2. Start after “Wait, leave the code alone”.
+Use the existing fictional contact book. The timings guide the demonstrator. Learners can take
+as long as they need. No filming, recordings or voice acting.
+
+| Time | Show on screen | Ask or observe |
+| --- | --- | --- |
+| 0–15 s | Read the contact choices without giving a hint. | “Which one would you choose? Who would answer?” |
+| 15–30 s | Try replying to the new number. Read the outcome, then rewind. | Can you tell who received the reply? Check the outcome disappears on rewind. |
+| 30–45 s | Call the contact saved before today. | What changed when you chose a different number? |
+| 45–60 s | Continue to “What will you say?” Leave the example hidden. | Ask for a first sentence before showing the example. |
+
+### Compare text first, optional listening last
+
+1. Check the text alone against the paper case. Keep the same decision and feedback available
+   when no voice works. Resolve any missing clues, early reveals or access barriers first.
+2. Only after that check, start a fresh comparison with the same text, choices and order.
+   Compare text alone with text plus optional **Read aloud**. Use fresh participants for each
+   condition after approval. Someone who has seen the answer cannot supply a fresh first choice.
+   Explain that the device reads the screen. Its voice is not evidence about the sender.
+3. Compare unaided first choices and explanations of who receives each response. Check whether
+   listening removes a reading barrier or creates confusion. Keep only aggregate observations.
+   Remove media that helps neither access nor the decision. Hold expansion if evidence is missing.
+   Apply the [pilot stopping rules](assessment.md#learning-review-pilot) and recruitment hold above.
+
+### Evidence and remaining checks
+
+The offline tests in `tests/course/front-door.test.tsx` use simulated voices. They check that
+the same two actions are available before either outcome, speech starts only on request,
+pause, resume, replay and stop work, and a failed voice leaves the text usable. The player
+checks voice availability up front. No audio file is shipped or fetched (0 of 150 KB), and
+the demonstration uses no paid media or paid speech service.
+
+Still to verify on devices: use Tab and Enter through the controls, rewind and continue.
+Check focus after Stop and on the next heading, screen-reader feedback, 200% zoom, actual
+offline speech, no overlap after a step change and network bytes. Check the built route against
+the [speed budget](../../../scripts/gate/README.md). No learner comparison or release approval is recorded here.
+
 ## For the adult running a session
 
 Read this once before session 1. It's shown again, briefly, at the start of every session.
