@@ -73,6 +73,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `astra/kw-kw165-open-licence` | Team 10 Trust and sources | Codex | 1 | [KW165 publication and licence options for Ben](trust/OPEN-CHECKER-OPTIONS-DRAFT.md). Draft only. Checker preview stays closed. |
 | `astra/kw-db-ci` | Team 1 Gate and release | Astra | 1 | Run the database suite in CI and fail on missing, skipped or failing cases |
 | `astra/kw-lr-stop` | Team 8 Content | Codex | 1 | [Learning Review pilot stopping rules](content/course/assessment.md#learning-review-pilot), offline check and independent assessment limits |
 | `astra/kw-avail-state` | Team 1 Gate and release | Astra | 1 | Resolve marketing links and labels from the release lists and build flags. Keep independent route checks. |
