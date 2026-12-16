@@ -25,6 +25,7 @@ export interface MemberPayment {
 }
 export interface MemberSubscription {
   id: string; intentId: string; providerSubscription: string; plan: Plan; status: string; cancelAtPeriodEnd: boolean;
+  checkoutPlan?: Plan; upgradeInvoice?: string | null;
   accessStarts: string; currentPeriodEnd: string; endedAt: string | null; payments: MemberPayment[];
 }
 
@@ -35,7 +36,7 @@ type SubscriptionDetails = Omit<MemberSubscription, "payments">;
 /** The adult's latest subscription. */
 async function subscriptionDetails(db: SupabaseClient, adult: Pick<AccessUser, "id">, subscriptionId?: string): Promise<SubscriptionDetails | null> {
   const subs = await db.from("billing_subscriptions")
-    .select("id,user_id,intent_id,provider_subscription,plan,status,cancel_at_period_end,access_starts,current_period_end,ended_at,created_at")
+    .select("id,user_id,intent_id,provider_subscription,plan,checkout_plan,upgrade_invoice,status,cancel_at_period_end,access_starts,current_period_end,ended_at,created_at")
     .eq("user_id", adult.id);
   if (subs.error || !Array.isArray(subs.data)) throw new Error("membership_unavailable");
   const rows = subs.data.filter((row) => row.user_id === adult.id && (!subscriptionId || row.id === subscriptionId))
@@ -45,6 +46,7 @@ async function subscriptionDetails(db: SupabaseClient, adult: Pick<AccessUser, "
   if (!isPlan(row.plan)) throw new Error("membership_unavailable");
   return {
     id: row.id, intentId: row.intent_id, providerSubscription: row.provider_subscription, plan: row.plan, status: row.status,
+    checkoutPlan: row.checkout_plan ?? row.plan, upgradeInvoice: row.upgrade_invoice ?? null,
     cancelAtPeriodEnd: row.cancel_at_period_end === true, accessStarts: row.access_starts, currentPeriodEnd: row.current_period_end,
     endedAt: row.ended_at ?? null,
   };
@@ -55,13 +57,13 @@ export async function memberSubscription(db: SupabaseClient, adult: Pick<AccessU
   const sub = await subscriptionDetails(db, adult, subscriptionId);
   if (!sub) return null;
   const pays = await db.from("kwn_payment_dates")
-    .select("subscription_id,invoice_id,payment_id,amount_pence,renewal,paid_at,period_end,refunded,cancel_info_at,contract_made,renewed_at,dispatched_at,info_duty_met").eq("subscription_id", sub.id);
+    .select("subscription_id,invoice_id,payment_id,amount_pence,renewal,paid_at,period_end,refunded,cancel_info_at,payment_plan,contract_made,renewed_at,dispatched_at,info_duty_met").eq("subscription_id", sub.id);
   if (pays.error || !Array.isArray(pays.data)) throw new Error("membership_unavailable");
   return {
     ...sub,
     payments: pays.data.filter((p) => p.subscription_id === sub.id).map((p) => ({
       invoice: p.invoice_id, paymentId: p.payment_id, amountPence: p.amount_pence, renewal: p.renewal === true,
-      contractMade: p.contract_made, plan: sub.plan, renewedAt: p.renewed_at,
+      contractMade: p.contract_made, plan: p.payment_plan ?? sub.plan, renewedAt: p.renewed_at,
       dispatchedAt: p.dispatched_at, infoDutyMet: p.info_duty_met,
       paidAt: p.paid_at, periodEnd: p.period_end, refunded: p.refunded === true, cancelInfoAt: p.cancel_info_at ?? null,
     })).sort((a, b) => Date.parse(b.paidAt) - Date.parse(a.paidAt)),

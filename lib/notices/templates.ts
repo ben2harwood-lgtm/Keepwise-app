@@ -8,12 +8,13 @@
  */
 import { gbpPence, plans, type Plan } from "../pricing";
 import { legal, sellerDisclosure, syncLive } from "../legal";
-import { cancelDeadlines, underDmcc, startOfUkDay, DMCC_SUBSCRIPTIONS_START } from "../billing/subscription";
+import { followingRenewal, cancelDeadlines, underDmcc, startOfUkDay, DMCC_SUBSCRIPTIONS_START } from "../billing/subscription";
 import { ukDate } from "../billing/uk-days.mjs";
 import { START_NOW_VERSIONS } from "../checkout";
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./schedule";
 import { offer } from "../offer";
 
+export { followingRenewal };
 export type { Plan } from "../pricing";
 export interface Rendered { subject: string; text: string; html: string }
 
@@ -66,19 +67,6 @@ export interface RenewalFacts {
   lastPaid?: { pence: number; at: Date; refunded?: boolean } | null;
   /** The billing anchor (the original payment for monthly plans), so the following renewal keeps its day after a short month. */
   anchor?: Date | null;
-}
-
-/**
- * The renewal after the one a reminder announces (Sch 23 para 38). Stripe keeps the billing anchor: the
- * anchor's day of the month at its time, or the month's last day when that day doesn't exist, and back to
- * the anchor's day afterwards (31 Jan, 28 Feb, 31 Mar). Monthly plans use the original payment day.
- */
-export function followingRenewal(renewsAt: Date, monthly: boolean, anchor: Date = renewsAt): Date {
-  const y = renewsAt.getUTCFullYear() + (monthly ? 0 : 1);
-  const m = renewsAt.getUTCMonth() + (monthly ? 1 : 0);
-  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-  return new Date(Date.UTC(y, m, Math.min(anchor.getUTCDate(), last), anchor.getUTCHours(), anchor.getUTCMinutes(),
-    anchor.getUTCSeconds(), anchor.getUTCMilliseconds()));
 }
 
 function lastPaymentLine(last: { pence: number; at: Date; refunded?: boolean }, next: number): string {
@@ -208,7 +196,7 @@ export interface ConfirmationFacts extends NoticeTiming {
    * Where the membership stands now (kwn_membership_state), so a confirmation sent or downloaded later never
    * says it renews after the buyer has cancelled renewal or it has ended. Missing means it renews.
    */
-  membership?: { state: "renews" | "ending" | "ended" | "collecting"; until: Date | null };
+  membership?: { state: "renews" | "ending" | "ended" | "collecting" | "family_restored"; until: Date | null };
 }
 
 /**
@@ -264,10 +252,12 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   ];
   if (f.refunded) {
     // The buyer's record: the outcome first, then the contract as it stood when they paid, in the past tense.
+    const restoredUntil = f.plan === "plus-year" && f.membership?.state === "family_restored" ? f.membership.until : null;
+    const outcome = restoredUntil
+      ? `We have refunded your Family Plus upgrade in full. Your KeepWise Family access continues until ${ukDay(restoredUntil)} and will not renew.`
+      : "We have since refunded this payment in full, and your membership ended when we did: it no longer opens the library and it will not renew.";
     body.push(
-      // A refund ends the membership at once (Team 2: the subscription is cancelled, and any renewal taken
-      // while that goes through is refunded too), and the library closes with it.
-      { p: "We have since refunded this payment in full, and your membership ended when we did: it no longer opens the library and it will not renew. If a renewal payment was taken while the refund was going through, we refund that too.", strong: true },
+      { p: `${outcome} If a renewal payment was taken while the refund was going through, we refund that too.`, strong: true },
       { p: "The contract as it stood when you paid, for your records:", strong: true },
       { p: `What you bought: ${MEMBERSHIP_INCLUDES}` },
       storage,
