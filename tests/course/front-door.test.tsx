@@ -27,8 +27,6 @@ vi.mock("react", async (original) => ({
 }));
 
 afterEach(() => {
-  hooks.mounted = false;
-  hooks.values = [];
   vi.unstubAllGlobals();
 });
 
@@ -38,6 +36,8 @@ function elements(node: ReactNode): ReactElement[] {
 }
 
 function mount(component: () => ReactElement, hash = "", done = {}, browser = {}) {
+  hooks.mounted = false;
+  hooks.values = [];
   const storage = { getItem: () => JSON.stringify({ version: 1, done }), setItem: vi.fn(), removeItem: vi.fn() };
   vi.stubGlobal("window", {
     addEventListener: vi.fn(), localStorage: storage, location: { hash, pathname: "/course/test", search: "" },
@@ -68,6 +68,59 @@ function mount(component: () => ReactElement, hash = "", done = {}, browser = {}
 
 const player = (routes = ROUTES) => SessionPlayer({
   sessionId: "the-voice-and-the-ask", routes: summaries(routes), paperHref: "/paper", dataId: "session-data",
+});
+
+describe("Together role swap", () => {
+  function startRoleSwap() {
+    const page = mount(player, "#route-together");
+    page.click("Start Together");
+    for (let i = 0; i < 4; i++) page.click("Skip this step");
+    return page;
+  }
+
+  it.each([5, 6])("Stop leaves step %i immediately without keeping an answer", (step) => {
+    const page = startRoleSwap();
+    if (step === 6) page.click("Skip this step");
+    page.click(step === 5 ? "Let them send it" : "It&#x27;s a trick");
+    expect(page.html()).toContain('aria-pressed="true"');
+    expect(page.html()).toMatch(/<button[^>]*>Stop<\/button>/);
+    page.click("Stop");
+    expect(page.html()).toContain("Before you start");
+    expect(page.html()).not.toMatch(/Restart this session|Keep playing|£20|Happy birthday|Mark session/);
+    page.click("Ages 8 to 11");
+    expect(page.html()).toContain("Together · Step 1");
+    expect(page.html()).not.toContain('aria-pressed="true"');
+    expect(page.storage.setItem).not.toHaveBeenCalled();
+    expect(page.storage.removeItem).not.toHaveBeenCalled();
+  });
+
+  it("lets the child coach the adult and then accept an ordinary greeting", () => {
+    const getUserMedia = vi.fn();
+    const record = vi.fn();
+    vi.stubGlobal("navigator", { mediaDevices: { getUserMedia } });
+    vi.stubGlobal("MediaRecorder", record);
+    const page = startRoleSwap();
+    expect(page.html()).toContain("Swap roles");
+    expect(page.html()).toContain("made-up message");
+    expect(page.html()).not.toContain("saved number");
+    page.click("Let them send it");
+    expect(page.html()).toContain("Rewind and try again");
+    expect(page.html()).not.toContain("Continue");
+    page.click("Wait, let");
+    expect(page.html()).toContain("saved number");
+    page.click("Continue");
+    expect(page.html()).toContain("made-up message");
+    expect(page.html()).toContain("Happy birthday!");
+    page.click("It&#x27;s a trick");
+    expect(page.html()).not.toContain("Continue");
+    page.click("say thank you");
+    expect(page.html()).toContain("No rush, no secret, nothing to give");
+    page.click("Continue");
+    expect(page.html()).toContain("A week later");
+    expect(getUserMedia).not.toHaveBeenCalled();
+    expect(record).not.toHaveBeenCalled();
+    expect(page.storage.setItem).not.toHaveBeenCalled();
+  });
 });
 
 describe("Learning Review player", () => {
@@ -279,6 +332,33 @@ describe("course front door", () => {
     expect(page.html()).toContain("Hard cases · Step 1");
     expect(page.storage.setItem).not.toHaveBeenCalled();
     expect(page.storage.removeItem).not.toHaveBeenCalled();
+  });
+
+  it("offers all three age routes with playing instructions before the first case", () => {
+    const opening = mount(player).html();
+    expect(opening).toContain("Youngest player’s age?");
+    const choices = opening.match(/<button\b.*?<\/button>/gs) ?? [];
+    expect(choices.pop()).toContain("Three-minute sample");
+    expect(choices).toHaveLength(3);
+    ROUTES.forEach(({ name, ages, how }, i) => {
+      expect(choices[i]).toContain(name);
+      expect(choices[i]).toContain(ages);
+      expect(choices[i]).toContain(how);
+    });
+    expect(opening).toContain("Before you start");
+    expect(opening).toContain("This exercise doesn’t save or send your answers");
+    expect(opening).toContain('href="/paper"');
+  });
+
+  it.each(ROUTES)("starts the same $name case from the age picker and its direct link", (route) => {
+    const page = mount(player);
+    page.click(route.ages);
+    const firstCase = page.html();
+    expect(firstCase).toContain(route.steps[0].title.replace(/"/g, "&quot;"));
+
+    const direct = mount(player, `#route-${route.id}`);
+    direct.click(`Start ${route.name}`);
+    expect(direct.html()).toBe(firstCase);
   });
 
   it("offers every route for an unknown fragment", () => {
