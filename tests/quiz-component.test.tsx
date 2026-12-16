@@ -57,8 +57,8 @@ describe("real quiz view and reducer", () => {
   it("shows answer explanations, truthful offer and unavailable email with no actionable send", () => {
     const html = renderToStaticMarkup(QuizView({ state: complete, onAction: vi.fn() }));
     expect(html).toContain("Because you selected:");
-    expect(html).toContain("£79");
-    expect(html).toContain("£79");
+    expect(html).toContain("KeepWise Family costs £99 a year or £11 a month.");
+    expect(html).toContain("KeepWise Family Plus costs £199 a year.");
     expect(html).toContain("still pending");
     const email = elements(QuizView({ state: complete, onAction: vi.fn() })).find(button("Email unavailable"))!;
     expect(email.props.disabled).toBe(true);

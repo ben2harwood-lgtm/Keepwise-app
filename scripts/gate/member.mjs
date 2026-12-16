@@ -20,6 +20,7 @@
  * It never calls /api/account/membership (that path talks to the payment provider) or anything off this machine.
  * The gate only loads pages; it never presses "Cancel renewal" or any other button.
  */
+import { expectedPence } from "../../lib/pricing.ts";
 import { execFileSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { createRequire } from "node:module";
@@ -145,19 +146,19 @@ async function pay(out, server) {
     const day = 86_400_000; const now = Date.now();
     const iso = (t) => new Date(t).toISOString();
     const made = (prefix) => `${prefix}_gatemadeup${randomUUID().replaceAll("-", "")}`;
-    // One calendar year, worked out by PostgreSQL as billing_intents requires (leap years included).
-    const intent = await one(`insert into billing_intents (user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id)
-      select $1, $2, 'system', 'price_gatemadeup', 7900, s, s + interval '1 year', $3 from (select now() - interval '3 days' as s) start
-      returning id, period_start, period_end`, [user.id, user.auth_subject, made("cs_test")]);
+    const amountPence = expectedPence("family-year");
+    const intent = await one(`insert into billing_intents (user_id, auth_subject, tier, plan, price_id, amount_pence, period_start, period_end, session_id)
+      select $1, $2, 'system', 'family-year', 'price_gatemadeup', $4, s, ((s at time zone 'Europe/London') + interval '365 days') at time zone 'Europe/London', $3 from (select now() - interval '3 days' as s) start
+      returning id, period_start, period_end`, [user.id, user.auth_subject, made("cs_test"), amountPence]);
     const starts = iso(intent.period_start); const ends = iso(intent.period_end);
     const sub = made("sub");
-    await db.query("select * from kws_bind_subscription($1, $2, 'founding', $3, $4, now() - interval '4 days')", [intent.id, sub, starts, ends]);
+    await db.query("select * from kws_bind_subscription($1, $2, 'family-year', $3, $4, now() - interval '4 days')", [intent.id, sub, starts, ends]);
     const apply = (event) => {
       const e = { version: "1", ...event };
       return db.query("select kws_apply_event($1::jsonb, $2)", [JSON.stringify(e), createHash("sha256").update(JSON.stringify(e)).digest("hex")]);
     };
-    await apply({ id: made("evt"), kind: "invoice_paid", subscription: sub, invoice: made("in"), paymentId: made("pi"), amountPence: 7900,
-      currency: "GBP", renewal: false, paidAt: iso(now - 3 * day), periodEnd: ends, occurredAt: iso(now - 3 * day + 60_000) });
+    await apply({ id: made("evt"), kind: "invoice_paid", subscription: sub, invoice: made("in"), paymentId: made("pi"), amountPence,
+      currency: "GBP", renewal: false, paidAt: starts, periodEnd: ends, occurredAt: iso(now - 3 * day + 60_000) });
     await apply({ id: made("evt"), kind: "subscription_state", subscription: sub, status: "active", periodEnd: ends,
       cancelAtPeriodEnd: false, endedAt: "", occurredAt: iso(now - 3 * day + 120_000) });
     // Team 12: the made-up member has had their purchase confirmation, which opens access (kwn_confirmation.sql).

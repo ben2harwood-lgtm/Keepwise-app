@@ -21,7 +21,7 @@ const nativeTerminal: TerminalUnpaid = async intent => {
 export async function terminalProofs(db: SupabaseClient, userId: string,
   terminalUnpaid: TerminalUnpaid = nativeTerminal): Promise<TerminalProof[]> {
   const pending = await db.from("billing_intents")
-    .select("id,tier,amount_pence,currency,price_id,session_id,created_at,provider_context")
+    .select("id,tier,plan,amount_pence,currency,price_id,session_id,created_at,provider_context")
     .eq("user_id", userId).is("paid_at", null).eq("refunded", false).is("retired_at", null);
   if (pending.error || !pending.data) throw new Error("payment_in_progress");
   const proofs: TerminalProof[] = [];
@@ -29,7 +29,7 @@ export async function terminalProofs(db: SupabaseClient, userId: string,
     if (!row.session_id) throw new Error("payment_in_progress");
     let provider_session: string;
     try {
-      provider_session = await terminalUnpaid({ id: row.id, tier: row.tier, amountPence: row.amount_pence,
+      provider_session = await terminalUnpaid({ id: row.id, tier: row.tier, plan: row.plan, amountPence: row.amount_pence,
         currency: row.currency, priceId: row.price_id, sessionId: row.session_id,
         createdAt: row.created_at, providerContext: row.provider_context });
     } catch { throw new Error("payment_in_progress"); }

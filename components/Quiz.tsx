@@ -4,7 +4,7 @@ import React, { useEffect, useReducer, useRef } from "react";
 import Link from "next/link";
 import { quizQuestions } from "@/lib/quiz-data";
 import { initialQuizState, quizReducer, quizSnapshot, type QuizAction, type QuizState } from "@/lib/quiz-result";
-import { gbp, pricing, offer } from "@/lib/pricing";
+import { planPrices } from "@/lib/offer";
 
 /** Answers stay in component memory; no API, analytics, URL or storage writes. */
 export function Quiz() {
@@ -58,7 +58,7 @@ export function QuizView({ state, onAction, headingRef }: {
         </li>)}</ol>
         <p>This is educational guidance, not a safeguarding assessment or guarantee of safety. If something is happening now, see the <Link href="/emergency">emergency signpost</Link>.</p>
         <h3>What the paid package adds</h3>
-        <p>The recorded offer is {gbp(pricing.system)} for the Household System with {offer.initialUpdatesMonths} months of updates, then {gbp(pricing.stayCurrentYear)} for an annual updates renewal. It adds the wider household plan, guides, conversation scripts and printables. Checkout, fulfilment and launch review are still pending; a fully working personal plan is not currently promised here.</p>
+        <p>{planPrices} Membership renews automatically unless you cancel. It adds the wider household plan, guides, conversation scripts and printables. Checkout, fulfilment and launch review are still pending; a fully working personal plan is not currently promised here.</p>
         <p role="status">Snapshot email is currently unavailable. We are not collecting email addresses or marketing consent here. You can use these results without email.</p>
         <button type="button" disabled aria-describedby="quiz-email-note">Email unavailable</button>
         <p id="quiz-email-note" className="fine">No email has been sent or queued.</p>

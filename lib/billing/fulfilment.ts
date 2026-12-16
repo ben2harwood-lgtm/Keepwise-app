@@ -1,13 +1,13 @@
 /** Server-only native Stripe integration. Explicit mode. Auto-renewing memberships: ./subscription-events.ts. */
 import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { isBillingTier, checkoutOpenNow, checkoutSessionExpiry, type BillingTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
+import { checkoutPath, isBillingTier, checkoutOpenNow, checkoutSessionExpiry, type BillingTier, type CheckoutIntent, type CheckoutIo } from "../checkout";
+import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "../notices/schedule";
 import { cancelDeadlines } from "./subscription";
-import { YEARLY_REMINDER_TIMING } from "../notices/schedule";
 import { GIFT_TERMS } from "./gift";
 import { membershipAccessDays } from "../membership";
 import { isPreviewSite } from "../preview";
-import { offer, gbpPence } from "../pricing";
+import { expectedPence, gbpPence, isPlan, plans, type Plan } from "../pricing";
 import { STRIPE_API_VERSION } from "./stripe-api-version.mjs";
 import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest, endRefundedSubscription, settleRenewalAfterRefund,
   persistSubscriptionEvent, completeSubscriptionCheckout } from "./subscription-events";
@@ -97,10 +97,12 @@ function validAmount(amount: unknown): amount is number {
   return typeof amount === "number" && Number.isSafeInteger(amount) && amount >= 100 && amount <= 100000;
 }
 function sessionPrefix(config: StripeConfig): string { return `cs_${config.mode}`; }
-export function stripePriceId(tier: BillingTier): string | null {
+export function stripePriceId(tier: BillingTier, plan: Plan = "family-year"): string | null {
   // KW-A8D: a renewal is the same membership, so with an access period set it uses the membership price
   // unless the dormant July renewal price is set.
-  const price = (tier === "gift" ? process.env.STRIPE_PRICE_GIFT : tier === "system" ? process.env.STRIPE_PRICE_SYSTEM
+  const price = (tier === "gift" ? process.env.STRIPE_PRICE_GIFT : tier === "system"
+    ? plan === "plus-year" ? process.env.STRIPE_PRICE_PLUS_YEAR
+      : plan === "family-month" ? process.env.STRIPE_PRICE_MONTH : process.env.STRIPE_PRICE_SYSTEM
     : process.env.STRIPE_PRICE_MEMBERSHIP || (membershipAccessDays() !== null ? process.env.STRIPE_PRICE_SYSTEM : undefined)) ?? "";
   return /^price_[A-Za-z0-9]+$/.test(price) ? price : null;
 }
@@ -149,32 +151,11 @@ export function list(value: unknown): Record<string, unknown>[] {
   if (result.object !== "list" || result.has_more !== false || !Array.isArray(result.data)) throw new Error("stripe_list");
   return result.data.map(object);
 }
-/**
- * KW-S2 step 3: the founding membership is sold as a yearly subscription at the renewal price with a
- * once-only coupon that brings the first year to the founding price. It is on when the coupon is
- * configured (STRIPE_COUPON_FOUNDING), only for the first purchase; live sales stay closed until
- * SUBSCRIPTION_BILLING_READY (lib/checkout.ts).
- */
-export function foundingCoupon(tier: BillingTier): string | null {
-  const coupon = process.env.STRIPE_COUPON_FOUNDING ?? "";
-  return tier === "system" && /^[A-Za-z0-9_-]{1,64}$/.test(coupon) ? coupon : null;
-}
-/** List price of the subscription line, and the once-only discount that makes the first payment. */
-function subscriptionAmounts(intent: CheckoutIntent): { list: number; discount: number } {
-  const list = offer.foundingRenewalPence;
-  if (intent.amountPence >= list) throw new Error("stripe_package");
-  return { list, discount: list - intent.amountPence };
-}
-/**
- * `recurring` comes from durable facts, never from today's settings: the verified session's own mode
- * for an existing session, or the coupon setting only at the moment a new session is created.
- * So turning the coupon on or off never strands an existing checkout, payment or refund.
- */
 function validatePrice(value: unknown, intent: CheckoutIntent, config: StripeConfig, recurring: boolean, requireActive = false): void {
   const price = modeObject(value, "price", config);
   const termsMatch = recurring
-    ? price.type === "recurring" && object(price.recurring).interval === "year" && object(price.recurring).interval_count === 1 &&
-      object(price.recurring).usage_type === "licensed" && price.unit_amount === subscriptionAmounts(intent).list
+    ? isPlan(intent.plan) && price.type === "recurring" && object(price.recurring).interval === plans[intent.plan].interval && object(price.recurring).interval_count === 1 &&
+      object(price.recurring).usage_type === "licensed" && price.unit_amount === intent.amountPence
     : price.type === "one_time" && price.recurring === null && price.unit_amount === intent.amountPence;
   if (price.id !== intent.priceId || !termsMatch || price.currency !== "gbp" || (requireActive && price.active !== true) ||
       price.billing_scheme !== "per_unit" || price.transform_quantity !== null) throw new Error("stripe_price");
@@ -183,10 +164,15 @@ async function validateSession(session: Record<string, unknown>, intent: Checkou
   config: StripeConfig, fetcher: typeof fetch): Promise<void> {
   modeObject(session, "checkout.session", config);
   const sessionId = providerId(session.id, sessionPrefix(config));
-  if (intent.tier === "gift" && session.mode !== "payment") throw new Error("stripe_session");
-  // The verified session's mode picks the rules; each mode's rules then check every amount and the price type.
-  if (session.mode === "subscription") return validateSubscriptionSession(session, sessionId, intent, config, fetcher);
-  if (session.client_reference_id !== intent.id || session.mode !== "payment" || session.subscription !== null ||
+  // Old one-off receipts and refunds have no plan. A plan-bound intent can only settle as a subscription.
+  const recurring = isPlan(intent.plan);
+  if (recurring) {
+    if (intent.tier !== "system" || session.mode !== "subscription" || session.payment_intent !== null ||
+        (session.status !== "complete" && session.invoice != null) ||
+        !(session.subscription === null || (session.status === "complete" && typeof session.subscription === "string" &&
+          /^sub_[A-Za-z0-9]{1,120}$/.test(session.subscription)))) throw new Error("stripe_session");
+  } else if (intent.plan != null || session.mode !== "payment" || session.subscription !== null) throw new Error("stripe_session");
+  if (session.client_reference_id !== intent.id ||
       session.payment_link !== null || Object.keys(object(session.metadata)).length !== 0 || session.currency !== "gbp" || session.amount_total !== intent.amountPence ||
       session.amount_subtotal !== intent.amountPence || !["open", "complete", "expired"].includes(String(session.status)) ||
       !["paid", "unpaid"].includes(String(session.payment_status)) || object(session.automatic_tax).enabled !== false ||
@@ -195,51 +181,20 @@ async function validateSession(session: Record<string, unknown>, intent: Checkou
   if (totals.amount_discount !== 0 || totals.amount_tax !== 0 || totals.amount_shipping !== 0) throw new Error("stripe_terms");
   const items = list(await stripeRequest(config, `/v1/checkout/sessions/${sessionId}/line_items?limit=2`, undefined, undefined, fetcher));
   if (items.length !== 1) throw new Error("stripe_package");
-  const item = items[0]; validatePrice(item.price, intent, config, false);
+  const item = items[0]; validatePrice(item.price, intent, config, recurring);
   if (item.quantity !== 1 || item.currency !== "gbp" || item.amount_subtotal !== intent.amountPence ||
       item.amount_total !== intent.amountPence || item.amount_discount !== 0 || item.amount_tax !== 0) throw new Error("stripe_package");
 }
-/**
- * The founding coupon must take exactly the founding discount off the first invoice only. A coupon
- * that repeated ("forever" or "repeating") would undercharge every renewal, so it is refused.
- */
-async function validateCoupon(id: string, intent: CheckoutIntent, config: StripeConfig, fetcher: typeof fetch): Promise<void> {
-  const coupon = await stripeRequest(config, `/v1/coupons/${encodeURIComponent(id)}`, undefined, undefined, fetcher);
-  if (coupon.object !== "coupon" || coupon.id !== id || coupon.livemode !== (config.mode === "live") || coupon.valid !== true ||
-      coupon.duration !== "once" || coupon.amount_off !== subscriptionAmounts(intent).discount || coupon.currency !== "gbp" ||
-      coupon.percent_off !== null) throw new Error("stripe_coupon");
-}
-/** Subscription-mode session: list price minus exactly the founding coupon, nothing else. */
-async function validateSubscriptionSession(session: Record<string, unknown>, sessionId: string, intent: CheckoutIntent,
-  config: StripeConfig, fetcher: typeof fetch): Promise<void> {
-  const { list: listPence, discount } = subscriptionAmounts(intent);
-  if (session.client_reference_id !== intent.id || session.mode !== "subscription" || session.payment_intent !== null ||
-      session.payment_link !== null || Object.keys(object(session.metadata)).length !== 0 || session.currency !== "gbp" ||
-      session.amount_total !== intent.amountPence || session.amount_subtotal !== listPence ||
-      !["open", "complete", "expired"].includes(String(session.status)) || !["paid", "unpaid"].includes(String(session.payment_status)) ||
-      object(session.automatic_tax).enabled !== false || (intent.sessionId !== null && intent.sessionId !== sessionId) ||
-      !(session.subscription === null || (session.status === "complete" && typeof session.subscription === "string" &&
-        /^sub_[A-Za-z0-9]{1,120}$/.test(session.subscription)))) throw new Error("stripe_session");
-  const totals = object(session.total_details);
-  if (totals.amount_discount !== discount || totals.amount_tax !== 0 || totals.amount_shipping !== 0) throw new Error("stripe_terms");
-  const items = list(await stripeRequest(config, `/v1/checkout/sessions/${sessionId}/line_items?limit=2`, undefined, undefined, fetcher));
-  if (items.length !== 1) throw new Error("stripe_package");
-  if (intent.tier !== "system") throw new Error("stripe_package");
-  const item = items[0]; validatePrice(item.price, intent, config, true);
-  if (item.quantity !== 1 || item.currency !== "gbp" || item.amount_subtotal !== listPence ||
-      item.amount_total !== intent.amountPence || item.amount_discount !== discount || item.amount_tax !== 0) throw new Error("stripe_package");
-}
 /** Durable request context prevents an ambiguous unbound create crossing request versions, mode or origin. */
 export function checkoutContext(config: StripeConfig, origin: string): string {
-  return createHash("sha256").update(JSON.stringify(["kwa8b-return-marker-v2", config.mode, origin])).digest("hex");
+  return createHash("sha256").update(JSON.stringify(["kws-plan-checkout-v3", config.mode, origin])).digest("hex");
 }
-/**
- * What Stripe's page says above the Pay button for the founding membership: start, the renewal rule and price,
- * reminders, cancel. The rule, not a date: the page can be opened after UK midnight, when "today" has moved on
- * (Astra round 4), and the exact date is on the KeepWise checkout page and the confirmation.
- */
-export function renewalSummary(): string {
-  return `Your membership starts as soon as you pay. It renews automatically at ${gbpPence(offer.foundingRenewalPence)} a year, 365 days after the day you pay (UK time), unless you cancel. We email you ${YEARLY_REMINDER_TIMING}. Cancel any time from your account page; cancel within 14 days of paying for a full refund.`;
+/** Stripe can stay open past midnight, so give the rule here and the date on our checkout and receipt. */
+export function renewalSummary(plan: Plan = "family-year"): string {
+  const { pence, interval } = plans[plan];
+  const timing = interval === "year" ? "365 days" : "one calendar month";
+  const reminder = interval === "year" ? `We email you ${YEARLY_REMINDER_TIMING}.` : MONTHLY_REMINDERS;
+  return `Your membership starts as soon as you pay. It renews automatically at ${gbpPence(pence)} a ${interval}, ${timing} after the day you pay (UK time), unless you cancel. ${reminder} Cancel any time from your account page; cancel within 14 days of paying for a full refund.`;
 }
 /** Ordinary checkout creation retries reuse the original idempotency key. */
 async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, origin: string,
@@ -258,25 +213,20 @@ async function checkoutSession(intent: CheckoutIntent, config: StripeConfig, ori
     if (intent.providerContext !== checkoutContext(config, origin)) throw new Error("stripe_recovery_required");
     const age = Date.now() - Date.parse(intent.createdAt);
     if (!Number.isFinite(age) || age < -300000 || age > 23 * 3600000) throw new Error("stripe_recovery_required");
-    const coupon = foundingCoupon(intent.tier);
-    validatePrice(await stripeRequest(config, `/v1/prices/${intent.priceId}`, undefined, undefined, fetcher), intent, config, coupon !== null, true);
-    if (coupon) await validateCoupon(coupon, intent, config, fetcher);
-    const body = coupon ? new URLSearchParams({ mode: "subscription", client_reference_id: intent.id,
-      "line_items[0][price]": intent.priceId, "line_items[0][quantity]": "1", "discounts[0][coupon]": coupon,
-      // Card only, as below. The first renewal is moved to a year after access opens once this is paid.
-      "allowed_payment_method_types[0]": "card",
-      success_url: `${origin}/library?checkout=returned`, cancel_url: `${origin}/checkout/${intent.tier}`,
-      // The renewal summary on Stripe's own page, next to the Pay button (government guidance s4.1).
-      "custom_text[submit][message]": renewalSummary(),
-    }) : new URLSearchParams({ mode: "payment", client_reference_id: intent.id,
+    const recurring = intent.tier === "system";
+    if (recurring ? !isPlan(intent.plan) || intent.amountPence !== expectedPence(intent.plan) : intent.plan != null) {
+      throw new Error("stripe_package");
+    }
+    validatePrice(await stripeRequest(config, `/v1/prices/${intent.priceId}`, undefined, undefined, fetcher), intent, config, recurring, true);
+    const body = new URLSearchParams({ mode: recurring ? "subscription" : "payment", client_reference_id: intent.id,
       "line_items[0][price]": intent.priceId, "line_items[0][quantity]": "1",
-      // Card only (KW-A9): a delayed bank-style payment could leave a checkout complete but unpaid for days.
-      "allowed_payment_method_types[0]": "card", "payment_intent_data[capture_method]": "automatic",
-      success_url: `${origin}/library?checkout=returned`, cancel_url: `${origin}/checkout/${intent.tier}`,
+      "allowed_payment_method_types[0]": "card",
+      success_url: `${origin}/library?checkout=returned`, cancel_url: intent.tier === "gift" ? `${origin}/gift` : origin + checkoutPath(intent.tier, intent.plan ?? undefined),
     });
+    if (intent.plan) body.set("custom_text[submit][message]", renewalSummary(intent.plan));
+    else body.set("payment_intent_data[capture_method]", "automatic");
     if (intent.tier === "gift") {
       body.set("success_url", `${origin}/gift?result=returned`);
-      body.set("cancel_url", `${origin}/gift`);
       body.set("custom_text[submit][message]", GIFT_TERMS);
     }
     // A session created before the new contract rules start (UK midnight, 1 January 2027) closes at that midnight
@@ -303,17 +253,21 @@ export function nativeCheckoutSession(config: StripeConfig, origin: string, fetc
       amountPence: intent.amountPence, currency: intent.currency };
   };
 }
-/** Read-only terminal proof for an existing binding; never create, replay, expire or cancel. Failed Checkout payments stay held. */
-export function nativeTerminalUnpaid(config: StripeConfig, _origin: string, fetcher: typeof fetch = fetch) {
-  return async (intent: CheckoutIntent): Promise<string> => {
+/** Read-only unless a buyer explicitly switches from one subscription plan to another. */
+export function nativeTerminalUnpaid(config: StripeConfig, origin: string, fetcher: typeof fetch = fetch) {
+  return async (intent: CheckoutIntent, replacement?: Plan): Promise<string> => {
     if (!intent.sessionId) throw new Error("intent_recovery_required");
-    if (!isBillingTier(intent.tier) || !validAmount(intent.amountPence) || intent.currency !== "GBP") {
-      throw new Error("stripe_package");
+    let session = await checkoutSession(intent, config, origin, fetcher);
+    if (session.status === "open" && session.payment_status === "unpaid" &&
+        isPlan(intent.plan) && isPlan(replacement) && intent.plan !== replacement) {
+      // validateSession checked the binding, line item and absence of a subscription, invoice or payment intent.
+      // If payment wins the race, Stripe refuses expiry. Never retire on the POST alone.
+      const closed = modeObject(await stripeRequest(config, `/v1/checkout/sessions/${intent.sessionId}/expire`,
+        new URLSearchParams(), `kws-expire-${intent.id}`, fetcher), "checkout.session", config);
+      if (closed.id !== intent.sessionId || closed.status !== "expired" || closed.payment_status !== "unpaid" ||
+          closed.payment_intent !== null || closed.subscription !== null || closed.invoice != null) throw new Error("intent_recovery_required");
+      session = await checkoutSession(intent, config, origin, fetcher);
     }
-    providerId(intent.priceId, "price");
-    const sessionId = providerId(intent.sessionId, sessionPrefix(config));
-    const session = await stripeRequest(config, `/v1/checkout/sessions/${sessionId}`, undefined, undefined, fetcher);
-    await validateSession(session, intent, config, fetcher);
     // Expired and unpaid, or complete with a delayed payment that failed (KW-A9). Never paid or still processing.
     const expired = session.status === "expired";
     if (session.payment_status !== "unpaid" || !(expired || session.status === "complete" && session.payment_intent !== null)) {
@@ -338,14 +292,14 @@ async function boundIntent(db: SupabaseClient, sessionId: string): Promise<Bound
   if (result.error || !row || row.session_id !== sessionId || !isBillingTier(row.tier) ||
       !validAmount(row.amount_pence) || row.currency !== "GBP") throw new Error("billing_binding");
   if (row.erased_at !== null && row.erased_at !== undefined && row.user_id === null && row.auth_subject === null) {
-    return { id: row.id, tier: row.tier, amountPence: row.amount_pence, currency: row.currency,
+    return { id: row.id, tier: row.tier, plan: row.plan, amountPence: row.amount_pence, currency: row.currency,
       priceId: row.price_id, sessionId: row.session_id, createdAt: row.created_at, paymentId: row.payment_id };
   }
   const owner = await db.from("users").select("id,auth_subject").eq("id", row.user_id).single();
   if (owner.error || !owner.data?.auth_subject || owner.data.id !== row.user_id || owner.data.auth_subject !== row.auth_subject) {
     throw new Error("billing_identity");
   }
-  return { id: row.id, tier: row.tier, amountPence: row.amount_pence, currency: row.currency,
+  return { id: row.id, tier: row.tier, plan: row.plan, amountPence: row.amount_pence, currency: row.currency,
     priceId: row.price_id, sessionId: row.session_id, createdAt: row.created_at, paymentId: row.payment_id };
 }
 const sessionEvents: Record<string, BillingEvent["kind"]> = {

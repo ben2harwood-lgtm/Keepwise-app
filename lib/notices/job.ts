@@ -11,7 +11,7 @@
  * cap of the free sending plan is spent on them before any opt-in email.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { expectedPence } from "../billing/subscription-events";
+import { expectedPence, isPlan } from "../pricing";
 import { cancelDeadlines } from "../billing/subscription";
 import { addDays, ukDate } from "../billing/uk-days.mjs";
 import { SendFailed, type EmailSender } from "./provider";
@@ -87,10 +87,9 @@ async function rpcValue<T>(db: SupabaseClient, name: string, args: Record<string
   return (data ?? null) as T | null;
 }
 
-const PLANS: readonly Plan[] = ["founding", "standard-year", "standard-month"];
 const plan = (value: string): Plan => {
-  if (!(PLANS as readonly string[]).includes(value)) throw new Error("notices_plan");
-  return value as Plan;
+  if (!isPlan(value)) throw new Error("notices_plan");
+  return value;
 };
 
 export async function runNotices(db: SupabaseClient, sender: EmailSender | null, options: RunOptions): Promise<RunReport> {
@@ -129,7 +128,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     due.push({ kind: r.kind, userId: r.user_id, email: r.email, key: r.key,
       // kwn_due_renewals switches to late on D-7. Leave the whole renewal day out of the final window.
       lastSafeDay: addDays(ukDate(new Date(r.renews_at)), stage === "early" ? -w.lateDays - 1 : -1),
-      render: () => renewalReminder({ origin, plan: p, renewsAt: new Date(r.renews_at), pence: expectedPence(p, true), stage,
+      render: () => renewalReminder({ origin, plan: p, renewsAt: new Date(r.renews_at), pence: expectedPence(p), stage,
         contractMade: new Date(r.contract_made),
         lastPaid: r.last_paid_pence && r.last_paid_at
           ? { pence: r.last_paid_pence, at: new Date(r.last_paid_at), refunded: r.last_refunded === true } : null,
@@ -154,7 +153,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
       continue;
     }
     due.push({ kind: "cooling_off", lastSafeDay, userId: r.user_id, email: r.email, key: r.key,
-      render: (basis) => coolingOffNotice({ origin, plan: p, renewedAt, paidAt, pence: r.amount_pence ?? expectedPence(p, true),
+      render: (basis) => coolingOffNotice({ origin, plan: p, renewedAt, paidAt, pence: r.amount_pence ?? expectedPence(p),
         periodEnd: new Date(r.period_end), ...noticeTiming(r, basis) }) });
   }
   // 3. Opt-in: quarterly check-in reminder.
@@ -197,7 +196,7 @@ export function confirmationFor(origin: string, r: NoticeDates & { plan: string;
   basis = new Date()): Rendered {
   const p = plan(r.plan);
   return purchaseConfirmation({ origin, plan: p, paidAt: new Date(r.paid_at), pence: r.amount_pence, renewsAt: new Date(r.renews_at),
-    renewalPence: expectedPence(p, true), refunded: r.refunded === true,
+    renewalPence: expectedPence(p), refunded: r.refunded === true,
     membership: { state: membershipState(r.membership), until: r.membership_until ? new Date(r.membership_until) : null },
     ...noticeTiming(r, basis),
     startRequest: r.start_wording && r.start_requested_at ? { wording: r.start_wording, at: new Date(r.start_requested_at) } : null });
