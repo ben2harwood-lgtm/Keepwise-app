@@ -110,7 +110,36 @@ function planFixture(plan: NonNullable<CheckoutIntent["plan"]>, amount: number, 
   return f;
 }
 
+function monthlyCheckoutAfterRenewal() {
+  const f = planFixture("family-month", 1100, "month");
+  paidSession(f);
+  vi.setSystemTime(Date.parse("2027-01-21T10:00:00Z"));
+  f.subscription.latest_invoice = "in_renewal";
+  const item = f.subscription.items.data[0];
+  item.current_period_start = f.invoice.lines.data[0].period.end;
+  item.current_period_end = Date.parse("2027-02-20T09:55:00Z") / 1000;
+  return f;
+}
+
 describe("membership subscription checkout", () => {
+  it("binds the original monthly invoice when checkout is recovered after the first renewal", async () => {
+    const f = monthlyCheckoutAfterRenewal();
+    expect((await POST(completed())).status).toBe(204);
+    expect(f.rpc).toHaveBeenCalledTimes(1);
+    expect(f.rpc).toHaveBeenCalledWith("kws_bind_subscription", expect.objectContaining({
+      intent: INTENT_ID, provider_subscription: "sub_new", plan: "family-month",
+      contract_made: PAID_ISO, access_starts: PAID_ISO, period_end: "2027-01-20T09:55:00.000Z",
+    }));
+    expect(f.posts).toHaveLength(0);
+  });
+  it.each(["current_period_start", "current_period_end"] as const)(
+    "holds monthly checkout recovery when the renewed item's %s is off the original anchor", async field => {
+      const f = monthlyCheckoutAfterRenewal();
+      f.subscription.items.data[0][field] += 86400;
+      expect((await POST(completed())).status).toBe(503);
+      expect(f.rpc).not.toHaveBeenCalled();
+      expect(f.posts).toHaveLength(0);
+    });
   it.each([
     ["family-year", 9900, "year"], ["family-month", 1100, "month"], ["plus-year", 19900, "year"],
   ] as const)("creates and binds %s at list price with no discounts or subscription edits", async (plan, amount, interval) => {

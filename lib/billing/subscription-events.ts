@@ -418,8 +418,11 @@ export async function completeSubscriptionCheckout(event: Record<string, unknown
   const { paidAt } = await verifiedInvoicePayment(invoice, invoiceId, intent.amountPence, config, fetcher);
   const { interval } = plans[intent.plan];
   const periodEnd = paidPeriodEnd(invoice, { plan: intent.plan, priceId: intent.priceId, contractMade }, paidAt);
-  if (interval === "month" && (instant(sub.billing_cycle_anchor) !== contractMade ||
-      instant(item.current_period_start) !== contractMade || instant(item.current_period_end) !== periodEnd)) throw new Error("stripe_first_renewal");
+  if (interval === "month") {
+    // Recovery can follow a renewal. Only the checkout invoice dates the first period.
+    if (instant(sub.billing_cycle_anchor) !== contractMade) throw new Error("stripe_first_renewal");
+    checkMonthlyPeriod(new Date(contractMade), new Date(instant(item.current_period_start)), new Date(instant(item.current_period_end)));
+  }
   let runningStatus = sub.status;
   // Stripe's calendar anniversary can differ from the 365 UK days promised at checkout.
   // Never move a later cycle on a webhook replay.
