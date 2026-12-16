@@ -40,7 +40,8 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
     payment: { type: "payment_intent", payment_intent: "pi_sub" } }] };
   const rpc = vi.fn(async (_name: string, _params: { e: Record<string, unknown>; digest: string }) => ({ error: null }));
   const bound = opts.bound ?? true;
-  const binding = { plan: opts.plan ?? "family-year", access_starts: opts.paidAt ?? accessStarts, provider_subscription: "sub_fixture" };
+  const binding = { plan: opts.plan ?? "family-year", access_starts: opts.paidAt ?? accessStarts,
+    provider_subscription: "sub_fixture", upgrade_request_id: null as number | null };
   const family = { invoice_id: "in_family", paid_at: "2026-12-01T11:00:00Z", period_end: "2027-01-01T11:00:00Z",
     cancel_info_at: "2026-12-01T11:01:00Z" as string | null, refunded: false, renewal: false };
   const from = vi.fn((table: string) => ({ select: vi.fn(() => ({ eq: vi.fn((_k: string, value: string) => ({
@@ -48,11 +49,12 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
       ? { error: null, data: table === "kwn_payment_dates" ? family : { ...binding, provider_subscription: value } }
       : { error: { message: "no rows" }, data: null }),
   })) })) }));
-  const request = { requested_at: iso(seconds - 150), wording: "2026-12-11.2" };
-  const db = { from, rpc(name: string, params: Parameters<typeof rpc>[1] & { intent: string; paid: string }) {
-    if (name !== "kwn_start_request") return rpc(name, params);
-    const found = params.intent === "intent_family" && Date.parse(request.requested_at) <= Date.parse(params.paid);
-    return { single: async () => ({ data: found ? request : null, error: found ? null : "no rows" }) };
+  const request = { id: 42, requested_at: iso(seconds - 150), wording: "2026-12-11.2" };
+  const db = { from, rpc(name: string, params: Parameters<typeof rpc>[1] & { intent: string; created: string }) {
+    if (name !== "kws_upgrade_request") return rpc(name, params);
+    const found = params.intent === "intent_family" && request.id === binding.upgrade_request_id &&
+      Math.floor(Date.parse(request.requested_at) / 1000) <= Date.parse(params.created) / 1000;
+    return { data: found ? [request] : [], error: null };
   } } as unknown as SupabaseClient;
   const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
     const path = new URL(String(input)).pathname;
@@ -382,7 +384,8 @@ describe("a renewal collected across a refund made outside the account is refund
 describe("verified Plus invoices", () => {
   function upgrade(day = "2026-12-10") {
     const f = fixture({ plan: "family-month", amount: 19119 });
-    Object.assign(f.binding, { intent_id: "intent_family", family_invoice: "in_family", upgrade_price: "price_plus", upgrade_due: 19119, upgrade_day: day });
+    Object.assign(f.binding, { intent_id: "intent_family", upgrade_request_id: f.request.id,
+      family_invoice: "in_family", upgrade_price: "price_plus", upgrade_due: 19119, upgrade_day: day });
     Object.assign(f.invoice.parent.subscription_details, { metadata: { kws_upgrade: `in_family.${day}.19119` } });
     const term = { amount: 19900, quantity: 1, currency: "gbp", pricing: { price_details: { price: "price_plus" } },
       parent: { type: "subscription_item_details" }, period: { start: seconds - 120, end: seconds - 120 + 365 * 86400 } };
@@ -407,7 +410,22 @@ describe("verified Plus invoices", () => {
       paidAt: iso(f.invoice.created + 5), periodEnd: end });
   });
 
-  it.each([-1, -0.5, 0, 3601, 3 * 3600])("holds an invoice created %s seconds from preparation on the same UK day", async offset => {
+  it.each([0, 0.25, 0.5])("accepts the saved request made %s seconds into the invoice creation second", async fraction => {
+    const f = upgrade();
+    f.request.requested_at = iso(f.invoice.created + fraction);
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ familyInvoice: "in_family", invoice: "in_fixture" });
+  });
+
+  it.each([-0.5, 0, 30])("holds an unrelated request even %s seconds from invoice creation", async offset => {
+    const f = upgrade();
+    f.request.id++;
+    f.request.requested_at = iso(f.invoice.created - offset);
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+
+  it.each([-1.25, -1, 3601, 3 * 3600])("holds an invoice created %s seconds from preparation on the same UK day", async offset => {
     const f = upgrade();
     f.request.requested_at = iso(f.invoice.created - offset);
     expect((await POST(signed(paidEvent()))).status).toBe(503);

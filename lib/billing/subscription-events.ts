@@ -162,16 +162,14 @@ async function upgradeTerms(invoice: Record<string, unknown>, bound: Binding, db
   const end = followingRenewal(start, false);
   if (instant(period.end) !== end.toISOString()) throw new Error("upgrade_period");
 
-  // kws_prepare_upgrade records the express request with the quote. Look it up at
-  // invoice creation so later requests and delayed webhook retries cannot move the window.
+  // Use the request saved with the quote and match Stripe's whole-second invoice clock.
   const created = timestamp(invoice.created);
-  const { data: request, error } = await db.rpc("kwn_start_request", {
-    intent: bound.intent_id, paid: created,
-  }).single<{ requested_at: string; wording: string }>();
-  if (error || !request) throw new Error("upgrade_period");
+  const { data, error } = await db.rpc("kws_upgrade_request", { intent: bound.intent_id, created });
+  if (error || !data || data.length !== 1) throw new Error("upgrade_period");
+  const [request] = data;
   const prepared = new Date(request.requested_at);
-  const elapsed = Date.parse(created) - prepared.getTime();
-  if (!(elapsed > 0 && elapsed <= 3_600_000) || ukDate(prepared) !== day ||
+  const elapsed = Date.parse(created) / 1000 - Math.floor(prepared.getTime() / 1000);
+  if (!(elapsed >= 0 && elapsed <= 3600) || ukDate(prepared) !== day ||
       request.wording !== upgradeStartWording(prepared).version) throw new Error("upgrade_period");
   return { amount, familyInvoice, periodStart: start };
 }

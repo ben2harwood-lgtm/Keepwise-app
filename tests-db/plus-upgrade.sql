@@ -10,7 +10,7 @@ begin
     plus := family || 'plus';
     starts := now() - (case when restore then interval '5 days' else interval '30 days' end);
     stops := starts + interval '365 days';
-    changed := now();
+    changed := date_trunc('second', now());
     refunded := changed + interval '10 seconds';
     insert into users(email, auth_subject) values (subject::text || '@example.test', subject) returning id into adult;
     i := kws_create_intent(subject, 'family-year', 'price_family', 9900, repeat('a',64));
@@ -41,6 +41,20 @@ begin
     end if;
     update billing_subscriptions set status = 'active' where id = s.id;
     perform kws_prepare_upgrade(s.id, family, (now() at time zone 'Europe/London')::date, 11000, 'price_plus', wording);
+    -- Fix the preparation time within Stripe's invoice second, then add a later, unrelated tick.
+    reset role;
+    update kws_start_requests set requested_at = changed + interval '250 milliseconds'
+      where id = (select upgrade_request_id from billing_subscriptions where id = s.id) and intent_id = i.id;
+    if not found then raise exception 'upgrade request not saved'; end if;
+    insert into kws_start_requests(intent_id, requested_at, wording) values (i.id, changed + interval '500 milliseconds', wording);
+    set local role service_role;
+    if not exists(select 1 from kws_upgrade_request(i.id, changed) r
+        where r.requested_at = changed + interval '250 milliseconds')
+      or exists(select 1 from kws_upgrade_request(i.id, changed - interval '1 second'))
+      or not exists(select 1 from kws_upgrade_request(i.id, changed + interval '1 second') r
+        where r.requested_at = changed + interval '250 milliseconds') then
+      raise exception 'upgrade lookup lost the saved request or crossed the invoice second';
+    end if;
     select access_ends into ends from kws_access_window(adult);
     if ends is distinct from stops then raise exception 'gap while collecting'; end if;
     paid := paid || jsonb_build_object('id','evt_' || plus,'invoice',plus,'paymentId','pi_' || plus,'renewal',true,

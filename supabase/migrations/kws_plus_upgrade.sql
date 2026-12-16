@@ -5,14 +5,15 @@ begin;
 alter table billing_subscriptions
   add column family_plan text check (family_plan in ('family-year','family-month')),
   add column family_invoice text references billing_payments(invoice_id),
+  add column upgrade_request_id bigint references kws_start_requests(id),
   add column upgrade_day date,
   add column upgrade_price text,
   add column upgrade_due integer check (upgrade_due between 100 and 100000),
   add column upgrade_invoice text unique references billing_payments(invoice_id),
   add column checkout_plan text generated always as (coalesce(family_plan, plan)) stored,
   add constraint upgrade_binding check (
-    (family_plan is null and family_invoice is null and upgrade_invoice is null)
-    or (family_plan is not null and family_invoice is not null and upgrade_day is not null
+    (family_plan is null and family_invoice is null and upgrade_invoice is null and upgrade_request_id is null)
+    or (family_plan is not null and family_invoice is not null and upgrade_request_id is not null and upgrade_day is not null
       and upgrade_price is not null and upgrade_due is not null
       and (plan = family_plan or (plan = 'plus-year' and upgrade_invoice is not null)))),
   drop constraint billing_subscriptions_intent_id_plan_fkey,
@@ -42,11 +43,23 @@ begin
   return s;
 end $$;
 
+-- Return the inserted id alongside the existing checkout acknowledgement.
+create or replace function kws_note_start_now(intent uuid, wording text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare request_id bigint;
+begin
+  if not exists(select 1 from billing_intents i where i.id = intent and i.erased_at is null and not i.refunded) then
+    raise exception 'checkout_unavailable';
+  end if;
+  insert into kws_start_requests(intent_id, wording) values (intent, wording) returning id into request_id;
+  return jsonb_build_object('noted', true, 'request_id', request_id);
+end $$;
+
 -- Record the quoted amount and the express request together before contacting Stripe to collect.
 -- A request alone never changes access, the plan, or the paid period.
 create function kws_prepare_upgrade(sub uuid, family text, quoted_day date, due integer, plus_price text, wording text)
 returns jsonb language plpgsql set search_path = public, pg_temp as $$
-declare s billing_subscriptions; p billing_payments;
+declare s billing_subscriptions; p billing_payments; request jsonb;
 begin
   select * into strict s from billing_subscriptions where id = sub for update;
   select * into strict p from billing_payments where subscription_id = sub order by paid_at desc limit 1;
@@ -58,13 +71,26 @@ begin
     or not kwn_start_wording_fits(wording, now()) or plus_price !~ '^price_[A-Za-z0-9]+$' then
     raise exception 'upgrade_unavailable';
   end if;
-  if (kws_note_start_now(s.intent_id, wording)->>'noted') is distinct from 'true' then raise exception 'upgrade_unavailable'; end if;
+  request := kws_note_start_now(s.intent_id, wording);
+  if (request->>'noted') is distinct from 'true' then raise exception 'upgrade_unavailable'; end if;
   update billing_subscriptions set family_plan = s.plan, family_invoice = family,
+    upgrade_request_id = (request->>'request_id')::bigint,
     upgrade_day = quoted_day, upgrade_price = plus_price, upgrade_due = due where id = sub;
   return 'true'::jsonb;
 end $$;
 revoke all on function kws_prepare_upgrade(uuid,text,date,integer,text,text) from public, anon, authenticated;
 grant execute on function kws_prepare_upgrade(uuid,text,date,integer,text,text) to service_role;
+
+-- Stripe dates invoices to whole seconds. Only the tick saved with this quote can qualify.
+create function kws_upgrade_request(intent uuid, created timestamptz)
+returns table (wording text, requested_at timestamptz)
+language sql stable set search_path = public, pg_temp as $$
+  select r.wording, r.requested_at
+  from billing_subscriptions s join kws_start_requests r on r.id = s.upgrade_request_id and r.intent_id = s.intent_id
+  where s.intent_id = intent and date_trunc('second', r.requested_at) <= created;
+$$;
+revoke all on function kws_upgrade_request(uuid,timestamptz) from public, anon, authenticated;
+grant execute on function kws_upgrade_request(uuid,timestamptz) to service_role;
 
 -- Apply one verified projection event. Same id + same digest is a no-op; same id + other digest fails.
 -- State events apply only if not older than the stored state, so out-of-order delivery cannot revive
