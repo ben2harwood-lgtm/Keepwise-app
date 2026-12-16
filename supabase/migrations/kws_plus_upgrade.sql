@@ -20,6 +20,50 @@ alter table billing_subscriptions
   drop constraint billing_subscriptions_intent_id_plan_fkey,
   add foreign key (intent_id, checkout_plan) references billing_intents(id, plan);
 
+-- Match lib/checkout.ts at the UK cutover. The original wording remains valid for
+-- earlier records and is the only wording used for an upgrade.
+create function kwn_start_wording_fits(wording text, paid timestamptz, checkout_plan text) returns boolean
+language sql immutable set search_path = public, pg_temp as $$
+  select case when (paid at time zone 'Europe/London')::date < date '2027-01-01' then
+    wording = '2026-12-11.2' or case checkout_plan
+      when 'family-year' then wording = '2026-12-13.1'
+      when 'family-month' then wording = '2026-12-13.2'
+      when 'plus-year' then wording = '2026-12-13.3'
+      else false end
+  else
+    wording = '2027-01-01.1' or case checkout_plan
+      when 'family-year' then wording = '2027-01-01.2'
+      when 'family-month' then wording = '2027-01-01.3'
+      when 'plus-year' then wording = '2027-01-01.4'
+      else false end
+  end;
+$$;
+revoke all on function kwn_start_wording_fits(text,timestamptz,text) from public, anon, authenticated;
+grant execute on function kwn_start_wording_fits(text,timestamptz,text) to service_role;
+
+-- Both gift forms use startNowWording(now), whose default is annual Family.
+create or replace function kwn_start_wording_fits(wording text, paid timestamptz) returns boolean
+language sql immutable set search_path = public, pg_temp as $$
+  select kwn_start_wording_fits(wording, paid, 'family-year');
+$$;
+
+-- kws_gift renamed the original window. Keep its four-column wrapper intact.
+create or replace function kws_subscription_window(adult uuid) returns table(access_starts timestamptz, access_ends timestamptz)
+language sql stable set search_path = public, pg_temp as $$
+  select s.access_starts,
+    least(max(p.period_end), coalesce(s.ended_at, 'infinity'::timestamptz))
+  from billing_subscriptions s
+  join billing_payments p on p.subscription_id = s.id and not p.refunded
+  where s.user_id = adult
+    and exists(select 1 from billing_payments f where f.subscription_id = s.id and not f.renewal and not f.refunded
+      and kwn_confirmation_given(f.invoice_id)
+      and exists(select 1 from kwn_start_request(s.intent_id, kwn_contract_made(s.id)) r
+        where kwn_start_wording_fits(r.wording, kwn_contract_made(s.id), s.checkout_plan)))
+  group by s.id, s.access_starts, s.ended_at
+  order by 2 desc
+  limit 1
+$$;
+
 -- The original checkout remains bound to the same intent and provider subscription after an upgrade.
 create or replace function kws_bind_subscription(intent uuid, provider_subscription text, plan text,
   access_starts timestamptz, period_end timestamptz, observed_at timestamptz) returns billing_subscriptions
@@ -72,7 +116,7 @@ begin
     or p.invoice_id is distinct from family or p.paid_at > now() or p.period_end <= now()
     or exists(select 1 from billing_payments where subscription_id = sub and refunded)
     or quoted_day is distinct from (now() at time zone 'Europe/London')::date
-    or not kwn_start_wording_fits(wording, now()) or plus_price !~ '^price_[A-Za-z0-9]+$' then
+    or kwn_start_wording_fits(wording, now(), 'upgrade') is not true or plus_price !~ '^price_[A-Za-z0-9]+$' then
     raise exception 'upgrade_unavailable';
   end if;
   if s.upgrade_request_id is not null then
@@ -249,7 +293,12 @@ returns table (user_id uuid, email text, subscription_id uuid, plan text, invoic
 language sql stable set search_path = public, pg_temp as $$
   select s.user_id, u.email, s.id, p.payment_plan, p.invoice_id, p.amount_pence, p.paid_at, p.period_end, p.invoice_id,
     p.refunded, r.wording, r.requested_at, p.cancel_info_at,
-    kwn_membership_state(s.id), case when s.ended_at > now() then s.ended_at else s.current_period_end end,
+    -- Only the refunded upgrade can report a return to Family. A cancelled renewal alone is not proof.
+    case when p.refunded and p.invoice_id = s.upgrade_invoice and s.plan = s.family_plan
+           and s.ended_at > p.refunded_at and s.ended_at > greatest(at, now()) then 'family_restored'
+         when p.refunded and p.invoice_id = s.upgrade_invoice then 'ended'
+         else kwn_membership_state(s.id) end,
+    case when s.ended_at > now() then s.ended_at else s.current_period_end end,
     case when p.invoice_id = s.upgrade_invoice then p.paid_at else p.contract_made end, p.dispatched_at, p.info_duty_met
   from kwn_payment_dates p join billing_subscriptions s on s.id = p.subscription_id join users u on u.id = s.user_id
     left join lateral (

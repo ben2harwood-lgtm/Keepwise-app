@@ -1379,6 +1379,18 @@
       "owner": "Team 2",
       "status": "pending-ben",
       "withdrawWhen": "The upgrade credit, term or reinstatement rule changes."
+    },
+    {
+      "id": "CLM-078",
+      "wording": "Your KeepWise Family access continues until",
+      "sources": ["lib/notices/templates.ts"],
+      "surfaces": ["Family Plus purchase confirmation email"],
+      "kind": "access",
+      "evidence": "kwn_due_confirmations in supabase/migrations/kws_plus_upgrade.sql reports the restored Family end date. See tests-db/plus-upgrade.sql and tests/notices/notices.test.ts.",
+      "scope": "Refunded Family Plus upgrades with remaining Family access only. The original Family period ends without renewal.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Family restoration, the access end date or the renewal rule changes."
     }
   ]
 }

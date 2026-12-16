@@ -326,6 +326,27 @@ describe("purchase confirmation and contracts made before 2027", () => {
     expect(r.text).toMatch(/until the end of [45] January 2027 \(UK time\)/);
     expect(r.text).toContain("Under our promise, your 14 days to cancel run from 20 December 2026");
   });
+  it("the refunded Plus confirmation gives the restored Family end date only when Family was restored", () => {
+    const paid = "2027-03-02T10:00:00Z";
+    const row = {
+      plan: "plus-year", amount_pence: 11000, paid_at: paid, renews_at: "2028-03-02T10:00:00Z",
+      contract_made: paid, dispatched_at: null, cancel_info_at: null, info_duty_met: null,
+      start_wording: null, start_requested_at: null, refunded: true,
+      membership_until: "2027-04-04T23:30:00Z",
+    };
+    const copy = (membership: string) => confirmationFor("https://keepwise.uk", { ...row, membership }, new Date("2027-03-04T10:00:00Z"));
+    const restored = copy("family_restored");
+    for (const content of [restored.text, restored.html]) {
+      expect(content).toContain("We have refunded your Family Plus upgrade in full.");
+      expect(content).toContain("Your KeepWise Family access continues until 5 April 2027 and will not renew.");
+      expect(content).toContain("The contract as it stood when you paid");
+      expect(content).not.toMatch(/membership ended|no longer opens the library|continues until 2 March 2028/);
+    }
+    for (const state of ["ended", "ending"]) {
+      expect(copy(state).text).toContain("your membership ended");
+      expect(copy(state).text).not.toContain("Family access continues");
+    }
+  });
   it("the original Family confirmation shows restored access after a Plus refund, through the actual end date", () => {
     const paid = "2027-01-05T10:00:00Z";
     const copy = confirmationFor("https://keepwise.uk", {

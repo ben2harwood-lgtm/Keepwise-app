@@ -196,7 +196,7 @@ export interface ConfirmationFacts extends NoticeTiming {
    * Where the membership stands now (kwn_membership_state), so a confirmation sent or downloaded later never
    * says it renews after the buyer has cancelled renewal or it has ended. Missing means it renews.
    */
-  membership?: { state: "renews" | "ending" | "ended" | "collecting"; until: Date | null };
+  membership?: { state: "renews" | "ending" | "ended" | "collecting" | "family_restored"; until: Date | null };
 }
 
 /**
@@ -252,10 +252,12 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   ];
   if (f.refunded) {
     // The buyer's record: the outcome first, then the contract as it stood when they paid, in the past tense.
+    const restoredUntil = f.plan === "plus-year" && f.membership?.state === "family_restored" ? f.membership.until : null;
+    const outcome = restoredUntil
+      ? `We have refunded your Family Plus upgrade in full. Your KeepWise Family access continues until ${ukDay(restoredUntil)} and will not renew.`
+      : "We have since refunded this payment in full, and your membership ended when we did: it no longer opens the library and it will not renew.";
     body.push(
-      // A refund ends the membership at once (Team 2: the subscription is cancelled, and any renewal taken
-      // while that goes through is refunded too), and the library closes with it.
-      { p: "We have since refunded this payment in full, and your membership ended when we did: it no longer opens the library and it will not renew. If a renewal payment was taken while the refund was going through, we refund that too.", strong: true },
+      { p: `${outcome} If a renewal payment was taken while the refund was going through, we refund that too.`, strong: true },
       { p: "The contract as it stood when you paid, for your records:", strong: true },
       { p: `What you bought: ${MEMBERSHIP_INCLUDES}` },
       storage,

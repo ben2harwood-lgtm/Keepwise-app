@@ -145,6 +145,12 @@ begin
     select access_ends into ends from kws_access_window(adult);
     if ends is distinct from (case when restore then stops else refunded end) or s.entitlement_tier <> 'family'
       or s.status <> 'canceled' or not s.cancel_at_period_end then raise exception 'wrong refund outcome'; end if;
+    if not exists(select 1 from kwn_due_confirmations(refunded) c
+      where c.invoice_id = plus and c.plan = 'plus-year' and c.refunded
+        and c.membership = case when restore then 'family_restored' else 'ended' end
+        and (not restore or c.membership_until = stops)) then
+      raise exception 'Plus refund confirmation lost the Family outcome';
+    end if;
     if restore then
       if not exists(select 1 from kwn_purchase_copy(adult, family) c
         where c.plan = 'family-year' and not c.refunded and c.membership = 'ending' and c.membership_until = ends) then
@@ -152,6 +158,10 @@ begin
       end if;
       perform kws_apply_event(refund || jsonb_build_object('id','evt_refund' || family,'invoice',family,'paymentId','pi_' || family), repeat('f',64));
       if exists(select 1 from kws_access_window(adult)) then raise exception 'refunded Family still open'; end if;
+      if not exists(select 1 from kwn_due_confirmations(refunded) c
+        where c.invoice_id = plus and c.refunded and c.membership = 'ended') then
+        raise exception 'Plus confirmation still shows refunded Family time';
+      end if;
     end if;
     reset role;
   end loop;
