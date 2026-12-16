@@ -532,6 +532,7 @@ export function CallResult({ verdict }: { verdict: Exclude<ReturnType<typeof cal
       <h4 className={styles.h3}>What to do now</h4>
       <ol className={styles.steps}>
         <li>Do not move money or share a code while you check.</li>
+        <li>Your bank and the police will never ask you to move money to a &quot;safe account&quot;.</li>
         <li>If you can, use a different phone to call back.</li>
         <li>A voice you know can be copied from a short clip. Hearing their voice isn&apos;t proof on its own.</li>
         <li>Ask for your family code word if you have one. It helps, but it never replaces calling back.</li>
