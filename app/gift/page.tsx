@@ -26,9 +26,16 @@ function BoughtGift({ gift }: { gift: Gift }) {
   return <article className="card">
     <h3>{gbpPence(gift.amount_pence)} paid on {new Date(gift.paid_at).toLocaleString("en-GB", { timeZone: "Europe/London" })}</h3>
     <p>Reference <wbr />{gift.intent}</p>
+    <form method="post" action={endpoint}>
+      <input type="hidden" name="intent" value={gift.intent} />
+      <button className="button button-secondary" name="action" value="confirm">
+        {gift.pending || gift.refunded ? "Save cancellation record" : "Save gift confirmation"}
+      </button>
+    </form>
     {gift.refunded ? <p>Refunded</p> : gift.redeemed ? <p>Code used</p> : <form method="post" action={endpoint}>
       <input type="hidden" name="intent" value={gift.intent} />
-      {gift.pending ? <p>Refund awaiting confirmation. Your gift is closed. You can retry this same request.</p> : gift.refundable ?
+      {gift.pending ? <p>Refund awaiting confirmation. Your gift is closed. You can retry this same request.</p> :
+        !gift.refund_until ? <p>Gift locked. Save your confirmation for the release date, then refresh this page.</p> : gift.refundable ?
         <p>Gift locked. You can download and use the code from {new Date(gift.refund_until).toLocaleString("en-GB", { timeZone: "Europe/London" })} UK time.</p> : <>
         <p>Download the code and send the file privately to the recipient. We cannot show it again.
           Refresh this page after downloading if you need a replacement. Replacing a code cancels the old one.</p>
