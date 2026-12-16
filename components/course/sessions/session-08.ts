@@ -254,6 +254,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "contacts",
         title: "If money has already moved",
+        standalone: true, // 8C.7 is a separate case from the genuine payment above.
         lead: "Who do you call first?",
         contacts: [
           { label: "The number in the message", outcome: "retry", feedback: "That's their number. Use one you already have." },
