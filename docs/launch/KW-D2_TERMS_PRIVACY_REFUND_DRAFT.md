@@ -69,7 +69,7 @@ renewal, in time for you to cancel before you are charged.
 
 **5. How long it lasts and renewal.**
 
-**Gift membership.** You cannot download or use the gift code until your 14-day refund window closes. You can request a full refund on the gift page during that time. This cancels the gift. The recipient gets 365 days from first use. The gift never renews automatically.
+**Gift membership.** You cannot download or use the gift code until your 14-day refund window closes and any longer cancellation period ends. Save your confirmation on the gift page after payment. A late confirmation can delay release. You can cancel for a full refund on the gift page while the gift is locked. The recipient gets 365 days from first use. The gift never renews automatically.
 
 **Family and Family Plus.** Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month. Your membership then renews automatically for another year or month on your chosen plan, and the renewal price is taken on the renewal
 date, unless you cancel before then. For example, if you pay yearly on 18 December 2026, your first renewal is on
@@ -81,7 +81,7 @@ and is not renewed.
 
 **6. Cancelling and refunds.**
 
-**Gift refunds.** Your refund window ends at the end of the 14th day after payment, UK time, or at the end of the next working day if that day is a weekend or UK bank holiday. A later refund does not end a gift membership that has already started. Your legal rights are unaffected.
+**Gift refunds.** The gift stays locked and refundable until you save your confirmation. Our refund window lasts at least until the end of the 14th day after payment, UK time, extended to the next working day for weekends and UK bank holidays. Your confirmation gives both deadlines and the release date. Cancellation or a refund invalidates the code. A later refund does not end a gift membership that has already started. Your legal rights are unaffected.
 
 **Family and Family Plus.** You can cancel within 14 days without giving any reason. The 14 days end at the end of
 the 14th day after the day you pay, UK time, or at the end of the next working day if that day is a weekend or a bank
