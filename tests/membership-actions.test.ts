@@ -1,5 +1,6 @@
 /** KW-S2 step 4: one-step cancel, undo and refund-and-end through the real route (mocked Stripe, session and database). */
 import * as legalChecks from "../lib/legal";
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -961,6 +962,20 @@ describe("Family to Family Plus", () => {
     expect(f.rpc).not.toHaveBeenCalled();
     f.charge.amount_refunded = 0; f.rpc.mockResolvedValue({ data: false }); await post(form);
     expect(f.rpc).toHaveBeenCalledTimes(1);
+    expect(f.write).not.toHaveBeenCalled();
+  });
+
+  it("checks pending renewal cancellations under the subscription lock before creating or reusing an attempt", () => {
+    const sql = readFileSync("supabase/migrations/kws_plus_upgrade.sql", "utf8")
+      .split("create function kws_prepare_upgrade(")[1].split("end $$;")[0].replace(/\s+/g, " ");
+    expect(sql).toMatch(/from billing_subscriptions where id = sub for update;.*exists\s*\(select .*from notice_acknowledgements a where a.subscription_id = sub and a.action = 'cancel' and a.resumed_at is null and a.completed_at is null\).*raise exception 'upgrade_unavailable'.*if s.upgrade_request_id is not null/);
+  });
+
+  it("makes no Stripe write when the locked preparation rejects the upgrade", async () => {
+    const f = monthly();
+    f.rpc.mockResolvedValueOnce({ data: null, error: { message: "upgrade_unavailable" } });
+    expect((await post(form)).headers.get("location")).toBe("/account?result=held");
+    expect(f.rpc).toHaveBeenCalledWith("kws_prepare_upgrade", expect.objectContaining({ sub: "row1" }));
     expect(f.write).not.toHaveBeenCalled();
   });
 

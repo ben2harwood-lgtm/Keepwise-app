@@ -14,6 +14,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { radarIssueFor, validIssue } from "../../lib/notices/radar";
 import { confirmationFor, DEFAULT_WINDOWS, runNotices, definitelyNotSent, nearUkMidnight } from "../../lib/notices/job";
 import { gbpPence, expectedPence, offer } from "../../lib/pricing";
+import { paymentRefund } from "../../lib/billing/membership-account";
 import { deliveryEvent, verifyEvent } from "../../lib/notices/events";
 import { createHmac } from "node:crypto";
 import * as database from "../../lib/db";
@@ -361,6 +362,44 @@ describe("purchase confirmation and contracts made before 2027", () => {
     // which PR 78 counts once it lands; the email follows cancelEnds either way).
     expect(r.text).toMatch(/until the end of [45] January 2027 \(UK time\)/);
     expect(r.text).toContain("Under our promise, your 14 days to cancel run from 20 December 2026");
+  });
+  const upgrade = {
+    plan: "plus-year", amount_pence: 11000, paid_at: "2027-01-05T10:00:00Z", renews_at: "2028-01-05T10:00:00Z",
+    contract_made: "2026-12-30T10:00:00Z", dispatched_at: null, cancel_info_at: null, info_duty_met: null,
+    start_wording: "2027-01-01.1", start_requested_at: "2027-01-05T09:59:59Z", refunded: false,
+    upgrade_family_end: "2027-12-30T10:00:00Z",
+  };
+  it("keeps a December contract in its cohort but counts the Plus refund window from the January payment", () => {
+    const paid = new Date(upgrade.paid_at);
+    const account = paymentRefund({ invoice: "in_plus", paymentId: "pi_plus", amountPence: upgrade.amount_pence,
+      plan: "plus-year", paidAt: upgrade.paid_at, renewedAt: upgrade.paid_at, periodEnd: upgrade.renews_at,
+      contractMade: upgrade.contract_made, renewal: true, refunded: false,
+      dispatchedAt: upgrade.paid_at, cancelInfoAt: upgrade.paid_at }, paid);
+    expect(account.statutory).toBeNull();
+    expect(account.until?.toISOString()).toBe("2027-01-20T00:00:00.000Z");
+    const email = confirmationFor("https://keepwise.uk", upgrade, paid);
+    for (const body of [email.text, email.html]) {
+      expect(body).toContain("until the end of 19 January 2027");
+      expect(body).toContain("no later than 5 January 2028");
+      expect(body).not.toMatch(/under the law|legal cancellation period|law also gives|null \(UK time\)/i);
+    }
+    const january = confirmationFor("https://keepwise.uk", { ...upgrade, contract_made: "2027-01-01T10:00:00Z" }, paid);
+    expect(january.text).toContain("under the law is 19 January 2027");
+    expect(january.text).toContain("law also gives you a right");
+  });
+  it("explains both possible outcomes before a Plus refund, only for upgrades", () => {
+    const paid = new Date(upgrade.paid_at);
+    const email = confirmationFor("https://keepwise.uk", upgrade, paid);
+    for (const body of [email.text, email.html]) {
+      expect(body).toContain("A full refund ends Family Plus straight away.");
+      expect(body).toContain("If your Family payment is still eligible for a refund when we refund Plus");
+      expect(body).toContain("your Family access continues until 30 December 2027 and will not renew.");
+      expect(body).toContain("Otherwise your membership ends straight away.");
+      expect(body).not.toContain("and your membership ends straight away");
+    }
+    const direct = confirmationFor("https://keepwise.uk", { ...upgrade, upgrade_family_end: null, contract_made: upgrade.paid_at }, paid);
+    expect(direct.text).toContain("and your membership ends straight away");
+    expect(direct.text).not.toContain("your Family payment");
   });
   it("the refunded Plus confirmation gives the restored Family end date only when Family was restored", () => {
     const paid = "2027-03-02T10:00:00Z";

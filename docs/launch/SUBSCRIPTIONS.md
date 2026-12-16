@@ -81,6 +81,12 @@ Rounds 1–5 closed these cases in the upgrade path.
 4. Refund success time decides whether Family returns. The wording explains that a restored term ends on its original date without renewing.
 5. An invoice created within an hour of preparation can start on the quoted UK day or the next. Its credit must match the quote and its annual term runs from the invoice line’s start.
 
+Three further P2 holds need PostgreSQL verification and independent Tier 2 review.
+
+6. The Plus confirmation, account and renewal notices use the original Family contract date. A December 2026 contract keeps its December wording after a January 2027 upgrade. The upgrade payment’s own cancellation window starts at capture.
+7. While an accepted renewal cancellation is pending and has not been resumed, the subscription lock protects the check that blocks both new and repeated upgrade attempts. This keeps an upgrade invoice out of cancellation recovery.
+8. Before a refund, the confirmation explains that a full refund ends Plus. If the credited Family payment still qualifies when the refund succeeds and its paid period is still running, Family continues to its original end date without renewal. Otherwise membership ends immediately. Wording awaits Ben’s approval under `CLM-079`.
+
 ## The law we build to from day one
 
 The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected to commence in 2027; sources differ between January and spring. We build to them now:
