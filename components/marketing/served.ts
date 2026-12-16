@@ -1,4 +1,5 @@
 import { isFreeSiteOnly, servedPath } from "../../lib/release";
+import { heldClaims } from "../../lib/held-claims";
 import { availability, showStatus, type Availability } from "./product";
 
 export { servedPath };
@@ -10,11 +11,19 @@ export type DisplayStatus = {
 
 export type DisplayItem<T> = DisplayStatus & { item: T; href?: string };
 
+type MarketingItem = Availability & { name?: string; what?: string; title?: string; line?: string };
+
 /** A route can rule a feature out, never promote an unfinished one. Preview omits all status cues. */
-function displayItem<T extends Availability>(item: T, currentOnly: boolean): DisplayItem<T> | undefined {
+function displayItem<T extends MarketingItem>(item: T, currentOnly: boolean): DisplayItem<T> | undefined {
   const freeOnly = isFreeSiteOnly();
   const labels = showStatus();
   if (freeOnly && item.access === "member") return;
+  if (labels && heldClaims("marketing", item.name, item.what, item.title, item.line, item.when).length) {
+    // Keep only the existing R1 roadmap label. No description, endorsement or link.
+    if (item.status !== "planned" || item.name !== "Course: AI, Fakes and What to Trust" ||
+        item.when !== availability.course.when) return;
+    item = { ...item, what: undefined };
+  }
   if (item.status === "planned") {
     if (freeOnly || currentOnly) return;
     return { item, status: labels ? "planned" : undefined, when: item.when };
