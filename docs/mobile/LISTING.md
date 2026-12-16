@@ -8,8 +8,12 @@ prices, memberships and buying, because Apple doesn't allow app metadata to poin
 **Hold:** the share-to-check lines (promotional text, "CHECK SOMETHING BEFORE YOU ACT", the short description and
 What's New) describe the scam checker at `/library/check`, which isn't live yet (Team 5 PR 41). Don't submit them until
 the checker is live on keepwise.uk and the app is built with `--checker-live` (RELEASE.md). If the apps go first,
-use the emergency, check-in and code word lines only. Before submission, open the support, privacy and deletion
-links below on the live site and confirm each one loads.
+use the emergency, check-in and code word lines only.
+
+**Submission held.** The deletion wording in Data safety below is unverified draft copy. The bundled app
+shows an unavailable notice only. No deletion URL or support process has been verified for submission.
+Follow the [real-device handoff](RELEASE.md#real-device-handoff-pending) and verify support and privacy
+on the release site before submission.
 
 ## Both stores
 
