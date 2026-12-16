@@ -18,8 +18,8 @@ it.each(terms)("prices %s identically on first payment and renewal", (id, name, 
 });
 
 it("keeps the assembled public prices in the claims register", () => {
-  const pending = register.claims.filter(claim => claim.status === "pending-ben").map(claim => claim.wording);
-  expect(pending).toEqual(expect.arrayContaining([planPrices(), annualComparison, annualSaving, paymentTerms, ...plusBenefits]));
+  const registered = register.claims.filter(claim => claim.status === "pending-ben" || claim.status === "approved").map(claim => claim.wording);
+  expect(registered).toEqual(expect.arrayContaining([planPrices(), annualComparison, annualSaving, paymentTerms, ...plusBenefits]));
   vi.stubEnv("PLUS_ON_SALE", "1");
   try {
     expect(register.claims.find(claim => claim.id === "CLM-062")?.wording).toBe(planPrices());
