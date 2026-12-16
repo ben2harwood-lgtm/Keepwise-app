@@ -1,6 +1,7 @@
 /** Step data shared by every course session (Team 8). Every case is fictional. */
 
 export type Outcome = "next" | "retry" | "stay";
+export const CONSEQUENCE_HEADING = "What happens next in this story?";
 
 export interface Option {
   label: string;
@@ -8,6 +9,7 @@ export interface Option {
   playerLabel?: string;
   outcome: Outcome;
   feedback: string;
+  consequence?: [string, string] | [string, string, string];
 }
 
 export interface Message {
@@ -33,9 +35,12 @@ export interface Route {
 
 /** Shorthands for writing session data: the right move, a rewind, and "think again". */
 export const RETRY = "That's what the trick wanted. Let's rewind and try the check.";
-export const ok = (label: string, feedback: string): Option => ({ label, outcome: "next", feedback });
-export const no = (label: string, feedback: string): Option => ({ label, outcome: "retry", feedback: `${RETRY} ${feedback}` });
-export const hmm = (label: string, feedback: string): Option => ({ label, outcome: "stay", feedback });
+export const ok = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>
+  ({ label, outcome: "next", feedback, consequence });
+export const no = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>
+  ({ label, outcome: "retry", feedback: `${RETRY} ${feedback}`, consequence });
+export const hmm = (label: string, feedback: string, consequence?: Option["consequence"]): Option =>
+  ({ label, outcome: "stay", feedback, consequence });
 
 export const TOGETHER = { id: "together", name: "Together", ages: "Ages 8 to 11" } as const;
 export const ALONGSIDE = { id: "alongside", name: "Alongside", ages: "Ages 12 to 14" } as const;

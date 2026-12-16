@@ -553,3 +553,27 @@ it("offers the same case to read together, listen to or take on paper before pla
   expect(intro).toContain('href="/paper"');
   expect(intro).not.toContain("Read aloud</button>");
 });
+
+it("shows and reads only the selected scene before feedback, clearing it on rewind and advance", () => {
+  vi.stubGlobal("requestAnimationFrame", vi.fn());
+  const { page, speech } = withSpeech();
+  page.click("Together");
+  const heading = "What happens next in this story?";
+  expect(page.html()).not.toContain(heading);
+  page.click("Read aloud");
+  expect(speech.speak.mock.calls[0][0].text).not.toContain(heading);
+  page.click("Read Grandma the code");
+  expect(page.html()).toMatch(/aria-live="polite" aria-atomic="true".*What happens next in this story.*The sender could get into Mum’s account.*sign-in code is like a key/);
+  page.click("Read aloud");
+  expect(speech.speak.mock.calls[1][0].text).toMatch(/What happens next in this story.*The sender could get into Mum’s account.*sign-in code is like a key/);
+  page.click("Rewind and try again");
+  expect(page.html()).not.toContain(heading);
+  page.click("Wait, leave the code alone");
+  expect(page.html()).toContain(heading);
+  expect(page.html()).not.toContain("The sender could get into Mum’s account");
+  page.click("Continue");
+  expect(page.html()).not.toContain(heading);
+  page.click("Call Grandma");
+  expect(page.html()).toContain(heading);
+  expect(page.storage.setItem).not.toHaveBeenCalled();
+});

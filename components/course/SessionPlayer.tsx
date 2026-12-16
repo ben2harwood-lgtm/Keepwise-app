@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { TELLS } from "./session-01";
+import { TELLS } from "./tells";
 import { PRACTICE, SAMPLE } from "./sample";
-import type { Message, Option, Route, Step } from "./types";
+import { CONSEQUENCE_HEADING, type Message, type Option, type Route, type Step } from "./types";
 import { TrackSession } from "./TrackSession";
 import styles from "./SessionPlayer.module.css";
 
@@ -37,7 +37,7 @@ function roles(route: Route | typeof SAMPLE, step: Step) {
 }
 
 /** Everything on a step, in reading order, for read aloud. */
-export function stepSpeech(step: Step, revealed: boolean, feedback?: string): string {
+export function stepSpeech(step: Step, revealed: boolean, feedback?: string, consequence?: Option["consequence"]): string {
   const parts: string[] = [step.title];
   if (step.kind === "read" || step.kind === "end") parts.push(...step.body);
   if ((step.kind === "read" || step.kind === "choice") && step.cards) parts.push(...step.cards.map((c) => `${c.from}: ${c.text}`));
@@ -49,6 +49,7 @@ export function stepSpeech(step: Step, revealed: boolean, feedback?: string): st
   }
   if (step.kind === "contacts") parts.push(step.lead, "Contacts:", ...step.contacts.map((o) => `${playerLabel(o)}.`));
   if (step.kind === "say") parts.push(step.prompt, ...(revealed ? step.example : []));
+  if (feedback && consequence) parts.push(CONSEQUENCE_HEADING, ...consequence);
   if (feedback) parts.push(feedback);
   return parts.join(" ");
 }
@@ -331,7 +332,7 @@ export function SessionPlayer({
     reading.play([
       course && PRACTICE, cue,
       ...reminders.map((message) => `${message.from}: ${message.text}`),
-      stepSpeech(step, revealed, picked?.option.feedback),
+      stepSpeech(step, revealed, picked?.option.feedback, picked?.option.consequence),
       step.kind === "contacts" && picked?.option.outcome === "next" && step.after?.join(" "),
     ].filter(Boolean).join(" "));
   }
@@ -533,6 +534,12 @@ function StepBody({
       <div aria-live="polite" aria-atomic="true">
         {picked && (
           <div className={`${styles.feedback} ${styles[picked.option.outcome]}`}>
+            {picked.option.consequence && (
+              <>
+                <strong>{CONSEQUENCE_HEADING}</strong>
+                {picked.option.consequence.map((line) => <p key={line}>{line}</p>)}
+              </>
+            )}
             <p>{picked.option.feedback}</p>
             {resolved && after.length > 0 && (
               <ul className={styles.after}>
