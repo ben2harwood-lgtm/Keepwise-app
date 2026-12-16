@@ -170,7 +170,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
         <button type="button" style={memberButton} className="button button-secondary" onClick={() => file.current?.click()}>Restore household JSON</button>
         <button type="button" style={memberButton} className="button button-secondary" aria-haspopup="dialog" onClick={() => askToClear("all")}>Clear everything saved in this browser</button>
         {schema.sliceReaders && <button type="button" style={{ ...memberButton, fontSize: "0.875rem", padding: "0.5rem 0.75rem" }}
-          className="button button-secondary" aria-haspopup="dialog" onClick={() => askToClear("map")}>Clear only the household map</button>}
+          className="button button-secondary" aria-haspopup="dialog" disabled={!ready} onClick={() => askToClear("map")}>Clear only the household map</button>}
       </div>
       <dialog ref={confirmation} aria-labelledby="clear-title" onCancel={(event) => {
         if (clearing) event.preventDefault(); else setScope(null);
@@ -189,7 +189,7 @@ export function MemberHousehold({ schema, facts, courses, tools }: {
             <li>The household map and its done marks</li>
             <li>Programme progress</li>
           </ul>
-          {scope === "map" && <p>You keep your lessons, first-phone answers and steps, practice, tools and academy progress.</p>}
+          {scope === "map" && <p>You keep your lessons, course progress, first-phone answers and steps, practice, tools and academy progress.</p>}
           <p>Your membership is held on your account, not in this browser. You keep both your account and membership.</p>
           <p>If this browser shares the plan, sharing here must pause before we can clear it. Other adults keep their copy.</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
