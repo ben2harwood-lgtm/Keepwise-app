@@ -36,7 +36,7 @@ export function appAgreementLine(app: PlanAppLine, ageBand: AgeBand): string {
   if (app.minAge !== null && youngest < app.minAge) {
     return `${app.name}: minimum age ${app.minAge}. We’ll wait before deciding.`;
   }
-  return `${app.name}: we set it up together and look at its privacy settings together.`;
+  return `${app.name}: if we agree to use it, we set it up together and look at its privacy settings together.`;
 }
 
 export function adultLines({ finishedOn, recheck }: ReturnType<typeof recheckFor>): string[] {
