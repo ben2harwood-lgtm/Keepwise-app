@@ -153,6 +153,7 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     ["plus-year", 19900, "year", "STRIPE_PRICE_PLUS_YEAR"],
   ] as const)("takes %s from form to stored intent and provider", async (plan, amount, interval, setting) => {
     nativeEnv(); const f = nativeFixture();
+    vi.stubEnv("PLUS_ON_SALE", "1");
     vi.stubEnv(setting, "price_selected");
     f.row.plan = plan;
     f.row.price_id = f.price.id = "price_selected";
@@ -160,13 +161,34 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     f.row.amount_pence = f.price.unit_amount = f.item.amount_total = f.item.amount_subtotal = amount;
     f.session.amount_subtotal = f.session.amount_total = amount;
     vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
-    const req = () => nativePost("system", `&plan=${plan}&start_now=${startNowWording().version}`);
+    const wording = startNowWording(new Date(), plan).version;
+    const req = () => nativePost("system", `&plan=${plan}&start_now=${wording}`);
+    const other = startNowWording(new Date(), plan === "family-year" ? "family-month" : "family-year");
+    expect((await POST(nativePost("system", `&plan=${plan}&start_now=${other.version}`))).headers.get("location")).toContain("refused=changed");
+    expect(f.rpc).not.toHaveBeenCalled();
+    expect(f.fetcher).not.toHaveBeenCalled();
     expect((await POST(req())).headers.get("location")).toBe(f.session.url);
+    expect(f.rpc).toHaveBeenCalledWith("kws_note_start_now", { intent: INTENT_ID, wording });
     expect(f.rpc).toHaveBeenCalledWith("kws_create_intent", expect.objectContaining({ selected_plan: plan, amount, provider_price: "price_selected" }));
     f.fetcher.mockClear();
     f.row.plan = plan === "plus-year" ? "family-year" : "plus-year";
     expect((await POST(req())).headers.get("location")).toContain("refused=1");
     expect(f.fetcher).not.toHaveBeenCalled();
+  });
+  it.each([["0", "two-tier"], ["1", "family-only"]])("rejects hidden Plus before reading the account (%s, %s)", async (flag, variant) => {
+    nativeEnv();
+    vi.stubEnv("PLUS_ON_SALE", flag);
+    vi.stubEnv("PRICING_VARIANT", variant);
+    vi.stubEnv("STRIPE_PRICE_PLUS_YEAR", "price_plus");
+    vi.mocked(getAdultSession).mockClear();
+    const now = new Date();
+    const version = startNowWording(now, "plus-year").version;
+    const response = await POST(nativePost("system", `&plan=plus-year&start_now=${version}`));
+    expect(response.status).toBe(400);
+    expect(getAdultSession).not.toHaveBeenCalled();
+    const adapter = io();
+    await expect(prepareCheckout("system", adapter, version, now, "plus-year")).rejects.toThrow("checkout_denied");
+    expect(adapter.adult).not.toHaveBeenCalled();
   });
   it.each(["plus-month", "founding", "constructor", "family-year&plan=plus-year"])("refuses invalid or ambiguous plan %s", async plan => {
     nativeEnv(); const f = nativeFixture(); vi.mocked(getDb).mockReturnValue(f.db);
@@ -438,7 +460,7 @@ describe("KW-A8B mode and price-transition fixtures", () => {
 });
 describe("changing plan during subscription checkout", () => {
   function switchPlan(onExpire?: (session: ReturnType<typeof nativeFixture>["session"]) => Response) {
-    nativeEnv(); vi.stubEnv("STRIPE_PRICE_PLUS_YEAR", "price_plus");
+    nativeEnv(); vi.stubEnv("PLUS_ON_SALE", "1"); vi.stubEnv("STRIPE_PRICE_PLUS_YEAR", "price_plus");
     const old = nativeFixture(), next = nativeFixture();
     const id = "87654321-4321-4321-8321-cba987654321";
     Object.assign(old.row, { session_id: old.session.id });
@@ -465,7 +487,7 @@ describe("changing plan during subscription checkout", () => {
       }
       return (retired ? next : old).fetcher(input, init);
     });
-    const submit = () => POST(nativePost("system", `&plan=plus-year&start_now=${startNowWording().version}`));
+    const submit = () => POST(nativePost("system", `&plan=plus-year&start_now=${startNowWording(new Date(), "plus-year").version}`));
     return { old, next, submit, rpc, actions };
   }
   it("expires and verifies the open unpaid session before allocating the new plan", async () => {
