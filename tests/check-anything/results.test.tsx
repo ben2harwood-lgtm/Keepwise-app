@@ -2,6 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { CallResult, MessageResult } from "../../components/check-anything/CheckAnything";
+import { CALL_QUESTIONS, callVerdict } from "../../features/check-anything/logic/call";
 import { checkText, type CheckOptions } from "../../features/check-anything/logic/check";
 import { checkMode, checkRelease } from "../../features/check-anything/release";
 
@@ -17,6 +18,30 @@ function summary(html: string) {
   expect(lines.join(" ")).not.toMatch(/\b(safe|protected|guarantee)\b|can.t verify/i);
   return lines;
 }
+
+describe("Guided calls and voice notes", () => {
+  it("asks about money, secrecy and staying on the line first", () => {
+    const [money, secrecy, line] = CALL_QUESTIONS;
+    expect(money).toMatchObject({ id: "ask", text: expect.stringMatching(/move money/i) });
+    expect(secrecy).toMatchObject({ id: "pressure", text: expect.stringMatching(/keep it secret/i) });
+    expect(line).toMatchObject({ id: "control", text: expect.stringMatching(/stay on the line/i) });
+  });
+
+  it.each(["yes", "unsure"] as const)("responds immediately to %s and prioritises money or control", answer => {
+    expect(callVerdict({ pressure: answer })).toBe("second-look");
+    expect(callVerdict({ pressure: answer, ask: answer })).toBe("check-first");
+    expect(callVerdict({ control: answer, pressure: answer })).toBe("check-first");
+    expect(callVerdict({ ask: "no", pressure: "no", control: "no" })).toBe("unanswered");
+  });
+
+  it.each(["check-first", "second-look", "nothing-matched"] as const)("links %s to the callback rule and code word", verdict => {
+    const html = renderToStaticMarkup(<CallResult verdict={verdict} />);
+    expect(html).toMatch(/href="\/code-word#step-rule">[^<]*callback rule/i);
+    expect(html).toMatch(/href="\/code-word#step-word">[^<]*code word/i);
+    expect(html).toContain("never replaces calling back");
+    expect(html).not.toMatch(/\b(safe|protected|guarantee)\b/i);
+  });
+});
 
 describe("Checker verdict summaries", () => {
   it.each([

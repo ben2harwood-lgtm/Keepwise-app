@@ -402,6 +402,106 @@
       "owner": "Team 5 Check anything",
       "status": "pending-ben", "approvedBy": null, "approvedOn": null,
       "withdrawWhen": "The screenshot reader or review steps change."
+    },
+    {
+      "id": "CLM-036",
+      "wording": "Did they ask you to send or move money, share a code or give card or bank details?",
+      "sources": ["features/check-anything/logic/call.ts"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
+      "scope": "Call or voice note question (ask).",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The call questions, verdicts or callback guidance change."
+    },
+    {
+      "id": "CLM-037",
+      "wording": "Did they ask you to keep it secret, rush you or sound upset?",
+      "sources": ["features/check-anything/logic/call.ts"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
+      "scope": "Call or voice note question (pressure).",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The call questions, verdicts or callback guidance change."
+    },
+    {
+      "id": "CLM-038",
+      "wording": "Did they ask you to stay on the line, install an app or share your screen?",
+      "sources": ["features/check-anything/logic/call.ts"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
+      "scope": "Call or voice note question (control).",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The call questions, verdicts or callback guidance change."
+    },
+    {
+      "id": "CLM-039",
+      "wording": "Is it someone you know, or someone saying they are, on a new number, a withheld number or only by voice note?",
+      "sources": ["features/check-anything/logic/call.ts"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
+      "scope": "Call or voice note question (identity).",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The call questions, verdicts or callback guidance change."
+    },
+    {
+      "id": "CLM-040",
+      "wording": "Did they claim to be from a bank, the police, a delivery firm or another official body?",
+      "sources": ["features/check-anything/logic/call.ts"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
+      "scope": "Call or voice note question (authority).",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The call questions, verdicts or callback guidance change."
+    },
+    {
+      "id": "CLM-041",
+      "wording": "Do not move money or share a code while you check.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
+      "scope": "First precaution in the call result.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The call questions, verdicts or callback guidance change."
+    },
+    {
+      "id": "CLM-042",
+      "wording": "Read the callback rule",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
+      "scope": "Link to the callback rule on /code-word#step-rule.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The call questions, verdicts or callback guidance change."
+    },
+    {
+      "id": "CLM-043",
+      "wording": "Choose a family code word",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
+      "scope": "Link to the exercise on /code-word#step-word.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The call questions, verdicts or callback guidance change."
+    },
+    {
+      "id": "CLM-044",
+      "wording": "Something here is worth checking. Before you do what it asks, check another way.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
+      "scope": "Existing checker explanation reused for calls and voice notes.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The call questions, verdicts or callback guidance change."
+    },
+    {
+      "id": "CLM-045",
+      "wording": "That doesn't mean it's genuine. Our checks can miss things. If it asks for money, codes or details, check another way first.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B6 call flow. See tests/check-anything/results.test.tsx and features/check-anything/logic/call.ts.",
+      "scope": "Existing checker explanation reused for calls and voice notes.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The call questions, verdicts or callback guidance change."
     }
   ]
 }

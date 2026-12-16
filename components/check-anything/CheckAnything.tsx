@@ -401,7 +401,9 @@ export function CheckAnything() {
               </div>
             </fieldset>
           ))}
-          {call !== "unanswered" && <CallResult verdict={call} />}
+          <div aria-live="polite">
+            {call !== "unanswered" && <CallResult verdict={call} />}
+          </div>
           <div className={styles.buttons}>
             <button type="button" className="button button-secondary" onClick={clearAll} disabled={Object.keys(answers).length === 0}>Start again</button>
           </div>
@@ -517,23 +519,27 @@ function NextSteps({ actions, family }: { actions: string[]; family: boolean }) 
 export function CallResult({ verdict }: { verdict: Exclude<ReturnType<typeof callVerdict>, "unanswered"> }) {
   const copy = VERDICT_COPY[verdict];
   return (
-    <section className={`${styles.result} ${styles[verdict]}`} aria-live="polite" data-verdict={verdict}>
+    <section className={`${styles.result} ${styles[verdict]}`} data-verdict={verdict}>
       <h3 className={styles.verdict}>{copy.title}</h3>
       <VerdictSummary
         looked="Your answers about the call or voice note."
         limit="Who called or whose voice you heard."
         action={`Hang up, or don't reply to the voice note. ${CALL_NEXT_STEP}`}
       />
-      <p>{verdict === "nothing-matched"
-        ? "Nothing you've told us matches the usual signs. If they ask for money or codes later, check another way first."
-        : "This sounds like the kind of call scammers make. It might still be genuine, so check another way before you do anything."}</p>
+      <p>{verdict === "check-first"
+        ? "This sounds like the kind of call scammers make. It might still be genuine, so check another way before you do anything."
+        : copy.line}</p>
       <h4 className={styles.h3}>What to do now</h4>
       <ol className={styles.steps}>
+        <li>Do not move money or share a code while you check.</li>
         <li>If you can, use a different phone to call back.</li>
         <li>A voice you know can be copied from a short clip. Hearing their voice isn&apos;t proof on its own.</li>
         <li>Ask for your family code word if you have one. It helps, but it never replaces calling back.</li>
-        <li>Your bank and the police will never ask you to move money to a &quot;safe account&quot;.</li>
       </ol>
+      <p>
+        <a href="/code-word#step-rule">Read the callback rule</a>{" · "}
+        <a href="/code-word#step-word">Choose a family code word</a>
+      </p>
       <AskSomeone verdict={verdict} />
       <p className={styles.limits}>Nothing was recorded or listened to. These questions can&apos;t tell who called or whether it was genuine.</p>
     </section>
