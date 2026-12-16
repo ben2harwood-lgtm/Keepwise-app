@@ -28,3 +28,12 @@ it("never skips a category or any audit other than is-crawlable", () => {
     expect(skipAuditsFor(o).filter((a: string) => a !== "is-crawlable")).toEqual([]);
   }
 });
+
+it("the gate gives a stuck Lighthouse run a time limit and one retry", async () => {
+  const { readFileSync } = await import("node:fs");
+  const source = readFileSync("scripts/gate/browser.mjs", "utf8");
+  expect(source).toMatch(/LIGHTHOUSE_TIMEOUT_MS = 240_000/);
+  expect(source).toMatch(/Promise\.race\(\[stuck, lighthouse\(/);
+  expect(source).toMatch(/AbortSignal\.timeout\(15_000\)/);
+  expect(source).toMatch(/\/stalled\/\.test/);
+});
