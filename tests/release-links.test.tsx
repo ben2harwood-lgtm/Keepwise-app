@@ -4,8 +4,8 @@ import { NextRequest } from "next/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { getAdultSession } from "../lib/auth/session";
 import { middleware } from "../middleware";
-import { isLaunchPath } from "../lib/launch";
-import { FREE_SITE_PATHS, FREE_SITE_PREFIXES, isFreeSitePath } from "../lib/release";
+import { isLaunchPath, LAUNCH_PATHS } from "../lib/launch";
+import { FREE_SITE_PATHS, FREE_SITE_PREFIXES, isFreeSitePath, servedPath } from "../lib/release";
 import { brand } from "../lib/brand";
 import { byType } from "../lib/content";
 import { getPlatformCatalogue } from "../lib/catalogue";
@@ -15,7 +15,7 @@ import { getEvidenceCards } from "../lib/trust/evidence";
 import { MemberFrame } from "../lib/member/ui";
 import LibraryLayout from "../app/library/layout";
 import { Mdx } from "../components/Mdx";
-import { sitemapPaths } from "../app/sitemap";
+import sitemap, { sitemapPaths } from "../app/sitemap";
 import { FirstPhonePlanView } from "../components/FirstPhonePlan";
 import { assemblePlan } from "../lib/first-phone/assemble";
 import { publicFacts } from "../lib/first-phone/plan";
@@ -184,6 +184,71 @@ async function renderScreen(screen: string, release: string, guest = false) {
   return parsePage(html);
 }
 
+// Family guides cover school devices and schoolwork. Guard the institutional offer.
+const schoolRoute = /[/-](?:school(?!-devices$)|schools|ptas?)\b/i;
+const schoolOffer = [
+  /\b(?:for schools and ptas|parent readiness offer|community briefing|school-wide access)\b/i,
+  /\b(?:schools?|ptas?)[ -](?:offers?|services?|packs?|plans?|memberships?|subscriptions?|licences?|briefings?|workshops?|partnerships?|programmes?|pricing|enquir(?:y|ies))\b/i,
+  /\b(?:keepwise|offers?|services?|support|training|workshops?|talks?|briefings?|packs?|memberships?) (?:for|to) (?:your )?(?:schools?|ptas?)\b/i,
+  /\b(?:we|keepwise) (?:offer|provide|deliver|support|serve|work with|partner with)\b[^.!?]{0,80}\b(?:schools?|ptas?)\b/i,
+  /\b(?:schools?|ptas?) can (?:book|join|subscribe|sign up|request)\b/i,
+];
+
+function promisesSchoolService(text: string) {
+  const copy = text.replace(/\s+/g, " ");
+  return schoolOffer.some(pattern => pattern.test(copy));
+}
+
+describe("school services stay on hold", () => {
+  it.each(["/schools", "/for-schools/enquire", "/api/schools", "/school-offer", "/pricing/for-schools"])(
+    "recognises a school destination at %s", path => expect(path).toMatch(schoolRoute),
+  );
+
+  it.each(["Request the school pack", "KeepWise for schools", "We offer workshops to schools", "See what we offer schools",
+    "For schools and PTAs", "Schools can book a session"])(
+    "recognises school service copy: %s", text => expect(promisesSchoolService(text)).toBe(true),
+  );
+
+  it.each(["r0", "r1"])("%s excludes school routes from both lists, middleware and search", release => {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    const paths = [
+      ...FREE_SITE_PATHS, ...FREE_SITE_PREFIXES, ...LAUNCH_PATHS,
+      ...sitemapPaths(release === "r1"), ...sitemap().map(entry => new URL(entry.url).pathname),
+    ];
+    expect(paths.filter(path => schoolRoute.test(path))).toEqual([]);
+    for (const path of ["/schools", "/schools/offer", "/school-offer", "/for-schools", "/for-schools/enquire",
+      "/for-schools/family-challenge", "/api/schools", "/skins/schools"]) {
+      expect(isFreeSitePath(path), path).toBe(false);
+      expect(isLaunchPath(path), path).toBe(false);
+      expect(servedPath(path), path).toBeUndefined();
+      const method = path === "/api/schools" ? "POST" : "GET";
+      expect(middleware(new NextRequest(new URL(path, origin), { method })).status, path).toBe(404);
+    }
+  });
+
+  it("renders the held free challenge with five labelled days and a printable checklist", async () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r0");
+    await vi.mocked(getAdultSession).withImplementation(async () => ({ status: "absent", user: null }), async () => {
+      const page = await renderScreen("/for-schools/family-challenge", "r0", true);
+      expect(page.querySelector("main h1")?.text).toBe("The family week");
+      expect(page.structuredText).toMatch(/free for any school.*no sign-up/i);
+      expect(page.querySelector("form, input, textarea, select")).toBeNull();
+      const days = page.querySelectorAll('nav[aria-label="The five days"] a');
+      expect(days).toHaveLength(5);
+      for (const [index, link] of days.entries()) {
+        expect(link.getAttribute("href")).toMatch(/^#[a-z-]+$/);
+        const section = page.querySelector(link.getAttribute("href"));
+        const heading = section.querySelector("h2");
+        expect(heading.id).toBeTruthy();
+        expect(section.getAttribute("aria-labelledby")).toBe(heading.id);
+        expect(heading.text).toMatch(new RegExp(`^Day ${index + 1}: .+`));
+        expect(page.structuredText).toContain("☐ " + heading.text);
+      }
+      expect(page.querySelector('button[type="button"]:not([disabled])')?.text).toBe("Print the family week");
+    });
+  });
+});
+
 it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", async (release) => {
   vi.stubEnv("KEEPWISE_RELEASE", release);
   const failures: string[] = [];
@@ -242,6 +307,12 @@ it.each(["r0", "r1"])("%s proves the December claims on signed-out pages", async
         labels.push(el.getAttribute("aria-label"), el.getAttribute("alt"), el.getAttribute("title"));
       }
       const text = [page.structuredText, ...labels].filter(Boolean).join("\n");
+      expect(route).not.toMatch(schoolRoute);
+      expect(promisesSchoolService(text), route).toBe(false);
+      for (const el of page.querySelectorAll("a[href], form[action]")) {
+        const target = new URL(el.getAttribute("href") ?? el.getAttribute("action"), origin + route);
+        if (target.origin === origin) expect(target.pathname, route).not.toMatch(schoolRoute);
+      }
       expect(checkRenderedClaims(route, text, scan), route).toEqual([]);
       copy.set(route, page.structuredText.replace(/\s+/g, " ").trim());
       // CLM-009: check the actual outgoing links, including links from MDX.
