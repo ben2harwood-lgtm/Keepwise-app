@@ -108,7 +108,7 @@ describe("Check anything: privacy and wording rules", () => {
     "features/check-anything/logic/signals.ts", "features/check-anything/logic/call.ts",
     "features/check-anything/logic/brands.ts", "features/check-anything/release.ts",
     "components/check-anything/CheckAnything.tsx", "features/check-anything/ui/read-screenshot.ts",
-    "components/check-anything/ClearSharedFragment.tsx",
+    "components/check-anything/ClearSharedFragment.tsx", "features/check-anything/ui/next-step.ts",
   ].map((path) => [path, readFileSync(path, "utf8")] as const);
 
   it.each(files)("%s never stores or sends what you paste", (_path, source) => {
@@ -121,7 +121,8 @@ describe("Check anything: privacy and wording rules", () => {
 
   it("never claims what the checker can't do", () => {
     const screen = files.find(([path]) => path.endsWith("CheckAnything.tsx"))![1];
-    expect(screen).not.toMatch(/\b(?:is safe|it's safe|it&apos;s safe|safe to|guarantee|deepfake|AI-proof|detects? (?:fakes|scams)|100%|legit(?:imate)?\b(?! organisations))/i);
+    const steps = files.find(([path]) => path.endsWith("next-step.ts"))![1];
+    expect(screen + "\n" + steps).not.toMatch(/\b(?:is safe|it's safe|it&apos;s safe|safe to|guarantee|deepfake|AI-proof|detects? (?:fakes|scams)|100%|legit(?:imate)?\b(?! organisations))/i);
     expect(screen).toMatch(/never replaces calling back/);
   });
 });

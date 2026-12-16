@@ -7,6 +7,7 @@ import { CALL_QUESTIONS, callVerdict, type Answer, type CallQuestionId } from "@
 import type { LinkResult } from "@/features/check-anything/logic/links";
 import type { SignalId } from "@/features/check-anything/logic/signals";
 import { checkMode, checkModel, checkReader, checkRelease } from "@/features/check-anything/release";
+import { CALL_NEXT_STEP, MESSAGE_NEXT_STEP } from "@/features/check-anything/ui/next-step";
 import { readScreenshot, type ScreenshotRead } from "@/features/check-anything/ui/read-screenshot";
 import { clearShareMarker, SHARE_IMAGE_EVENT, shareImageKey, sharedImage } from "@/features/check-anything/ui/share-image";
 import styles from "./check-anything.module.css";
@@ -473,7 +474,7 @@ function NextSteps({ actions, family }: { actions: string[]; family: boolean }) 
       <h3 className={styles.h3}>What to do now</h3>
       <ol className={styles.steps}>
         <li>Don&apos;t reply, call, or tap anything in the message.</li>
-        <li>Contact them a way you already trust: the number saved in your phone or on your card, or their app or a website you type yourself.</li>
+        <li>{MESSAGE_NEXT_STEP}</li>
         <li className={family ? styles.stepStrong : undefined}>
           If it says it&apos;s family or a friend, call them on the number you&apos;ve always had. A family code word helps, but it never replaces calling back.
         </li>
@@ -494,7 +495,7 @@ function CallResult({ verdict }: { verdict: Exclude<ReturnType<typeof callVerdic
       <h4 className={styles.h3}>What to do now</h4>
       <ol className={styles.steps}>
         <li>Hang up, or don&apos;t reply to the voice note. Someone genuine won&apos;t mind.</li>
-        <li>Call them back on a number you already have, not one they gave you. For your bank, call 159 or the number on your card.</li>
+        <li>{CALL_NEXT_STEP}</li>
         <li>If you can, use a different phone to call back.</li>
         <li>A voice you know can be copied from a short clip. Hearing their voice isn&apos;t proof on its own.</li>
         <li>Ask for your family code word if you have one. It helps, but it never replaces calling back.</li>

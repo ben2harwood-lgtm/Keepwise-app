@@ -1,6 +1,25 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { score, type Case } from "../../scripts/check-anything/evaluate";
+import { score, verdictMix, type Case } from "../../scripts/check-anything/evaluate";
+
+describe("Check anything: --mix", () => {
+  it("counts answers by expected class, including callbacks and unreadable text but excluding unscored screenshots", () => {
+    const { rows } = score([
+      { id: "a", format: "call", answers: { ask: "yes" }, expected: "scam" },
+      { id: "b", format: "call", answers: { pressure: "yes" }, expected: "scam" },
+      { id: "c", format: "message", text: "", expected: "check-first" },
+      { id: "d", format: "message", text: "See you at 6 for tea", expected: "looks-ok" },
+      { id: "e", format: "screenshot", expected: "scam" },
+    ], "2026-12-08");
+    expect(verdictMix(rows).split("\n").map((line) => line.trim().replace(/\s+/g, " "))).toEqual([
+      "expected check-first second-look nothing-matched could-not-check next step",
+      "scam 1 1 0 0 2/2",
+      "check-first 0 0 0 1 1/1",
+      "looks-ok 0 0 1 0 1/1",
+      "Answers ending with a next step: 4/4",
+    ]);
+  });
+});
 
 describe("Check anything: public development set against the fixed pass marks", () => {
   const { cases } = JSON.parse(readFileSync("evaluation/check-anything/dev-cases.json", "utf8")) as { cases: Case[] };
