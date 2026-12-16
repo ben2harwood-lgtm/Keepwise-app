@@ -10,6 +10,14 @@ import org.junit.Test;
 public class StoreRulesTest {
 
     @Test
+    public void deletionStaysLocal() {
+        assertTrue(StoreRules.isBlocked("https://keepwise.uk/account/delete"));
+        assertTrue(StoreRules.isBlocked("https://keepwise.uk/auth/%64elete-account/"));
+        assertFalse(StoreRules.isBlocked("https://keepwise.uk/account"));
+        assertFalse(StoreRules.isBlocked("https://localhost/account-deletion.html"));
+    }
+
+    @Test
     public void blocksBuyingPathsHoweverWritten() {
         String[] blocked = {
             "https://keepwise.uk/pricing", "https://keepwise.uk/pricing/", "https://KEEPWISE.UK/Pricing",

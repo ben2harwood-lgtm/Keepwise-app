@@ -1407,6 +1407,24 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-16",
       "withdrawWhen": "The refund eligibility, access or renewal rules change."
+    },
+    {
+      "id": "CLM-180",
+      "wording": "Signing out leaves saved plans and progress in this browser. Anyone using the same browser profile may see them. Remove downloaded copies separately.",
+      "sources": [
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account"
+      ],
+      "kind": "privacy",
+      "evidence": "app/auth/sign-out/route.ts clears session cookies. lib/member/browser.ts reads saved work from browser storage. tests/account-view.test.ts checks the warning.",
+      "scope": "Saved work in the same browser profile and copies downloaded by the adult. Shared-browser isolation still needs a two-adult walk.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
+      "withdrawWhen": "Sign-out clears saved work or the browser stores it separately for each adult."
     }
   ]
 }

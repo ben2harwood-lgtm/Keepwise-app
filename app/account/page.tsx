@@ -202,6 +202,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
         <button className="button button-secondary" type="submit">Leave shared households</button></form>
     </>}
     <h2>Privacy controls</h2>
+    <p>Signing out leaves saved plans and progress in this browser. Anyone using the same browser profile may see them. Remove downloaded copies separately.</p>
     <p><a href="/api/account/export">Download account and purchase details</a>. This contains your email and purchase records only.</p>
     <p>Your household answers and plan stay in your browser. <Link href="/plan">Open your plan</Link> to download or clear your answers. Keep a copy before clearing browser data.</p>
     <BrowserPrivacy />
