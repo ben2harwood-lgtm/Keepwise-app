@@ -1187,6 +1187,42 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "Any practice choice can contact someone or hand off to a calling or messaging app."
+    },
+    {
+      "id": "CLM-172",
+      "wording": "The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "app/api/account/export/route.ts and lib/billing/account.ts scope the download to the adult. See tests/account-export.test.ts.",
+      "scope": "Signed-in account download, excluding local First Phone answers and progress.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The account export fields, ownership rules or amount units change."
+    },
+    {
+      "id": "CLM-173",
+      "wording": "After account deletion we keep payment records, including amounts, dates and provider references.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "supabase/migrations/kws_erasure.sql removes the account link from financial records. Database and provider verification remain outstanding.",
+      "scope": "Application payment records only. No retention period, legal basis or provider deletion promise.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Erasure changes the financial records retained or the provider references they contain."
+    },
+    {
+      "id": "CLM-174",
+      "wording": "Clearing removes the First Phone answers and completion ticks for all First Phone plans in this browser.",
+      "sources": ["app/account/BrowserPrivacy.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "lib/first-phone/browser.ts clears temporary and stored answers. BrowserPrivacy removes the shared progress record and reads back both keys. See tests/ult/fin-ult-m4/privacy.test.tsx.",
+      "scope": "Successful local clear on this browser profile only. Excludes downloaded copies, other devices and other open tabs' memory.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "First Phone answers or progress move to different storage or the clear action changes."
     }
   ]
 }

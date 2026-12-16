@@ -165,10 +165,17 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
         <button className="button button-secondary" type="submit">Leave shared households</button></form>
     </>}
     <h2>Privacy controls</h2>
-    <p><a href="/api/account/export">Download account and purchase details</a>. This contains your email and purchase records only.</p>
-    <p>Your household answers and plan stay in your browser. <Link href="/plan">Open your plan</Link> to download or clear your answers. Keep a copy before clearing browser data.</p>
+    <h3>Account download</h3>
+    <p><a href="/api/account/export">Download account and purchase details</a> (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence.</p>
+    <h3>First Phone on this browser</h3>
+    <p><Link href="/plan">Open your plan</Link> to download your answers separately. On a shared browser, check whose answers are saved before downloading or clearing them.</p>
     <BrowserPrivacy />
-    <p>For account correction or deletion, contact {legal.supportEmail}. Account deletion is not automated here: required payment and audit records must be retained separately. No deletion request has been submitted by viewing this page.</p>
+    <h3>Account correction or deletion</h3>
+    <p>{legal.supportEmail === "to be confirmed"
+      ? "The support address for account requests is still to be confirmed."
+      : <>Contact <a href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a> to correct or delete your account.</>} No deletion request has been submitted by viewing this page.</p>
+    <p>After account deletion we keep payment records, including amounts, dates and provider references. See the <Link href="/privacy">privacy notice</Link> for retention and provider details.</p>
+    <p>Remove downloaded files and backups separately on each device, especially if you share it.</p>
     <form action="/auth/sign-out" method="post"><button className="button button-secondary">Sign out</button></form>
   </div></section></main><SiteFooter /></>;
 }
