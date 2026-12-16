@@ -1,6 +1,7 @@
 import React from "react";
 import { PrintSession } from "./PrintSession";
 import { TELLS } from "./session-01";
+import { PRACTICE, SAMPLE } from "./sample";
 import type { Option, Route, Step } from "./types";
 import styles from "./PaperSession.module.css";
 
@@ -48,6 +49,28 @@ function answerHtml(step: Step): string {
   return "";
 }
 
+function PaperSample() {
+  return (
+    <details id="sample" className={styles.block}>
+      <summary className={styles.summary}><h2 className={styles.h2}>{SAMPLE.name}</h2></summary>
+      <p>{PRACTICE} {SAMPLE.how}</p>
+      <p>Cover the next step until you’ve both chosen. Keep the adult key separate.</p>
+      <ol className={styles.steps} dangerouslySetInnerHTML={{ __html: SAMPLE.steps.map(stepHtml).join("") }} />
+      <details className={styles.answers}>
+        <summary className={styles.summary}>Answers for the adult · {SAMPLE.name}</summary>
+        {SAMPLE.steps.map((step) => choices(step).length > 0 && (
+          <section key={step.title}>
+            <h3 className={styles.h3}>{step.title}</h3>
+            {choices(step).map((option) => (
+              <p key={option.label}><strong>{option.label}</strong> · {option.feedback}</p>
+            ))}
+          </section>
+        ))}
+      </details>
+    </details>
+  );
+}
+
 function routeHtml(route: Route): string {
   return `<details class="${styles.block}" id="route-${route.id}"><summary class="${styles.summary}"><h2 class="${styles.h2}">${esc(`${route.name}: ${route.ages.toLowerCase()}`)}</h2></summary>
 <p class="${styles.how}">${esc(route.how)}</p>
@@ -87,10 +110,13 @@ export function PaperSession({
           <section className={styles.before} aria-labelledby="before-title">
             <h2 id="before-title" className={styles.h2}>Before you start</h2>
             <p>Any of you can skip a case or stop at any time, without saying why. Every message here is made up.</p>
+            <p>{PRACTICE} You can read silently, point and think through any spoken lines.</p>
             <p>
               If a child tells you about something real, say: &ldquo;Thank you for telling me. We can stop. Let&apos;s find someone who can help.&rdquo; Children can call Childline free on <span className={styles.nowrap}>0800 1111</span>. If someone is in danger now, <a href="/emergency">see what to do now</a>.
             </p>
           </section>
+
+          {number === 1 && <PaperSample />}
 
           {/*
             The routes are long and fully static, so they go in as escaped HTML (React skips hydrating them), and

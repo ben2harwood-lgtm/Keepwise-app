@@ -4,9 +4,9 @@ import type { Metadata } from "next";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { SessionPlayer } from "../../../components/course/SessionPlayer";
+import player from "../../../components/course/SessionPlayer.module.css";
 import { ROUTES } from "../../../components/course/session-01";
 import { SessionData, summaries } from "../../../components/course/SessionData";
-import player from "../../../components/course/SessionPlayer.module.css";
 import styles from "../../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export default function VoiceAndAskPage() {
   return (
     <>
       <SiteHeader />
-      <main className={`${styles.page} ${player.sample} kw-backdrop`}>
+      <main className={`${styles.page} ${player.sessionOne} kw-backdrop`}>
         <header className={`narrow ${player.intro}`}>
           <p className={styles.kicker}>Session 1 of 10 · With an adult</p>
           <h1>The voice and the ask</h1>
@@ -34,7 +34,7 @@ export default function VoiceAndAskPage() {
           <SessionData id="session-data" routes={ROUTES} />
           <SessionPlayer sessionId="the-voice-and-the-ask" routes={summaries(ROUTES)} paperHref="/course/the-voice-and-the-ask/paper" dataId="session-data" />
 
-          <section className={`kw-glass ${styles.panel}`} aria-labelledby="for-adults">
+          <section className={player.panel} aria-labelledby="for-adults">
             <h2 id="for-adults" className={styles.panelTitle}>For the adult running it</h2>
             <div className={styles.panelBody}>
               <p>Every message here is made up. Any of you can skip a case or stop at any time.</p>
