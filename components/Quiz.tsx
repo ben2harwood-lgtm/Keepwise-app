@@ -4,10 +4,9 @@ import React, { useEffect, useReducer, useRef } from "react";
 import Link from "next/link";
 import { quizQuestions } from "@/lib/quiz-data";
 import { initialQuizState, quizReducer, quizSnapshot, type QuizAction, type QuizState } from "@/lib/quiz-result";
-import { planPrices } from "@/lib/offer";
 
 /** Answers stay in component memory; no API, analytics, URL or storage writes. */
-export function Quiz() {
+export function Quiz({ prices }: { prices: string }) {
   const [state, dispatch] = useReducer(quizReducer, undefined, initialQuizState);
   const heading = useRef<HTMLHeadingElement>(null);
   const mounted = useRef(false);
@@ -20,10 +19,11 @@ export function Quiz() {
     }
     mounted.current = true;
   }, [state]);
-  return <QuizView state={state} onAction={dispatch} headingRef={heading} />;
+  return <QuizView prices={prices} state={state} onAction={dispatch} headingRef={heading} />;
 }
 
-export function QuizView({ state, onAction, headingRef }: {
+export function QuizView({ state, onAction, headingRef, prices }: {
+  prices: string;
   state: QuizState; onAction: (action: QuizAction) => void;
   headingRef?: React.Ref<HTMLHeadingElement>;
 }) {
@@ -58,7 +58,7 @@ export function QuizView({ state, onAction, headingRef }: {
         </li>)}</ol>
         <p>This is educational guidance, not a safeguarding assessment or guarantee of safety. If something is happening now, see the <Link href="/emergency">emergency signpost</Link>.</p>
         <h3>What the paid package adds</h3>
-        <p>{planPrices} Membership renews automatically unless you cancel. It adds the wider household plan, guides, conversation scripts and printables. Checkout, fulfilment and launch review are still pending; a fully working personal plan is not currently promised here.</p>
+        <p data-kw-buy>{prices} Membership renews automatically unless you cancel. It adds the wider household plan, guides, conversation scripts and printables. Checkout, fulfilment and launch review are still pending; a fully working personal plan is not currently promised here.</p>
         <p role="status">Snapshot email is currently unavailable. We are not collecting email addresses or marketing consent here. You can use these results without email.</p>
         <button type="button" disabled aria-describedby="quiz-email-note">Email unavailable</button>
         <p id="quiz-email-note" className="fine">No email has been sent or queued.</p>

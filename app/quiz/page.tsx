@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Quiz } from "@/components/Quiz";
+import { planPrices } from "@/lib/offer";
 
 export const metadata: Metadata = {
   title: "Readiness Check",
@@ -40,7 +41,7 @@ export default function QuizPage() {
 
         <section className="section">
           <div className="container quiz-shell">
-            <Quiz />
+            <Quiz prices={planPrices()} />
 
             <aside className="artefact">
               <div className="artefact__body">
