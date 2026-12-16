@@ -7,6 +7,7 @@ import { GuideDetails, checkedLabel, recordedDay } from "./GuideLabels";
 import { RecheckReminder } from "../notices/RecheckReminder";
 import { guideArea, type Guide } from "../../lib/guides";
 import { WhyWeAdvise } from "../trust/WhyWeAdvise";
+import { TwoPhoneTest } from "./TwoPhoneTest";
 import styles from "./GuidePage.module.css";
 
 function SourceList({ heading, links }: { heading: string; links: Guide["sourceLinks"] }) {
@@ -57,6 +58,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
           <article className={styles.article}>
             <Mdx source={guide.body} />
           </article>
+
+          <TwoPhoneTest slug={guide.slug} />
 
           {guide.sourceLinks.length > 0 && (
             <section id="sources-title" className={`kw-glass ${styles.sources}`} aria-label="Guide sources">
