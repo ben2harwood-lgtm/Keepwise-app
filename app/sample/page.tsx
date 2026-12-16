@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
+import { WhatNext } from "../../components/free-tools/WhatNext";
 import { salesShown } from "../../lib/release";
 import { buildFirstPhonePlan } from "../../lib/first-phone/plan";
 import { PrintButton } from "../checklist/PrintButton";
@@ -24,6 +25,9 @@ export default function SamplePage() {
       <p><a href={step.source}>Maker’s instructions</a> · Last checked {step.lastChecked}</p>
     </article>)}
     {plan.laterStages.map(stage => <p key={stage.id}>{stage.title}{stage.date ? `: ${stage.date} (sample date)` : ""}</p>)}
-    <p><PrintButton /></p><p><Link href="/start">Make your own plan</Link>{salesShown() && <span data-kw-buy=""> · <Link href="/pricing">See the household membership</Link></span>}</p>
+    <p><PrintButton /></p>
+    <WhatNext page="/sample">
+      <p><Link href="/start">Make your own plan</Link>{salesShown() && <span data-kw-buy=""> · <Link href="/pricing">See the household membership</Link></span>}</p>
+    </WhatNext>
   </div></section></main><SiteFooter /></>;
 }

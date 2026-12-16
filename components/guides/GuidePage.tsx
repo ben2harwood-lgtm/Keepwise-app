@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { Mdx } from "../Mdx";
+import { WhatNext } from "../free-tools/WhatNext";
 import { GuideDetails, checkedLabel, recordedDay } from "./GuideLabels";
 import { RecheckReminder } from "../notices/RecheckReminder";
 import { guideArea, type Guide } from "../../lib/guides";
@@ -27,7 +28,7 @@ function SourceList({ heading, links }: { heading: string; links: Guide["sourceL
 }
 
 /**
- * A public guide, /guides/[slug] (Team 8). Server component, no client JavaScript. Calm product copy: the guide body,
+ * A public guide, /guides/[slug] (Team 8). Server component. Calm product copy: the guide body,
  * source and device records, and links to the pages consulted.
  */
 export function GuidePage({ guide }: { guide: Guide }) {
@@ -82,6 +83,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
           <p className={styles.back}>
             <Link href="/guides">All free guides</Link>
           </p>
+          <WhatNext page="guide" guide={guide} />
         </div>
       </main>
       <SiteFooter />

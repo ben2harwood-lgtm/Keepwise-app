@@ -1557,6 +1557,42 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-16",
       "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
+    },
+    {
+      "id": "CLM-181",
+      "wording": "What next?",
+      "sources": ["components/free-tools/WhatNext.tsx"],
+      "surfaces": ["/code-word", "/first-hour", "/checklist", "/sample", "/guides/[slug]", "/emergency"],
+      "kind": "access",
+      "evidence": "lib/free-tools/next.ts and tests/free-tools/what-next.test.tsx check the next free destination for each page.",
+      "scope": "F2 heading for the optional next step after the page content.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The ending or the availability of its free destinations changes."
+    },
+    {
+      "id": "CLM-182",
+      "wording": "Send this to someone",
+      "sources": ["components/free-tools/SharePageButton.tsx"],
+      "surfaces": ["/code-word", "/first-hour", "/checklist", "/sample", "/guides/[slug]", "/emergency"],
+      "kind": "privacy",
+      "evidence": "tests/free-tools/what-next.test.tsx checks the URL passed to the share sheet and cancellation.",
+      "scope": "F2 share button for the public page link only.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Sharing includes additional content or no longer requires a button press."
+    },
+    {
+      "id": "CLM-183",
+      "wording": "Copy this page link",
+      "sources": ["components/free-tools/SharePageButton.tsx"],
+      "surfaces": ["/code-word", "/first-hour", "/checklist", "/sample", "/guides/[slug]", "/emergency"],
+      "kind": "privacy",
+      "evidence": "SharePageButton displays a read-only URL when native sharing is unavailable. tests/free-tools/what-next.test.tsx checks the fallback URL.",
+      "scope": "F2 manual copy option for the public page link.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The copy option or its URL changes."
     }
   ]
 }

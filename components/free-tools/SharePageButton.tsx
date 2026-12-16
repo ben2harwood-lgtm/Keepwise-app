@@ -1,0 +1,36 @@
+"use client";
+
+import React, { useState } from "react";
+import type { SharePath } from "../../lib/free-tools/next";
+import styles from "./FreeTools.module.css";
+
+// Use the public route supplied by the page, never the current query, fragment or form values.
+export async function sharePage(path: SharePath): Promise<string | undefined> {
+  const url = new URL(path, window.location.origin).href;
+  if (!navigator.share) return url;
+  try {
+    await navigator.share({ url });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") return;
+    return url;
+  }
+}
+
+export function SharePageButton({ path }: { path: SharePath }) {
+  const [link, setLink] = useState<string>();
+  return (
+    <>
+      <button type="button" className="button button-secondary" onClick={async () => setLink(await sharePage(path))}>
+        Send this to someone
+      </button>
+      <div role="status">
+        {link && (
+          <label className={styles.label}>
+            Copy this page link
+            <input className={styles.input} type="text" readOnly value={link} onFocus={e => e.target.select()} />
+          </label>
+        )}
+      </div>
+    </>
+  );
+}

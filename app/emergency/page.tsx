@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
+import { WhatNext } from "../../components/free-tools/WhatNext";
 import styles from "./print.module.css";
 
 export const metadata: Metadata = {
@@ -236,6 +237,7 @@ export default function EmergencyPage() {
               <Link href="/guides/nudify-apps">“nudify” apps</Link> or{" "}
               <Link href="/guides/ai-companions">AI companions</Link>.
             </p>
+            <WhatNext page="/emergency" />
           </div>
         </section>
       </main>
