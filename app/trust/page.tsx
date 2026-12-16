@@ -2,12 +2,30 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { TrustShell } from "../../components/trust/TrustShell";
+import { claims } from "../../content/claims/register.json";
+import { validDay } from "../../contracts/primitives";
 import { FRESHNESS_DAYS } from "../../lib/trust/freshness";
-import { salesShown } from "../../lib/release";
+import { salesShown, servedPath } from "../../lib/release";
 import { legal } from "../../lib/legal";
 import styles from "../../components/trust/Trust.module.css";
 
 const LEDE = "Seven straight answers about where KeepWise's advice comes from, how it is checked, and what happens when we get something wrong.";
+const INDEPENDENCE = "No app, phone or games company pays us to appear or to be recommended, and our guides carry no affiliate links.";
+const REVIEW = "No outside specialist has reviewed our advice yet.";
+
+// A register edit alone must never substitute new copy into this server page.
+function approved(id: string, wording: string) {
+  const matches = claims.filter(c => c.id === id);
+  if (matches.length !== 1) return false;
+  const claim = matches[0];
+  const today = new Date().toISOString().slice(0, 10);
+  return claim.status === "approved" && claim.approvedBy === "Ben" &&
+    validDay(claim.approvedOn) && claim.approvedOn <= today &&
+    (!("endsOn" in claim) || (validDay(claim.endsOn) && claim.endsOn >= today)) &&
+    [claim.evidence, claim.scope, claim.owner, claim.withdrawWhen].every(s => s?.trim().length >= 3) &&
+    claim.sources?.includes("app/trust/page.tsx") && claim.surfaces?.includes("/trust") &&
+    claim.wording === wording;
+}
 
 export const metadata: Metadata = {
   title: "How KeepWise checks its advice",
@@ -16,7 +34,7 @@ export const metadata: Metadata = {
 
 /**
  * /trust (KW139, Team 10 Trust and sources): the trust strategy's seven questions, answered with today's real
- * workflow only. Every claim here is in content/claims/register.json. Off the launch list until Ben publishes it.
+ * workflow only. Keep the registered statements in sync with content/claims/register.json.
  */
 export default function TrustPage() {
   const email = legal.supportEmail !== "to be confirmed" ? legal.supportEmail : null;
@@ -31,11 +49,11 @@ export default function TrustPage() {
                 KeepWise is run by its founder, Ben. Much of the drafting, coding and checking is done by AI models
                 working to written rules. Ben approves every claim we make about KeepWise and decides what is published.
               </p>
-              <p>
-                No outside specialist has reviewed our advice yet. When one does, we will name them on{" "}
+              {approved("CLM-011", REVIEW) && <p>
+                {REVIEW} When one does, we will name them on{" "}
                 <Link href="/trust/people">who is behind KeepWise</Link>, with their permission, and say exactly what
                 they looked at.
-              </p>
+              </p>}
             </div>
           </section>
         </li>
@@ -131,11 +149,13 @@ export default function TrustPage() {
             <h2 id="q-money" className={styles.h2}>7. Who pays for KeepWise?</h2>
             <div className={styles.prose}>
               <p>
-                Families who choose a membership. The guides are free.{" "}
-                No app, phone or games company pays us to appear or to be recommended, and our guides carry no affiliate links.
+                Families who choose a membership. The guides are free.
+                {approved("CLM-009", INDEPENDENCE) && ` ${INDEPENDENCE}`}
               </p>
               <p>
-                See {salesShown() && <><Link href="/pricing">what membership costs</Link> and </>}<Link href="/privacy">how we handle your data</Link>.
+                See {salesShown() && servedPath("/pricing") && (
+                  <span data-kw-buy><Link href="/pricing">what membership costs</Link> and </span>
+                )}<Link href="/privacy">how we handle your data</Link>.
               </p>
             </div>
           </section>

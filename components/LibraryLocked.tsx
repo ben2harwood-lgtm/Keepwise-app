@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
 import { getCurrentUser } from "../lib/access";
-import { checkoutConfig } from "../lib/checkout";
 import { offer } from "../lib/offer";
 import { unpaidMessage } from "../lib/billing/membership-state";
 import { lockedMembership, type Standing, type StandingDetails } from "../lib/billing/standing";
@@ -54,7 +53,7 @@ export function LibraryLockedView({ email, returned = false, standing = "none", 
       <section className="page-hero">
         <div className="container narrow">
           <p className="eyebrow">Members only</p>
-          <h1 className="page-title">This is part of the {checkoutConfig("system").label}.</h1>
+          <h1 className="page-title">This is part of the household membership.</h1>
           {shown === "none" && <p className="page-lede">{offer.whatItIs}</p>}
           {!email ? (
             <p>Already a member? <Link href="/sign-in?next=/library">Sign in with your email</Link>.</p>

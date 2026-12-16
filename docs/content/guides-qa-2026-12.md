@@ -209,6 +209,23 @@ Local `curl -L` with a browser user agent returned DNS errors. I opened the addr
 | 90 | [Internet Matters WhatsApp guide](https://www.internetmatters.org/resources/whatsapp-safety-a-how-to-guide-for-parents/) | Updated the advice link and added [WhatsApp UK terms](https://www.whatsapp.com/legal/terms-of-service-uk). Limited the age statement to setting up one’s own account and removed the blanket dashboard claim. [WhatsApp’s rollout page](https://www.whatsapp.com/parentalcontrols) does not confirm UK availability. Removed the absolute assurance about two-step verification. |
 | 92 | [Internet Matters Windows 11 guide](https://www.internetmatters.org/parental-controls/smartphones-and-other-devices/windows-11-parental-controls/) | Updated to the www address with trailing slash. The child account, personal sign-in and time limit instructions remain supported. |
 
+### Offline editorial follow-up, 15 December 2026
+
+**Source consultation.** The evidence comes from the 12 December audit and repairs above. No external page was opened on 15 December. The 13 December automated run received no HTTP responses. It provides no evidence that a publisher withdrew a page.
+
+**Edits.** PR #110 had already changed 23 guides, including the replacements for the removed coursework briefing (2), superseded Discord announcement (25) and personal Mac instructions (51). The offline pass added missing `consultedOn` dates from the audit, including the Ofqual lesson plan and all four BeReal sources. No guide's `updatedAt` changed. The [catalogue tests](../../tests/guides/catalogue-labels.test.tsx) check the final citation in each affected guide against the original 13 findings.
+
+| Original finding | Disposition in the guides |
+| --- | --- |
+| 23, 32, 46, 86 | Kept the original address recorded in section 4, including both uses each of 32 and 46. The parent guide at 86 is ConnectSafely's. Twitch's own parent article only appeared in indexed text. |
+| 31, 47, 49, 52, 62, 65, 87, 89, 92 | Used the replacement addresses in section 4. The guides no longer cite the nine original addresses. |
+
+**Still to check online**
+
+- **Xbox (38).** Only the US hub was recorded as opened. The UK link stays under further reading. The guide asks families to check the controls on their own account and drops the blanket free-app claim.
+- **Steam (81–82).** PCWorld opened on 12 December. The FAQ only yielded indexed text, so it stays as a help link without a consultation date. Check the exact menu path and group size before restoring those details.
+- **Twitch (86–87).** The classification announcement describes labels. The guide no longer points to it as current settings help or assumes automatic filters. Check the current parent article and defaults directly.
+
 ## 5. Latest automated link check
 
 Run `node scripts/content/check-guide-links.mjs` from the repository root to refresh the table below.
