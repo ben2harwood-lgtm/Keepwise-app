@@ -196,7 +196,7 @@ export function FirstPhonePlanView({
         {plan.laterStages.map((stage) => (
           <div className="fp-later" key={stage.id}>
             <h3>{stage.title}</h3>
-            {stage.date && <p className="fp-time">30 days from today is {formatDay(stage.date)}.</p>}
+            {stage.date && <p className="fp-time">Provisional: 30 days from today is {formatDay(stage.date)}.</p>}
           </div>
         ))}
       </section>
