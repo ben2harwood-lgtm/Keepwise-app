@@ -71,6 +71,16 @@ household-only access blocks it. A payer who has stopped renewal must choose to 
   upgrade, a duplicate submission, the two refund outcomes and the first full-price renewal.
   Verify the reset anniversary over a leap day, the net invoice, confirmation and reminder emails.
 
+### 142 holds
+
+Rounds 1–5 closed these cases in the upgrade path.
+
+1. Earlier Family renewals replay at their original plan and price.
+2. Paid annual members can upgrade while their first renewal is aligned using `trialing`.
+3. Replaying the Family checkout after upgrade leaves Plus in place.
+4. Refund success time decides whether Family returns. The wording explains that a restored term ends on its original date without renewing.
+5. An invoice created within an hour of preparation can start on the quoted UK day or the next. Its credit must match the quote and its annual term runs from the invoice line’s start.
+
 ## The law we build to from day one
 
 The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected to commence in 2027; sources differ between January and spring. We build to them now:

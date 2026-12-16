@@ -15,7 +15,8 @@ import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { expectedPence, isPlan, plans, type Plan } from "../pricing";
 export { expectedPence, type Plan } from "../pricing";
-import type { CheckoutIntent } from "../checkout";
+import { upgradeStartWording, type CheckoutIntent } from "../checkout";
+import { addDays } from "./uk-days.mjs";
 import { firstRenewal, followingRenewal, isRunningSubscriptionStatus, refundRight, ukDate } from "./subscription";
 import { type StripeConfig, stripeRequest, object, providerId, modeObject, refundModeMatches, timestamp, list } from "./fulfilment";
 
@@ -62,13 +63,14 @@ async function fetchInvoice(id: string, config: StripeConfig, fetcher: typeof fe
 }
 
 interface Binding {
+  intent_id: string;
   plan: Plan; access_starts: string; provider_subscription: string; checkout_plan: Plan;
   family_invoice: string | null; upgrade_day: string | null; upgrade_due: number | null;
   upgrade_price: string | null; upgrade_invoice: string | null;
 }
 
 async function boundSubscription(db: SupabaseClient, subscription: string): Promise<Binding> {
-  const result = await db.from("billing_subscriptions").select("plan,access_starts,provider_subscription,checkout_plan,family_invoice,upgrade_day,upgrade_due,upgrade_price,upgrade_invoice")
+  const result = await db.from("billing_subscriptions").select("intent_id,plan,access_starts,provider_subscription,checkout_plan,family_invoice,upgrade_day,upgrade_due,upgrade_price,upgrade_invoice")
     .eq("provider_subscription", subscription).single();
   const row = result.data as Binding | null;
   // Not bound yet (checkout completion still in flight): hold so Stripe retries.
@@ -136,25 +138,41 @@ function paidPeriodEnd(invoice: Record<string, unknown>, plan: Plan, paidAt: str
 }
 
 /** A price change is payable only against the precise quote saved before the Stripe write. */
-function upgradeTerms(invoice: Record<string, unknown>, bound: Binding) {
-  const { family_invoice: familyInvoice, upgrade_due: amount, upgrade_price: price, upgrade_day: day } = bound;
+async function upgradeTerms(invoice: Record<string, unknown>, bound: Binding, db: SupabaseClient) {
+  const { family_invoice: familyInvoice, upgrade_due: due, upgrade_price: price, upgrade_day: day } = bound;
   const details = object(object(invoice.parent).subscription_details);
   const full = expectedPence("plus-year");
-  if (!familyInvoice || !day || !price || !amount || amount > full ||
+  if (!bound.intent_id || !familyInvoice || !day || !price || !due || due > full ||
       (bound.upgrade_invoice && bound.upgrade_invoice !== invoice.id) ||
-      object(details.metadata).kws_upgrade !== [familyInvoice, day, amount].join(".")) throw new Error("upgrade_binding");
+      object(details.metadata).kws_upgrade !== [familyInvoice, day, due].join(".")) throw new Error("upgrade_binding");
   const lines = list(invoice.lines);
   const term = lines.find(l => object(l.parent).type === "subscription_item_details");
   const credit = lines.find(l => object(l.parent).type === "invoice_item_details");
+  const adjustment = credit ? credit.amount : 0;
   if (!term || term.amount !== full || term.quantity !== 1 || term.currency !== "gbp" ||
       object(object(term.pricing).price_details).price !== price ||
-      lines.length !== (amount === full ? 1 : 2) ||
-      (amount < full && (!credit || credit.amount !== amount - full || credit.currency !== "gbp"))) throw new Error("upgrade_lines");
+      lines.length !== (due === full ? 1 : 2) ||
+      (credit && credit.currency !== "gbp") || typeof adjustment !== "number" || !Number.isSafeInteger(adjustment)) throw new Error("upgrade_lines");
+  const amount = full + adjustment;
+  if (amount !== due) throw new Error("upgrade_lines");
   const period = object(term.period);
   const start = new Date(timestamp(period.start));
-  if (ukDate(start) !== day) throw new Error("upgrade_period");
+  const startDay = ukDate(start);
+  if (startDay !== day && startDay !== addDays(day, 1)) throw new Error("upgrade_period");
   const end = followingRenewal(start, false);
   if (instant(period.end) !== end.toISOString()) throw new Error("upgrade_period");
+
+  // kws_prepare_upgrade records the express request with the quote. Look it up at
+  // invoice creation so later requests and delayed webhook retries cannot move the window.
+  const created = timestamp(invoice.created);
+  const { data: request, error } = await db.rpc("kwn_start_request", {
+    intent: bound.intent_id, paid: created,
+  }).single<{ requested_at: string; wording: string }>();
+  if (error || !request) throw new Error("upgrade_period");
+  const prepared = new Date(request.requested_at);
+  const elapsed = Date.parse(created) - prepared.getTime();
+  if (!(elapsed > 0 && elapsed <= 3_600_000) || ukDate(prepared) !== day ||
+      request.wording !== upgradeStartWording(prepared).version) throw new Error("upgrade_period");
   return { amount, familyInvoice, periodStart: start };
 }
 
@@ -170,7 +188,7 @@ async function paidProjection(eventId: string, occurredAt: string, invoice: Reco
   const renewal = cycle || change;
   if (!renewal && invoice.billing_reason !== "subscription_create") throw new Error("stripe_invoice_reason");
   const bound = await boundSubscription(db, subscription);
-  const upgrade = change ? upgradeTerms(invoice, bound) : null;
+  const upgrade = change ? await upgradeTerms(invoice, bound, db) : null;
   // Earlier cycles ended by the UK upgrade day. Only the credited Family term can overlap Plus.
   const earlierCycle = cycle && bound.upgrade_invoice && bound.upgrade_day &&
     ukDate(new Date(instant(subscriptionPeriod(invoice).end))) <= bound.upgrade_day;
