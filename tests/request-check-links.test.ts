@@ -36,6 +36,32 @@ describe("KW157 local message links", () => {
     ]);
   });
 
+  it("compares both destinations of adjacent Markdown links", () => {
+    const message = "[one](https://club.example/a)[two](https://other.example/b)";
+    const links = explainMessageLinks(message, "club.example");
+    expect(links).toMatchObject([
+      { host: "club.example", relationship: "exact" },
+      { host: "other.example", relationship: "different" },
+    ]);
+    expect(links.map(span => sliceTextSpan(message, span))).toEqual([
+      "https://club.example/a", "https://other.example/b",
+    ]);
+  });
+
+  it("keeps three adjacent Markdown destinations in order, including balanced parentheses", () => {
+    const message = "[one](https://club.example/a)[two](https://other.example/b(c))[three](https://third.example/d)";
+    expect(extractLinkSpans(message).map(span => sliceTextSpan(message, span))).toEqual([
+      "https://club.example/a", "https://other.example/b(c)", "https://third.example/d",
+    ]);
+  });
+
+  it("keeps a ) inside a plain-text URL and stops a Markdown link before following text", () => {
+    const message = "See (details) https://club.example/a)b or [two](https://other.example/b)today.";
+    expect(extractLinkSpans(message).map(span => sliceTextSpan(message, span))).toEqual([
+      "https://club.example/a)b", "https://other.example/b",
+    ]);
+  });
+
   it("does not expose a username as a scheme on ambiguous scheme-free links", () => {
     expect(explainMessageLinks("//private:secret@club.example")).toMatchObject([
       { kind: "invalid", reason: "format" },
