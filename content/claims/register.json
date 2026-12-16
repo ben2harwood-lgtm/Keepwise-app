@@ -1405,7 +1405,9 @@
       "evidence": "app/auth/sign-out/route.ts clears session cookies. lib/member/browser.ts reads saved work from browser storage. tests/account-view.test.ts checks the warning.",
       "scope": "Saved work in the same browser profile and copies downloaded by the adult. Shared-browser isolation still needs a two-adult walk.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
       "withdrawWhen": "Sign-out clears saved work or the browser stores it separately for each adult."
     }
   ]
