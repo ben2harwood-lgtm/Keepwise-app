@@ -1,10 +1,7 @@
-/**
- * Funnel events (spec §6 / §7.12). The canonical event names that the `events`
- * table records. Keep this list in sync with the funnel in `12`/`00` §6.
- *
- * GUARDRAIL: event props must NEVER carry child-identifiable data. The server
- * route that persists events strips/rejects child-PII keys (see lib/pii.ts).
- */
+import { funnelEnabled } from "./funnel";
+import { isLaunchPath } from "./launch";
+
+/** Legacy prototype events. The aggregate route does not accept this format. */
 export const EVENT_TYPES = [
   "visit",
   "hero_primary_cta_click",
@@ -56,6 +53,7 @@ export interface EventInput {
  * Never throws into the UI — analytics must not break the page.
  */
 export async function track(input: EventInput): Promise<void> {
+  if (funnelEnabled() || !isLaunchPath("/api/events")) return;
   try {
     await fetch("/api/events", {
       method: "POST",

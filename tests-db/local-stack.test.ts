@@ -1486,3 +1486,42 @@ describe("prepaid gift memberships", () => {
     expect((await redeem((await adultFor(await signIn(newEmail())))!.id)).error).toBeTruthy();
   });
 });
+
+describe("F8 daily funnel counts", () => {
+  it("persists just the UK day, fixed metric and count and restricts functions to service calls", async () => {
+    const columns = await stack.sql(`select column_name from information_schema.columns
+      where table_schema = 'public' and table_name = 'kw_funnel_daily' order by ordinal_position`);
+    expect(columns.rows.map(row => row.column_name)).toEqual(["day", "metric", "total"]);
+    for (const fn of ["kw_funnel_increment(text)", "kw_funnel_counts()", "kw_funnel_prune()"]) {
+      const permissions = await stack.sql(`select has_function_privilege('anon',$1,'execute') as anon,
+        has_function_privilege('authenticated',$1,'execute') as member,
+        has_function_privilege('service_role',$1,'execute') as service`, [fn]);
+      expect(permissions.rows).toEqual([{ anon: false, member: false, service: true }]);
+    }
+    const privateTable = await stack.sql(`select relrowsecurity,
+      has_table_privilege('anon',oid,'select,insert,update,delete') as anon,
+      has_table_privilege('authenticated',oid,'select,insert,update,delete') as member
+      from pg_class where oid = 'public.kw_funnel_daily'::regclass`);
+    expect(privateTable.rows).toEqual([{ relrowsecurity: true, anon: false, member: false }]);
+    expect((await db.rpc("kw_funnel_increment", { metric: "adult@example.test" })).error).toBeTruthy();
+    for (const metric of ["card_printed", "card_printed", "opt_in_confirmed"]) {
+      expect((await db.rpc("kw_funnel_increment", { metric })).error).toBeNull();
+    }
+    const day = (await stack.sql("select (now() at time zone 'Europe/London')::date::text as today")).rows[0].today;
+    expect((await db.rpc("kw_funnel_counts")).data).toEqual([
+      { day, metric: "card_printed", total: 2 }, { day, metric: "opt_in_confirmed", total: 1 },
+    ]);
+  });
+
+  it("hides expired days before maintenance and deletes them even without another increment", async () => {
+    await stack.sql(`insert into kw_funnel_daily (day, metric, total)
+      select (now() at time zone 'Europe/London')::date - age_days, 'view_start', age_days
+      from (values (89), (90), (91)) as dates(age_days)`);
+    const { data } = await db.rpc("kw_funnel_counts");
+    expect(data.filter((row: { metric: string }) => row.metric === "view_start"))
+      .toEqual([{ day: expect.any(String), metric: "view_start", total: 89 }]);
+    expect((await db.rpc("kw_funnel_prune")).error).toBeNull();
+    expect((await stack.sql("select total::int from kw_funnel_daily where metric='view_start'")).rows)
+      .toEqual([{ total: 89 }]);
+  });
+});
