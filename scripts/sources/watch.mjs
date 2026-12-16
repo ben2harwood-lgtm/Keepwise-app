@@ -13,8 +13,8 @@
  *   node scripts/sources/watch.mjs --dry        check and report only, write nothing
  *   node scripts/sources/watch.mjs --clear URL  a person rechecked the pages that rely on URL: clear its recheck
  *
- * State changes only when a source is first recorded, changes materially or is cleared, so a quiet week writes
- * nothing. Runs on a schedule in CI (network needed). Fingerprint: 64-bit SimHash of word 4-shingles, so small edits to
+ * Even a quiet run updates the dated coverage summary in state.json. Runs on a schedule in CI (network needed).
+ * Fingerprint: 64-bit SimHash of word 4-shingles, so small edits to
  * dates, cookie banners or counters move only a few bits; MATERIAL_BITS or more is a material change.
  */
 import { createHash } from "node:crypto";
@@ -208,8 +208,11 @@ export async function runWatch({ root = ROOT, fetchPage, today = new Date().toIS
   for (const [url, pages] of entries) {
     const before = state.sources[url];
     const page = pagesFetched.get(url);
+    // New guides can start using a source while its original recheck is still open.
+    const existing = open.get(url);
+    if (existing) existing.pages = [...new Set([...existing.pages, ...pages])].sort();
     report.checked++;
-    if (!page || page.status < 200 || page.status >= 300 || !page.html) {
+    if (!(page?.status >= 200 && page.status < 300) || !page.html?.trim()) {
       report.unreachable.push({ url, status: page?.status ?? 0, pages });
       if (before) next.sources[url] = before;
       continue;
@@ -242,7 +245,20 @@ export async function runWatch({ root = ROOT, fetchPage, today = new Date().toIS
       next.sources[url] = base;
     }
   }
-  return { state: next, rechecks: { rechecks: [...open.values()].sort((a, b) => a.url.localeCompare(b.url)) }, report };
+  // A first fetch gives us a baseline, but no comparison. A partial run cannot advance full coverage.
+  const lastRun = {
+    on: today,
+    total: sources.size,
+    firstRecorded: report.baseline.length,
+    compared: report.unchanged + report.changed.length,
+    failures: report.unreachable,
+    lastSuccessOn: sources.size > 0 && !report.unreachable.length ? today : state.lastRun?.lastSuccessOn ?? null,
+  };
+  return {
+    state: { ...next, lastRun },
+    rechecks: { rechecks: [...open.values()].sort((a, b) => a.url.localeCompare(b.url)) },
+    report: { ...report, lastRun },
+  };
 }
 
 /** A person rechecked the pages relying on `url`: accept the page as it is now and close the recheck. */
@@ -260,16 +276,24 @@ export function clearRecheck({ state, rechecks }, url, today) {
 }
 
 export function formatReport(report, rechecks) {
-  const lines = [`Source watcher: ${report.checked} sources checked, ${report.unchanged} unchanged, ${report.baseline.length} recorded for the first time.`];
+  const { on, total, compared, firstRecorded, failures, lastSuccessOn } = report.lastRun;
+  const lines = [
+    `Source watcher ${on}: ${total - failures.length} of ${total} fetched, ${failures.length} failed, ${firstRecorded} recorded for the first time.`,
+    `${compared} compared with a baseline, ${report.unchanged} unchanged, ${report.changed.length} changed. Last full fetch: ${lastSuccessOn ?? "none recorded"}.`,
+    `Open rechecks: ${rechecks.rechecks.length}.`,
+  ];
   if (report.changed.length) {
     lines.push("", "Changed materially (recheck raised):");
     for (const c of report.changed) lines.push(`- ${c.url} (${c.bits} bits${c.figuresChanged ? ", figures changed" : ""}${c.documentsChanged ? ", linked documents changed" : ""}) → ${c.pages.join(", ")}`);
   }
   if (report.unreachable.length) {
     lines.push("", "Could not fetch (no recheck raised; try by hand if it persists):");
-    for (const u of report.unreachable) lines.push(`- ${u.url} (HTTP ${u.status || "error"})`);
+    for (const u of report.unreachable) lines.push(`- ${u.url} (HTTP ${u.status || "error"}) → ${u.pages.join(", ")}`);
   }
-  lines.push("", `Open rechecks: ${rechecks.rechecks.length}.`);
+  const changed = new Set(report.changed.map((c) => c.url));
+  const carried = rechecks.rechecks.filter((r) => !changed.has(r.url));
+  if (carried.length) lines.push("", "Earlier rechecks awaiting review:");
+  for (const r of carried) lines.push(`- Still open since ${r.raisedOn}: ${r.url} → ${r.pages.join(", ")}`);
   const text = lines.join("\n");
   return text.length > 60_000 ? `${text.slice(0, 60_000)}\n… (cut; run the watcher for the full list)` : text;
 }
@@ -338,6 +362,7 @@ async function realFetch(url) {
     }
     const type = (res.headers.get("content-type") ?? "").toLowerCase();
     const bytes = await readCapped(res);
+    if (!bytes.length) return { status: res.status, html: "" };
     // PDFs and other binaries: fingerprint the bytes' hash words so any change is material.
     const html = type.includes("html") || type.includes("text") ? bytes.toString("utf8")
       : createHash("sha256").update(bytes).digest("hex").replace(/(.{4})/g, "w$1 ");

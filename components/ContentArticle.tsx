@@ -27,13 +27,14 @@ export function ContentArticle({
           <h1 className="page-title">{doc.title}</h1>
           {doc.summary && <p className="page-lede">{doc.summary}</p>}
           <div className="trust-rail">
+            {doc.type === "platform" && doc.body.trim() && <span className="chip">Full guide</span>}
             {doc.updatedAt && (
               <span className="chip chip-green">Updated {doc.updatedAt}</span>
             )}
             {doc.group && <span className="chip chip-quiet">{doc.group}</span>}
             {doc.ageBands.map((b) => (
               <span key={b} className="chip">
-                Age {b}
+                {doc.type === "platform" ? "Reader ages" : "Age"} {b}
               </span>
             ))}
           </div>

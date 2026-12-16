@@ -2,13 +2,12 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, ultimate]
   pull_request:
 
 # Guardrails are hard build constraints (spec §2 / §10.3). CI is green only when
-# the content lint, the no-child-PII / structural guardrail tests, typecheck, and
-# the production build all pass. No secrets are required: the app builds and the
-# suite runs with the DB/analytics/Stripe layers un-configured (they no-op).
+# content lint, guardrails, typecheck, unit and database tests, and the build pass.
+# Database tests start embedded PostgreSQL and a local stand-in. No secrets needed.
 jobs:
   build-and-guardrails:
     runs-on: ubuntu-latest
@@ -35,7 +34,54 @@ jobs:
         run: npm run typecheck
 
       - name: Guardrail + unit tests
-        run: npm test
+        run: |
+          npm test -- --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/unit.json"
+          node scripts/gate/critical.mjs unit "$RUNNER_TEMP/unit.json"
 
       - name: Production build
         run: npm run build
+
+      - name: Database checks against the local stand-in
+        timeout-minutes: 20
+        run: |
+          npm run test:db -- --no-cache --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/db.json"
+          node scripts/gate/critical.mjs db "$RUNNER_TEMP/db.json"
+          node scripts/gate/check-db-results.mjs "$RUNNER_TEMP/db.json"
+
+  exact-release:
+    name: Exact ${{ matrix.release }} build and browser checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        release: [r0, r1]
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      KEEPWISE_RELEASE: ${{ matrix.release }}
+      BILLING_MODE: "off"
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Walk this build with charging closed
+        run: |
+          if [ "$KEEPWISE_RELEASE" = r1 ]; then
+            node scripts/gate/member.mjs up &
+            for i in $(seq 1 120); do [ -s gate-out/member/member.json ] && break; sleep 1; done
+            set -a
+            source gate-out/member/member.env
+            set +a
+            export APP_URL=https://localhost:3101
+          fi
+          npx next start -H 127.0.0.1 -p 3101 &
+          curl --fail --retry 30 --retry-connrefused --retry-delay 1 -sS http://localhost:3101/ >/dev/null
+          if [ "$KEEPWISE_RELEASE" = r1 ]; then node scripts/gate/member.mjs pay; fi
+          npx vitest run --config scripts/gate/vitest.release.ts --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/release.json"
+          node scripts/gate/critical.mjs release "$RUNNER_TEMP/release.json"

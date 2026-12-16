@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import {
   COURSE_PROGRESS_KEY,
@@ -10,8 +11,25 @@ import {
   readCourseProgress,
   type CourseProgress,
 } from "../../lib/course/progress";
+import { TOGETHER, ALONGSIDE, HARD_CASES } from "./types";
 import { Certificate } from "./Certificate";
 import styles from "./CoursePath.module.css";
+
+const ageRoutes = [TOGETHER, ALONGSIDE, HARD_CASES];
+
+const situations = [
+  { label: "A “Hi Mum” text", session: "the-voice-and-the-ask", guide: "hi-mum-texts", guideTitle: "“Hi Mum” texts" },
+  { label: "Someone asked for a WhatsApp code", session: "the-code-on-your-phone", guide: "whatsapp-settings", guideTitle: "WhatsApp settings" },
+  { label: "A chatbot asked about me", session: "what-never-goes-in", guide: "ai-chatbots", guideTitle: "AI chatbots" },
+  { label: "AI and homework", session: "ai-and-schoolwork", guide: "ai-and-schoolwork", guideTitle: "AI and schoolwork" },
+];
+
+function suggestedSession(progress: CourseProgress | null, situation?: (typeof situations)[number]) {
+  const playable = COURSE_SESSIONS.filter((session) => session.href);
+  return playable.find((session) => session.id === situation?.session)
+    ?? playable.find((session) => !progress?.done[session.id])
+    ?? playable[0];
+}
 
 /**
  * The progress path: which sessions are finished on this device. Shows completion only, never a score.
@@ -19,6 +37,8 @@ import styles from "./CoursePath.module.css";
  */
 export function CoursePath() {
   const [progress, setProgress] = useState<CourseProgress | null>(null);
+  const [situationId, setSituationId] = useState("");
+  const [ageRoute, setAgeRoute] = useState("");
   const [message, setMessage] = useState("");
 
   useEffect(() => {
@@ -40,11 +60,71 @@ export function CoursePath() {
     }
   }
 
+  const situation = situations.find((item) => item.session === situationId);
+  const suggested = suggestedSession(progress, situation);
+  // Fragments stay in the browser. Neither choice goes in the progress record.
+  const route = ageRoutes.find((item) => item.id === ageRoute);
+  const fragment = route ? `#route-${route.id}` : "";
   const finished = progress ? Object.keys(progress.done).length : 0;
   const day = progress ? completionDay(progress) : null;
 
   return (
     <>
+      <section className={`kw-glass no-print ${styles.panel}`} aria-labelledby="start-title">
+        <nav className={styles.invitations} aria-label="Ways to start">
+          <a href="#suggestion">Play a round together</a>
+          <a href="#prediction">Parents, make a prediction</a>
+          <a href="#rehearsal">Rehearse a reply</a>
+        </nav>
+        <h2 id="start-title" className={styles.title}>
+          <label htmlFor="situation">What happened?</label>
+        </h2>
+        <select id="situation" className={styles.input} value={situationId} onChange={(event) => setSituationId(event.target.value)}>
+          <option value="">Just practising</option>
+          {situations.map((item) => <option key={item.session} value={item.session}>{item.label}</option>)}
+        </select>
+        <p className={styles.hint}>
+          You don’t need to share details. If you need help now, <a href="/emergency">find help first</a>.
+        </p>
+        <label className={styles.label} htmlFor="age-route">Age route for the youngest player</label>
+        <select id="age-route" className={styles.input} value={ageRoute} onChange={(event) => setAgeRoute(event.target.value)}>
+          <option value="">Choose later</option>
+          {ageRoutes.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.ages}</option>)}
+        </select>
+        <p className={styles.hint}>
+          Play with an adult. Switching routes during a session takes you back to step 1 of that session.
+          You lose the answers from this round. Finished sessions stay ticked.
+        </p>
+        <div aria-live="polite" aria-atomic="true">
+          {situation && (
+            <p className={styles.summary}>
+              <a href={`/guides/${situation.guide}`}>Read the guide to {situation.guideTitle}</a>
+            </p>
+          )}
+          {suggested?.href && (
+            <>
+              <h3 id="suggestion" tabIndex={-1} className={styles.label}>Suggested practice round{route && ` · ${route.name}`}</h3>
+              <a className={`button button-primary ${styles.suggestion}`} href={suggested.href + fragment}>
+                {progress?.done[suggested.id] ? "Play again" : "Play"} · {suggested.title}
+              </a>
+            </>
+          )}
+        </div>
+      </section>
+      <section className={`kw-glass no-print ${styles.panel}`} aria-labelledby="parent-title">
+        <h2 id="parent-title" className={styles.title}>For parents and carers</h2>
+        <h3 id="prediction" tabIndex={-1} className={styles.label}>Before the first choice</h3>
+        <p className={styles.summary}>
+          What do you think your child will choose in this round? Keep your guess to yourself.
+          Let them decide first, then ask what made them choose.
+        </p>
+        <h3 id="rehearsal" tabIndex={-1} className={styles.label}>Swap roles after the round</h3>
+        <p className={styles.summary}>
+          Ask your child to read you one of the made-up messages. Say what you would do out loud.
+          Let them ask you why, then try it the other way round.
+        </p>
+        <a href="#suggestion">Back to your suggested round</a>
+      </section>
       <section className={`kw-glass no-print ${styles.panel}`} aria-labelledby="path-title">
         <h2 id="path-title" className={styles.title}>
           Your path
@@ -68,11 +148,11 @@ export function CoursePath() {
                     {session.title}
                   </span>
                   <span className={styles.status}>
-                    {done ? `Finished ${dayLabel(done)}` : session.number === 1 ? "Free sample" : session.href ? "Ready to play" : "Planned for February"}
+                    {done ? `Finished ${dayLabel(done)}` : session.href ? "Not marked finished" : "Unavailable"}
                   </span>
                 </span>
                 {session.href && (
-                  <a className={styles.play} href={session.href}>
+                  <a className={styles.play} href={session.href + fragment}>
                     {done ? "Play again" : "Play"}
                     <span className={styles.srOnly}> {session.title}</span>
                   </a>
@@ -90,7 +170,7 @@ export function CoursePath() {
           </p>
         )}
         <p className={styles.forget}>
-          Rather not keep anything on a device? <a href="/course/record">Print a paper record</a> and tick sessions off by hand.
+          Rather not keep anything on a device? <Link href="/course/record" prefetch={false}>Print a paper record</Link> and tick sessions off by hand.
         </p>
         <p className={styles.forget} role="status">
           {message}

@@ -5,7 +5,7 @@
  * and no payment provider is contacted.
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { execFile } from "node:child_process";
 import { createServer, type AddressInfo } from "node:net";
 import path from "node:path";
@@ -21,12 +21,14 @@ vi.mock("next/headers", () => ({
 vi.mock("next/cache", () => ({ unstable_noStore: () => {} }));
 // KW-A9: the checkout route now refuses without seller details. Made-up details, set before the app loads.
 vi.hoisted(() => Object.assign(process.env, { NEXT_PUBLIC_LEGAL_NAME: "Made-up Seller Ltd",
+  NEXT_PUBLIC_COMPANY_NUMBER: "TEST0002", NEXT_PUBLIC_REGISTERED_OFFICE: "2 Made-up Street, Nowhere",
   NEXT_PUBLIC_LEGAL_ADDRESS: "1 Made-up Street, Nowhere", NEXT_PUBLIC_SUPPORT_EMAIL: "help@example.test" }));
 
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { KEYS, SQL_FILES } from "../scripts/local-stack/config.mjs";
 import { eventDigest, madeUpEvent, madeUpSessionId, MADE_UP_PRICE_ID } from "../scripts/local-stack/made-up-event.mjs";
 import { plans } from "../lib/pricing";
+import { cancelDeadlines } from "../lib/billing/subscription";
 import { getDb } from "../lib/db";
 import { hasLibraryAccess, type AccessUser } from "../lib/access";
 import { ensureAdultIdentity, getAdultSession, identityStore } from "../lib/auth/session";
@@ -34,6 +36,7 @@ import { EMAIL_COOKIE, FLOW_COOKIE, SESSION_COOKIE } from "../lib/auth/policy";
 import { checkoutConfig, databaseCheckoutIo, prepareCheckout, startNowWording, type CheckoutIo } from "../lib/checkout";
 import { eventHash, parseBillingEvent, persistBillingEvent, nativeTerminalUnpaid, type BillingEvent } from "../lib/billing/fulfilment";
 import { STRIPE_API_VERSION } from "../lib/billing/stripe-api-version.mjs";
+import { firstRenewal } from "../lib/billing/subscription";
 import { eraseAccount, finishErasure, receiptHash } from "../lib/account-erasure";
 import { confirmBilling, type ConfirmationContext } from "../lib/billing/confirmation";
 import { FakeConfirmationSender } from "../tests/helpers/fake-confirmation-sender";
@@ -607,7 +610,8 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
       if (route === "/v1/subscriptions/sub_first") return Response.json({
         id: "sub_first", object: "subscription", livemode: false, currency: "gbp", latest_invoice: invoice.id,
         status: init?.method === "DELETE" ? "canceled" : "active",
-        items: { object: "list", has_more: false, data: [{ price: { id: "price_newfixture" }, quantity: 1 }] } });
+        items: { object: "list", has_more: false, data: [{ price: { id: "price_newfixture" }, quantity: 1,
+          current_period_end: firstRenewal(new Date(now * 1000)).getTime() / 1000 }] } });
       if (route === "/v1/invoices/in_first") return Response.json(invoice);
       if (route === "/v1/invoices") return Response.json({ object: "list", has_more: false, data: [invoice] });
       if (route === "/v1/invoice_payments") return Response.json(invoice.payments);
@@ -1228,4 +1232,176 @@ it("synthetic purchase-expiry-renewal journey through the existing checkout and 
     expect((await adultFor(session!))!.accessEndsAt).toBe(journey.renewed!.endsAt);
     expect(hasLibraryAccess(await adultFor(session!))).toBe(true);
   } finally { vi.unstubAllEnvs(); }
+});
+
+describe("prepaid gift memberships", () => {
+  const hash = (code: string) => createHash("sha256").update(code).digest("hex");
+  async function paidGift(daysAgo = 0) {
+    const buyerSession = await signIn(newEmail());
+    const buyer = (await adultFor(buyerSession))!;
+    const io = databaseCheckoutIo(db, buyer, async () => { throw new Error("no provider"); }, "price_gift", undefined, hash("gift"));
+    const row = await io.createIntent(buyer.id, "gift");
+    const intent = row.id;
+    await io.bindSession(intent, madeUpSessionId(intent));
+    const paid = new Date(Date.now() - daysAgo * 86_400_000);
+    await stack.sql("update billing_intents set created_at=$2::timestamptz - interval '1 minute' where id=$1", [intent, paid]);
+    await io.noteStartNow(intent, startNowWording(paid).version);
+    await stack.sql("update kws_start_requests set requested_at=$2::timestamptz - interval '1 second' where intent_id=$1", [intent, paid]);
+    const terms = { id: intent, tier: row.tier, amount_pence: row.amountPence, currency: row.currency, created_at: paid.toISOString() };
+    await applyEvent(madeUpEvent("paid", terms));
+    const details = { buyer: buyer.id, intent, mode: "test" };
+    const digest = hash(intent);
+    const issue = (replacing = false) => db.rpc("kws_issue_gift", { ...details, digest, replacing });
+    const { promised } = cancelDeadlines({ paidAt: paid, cancelInfoAt: paid });
+    const gifts = await db.rpc("kws_gifts_for", { buyer: buyer.id, mode: "test" });
+    expect(gifts.error).toBeNull();
+    expect(new Date(gifts.data[0].refund_until)).toEqual(promised);
+    const locked = Date.now() < promised.getTime();
+    expect(gifts.data[0].refundable).toBe(locked);
+    if (!locked) expect((await issue()).error).toBeNull();
+    const redeem = (adult: string) => db.rpc("kws_redeem_gift", { adult, mode: "test", digest, wording: startNowWording().version });
+    return { buyerSession, details, digest, issue, redeem, terms };
+  }
+
+  it("locks first issue, replacement and even a known code until the refund deadline", async () => {
+    const { details, digest, issue, redeem } = await paidGift();
+    expect((await issue()).error).toBeTruthy();
+    // Simulate an existing code. Redemption must enforce the same lock independently.
+    await stack.sql("update kws_gifts set code_hash=$2 where intent_id=$1", [details.intent, digest]);
+    expect((await issue(true)).error).toBeTruthy();
+    expect((await redeem(details.buyer)).error).toBeTruthy();
+    await stack.sql("update kws_gifts set refund_until=now(), code_hash=null where intent_id=$1", [details.intent]);
+    expect((await db.rpc("kws_refund_gift", details)).error).toBeTruthy();
+    expect((await issue()).error).toBeNull();
+    expect((await redeem(details.buyer)).error).toBeNull();
+  });
+
+  it("grants only the recipient 365 days from redemption, once, without any subscription", async () => {
+    const { buyerSession, details, redeem, terms } = await paidGift(30);
+    expect(hasLibraryAccess(await adultFor(buyerSession))).toBe(false);
+    expect(await billingRows(details.buyer)).toMatchObject({ purchases: null, subscriptions: null });
+    const recipient = await signIn(newEmail());
+    const adult = (await adultFor(recipient))!;
+    const before = Date.now();
+    expect((await redeem(adult.id)).error).toBeNull();
+    const member = (await adultFor(recipient))!;
+    expect(hasLibraryAccess(member)).toBe(true);
+    expect(member.viaGift).toBe(true);
+    expect(Date.parse(member.accessStartsAt!)).toBeGreaterThanOrEqual(before);
+    expect(Date.parse(member.accessEndsAt!) - Date.parse(member.accessStartsAt!)).toBe(365 * 86_400_000);
+    expect((await redeem(adult.id)).error).toBeTruthy();
+    await applyEvent(madeUpEvent("paid", terms));
+    expect((await redeem(details.buyer)).error).toBeTruthy();
+    expect((await db.rpc("kws_refund_gift", details)).error).toBeTruthy();
+    expect((await stack.sql("select * from billing_subscriptions where intent_id=$1", [details.intent])).rows).toEqual([]);
+    await stack.sql("update kws_gifts set redeemed_at=now()-interval '360 days' where intent_id=$1", [details.intent]);
+    const nearExpiry = (await adultFor(recipient))!;
+    expect(nearExpiry).toMatchObject({ viaGift: true, hasPaidPurchase: false, isCurrent: true });
+    expect(await startPurchase(nearExpiry)).toMatchObject({ tier: "system" });
+    await stack.sql("update kws_gifts set redeemed_at=now()-interval '366 days' where intent_id=$1", [details.intent]);
+    expect(hasLibraryAccess(await adultFor(recipient))).toBe(false);
+  });
+
+  it("reserves an unused gift for its buyer's refund before the provider call and never reopens it", async () => {
+    const { details, redeem, terms, digest } = await paidGift();
+    const other = (await adultFor(await signIn(newEmail())))!;
+    expect((await db.rpc("kws_refund_gift", { ...details, buyer: other.id })).error).toBeTruthy();
+    const refund = await db.rpc("kws_refund_gift", details);
+    expect(refund.error).toBeNull();
+    expect(refund.data).toEqual({ payment: madeUpEvent("paid", terms).paymentId, amount: terms.amount_pence });
+    expect((await redeem(other.id)).error).toBeTruthy();
+    await stack.sql("update kws_gifts set refund_until=now() where intent_id=$1", [details.intent]);
+    expect((await db.rpc("kws_issue_gift", { ...details, digest, replacing: false })).error).toBeTruthy();
+    expect((await db.rpc("kws_refund_gift", details)).data).toEqual(refund.data);
+    await applyEvent(madeUpEvent("refunded", terms));
+    await applyEvent(madeUpEvent("paid", terms));
+    expect((await db.rpc("kws_issue_gift", { ...details, digest, replacing: false })).error).toBeTruthy();
+    expect((await db.rpc("kws_issue_gift", { ...details, digest, replacing: true })).error).toBeTruthy();
+    expect((await redeem(other.id)).error).toBeTruthy();
+    expect((await db.rpc("kws_gifts_for", { buyer: details.buyer, mode: "test" })).data)
+      .toEqual([expect.objectContaining({ refunded: true, issued: false, pending: false, refundable: false })]);
+  });
+
+  it("cancels a locked gift on a direct provider refund even without a prior request", async () => {
+    const { details, issue, terms } = await paidGift();
+    await applyEvent(madeUpEvent("refunded", terms));
+    await stack.sql("update kws_gifts set refund_until=now() where intent_id=$1", [details.intent]);
+    await applyEvent(madeUpEvent("paid", terms));
+    expect((await issue()).error).toBeTruthy();
+    expect((await db.rpc("kws_gifts_for", { buyer: details.buyer, mode: "test" })).data)
+      .toEqual([expect.objectContaining({ refunded: true, issued: false, refundable: false })]);
+  });
+
+  it("refuses refunds after redemption and preserves the full year on a later provider refund", async () => {
+    const used = await paidGift(30);
+    const session = await signIn(newEmail());
+    const other = (await adultFor(session))!;
+    expect((await used.redeem(other.id)).error).toBeNull();
+    // Even if a deadline is extended after redemption, the spent code stays spent.
+    await stack.sql("update kws_gifts set refund_until=now()+interval '1 day' where intent_id=$1", [used.details.intent]);
+    expect((await db.rpc("kws_refund_gift", used.details)).error).toBeTruthy();
+    await stack.sql("update kws_gifts set refund_until=now() where intent_id=$1", [used.details.intent]);
+    const ends = (await adultFor(session))!.accessEndsAt;
+    await applyEvent({ ...madeUpEvent("refunded", used.terms), occurredAt: new Date().toISOString() });
+    expect((await stack.sql("select refunded from billing_intents where id=$1", [used.details.intent])).rows[0].refunded).toBe(true);
+    const member = await adultFor(session);
+    expect(hasLibraryAccess(member)).toBe(true);
+    expect(member!.accessEndsAt).toBe(ends);
+    expect((await used.redeem(used.details.buyer)).error).toBeTruthy();
+    const late = await paidGift(25);
+    expect((await db.rpc("kws_refund_gift", late.details)).error).toBeTruthy();
+    expect((await late.redeem(late.details.buyer)).error).toBeNull();
+  });
+
+  it("allows exactly one winner when a refund races redemption on separate connections", async () => {
+    const { details, digest } = await paidGift();
+    await stack.sql("update kws_gifts set code_hash=$2 where intent_id=$1", [details.intent, digest]);
+    const recipient = (await adultFor(await signIn(newEmail())))!;
+    const other = await stack.connect();
+    try {
+      const results = await Promise.allSettled([
+        stack.sql("select kws_refund_gift($1,$2,'test')", [details.buyer, details.intent]),
+        other.query("select kws_redeem_gift($1,'test',$2,$3)", [recipient.id, digest, startNowWording().version]),
+      ]);
+      expect(results.filter(r => r.status === "fulfilled")).toHaveLength(1);
+      expect(results[0].status).toBe("fulfilled");
+      const [row] = (await stack.sql("select redeemed_at,refund_requested_at,code_hash from kws_gifts where intent_id=$1",
+        [details.intent])).rows;
+      expect(row.code_hash).toBeNull();
+      expect(Boolean(row.redeemed_at)).toBe(results[1].status === "fulfilled");
+      expect(Boolean(row.refund_requested_at)).toBe(results[0].status === "fulfilled");
+    } finally { await other.end(); }
+  });
+
+  it("replaces only unused codes, rejects stale wording, and refuses subscription binding", async () => {
+    const { details, redeem } = await paidGift(30);
+    const replacement = hash("new" + details.intent);
+    const issue = { ...details, digest: replacement };
+    expect((await db.rpc("kws_issue_gift", { ...issue, replacing: false })).error).toBeTruthy();
+    expect((await db.rpc("kws_issue_gift", { ...issue, replacing: true })).error).toBeNull();
+    expect((await redeem(details.buyer)).error).toBeTruthy();
+    const claim = { adult: details.buyer, mode: "test", digest: replacement };
+    expect((await db.rpc("kws_redeem_gift", { ...claim, wording: "2020-01-01" })).error).toBeTruthy();
+    expect((await db.rpc("kws_redeem_gift", { ...claim, wording: startNowWording().version })).error).toBeNull();
+    await expect(stack.sql("select kws_bind_subscription($1,'sub_gift','family-year',now(),now()+interval '1 year',now())",
+      [details.intent])).rejects.toThrow(/intent_unbindable/);
+  });
+
+  it("detaches both identities on erasure and keeps spent codes spent", async () => {
+    const { details, redeem } = await paidGift(30);
+    const recipient = await signIn(newEmail());
+    const adult = (await adultFor(recipient))!;
+    const erase = async (id: string) => {
+      const subject = (await stack.sql("select auth_subject from users where id=$1", [id])).rows[0].auth_subject;
+      await eraseAccount(db, id, subject, id);
+    };
+    expect((await redeem(adult.id)).error).toBeNull();
+    await erase(details.buyer);
+    expect(hasLibraryAccess(await adultFor(recipient))).toBe(true);
+    await erase(adult.id);
+    expect((await stack.sql(`select i.user_id,i.auth_subject,g.recipient_id,g.code_hash,g.redeemed_at
+      from kws_gifts g join billing_intents i on i.id=g.intent_id where i.id=$1`, [details.intent])).rows)
+      .toEqual([{ user_id: null, auth_subject: null, recipient_id: null, code_hash: null, redeemed_at: expect.anything() }]);
+    expect((await redeem((await adultFor(await signIn(newEmail())))!.id)).error).toBeTruthy();
+  });
 });

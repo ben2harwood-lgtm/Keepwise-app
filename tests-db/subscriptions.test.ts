@@ -83,16 +83,23 @@ describe("kws_subscriptions", () => {
     expect(await create(other)).toEqual([intent]);
     await rows("select kw005_bind_session($1,$2)", [intent.id, id("cs_test")]);
     const provider = id("sub");
-    const bindPlan = (selected: string) => rows("select * from kws_bind_subscription($1,$2,$3,'2025-01-31',$4,now())",
+    const activation = { id: id("evt"), kind: "subscription_state", subscription: provider, status: "active",
+      occurredAt: "2025-01-31T00:00:01Z", periodEnd: end, cancelAtPeriodEnd: false, endedAt: null };
+    await expect(apply(activation)).rejects.toThrow(/no rows/);
+    const bindPlan = (selected: string) => rows(`select * from kws_bind_subscription($1,$2,$3,'2025-01-31',$4,
+      '2025-01-31T00:00:02Z','2025-01-31','active')`,
       [intent.id, provider, selected, end]);
     await expect(bindPlan(other)).rejects.toThrow(/foreign key/);
     expect(await bindPlan(plan)).toMatchObject([{ plan, entitlement_tier: tier }]);
+    await apply(activation);
+    await apply(activation);
+    const [sub] = await rows("select id,user_id,status,status_at from billing_subscriptions where intent_id=$1", [intent.id]);
+    expect(sub).toMatchObject({ status: "active", status_at: new Date("2025-01-31T00:00:02Z") });
     const paid = { id: id("evt"), kind: "invoice_paid", subscription: provider, invoice: id("in"), paymentId: id("pi"),
       currency: "GBP", renewal: false, paidAt: "2025-01-31", periodEnd: end, occurredAt: "2025-02-01" };
     await expect(apply({ ...paid, amountPence: amount - 1 })).rejects.toThrow(/payment_conflict/);
     await expect(apply({ ...paid, amountPence: amount, periodEnd: "2025-04-15" })).rejects.toThrow(/billing_intents_paid_period/);
     await apply({ ...paid, amountPence: amount });
-    await rows("update billing_subscriptions set status='active' where intent_id=$1", [intent.id]);
     expect(await rows(`select kind, plan, last_paid_pence, anchor_at from
       kwn_due_renewals($1::timestamptz - interval '5 days',30,7,175) where subscription_id =
       (select id from billing_subscriptions where intent_id=$2)`, [end, intent.id])).toEqual([{
@@ -100,6 +107,48 @@ describe("kws_subscriptions", () => {
       anchor_at: new Date(plan === "family-month" ? paid.paidAt : end),
     }]);
     expect(await rows("select period_end from billing_intents where id=$1", [intent.id])).toEqual([{ period_end: new Date(end) }]);
+    expect(await rows("select * from kwn_request_cancellation($1,$2,'cancel','account',now(),null,null,true)",
+      [sub.user_id, sub.id])).toHaveLength(1);
+  });
+
+  it("keeps newer verified state when an older trialing checkout is replayed", async () => {
+    const { intent } = await adultWithIntent();
+    const subscription = id("sub");
+    const checkout = (status: string) => rows(`select * from kws_bind_subscription($1,$2,'family-year',
+      '2025-01-01','2026-01-01','2025-01-01T00:00:02Z','2025-01-01',$3)`, [intent, subscription, status]);
+    await expect(checkout("paused")).rejects.toThrow(/invalid_status/);
+    expect(await checkout("trialing")).toMatchObject([{ status: "trialing" }]);
+    const occurredAt = "2025-01-01T00:00:03Z";
+    await apply({ id: id("evt"), kind: "subscription_state", subscription, status: "incomplete",
+      occurredAt, periodEnd: "2026-01-01", cancelAtPeriodEnd: true, endedAt: null });
+    expect(await checkout("trialing")).toMatchObject([{ status: "incomplete", status_at: new Date(occurredAt), cancel_at_period_end: true }]);
+  });
+
+  it.each([
+    ["2027-08-30T23:30:00Z", "2027-09-30T23:30:00Z"],
+    ["2025-08-30T23:30:00Z", "2025-09-30T23:30:00Z"],
+    ["2025-03-15T23:30:00Z", "2025-04-15T23:30:00Z"],
+  ])("keeps the provider's monthly period starting at %s through payment and access", async (start, periodEnd) => {
+    const subject = randomUUID();
+    const subscription = id("sub");
+    await rows("insert into users(email, auth_subject) values ($1,$2)", [`month-${subject}@example.test`, subject]);
+    const [intent] = await rows<{ id: string; user_id: string }>(
+      "select * from kws_create_intent($1,'family-month','price_fixture',1100,null)", [subject]);
+    await rows("select kw005_bind_session($1,$2)", [intent.id, id("cs_test")]);
+    await rows("select kws_bind_subscription($1,$2,'family-month',$3,$4,now())", [intent.id, subscription, start, periodEnd]);
+
+    // The RPC uses the bound start for the period and rejects future events. Also exercise the same capture in 2025.
+    const paidAt = new Date(Math.min(Date.parse(start), Date.now())).toISOString();
+    const paid = { id: id("evt"), kind: "invoice_paid", subscription, invoice: id("in"), paymentId: id("pi"),
+      amountPence: 1100, currency: "GBP", renewal: false, paidAt, occurredAt: paidAt, periodEnd };
+    for (const days of [1, 365]) {
+      const invalidEnd = new Date(Date.parse(start) + days * 86_400_000).toISOString();
+      await expect(apply({ ...paid, periodEnd: invalidEnd })).rejects.toThrow(/billing_intents_paid_period/);
+    }
+    await apply(paid);
+    expect(await rows("select period_start, period_end from billing_intents where id=$1", [intent.id]))
+      .toEqual([{ period_start: new Date(start), period_end: new Date(periodEnd) }]);
+    expect(await window(intent.user_id)).toEqual([{ access_starts: new Date(start), access_ends: new Date(periodEnd) }]);
   });
 
   it("binds once per intent and per subscription, idempotently", async () => {
@@ -426,6 +475,9 @@ describe("kws_subscriptions", () => {
       expect(fn.ok).toBe(false);
       const [create] = await rows<{ ok: boolean }>("select has_function_privilege($1, 'kws_create_intent(uuid,text,text,integer,text)', 'execute') as ok", [role]);
       expect(create.ok).toBe(false);
+      const [binding] = await rows<{ ok: boolean }>(`select has_function_privilege($1,
+        'kws_bind_subscription(uuid,text,text,timestamptz,timestamptz,timestamptz,timestamptz,text)', 'execute') as ok`, [role]);
+      expect(binding.ok).toBe(false);
       const [upgrade] = await rows<{ ok: boolean }>("select has_function_privilege($1, 'kws_prepare_upgrade(uuid,text,date,integer,text,text)', 'execute') as ok", [role]);
       expect(upgrade.ok).toBe(false);
     }

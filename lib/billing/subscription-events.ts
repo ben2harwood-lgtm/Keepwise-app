@@ -15,9 +15,8 @@ import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { expectedPence, isPlan, plans, type Plan } from "../pricing";
 export { expectedPence, type Plan } from "../pricing";
-import { followingRenewal } from "../notices/templates";
 import type { CheckoutIntent } from "../checkout";
-import { firstRenewal, refundRight, ukDate } from "./subscription";
+import { firstRenewal, followingRenewal, isRunningSubscriptionStatus, refundRight, ukDate } from "./subscription";
 import { type StripeConfig, stripeRequest, object, providerId, modeObject, refundModeMatches, timestamp, list } from "./fulfilment";
 
 export const SUBSCRIPTION_EVENT_TYPES = ["invoice.paid", "invoice.payment_failed",
@@ -48,6 +47,12 @@ function invoiceSubscription(invoice: Record<string, unknown>): string {
   const parent = object(invoice.parent);
   if (parent.type !== "subscription_details") throw new Error("stripe_invoice_parent");
   return providerId(object(parent.subscription_details).subscription, "sub");
+}
+
+function subscriptionPeriod(invoice: Record<string, unknown>) {
+  const lines = list(invoice.lines).filter((line) => object(line.parent ?? {}).type === "subscription_item_details");
+  if (lines.length !== 1) throw new Error("stripe_invoice_lines");
+  return object(lines[0].period);
 }
 
 async function fetchInvoice(id: string, config: StripeConfig, fetcher: typeof fetch): Promise<Record<string, unknown>> {
@@ -118,6 +123,18 @@ async function verifiedInvoicePayment(invoice: Record<string, unknown>, invoiceI
   return { paymentId, paidAt: captureTime(charge) };
 }
 
+/** Only the first annual period is adjusted to 365 UK days. The invoice keeps the original cycle on replay. */
+function paidPeriodEnd(invoice: Record<string, unknown>, plan: Plan, paidAt: string): string {
+  let periodEnd: string;
+  if (invoice.billing_reason === "subscription_create" && plans[plan].interval === "year") {
+    periodEnd = firstRenewal(new Date(paidAt)).toISOString();
+  } else {
+    periodEnd = instant(subscriptionPeriod(invoice).end);
+  }
+  if (Date.parse(periodEnd) <= Date.parse(paidAt)) throw new Error("stripe_invoice_period");
+  return periodEnd;
+}
+
 /** A price change is payable only against the precise quote saved before the Stripe write. */
 function upgradeTerms(invoice: Record<string, unknown>, bound: Binding) {
   const { family_invoice: familyInvoice, upgrade_due: amount, upgrade_price: price, upgrade_day: day } = bound;
@@ -138,7 +155,7 @@ function upgradeTerms(invoice: Record<string, unknown>, bound: Binding) {
   if (ukDate(start) !== day) throw new Error("upgrade_period");
   const end = followingRenewal(start, false);
   if (instant(period.end) !== end.toISOString()) throw new Error("upgrade_period");
-  return { amount, familyInvoice, periodStart: start, periodEnd: end.toISOString() };
+  return { amount, familyInvoice, periodStart: start };
 }
 
 async function paidProjection(eventId: string, occurredAt: string, invoice: Record<string, unknown>, config: StripeConfig,
@@ -160,19 +177,9 @@ async function paidProjection(eventId: string, occurredAt: string, invoice: Reco
 
   const { paymentId, paidAt } = await verifiedInvoicePayment(invoice, invoiceId, amount, config, fetcher);
 
-  let periodEnd: string;
-  if (upgrade) {
-    if (+upgrade.periodStart > Date.parse(paidAt)) throw new Error("upgrade_period");
-    periodEnd = upgrade.periodEnd;
-  } else if (!renewal) {
-    if (Date.parse(bound.access_starts) !== Date.parse(paidAt)) throw new Error("subscription_binding");
-    periodEnd = firstRenewal(new Date(paidAt), plans[plan].interval).toISOString();
-  } else {
-    const lines = list(invoice.lines).filter((line) => object(line.parent ?? {}).type === "subscription_item_details");
-    if (lines.length !== 1) throw new Error("stripe_invoice_lines");
-    periodEnd = instant(object(lines[0].period).end);
-  }
-  if (Date.parse(periodEnd) <= Date.parse(paidAt)) throw new Error("stripe_invoice_period");
+  if (!renewal && Date.parse(bound.access_starts) !== Date.parse(paidAt)) throw new Error("subscription_binding");
+  if (upgrade && +upgrade.periodStart > Date.parse(paidAt)) throw new Error("upgrade_period");
+  const periodEnd = paidPeriodEnd(invoice, plan, paidAt);
   return { version: 1, id: eventId, kind: "invoice_paid", occurredAt, subscription, invoice: invoiceId, paymentId,
     amountPence: amount, currency: "GBP", renewal, paidAt, periodEnd,
     ...(upgrade && { familyInvoice: upgrade.familyInvoice }) };
@@ -219,12 +226,16 @@ export async function subscriptionRefundProjection(event: Record<string, unknown
   if (invoice.billing_reason === "subscription_update") {
     const bound = await boundSubscription(db, subscription);
     if (bound.upgrade_invoice !== invoiceId || !bound.family_invoice || amount !== bound.upgrade_due) throw new Error("upgrade_binding");
-    const { data: p, error } = await db.from("billing_payments").select("invoice_id,paid_at,period_end,cancel_info_at,renewal,refunded")
+    const { data: p, error } = await db.from("kwn_payment_dates")
+      .select("invoice_id,paid_at,period_end,cancel_info_at,renewal,refunded,contract_made,renewed_at,dispatched_at,info_duty_met")
       .eq("invoice_id", bound.family_invoice).single();
     if (error || !p || p.invoice_id !== bound.family_invoice) throw new Error("upgrade_payment");
     // Use the time the refund succeeded, even if delivery is late. The database rechecks the row under lock.
     const at = new Date(occurredAt);
     const right = refundRight({ paidAt: new Date(p.paid_at), renewal: p.renewal, refunded: p.refunded,
+      plan: bound.checkout_plan, contractMade: p.contract_made ? new Date(p.contract_made) : undefined,
+      renewedAt: p.renewed_at ? new Date(p.renewed_at) : undefined, infoDutyMet: p.info_duty_met,
+      dispatchedAt: p.dispatched_at == null ? p.dispatched_at : new Date(p.dispatched_at),
       cancelInfoAt: p.cancel_info_at ? new Date(p.cancel_info_at) : null }, at);
     result.family = { invoice: p.invoice_id, cancelInfoAt: p.cancel_info_at, restore: !!right && +at < Date.parse(p.period_end) };
   }
@@ -268,7 +279,7 @@ async function endSubscription(id: string, refundedPayment: string, config: Stri
 interface SubscriptionCharge { paymentId: string; amount: number; created: string; refunded: number }
 
 /** The first full refund and the remaining payments on the subscription, from Stripe's own record. */
-async function subscriptionCharges(id: string, config: StripeConfig, fetcher: typeof fetch) {
+async function subscriptionCharges(id: string, config: StripeConfig, fetcher: typeof fetch, renewalsAfter?: string) {
   const query = new URLSearchParams({ subscription: id, status: "paid", limit: "100", "expand[]": "data.payments" });
   const invoices = list(await stripeRequest(config, `/v1/invoices?${query}`, undefined, undefined, fetcher));
   const charges: SubscriptionCharge[] = [];
@@ -277,6 +288,14 @@ async function subscriptionCharges(id: string, config: StripeConfig, fetcher: ty
     if (invoice.object !== "invoice" || invoice.livemode !== (config.mode === "live")) throw new Error("stripe_invoice");
     if (invoiceSubscription(invoice) !== id) throw new Error("stripe_invoice");
     if (invoice.amount_paid === 0) continue;
+    if (renewalsAfter) {
+      // Cancel renewal leaves an existing debt payable, even if Stripe collects it later.
+      if (invoice.billing_reason === "subscription_create" || timestamp(invoice.created) < renewalsAfter) continue;
+      if (invoice.billing_reason !== "subscription_cycle") throw new Error("stripe_invoice_reason");
+      const start = instant(subscriptionPeriod(invoice).start);
+      if (start < renewalsAfter) continue;
+      if (start === renewalsAfter) throw new Error("stripe_invoice_period"); // Same second: flag for support.
+    }
     const paid = list(invoice.payments).filter((p) => p.status === "paid");
     if (paid.length !== 1 || object(paid[0].payment).type !== "payment_intent") throw new Error("stripe_invoice_payments");
     const paymentId = providerId(object(paid[0].payment).payment_intent, "pi");
@@ -313,10 +332,13 @@ export async function refundPaymentsAfterRefund(subscription: string, config: St
   return firstRefund.paymentId;
 }
 
-/** A retry that paid during end-now is no longer on the list of invoices to void. */
-export async function refundPaymentsSince(subscription: string, startedAt: Date, config: StripeConfig, fetcher: typeof fetch): Promise<void> {
-  const { charges } = await subscriptionCharges(providerId(subscription, "sub"), config, fetcher);
-  await refundChargesSince(charges, startedAt.toISOString(), config, fetcher);
+/** For every cancellation, include the notification second because Stripe dates captures to whole seconds. */
+export async function refundPaymentsSince(subscription: string, notifiedAt: Date, config: StripeConfig, fetcher: typeof fetch,
+  scope: "all" | "new-renewals" = "all"): Promise<boolean> {
+  const since = timestamp(Math.floor(notifiedAt.getTime() / 1000));
+  const { charges } = await subscriptionCharges(providerId(subscription, "sub"), config, fetcher,
+    scope === "new-renewals" ? since : undefined);
+  return refundChargesSince(charges, since, config, fetcher);
 }
 
 /** Whether a payment captured since the cutoff is still waiting to be refunded. */
@@ -325,7 +347,8 @@ export async function unrefundedSince(subscription: string, since: Date, config:
   return charges.some((c) => c.created >= since.toISOString());
 }
 
-async function refundChargesSince(charges: SubscriptionCharge[], since: string, config: StripeConfig, fetcher: typeof fetch): Promise<void> {
+async function refundChargesSince(charges: SubscriptionCharge[], since: string, config: StripeConfig, fetcher: typeof fetch): Promise<boolean> {
+  let complete = true;
   const after = charges.filter((c) => c.created >= since);
   if (after.some((c) => c.refunded !== 0)) throw new Error("stripe_partial_refund_held");
   for (const charge of after) {
@@ -334,7 +357,9 @@ async function refundChargesSince(charges: SubscriptionCharge[], since: string, 
     }), `kws-refund-${charge.paymentId}`, fetcher);
     if (refund.object !== "refund" || refund.payment_intent !== charge.paymentId || refund.amount !== charge.amount ||
         refund.currency !== "gbp" || !["succeeded", "pending"].includes(String(refund.status))) throw new Error("stripe_refund");
+    if (refund.status === "pending") complete = false;
   }
+  return complete;
 }
 
 /**
@@ -380,14 +405,15 @@ export async function persistSubscriptionEvent(db: SupabaseClient, projection: S
   if (result.error) throw new Error("billing_unavailable");
 }
 
-/** Bind the first captured invoice to the plan we stored before redirect. Retries never modify Stripe. */
+/** Bind the first captured invoice to the plan we stored before redirect. */
 export async function completeSubscriptionCheckout(event: Record<string, unknown>, session: Record<string, unknown>,
   intent: CheckoutIntent, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch = fetch): Promise<void> {
   const subscriptionId = providerId(session.subscription, "sub");
   const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${subscriptionId}`, undefined, undefined, fetcher), "subscription", config);
+  const contractMade = timestamp(sub.created);
   const items = list(sub.items);
   if (!isPlan(intent.plan) || intent.amountPence !== expectedPence(intent.plan) ||
-      sub.id !== subscriptionId || sub.status !== "active" || sub.currency !== "gbp" ||
+      sub.id !== subscriptionId || !isRunningSubscriptionStatus(sub.status) || sub.currency !== "gbp" ||
       items.length !== 1 || object(items[0].price).id !== intent.priceId || items[0].quantity !== 1) throw new Error("stripe_subscription");
   const invoice = await fetchInvoice(providerId(session.invoice ?? sub.latest_invoice, "in"), config, fetcher);
   const invoiceId = providerId(invoice.id, "in");
@@ -395,8 +421,31 @@ export async function completeSubscriptionCheckout(event: Record<string, unknown
       invoice.status !== "paid" || invoice.currency !== "gbp" || invoice.amount_paid !== intent.amountPence ||
       invoice.amount_due !== intent.amountPence || invoice.amount_remaining !== 0) throw new Error("stripe_invoice");
   const { paidAt } = await verifiedInvoicePayment(invoice, invoiceId, intent.amountPence, config, fetcher);
-  const periodEnd = firstRenewal(new Date(paidAt), plans[intent.plan].interval);
+  const { interval } = plans[intent.plan];
+  const periodEnd = paidPeriodEnd(invoice, intent.plan, paidAt);
+  let runningStatus = sub.status;
+  // Stripe's calendar anniversary can differ from the 365 UK days promised at checkout.
+  // Never move a later cycle on a webhook replay.
+  const end = Date.parse(periodEnd) / 1000;
+  if (sub.status === "trialing" && (interval !== "year" || sub.trial_end !== end || items[0].current_period_end !== end)) {
+    throw new Error("stripe_first_renewal");
+  }
+  if (interval === "year" && items[0].current_period_end !== end) {
+    if (sub.latest_invoice !== invoiceId || instant(items[0].current_period_end) <= paidAt || end <= Date.now() / 1000) {
+      throw new Error("stripe_first_renewal");
+    }
+    const moved = modeObject(await stripeRequest(config, `/v1/subscriptions/${subscriptionId}`,
+      new URLSearchParams({ trial_end: String(end), proration_behavior: "none" }),
+      `kws-first-renewal-${subscriptionId}-${end}`, fetcher), "subscription", config);
+    const updated = list(moved.items);
+    if (moved.id !== subscriptionId || moved.status !== "trialing" || moved.currency !== "gbp" ||
+        moved.trial_end !== end || updated.length !== 1 ||
+        updated[0].current_period_end !== end || object(updated[0].price).id !== intent.priceId ||
+        updated[0].quantity !== 1) throw new Error("stripe_first_renewal");
+    runningStatus = moved.status;
+  }
   const bind = await db.rpc("kws_bind_subscription", { intent: intent.id, provider_subscription: subscriptionId, plan: intent.plan,
-    access_starts: paidAt, period_end: periodEnd.toISOString(), observed_at: timestamp(event.created) });
+    running_status: runningStatus,
+    contract_made: contractMade, access_starts: paidAt, period_end: periodEnd, observed_at: timestamp(event.created) });
   if (bind.error) throw new Error("subscription_binding");
 }

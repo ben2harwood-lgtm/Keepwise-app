@@ -1,6 +1,32 @@
 -- Team 2 E1. Apply after kws_retention_followup.sql. Keep the original amounts and one-off purchases.
 begin;
 
+-- A plan rename cannot change a Stripe price or repair an old monthly intent's year-long period.
+-- Keep payment writes out between this check and the plan changes.
+lock table billing_subscriptions, billing_intents, billing_payments in share mode;
+do $$
+declare paid_subscriptions bigint; paid_intents bigint;
+begin
+  -- A bound checkout can still be waiting for its first invoice.paid.
+  if exists (select 1 from billing_subscriptions where plan = 'founding') then
+    raise exception 'Cannot migrate founding subscriptions';
+  end if;
+  -- Intents have no plan yet. Treat every system intent at the old founding price as a possible match.
+  if exists (select 1 from billing_intents where tier = 'system' and amount_pence = 7900) then
+    raise exception 'Cannot migrate possible founding checkout intents';
+  end if;
+
+  select count(*) filter (where exists (select 1 from billing_payments p where p.subscription_id = s.id)),
+         count(i.paid_at)
+    into paid_subscriptions, paid_intents
+    from billing_subscriptions s join billing_intents i on i.id = s.intent_id
+    where s.plan in ('standard-month', 'standard-year');
+  if paid_subscriptions > 0 or paid_intents > 0 then
+    raise exception 'Cannot migrate paid standard-month or standard-year rows: billing_subscriptions=%, billing_intents=%',
+      paid_subscriptions, paid_intents;
+  end if;
+end $$;
+
 alter table billing_intents
   add column plan text check (plan is null or (plan in ('family-year','family-month','plus-year') and tier = 'system')),
   add column entitlement_tier text generated always as
@@ -23,11 +49,17 @@ begin
   execute format('alter table billing_intents drop constraint %I', rule);
 end $$;
 alter table billing_intents add constraint billing_intents_paid_period check (
-  -- Existing purchases and pre-migration intents have an exact calendar year.
-  period_end = period_start + interval '1 year'
-  or (plan is not null and (period_end at time zone 'Europe/London')::date =
-    case when plan = 'family-month' then ((period_start at time zone 'Europe/London') + interval '1 month')::date
-         else (period_start at time zone 'Europe/London')::date + 365 end)
+  case
+    -- The invoice sets the end. Capture can follow the start of the provider's 28–31 day cycle.
+    when plan = 'family-month' and paid_at is not null then
+      period_end - period_start > interval '27 days' and period_end - period_start <= interval '31 days'
+    -- Existing purchases and pre-migration intents have an exact calendar year.
+    when period_end = period_start + interval '1 year' then true
+    when plan = 'family-month' then (period_end at time zone 'Europe/London')::date =
+      ((period_start at time zone 'Europe/London') + interval '1 month')::date
+    else plan is not null and (period_end at time zone 'Europe/London')::date =
+      (period_start at time zone 'Europe/London')::date + 365
+  end
 );
 
 -- Reuse the existing allocation lock and checks. Never assign a new plan or context to a previous opportunity.
@@ -52,6 +84,26 @@ begin
 end $$;
 revoke all on function kws_create_intent(uuid,text,text,integer,text) from public, anon, authenticated;
 grant execute on function kws_create_intent(uuid,text,text,integer,text) to service_role;
+
+-- Activation can predate checkout completion. Fill the binding's placeholder in the
+-- same transaction, without replacing a newer state or reviving a cancelled subscription.
+create function kws_bind_subscription(intent uuid, provider_subscription text, plan text,
+  access_starts timestamptz, period_end timestamptz, observed_at timestamptz, contract_made timestamptz, running_status text)
+returns billing_subscriptions language plpgsql set search_path = public, pg_temp as $$
+declare s billing_subscriptions;
+begin
+  if running_status is null or running_status not in ('active','trialing') then raise exception 'invalid_status'; end if;
+  s := kws_bind_subscription(intent, provider_subscription, plan, access_starts, period_end, observed_at, contract_made);
+  if s.status = 'incomplete' then
+    update billing_subscriptions set status = running_status, status_at = observed_at
+      where id = s.id and status = 'incomplete' and status_at <= observed_at;
+    select * into strict s from billing_subscriptions where id = s.id;
+  end if;
+  return s;
+end $$;
+revoke all on function kws_bind_subscription(uuid,text,text,timestamptz,timestamptz,timestamptz,timestamptz,text)
+  from public, anon, authenticated;
+grant execute on function kws_bind_subscription(uuid,text,text,timestamptz,timestamptz,timestamptz,timestamptz,text) to service_role;
 
 -- Apply one verified projection event. Same id + same digest is a no-op; same id + other digest fails.
 -- State events apply only if not older than the stored state, so out-of-order delivery cannot revive

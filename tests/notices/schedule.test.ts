@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import TermsPage from "../../app/terms/page";
+import { configureTestSales } from "../setup/legal-sales";
 import EmailsPage from "../../app/library/emails/page";
 import { renewalSummary } from "../../lib/billing/fulfilment";
 import { firstRenewal, ukDate } from "../../lib/billing/subscription";
@@ -19,7 +19,12 @@ const { earlyDays, lateDays, monthlyGapDays } = DEFAULT_WINDOWS;
 const timing = `about ${earlyDays} days and again about ${lateDays} days before`;
 const runbook = readFileSync("docs/launch/SUBSCRIPTIONS.md", "utf8");
 const notices = readFileSync("docs/notices/NOTICES.md", "utf8");
-const terms = renderToStaticMarkup(TermsPage()).split("5. How long it lasts and renewal.")[1].split("</section>")[0];
+vi.resetModules();
+configureTestSales();
+const { default: TermsPage } = await import("../../app/terms/page");
+const terms = renderToStaticMarkup(await TermsPage()).split("5. How long it lasts and renewal.")[1].split("</section>")[0];
+
+vi.unstubAllEnvs();
 
 describe("one yearly renewal schedule", () => {
   it("matches the job on both checkout pages, the offer, terms section 5 and email choices", async () => {
@@ -51,6 +56,7 @@ describe("one yearly renewal schedule", () => {
     expect(info.join(" ")).toContain(`First renewal: ${expected} if you pay before midnight`);
     expect(terms).toContain(expected);
     const mail = confirmationFor("https://keepwise.example", { plan: "family-year", amount_pence: 9900,
+      contract_made: paid.toISOString(), dispatched_at: null, cancel_info_at: null, info_duty_met: null,
       paid_at: paid.toISOString(), renews_at: renews.toISOString(), start_wording: null, start_requested_at: null }, paid);
     for (const body of [mail.text, mail.html]) {
       expect(body).toContain(timing);

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/quiz-data", async () => import("../lib/quiz-data"));
 vi.mock("@/lib/quiz-result", async () => import("../lib/quiz-result"));
 vi.mock("@/lib/pricing", async () => import("../lib/pricing"));
+import { planPrices } from "../lib/offer";
 import { QuizView } from "../components/Quiz";
 import { initialQuizState, quizReducer, type QuizState, type QuizAction } from "../lib/quiz-result";
 import { quizQuestions } from "../lib/quiz-data";
@@ -14,7 +15,7 @@ function elements(node: ReactNode): ReactElement[] {
 function harness(initial = initialQuizState()) {
   let state = initial;
   const dispatch = (action: QuizAction) => { state = quizReducer(state, action); };
-  return { state: () => state, tree: () => QuizView({ state, onAction: dispatch }),
+  return { state: () => state, tree: () => QuizView({ prices: planPrices(), state, onAction: dispatch }),
     click(predicate: (element: ReactElement) => boolean) {
       const found = elements(this.tree()).find(predicate);
       expect(found).toBeDefined();
@@ -55,12 +56,16 @@ describe("real quiz view and reducer", () => {
     expect(renderToStaticMarkup(result.tree())).not.toContain("Your snapshot");
   });
   it("shows answer explanations, truthful offer and unavailable email with no actionable send", () => {
-    const html = renderToStaticMarkup(QuizView({ state: complete, onAction: vi.fn() }));
+    const html = renderToStaticMarkup(QuizView({ prices: planPrices(), state: complete, onAction: vi.fn() }));
     expect(html).toContain("Because you selected:");
     expect(html).toContain("KeepWise Family costs £99 a year or £11 a month.");
-    expect(html).toContain("KeepWise Family Plus costs £199 a year.");
+    expect(html).not.toMatch(/Family Plus|£199/);
+    vi.stubEnv("PLUS_ON_SALE", "1");
+    try {
+      expect(renderToStaticMarkup(QuizView({ prices: planPrices(), state: complete, onAction: vi.fn() }))).toContain("KeepWise Family Plus costs £199 a year.");
+    } finally { vi.unstubAllEnvs(); }
     expect(html).toContain("still pending");
-    const email = elements(QuizView({ state: complete, onAction: vi.fn() })).find(button("Email unavailable"))!;
+    const email = elements(QuizView({ prices: planPrices(), state: complete, onAction: vi.fn() })).find(button("Email unavailable"))!;
     expect(email.props.disabled).toBe(true);
     expect(email.props.onClick).toBeUndefined();
     expect(html).not.toMatch(/send your snapshot shortly|emailDone|Sending/);

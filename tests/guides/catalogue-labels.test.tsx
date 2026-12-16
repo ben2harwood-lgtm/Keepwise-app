@@ -1,0 +1,198 @@
+import React from "react";
+import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import * as mdx from "../../components/Mdx";
+import { claims } from "../../content/claims/register.json";
+import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
+import GuidesIndex from "../../app/guides/page";
+import PlatformPage from "../../app/library/platforms/[slug]/page";
+import { GuidePage } from "../../components/guides/GuidePage";
+import { GuideLabels } from "../../components/guides/GuideLabels";
+import { PlatformEntryPage } from "../../components/topics/PlatformEntryPage";
+import { getGuide, getGuides, type Guide } from "../../lib/guides";
+import { getPlatformEntries, getPlatformEntry } from "../../lib/topics/platforms";
+import { apps } from "../../lib/first-phone/facts";
+import * as release from "../../lib/release";
+
+vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+// Resolve the async server component before React's synchronous static render.
+async function renderGuide(guide: Guide) {
+  vi.stubGlobal("React", React);
+  const remote = mdx.Mdx({ source: guide.body }).props.children;
+  const body = await MDXRemote(remote.props);
+  vi.spyOn(mdx, "Mdx").mockReturnValueOnce(<div>{body}</div>);
+  return renderToStaticMarkup(<GuidePage guide={guide} />);
+}
+
+describe("catalogue evidence labels", () => {
+  const roblox = getGuide("roblox-chat-and-spending")!;
+  const labels = (overrides: Partial<Guide>) => renderToStaticMarkup(<GuideLabels guide={{ ...roblox, ...overrides }} />);
+
+  it("checks the rendered claims across every app and guide", async () => {
+    function check(route: string, html: string) {
+      // Preserve block boundaries as innerText does, including the break after the site header.
+      const copy = html.replace(/<\/(?:header|h[1-6]|p|li|section|div)>/g, "\n").replace(/<[^>]+>/g, " ");
+      expect(checkRenderedClaims(route, copy, claims), route).toEqual([]);
+    }
+    check("/guides", renderToStaticMarkup(<GuidesIndex />));
+    for (const entry of getPlatformEntries()) {
+      check(`/apps/${entry.slug}`, renderToStaticMarkup(<PlatformEntryPage entry={entry} />));
+    }
+    for (const guide of getGuides()) check(`/guides/${guide.slug}`, await renderGuide(guide));
+  });
+
+  it("shows evidence only for guides the catalogue can open", () => {
+    const { servedPath } = release;
+    vi.spyOn(release, "servedPath").mockImplementation((path) =>
+      path === "/guides/whatsapp-settings" ? undefined : servedPath(path));
+    const index = renderToStaticMarkup(<GuidesIndex />);
+    expect(index.includes('href="/guides/whatsapp-settings"')).toBe(false);
+    expect(index).toContain('href="/guides/roblox-chat-and-spending"');
+    expect(index.match(/>Full guide</g)).toHaveLength(getGuides().length - 1);
+    expect(index).not.toContain("Device-tested");
+  });
+
+  it("pairs WhatsApp reader ages with the UK rule for independent use and a conditional fallback", async () => {
+    const guide = getGuide("whatsapp-settings")!;
+    const index = renderToStaticMarkup(<GuidesIndex />);
+    const card = index.split('href="/guides/whatsapp-settings"')[1].split("</details>")[0];
+    const app = renderToStaticMarkup(<PlatformEntryPage entry={getPlatformEntry("whatsapp")!} />);
+    for (const html of [card, app, await renderGuide(guide)]) {
+      expect(html).toContain("Reader ages 11 to 12, 13 to 14");
+      expect(html).toContain('href="https://www.whatsapp.com/legal/terms-of-service-uk"');
+      expect(html).toContain("UK terms say 13 or over to use it on your own");
+      expect(html).toMatch(/Check whether a parent-managed account is available in the UK.*wait until 13/);
+      expect(html).toContain("Pointer to the maker’s help");
+      expect(html).toContain('Source consulted <time dateTime="2026-12-12">');
+      expect(html).not.toContain("Device-tested");
+    }
+  });
+
+  it("keeps undated and future sources out of Checked against", async () => {
+    const help = { title: "Help page", url: "https://example.org/help", makerHelp: true };
+    const later = { title: "Other page", url: "https://example.org/later", consultedOn: "2999-01-01" };
+    const dated = { title: "Terms", url: "https://example.org/terms", consultedOn: "2026-11-01" };
+    const html = await renderGuide({ ...roblox, sourceLinks: [help, dated, later] });
+    const checked = html.split("Checked against</h2>")[1].split("</ul>")[0];
+    expect(checked).toContain(dated.url);
+    expect(checked).not.toContain(help.url);
+    expect(checked).not.toContain(later.url);
+    const undated = await renderGuide({ ...roblox, sourceLinks: [help, later] });
+    expect(undated).toContain(later.url);
+    expect(undated).not.toMatch(/Checked against|Source consulted|Device-tested/);
+  });
+
+  it("ties each dated source to the recorded audit and makes no current device claim", () => {
+    const audit = readFileSync("docs/content/guides-qa-2026-12.md", "utf8");
+    for (const guide of getGuides()) {
+      const source = guide.sourceLinks.find((s) => s.consultedOn);
+      expect(source?.consultedOn, guide.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      if (source?.consultedOn === "2026-12-12") expect(audit, guide.slug).toContain(`(${source.url})`);
+      expect(guide.deviceTest, guide.slug).toBeUndefined();
+      expect(labels(guide), guide.slug).not.toContain("Device-tested");
+    }
+  });
+
+  it("uses the final consultation for every guide affected by the 13 unverified URLs", () => {
+    const audit = readFileSync("docs/content/guides-qa-2026-12.md", "utf8");
+    const original = audit.split("## 2.")[0].split("\n").filter(line => line.includes("| Unverified."));
+    const repairs = audit.split("## 4.")[1].split("## 5.")[0].split("\n");
+    expect(original).toHaveLength(13);
+    for (const row of original) {
+      const [, number, cited, guides] = row.split("|").map(cell => cell.trim());
+      const repair = repairs.find(line => line.startsWith(`| ${number} | `))!;
+      const oldUrl = cited.match(/\((https:[^)]+)\)/)![1];
+      const finalUrl = repair.match(/\((https:[^)]+)\)/)![1];
+      for (const slug of guides.replace(/`/g, "").split(", ")) {
+        const links = getGuide(slug)!.sourceLinks;
+        expect(links.find(s => s.url === finalUrl)?.consultedOn, `${slug} ${finalUrl}`).toBe("2026-12-12");
+        if (oldUrl !== finalUrl) expect(links.map(s => s.url), slug).not.toContain(oldUrl);
+      }
+    }
+  });
+
+  it("keeps the UK Xbox link undated when only the US page opened", async () => {
+    const guide = getGuide("game-consoles")!;
+    const [checked, further] = (await renderGuide(guide)).split("Further reading</h2>");
+    expect(checked).not.toContain("www.xbox.com/en-GB/family-hub");
+    expect(further).toContain("www.xbox.com/en-GB/family-hub");
+    expect(guide.summary + guide.body).not.toMatch(/console has a free family app/i);
+  });
+
+  it("keeps Twitch's label announcement separate from current settings help", () => {
+    const guide = getGuide("twitch-settings")!;
+    expect(guide.body).not.toMatch(/current help linked|filters are on automatically/i);
+    expect(guide.body).toContain("check which filters are on");
+  });
+
+  it("keeps the indexed Steam FAQ as maker help and dates the article the editor opened", async () => {
+    const guide = getGuide("steam-families")!;
+    const [intro, sources] = (await renderGuide(guide)).split("Checked against</h2>");
+    const [checked, further] = sources.split("Further reading</h2>");
+    expect(intro).toContain("Pointer to the maker’s help");
+    expect(intro).toContain("help.steampowered.com");
+    expect(checked).toContain("www.pcworld.com/article/2270024/");
+    expect(checked).not.toContain("help.steampowered.com");
+    expect(further).toContain("help.steampowered.com");
+    expect(guide.summary + guide.body).not.toMatch(/six people|Account Details/i);
+  });
+
+  it("shows the same guide evidence on the app and guide, with separate provider rules", async () => {
+    const app = apps.find((a) => a.id === "roblox")!;
+    const entry = getPlatformEntry("roblox")!;
+    for (const html of [renderToStaticMarkup(<PlatformEntryPage entry={entry} />), await renderGuide(roblox)]) {
+      expect(html).toContain("Full guide");
+      expect(html).toContain("Pointer to the maker’s help");
+      expect(html).toContain(`href="${app.parentPages[0].url}"`);
+      expect(html).toContain('Source consulted <time dateTime="2026-12-12">12 December 2026</time>');
+      expect(html).toContain("Reader ages 5 to 10");
+      expect(html).toContain(`href="${app.source}"`);
+      expect(html).toContain("Roblox’s minimum age and account rules");
+      expect(html).not.toMatch(/Device-tested|Suits ages|Last checked:/);
+    }
+  });
+
+  it("distinguishes a prepared member pointer from a full library guide", async () => {
+    vi.stubGlobal("React", React);
+    const page = async (slug: string) => renderToStaticMarkup(await PlatformPage({ params: Promise.resolve({ slug }) }));
+    const pointer = await page("xbox");
+    expect(pointer).toContain("Pointer to the maker’s help");
+    expect(pointer).toContain('Source consulted <time dateTime="2026-11-12">');
+    expect(pointer).not.toMatch(/Full guide|Device-tested/);
+    vi.spyOn(mdx, "Mdx").mockReturnValueOnce(<div />);
+    const full = await page("roblox");
+    expect(full).toContain("Full guide");
+    expect(full).toContain("Reader ages");
+    expect(full).not.toMatch(/Source consulted|Device-tested/);
+  });
+
+  it("uses marked help only, never a third-party citation or an edit date", () => {
+    const iphone = getGuide("first-iphone")!;
+    expect(iphone.sourceLinks.find((s) => s.makerHelp)?.url).toBe("https://support.apple.com/en-gb/108806");
+    expect(labels(iphone)).toContain("Pointer to the maker’s help");
+    expect(labels(getGuide("reddit-for-teens")!)).not.toContain("Pointer to the maker’s help");
+    const pointer = { title: "Example help", url: "https://example.org/help", makerHelp: true };
+    const html = labels({ body: " ", sourceLinks: [pointer] });
+    expect(html).toContain("Pointer to the maker’s help");
+    expect(html).not.toMatch(/Full guide|Source consulted|Device-tested/);
+    expect(labels({ sourceLinks: [{ ...pointer, consultedOn: "2026-02-30" }] })).not.toContain("Source consulted");
+  });
+
+  it("requires a dated device record and keeps its internal reference out of the page", () => {
+    const deviceTest = { date: "2026-10-01", device: "Example phone", record: "fixture-walkthrough" };
+    const html = labels({ deviceTest });
+    expect(html).toContain('Device-tested <time dateTime="2026-10-01">1 October 2026</time> on Example phone');
+    expect(html).not.toContain(deviceTest.record);
+    for (const missing of [{ date: "2026-02-30" }, { date: "2999-01-01" }, { device: " " }, { record: "" }]) {
+      expect(labels({ deviceTest: { ...deviceTest, ...missing } })).not.toContain("Device-tested");
+    }
+  });
+});

@@ -1,15 +1,52 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import HomePage from "../app/page";
+import EmergencyPage from "../app/emergency/page";
+import { getGuide } from "../lib/guides";
 import { shouldServe } from "../lib/launch";
 import { isFreeSitePath } from "../lib/release";
+import { parsePage } from "../scripts/content/free-launch-link-audit.mjs";
 
 afterEach(() => { vi.unstubAllEnvs(); });
 
 const links = (html: string) => [...html.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]);
 
+it("links straight from the emergency scam card to free first-hour help", () => {
+  const html = renderToStaticMarkup(EmergencyPage());
+  const card = html.split("</article>").find((part) => part.includes("A scam, fraud, or money lost")) ?? "";
+  expect(card).toMatch(/href="\/first-hour"[^>]*>What to do in the first hour after a scam<\/a>/);
+  expect(links(card)).toEqual(["/first-hour"]);
+  expect(isFreeSitePath("/first-hour")).toBe(true);
+});
+
 /** Team 7: the homepage never links to a page this deployment would 404. */
 describe("home links", () => {
+  it.each(["r0", "r1"])("takes each device straight to its first action on %s", (release) => {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    const home = parsePage(renderToStaticMarkup(HomePage()));
+    const hero = home.querySelector(".kw-home-hero");
+    expect(hero.querySelector('a[href="/start"]').text).not.toMatch(/tablet|windows/i);
+    expect(hero.querySelector('a[href="/first-hour"]').text).not.toMatch(/lost phone|hacked account/i);
+
+    for (const [slug, label, action] of [
+      ["tablets", /iPad.*Fire tablet/i, /Apple Account on an iPad.*child profile on a Fire/],
+      ["windows-pc", /Windows.*PC/i, /own sign-in.*personal Microsoft account/],
+      ["hacked-account-or-lost-phone", /lost phone/i, /lock the phone.*Find My.*Find Hub/],
+    ] as const) {
+      const link = hero.querySelector(`a[href="/guides/${slug}"]`);
+      expect(link?.text, slug).toMatch(label);
+      const firstStep = getGuide(slug)?.body.match(/^1\. .+$/m)?.[0];
+      expect(firstStep, slug).toMatch(action);
+    }
+  });
+
+  it.each(["r0", "r1"])("keeps homework on the schoolwork guide while the pact is held on %s", (release) => {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    const home = parsePage(renderToStaticMarkup(HomePage()));
+    expect(home.querySelector('.kw-home-hero a[href="/guides/ai-and-schoolwork"]').text).toMatch(/homework/i);
+    expect(home.querySelector('a[href="/family-pact"]')).toBeNull();
+  });
+
   it("links only to served pages at launch", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "");
     vi.stubEnv("LAUNCH_ALL", "");

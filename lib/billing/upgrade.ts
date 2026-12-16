@@ -1,14 +1,14 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { checkoutOpenNow, liveCheckoutAllowed, startNowWording } from "../checkout";
+import { checkoutOpenNow, liveCheckoutAllowed, upgradeStartWording } from "../checkout";
 import { canSell } from "../legal";
-import { expectedPence, plans } from "../pricing";
+import { expectedPence, isOfferedPlan, plans } from "../pricing";
 import { list, modeObject, object, providerId, stripePriceId, stripeRequest, validatePrice, type StripeConfig } from "./fulfilment";
 import type { MemberSubscription } from "./membership-account";
 import { ukDate } from "./subscription";
 
 export function upgradeAvailable(config: StripeConfig | null, now: Date) {
   return config?.mode === "test" && liveCheckoutAllowed(config.mode) && canSell() && checkoutOpenNow(now)
-    && process.env.PLUS_ON_SALE === "1" && (process.env.PRICING_VARIANT ?? "two-tier") === "two-tier"
+    && isOfferedPlan("plus-year")
     && !!stripePriceId("system", "plus-year");
 }
 
@@ -35,7 +35,7 @@ export async function upgradeToPlus(db: SupabaseClient, config: StripeConfig, su
   const quote = upgradeQuote(sub, now);
   const priceId = stripePriceId("system", "plus-year");
   if (!quote || quote.token !== token || !priceId || !upgradeAvailable(config, now) ||
-      wording !== startNowWording(now).version) throw new Error("upgrade_unavailable");
+      wording !== upgradeStartWording(now).version) throw new Error("upgrade_unavailable");
 
   const path = `/v1/subscriptions/${providerId(sub.providerSubscription, "sub")}`;
   const provider = modeObject(await stripeRequest(config, path, undefined, undefined, fetcher), "subscription", config);

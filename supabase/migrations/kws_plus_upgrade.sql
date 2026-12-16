@@ -144,19 +144,36 @@ begin
   end if;
 end $$;
 
+-- The upgrade starts a new paid period immediately. Its notice is the Plus confirmation,
+-- not a cooling-off notice at the superseded Family renewal date.
+create or replace view kwn_payment_dates with (security_invoker = true) as
+  select p.*, kwn_contract_made(p.subscription_id) as contract_made,
+    case when p.invoice_id = s.upgrade_invoice then p.paid_at else prev.renewed_at end as renewed_at,
+    case when p.renewal and p.invoice_id is distinct from s.upgrade_invoice then kwn_dispatch('cooling_off',
+      p.subscription_id::text || ':' || to_char(prev.renewed_at at time zone 'UTC', 'YYYYMMDD"T"HH24MISS'))
+    else kwn_dispatch('purchase_confirmation', p.invoice_id) end as dispatched_at,
+    case when s.upgrade_invoice is not null and (p.invoice_id = s.upgrade_invoice or p.period_end > family.period_end)
+      then 'plus-year' else s.checkout_plan end as payment_plan
+  from billing_payments p join billing_subscriptions s on s.id = p.subscription_id
+  left join billing_payments family on family.invoice_id = s.family_invoice
+  left join lateral (select max(q.period_end) as renewed_at from billing_payments q
+    where q.subscription_id = p.subscription_id and q.period_end < p.period_end) prev on p.renewal;
+
 -- A fresh Plus term gets its own confirmation for the net payment. The first receipt keeps
 -- the original plan even after the subscription has changed. Delivery is keyed by invoice.
 create or replace function kwn_due_confirmations(at timestamptz)
 returns table (user_id uuid, email text, subscription_id uuid, plan text, invoice_id text, amount_pence integer,
   paid_at timestamptz, renews_at timestamptz, key text, refunded boolean, start_wording text, start_requested_at timestamptz,
-  cancel_info_at timestamptz, membership text, membership_until timestamptz)
+  cancel_info_at timestamptz, membership text, membership_until timestamptz,
+  contract_made timestamptz, dispatched_at timestamptz, info_duty_met boolean)
 language sql stable set search_path = public, pg_temp as $$
-  select s.user_id, u.email, s.id,
-    case when p.invoice_id = s.upgrade_invoice then 'plus-year' else s.checkout_plan end, p.invoice_id, p.amount_pence, p.paid_at, p.period_end, p.invoice_id,
+  select s.user_id, u.email, s.id, p.payment_plan, p.invoice_id, p.amount_pence, p.paid_at, p.period_end, p.invoice_id,
     p.refunded, r.wording, r.requested_at, p.cancel_info_at,
-    kwn_membership_state(s.id), s.current_period_end
-  from billing_payments p join billing_subscriptions s on s.id = p.subscription_id join users u on u.id = s.user_id
-    left join lateral kwn_start_request(s.intent_id, p.paid_at) r on true
+    kwn_membership_state(s.id), s.current_period_end,
+    case when p.invoice_id = s.upgrade_invoice then p.paid_at else p.contract_made end, p.dispatched_at, p.info_duty_met
+  from kwn_payment_dates p join billing_subscriptions s on s.id = p.subscription_id join users u on u.id = s.user_id
+    left join lateral kwn_start_request(s.intent_id,
+      case when p.invoice_id = s.upgrade_invoice then p.paid_at else p.contract_made end) r on true
   where (not p.renewal or p.invoice_id = s.upgrade_invoice) and p.paid_at <= at and u.email is not null
     and not kwn_notice_done('purchase_confirmation', p.invoice_id, at)
   order by p.paid_at;
@@ -165,12 +182,14 @@ $$;
 create or replace function kwn_purchase_copy(adult uuid, invoice text)
 returns table (invoice_id text, plan text, amount_pence integer, paid_at timestamptz, renews_at timestamptz,
   start_wording text, start_requested_at timestamptz, cancel_info_at timestamptz, refunded boolean,
-  membership text, membership_until timestamptz)
+  membership text, membership_until timestamptz,
+  contract_made timestamptz, dispatched_at timestamptz, info_duty_met boolean)
 language sql stable set search_path = public, pg_temp as $$
   select p.invoice_id, s.checkout_plan, p.amount_pence, p.paid_at, p.period_end, r.wording, r.requested_at, p.cancel_info_at, p.refunded,
-    kwn_membership_state(s.id), s.current_period_end
-  from billing_subscriptions s join billing_payments p on p.subscription_id = s.id and not p.renewal
-    left join lateral kwn_start_request(s.intent_id, p.paid_at) r on true
+    kwn_membership_state(s.id), s.current_period_end,
+    p.contract_made, p.dispatched_at, p.info_duty_met
+  from billing_subscriptions s join kwn_payment_dates p on p.subscription_id = s.id and not p.renewal
+    left join lateral kwn_start_request(s.intent_id, p.contract_made) r on true
   where s.user_id = adult and (invoice is null or p.invoice_id = invoice)
   order by p.paid_at desc limit 1;
 $$;
@@ -179,7 +198,8 @@ $$;
 -- Family renewal still belongs to its original plan.
 create or replace function kwn_due_cooling_off(at timestamptz, within_days integer)
 returns table (user_id uuid, email text, subscription_id uuid, plan text, renewed_at timestamptz, period_end timestamptz,
-  invoice_id text, amount_pence integer, paid_at timestamptz, key text, contract_made timestamptz, cancel_info_at timestamptz)
+  invoice_id text, amount_pence integer, paid_at timestamptz, key text, contract_made timestamptz, cancel_info_at timestamptz,
+  dispatched_at timestamptz, info_duty_met boolean)
 language sql stable set search_path = public, pg_temp as $$
   with renewals as (
     select distinct s.id as sub, prev.period_end as renewed_at
@@ -196,7 +216,8 @@ language sql stable set search_path = public, pg_temp as $$
     case when np.period_end <= family.period_end then s.checkout_plan else s.plan end, r.renewed_at,
     coalesce(np.period_end, s.current_period_end), np.invoice_id, np.amount_pence, np.paid_at,
     s.id::text || ':' || to_char(r.renewed_at at time zone 'UTC', 'YYYYMMDD"T"HH24MISS'),
-    kwn_contract_made(s.id), np.cancel_info_at
+    kwn_contract_made(s.id), np.cancel_info_at,
+    kwn_dispatch('cooling_off', s.id::text || ':' || to_char(r.renewed_at at time zone 'UTC', 'YYYYMMDD"T"HH24MISS')), np.info_duty_met
   from renewals r join billing_subscriptions s on s.id = r.sub join users u on u.id = s.user_id
     left join billing_payments family on family.invoice_id = s.family_invoice
     -- The payment for the period that starts at the renewal, once it is taken.

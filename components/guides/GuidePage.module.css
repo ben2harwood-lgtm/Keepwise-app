@@ -95,6 +95,7 @@
   line-height: var(--kw-leading-body);
 }
 
+.meta a,
 .sourceList a,
 .back a,
 .cardLink {
@@ -132,9 +133,18 @@
 
 .card {
   display: grid;
+  align-content: start;
   gap: var(--kw-space-2);
   min-width: 0;
   padding: var(--kw-space-5);
+}
+
+.card summary {
+  min-height: var(--kw-tap);
+  padding-block: var(--kw-space-2);
+  cursor: pointer;
+  color: var(--kw-color-link);
+  font-weight: 600;
 }
 
 .cardLink {

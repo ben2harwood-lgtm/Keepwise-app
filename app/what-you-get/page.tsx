@@ -5,7 +5,7 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { BuyBox } from "../../components/BuyBox";
 import { FullOffer, Moments, WhyNow } from "../../components/marketing/Sections";
-import { servedPath } from "../../components/marketing/served";
+import { servedPath, showMembershipToday } from "../../components/marketing/served";
 import { showStatus } from "../../components/marketing/product";
 import { brand } from "../../lib/brand";
 import { offer } from "../../lib/offer";
@@ -14,13 +14,14 @@ import { salesShown } from "../../lib/release";
 export const metadata: Metadata = {
   title: "Everything you get",
   description:
-    "One household plan for scams, AI, apps, games, devices, screen time and privacy. Every free tool and every membership feature, with what is available now and what is planned.",
+    salesShown()
+      ? "One household plan for scams, AI, apps, games, devices, screen time and privacy. Every free tool and every membership feature, with what is available now and what is planned."
+      : "Free tools and guides for scams, AI, apps, games, devices, screen time and privacy.",
 };
 
 /** /what-you-get: the whole package, by pillar. Team 7 (Style). Feature list: components/marketing/product.ts. */
 export default function WhatYouGetPage() {
   const sales = salesShown();
-  const served = (p: string | undefined) => servedPath(p, sales);
   return (
     <>
       <SiteHeader descriptor="Everything you get" />
@@ -43,36 +44,35 @@ export default function WhatYouGetPage() {
 
         <section className="kw-home-section kw-home-section--tight" aria-label="The whole package, by pillar">
           <div className="container">
-            {showStatus() && <p className="kw-home-note kw-mk-legend">
-              <span className="kw-mk-now">Available now</span> you can use today.{" "}
-              <span className="kw-home-tag">Planned</span> is being built and is not available yet.
+            {sales && showStatus() && <p className="kw-home-note kw-mk-legend">
+              Items marked <span className="kw-home-tag">Planned</span> are being built and are not available yet.
             </p>}
-            <FullOffer served={served} />
+            <FullOffer />
           </div>
         </section>
 
         <WhyNow />
-        <Moments served={served} />
+        <Moments />
 
-        <section className="kw-home-section" aria-labelledby="kw-wyg-today">
+        {showMembershipToday() && <section className="kw-home-section" aria-labelledby="kw-wyg-today">
           <div className="container narrow">
             <div className="kw-glass kw-home-card">
-              <h2 id="kw-wyg-today" className="kw-home-card__title">What membership gives you today</h2>
+              <h2 id="kw-wyg-today" className="kw-home-card__title">{sales ? "What membership gives you today" : "What you get today"}</h2>
               <ol className="kw-home-checks">
                 {offer.youGet.map((line) => <li key={line}>{line}</li>)}
               </ol>
-              <p className="kw-home-fine">{offer.alsoIncluded}</p>
+              {sales && <p className="kw-home-fine">{offer.alsoIncluded}</p>}
               {sales && <div data-kw-buy>
                 <p className="kw-home-price__line">{offer.priceLine}</p>
                 <p className="kw-home-fine">{offer.refund}</p>
               </div>}
               <BuyBox sales={sales} />
-              {served("/how-it-works") && (
+              {servedPath("/how-it-works") && (
                 <p className="kw-home-more"><Link href="/how-it-works" prefetch={false}>How it works <span aria-hidden="true">→</span></Link></p>
               )}
             </div>
           </div>
-        </section>
+        </section>}
       </main>
       <SiteFooter />
     </>

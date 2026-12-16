@@ -14,7 +14,7 @@ links below on the live site and confirm each one loads.
 ## Both stores
 
 - **Name:** KeepWise
-- **Developer name:** FRM Systems Ltd (company account) or Ben's name (personal account), whichever is chosen at sign-up
+- **Developer name:** Use the company's full name from `NEXT_PUBLIC_LEGAL_NAME` for the company account.
 - **Category:** Lifestyle (primary), Utilities (secondary). Play: Lifestyle
 - **Support URL:** https://keepwise.uk/trust · **Privacy policy:** https://keepwise.uk/privacy
 - **Age rating:** 4+ / PEGI 3. There's no user-generated content. The offline emergency page names services for sexual

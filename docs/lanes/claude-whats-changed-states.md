@@ -1,0 +1,1 @@
+| `claude/whats-changed-states` | Team 8 Content | Astra | 2 | Show the next guide check on `/library/whats-changed` when there are no corrections. Test one dated correction with a fixture. Off the launch list, second review required. |

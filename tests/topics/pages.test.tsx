@@ -289,6 +289,7 @@ describe("catalogue availability", () => {
     const app = mainHtml(renderToStaticMarkup(<PlatformEntryPage entry={entry} />));
     expect(app).not.toContain(guidePath);
     expect(app).not.toMatch(/Free guide|Available now/);
+    expect(app).not.toMatch(/Full guide|Pointer to the maker’s help|Source consulted|Device-tested/);
   });
 
   it("keeps held items unlinked and distinguishes them from live member features", () => {

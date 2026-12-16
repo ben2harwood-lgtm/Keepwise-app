@@ -3,10 +3,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
+import { GuideDetails } from "../../components/guides/GuideLabels";
 import { getGuides, type Guide } from "../../lib/guides";
+import { servedPath } from "../../lib/release";
 import styles from "../../components/guides/GuidePage.module.css";
 
-const LEAD = "Step-by-step help for a new phone, a worrying text or AI at home. Free, with no account, and each one dated and checked against the official pages.";
+const LEAD = "Step-by-step help for a new phone, a worrying text or AI at home. Free, with no account.";
 
 export const metadata: Metadata = {
   title: "Free guides for families",
@@ -27,6 +29,10 @@ function Cards({ guides }: { guides: Guide[] }) {
         <li key={g.slug} className={`kw-glass ${styles.card}`}>
           <Link className={styles.cardLink} href={`/guides/${g.slug}`}>{g.title}</Link>
           <span className={styles.cardNote}>{g.summary}</span>
+          <details>
+            <summary aria-label={`Guide details and sources for ${g.title}`}>Guide details and sources</summary>
+            <GuideDetails guide={g} />
+          </details>
         </li>
       ))}
     </ul>
@@ -35,7 +41,7 @@ function Cards({ guides }: { guides: Guide[] }) {
 
 /** /guides: every free guide, grouped by what brought the visitor here (Team 8). */
 export default function GuidesIndex() {
-  const guides = getGuides();
+  const guides = getGuides().filter((guide) => servedPath(`/guides/${guide.slug}`));
   const known = new Set(GROUPS.map((g) => g.kind));
   const other = guides.filter((g) => !known.has(g.kind));
   return (
