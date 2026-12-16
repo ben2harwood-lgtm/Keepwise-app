@@ -1,0 +1,1 @@
+| `claude/pricing-page-tiers` | Team 2 Money, account and legal | Astra | 2 | E2 pricing comparison, Plus availability and plan-specific checkout consent. Live checkout closed. Separate review and Ben’s wording approval required. |

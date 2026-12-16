@@ -8,10 +8,10 @@ const day = (offset: number) => new Date(Date.UTC(2028, 6, 1 + offset, 7));
 // 00:15 on 1 July in London. Using the UTC date would move every deadline a day early.
 const renewal = "2028-06-30T23:15:00Z";
 const keys = Array.from({ length: 300 }, (_, i) => "sub" + i);
-const member = (key: string) => ({ key, user_id: key, email: `${key}@example.test`, plan: "standard-year",
+const member = (key: string) => ({ key, user_id: key, email: `${key}@example.test`, plan: "family-year",
   contract_made: "2027-07-01T00:00:00Z", renews_at: renewal });
 const purchase = (key: string, now: Date) => ({ ...member(key), paid_at: now.toISOString(),
-  amount_pence: expectedPence("standard-year", false), renews_at: "2029-07-01T00:00:00Z" });
+  amount_pence: expectedPence("family-year"), renews_at: "2029-07-01T00:00:00Z" });
 const purchases = (d: number) => {
   const paid = new Date(day(d).getTime() - 15 * 60_000);
   return ["quick", "sale", "retry"].map(key => purchase(key + d, paid));
@@ -100,7 +100,7 @@ describe("renewal capacity", () => {
       { ...member("early"), kind: "renewal_early", renews_at: day(30).toISOString() },
       { ...member("lastEarly"), kind: "renewal_early", renews_at: day(8).toISOString() },
       { ...member("later"), kind: "renewal_late", renews_at: day(6).toISOString() },
-      { ...member("monthly"), kind: "renewal_monthly", plan: "standard-month", renews_at: day(2).toISOString() },
+      { ...member("monthly"), kind: "renewal_monthly", plan: "family-month", renews_at: day(2).toISOString() },
       { ...member("tomorrow"), kind: "renewal_late", renews_at: day(1).toISOString() },
     ];
     const report = await run(0, { cap: 3 });
@@ -137,7 +137,7 @@ describe("renewal capacity", () => {
     ["renewal_monthly", -1, "2028-06-30"],
   ] as const)("flags the 210 excess %s reminders only from the last safe UK day", async (kind, last, lastSafeDay) => {
     const { due, run, attempts } = ledger();
-    due.renewals = keys.map(key => ({ ...member(key), kind, plan: kind === "renewal_monthly" ? "standard-month" : "standard-year" }));
+    due.renewals = keys.map(key => ({ ...member(key), kind, plan: kind === "renewal_monthly" ? "family-month" : "family-year" }));
     const before = await run(last - 1, { dryRun: true });
     expect(before.backlog[kind]).toBe(210);
     expect(before.exceptions).toEqual([]);
@@ -148,7 +148,7 @@ describe("renewal capacity", () => {
 
   it("delivers 300 eligible monthly reminders by D-1 despite competing confirmations and a 429", async () => {
     const { due, run, attempts, delivered } = ledger();
-    due.renewals = keys.map(key => ({ ...member(key), kind: "renewal_monthly", plan: "standard-month" }));
+    due.renewals = keys.map(key => ({ ...member(key), kind: "renewal_monthly", plan: "family-month" }));
     for (let d = -7; d < 0; d++) {
       due.bought = purchases(d);
       expect((await run(d, { only: "confirmations" })).sent.purchase_confirmation).toBe(2);

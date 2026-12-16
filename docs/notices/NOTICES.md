@@ -49,8 +49,7 @@ window. The 175-day gap runs from the send time of a delivered monthly reminder 
 It prevents repeats. Check the separate promise of at least one reminder every six months across
 short months and delayed deliveries before offering monthly billing.
 
-Members whose renewal is cancelled, ended, past due or incomplete get no reminders. Founding members are
-`trialing` until their first renewal (trial end), so `trialing` counts as renewing.
+Members whose renewal is cancelled, ended, past due or incomplete get no reminders. Both annual plans follow the yearly schedule. Monthly Family uses the monthly schedule. The job reads the renewal amount from the stored plan and the last payment from the verified invoice.
 
 ## How a run works
 
