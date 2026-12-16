@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { TELLS } from "./session-01";
 import { PRACTICE, SAMPLE } from "./sample";
+import type { MixedReview } from "./mixed-review";
 import type { Message, Option, Route, Step } from "./types";
 import { TrackSession } from "./TrackSession";
 import styles from "./SessionPlayer.module.css";
@@ -173,11 +174,13 @@ export function SessionPlayer({
   routes,
   paperHref,
   dataId,
+  review,
 }: {
   sessionId: string;
   routes: readonly RouteSummary[];
   paperHref: string;
   dataId: string;
+  review?: MixedReview;
 }) {
   const [route, setRoute] = useState<Route | typeof SAMPLE | null>(null);
   const course = routes.length > 1;
@@ -185,9 +188,12 @@ export function SessionPlayer({
   const [preferred, setPreferred] = useState<RouteSummary>();
   const [changing, setChanging] = useState(false);
   const [index, setIndex] = useState(0);
+  const [reviewing, setReviewing] = useState(false);
+  const round = reviewing ? review : undefined;
+  const steps = round?.cases ?? route?.steps;
   const [picked, setPicked] = useState<Picked>(null);
   const [revealed, setRevealed] = useState(false);
-  const reading = useReadAloud(changing ? undefined : route?.steps[index], picked, revealed);
+  const reading = useReadAloud(changing ? undefined : steps?.[index], picked, revealed);
   const heading = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
 
@@ -205,33 +211,40 @@ export function SessionPlayer({
     // Move focus to the new step's heading, but not on first page load.
     if (!started.current) return;
     heading.current?.focus();
-  }, [route, index, changing]);
+  }, [route, index, changing, reviewing]);
 
   function chooseRoute(next: typeof route) {
     started.current = true;
     setChanging(false);
     setPreferred(undefined);
     setRoute(next);
+    setReviewing(false);
     setIndex(0);
     setPicked(null);
     setRevealed(false);
   }
 
   function advance() {
-    setIndex((value) => value + 1);
+    if (round && route && index === round.cases.length - 1) {
+      setReviewing(false);
+      setIndex(route.steps.length - 1);
+    } else {
+      setIndex((value) => value + 1);
+    }
     setPicked(null);
     setRevealed(false);
   }
 
+  const paperSection = round ? "#mixed-review" : route === SAMPLE ? "#sample" : "";
   const controls = course && (
     <div className={styles.controls}>
       {route && <button type="button" className={styles.stop} onClick={() => chooseRoute(null)}>Stop</button>}
       <a href="#for-adults">Adult notes</a>
-      <a href={route === SAMPLE ? `${paperHref}#sample` : paperHref}>Paper</a>
+      <a href={paperHref + paperSection}>Paper</a>
     </div>
   );
 
-  if (!route || changing) {
+  if (!route || !steps || changing) {
     const question = offersSample ? "Youngest player’s age?" : "Who’s doing this together?";
     const showAgesFirst = offersSample && !changing && !preferred;
     const guidance = (
@@ -314,11 +327,11 @@ export function SessionPlayer({
     );
   }
 
-  const step = route.steps[index];
-  const total = route.steps.length;
+  const step = steps[index];
+  const total = steps.length;
   const sample = route === SAMPLE;
   const cue = course && roles(route, step);
-  const previous = route.steps[index - 1];
+  const previous = steps[index - 1];
   const reminders: Message[] = [];
   if (step.kind === "contacts" && previous?.kind === "choice" && previous.message) reminders.push(previous.message);
   if (sample && step.kind === "end") {
@@ -332,6 +345,7 @@ export function SessionPlayer({
       course && PRACTICE, cue,
       ...reminders.map((message) => `${message.from}: ${message.text}`),
       stepSpeech(step, revealed, picked?.option.feedback),
+      step.kind === "end" && review?.title,
       step.kind === "contacts" && picked?.option.outcome === "next" && step.after?.join(" "),
     ].filter(Boolean).join(" "));
   }
@@ -341,7 +355,7 @@ export function SessionPlayer({
       {controls}
       <div className={styles.topline}>
         <p className={styles.progress}>
-          {route.name} · Step {index + 1} of {total}
+          {round?.title ?? route.name} · Step {index + 1} of {total}
         </p>
         <div className={styles.tools}>
           {reading.available && (
@@ -376,9 +390,11 @@ export function SessionPlayer({
           )}
         </div>
       </div>
-      <div className={styles.bar} aria-hidden="true">
-        <span style={{ width: `${((index + 1) / total) * 100}%` }} />
-      </div>
+      {!round && (
+        <div className={styles.bar} aria-hidden="true">
+          <span style={{ width: `${((index + 1) / total) * 100}%` }} />
+        </div>
+      )}
 
       <h2 id="session-step" ref={heading} tabIndex={-1} className={styles.stepTitle}>
         {step.title}
@@ -398,6 +414,16 @@ export function SessionPlayer({
 
       {step.kind === "end" && (
         <>
+          {review && (
+            <div className={styles.actions}>
+              <button type="button" className="button button-secondary" onClick={() => {
+                setIndex(0);
+                setReviewing(true);
+              }}>
+                {review.title}
+              </button>
+            </div>
+          )}
           {step.links && step.links.length > 0 && (
             <div className={styles.actions}>
               {/* Plain links keep next/link's router code out of this page's bundle (TBT budget). */}
