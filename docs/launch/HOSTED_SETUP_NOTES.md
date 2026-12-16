@@ -33,6 +33,7 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 26. `supabase/migrations/kws_gift.sql` (after the retention and cancellation changes, before the final plan binding. Gift checkout stays closed.)
 27. `supabase/migrations/kws_family_plans.sql` (plan binding, entitlement tiers, paid periods and reminder schedule)
 28. `supabase/migrations/kws_plus_upgrade.sql` (apply after file 27 for Family upgrades and refund reinstatement)
+29. `supabase/migrations/kws_gift_confirmation.sql` (apply before the gift page and POST, with charging closed)
 
 - Files 2 to 6 cannot be run twice; a second run stops with an error and changes nothing.
 - Files 3 to 5 name the hosted service's roles `anon`, `authenticated` and `service_role`. They exist on the hosted service.
