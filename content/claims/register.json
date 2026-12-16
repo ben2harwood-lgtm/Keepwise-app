@@ -352,6 +352,56 @@
       "owner": "Team 5 Check anything",
       "status": "pending-ben", "approvedBy": null, "approvedOn": null,
       "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-031",
+      "wording": "I could not read this. Try another screenshot or type the message below.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B5 screenshot flow. See tests/check-anything/screenshot.test.tsx.",
+      "scope": "Unreadable or empty screenshots.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The screenshot reader or review steps change."
+    },
+    {
+      "id": "CLM-032",
+      "wording": "Rotate the picture so the words are upright. Crop out other chats, but keep the whole message and any links.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B5 screenshot flow. See tests/check-anything/screenshot.test.tsx.",
+      "scope": "Preparing a screenshot before selecting it.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The screenshot reader or review steps change."
+    },
+    {
+      "id": "CLM-033",
+      "wording": "Compare the text below with the screenshot. Correct any mistakes, then choose Check it.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B5 screenshot flow. See tests/check-anything/screenshot.test.tsx.",
+      "scope": "Reviewing the transcription before checking.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The screenshot reader or review steps change."
+    },
+    {
+      "id": "CLM-034",
+      "wording": "Check names, amounts and links carefully.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B5 screenshot flow. See tests/check-anything/screenshot.test.tsx.",
+      "scope": "Details to compare with the original message.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The screenshot reader or review steps change."
+    },
+    {
+      "id": "CLM-035",
+      "wording": "Type or paste the message here, then choose Check it.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Checker B5 screenshot flow. See tests/check-anything/screenshot.test.tsx.",
+      "scope": "Manual entry if the screenshot reader cannot provide text.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The screenshot reader or review steps change."
     }
   ]
 }

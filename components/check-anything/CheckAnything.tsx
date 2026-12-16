@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { checkText, type CheckOutcome, type Verdict } from "@/features/check-anything/logic/check";
+import { checkText, partlyReadScreenshot, type CheckOutcome, type Verdict } from "@/features/check-anything/logic/check";
 import { CALL_QUESTIONS, callVerdict, type Answer, type CallQuestionId } from "@/features/check-anything/logic/call";
 import type { LinkResult } from "@/features/check-anything/logic/links";
 import type { SignalId } from "@/features/check-anything/logic/signals";
@@ -51,7 +51,7 @@ const TEXT_ISSUES: Record<string, string> = {
 const SCREENSHOT_ISSUES: Record<Exclude<ScreenshotRead["kind"], "read">, string> = {
   "too-large": "That picture is too big. Try a screenshot of just the message.",
   "unsupported-image": "Choose a PNG or JPEG screenshot.",
-  "unreadable-image": "We couldn't open that picture. Try taking the screenshot again.",
+  "unreadable-image": "I could not read this. Try another screenshot or type the message below.",
   "reader-unavailable": "The reader didn't load. Check you're online for the first use, or paste the message instead.",
 };
 
@@ -250,7 +250,6 @@ export function CheckAnything() {
     if (!offeredShare) return;
     const file = offeredShare;
     setOfferedShare(null);
-    clearAll();
     setMode("screenshot");
     void chooseScreenshot(file);
   }
@@ -264,14 +263,9 @@ export function CheckAnything() {
 
   async function chooseScreenshot(file: File | undefined) {
     if (!file) return;
-    readRun.current.cancelled = true;
+    clearAll();
     const run = { cancelled: false };
     readRun.current = run;
-    setOutcome(null);
-    setShotIssue(null);
-    setShot(null);
-    setShotEdited(false);
-    setText("");
     setReading(0);
     const read = await readScreenshot(file, (fraction) => { if (!run.cancelled) setReading(fraction); }, run);
     if (run.cancelled) return;
@@ -280,11 +274,13 @@ export function CheckAnything() {
       setShotIssue(SCREENSHOT_ISSUES[read.kind]);
       return;
     }
-    const words = read.qr ? `${read.text}\n\nQR code in the picture: ${read.qr}` : read.text;
+    const words = read.qr ? `${read.text}\n\nQR code in the picture: ${read.qr}`.trim() : read.text;
+    if (!words.trim()) {
+      setShotIssue(SCREENSHOT_ISSUES["unreadable-image"]);
+      return;
+    }
     setText(words);
     setShot({ confidence: read.confidence });
-    setEditorKey((key) => key + 1);
-    setOutcome(checkText(words, checkRelease, { today: today(), mode: checkMode, reader: checkReader, model: checkModel, screenshot: { confidence: read.confidence } }));
   }
 
   const call = callVerdict(answers);
@@ -356,25 +352,31 @@ export function CheckAnything() {
           <p id={`${id}-shot-help`} className={styles.help}>
             The picture stays on this device: we read the words here, then you can check them. The first time, this
             downloads our reading tool (about 7 MB) from KeepWise.
+            Rotate the picture so the words are upright. Crop out other chats, but keep the whole message and any links.
           </p>
           <label htmlFor={`${id}-file`} className={styles.label}>Screenshot (PNG or JPEG)</label>
           <input id={`${id}-file`} type="file" accept="image/png,image/jpeg" className={styles.file}
             aria-describedby={`${id}-shot-help`}
             onChange={(event) => { void chooseScreenshot(event.currentTarget.files?.[0]); event.currentTarget.value = ""; }} />
           <p role="status" className={styles.help}>
-            {reading !== null ? `Reading the words on this device… ${Math.round(reading * 100)}%` : ""}
+            {reading !== null ? `Reading the words on this device… ${Math.round(reading * 100)}%`
+              : shot && !shotEdited && !outcome ? "Compare the text below with the screenshot. Correct any mistakes, then choose Check it." : ""}
           </p>
-          {shotIssue && <p role="alert">{shotIssue}</p>}
-          {shot && (
+          {shotIssue && !shotEdited && <p role="alert">{shotIssue}</p>}
+          {(shot || shotIssue) && (
             <>
-              <label htmlFor={`${id}-shot-text`} className={styles.label}>The words we read</label>
-              <p id={`${id}-shot-text-help`} className={styles.help}>Fix anything we read wrongly, then choose Check again.</p>
+              <label htmlFor={`${id}-shot-text`} className={styles.label}>{shot ? "The words we read" : "Message or link"}</label>
+              <p id={`${id}-shot-text-help`} className={styles.help}>
+                {shot ? "Check names, amounts and links carefully." : "Type or paste the message here, then choose Check it."}
+              </p>
               <textarea key={editorKey} id={`${id}-shot-text`} className={styles.textarea} value={text} rows={6}
                 autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}
                 aria-describedby={`${id}-shot-text-help`}
                 onChange={(event) => { setText(event.currentTarget.value); setShotEdited(true); setOutcome(null); }} />
+              {shot && !shotEdited && !outcome && partlyReadScreenshot(text, shot.confidence) &&
+                <p role="alert">{TEXT_ISSUES["screenshot-partly-read"]}</p>}
               <div className={styles.buttons}>
-                <button type="button" className="button button-primary" onClick={runCheck}>Check again</button>
+                <button type="button" className="button button-primary" onClick={runCheck} disabled={!text.trim()}>Check it</button>
                 <button type="button" className="button button-secondary" onClick={clearAll}>Clear</button>
               </div>
             </>

@@ -62,6 +62,10 @@ export interface CheckOptions {
 /** Below this average reading confidence (0 to 100), a screenshot counts as only partly read. */
 export const SCREENSHOT_MIN_CONFIDENCE = 60;
 
+export function partlyReadScreenshot(text: string, confidence: number) {
+  return confidence < SCREENSHOT_MIN_CONFIDENCE || text.trim().split(/\s+/).length < 4;
+}
+
 let counter = 0;
 
 export function checkText(text: string, release: RequestCheckRelease, options: CheckOptions): CheckOutcome {
@@ -162,7 +166,7 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
 
   // KW155: a screenshot read only in part never gives "nothing matched".
   const partlyRead = options.screenshot !== undefined && !(textFailed && !onlyLinks)
-    && (options.screenshot.confidence < SCREENSHOT_MIN_CONFIDENCE || text.trim().split(/\s+/).length < 4);
+    && partlyReadScreenshot(text, options.screenshot.confidence);
   if (partlyRead && verdict === "nothing-matched") verdict = "could-not-check";
   // Part of a message is never "nothing matched": the rest may hold the ask.
   const cutShort = options.partOfMessage === true && verdict === "nothing-matched";

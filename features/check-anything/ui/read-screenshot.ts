@@ -1,4 +1,5 @@
 import { decodeQrPixels, MAX_IMAGE_BYTES, readImageDimensions } from "../../link-and-qr/logic/qr-image";
+import { SCREENSHOT_MIN_CONFIDENCE } from "../logic/check";
 
 /**
  * Reads the words (and any QR code) in a screenshot on this device. The picture is decoded in this page and
@@ -14,6 +15,12 @@ const MAX_SOURCE_SIDE = 8192;
 const MAX_SOURCE_PIXELS = 40_000_000;
 const OCR_SIDE = 2000;
 const QR_SIDE = 1600;
+
+export function screenshotText(raw: string, confidence: number) {
+  // An empty chat bubble can look like a stray letter and punctuation to the reader.
+  if (confidence < SCREENSHOT_MIN_CONFIDENCE && raw.replace(/[^\p{L}\p{N}]/gu, "").length < 2) return "";
+  return raw.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
 
 function draw(bitmap: ImageBitmap, side: number): HTMLCanvasElement | null {
   const scale = Math.min(1, side / Math.max(bitmap.width, bitmap.height));
@@ -77,7 +84,7 @@ export async function readScreenshot(file: File, onProgress: (fraction: number) 
         clearInterval(stop);
       }
       if (signal.cancelled) return { kind: "unreadable-image" };
-      const text = data.text.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+      const text = screenshotText(data.text, data.confidence);
       return { kind: "read", text, confidence: Math.round(data.confidence), qr: qr?.kind === "decoded" ? qr.payload : null };
     } catch {
       return { kind: "reader-unavailable" };
