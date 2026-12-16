@@ -275,7 +275,7 @@
     },
     {
       "id": "CLM-023",
-      "wording": "Do not reply. Tell an adult you trust.",
+      "wording": "Do not reply. Tell someone you trust.",
       "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
       "scope": "Private image requests or threats.",
@@ -315,7 +315,7 @@
     },
     {
       "id": "CLM-027",
-      "wording": "Call the person or organisation on a number you already know.",
+      "wording": "Contact the person or organisation using a number you already know, or their app or a website you type yourself.",
       "sources": ["features/check-anything/ui/next-step.ts"], "surfaces": ["/library/check"], "kind": "boundary",
       "evidence": "Checker B2 wording only. See tests/check-anything/results.test.tsx and features/check-anything/logic/check.ts.",
       "scope": "Default independent check for a message.",
