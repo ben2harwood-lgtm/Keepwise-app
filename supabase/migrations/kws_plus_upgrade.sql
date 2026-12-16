@@ -6,6 +6,7 @@ alter table billing_subscriptions
   add column family_plan text check (family_plan in ('family-year','family-month')),
   add column family_invoice text references billing_payments(invoice_id),
   add column upgrade_request_id bigint references kws_start_requests(id),
+  add column upgrade_retry boolean not null default false,
   add column upgrade_day date,
   add column upgrade_price text,
   add column upgrade_due integer check (upgrade_due between 100 and 100000),
@@ -57,9 +58,12 @@ end $$;
 
 -- Record the quoted amount and the express request together before contacting Stripe to collect.
 -- A request alone never changes access, the plan, or the paid period.
+-- The immutable request id is the attempt id. Payment closes it permanently. An unpaid attempt
+-- (including a decline or uncertain response) expires for resubmission after 30 minutes.
+-- Expiry alone never discards the binding: a delayed webhook can still settle the attempt.
 create function kws_prepare_upgrade(sub uuid, family text, quoted_day date, due integer, plus_price text, wording text)
 returns jsonb language plpgsql set search_path = public, pg_temp as $$
-declare s billing_subscriptions; p billing_payments; request jsonb;
+declare s billing_subscriptions; p billing_payments; request jsonb; prior kws_start_requests;
 begin
   select * into strict s from billing_subscriptions where id = sub for update;
   select * into strict p from billing_payments where subscription_id = sub order by paid_at desc limit 1;
@@ -71,26 +75,39 @@ begin
     or not kwn_start_wording_fits(wording, now()) or plus_price !~ '^price_[A-Za-z0-9]+$' then
     raise exception 'upgrade_unavailable';
   end if;
-  request := kws_note_start_now(s.intent_id, wording);
-  if (request->>'noted') is distinct from 'true' then raise exception 'upgrade_unavailable'; end if;
-  update billing_subscriptions set family_plan = s.plan, family_invoice = family,
-    upgrade_request_id = (request->>'request_id')::bigint,
-    upgrade_day = quoted_day, upgrade_price = plus_price, upgrade_due = due where id = sub;
-  return 'true'::jsonb;
+  if s.upgrade_request_id is not null then
+    select * into strict prior from kws_start_requests where id = s.upgrade_request_id and intent_id = s.intent_id;
+  end if;
+  if prior.requested_at > clock_timestamp() - interval '30 minutes' then
+    -- Recheck checkout eligibility even though reuse does not call kws_note_start_now.
+    if not exists(select 1 from billing_intents i where i.id = s.intent_id and i.erased_at is null and not i.refunded)
+      or (s.family_invoice, s.upgrade_day, s.upgrade_due, s.upgrade_price, prior.wording)
+        is distinct from (family, quoted_day, due, plus_price, wording) then
+      raise exception 'upgrade_unavailable';
+    end if;
+  else
+    request := kws_note_start_now(s.intent_id, wording);
+    if (request->>'noted') is distinct from 'true' then raise exception 'upgrade_unavailable'; end if;
+    update billing_subscriptions set family_plan = s.plan, family_invoice = family,
+      upgrade_request_id = (request->>'request_id')::bigint, upgrade_retry = s.upgrade_request_id is not null,
+      upgrade_day = quoted_day, upgrade_price = plus_price, upgrade_due = due where id = sub returning * into s;
+  end if;
+  return jsonb_build_object('attempt', s.upgrade_request_id::text, 'retry', s.upgrade_retry);
 end $$;
 revoke all on function kws_prepare_upgrade(uuid,text,date,integer,text,text) from public, anon, authenticated;
 grant execute on function kws_prepare_upgrade(uuid,text,date,integer,text,text) to service_role;
 
--- Stripe dates invoices to whole seconds. Only the tick saved with this quote can qualify.
-create function kws_upgrade_request(intent uuid, created timestamptz)
+-- Match the exact attempt first. The invoice clock only bounds the elapsed time for that request.
+create function kws_upgrade_request(intent uuid, attempt text, created timestamptz)
 returns table (wording text, requested_at timestamptz)
 language sql stable set search_path = public, pg_temp as $$
   select r.wording, r.requested_at
   from billing_subscriptions s join kws_start_requests r on r.id = s.upgrade_request_id and r.intent_id = s.intent_id
-  where s.intent_id = intent and date_trunc('second', r.requested_at) <= created;
+  where s.intent_id = intent and r.id::text = attempt
+    and created - date_trunc('second', r.requested_at) between interval '0 seconds' and interval '3600 seconds';
 $$;
-revoke all on function kws_upgrade_request(uuid,timestamptz) from public, anon, authenticated;
-grant execute on function kws_upgrade_request(uuid,timestamptz) to service_role;
+revoke all on function kws_upgrade_request(uuid,text,timestamptz) from public, anon, authenticated;
+grant execute on function kws_upgrade_request(uuid,text,timestamptz) to service_role;
 
 -- Apply one verified projection event. Same id + same digest is a no-op; same id + other digest fails.
 -- State events apply only if not older than the stored state, so out-of-order delivery cannot revive
@@ -128,8 +145,9 @@ begin
           (e->>'paidAt')::timestamptz, (e->>'periodEnd')::timestamptz);
     end if;
     -- The upgrade is a subsequent invoice on the same contract. It never replaces the first payment.
-    if e ? 'familyInvoice' then
+    if e ? 'familyInvoice' or e ? 'upgradeAttempt' then
       if s.family_invoice is null or s.family_invoice is distinct from (e->>'familyInvoice')
+        or s.upgrade_request_id::text is distinct from (e->>'upgradeAttempt')
         or s.upgrade_due is distinct from (e->>'amountPence')::integer or (e->>'renewal') is distinct from 'true'
         or (s.upgrade_invoice is not null and s.upgrade_invoice <> e->>'invoice') then
         raise exception 'upgrade_binding';
@@ -234,8 +252,13 @@ language sql stable set search_path = public, pg_temp as $$
     kwn_membership_state(s.id), case when s.ended_at > now() then s.ended_at else s.current_period_end end,
     case when p.invoice_id = s.upgrade_invoice then p.paid_at else p.contract_made end, p.dispatched_at, p.info_duty_met
   from kwn_payment_dates p join billing_subscriptions s on s.id = p.subscription_id join users u on u.id = s.user_id
-    left join lateral kwn_start_request(s.intent_id,
-      case when p.invoice_id = s.upgrade_invoice then p.paid_at else p.contract_made end) r on true
+    left join lateral (
+      select a.wording, a.requested_at from kws_start_requests a
+        where p.invoice_id = s.upgrade_invoice and a.id = s.upgrade_request_id and a.intent_id = s.intent_id
+      union all
+      select c.wording, c.requested_at from kwn_start_request(s.intent_id, p.contract_made) c
+        where p.invoice_id is distinct from s.upgrade_invoice
+    ) r on true
   where (not p.renewal or p.invoice_id = s.upgrade_invoice) and p.paid_at <= at and u.email is not null
     and not kwn_notice_done('purchase_confirmation', p.invoice_id, at)
   order by p.paid_at;

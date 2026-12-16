@@ -73,8 +73,14 @@ export async function upgradeToPlus(db: SupabaseClient, config: StripeConfig, su
   }
   const prepared = await db.rpc("kws_prepare_upgrade", { sub: sub.id, family: quote.invoice, quoted_day: quote.day,
     due: quote.due, plus_price: priceId, wording });
-  if (prepared.error || prepared.data !== true) throw new Error("upgrade_unavailable");
-  const updated = modeObject(await stripeRequest(config, path, body, `kws-upgrade-${quote.invoice}`, fetcher), "subscription", config);
+  const { attempt, retry } = prepared.data ?? {};
+  if (prepared.error || typeof attempt !== "string" || !/^[1-9]\d*$/.test(attempt) || typeof retry !== "boolean") {
+    throw new Error("upgrade_unavailable");
+  }
+  body.set("metadata[kws_upgrade_attempt]", attempt);
+  // Preserve the first write's key. A replacement after expiry must not replay a declined collection.
+  const key = `kws-upgrade-${quote.invoice}` + (retry ? `-${attempt}` : "");
+  const updated = modeObject(await stripeRequest(config, path, body, key, fetcher), "subscription", config);
   const changed = list(updated.items);
   if (updated.id !== provider.id || updated.status !== "active" || changed.length !== 1 ||
       changed[0].id !== item || object(changed[0].price).id !== priceId ||

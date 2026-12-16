@@ -109,6 +109,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
     ({ error: null, data: table === "billing_subscriptions" ? [subRow] : [payRow] })) })) }));
   let original: string | undefined;
   const rpc = vi.fn().mockImplementation(async (name, args) => {
+    if (name === "kws_prepare_upgrade") return { data: { attempt: "42", retry: false } };
     if (name === "kwn_request_cancellation") {
       if (!original && !args.allow_new) return { data: [] };
       original ??= args.sent_at;
@@ -826,13 +827,36 @@ describe("Family to Family Plus", () => {
       "items[0][id]": "si_family", "items[0][price]": "price_plus", "billing_cycle_anchor[type]": "now",
       proration_behavior: "none", payment_behavior: "error_if_incomplete", "add_invoice_items[0][price_data][unit_amount]": "-550",
       "metadata[kws_upgrade]": "in_first.2027-02-15.19350",
+      "metadata[kws_upgrade_attempt]": "42",
     });
     // While waiting for the webhook, a retry uses the same key. Once Stripe shows Plus there is no write at all.
+    vi.advanceTimersByTime(2000);
     await post(form);
     expect(f.write.mock.calls[1][0]).toEqual(expect.objectContaining({ body: init.body, headers: init.headers }));
     Object.assign(f.provider, f.updated);
     await post(form);
     expect(f.write).toHaveBeenCalledTimes(2);
+  });
+
+  it("uses a fresh idempotency key for a replacement attempt after expiry", async () => {
+    const f = monthly();
+    f.rpc.mockResolvedValue({ data: { attempt: "43", retry: true } });
+    await post(form);
+    await post(form);
+    expect(f.write).toHaveBeenCalledTimes(2);
+    const [init] = f.write.mock.calls[0];
+    expect(new Headers(init.headers).get("Idempotency-Key")).toBe("kws-upgrade-in_first-43");
+    expect(new URLSearchParams(String(init.body)).get("metadata[kws_upgrade_attempt]")).toBe("43");
+    expect(f.write.mock.calls[1][0]).toMatchObject({ body: init.body, headers: init.headers });
+  });
+
+  it("never sends an update without a fixed attempt", async () => {
+    const f = monthly();
+    for (const data of [true, { attempt: "", retry: false }, { attempt: "42" }]) {
+      f.rpc.mockResolvedValueOnce({ data });
+      expect((await post(form)).headers.get("location")).toBe("/account?result=held");
+    }
+    expect(f.write).not.toHaveBeenCalled();
   });
 
   it("quotes a paid annual alignment trial and ends it in the same write that collects Plus", async () => {

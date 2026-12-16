@@ -27,7 +27,7 @@ const STATUSES = ["incomplete", "incomplete_expired", "trialing", "active", "pas
 
 interface Base { version: 1; id: string; occurredAt: string; subscription: string }
 export interface InvoicePaid extends Base { kind: "invoice_paid"; invoice: string; paymentId: string; amountPence: number;
-  currency: "GBP"; renewal: boolean; paidAt: string; periodEnd: string; familyInvoice?: string }
+  currency: "GBP"; renewal: boolean; paidAt: string; periodEnd: string; familyInvoice?: string; upgradeAttempt?: string }
 export interface InvoiceRefunded extends Base { kind: "invoice_refunded"; invoice: string; paymentId: string;
   family?: { invoice: string; cancelInfoAt: string | null; restore: boolean } }
 export interface SubscriptionState extends Base { kind: "subscription_state"; status: string; periodEnd: string;
@@ -141,10 +141,12 @@ function paidPeriodEnd(invoice: Record<string, unknown>, plan: Plan, paidAt: str
 async function upgradeTerms(invoice: Record<string, unknown>, bound: Binding, db: SupabaseClient) {
   const { family_invoice: familyInvoice, upgrade_due: due, upgrade_price: price, upgrade_day: day } = bound;
   const details = object(object(invoice.parent).subscription_details);
+  const { kws_upgrade: token, kws_upgrade_attempt: attempt } = object(details.metadata);
   const full = expectedPence("plus-year");
   if (!bound.intent_id || !familyInvoice || !day || !price || !due || due > full ||
       (bound.upgrade_invoice && bound.upgrade_invoice !== invoice.id) ||
-      object(details.metadata).kws_upgrade !== [familyInvoice, day, due].join(".")) throw new Error("upgrade_binding");
+      typeof attempt !== "string" || !/^[1-9]\d*$/.test(attempt) ||
+      token !== [familyInvoice, day, due].join(".")) throw new Error("upgrade_binding");
   const lines = list(invoice.lines);
   const term = lines.find(l => object(l.parent).type === "subscription_item_details");
   const credit = lines.find(l => object(l.parent).type === "invoice_item_details");
@@ -162,16 +164,16 @@ async function upgradeTerms(invoice: Record<string, unknown>, bound: Binding, db
   const end = followingRenewal(start, false);
   if (instant(period.end) !== end.toISOString()) throw new Error("upgrade_period");
 
-  // Use the request saved with the quote and match Stripe's whole-second invoice clock.
+  // Only the invoice's attempt identifies consent. Check elapsed time at Stripe's whole-second precision.
   const created = timestamp(invoice.created);
-  const { data, error } = await db.rpc("kws_upgrade_request", { intent: bound.intent_id, created });
+  const { data, error } = await db.rpc("kws_upgrade_request", { intent: bound.intent_id, attempt, created });
   if (error || !data || data.length !== 1) throw new Error("upgrade_period");
   const [request] = data;
   const prepared = new Date(request.requested_at);
   const elapsed = Date.parse(created) / 1000 - Math.floor(prepared.getTime() / 1000);
   if (!(elapsed >= 0 && elapsed <= 3600) || ukDate(prepared) !== day ||
       request.wording !== upgradeStartWording(prepared).version) throw new Error("upgrade_period");
-  return { amount, familyInvoice, periodStart: start };
+  return { amount, familyInvoice, attempt, periodStart: start };
 }
 
 async function paidProjection(eventId: string, occurredAt: string, invoice: Record<string, unknown>, config: StripeConfig,
@@ -201,7 +203,7 @@ async function paidProjection(eventId: string, occurredAt: string, invoice: Reco
   const periodEnd = paidPeriodEnd(invoice, plan, paidAt);
   return { version: 1, id: eventId, kind: "invoice_paid", occurredAt, subscription, invoice: invoiceId, paymentId,
     amountPence: amount, currency: "GBP", renewal, paidAt, periodEnd,
-    ...(upgrade && { familyInvoice: upgrade.familyInvoice }) };
+    ...(upgrade && { familyInvoice: upgrade.familyInvoice, upgradeAttempt: upgrade.attempt }) };
 }
 
 /**

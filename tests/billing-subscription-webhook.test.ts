@@ -50,9 +50,9 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
       : { error: { message: "no rows" }, data: null }),
   })) })) }));
   const request = { id: 42, requested_at: iso(seconds - 150), wording: "2026-12-11.2" };
-  const db = { from, rpc(name: string, params: Parameters<typeof rpc>[1] & { intent: string; created: string }) {
+  const db = { from, rpc(name: string, params: Parameters<typeof rpc>[1] & { intent: string; attempt: string; created: string }) {
     if (name !== "kws_upgrade_request") return rpc(name, params);
-    const found = params.intent === "intent_family" && request.id === binding.upgrade_request_id &&
+    const found = params.intent === "intent_family" && params.attempt === String(request.id) && request.id === binding.upgrade_request_id &&
       Math.floor(Date.parse(request.requested_at) / 1000) <= Date.parse(params.created) / 1000;
     return { data: found ? [request] : [], error: null };
   } } as unknown as SupabaseClient;
@@ -386,14 +386,29 @@ describe("verified Plus invoices", () => {
     const f = fixture({ plan: "family-month", amount: 19119 });
     Object.assign(f.binding, { intent_id: "intent_family", upgrade_request_id: f.request.id,
       family_invoice: "in_family", upgrade_price: "price_plus", upgrade_due: 19119, upgrade_day: day });
-    Object.assign(f.invoice.parent.subscription_details, { metadata: { kws_upgrade: `in_family.${day}.19119` } });
+    const metadata = { kws_upgrade: `in_family.${day}.19119`, kws_upgrade_attempt: String(f.request.id) };
+    Object.assign(f.invoice.parent.subscription_details, { metadata });
     const term = { amount: 19900, quantity: 1, currency: "gbp", pricing: { price_details: { price: "price_plus" } },
       parent: { type: "subscription_item_details" }, period: { start: seconds - 120, end: seconds - 120 + 365 * 86400 } };
     const credit = { amount: -781, currency: "gbp", parent: { type: "invoice_item_details" } };
     const invoice = Object.assign(f.invoice, { created: term.period.start, billing_reason: "subscription_update",
       lines: { object: "list", has_more: false, data: [credit, term] } });
-    return { ...f, invoice, term, credit };
+    return { ...f, invoice, term, credit, metadata };
   }
+
+  it.each([undefined, "43", "042", 42])("holds a matching quote and time with invalid attempt %s", async attempt => {
+    const f = upgrade();
+    Object.assign(f.metadata, { kws_upgrade_attempt: attempt });
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+
+  it("binds the paid event to the invoice attempt even on later delivery", async () => {
+    const f = upgrade();
+    f.request.requested_at = iso(f.invoice.created + 0.25);
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ upgradeAttempt: "42", familyInvoice: "in_family" });
+  });
 
   it.each([
     ["2026-12-09", "2026-12-09T23:59:30Z", "2026-12-10T00:00:20Z", "2027-12-10T00:00:20.000Z"],

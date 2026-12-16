@@ -3,6 +3,7 @@ do $$
 declare subject uuid; adult uuid; i billing_intents; s billing_subscriptions; family text; plus text;
   starts timestamptz; stops timestamptz; changed timestamptz; refunded timestamptz;
   paid jsonb; refund jsonb; cancel jsonb; ends timestamptz; restore boolean; wording text;
+  prepared jsonb; duplicate jsonb; attempt text; unrelated bigint;
 begin
   foreach restore in array array[true,false] loop
     subject := gen_random_uuid();
@@ -10,7 +11,7 @@ begin
     plus := family || 'plus';
     starts := now() - (case when restore then interval '5 days' else interval '30 days' end);
     stops := starts + interval '365 days';
-    changed := date_trunc('second', now());
+    changed := date_trunc('second', now()) - interval '2 seconds';
     refunded := changed + interval '10 seconds';
     insert into users(email, auth_subject) values (subject::text || '@example.test', subject) returning id into adult;
     i := kws_create_intent(subject, 'family-year', 'price_family', 9900, repeat('a',64));
@@ -34,31 +35,73 @@ begin
     end;
     -- A paid first year aligned to 365 UK days can still be trialing at collection.
     update billing_subscriptions set status = 'trialing' where id = s.id;
-    perform kws_prepare_upgrade(s.id, family, (now() at time zone 'Europe/London')::date, 11000, 'price_plus', wording);
+    prepared := kws_prepare_upgrade(s.id, family, (now() at time zone 'Europe/London')::date, 11000, 'price_plus', wording);
     if not exists(select 1 from billing_subscriptions where id = s.id and family_invoice = family
+      and upgrade_request_id::text = prepared->>'attempt' and prepared->'retry' = 'false'::jsonb
       and plan = 'family-year' and upgrade_invoice is null and status = 'trialing') then
       raise exception 'wrong alignment trial preparation';
     end if;
     update billing_subscriptions set status = 'active' where id = s.id;
-    perform kws_prepare_upgrade(s.id, family, (now() at time zone 'Europe/London')::date, 11000, 'price_plus', wording);
+    if not restore then
+      -- An unpaid attempt can be replaced after expiry, including a failed collection.
+      reset role;
+      update kws_start_requests set requested_at = now() - interval '31 minutes' where id::text = prepared->>'attempt';
+      set local role service_role;
+      duplicate := kws_prepare_upgrade(s.id, family, (now() at time zone 'Europe/London')::date, 11000, 'price_plus', wording);
+      if duplicate->>'attempt' is not distinct from prepared->>'attempt' or duplicate->'retry' is distinct from 'true'::jsonb then
+        raise exception 'expired attempt not replaced';
+      end if;
+      prepared := duplicate;
+    end if;
+    attempt := prepared->>'attempt';
     -- Fix the preparation time within Stripe's invoice second, then add a later, unrelated tick.
     reset role;
     update kws_start_requests set requested_at = changed + interval '250 milliseconds'
       where id = (select upgrade_request_id from billing_subscriptions where id = s.id) and intent_id = i.id;
     if not found then raise exception 'upgrade request not saved'; end if;
-    insert into kws_start_requests(intent_id, requested_at, wording) values (i.id, changed + interval '500 milliseconds', wording);
+    -- Make the last tick before the whole-second payment visibly different from the upgrade.
+    insert into kws_start_requests(intent_id, requested_at, wording) values (i.id, changed - interval '1 second', '2026-12-13.1');
+    insert into kws_start_requests(intent_id, requested_at, wording) values (i.id, changed + interval '500 milliseconds', wording)
+      returning id into unrelated;
     set local role service_role;
-    if not exists(select 1 from kws_upgrade_request(i.id, changed) r
+    -- The second preparation lands after invoice creation, before its webhook.
+    duplicate := kws_prepare_upgrade(s.id, family, (now() at time zone 'Europe/London')::date, 11000, 'price_plus', wording);
+    if duplicate is distinct from prepared or exists(select 1 from kws_start_requests where intent_id = i.id and id > unrelated) then
+      raise exception 'duplicate replaced the first attempt';
+    end if;
+    begin
+      update billing_intents set refunded = true where id = i.id;
+      perform kws_prepare_upgrade(s.id, family, (now() at time zone 'Europe/London')::date, 11000, 'price_plus', wording);
+      raise exception 'reused attempt after checkout refund';
+    exception when raise_exception then
+      if sqlerrm <> 'upgrade_unavailable' then raise; end if;
+    end;
+    begin
+      perform kws_prepare_upgrade(s.id, family, (now() at time zone 'Europe/London')::date, 11100, 'price_plus', wording);
+      raise exception 'changed amount under the existing attempt';
+    exception when raise_exception then
+      if sqlerrm <> 'upgrade_unavailable' then raise; end if;
+    end;
+    if not exists(select 1 from kws_upgrade_request(i.id, attempt, changed) r
         where r.requested_at = changed + interval '250 milliseconds')
-      or exists(select 1 from kws_upgrade_request(i.id, changed - interval '1 second'))
-      or not exists(select 1 from kws_upgrade_request(i.id, changed + interval '1 second') r
+      or exists(select 1 from kws_upgrade_request(i.id, unrelated::text, changed))
+      or exists(select 1 from kws_upgrade_request(i.id, attempt, changed - interval '1 second'))
+      or exists(select 1 from kws_upgrade_request(i.id, attempt, changed + interval '3601 seconds'))
+      or not exists(select 1 from kws_upgrade_request(i.id, attempt, changed + interval '1 second') r
         where r.requested_at = changed + interval '250 milliseconds') then
       raise exception 'upgrade lookup lost the saved request or crossed the invoice second';
     end if;
     select access_ends into ends from kws_access_window(adult);
     if ends is distinct from stops then raise exception 'gap while collecting'; end if;
     paid := paid || jsonb_build_object('id','evt_' || plus,'invoice',plus,'paymentId','pi_' || plus,'renewal',true,
-      'paidAt',changed,'occurredAt',changed,'periodEnd',changed + interval '1 year','familyInvoice',family,'amountPence',11000);
+      'paidAt',changed,'occurredAt',changed,'periodEnd',changed + interval '1 year','familyInvoice',family,'amountPence',11000,
+      'upgradeAttempt',attempt);
+    begin
+      perform kws_apply_event(paid || jsonb_build_object('upgradeAttempt',unrelated::text), repeat('b',64));
+      raise exception 'accepted unrelated attempt';
+    exception when raise_exception then
+      if sqlerrm <> 'upgrade_binding' then raise; end if;
+    end;
     perform kws_apply_event(paid, repeat('b',64));
     perform kws_apply_event(paid, repeat('b',64));
     select * into strict s from billing_subscriptions where intent_id = i.id;
@@ -80,7 +123,8 @@ begin
       if sqlerrm <> 'subscription_conflict' then raise; end if;
     end;
 
-    if not exists(select 1 from kwn_due_confirmations(changed) where invoice_id = plus and plan = 'plus-year' and amount_pence = 11000)
+    if not exists(select 1 from kwn_due_confirmations(changed) where invoice_id = plus and plan = 'plus-year' and amount_pence = 11000
+        and start_wording = wording and start_requested_at = changed + interval '250 milliseconds')
       or not exists(select 1 from kwn_purchase_copy(adult, family) where plan = 'family-year')
       or exists(select 1 from kwn_due_cooling_off(stops, 7) where subscription_id = s.id)
       or not exists(select 1 from kwn_due_renewals(ends - interval '2 days', 30, 7, 175)
