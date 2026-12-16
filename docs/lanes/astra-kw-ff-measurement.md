@@ -1,1 +1,1 @@
-| `astra/kw-ff-measurement` | Free funnel / notices | Codex | 2 | F8 daily free tool counts and local admin report. Disabled pending privacy review and Ben’s decision. |
+| `astra/kw-ff-measurement` | Free funnel / notices | Codex | 2 | F8 daily free tool counts via the shared `/api/events` allow-list and local admin report. Disabled pending privacy review and Ben’s decision. |

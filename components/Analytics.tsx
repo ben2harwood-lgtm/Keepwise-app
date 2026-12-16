@@ -3,8 +3,7 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { isLaunchPath } from "../lib/launch";
-import { track } from "../lib/events";
+import { measurementEnabled, track } from "../lib/events";
 import { funnelEnabled } from "../lib/funnel";
 import { watchTool } from "../lib/funnel-client";
 
@@ -19,7 +18,7 @@ export function Analytics() {
   const domain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
   useEffect(() => {
-    if (funnelEnabled() || !isLaunchPath("/api/events")) return;
+    if (!measurementEnabled() || funnelEnabled()) return;
     let sessionId: string | undefined;
     try {
       sessionId = sessionStorage.getItem("bsid") ?? undefined;
@@ -37,8 +36,9 @@ export function Analytics() {
     }
   }, []);
 
+  if (!measurementEnabled()) return null;
   if (funnelEnabled()) return <ToolCounts />;
-  if (!isLaunchPath("/api/events") || !domain) return null;
+  if (!domain) return null;
 
   return (
     <Script
