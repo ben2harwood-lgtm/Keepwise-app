@@ -23,21 +23,12 @@ export default function VoiceAndAskPage() {
   return (
     <>
       <SiteHeader />
-      <main className={`${styles.page} kw-backdrop`}>
-        <section className={styles.hero}>
-          <div className="narrow">
-            <p className={styles.kicker}>About 15 to 20 minutes · no account</p>
-            <h1 className={styles.title}>The voice and the ask</h1>
-            <p className={styles.lede}>
-              What would you do if a message sounded like someone you love? Let the youngest player choose first, then talk it through together.
-            </p>
-            <ul className={styles.meta} aria-label="About this session">
-              <li>Session 1 of 10</li>
-              <li>Ages 8 to 18, with an adult</li>
-              <li>This exercise doesn&apos;t save or send your answers</li>
-            </ul>
-          </div>
-        </section>
+      <main className={`${styles.page} ${player.sessionOne} kw-backdrop`}>
+        <header className={`narrow ${player.intro}`}>
+          <p className={styles.kicker}>Session 1 of 10 · With an adult</p>
+          <h1>The voice and the ask</h1>
+          <p>What if a message sounded like someone you love?</p>
+        </header>
 
         <div className={`narrow ${styles.stack}`}>
           <SessionData id="session-data" routes={ROUTES} />
