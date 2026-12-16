@@ -31,6 +31,15 @@ export function firstRenewal(paidAt: Date, interval: "month" | "year" = "year"):
   return new Date(Math.min(startOfUkDay(renewalDay).getTime() + intoDay, endOfUkDay(renewalDay).getTime() - 60_000));
 }
 
+/**
+ * The renewal after the one a reminder announces (Sch 23 para 38). Stripe keeps the billing anchor: the
+ * anchor's day of the month at its time, or the month's last day when that day doesn't exist, and back to
+ * the anchor's day afterwards (31 Jan, 28 Feb, 31 Mar). Monthly plans use the verified UTC cycle start.
+ */
+export function followingRenewal(renewsAt: Date, monthly: boolean, anchor: Date = renewsAt): Date {
+  return billingDate(anchor, renewsAt, monthly ? 1 : 12);
+}
+
 import type { Plan } from "../pricing";
 import { addDays, endOfUkDay, refundDayEnds, startOfUkDay, ukBankHolidays, ukDate, workingDayFrom, UK_EXTRA_BANK_HOLIDAYS } from "./uk-days.mjs";
 // The UK calendar rules (days, bank holidays in every nation, working days) live in uk-days.mjs, shared with the

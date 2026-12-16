@@ -186,9 +186,11 @@ async function validateSession(session: Record<string, unknown>, intent: Checkou
   if (item.quantity !== 1 || item.currency !== "gbp" || item.amount_subtotal !== intent.amountPence ||
       item.amount_total !== intent.amountPence || item.amount_discount !== 0 || item.amount_tax !== 0) throw new Error("stripe_package");
 }
-/** Durable request context prevents an ambiguous unbound create crossing request versions, mode or origin. */
+/** Stamp the offer catalogue in the existing intent digest. The selected plan and the
+ * buyer's dated start request are recorded separately. No clock or buyer data here. */
 export function checkoutContext(config: StripeConfig, origin: string): string {
-  return createHash("sha256").update(JSON.stringify(["kws-plan-checkout-v3", config.mode, origin])).digest("hex");
+  const offers = (Object.keys(plans) as Plan[]).sort().map(plan => [plan, plans[plan], renewalSummary(plan)]);
+  return createHash("sha256").update(JSON.stringify(["kws-plan-checkout-v4", config.mode, origin, offers])).digest("hex");
 }
 /** Stripe can stay open past midnight, so give the rule here and the date on our checkout and receipt. */
 export function renewalSummary(plan: Plan = "family-year"): string {
@@ -419,7 +421,7 @@ export async function receiveStripeEvent(request: Request, config: StripeConfig,
       if (projection?.kind === "invoice_paid") await settleRenewalAfterRefund(projection, config, fetcher);
       return new Response(null, { status: 204, headers });
     }
-    const subscriptionRefund = await subscriptionRefundProjection(event, config, fetcher);
+    const subscriptionRefund = await subscriptionRefundProjection(event, config, db, fetcher);
     if (subscriptionRefund) {
       await persistSubscriptionEvent(db, subscriptionRefund, subscriptionEventDigest(event));
       // Recorded first, then the subscription ends: a failure here answers 503, Stripe retries, and the record is

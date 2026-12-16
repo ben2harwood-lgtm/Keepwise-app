@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { checkoutConfig, prepareCheckout, databaseCheckoutIo, startNowWording, checkoutOpenNow, checkoutSessionExpiry, START_NOW_DECEMBER, START_NOW_JANUARY, type CheckoutIo, type CheckoutIntent } from "../lib/checkout";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { offer, pricing } from "../lib/pricing";
+import { offer, plans, pricing } from "../lib/pricing";
 import { POST } from "../app/api/billing/checkout/route";
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 import { getDb } from "../lib/db";
@@ -153,6 +153,7 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     ["plus-year", 19900, "year", "STRIPE_PRICE_PLUS_YEAR"],
   ] as const)("takes %s from form to stored intent and provider", async (plan, amount, interval, setting) => {
     nativeEnv(); const f = nativeFixture();
+    vi.stubEnv("PLUS_ON_SALE", "1");
     vi.stubEnv(setting, "price_selected");
     f.row.plan = plan;
     f.row.price_id = f.price.id = "price_selected";
@@ -160,13 +161,34 @@ describe("native test-mode checkout route and REST adapter (no network)", () => 
     f.row.amount_pence = f.price.unit_amount = f.item.amount_total = f.item.amount_subtotal = amount;
     f.session.amount_subtotal = f.session.amount_total = amount;
     vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
-    const req = () => nativePost("system", `&plan=${plan}&start_now=${startNowWording().version}`);
+    const wording = startNowWording(new Date(), plan).version;
+    const req = () => nativePost("system", `&plan=${plan}&start_now=${wording}`);
+    const other = startNowWording(new Date(), plan === "family-year" ? "family-month" : "family-year");
+    expect((await POST(nativePost("system", `&plan=${plan}&start_now=${other.version}`))).headers.get("location")).toContain("refused=changed");
+    expect(f.rpc).not.toHaveBeenCalled();
+    expect(f.fetcher).not.toHaveBeenCalled();
     expect((await POST(req())).headers.get("location")).toBe(f.session.url);
+    expect(f.rpc).toHaveBeenCalledWith("kws_note_start_now", { intent: INTENT_ID, wording });
     expect(f.rpc).toHaveBeenCalledWith("kws_create_intent", expect.objectContaining({ selected_plan: plan, amount, provider_price: "price_selected" }));
     f.fetcher.mockClear();
     f.row.plan = plan === "plus-year" ? "family-year" : "plus-year";
     expect((await POST(req())).headers.get("location")).toContain("refused=1");
     expect(f.fetcher).not.toHaveBeenCalled();
+  });
+  it.each([["0", "two-tier"], ["1", "family-only"]])("rejects hidden Plus before reading the account (%s, %s)", async (flag, variant) => {
+    nativeEnv();
+    vi.stubEnv("PLUS_ON_SALE", flag);
+    vi.stubEnv("PRICING_VARIANT", variant);
+    vi.stubEnv("STRIPE_PRICE_PLUS_YEAR", "price_plus");
+    vi.mocked(getAdultSession).mockClear();
+    const now = new Date();
+    const version = startNowWording(now, "plus-year").version;
+    const response = await POST(nativePost("system", `&plan=plus-year&start_now=${version}`));
+    expect(response.status).toBe(400);
+    expect(getAdultSession).not.toHaveBeenCalled();
+    const adapter = io();
+    await expect(prepareCheckout("system", adapter, version, now, "plus-year")).rejects.toThrow("checkout_denied");
+    expect(adapter.adult).not.toHaveBeenCalled();
   });
   it.each(["plus-month", "founding", "constructor", "family-year&plan=plus-year"])("refuses invalid or ambiguous plan %s", async plan => {
     nativeEnv(); const f = nativeFixture(); vi.mocked(getDb).mockReturnValue(f.db);
@@ -438,7 +460,7 @@ describe("KW-A8B mode and price-transition fixtures", () => {
 });
 describe("changing plan during subscription checkout", () => {
   function switchPlan(onExpire?: (session: ReturnType<typeof nativeFixture>["session"]) => Response) {
-    nativeEnv(); vi.stubEnv("STRIPE_PRICE_PLUS_YEAR", "price_plus");
+    nativeEnv(); vi.stubEnv("PLUS_ON_SALE", "1"); vi.stubEnv("STRIPE_PRICE_PLUS_YEAR", "price_plus");
     const old = nativeFixture(), next = nativeFixture();
     const id = "87654321-4321-4321-8321-cba987654321";
     Object.assign(old.row, { session_id: old.session.id });
@@ -465,7 +487,7 @@ describe("changing plan during subscription checkout", () => {
       }
       return (retired ? next : old).fetcher(input, init);
     });
-    const submit = () => POST(nativePost("system", `&plan=plus-year&start_now=${startNowWording().version}`));
+    const submit = () => POST(nativePost("system", `&plan=plus-year&start_now=${startNowWording(new Date(), "plus-year").version}`));
     return { old, next, submit, rpc, actions };
   }
   it("requires the new interval before replacing an unpaid monthly session with Plus", async () => {
@@ -476,7 +498,7 @@ describe("changing plan during subscription checkout", () => {
     old.session.amount_total = old.session.amount_subtotal = 1100;
     expect((await submit()).headers.get("location")).toContain("refused=1");
     expect(actions).toEqual(["kws_create_intent"]);
-    const confirm = (interval: string) => POST(nativePost("system", `&plan=plus-year&interval=${interval}&start_now=${startNowWording().version}`));
+    const confirm = (interval: string) => POST(nativePost("system", `&plan=plus-year&interval=${interval}&start_now=${startNowWording(new Date(), "plus-year").version}`));
     expect((await confirm("month")).status).toBe(400);
     expect((await confirm("year&interval=month")).status).toBe(400);
     expect((await confirm("year")).headers.get("location")).toBe(next.session.url);
@@ -551,6 +573,27 @@ describe("KW-A8C abandoned checkout at today's price", () => {
     vi.mocked(getDb).mockReturnValue({ ...f.db, rpc } as unknown as SupabaseClient); vi.stubGlobal("fetch", fetcher);
     return { f, fetcher, rpc, bound };
   }
+  it("stamps the offer in the stored context even when only the plan description changes", () => {
+    nativeEnv();
+    const context = () => checkoutContext(stripeConfig()!, "https://keepwise.test");
+    const before = context();
+    const original = plans["family-year"];
+    try {
+      Object.assign(plans, { "family-year": { ...original, name: "Synthetic revision" } });
+      expect(context()).not.toBe(before);
+    } finally {
+      Object.assign(plans, { "family-year": original });
+    }
+    expect(context()).toBe(before);
+  });
+  it("does not attach today's acceptance to a still-open session from a previous offer", async () => {
+    const { f, rpc, bound } = abandoned();
+    f.session.status = "open";
+    bound.provider_context = "a".repeat(64);
+    expectRefused(await POST(nativePost()));
+    expect(rpc.mock.calls.map(([name]) => name)).toEqual(["kws_create_intent"]);
+    expect(f.fetcher.mock.calls.every(([, init]) => init?.method === "GET")).toBe(true);
+  });
   it("retires an expired unpaid same-price session after a GET-only check and starts a fresh purchase", async () => {
     const { f, fetcher, rpc } = abandoned();
     const response = await POST(nativePost());

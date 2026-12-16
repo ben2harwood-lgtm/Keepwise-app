@@ -43,31 +43,45 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
     payment: { type: "payment_intent", payment_intent: "pi_sub" } }] };
   const rpc = vi.fn(async (_name: string, _params: { e: Record<string, unknown>; digest: string }) => ({ error: null }));
   const bound = opts.bound ?? true;
-  const from = vi.fn((_table: string) => ({ select: vi.fn(() => ({ eq: vi.fn((_k: string, value: string) => ({
+  const binding = { plan: opts.plan ?? "family-year", access_starts: opts.paidAt ?? (renewal ? iso(anchor) : accessStarts),
+    contract_made: iso(anchor), billing_intents: { price_id: "price_fixture" },
+    provider_subscription: "sub_fixture", upgrade_request_id: null as number | null };
+  const family = { invoice_id: "in_family", paid_at: "2026-12-01T11:00:00Z", period_end: "2027-01-01T11:00:00Z",
+    cancel_info_at: "2026-12-01T11:01:00Z" as string | null, refunded: false, renewal: false };
+  const from = vi.fn((table: string) => ({ select: vi.fn(() => ({ eq: vi.fn((_k: string, value: string) => ({
     single: vi.fn(async () => bound
-      ? { error: null, data: { plan: opts.plan ?? "family-year", access_starts: opts.paidAt ?? (renewal ? iso(anchor) : accessStarts), provider_subscription: value,
-          contract_made: iso(anchor), billing_intents: { price_id: "price_fixture" } } }
+      ? { error: null, data: table === "kwn_payment_dates" ? family : { ...binding, provider_subscription: value } }
       : { error: { message: "no rows" }, data: null }),
   })) })) }));
-  const db = { from, rpc } as unknown as SupabaseClient;
+  const request = { id: 42, requested_at: iso(seconds - 150), wording: "2026-12-11.2" };
+  const db = { from, rpc(name: string, params: Parameters<typeof rpc>[1] & { intent: string; attempt: string; created: string }) {
+    if (name !== "kws_upgrade_request") return rpc(name, params);
+    const found = params.intent === "intent_family" && params.attempt === String(request.id) && request.id === binding.upgrade_request_id &&
+      Math.floor(Date.parse(request.requested_at) / 1000) <= Date.parse(params.created) / 1000;
+    return { data: found ? [request] : [], error: null };
+  } } as unknown as SupabaseClient;
   const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
     const path = new URL(String(input)).pathname;
-    if (path === "/v1/invoices/in_fixture") return Response.json(invoice);
+    if (path === `/v1/invoices/${invoice.id}`) return Response.json(invoice);
     if (path === "/v1/subscriptions/sub_fixture" && init?.method === "DELETE") {
       subscription.status = "canceled"; return Response.json(subscription);
     }
     if (path === "/v1/subscriptions/sub_fixture") return Response.json(subscription);
-    if (path === "/v1/payment_intents/pi_sub") return Response.json(payment);
-    if (path === "/v1/charges/ch_sub") return Response.json(charge);
+    if (path === `/v1/payment_intents/${payment.id}`) return Response.json(payment);
+    if (path === `/v1/charges/${charge.id}`) return Response.json(charge);
     if (path === "/v1/invoice_payments") return Response.json(invoicePayments);
     if (path === "/v1/invoices") return Response.json({ object: "list", has_more: false, data: [invoice] });
     if (path === "/v1/refunds" && init?.method === "POST") throw new Error("unexpected refund");
-    if (path === "/v1/refunds") return Response.json({ object: "list", has_more: false, data: refundParts });
+    if (path === "/v1/refunds") {
+      const expanded = new URL(String(input)).searchParams.get("expand[]") === "data.balance_transaction";
+      return Response.json({ object: "list", has_more: false, data: expanded ? refundParts :
+        refundParts.map((r) => ({ ...r, balance_transaction: "txn_refund" })) });
+    }
     if (path === "/v1/refunds/re_sub") return Response.json(refund);
     throw new Error("unexpected fixture request");
   });
   vi.mocked(getDb).mockReturnValue(db); vi.stubGlobal("fetch", fetcher);
-  return { invoice, payment, charge, refund, refundParts, subscription, invoicePayments, rpc, from, fetcher, db };
+  return { invoice, payment, charge, refund, refundParts, subscription, invoicePayments, rpc, from, fetcher, db, binding, family, request };
 }
 function notification(type: string, object: unknown, id = "evt_sub") {
   return { object: "event", livemode: false, id, created: seconds - 10, type, data: { object } };
@@ -443,4 +457,244 @@ it("never grants another month beyond the verified provider period", async () =>
   item.current_period_end = seconds;
   expect((await POST(signed(paidEvent()))).status).toBe(503);
   expect(f.rpc).not.toHaveBeenCalled();
+});
+
+describe("verified Plus invoices", () => {
+  function upgrade(day = "2026-12-10") {
+    const f = fixture({ plan: "family-month", amount: 19119 });
+    Object.assign(f.binding, { intent_id: "intent_family", upgrade_request_id: f.request.id,
+      family_invoice: "in_family", upgrade_price: "price_plus", upgrade_due: 19119, upgrade_day: day });
+    const metadata = { kws_upgrade: `in_family.${day}.19119`, kws_upgrade_attempt: String(f.request.id) };
+    Object.assign(f.invoice.parent.subscription_details, { metadata });
+    const term = { amount: 19900, quantity: 1, currency: "gbp", pricing: { price_details: { price: "price_plus" } },
+      parent: { type: "subscription_item_details" }, period: { start: seconds - 120, end: seconds - 120 + 365 * 86400 } };
+    const credit = { amount: -781, currency: "gbp", parent: { type: "invoice_item_details" } };
+    const invoice = Object.assign(f.invoice, { created: term.period.start, billing_reason: "subscription_update",
+      lines: { object: "list", has_more: false, data: [credit, term] } });
+    return { ...f, invoice, term, credit, metadata };
+  }
+
+  it.each([undefined, "43", "042", 42])("holds a matching quote and time with invalid attempt %s", async attempt => {
+    const f = upgrade();
+    Object.assign(f.metadata, { kws_upgrade_attempt: attempt });
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+
+  it("binds the paid event to the invoice attempt even on later delivery", async () => {
+    const f = upgrade();
+    f.request.requested_at = iso(f.invoice.created + 0.25);
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ upgradeAttempt: "42", familyInvoice: "in_family" });
+  });
+
+  it.each([
+    ["2026-12-09", "2026-12-09T23:59:30Z", "2026-12-10T00:00:20Z", "2027-12-10T00:00:20.000Z"],
+    // The day the clocks go forward ends at 23:00 UTC.
+    ["2026-03-29", "2026-03-29T22:59:30Z", "2026-03-29T23:00:20Z", "2027-03-29T23:00:20.000Z"],
+  ])("records the invoiced credit and year across UK midnight after %s, even on late delivery", async (day, prepared, created, end) => {
+    const f = upgrade(day);
+    f.request.requested_at = prepared;
+    f.invoice.created = f.term.period.start = Date.parse(created) / 1000;
+    f.term.period.end = Date.parse(end) / 1000;
+    f.charge.balance_transaction.created = f.invoice.created + 5;
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ familyInvoice: "in_family", amountPence: 19119,
+      paidAt: iso(f.invoice.created + 5), periodEnd: end });
+  });
+
+  it.each([0, 0.25, 0.5])("accepts the saved request made %s seconds into the invoice creation second", async fraction => {
+    const f = upgrade();
+    f.request.requested_at = iso(f.invoice.created + fraction);
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ familyInvoice: "in_family", invoice: "in_fixture" });
+  });
+
+  it.each([-0.5, 0, 30])("holds an unrelated request even %s seconds from invoice creation", async offset => {
+    const f = upgrade();
+    f.request.id++;
+    f.request.requested_at = iso(f.invoice.created - offset);
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+
+  it.each([-1.25, -1, 3601, 3 * 3600])("holds an invoice created %s seconds from preparation on the same UK day", async offset => {
+    const f = upgrade();
+    f.request.requested_at = iso(f.invoice.created - offset);
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+
+  it("accepts exactly one hour after the upgrade request but cannot use the Family checkout tick", async () => {
+    const f = upgrade();
+    f.request.requested_at = iso(f.invoice.created - 3600);
+    f.request.wording = "2026-12-13.2";
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+    f.request.wording = "2026-12-11.2";
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+  });
+
+  it("holds a next-day invoice created hours after preparation even when its period starts just after midnight", async () => {
+    const f = upgrade("2026-12-09");
+    f.request.requested_at = "2026-12-09T23:59:30Z";
+    f.term.period.start = Date.parse("2026-12-10T00:00:20Z") / 1000;
+    f.term.period.end = Date.parse("2027-12-10T00:00:20Z") / 1000;
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+
+  it("holds a period starting two UK dates later even with a timely invoice", async () => {
+    const f = upgrade("2026-12-08");
+    f.request.requested_at = "2026-12-08T23:59:30Z";
+    f.invoice.created = Date.parse("2026-12-09T00:00:20Z") / 1000;
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+
+  it("verifies the Plus price and separate Family credit, preserving the net charge and a fresh year", async () => {
+    const f = upgrade();
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ familyInvoice: "in_family", invoice: "in_fixture", amountPence: 19119,
+      paymentId: "pi_sub", renewal: true, paidAt: iso(f.term.period.start), periodEnd: iso(f.term.period.end) });
+    Object.assign(f.binding, { plan: "plus-year", upgrade_invoice: "in_fixture" });
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(f.rpc.mock.calls[1]).toEqual(f.rpc.mock.calls[0]);
+  });
+
+  it.each([
+    ["2023-03-01", "2024-03-01"],
+    ["2024-02-29", "2025-02-28"],
+  ])("checks a full calendar year from %s to %s", async (start, end) => {
+    const f = upgrade(start);
+    f.request.requested_at = new Date(start).toISOString();
+    f.term.period.start = Date.parse(start) / 1000;
+    f.invoice.created = f.term.period.start + 1;
+    f.charge.balance_transaction.created = f.invoice.created + 1;
+    f.term.period.end = Date.parse(end) / 1000;
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e.periodEnd).toBe(new Date(end).toISOString());
+  });
+
+  it("replays the initial invoice and all three monthly renewals unchanged after upgrading", async () => {
+    const f = fixture({ plan: "family-month", amount: 1100, paidAt: "2026-09-01T11:00:00Z" });
+    Object.assign(f.subscription.items.data[0], { current_period_start: Date.UTC(2026, 11, 1, 11) / 1000,
+      current_period_end: Date.UTC(2027, 0, 1, 11) / 1000 });
+    const invoices = ["in_first", "in_oct", "in_nov", "in_family"];
+    async function deliver(index: number) {
+      const id = invoices[index];
+      const start = Date.UTC(2026, 8 + index, 1, 11) / 1000;
+      f.invoice.id = f.invoice.payments.data[0].invoice = id;
+      f.invoice.billing_reason = index ? "subscription_cycle" : "subscription_create";
+      f.invoice.lines.data[0].period = { start, end: Date.UTC(2026, 9 + index, 1, 11) / 1000 };
+      f.payment.id = f.charge.payment_intent = f.invoice.payments.data[0].payment.payment_intent = `pi_${index}`;
+      f.charge.id = f.charge.balance_transaction.source = f.payment.latest_charge = `ch_${index}`;
+      f.charge.created = f.charge.balance_transaction.created = start;
+      const event = notification("invoice.paid", { object: "invoice", id, livemode: false }, `evt_${index}`);
+      event.created = start + 10;
+      expect((await POST(signed(event))).status, id).toBe(204);
+    }
+    for (const i of invoices.keys()) await deliver(i);
+    const plus = upgrade();
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(plus.rpc.mock.calls[0][1].e.familyInvoice).toBe("in_family");
+    Object.assign(f.binding, { plan: "plus-year", checkout_plan: "family-month", family_invoice: "in_family",
+      upgrade_day: "2026-12-10", upgrade_invoice: plus.invoice.id, upgrade_price: "price_plus" });
+    f.subscription.items.data[0].price = recurringPrice("price_plus", 19900, "year");
+    vi.mocked(getDb).mockReturnValue(f.db);
+    vi.stubGlobal("fetch", f.fetcher);
+    for (const i of invoices.keys()) {
+      await deliver(i);
+      expect(f.rpc.mock.calls[invoices.length + i]).toEqual(f.rpc.mock.calls[i]);
+    }
+  });
+
+  it("accepts a replay of the credited monthly renewal after the switch, but charges full price on Plus renewal", async () => {
+    const f = fixture({ plan: "family-month", amount: 1100, renewal: true });
+    f.subscription.items.data[0].price = recurringPrice("price_plus", 19900, "year");
+    Object.assign(f.binding, { plan: "plus-year", upgrade_price: "price_plus", checkout_plan: "family-month", family_invoice: "in_fixture", upgrade_invoice: "in_upgrade",
+      upgrade_day: "2026-12-10" });
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    Object.assign(f.binding, { family_invoice: "in_old" });
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).toHaveBeenCalledTimes(1);
+  });
+
+  it("holds mismatched credits, prices, periods and duplicate invoices", async () => {
+    const f = upgrade();
+    f.credit.amount++;
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    f.credit.amount--; f.term.pricing.price_details.price = "price_unknown";
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    f.term.pricing.price_details.price = "price_plus"; f.term.period.end++;
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    f.term.period.end--; Object.assign(f.binding, { upgrade_invoice: "in_other" });
+    expect((await POST(signed(paidEvent()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+
+  function refundedUpgrade() {
+    const f = upgrade();
+    Object.assign(f.binding, { plan: "plus-year", upgrade_invoice: "in_fixture" });
+    Object.assign(f.charge, { refunded: true, amount_refunded: 19119 });
+    const balance = { object: "balance_transaction", type: "refund", source: f.refund.id,
+      currency: "gbp", amount: -f.refund.amount, created: f.refund.created };
+    Object.assign(f.refund, { balance_transaction: balance });
+    return { ...f, balance };
+  }
+
+  const deadline = Date.parse("2026-12-16T00:00:00Z") / 1000; // Family paid and confirmed on 1 December.
+  it.each([
+    [deadline - 1, true], [deadline, false], [deadline + 1, false],
+  ] as const)("decides restoration at Plus refund success %i, despite earlier creation and late delivery", async (success, restore) => {
+    vi.setSystemTime((deadline + 3600) * 1000);
+    const f = refundedUpgrade();
+    f.refund.created = deadline - 60;
+    f.balance.created = success;
+    const event = notification("refund.updated", { object: "refund", id: f.refund.id });
+    event.created = deadline + 10;
+    expect((await POST(signed(event))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ occurredAt: iso(success), family: { restore } });
+  });
+
+  it("uses the last successful part even when it was requested first", async () => {
+    vi.setSystemTime((deadline + 3600) * 1000);
+    const f = refundedUpgrade();
+    f.refund.amount -= 1000;
+    f.balance.amount = -f.refund.amount;
+    f.refund.created = deadline - 60;
+    f.balance.created = deadline - 10;
+    f.refundParts.push(Object.assign({ ...f.refund, id: "re_first", amount: 1000, created: deadline - 120 },
+      { balance_transaction: { ...f.balance, source: "re_first", amount: -1000, created: deadline + 1 } }));
+    const event = notification("charge.refunded", { object: "charge", id: f.charge.id, livemode: false });
+    event.created = deadline + 10;
+    expect((await POST(signed(event))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ occurredAt: iso(deadline + 1), family: { restore: false } });
+  });
+
+  it.each([null, { created: null }, { source: "re_other" }, { amount: -1 }, { currency: "usd" },
+    { type: "charge" }, { created: seconds - 31 }])("holds a Plus refund without verified success evidence (%j)", async (patch) => {
+    const f = refundedUpgrade();
+    Object.assign(f.refund, { balance_transaction: patch && { ...f.balance, ...patch } });
+    const event = notification("charge.refunded", { object: "charge", id: f.charge.id, livemode: false });
+    expect((await POST(signed(event))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+    expect(f.fetcher.mock.calls.some(([, init]) => init?.method === "DELETE")).toBe(false);
+  });
+
+  it.each([
+    ["within Family's window", "2026-12-01", "2026-12-01", "2027-01-01", false, true],
+    ["after Family's window", "2026-11-15", "2026-11-15", "2026-12-15", false, false],
+    ["with late cancellation details", "2026-11-15", "2026-12-05", "2026-12-15", false, true],
+    ["after the paid term", "2026-11-10", null, "2026-12-10", false, false],
+    ["after a Family refund", "2026-12-01", null, "2027-01-01", true, false],
+  ] as const)("a full Plus refund %s uses the credited invoice's own deadline", async (_case, paid, info, end, refunded, restore) => {
+    const f = refundedUpgrade();
+    Object.assign(f.family, { paid_at: paid, period_end: end, cancel_info_at: info, refunded });
+    const event = notification("charge.refunded", { object: "charge", id: "ch_sub", livemode: false });
+    expect((await POST(signed(event))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ kind: "invoice_refunded", invoice: "in_fixture",
+      family: { invoice: "in_family", restore, cancelInfoAt: info } });
+    expect(f.subscription.status).toBe("canceled");
+  });
 });

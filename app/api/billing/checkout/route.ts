@@ -1,6 +1,6 @@
 import { sameOriginPost, readAuthForm, AUTH_HEADERS, appOrigin } from "../../../../lib/auth/policy";
 import { getAdultSession } from "../../../../lib/auth/session";
-import { isPlan, plans } from "../../../../lib/pricing";
+import { isOfferedPlan, plans } from "../../../../lib/pricing";
 import { checkoutPath, isCheckoutTier, prepareCheckout, databaseCheckoutIo, liveCheckoutAllowed, START_NOW_FIELD, START_NOW_VERSIONS, startNowWording, checkoutOpenNow } from "../../../../lib/checkout";
 import { getDb } from "../../../../lib/db";
 import { canSell } from "../../../../lib/legal";
@@ -17,7 +17,7 @@ export async function POST(request: Request): Promise<Response> {
     const tier = form.get("tier") ?? "";
     const plan = form.get("plan") ?? "family-year";
     const interval = form.get("interval");
-    if (!isCheckoutTier(tier) || !isPlan(plan) || form.getAll("plan").length > 1 || (tier !== "system" && form.has("plan")) ||
+    if (!isCheckoutTier(tier) || !isOfferedPlan(plan) || form.getAll("plan").length > 1 || (tier !== "system" && form.has("plan")) ||
         form.getAll("interval").length > 1 || (interval !== null && (!form.has("plan") || interval !== plans[plan].interval)) ||
         [...form.keys()].some(k => k !== "tier" && k !== "plan" && k !== "interval" && k !== START_NOW_FIELD) || form.getAll("tier").length !== 1 ||
         form.getAll(START_NOW_FIELD).length > 1) {
@@ -41,7 +41,7 @@ export async function POST(request: Request): Promise<Response> {
     const ticked = form.get(START_NOW_FIELD) ?? "";
     const now = new Date();
     if (!Object.prototype.hasOwnProperty.call(START_NOW_VERSIONS, ticked)) return refused(refusal + "start");
-    if (ticked !== startNowWording(now).version || !checkoutOpenNow(now)) return refused(refusal + "changed");
+    if (ticked !== startNowWording(now, plan).version || !checkoutOpenNow(now)) return refused(refusal + "changed");
     let destination: string;
     try {
       destination = await prepareCheckout(tier, databaseCheckoutIo(db, session.user,

@@ -1,5 +1,5 @@
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./notices/schedule";
-import { gbpPence, isPlan, offer, plans, type Plan } from "./pricing";
+import { gbpPence, isOfferedPlan, isPlan, offer, plans, type Plan } from "./pricing";
 import { MONTHLY_BILLING } from "./offer";
 import { DMCC_SUBSCRIPTIONS_START, firstRenewal, startOfUkDay, ukDate } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -53,10 +53,11 @@ export interface CheckoutIo {
 }
 /** Redirect only after durable session binding. The native adapter verifies provider mode and terms. */
 export async function prepareCheckout(tier: BillingTier, io: CheckoutIo, startWording = startNowWording().version, now = new Date(), plan: Plan = "family-year"): Promise<string> {
-  if (!isPlan(plan) || (tier === "gift" && !SUBSCRIPTION_BILLING_READY)) throw new Error("checkout_denied");
+  if (tier === "gift" && !SUBSCRIPTION_BILLING_READY) throw new Error("checkout_denied");
   // The tick must be in the wording in force now (startNowWording), and the checkout must close before the contract
   // rules change at the next boundary (checkoutOpenNow), so a buyer always pays under the words they were shown.
-  if (startWording !== startNowWording(now).version || !checkoutOpenNow(now)) throw new Error("checkout_wording");
+  if (!isOfferedPlan(plan)) throw new Error("checkout_denied");
+  if (startWording !== startNowWording(now, plan).version || !checkoutOpenNow(now)) throw new Error("checkout_wording");
   const adult = await io.adult();
   if (!adult || (tier === "stay-current" && (plan !== "family-year" || !adult.hasPaidPurchase)) ||
       (tier === "system" && adult.hasPaidPurchase)) throw new Error("checkout_denied");
@@ -105,7 +106,9 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
             row.tier !== tier || row.currency !== "GBP") throw new Error("checkout_binding");
         const intent: CheckoutIntent = { id: row.id, tier: row.tier, plan: row.plan, amountPence: row.amount_pence, currency: row.currency,
           priceId: row.price_id, sessionId: row.session_id, createdAt: row.created_at, providerContext: row.provider_context };
-        const current = (tier !== "system" || row.plan === plan) && row.price_id === priceId && row.amount_pence === checkoutConfig(tier, plan).amountPence;
+        // Old sessions remain readable for terminal proof, but cannot take a new acceptance.
+        const sameOffer = tier !== "system" || (row.plan === plan && (row.provider_context ?? null) === (providerContext ?? null));
+        const current = sameOffer && row.price_id === priceId && row.amount_pence === checkoutConfig(tier, plan).amountPence;
         // KW-A8C/KW-A8D: an abandoned renewal is retired the same way as an abandoned first purchase.
         const retirable = !attempt && !!terminalUnpaid && !!intent.sessionId;
         if (current && !retirable) return intent;
@@ -152,6 +155,10 @@ export function firstRenewalDate(paidAt: Date, interval: "year" | "month" = "yea
   return firstRenewal(paidAt, interval).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 }
 
+export const CANCEL_NOTICE = "No minimum notice is needed. Cancel before the renewal date to avoid the next payment.";
+export const PRICE_CHANGES = "Price changes apply only at renewal. We email you the new price in time to cancel.";
+export const MINIMUM_COMMITMENT = "Minimum commitment is the first paid period, subject to your cancellation and refund rights.";
+
 /**
  * The key information shown together before payment, separate from the full terms
  * (DMCC Act 2024 s256, Schedule 23). Monthly equivalents are rounded to the penny.
@@ -166,12 +173,11 @@ export function keyInfo(now = new Date(), plan: Plan = "family-year"): string[] 
     : `${renews} (UK time) if you start now`;
   return [
     `Today: you pay ${gbpPence(pence)} for your first ${interval}${equivalent}.`,
-    yearly
-      ? "Starts: today. Your membership opens as soon as the payment goes through, and your first year runs for 365 days from then."
-      : "Starts: today. Your membership opens as soon as the payment goes through. Your first billing month runs from the start of your subscription.",
-    `First renewal: ${timing}, at ${gbpPence(pence)}${equivalent}. It then renews automatically every ${interval} unless you cancel. If we ever change the renewal price, we tell you before your next renewal, in time to cancel before you are charged.`,
+    `Starts: today. Your membership opens as soon as the payment goes through. Your first ${interval} lasts ${yearly ? "365 days" : "one calendar month from the start of your subscription"}. ${MINIMUM_COMMITMENT}`,
+    `First renewal: ${timing}, at ${gbpPence(pence)}${equivalent}. It then renews automatically every ${interval} unless you cancel.`,
+    `If we ever change the renewal price, we tell you before your next renewal. ${PRICE_CHANGES}`,
     ...(yearly ? [RENEWAL_REMINDER_LINE] : [MONTHLY_BILLING, MONTHLY_REMINDERS]),
-    `Cancel: any time, in one step, from your account page. Your membership then runs to the end of the ${interval} you have paid for and is not renewed.`,
+    `Cancel: any time, in one step, from your account page. ${CANCEL_NOTICE} Your membership then runs to the end of the ${interval} you have paid for and is not renewed.`,
     `Refunds: you can cancel within 14 days of paying, by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back, whether or not you have used it. We promise the same after every ${interval}ly renewal. This is on top of your rights under UK consumer law.`,
     // Contracts made from 1 January 2027 have the statutory renewal cooling-off period (DMCC Act 2024 s265; the
     // 2026 Regulations): stated for them (Schedule 23), and never claimed for a December contract.
@@ -191,7 +197,7 @@ export const START_NOW_FIELD = "start_now";
  * and downloads) that opens at once, so the express request to start (CCR 2013 reg 36) comes with the
  * acknowledgement for digital content (reg 37), and our own promise is kept separate so nobody loses money.
  */
-export const START_NOW_DECEMBER = {
+const originalDecember = {
   version: "2026-12-11.2",
   label: "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel, and that once the library and downloads open, the law’s right to cancel does not apply to that digital content. KeepWise’s own promise still applies: if I cancel within the 14 days, I get the whole payment back.",
 } as const;
@@ -201,19 +207,40 @@ export const START_NOW_DECEMBER = {
  * content alone (reg 7), and the membership mixes a service with content, so the buyer keeps the right. The tick is
  * only the request to start straight away.
  */
-export const START_NOW_JANUARY = {
+const originalJanuary = {
   version: "2027-01-01.1",
   label: "Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel. I keep my legal right to cancel within those 14 days, and KeepWise’s own promise means I get the whole payment back if I do.",
 } as const;
-/** The tick in force at a moment (UK calendar): the form posts its version, and checkout refuses any other. */
-export function startNowWording(now = new Date()): { version: string; label: string } {
-  return ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? START_NOW_JANUARY : START_NOW_DECEMBER;
+// Keep each recorded label immutable. The database accepts date.revision values only.
+// These are the choices the buyer ticked, including the billing period for Family.
+function planTicks(choice: string, december: string, january: string) {
+  return {
+    december: { version: december, label: `${choice} ${originalDecember.label}` },
+    january: { version: january, label: `${choice} ${originalJanuary.label}` },
+  };
 }
-/** Every tick wording ever shown, by version (the purchase confirmation quotes the one the buyer ticked). */
-export const START_NOW_VERSIONS: Readonly<Record<string, string>> = {
-  [START_NOW_DECEMBER.version]: START_NOW_DECEMBER.label,
-  [START_NOW_JANUARY.version]: START_NOW_JANUARY.label,
+const ticks = {
+  "family-year": planTicks("I choose KeepWise Family for a year.", "2026-12-13.1", "2027-01-01.2"),
+  "family-month": planTicks("I choose KeepWise Family for a month.", "2026-12-13.2", "2027-01-01.3"),
+  "plus-year": planTicks("I choose KeepWise Family Plus for a year.", "2026-12-13.3", "2027-01-01.4"),
 };
+export const START_NOW_DECEMBER = ticks["family-year"].december;
+export const START_NOW_JANUARY = ticks["family-year"].january;
+
+/** An upgrade changes the existing subscription. Its express request keeps the original wording. */
+export function upgradeStartWording(now: Date) {
+  return ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? originalJanuary : originalDecember;
+}
+
+/** The tick in force for this plan at a moment (UK calendar). */
+export function startNowWording(now = new Date(), plan: Plan = "family-year") {
+  return ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? ticks[plan].january : ticks[plan].december;
+}
+/** Purchase confirmations must still quote the original, pre-plan wording. */
+export const START_NOW_VERSIONS: Readonly<Record<string, string>> = Object.fromEntries(
+  [originalDecember, originalJanuary, ...Object.values(ticks).flatMap(pair => [pair.december, pair.january])]
+    .map(({ version, label }) => [version, label]),
+);
 /** Minutes a Stripe Checkout Session must stay open at the least (Stripe: expires_at at least 30 minutes ahead). */
 const MIN_SESSION_MINUTES = 45;
 /**

@@ -12,13 +12,15 @@ import { confirmationSaved, waitingConfirmation } from "../../lib/notices/waitin
 import { ConfirmationGate } from "../../components/notices/ConfirmationGate";
 import { renderToStaticMarkup } from "react-dom/server";
 import { radarIssueFor, validIssue } from "../../lib/notices/radar";
-import { DEFAULT_WINDOWS, runNotices, definitelyNotSent, nearUkMidnight } from "../../lib/notices/job";
+import { confirmationFor, DEFAULT_WINDOWS, runNotices, definitelyNotSent, nearUkMidnight } from "../../lib/notices/job";
 import { gbpPence, expectedPence, offer } from "../../lib/pricing";
+import { paymentRefund } from "../../lib/billing/membership-account";
 import { deliveryEvent, verifyEvent } from "../../lib/notices/events";
 import { createHmac } from "node:crypto";
 import * as database from "../../lib/db";
 import * as provider from "../../lib/notices/provider";
 import { POST as runScheduledNotices } from "../../app/api/ops/notices/route";
+import { POST as receiveEvent } from "../../app/api/notices/events/route";
 
 const SECRET = "s".repeat(40);
 const USER = "0b7e3c1a-9a4f-4c4e-8f6a-2d3e4f5a6b7c";
@@ -31,6 +33,28 @@ describe("delivery events", () => {
   const body = JSON.stringify({ type: "email.delivered", created_at: "2027-01-05T10:00:03.000Z", data: { email_id: "em_madeup1" } });
   const sign = (b: string, id = "msg_1", ts = "1799143203") => `v1,${createHmac("sha256", Buffer.from(WEBHOOK.slice(6), "base64")).update(`${id}.${ts}.${b}`).digest("base64")}`;
   const now = new Date(1799143203 * 1000);
+  it("acknowledges signed events only when stored or queued by the delivery function", async () => {
+    const rpc = vi.fn().mockResolvedValueOnce({ data: null }).mockResolvedValueOnce({ data: false }).mockResolvedValueOnce({ data: true });
+    vi.spyOn(database, "getDb").mockReturnValue({ rpc } as unknown as ReturnType<typeof database.getDb>);
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(now);
+    const post = (signature = sign(body)) => receiveEvent(new Request("https://example.test/api/notices/events", {
+      method: "POST", body, headers: { "svix-id": "msg_1", "svix-timestamp": "1799143203", "svix-signature": signature },
+    }));
+    try {
+      vi.stubEnv("RESEND_WEBHOOK_SECRET", "");
+      expect((await post()).status).toBe(404);
+      vi.stubEnv("RESEND_WEBHOOK_SECRET", WEBHOOK);
+      expect((await post("v1,bad")).status).toBe(400);
+      expect(rpc).not.toHaveBeenCalled();
+      expect((await post()).status).toBe(503);
+      expect((await post()).status).toBe(200); // Stored before the send was recorded.
+      expect((await post()).status).toBe(200);
+      expect(rpc).toHaveBeenCalledWith("kwn_delivery_event", {
+        provider: "em_madeup1", event: "delivered", at: "2027-01-05T10:00:03.000Z",
+      });
+    } finally { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllEnvs(); }
+  });
   it("accepts only a body signed with the webhook secret, within 5 minutes", () => {
     expect(verifyEvent(WEBHOOK, { id: "msg_1", timestamp: "1799143203", signature: sign(body) }, body, now)).toBe(true);
     expect(verifyEvent(WEBHOOK, { id: "msg_1", timestamp: "1799143203", signature: `v1,bad ${sign(body)}` }, body, now)).toBe(true);
@@ -161,6 +185,19 @@ describe("email words", () => {
     expect(r.text).toContain("Under the law it now ends at the end of 18 January 2029 (UK time). Our own promise gives you until the end of 19 January 2029.");
     expect(r.text).not.toContain("counting today as the first day");
   });
+  it("keeps the cancellation instructions fixed when later arrival can no longer extend the deadline", () => {
+    const facts = { origin: "https://keepwise.uk", plan: "family-year" as const, paidAt: new Date("2027-01-05T10:00:00Z"),
+      pence: 9900, renewsAt: new Date("2028-01-05T10:00:00Z"), renewalPence: 9900, startRequest: null };
+    const early = purchaseConfirmation({ ...facts, deliveredAt: facts.paidAt });
+    expect(early.text).toContain("or any later date under our promise");
+    for (const day of ["2028-01-05", "2028-01-10"]) {
+      const copy = purchaseConfirmation({ ...facts, deliveredAt: new Date(day + "T10:00:00Z") });
+      for (const body of [copy.text, copy.html]) {
+        expect(body).toContain("send your message by the end of 19 January 2028");
+        expect(body).not.toMatch(/any later date|If this email reaches you after|14 days after it arrives/);
+      }
+    }
+  });
   it("a confirmation more than 12 months late says the time to cancel has ended, and offers no refund", () => {
     const r = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "family-year", paidAt: new Date("2027-01-05T10:00:00Z"),
       deliveredAt: new Date("2028-03-01T10:00:00Z"), pence: 9900, renewsAt: new Date("2028-01-05T10:00:00Z"), renewalPence: 9900, startRequest: null });
@@ -266,7 +303,8 @@ describe("purchase confirmation and contracts made before 2027", () => {
     const base = { origin: "https://keepwise.uk", plan: "family-year" as const, paidAt: new Date("2027-03-01T10:00:00Z"), deliveredAt: new Date("2027-03-01T10:00:00Z"), pence: 9900,
       renewsAt: new Date("2028-03-01T10:00:00Z"), renewalPence: 9900 };
     for (const [version, label] of Object.entries(START_NOW_VERSIONS)) expect(START_NOW_WORDINGS[version]).toBe(label);
-    expect(START_NOW_WORDINGS["2027-01-01.1"]).toBe(START_NOW_JANUARY.label);
+    expect(START_NOW_WORDINGS["2027-01-01.1"]).toBe("Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel. I keep my legal right to cancel within those 14 days, and KeepWise’s own promise means I get the whole payment back if I do.");
+    expect(START_NOW_WORDINGS[START_NOW_JANUARY.version]).toBe(START_NOW_JANUARY.label);
     // January's wording keeps the legal right, so the email confirms the request only.
     // A December acknowledgement can never be confirmed for a January contract.
     const crossed = purchaseConfirmation({ ...base, startRequest: { wording: START_NOW_DECEMBER.version, at: new Date("2026-12-31T23:00:00Z") } });
@@ -326,6 +364,78 @@ describe("purchase confirmation and contracts made before 2027", () => {
     // which PR 78 counts once it lands; the email follows cancelEnds either way).
     expect(r.text).toMatch(/until the end of [45] January 2027 \(UK time\)/);
     expect(r.text).toContain("Under our promise, your 14 days to cancel run from 20 December 2026");
+  });
+  const upgrade = {
+    plan: "plus-year", amount_pence: 11000, paid_at: "2027-01-05T10:00:00Z", renews_at: "2028-01-05T10:00:00Z",
+    contract_made: "2026-12-30T10:00:00Z", dispatched_at: null, cancel_info_at: null, info_duty_met: null,
+    start_wording: "2027-01-01.1", start_requested_at: "2027-01-05T09:59:59Z", refunded: false,
+    upgrade_family_end: "2027-12-30T10:00:00Z",
+  };
+  it("keeps a December contract in its cohort but counts the Plus refund window from the January payment", () => {
+    const paid = new Date(upgrade.paid_at);
+    const account = paymentRefund({ invoice: "in_plus", paymentId: "pi_plus", amountPence: upgrade.amount_pence,
+      plan: "plus-year", paidAt: upgrade.paid_at, renewedAt: upgrade.paid_at, periodEnd: upgrade.renews_at,
+      contractMade: upgrade.contract_made, renewal: true, refunded: false,
+      dispatchedAt: upgrade.paid_at, cancelInfoAt: upgrade.paid_at }, paid);
+    expect(account.statutory).toBeNull();
+    expect(account.until?.toISOString()).toBe("2027-01-20T00:00:00.000Z");
+    const email = confirmationFor("https://keepwise.uk", upgrade, paid);
+    for (const body of [email.text, email.html]) {
+      expect(body).toContain("until the end of 19 January 2027");
+      expect(body).toContain("no later than 5 January 2028");
+      expect(body).not.toMatch(/under the law|legal cancellation period|law also gives|null \(UK time\)/i);
+    }
+    const january = confirmationFor("https://keepwise.uk", { ...upgrade, contract_made: "2027-01-01T10:00:00Z" }, paid);
+    expect(january.text).toContain("under the law is 19 January 2027");
+    expect(january.text).toContain("law also gives you a right");
+  });
+  it("explains both possible outcomes before a Plus refund, only for upgrades", () => {
+    const paid = new Date(upgrade.paid_at);
+    const email = confirmationFor("https://keepwise.uk", upgrade, paid);
+    for (const body of [email.text, email.html]) {
+      expect(body).toContain("A full refund ends Family Plus straight away.");
+      expect(body).toContain("If your Family payment is still eligible for a refund when we refund Plus");
+      expect(body).toContain("your Family access continues until 30 December 2027 and will not renew.");
+      expect(body).toContain("Otherwise your membership ends straight away.");
+      expect(body).not.toContain("and your membership ends straight away");
+    }
+    const direct = confirmationFor("https://keepwise.uk", { ...upgrade, upgrade_family_end: null, contract_made: upgrade.paid_at }, paid);
+    expect(direct.text).toContain("and your membership ends straight away");
+    expect(direct.text).not.toContain("your Family payment");
+  });
+  it("the refunded Plus confirmation gives the restored Family end date only when Family was restored", () => {
+    const paid = "2027-03-02T10:00:00Z";
+    const row = {
+      plan: "plus-year", amount_pence: 11000, paid_at: paid, renews_at: "2028-03-02T10:00:00Z",
+      contract_made: paid, dispatched_at: null, cancel_info_at: null, info_duty_met: null,
+      start_wording: null, start_requested_at: null, refunded: true,
+      membership_until: "2027-04-04T23:30:00Z",
+    };
+    const copy = (membership: string) => confirmationFor("https://keepwise.uk", { ...row, membership }, new Date("2027-03-04T10:00:00Z"));
+    const restored = copy("family_restored");
+    for (const content of [restored.text, restored.html]) {
+      expect(content).toContain("We have refunded your Family Plus upgrade in full.");
+      expect(content).toContain("Your KeepWise Family access continues until 5 April 2027 and will not renew.");
+      expect(content).toContain("The contract as it stood when you paid");
+      expect(content).not.toMatch(/membership ended|no longer opens the library|continues until 2 March 2028/);
+    }
+    for (const state of ["ended", "ending"]) {
+      expect(copy(state).text).toContain("your membership ended");
+      expect(copy(state).text).not.toContain("Family access continues");
+    }
+  });
+  it("the original Family confirmation shows restored access after a Plus refund, through the actual end date", () => {
+    const paid = "2027-01-05T10:00:00Z";
+    const copy = confirmationFor("https://keepwise.uk", {
+      plan: "family-month", amount_pence: 1100, paid_at: paid, renews_at: "2027-02-05T10:00:00Z",
+      contract_made: paid, dispatched_at: paid, cancel_info_at: paid, info_duty_met: true,
+      start_wording: null, start_requested_at: null, refunded: false,
+      membership: "ending", membership_until: "2027-03-05T10:00:00Z",
+    }, new Date("2027-02-10T10:00:00Z"));
+    for (const content of [copy.text, copy.html]) {
+      expect(content).toContain("your membership stays open until 5 March 2027 and will not renew");
+      expect(content).not.toContain("no longer opens the library");
+    }
   });
   it("a confirmation sent or downloaded later states where the membership stands now", () => {
     const base = { origin: "https://keepwise.uk", plan: "family-year" as const, paidAt: new Date("2027-01-05T10:00:00Z"),

@@ -91,6 +91,9 @@ vi.mock("node:readline/promises", () => ({
 }));
 
 type Fixture = {
+  startRows?: Record<string, string>[];
+  contractMade?: string;
+  noConfirmation?: boolean;
   refund?: Record<string, unknown>;
   finalRefund?: Record<string, unknown>;
   paidAt?: string;
@@ -224,6 +227,8 @@ function clockFixture(account: ReturnType<typeof accountFixture>, options: Fixtu
 function setup(options: Fixture = {}) {
   const account = accountFixture(options.cohort ? starts[options.cohort] : options.paidAt ?? "2026-12-18T12:00:00Z");
   const { post, sub, provider, row, payments, rpc } = account;
+  const wording = startNowWording(new Date(row.paid_at)).version;
+  if (options.noConfirmation) Object.assign(row, { cancel_info_at: null });
   if (options.adjustedRenewal) {
     sub.status = "trialing";
     Object.assign(provider, { status: sub.status, trial_end: provider.items.data[0].current_period_end });
@@ -298,7 +303,7 @@ function setup(options: Fixture = {}) {
     },
     getByLabel: topLevelForm.getByLabel,
     locator: (selector: string) => selector.startsWith("[name=") ? topLevelForm.locator(selector)
-      : selector === "[data-start-now]" ? { check: async () => { startNowTicked = true; } } as never : ({
+      : selector === "[data-start-now]" ? { inputValue: async () => wording, check: async () => { startNowTicked = true; } } as never : ({
       fill: vi.fn(),
       check: vi.fn(),
       selectOption: vi.fn(),
@@ -360,10 +365,16 @@ function setup(options: Fixture = {}) {
   }), close: vi.fn(async () => {}) });
   const fetcher = vi.fn(async (target: string, optionsInit?: RequestInit) => {
     const url = new URL(target);
+    if (url.origin === ledger && url.pathname === "/rest/v1/kws_start_requests") {
+      if (paid || !startNowTicked || url.searchParams.get("intent_id") !== "eq." + intent ||
+          optionsInit?.redirect !== "error") throw Error("late or unscoped start request read");
+      return Response.json(options.startRows ?? [{ intent_id: intent, requested_at: row.paid_at, wording }]);
+    }
     if (url.origin === ledger && url.pathname === "/rest/v1/billing_payments") {
       if (url.searchParams.get("invoice_id") !== "eq." + invoice || optionsInit?.redirect !== "error") throw Error("unscoped read");
       return Response.json([{ ...row, refunded: refunded && !options.staleLedger, currency: "GBP",
-        billing_subscriptions: { ...sub, ...(erased && !options.leakedIdentity ? { user_id: null, auth_subject: null } : {}) } }]);
+        billing_subscriptions: { ...sub, contract_made: options.contractMade ?? row.paid_at,
+          ...(erased && !options.leakedIdentity ? { user_id: null, auth_subject: null } : {}) } }]);
     }
     if (url.origin !== "https://api.stripe.com") throw Error("unexpected fixture network target");
     const simulated = await clock?.respond(url, optionsInit);
@@ -465,6 +476,24 @@ async function runRehearsal(...args: string[]) {
 }
 
 describe("hosted runner payment evidence", () => {
+  const tick = { intent_id: intent, requested_at: "2026-12-18T11:59:59Z", wording: START_NOW_DECEMBER.version };
+  it.each([
+    { startRows: [] }, { startRows: [tick, tick] }, { startRows: [{ ...tick, intent_id: "other" }] },
+    { startRows: [{ ...tick, wording: START_NOW_JANUARY.version }] }, { startRows: [{ ...tick, requested_at: "bad" }] },
+  ])("stops before card entry without one matching recorded start request %j", async options => {
+    const { formInputs, submit, log } = setup(options);
+    await runRehearsal();
+    expect(formInputs).toHaveLength(0);
+    expect(submit).not.toHaveBeenCalled();
+    expect(log).toHaveBeenCalledWith("FAIL checkout - start request does not match checkout");
+  });
+  it.each([{ contractMade: "2026-12-18T11:59:59Z" }, { contractMade: "bad" }, { noConfirmation: true }])(
+    "requires start evidence by contract time and confirmation evidence before refund %j", async options => {
+      const { post, log } = setup(options);
+      await runRehearsal();
+      expect(log).toHaveBeenCalledWith("FAIL paid home - missing or inconsistent start or confirmation evidence");
+      expect(post).not.toHaveBeenCalled();
+    });
   it("accepts a paid annual subscription marked trialing after first renewal reconciliation", async () => {
     const { log } = setup({ adjustedRenewal: true });
     await runRehearsal();

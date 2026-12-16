@@ -62,6 +62,7 @@ describe("legal notices by release", () => {
     fixture();
     verified.value = false;
     vi.stubEnv("KEEPWISE_RELEASE", release);
+    vi.stubEnv("PLUS_ON_SALE", "1");
     vi.stubEnv("SUPPORT_EMAIL", "  notices@fixture.example  ");
     vi.stubEnv("NEXT_PUBLIC_HOSTING_PROVIDER", "Fixture Hosting");
     vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Fixture Data");
@@ -80,7 +81,7 @@ describe("legal notices by release", () => {
       expect(privacy).toContain("callback card");
     } else {
       const { planPrices } = await import("../lib/offer");
-      expect(terms).toContain(planPrices);
+      expect(terms).toContain(planPrices());
       expect(terms).toContain('id="cancellation-form"');
       expect(privacy).toContain("Your purchase and membership");
     }
@@ -285,6 +286,7 @@ describe("launch legal settings and copy", () => {
       SUBSCRIPTION_BILLING_READY: true,
     }));
     onTestFinished(() => vi.doUnmock("../lib/checkout"));
+    vi.stubEnv("PLUS_ON_SALE", "1");
     vi.stubEnv("KEEPWISE_STUDY", "1"); // The full draft includes the study-only family course.
     vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Fixture Data");
     vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Fixture Mail");
