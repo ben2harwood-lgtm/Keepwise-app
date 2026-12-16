@@ -14,7 +14,7 @@ solicitor reads this before the first sale is Ben's call; the July rule said one
 | [REGISTERED IN] | Place of registration (`NEXT_PUBLIC_REGISTERED_IN`, defaults to England and Wales) |
 | [REGISTERED OFFICE] | The company's registered office (`NEXT_PUBLIC_REGISTERED_OFFICE`) |
 | [ADDRESS] | Trading address for correspondence and cancellations (`NEXT_PUBLIC_LEGAL_ADDRESS`) |
-| [EMAIL] | Support address (`NEXT_PUBLIC_SUPPORT_EMAIL`) |
+| [EMAIL] | Support address (`NEXT_PUBLIC_SUPPORT_EMAIL`, hello@keepwise.uk for live sales) |
 | [ICO NUMBER] | ICO registration number in the company's name (`NEXT_PUBLIC_ICO_NUMBER`) |
 | [VAT LINE] | "Prices include VAT" if the seller is VAT registered; otherwise leave the line out |
 
@@ -42,6 +42,16 @@ are complete, the pages withhold provider arrangements. The notices use `SUPPORT
 the existing public support setting. The override cannot satisfy checkout readiness.
 
 ## Terms, in plain English
+
+**Who can buy** Online only, for one household. The buyer must be a parent or carer aged 18 or over.
+
+**What you need** You need an up-to-date web browser and an internet connection to use the library. You need access to your email for sign-in codes.
+
+**Payment and commitment** We accept card payments only, in pounds sterling. Minimum commitment is the first paid period, subject to your cancellation and refund rights. Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month.
+
+**Renewal** Price changes apply only at renewal. We email you the new price in time to cancel. No minimum notice is needed. Cancel before the renewal date to avoid the next payment.
+
+**Your rights in full** Cancelling and refunds and your consumer rights
 
 **1. Who we are.** [NAME] is provided by [LEGAL NAME], registered in [REGISTERED IN] under company number [COMPANY NUMBER].
 Registered office: [REGISTERED OFFICE]. Trading address: [ADDRESS]. Email: [EMAIL]. [VAT LINE]

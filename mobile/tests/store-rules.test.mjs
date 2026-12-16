@@ -46,6 +46,15 @@ test("iOS and Android build the same checker link as the home screen", () => {
   }
 });
 
+test("both native navigation guards hold the deletion page and submission", () => {
+  const swift = read("ios/App/App/KeepWiseBridge.swift");
+  const java = read("android/app/src/main/java/uk/keepwise/app/StoreRules.java");
+  for (const path of ["/account/delete", "/auth/delete-account"]) {
+    assert.ok(swift.includes(`"${path}"`), `iOS misses ${path}`);
+    assert.ok(java.includes(`"${path}"`), `Android misses ${path}`);
+  }
+});
+
 test("both apps block the buying paths and Stripe, and load the same guard script", () => {
   const swift = read("ios/App/App/KeepWiseBridge.swift");
   const java = read("android/app/src/main/java/uk/keepwise/app/StoreRules.java");
