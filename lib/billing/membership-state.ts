@@ -85,8 +85,14 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
     return { kind: open ? "active" : "expired", source: "manual", control: null, message, canRenew: renewalOpen(end, now) };
   }
 
-  // A refund of any invoice ends the subscription, even before the cancellation webhook arrives.
   const intent = purchase?.id === sub.intentId ? purchase : null;
+  // The Plus refund can leave a paid Family period with no further Stripe renewals.
+  if (!intent?.refunded && !facts.endedNow && sub.upgradeInvoice && sub.status === "canceled" &&
+      sub.plan !== "plus-year" && sub.endedAt && accessOpen(sub.endedAt, now)) {
+    return { kind: "active", source: "manual", control: null, canRenew: false,
+      message: `Your Family membership runs until ${ukDay(sub.endedAt)}. It will not renew.` };
+  }
+  // Other refunds end the subscription, even before the cancellation webhook arrives.
   if (intent?.refunded || sub.payments.some(p => p.refunded)) return {
     kind: "refunded", source: "automatic", control: null, message: ended };
   if (facts.endedNow || sub.endedAt || !["active", "trialing", "past_due", "incomplete"].includes(sub.status)) return {
@@ -149,7 +155,7 @@ export function receiptMembership(adult: AccessUser, purchase: AccountPurchase, 
     Date.parse(first.periodEnd) === Date.parse(state.date);
   return {
     state,
-    plan: mine?.plan,
+    plan: mine?.checkoutPlan ?? mine?.plan,
     amountPence: first?.amountPence ?? purchase.amount_pence,
     paidAt: first?.paidAt ?? purchase.paid_at!,
     paidThrough: first?.periodEnd ?? (mine || sub === undefined ? null : purchase.period_end),

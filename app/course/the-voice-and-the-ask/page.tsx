@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { SessionPlayer } from "../../../components/course/SessionPlayer";
+import player from "../../../components/course/SessionPlayer.module.css";
 import { ROUTES } from "../../../components/course/session-01";
 import { SessionData, summaries } from "../../../components/course/SessionData";
 import styles from "../../../components/free-tools/FreeTools.module.css";
@@ -22,27 +23,18 @@ export default function VoiceAndAskPage() {
   return (
     <>
       <SiteHeader />
-      <main className={`${styles.page} kw-backdrop`}>
-        <section className={styles.hero}>
-          <div className="narrow">
-            <p className={styles.kicker}>About 15 to 20 minutes · no account</p>
-            <h1 className={styles.title}>The voice and the ask</h1>
-            <p className={styles.lede}>
-              What would you do if a message sounded like someone you love? Let the youngest player choose first, then talk it through together.
-            </p>
-            <ul className={styles.meta} aria-label="About this session">
-              <li>Session 1 of 10</li>
-              <li>Ages 8 to 18, with an adult</li>
-              <li>This exercise doesn&apos;t save or send your answers</li>
-            </ul>
-          </div>
-        </section>
+      <main className={`${styles.page} ${player.sessionOne} kw-backdrop`}>
+        <header className={`narrow ${player.intro}`}>
+          <p className={styles.kicker}>Session 1 of 10 · With an adult</p>
+          <h1>The voice and the ask</h1>
+          <p>What if a message sounded like someone you love?</p>
+        </header>
 
         <div className={`narrow ${styles.stack}`}>
           <SessionData id="session-data" routes={ROUTES} />
           <SessionPlayer sessionId="the-voice-and-the-ask" routes={summaries(ROUTES)} paperHref="/course/the-voice-and-the-ask/paper" dataId="session-data" />
 
-          <section className={`kw-glass ${styles.panel}`} aria-labelledby="for-adults">
+          <section className={player.panel} aria-labelledby="for-adults">
             <h2 id="for-adults" className={styles.panelTitle}>For the adult running it</h2>
             <div className={styles.panelBody}>
               <p>Every message here is made up. Any of you can skip a case or stop at any time.</p>

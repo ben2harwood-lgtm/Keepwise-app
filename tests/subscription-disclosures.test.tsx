@@ -36,6 +36,7 @@ describe.each(["2026-12-18", "2027-01-08"])("G1 contract made on %s", day => {
     ["family-month", 1100, "month", "one calendar month"],
     ["plus-year", 19900, "year", "365 days"],
   ] as const)("agrees across %s checkout, terms and durable copies", async (plan, pence, interval, duration) => {
+    vi.stubEnv("PLUS_ON_SALE", "1");
     const paidAt = new Date(day + "T12:00:00Z");
     vi.setSystemTime(paidAt);
     const { default: Checkout } = await import("../app/checkout/[tier]/page");
@@ -47,7 +48,7 @@ describe.each(["2026-12-18", "2027-01-08"])("G1 contract made on %s", day => {
       params: Promise.resolve({ tier: "system" }), searchParams: Promise.resolve({ plan }),
     }));
     const terms = renderToStaticMarkup(await Terms());
-    const tick = startNowWording(paidAt);
+    const tick = startNowWording(paidAt, plan);
     const facts = { plan, pence, renewalPence: pence, origin: "https://keepwise.uk", paidAt,
       contractMade: paidAt, deliveredAt: paidAt, renewsAt: firstRenewal(paidAt, interval),
       startRequest: { at: paidAt, wording: tick.version } };
