@@ -4,7 +4,7 @@
  * public development set. Prints a report; exits 1 if any mark fails.
  *   npx vite-node scripts/check-anything/evaluate.ts <cases.json> [--today 2026-12-14] [--reader | --rules-only]
  *     [--no-model | --model weights.json] (default: the shipped scoring model in release.ts)
- *     [--mix] show verdict counts and independent next steps by expected class on development sets.
+ *     [--mix] show verdict counts by expected class on development sets.
  *   An incomplete run (unscored cases, unknown values, an empty expected category) exits 1. --partial lets a
  *   development set leave a category out; it never excuses unscored or unknown cases.
  */
@@ -14,7 +14,6 @@ import { callVerdict, CALL_QUESTIONS, type Answer, type CallQuestionId } from ".
 import { checkText } from "../../features/check-anything/logic/check";
 import { checkMode, checkReader, checkRelease, modelFor } from "../../features/check-anything/release";
 import type { ScamModel } from "../../features/check-anything/model/score";
-import { CALL_NEXT_STEP, MESSAGE_NEXT_STEP } from "../../features/check-anything/ui/next-step";
 
 export type Expected = "scam" | "check-first" | "looks-ok";
 
@@ -77,20 +76,14 @@ const FORMATS: readonly string[] = ["message", "link", "call", "screenshot"];
 
 export function verdictMix(rows: ReturnType<typeof score>["rows"]): string {
   const verdicts = ["check-first", "second-look", "nothing-matched", "could-not-check"];
-  const answers = rows.filter((row) => verdicts.includes(row.verdict));
-  const nextSteps = (group: typeof answers) => {
-    const count = group.filter((row) => (row.format === "call" ? CALL_NEXT_STEP : MESSAGE_NEXT_STEP).trim()).length;
-    return `${count}/${group.length}`;
-  };
   const width = Math.max(...EXPECTED.map((label) => label.length));
-  const lines = [["expected".padEnd(width), ...verdicts, "next step"].join("  ")];
+  const lines = [["expected".padEnd(width), ...verdicts].join("  ")];
   for (const expected of EXPECTED) {
-    const group = answers.filter((row) => row.expected === expected);
+    const group = rows.filter((row) => row.expected === expected);
     const counts = verdicts.map((verdict) =>
       String(group.filter((row) => row.verdict === verdict).length).padStart(verdict.length));
-    lines.push([expected.padEnd(width), ...counts, nextSteps(group)].join("  "));
+    lines.push([expected.padEnd(width), ...counts].join("  "));
   }
-  lines.push(`Answers ending with a next step: ${nextSteps(answers)}`);
   return lines.join("\n");
 }
 
