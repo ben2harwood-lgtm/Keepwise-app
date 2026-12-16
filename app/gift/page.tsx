@@ -26,7 +26,7 @@ function BoughtGift({ gift }: { gift: Gift }) {
   return <article className="card">
     <h3>{gbpPence(gift.amount_pence)} paid on {new Date(gift.paid_at).toLocaleString("en-GB", { timeZone: "Europe/London" })}</h3>
     <p>Reference <wbr />{gift.intent}</p>
-    {gift.refunded ? <p>Refunded</p> : gift.redeemed ? <p>Code used</p> : <form method="post" action={endpoint}>
+    {gift.refunded ? <p>Refunded</p> : gift.redeemed ? <p>Code used</p> : <form method="post" action={endpoint} data-kw-buy>
       <input type="hidden" name="intent" value={gift.intent} />
       {gift.pending ? <p>Refund awaiting confirmation. Your gift is closed. You can retry this same request.</p> : gift.refundable ?
         <p>Gift locked. You can download and use the code from {new Date(gift.refund_until).toLocaleString("en-GB", { timeZone: "Europe/London" })} UK time.</p> : <>
@@ -78,7 +78,7 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
           </section>}
           <p>Read the <Link href="/terms">terms</Link> and <Link href="/privacy">privacy notice</Link> before continuing.</p>
           {!checkoutOpenNow(now) ? <p>Gift checkout and redemption pause while the terms change. Please come back after midnight UK time.</p> : <>
-            <form className="card" method="post" action={endpoint}>
+            <form className="card" method="post" action={endpoint} data-kw-buy>
               <h2>Use a gift code</h2>
               <p>No card needed. Your year starts today, even if you already have access. Any existing subscription will continue separately.</p>
               <label>Gift code <input name="code" maxLength={48} autoComplete="off" spellCheck={false} required /></label>

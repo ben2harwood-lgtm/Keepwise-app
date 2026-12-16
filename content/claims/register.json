@@ -1545,6 +1545,54 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-16",
       "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
+    },
+    {
+      "id": "CLM-167",
+      "wording": "Family check-in reminders",
+      "sources": [
+        "docs/mobile/STORE-HANDOFF.md"
+      ],
+      "surfaces": [
+        "Apple subtitle"
+      ],
+      "kind": "access",
+      "evidence": "mobile/www/index.html offers monthly and quarterly reminders scheduled in mobile/www/app.js. mobile/www/emergency.html bundles UK contact numbers. Real-device checks outstanding.",
+      "scope": "Draft only for the iOS and Android store listings with the checker off.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-168",
+      "wording": "Set a family reminder and read UK contact details offline.",
+      "sources": [
+        "docs/mobile/STORE-HANDOFF.md"
+      ],
+      "surfaces": [
+        "Google Play short description"
+      ],
+      "kind": "access",
+      "evidence": "mobile/www/index.html offers monthly and quarterly reminders scheduled in mobile/www/app.js. mobile/www/emergency.html bundles UK contact numbers. Real-device checks outstanding.",
+      "scope": "Draft only for the iOS and Android store listings with the checker off.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-169",
+      "wording": "Choose a reminder for a family check-in every month or every three months. Open Who to contact to read UK service numbers even when your phone is offline.",
+      "sources": [
+        "docs/mobile/STORE-HANDOFF.md"
+      ],
+      "surfaces": [
+        "Apple description and Google Play full description"
+      ],
+      "kind": "access",
+      "evidence": "mobile/www/index.html offers monthly and quarterly reminders scheduled in mobile/www/app.js. mobile/www/emergency.html bundles UK contact numbers. Real-device checks outstanding.",
+      "scope": "Draft only for the iOS and Android store listings with the checker off.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
     }
   ]
 }
