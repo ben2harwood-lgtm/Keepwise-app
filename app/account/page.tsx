@@ -20,12 +20,6 @@ import { syncDisclosed } from "../../lib/sync/switch";
 import { householdBrowsers } from "../../lib/sync/leave";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
-const RESULTS: Record<string, string> = {
-  cancelled: "Done. Your membership will not renew. It stays open until the end of the period you have paid for, and you can undo this until then.",
-  resumed: "Done. Your membership will renew as before.",
-  left: "Done. This account has left every shared household and its browsers are no longer listed on our server. The other adults keep their copy of the shared plan. The plan and keys stay on each of your browsers until you stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site's data there.",
-  refunded: "Done. Your refund is on its way to the card you paid with and your membership has ended. Refunds usually take 5 to 10 working days to arrive.",
-};
 
 type EndProgress = Awaited<ReturnType<typeof endNowProgress>>;
 function Membership({ sub, state, progress }: { sub: MemberSubscription; state: MembershipState; progress: EndProgress }) {
@@ -106,20 +100,27 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     ? membershipState(session.user, membership, { purchase, own: true, endedNow: !!progress }) : state;
   // A redirect can be replayed or arrive before the billing webhook. Confirm against this adult's records.
   const result = searchParams?.result;
+  const renewable = own.control && membership?.status !== "incomplete" ? membership : null;
   const confirmed = !unavailable && (
     (result === "left" && browsers === 0) ||
-    (own.source === "automatic" && (
-      (result === "cancelled" && own.kind === "cancelling") ||
-      (result === "resumed" && own.kind === "active") ||
-      (result === "refunded" && own.kind === "refunded")
-    ))
+    (result === "cancelled" && renewable?.cancelAtPeriodEnd === true) ||
+    (result === "resumed" && renewable?.cancelAtPeriodEnd === false) ||
+    (result === "refunded" && own.source === "automatic" && own.kind === "refunded")
   );
-  const unconfirmed = result && Object.prototype.hasOwnProperty.call(RESULTS, result) && !confirmed;
+  const messages: Record<string, string> = {
+    cancelled: own.kind === "cancelling"
+      ? "Done. Your membership will not renew. It stays open until the end of the period you have paid for, and you can undo this until then."
+      : "Done. Your automatic renewal is off.",
+    resumed: own.kind === "active" ? "Done. Your membership will renew as before." : "Done. Your automatic renewal is on.",
+    left: "Done. This account has left every shared household and its browsers are no longer listed on our server. The other adults keep their copy of the shared plan. The plan and keys stay on each of your browsers until you stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site's data there.",
+    refunded: "Done. Your refund is on its way to the card you paid with and your membership has ended. Refunds usually take 5 to 10 working days to arrive.",
+  };
+  const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
   if (membership) purchases = purchases.filter(p => p.id !== membership.intentId);
   const accessNote = state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   return <><SiteHeader /><main data-membership-state={unavailable ? undefined : state.kind}><section className="section"><div className="container narrow">
     <h1 className="page-title">Your account</h1><p>Signed in as {session.user.email}.</p>
-    {confirmed && <p role="status">{RESULTS[result]}</p>}
+    {confirmed && <p role="status">{messages[result]}</p>}
     {(unavailable || result === "held" || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
     <p><Link href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
     {SUBSCRIPTION_BILLING_READY && <p data-kw-buy><Link href="/gift">Give a membership or use a gift code</Link></p>}

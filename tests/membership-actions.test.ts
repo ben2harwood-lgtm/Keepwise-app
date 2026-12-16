@@ -197,6 +197,36 @@ describe("KW-S2 account membership actions", () => {
     expect(confirmed).toContain("Done. Your");
     expect(confirmed).not.toContain("We could not confirm this request");
   });
+  describe.each(["past_due", "waiting", "expired"])("renewal while access is %s", kind => {
+    it.each(["cancel", "resume"])("confirms %s only after the stored setting changes", async action => {
+      const f = kind === "past_due" ? pastDue() : fixture();
+      if (kind === "waiting") f.subRow.access_starts = "2027-03-01T00:00:00Z";
+      if (kind === "expired") f.subRow.current_period_end = f.payRow.period_end = "2027-01-31T00:00:00Z";
+      f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = action === "resume";
+
+      const response = await post(`action=${action}`);
+      expect(await follow(response)).toContain("We could not confirm this request");
+      f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end;
+      const html = await follow(response);
+      expect(html).toContain(`data-membership-state="${kind}"`);
+      expect(html).not.toContain("We could not confirm this request");
+      expect(html).toContain(action === "cancel" ? "Done. Your automatic renewal is off." : "Done. Your automatic renewal is on.");
+      expect(html).not.toMatch(/It stays open|will renew as before/);
+      if (kind === "past_due") expect(html).toContain("We may still take the payment already due.");
+    });
+  });
+  it.each(["ended", "refunded", "incomplete", "another adult"])("rejects renewal redirects for %s", async reason => {
+    const f = fixture({ otherAdult: reason === "another adult" });
+    if (reason === "ended") f.subRow.ended_at = "2027-01-31T00:00:00Z";
+    if (reason === "refunded") f.payRow.refunded = true;
+    if (reason === "incomplete") f.subRow.status = "incomplete";
+    for (const result of ["cancelled", "resumed"]) {
+      f.subRow.cancel_at_period_end = result === "cancelled";
+      const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
+      expect(html).toContain("We could not confirm this request");
+      expect(html).not.toContain("Done. Your");
+    }
+  });
   it("queues before Stripe, confirms the live end date and payment position, and never acknowledges resume", async () => {
     const f = fixture();
     f.provider.status = "past_due";
