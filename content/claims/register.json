@@ -1557,6 +1557,42 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-16",
       "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
+    },
+    {
+      "id": "CLM-181",
+      "wording": "Giving your child their first phone?",
+      "sources": ["lib/home-entries.ts"],
+      "surfaces": ["/", "/first-phone"],
+      "kind": "access",
+      "evidence": "app/page.tsx links iPhone and Android to the matching guide cards in app/first-phone/page.tsx. See tests/home-entries.test.tsx.",
+      "scope": "First-phone navigation only. The existing guides supply the device advice.",
+      "owner": "Team 7 Style",
+      "status": "pending-ben",
+      "withdrawWhen": "Either device guide or its first-phone link is unavailable."
+    },
+    {
+      "id": "CLM-182",
+      "wording": "Worried about a call or text?",
+      "sources": ["app/page.tsx"],
+      "surfaces": ["/"],
+      "kind": "access",
+      "evidence": "The link goes to the existing first-hour scam guidance in app/first-hour/page.tsx.",
+      "scope": "Home page signpost to guidance for a suspected scam.",
+      "owner": "Team 7 Style",
+      "status": "pending-ben",
+      "withdrawWhen": "The first-hour guidance moves or no longer covers suspected scams."
+    },
+    {
+      "id": "CLM-183",
+      "wording": "Get free help",
+      "sources": ["app/page.tsx"],
+      "surfaces": ["/"],
+      "kind": "access",
+      "evidence": "lib/release.ts includes /first-hour in FREE_SITE_PATHS. app/first-hour/page.tsx has no payment or account requirement.",
+      "scope": "Access to the first-hour guidance only.",
+      "owner": "Team 7 Style",
+      "status": "pending-ben",
+      "withdrawWhen": "The first-hour page is no longer freely available."
     }
   ]
 }
