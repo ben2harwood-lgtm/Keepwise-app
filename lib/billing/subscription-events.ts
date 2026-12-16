@@ -221,12 +221,13 @@ export async function subscriptionRefundProjection(event: Record<string, unknown
   if (typeof amount !== "number" || charge.currency !== "gbp" || charge.refunded !== true || charge.amount_refunded !== amount) {
     throw new Error("stripe_partial_refund_held");
   }
-  const occurredAt = await fullRefundTime(chargeId, amount, config, fetcher);
   const invoice = await fetchInvoice(invoiceId, config, fetcher);
   const subscription = invoiceSubscription(invoice);
+  const upgrade = invoice.billing_reason === "subscription_update";
+  const occurredAt = await fullRefundTime(chargeId, amount, config, fetcher, upgrade);
   const result: InvoiceRefunded = { version: 1, id: providerId(event.id, "evt"), kind: "invoice_refunded",
     occurredAt, subscription, invoice: invoiceId, paymentId };
-  if (invoice.billing_reason === "subscription_update") {
+  if (upgrade) {
     const bound = await boundSubscription(db, subscription);
     if (bound.upgrade_invoice !== invoiceId || !bound.family_invoice || amount !== bound.upgrade_due) throw new Error("upgrade_binding");
     const { data: p, error } = await db.from("kwn_payment_dates")
@@ -245,15 +246,26 @@ export async function subscriptionRefundProjection(event: Record<string, unknown
   return result;
 }
 
-/** A split refund closes access when the last part succeeds. */
-async function fullRefundTime(chargeId: string, amount: number, config: StripeConfig, fetcher: typeof fetch): Promise<string> {
-  const refunds = list(await stripeRequest(config, `/v1/refunds?charge=${chargeId}&limit=100`, undefined, undefined, fetcher));
+/** Family restoration needs the last successful debit, even if the first request was pending longest. */
+async function fullRefundTime(chargeId: string, amount: number, config: StripeConfig, fetcher: typeof fetch,
+  upgrade = false): Promise<string> {
+  const expand = upgrade ? "&expand[]=data.balance_transaction" : "";
+  const refunds = list(await stripeRequest(config, `/v1/refunds?charge=${chargeId}&limit=100${expand}`, undefined, undefined, fetcher));
   if (!refunds.length || new Set(refunds.map((r) => providerId(r.id, "re"))).size !== refunds.length ||
       refunds.some((r) => r.object !== "refund" || !refundModeMatches(r, config) || r.status !== "succeeded" || r.charge !== chargeId ||
         typeof r.created !== "number" || !Number.isSafeInteger(r.created) || r.created <= 0 ||
         r.currency !== "gbp" || typeof r.amount !== "number" || !Number.isSafeInteger(r.amount) || r.amount <= 0) ||
       refunds.reduce((sum, r) => sum + Number(r.amount), 0) !== amount) throw new Error("stripe_refund");
-  return timestamp(Math.max(...refunds.map((r) => Number(r.created))));
+  return timestamp(Math.max(...refunds.map((r) => {
+    if (!upgrade) return Number(r.created);
+    const balance = object(r.balance_transaction);
+    if (balance.object !== "balance_transaction" || balance.source !== r.id || balance.type !== "refund" ||
+        balance.amount !== -Number(r.amount) || balance.currency !== r.currency ||
+        typeof balance.created !== "number" || !Number.isSafeInteger(balance.created) || balance.created < Number(r.created)) {
+      throw new Error("stripe_refund_time");
+    }
+    return balance.created;
+  })));
 }
 
 /**

@@ -183,6 +183,18 @@ create or replace view kwn_payment_dates with (security_invoker = true) as
   left join lateral (select max(q.period_end) as renewed_at from billing_payments q
     where q.subscription_id = p.subscription_id and q.period_end < p.period_end) prev on p.renewal;
 
+-- Stripe renewal is canceled immediately, but a restored Family term stays open until ended_at.
+create or replace function kwn_membership_state(sub uuid) returns text
+language sql stable set search_path = public, pg_temp as $$
+  select case
+    when s.ended_at > now() then 'ending'
+    when s.ended_at is not null or s.status in ('canceled', 'incomplete_expired', 'unpaid') then 'ended'
+    when s.status in ('past_due', 'incomplete') then 'collecting'
+    when s.cancel_at_period_end then 'ending'
+    else 'renews' end
+  from billing_subscriptions s where s.id = sub;
+$$;
+
 -- A fresh Plus term gets its own confirmation for the net payment. The first receipt keeps
 -- the original plan even after the subscription has changed. Delivery is keyed by invoice.
 create or replace function kwn_due_confirmations(at timestamptz)
@@ -193,7 +205,7 @@ returns table (user_id uuid, email text, subscription_id uuid, plan text, invoic
 language sql stable set search_path = public, pg_temp as $$
   select s.user_id, u.email, s.id, p.payment_plan, p.invoice_id, p.amount_pence, p.paid_at, p.period_end, p.invoice_id,
     p.refunded, r.wording, r.requested_at, p.cancel_info_at,
-    kwn_membership_state(s.id), s.current_period_end,
+    kwn_membership_state(s.id), case when s.ended_at > now() then s.ended_at else s.current_period_end end,
     case when p.invoice_id = s.upgrade_invoice then p.paid_at else p.contract_made end, p.dispatched_at, p.info_duty_met
   from kwn_payment_dates p join billing_subscriptions s on s.id = p.subscription_id join users u on u.id = s.user_id
     left join lateral kwn_start_request(s.intent_id,
@@ -210,7 +222,7 @@ returns table (invoice_id text, plan text, amount_pence integer, paid_at timesta
   contract_made timestamptz, dispatched_at timestamptz, info_duty_met boolean)
 language sql stable set search_path = public, pg_temp as $$
   select p.invoice_id, s.checkout_plan, p.amount_pence, p.paid_at, p.period_end, r.wording, r.requested_at, p.cancel_info_at, p.refunded,
-    kwn_membership_state(s.id), s.current_period_end,
+    kwn_membership_state(s.id), case when s.ended_at > now() then s.ended_at else s.current_period_end end,
     p.contract_made, p.dispatched_at, p.info_duty_met
   from billing_subscriptions s join kwn_payment_dates p on p.subscription_id = s.id and not p.renewal
     left join lateral kwn_start_request(s.intent_id, p.contract_made) r on true

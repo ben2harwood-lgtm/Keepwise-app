@@ -61,7 +61,11 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
     if (path === "/v1/invoice_payments") return Response.json(invoicePayments);
     if (path === "/v1/invoices") return Response.json({ object: "list", has_more: false, data: [invoice] });
     if (path === "/v1/refunds" && init?.method === "POST") throw new Error("unexpected refund");
-    if (path === "/v1/refunds") return Response.json({ object: "list", has_more: false, data: refundParts });
+    if (path === "/v1/refunds") {
+      const expanded = new URL(String(input)).searchParams.get("expand[]") === "data.balance_transaction";
+      return Response.json({ object: "list", has_more: false, data: expanded ? refundParts :
+        refundParts.map((r) => ({ ...r, balance_transaction: "txn_refund" })) });
+    }
     if (path === "/v1/refunds/re_sub") return Response.json(refund);
     throw new Error("unexpected fixture request");
   });
@@ -458,6 +462,55 @@ describe("verified Plus invoices", () => {
     expect(f.rpc).not.toHaveBeenCalled();
   });
 
+  function refundedUpgrade() {
+    const f = upgrade();
+    Object.assign(f.binding, { plan: "plus-year", upgrade_invoice: "in_fixture" });
+    Object.assign(f.charge, { refunded: true, amount_refunded: 19119 });
+    const balance = { object: "balance_transaction", type: "refund", source: f.refund.id,
+      currency: "gbp", amount: -f.refund.amount, created: f.refund.created };
+    Object.assign(f.refund, { balance_transaction: balance });
+    return { ...f, balance };
+  }
+
+  const deadline = Date.parse("2026-12-16T00:00:00Z") / 1000; // Family paid and confirmed on 1 December.
+  it.each([
+    [deadline - 1, true], [deadline, false], [deadline + 1, false],
+  ] as const)("decides restoration at Plus refund success %i, despite earlier creation and late delivery", async (success, restore) => {
+    vi.setSystemTime((deadline + 3600) * 1000);
+    const f = refundedUpgrade();
+    f.refund.created = deadline - 60;
+    f.balance.created = success;
+    const event = notification("refund.updated", { object: "refund", id: f.refund.id });
+    event.created = deadline + 10;
+    expect((await POST(signed(event))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ occurredAt: iso(success), family: { restore } });
+  });
+
+  it("uses the last successful part even when it was requested first", async () => {
+    vi.setSystemTime((deadline + 3600) * 1000);
+    const f = refundedUpgrade();
+    f.refund.amount -= 1000;
+    f.balance.amount = -f.refund.amount;
+    f.refund.created = deadline - 60;
+    f.balance.created = deadline - 10;
+    f.refundParts.push(Object.assign({ ...f.refund, id: "re_first", amount: 1000, created: deadline - 120 },
+      { balance_transaction: { ...f.balance, source: "re_first", amount: -1000, created: deadline + 1 } }));
+    const event = notification("charge.refunded", { object: "charge", id: f.charge.id, livemode: false });
+    event.created = deadline + 10;
+    expect((await POST(signed(event))).status).toBe(204);
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ occurredAt: iso(deadline + 1), family: { restore: false } });
+  });
+
+  it.each([null, { created: null }, { source: "re_other" }, { amount: -1 }, { currency: "usd" },
+    { type: "charge" }, { created: seconds - 31 }])("holds a Plus refund without verified success evidence (%j)", async (patch) => {
+    const f = refundedUpgrade();
+    Object.assign(f.refund, { balance_transaction: patch && { ...f.balance, ...patch } });
+    const event = notification("charge.refunded", { object: "charge", id: f.charge.id, livemode: false });
+    expect((await POST(signed(event))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+    expect(f.fetcher.mock.calls.some(([, init]) => init?.method === "DELETE")).toBe(false);
+  });
+
   it.each([
     ["within Family's window", "2026-12-01", "2026-12-01", "2027-01-01", false, true],
     ["after Family's window", "2026-11-15", "2026-11-15", "2026-12-15", false, false],
@@ -465,10 +518,8 @@ describe("verified Plus invoices", () => {
     ["after the paid term", "2026-11-10", null, "2026-12-10", false, false],
     ["after a Family refund", "2026-12-01", null, "2027-01-01", true, false],
   ] as const)("a full Plus refund %s uses the credited invoice's own deadline", async (_case, paid, info, end, refunded, restore) => {
-    const f = upgrade();
-    Object.assign(f.binding, { plan: "plus-year", upgrade_invoice: "in_fixture" });
+    const f = refundedUpgrade();
     Object.assign(f.family, { paid_at: paid, period_end: end, cancel_info_at: info, refunded });
-    Object.assign(f.charge, { refunded: true, amount_refunded: 19119 });
     const event = notification("charge.refunded", { object: "charge", id: "ch_sub", livemode: false });
     expect((await POST(signed(event))).status).toBe(204);
     expect(f.rpc.mock.calls[0][1].e).toMatchObject({ kind: "invoice_refunded", invoice: "in_fixture",

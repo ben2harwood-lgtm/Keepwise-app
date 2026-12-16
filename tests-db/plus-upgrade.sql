@@ -88,6 +88,10 @@ begin
     if ends is distinct from (case when restore then stops else refunded end) or s.entitlement_tier <> 'family'
       or s.status <> 'canceled' or not s.cancel_at_period_end then raise exception 'wrong refund outcome'; end if;
     if restore then
+      if not exists(select 1 from kwn_purchase_copy(adult, family) c
+        where c.plan = 'family-year' and not c.refunded and c.membership = 'ending' and c.membership_until = ends) then
+        raise exception 'Family confirmation must show access through the restored term';
+      end if;
       perform kws_apply_event(refund || jsonb_build_object('id','evt_refund' || family,'invoice',family,'paymentId','pi_' || family), repeat('f',64));
       if exists(select 1 from kws_access_window(adult)) then raise exception 'refunded Family still open'; end if;
     end if;
