@@ -18,11 +18,28 @@ export function OfflineReading() {
   useEffect(() => {
     if (!("serviceWorker" in navigator) || isStoreApp(navigator.userAgent) || location.search) return;
     if (!/^\/guides(\/[a-z0-9-]+)?$/.test(path) && path !== "/library/household") return;
-    let current = true;
-    void navigator.serviceWorker.ready.then(({ active }) => {
-      if (current && active?.scriptURL === location.origin + workerPath) active.postMessage(path);
+    const workers = navigator.serviceWorker;
+    const visit = new AbortController();
+    const { signal } = visit;
+    let target: ServiceWorker | null = null;
+
+    // ready can resolve to the old worker. Save once per worker, after its
+    // activation has finished clearing copies from the previous release.
+    function saveWith(worker: ServiceWorker | null) {
+      if (signal.aborted || !worker || worker === target || worker.scriptURL !== location.origin + workerPath) return;
+      target = worker;
+      const save = () => {
+        if (worker === target && worker.state === "activated" && !location.search) worker.postMessage(path);
+      };
+      if (worker.state === "activating") worker.addEventListener("statechange", save, { once: true, signal });
+      else save();
+    }
+
+    workers.addEventListener("controllerchange", () => saveWith(workers.controller), { signal });
+    void workers.ready.then(({ active }) => {
+      if (!target) saveWith(active);
     }).catch(() => {});
-    return () => { current = false; };
+    return () => visit.abort();
   }, [path]);
 
   return null;
