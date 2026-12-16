@@ -1,3 +1,4 @@
+import { recurringPrice, subscriptionLine } from "./helpers/subscription-line";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFile, unlink } from "node:fs/promises";
 import { createHmac } from "node:crypto";
@@ -41,7 +42,7 @@ function accountFixture(start: string) {
   vi.stubEnv("STRIPE_WEBHOOK_SECRET", secret);
   vi.stubEnv("LIBRARY_PREVIEW", "");
   const end = firstRenewal(new Date(start)).toISOString();
-  const sub = { id: "row", user_id: "adult", auth_subject: "subject", intent_id: intent, provider_subscription: subscription,
+  const sub = { id: "row", user_id: "adult", auth_subject: "subject", intent_id: intent, provider_subscription: subscription, billing_intents: { price_id: "price_test" },
     plan: "family-year", status: "active", cancel_at_period_end: false, access_starts: start, current_period_end: end,
     ended_at: null as string | null, created_at: start };
   const row = { subscription_id: sub.id, invoice_id: invoice, payment_id: payment, amount_pence: amount,
@@ -50,7 +51,7 @@ function accountFixture(start: string) {
   const provider = { id: subscription, object: "subscription", livemode: false, latest_invoice: "in_Adjustment",
     status: "active", cancel_at_period_end: false, ended_at: null as number | null, currency: "gbp",
     cancellation_details: { comment: null as string | null },
-    items: { object: "list", has_more: false, data: [{ current_period_end: Date.parse(end) / 1000 }] } };
+    items: { object: "list", has_more: false, data: [{ current_period_end: Date.parse(end) / 1000, quantity: 1, price: recurringPrice("price_test", amount, "year") }] } };
   const user = { id: "adult", email, hasPaidPurchase: true, isCurrent: true, isAdmin: false };
   vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", expiresAt: Date.now() / 1000 + 3600, user });
   const from = (table: string) => ({ select: () => ({ eq: () => {
@@ -153,7 +154,7 @@ function clockFixture(account: ReturnType<typeof accountFixture>, options: Fixtu
   const renewal = { object: "invoice", id: "in_Next", livemode: false, currency: "gbp", billing_reason: "subscription_cycle",
     status: "draft", created: due, amount_due: price, amount_paid: price, amount_remaining: 0,
     parent: { type: "subscription_details", subscription_details: { subscription } },
-    lines: { object: "list", has_more: false, data: [{ parent: { type: "subscription_item_details" }, period: { start: due, end: next } }] },
+    lines: { object: "list", has_more: false, data: [subscriptionLine("price_test", price, due, next)] },
     payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_Next", status: "paid",
       amount_paid: price, currency: "gbp", payment: { type: "payment_intent", payment_intent: "pi_Next" } }] } };
   async function deliver(id: string, type: string, created = clock.frozen_time) {

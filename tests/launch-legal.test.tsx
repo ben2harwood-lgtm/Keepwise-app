@@ -262,6 +262,14 @@ describe("launch legal settings and copy", () => {
     }
   });
 
+  it("explains the billing calendar and the yearly-only Plus plan in the membership terms", async () => {
+    fixture();
+    const { terms } = await notices();
+    expect(text(terms)).toContain("Family Plus is available yearly only.");
+    expect(text(terms)).toContain("If a month is shorter, we use its last day");
+    expect(text(terms)).toContain("UK clocks change");
+  });
+
   it("keeps pending gift terms off the public page while checkout is closed", async () => {
     fixture();
     const Terms = (await import("../app/terms/page")).default;

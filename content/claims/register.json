@@ -1557,6 +1557,42 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-16",
       "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
+    },
+    {
+      "id": "CLM-182",
+      "wording": "Monthly Family renews on the original billing day in UTC. If a month is shorter, we use its last day and return to the original day when possible. We show dates in UK time, so the date can shift when UK clocks change.",
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/terms", "/checkout/system", "/account", "Purchase confirmation"],
+      "kind": "access",
+      "evidence": "G7. tests/family-pricing.test.ts and tests/billing-subscription-webhook.test.ts cover UTC cycles and UK display. Hosted clock rehearsal remains open.",
+      "scope": "Family monthly subscriptions only.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The billing anchor, calendar or display timezone changes."
+    },
+    {
+      "id": "CLM-183",
+      "wording": "one calendar month from the start of your subscription (UTC)",
+      "sources": ["lib/billing/fulfilment.ts"],
+      "surfaces": ["Stripe checkout"],
+      "kind": "access",
+      "evidence": "G7. tests/billing-subscription-checkout.test.ts covers the first provider period and anchor.",
+      "scope": "First renewal on monthly Family only. Hosted rehearsal remains open.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The first billing period or time basis changes."
+    },
+    {
+      "id": "CLM-181",
+      "wording": "Family Plus is available yearly only.",
+      "sources": ["app/terms/page.tsx"],
+      "surfaces": ["/terms"],
+      "kind": "access",
+      "evidence": "Ben approved annual Plus on 13 December. tests/checkout.test.ts rejects plus-month and tests/billing-subscription-webhook.test.ts rejects monthly provider terms for Plus.",
+      "scope": "Family Plus subscriptions. Live checkout remains closed.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "A non-annual Plus plan is offered."
     }
   ]
 }

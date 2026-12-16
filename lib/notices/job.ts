@@ -133,7 +133,8 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
         contractMade: new Date(r.contract_made),
         lastPaid: r.last_paid_pence && r.last_paid_at
           ? { pence: r.last_paid_pence, at: new Date(r.last_paid_at), refunded: r.last_refunded === true } : null,
-        anchor: r.anchor_at ? new Date(r.anchor_at) : null }) });
+        // Monthly checkout verifies the cycle anchor against subscription creation. Capture may be later.
+        anchor: p === "family-month" ? new Date(r.contract_made) : r.anchor_at ? new Date(r.anchor_at) : null }) });
   }
   // 2. Renewal cooling-off notices, from the renewal date (statutory for yearly contracts from 1 Jan 2027).
   const renewed = await rpc<NoticeDates & { user_id: string; email: string; plan: string; renewed_at: string; period_end: string; amount_pence: number | null;

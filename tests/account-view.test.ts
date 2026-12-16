@@ -643,6 +643,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     const receipt = await receiptForPurchase();
     expect(receipt).toContain(`${name} · £${amount / 100} GBP`);
     expect(receipt).toContain(`Your next payment is £${amount / 100}.`);
+    if (plan === "family-month") expect(receipt).toContain("£11 GBP · monthly");
   });
 
   it.each([
@@ -729,6 +730,13 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).toContain("the end of 3 June 2027 (UK time)");
     expect(html).toContain("Our refund promise");
     expect(html).toContain("the end of 8 June 2027 (UK time)");
+  });
+  it("shows the monthly charge and UK date when the UTC renewal crosses midnight", async () => {
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "family-month", currentPeriodEnd: "2027-06-30T23:30:00Z",
+      payments: [{ ...sub().payments[0], amountPence: 1100, periodEnd: "2027-06-30T23:30:00Z" }] }));
+    const html = await account();
+    expect(html).toContain("It renews on 1 July 2027 at £11 a month unless you cancel.");
+    expect(html).toContain("If a month is shorter, we use its last day");
   });
   it("never promises the two yearly emails to a monthly member", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "family-month" }));
