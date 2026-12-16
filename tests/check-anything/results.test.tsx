@@ -58,6 +58,21 @@ describe("Checker verdict summaries", () => {
     expect(now).toMatch(action);
   });
 
+  it.each([
+    ["check-first", "https://paypa1.com/login", false],
+    ["second-look", "https://bit.ly/3xYz", false],
+    ["nothing-matched", "https://www.gov.uk/check-vehicle-tax", false],
+    ["could-not-check", "https://www.gov.uk/check-vehicle-tax", true],
+  ] as const)("gives a Do this now line for %s with a link", (verdict, text, partOfMessage) => {
+    const html = message(text, { partOfMessage });
+    expect(html).toContain('data-verdict="' + verdict + '"');
+    expect(summary(html)[2]).toBe("Open the app yourself or type the web address you already know.");
+  });
+
+  it("offers an app or a typed website alongside a known number", () => {
+    expect(summary(message("See you at 6 for tea"))[2]).toContain("or their app or a website you type yourself");
+  });
+
   it.each(["check-first", "second-look", "nothing-matched"] as const)("uses answers and a callback for %s calls", (verdict) => {
     const [looked, limit, now] = summary(renderToStaticMarkup(<CallResult verdict={verdict} />));
     expect(looked).toMatch(/your answers/i);
@@ -96,6 +111,6 @@ describe("Checker verdict summaries", () => {
 
   it("prioritises specific advice over a link", () => {
     expect(summary(message("Did you make a payment of £300? https://example.com"))[2]).toMatch(/number on your card/i);
-    expect(summary(message("Send private photos at https://example.com"))[2]).toMatch(/tell an adult you trust/i);
+    expect(summary(message("Send private photos at https://example.com"))[2]).toBe("Do not reply. Tell someone you trust.");
   });
 });
