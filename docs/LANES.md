@@ -73,6 +73,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `astra/kw-kw156-spike` | Team 9 Device checks | Codex | 1 | [KW156 on-device language assist spike](device-checks/KW156-ON-DEVICE-ASSIST-SPIKE.md). Risk note only. Checker stays dark. |
 | `astra/kw-db-ci` | Team 1 Gate and release | Astra | 1 | Run the database suite in CI and fail on missing, skipped or failing cases |
 | `astra/kw-lr-stop` | Team 8 Content | Codex | 1 | [Learning Review pilot stopping rules](content/course/assessment.md#learning-review-pilot), offline check and independent assessment limits |
 | `astra/kw-avail-state` | Team 1 Gate and release | Astra | 1 | Resolve marketing links and labels from the release lists and build flags. Keep independent route checks. |
