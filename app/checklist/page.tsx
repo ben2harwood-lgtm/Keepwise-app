@@ -1,10 +1,11 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { salesShown } from "../../lib/release";
 import { PrintButton } from "./PrintButton";
-export const metadata = { title: "Free First Phone checklist" };
+export const metadata = { ...searchMetadata("/checklist"), title: "Free First Phone checklist" };
 const sections = [
   { title: "Before the phone arrives", items: [
     "Write down the job the phone needs to do in its first week. Start with the people your child needs to reach.",

@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -9,6 +10,7 @@ import { TryIt } from "../../components/free-tools/TryIt";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/code-word"),
   title: "Family code word and callback card",
   description:
     "Five minutes, free, no account. Agree a family code word and a callback rule for calls that sound like someone you love, then print a wallet card and a fridge card.",

@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -18,6 +19,7 @@ import { FullOffer, WhyNow } from "../components/marketing/Sections";
  */
 
 export const metadata: Metadata = {
+  ...searchMetadata("/"),
   title: { absolute: `${brand.name}: family safety for the AI age` },
   description:
     "AI can fake a voice, a face and a text from someone you love. One household plan for what's real, what to check and who to call, from a child's first phone to a grandparent's landline.",

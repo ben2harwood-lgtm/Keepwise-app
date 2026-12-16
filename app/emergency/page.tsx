@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -5,6 +6,7 @@ import { brand } from "../../lib/brand";
 import styles from "./print.module.css";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/emergency"),
   title: "Emergency signpost — who to contact right now",
   description:
     "A calm list of the right place to go for each online-safety situation. Free, ungated routing to the UK services set up to help.",

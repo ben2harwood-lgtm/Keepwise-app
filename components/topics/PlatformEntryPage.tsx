@@ -1,3 +1,4 @@
+import { SearchArticle } from "@/components/SearchArticle";
 import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
@@ -24,6 +25,8 @@ export function PlatformEntryPage({ entry }: { entry: PlatformEntry }) {
   const guideHref = guide && servedPath(`/guides/${guide.slug}`);
   return (
     <>
+      <SearchArticle path={`/apps/${entry.slug}`} headline={entry.title} dateModified={entry.updatedAt}
+        parent={{ path: `/topics/${area.slug}`, name: area.name }} />
       <SiteHeader descriptor={entry.name} />
       <main className={styles.page}>
         <section className={`kw-backdrop ${styles.hero}`}>

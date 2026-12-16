@@ -1,3 +1,4 @@
+import { SearchArticle } from "@/components/SearchArticle";
 import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
@@ -34,6 +35,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
   const area = guideArea(guide);
   return (
     <>
+      <SearchArticle path={`/guides/${guide.slug}`} headline={guide.title} dateModified={guide.updatedAt}
+        parent={{ path: "/guides", name: "Free guides" }} />
       <SiteHeader descriptor={guide.kind === "Family guide" ? "Free family guide" : guide.kind} />
       <main className={styles.page}>
         <section className={`kw-backdrop ${styles.hero}`}>

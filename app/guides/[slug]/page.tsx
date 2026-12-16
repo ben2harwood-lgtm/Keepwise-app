@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { GuidePage } from "../../../components/guides/GuidePage";
@@ -15,7 +16,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = getGuide((await params).slug);
   if (!guide) return {};
-  return { title: guide.title, description: guide.summary };
+  return { ...searchMetadata(`/guides/${guide.slug}`), title: guide.title, description: guide.summary };
 }
 
 export default async function GuideRoute({ params }: Props) {

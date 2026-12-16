@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -7,6 +8,7 @@ import styles from "../../../components/trust/Trust.module.css";
 const LEDE = "The people responsible for KeepWise, and the AI tools that do much of the work.";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/trust/people"),
   title: "Who is behind KeepWise",
   description: LEDE,
 };

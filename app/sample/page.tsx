@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
@@ -5,7 +6,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { salesShown } from "../../lib/release";
 import { buildFirstPhonePlan } from "../../lib/first-phone/plan";
 import { PrintButton } from "../checklist/PrintButton";
-export const metadata = { title: "Fictional First Phone sample plan" };
+export const metadata = { ...searchMetadata("/sample"), title: "Fictional First Phone sample plan" };
 /** Fixed fictional choices; uses the same pairing-aware assembler as a household plan. No storage. */
 export default function SamplePage() {
   const plan = buildFirstPhonePlan({ ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: [] }, "2026-11-14");
