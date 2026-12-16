@@ -28,6 +28,7 @@ import { startStack } from "../scripts/local-stack/stack.mjs";
 import { KEYS, SQL_FILES } from "../scripts/local-stack/config.mjs";
 import { eventDigest, madeUpEvent, madeUpSessionId, MADE_UP_PRICE_ID } from "../scripts/local-stack/made-up-event.mjs";
 import { plans } from "../lib/pricing";
+import { giftDeadlines } from "../lib/billing/gift";
 import { cancelDeadlines } from "../lib/billing/subscription";
 import { getDb } from "../lib/db";
 import { hasLibraryAccess, type AccessUser } from "../lib/access";
@@ -1236,7 +1237,7 @@ it("synthetic purchase-expiry-renewal journey through the existing checkout and 
 
 describe("prepaid gift memberships", () => {
   const hash = (code: string) => createHash("sha256").update(code).digest("hex");
-  async function paidGift(daysAgo = 0) {
+  async function giftPayment(daysAgo = 0) {
     const buyerSession = await signIn(newEmail());
     const buyer = (await adultFor(buyerSession))!;
     const io = databaseCheckoutIo(db, buyer, async () => { throw new Error("no provider"); }, "price_gift", undefined, hash("gift"));
@@ -1252,16 +1253,69 @@ describe("prepaid gift memberships", () => {
     const details = { buyer: buyer.id, intent, mode: "test" };
     const digest = hash(intent);
     const issue = (replacing = false) => db.rpc("kws_issue_gift", { ...details, digest, replacing });
+    const redeem = (adult: string) => db.rpc("kws_redeem_gift", { adult, mode: "test", digest, wording: startNowWording().version });
+    const save = (at: Date, receipt = "Gift confirmation", owner = details.buyer) =>
+      db.rpc("kws_save_gift_confirmation", { ...details, buyer: owner, saved_at: at.toISOString(),
+        release_at: giftDeadlines(paid, at).promised.toISOString(), receipt });
+    return { buyerSession, details, digest, issue, redeem, terms, paid, save };
+  }
+
+  // PR 87 scenarios with the buyer's confirmation saved on payment day.
+  async function paidGift(daysAgo = 0) {
+    const gift = await giftPayment(daysAgo);
+    const { paid, details, issue } = gift;
+    expect((await gift.save(paid)).error).toBeNull();
     const { promised } = cancelDeadlines({ paidAt: paid, cancelInfoAt: paid });
-    const gifts = await db.rpc("kws_gifts_for", { buyer: buyer.id, mode: "test" });
+    const gifts = await db.rpc("kws_gifts_for", { buyer: details.buyer, mode: "test" });
     expect(gifts.error).toBeNull();
     expect(new Date(gifts.data[0].refund_until)).toEqual(promised);
     const locked = Date.now() < promised.getTime();
     expect(gifts.data[0].refundable).toBe(locked);
     if (!locked) expect((await issue()).error).toBeNull();
-    const redeem = (adult: string) => db.rpc("kws_redeem_gift", { adult, mode: "test", digest, wording: startNowWording().version });
-    return { buyerSession, details, digest, issue, redeem, terms };
+    return gift;
   }
+
+  it("holds a missing confirmation, then honours the first late save even across payment and download retries", async () => {
+    const { buyerSession, details, digest, issue, redeem, terms, paid, save } = await giftPayment(30);
+    const other = (await adultFor(await signIn(newEmail())))!;
+    const list = () => db.rpc("kws_gifts_for", { buyer: details.buyer, mode: "test" });
+    expect((await list()).data[0]).toMatchObject({ refundable: true, refund_until: null });
+    expect((await issue()).error).toBeTruthy();
+    const late = new Date(Date.now() - 86_400_000);
+    expect((await save(late, "Wrong owner", other.id)).error).toBeTruthy();
+    // Even a service call cannot present the original payment deadline as a late correction.
+    expect((await db.rpc("kws_save_gift_confirmation", { ...details, saved_at: late.toISOString(),
+      release_at: giftDeadlines(paid, paid).promised.toISOString(), receipt: "Stale date" })).error).toBeTruthy();
+    expect((await save(late)).data.copy).toBe("Gift confirmation");
+    expect((await save(new Date(), "Replacement")).data.copy).toBe("Gift confirmation");
+    await applyEvent(madeUpEvent("paid", terms));
+    expect(new Date((await list()).data[0].refund_until)).toEqual(giftDeadlines(paid, late).promised);
+    expect((await issue()).error).toBeTruthy();
+    await stack.sql("update kws_gifts set code_hash=$2 where intent_id=$1", [details.intent, digest]);
+    expect((await issue(true)).error).toBeTruthy();
+    expect((await redeem(other.id)).error).toBeTruthy();
+    expect(hasLibraryAccess(await adultFor(buyerSession))).toBe(false);
+    expect((await db.rpc("kws_refund_gift", details)).error).toBeNull();
+    expect((await save(new Date())).data.cancelled_at).toBeTruthy();
+    await applyEvent({ ...madeUpEvent("refunded", terms), occurredAt: new Date().toISOString() });
+    expect((await redeem(other.id)).error).toBeTruthy();
+    expect((await list()).data[0]).toMatchObject({ issued: false, refunded: true, refundable: false });
+  });
+
+  it("accepts cancellation without a confirmation and cannot reopen the gift by saving one", async () => {
+    const { details, issue, save } = await giftPayment(30);
+    expect((await db.rpc("kws_refund_gift", details)).error).toBeNull();
+    expect((await save(new Date())).data.cancelled_at).toBeTruthy();
+    expect((await issue()).error).toBeTruthy();
+  });
+
+  it("releases after a late confirmation's extended period without a new payment", async () => {
+    const { details, issue, redeem, save } = await giftPayment(60);
+    expect((await save(new Date(Date.now() - 30 * 86_400_000))).error).toBeNull();
+    expect((await issue()).error).toBeNull();
+    expect((await redeem(details.buyer)).error).toBeNull();
+    expect((await stack.sql("select id from billing_subscriptions where intent_id=$1", [details.intent])).rows).toEqual([]);
+  });
 
   it("locks first issue, replacement and even a known code until the refund deadline", async () => {
     const { details, digest, issue, redeem } = await paidGift();
