@@ -99,3 +99,16 @@ for (const { number, id } of COURSE_SESSIONS.filter((s) => s.number < 10)) {
     }
   });
 }
+
+it("puts the same sample on paper, with outcomes only in the adult key", () => {
+  const paper = renderToStaticMarkup(SamplePaper());
+  expect(paper).toContain('id="sample"');
+  const [challenge, key] = paper.split('id="sample"')[1].split('id="route-together"')[0].split("Answers for the adult");
+  expect(challenge).toContain("silently");
+  expect(challenge).toContain("No call or message is sent.");
+  for (const label of ["Ask for a voice note", "Check with Pat another way", "Pat (saved before today)",
+    "Pat (number in the message)", "Reply with my favourite design"]) expect(challenge).toContain(label);
+  expect(challenge).not.toMatch(/Pat answers|whoever sent the message/);
+  expect(key).toContain("Pat answers");
+  expect(key).toContain("whoever sent the message");
+});
