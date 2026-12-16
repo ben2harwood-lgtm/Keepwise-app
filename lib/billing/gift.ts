@@ -53,7 +53,13 @@ export async function giftConfirmation(db: SupabaseClient, buyer: string, intent
   const availability = promised <= saved
     ? `when you save this confirmation on ${day(saved)}`
     : `from the start of ${day(promised)}`;
-  const receipt = seller ? [
+  // A gift redeemed before confirmations existed keeps its dates and its redeemed state. Its record is a
+  // purchase record only: no refund promise and no code release, because neither can be given any more.
+  const redeemedRecord = gift.redeemed
+    ? [purchase, `Confirmation saved on ${day(saved)}. All dates are UK dates.`,
+       "This gift has already been redeemed. This is a record of your purchase only."].join("\n\n")
+    : null;
+  const receipt = redeemedRecord ? redeemedRecord : seller ? [
     purchase, GIFT_TERMS, GIFT_REFUNDS,
     `Confirmation saved on ${day(saved)}. All dates are UK dates.`,
     `Your legal cancellation period${extended ? " has been extended and" : ""} ends at the end of ${lastDay(statutory)}. Our full refund promise runs through ${lastDay(promised)}.`,
