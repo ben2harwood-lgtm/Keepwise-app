@@ -12,7 +12,8 @@ type Control = typeof cancel | typeof resume;
 
 export type MembershipState = { message: string } & (
   | { kind: "unpaid"; source: "none"; control: null }
-  | { kind: "waiting"; source: "automatic" | "manual" | "covered"; control: Control | null }
+  | { kind: "waiting"; source: "automatic"; control: Control | null }
+  | { kind: "waiting"; source: "manual" | "covered"; control: null }
   | { kind: "active"; source: "automatic"; control: typeof cancel; amount: string; date: string }
   | { kind: "active" | "expired"; source: "manual"; control: null; canRenew: boolean }
   | { kind: "active" | "expired"; source: "covered"; control: null }
@@ -144,7 +145,9 @@ export function receiptMembership(adult: AccessUser, purchase: AccountPurchase, 
   const first = mine?.payments.find(p => !p.renewal);
   // A refunded manual renewal removes that extension only. The session still owns the base purchase's end.
   const base = purchase.tier === "system" ? purchase : undefined;
-  const state = sub === undefined || (sub && !mine) ? null : membershipState(adult, mine, { purchase: base, own: true });
+  // A prepaid gift is not evidence of the buyer's personal membership.
+  const state = purchase.tier === "gift" || sub === undefined || (sub && !mine)
+    ? null : membershipState(adult, mine, { purchase: base, own: true });
   const renews = state?.kind === "active" && state.source === "automatic" && !!first &&
     Date.parse(first.periodEnd) === Date.parse(state.date);
   return {

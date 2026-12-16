@@ -44,14 +44,23 @@ function details(state: MembershipState, payment?: MemberPayment | string): Stan
   return { standing: standingFor(state), state, payment };
 }
 
+/** Both open and locked pages need the buyer's own checkout while the first invoice is missing. */
+export async function readOwnMembership(db: SupabaseClient, adult: AccessUser) {
+  const sub = await memberSubscription(db, adult);
+  // If the checkout cannot be read, keep the binding without guessing a payment date.
+  const purchase = sub && !sub.payments.length
+    ? (await accountPurchases(db, adult).catch(() => [])).find(p => p.tier === "system" && p.id === sub.intentId)
+    : undefined;
+  return { sub, state: membershipState(adult, sub, { own: true, purchase }) };
+}
+
 async function purchaseDetails(adult: AccessUser | null, db: SupabaseClient | null, fetcher: typeof fetch): Promise<StandingDetails> {
   if (!adult) return { standing: "none" };
   const own = membershipState(adult, null, { own: true });
   if (!db || (own.kind === "active" && !adult.accessStartsAt)) return details(own);
   // A subscription can be waiting for confirmation or closed even without an open session window.
-  const sub = await memberSubscription(db, adult).catch(() => undefined);
+  const { sub, state } = await readOwnMembership(db, adult).catch(() => ({ sub: undefined, state: own }));
   if (sub === undefined && own.kind === "expired") return { standing: "closed", state: own }; // No manual renewal on a failed read.
-  const state = sub ? membershipState(adult, sub, { own: true }) : own;
   if (state.kind !== "unpaid") {
     const payment = state.kind === "waiting" ? sub?.payments.find(p => !p.renewal)
       : state.kind === "refunded" ? sub?.payments.find(p => p.refunded) : sub?.payments[0];
@@ -89,7 +98,7 @@ export async function lockedMembership(adult: AccessUser | null): Promise<Standi
   if (adult && db && found.standing === "ended") {
     // Only a one-off membership can renew manually. Use its most recent unrefunded payment.
     const purchases = await accountPurchases(db, adult).catch(() => []);
-    const paid = purchases.flatMap(p => p.paid_at && !p.refunded ? [p.paid_at] : []);
+    const paid = purchases.flatMap(p => p.tier !== "gift" && p.paid_at && !p.refunded ? [p.paid_at] : []);
     found.payment = paid.sort((a, b) => Date.parse(b) - Date.parse(a))[0];
   }
   return found;
