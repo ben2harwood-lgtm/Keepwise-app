@@ -1748,6 +1748,22 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "First Phone answers or progress move to different storage or the clear action changes."
+    },
+    {
+      "id": "CLM-234",
+      "wording": "Pick two unrelated words together, face to face. Keep them out of messages. If a call worries you, ask for the word without saying it yourself.",
+      "sources": [
+        "app/code-word/join/page.tsx"
+      ],
+      "surfaces": [
+        "/code-word/join"
+      ],
+      "kind": "boundary",
+      "evidence": "content/evidence/code-word-never-replaces-the-callback.json and the existing /code-word guidance.",
+      "scope": "Make your own word with your family. The callback still applies when the caller knows the word.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The spoken word or callback guidance changes."
     }
   ]
 }
