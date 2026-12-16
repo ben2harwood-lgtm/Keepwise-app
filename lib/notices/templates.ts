@@ -311,7 +311,7 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
       : `${legalDeadline} ${acknowledged ? "Our own promise still applies: you" : "Under our promise, you"} can still cancel within 14 days without giving any reason, until the end of ${lastDay} (UK time).${laterArrival}`;
     body.push(
       { p: `${deadline} If you cancel in that time, we refund the whole ${price}, with nothing taken off for the days you have used it, to the card you paid with, and your membership ends straight away. Refunds usually take 5 to 10 working days to arrive.`, strong: true },
-      { p: `How to cancel: choose "Refund this payment" next to this payment on your account page, or tell us clearly that you want to cancel, by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}. You only need to send your message by the end of ${lastDay} or any later date under our promise. You can use the form below, but you don't have to.` },
+      { p: `How to cancel: choose "Refund this payment" next to this payment on your account page, or tell us clearly that you want to cancel, by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}. You only need to send your message by the end of ${lastDay}${laterArrival ? " or any later date under our promise" : ""}. You can use the form below, but you don't have to.` },
     );
   }
   body.push(

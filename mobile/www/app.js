@@ -6,23 +6,28 @@
   var Plugins = (window.Capacitor && window.Capacitor.Plugins) || {};
   var Notes = Plugins.LocalNotifications;
 
-  function online() { return navigator.onLine !== false; }
+  function online() { return navigator.onLine === true; }
 
-  function showOffline(show) {
-    document.getElementById("offline-note").hidden = !show;
+  var siteLinks = document.querySelectorAll("[data-site]");
+  function updateConnection() {
+    var connected = online();
+    document.getElementById("offline-note").hidden = connected;
+    siteLinks.forEach(function (a) {
+      var url = connected && logic.siteUrl(site, a.getAttribute("data-site"));
+      if (url) a.setAttribute("href", url);
+      else a.removeAttribute("href");
+    });
   }
 
   function go(url) {
     if (!url) return;
-    if (!online()) { showOffline(true); return; }
+    if (!online()) { updateConnection(); return; }
     window.location.href = url;
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-site]"), function (a) {
-    var url = logic.siteUrl(site, a.getAttribute("data-site"));
-    if (url) a.setAttribute("href", url);
+  siteLinks.forEach(function (a) {
     a.addEventListener("click", function (event) {
-      if (!online()) { event.preventDefault(); showOffline(true); window.scrollTo(0, 0); }
+      if (!online()) { event.preventDefault(); updateConnection(); window.scrollTo(0, 0); }
     });
   });
 
@@ -33,6 +38,9 @@
     document.getElementById("check-form").hidden = true;
     document.getElementById("check-intro").hidden = true;
     document.getElementById("checker-off-note").hidden = false;
+  } else {
+    document.getElementById("check-form").hidden = false;
+    document.getElementById("check-intro").hidden = false;
   }
 
   document.getElementById("check-form").addEventListener("submit", function (event) {
@@ -45,9 +53,10 @@
     go(logic.checkUrl(site, document.getElementById("check-text").value));
   });
 
-  window.addEventListener("online", function () { showOffline(false); });
-  window.addEventListener("offline", function () { showOffline(true); });
-  showOffline(!online());
+  window.addEventListener("online", updateConnection);
+  window.addEventListener("offline", updateConnection);
+  window.addEventListener("pageshow", updateConnection);
+  updateConnection();
   // The app lands here with #offline-share when something was shared while offline.
   // ...with #share-failed when a shared picture couldn't be read, and #checker-soon before the checker is live.
   // The app can land here again while this page is open (only the #fragment changes), so listen for that too.

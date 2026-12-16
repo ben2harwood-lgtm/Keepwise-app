@@ -11,6 +11,7 @@ export async function POST(request: NextRequest) {
   let receipt = request.cookies.get(ERASURE_COOKIE)?.value;
   if (receipt && !/^[a-f0-9]{64}$/.test(receipt)) receipt = undefined;
   const back = (state: string) => NextResponse.redirect(new URL(`/account/delete?state=${state}`, appOrigin()!), { status: 303, headers: AUTH_HEADERS });
+  const signInRequired = () => NextResponse.json({ error: "sign_in_required" }, { status: 401, headers: AUTH_HEADERS });
   try {
     const form = await readAuthForm(request);
     if (form.get("confirm") !== "delete" || [...form.keys()].some(key => key !== "confirm")) return back("confirm");
@@ -18,10 +19,13 @@ export async function POST(request: NextRequest) {
     if (!db) return back("retry");
     // The retry receipt is issued only after a freshly verified adult requests erasure.
     const session = await getAdultSession();
+    if (session.status === "unavailable") return back("retry");
     if (session.status === "authenticated") {
       const identity = await db.from("users").select("auth_subject").eq("id", session.user.id).single();
       if (identity.error || !identity.data?.auth_subject) return back("retry");
-      receipt = erasureReceipt(identity.data.auth_subject);
+      const expected = erasureReceipt(identity.data.auth_subject);
+      if (receipt && receipt !== expected) return signInRequired();
+      receipt = expected;
       try {
         await eraseAccount(db, session.user.id, identity.data.auth_subject, receipt);
       } catch (error) {
@@ -29,14 +33,16 @@ export async function POST(request: NextRequest) {
         if (error instanceof Error && error.message === "subscription_live") return back("membership");
         throw error;
       }
-    } else if (!receipt) {
+    } else if (!receipt || (session.status === "unlinked" && request.cookies.has(SESSION_COOKIE))) {
       // Recover a lost first response: the provider may still confirm the old
       // session even though the account transaction has already removed its row.
       const token = request.cookies.get(SESSION_COOKIE)?.value;
       const client = session.status === "unlinked" && token ? getAuthClient() : null;
       const verified = client && token ? await verifyProviderIdentity(client, token) : null;
-      if (!verified) return NextResponse.json({ error: "sign_in_required" }, { status: 401, headers: AUTH_HEADERS });
-      receipt = erasureReceipt(verified.id);
+      if (!verified) return signInRequired();
+      const expected = erasureReceipt(verified.id);
+      if (receipt && receipt !== expected) return signInRequired();
+      receipt = expected;
     }
     await finishErasure(db, receipt!);
     const response = back("done");

@@ -19,6 +19,7 @@ import {
   type FirstPhoneChoices,
 } from "../lib/first-phone/choices";
 import type { NotSaid, Pairing } from "../lib/first-phone/facts";
+import { todayLocal } from "../lib/first-phone/progress";
 
 /**
  * The free first-phone plan (KW-A2). It is put together in the browser from the answers kept on this
@@ -253,12 +254,6 @@ export function FirstPhonePlanView({
       </section>
     </div>
   );
-}
-
-function todayLocal(): string {
-  const now = new Date();
-  const two = (n: number) => String(n).padStart(2, "0");
-  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
 }
 
 export function FirstPhonePlan({ facts, isMember, notice = null, sales = true }: { facts: FactSet<PublicStep>; isMember: boolean; notice?: React.ReactNode; sales?: boolean }) {
