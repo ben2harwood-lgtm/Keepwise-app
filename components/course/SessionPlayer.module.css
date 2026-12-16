@@ -324,6 +324,7 @@
   background: var(--kw-color-accent-soft);
 }
 
+.option[aria-disabled="true"],
 .option:disabled,
 .contact:disabled {
   cursor: default;
@@ -529,4 +530,11 @@
   color: var(--kw-color-highlight);
   font-size: var(--kw-text-small);
   font-weight: 700;
+}
+
+.phrases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-2);
+  margin-top: var(--kw-space-4);
 }

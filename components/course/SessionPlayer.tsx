@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { TELLS } from "./session-01";
 import { PRACTICE, SAMPLE } from "./sample";
 import type { Message, Option, Route, Step } from "./types";
+import { ArrangeStep, arrangementSpeech } from "./ArrangeStep";
 import { TrackSession } from "./TrackSession";
 import styles from "./SessionPlayer.module.css";
 
@@ -37,7 +38,7 @@ function roles(route: Route | typeof SAMPLE, step: Step) {
 }
 
 /** Everything on a step, in reading order, for read aloud. */
-export function stepSpeech(step: Step, revealed: boolean, feedback?: string): string {
+export function stepSpeech(step: Step, revealed: boolean, feedback?: string, draft: string[] = []): string {
   const parts: string[] = [step.title];
   if (step.kind === "read" || step.kind === "end") parts.push(...step.body);
   if ((step.kind === "read" || step.kind === "choice") && step.cards) parts.push(...step.cards.map((c) => `${c.from}: ${c.text}`));
@@ -47,6 +48,8 @@ export function stepSpeech(step: Step, revealed: boolean, feedback?: string): st
     if (step.message) parts.push(`Made up. ${step.message.from}: ${step.message.text}`);
     parts.push("What do you do?", ...step.options.map((o) => `${playerLabel(o)}.`));
   }
+  if (step.kind === "phrase") parts.push(step.lead, ...step.options.map((o, i) => `Part ${i + 1}. ${o.label}`));
+  if (step.kind === "order" || step.kind === "sort") parts.push(step.lead, ...arrangementSpeech(step, draft));
   if (step.kind === "contacts") parts.push(step.lead, "Contacts:", ...step.contacts.map((o) => `${playerLabel(o)}.`));
   if (step.kind === "say") parts.push(step.prompt, ...(revealed ? step.example : []));
   if (feedback) parts.push(feedback);
@@ -54,7 +57,7 @@ export function stepSpeech(step: Step, revealed: boolean, feedback?: string): st
 }
 
 /** Check availability without creating speech. Only a button press may start a reading. */
-function useReadAloud(step: Step | undefined, picked: Picked, revealed: boolean) {
+function useReadAloud(step: Step | undefined, picked: Picked, revealed: boolean, draft: string[]) {
   const [available, setAvailable] = useState(false);
   const [state, setState] = useState<"idle" | "playing" | "paused" | "failed">("idle");
   const reading = useRef<SpeechSynthesisUtterance | null>(null);
@@ -93,7 +96,7 @@ function useReadAloud(step: Step | undefined, picked: Picked, revealed: boolean)
   useEffect(() => {
     setState("idle");
     return cancel;
-  }, [step, picked, revealed]);
+  }, [step, picked, revealed, draft]);
 
   function play(text: string) {
     if (!step) return;
@@ -187,7 +190,8 @@ export function SessionPlayer({
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<Picked>(null);
   const [revealed, setRevealed] = useState(false);
-  const reading = useReadAloud(changing ? undefined : route?.steps[index], picked, revealed);
+  const [draft, setDraft] = useState<string[]>([]);
+  const reading = useReadAloud(changing ? undefined : route?.steps[index], picked, revealed, draft);
   const heading = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
 
@@ -215,12 +219,14 @@ export function SessionPlayer({
     setIndex(0);
     setPicked(null);
     setRevealed(false);
+    setDraft([]);
   }
 
   function advance() {
     setIndex((value) => value + 1);
     setPicked(null);
     setRevealed(false);
+    setDraft([]);
   }
 
   const controls = course && (
@@ -331,7 +337,7 @@ export function SessionPlayer({
     reading.play([
       course && PRACTICE, cue,
       ...reminders.map((message) => `${message.from}: ${message.text}`),
-      stepSpeech(step, revealed, picked?.option.feedback),
+      stepSpeech(step, revealed, picked?.option.feedback, draft),
       step.kind === "contacts" && picked?.option.outcome === "next" && step.after?.join(" "),
     ].filter(Boolean).join(" "));
   }
@@ -391,6 +397,8 @@ export function SessionPlayer({
         step={step}
         picked={picked}
         revealed={revealed}
+        draft={draft}
+        onDraft={setDraft}
         onPick={setPicked}
         onReveal={() => setRevealed(true)}
         onNext={advance}
@@ -427,6 +435,8 @@ function StepBody({
   step,
   picked,
   revealed,
+  draft,
+  onDraft,
   onPick,
   onReveal,
   onNext,
@@ -434,6 +444,8 @@ function StepBody({
   step: Step;
   picked: Picked;
   revealed: boolean;
+  draft: string[];
+  onDraft: (draft: string[]) => void;
   onPick: (value: Picked) => void;
   onReveal: () => void;
   onNext: () => void;
@@ -489,7 +501,13 @@ function StepBody({
     );
   }
 
-  const options = step.kind === "choice" ? step.options : step.contacts;
+  if (step.kind === "order" || step.kind === "sort") {
+    return <ArrangeStep step={step} draft={draft} feedback={picked?.option} onNext={onNext}
+      change={next => { onPick(null); onDraft(next); }}
+      check={option => onPick({ label: option.label, option })} />;
+  }
+
+  const options = step.kind === "contacts" ? step.contacts : step.options;
   const resolved = picked?.option.outcome === "next";
   const after = step.kind === "contacts" ? step.after ?? [] : [];
 
@@ -508,8 +526,8 @@ function StepBody({
       <div
         ref={group}
         role="group"
-        aria-label={step.kind === "contacts" ? "Contacts" : "What do you do?"}
-        className={step.kind === "contacts" ? styles.contacts : styles.options}
+        aria-label={step.kind === "contacts" ? "Contacts" : step.kind === "phrase" ? step.lead : "What do you do?"}
+        className={step.kind === "contacts" ? styles.contacts : step.kind === "phrase" ? styles.phrases : styles.options}
       >
         {options.map((option) => (
           <button

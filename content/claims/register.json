@@ -1557,6 +1557,114 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-16",
       "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
+    },
+    {
+      "id": "CLM-243",
+      "wording": "A friend wants you to share this. Which words make you feel rushed?",
+      "sources": ["components/course/sessions/interactions.ts"],
+      "surfaces": ["/course/a-source-can-exist", "/course/a-source-can-exist/paper"],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Default off.",
+      "scope": "Phrase selection including the choices, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-244",
+      "wording": "A poster says the art club gives everyone paint. How would you check before putting it up?",
+      "sources": ["components/course/sessions/interactions.ts"],
+      "surfaces": ["/course/a-source-can-exist", "/course/a-source-can-exist/paper"],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Default off.",
+      "scope": "Checking order including the choices, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-245",
+      "wording": "You’re making a stall sign with the club. Choose what to do with each message.",
+      "sources": ["components/course/sessions/interactions.ts"],
+      "surfaces": ["/course/a-source-can-exist", "/course/a-source-can-exist/paper"],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Default off.",
+      "scope": "Message sorting including the choices, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-246",
+      "wording": "Someone sends a picture for your display. Which words push you to share quickly?",
+      "sources": ["components/course/sessions/interactions.ts"],
+      "surfaces": ["/course/real-changed-or-cant-tell-yet", "/course/real-changed-or-cant-tell-yet/paper"],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Default off.",
+      "scope": "Phrase selection including the choices, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-247",
+      "wording": "A photo for the show programme seems to have two moons. How will you decide what to call it?",
+      "sources": ["components/course/sessions/interactions.ts"],
+      "surfaces": ["/course/real-changed-or-cant-tell-yet", "/course/real-changed-or-cant-tell-yet/paper"],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Default off.",
+      "scope": "Checking order including the choices, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-248",
+      "wording": "You’re helping to choose pictures. What would you do with each request?",
+      "sources": ["components/course/sessions/interactions.ts"],
+      "surfaces": ["/course/real-changed-or-cant-tell-yet", "/course/real-changed-or-cant-tell-yet/paper"],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Default off.",
+      "scope": "Message sorting including the choices, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-249",
+      "wording": "A message about a room booking arrives. Which words try to rush you?",
+      "sources": ["components/course/sessions/interactions.ts"],
+      "surfaces": ["/course/the-code-on-your-phone", "/course/the-code-on-your-phone/paper"],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Default off.",
+      "scope": "Phrase selection including the choices, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-250",
+      "wording": "A text gives you a new number to call about your practice room. How will you check it?",
+      "sources": ["components/course/sessions/interactions.ts"],
+      "surfaces": ["/course/the-code-on-your-phone", "/course/the-code-on-your-phone/paper"],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Default off.",
+      "scope": "Checking order including the choices, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-251",
+      "wording": "Three messages arrive while you pack. What does each one ask you to do?",
+      "sources": ["components/course/sessions/interactions.ts"],
+      "surfaces": ["/course/the-code-on-your-phone", "/course/the-code-on-your-phone/paper"],
+      "kind": "access",
+      "evidence": "Fictional practice in tests/course/interactions.test.tsx. Default off.",
+      "scope": "Message sorting including the choices, feedback, read aloud and paper key.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The exercise, its wording or the intended action changes."
     }
   ]
 }
