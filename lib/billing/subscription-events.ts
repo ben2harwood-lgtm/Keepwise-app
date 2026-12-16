@@ -15,8 +15,9 @@ import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { expectedPence, isPlan, plans, type Plan } from "../pricing";
 export { expectedPence, type Plan } from "../pricing";
-import type { CheckoutIntent } from "../checkout";
-import { firstRenewal, isRunningSubscriptionStatus } from "./subscription";
+import { upgradeStartWording, type CheckoutIntent } from "../checkout";
+import { addDays } from "./uk-days.mjs";
+import { firstRenewal, followingRenewal, isRunningSubscriptionStatus, refundRight, ukDate } from "./subscription";
 import { type StripeConfig, stripeRequest, object, providerId, modeObject, refundModeMatches, timestamp, list } from "./fulfilment";
 
 export const SUBSCRIPTION_EVENT_TYPES = ["invoice.paid", "invoice.payment_failed",
@@ -26,8 +27,9 @@ const STATUSES = ["incomplete", "incomplete_expired", "trialing", "active", "pas
 
 interface Base { version: 1; id: string; occurredAt: string; subscription: string }
 export interface InvoicePaid extends Base { kind: "invoice_paid"; invoice: string; paymentId: string; amountPence: number;
-  currency: "GBP"; renewal: boolean; paidAt: string; periodEnd: string }
-export interface InvoiceRefunded extends Base { kind: "invoice_refunded"; invoice: string; paymentId: string }
+  currency: "GBP"; renewal: boolean; paidAt: string; periodEnd: string; familyInvoice?: string; upgradeAttempt?: string }
+export interface InvoiceRefunded extends Base { kind: "invoice_refunded"; invoice: string; paymentId: string;
+  family?: { invoice: string; cancelInfoAt: string | null; restore: boolean } }
 export interface SubscriptionState extends Base { kind: "subscription_state"; status: string; periodEnd: string;
   cancelAtPeriodEnd: boolean; endedAt: string | null }
 export type SubscriptionEvent = InvoicePaid | InvoiceRefunded | SubscriptionState;
@@ -60,10 +62,17 @@ async function fetchInvoice(id: string, config: StripeConfig, fetcher: typeof fe
   return invoice;
 }
 
-async function boundSubscription(db: SupabaseClient, subscription: string): Promise<{ plan: Plan; access_starts: string }> {
-  const result = await db.from("billing_subscriptions").select("plan,access_starts,provider_subscription")
+interface Binding {
+  intent_id: string;
+  plan: Plan; access_starts: string; provider_subscription: string; checkout_plan: Plan;
+  family_invoice: string | null; upgrade_day: string | null; upgrade_due: number | null;
+  upgrade_price: string | null; upgrade_invoice: string | null;
+}
+
+async function boundSubscription(db: SupabaseClient, subscription: string): Promise<Binding> {
+  const result = await db.from("billing_subscriptions").select("intent_id,plan,access_starts,provider_subscription,checkout_plan,family_invoice,upgrade_day,upgrade_due,upgrade_price,upgrade_invoice")
     .eq("provider_subscription", subscription).single();
-  const row = result.data as { plan: Plan; access_starts: string; provider_subscription: string } | null;
+  const row = result.data as Binding | null;
   // Not bound yet (checkout completion still in flight): hold so Stripe retries.
   if (result.error || !row || row.provider_subscription !== subscription ||
       !isPlan(row.plan) || !Number.isFinite(Date.parse(row.access_starts))) {
@@ -128,6 +137,45 @@ function paidPeriodEnd(invoice: Record<string, unknown>, plan: Plan, paidAt: str
   return periodEnd;
 }
 
+/** A price change is payable only against the precise quote saved before the Stripe write. */
+async function upgradeTerms(invoice: Record<string, unknown>, bound: Binding, db: SupabaseClient) {
+  const { family_invoice: familyInvoice, upgrade_due: due, upgrade_price: price, upgrade_day: day } = bound;
+  const details = object(object(invoice.parent).subscription_details);
+  const { kws_upgrade: token, kws_upgrade_attempt: attempt } = object(details.metadata);
+  const full = expectedPence("plus-year");
+  if (!bound.intent_id || !familyInvoice || !day || !price || !due || due > full ||
+      (bound.upgrade_invoice && bound.upgrade_invoice !== invoice.id) ||
+      typeof attempt !== "string" || !/^[1-9]\d*$/.test(attempt) ||
+      token !== [familyInvoice, day, due].join(".")) throw new Error("upgrade_binding");
+  const lines = list(invoice.lines);
+  const term = lines.find(l => object(l.parent).type === "subscription_item_details");
+  const credit = lines.find(l => object(l.parent).type === "invoice_item_details");
+  const adjustment = credit ? credit.amount : 0;
+  if (!term || term.amount !== full || term.quantity !== 1 || term.currency !== "gbp" ||
+      object(object(term.pricing).price_details).price !== price ||
+      lines.length !== (due === full ? 1 : 2) ||
+      (credit && credit.currency !== "gbp") || typeof adjustment !== "number" || !Number.isSafeInteger(adjustment)) throw new Error("upgrade_lines");
+  const amount = full + adjustment;
+  if (amount !== due) throw new Error("upgrade_lines");
+  const period = object(term.period);
+  const start = new Date(timestamp(period.start));
+  const startDay = ukDate(start);
+  if (startDay !== day && startDay !== addDays(day, 1)) throw new Error("upgrade_period");
+  const end = followingRenewal(start, false);
+  if (instant(period.end) !== end.toISOString()) throw new Error("upgrade_period");
+
+  // Only the invoice's attempt identifies consent. Check elapsed time at Stripe's whole-second precision.
+  const created = timestamp(invoice.created);
+  const { data, error } = await db.rpc("kws_upgrade_request", { intent: bound.intent_id, attempt, created });
+  if (error || !data || data.length !== 1) throw new Error("upgrade_period");
+  const [request] = data;
+  const prepared = new Date(request.requested_at);
+  const elapsed = Date.parse(created) / 1000 - Math.floor(prepared.getTime() / 1000);
+  if (!(elapsed >= 0 && elapsed <= 3600) || ukDate(prepared) !== day ||
+      request.wording !== upgradeStartWording(prepared).version) throw new Error("upgrade_period");
+  return { amount, familyInvoice, attempt, periodStart: start };
+}
+
 async function paidProjection(eventId: string, occurredAt: string, invoice: Record<string, unknown>, config: StripeConfig,
   db: SupabaseClient, fetcher: typeof fetch): Promise<InvoicePaid | null> {
   // A zero invoice never grants access.
@@ -135,18 +183,27 @@ async function paidProjection(eventId: string, occurredAt: string, invoice: Reco
   const invoiceId = providerId(invoice.id, "in");
   const subscription = invoiceSubscription(invoice);
   if (invoice.status !== "paid" || invoice.currency !== "gbp") throw new Error("stripe_invoice");
-  const renewal = invoice.billing_reason === "subscription_cycle";
+  const change = invoice.billing_reason === "subscription_update";
+  const cycle = invoice.billing_reason === "subscription_cycle";
+  const renewal = cycle || change;
   if (!renewal && invoice.billing_reason !== "subscription_create") throw new Error("stripe_invoice_reason");
   const bound = await boundSubscription(db, subscription);
-  const amount = expectedPence(bound.plan);
+  const upgrade = change ? await upgradeTerms(invoice, bound, db) : null;
+  // Earlier cycles ended by the UK upgrade day. Only the credited Family term can overlap Plus.
+  const earlierCycle = cycle && bound.upgrade_invoice && bound.upgrade_day &&
+    ukDate(new Date(instant(subscriptionPeriod(invoice).end))) <= bound.upgrade_day;
+  const plan = !renewal || invoiceId === bound.family_invoice || earlierCycle ? bound.checkout_plan ?? bound.plan : bound.plan;
+  const amount = upgrade?.amount ?? expectedPence(plan);
   if (invoice.amount_paid !== amount || invoice.amount_due !== amount || invoice.amount_remaining !== 0) throw new Error("stripe_invoice_amount");
 
   const { paymentId, paidAt } = await verifiedInvoicePayment(invoice, invoiceId, amount, config, fetcher);
 
   if (!renewal && Date.parse(bound.access_starts) !== Date.parse(paidAt)) throw new Error("subscription_binding");
-  const periodEnd = paidPeriodEnd(invoice, bound.plan, paidAt);
+  if (upgrade && +upgrade.periodStart > Date.parse(paidAt)) throw new Error("upgrade_period");
+  const periodEnd = paidPeriodEnd(invoice, plan, paidAt);
   return { version: 1, id: eventId, kind: "invoice_paid", occurredAt, subscription, invoice: invoiceId, paymentId,
-    amountPence: amount, currency: "GBP", renewal, paidAt, periodEnd };
+    amountPence: amount, currency: "GBP", renewal, paidAt, periodEnd,
+    ...(upgrade && { familyInvoice: upgrade.familyInvoice, upgradeAttempt: upgrade.attempt }) };
 }
 
 /**
@@ -154,7 +211,7 @@ async function paidProjection(eventId: string, occurredAt: string, invoice: Reco
  * payment, so the one-off (Checkout Session) projection handles it as before. Only full,
  * succeeded refunds are projected; anything partial or pending is held.
  */
-export async function subscriptionRefundProjection(event: Record<string, unknown>, config: StripeConfig,
+export async function subscriptionRefundProjection(event: Record<string, unknown>, config: StripeConfig, db: SupabaseClient,
   fetcher: typeof fetch = fetch): Promise<InvoiceRefunded | null> {
   const type = String(event.type); const notification = object(object(event.data).object);
   if (!REFUND_EVENT_TYPES.includes(type)) return null;
@@ -182,22 +239,51 @@ export async function subscriptionRefundProjection(event: Record<string, unknown
   if (typeof amount !== "number" || charge.currency !== "gbp" || charge.refunded !== true || charge.amount_refunded !== amount) {
     throw new Error("stripe_partial_refund_held");
   }
-  const occurredAt = await fullRefundTime(chargeId, amount, config, fetcher);
   const invoice = await fetchInvoice(invoiceId, config, fetcher);
   const subscription = invoiceSubscription(invoice);
-  return { version: 1, id: providerId(event.id, "evt"), kind: "invoice_refunded",
+  const upgrade = invoice.billing_reason === "subscription_update";
+  const occurredAt = await fullRefundTime(chargeId, amount, config, fetcher, upgrade);
+  const result: InvoiceRefunded = { version: 1, id: providerId(event.id, "evt"), kind: "invoice_refunded",
     occurredAt, subscription, invoice: invoiceId, paymentId };
+  if (upgrade) {
+    const bound = await boundSubscription(db, subscription);
+    if (bound.upgrade_invoice !== invoiceId || !bound.family_invoice || amount !== bound.upgrade_due) throw new Error("upgrade_binding");
+    const { data: p, error } = await db.from("kwn_payment_dates")
+      .select("invoice_id,paid_at,period_end,cancel_info_at,renewal,refunded,contract_made,renewed_at,dispatched_at,info_duty_met")
+      .eq("invoice_id", bound.family_invoice).single();
+    if (error || !p || p.invoice_id !== bound.family_invoice) throw new Error("upgrade_payment");
+    // Use the time the refund succeeded, even if delivery is late. The database rechecks the row under lock.
+    const at = new Date(occurredAt);
+    const right = refundRight({ paidAt: new Date(p.paid_at), renewal: p.renewal, refunded: p.refunded,
+      plan: bound.checkout_plan, contractMade: p.contract_made ? new Date(p.contract_made) : undefined,
+      renewedAt: p.renewed_at ? new Date(p.renewed_at) : undefined, infoDutyMet: p.info_duty_met,
+      dispatchedAt: p.dispatched_at == null ? p.dispatched_at : new Date(p.dispatched_at),
+      cancelInfoAt: p.cancel_info_at ? new Date(p.cancel_info_at) : null }, at);
+    result.family = { invoice: p.invoice_id, cancelInfoAt: p.cancel_info_at, restore: !!right && +at < Date.parse(p.period_end) };
+  }
+  return result;
 }
 
-/** A split refund closes access when the last part succeeds. */
-async function fullRefundTime(chargeId: string, amount: number, config: StripeConfig, fetcher: typeof fetch): Promise<string> {
-  const refunds = list(await stripeRequest(config, `/v1/refunds?charge=${chargeId}&limit=100`, undefined, undefined, fetcher));
+/** Family restoration needs the last successful debit, even if the first request was pending longest. */
+async function fullRefundTime(chargeId: string, amount: number, config: StripeConfig, fetcher: typeof fetch,
+  upgrade = false): Promise<string> {
+  const expand = upgrade ? "&expand[]=data.balance_transaction" : "";
+  const refunds = list(await stripeRequest(config, `/v1/refunds?charge=${chargeId}&limit=100${expand}`, undefined, undefined, fetcher));
   if (!refunds.length || new Set(refunds.map((r) => providerId(r.id, "re"))).size !== refunds.length ||
       refunds.some((r) => r.object !== "refund" || !refundModeMatches(r, config) || r.status !== "succeeded" || r.charge !== chargeId ||
         typeof r.created !== "number" || !Number.isSafeInteger(r.created) || r.created <= 0 ||
         r.currency !== "gbp" || typeof r.amount !== "number" || !Number.isSafeInteger(r.amount) || r.amount <= 0) ||
       refunds.reduce((sum, r) => sum + Number(r.amount), 0) !== amount) throw new Error("stripe_refund");
-  return timestamp(Math.max(...refunds.map((r) => Number(r.created))));
+  return timestamp(Math.max(...refunds.map((r) => {
+    if (!upgrade) return Number(r.created);
+    const balance = object(r.balance_transaction);
+    if (balance.object !== "balance_transaction" || balance.source !== r.id || balance.type !== "refund" ||
+        balance.amount !== -Number(r.amount) || balance.currency !== r.currency ||
+        typeof balance.created !== "number" || !Number.isSafeInteger(balance.created) || balance.created < Number(r.created)) {
+      throw new Error("stripe_refund_time");
+    }
+    return balance.created;
+  })));
 }
 
 /**
@@ -354,30 +440,36 @@ export async function persistSubscriptionEvent(db: SupabaseClient, projection: S
 
 /** Bind the first captured invoice to the plan we stored before redirect. */
 export async function completeSubscriptionCheckout(event: Record<string, unknown>, session: Record<string, unknown>,
-  intent: CheckoutIntent, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch = fetch): Promise<void> {
+  intent: CheckoutIntent & { paymentId?: string | null }, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch = fetch): Promise<void> {
   const subscriptionId = providerId(session.subscription, "sub");
   const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${subscriptionId}`, undefined, undefined, fetcher), "subscription", config);
   const contractMade = timestamp(sub.created);
   const items = list(sub.items);
   if (!isPlan(intent.plan) || intent.amountPence !== expectedPence(intent.plan) ||
       sub.id !== subscriptionId || !isRunningSubscriptionStatus(sub.status) || sub.currency !== "gbp" ||
-      items.length !== 1 || object(items[0].price).id !== intent.priceId || items[0].quantity !== 1) throw new Error("stripe_subscription");
+      items.length !== 1 || items[0].quantity !== 1) throw new Error("stripe_subscription");
+  const currentPrice = object(items[0].price).id;
   const invoice = await fetchInvoice(providerId(session.invoice ?? sub.latest_invoice, "in"), config, fetcher);
   const invoiceId = providerId(invoice.id, "in");
   if (invoice.billing_reason !== "subscription_create" || invoiceSubscription(invoice) !== subscriptionId ||
       invoice.status !== "paid" || invoice.currency !== "gbp" || invoice.amount_paid !== intent.amountPence ||
       invoice.amount_due !== intent.amountPence || invoice.amount_remaining !== 0) throw new Error("stripe_invoice");
-  const { paidAt } = await verifiedInvoicePayment(invoice, invoiceId, intent.amountPence, config, fetcher);
+  const { paymentId, paidAt } = await verifiedInvoicePayment(invoice, invoiceId, intent.amountPence, config, fetcher);
   const { interval } = plans[intent.plan];
   const periodEnd = paidPeriodEnd(invoice, intent.plan, paidAt);
   let runningStatus = sub.status;
   // Stripe's calendar anniversary can differ from the 365 UK days promised at checkout.
   // Never move a later cycle on a webhook replay.
   const end = Date.parse(periodEnd) / 1000;
-  if (sub.status === "trialing" && (interval !== "year" || sub.trial_end !== end || items[0].current_period_end !== end)) {
+  if (currentPrice !== intent.priceId) {
+    // A paid upgrade replaces the item and starts a new term. Only replay the verified original checkout.
+    const bound = await boundSubscription(db, subscriptionId);
+    if (bound.plan !== "plus-year" || !bound.upgrade_invoice || bound.upgrade_price !== currentPrice ||
+        bound.checkout_plan !== intent.plan || intent.paymentId !== paymentId ||
+        Date.parse(bound.access_starts) !== Date.parse(paidAt)) throw new Error("stripe_subscription");
+  } else if (sub.status === "trialing" && (interval !== "year" || sub.trial_end !== end || items[0].current_period_end !== end)) {
     throw new Error("stripe_first_renewal");
-  }
-  if (interval === "year" && items[0].current_period_end !== end) {
+  } else if (interval === "year" && items[0].current_period_end !== end) {
     if (sub.latest_invoice !== invoiceId || instant(items[0].current_period_end) <= paidAt || end <= Date.now() / 1000) {
       throw new Error("stripe_first_renewal");
     }
