@@ -1357,6 +1357,18 @@
       "withdrawWhen": "The activity changes or timing checks do not support the estimate."
     },
     {
+      "id": "CLM-186",
+      "wording": "Try five mixed cases",
+      "sources": ["components/course/mixed-review.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
+      "kind": "access",
+      "evidence": "tests/course/mixed-review.test.tsx checks the five fictional decisions in each round, paper choices and spoken feedback against the course practice data.",
+      "scope": "Optional practice after sessions 3, 6 and 9 only. All case wording, choices and feedback in components/course/mixed-review.ts await guides review and Ben’s sign-off. Off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The number of cases, session availability or supported formats change."
+    },
+    {
       "id": "CLM-171",
       "wording": "Fictional practice. No call or message is sent.",
       "sources": ["components/course/sample.ts"],
@@ -1702,6 +1714,7 @@
       "status": "pending-ben",
       "withdrawWhen": "The scenario, choices or advice change.",
       "id": "CLM-172",
+      "id": "CLM-195",
       "wording": "The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence.",
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
