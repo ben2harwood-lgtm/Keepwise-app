@@ -1545,6 +1545,30 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-16",
       "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
+    },
+    {
+      "id": "CLM-190",
+      "wording": "Epic has separate controls for voice chat, friend requests and real-money payments.",
+      "sources": ["content/programmes/consoles-and-gaming.ts"],
+      "surfaces": [],
+      "kind": "sources",
+      "evidence": "content/sources/06/src-06-epic-controls.json v1, Social Permissions and Purchasing Permissions. Draft record consulted 2026-11-27.",
+      "scope": "Closed consoles and gaming draft. Adult-managed Epic account with an existing parental controls PIN.",
+      "owner": "Team 11 Programmes and academy",
+      "status": "pending-ben",
+      "withdrawWhen": "Epic changes the permissions or the supporting record expires or is withdrawn."
+    },
+    {
+      "id": "CLM-191",
+      "wording": "Epic payment approval does not cover payments through another platform or purchases made with in-game currency.",
+      "sources": ["content/programmes/consoles-and-gaming.ts"],
+      "surfaces": [],
+      "kind": "boundary",
+      "evidence": "content/sources/06/src-06-epic-controls.json v1 and content/sources/17/src-epic-payment-scope.json v1. Draft records consulted 2026-11-27.",
+      "scope": "Closed consoles and gaming draft. Only the Epic Games payment PIN on an adult-authorised account.",
+      "owner": "Team 11 Programmes and academy",
+      "status": "pending-ben",
+      "withdrawWhen": "Epic changes which payments require approval or either supporting record expires or is withdrawn."
     }
   ]
 }

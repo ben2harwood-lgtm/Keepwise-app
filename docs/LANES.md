@@ -73,6 +73,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `astra/kw-programme-console` | Team 11 Programmes and academy | Codex | 1 | Consoles and gaming draft only. Closed and unlinked pending educator, safeguarding and Ben’s wording reviews. |
 | `astra/kw-db-ci` | Team 1 Gate and release | Astra | 1 | Run the database suite in CI and fail on missing, skipped or failing cases |
 | `astra/kw-lr-stop` | Team 8 Content | Codex | 1 | [Learning Review pilot stopping rules](content/course/assessment.md#learning-review-pilot), offline check and independent assessment limits |
 | `astra/kw-avail-state` | Team 1 Gate and release | Astra | 1 | Resolve marketing links and labels from the release lists and build flags. Keep independent route checks. |
