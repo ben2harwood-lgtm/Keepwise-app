@@ -51,13 +51,13 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
   const db = { from, rpc } as unknown as SupabaseClient;
   const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
     const path = new URL(String(input)).pathname;
-    if (path === "/v1/invoices/in_fixture") return Response.json(invoice);
+    if (path === `/v1/invoices/${invoice.id}`) return Response.json(invoice);
     if (path === "/v1/subscriptions/sub_fixture" && init?.method === "DELETE") {
       subscription.status = "canceled"; return Response.json(subscription);
     }
     if (path === "/v1/subscriptions/sub_fixture") return Response.json(subscription);
-    if (path === "/v1/payment_intents/pi_sub") return Response.json(payment);
-    if (path === "/v1/charges/ch_sub") return Response.json(charge);
+    if (path === `/v1/payment_intents/${payment.id}`) return Response.json(payment);
+    if (path === `/v1/charges/${charge.id}`) return Response.json(charge);
     if (path === "/v1/invoice_payments") return Response.json(invoicePayments);
     if (path === "/v1/invoices") return Response.json({ object: "list", has_more: false, data: [invoice] });
     if (path === "/v1/refunds" && init?.method === "POST") throw new Error("unexpected refund");
@@ -405,9 +405,40 @@ describe("verified Plus invoices", () => {
     expect(f.rpc.mock.calls[0][1].e.periodEnd).toBe(new Date(end).toISOString());
   });
 
+  it("replays the initial invoice and all three monthly renewals unchanged after upgrading", async () => {
+    const f = fixture({ plan: "family-month", amount: 1100, paidAt: "2026-09-01T11:00:00Z" });
+    const invoices = ["in_first", "in_oct", "in_nov", "in_family"];
+    async function deliver(index: number) {
+      const id = invoices[index];
+      const start = Date.UTC(2026, 8 + index, 1, 11) / 1000;
+      f.invoice.id = f.invoice.payments.data[0].invoice = id;
+      f.invoice.billing_reason = index ? "subscription_cycle" : "subscription_create";
+      f.invoice.lines.data[0].period = { start, end: Date.UTC(2026, 9 + index, 1, 11) / 1000 };
+      f.payment.id = f.charge.payment_intent = f.invoice.payments.data[0].payment.payment_intent = `pi_${index}`;
+      f.charge.id = f.charge.balance_transaction.source = f.payment.latest_charge = `ch_${index}`;
+      f.charge.created = f.charge.balance_transaction.created = start;
+      const event = notification("invoice.paid", { object: "invoice", id, livemode: false }, `evt_${index}`);
+      event.created = start + 10;
+      expect((await POST(signed(event))).status, id).toBe(204);
+    }
+    for (const i of invoices.keys()) await deliver(i);
+    const plus = upgrade();
+    expect((await POST(signed(paidEvent()))).status).toBe(204);
+    expect(plus.rpc.mock.calls[0][1].e.familyInvoice).toBe("in_family");
+    Object.assign(f.binding, { plan: "plus-year", checkout_plan: "family-month", family_invoice: "in_family",
+      upgrade_day: "2026-12-10", upgrade_invoice: plus.invoice.id });
+    vi.mocked(getDb).mockReturnValue(f.db);
+    vi.stubGlobal("fetch", f.fetcher);
+    for (const i of invoices.keys()) {
+      await deliver(i);
+      expect(f.rpc.mock.calls[invoices.length + i]).toEqual(f.rpc.mock.calls[i]);
+    }
+  });
+
   it("accepts a replay of the credited monthly renewal after the switch, but charges full price on Plus renewal", async () => {
     const f = fixture({ plan: "plus-year", amount: 1100, renewal: true });
-    Object.assign(f.binding, { checkout_plan: "family-month", family_invoice: "in_fixture", upgrade_invoice: "in_upgrade" });
+    Object.assign(f.binding, { checkout_plan: "family-month", family_invoice: "in_fixture", upgrade_invoice: "in_upgrade",
+      upgrade_day: "2026-12-10" });
     expect((await POST(signed(paidEvent()))).status).toBe(204);
     Object.assign(f.binding, { family_invoice: "in_old" });
     expect((await POST(signed(paidEvent()))).status).toBe(503);

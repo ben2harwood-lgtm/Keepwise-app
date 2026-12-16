@@ -166,12 +166,15 @@ async function paidProjection(eventId: string, occurredAt: string, invoice: Reco
   const subscription = invoiceSubscription(invoice);
   if (invoice.status !== "paid" || invoice.currency !== "gbp") throw new Error("stripe_invoice");
   const change = invoice.billing_reason === "subscription_update";
-  const renewal = invoice.billing_reason === "subscription_cycle" || change;
+  const cycle = invoice.billing_reason === "subscription_cycle";
+  const renewal = cycle || change;
   if (!renewal && invoice.billing_reason !== "subscription_create") throw new Error("stripe_invoice_reason");
   const bound = await boundSubscription(db, subscription);
   const upgrade = change ? upgradeTerms(invoice, bound) : null;
-  // The first or credited Family invoice can be redelivered after the plan changed.
-  const plan = !renewal || invoiceId === bound.family_invoice ? bound.checkout_plan ?? bound.plan : bound.plan;
+  // Earlier cycles ended by the UK upgrade day. Only the credited Family term can overlap Plus.
+  const earlierCycle = cycle && bound.upgrade_invoice && bound.upgrade_day &&
+    ukDate(new Date(instant(subscriptionPeriod(invoice).end))) <= bound.upgrade_day;
+  const plan = !renewal || invoiceId === bound.family_invoice || earlierCycle ? bound.checkout_plan ?? bound.plan : bound.plan;
   const amount = upgrade?.amount ?? expectedPence(plan);
   if (invoice.amount_paid !== amount || invoice.amount_due !== amount || invoice.amount_remaining !== 0) throw new Error("stripe_invoice_amount");
 

@@ -32,6 +32,13 @@ begin
     exception when raise_exception then
       if sqlerrm <> 'upgrade_unavailable' then raise; end if;
     end;
+    -- A paid first year aligned to 365 UK days can still be trialing at collection.
+    update billing_subscriptions set status = 'trialing' where id = s.id;
+    perform kws_prepare_upgrade(s.id, family, (now() at time zone 'Europe/London')::date, 11000, 'price_plus', wording);
+    if not exists(select 1 from billing_subscriptions where id = s.id and family_invoice = family
+      and plan = 'family-year' and upgrade_invoice is null and status = 'trialing') then
+      raise exception 'wrong alignment trial preparation';
+    end if;
     update billing_subscriptions set status = 'active' where id = s.id;
     perform kws_prepare_upgrade(s.id, family, (now() at time zone 'Europe/London')::date, 11000, 'price_plus', wording);
     select access_ends into ends from kws_access_window(adult);

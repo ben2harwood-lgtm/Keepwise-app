@@ -4,7 +4,7 @@ import { canSell } from "../legal";
 import { expectedPence, isOfferedPlan, plans } from "../pricing";
 import { list, modeObject, object, providerId, stripePriceId, stripeRequest, validatePrice, type StripeConfig } from "./fulfilment";
 import type { MemberSubscription } from "./membership-account";
-import { ukDate } from "./subscription";
+import { isRunningSubscriptionStatus, ukDate } from "./subscription";
 
 export function upgradeAvailable(config: StripeConfig | null, now: Date) {
   return config?.mode === "test" && liveCheckoutAllowed(config.mode) && canSell() && checkoutOpenNow(now)
@@ -15,7 +15,7 @@ export function upgradeAvailable(config: StripeConfig | null, now: Date) {
 // Count UK dates, not 24-hour blocks across a clock change. Only the current paid invoice earns credit.
 export function upgradeQuote(sub: MemberSubscription, now: Date) {
   const payment = sub.payments[0];
-  if (sub.status !== "active" || sub.endedAt || sub.cancelAtPeriodEnd || plans[sub.plan].tier !== "family" ||
+  if (!isRunningSubscriptionStatus(sub.status) || sub.endedAt || sub.cancelAtPeriodEnd || plans[sub.plan].tier !== "family" ||
       !payment || sub.payments.some(p => p.refunded) || !Number.isSafeInteger(payment.amountPence) || payment.amountPence <= 0 ||
       !(Date.parse(payment.paidAt) <= +now && +now < Date.parse(payment.periodEnd) && +now < Date.parse(sub.currentPeriodEnd))) return null;
   const day = ukDate(now);
@@ -40,7 +40,7 @@ export async function upgradeToPlus(db: SupabaseClient, config: StripeConfig, su
   const path = `/v1/subscriptions/${providerId(sub.providerSubscription, "sub")}`;
   const provider = modeObject(await stripeRequest(config, path, undefined, undefined, fetcher), "subscription", config);
   const items = list(provider.items);
-  if (provider.id !== sub.providerSubscription || provider.status !== "active" || provider.ended_at !== null ||
+  if (provider.id !== sub.providerSubscription || !isRunningSubscriptionStatus(provider.status) || provider.ended_at !== null ||
       provider.cancel_at_period_end !== false || provider.cancel_at || provider.pending_update || provider.pause_collection ||
       provider.collection_method !== "charge_automatically" || provider.currency !== "gbp" || provider.latest_invoice !== quote.invoice ||
       items.length !== 1 || items[0].quantity !== 1 || object(items[0].price).id !== stripePriceId("system", sub.plan) ||
@@ -60,9 +60,11 @@ export async function upgradeToPlus(db: SupabaseClient, config: StripeConfig, su
 
   const body = new URLSearchParams({
     "items[0][id]": item, "items[0][price]": priceId, "items[0][quantity]": "1",
-    "billing_cycle_anchor[type]": "now", proration_behavior: "none", payment_behavior: "error_if_incomplete",
+    proration_behavior: "none", payment_behavior: "error_if_incomplete",
     "metadata[kws_upgrade]": quote.token,
   });
+  // End the paid first year's alignment trial in the same update that starts Plus.
+  body.set(provider.status === "trialing" ? "trial_end" : "billing_cycle_anchor[type]", "now");
   if (quote.credit) {
     body.set("add_invoice_items[0][price_data][product]", providerId(price.product, "prod"));
     body.set("add_invoice_items[0][price_data][currency]", "gbp");

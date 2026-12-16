@@ -27,7 +27,7 @@ begin
   select * into strict s from billing_subscriptions where id = sub for update;
   select * into strict p from billing_payments where subscription_id = sub order by paid_at desc limit 1;
   if s.user_id is null or s.plan not in ('family-year','family-month') or s.upgrade_invoice is not null
-    or s.status <> 'active' or s.ended_at is not null or s.cancel_at_period_end or s.current_period_end <= now()
+    or s.status not in ('active','trialing') or s.ended_at is not null or s.cancel_at_period_end or s.current_period_end <= now()
     or p.invoice_id is distinct from family or p.paid_at > now() or p.period_end <= now()
     or exists(select 1 from billing_payments where subscription_id = sub and refunded)
     or quoted_day is distinct from (now() at time zone 'Europe/London')::date

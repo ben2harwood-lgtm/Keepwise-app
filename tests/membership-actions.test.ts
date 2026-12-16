@@ -774,7 +774,11 @@ describe("Family to Family Plus", () => {
     // 14 of 28 days remain on this paid period.
     Object.assign(f.payRow, { amount_pence: 1100, period_end: "2027-03-01T12:00:00Z", renewal: true });
     Object.assign(f.subRow, { plan: "family-month", current_period_end: f.payRow.period_end });
-    const item = { id: "si_family", price: { id: "price_month" }, quantity: 1, current_period_end: Date.parse(f.payRow.period_end) / 1000 };
+    return upgradeFixture(f, "price_month");
+  }
+
+  function upgradeFixture(f: ReturnType<typeof fixture>, familyPrice: string) {
+    const item = { id: "si_family", price: { id: familyPrice }, quantity: 1, current_period_end: Date.parse(f.payRow.period_end) / 1000 };
     Object.assign(f.provider, { latest_invoice: "in_first", collection_method: "charge_automatically", currency: "gbp",
       items: { object: "list", has_more: false, data: [item] } });
     const updated = { ...f.provider, latest_invoice: "in_upgrade", items: { object: "list", has_more: false,
@@ -782,7 +786,7 @@ describe("Family to Family Plus", () => {
     const price = { id: "price_plus", object: "price", livemode: false, currency: "gbp", unit_amount: 19900, active: true,
       type: "recurring", recurring: { interval: "year", interval_count: 1, usage_type: "licensed" },
       billing_scheme: "per_unit", transform_quantity: null, product: "prod_plus" };
-    const charge = { object: "charge", livemode: false, payment_intent: "pi_first", amount_captured: 1100, amount_refunded: 0, disputed: false };
+    const charge = { object: "charge", livemode: false, payment_intent: "pi_first", amount_captured: f.payRow.amount_pence, amount_refunded: 0, disputed: false };
     const write = vi.fn(async (_init: RequestInit) => Response.json(updated));
     vi.stubGlobal("fetch", async (input: string, init: RequestInit) => {
       if (init.method !== "GET") {
@@ -791,7 +795,7 @@ describe("Family to Family Plus", () => {
       }
       if (input.includes("/prices/price_plus")) return Response.json(price);
       if (input.includes("/payment_intents/pi_first")) return Response.json({ id: "pi_first", object: "payment_intent",
-        status: "succeeded", amount_received: 1100, currency: "gbp", livemode: false, latest_charge: charge });
+        status: "succeeded", amount_received: f.payRow.amount_pence, currency: "gbp", livemode: false, latest_charge: charge });
       return f.fetcher(input, init);
     });
     return { ...f, charge, price, write, updated };
@@ -829,6 +833,28 @@ describe("Family to Family Plus", () => {
     Object.assign(f.provider, f.updated);
     await post(form);
     expect(f.write).toHaveBeenCalledTimes(2);
+  });
+
+  it("quotes a paid annual alignment trial and ends it in the same write that collects Plus", async () => {
+    vi.setSystemTime(new Date("2027-03-15T12:00:00Z"));
+    const annual = fixture({ paidAt: "2027-03-01T12:00:00Z" });
+    annual.subRow.access_starts = annual.payRow.paid_at;
+    annual.subRow.current_period_end = annual.payRow.period_end = "2028-02-29T12:00:00Z";
+    const f = upgradeFixture(annual, "price_year");
+    f.subRow.status = f.provider.status = "trialing";
+    Object.assign(f.provider, { trial_end: Date.parse(f.payRow.period_end) / 1000 });
+    const quote = "in_first.2027-03-15.10380";
+    expect(renderToStaticMarkup(await AccountPage({}))).toContain(quote);
+    const request = `action=upgrade&quote=${quote}&start_now=2027-01-01.1`;
+    expect((await post(request)).headers.get("location")).toBe("/account?result=upgrading");
+    expect(f.rpc).toHaveBeenCalledWith("kws_prepare_upgrade", expect.objectContaining({ family: "in_first", due: 10380 }));
+    expect(f.write).toHaveBeenCalledTimes(1);
+    expect(Object.fromEntries(new URLSearchParams(String(f.write.mock.calls[0][0].body)))).toMatchObject({
+      trial_end: "now", "items[0][price]": "price_plus", "add_invoice_items[0][price_data][unit_amount]": "-9520",
+      proration_behavior: "none", payment_behavior: "error_if_incomplete",
+    });
+    f.updated.status = "trialing";
+    expect((await post(request)).headers.get("location")).toBe("/account?result=held");
   });
 
   it("never charges on a stale or altered quote, a missing tick, past_due, an unrecorded request or an unverified price", async () => {
