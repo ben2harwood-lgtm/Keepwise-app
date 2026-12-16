@@ -1,3 +1,4 @@
+import { showFreshnessMarks } from "../../../components/guides/FreshnessMark";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PlatformEntryPage } from "../../../components/topics/PlatformEntryPage";
@@ -21,5 +22,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AppEntryPage({ params }: Props) {
   const entry = getPlatformEntry((await params).slug);
   if (!entry) notFound();
-  return <PlatformEntryPage entry={entry} />;
+  return <PlatformEntryPage entry={entry} showFreshness={await showFreshnessMarks()} />;
 }

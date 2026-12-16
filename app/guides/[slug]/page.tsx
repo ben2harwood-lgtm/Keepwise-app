@@ -1,3 +1,4 @@
+import { showFreshnessMarks } from "../../../components/guides/FreshnessMark";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { GuidePage } from "../../../components/guides/GuidePage";
@@ -21,5 +22,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function GuideRoute({ params }: Props) {
   const guide = getGuide((await params).slug);
   if (!guide) notFound();
-  return <GuidePage guide={guide} />;
+  return <GuidePage guide={guide} showFreshness={await showFreshnessMarks()} />;
 }
