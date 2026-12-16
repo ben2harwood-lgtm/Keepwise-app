@@ -161,6 +161,42 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
 
 describe("KW-S2 account membership actions", () => {
+  it("does not act on ambiguous acknowledgement records", async () => {
+    const f = fixture();
+    f.rpc.mockResolvedValueOnce({ data: ["first", "second"].map(key => ({ key, notified_at: new Date(now).toISOString() })) });
+    expect((await post("action=cancel")).headers.get("location")).toBe("/account?result=held");
+    expect(f.calls).toHaveLength(0);
+    expect(after).not.toHaveBeenCalled();
+  });
+  it("holds a pending refund without dropping the acknowledgement or claiming success", async () => {
+    const f = fixture();
+    f.failures.add("pending");
+    const response = await post("action=refund&invoice=in_first");
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe("/account?result=held");
+    expect(f.rpc.mock.calls.map(([name]) => name)).toEqual(["kwn_request_cancellation"]);
+    expect(await follow(response)).toContain("We could not confirm this request");
+  });
+  it("does not confirm a cancellation superseded before the renewal claim", async () => {
+    const f = fixture();
+    f.rpc.mockResolvedValueOnce({ data: [{ key: "ack1", notified_at: new Date(now).toISOString() }] })
+      .mockResolvedValueOnce({ data: false });
+    expect((await post("action=cancel")).headers.get("location")).toBe("/account?result=held");
+    expect(f.calls).toHaveLength(0);
+  });
+  it.each(["cancelled", "resumed", "refunded"])("confirms %s only when the adult's membership agrees", async result => {
+    const f = fixture();
+    f.subRow.cancel_at_period_end = result === "resumed";
+    const render = async () => renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
+    const stale = await render();
+    expect(stale).not.toContain("Done. Your");
+    expect(stale).toContain("We could not confirm this request");
+    f.subRow.cancel_at_period_end = result === "cancelled";
+    f.payRow.refunded = result === "refunded";
+    const confirmed = await render();
+    expect(confirmed).toContain("Done. Your");
+    expect(confirmed).not.toContain("We could not confirm this request");
+  });
   it("queues before Stripe, confirms the live end date and payment position, and never acknowledges resume", async () => {
     const f = fixture();
     f.provider.status = "past_due";

@@ -35,7 +35,8 @@ export async function POST(request: Request): Promise<Response> {
       return back("resumed");
     }
     if (action !== "cancel" && action !== "end-now" && action !== "refund") return back("held");
-    await requestCancellation(db, session.user.id, sub, action, form.get("invoice"), notifiedAt);
+    const completed = await requestCancellation(db, session.user.id, sub, action, form.get("invoice"), notifiedAt);
+    if (completed !== true) return back("held");
     return back(action === "cancel" ? "cancelled" : action === "refund" ? "refunded" : "ended");
   } catch (error) {
     if (action === "end-now" && error instanceof Error &&

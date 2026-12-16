@@ -98,20 +98,29 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // Any browser of this adult still registered in a shared household: always leavable, live or paused.
   let browsers = 0;
   if (syncDisclosed()) { const db = getDb(); if (db) browsers = await householdBrowsers(db, session.user.id).catch(() => -1); }
-  // "Left" is only confirmed when the server shows no browsers left for this account now.
-  const leftUnconfirmed = searchParams?.result === "left" && browsers !== 0;
   const local = Boolean(localBillingUrl());
   const purchase = purchases.find(p => membership ? p.id === membership.intentId : p.tier === "system");
   const state = membershipState(session.user, membership, { purchase, endedNow: !!progress });
   // A covered adult can still manage their own previous subscription. Never borrow the payer's controls.
   const own = membership && state.source === "covered"
     ? membershipState(session.user, membership, { purchase, own: true, endedNow: !!progress }) : state;
+  // A redirect can be replayed or arrive before the billing webhook. Confirm against this adult's records.
+  const result = searchParams?.result;
+  const confirmed = !unavailable && (
+    (result === "left" && browsers === 0) ||
+    (own.source === "automatic" && (
+      (result === "cancelled" && own.kind === "cancelling") ||
+      (result === "resumed" && own.kind === "active") ||
+      (result === "refunded" && own.kind === "refunded")
+    ))
+  );
+  const unconfirmed = result && Object.prototype.hasOwnProperty.call(RESULTS, result) && !confirmed;
   if (membership) purchases = purchases.filter(p => p.id !== membership.intentId);
   const accessNote = state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   return <><SiteHeader /><main data-membership-state={unavailable ? undefined : state.kind}><section className="section"><div className="container narrow">
     <h1 className="page-title">Your account</h1><p>Signed in as {session.user.email}.</p>
-    {searchParams?.result && RESULTS[searchParams.result] && !leftUnconfirmed && <p role="status">{RESULTS[searchParams.result]}</p>}
-    {(unavailable || searchParams?.result === "held" || leftUnconfirmed || (searchParams?.result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
+    {confirmed && <p role="status">{RESULTS[result]}</p>}
+    {(unavailable || result === "held" || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
     <p><Link href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
     {SUBSCRIPTION_BILLING_READY && <p data-kw-buy><Link href="/gift">Give a membership or use a gift code</Link></p>}
     <p><Link href="/library/emails">Choose your emails</Link></p>
