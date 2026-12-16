@@ -14,7 +14,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = getGuide((await params).slug);
-  if (!guide) return {};
+  if (!guide) return { robots: { index: false, follow: false } };
   return { title: guide.title, description: guide.summary };
 }
 
