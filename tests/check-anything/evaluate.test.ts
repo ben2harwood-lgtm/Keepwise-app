@@ -3,6 +3,14 @@ import { describe, expect, it } from "vitest";
 import { score, verdictMix, type Case } from "../../scripts/check-anything/evaluate";
 
 describe("Check anything: --mix", () => {
+  it("does not report next-step coverage from verdicts alone", () => {
+    const mix = verdictMix([
+      { id: "call", format: "call", expected: "scam", verdict: "check-first" },
+      { id: "text", format: "message", expected: "scam", verdict: "second-look" },
+    ]);
+    expect(mix).not.toMatch(/next step|\d+\/\d+/i);
+  });
+
   it("counts answers by expected class, including callbacks and unreadable text but excluding unscored screenshots", () => {
     const { rows } = score([
       { id: "a", format: "call", answers: { ask: "yes" }, expected: "scam" },
@@ -12,11 +20,10 @@ describe("Check anything: --mix", () => {
       { id: "e", format: "screenshot", expected: "scam" },
     ], "2026-12-08");
     expect(verdictMix(rows).split("\n").map((line) => line.trim().replace(/\s+/g, " "))).toEqual([
-      "expected check-first second-look nothing-matched could-not-check next step",
-      "scam 1 1 0 0 2/2",
-      "check-first 0 0 0 1 1/1",
-      "looks-ok 0 0 1 0 1/1",
-      "Answers ending with a next step: 4/4",
+      "expected check-first second-look nothing-matched could-not-check",
+      "scam 1 1 0 0",
+      "check-first 0 0 0 1",
+      "looks-ok 0 0 1 0",
     ]);
   });
 });
