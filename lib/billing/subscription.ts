@@ -7,32 +7,34 @@ export const FIRST_YEAR_DAYS = 365;
 export const COMMERCIAL_REFUND_DAYS = 14;
 export const COOLING_OFF_DAYS = 14;
 
-/** When founding access opens: the moment the buyer pays (Ben, 11 Dec 2026: charge on the day access starts). */
-export function foundingAccessStart(paidAt: Date): Date {
-  return paidAt;
+/** Stripe can mark a paid annual subscription as trialing to align its first renewal. */
+export function isRunningSubscriptionStatus(status: unknown): status is "active" | "trialing" {
+  return status === "active" || status === "trialing";
 }
 
-/**
- * The first renewal of a founding membership: 365 UK calendar days after the UK day access opens, at the
- * same UK clock time. So the date a buyer sees at checkout on a given UK day is the date they get, whatever
- * time of that day they pay and whatever the clocks or a leap day do. The one rule for checkout, binding
- * and the first invoice (lib/billing/subscription-events.ts).
- */
-export function foundingFirstRenewal(paidAt: Date): Date {
-  const opens = foundingAccessStart(paidAt);
-  const day = ukDate(opens);
-  const intoDay = opens.getTime() - startOfUkDay(day).getTime();
-  const renewalDay = addDays(day, FIRST_YEAR_DAYS);
+/** The paid period starts at capture. Keep the renewal on the UK day shown at checkout. */
+export function firstRenewal(paidAt: Date, interval: "month" | "year" = "year"): Date {
+  const day = ukDate(paidAt);
+  const intoDay = paidAt.getTime() - startOfUkDay(day).getTime();
+  const renewalDay = interval === "month" ? addMonths(day, 1) : addDays(day, FIRST_YEAR_DAYS);
   // A 25-hour day (clocks back) could push a late payment past midnight: keep it on the renewal day.
   return new Date(Math.min(startOfUkDay(renewalDay).getTime() + intoDay, endOfUkDay(renewalDay).getTime() - 60_000));
 }
 
-/** UK calendar date of the first renewal for a payment made now (the date checkout shows: foundingFirstRenewal). */
-export function foundingFirstRenewalDay(now: Date): string {
-  return ukDate(foundingFirstRenewal(now));
+/**
+ * The renewal after the one a reminder announces (Sch 23 para 38). Stripe keeps the billing anchor: the
+ * anchor's day of the month at its time, or the month's last day when that day doesn't exist, and back to
+ * the anchor's day afterwards (31 Jan, 28 Feb, 31 Mar). Monthly plans use the original payment day.
+ */
+export function followingRenewal(renewsAt: Date, monthly: boolean, anchor: Date = renewsAt): Date {
+  const y = renewsAt.getUTCFullYear() + (monthly ? 0 : 1);
+  const m = renewsAt.getUTCMonth() + (monthly ? 1 : 0);
+  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m, Math.min(anchor.getUTCDate(), last), anchor.getUTCHours(), anchor.getUTCMinutes(),
+    anchor.getUTCSeconds(), anchor.getUTCMilliseconds()));
 }
 
-import type { Plan } from "./subscription-events";
+import type { Plan } from "../pricing";
 import { addDays, endOfUkDay, refundDayEnds, startOfUkDay, ukBankHolidays, ukDate, workingDayFrom, UK_EXTRA_BANK_HOLIDAYS } from "./uk-days.mjs";
 // The UK calendar rules (days, bank holidays in every nation, working days) live in uk-days.mjs, shared with the
 // local stand-in.
@@ -103,7 +105,7 @@ export function cancelDeadlines(period: CancellationPeriod) {
   const start = renewal ? period.renewedAt ?? paidAt : contract;
   const startDay = ukDate(start);
   const dmcc = underDmcc(contract);
-  const qualifying = !renewal || (dmcc && period.plan !== "standard-month");
+  const qualifying = !renewal || (dmcc && period.plan !== "family-month");
   const correctionLastDay = lastDayOfYearBeginning(addDays(startDay, 1));
   const ordinary = coolingOffEnds(start);
   const sent = period.dispatchedAt === undefined && !period.contractMade ? cancelInfoAt : period.dispatchedAt;

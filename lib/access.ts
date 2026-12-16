@@ -25,7 +25,7 @@ export interface AccessUser {
    * while MEMBERSHIP_ACCESS_DAYS is unset (lib/membership.ts).
    */
   accessEndsAt?: string | null;
-  /** KW-S2: when an auto-renewing membership's access opens (founding: the payment time since 11 Dec 2026). Absent: already open. */
+  /** KW-S2: when an auto-renewing membership's access opens (the payment time). Absent: already open. */
   accessStartsAt?: string | null;
   /** A redeemed gift supplies this access window. Its expiry is never a billing date. */
   viaGift?: boolean;

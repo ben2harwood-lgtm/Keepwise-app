@@ -4,6 +4,8 @@ export type Outcome = "next" | "retry" | "stay";
 
 export interface Option {
   label: string;
+  /** When the button names an action, keep the paper label and use this for both the button and Read aloud. */
+  playerLabel?: string;
   outcome: Outcome;
   feedback: string;
 }

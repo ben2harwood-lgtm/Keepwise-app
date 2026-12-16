@@ -1,7 +1,7 @@
 # Session 1: The voice and the ask
 
 Course: "AI, Fakes & What to Trust" (FIN-FLAGSHIP). Outline: https://claude.ai/artifact/6Vrkcg4o4N4v7ywTEekwUy
-Status: **DRAFT script, rev 5, 13 Dec 2026**. Not published.
+Status: **DRAFT script, rev 6, 15 Dec 2026**. Not published.
 Built from: Own Mind B3-Lrisk part ii (voice clone and impersonation), the four tells from B3-Lrisk part i, and
 academy track CUR-04. All cases are fictional. No real people, no audio of cloned voices (transcripts only).
 Before running any session, the adult reads [For the adult running a session](README.md#for-the-adult-running-a-session).
@@ -46,10 +46,12 @@ The adult reads aloud. Let the child choose, pick a contact and speak before sho
 - *Not sure:* "Not sure is a good place to start. What could we do that doesn't need the code?" Offer the other two.
 - *Wait:* go to step 3.
 
-**3. Who will you call?** Pick a number on this pretend phone.
+**3. How will you reach Grandma?** Pick a number on this pretend phone.
 
-1. The child finds Grandma in the contacts list, not in the message (the list has "Grandma (already saved)", "Grandma (from the message)", "Granddad",
-   "Pizza place"; the one from the message is the wrong one).
+1. The paper list has "Grandma (already saved)", "Grandma (from the message)", "Granddad" and "Pizza place".
+   The player and Read aloud name the two actions. "Reply to the new number in the message" reaches whoever
+   sent the message. Ask which number the child had before today and let them try again.
+   With "Call Grandma (saved before today)", Grandma answers.
 2. The child speaks first. Only then give an example, "Hi Grandma, did you just text me?"
 The adult plays Grandma: "No, love, I haven't got a new phone!" Child: "I thought so."
 
@@ -58,15 +60,28 @@ The adult plays Grandma: "No, love, I haven't got a new phone!" Child: "I though
 *is* Grandma. What tells us to be careful is what it asks us to do." Show the four tell cards: a storm cloud
 (trouble), a clock (deadline), a finger on lips (secret), an open hand (ask).
 
-**5. The adult makes a mistake, the child catches it.** The adult reads a second message aloud and starts to reply:
-> "Mum, it's me, phone broke, this is my new number. Can you send £20 for the bus? Don't ring, I'm on the bus."
-Adult: "Oh, poor thing, I'll just send it…" The child stops the adult and points to the tells (ask, secret). Then the
-child chooses who to call from the list and how.
+**5. Swap roles. Help your grown-up decide**
 
-**6. A genuine case (calibration).**
+Adult, read this made-up message and pretend to reply, “Oh, poor thing, I’ll just send it…” Let your child tell you
+what to do or point to a choice. If they hesitate, say “We can stop here. You don’t have to say why.”
+
+> "Mum, it's me, phone broke, this is my new number. Can you send £20 for the bus? Don't ring, I'm on the bus."
+
+Offer “Wait, let’s check first” or “Let them send it”. On a retry, ask what the message wants them to send and
+what it asks them not to do. After they pause, talk about the £20 and “Don’t ring”. Ask which number to use,
+then act out calling the child on their saved number. Keep the call pretend. Either player can press **Stop**
+to leave the session or put the paper down.
+
+**6. A message from Auntie Jo**
+
+Child, read this made-up message or ask your adult to read it. Choose first, then ask “What would you do?”
+Adult, explain what helped you decide.
+
 > "Happy birthday! Hope you enjoy your cake. Love, Auntie Jo."
-Reveal: "No tells. Nothing to give, no rush, no secret. You can just say thank you." A child who marks this as a scam
-hears: "Being careful is good. This one asks for nothing, so it's OK to enjoy it."
+
+If the child suspects a trick, ask “What, if anything, does Jo want you to send?” Let them choose again.
+After “It's fine, say thank you”, explain that there’s no rush, no secret and nothing to give. Just enjoying
+the greeting together is fine too.
 
 **7. Make the card.** Child and adult fill in the printable callback card together: the rule (printed) and two or three
 trusted numbers (written by hand on the paper card, never typed into KeepWise). The family chooses a private check word
