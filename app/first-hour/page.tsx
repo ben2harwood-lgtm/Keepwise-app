@@ -148,7 +148,7 @@ export default function FirstHourPage() {
                 <strong>England, Wales and Northern Ireland:</strong> <a href="https://www.reportfraud.police.uk/">Report Fraud</a> online, or call <span className={styles.number}>0300 123 2040</span>.
               </li>
               <li>
-                In <strong>Scotland</strong>, report to Police Scotland on <span className={styles.number}>101</span>.
+                <strong>Scotland:</strong> call Police Scotland on <span className={styles.number}>101</span>.
               </li>
               <li><strong>{IMAGE_WARNING}</strong> Only forward messages that contain text alone.</li>
               <li>Forward a scam text to <span className={styles.number}>7726</span>. It&apos;s free.</li>

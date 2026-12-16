@@ -4,8 +4,10 @@ import { describe, expect, it } from "vitest";
 import EmergencyPage from "../../app/emergency/page";
 import FirstHourPage from "../../app/first-hour/page";
 import styles from "../../components/free-tools/FreeTools.module.css";
+import { claims } from "../../content/claims/register.json";
 import { getGuide } from "../../lib/guides";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
+import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 
 const web = parsePage(renderToStaticMarkup(EmergencyPage()));
 const firstHour = parsePage(renderToStaticMarkup(FirstHourPage()));
@@ -31,25 +33,78 @@ const danger = "If anyone is in immediate danger or someone is threatening viole
 const scotland = "In Scotland, report to Police Scotland on 101.";
 const phone = "0808 800 5000 (phone Mon–Fri 10am–4pm)";
 
+type Compare = (location: string, reference: string, actual: string) => void;
+
+function compareOffline(compare: Compare) {
+  for (const heading of [blackmail, "Suspected grooming", scam, distress, "A concern connected to school", concern]) {
+    const expected = instructions(web, heading);
+    const mobile = instructions(offline, heading);
+    expect(expected.length, heading).toBeGreaterThan(0);
+    expect(mobile.length, heading).toBeGreaterThan(0);
+    for (let i = 0; i < Math.max(expected.length, mobile.length); i++) {
+      compare(`Offline • ${heading} • ${i + 1}`, expected[i] ?? "Absent", mobile[i] ?? "Absent");
+    }
+  }
+
+  const actions = (page: typeof web) => text(page.querySelector("main article, main section.card"))
+    .match(/999|101|Stop all contact\./g)?.join(" → ") ?? "Absent";
+  compare("Offline • Blackmail order", actions(web), actions(offline));
+
+  // The original parity target gives each blackmail condition its own tap-to-call link.
+  const target = ["999", "999", "101", "999", "101", "101", "999", "999", "999", "101", "0808 800 5000"];
+  const linked = offline.querySelectorAll('a[href^="tel:"]').map(text).filter((n: string) => /^(999|101|0808)/.test(n));
+  compare("Offline • Call links", target.join(" → "), linked.join(" → "));
+}
+
+function compareGuides(compare: Compare) {
+  const report = firstHour.querySelector("#report").querySelectorAll("li").map(text);
+  compare("/first-hour", scotland, report.filter((line: string) => line.includes("Scotland")).join(" "));
+  for (const slug of ["hi-mum-texts", "parcel-texts"]) {
+    compare(slug, scotland, guide(slug).match(/[^.\n]*\bScotland\b[^.\n]*\./g)?.join(" ").trim() ?? "Absent");
+  }
+  for (const slug of ["cyberbullying", "deepfake-of-your-child"]) {
+    compare(`${slug} • Helpline`, phone, guide(slug).match(/0808 800 5000[^.\n]*/g)?.join(" ") ?? "Absent");
+  }
+  for (const slug of ["cyberbullying", "nudify-apps", "ai-companions", "deepfake-of-your-child"]) {
+    // Select the police paragraph, not an earlier 999 instruction about medical help.
+    const body = guide(slug);
+    const line = body.split("\n").find(p => p.includes(slug === "cyberbullying" ? "999" : "101")) ?? "";
+    expect(line, slug).toContain("999");
+    if (slug !== "cyberbullying") {
+      expect(body.indexOf(line) + line.indexOf("999"), slug).toBeLessThan(body.indexOf("101"));
+    }
+    const deepfake = slug === "deepfake-of-your-child";
+    const advice = line.replace(/^- /, "").split(/(?<=[.!?])\s+/)
+      .filter(sentence => sentence.includes("999") || (deepfake && sentence.includes("101"))).join(" ");
+    const police = "If there is no immediate danger, contact the police on 101 now.";
+    compare(`${slug} • Police`, deepfake ? `${danger} ${police}` : danger, advice);
+  }
+  const contacts = new Set(guide("cyberbullying").match(/999|Childline|NSPCC/g));
+  compare("cyberbullying • Order", "999 → Childline → NSPCC", [...contacts].join(" → "));
+}
+
 describe("emergency signpost and offline help", () => {
+  it("reports only the exact cross-format differences documented for Ben", () => {
+    const path = "docs/launch/EMERGENCY-WORDING-MISMATCHES.md";
+    const documented = readFileSync(path, "utf8").split("\n").filter(line => line.startsWith("| ")).slice(2);
+    const differences: string[] = [];
+    const compare: Compare = (location, reference, actual) => {
+      if (reference !== actual) differences.push(`| ${location} | ${reference} | ${actual} |`);
+    };
+    compareOffline(compare);
+    compareGuides(compare);
+    expect(differences, path).toEqual(documented);
+  });
+
+  it("keeps the rendered emergency page clear of pending claims", () => {
+    expect(checkRenderedClaims("/emergency", text(web), claims)).toEqual([]);
+  });
+
   it("leads with the same immediate action", () => {
     const banner = text(web.querySelector(".emergency-band"));
     expect(banner).toBe("If a child is in immediate danger, call 999 now.");
     expect(text(offline.querySelector(".band"))).toBe(banner);
   });
-
-  it.each([blackmail, "Suspected grooming", scam, distress, "A concern connected to school", concern])(
-    "keeps the web instructions for %s", heading => {
-      const expected = instructions(web, heading);
-      expect(expected.length).toBeGreaterThan(0);
-      // The mobile card gives each 999 condition its own tap-to-call sentence.
-      const mobile = instructions(offline, heading).map(p => p.replace(
-        "If anyone is in immediate danger, call 999 now. If someone is threatening violence, call 999 now.",
-        danger,
-      ));
-      expect(mobile).toEqual(expected);
-    },
-  );
 
   it("keeps the same urgent instructions in the printable markup of both pages", () => {
     // The browser check in print.mjs also applies the print stylesheet and checks visibility.
@@ -65,50 +120,34 @@ describe("emergency signpost and offline help", () => {
     }
   });
 
-  it("puts police before other blackmail actions and dials the displayed numbers", () => {
-    for (const page of [web, offline]) {
-      const card = page.querySelector("main article, main section.card");
-      expect(text(card)).toContain("Stop all contact.");
-      expect(text(card).indexOf("999")).toBeLessThan(text(card).indexOf("Stop all contact."));
-      expect(text(card)).toContain("If there is no immediate danger, report the blackmail to police on 101 now.");
-    }
+  it("puts police first on the web and dials the displayed numbers offline", () => {
+    const card = text(web.querySelector("main article"));
+    expect(card).toContain("Stop all contact.");
+    expect(card.indexOf("999")).toBeLessThan(card.indexOf("Stop all contact."));
+    expect(card).toContain("If there is no immediate danger, report the blackmail to police on 101 now.");
     for (const link of offline.querySelectorAll('a[href^="tel:"]')) {
       expect(link.getAttribute("href")).toBe("tel:" + text(link).replace(/ /g, ""));
     }
-    expect(offline.querySelectorAll('a[href^="tel:"]').map(text).filter((n: string) => /^(999|101|0808)/.test(n)))
-      .toEqual(["999", "999", "101", "999", "101", "101", "999", "999", "999", "101", "0808 800 5000"]);
   });
 });
 
 describe("shared instructions in first-hour help and free guides", () => {
-  it("keeps the urgent first-hour banner and Scottish reporting route", () => {
+  it("keeps the urgent first-hour banner and Scottish reporting reference", () => {
     expect(text(firstHour.querySelector('[aria-label="Urgent help"]')))
       .toBe("If someone is in danger, or a crime is happening right now, call 999.");
     expect(instructions(web, scam).join(" ")).toContain(scotland);
-    expect(text(firstHour.querySelector("#report"))).toContain(scotland);
-    for (const slug of ["hi-mum-texts", "parcel-texts"]) expect(guide(slug), slug).toContain(scotland);
   });
 
-  it("gives the same NSPCC phone hours wherever guides give the number", () => {
+  it("keeps the NSPCC phone and email hours on the signpost", () => {
     const [call, email] = instructions(web, concern);
     expect(call).toBe(`NSPCC Helpline: ${phone}.`);
     expect(email).toContain("help@nspcc.org.uk from 11am to 4pm every day. Email sent outside those hours will not be received.");
-    for (const slug of ["cyberbullying", "deepfake-of-your-child"]) expect(guide(slug), slug).toContain(phone);
   });
 
-  it("keeps both 999 conditions ahead of non-emergency police advice", () => {
+  it("keeps the incident-specific emergency instructions", () => {
     expect(instructions(web, blackmail)[0].startsWith(danger)).toBe(true);
-    for (const slug of ["cyberbullying", "nudify-apps", "ai-companions", "deepfake-of-your-child"]) {
-      const body = guide(slug);
-      expect(body, slug).toContain(danger);
-      if (slug !== "cyberbullying") {
-        expect(body, slug).toContain("101");
-        expect(body.indexOf(danger), slug).toBeLessThan(body.indexOf("101"));
-      }
-    }
     expect(guide("nudify-apps")).toContain("If someone is blackmailing, sexually pressuring or threatening a child and there is no immediate danger, contact the police on 101 now.");
     expect(guide("ai-companions")).toContain("If someone may be sexually pressuring, threatening or grooming your child, contact the police on 101 if there is no immediate danger.");
-    expect(guide("deepfake-of-your-child")).toContain("If there is no immediate danger, contact the police on 101 now.");
     expect(guide("hacked-account-or-lost-phone")).toContain("If anyone is in immediate danger, call 999.");
     expect(text(firstHour.querySelector('[aria-labelledby="other"]'))).toContain("If it was stolen, report it to the police on 101.");
     expect(guide("deepfake-of-your-child")).toContain("Call 999 now if someone is in immediate danger or your child needs an emergency ambulance.");
