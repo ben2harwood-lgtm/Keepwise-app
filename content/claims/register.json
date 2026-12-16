@@ -1883,6 +1883,29 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "First Phone answers or progress move to different storage or the clear action changes."
+    },
+    {
+      "id": "CLM-233",
+      "wording": "## Reporting a scam\n\nIf someone is in danger or a crime is happening now, call 999. If money or account details have gone to someone else, follow [the first hour after a scam](/first-hour).\n\n**If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward it.** Use the [emergency signpost](/emergency) for help.\n\nOnly forward messages containing text alone. Forward a suspicious SMS to **7726** or a suspicious email to [report@phishing.gov.uk](mailto:report@phishing.gov.uk). For a message in an app, report the account there too.\n\n- In England, Wales and Northern Ireland, report fraud to [Report Fraud](https://www.reportfraud.police.uk/) or call **0300 123 2040**.\n- In Scotland, call Police Scotland on **101**.\n\n## Ask someone you trust\n\n[Ask someone for a call by email](mailto:?body=Could%20you%20call%20me%20to%20help%20me%20check%20a%20request%20I%20received%3F) or say, “Could you call me to help me check a request I received?” Leave out the original message, links and codes.\n\n[Make a family callback card](/code-word) together so you know which numbers to try next time.\n\nUpdated <time dateTime=\"2026-12-16\">16 December 2026</time>",
+      "sources": [
+        "content/guides/scam-texts.ts"
+      ],
+      "surfaces": [
+        "/guides/royal-mail-parcel-fee",
+        "/guides/hmrc-refund",
+        "/guides/hi-mum-new-number",
+        "/guides/dvla-vehicle-tax",
+        "/guides/bank-fraud-team-call",
+        "/guides/whatsapp-code-request",
+        "/guides/deepfake-voice-call",
+        "/guides/delivery-app-refund"
+      ],
+      "kind": "sources",
+      "evidence": "app/first-hour/page.tsx for emergency, bank and UK reporting routes. content/sources/situation-help/govuk-suspicious-messages.json and app/code-word/page.tsx. The email link contains only the fixed request.",
+      "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     }
   ]
 }
