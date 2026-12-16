@@ -16,9 +16,38 @@ where it came from and whether anyone else trustworthy has it. "Can't tell yet" 
 
 ---
 
+## Worked opening (draft, off by default)
+
+Use this opening only with the worked examples switched on. Keep the adult key covered.
+The [decision table](decision-table.md) still numbers the original cases from 6A.1, 6B.1 and 6C.1.
+
+**A · Adult, read this example**
+
+> A photo shows a giant snail beside a park bench. I hold off sharing and ask the photographer. She held a toy close to the camera. I label it as a camera trick.
+
+**Finish the check** · Read the prompt, then let the child point or say which option they choose.
+
+A picture shows our playground full of bubbles. I’ve held it back from the newsletter. What would help us find out how it was made?
+
+- Ask the photographer to show the original picture
+- Zoom in to see if the bubbles look real
+
+**B and C** · Go straight to your route below. The young player leads. Wait until they finish
+the opening case and choose a contact before asking the one question for their route.
+
+### Adult key for the opening
+
+- A · Continue — “Ask the photographer to show the original picture” The original shows an empty playground. We can label the bubbles as an edit.
+- A · Try again — “Zoom in to see if the bubbles look real” Even a tidy edit can look real. Who could show us the picture before any changes?
+- B · Adult, ask once. What would you tell someone who thinks the mural is finished?
+- C · Adult, ask once. What would a buyer need to know about the edit?
+
+On A, hand over to the child for “An entry for the photo wall”. Read the choices without hints.
+On paper, keep later steps covered. All calls and messages are pretend.
+
 ## How to start
 
-Start with the scene for your route. Let the learner decide before any teaching. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
+For the main case, let the learner decide before discussing it. Read only the scene and choices. Cover the next step on paper. All calls are pretend.
 
 ## Route A: Together (8 to 11)
 

@@ -1,4 +1,5 @@
 import React from "react";
+import { courseRoutes } from "../../../../components/course/worked-examples";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "../../../../components/SiteHeader";
@@ -26,11 +27,12 @@ export default async function CourseSessionPaperPage({ params }: { params: Promi
   const meta = COURSE_SESSIONS.find((s) => s.id === id);
   const content = SESSION_ROUTES[id];
   if (!meta || !content) notFound();
+  const routes = courseRoutes(meta.number, content.routes);
   return (
     <>
       <SiteHeader />
       <main className={`${styles.page} kw-backdrop`}>
-        <PaperSession number={meta.number} title={meta.title} routes={content.routes} />
+        <PaperSession number={meta.number} title={meta.title} routes={routes} />
       </main>
       <SiteFooter />
     </>

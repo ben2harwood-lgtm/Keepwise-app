@@ -1557,6 +1557,528 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-16",
       "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
+    },
+    {
+      "id": "CLM-700", "wording": "Adult, read this example",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-voice-and-the-ask","/course/the-voice-and-the-ask/paper","/course/[session]","/course/[session]/paper"], "kind": "boundary",
+      "evidence": "tests/course/worked-examples.test.tsx and the ten draft session scripts.", "scope": "Course opening guidance, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-701", "wording": "Finish the check",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-voice-and-the-ask","/course/the-voice-and-the-ask/paper","/course/[session]","/course/[session]/paper"], "kind": "boundary",
+      "evidence": "tests/course/worked-examples.test.tsx and the ten draft session scripts.", "scope": "Course opening guidance, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-702", "wording": "Adult, show one check. Then let the child finish another and lead the next case.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-voice-and-the-ask","/course/the-voice-and-the-ask/paper","/course/[session]","/course/[session]/paper"], "kind": "boundary",
+      "evidence": "tests/course/worked-examples.test.tsx and the ten draft session scripts.", "scope": "Course opening guidance, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-703", "wording": "Child, choose first. Adult, read the choices without hints.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-voice-and-the-ask","/course/the-voice-and-the-ask/paper","/course/[session]","/course/[session]/paper"], "kind": "boundary",
+      "evidence": "tests/course/worked-examples.test.tsx and the ten draft session scripts.", "scope": "Course opening guidance, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-704", "wording": "Young player, lead the case. Adult, wait for the question after the first check.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-voice-and-the-ask","/course/the-voice-and-the-ask/paper","/course/[session]","/course/[session]/paper"], "kind": "boundary",
+      "evidence": "tests/course/worked-examples.test.tsx and the ten draft session scripts.", "scope": "Course opening guidance, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-705", "wording": "Young player, decide first. Adult, give them time.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-voice-and-the-ask","/course/the-voice-and-the-ask/paper","/course/[session]","/course/[session]/paper"], "kind": "boundary",
+      "evidence": "tests/course/worked-examples.test.tsx and the ten draft session scripts.", "scope": "Course opening guidance, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-706", "wording": "A voice note sounds like my cousin. It asks for a photo of my door key. I leave the message alone and ring my cousin on the number I already had. She says she never asked. The photo stays with me.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-voice-and-the-ask","/course/the-voice-and-the-ask/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-01-the-voice-and-the-ask.md and decision-table.md row 1A.1.", "scope": "Fictional practice for 1A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-707", "wording": "A message from our dog walker asks for the gate code. I’ve stopped before replying. Which number should I use to check?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-voice-and-the-ask","/course/the-voice-and-the-ask/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-01-the-voice-and-the-ask.md and decision-table.md row 1A.1.", "scope": "Fictional practice for 1A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-708", "wording": "The number at the end of the message",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-voice-and-the-ask","/course/the-voice-and-the-ask/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-01-the-voice-and-the-ask.md and decision-table.md row 1A.1.", "scope": "Fictional practice for 1A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-709", "wording": "That takes us back to the person who asked. Which number did we have yesterday?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-voice-and-the-ask","/course/the-voice-and-the-ask/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-01-the-voice-and-the-ask.md and decision-table.md row 1A.1.", "scope": "Fictional practice for 1A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-710", "wording": "The dog walker’s number in our address book",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-voice-and-the-ask","/course/the-voice-and-the-ask/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-01-the-voice-and-the-ask.md and decision-table.md row 1A.1.", "scope": "Fictional practice for 1A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-711", "wording": "We had that number before the message arrived. We can ask about the walk and keep the code private.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-voice-and-the-ask","/course/the-voice-and-the-ask/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-01-the-voice-and-the-ask.md and decision-table.md row 1A.1.", "scope": "Fictional practice for 1A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-712", "wording": "Adult, ask once. What would you do if the first person you rang didn’t answer?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-voice-and-the-ask","/course/the-voice-and-the-ask/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-01-the-voice-and-the-ask.md and decision-table.md row 1B.1.", "scope": "Fictional practice for 1B, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-713", "wording": "Adult, ask once. How do you know the caller didn’t choose the number you rang?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-voice-and-the-ask","/course/the-voice-and-the-ask/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-01-the-voice-and-the-ask.md and decision-table.md row 1C.1.", "scope": "Fictional practice for 1C, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-714", "wording": "A chatbot says the first puppet in our show was a duck. I open our old programme. It lists a moth first, so I put the moth on our poster and name the programme.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-writes-it-doesnt-know","/course/ai-writes-it-doesnt-know/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-02-ai-writes-it-doesnt-know.md and decision-table.md row 2A.1.", "scope": "Fictional practice for 2A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-715", "wording": "The chatbot also names the puppet maker. I’ve left a gap on the poster. Where could we check the name?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-writes-it-doesnt-know","/course/ai-writes-it-doesnt-know/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-02-ai-writes-it-doesnt-know.md and decision-table.md row 2A.1.", "scope": "Fictional practice for 2A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-716", "wording": "Look at the maker’s name on the puppet’s tag",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-writes-it-doesnt-know","/course/ai-writes-it-doesnt-know/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-02-ai-writes-it-doesnt-know.md and decision-table.md row 2A.1.", "scope": "Fictional practice for 2A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-717", "wording": "The tag names the maker. We can use that name and say where we found it.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-writes-it-doesnt-know","/course/ai-writes-it-doesnt-know/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-02-ai-writes-it-doesnt-know.md and decision-table.md row 2A.1.", "scope": "Fictional practice for 2A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-718", "wording": "Ask the same chatbot to repeat the name",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-writes-it-doesnt-know","/course/ai-writes-it-doesnt-know/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-02-ai-writes-it-doesnt-know.md and decision-table.md row 2A.1.", "scope": "Fictional practice for 2A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-719", "wording": "It might repeat the same guess. What came with the puppet itself?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-writes-it-doesnt-know","/course/ai-writes-it-doesnt-know/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-02-ai-writes-it-doesnt-know.md and decision-table.md row 2A.1.", "scope": "Fictional practice for 2A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-720", "wording": "Adult, ask once. Which record could settle the score after the match?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-writes-it-doesnt-know","/course/ai-writes-it-doesnt-know/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-02-ai-writes-it-doesnt-know.md and decision-table.md row 2B.1.", "scope": "Fictional practice for 2B, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-721", "wording": "Adult, ask once. What would you need in writing before relying on that price?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-writes-it-doesnt-know","/course/ai-writes-it-doesnt-know/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-02-ai-writes-it-doesnt-know.md and decision-table.md row 2C.1.", "scope": "Fictional practice for 2C, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-722", "wording": "My draft says every kite gets a ribbon. I read the rules again. They say every handmade kite. I put the word handmade back in.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/a-source-can-exist","/course/a-source-can-exist/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-03-a-source-can-exist.md and decision-table.md row 3A.1.", "scope": "Fictional practice for 3A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-723", "wording": "I’ve found the fair notice. It says each stall gets a chair. Two friends share one stall. What can I promise them?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/a-source-can-exist","/course/a-source-can-exist/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-03-a-source-can-exist.md and decision-table.md row 3A.1.", "scope": "Fictional practice for 3A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-724", "wording": "A chair each",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/a-source-can-exist","/course/a-source-can-exist/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-03-a-source-can-exist.md and decision-table.md row 3A.1.", "scope": "Fictional practice for 3A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-725", "wording": "That counts people. Find the word after “each” on the notice and try again.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/a-source-can-exist","/course/a-source-can-exist/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-03-a-source-can-exist.md and decision-table.md row 3A.1.", "scope": "Fictional practice for 3A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-726", "wording": "One chair for the stall",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/a-source-can-exist","/course/a-source-can-exist/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-03-a-source-can-exist.md and decision-table.md row 3A.1.", "scope": "Fictional practice for 3A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-727", "wording": "The notice counts stalls. We can ask the organiser if there’s a spare chair.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/a-source-can-exist","/course/a-source-can-exist/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-03-a-source-can-exist.md and decision-table.md row 3A.1.", "scope": "Fictional practice for 3A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-728", "wording": "Adult, ask once. How would you explain the guest limit to the rest of the band?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/a-source-can-exist","/course/a-source-can-exist/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-03-a-source-can-exist.md and decision-table.md row 3B.1.", "scope": "Fictional practice for 3B, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-729", "wording": "Adult, ask once. Which part of the terms changes who can pay for the tools?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/a-source-can-exist","/course/a-source-can-exist/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-03-a-source-can-exist.md and decision-table.md row 3C.1.", "scope": "Fictional practice for 3C, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-730", "wording": "I’d like a drawing of a dragon. My sketch has my address on the back. I keep it here and describe a green dragon with spotty wings instead.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/what-never-goes-in","/course/what-never-goes-in/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-04-what-never-goes-in.md and decision-table.md row 4A.1.", "scope": "Fictional practice for 4A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-731", "wording": "We want a picture of a pretend shop. I’ve put away the photo of our street. What could we give the drawing tool?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/what-never-goes-in","/course/what-never-goes-in/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-04-what-never-goes-in.md and decision-table.md row 4A.1.", "scope": "Fictional practice for 4A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-732", "wording": "A made-up shop with a stripy roof",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/what-never-goes-in","/course/what-never-goes-in/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-04-what-never-goes-in.md and decision-table.md row 4A.1.", "scope": "Fictional practice for 4A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-733", "wording": "The stripes give us a design without telling anyone where we live.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/what-never-goes-in","/course/what-never-goes-in/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-04-what-never-goes-in.md and decision-table.md row 4A.1.", "scope": "Fictional practice for 4A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-734", "wording": "Our street name and house number",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/what-never-goes-in","/course/what-never-goes-in/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-04-what-never-goes-in.md and decision-table.md row 4A.1.", "scope": "Fictional practice for 4A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-735", "wording": "Those details point to our home. What could we invent for the picture?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/what-never-goes-in","/course/what-never-goes-in/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-04-what-never-goes-in.md and decision-table.md row 4A.1.", "scope": "Fictional practice for 4A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-736", "wording": "Adult, ask once. What could you describe without copying the chat?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/what-never-goes-in","/course/what-never-goes-in/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-04-what-never-goes-in.md and decision-table.md row 4B.1.", "scope": "Fictional practice for 4B, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-737", "wording": "Adult, ask once. How could you arrange a swap while keeping the rota at work?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/what-never-goes-in","/course/what-never-goes-in/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-04-what-never-goes-in.md and decision-table.md row 4C.1.", "scope": "Fictional practice for 4C, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-738", "wording": "Our teacher allows AI to suggest story settings. It suggests a cave. I close the tool and write my own opening about a tiny sound in the dark.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-and-schoolwork","/course/ai-and-schoolwork/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-05-ai-and-schoolwork.md and decision-table.md row 5A.1.", "scope": "Fictional practice for 5A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-739", "wording": "I’ve checked the task sheet. It allows AI to suggest colours for a comic. It says nothing about speech bubbles. What shall we do about the words?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-and-schoolwork","/course/ai-and-schoolwork/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-05-ai-and-schoolwork.md and decision-table.md row 5A.1.", "scope": "Fictional practice for 5A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-740", "wording": "Get the tool to fill the bubbles too",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-and-schoolwork","/course/ai-and-schoolwork/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-05-ai-and-schoolwork.md and decision-table.md row 5A.1.", "scope": "Fictional practice for 5A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-741", "wording": "The sheet only mentions colours. Who can tell us what other help is allowed?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-and-schoolwork","/course/ai-and-schoolwork/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-05-ai-and-schoolwork.md and decision-table.md row 5A.1.", "scope": "Fictional practice for 5A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-742", "wording": "Write our own words and ask the teacher about any extra help",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-and-schoolwork","/course/ai-and-schoolwork/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-05-ai-and-schoolwork.md and decision-table.md row 5A.1.", "scope": "Fictional practice for 5A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-743", "wording": "We can explain our own lines. The teacher can clear up what else is allowed.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-and-schoolwork","/course/ai-and-schoolwork/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-05-ai-and-schoolwork.md and decision-table.md row 5A.1.", "scope": "Fictional practice for 5A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-744", "wording": "Adult, ask once. Where would you draw the line between finding a rhyme and writing the verse?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-and-schoolwork","/course/ai-and-schoolwork/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-05-ai-and-schoolwork.md and decision-table.md row 5B.1.", "scope": "Fictional practice for 5B, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-745", "wording": "Adult, ask once. How would you show which parts of the evaluation are your own work?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/ai-and-schoolwork","/course/ai-and-schoolwork/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-05-ai-and-schoolwork.md and decision-table.md row 5C.1.", "scope": "Fictional practice for 5C, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-746", "wording": "A photo shows a giant snail beside a park bench. I hold off sharing and ask the photographer. She held a toy close to the camera. I label it as a camera trick.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/real-changed-or-cant-tell-yet","/course/real-changed-or-cant-tell-yet/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-06-real-changed-or-cant-tell-yet.md and decision-table.md row 6A.1.", "scope": "Fictional practice for 6A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-747", "wording": "A picture shows our playground full of bubbles. I’ve held it back from the newsletter. What would help us find out how it was made?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/real-changed-or-cant-tell-yet","/course/real-changed-or-cant-tell-yet/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-06-real-changed-or-cant-tell-yet.md and decision-table.md row 6A.1.", "scope": "Fictional practice for 6A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-748", "wording": "Ask the photographer to show the original picture",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/real-changed-or-cant-tell-yet","/course/real-changed-or-cant-tell-yet/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-06-real-changed-or-cant-tell-yet.md and decision-table.md row 6A.1.", "scope": "Fictional practice for 6A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-749", "wording": "The original shows an empty playground. We can label the bubbles as an edit.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/real-changed-or-cant-tell-yet","/course/real-changed-or-cant-tell-yet/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-06-real-changed-or-cant-tell-yet.md and decision-table.md row 6A.1.", "scope": "Fictional practice for 6A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-750", "wording": "Zoom in to see if the bubbles look real",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/real-changed-or-cant-tell-yet","/course/real-changed-or-cant-tell-yet/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-06-real-changed-or-cant-tell-yet.md and decision-table.md row 6A.1.", "scope": "Fictional practice for 6A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-751", "wording": "Even a tidy edit can look real. Who could show us the picture before any changes?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/real-changed-or-cant-tell-yet","/course/real-changed-or-cant-tell-yet/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-06-real-changed-or-cant-tell-yet.md and decision-table.md row 6A.1.", "scope": "Fictional practice for 6A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-752", "wording": "Adult, ask once. What would you tell someone who thinks the mural is finished?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/real-changed-or-cant-tell-yet","/course/real-changed-or-cant-tell-yet/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-06-real-changed-or-cant-tell-yet.md and decision-table.md row 6B.1.", "scope": "Fictional practice for 6B, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-753", "wording": "Adult, ask once. What would a buyer need to know about the edit?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/real-changed-or-cant-tell-yet","/course/real-changed-or-cant-tell-yet/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-06-real-changed-or-cant-tell-yet.md and decision-table.md row 6C.1.", "scope": "Fictional practice for 6C, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-754", "wording": "A post says the seed stall is closed. I find the gardener’s first post. It was closed last winter. Today’s update says it’s open, so I leave the old post alone.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/who-posted-it-first","/course/who-posted-it-first/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-07-who-posted-it-first.md and decision-table.md row 7A.1.", "scope": "Fictional practice for 7A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-755", "wording": "A picture of a notice says the puppet show has moved. I’ve paused before passing it on. Where shall we check which show it means?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/who-posted-it-first","/course/who-posted-it-first/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-07-who-posted-it-first.md and decision-table.md row 7A.1.", "scope": "Fictional practice for 7A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-756", "wording": "Look at when our friend shared the picture",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/who-posted-it-first","/course/who-posted-it-first/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-07-who-posted-it-first.md and decision-table.md row 7A.1.", "scope": "Fictional practice for 7A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-757", "wording": "That tells us when our friend shared it. Where could we find the date of the show itself?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/who-posted-it-first","/course/who-posted-it-first/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-07-who-posted-it-first.md and decision-table.md row 7A.1.", "scope": "Fictional practice for 7A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-758", "wording": "Find the theatre’s original notice and latest update",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/who-posted-it-first","/course/who-posted-it-first/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-07-who-posted-it-first.md and decision-table.md row 7A.1.", "scope": "Fictional practice for 7A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-759", "wording": "The theatre moved last week’s show. We can leave the old notice out of today’s chat.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/who-posted-it-first","/course/who-posted-it-first/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-07-who-posted-it-first.md and decision-table.md row 7A.1.", "scope": "Fictional practice for 7A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-760", "wording": "Adult, ask once. How could you tell which rehearsal that room change was for?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/who-posted-it-first","/course/who-posted-it-first/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-07-who-posted-it-first.md and decision-table.md row 7B.1.", "scope": "Fictional practice for 7B, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-761", "wording": "Adult, ask once. How would you check which festival the advert belongs to?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/who-posted-it-first","/course/who-posted-it-first/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-07-who-posted-it-first.md and decision-table.md row 7C.1.", "scope": "Fictional practice for 7C, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-762", "wording": "A text asks for a sign-in code to renew my puzzle pass. I keep the code to myself and open my usual puzzle app. My pass still works. I leave the text alone.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-code-on-your-phone","/course/the-code-on-your-phone/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-08-the-code-on-your-phone.md and decision-table.md row 8A.1.", "scope": "Fictional practice for 8A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-763", "wording": "A message says our choir recording is locked. I’ve kept the code private. How should we check with the studio?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-code-on-your-phone","/course/the-code-on-your-phone/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-08-the-code-on-your-phone.md and decision-table.md row 8A.1.", "scope": "Fictional practice for 8A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-764", "wording": "Call the studio using our original booking card",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-code-on-your-phone","/course/the-code-on-your-phone/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-08-the-code-on-your-phone.md and decision-table.md row 8A.1.", "scope": "Fictional practice for 8A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-765", "wording": "The card came with our booking. We can ask about the recording without giving out the code.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-code-on-your-phone","/course/the-code-on-your-phone/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-08-the-code-on-your-phone.md and decision-table.md row 8A.1.", "scope": "Fictional practice for 8A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-766", "wording": "Call the help number in the message",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-code-on-your-phone","/course/the-code-on-your-phone/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-08-the-code-on-your-phone.md and decision-table.md row 8A.1.", "scope": "Fictional practice for 8A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-767", "wording": "That number came with the request. What did we get when we booked?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-code-on-your-phone","/course/the-code-on-your-phone/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-08-the-code-on-your-phone.md and decision-table.md row 8A.1.", "scope": "Fictional practice for 8A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-768", "wording": "Adult, ask once. How could the club test a microphone without your sign-in code?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-code-on-your-phone","/course/the-code-on-your-phone/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-08-the-code-on-your-phone.md and decision-table.md row 8B.1.", "scope": "Fictional practice for 8B, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-769", "wording": "Adult, ask once. What evidence would you want before handing over the keyboard?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/the-code-on-your-phone","/course/the-code-on-your-phone/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-08-the-code-on-your-phone.md and decision-table.md row 8C.1.", "scope": "Fictional practice for 8C, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-770", "wording": "Someone in a new chat wants our rehearsal video. I’m unsure who they are. I ask my grown-up beside me. We agree to keep the video here while we check with the group leader.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/when-you-cant-tell","/course/when-you-cant-tell/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-09-when-you-cant-tell.md and decision-table.md row 9A.1.", "scope": "Fictional practice for 9A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-771", "wording": "A stranger in the craft chat wants our team list. I’ve left the message alone. Who could help us work out what to do?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/when-you-cant-tell","/course/when-you-cant-tell/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-09-when-you-cant-tell.md and decision-table.md row 9A.1.", "scope": "Fictional practice for 9A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-772", "wording": "Ask the stranger if they’re in charge",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/when-you-cant-tell","/course/when-you-cant-tell/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-09-when-you-cant-tell.md and decision-table.md row 9A.1.", "scope": "Fictional practice for 9A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-773", "wording": "They could just say yes. Who did we know before the chat started?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/when-you-cant-tell","/course/when-you-cant-tell/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-09-when-you-cant-tell.md and decision-table.md row 9A.1.", "scope": "Fictional practice for 9A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-774", "wording": "Ask our grown-up to ring the organiser from their contacts",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/when-you-cant-tell","/course/when-you-cant-tell/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-09-when-you-cant-tell.md and decision-table.md row 9A.1.", "scope": "Fictional practice for 9A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-775", "wording": "We know how to reach the organiser. The list stays with us while we ask.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/when-you-cant-tell","/course/when-you-cant-tell/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-09-when-you-cant-tell.md and decision-table.md row 9A.1.", "scope": "Fictional practice for 9A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-776", "wording": "Adult, ask once. If the manager didn’t answer, who could help while you stay with the team?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/when-you-cant-tell","/course/when-you-cant-tell/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-09-when-you-cant-tell.md and decision-table.md row 9B.1.", "scope": "Fictional practice for 9B, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-777", "wording": "Adult, ask once. What would you do with the key if the owner couldn’t be reached?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/when-you-cant-tell","/course/when-you-cant-tell/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-09-when-you-cant-tell.md and decision-table.md row 9C.1.", "scope": "Fictional practice for 9C, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-778", "wording": "My grown-up is about to forward a request for our club photo. I say, “Can we check first?” They ring the leader from their contacts. She didn’t ask for it, so the photo stays put.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/our-family-plan","/course/our-family-plan/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-10-our-family-plan.md and decision-table.md row 10A.1.", "scope": "Fictional practice for 10A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-779", "wording": "A new chat asks for our concert passes. I’ve asked my grown-up to wait. How could they check who needs the passes?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/our-family-plan","/course/our-family-plan/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-10-our-family-plan.md and decision-table.md row 10A.1.", "scope": "Fictional practice for 10A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-780", "wording": "Ring the organiser on the number we saved when we booked",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/our-family-plan","/course/our-family-plan/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-10-our-family-plan.md and decision-table.md row 10A.1.", "scope": "Fictional practice for 10A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-781", "wording": "Our grown-up can ask the organiser directly. We leave the new chat unanswered.",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/our-family-plan","/course/our-family-plan/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-10-our-family-plan.md and decision-table.md row 10A.1.", "scope": "Fictional practice for 10A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-782", "wording": "Reply in the new chat and ask for proof",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/our-family-plan","/course/our-family-plan/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-10-our-family-plan.md and decision-table.md row 10A.1.", "scope": "Fictional practice for 10A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-783", "wording": "That keeps us in the same chat. Which contact did we have before it started?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/our-family-plan","/course/our-family-plan/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-10-our-family-plan.md and decision-table.md row 10A.1.", "scope": "Fictional practice for 10A, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-784", "wording": "Adult, ask once. Who could help you check even though the voice asked you to keep quiet?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/our-family-plan","/course/our-family-plan/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-10-our-family-plan.md and decision-table.md row 10B.1.", "scope": "Fictional practice for 10B, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-785", "wording": "Adult, ask once. How would you get back in touch with the network after hanging up?",
+      "sources": ["components/course/worked-examples.ts"], "surfaces": ["/course/our-family-plan","/course/our-family-plan/paper"], "kind": "boundary",
+      "evidence": "docs/content/course/session-10-our-family-plan.md and decision-table.md row 10C.1.", "scope": "Fictional practice for 10C, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The practice script or teaching sequence changes."
+    },
+    {
+      "id": "CLM-786", "wording": "Adult, keep the key separate. After each choice, read just that answer. Ask the question when you reach it.",
+      "sources": ["components/course/PaperSession.tsx"], "surfaces": ["/course/the-voice-and-the-ask/paper", "/course/[session]/paper"], "kind": "boundary",
+      "evidence": "PaperSession renders each key separately after the choices. See tests/course/worked-examples.test.tsx.", "scope": "Paper guidance for worked openings, off by default.",
+      "owner": "Team 8 Content", "status": "pending-ben", "withdrawWhen": "The paper key or teaching sequence changes."
     }
   ]
 }

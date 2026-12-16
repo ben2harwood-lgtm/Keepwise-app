@@ -5,6 +5,7 @@ import { CoursePath } from "../../components/course/CoursePath";
 import { SessionPlayer, stepSpeech } from "../../components/course/SessionPlayer";
 import { summaries } from "../../components/course/SessionData";
 import { ROUTES } from "../../components/course/session-01";
+import { courseRoutes } from "../../components/course/worked-examples";
 import { PRACTICE } from "../../components/course/sample";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { getGuide } from "../../lib/guides";
@@ -552,4 +553,57 @@ it("offers the same case to read together, listen to or take on paper before pla
   expect(intro).toContain("ask someone to read");
   expect(intro).toContain('href="/paper"');
   expect(intro).not.toContain("Read aloud</button>");
+});
+
+describe("worked opening controls", () => {
+  function workedPlayer() {
+    const { page, speech } = withSpeech();
+    const routes = courseRoutes(1, ROUTES);
+    vi.stubGlobal("document", { getElementById: () => ({ textContent: JSON.stringify(routes) }) });
+    function hear() {
+      page.click("Read aloud");
+      const text = speech.speak.mock.calls.at(-1)![0].text;
+      page.click("Stop", "audio");
+      return text;
+    }
+    return { page, hear };
+  }
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("hands the check to the child, offers another try and clears feedback before the original case", () => {
+    vi.stubEnv("KEEPWISE_COURSE_WORKED_EXAMPLES", "1");
+    const { page, hear } = workedPlayer();
+    page.click("Together");
+    expect(hear()).toContain("Adult, read this example");
+    page.click("Continue");
+    expect(page.html()).toContain('role="group" aria-label="What do you do?"');
+    expect(hear()).not.toContain("We had that number");
+    page.click("The number at the end");
+    expect(hear()).toContain("Which number did we have yesterday?");
+    expect(page.html()).not.toContain("We had that number");
+    page.click("The dog walker’s number");
+    expect(hear()).toContain("We had that number");
+    page.click("Continue");
+    expect(page.html()).toContain("A message on the tablet");
+    expect(hear()).not.toContain("dog walker");
+    expect(page.storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it("shows and speaks the adult question only after a successful contact choice", () => {
+    vi.stubEnv("KEEPWISE_COURSE_WORKED_EXAMPLES", "1");
+    const { page, hear } = workedPlayer();
+    page.click("Alongside");
+    page.click("Leave the code and check another way");
+    page.click("Continue");
+    page.click("Mum (new number)");
+    expect(page.html()).not.toContain("Adult, ask once");
+    expect(hear()).not.toContain("Adult, ask once");
+    page.click("Dad (already saved)");
+    expect(page.html()).toContain("Adult, ask once");
+    expect(hear()).toContain("Adult, ask once");
+    page.click("Continue");
+    expect(hear()).not.toContain("Adult, ask once");
+    expect(page.storage.setItem).not.toHaveBeenCalled();
+  });
 });

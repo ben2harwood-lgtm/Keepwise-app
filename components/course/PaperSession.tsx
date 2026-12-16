@@ -42,8 +42,15 @@ function stepHtml(step: Step): string {
 
 function answerHtml(step: Step): string {
   if (step.kind === "choice" || step.kind === "contacts") {
+    if (step.kind === "choice" && step.printRepairs) {
+      const repairs = step.options.map(option => {
+        const action = option.outcome === "next" ? "Continue" : "Rewind and try again";
+        return p(`“${option.label}” ${action}. ${option.feedback}`);
+      });
+      return `<li><strong>${esc(step.title)}</strong>${repairs.join("")}</li>`;
+    }
     const after = step.kind === "contacts" ? (step.after ?? []).map(p).join("") : "";
-    return `<li><strong>${esc(step.title)}:</strong> ${esc(answer(choices(step)))}${after}</li>`;
+    return `<li><strong>${esc(step.title)}:</strong> ${esc(answer(choices(step)))}${after}${step.followUp ? p(step.followUp) : ""}</li>`;
   }
   if (step.kind === "say") return `<li><strong>${esc(step.title)}</strong>${step.example.map(p).join("")}</li>`;
   return "";
@@ -72,12 +79,16 @@ function PaperSample() {
 }
 
 function routeHtml(route: Route): string {
+  const title = esc(`Answers for the adult: ${route.name}`);
+  const key = route.separateKey
+    ? `<details class="${styles.answers}"><summary class="${styles.summary}">${title}</summary>`
+    : `<div class="${styles.answers}"><h3 class="${styles.h3}">${title}</h3>`;
   return `<details class="${styles.block}" id="route-${route.id}"><summary class="${styles.summary}"><h2 class="${styles.h2}">${esc(`${route.name}: ${route.ages.toLowerCase()}`)}</h2></summary>
 <p class="${styles.how}">${esc(route.how)}</p>
 <ol class="${styles.steps}">${route.steps.map(stepHtml).join("")}</ol>
-<div class="${styles.answers}"><h3 class="${styles.h3}">${esc(`Answers for the adult: ${route.name}`)}</h3>
+${key}
 <ol>${route.steps.map(answerHtml).join("")}</ol>
-${p("\u201cRewind\u201d is never a telling-off: say \u201cThat's what the message wanted. Let's rewind and try the check.\u201d")}</div>
+${p("\u201cRewind\u201d is never a telling-off: say \u201cThat's what the message wanted. Let's rewind and try the check.\u201d")}${route.separateKey ? "</details>" : "</div>"}
 </details>`;
 }
 
@@ -94,16 +105,21 @@ export function PaperSession({
   tells?: boolean;
   children?: React.ReactNode;
 }) {
+  const separateKeys = routes.some(route => route.separateKey);
   return (
         <div className="narrow">
           <header className={styles.head}>
             <p className={styles.kicker}>Session {number} of 10 · paper version</p>
             <h1 className={styles.title}>{title}, on paper</h1>
             <p className={styles.lede}>
-              Every case from all three routes. Open your route, cover the next step and let the youngest player decide first. Then check the answers at the end of the route. Printing includes all three routes{children ? " and the extras at the end" : ""}.
+              Every case from all three routes. Open your route, cover the next step and let the youngest player decide first.{" "}
+              {separateKeys
+                ? "Adult, keep the key separate. After each choice, read just that answer. Ask the question when you reach it."
+                : "Then check the answers at the end of the route."}{" "}
+              Printing includes all three routes{children ? " and the extras at the end" : ""}.
             </p>
             <div className={styles.noPrint}>
-              <PrintSession />
+              <PrintSession separateKeys={separateKeys} />
             </div>
           </header>
 

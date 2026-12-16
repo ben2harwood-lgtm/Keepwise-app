@@ -17,8 +17,8 @@ export interface Message {
 
 export type Step =
   | { kind: "read"; title: string; body: string[]; tells?: boolean; cards?: Message[] }
-  | { kind: "choice"; title: string; lead?: string; message?: Message; cards?: Message[]; options: Option[] }
-  | { kind: "contacts"; title: string; lead: string; contacts: Option[]; after?: string[] }
+  | { kind: "choice"; printRepairs?: boolean; followUp?: string; title: string; lead?: string; message?: Message; cards?: Message[]; options: Option[] }
+  | { kind: "contacts"; followUp?: string; title: string; lead: string; contacts: Option[]; after?: string[] }
   /** Say it out loud first, then reveal an example: the reveal never does the check for them. */
   | { kind: "say"; title: string; prompt: string; example: string[] }
   | { kind: "end"; title: string; body: string[]; links?: { label: string; href: string }[] };
@@ -28,6 +28,8 @@ export interface Route {
   name: string;
   ages: string;
   how: string;
+  decisionCue?: string;
+  separateKey?: boolean;
   steps: Step[];
 }
 

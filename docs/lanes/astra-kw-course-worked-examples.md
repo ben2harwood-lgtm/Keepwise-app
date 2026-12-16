@@ -1,0 +1,1 @@
+| `astra/kw-course-worked-examples` | Team 8 Content | Codex | 2 | Sessions 1–10. Adult example and completion on Together, one follow-up on older routes. Off by default pending guides review, independent Tier 2 review and Ben’s wording approval. |

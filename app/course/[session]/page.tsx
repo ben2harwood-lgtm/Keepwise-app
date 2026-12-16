@@ -1,4 +1,5 @@
 import React from "react";
+import { courseRoutes } from "../../../components/course/worked-examples";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -37,6 +38,7 @@ export default async function CourseSessionPage({ params }: { params: Promise<{ 
   const found = find((await params).session);
   if (!found) notFound();
   const { meta, content } = found;
+  const routes = courseRoutes(meta.number, content.routes);
   return (
     <>
       <SiteHeader />
@@ -55,8 +57,8 @@ export default async function CourseSessionPage({ params }: { params: Promise<{ 
           </div>
         </section>
         <div className={`narrow ${styles.stack}`}>
-          <SessionData id="session-data" routes={content.routes} />
-          <SessionPlayer sessionId={meta.id} routes={summaries(content.routes)} paperHref={`/course/${meta.id}/paper`} dataId="session-data" />
+          <SessionData id="session-data" routes={routes} />
+          <SessionPlayer sessionId={meta.id} routes={summaries(routes)} paperHref={`/course/${meta.id}/paper`} dataId="session-data" />
           <section className={player.panel} aria-labelledby="for-adults">
             <h2 id="for-adults" className={styles.panelTitle}>For the adult running it</h2>
             <div className={styles.panelBody}>
