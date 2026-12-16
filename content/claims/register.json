@@ -1748,6 +1748,22 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "First Phone answers or progress move to different storage or the clear action changes."
+    },
+    {
+      "id": "CLM-235",
+      "wording": "Leave the chat and use a saved number to check in with your friend.",
+      "sources": [
+        "app/practice/rounds.ts"
+      ],
+      "surfaces": [
+        "/practice"
+      ],
+      "kind": "boundary",
+      "evidence": "Fictional discussion prompt shared by the player and paper reveal. Guides review and Ben’s wording decision pending.",
+      "scope": "A chat with a friend. “I’m locked out. Quick, before the code runs out! Send me the code on your phone.” The expiring code gives you a reason to rush. Choices “Keep the code private and call your friend.” and “Read the code out in a voice note.” Other feedback “A voice note gives away the code just as a text would.”",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The scenario, choices or advice change."
     }
   ]
 }
