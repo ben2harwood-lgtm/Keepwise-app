@@ -91,6 +91,18 @@ function startProxy({ key, cert }, target) {
   return new Promise((ready) => server.listen(0, "127.0.0.1", () => ready(server)));
 }
 
+export function memberServerEnv(stackEnv, supabaseUrl, cert) {
+  // The R1 server also serves signed-out pages. Keep their release configuration:
+  // the stand-in's fictional seller and support inbox belong only to local checkout rehearsals.
+  return {
+    BILLING_MODE: "off",
+    SUPABASE_URL: supabaseUrl,
+    SUPABASE_ANON_KEY: stackEnv.SUPABASE_ANON_KEY,
+    SUPABASE_SERVICE_ROLE_KEY: stackEnv.SUPABASE_SERVICE_ROLE_KEY,
+    NODE_EXTRA_CA_CERTS: cert,
+  };
+}
+
 async function up(out, appUrl) {
   // scripts/local-stack refuses NODE_ENV=production; the stack itself is development-only tooling.
   const { startStack } = await import("../local-stack/stack.mjs");
@@ -103,9 +115,7 @@ async function up(out, appUrl) {
   const certs = makeCertificate(dir);
   const proxy = await startProxy(certs, stack.apiUrl);
   const supabaseUrl = `https://127.0.0.1:${proxy.address().port}`;
-  const env = { ...stack.env, SUPABASE_URL: supabaseUrl, NODE_EXTRA_CA_CERTS: certs.cert };
-  delete env.LOCAL_BILLING; // made-up purchase events go through billing-event.mjs, not the app
-  delete env.APP_URL; // each member server sets its own: APP_URL=https://localhost:<its port>
+  const env = memberServerEnv(stack.env, supabaseUrl, certs.cert);
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, "member.env"), Object.entries(env).map(([k, v]) => `${k}=${JSON.stringify(String(v))}`).join("\n") + "\n");
   writeFileSync(join(out, "member.json"), JSON.stringify({ appUrl, supabaseUrl, pgPort, standIn: stack.apiUrl, outboxUrl: `${stack.apiUrl}/outbox`, email: MEMBER_EMAIL }, null, 2));

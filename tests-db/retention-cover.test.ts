@@ -336,10 +336,11 @@ describe("the final erase check waits for events that would stop it", () => {
       const attempt = erase(joiner.subject).then(() => "erased", (e: Error) => e.message).finally(() => { done = true; });
       await settle();
       expect(done).toBe(false); // the erasure started, and waits
-      // Paid after the erasure's transaction began (so after its now()), committed while it waits.
-      await paying.query(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id, paid_at, payment_id)
-        select id, auth_subject, 'system', 'price_madeup', 9900, clock_timestamp(), clock_timestamp() + interval '1 year', $2,
-          clock_timestamp(), $3 from users where id = $1`, [payer.id, id("cs_test"), id("pi")]);
+      // Read the clock once after erasure starts so the period spans exactly one year.
+      await paying.query(`with payment as (select clock_timestamp() as paid_at)
+        insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id, paid_at, payment_id)
+        select id, auth_subject, 'system', 'price_madeup', 9900, payment.paid_at, payment.paid_at + interval '1 year', $2,
+          payment.paid_at, $3 from users cross join payment where id = $1`, [payer.id, id("cs_test"), id("pi")]);
       await paying.query("commit");
       expect(await attempt).toMatch(/not_lapsed/);
       expect(await rows("select 1 from users where id = $1", [joiner.id])).toHaveLength(1);
