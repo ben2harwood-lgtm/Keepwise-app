@@ -302,7 +302,8 @@ describe("purchase confirmation and contracts made before 2027", () => {
     const base = { origin: "https://keepwise.uk", plan: "family-year" as const, paidAt: new Date("2027-03-01T10:00:00Z"), deliveredAt: new Date("2027-03-01T10:00:00Z"), pence: 9900,
       renewsAt: new Date("2028-03-01T10:00:00Z"), renewalPence: 9900 };
     for (const [version, label] of Object.entries(START_NOW_VERSIONS)) expect(START_NOW_WORDINGS[version]).toBe(label);
-    expect(START_NOW_WORDINGS["2027-01-01.1"]).toBe(START_NOW_JANUARY.label);
+    expect(START_NOW_WORDINGS["2027-01-01.1"]).toBe("Please start my membership straight away. I understand it opens as soon as I pay, inside my 14 days to cancel. I keep my legal right to cancel within those 14 days, and KeepWise’s own promise means I get the whole payment back if I do.");
+    expect(START_NOW_WORDINGS[START_NOW_JANUARY.version]).toBe(START_NOW_JANUARY.label);
     // January's wording keeps the legal right, so the email confirms the request only.
     // A December acknowledgement can never be confirmed for a January contract.
     const crossed = purchaseConfirmation({ ...base, startRequest: { wording: START_NOW_DECEMBER.version, at: new Date("2026-12-31T23:00:00Z") } });
