@@ -19,6 +19,7 @@ import { createHmac } from "node:crypto";
 import * as database from "../../lib/db";
 import * as provider from "../../lib/notices/provider";
 import { POST as runScheduledNotices } from "../../app/api/ops/notices/route";
+import { POST as receiveEvent } from "../../app/api/notices/events/route";
 
 const SECRET = "s".repeat(40);
 const USER = "0b7e3c1a-9a4f-4c4e-8f6a-2d3e4f5a6b7c";
@@ -31,6 +32,28 @@ describe("delivery events", () => {
   const body = JSON.stringify({ type: "email.delivered", created_at: "2027-01-05T10:00:03.000Z", data: { email_id: "em_madeup1" } });
   const sign = (b: string, id = "msg_1", ts = "1799143203") => `v1,${createHmac("sha256", Buffer.from(WEBHOOK.slice(6), "base64")).update(`${id}.${ts}.${b}`).digest("base64")}`;
   const now = new Date(1799143203 * 1000);
+  it("acknowledges signed events only when stored or queued by the delivery function", async () => {
+    const rpc = vi.fn().mockResolvedValueOnce({ data: null }).mockResolvedValueOnce({ data: false }).mockResolvedValueOnce({ data: true });
+    vi.spyOn(database, "getDb").mockReturnValue({ rpc } as unknown as ReturnType<typeof database.getDb>);
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(now);
+    const post = (signature = sign(body)) => receiveEvent(new Request("https://example.test/api/notices/events", {
+      method: "POST", body, headers: { "svix-id": "msg_1", "svix-timestamp": "1799143203", "svix-signature": signature },
+    }));
+    try {
+      vi.stubEnv("RESEND_WEBHOOK_SECRET", "");
+      expect((await post()).status).toBe(404);
+      vi.stubEnv("RESEND_WEBHOOK_SECRET", WEBHOOK);
+      expect((await post("v1,bad")).status).toBe(400);
+      expect(rpc).not.toHaveBeenCalled();
+      expect((await post()).status).toBe(503);
+      expect((await post()).status).toBe(200); // Stored before the send was recorded.
+      expect((await post()).status).toBe(200);
+      expect(rpc).toHaveBeenCalledWith("kwn_delivery_event", {
+        provider: "em_madeup1", event: "delivered", at: "2027-01-05T10:00:03.000Z",
+      });
+    } finally { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllEnvs(); }
+  });
   it("accepts only a body signed with the webhook secret, within 5 minutes", () => {
     expect(verifyEvent(WEBHOOK, { id: "msg_1", timestamp: "1799143203", signature: sign(body) }, body, now)).toBe(true);
     expect(verifyEvent(WEBHOOK, { id: "msg_1", timestamp: "1799143203", signature: `v1,bad ${sign(body)}` }, body, now)).toBe(true);
@@ -160,6 +183,19 @@ describe("email words", () => {
     // Renewed 5 Jan 2028: the correction window ran 6 Jan 2028 to 5 Jan 2029, so a 10 Jan 2029 notice gets 18 Jan.
     expect(r.text).toContain("Under the law it now ends at the end of 18 January 2029 (UK time). Our own promise gives you until the end of 19 January 2029.");
     expect(r.text).not.toContain("counting today as the first day");
+  });
+  it("keeps the cancellation instructions fixed when later arrival can no longer extend the deadline", () => {
+    const facts = { origin: "https://keepwise.uk", plan: "family-year" as const, paidAt: new Date("2027-01-05T10:00:00Z"),
+      pence: 9900, renewsAt: new Date("2028-01-05T10:00:00Z"), renewalPence: 9900, startRequest: null };
+    const early = purchaseConfirmation({ ...facts, deliveredAt: facts.paidAt });
+    expect(early.text).toContain("or any later date under our promise");
+    for (const day of ["2028-01-05", "2028-01-10"]) {
+      const copy = purchaseConfirmation({ ...facts, deliveredAt: new Date(day + "T10:00:00Z") });
+      for (const body of [copy.text, copy.html]) {
+        expect(body).toContain("send your message by the end of 19 January 2028");
+        expect(body).not.toMatch(/any later date|If this email reaches you after|14 days after it arrives/);
+      }
+    }
   });
   it("a confirmation more than 12 months late says the time to cancel has ended, and offers no refund", () => {
     const r = purchaseConfirmation({ origin: "https://keepwise.uk", plan: "family-year", paidAt: new Date("2027-01-05T10:00:00Z"),
