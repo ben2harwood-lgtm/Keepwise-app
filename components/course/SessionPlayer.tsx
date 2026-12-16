@@ -18,6 +18,20 @@ type Picked = { label: string; option: Option } | null;
 
 const playerLabel = (option: Option) => option.playerLabel ?? option.label;
 
+function stepFeedback(step: Step, picked: Picked, misses: number) {
+  const feedback = picked?.option.feedback;
+  if (step.kind !== "choice" && step.kind !== "contacts") return feedback;
+  const hint = step.hints?.[0];
+  if (!hint || misses < 2 || picked?.option.outcome === "next") return feedback;
+  if (misses === 2) return `A clue to try. ${hint}`;
+  const options = step.kind === "choice" ? step.options : step.contacts;
+  const answer = options.find(option => option.outcome === "next");
+  if (!answer) return feedback;
+  const label = playerLabel(answer);
+  const action = label.startsWith("“") ? label : `“${label}”`;
+  return `One way to do it. ${action} ${step.answerReason ?? answer.feedback}`;
+}
+
 function localVoice(synth: SpeechSynthesis) {
   try {
     const local = synth.getVoices().filter((voice) => voice.localService === true);
@@ -186,6 +200,7 @@ export function SessionPlayer({
   const [changing, setChanging] = useState(false);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<Picked>(null);
+  const [misses, setMisses] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const reading = useReadAloud(changing ? undefined : route?.steps[index], picked, revealed);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -213,12 +228,14 @@ export function SessionPlayer({
     setPreferred(undefined);
     setRoute(next);
     setIndex(0);
+    setMisses(0);
     setPicked(null);
     setRevealed(false);
   }
 
   function advance() {
     setIndex((value) => value + 1);
+    setMisses(0);
     setPicked(null);
     setRevealed(false);
   }
@@ -315,6 +332,7 @@ export function SessionPlayer({
   }
 
   const step = route.steps[index];
+  const feedback = stepFeedback(step, picked, misses);
   const total = route.steps.length;
   const sample = route === SAMPLE;
   const cue = course && roles(route, step);
@@ -331,7 +349,7 @@ export function SessionPlayer({
     reading.play([
       course && PRACTICE, cue,
       ...reminders.map((message) => `${message.from}: ${message.text}`),
-      stepSpeech(step, revealed, picked?.option.feedback),
+      stepSpeech(step, revealed, feedback),
       step.kind === "contacts" && picked?.option.outcome === "next" && step.after?.join(" "),
     ].filter(Boolean).join(" "));
   }
@@ -390,8 +408,15 @@ export function SessionPlayer({
       <StepBody
         step={step}
         picked={picked}
+        feedback={feedback}
         revealed={revealed}
-        onPick={setPicked}
+        onPick={(value) => {
+          setPicked(value);
+          if (value && value.option.outcome !== "next" && "hints" in step && step.hints?.length) {
+            setMisses(count => Math.min(count + 1, 3));
+          }
+        }}
+        showRewind={misses < 3}
         onReveal={() => setRevealed(true)}
         onNext={advance}
       />
@@ -426,6 +451,8 @@ export function SessionPlayer({
 function StepBody({
   step,
   picked,
+  feedback,
+  showRewind = true,
   revealed,
   onPick,
   onReveal,
@@ -433,6 +460,8 @@ function StepBody({
 }: {
   step: Step;
   picked: Picked;
+  feedback?: string;
+  showRewind?: boolean;
   revealed: boolean;
   onPick: (value: Picked) => void;
   onReveal: () => void;
@@ -531,9 +560,9 @@ function StepBody({
       </div>
 
       <div aria-live="polite" aria-atomic="true">
-        {picked && (
-          <div className={`${styles.feedback} ${styles[picked.option.outcome]}`}>
-            <p>{picked.option.feedback}</p>
+        {feedback && (
+          <div className={`${styles.feedback} ${styles[picked?.option.outcome ?? "stay"]}`}>
+            <p>{feedback}</p>
             {resolved && after.length > 0 && (
               <ul className={styles.after}>
                 {after.map((line) => (
@@ -546,7 +575,7 @@ function StepBody({
       </div>
 
       <div className={styles.actions}>
-        {picked?.option.outcome === "retry" && (
+        {showRewind && picked?.option.outcome === "retry" && (
           <button type="button" className="button button-secondary" onClick={retry}>
             Rewind and try again
           </button>

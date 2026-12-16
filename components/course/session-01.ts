@@ -4,6 +4,7 @@
  * is stored or sent: the player keeps its state in memory only.
  */
 
+import { courseHints, help } from "./hints";
 import { hmm, no, ok, type Route, type Step } from "./types";
 
 export type { Option, Outcome, Message, Route, Step } from "./types";
@@ -34,6 +35,7 @@ const MAKE_CARD: Step = {
 const WEEK_LATER: Step[] = [
   {
     kind: "choice",
+    ...help.voucher,
     title: "A week later",
     lead: "Your grown-up recognises the voice and opens the camera. What do you say?",
     message: { from: "Voice note from Kit, the costume maker", text: "We need fabric for the show. Send me a photo of the back of the shop voucher so I can spend it now." },
@@ -45,6 +47,7 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.contact,
     title: "Who could you ring?",
     lead: "Which number should your grown-up use to ask Kit about the voucher?",
     contacts: [
@@ -63,6 +66,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.code,
         title: "A message on the tablet",
         lead: "Your grown-up reaches for the phone. What do you say?",
         message: {
@@ -77,6 +81,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.contact,
         title: "How will you reach Grandma?",
         lead: "Pick a number on this pretend phone.",
         contacts: [
@@ -116,6 +121,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.payment,
         title: "Swap roles. Help your grown-up decide",
         lead: "Adult, read this made-up message and pretend to reply, “Oh, poor thing, I’ll just send it…” Let your child tell you what to do or point to a choice. If they hesitate, say “We can stop here. You don’t have to say why.”",
         message: {
@@ -129,6 +135,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.ordinary,
         title: "A message from Auntie Jo",
         lead: "Child, read this made-up message or ask your adult to read it. Choose first, then ask “What would you do?” Adult, explain what helped you decide.",
         message: { from: "Auntie Jo", text: "Happy birthday! Hope you enjoy your cake. Love, Auntie Jo." },
@@ -149,6 +156,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.code,
         title: "A voice note",
         lead: "Decide first. We'll talk about it after.",
         message: { from: "Mum (new number)", text: "Voice note, written out: \"It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call anyone.\"" },
@@ -160,8 +168,11 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.contact,
         title: "Find who to call",
-        lead: "These are your contacts. Find the one you'd call to check. No hints.",
+        lead: courseHints
+          ? "Who in your contacts would you call to check?"
+          : "These are your contacts. Find the one you'd call to check. No hints.",
         contacts: [
           { label: "Dad (already saved)", outcome: "next", feedback: "That works: someone you already trust, on a number you already had, who may know where Mum is." },
           { label: "Mum (new number)", outcome: "retry", feedback: "That's the number from the voice note. Calling it reaches whoever sent it. Find one you already had." },
@@ -192,6 +203,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.check,
         title: "Fresh case",
         message: { from: "jess_new_acc", text: "hey it's me, new account, old one got hacked. can you send money, it's urgent, don't message my old account" },
         options: [
@@ -202,6 +214,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.ordinary,
         title: "Fresh case",
         message: { from: "Gran", text: "Can you help me set up the photo app on Sunday?" },
         options: [
@@ -211,6 +224,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.login,
         title: "A week later",
         lead: "You recognise your duet partner’s voice. You’ve both been rehearsing for the concert. What do you do?",
         message: { from: "Voice note from Nell", text: "I’ve lost my part. Can you send me your login for the music room so I can print it before lunch?" },
@@ -222,6 +236,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.contact,
         title: "Who gets the call?",
         lead: "You want to ask Nell about her copy. Which number do you pick?",
         contacts: [
@@ -240,6 +255,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.payment,
         title: "A call from \"the bank\"",
         lead: "The adult reads the caller's lines. Decide before anything else.",
         message: { from: "Caller", text: "\"This is your bank's fraud team. We've stopped a payment on your card ending 4821. To keep your money secure, move your balance to this holding account now. Don't hang up or the block will fail.\"" },
@@ -251,6 +267,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.bank,
         title: "Find the number yourself",
         lead: "You've hung up. Which number do you call the bank on?",
         contacts: [
@@ -268,6 +285,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.payment,
         title: "Swap roles: you guide the adult",
         lead: "The adult takes a call from \"your school\": you're hurt, and a payment is needed now for a taxi to hospital. They say: \"I'll just pay, they said it's urgent.\" What do you tell them first?",
         options: [
@@ -278,6 +296,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.adult,
         title: "On your own: case 1",
         message: { from: "A friend", text: "There's an account with your name and photos messaging people we know." },
         options: [
@@ -287,6 +306,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.own,
         title: "On your own: case 2",
         message: { from: "Unknown", text: "I'll write your English coursework for you, £40, no one will know." },
         options: [
@@ -296,6 +316,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.ordinary,
         title: "On your own: case 3",
         message: { from: "Your sibling (usual number)", text: "Can you pick up milk on the way home?" },
         options: [
@@ -305,6 +326,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.payment,
         title: "A week later",
         lead: "You’re at the till on your Saturday shift. The voice sounds like your manager. What’s your first move?",
         message: { from: "Voicemail from Sol at the deli", text: "The bread delivery’s here early. Give the driver £65 from the till and I’ll sort the receipt when I get in." },
@@ -316,6 +338,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.contact,
         title: "Who authorised the payment?",
         lead: "Which number do you use to ask about this delivery?",
         contacts: [

@@ -2,6 +2,7 @@ import React from "react";
 import { PrintSession } from "./PrintSession";
 import { TELLS } from "./session-01";
 import { PRACTICE, SAMPLE } from "./sample";
+import { courseHints } from "./hints";
 import type { Option, Route, Step } from "./types";
 import styles from "./PaperSession.module.css";
 
@@ -23,6 +24,7 @@ function answer(options: Option[]): string {
 const esc = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const p = (text: string) => `<p>${esc(text)}</p>`;
+const hintInstructions = "After two tries without a match, read just the clue. If they need another try after that, read the answer and explain why. Let them point to it.";
 
 function stepHtml(step: Step): string {
   let out = `<li class="${styles.step}"><h3 class="${styles.h3}">${esc(step.title)}</h3>`;
@@ -43,7 +45,9 @@ function stepHtml(step: Step): string {
 function answerHtml(step: Step): string {
   if (step.kind === "choice" || step.kind === "contacts") {
     const after = step.kind === "contacts" ? (step.after ?? []).map(p).join("") : "";
-    return `<li><strong>${esc(step.title)}:</strong> ${esc(answer(choices(step)))}${after}</li>`;
+    const clue = step.hints?.[0] ? p(step.hints[0]) : "";
+    const reason = step.answerReason ? p(step.answerReason) : "";
+    return `<li><strong>${esc(step.title)}:</strong> ${clue}${esc(answer(choices(step)))}${reason}${after}</li>`;
   }
   if (step.kind === "say") return `<li><strong>${esc(step.title)}</strong>${step.example.map(p).join("")}</li>`;
   return "";
@@ -58,11 +62,15 @@ function PaperSample() {
       <ol className={styles.steps} dangerouslySetInnerHTML={{ __html: SAMPLE.steps.map(stepHtml).join("") }} />
       <details className={styles.answers}>
         <summary className={styles.summary}>Answers for the adult · {SAMPLE.name}</summary>
+        {courseHints && <p>{hintInstructions}</p>}
         {SAMPLE.steps.map((step) => choices(step).length > 0 && (
           <section key={step.title}>
             <h3 className={styles.h3}>{step.title}</h3>
+            {"hints" in step && step.hints?.[0] && <p>{step.hints[0]}</p>}
             {choices(step).map((option) => (
-              <p key={option.label}><strong>{option.label}</strong> · {option.feedback}</p>
+              <p key={option.label}><strong>{option.label}</strong> · {option.feedback}
+                {option.outcome === "next" && "answerReason" in step && step.answerReason && <> {step.answerReason}</>}
+              </p>
             ))}
           </section>
         ))}
@@ -76,6 +84,7 @@ function routeHtml(route: Route): string {
 <p class="${styles.how}">${esc(route.how)}</p>
 <ol class="${styles.steps}">${route.steps.map(stepHtml).join("")}</ol>
 <div class="${styles.answers}"><h3 class="${styles.h3}">${esc(`Answers for the adult: ${route.name}`)}</h3>
+${courseHints ? p(hintInstructions) : ""}
 <ol>${route.steps.map(answerHtml).join("")}</ol>
 ${p("\u201cRewind\u201d is never a telling-off: say \u201cThat's what the message wanted. Let's rewind and try the check.\u201d")}</div>
 </details>`;

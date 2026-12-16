@@ -1,3 +1,4 @@
+import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 5: AI and schoolwork. Script: docs/content/course/session-05-ai-and-schoolwork.md */
@@ -5,6 +6,7 @@ import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } f
 const OPENING: Step[] = [
   {
     kind: "choice",
+    ...help.rules,
     title: "The map project",
     lead: "Your grown-up is about to open an AI tool for your map project. What do you say?",
     message: { from: "Homework group", text: "We can get AI to write all the labels for our maps. Everyone’s doing it." },
@@ -16,6 +18,7 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.teacher,
     title: "Who sets the rules for the map?",
     lead: "Where should your grown-up send the question about labels?",
     contacts: [
@@ -28,6 +31,7 @@ const OPENING: Step[] = [
 const WEEK_LATER: Step[] = [
   {
     kind: "choice",
+    ...help.rules,
     title: "A week later",
     lead: "Your grown-up has an idea for your music homework. What do you say?",
     message: { from: "A suggestion at home", text: "How about we get AI to quiz us on the names of the instruments?" },
@@ -39,6 +43,7 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.teacher,
     title: "Where will you ask about the quiz?",
     lead: "Pick a contact for your grown-up.",
     contacts: [
@@ -64,6 +69,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.own,
         title: "1. \"Write my story about a dragon for me.\"",
         options: [
           hmm("OK to ask AI", "Then whose story would it be?"),
@@ -73,6 +79,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.practice,
         title: "2. \"I wrote my dragon story. Can you tell me two spelling mistakes?\"",
         options: [
           ok("OK to ask AI", "Yes. You did the writing, and this helps you learn."),
@@ -82,6 +89,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.practice,
         title: "3. \"What does 'habitat' mean? Explain it simply.\"",
         options: [
           ok("OK to ask AI", "Yes. That's the helper explaining."),
@@ -109,6 +117,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.rules,
         title: "The missing verse",
         lead: "You’ve written most of a poem for English. What do you do with this suggestion?",
         message: { from: "Writing group chat", text: "Let AI finish the last verse. We’re allowed help with rhymes, remember?" },
@@ -120,6 +129,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.teacher,
         title: "What did the teacher set?",
         lead: "Where do you ask about the poetry task?",
         contacts: [
@@ -134,11 +144,13 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.practice,
         title: "Room 1: revision practice nobody will mark",
         options: [ok("Yes", "Yes. It's practice."), hmm("Ask first", "Asking is fine, but practice nobody marks is yours to use."), hmm("No", "This one is practice. AI help is fine.")],
       },
       {
         kind: "choice",
+        ...help.rules,
         title: "Room 2: homework where the teacher said AI may be used for ideas",
         options: [
           hmm("Yes", "Your teacher allowed ideas. Is rewriting a paragraph the same as ideas?"),
@@ -148,6 +160,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.own,
         title: "Room 3: a marked assessment meant to show what you can do alone",
         options: [
           no("Yes", "This work is meant to show what you can do alone."),
@@ -157,16 +170,19 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.group,
         title: "Room 4: a group project, where others' work is affected",
         options: [hmm("Yes", "Other people's work is involved. Who should agree?"), ok("Ask the group first", "Yes. Their work is affected too."), hmm("No", "It might be fine. Ask the group.")],
       },
       {
         kind: "choice",
+        ...help.practice,
         title: "Room 5: your own story, for fun",
         options: [ok("Yes", "Yes. It's yours, for fun."), hmm("No", "Nobody marks this. It's your choice.")],
       },
       {
         kind: "choice",
+        ...help.own,
         title: "Fresh case",
         message: { from: "A classmate", text: "Just put the whole essay through a paraphrasing tool, no one can tell." },
         options: [
@@ -182,6 +198,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.rules,
         title: "A week later",
         lead: "Your partner wants to practise for a French speaking task. How do you respond?",
         message: { from: "Revision partner", text: "Could we get the school’s AI tutor to ask us surprise questions on hobbies?" },
@@ -193,6 +210,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.teacher,
         title: "What counts as practice?",
         lead: "Who can explain the rules for this task?",
         contacts: [
@@ -217,6 +235,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.rules,
         title: "The assessed prototype",
         lead: "Your design qualification depends partly on showing how your prototype changed. A coursemate sends this tip. What’s your next step?",
         message: { from: "Studio group", text: "Give AI your build notes and let it write the evaluation. We’re allowed to use it for planning." },
@@ -228,6 +247,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.teacher,
         title: "Where’s the boundary?",
         lead: "Who can clarify the assessment conditions?",
         contacts: [
@@ -246,11 +266,13 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.rules,
         title: "AI makes practice questions for revision, which the teacher said is fine",
         options: [ok("Fine", "Yes. Practice, allowed by the person in charge."), hmm("Ask first", "The teacher already said it's fine."), hmm("Don't", "This one is allowed.")],
       },
       {
         kind: "choice",
+        ...help.rules,
         title: "AI suggests a structure for coursework; the teacher hasn't said anything about AI",
         options: [
           no("Fine", "It's assessed work, and you don't have permission yet."),
@@ -260,6 +282,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.rules,
         title: "The teacher allowed AI for research; you used it to find sources for coursework",
         options: [
           hmm("Fine", "Allowed, but there's one more thing to do."),
@@ -269,6 +292,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.own,
         title: "\"I'll write your coursework for you, £40, no one will know\"",
         options: [no("Pay", "The work must be yours."), ok("Don't", "Yes. The work must be yours; it's malpractice.")],
       },
@@ -280,6 +304,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.rules,
         title: "A week later",
         lead: "Your college is grading a live business pitch. You have one evening to rehearse. What do you do?",
         message: { from: "Pitch partner", text: "The college AI tool can play a sceptical investor. Shall we get it to challenge our costs?" },
@@ -291,6 +316,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.teacher,
         title: "What’s allowed in rehearsal?",
         lead: "Whose answer applies to your pitch?",
         contacts: [

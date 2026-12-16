@@ -15,10 +15,15 @@ export interface Message {
   text: string;
 }
 
+interface StepHelp {
+  hints?: string[];
+  answerReason?: string;
+}
+
 export type Step =
   | { kind: "read"; title: string; body: string[]; tells?: boolean; cards?: Message[] }
-  | { kind: "choice"; title: string; lead?: string; message?: Message; cards?: Message[]; options: Option[] }
-  | { kind: "contacts"; title: string; lead: string; contacts: Option[]; after?: string[] }
+  | (StepHelp & { kind: "choice"; title: string; lead?: string; message?: Message; cards?: Message[]; options: Option[] })
+  | (StepHelp & { kind: "contacts"; title: string; lead: string; contacts: Option[]; after?: string[] })
   /** Say it out loud first, then reveal an example: the reveal never does the check for them. */
   | { kind: "say"; title: string; prompt: string; example: string[] }
   | { kind: "end"; title: string; body: string[]; links?: { label: string; href: string }[] };
