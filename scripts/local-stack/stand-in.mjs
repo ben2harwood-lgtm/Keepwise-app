@@ -278,7 +278,9 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       const scalar = await asRole(role, `select (${call})::text as body`, values);
       return { status: 200, body: JSON.parse(scalar.rows[0].body) };
     }
-    const result = await asRole(role, `select row_to_json(r)::text as body from ${call} r`, values);
+    // A single OUT column (kwn_record_ack returns TABLE(key text)) makes a bare
+    // function alias a scalar. Project the row first so row_to_json keeps its column name.
+    const result = await asRole(role, `select row_to_json(r)::text as body from (select * from ${call}) r`, values);
     // Like PostgREST: a set-returning function answers with an array (possibly empty).
     if (fn.many) return { status: 200, body: result.rows.map((row) => JSON.parse(row.body)) };
     return { status: 200, body: JSON.parse(result.rows[0].body) };

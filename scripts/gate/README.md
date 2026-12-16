@@ -22,6 +22,26 @@ PR touches. On a push to `ultimate`, or run by hand, it checks every public rout
 
 Thresholds live in `config.json`. Raising one is Tier 1. Lowering one, or adding a route to `notYetGated`, needs Ben.
 
+## Exact free and paid builds
+
+The [CI workflow](../../.github/workflows/ci.yml) also builds `KEEPWISE_RELEASE=r0` and `r1` in separate
+jobs with billing off. Both must pass. The [release walk](../../tests/gate/exact-release.ts) checks the compiled
+flags, signed-out pages, generated slugs, sample plan, internal link destinations and exclusions.
+It runs axe and checks reflow at 320 CSS pixels with reduced motion. R1 uses the local synthetic member
+for the library, account, receipt and export. It also verifies that checkout stays closed.
+
+[`critical.mjs`](critical.mjs) checks the Vitest JSON reports from the full unit run, the database run and
+each release walk. It requires every assertion in the listed files to pass, including all top-level unit files
+and the gate, R0, claims, free tools, notices, household, sync, trust and guides suites. Missing files,
+empty results, skips and todos fail the check. The full unit suite still runs outside that selection.
+
+Record the commit and both Next build IDs from the job logs. Before sign-off, a named independent reviewer
+must match the actual candidates, walk links (including fragments and external destinations), labels, dates,
+exports, notices and exclusions, and resolve serious accessibility or data discrepancies. Record real
+iPhone/VoiceOver, Android/TalkBack, desktop keyboard and screen reader, 400% zoom, large text, reduced motion,
+slow connection and monochrome print results separately. Repeat on a changed candidate. Release and live
+charging still need separate approval.
+
 ## Release authority
 
 Keep history here, outside release records. These replacements cover renewal, access and release permission only.
