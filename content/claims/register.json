@@ -1700,6 +1700,22 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "First Phone answers or progress move to different storage or the clear action changes."
+    },
+    {
+      "id": "CLM-231",
+      "wording": "Copy this message into your usual messaging app.",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "access",
+      "evidence": "app/guides/SharePlan.tsx displays selectable text when native sharing is absent or fails.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
     }
   ]
 }
