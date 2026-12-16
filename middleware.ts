@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { circleEnabled } from "./lib/circle/entitlement";
 import { isStudyBuild, shouldServe } from "./lib/launch";
 import { membershipAccessDays } from "./lib/membership";
 import { isFreeSiteOnly, isFreeSitePath } from "./lib/release";
@@ -9,6 +10,8 @@ import { syncPaused } from "./lib/sync/switch";
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
 export function middleware(request: NextRequest) {
+  // Local rehearsal only, independent of wider previews. The page checks the signed-in tester.
+  if (request.nextUrl.pathname === "/circle") return circleEnabled() ? NextResponse.next() : notFound();
   // The store apps never sell (lib/store-app.ts): buying routes don't exist for them, including Next's
   // client-side navigations, which come through here too.
   const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname);

@@ -26,10 +26,14 @@ export function Circle({ payer, callAction }: Props) {
   const [busy, setBusy] = useState(false);
   const invitation = useRef<{ token: string; key: string } | null>(null);
   const sequence = useRef(0);
+  const mutating = useRef(false);
 
   const active = useRef<string>();
 
-  const run = useCallback(async (request: object, key?: string) => {
+  const run = useCallback(async (request: { action: string; [key: string]: unknown }, key?: string) => {
+    // A refresh cannot recover an invite's one-use token, so it must not supersede a mutation.
+    if (mutating.current) return;
+    mutating.current = request.action !== "state";
     const current = ++sequence.current;
     setBusy(true);
     setNotice("");
@@ -71,7 +75,10 @@ export function Circle({ payer, callAction }: Props) {
       setLink("");
       setNotice("Unable to load the plan. Try again.");
     } finally {
-      if (current === sequence.current) setBusy(false);
+      if (current === sequence.current) {
+        mutating.current = false;
+        setBusy(false);
+      }
     }
   }, [callAction]);
 

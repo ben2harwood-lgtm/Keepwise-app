@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { NextRequest } from "next/server";
+import { middleware } from "../middleware";
 import { circleEnabled, circleTester, circleLimits } from "../lib/circle/entitlement";
 import { preparePlan, readPlan } from "../lib/circle/plan";
 import { circleAction } from "../app/circle/action";
@@ -18,6 +20,28 @@ beforeEach(() => {
   mocks.session.mockResolvedValue({ status: "authenticated", user: adult });
 });
 afterEach(() => { vi.unstubAllEnvs(); vi.resetAllMocks(); });
+
+it("lets only the exact Circle route through middleware for local testing without wider preview", () => {
+  const status = (path: string) => middleware(new NextRequest(new URL(path, origin))).status;
+  vi.stubEnv("LAUNCH_ALL", undefined);
+  vi.stubEnv("KEEPWISE_PREVIEW", undefined);
+  vi.stubEnv("KEEPWISE_STUDY", undefined);
+  vi.stubEnv("KEEPWISE_RELEASE", undefined);
+  for (const off of [undefined, "", " , "]) {
+    vi.stubEnv("CIRCLE_TEST_ADULTS", off);
+    expect(status("/circle")).toBe(404);
+  }
+  vi.stubEnv("CIRCLE_TEST_ADULTS", adult.email);
+  expect(status("/circle")).toBe(200);
+  for (const path of ["/circle/other", "/circle-other", "/api/circle", "/course", "/admin"]) {
+    expect(status(path), path).toBe(404);
+  }
+  vi.stubEnv("KEEPWISE_RELEASE", "r0");
+  expect(status("/circle")).toBe(404);
+  vi.stubEnv("KEEPWISE_RELEASE", undefined);
+  vi.stubEnv("NODE_ENV", "production");
+  expect(status("/circle")).toBe(404);
+});
 
 it("is closed by default even for a payer and never available in production, R0 or preview", async () => {
   vi.stubEnv("CIRCLE_TEST_ADULTS", "");
