@@ -3,6 +3,7 @@ import { createRequestAnalyser } from "../../request-check/logic/analyse";
 import type { RequestCheckRelease } from "../../request-check/ui/release";
 import { presentMatches } from "../../request-check/ui/present-result";
 import { checkLinksInText, type LinkResult } from "./links";
+import { compareContacts, OFFICIAL_CONTACTS_ENABLED, type ContactComparison } from "./official-contacts";
 import { hasRiskContext, readStructure, SAFE_CALLBACK } from "./reader";
 import { meetingShare, negated, sentenceAround } from "./signals";
 import { featuresFor } from "../model/features";
@@ -31,6 +32,7 @@ export interface RequestFinding {
 
 export interface CheckOutcome {
   verdict: Verdict;
+  contact: ContactComparison;
   requests: RequestFinding[];
   actions: string[];
   links: LinkResult[];
@@ -49,6 +51,8 @@ export interface CheckOptions {
   screenshot?: { confidence: number };
   /** Also run the structured reader (reader.ts): who is asking, for what, and with what pressure. */
   reader?: boolean;
+  /** Offline evaluation of the draft table only. Published checks ignore this option. */
+  officialContacts?: boolean;
   /** Set when the text is only the first part of a message (a share the app had to shorten). */
   partOfMessage?: boolean;
   /**
@@ -160,6 +164,11 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
     }
   }
 
+  // Run after scoring so the comparison cannot change model features or weaken an existing warning.
+  const contact = options.mode === "preview" && (options.officialContacts ?? OFFICIAL_CONTACTS_ENABLED)
+    && !textFailed && !linkCheck.truncated ? compareContacts(text, links) : null;
+  if (contact === "miss") verdict = "check-first";
+
   // KW155: a screenshot read only in part never gives "nothing matched".
   const partlyRead = options.screenshot !== undefined && !(textFailed && !onlyLinks)
     && (options.screenshot.confidence < SCREENSHOT_MIN_CONFIDENCE || text.trim().split(/\s+/).length < 4);
@@ -170,6 +179,7 @@ export function checkText(text: string, release: RequestCheckRelease, options: C
 
   return {
     verdict,
+    contact,
     requests,
     actions: presented?.actions ?? [],
     links,

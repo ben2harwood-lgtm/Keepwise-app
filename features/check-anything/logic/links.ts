@@ -121,12 +121,16 @@ export function brandInHost(host: string): { brand: Brand; kind: "name" | "looka
   return null;
 }
 
-function mentionedBrands(text: string): Brand[] {
-  const lower = text.toLowerCase();
-  return BRANDS.filter((brand) => brand.mentions.some((mention) => {
+export function mentionsName(lower: string, names: readonly string[]): boolean {
+  return names.some((mention) => {
     const at = new RegExp(`(?<![\\p{L}\\p{N}])${mention.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u");
     return at.test(lower);
-  }));
+  });
+}
+
+function mentionedBrands(text: string): Brand[] {
+  const lower = text.toLowerCase();
+  return BRANDS.filter((brand) => mentionsName(lower, brand.mentions));
 }
 
 /** Trims prose punctuation after a link, but keeps a "]" that closes an IPv6 host such as [2001:db8::1]. */

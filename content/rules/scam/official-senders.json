@@ -1,0 +1,208 @@
+{
+  "version": "2026-12-16-draft-1",
+  "status": "draft/needs-human-recheck",
+  "accessed": "2026-12-16",
+  "note": "Every value below was read from the cited page on 2026-12-16 via a page-fetch tool (some pages came from a stored copy; retrieved time given where the tool showed one). Nothing is from memory. 'exhaustive:false' means the page names these but does not claim it is the full list, so a domain NOT listed is not proof of fraud.",
+  "senders": [
+    {
+      "org": "HMRC",
+      "senderName": "HM Revenue and Customs",
+      "domains": [
+        "gov.uk"
+      ],
+      "phones": [],
+      "shortCodes": [],
+      "source": "https://gov.uk/guidance/check-if-a-text-message-youve-received-from-hmrc-is-genuine",
+      "retrieved": "2026-12-16",
+      "exhaustive": false
+    },
+    {
+      "org": "Royal Mail",
+      "domains": [
+        "royalmail.com",
+        "shop.royalmail.com",
+        "send.royalmail.com",
+        "parcel.royalmail.com",
+        "help.royalmail.com",
+        "personal.help.royalmail.com",
+        "parcelforce.com",
+        "internationaldistributionservices.com",
+        "careers.royalmailgroup.com"
+      ],
+      "phones": [],
+      "shortCodes": [],
+      "source": "https://royalmail.com/help/scam-protection",
+      "retrieved": "2026-12-16 06:44 UTC (stored copy)",
+      "exhaustive": true
+    },
+    {
+      "org": "DVLA",
+      "domains": [
+        "gov.uk"
+      ],
+      "phones": [],
+      "shortCodes": [],
+      "source": "https://www.gov.uk/government/news/dvlas-top-tips-for-avoiding-scams",
+      "retrieved": "2026-12-09 05:17 UTC (stored copy)",
+      "exhaustive": false
+    },
+    {
+      "org": "TV Licensing",
+      "domains": [
+        "tvlicensing.co.uk",
+        "tvl.co.uk",
+        "spp.tvlicensing.co.uk",
+        "75plan.tvlicensing.co.uk"
+      ],
+      "phones": [
+        "0300 555 0293",
+        "0300 790 6082",
+        "0300 555 0355"
+      ],
+      "shortCodes": [],
+      "source": "https://www.tvlicensing.co.uk/scam",
+      "retrieved": "2026-12-16",
+      "exhaustive": true
+    },
+    {
+      "org": "Evri",
+      "domains": [
+        "evri.com",
+        "evri.link"
+      ],
+      "phones": [],
+      "shortCodes": [],
+      "source": "https://www.evri.com/faqs/receiving-a-parcel/is-this-evri-text-email-genuine",
+      "retrieved": "2026-12-16 11:11 UTC (stored copy)",
+      "exhaustive": false
+    },
+    {
+      "org": "Amazon UK",
+      "domains": [
+        "amazon.co.uk"
+      ],
+      "phones": [],
+      "shortCodes": [],
+      "source": "https://www.aboutamazon.co.uk/news/retail/how-to-avoid-scams-impersonating-amazon-this-holiday-season",
+      "retrieved": "2026-12-16",
+      "exhaustive": false,
+      "gap": "Page does not list a full domain list."
+    },
+    {
+      "org": "Santander UK",
+      "domains": [
+        "santander.co.uk"
+      ],
+      "phones": [
+        "0330 9 123 123",
+        "0800 313 4321",
+        "+441512 648 725"
+      ],
+      "shortCodes": [],
+      "source": "https://www.santander.co.uk/personal/support/fraud-and-security/how-to-report-fraud",
+      "retrieved": "2026-12-16",
+      "exhaustive": false
+    },
+    {
+      "org": "Barclays",
+      "domains": [
+        "barclays.com",
+        "barclays.co.uk"
+      ],
+      "phones": [
+        "03457 345 345",
+        "+44 2476 842 099"
+      ],
+      "shortCodes": [],
+      "source": "https://barclays.co.uk/security/reporting-fraud",
+      "retrieved": "unknown (stored copy)",
+      "exhaustive": false,
+      "gap": "Page names only barclays.com and phishing.gov.uk; barclays.co.uk is from the source URL itself."
+    },
+    {
+      "org": "Nationwide",
+      "domains": [
+        "nationwide.co.uk",
+        "onlinebanking.nationwide.co.uk",
+        "nationwide-jobs.co.uk",
+        "nationwide-intermediary.co.uk",
+        "themortgageworks.co.uk",
+        "nationwidehome.account.aviva.co.uk"
+      ],
+      "phones": [
+        "0800 055 66 22"
+      ],
+      "shortCodes": [],
+      "source": "https://www.nationwide.co.uk/support/security-centre/fraud-awareness/online-fraud",
+      "retrieved": "2026-12-16",
+      "exhaustive": false
+    },
+    {
+      "org": "Lloyds Bank",
+      "domains": [
+        "lloydsbank.com",
+        "online.lloydsbank.co.uk",
+        "onlinebusiness.lloydsbank.co.uk",
+        "lloydsbankdirectinvestmentsonline.co.uk",
+        "mortgages.secure.lloydsbank.co.uk",
+        "home-quote.lloydsbank.com"
+      ],
+      "phones": [
+        "0345 606 2172",
+        "0800 917 7017"
+      ],
+      "shortCodes": [],
+      "source": "https://www.lloydsbank.com/help-guidance/protecting-yourself-from-fraud/contact-us.html",
+      "retrieved": "2026-12-16",
+      "exhaustive": false
+    },
+    {
+      "org": "HSBC UK",
+      "domains": [
+        "hsbc.co.uk",
+        "business.hsbc.uk",
+        "privatebanking.hsbc.com",
+        "hsbc.com"
+      ],
+      "phones": [
+        "03452669337"
+      ],
+      "heldPhones": [
+        "+4401470697107"
+      ],
+      "shortCodes": [],
+      "source": "https://hsbc.co.uk/help/security-centre/received-a-text",
+      "retrieved": "2026-12-16",
+      "exhaustive": false
+    },
+    {
+      "org": "NatWest",
+      "domains": [
+        "natwest.com",
+        "personal.natwest.com",
+        "onlinebanking.natwest.com",
+        "invest.natwest.com"
+      ],
+      "phones": [
+        "0345 788 8444",
+        "0800 161 5153"
+      ],
+      "shortCodes": [],
+      "source": "https://www.natwest.com/support-centre/contact-us.html?view=int",
+      "retrieved": "2026-12-16",
+      "exhaustive": false,
+      "gap": "Page does not label its domains as the official list and gives no forwarding addresses."
+    },
+    {
+      "org": "Vodafone",
+      "domains": [
+        "vodafone.co.uk"
+      ],
+      "phones": [],
+      "shortCodes": [],
+      "source": "https://www.vodafone.co.uk/privacy/protecting-you/phishing",
+      "retrieved": "2026-12-16",
+      "gap": "No sender short code, phone number or email report address readable on the page."
+    }
+  ]
+}

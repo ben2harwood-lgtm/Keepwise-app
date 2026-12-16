@@ -352,6 +352,46 @@
       "owner": "Team 5 Check anything",
       "status": "pending-ben", "approvedBy": null, "approvedOn": null,
       "withdrawWhen": "The checker inputs, limits or recommended action change."
+    },
+    {
+      "id": "CLM-031",
+      "wording": "Check the sender separately",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Draft content/rules/scam/official-senders.json and tests/check-anything/official-contacts.test.tsx. Human re-check required.",
+      "scope": "Heading when a contact matches and no warning was found.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The contact sources, comparison rules or recommended action change."
+    },
+    {
+      "id": "CLM-032",
+      "wording": "A web address or phone number in this message matches an official entry for an organisation it names. Still use their app or type their website yourself.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Draft content/rules/scam/official-senders.json and tests/check-anything/official-contacts.test.tsx. Human re-check required.",
+      "scope": "A listed contact cannot authenticate the sender.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The contact sources, comparison rules or recommended action change."
+    },
+    {
+      "id": "CLM-033",
+      "wording": "A web address or phone number in this message is missing from our list for the organisation named. The list is incomplete, so this is not proof of fraud. Check through their app or type their website yourself.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Draft content/rules/scam/official-senders.json and tests/check-anything/official-contacts.test.tsx. Human re-check required.",
+      "scope": "An unlisted contact prompts an independent check.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The contact sources, comparison rules or recommended action change."
+    },
+    {
+      "id": "CLM-034",
+      "wording": "Our separate link check flagged the name in this address. Do not follow the link.",
+      "sources": ["components/check-anything/CheckAnything.tsx"], "surfaces": ["/library/check"], "kind": "boundary",
+      "evidence": "Draft content/rules/scam/official-senders.json and tests/check-anything/official-contacts.test.tsx. Human re-check required.",
+      "scope": "An independent link warning can coexist with a listed contact.",
+      "owner": "Team 5 Check anything",
+      "status": "pending-ben", "approvedBy": null, "approvedOn": null,
+      "withdrawWhen": "The contact sources, comparison rules or recommended action change."
     }
   ]
 }

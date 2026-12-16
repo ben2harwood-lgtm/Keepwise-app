@@ -10,6 +10,12 @@ import { readFileSync, writeFileSync } from "node:fs";
 export function publication() {
   const rules = JSON.parse(readFileSync("content/rules/scam/pack.json", "utf8"));
   const advice = JSON.parse(readFileSync("content/advice/scam/pack.json", "utf8"));
+  const contacts = JSON.parse(readFileSync("content/rules/scam/official-senders.json", "utf8"));
+  // Only these fields can participate in comparisons. Never include short codes or held numbers.
+  const rows = contacts.senders.map(({ org, senderName, domains, phones }) => ({
+    names: [org.replace(/ (UK|Bank)$/, ""), senderName].filter(Boolean).map((name) => name.toLowerCase()),
+    domains, phones,
+  }));
   const release = {
     rules: {
       version: rules.version, status: rules.status, language: rules.language,
@@ -26,6 +32,11 @@ export function publication() {
 import type { RequestCheckRelease } from "../request-check/ui/release";
 
 export const publishedRelease: RequestCheckRelease = ${JSON.stringify(release, null, 2)};
+
+// ${contacts.version} — ${contacts.status}
+export const officialContacts = [
+${rows.map((row) => "  " + JSON.stringify(row) + ",").join("\n")}
+];
 `;
 }
 

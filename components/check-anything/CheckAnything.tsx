@@ -55,6 +55,11 @@ const SCREENSHOT_ISSUES: Record<Exclude<ScreenshotRead["kind"], "read">, string>
   "reader-unavailable": "The reader didn't load. Check you're online for the first use, or paste the message instead.",
 };
 
+const CONTACT_COPY = {
+  match: "A web address or phone number in this message matches an official entry for an organisation it names. Still use their app or type their website yourself.",
+  miss: "A web address or phone number in this message is missing from our list for the organisation named. The list is incomplete, so this is not proof of fraud. Check through their app or type their website yourself.",
+};
+
 const LINK_COPY: Record<string, (link: LinkResult) => string> = {
   "brand-name-elsewhere": (l) => `Uses the name ${l.brand}, but it isn't ${l.brand}'s own web address.`,
   "brand-lookalike": (l) => `Spelt to look like ${l.brand}, but it isn't ${l.brand}'s own web address.`,
@@ -442,7 +447,8 @@ export function MessageResult({ outcome, text, headingRef }: {
 }) {
   const unreadable = outcome.coverage === "none" && !outcome.signals.length
     && ["input-too-long", "unsupported-language", "unsupported-format", "insufficient-context"].includes(outcome.textIssue ?? "");
-  const title = outcome.verdict === "could-not-check"
+  const contactOnly = outcome.contact === "match" && outcome.verdict === "nothing-matched";
+  const title = contactOnly ? "Check the sender separately" : outcome.verdict === "could-not-check"
     ? (unreadable ? "We couldn't check this" : "Check incomplete")
     : VERDICT_COPY[outcome.verdict].title;
   const issue = outcome.textIssue && TEXT_ISSUES[outcome.textIssue];
@@ -456,7 +462,8 @@ export function MessageResult({ outcome, text, headingRef }: {
         action={messageAction(outcome)}
       />
       {outcome.textIssue && outcome.textIssue !== "empty-input" && <p>{issue ?? "Something stopped the check from finishing."}</p>}
-      {outcome.verdict !== "could-not-check" && <p>{VERDICT_COPY[outcome.verdict].line}</p>}
+      {outcome.verdict !== "could-not-check" && !contactOnly && <p>{VERDICT_COPY[outcome.verdict].line}</p>}
+      {outcome.contact && <p>{CONTACT_COPY[outcome.contact]}</p>}
 
       {(asks || outcome.links.length > 0 || outcome.signals.length > 0) && (
         <>
@@ -473,7 +480,15 @@ export function MessageResult({ outcome, text, headingRef }: {
                 <span className={styles.link}>{link.host ? <>Link to <strong>{link.host}</strong></> : <>Link <strong>{link.text.slice(0, 80)}</strong></>}</span>
                 {link.findings.length === 0
                   ? <span className={styles.why}>We don&apos;t know who runs this website. We haven&apos;t opened it, and you don&apos;t need to.</span>
-                  : link.findings.map((finding) => <span key={finding} className={styles.why}>{LINK_COPY[finding](link)}</span>)}
+                  : link.findings.map((finding) => {
+                    // The broader brand list cannot assert ownership in place of the dated comparison.
+                    if (outcome.contact && finding === "official") return null;
+                    if (outcome.contact === "match" && (finding === "brand-name-elsewhere" || finding === "brand-lookalike" || finding === "mentioned-brand-elsewhere")) {
+                      return <span key={finding} className={styles.why}>Our separate link check flagged the name in this address. Do not follow the link.</span>;
+                    }
+                    if (outcome.contact === "miss" && finding === "mentioned-brand-elsewhere") return null;
+                    return <span key={finding} className={styles.why}>{LINK_COPY[finding](link)}</span>;
+                  })}
               </li>
             ))}
             {outcome.signals.map((signal) => (

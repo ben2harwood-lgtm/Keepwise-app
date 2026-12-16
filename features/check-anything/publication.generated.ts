@@ -411,3 +411,20 @@ export const publishedRelease: RequestCheckRelease = {
     ]
   }
 };
+
+// 2026-12-16-draft-1 — draft/needs-human-recheck
+export const officialContacts = [
+  {"names":["hmrc","hm revenue and customs"],"domains":["gov.uk"],"phones":[]},
+  {"names":["royal mail"],"domains":["royalmail.com","shop.royalmail.com","send.royalmail.com","parcel.royalmail.com","help.royalmail.com","personal.help.royalmail.com","parcelforce.com","internationaldistributionservices.com","careers.royalmailgroup.com"],"phones":[]},
+  {"names":["dvla"],"domains":["gov.uk"],"phones":[]},
+  {"names":["tv licensing"],"domains":["tvlicensing.co.uk","tvl.co.uk","spp.tvlicensing.co.uk","75plan.tvlicensing.co.uk"],"phones":["0300 555 0293","0300 790 6082","0300 555 0355"]},
+  {"names":["evri"],"domains":["evri.com","evri.link"],"phones":[]},
+  {"names":["amazon"],"domains":["amazon.co.uk"],"phones":[]},
+  {"names":["santander"],"domains":["santander.co.uk"],"phones":["0330 9 123 123","0800 313 4321","+441512 648 725"]},
+  {"names":["barclays"],"domains":["barclays.com","barclays.co.uk"],"phones":["03457 345 345","+44 2476 842 099"]},
+  {"names":["nationwide"],"domains":["nationwide.co.uk","onlinebanking.nationwide.co.uk","nationwide-jobs.co.uk","nationwide-intermediary.co.uk","themortgageworks.co.uk","nationwidehome.account.aviva.co.uk"],"phones":["0800 055 66 22"]},
+  {"names":["lloyds"],"domains":["lloydsbank.com","online.lloydsbank.co.uk","onlinebusiness.lloydsbank.co.uk","lloydsbankdirectinvestmentsonline.co.uk","mortgages.secure.lloydsbank.co.uk","home-quote.lloydsbank.com"],"phones":["0345 606 2172","0800 917 7017"]},
+  {"names":["hsbc"],"domains":["hsbc.co.uk","business.hsbc.uk","privatebanking.hsbc.com","hsbc.com"],"phones":["03452669337"]},
+  {"names":["natwest"],"domains":["natwest.com","personal.natwest.com","onlinebanking.natwest.com","invest.natwest.com"],"phones":["0345 788 8444","0800 161 5153"]},
+  {"names":["vodafone"],"domains":["vodafone.co.uk"],"phones":[]},
+];
