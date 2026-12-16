@@ -2,6 +2,7 @@ import React from "react";
 import { PrintSession } from "./PrintSession";
 import { TELLS } from "./session-01";
 import { PRACTICE, SAMPLE } from "./sample";
+import type { MixedReview } from "./mixed-review";
 import type { Option, Route, Step } from "./types";
 import styles from "./PaperSession.module.css";
 
@@ -49,16 +50,14 @@ function answerHtml(step: Step): string {
   return "";
 }
 
-function PaperSample() {
+function PaperChoices({ title, steps }: { title: string; steps: Step[] }) {
   return (
-    <details id="sample" className={styles.block}>
-      <summary className={styles.summary}><h2 className={styles.h2}>{SAMPLE.name}</h2></summary>
-      <p>{PRACTICE} {SAMPLE.how}</p>
+    <>
       <p>Cover the next step until you’ve both chosen. Keep the adult key separate.</p>
-      <ol className={styles.steps} dangerouslySetInnerHTML={{ __html: SAMPLE.steps.map(stepHtml).join("") }} />
+      <ol className={styles.steps} dangerouslySetInnerHTML={{ __html: steps.map(stepHtml).join("") }} />
       <details className={styles.answers}>
-        <summary className={styles.summary}>Answers for the adult · {SAMPLE.name}</summary>
-        {SAMPLE.steps.map((step) => choices(step).length > 0 && (
+        <summary className={styles.summary}>Answers for the adult · {title}</summary>
+        {steps.map((step) => choices(step).length > 0 && (
           <section key={step.title}>
             <h3 className={styles.h3}>{step.title}</h3>
             {choices(step).map((option) => (
@@ -67,6 +66,16 @@ function PaperSample() {
           </section>
         ))}
       </details>
+    </>
+  );
+}
+
+function PaperSample() {
+  return (
+    <details id="sample" className={styles.block}>
+      <summary className={styles.summary}><h2 className={styles.h2}>{SAMPLE.name}</h2></summary>
+      <p>{PRACTICE} {SAMPLE.how}</p>
+      <PaperChoices title={SAMPLE.name} steps={SAMPLE.steps} />
     </details>
   );
 }
@@ -85,12 +94,14 @@ export function PaperSession({
   number,
   title,
   routes,
+  review,
   tells = false,
   children,
 }: {
   number: number;
   title: string;
   routes: readonly Route[];
+  review?: MixedReview;
   tells?: boolean;
   children?: React.ReactNode;
 }) {
@@ -124,6 +135,13 @@ export function PaperSession({
             PrintSession opens them all before printing.
           */}
           <div dangerouslySetInnerHTML={{ __html: routes.map(routeHtml).join("") }} />
+
+          {review && (
+            <details id="mixed-review" className={styles.block}>
+              <summary className={styles.summary}><h2 className={styles.h2}>{review.title}</h2></summary>
+              <PaperChoices title={review.title} steps={review.cases} />
+            </details>
+          )}
 
           {tells ? (
             <details className={styles.block}>
