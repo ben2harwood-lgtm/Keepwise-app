@@ -21,6 +21,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
 import { CONFIG, ROOT } from "./routes.mjs";
 import { memberCookie, SESSION_COOKIE } from "./member.mjs";
+import { skipAuditsFor } from "./crawl.mjs";
 
 const args = process.argv.slice(2);
 const arg = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback; };
@@ -133,6 +134,7 @@ async function viewChecks(browser, base, route, outDir, axeSource, cookie) {
 
 async function lighthouseRun(url, { noindex = false, cookie } = {}) {
   const { default: lighthouse } = await importTool("lighthouse");
+  const robotsTxt = await fetch(new URL("/robots.txt", url)).then((r) => (r.ok ? r.text() : "")).catch(() => "");
   const chromeLauncher = await importTool("chrome-launcher");
   const chrome = await chromeLauncher.launch({
     chromePath: process.env.CHROME_PATH || undefined,
@@ -145,8 +147,8 @@ async function lighthouseRun(url, { noindex = false, cookie } = {}) {
       output: "json",
       onlyCategories: ["performance", "accessibility", "best-practices", "seo"],
       ...(cookie ? { extraHeaders: { Cookie: `${SESSION_COOKIE}=${cookie}` } } : {}),
-      // A page that asks not to be indexed (sign-in, for example) isn't marked down for it.
-      ...(noindex ? { skipAudits: ["is-crawlable"] } : {}),
+      // A page or site that asks not to be crawled (sign-in, or search held across releases) isn't marked down for it.
+      ...(skipAuditsFor({ noindex, robotsTxt }).length ? { skipAudits: skipAuditsFor({ noindex, robotsTxt }) } : {}),
     });
     const scores = Object.fromEntries(Object.entries(lhr.categories).map(([k, c]) => [k, Math.round((c.score ?? 0) * 100)]));
     const failing = Object.values(lhr.audits)
