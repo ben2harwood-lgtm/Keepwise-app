@@ -7,6 +7,7 @@ import { servedPath } from "../../lib/release";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { CoursePath } from "../../components/course/CoursePath";
+import { returnPracticeEnabled } from "../../components/course/return-cards";
 import { COURSE_TITLE } from "../../lib/course/sessions";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
@@ -39,7 +40,7 @@ export default function CoursePage() {
           </div>
         </section>
         <div className={`narrow ${styles.stack}`}>
-          <CoursePath />
+          <CoursePath returnPractice={returnPracticeEnabled()} />
         </div>
       </main>
       <SiteFooter />

@@ -553,3 +553,96 @@ it("offers the same case to read together, listen to or take on paper before pla
   expect(intro).toContain('href="/paper"');
   expect(intro).not.toContain("Read aloud</button>");
 });
+
+describe("Try another message", () => {
+  const { id } = COURSE_SESSIONS[1];
+  const done = { [id]: "2026-12-07" };
+  const cards = [1, 2, 3].map((n) => ({
+    kind: "choice" as const, title: "What would you do?", message: { from: "Sender " + n, text: "Request " + n },
+    options: [{ label: "Check", outcome: "next" as const, feedback: "Only after choosing" }],
+  }));
+
+  function visit(storage: Storage, enabled = true) {
+    return mount(() => SessionPlayer({
+      sessionId: id, routes: summaries(ROUTES), paperHref: "/paper", dataId: "session-data",
+      returnCards: enabled ? cards : undefined,
+    }), "", {}, { localStorage: storage });
+  }
+
+  function device(initial?: object) {
+    let value = initial ? JSON.stringify(initial) : null;
+    return {
+      getItem: () => value,
+      setItem: vi.fn((key: string, next: string) => { value = next; }),
+      removeItem: () => { value = null; },
+    } as unknown as Storage;
+  }
+
+  it("waits for a saved finish on return, migrates on a click and rotates across visits", () => {
+    const storage = device({ version: 1, done });
+    expect(visit(storage, false).html()).not.toContain("Try another message");
+    for (const n of [1, 2, 3, 1]) {
+      const page = visit(storage);
+      expect(page.html()).toContain("case number");
+      expect(page.html()).not.toContain("Request");
+      const before = storage.getItem("keepwise:course:v1");
+      page.html();
+      expect(storage.getItem("keepwise:course:v1")).toBe(before);
+      page.click("Try another message");
+      expect(page.html()).toContain("Request " + n);
+      expect(page.html()).not.toContain("Only after choosing");
+      page.click("Check");
+      expect(page.html()).toContain("Only after choosing");
+      expect(JSON.parse(storage.getItem("keepwise:course:v1")!)).toEqual({ version: 2, done, cases: { [id]: n } });
+    }
+    expect(storage.setItem).toHaveBeenCalledTimes(4);
+  });
+
+  it("offers practice after playing without requiring storage", () => {
+    const storage = device();
+    const page = visit(storage);
+    expect(page.html()).not.toContain("Try another message");
+    page.click("Ages 8 to 11");
+    for (let i = 1; i < ROUTES[0].steps.length; i++) page.click("Skip this step");
+    page.click("Try another message");
+    expect(page.html()).toContain("Request 1");
+    page.click("Stop");
+    page.click("Try another message");
+    expect(page.html()).toContain("Request 2");
+    expect(storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it("does not restore a record forgotten in another tab", () => {
+    const storage = device({ version: 1, done });
+    const page = visit(storage);
+    storage.removeItem("keepwise:course:v1");
+    page.click("Try another message");
+    expect(storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it("keeps playing in memory when a write is refused and leaves the old record intact", () => {
+    const record = { version: 2, done, cases: { [id]: 1 } };
+    const storage = device(record);
+    storage.setItem = () => { throw new Error("QuotaExceededError"); };
+    const page = visit(storage);
+    page.click("Try another message");
+    expect(page.html()).toContain("couldn’t save the case number");
+    expect(page.html()).toContain("Request 2");
+    page.click("Skip this step");
+    expect(page.html()).not.toContain("Only after choosing");
+    page.click("Try another message");
+    expect(page.html()).toContain("Request 3");
+    expect(JSON.parse(storage.getItem("keepwise:course:v1")!)).toEqual(record);
+  });
+
+  it("discloses the extra field only when enabled and forgets the entire record", () => {
+    const storage = device({ version: 2, done, cases: { [id]: 2 } });
+    const browser = { localStorage: storage };
+    expect(mount(CoursePath, "", {}, browser).html()).not.toContain("case number");
+    const page = mount(() => CoursePath({ returnPractice: true }), "", {}, browser);
+    expect(page.html()).toContain("case number");
+    page.click("Forget progress on this device");
+    expect(storage.getItem("keepwise:course:v1")).toBeNull();
+    expect(visit(storage).html()).not.toContain("Try another message");
+  });
+});

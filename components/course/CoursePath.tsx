@@ -35,7 +35,7 @@ function suggestedSession(progress: CourseProgress | null, situation?: (typeof s
  * The progress path: which sessions are finished on this device. Shows completion only, never a score.
  * Reads storage after the page loads, so the first paint is the same for everyone.
  */
-export function CoursePath() {
+export function CoursePath({ returnPractice = false }: { returnPractice?: boolean } = {}) {
   const [progress, setProgress] = useState<CourseProgress | null>(null);
   const [situationId, setSituationId] = useState("");
   const [ageRoute, setAgeRoute] = useState("");
@@ -163,7 +163,9 @@ export function CoursePath() {
         </ol>
         {finished > 0 && (
           <p className={styles.forget}>
-            Kept in this browser only: which sessions are finished, and the day.{" "}
+            {returnPractice && progress?.cases
+              ? "This browser keeps the sessions you finished, the day and the last practice case number for each session you tried again."
+              : "Kept in this browser only: which sessions are finished, and the day."}{" "}
             <button type="button" className={styles.textButton} onClick={forget}>
               Forget progress on this device
             </button>

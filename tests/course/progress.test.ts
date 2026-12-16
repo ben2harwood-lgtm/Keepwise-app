@@ -100,3 +100,31 @@ describe("course progress in the browser", () => {
     delete g.window;
   });
 });
+
+describe("return message progress", () => {
+  const [first, second, third, fourth, fifth, sixth, seventh, eighth, ninth, last] = COURSE_SESSIONS;
+  const day = "2026-12-07";
+
+  it("keeps just one case number for eligible finished sessions and preserves first days", () => {
+    const done = Object.fromEntries([first, second, third, fourth, fifth, sixth, seventh, last].map(({ id }) => [id, day]));
+    const saved = parseCourseProgress(JSON.stringify({
+      version: 2, done, answers: ["private"],
+      cases: {
+        [first.id]: 1, [second.id]: 2, [third.id]: 3, [fourth.id]: 0, [fifth.id]: 4,
+        [sixth.id]: 1.5, [seventh.id]: "2", [eighth.id]: 1, [last.id]: 2, unknown: 3,
+      },
+    }));
+    const cases = { [second.id]: 2, [third.id]: 3 };
+    expect(saved).toEqual({ version: 2, done, cases });
+    expect(markSessionDone(saved, ninth.id, day)).toEqual({ version: 2, done: { ...done, [ninth.id]: day }, cases });
+    expect(markSessionDone(saved, second.id, "2026-12-09")).toEqual(saved);
+  });
+
+  it("recovers the completion day without accepting invalid case data", () => {
+    const done = { [second.id]: day };
+    for (const cases of [null, [], "bad", { [second.id]: -1 }]) {
+      expect(parseCourseProgress(JSON.stringify({ version: 2, done, cases })).done).toEqual(done);
+    }
+    expect(parseCourseProgress(JSON.stringify({ version: 1, done, cases: { [second.id]: 3 } }))).toEqual({ version: 1, done });
+  });
+});
