@@ -1,6 +1,7 @@
 import { sameOriginPost, readAuthForm, AUTH_HEADERS, appOrigin } from "../../../../lib/auth/policy";
 import { getAdultSession } from "../../../../lib/auth/session";
-import { isCheckoutTier, prepareCheckout, databaseCheckoutIo, liveCheckoutAllowed, START_NOW_FIELD, START_NOW_VERSIONS, startNowWording, checkoutOpenNow } from "../../../../lib/checkout";
+import { isPlan } from "../../../../lib/pricing";
+import { checkoutPath, isCheckoutTier, prepareCheckout, databaseCheckoutIo, liveCheckoutAllowed, START_NOW_FIELD, START_NOW_VERSIONS, startNowWording, checkoutOpenNow } from "../../../../lib/checkout";
 import { getDb } from "../../../../lib/db";
 import { canSell } from "../../../../lib/legal";
 import { stripeConfig, stripePriceId, nativeCheckoutSession, nativeTerminalUnpaid, checkoutContext } from "../../../../lib/billing/fulfilment";
@@ -14,16 +15,20 @@ export async function POST(request: Request): Promise<Response> {
   try {
     const form = await readAuthForm(request);
     const tier = form.get("tier") ?? "";
-    if (!isCheckoutTier(tier) || [...form.keys()].some(k => k !== "tier" && k !== START_NOW_FIELD) || form.getAll("tier").length !== 1 ||
+    const plan = form.get("plan") ?? "family-year";
+    if (!isCheckoutTier(tier) || !isPlan(plan) || form.getAll("plan").length > 1 || (tier !== "system" && form.has("plan")) ||
+        [...form.keys()].some(k => k !== "tier" && k !== "plan" && k !== START_NOW_FIELD) || form.getAll("tier").length !== 1 ||
         form.getAll(START_NOW_FIELD).length > 1) {
       return new Response("Invalid checkout", { status: 400, headers: AUTH_HEADERS });
     }
-    back = `/checkout/${tier}?refused=1`;
+    const path = checkoutPath(tier, plan);
+    const refusal = `${path}${path.includes("?") ? "&" : "?"}refused=`;
+    back = refusal + "1";
     // Server-side sale gate: no seller details, no sale, before any database or provider call.
     if (!canSell()) return refused(back);
     const session = await getAdultSession();
-    if (session.status !== "authenticated") return refused(`/sign-in?next=${encodeURIComponent(`/checkout/${tier}`)}`);
-    const config = stripeConfig(); const priceId = stripePriceId(tier); const origin = appOrigin();
+    if (session.status !== "authenticated") return refused(`/sign-in?next=${encodeURIComponent(path)}`);
+    const config = stripeConfig(); const priceId = stripePriceId(tier, plan); const origin = appOrigin();
     const db = config?.webhookSecret && priceId && origin ? getDb() : null;
     if (!config?.webhookSecret || !priceId || !origin || !db) return refused(back);
     // Live payments wait for subscription billing: the offer promises renewal and cancel (lib/checkout.ts).
@@ -33,12 +38,12 @@ export async function POST(request: Request): Promise<Response> {
     // ones, and the last minutes before the contract rules change refuse (lib/checkout.ts checkoutOpenNow).
     const ticked = form.get(START_NOW_FIELD) ?? "";
     const now = new Date();
-    if (!Object.prototype.hasOwnProperty.call(START_NOW_VERSIONS, ticked)) return refused(`/checkout/${tier}?refused=start`);
-    if (ticked !== startNowWording(now).version || !checkoutOpenNow(now)) return refused(`/checkout/${tier}?refused=changed`);
+    if (!Object.prototype.hasOwnProperty.call(START_NOW_VERSIONS, ticked)) return refused(refusal + "start");
+    if (ticked !== startNowWording(now).version || !checkoutOpenNow(now)) return refused(refusal + "changed");
     let destination: string;
     try {
       destination = await prepareCheckout(tier, databaseCheckoutIo(db, session.user,
-        nativeCheckoutSession(config, origin), priceId, nativeTerminalUnpaid(config, origin), checkoutContext(config, origin)), ticked, now);
+        nativeCheckoutSession(config, origin), priceId, nativeTerminalUnpaid(config, origin), checkoutContext(config, origin)), ticked, now, plan);
     } catch { return refused(back); }
     return new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: destination } });
   } catch {

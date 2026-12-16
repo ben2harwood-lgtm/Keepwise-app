@@ -6,7 +6,6 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { BuyBox } from "../../components/BuyBox";
 import { getCurrentUser } from "../../lib/access";
 import { lockedStanding } from "../../lib/billing/standing";
-import { brand } from "../../lib/brand";
 import { offer } from "../../lib/offer";
 
 export const metadata: Metadata = {
@@ -32,8 +31,8 @@ export default async function PricingPage() {
         <section className="section" style={{ paddingTop: 0 }}>
           <div className="container narrow">
             <article className="price-card featured" data-offer data-kw-buy>
-              <h2>{brand.name} household membership</h2>
-              <div className="price">{offer.price}</div>
+              <h2>Choose your household membership</h2>
+              <div className="price">From {offer.price} a year</div>
               <p>{offer.priceLine}</p>
               <p>{offer.startLine}</p>
               <ol>

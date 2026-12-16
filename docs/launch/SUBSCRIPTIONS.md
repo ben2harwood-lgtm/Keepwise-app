@@ -1,20 +1,19 @@
-# Auto-renewing memberships: design (wave 1, team 2)
+# KeepWise Family and Family Plus subscriptions
 
-**Status (Tier 2).** Founding subscription code is in place. Each PR needs a separate Codex review. Live charging stays off until the launch checks below pass.
-Owner: team 2 (money, account, legal).
-Decided by Ben, 6 Dec 2026 (plan of record, "Membership + Decisions").
+**Team 2, Tier 2. Live checkout stays closed pending the 8 January readiness review.**
+Ben approved the prices on 13 December 2026. Public wording is pending Ben’s approval. Each PR needs a separate Codex review. Live charging requires all the launch checks below.
 
-## What Ben decided
+| Plan | ID | First payment and renewal | Test price setting | Stripe lookup key |
+|---|---|---|---|---|
+| KeepWise Family | `family-year` | £99 a year | `STRIPE_PRICE_SYSTEM` | `keepwise_yearly_9900` |
+| KeepWise Family | `family-month` | £11 a month | `STRIPE_PRICE_MONTH` | `keepwise_monthly_1100` |
+| KeepWise Family Plus | `plus-year` | £199 a year | `STRIPE_PRICE_PLUS_YEAR` | `keepwise_plus_yearly_19900` |
 
-| Item | Decision |
-|---|---|
-| Founding membership | £79 for the first year. Access starts at payment and the year runs 365 days from then (Ben, 11 Dec 2026: "Charge on the day access starts"; sales open only when the ready gate passes). |
-| Renewal | Subscriptions renew automatically. Prepaid gifts are excluded. Founding renews at £99/yr unless Ben sets a founding renewal price, so the renewal price is a setting. |
-| Standard price | £9.99/month or £99/year. Not shown during the founding sale. |
-| Refund | In full within 14 days of **payment**, for any reason, plus statutory rights. This applies to every payment, renewals included. |
-| Seller | The limited company named by `NEXT_PUBLIC_LEGAL_NAME`. The site cannot go live until the ICO registration is in the company's name. |
-| Wording | "Does not renew by itself" is removed everywhere. |
-| Legal review of the 1 Jan 2027 subscription rules | AI review until revenue; solicitor review after revenue (Ben, 13 Dec) |
+All three plans renew automatically unless cancelled. Access starts at payment. The first period is
+365 UK days for either annual plan and one calendar month for monthly Family.
+Every payment, including each renewal, carries our 14-day full refund promise alongside statutory rights.
+The seller is the limited company named by `NEXT_PUBLIC_LEGAL_NAME`. The site cannot go live until the ICO registration is in the company's name.
+Ben agreed on 13 December to AI review of the new subscription rules until revenue and solicitor review after revenue.
 
 ## Standalone gift membership (Ben, 13 December)
 
@@ -36,7 +35,7 @@ The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected t
    - how often it renews
    - how to cancel
 2. **Renewal reminders** on a durable medium (email), with the date, the price and how to cancel.
-   - Yearly plans get **two** separately timed reminders (s259(6)–(8)): an earlier additional notice, and a second one shortly before renewal. The schedule below applies to both founding cohorts.
+   - Yearly plans get **two** separately timed reminders (s259(6)–(8)): an earlier additional notice, and a second one shortly before renewal. The schedule below applies to both annual plans.
    - Monthly plans get a reminder every six months.
 3. **One-step online cancel**, at any time, from the account page. No call and no retention maze.
 4. **Fresh cooling-off after a yearly renewal (s264–266).**
@@ -45,26 +44,29 @@ The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) are expected t
    - **Notice (s266).** On the first day of the period, or as soon as practicable, a separate cooling-off notice is sent. It explains the right, the dates, how to cancel and what is refunded. Stripe's receipt or renewal email does not count as this notice.
 5. **Refunds paid within 14 days** of the request.
 
-**Subscription access starts at payment** (Ben, 11 Dec 2026, replacing the 6 Dec 18 Jan 2027 start). The standalone gift follows the lock rule above. Checkout shows the whole bargain beside the buy button (`foundingKeyInfo`): today's total, start today, first renewal date and £99, yearly frequency, reminders, how to cancel, refunds (our promise for every payment, on top of statutory rights; no statutory renewal right is claimed for contracts made before 1 Jan 2027), and who the household is. Below it, an unticked, required box records the buyer's express request to start straight away (`START_NOW_LABEL`, stored in `kws_start_requests`). The 14 days to cancel any payment end at the end of the 14th UK day after the day of payment (`commercialRefundEnds`); the first renewal is 365 UK days after the payment day at the same clock time (`foundingFirstRenewal`), so the date shown at checkout is the date charged.
+**Subscription access starts at payment** (Ben, 11 Dec 2026, replacing the 6 Dec 18 Jan 2027 start). The standalone gift follows the lock rule above. Checkout shows the whole bargain beside the buy button (`keyInfo`): today's total, start today, first renewal date, amount and frequency, reminders, how to cancel, refunds (our promise for every payment, on top of statutory rights; no statutory renewal right is claimed for contracts made before 1 Jan 2027), and who the household is. Below it, an unticked, required box records the buyer's express request to start straight away (`START_NOW_LABEL`, stored in `kws_start_requests`). The 14 days to cancel any payment end at the end of the 14th UK day after the day of payment (`commercialRefundEnds`); the first paid period uses `firstRenewal` in `lib/billing/subscription.ts`.
 
-## Approach: Stripe Billing subscriptions (generally available features only)
+## Stripe Billing
 
-Stripe's "trial offers" feature, which charges a different price for the first period, is in private preview, so we don't use it. We use stable features instead.
+In the isolated test environment, `node scripts/hosted-rehearsal/stripe-test-setup.mjs` reads
+`STRIPE_SECRET_KEY` (test only). It reuses matching lookup keys, creates missing test prices and
+prints the three price ID settings. It does not enable checkout.
 
-- **Prices (test mode first):**
-  - `STRIPE_PRICE_YEAR` (£99/yr)
-  - `STRIPE_PRICE_MONTH` (£9.99/mo)
-  - `STRIPE_PRICE_FOUNDING_RENEWAL` (optional; defaults to the yearly price)
-- **Founding first year.**
-  - Checkout uses `mode=subscription` on the yearly renewal price, with a once-only coupon (`STRIPE_COUPON_FOUNDING`, duration `once`) that brings the first invoice to £79.
-  - After the first invoice is paid, the server moves the first renewal to *access start + 365 days*. It does this with `trial_end` and `proration_behavior=none`, which charges nothing.
-  - Access start is the payment time.
-  - The amounts and dates are fixed in config (`lib/pricing.ts`) and checked against Stripe before the redirect, just as the current one-off checkout checks amount and currency.
-- **Standard plans.** Checkout uses `mode=subscription` on the monthly or yearly price, with no coupon.
+Checkout uses one recurring GBP price in subscription mode. The plan in `lib/pricing.ts` determines the
+price and interval. Before redirect, check the stored intent, price ID, amount, interval and line item.
+No discount, tax or shipping adjustment is allowed. Checkout completion verifies the subscription and
+captured first invoice. If the first annual renewal differs from the promised period, checkout aligns
+Stripe’s schedule with `firstRenewal` without proration and verifies the result before binding the subscription.
+A change of plan requires verified expiry of the previous unpaid session before a new checkout can open.
+
+Apply `kws_family_plans.sql` last in the order in HOSTED_SETUP_NOTES.md. It adds the plan to
+`billing_intents` and derives `entitlement_tier` (`family` or `plus`) on both the intent and subscription.
+A subscription must match its intent’s plan. Only a verified paid window with the required confirmation
+opens access. A pending intent alone grants nothing. Historical amounts and one-off receipts remain intact.
+
 - **Access.**
   - Access comes from our own records, not from the browser.
   - A paid, unrefunded invoice grants access to the end of its period, and access stays open while the subscription is `active` or `trialing`.
-  - Founding access opens at payment. (The account page still says "Your membership opens on …" for any window that starts in the future, which no founding checkout now creates.)
 - **Cancel.**
   - `POST /api/account/cancel` (same-origin, signed in) sets `cancel_at_period_end=true` and shows the end date.
   - Undo is allowed until that date.
@@ -80,15 +82,13 @@ Stripe's "trial offers" feature, which charges a different price for the first p
   - `customer.subscription.deleted`
 
   The event store keeps its present rules: verified signature, events applied once and in order, provider objects re-fetched, and no metadata trusted for ownership.
-- **Database.** A new migration adds `subscriptions` (provider ids, plan, status, period end, cancel flag), and `billing_intents` gets an `invoice_id` per paid period. The old fixed £49/£29 amount checks are replaced by the configured plan amounts. This needs its own careful migration and is run on disposable PostgreSQL first.
-
 ## Renewal reminder emails
 
 KeepWise sends both reminders via the daily notices job. We email you about 30 days and again about 7 days before each yearly renewal, with the date, the price and how to cancel.
 This is the only reminder schedule. Keep Stripe’s upcoming-renewal and trial-ending emails off. Leave payment receipts on.
-The founding payment starts a paid year even though Stripe uses `trial_end` to set the first renewal date.
+Monthly Family reminders run in the seven days before renewal, with a 175-day gap between delivered reminders.
 
-Use the UK payment day, never a common start date. These examples follow `foundingFirstRenewal` (365 UK days)
+Use the UK payment day, never a common start date. These examples follow `firstRenewal` (365 UK days)
 and `DEFAULT_WINDOWS` in `lib/notices/schedule.ts`. The schedule test checks the dates and wording against the job.
 
 | Paid and started | First renewal | Early email | Second email |
@@ -104,33 +104,11 @@ post-renewal notice explains the 14 days to cancel for a full refund, our promis
 and the s266 notice for contracts from 1 January 2027. Delivery of cancellation details is recorded in
 `billing_payments.cancel_info_at`. Late delivery can extend the deadline (`cancelEnds`).
 
-## Wording changes (need Ben's approval)
+## Payment records
 
-- **Terms section 5:** auto-renewal, the renewal price and date, the reminder, cancel any time from the account page, and the cooling-off period after renewal.
-- **Terms section 4:** founding price and standard prices.
-- **Checkout:** the pre-payment summary above.
-- **Offer, pricing and standing copy:** remove "does not renew by itself".
-
-## Order of work (separate PRs, each Tier 2)
-
-1. Config and wording: pricing config (founding, year and month, renewal price setting, founding start date) and all copy, with the checkout summary. Checkout stays off.
-2. Migration and webhook projection for subscriptions, on a local PostgreSQL stand-in with tests.
-3. Checkout in subscription mode (founding and standard), with the first-renewal date move.
-4. One-step cancel and undo on the account page, refunds for each payment (invoice-bound refund adapter), and immediate cooling-off cancellation with the calendar-day deadline.
-5. Rehearse KeepWise confirmations, reminders and post-renewal notices before sales open.
-
-### As built: steps 2 and 3 (founding only)
-
-- **Settings.** `STRIPE_PRICE_SYSTEM` is the yearly £99 recurring GBP price. Setting `STRIPE_COUPON_FOUNDING` (a £20, duration `once` coupon) switches the first purchase to subscription mode. Without the coupon, checkout stays on the old one-off path. Standard plans and `STRIPE_PRICE_FOUNDING_RENEWAL` come later; the founding renewal amount is `offer.foundingRenewalPence`.
 - **Database.** `supabase/migrations/kws_subscriptions.sql` adds `billing_subscriptions`, `billing_payments` (one row per paid invoice) and `billing_subscription_events`. It also adds three service-only functions: `kws_bind_subscription`, `kws_apply_event` and `kws_access_window`. It replaces the planned `invoice_id` column on `billing_intents`. **Deploy order:** apply the migration before deploying the code, because the session reads `kws_access_window` on every signed-in request.
-- **Checkout completion.** `checkout.session.completed` for a paid subscription session works in this order:
-  1. It verifies the subscription, its first invoice and the captured payment.
-  2. It binds the subscription to the intent, with access from the payment time.
-  3. It moves the first renewal to 365 days after that with `trial_end` and `proration_behavior=none`.
-  4. It answers 204.
-  Both writes are idempotent, so a retry finishes the job.
 - **Webhooks.** `lib/billing/subscription-events.ts` handles four kinds of event:
-  - `invoice.paid` records one paid period. Founding's first period ends at the moved renewal date. Expected amounts come from the plan, and £0 trial invoices are ignored.
+  - `invoice.paid` records one paid period. The first period starts at capture. Renewals use the verified invoice period. Each payment must match the plan amount.
   - `invoice.payment_failed` records the subscription's state.
   - `customer.subscription.updated` and `customer.subscription.deleted` record the subscription's state.
   - Refunds of subscription payments are resolved through `invoice_payments`, and only full refunds are recorded.
@@ -165,7 +143,7 @@ For a hosted run, use only Ben’s isolated Stripe **TEST** sandbox and approved
 2. After the paid library opens, the runner checks the first invoice, ledger, membership card, receipt, export and First Phone access. It posts `action=refund` and that invoice to `/api/account/membership` using the signed-in browser. It checks the cancellation marker and one successful full refund on the matching Stripe charge, waits for the webhooks, then compares the same records and checks both library routes are closed.
 3. After deletion it requires the deletion receipt, signed-out library, a 401 from the export and the unlinked financial record. A held request, missing page or disagreement fails the run. Investigate before repeating with another adult.
 
-**Separate [Stripe test clock](https://docs.stripe.com/billing/testing/test-clocks/api-advanced-usage) runs.** Ordinary Checkout creates its own customer. Each command below needs a separate disposable adult already bound to a founding subscription on a dedicated clock, with one confirmed first payment at the stated time. Set `REHEARSAL_CLOCK_ID` to that clock and sign in as its owner. Use a successful renewal fixture for December and a declined renewal fixture for January. The runner verifies the binding and the initial frozen time before advancing the clock.
+**Separate [Stripe test clock](https://docs.stripe.com/billing/testing/test-clocks/api-advanced-usage) runs.** Ordinary Checkout creates its own customer. Each command below needs a separate disposable adult already bound to an annual Family subscription on a dedicated clock, with one confirmed first payment at the stated time. Set `REHEARSAL_CLOCK_ID` to that clock and sign in as its owner. Use a successful renewal fixture for December and a declined renewal fixture for January. The runner verifies the binding and the initial frozen time before advancing the clock.
 
 | Command | Start (UK time) | Required result |
 |---|---|---|
@@ -186,9 +164,12 @@ The runner writes private JSON under `.local-stack/hosted-rehearsal/` and prints
 
 ### Before `SUBSCRIPTION_BILLING_READY` can be switched on (live sales)
 
+- [ ] Before applying `kws_family_plans.sql`, confirm there are no `founding` subscriptions or founding checkout intents, paid or unpaid. This includes bound checkouts awaiting their first `invoice.paid`. Intents have no plan column yet, so any £79 `system` intent also stops the migration, even without a subscription.
+- [ ] Before applying `kws_family_plans.sql`, delete any paid `standard-month` or `standard-year` sandbox subscriptions and their linked intents. Recreate test data on the new plans if needed before launch. The migration stops and reports counts for `billing_subscriptions` and `billing_intents` if either still shows a payment.
+
 Code (Team 2):
 - [x] Subscription records, verified webhooks and the invoice-bound refund adapter (PR 8)
-- [x] Founding subscription checkout with the once-only coupon and the first-renewal move (PR 8)
+- [x] Full-price subscription checkout for Family and Family Plus
 - [x] One-step cancel, undo and refunds with the UK cooling-off deadline (PR 11)
 - [x] G5 [Support script](BREACH_CANCELLATION.md) records breach dates and 12-month limits and compares multi-invoice remedies beyond the ordinary refund window (`tests/breach-cancellation.test.ts`). AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
 - [x] Erasure for subscribers
@@ -197,7 +178,7 @@ Code (Team 2):
 
 Settings and accounts (Ben):
 - [ ] Stripe test keys and webhook secret for the rehearsal, then live ones
-- [ ] Stripe: £99 yearly price, a £20 `once` coupon, email receipts on. Keep Stripe’s upcoming-renewal and trial-ending emails off.
+- [ ] Stripe: all three test prices above, email receipts on. Keep Stripe’s upcoming-renewal and trial-ending emails off.
 - [ ] Check the [seller settings](HOSTED_SETUP_NOTES.md) and set `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk` before building. Confirm the company name, number, place of registration, registered office, trading address, support email and any VAT wording on checkout, terms, privacy, receipts and notice emails. Check the company's ICO number on the privacy notice.
 - [ ] Apply `kws_subscriptions.sql`, then `kws_erasure.sql`, then `kws_retention.sql`, then (after the sync migrations) `kws_household_access.sql`, `kws_household_leave.sql`, `kws_inactive_retention.sql` and `kws_retention_cover.sql`, before deploying the code. The full order is in `HOSTED_SETUP_NOTES.md`.
 - [ ] Apply `kws_retention_cover.sql` before `/api/sync` is ever served: cover lost before it is applied cannot be known (on install it notes everyone's current cover).
@@ -208,6 +189,8 @@ Settings and accounts (Ben):
   - Cloudflare: request logging, Logpush and other exports are off in the live dashboard, and Cloudflare's retention terms for request data match the notice
   - for Cloudflare, Stripe, and the database and sign-in provider: where data goes outside the UK, and which safeguard applies to each (UK adequacy, including the UK Extension to the Data Privacy Framework, or the UK Addendum)
   - account retention: the retention job is live and scheduled. Payment records: a plan to remove them after six years.
+
+- [ ] Before charging, reconcile Stripe test-clock renewal dates with the paid window across leap days, UK clock changes and short months. A calendar year can differ from 365 days.
 
 Live-charging holds (Astra, PRs 78 and 79). Ticks show what is built. Hosted proof is still required before live charging.
 
@@ -220,7 +203,7 @@ Live-charging holds (Astra, PRs 78 and 79). Ticks show what is built. Hosted pro
 - [x] After the correction window closes, purchase confirmations and renewal notices give fixed cancellation deadlines and omit the later-arrival extension (PR 109).
 - [ ] Rehearse December 2026 and January 2027 contracts on hosted Stripe test clocks with approved test inboxes. Verify checkout, purchase confirmation, both reminders on the schedule above, the post-renewal notice, a failed collection, one-step cancellation, End now and refund. Confirm delivery of each acknowledgement and check delivery failure and retry against the [notices runbook](../notices/NOTICES.md).
 - [ ] Sender setup: the Resend domain, signed delivery webhook and sender address (Team 12), so delivery (not acceptance) opens access and starts the cancellation clock.
-- [ ] Monthly plans only: the billing anchor (`lib/pricing.ts`) must give Stripe's next charge date (a 31 January start bills 31 March, not 28 March) before standard monthly memberships are offered. Founding-only sales are unaffected.
+- [ ] Verify with a Stripe test clock that monthly reminders retain the original billing day after February (31 January, 28 February, 31 March).
 
 Household sharing holds (Astra, PR 76 round 7: merged with sharing switched off at launch):
 
@@ -233,7 +216,7 @@ Household sharing holds (Astra, PR 76 round 7: merged with sharing switched off 
   3. A stale "You" selection can stick to the wrong adult.
   4. Legacy cover can be worked out from a stale `kws_settings` mirror.
 - [ ] Go-live: run the hosted deletion rehearsal (erase mode, including `auth.users` deletes from SQL) and apply the cover migration (`kws_retention_cover.sql`, then `kws_retention_followup.sql`) before serving `/api/sync`.
-- Safe follow-ups: archived-price proofs for bound checkouts, founding future-window wording, date-dependent test fixtures.
+- Safe follow-ups: archived-price proofs for bound checkouts, date-dependent test fixtures.
 
 Live keys, DNS, publishing, real emails and spending stay with Ben.
 - [ ] Apply `kws_start_now.sql` and verify that a hosted test checkout leaves a `kws_start_requests` row for the buyer's tick to start straight away (CCR 2013 reg 36). Checkout requires `kws_note_start_now` to confirm the write.

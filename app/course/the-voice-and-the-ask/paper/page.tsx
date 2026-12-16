@@ -9,7 +9,7 @@ import styles from "../../../../components/course/PaperSession.module.css";
 export const metadata: Metadata = {
   title: "The voice and the ask: paper version",
   description:
-    "The whole free family session on paper: every case in all three age routes, answers for the adult, and a blank callback card to fill in by hand.",
+    "The whole family session on paper: every case in all three age routes, answers for the adult, and a blank callback card to fill in by hand.",
 };
 
 export default function PaperSessionPage() {
