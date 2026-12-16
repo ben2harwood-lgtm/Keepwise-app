@@ -13,7 +13,7 @@ type Control = typeof cancel | typeof resume;
 export type MembershipState = { message: string } & (
   | { kind: "unpaid"; source: "none"; control: null }
   | { kind: "waiting"; source: "automatic" | "manual" | "covered"; control: Control | null }
-  | { kind: "active"; source: "automatic"; control: typeof cancel; amount: string; date: string }
+  | { kind: "active"; source: "automatic"; control: typeof cancel; amount: string | null; date: string }
   | { kind: "active" | "expired"; source: "manual"; control: null; canRenew: boolean }
   | { kind: "active" | "expired"; source: "covered"; control: null }
   | { kind: "cancelling"; source: "automatic"; control: typeof resume }
@@ -123,10 +123,15 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   const date = ukDay(periodEnd);
   if (sub.cancelAtPeriodEnd) return { kind: "cancelling", source: "automatic", control: resume,
     message: `Your membership will not renew. It ends on ${date}.` };
-  const { interval, pence } = plans[sub.plan];
-  const amount = gbpPence(pence);
+  // Same-price renewal follows the paid offer. A missing or conflicting invoice
+  // cannot establish the amount, but must never remove the cancellation control.
+  const first = sub.payments.find(p => !p.renewal);
+  const amount = first && Number.isSafeInteger(first.amountPence) && first.amountPence > 0 &&
+    sub.payments.every(p => p.amountPence === first.amountPence && (!p.plan || p.plan === sub.plan))
+    ? gbpPence(first.amountPence) : null;
+  const price = amount ? ` at ${amount} a ${plans[sub.plan].interval}` : "";
   return { kind: "active", source: "automatic", control: cancel, amount, date: periodEnd,
-    message: `It renews on ${date} at ${amount} a ${interval} unless you cancel.` };
+    message: `It renews on ${date}${price} unless you cancel.` };
 }
 
 /** Keep the hosted rehearsal's existing renewal selectors stable. */
@@ -145,7 +150,7 @@ export function receiptMembership(adult: AccessUser, purchase: AccountPurchase, 
   // A refunded manual renewal removes that extension only. The session still owns the base purchase's end.
   const base = purchase.tier === "system" ? purchase : undefined;
   const state = sub === undefined || (sub && !mine) ? null : membershipState(adult, mine, { purchase: base, own: true });
-  const renews = state?.kind === "active" && state.source === "automatic" && !!first &&
+  const renews = state?.kind === "active" && state.source === "automatic" && !!state.amount && !!first &&
     Date.parse(first.periodEnd) === Date.parse(state.date);
   return {
     state,
