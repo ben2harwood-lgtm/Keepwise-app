@@ -38,8 +38,7 @@ We email you about 30 days and again about 7 days before each yearly renewal, wi
 Both emails come from KeepWise. The job uses UK calendar days and `DEFAULT_WINDOWS` in `lib/notices/schedule.ts`.
 See the [December and January payment examples](../launch/SUBSCRIPTIONS.md#renewal-reminder-emails) for first renewal and reminder dates.
 
-Members whose renewal is cancelled, ended, past due or incomplete get no reminders. Founding members are
-`trialing` until their first renewal (trial end), so `trialing` counts as renewing.
+Members whose renewal is cancelled, ended, past due or incomplete get no reminders. Both annual plans follow the yearly schedule. Monthly Family uses the monthly schedule. The job reads the renewal amount from the stored plan and the last payment from the verified invoice.
 
 ## How a run works
 

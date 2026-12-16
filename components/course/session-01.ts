@@ -59,7 +59,7 @@ export const ROUTES: readonly Route[] = [
     id: "together",
     name: "Together",
     ages: "Ages 8 to 11",
-    how: "Sit side by side. The adult reads aloud. About 15 minutes.",
+    how: "Adult reads aloud · 15 min",
     steps: [
       {
         kind: "choice",
@@ -77,11 +77,21 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
-        title: "Who will you call?",
+        title: "How will you reach Grandma?",
         lead: "Pick a number on this pretend phone.",
         contacts: [
-          { label: "Grandma (already saved)", outcome: "next", feedback: "Yes. That's the number we already had." },
-          { label: "Grandma (from the message)", outcome: "retry", feedback: "That's the number from the message. Calling it would reach whoever sent it. Try the one we already had." },
+          {
+            label: "Grandma (already saved)",
+            playerLabel: "Call Grandma (saved before today)",
+            outcome: "next",
+            feedback: "Grandma answers on the number you saved before today. What will you ask her?",
+          },
+          {
+            label: "Grandma (from the message)",
+            playerLabel: "Reply to the new number in the message",
+            outcome: "retry",
+            feedback: "Your reply goes to whoever sent the message. You still don’t know if it’s Grandma. Which number did you have before today?",
+          },
           { label: "Granddad", outcome: "stay", feedback: "Granddad might know, but let's call Grandma herself first." },
           { label: "Pizza place", outcome: "stay", feedback: "Not this one! Who do we want to check with?" },
         ],
@@ -106,24 +116,25 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
-        title: "Can you catch the grown-up?",
-        lead: "Grown-up, read this one out and start to say: \"Oh, poor thing, I'll just send it…\"",
+        title: "Swap roles. Help your grown-up decide",
+        lead: "Adult, read this made-up message and pretend to reply, “Oh, poor thing, I’ll just send it…” Let your child tell you what to do or point to a choice. If they hesitate, say “We can stop here. You don’t have to say why.”",
         message: {
           from: "Unknown number",
           text: "Mum, it's me, phone broke, this is my new number. Can you send £20 for the bus? Don't ring, I'm on the bus.",
         },
         options: [
-          { label: "Stop! It has an ask and a secret", outcome: "next", feedback: "Well caught. You can check even if someone gets cross. Now, who should the grown-up call, and on which number?" },
-          { label: "Let them send it", outcome: "retry", feedback: `${RETRY} Look for the ask and the secret.` },
+          ok("Wait, let’s check first", "They want £20 and say “Don’t ring”. Adult, ask “Which number would you use?” Listen first. Then act out calling your child on their saved number. Leave the new number alone."),
+          { label: "Let them send it", outcome: "retry", feedback: `${RETRY} What do they want you to send? What do they ask you not to do?` },
         ],
       },
       {
         kind: "choice",
-        title: "One more",
+        title: "A message from Auntie Jo",
+        lead: "Child, read this made-up message or ask your adult to read it. Choose first, then ask “What would you do?” Adult, explain what helped you decide.",
         message: { from: "Auntie Jo", text: "Happy birthday! Hope you enjoy your cake. Love, Auntie Jo." },
         options: [
-          { label: "It's fine, say thank you", outcome: "next", feedback: "Yes. No rush, no secret, nothing to give. You can just enjoy it." },
-          { label: "It's a trick", outcome: "stay", feedback: "Being careful is good. This one asks for nothing, so it's OK to enjoy it." },
+          ok("It's fine, say thank you", "No rush, no secret, nothing to give. You can say thanks or just enjoy the birthday wish together."),
+          hmm("It's a trick", "It’s OK to take a moment. Read it together. What, if anything, does Jo want you to send?"),
         ],
       },
       ...WEEK_LATER,
@@ -134,7 +145,7 @@ export const ROUTES: readonly Route[] = [
     id: "alongside",
     name: "Alongside",
     ages: "Ages 12 to 14",
-    how: "The young person leads, with an adult alongside. About 20 minutes.",
+    how: "Young person leads · 20 min",
     steps: [
       {
         kind: "choice",
@@ -225,7 +236,7 @@ export const ROUTES: readonly Route[] = [
     id: "hard-cases",
     name: "Hard cases",
     ages: "Ages 15 to 18",
-    how: "The young person leads and guides the adult. About 20 minutes.",
+    how: "Teen guides the adult · 20 min",
     steps: [
       {
         kind: "choice",

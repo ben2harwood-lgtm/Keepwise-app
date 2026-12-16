@@ -22,11 +22,11 @@ describe.each([
   },
 ])("$cohort cancellation dates", (c) => {
   const confirmation = (deliveredAt: Date) => purchaseConfirmation({
-    origin, plan: "founding", paidAt: at(c.purchase), pence: 7900, renewsAt: at(c.renewal),
+    origin, plan: "family-year", paidAt: at(c.purchase), pence: 9900, renewsAt: at(c.renewal),
     renewalPence: 9900, startRequest: null, deliveredAt,
   });
   const renewal = (deliveredAt: Date) => coolingOffNotice({
-    origin, plan: "founding", contractMade: at(c.purchase), renewedAt: at(c.renewal),
+    origin, plan: "family-year", contractMade: at(c.purchase), renewedAt: at(c.renewal),
     paidAt: at(c.renewal), pence: 9900, periodEnd: at(c.next), deliveredAt,
   });
 
@@ -80,9 +80,9 @@ describe.each([
 });
 
 it("confirms the extension with the legal dispatch date and the later payment or delivery promise", () => {
-  const email = purchaseConfirmation({ origin, plan: "founding", contractMade: at("2027-01-05"), paidAt: at("2027-01-11"),
+  const email = purchaseConfirmation({ origin, plan: "family-year", contractMade: at("2027-01-05"), paidAt: at("2027-01-11"),
     dispatchedAt: at("2027-01-25"), deliveredAt: at("2027-01-26"), infoDutyMet: false,
-    renewsAt: at("2028-01-11"), pence: 7900, renewalPence: 9900, startRequest: null });
+    renewsAt: at("2028-01-11"), pence: 9900, renewalPence: 9900, startRequest: null });
   for (const body of [email.text, email.html]) {
     expect(body).toContain("legal cancellation period has been extended");
     expect(body).toContain("under the law is 7 February 2027");
@@ -92,7 +92,7 @@ it("confirms the extension with the legal dispatch date and the later payment or
 });
 
 it("states both deadlines when collection follows liability and the notice was on time", () => {
-  const email = coolingOffNotice({ origin, plan: "founding", contractMade: at("2027-01-05"), renewedAt: at("2028-01-05"),
+  const email = coolingOffNotice({ origin, plan: "family-year", contractMade: at("2027-01-05"), renewedAt: at("2028-01-05"),
     paidAt: at("2028-01-25"), dispatchedAt: at("2028-01-05"), deliveredAt: at("2028-01-06"), pence: 9900, periodEnd: at("2029-01-05") });
   expect(email.text).toContain("19 January 2028");
   expect(email.text).toContain("8 February 2028");
@@ -100,9 +100,9 @@ it("states both deadlines when collection follows liability and the notice was o
 });
 
 it("retains the December cohort and dates the order even if the first charge was in January", () => {
-  const email = purchaseConfirmation({ origin, plan: "founding", contractMade: at("2026-12-31"), paidAt: at("2027-01-01"),
+  const email = purchaseConfirmation({ origin, plan: "family-year", contractMade: at("2026-12-31"), paidAt: at("2027-01-01"),
     dispatchedAt: at("2027-01-01"), deliveredAt: at("2027-01-01"), infoDutyMet: true,
-    renewsAt: at("2028-01-01"), pence: 7900, renewalPence: 9900,
+    renewsAt: at("2028-01-01"), pence: 9900, renewalPence: 9900,
     startRequest: { wording: "2026-12-11.2", at: at("2026-12-31") } });
   expect(email.text).toContain("Ordered on: 31 December 2026");
   expect(email.text).toContain("under the law is 14 January 2027");
@@ -112,7 +112,7 @@ it("retains the December cohort and dates the order even if the first charge was
 });
 
 it("the last eligible dispatch remains true on next-day delivery", () => {
-  const facts = { origin, plan: "founding" as const, contractMade: at("2027-01-05"), renewedAt: at("2028-01-05"),
+  const facts = { origin, plan: "family-year" as const, contractMade: at("2027-01-05"), renewedAt: at("2028-01-05"),
     paidAt: at("2028-01-05"), dispatchedAt: at("2029-01-05"), pence: 9900, periodEnd: at("2029-01-05") };
   for (const deliveredAt of [at("2029-01-05"), at("2029-01-06")]) {
     const email = coolingOffNotice({ ...facts, deliveredAt });

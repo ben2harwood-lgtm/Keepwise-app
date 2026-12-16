@@ -34,7 +34,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
   const area = guideArea(guide);
   return (
     <>
-      <SiteHeader descriptor={guide.kind} />
+      <SiteHeader descriptor={guide.kind === "Family guide" ? "Free family guide" : guide.kind} />
       <main className={styles.page}>
         <section className={`kw-backdrop ${styles.hero}`}>
           <div className="narrow">

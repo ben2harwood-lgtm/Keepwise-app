@@ -68,7 +68,7 @@ async function jsBytes(browser, url, cookie) {
 }
 
 /** In-page: sideways scroll and clipped text. Runs in the browser. */
-function layoutProblems() {
+export function layoutProblems() {
   const problems = [];
   const doc = document.documentElement;
   if (doc.scrollWidth > window.innerWidth + 1) problems.push(`page scrolls sideways (${doc.scrollWidth}px content in a ${window.innerWidth}px view)`);
@@ -91,6 +91,14 @@ function layoutProblems() {
     if (problems.length > 12) break;
   }
   return problems;
+}
+
+export async function axeViolations(page, axeSource) {
+  await page.addScriptTag({ content: axeSource });
+  const run = await page.evaluate(() =>
+    // eslint-disable-next-line no-undef
+    axe.run(document, { resultTypes: ["violations"], runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] } }));
+  return run.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length, target: v.nodes[0]?.target?.join(" ") }));
 }
 
 async function viewChecks(browser, base, route, outDir, axeSource, cookie) {
@@ -116,14 +124,7 @@ async function viewChecks(browser, base, route, outDir, axeSource, cookie) {
     await page.screenshot({ path: join(outDir, shot), fullPage: true });
     const layout = await page.evaluate(layoutProblems);
     const noindex = await page.evaluate(() => /noindex/i.test(document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? ""));
-    let axe = null;
-    if (view.axe) {
-      await page.addScriptTag({ content: axeSource });
-      const run = await page.evaluate(() =>
-        // eslint-disable-next-line no-undef
-        axe.run(document, { resultTypes: ["violations"], runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] } }));
-      axe = run.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length, target: v.nodes[0]?.target?.join(" ") }));
-    }
+    const axe = view.axe ? await axeViolations(page, axeSource) : null;
     results.push({ view: view.id, status, landed, screenshot: shot, layout, axe, consoleErrors, noindex });
     await ctx.close();
   }

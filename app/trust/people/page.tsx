@@ -42,10 +42,10 @@ export default function PeoplePage() {
         <h2 id="advisers-title" className={styles.h2}>Advisers</h2>
         <div className={styles.prose}>
           <p>
-            KeepWise has no outside advisers yet. We will list an adviser here only with their written permission,
+            We will list an adviser here only with their written permission,
             saying what they looked at and when. Being listed never means they endorse KeepWise.
           </p>
-          <p><Link href="/trust">How we check our advice</Link>.</p>
+          <p><Link href="/trust#q-who">Who writes and checks our advice</Link>.</p>
         </div>
       </section>
     </TrustShell>

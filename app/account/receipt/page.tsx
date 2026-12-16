@@ -8,7 +8,7 @@ import { accountPurchases } from "../../../lib/billing/account";
 import { getAdultSession } from "../../../lib/auth/session";
 import { getDb } from "../../../lib/db";
 import { sellerDisclosure } from "../../../lib/legal";
-import { gbp } from "../../../lib/pricing";
+import { gbpPence, plans } from "../../../lib/pricing";
 import { receiptMembership } from "../../../lib/billing/membership-state";
 import { memberSubscription, ukDay } from "../../../lib/billing/membership-account";
 
@@ -26,7 +26,7 @@ export default async function ReceiptPage(props: { searchParams: Promise<{ purch
   return <><SiteHeader /><main data-membership-state={receipt.state?.kind}><section className="section"><div className="container narrow" style={{ overflowWrap: "anywhere" }}>
     <h1 className="page-title">Purchase receipt</h1><p>Seller: {sellerDisclosure}</p>
     <p>Account: {session.user.email}</p><p>Reference: {purchase.id}</p>
-    <p>{purchase.tier === "gift" ? "Gift membership" : purchase.tier === "system" ? "Household membership" : "Membership renewal"} · {gbp(purchase.amount_pence / 100)} {purchase.currency}</p>
+    <p>{purchase.tier === "gift" ? "Gift membership" : receipt.plan ? plans[receipt.plan].name : purchase.tier === "system" ? "Household membership" : "Membership renewal"} · {gbpPence(receipt.amountPence)} {purchase.currency}</p>
     <p>Paid: {ukDay(receipt.paidAt)} · {purchase.tier === "gift" ? "365 days from redemption. No automatic renewal." : receipt.paidThrough ? <>Paid until: {ukDay(receipt.paidThrough)}{receipt.renews ? ", when it renews unless you cancel before then" : ""}</> : "Paid-until date: shown once the payment is confirmed"}</p>
     {purchase.tier !== "gift" && receipt.message && <p>{receipt.message}</p>}
     {receipt.refund && <p>{receipt.refund}</p>}

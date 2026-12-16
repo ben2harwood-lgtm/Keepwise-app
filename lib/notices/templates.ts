@@ -6,7 +6,7 @@
  * how to cancel) come first and stand out; no household content, ever (the household plan stays on
  * the family's own device); no tracking pixels or tracked links.
  */
-import { gbpPence } from "../pricing";
+import { gbpPence, plans, type Plan } from "../pricing";
 import { legal, sellerDisclosure, syncLive } from "../legal";
 import { cancelDeadlines, underDmcc, startOfUkDay, DMCC_SUBSCRIPTIONS_START } from "../billing/subscription";
 import { ukDate } from "../billing/uk-days.mjs";
@@ -14,7 +14,7 @@ import { START_NOW_VERSIONS } from "../checkout";
 import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./schedule";
 import { offer } from "../offer";
 
-export type Plan = "founding" | "standard-year" | "standard-month";
+export type { Plan } from "../pricing";
 export interface Rendered { subject: string; text: string; html: string }
 
 /** A day in words on the UK calendar, e.g. "18 January 2028". */
@@ -64,14 +64,14 @@ export interface RenewalFacts {
   origin: string; plan: Plan; renewsAt: Date; pence: number; stage: "early" | "late" | "monthly"; contractMade: Date;
   /** The previous charge (refunded later or not), so the reminder can state it and any change (DMCC Act 2024 Sch 23 paras 32-33). */
   lastPaid?: { pence: number; at: Date; refunded?: boolean } | null;
-  /** The billing anchor (the first renewal date), so the following renewal keeps its day after a short month. */
+  /** The billing anchor (the original payment for monthly plans), so the following renewal keeps its day after a short month. */
   anchor?: Date | null;
 }
 
 /**
  * The renewal after the one a reminder announces (Sch 23 para 38). Stripe keeps the billing anchor: the
  * anchor's day of the month at its time, or the month's last day when that day doesn't exist, and back to
- * the anchor's day afterwards (31 Jan, 28 Feb, 31 Mar). anchor: the subscription's first renewal date.
+ * the anchor's day afterwards (31 Jan, 28 Feb, 31 Mar). Monthly plans use the original payment day.
  */
 export function followingRenewal(renewsAt: Date, monthly: boolean, anchor: Date = renewsAt): Date {
   const y = renewsAt.getUTCFullYear() + (monthly ? 0 : 1);
@@ -93,11 +93,11 @@ function lastPaymentLine(last: { pence: number; at: Date; refunded?: boolean }, 
 /** A renewal reminder (DMCC Act 2024 s259): the date, the price, how often, and how to cancel in one step. */
 export function renewalReminder(f: RenewalFacts): Rendered {
   const day = ukDay(f.renewsAt); const price = gbpPence(f.pence);
-  const monthly = f.plan === "standard-month";
+  const monthly = plans[f.plan].interval === "month";
   const every = monthly ? "month" : "year";
   const subject = f.stage === "late" ? `Reminder: your KeepWise membership renews on ${day}` : `Your KeepWise membership renews on ${day}`;
   return render(subject, `Your membership renews on ${day}`, [
-    { p: `Your KeepWise household membership renews on ${day}. On that day we will take ${price} from the card you pay with, for another ${every}. It carries on renewing every ${every} at ${price} until you cancel: the renewal after this one is on ${ukDay(followingRenewal(f.renewsAt, monthly, f.anchor ?? f.renewsAt))}.`, strong: true },
+    { p: `Your ${plans[f.plan].name} membership renews on ${day}. On that day we will take ${price} from the card you pay with, for another ${every}. It carries on renewing every ${every} at ${price} until you cancel: the renewal after this one is on ${ukDay(followingRenewal(f.renewsAt, monthly, f.anchor ?? f.renewsAt))}.`, strong: true },
     ...(f.lastPaid ? [{ p: lastPaymentLine(f.lastPaid, f.pence) }] : []),
     { p: "If you want it to carry on, you don't need to do anything." },
     { p: `If you don't want it to renew, cancel from your account page before ${day}. Cancelling takes one step. Your membership stays open until ${day} and nothing more is charged.` },
@@ -153,8 +153,8 @@ export function coolingOffNotice(f: CoolingOffFacts): Rendered {
   const pending = "Our refund promise runs for 14 days after we take payment, or longer if the last day falls on a weekend or UK bank holiday. Your account will show the exact date.";
   const body: Block[] = [
     { p: f.paidAt
-      ? `Your KeepWise household membership renewed on ${renewed} and ${price} was paid on ${ukDay(f.paidAt)}. It continues until ${ukDay(f.periodEnd)}.`
-      : `Your KeepWise household membership renewed on ${renewed}, for ${price}. We are still collecting that payment from your card. It continues until ${ukDay(f.periodEnd)}.` },
+      ? `Your ${plans[f.plan].name} membership renewed on ${renewed} and ${price} was paid on ${ukDay(f.paidAt)}. It continues until ${ukDay(f.periodEnd)}.`
+      : `Your ${plans[f.plan].name} membership renewed on ${renewed}, for ${price}. We are still collecting that payment from your card. It continues until ${ukDay(f.periodEnd)}.` },
   ];
   if (extended) body.push({ p: `We should have sent you this notice on ${renewed}. Your legal cancellation period has been extended.` });
   if (statutory) {
@@ -223,7 +223,7 @@ export const START_NOW_WORDINGS: Readonly<Record<string, string>> = {
 };
 
 /** What the membership is, as terms s2 sells it. A test checks it matches the terms. */
-export const MEMBERSHIP_INCLUDES = "One membership for your household, for 12 months. It opens the member library: a first-phone plan made from your answers, with set-up steps for iPhone and Android that link to Apple's and Google's own instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a household planner; guides to common risks; and dated updates on what has changed. Anything we add during your 12 months is included.";
+export const MEMBERSHIP_INCLUDES = "One membership for your household. It opens the member library: a first-phone plan made from your answers, with set-up steps for iPhone and Android that link to Apple's and Google's own instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a household planner; guides to common risks; and dated updates on what has changed. Updates to your plan are included while you are a member.";
 
 /**
  * The purchase confirmation (Consumer Contracts Regulations 2013 reg 16), sent straight after the first
@@ -240,15 +240,12 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
   const legalDeadline = `${extended ? "Your legal cancellation period has been extended. " : ""}The last day to cancel under the law ${lawExpired ? "was" : "is"} ${lawDay} (UK time).`;
   const late = ukDate(f.deliveredAt) > ukDate(f.paidAt);
   const renews = ukDay(f.renewsAt); const renewal = gbpPence(f.renewalPence);
-  const monthly = f.plan === "standard-month"; const every = monthly ? "month" : "year";
+  const monthly = plans[f.plan].interval === "month"; const every = monthly ? "month" : "year";
   const first = monthly ? "your first month" : "your first year";
   const perMonth = (pence: number) => monthly ? "" : ` (about ${gbpPence(Math.round(pence / 12))} a month)`;
   const wording = f.startRequest ? START_NOW_WORDINGS[f.startRequest.wording] : undefined;
   // The loss-of-rights acknowledgement only ever applies to a contract made before 1 Jan 2027.
   const acknowledged = !!wording && /does not apply/.test(wording) && !underDmcc(contract);
-  const includes = monthly
-    ? MEMBERSHIP_INCLUDES.replace("for 12 months", "for each month you pay for").replace("during your 12 months", "while you are a member")
-    : MEMBERSHIP_INCLUDES;
   const reminders = monthly
     ? MONTHLY_REMINDERS
     : `We email you ${YEARLY_REMINDER_TIMING} each renewal, with the date, the price and how to cancel.`;
@@ -262,8 +259,8 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
     : "";
   const body: Block[] = [
     { p: f.refunded
-      ? `You paid ${price}${perMonth(f.pence)} on ${paid} for ${first} of the KeepWise household membership.`
-      : `Thank you. You paid ${price}${perMonth(f.pence)} on ${paid} for ${first} of the KeepWise household membership. It started straight away, when your payment went through.`, strong: true },
+      ? `You paid ${price}${perMonth(f.pence)} on ${paid} for ${first} of ${plans[f.plan].name}.`
+      : `Thank you. You paid ${price}${perMonth(f.pence)} on ${paid} for ${first} of ${plans[f.plan].name}. It started straight away, when your payment went through.`, strong: true },
   ];
   if (f.refunded) {
     // The buyer's record: the outcome first, then the contract as it stood when they paid, in the past tense.
@@ -272,7 +269,7 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
       // while that goes through is refunded too), and the library closes with it.
       { p: "We have since refunded this payment in full, and your membership ended when we did: it no longer opens the library and it will not renew. If a renewal payment was taken while the refund was going through, we refund that too.", strong: true },
       { p: "The contract as it stood when you paid, for your records:", strong: true },
-      { p: `What you bought: ${includes}` },
+      { p: `What you bought: ${MEMBERSHIP_INCLUDES}` },
       storage,
       notThis,
       { p: `Renewal: it was to renew automatically on ${renews} at ${renewal}${perMonth(f.renewalPence)}, and then every ${every} at that price, unless cancelled. ${reminders.replace("We email you", "We were to email you")} If we changed the renewal price, we were to tell you before the next renewal, in time to cancel.` },
@@ -292,7 +289,7 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
       : null;
   if (standing) body.push({ p: `${standing} The rest of this email is your contract as it was when you paid.`, strong: true });
   body.push(
-    { p: `What you have bought: ${includes}` },
+    { p: `What you have bought: ${MEMBERSHIP_INCLUDES}` },
     storage,
     notThis,
     { p: `Renewal: your membership renews automatically on ${renews} at ${renewal}${perMonth(f.renewalPence)}, and then every ${every} at that price, unless you cancel. ${reminders} If we ever change the renewal price, we tell you before your next renewal, in time to cancel.` },
