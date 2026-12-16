@@ -1,6 +1,9 @@
 import React, { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import CourseSessionPage from "../../app/course/[session]/page";
+import { mixedReview } from "../../components/course/mixed-review";
+import { SESSION_ROUTES } from "../../components/course/sessions";
 import { CoursePath } from "../../components/course/CoursePath";
 import { SessionPlayer, stepSpeech } from "../../components/course/SessionPlayer";
 import { summaries } from "../../components/course/SessionData";
@@ -552,4 +555,52 @@ it("offers the same case to read together, listen to or take on paper before pla
   expect(intro).toContain("ask someone to read");
   expect(intro).toContain('href="/paper"');
   expect(intro).not.toContain("Read aloud</button>");
+});
+
+describe("optional mixed review in the course player", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it.each([3, 6, 9])("plays five cases after session %i on every route, with no writes", async (number) => {
+    vi.stubEnv("COURSE_MIXED_REVIEW", "1");
+    const session = COURSE_SESSIONS[number - 1].id;
+    const tree = await CourseSessionPage({ params: Promise.resolve({ session }) });
+    const props = elements(tree).find((el) => el.type === SessionPlayer)!.props;
+    const { routes } = SESSION_ROUTES[session];
+    const review = mixedReview(number)!;
+    for (const route of routes) {
+      const page = mount(() => SessionPlayer(props));
+      vi.stubGlobal("document", { getElementById: () => ({ textContent: JSON.stringify(routes) }) });
+      page.click(route.name);
+      for (let i = 1; i < route.steps.length; i++) {
+        expect(page.html()).not.toContain(review.title);
+        page.click("Skip this step");
+      }
+      expect(page.html()).toContain(`Mark session ${number} finished`);
+      page.click(review.title);
+      for (const step of review.cases) {
+        const before = page.html();
+        expect(before).toContain(step.title);
+        expect(before).toContain('aria-label="What do you do?"');
+        expect(before).toContain("/paper#mixed-review");
+        expect(before).not.toMatch(/<input|<form|aria-pressed="true"|>Continue<|Mark session/);
+        expect(before).not.toContain("%");
+        const retry = step.options.filter((option) => option.outcome !== "next");
+        const correct = step.options.find((option) => option.outcome === "next")!;
+        for (const option of [...retry, correct]) {
+          expect(before).not.toContain(option.feedback);
+          page.click(option.label);
+          expect(page.html()).toContain(option.feedback);
+          if (option !== correct) expect(page.html()).not.toContain(">Continue<");
+        }
+        page.click("Continue");
+      }
+      expect(page.html()).toContain(`Mark session ${number} finished`);
+      page.click(review.title);
+      page.click("Skip this step");
+      page.click("Stop");
+      expect(page.html()).toContain("Before you start");
+      expect(page.storage.setItem).not.toHaveBeenCalled();
+      expect(page.storage.removeItem).not.toHaveBeenCalled();
+    }
+  });
 });
