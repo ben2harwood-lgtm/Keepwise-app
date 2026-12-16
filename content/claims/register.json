@@ -1355,6 +1355,42 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "Any practice choice can contact someone or hand off to a calling or messaging app."
+    },
+    {
+      "id": "CLM-076",
+      "wording": "Your new year starts today. We deduct the unused days on your Family payment.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "access",
+      "evidence": "Team 2 E4. See docs/launch/SUBSCRIPTIONS.md, tests/membership-actions.test.ts and tests-db/subscriptions.test.ts.",
+      "scope": "Family to Family Plus upgrades in test mode only. Live checkout remains closed.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The upgrade credit, term or reinstatement rule changes."
+    },
+    {
+      "id": "CLM-077",
+      "wording": "A full refund ends Plus. Family returns only if its own refund window is still open, and only until the original paid period ends. It will not renew.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "access",
+      "evidence": "Team 2 E4. See docs/launch/SUBSCRIPTIONS.md, tests/membership-actions.test.ts and tests-db/subscriptions.test.ts.",
+      "scope": "Family to Family Plus upgrades in test mode only. Live checkout remains closed.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The upgrade credit, term or reinstatement rule changes."
+    },
+    {
+      "id": "CLM-078",
+      "wording": "Your KeepWise Family access continues until",
+      "sources": ["lib/notices/templates.ts"],
+      "surfaces": ["Family Plus purchase confirmation email"],
+      "kind": "access",
+      "evidence": "kwn_due_confirmations in supabase/migrations/kws_plus_upgrade.sql reports the restored Family end date. See tests-db/plus-upgrade.sql and tests/notices/notices.test.ts.",
+      "scope": "Refunded Family Plus upgrades with remaining Family access only. The original Family period ends without renewal.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Family restoration, the access end date or the renewal rule changes."
     }
   ]
 }

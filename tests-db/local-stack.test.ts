@@ -608,7 +608,7 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
         return Response.json(route === "/v1/refunds" ? { object: "list", has_more: false, data: [refund] } : refund);
       }
       if (route === "/v1/subscriptions/sub_first") return Response.json({
-        id: "sub_first", object: "subscription", livemode: false, currency: "gbp", latest_invoice: invoice.id,
+        id: "sub_first", object: "subscription", created: now, livemode: false, currency: "gbp", latest_invoice: invoice.id,
         status: init?.method === "DELETE" ? "canceled" : "active",
         items: { object: "list", has_more: false, data: [{ price: { id: "price_newfixture" }, quantity: 1,
           current_period_end: firstRenewal(new Date(now * 1000)).getTime() / 1000 }] } });
