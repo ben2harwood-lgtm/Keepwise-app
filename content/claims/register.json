@@ -1391,6 +1391,18 @@
       "owner": "Team 2",
       "status": "pending-ben",
       "withdrawWhen": "Family restoration, the access end date or the renewal rule changes."
+    },
+    {
+      "id": "CLM-079",
+      "wording": "A full refund ends Family Plus straight away. If your Family payment is still eligible for a refund when we refund Plus and your original Family period is still running, your Family access continues until",
+      "sources": ["lib/notices/templates.ts"],
+      "surfaces": ["Family Plus purchase confirmation email"],
+      "kind": "access",
+      "evidence": "lib/billing/subscription-events.ts checks Family eligibility at refund. The confirmation uses the credited invoice end date in supabase/migrations/kws_plus_upgrade.sql. See tests-db/plus-upgrade.sql and tests/notices/notices.test.ts.",
+      "scope": "Before a full upgrade refund, the confirmation describes both outcomes. Eligible Family access ends on its original date without renewal. Otherwise membership ends immediately.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The refund eligibility, access or renewal rules change."
     }
   ]
 }
