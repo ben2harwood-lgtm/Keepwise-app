@@ -1571,7 +1571,7 @@
       "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
     },
     {
-      "id": "CLM-172",
+      "id": "CLM-187",
       "wording": "The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence.",
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
