@@ -1302,6 +1302,33 @@ describe("prepaid gift memberships", () => {
     expect((await list()).data[0]).toMatchObject({ issued: false, refunded: true, refundable: false });
   });
 
+  it("lets an unconfirmed gift be used after its buyer erases their account", async () => {
+    const { details, digest, issue, redeem } = await giftPayment(30);
+    const other = (await adultFor(await signIn(newEmail())))!;
+    expect((await issue()).error).toBeTruthy();
+    // Erasure clears the buyer from the intent; no confirmation can be saved after that.
+    await stack.sql("update billing_intents set user_id=null,auth_subject=null,provider_context=null,erased_at=now() where id=$1", [details.intent]);
+    const row = (await stack.sql("select refund_until, payment_until from kws_gifts where intent_id=$1", [details.intent])).rows[0];
+    expect(Number.isFinite(new Date(row.refund_until).getTime())).toBe(true);
+    expect(new Date(row.refund_until).getTime()).toBeLessThanOrEqual(Date.now() + 1000);
+    await stack.sql("update kws_gifts set code_hash=$2 where intent_id=$1", [details.intent, digest]);
+    expect((await redeem(other.id)).error).toBeNull();
+  });
+
+  it("records a purchase copy for a gift redeemed before confirmations existed, without changing its dates", async () => {
+    const { details, issue, redeem, save } = await giftPayment(60);
+    expect((await save(new Date(Date.now() - 30 * 86_400_000))).error).toBeNull();
+    expect((await issue()).error).toBeNull();
+    expect((await redeem(details.buyer)).error).toBeNull();
+    await stack.sql("update kws_gifts set confirmed_at=null, confirmation=null where intent_id=$1", [details.intent]);
+    const before = (await stack.sql("select refund_until, redeemed_at from kws_gifts where intent_id=$1", [details.intent])).rows[0];
+    const saved = await save(new Date(), "Legacy gift confirmation");
+    expect(saved.error).toBeNull();
+    expect(saved.data.copy).toBe("Legacy gift confirmation");
+    expect((await stack.sql("select refund_until, redeemed_at from kws_gifts where intent_id=$1", [details.intent])).rows[0]).toEqual(before);
+    expect((await save(new Date(), "Replacement")).data.copy).toBe("Legacy gift confirmation");
+  });
+
   it("accepts cancellation without a confirmation and cannot reopen the gift by saving one", async () => {
     const { details, issue, save } = await giftPayment(30);
     expect((await db.rpc("kws_refund_gift", details)).error).toBeNull();

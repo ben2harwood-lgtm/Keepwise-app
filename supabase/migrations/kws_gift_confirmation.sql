@@ -9,8 +9,11 @@ alter table kws_gifts
 
 -- An unconfirmed gift stays refundable and cannot be used. The original capture
 -- deadline is a floor, never evidence of delivery. Preserve spent and cancelled rows.
-update kws_gifts set payment_until = refund_until,
+-- A gift whose buyer has already erased their account (no user on the intent) can never
+-- receive a confirmation, so it keeps its original deadline instead of waiting forever.
+update kws_gifts g set payment_until = refund_until,
   refund_until = case when redeemed_at is null and refund_requested_at is null
+    and exists (select 1 from billing_intents i where i.id = g.intent_id and i.user_id is not null)
     then 'infinity'::timestamptz else refund_until end;
 alter table kws_gifts alter column payment_until set not null;
 
@@ -23,6 +26,21 @@ begin
 end $$;
 revoke all on function kws_hold_gift() from public, anon, authenticated;
 create trigger kws_hold_gift before insert on kws_gifts for each row execute function kws_hold_gift();
+
+-- If the buyer later erases their account, an unconfirmed gift can no longer be confirmed.
+-- Return it to its original deadline (never earlier than now) so the recipient can still use it.
+create function kws_release_orphaned_gift() returns trigger
+language plpgsql set search_path = public, pg_temp as $$
+begin
+  update kws_gifts set refund_until = greatest(payment_until, clock_timestamp())
+    where intent_id = new.id and confirmed_at is null and redeemed_at is null
+      and refund_requested_at is null and refund_until = 'infinity';
+  return new;
+end $$;
+revoke all on function kws_release_orphaned_gift() from public, anon, authenticated;
+create trigger kws_release_orphaned_gift after update of user_id on billing_intents
+  for each row when (old.user_id is not null and new.user_id is null and new.tier = 'gift')
+  execute function kws_release_orphaned_gift();
 
 -- Expose no speculative release date while the copy is missing.
 create or replace function kws_gifts_for(buyer uuid, mode text)
@@ -58,6 +76,12 @@ begin
            and release_at < ((saved_day + 15)::timestamp at time zone 'Europe/London'))
        or nullif(trim(receipt), '') is null then raise exception 'gift_unavailable'; end if;
     update kws_gifts set confirmed_at = saved_at, refund_until = greatest(saved_at, release_at), confirmation = receipt
+      where intent_id = intent returning * into g;
+  elsif g.confirmed_at is null and g.redeemed_at is not null and saved_at is not null
+        and saved_at >= i.paid_at and saved_at <= clock_timestamp() and nullif(trim(receipt), '') is not null then
+    -- A gift redeemed before this migration has no saved copy. Record the purchase copy only;
+    -- redemption and every deadline stay exactly as they were.
+    update kws_gifts set confirmed_at = saved_at, confirmation = receipt
       where intent_id = intent returning * into g;
   end if;
   return jsonb_build_object('copy', g.confirmation, 'cancelled_at', g.refund_requested_at, 'refunded', i.refunded);
