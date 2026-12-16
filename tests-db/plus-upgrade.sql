@@ -15,7 +15,7 @@ begin
     insert into users(email, auth_subject) values (subject::text || '@example.test', subject) returning id into adult;
     i := kws_create_intent(subject, 'family-year', 'price_family', 9900, repeat('a',64));
     perform kw005_bind_session(i.id, 'cs_test_' || family);
-    s := kws_bind_subscription(i.id, 'sub_' || substr(family, 4), i.plan, starts, stops, starts);
+    s := kws_bind_subscription(i.id, 'sub_' || substr(family, 4), i.plan, starts, stops, starts, starts, 'active');
     paid := jsonb_build_object('version',1,'id','evt_' || family,'kind','invoice_paid','subscription',s.provider_subscription,
       'invoice',family,'paymentId','pi_' || family,'amountPence',9900,'currency','GBP','renewal',false,
       'paidAt',starts,'occurredAt',starts,'periodEnd',stops);
@@ -51,6 +51,20 @@ begin
     select access_ends into ends from kws_access_window(adult);
     if ends is distinct from changed + interval '1 year' or s.entitlement_tier <> 'plus' or s.checkout_plan <> 'family-year'
       or (select count(*) from billing_payments where subscription_id = s.id) <> 2 then raise exception 'wrong Plus term'; end if;
+
+    -- Redelivering the Family checkout must return the existing Plus row unchanged.
+    if kws_bind_subscription(i.id, s.provider_subscription, i.plan, starts, stops, starts, starts, 'active') is distinct from s then
+      raise exception 'checkout replay returned wrong subscription';
+    end if;
+    if (select b from billing_subscriptions b where b.id = s.id) is distinct from s then
+      raise exception 'checkout replay changed Plus subscription';
+    end if;
+    begin
+      perform kws_bind_subscription(i.id, s.provider_subscription, 'plus-year', starts, stops, starts, starts, 'active');
+      raise exception 'accepted current plan as checkout plan';
+    exception when raise_exception then
+      if sqlerrm <> 'subscription_conflict' then raise; end if;
+    end;
 
     if not exists(select 1 from kwn_due_confirmations(changed) where invoice_id = plus and plan = 'plus-year' and amount_pence = 11000)
       or not exists(select 1 from kwn_purchase_copy(adult, family) where plan = 'family-year')

@@ -18,6 +18,30 @@ alter table billing_subscriptions
   drop constraint billing_subscriptions_intent_id_plan_fkey,
   add foreign key (intent_id, checkout_plan) references billing_intents(id, plan);
 
+-- The original checkout remains bound to the same intent and provider subscription after an upgrade.
+create or replace function kws_bind_subscription(intent uuid, provider_subscription text, plan text,
+  access_starts timestamptz, period_end timestamptz, observed_at timestamptz) returns billing_subscriptions
+language plpgsql set search_path = public, pg_temp as $$
+declare i billing_intents; s billing_subscriptions;
+begin
+  perform 1 from users where id = (select b.user_id from billing_intents b where b.id = intent) for key share;
+  select * into strict i from billing_intents where id = intent for update;
+  if i.tier = 'gift' or i.user_id is null or i.refunded or i.retired_at is not null or i.session_id is null then raise exception 'intent_unbindable'; end if;
+  select * into s from billing_subscriptions where intent_id = i.id or billing_subscriptions.provider_subscription = kws_bind_subscription.provider_subscription;
+  if found then
+    if s.intent_id <> i.id or s.provider_subscription is distinct from kws_bind_subscription.provider_subscription
+      or s.checkout_plan is distinct from kws_bind_subscription.plan then
+      raise exception 'subscription_conflict';
+    end if;
+    return s;
+  end if;
+  insert into billing_subscriptions(user_id, auth_subject, intent_id, provider_subscription, plan, status,
+    access_starts, current_period_end, status_at)
+    values (i.user_id, i.auth_subject, i.id, provider_subscription, plan, 'incomplete', access_starts, period_end, observed_at)
+    returning * into s;
+  return s;
+end $$;
+
 -- Record the quoted amount and the express request together before contacting Stripe to collect.
 -- A request alone never changes access, the plan, or the paid period.
 create function kws_prepare_upgrade(sub uuid, family text, quoted_day date, due integer, plus_price text, wording text)
