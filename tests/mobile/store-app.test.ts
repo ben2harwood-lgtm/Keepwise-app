@@ -1,10 +1,31 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { middleware } from "../../middleware";
 import { isStoreApp, isStoreAppBlockedPath } from "../../lib/store-app";
 
 const APP_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 KeepWiseApp/1 (ios)";
 const SAFARI_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 Version/26.1 Mobile/15E148 Safari/604.1";
+
+it.each([undefined, "1"])("holds both deletion routes for store apps with LAUNCH_ALL=%s", (launchAll) => {
+  vi.stubEnv("LAUNCH_ALL", launchAll);
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  try {
+    for (const [method, path] of [["GET", "/account/delete"], ["POST", "/auth/delete-account"], ["POST", "/auth/%64elete-account/"]]) {
+      for (const ua of [APP_UA, "KeepWiseApp/1 (android)"]) {
+        const request = new NextRequest(`https://keepwise.uk${path}`, { method, headers: { "user-agent": ua } });
+        expect(middleware(request).status, path).toBe(404);
+      }
+      expect(isStoreAppBlockedPath(path), path).toBe(true);
+    }
+    for (const path of ["/account", "/auth/sign-out", "/emergency"]) {
+      expect(isStoreAppBlockedPath(path), path).toBe(false);
+    }
+    const browser = new NextRequest("https://keepwise.uk/auth/delete-account", { method: "POST", headers: { "user-agent": SAFARI_UA } });
+    expect(middleware(browser).status).toBe(200);
+  } finally {
+    vi.unstubAllEnvs();
+  }
+});
 
 describe("store apps never reach the buying routes", () => {
   it("knows the app by its user agent", () => {

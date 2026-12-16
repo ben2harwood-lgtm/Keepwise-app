@@ -1,6 +1,7 @@
 # Releasing the apps
 
-Status (7 Dec 2026): code and unsigned CI builds ready. Store accounts not created yet (Ben).
+**Held after sale.** Ben's store sign-ups, real-device checks and an approved account deletion route are outstanding.
+Do not submit the drafts or use the reviewer notes below while these holds remain.
 
 ## What Ben does (spends money or signs agreements)
 
@@ -38,7 +39,23 @@ follow-up PR once the accounts exist, and needs Ben's OK because it holds signin
 - Privacy labels (iOS) and Data safety (Play): the website collects an email address and purchase history for
   members (Team 2 to confirm). The app itself collects nothing, no tracking, no third-party SDKs.
 - Support URL `https://keepwise.uk/trust` or a contact page; privacy policy `https://keepwise.uk/privacy`.
-- Account deletion: reachable in the app at `/account` (Apple rule 5.1.1(v)).
+- Account deletion is held. The bundled `account-deletion.html` explains the hold and sends nothing.
+  The native guards and store-app middleware block `/account/delete` and `/auth/delete-account`.
+  The website's `/account` mentions support. That does not establish a working deletion channel.
+
+## Real-device handoff (pending)
+
+Record the build revision, device, OS, date, tester and result for each step on both iPhone and Android.
+Keep the checker off. Use no real account data, calls or messages.
+
+1. Cold-start in airplane mode. Confirm the offline note, no paste box and no website tiles.
+   Open **Who to contact**, check the numbers are readable, then return via **KeepWise**.
+   Reading the page offline does not verify calls, texts or external websites.
+2. Open **Account deletion** offline and again after reconnecting. Expect the same local notice,
+   no input or submission, and a working return link. Website links should return on reconnect.
+3. Keep submission blocked until Team 2 and Ben confirm a usable deletion path and the matching
+   listing wording. A separate reviewed change must replace the local notice, reconcile the guards
+   and prove the path on both devices with a test account before anyone claims it works.
 
 ## Notes for Apple's reviewer (paste in App Review Information)
 

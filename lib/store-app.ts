@@ -5,7 +5,11 @@
  * The apps also block these URLs and Stripe natively, and hide buy elements (mobile/www/store-guard.js).
  */
 export const STORE_APP_MARKER = "KeepWiseApp/";
-export const STORE_APP_BLOCKED = ["/pricing", "/gift", "/checkout", "/api/billing"] as const;
+export const STORE_APP_BLOCKED = [
+  "/pricing", "/gift", "/checkout", "/api/billing",
+  // The app has local information only. The site's /auth prefix otherwise admits the deletion POST.
+  "/account/delete", "/auth/delete-account",
+] as const;
 
 export function isStoreApp(userAgent: string | null | undefined): boolean {
   return typeof userAgent === "string" && userAgent.includes(STORE_APP_MARKER);
