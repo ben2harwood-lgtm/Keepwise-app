@@ -431,7 +431,7 @@ function messageScope({ textIssue, links, coverage, signals }: CheckOutcome) {
 
 function messageAction({ textIssue, signals, links }: CheckOutcome) {
   const has = (id: SignalId) => signals.some((signal) => signal.id === id);
-  if (has("image-threat") || has("asks-for-images")) return "Do not reply. Tell an adult you trust.";
+  if (has("image-threat") || has("asks-for-images")) return "Do not reply. Tell someone you trust.";
   if (has("family-new-number")) return "Call them on the number you've always had.";
   if (has("payment-alert") || has("safe-account")) return "Ring your bank on the number on your card.";
   if (links.length) return "Open the app yourself or type the web address you already know.";
