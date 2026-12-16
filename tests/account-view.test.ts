@@ -142,6 +142,70 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     payments: [{ invoice: "in_1", paymentId: "pi_1", amountPence: 9900, renewal: false, paidAt: "2027-05-25T12:00:00Z",
       periodEnd: "2028-01-18T00:00:00Z", refunded: false, cancelInfoAt: "2027-05-25T12:01:00Z" }], ...over });
   const expiresNow = new Date(now).toISOString();
+  it("identifies the signed-in adult and explains what sign-out leaves on a shared browser", async () => {
+    const html = await account();
+    expect(html).toContain(`Signed in as ${member.email}.`);
+    expect(html).toContain("Signing out leaves saved plans and progress in this browser.");
+    expect(html).toContain("Anyone using the same browser profile may see them.");
+    expect(html).toContain("Remove downloaded copies separately.");
+  });
+  it("withholds a renewal quote when invoices disagree, without hiding the original receipt", async () => {
+    const first = sub().payments[0];
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ payments: [
+      { ...first, invoice: "in_other", renewal: true, amountPence: 7900 }, first,
+    ] }));
+    expect(await account()).not.toContain("at £99 a year");
+    const receipt = await receiptForPurchase();
+    expect(receipt).toContain("KeepWise Family · £99 GBP");
+    expect(receipt).not.toContain("Your next payment");
+  });
+  describe("Family Plus upgrades", () => {
+    const first = { ...sub().payments[0], plan: "family-year" as const, paidAt: "2026-01-18", periodEnd: "2027-01-18" };
+    const family = { ...first, invoice: "in_family", paymentId: "pi_family", renewal: true,
+      paidAt: first.periodEnd, periodEnd: "2028-01-18" };
+    const upgrade = { ...family, invoice: "in_upgrade", paymentId: "pi_upgrade", plan: "plus-year" as const,
+      amountPence: 13607, paidAt: "2027-05-31", periodEnd: "2028-05-31" };
+    const renewal = { ...upgrade, invoice: "in_plus", paymentId: "pi_plus", amountPence: 19900,
+      paidAt: upgrade.periodEnd, periodEnd: "2029-05-31" };
+    const plus = sub({ plan: "plus-year", checkoutPlan: first.plan, upgradeInvoice: upgrade.invoice,
+      accessStarts: first.paidAt, currentPeriodEnd: upgrade.periodEnd, payments: [upgrade, family, first] });
+
+    it("quotes the full annual price after credit and after the next Plus renewal", async () => {
+      vi.mocked(memberSubscription).mockResolvedValue(plus);
+      expect(await account()).toContain("It renews on 31 May 2028 at £199 a year unless you cancel.");
+      expect(await receiptForPurchase()).toContain("KeepWise Family · £99 GBP");
+      vi.setSystemTime(new Date("2028-06-01"));
+      vi.mocked(memberSubscription).mockResolvedValue({ ...plus, currentPeriodEnd: renewal.periodEnd,
+        payments: [renewal, ...plus.payments] });
+      expect(await account()).toContain("It renews on 31 May 2029 at £199 a year unless you cancel.");
+    });
+
+    it.each([
+      ["missing first invoice", [upgrade, family]],
+      ["missing upgrade invoice", [renewal, family, first]],
+      ["wrong upgrade plan", [{ ...upgrade, plan: family.plan }, family, first]],
+      ["conflicting Family renewal", [upgrade, { ...family, amountPence: 7900 }, first]],
+      ["conflicting Plus renewal", [{ ...renewal, amountPence: upgrade.amountPence }, ...plus.payments]],
+    ] as const)("keeps cancellation but omits the quote for a %s", async (_, payments) => {
+      vi.mocked(memberSubscription).mockResolvedValue({ ...plus, payments: [...payments] });
+      const html = await account();
+      expect(html).toMatch(/It renews on 31 May 202[89] unless you cancel\./);
+      expect(html).toContain(">Cancel renewal</button>");
+    });
+  });
+  it("keeps the agreed amount on the account and receipt when the catalogue changes", async () => {
+    const first = { ...sub().payments[0], amountPence: 7900 };
+    vi.mocked(accountPurchases).mockResolvedValue([{ ...purchase, amount_pence: first.amountPence }]);
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ payments: [first] }));
+    expect(await account()).toContain("It renews on 18 January 2028 at £79 a year unless you cancel.");
+    expect(await receiptForPurchase()).toContain("Your next payment is £79.");
+  });
+  it("keeps cancellation available without quoting a price when the first invoice is missing", async () => {
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ payments: [{ ...sub().payments[0], renewal: true }] }));
+    const html = await account();
+    expect(html).toContain(">Cancel renewal</button>");
+    expect(html).not.toContain("at £99 a year");
+  });
   const expired = sub({ currentPeriodEnd: expiresNow, payments: [{ ...sub().payments[0], periodEnd: expiresNow }] });
   it("offers a first purchase instead of renewal near the end of gift-only cover", async () => {
     signIn({ ...member, hasPaidPurchase: false, viaGift: true, accessEndsAt: "2027-06-06T12:00:00Z" });

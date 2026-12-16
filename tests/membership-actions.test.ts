@@ -970,7 +970,7 @@ describe("Family to Family Plus", () => {
     expect((await post(form)).headers.get("location")).toBe("/account?result=held");
     expect(f.write).toHaveBeenCalledTimes(1);
     expect(f.rpc.mock.calls.map(([name]) => name)).toEqual(["kws_prepare_upgrade"]);
-    expect(renderToStaticMarkup(await AccountPage({}))).toContain("It renews on 1 March 2027 at £11 a month");
+    expect(renderToStaticMarkup(await AccountPage({}))).toContain("It renews on 1 March 2027 unless you cancel");
   });
 
   it("keeps upgrades closed by default and in live mode", async () => {
