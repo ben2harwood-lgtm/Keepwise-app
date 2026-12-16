@@ -7,6 +7,7 @@
  * Stripe. Billing state still follows through the verified webhooks, never from here.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { isPlan } from "../pricing";
 import type { AccessUser } from "../access";
 import { type StripeConfig, stripeRequest, modeObject, list, object, providerId } from "./fulfilment";
 import { refundPaymentsSince, unrefundedSince, type Plan } from "./subscription-events";
@@ -41,6 +42,7 @@ async function subscriptionDetails(db: SupabaseClient, adult: Pick<AccessUser, "
     .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
   const row = rows[0];
   if (!row) return null;
+  if (!isPlan(row.plan)) throw new Error("membership_unavailable");
   return {
     id: row.id, intentId: row.intent_id, providerSubscription: row.provider_subscription, plan: row.plan, status: row.status,
     cancelAtPeriodEnd: row.cancel_at_period_end === true, accessStarts: row.access_starts, currentPeriodEnd: row.current_period_end,

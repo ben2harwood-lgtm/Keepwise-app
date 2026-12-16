@@ -10,9 +10,9 @@ import player from "../../../components/course/SessionPlayer.module.css";
 import styles from "../../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
-  title: "The voice and the ask: a free family session",
+  title: "The voice and the ask: a family session",
   description:
-    "Session 1 of AI, Fakes & What to Trust. A free 15 to 20 minute session to play together. What would you do if a message sounded like someone you love?",
+    "Session 1 of AI, Fakes & What to Trust. A 15 to 20 minute session to play together. What would you do if a message sounded like someone you love?",
 };
 
 /**
@@ -25,7 +25,7 @@ export default function VoiceAndAskPage() {
       <SiteHeader />
       <main className={`${styles.page} ${player.sample} kw-backdrop`}>
         <header className={`narrow ${player.intro}`}>
-          <p className={styles.kicker}>Session 1 of 10 · Free · With an adult</p>
+          <p className={styles.kicker}>Session 1 of 10 · With an adult</p>
           <h1>The voice and the ask</h1>
           <p>What if a message sounded like someone you love?</p>
         </header>
@@ -42,7 +42,7 @@ export default function VoiceAndAskPage() {
                 If a child tells you about something real, say: &ldquo;Thank you for telling me. We can stop. Let&apos;s find someone who can help.&rdquo; Children can also talk to Childline on <span className={styles.number}>0800 1111</span>. If someone is in danger now, see <Link href="/emergency">what to do now</Link>.
               </p>
               <p>
-                This is the first of ten short sessions in AI, Fakes &amp; What to Trust. Course planned for February.
+                This is the first of ten short sessions in AI, Fakes &amp; What to Trust.
               </p>
             </div>
           </section>

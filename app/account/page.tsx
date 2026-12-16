@@ -11,7 +11,7 @@ import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { legal } from "../../lib/legal";
 import { membershipState, refundDeadline, refundMessage, renewalMarker, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
-import { gbp, gbpPence } from "../../lib/pricing";
+import { gbp, gbpPence, plans } from "../../lib/pricing";
 import { ukDate } from "../../lib/billing/subscription";
 import { stripeConfig } from "../../lib/billing/fulfilment";
 import { memberSubscription, needsEndNowCheck, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
@@ -32,7 +32,7 @@ function Membership({ sub, state, progress }: { sub: MemberSubscription; state: 
   const renews = state.kind === "active" && state.source === "automatic";
   const now = new Date();
   return <article className="card" style={{ marginBottom: 24, overflowWrap: "anywhere" }} data-membership={renewalMarker(state)} data-membership-state={state.kind}>
-    <h2>Household membership</h2>
+    <h2>{plans[sub.plan].name}</h2>
     {state.kind === "unpaid" && <p>{unpaidMessage()}</p>}
     {state.message && !renews && state.kind !== "past_due" && <p>{state.message}</p>}
     {state.kind === "past_due" && <>
@@ -41,7 +41,7 @@ function Membership({ sub, state, progress }: { sub: MemberSubscription; state: 
         <button className="button button-primary" type="submit">End now</button></form>
       <p>{state.control.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>
     </>}
-    {renews && <p>{state.message} {sub.plan === "standard-month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
+    {renews && <p>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
     {state.control && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={state.control.value} />
       <button className="button button-secondary" type="submit">{state.control.label}</button>
@@ -63,7 +63,7 @@ function Membership({ sub, state, progress }: { sub: MemberSubscription; state: 
       const unfinished = !payment.refunded && !refund.right && (state.kind === "ended" || state.kind === "refunded") && Number.isFinite(ended) &&
         ended >= Date.parse(payment.paidAt) && paymentRefund(payment, new Date(ended)).right !== null;
       return <li key={payment.invoice}>
-        <p>{gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.renewal ? ", renewal" : ", first year"}. {payment.refunded ? "Refunded." : ""}</p>
+        <p>{gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.renewal ? ", renewal" : `, first ${plans[sub.plan].interval}`}. {payment.refunded ? "Refunded." : ""}</p>
         {!payment.refunded && refund.statutory && <p>Legal cancellation deadline – {refundDeadline(refund.statutory)}.</p>}
         {!payment.refunded && (!refund.right || !payment.cancelInfoAt) && <p>{refundMessage(payment)}</p>}
         {refund.right && refund.until && <form action="/api/account/membership" method="post">

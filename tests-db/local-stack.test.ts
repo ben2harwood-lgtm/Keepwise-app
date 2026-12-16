@@ -27,8 +27,8 @@ vi.hoisted(() => Object.assign(process.env, { NEXT_PUBLIC_LEGAL_NAME: "Made-up S
 import { startStack } from "../scripts/local-stack/stack.mjs";
 import { KEYS, SQL_FILES } from "../scripts/local-stack/config.mjs";
 import { eventDigest, madeUpEvent, madeUpSessionId, MADE_UP_PRICE_ID } from "../scripts/local-stack/made-up-event.mjs";
+import { plans } from "../lib/pricing";
 import { cancelDeadlines } from "../lib/billing/subscription";
-import { offer as priceSettings } from "../lib/pricing";
 import { getDb } from "../lib/db";
 import { hasLibraryAccess, type AccessUser } from "../lib/access";
 import { ensureAdultIdentity, getAdultSession, identityStore } from "../lib/auth/session";
@@ -36,6 +36,7 @@ import { EMAIL_COOKIE, FLOW_COOKIE, SESSION_COOKIE } from "../lib/auth/policy";
 import { checkoutConfig, databaseCheckoutIo, prepareCheckout, startNowWording, type CheckoutIo } from "../lib/checkout";
 import { eventHash, parseBillingEvent, persistBillingEvent, nativeTerminalUnpaid, type BillingEvent } from "../lib/billing/fulfilment";
 import { STRIPE_API_VERSION } from "../lib/billing/stripe-api-version.mjs";
+import { firstRenewal } from "../lib/billing/subscription";
 import { eraseAccount, finishErasure, receiptHash } from "../lib/account-erasure";
 import { confirmBilling, type ConfirmationContext } from "../lib/billing/confirmation";
 import { FakeConfirmationSender } from "../tests/helpers/fake-confirmation-sender";
@@ -428,7 +429,7 @@ describe("KW-A8B real PostgreSQL additive billing controls", () => {
     }
     expect((await db.rpc("kw005_bind_session", { intent: intent.id, provider_session: "cs_live_fixture_db" })).error).toBeNull();
     expect((await db.rpc("kw005_bind_session", { intent: intent.id, provider_session: "cs_test_other_db" })).error).toBeTruthy();
-    for (const fn of ["kwa8b_create_intent(uuid,text,text,integer,text)", "kwa8b_retire_intent(uuid,text)", "kw005_bind_session(uuid,text)"]) {
+    for (const fn of ["kws_create_intent(uuid,text,text,integer,text)", "kwa8b_create_intent(uuid,text,text,integer,text)", "kwa8b_retire_intent(uuid,text)", "kw005_bind_session(uuid,text)"]) {
       const permissions = (await stack.sql("select has_function_privilege('anon',$1,'EXECUTE') as anon, has_function_privilege('authenticated',$1,'EXECUTE') as authenticated, has_function_privilege('service_role',$1,'EXECUTE') as service", [fn])).rows[0];
       expect(permissions).toEqual({ anon: false, authenticated: false, service: true });
     }
@@ -446,7 +447,7 @@ describe("KW-A8B real PostgreSQL additive billing controls", () => {
   });
   it("keeps an old-price bound intent addressable for late paid and refund; current-price checkout is refused while paid and after refund", async () => {
     const { session, adult, subject } = await account();
-    Object.assign(priceSettings, { systemPence: 4900 });
+    Object.assign(plans["family-year"], { pence: 4900 });
     let intent;
     try {
       expect(checkoutConfig("system").amountPence).toBe(4900);
@@ -456,7 +457,7 @@ describe("KW-A8B real PostgreSQL additive billing controls", () => {
       intent.session_id = provider_session;
       await applyEvent(madeUpEvent("paid", intent));
       expect(hasLibraryAccess(await adultFor(session))).toBe(true);
-    } finally { Object.assign(priceSettings, { systemPence: PRICE }); }
+    } finally { Object.assign(plans["family-year"], { pence: PRICE }); }
     expect(checkoutConfig("system").amountPence).toBe(PRICE); // change after purchase, before refund
     await expect(create(subject)).rejects.toThrow("already_paid");
     await applyEvent(madeUpEvent("refunded", intent));
@@ -516,19 +517,25 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
     const unrelated = await signIn(newEmail());
     const realFetch = globalThis.fetch;
     const secret = "whsec_" + "f".repeat(40);
-    const now = Math.floor(Date.now() / 1000);
+    let now = Math.floor(Date.now() / 1000);
     const sessions = new Map<string, Record<string, unknown>>();
     const prices = new Map([["price_oldfixture", 4900], ["price_newfixture", PRICE]]);
     const refunded = new Set<string>();
     const priceObject = (id: string) => ({ object: "price", id, livemode: false, active: true, currency: "gbp",
-      unit_amount: prices.get(id), recurring: null, type: "one_time", billing_scheme: "per_unit", transform_quantity: null });
+      unit_amount: prices.get(id), recurring: { interval: "year", interval_count: 1, usage_type: "licensed" }, type: "recurring", billing_scheme: "per_unit", transform_quantity: null });
+    const invoicePayment = { object: "invoice_payment", invoice: "in_first", amount_paid: PRICE, currency: "gbp",
+      status: "paid", payment: { type: "payment_intent", payment_intent: "pi_first" } };
+    const invoice = { id: "in_first", object: "invoice", livemode: false, status: "paid", currency: "gbp",
+      billing_reason: "subscription_create", amount_due: PRICE, amount_paid: PRICE, amount_remaining: 0,
+      parent: { type: "subscription_details", subscription_details: { subscription: "sub_first" } },
+      payments: { object: "list", has_more: false, data: [invoicePayment] } };
     const paymentFor = (payment: string) => {
-      const session = [...sessions.values()].find(s => s.payment_intent === payment);
+      const session = [...sessions.values()].find(s => s.subscription === "sub_first" && payment === "pi_first");
       if (!session) throw Error("unknown synthetic payment");
       return session;
     };
     const refundFor = (session: Record<string, unknown>) => ({ object: "refund", id: `re_${session.client_reference_id as string}`.replace(/-/g, ""),
-      charge: `ch_${session.client_reference_id as string}`.replace(/-/g, ""), payment_intent: session.payment_intent,
+      charge: `ch_${session.client_reference_id as string}`.replace(/-/g, ""), payment_intent: "pi_first",
       amount: session.amount_total, currency: "gbp", status: "succeeded", created: now });
     const stripeCalls: string[] = [];
     // Absolute allowlist: real fetch can only reach this disposable loopback stack.
@@ -553,10 +560,11 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
         expect(body.getAll("allowed_payment_method_types[0]")).toEqual(["card"]);
         expect(body.has("payment_method_types[0]")).toBe(false);
         expect(body.get("line_items[0][quantity]")).toBe("1");
-        expect(body.get("payment_intent_data[capture_method]")).toBe("automatic");
+        expect(body.get("mode")).toBe("subscription");
+        expect(body.has("payment_intent_data[capture_method]")).toBe(false);
         const id = `cs_test_${intent.replace(/-/g, "")}`;
         if (!sessions.has(id)) sessions.set(id, { id, object: "checkout.session", livemode: false,
-          client_reference_id: intent, fixture_price: price, mode: "payment", subscription: null, payment_link: null,
+          client_reference_id: intent, fixture_price: price, mode: "subscription", subscription: null, payment_link: null,
           metadata: {}, currency: "gbp", amount_total: prices.get(price), amount_subtotal: prices.get(price),
           automatic_tax: { enabled: false }, total_details: { amount_discount: 0, amount_tax: 0, amount_shipping: 0 },
           status: "open", payment_status: "unpaid", payment_intent: null, payment_method_types: ["card"],
@@ -585,7 +593,7 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
         const id = route.split("/").at(-1)!;
         const session = [...sessions.values()].find(s => refundFor(s).charge === id);
         if (!session) throw Error("unknown synthetic charge");
-        return Response.json({ object: "charge", id, livemode: false, payment_intent: session.payment_intent,
+        return Response.json({ object: "charge", id, livemode: false, payment_intent: "pi_first",
           currency: "gbp", amount: session.amount_total, amount_captured: session.amount_total,
           amount_refunded: refunded.has(String(session.id)) ? session.amount_total : 0, refunded: refunded.has(String(session.id)),
           paid: true, captured: true, status: "succeeded", disputed: false, balance_transaction: {
@@ -599,8 +607,14 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
         const refund = refundFor(session); expect(refund).not.toHaveProperty("livemode");
         return Response.json(route === "/v1/refunds" ? { object: "list", has_more: false, data: [refund] } : refund);
       }
-      // KW-S2: one-off payments belong to no invoice, so the subscription refund adapter passes them on.
-      if (route === "/v1/invoice_payments") return Response.json({ object: "list", has_more: false, data: [] });
+      if (route === "/v1/subscriptions/sub_first") return Response.json({
+        id: "sub_first", object: "subscription", livemode: false, currency: "gbp", latest_invoice: invoice.id,
+        status: init?.method === "DELETE" ? "canceled" : "active",
+        items: { object: "list", has_more: false, data: [{ price: { id: "price_newfixture" }, quantity: 1,
+          current_period_end: firstRenewal(new Date(now * 1000)).getTime() / 1000 }] } });
+      if (route === "/v1/invoices/in_first") return Response.json(invoice);
+      if (route === "/v1/invoices") return Response.json({ object: "list", has_more: false, data: [invoice] });
+      if (route === "/v1/invoice_payments") return Response.json(invoice.payments);
       throw Error("unexpected synthetic provider request");
     });
     const checkout = () => checkoutPost(new Request(`${APP}/api/billing/checkout`, { method: "POST",
@@ -616,7 +630,7 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
       vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
       vi.stubEnv("STRIPE_WEBHOOK_SECRET", secret); vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_oldfixture");
       vi.stubGlobal("fetch", fetcher);
-      Object.assign(priceSettings, { systemPence: 4900 });
+      Object.assign(plans["family-year"], { pence: 4900 });
       await adultFor(mine);
       const first = await checkout(); expect(first.status).toBe(303);
       const old = [...sessions.values()][0];
@@ -626,7 +640,7 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
       const [request] = (await stack.sql("select wording, requested_at from kws_start_requests where intent_id = $1", [oldIntent.id])).rows;
       expect(request.wording).toBe(startNowWording().version); expect(request.requested_at).toBeTruthy();
       // Open opportunities remain actionable: repricing cannot create a second one.
-      Object.assign(priceSettings, { systemPence: PRICE }); vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_newfixture");
+      Object.assign(plans["family-year"], { pence: PRICE }); vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_newfixture");
       expect((await checkout()).headers.get("location")).toBe("/checkout/system?refused=1"); expect(sessions.size).toBe(1); // KW-A9: refusal page, was a bare 503
       old.status = "expired";
       const second = await checkout(); expect(second.status).toBe(303); expect(sessions.size).toBe(2);
@@ -639,22 +653,30 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
       expect(rows.find(r => r.session_id === active.id)).toMatchObject({ user_id: adult.id, amount_pence: PRICE });
       expect(hasLibraryAccess(await adultFor(mine))).toBe(false);
       active.status = "complete"; active.payment_status = "paid";
-      active.payment_intent = `pi_${String(active.client_reference_id).replace(/-/g, "")}`;
+      active.subscription = "sub_first";
+      // Provider capture times are whole seconds. Keep the payment after the precise database tick.
+      await new Promise(resolve => setTimeout(resolve, 1000 - Date.now() % 1000 + 25));
+      now = Math.floor(Date.now() / 1000);
       expect((await webhook("evt_localnativepaid", "checkout.session.completed", active)).status).toBe(204);
+      expect(hasLibraryAccess(await adultFor(mine))).toBe(false);
+      expect((await webhook("evt_localinvoice", "invoice.paid", invoice)).status).toBe(204);
+      expect(hasLibraryAccess(await adultFor(mine))).toBe(false);
+      await stack.sql("select kwn_confirmation_saved($1,$2,now())", [adult.id, invoice.id]);
       expect(hasLibraryAccess(await adultFor(mine))).toBe(true);
       expect(hasLibraryAccess(await adultFor(unrelated))).toBe(false);
       refunded.add(String(active.id));
       expect((await webhook("evt_localnativerefund", "refund.created", refundFor(active))).status).toBe(204);
       expect(hasLibraryAccess(await adultFor(mine))).toBe(false);
-      expect((await webhook("evt_localnativelatepaid", "checkout.session.async_payment_succeeded", active)).status).toBe(204);
+      expect((await webhook("evt_localnativelatepaid", "invoice.paid", invoice)).status).toBe(204);
       expect(hasLibraryAccess(await adultFor(mine))).toBe(false);
       expect(hasLibraryAccess(await adultFor(unrelated))).toBe(false);
-      const purchase = (await db.from("purchases").select("*").eq("user_id", adult.id)).data!;
-      expect(purchase).toMatchObject([{ status: "refunded", billing_intent_id: active.client_reference_id }]);
+      const purchase = (await db.from("billing_intents").select("*").eq("id", active.client_reference_id)).data!;
+      expect(purchase).toMatchObject([{ refunded: true, user_id: adult.id, plan: "family-year", payment_id: "pi_first" }]);
+      expect((await db.from("billing_subscriptions").select("*").eq("user_id", (await adultFor(unrelated))!.id)).data).toEqual([]);
       expect((await db.from("purchases").select("*").eq("user_id", (await adultFor(unrelated))!.id)).data).toEqual([]);
       expect(stripeCalls.filter(call => call === "POST /v1/checkout/sessions")).toHaveLength(2);
     } finally {
-      Object.assign(priceSettings, { systemPence: PRICE }); vi.unstubAllGlobals(); vi.unstubAllEnvs();
+      Object.assign(plans["family-year"], { pence: PRICE }); vi.unstubAllGlobals(); vi.unstubAllEnvs();
     }
   });
 });
@@ -666,7 +688,7 @@ describe("KW-A8C abandoned checkout at today's price through the app route", () 
     const sessions = new Map<string, Record<string, unknown>>();
     const stripeCalls: string[] = [];
     const price = { object: "price", id: "price_todayfixture", livemode: false, active: true, currency: "gbp",
-      unit_amount: PRICE, recurring: null, type: "one_time", billing_scheme: "per_unit", transform_quantity: null };
+      unit_amount: PRICE, recurring: { interval: "year", interval_count: 1, usage_type: "licensed" }, type: "recurring", billing_scheme: "per_unit", transform_quantity: null };
     const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
       const url = new URL(input instanceof Request ? input.url : String(input));
       if (url.origin === stack.apiUrl) return realFetch(input, init);
@@ -677,7 +699,7 @@ describe("KW-A8C abandoned checkout at today's price through the app route", () 
         const intent = new URLSearchParams(String(init.body)).get("client_reference_id")!;
         const id = `cs_test_${intent.replace(/-/g, "")}`;
         if (!sessions.has(id)) sessions.set(id, { id, object: "checkout.session", livemode: false, client_reference_id: intent,
-          mode: "payment", subscription: null, payment_link: null, metadata: {}, currency: "gbp", amount_total: PRICE,
+          mode: "subscription", subscription: null, payment_link: null, metadata: {}, currency: "gbp", amount_total: PRICE,
           amount_subtotal: PRICE, automatic_tax: { enabled: false }, total_details: { amount_discount: 0, amount_tax: 0, amount_shipping: 0 },
           status: "open", payment_status: "unpaid", payment_intent: null, url: `https://checkout.stripe.com/c/pay/${id}` });
         return Response.json(sessions.get(id));
@@ -934,6 +956,8 @@ describe("KW-ERASE atomic account erasure", () => {
     const adult = (await adultFor(session))!;
     const subject = (await stack.sql("select auth_subject from users where id=$1", [adult.id])).rows[0].auth_subject as string;
     const intent = await startPurchase(adult);
+    // These erasure cases exercise historical one-off sessions, including delayed payment intents.
+    await stack.sql("update billing_intents set plan = null, period_end = period_start + interval '1 year' where id=$1", [intent.id]);
     if (paid) await applyEvent(madeUpEvent("paid", intent));
     return { email, session, adult, subject, intent };
   }
@@ -1359,7 +1383,7 @@ describe("prepaid gift memberships", () => {
     const claim = { adult: details.buyer, mode: "test", digest: replacement };
     expect((await db.rpc("kws_redeem_gift", { ...claim, wording: "2020-01-01" })).error).toBeTruthy();
     expect((await db.rpc("kws_redeem_gift", { ...claim, wording: startNowWording().version })).error).toBeNull();
-    await expect(stack.sql("select kws_bind_subscription($1,'sub_gift','founding',now(),now()+interval '1 year',now())",
+    await expect(stack.sql("select kws_bind_subscription($1,'sub_gift','family-year',now(),now()+interval '1 year',now())",
       [details.intent])).rejects.toThrow(/intent_unbindable/);
   });
 
