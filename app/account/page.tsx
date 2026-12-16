@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "../member.module.css";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { SiteHeader } from "../../components/SiteHeader";
@@ -44,7 +45,7 @@ function Upgrade({ sub, now }: { sub: MemberSubscription; now: Date }) {
 function Membership({ sub, state, progress, canUpgrade }: { sub: MemberSubscription; state: MembershipState; progress: EndProgress; canUpgrade: boolean }) {
   const renews = state.kind === "active" && state.source === "automatic";
   const now = new Date();
-  return <article className="card" style={{ marginBottom: 24, overflowWrap: "anywhere" }} data-membership={renewalMarker(state)} data-membership-state={state.kind}>
+  return <article className="kw-glass" data-membership={renewalMarker(state)} data-membership-state={state.kind}>
     <h2>{plans[sub.plan].name}</h2>
     {state.kind === "unpaid" && <p>{unpaidMessage()}</p>}
     {state.message && !renews && state.kind !== "past_due" && <p>{state.message}</p>}
@@ -143,14 +144,19 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
   if (membership) purchases = purchases.filter(p => p.id !== membership.intentId);
   const accessNote = state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
-  return <><SiteHeader /><main data-membership-state={unavailable ? undefined : state.kind}><section className="section"><div className="container narrow">
-    <h1 className="page-title">Your account</h1><p>Signed in as {session.user.email}.</p>
+  return <><SiteHeader /><main className={`kw-backdrop ${styles.screen}`} data-membership-state={unavailable ? undefined : state.kind}>
+  <div className="container narrow">
+    <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
+      <h1 className="page-title">Your account</h1><p>Signed in as {session.user.email}.</p>
+    </div>
     {confirmed && <p role="status">{messages[result]}</p>}
     {result && Object.prototype.hasOwnProperty.call(progressNotes, result) && <p role="status">{progressNotes[result]}</p>}
     {(unavailable || result === "held" || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this request. No success is recorded here. Reload your account before trying again.</p>}
-    <p><Link href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
-    {SUBSCRIPTION_BILLING_READY && <p data-kw-buy><Link href="/gift">Give a membership or use a gift code</Link></p>}
-    <p><Link href="/library/emails">Choose your emails</Link></p>
+    <div className={styles.actions}>
+      <p><Link href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
+      {SUBSCRIPTION_BILLING_READY && <p data-kw-buy><Link href="/gift">Give a membership or use a gift code</Link></p>}
+      <p><Link href="/library/emails">Choose your emails</Link></p>
+    </div>
     {membership && <Membership sub={membership} state={own} progress={progress}
       canUpgrade={!unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
     {session.user.viaGift && session.user.accessEndsAt &&
@@ -170,7 +176,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
         try { status = await localBillingRequest("status", session.user.id, purchase.id); }
         catch { refundUnavailable = true; }
       }
-      return <article className="card" key={purchase.id} style={{ marginBottom: 24, overflowWrap: "anywhere" }}>
+      return <article className="card" key={purchase.id}>
         <h2>{purchase.tier === "system" ? "Household membership" : "Renewal"}</h2>
         <p>{gbp(purchase.amount_pence / 100)} {purchase.currency}</p>
         <p>Purchase reference: {purchase.id}</p>
@@ -201,12 +207,14 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <form action="/api/account/household" method="post"><input type="hidden" name="action" value="leave" />
         <button className="button button-secondary" type="submit">Leave shared households</button></form>
     </>}
-    <h2>Privacy controls</h2>
-    <p>Signing out leaves saved plans and progress in this browser. Anyone using the same browser profile may see them. Remove downloaded copies separately.</p>
-    <p><a href="/api/account/export">Download account and purchase details</a>. This contains your email and purchase records only.</p>
-    <p>Your household answers and plan stay in your browser. <Link href="/plan">Open your plan</Link> to download or clear your answers. Keep a copy before clearing browser data.</p>
-    <BrowserPrivacy />
-    <p>For account correction or deletion, contact {legal.supportEmail}. Account deletion is not automated here: required payment and audit records must be retained separately. No deletion request has been submitted by viewing this page.</p>
-    <form action="/auth/sign-out" method="post"><button className="button button-secondary">Sign out</button></form>
-  </div></section></main><SiteFooter /></>;
+    <section className="kw-glass">
+      <h2>Privacy controls</h2>
+      <p>Signing out leaves saved plans and progress in this browser. Anyone using the same browser profile may see them. Remove downloaded copies separately.</p>
+      <p><a href="/api/account/export">Download account and purchase details</a>. This contains your email and purchase records only.</p>
+      <p>Your household answers and plan stay in your browser. <Link href="/plan">Open your plan</Link> to download or clear your answers. Keep a copy before clearing browser data.</p>
+      <BrowserPrivacy />
+      <p>For account correction or deletion, contact {legal.supportEmail}. Account deletion is not automated here: required payment and audit records must be retained separately. No deletion request has been submitted by viewing this page.</p>
+      <form action="/auth/sign-out" method="post"><button className="button button-secondary">Sign out</button></form>
+    </section>
+  </div></main><SiteFooter /></>;
 }
