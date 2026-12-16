@@ -82,7 +82,7 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
       </section>
       <section>
         <h2>4. Price and payment.</h2>
-        <p>{planPrices} {legal.vatLine} If we ever change the renewal price, we will tell you before your next renewal, in time for you to cancel before you are charged.</p>
+        <p>{planPrices()} {legal.vatLine} If we ever change the renewal price, we will tell you before your next renewal, in time for you to cancel before you are charged.</p>
       </section>
       <section>
         <h2>5. How long it lasts and renewal.</h2>

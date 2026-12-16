@@ -4,14 +4,14 @@ import { dirname, join, resolve } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import TermsPage from "../app/terms/page";
 import PrivacyPage from "../app/privacy/page";
-import PricingPage from "../app/pricing/page";
+import PricingPage, { generateMetadata as pricingMetadata } from "../app/pricing/page";
 import HomePage from "../app/page";
 import EmergencyPage from "../app/emergency/page";
-import CheckoutPage from "../app/checkout/[tier]/page";
+import CheckoutPage, { generateMetadata as checkoutMetadata } from "../app/checkout/[tier]/page";
 import { offer } from "../lib/offer";
 import { brand } from "../lib/brand";
 import { gbp, pricing } from "../lib/pricing";
-import { checkoutConfig } from "../lib/checkout";
+import { checkoutConfig, startNowWording } from "../lib/checkout";
 import { LAUNCH_PATHS, isLaunchPath, shouldServe } from "../lib/launch";
 
 // Seller details (KW-D2P canSell) are a separate gate, covered in tests/launch-legal.test.tsx; these checkout tests
@@ -37,27 +37,78 @@ describe("KW-A1 membership offer", () => {
     expect(offer.price).toBe(gbp(pricing.system));
   });
 
-  it("pricing shows exactly one offer and one buy button, to /checkout/system", () => {
+  it("offers Free and both Family payment intervals by default, without a Plus teaser", async () => {
     expect(pricingHtml.match(/data-offer/g)).toHaveLength(1);
-    expect(pricingHtml.match(/data-buy(?![-\w])/g)).toHaveLength(1);
-    expect(pricingHtml.match(/href="\/checkout\//g)).toHaveLength(1);
+    expect(pricingHtml.match(/data-buy(?![-\w])/g)).toHaveLength(2);
+    expect(pricingHtml.match(/href="\/checkout\//g)).toHaveLength(2);
     expect(pricingHtml).toContain('href="/checkout/system"');
-    expect(pricingHtml).not.toContain("stay-current");
+    expect(pricingHtml).toContain('href="/checkout/system?plan=family-month"');
+    expect(pricingHtml).toContain('href="/start"');
+    expect(pricingHtml).toContain("<h2>Free</h2>");
+    expect(pricingHtml).not.toMatch(/stay-current|coming soon/i);
     const t = text(pricingHtml);
-    expect(t).toContain(`Get the membership, ${gbp(pricing.system)} a year`);
-    expect(t).toContain(offer.priceLine);
+    expect(t).toContain(`Choose Family at ${gbp(pricing.system)} a year`);
+    expect(t).toContain("Choose Family at £11 a month");
+    expect(pricingHtml).toContain("<strong>£99 a year, equivalent to £8.25 a month</strong>");
+    expect(t).toContain("Save £33 a year when you pay annually, equivalent to three months free.");
     expect(t).toContain(offer.startLine);
-    expect(t).toContain(offer.refund);
+    expect(t).toContain("Get a full refund within 14 days of every payment, including renewals.");
+    expect(pricingMetadata().description).toBe(offer.priceLine);
     for (const line of offer.youGet) expect(t).toContain(line);
+    for (const html of [pricingHtml, pricingMetadata().description, homeHtml, checkoutHtml, renderToStaticMarkup(await TermsPage())]) {
+      expect(html).not.toMatch(/Family Plus|£199|plus-year/);
+    }
   });
 
-  it("home and pricing carry the headline, the price from the setting, the boundary line and both links", () => {
+  it("shows dates, automatic charges, reminders, cancellation and refunds before the first decision", async () => {
+    vi.useFakeTimers({ now: new Date("2027-01-31T15:00:00Z"), toFake: ["Date"] });
+    try {
+      vi.stubEnv("PLUS_ON_SALE", "1");
+      const html = renderToStaticMarkup(await PricingPage());
+      expect(html).toContain("card-grid");
+      expect(html.match(/data-offer/g)).toHaveLength(2);
+      expect(html.match(/data-buy(?![-\w])/g)).toHaveLength(3);
+      expect(html.match(/data-boundary/g)).toHaveLength(2);
+      expect(html).toContain('href="/checkout/system?plan=plus-year"');
+      expect(html).not.toContain("plus-month");
+      const cards = html.split("<article").slice(1).map(card => text(card.split("data-buy-box")[0]));
+      expect(cards).toHaveLength(3);
+      expect(cards[0]).toContain("Free");
+      expect(cards[1]).toContain("renews automatically on 28 February 2027 at £11 a month");
+      expect(cards[1]).toContain("at least once every six months");
+      expect(cards[2]).toContain("KeepWise Family Plus");
+      expect(cards[2]).not.toContain("£11");
+      for (const [card, price] of [[cards[1], "£99"], [cards[2], "£199"]]) {
+        expect(card).toContain(`renews automatically on 31 January 2028 at ${price} a year unless you cancel`);
+        expect(card).toContain("about 30 days and again about 7 days before each yearly renewal");
+        expect(card).toContain("Cancel any time in one step from your account.");
+        expect(card).toContain("full refund within 14 days of every payment, including renewals.");
+      }
+      expect(pricingMetadata().description).toContain("KeepWise Family Plus costs £199 a year.");
+    } finally { vi.useRealTimers(); }
+  });
+
+  it.each([["0", "two-tier"], ["1", "family-only"], ["1", "unknown"]])("keeps hidden plans out of direct links and metadata (%s, %s)", async (flag, variant) => {
+    vi.stubEnv("PLUS_ON_SALE", flag);
+    vi.stubEnv("PRICING_VARIANT", variant);
+    const props = { params: Promise.resolve({ tier: "system" }), searchParams: Promise.resolve({ plan: "plus-year" }) };
+    expect(renderToStaticMarkup(await PricingPage())).not.toMatch(/Family Plus|£199|plus-year/);
+    expect(renderToStaticMarkup(await CheckoutPage({ params: props.params }))).not.toMatch(/Family Plus|£199|plus-year/);
+    expect(pricingMetadata().description).not.toMatch(/Family Plus|£199/);
+    expect(await checkoutMetadata(props)).toEqual({ title: "Checkout" });
+    await expect(CheckoutPage(props)).rejects.toMatchObject({ digest: expect.stringContaining("404") });
+  });
+
+  it("home and pricing carry the offer, the boundary line and both links", () => {
+    expect(text(homeHtml)).toContain(offer.headline);
+    expect(text(homeHtml)).toContain(offer.priceLine);
+    expect(text(homeHtml)).toContain(offer.refund);
+    expect(text(homeHtml)).toContain(`KeepWise Family costs ${gbp(pricing.system)} a year or £11 a month.`);
+    expect(text(homeHtml)).toContain("renews automatically at the same price unless you cancel");
+    vi.stubEnv("PLUS_ON_SALE", "1");
+    expect(text(renderToStaticMarkup(HomePage()))).toContain("KeepWise Family Plus costs £199 a year.");
     for (const html of [homeHtml, pricingHtml]) {
       const t = text(html);
-      expect(t).toContain(offer.headline);
-      expect(t).toContain(`KeepWise Family costs ${gbp(pricing.system)} a year or £11 a month. KeepWise Family Plus costs £199 a year.`);
-      // Auto-renewal (Ben, 6 Dec): the renewal price is stated before payment, never as a crossed-out anchor.
-      expect(t).toContain(`renews automatically at the same price unless you cancel`);
       expect(t).toContain("Prevention planning, not emergency help");
       expect(html).toContain("https://www.nspcc.org.uk/");
       expect(html).toContain("https://www.ceop.police.uk/ceop-reporting/");
@@ -216,7 +267,8 @@ describe("KW-A8B checkout page", () => {
     ["family-year", "KeepWise Family", "£99", "year"],
     ["family-month", "KeepWise Family", "£11", "month"],
     ["plus-year", "KeepWise Family Plus", "£199", "year"],
-  ])("shows the %s terms and refuses live payment", async (plan, name, amount, interval) => {
+  ] as const)("shows the %s terms and refuses live payment", async (plan, name, amount, interval) => {
+    vi.stubEnv("PLUS_ON_SALE", "1");
     const props = { params: Promise.resolve({ tier: "system" }), searchParams: Promise.resolve({ plan }) };
     for (const mode of ["test", "live"] as const) {
       configure(mode);
@@ -229,6 +281,11 @@ describe("KW-A8B checkout page", () => {
         expect(html).toContain("This preview does not take payment");
       } else {
         expect(html).toContain(`name="plan" value="${plan}"`);
+        const tick = startNowWording(new Date(), plan);
+        const form = html.split('action="/api/billing/checkout"')[1].split("</form>")[0];
+        expect(form).toContain(`value="${tick.version}"`);
+        expect(form).not.toContain("checked");
+        expect(text(form)).toContain(tick.label);
         expect(text(html)).toContain(`Today: you pay ${amount} for your first ${interval}`);
         if (interval === "month") {
           expect(text(html)).toContain("at least once every six months");

@@ -2,12 +2,13 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { TELLS } from "./session-01";
+import { PRACTICE, SAMPLE } from "./sample";
 import type { Message, Option, Route, Step } from "./types";
 import { TrackSession } from "./TrackSession";
 import styles from "./SessionPlayer.module.css";
 
 /**
- * Plays session 1 of the family course (Team 8). Choices live in this component's memory only: nothing about the
+ * Plays the family course (Team 8). Choices live in this component's memory only: nothing about the
  * family's answers is stored or sent. The one optional save is TrackSession (session finished + day, on the device).
  * Read aloud uses only a voice the browser says runs on this device (localService), so the words aren't sent to a
  * speech service. If there is no on-device voice, the button isn't shown.
@@ -24,6 +25,15 @@ function localVoice(synth: SpeechSynthesis) {
   } catch {
     return null;
   }
+}
+
+function roles(route: Route | typeof SAMPLE, step: Step) {
+  if (!("id" in route)) return step.kind === "end" ? "" : SAMPLE.how;
+  if (step.kind === "read" || step.kind === "end") return "Read together or silently.";
+  if (step.kind === "say") return "Young player, try your line aloud or in your head. Adult, give them time.";
+  if (route.id === "together") return "Adult, read without hints. Child, choose first.";
+  if (route.id === "alongside") return "Young player, choose first. Adult, listen before you share your idea.";
+  return "Teen, lead this round. Adult, wait for their choice before asking why.";
 }
 
 /** Everything on a step, in reading order, for read aloud. */
@@ -85,7 +95,7 @@ function useReadAloud(step: Step | undefined, picked: Picked, revealed: boolean)
     return cancel;
   }, [step, picked, revealed]);
 
-  function play() {
+  function play(text: string) {
     if (!step) return;
     cancel();
     const synth = window.speechSynthesis;
@@ -96,7 +106,7 @@ function useReadAloud(step: Step | undefined, picked: Picked, revealed: boolean)
       return;
     }
     try {
-      const utterance = new SpeechSynthesisUtterance(stepSpeech(step, revealed, picked?.option.feedback));
+      const utterance = new SpeechSynthesisUtterance(text);
       utterance.voice = voice;
       utterance.lang = voice.lang;
       utterance.rate = 0.95;
@@ -169,7 +179,9 @@ export function SessionPlayer({
   paperHref: string;
   dataId: string;
 }) {
-  const [route, setRoute] = useState<Route | null>(null);
+  const [route, setRoute] = useState<Route | typeof SAMPLE | null>(null);
+  const course = routes.length > 1;
+  const offersSample = course && sessionId === "the-voice-and-the-ask";
   const [preferred, setPreferred] = useState<RouteSummary>();
   const [changing, setChanging] = useState(false);
   const [index, setIndex] = useState(0);
@@ -195,11 +207,11 @@ export function SessionPlayer({
     heading.current?.focus();
   }, [route, index, changing]);
 
-  function chooseRoute(next: RouteSummary | null) {
+  function chooseRoute(next: typeof route) {
     started.current = true;
     setChanging(false);
     setPreferred(undefined);
-    setRoute(next ? loadRoute(dataId, next.id) : null);
+    setRoute(next);
     setIndex(0);
     setPicked(null);
     setRevealed(false);
@@ -211,11 +223,39 @@ export function SessionPlayer({
     setRevealed(false);
   }
 
+  const controls = course && (
+    <div className={styles.controls}>
+      {route && <button type="button" className={styles.stop} onClick={() => chooseRoute(null)}>Stop</button>}
+      <a href="#for-adults">Adult notes</a>
+      <a href={route === SAMPLE ? `${paperHref}#sample` : paperHref}>Paper</a>
+    </div>
+  );
+
   if (!route || changing) {
+    const question = offersSample ? "Youngest player’s age?" : "Who’s doing this together?";
+    const showAgesFirst = offersSample && !changing && !preferred;
+    const guidance = (
+      <>
+        {course && (
+          <p className={styles.text}>
+            {PRACTICE} Read together or silently. You can point instead of speaking and stop without saying why.
+          </p>
+        )}
+        {offersSample && !changing && (
+          <div className={styles.sample}>
+            <button type="button" className="button button-primary" onClick={() => chooseRoute(SAMPLE)}>
+              {SAMPLE.name}
+            </button>
+            <a href={`${paperHref}#sample`}>Sample on paper</a>
+          </div>
+        )}
+      </>
+    );
     return (
-      <section className={`kw-glass ${styles.panel}`} aria-labelledby="choose-route">
+      <section className={styles.panel} aria-labelledby="choose-route">
+        {controls}
         <h2 id="choose-route" ref={heading} tabIndex={-1} className={styles.stepTitle}>
-          {changing ? "Restart this session?" : preferred ? "Ready to start?" : "Who’s doing this together?"}
+          {changing ? "Restart this session?" : preferred ? "Ready to start?" : question}
         </h2>
         {changing && route ? (
           <>
@@ -234,13 +274,14 @@ export function SessionPlayer({
           }}>
             Choose a different age route
           </button>
-        ) : (
+        ) : !offersSample && (
           <p className={styles.text}>Pick the route that fits the youngest person taking part. You can switch at any time.</p>
         )}
+        {!showAgesFirst && guidance}
         <ul className={styles.routes}>
           {(preferred ? [preferred] : routes).map((option) => (
             <li key={option.id}>
-              <button type="button" className={styles.routeButton} onClick={() => chooseRoute(option)}>
+              <button type="button" className={styles.routeButton} onClick={() => chooseRoute(loadRoute(dataId, option.id))}>
                 <span className={styles.routeName}>{changing ? "Restart on " : preferred ? "Start " : ""}{option.name}</span>
                 <span className={styles.routeAges}>{option.ages}</span>
                 <span className={styles.routeHow}>{option.how}</span>
@@ -248,7 +289,11 @@ export function SessionPlayer({
             </li>
           ))}
         </ul>
+        {showAgesFirst && guidance}
         <div className={styles.before}>
+          {offersSample && (
+            <p>Let the youngest player choose first, then talk it through together. You can switch routes at any time.</p>
+          )}
           <p>
             <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up.
           </p>
@@ -263,6 +308,7 @@ export function SessionPlayer({
               : "as you take turns, or ask someone to read to you"}.
             {" "}<a href={paperHref}>Print the {routes.length === 1 ? "practice round" : "session"} on paper</a>.
           </p>
+          {offersSample && <p>No account needed. This exercise doesn’t save or send your answers.</p>}
         </div>
       </section>
     );
@@ -270,9 +316,29 @@ export function SessionPlayer({
 
   const step = route.steps[index];
   const total = route.steps.length;
+  const sample = route === SAMPLE;
+  const cue = course && roles(route, step);
+  const previous = route.steps[index - 1];
+  const reminders: Message[] = [];
+  if (step.kind === "contacts" && previous?.kind === "choice" && previous.message) reminders.push(previous.message);
+  if (sample && step.kind === "end") {
+    for (const scene of route.steps) {
+      if (scene.kind === "choice" && scene.message) reminders.push(scene.message);
+    }
+  }
+
+  function readStep() {
+    reading.play([
+      course && PRACTICE, cue,
+      ...reminders.map((message) => `${message.from}: ${message.text}`),
+      stepSpeech(step, revealed, picked?.option.feedback),
+      step.kind === "contacts" && picked?.option.outcome === "next" && step.after?.join(" "),
+    ].filter(Boolean).join(" "));
+  }
 
   return (
-    <section className={`kw-glass ${styles.panel}`} aria-labelledby="session-step">
+    <section className={styles.panel} aria-labelledby="session-step">
+      {controls}
       <div className={styles.topline}>
         <p className={styles.progress}>
           {route.name} · Step {index + 1} of {total}
@@ -280,7 +346,7 @@ export function SessionPlayer({
         <div className={styles.tools}>
           {reading.available && (
             <div className={styles.tools} role="group" aria-label="Read aloud with this device">
-              <button type="button" ref={reading.button} className={styles.textButton} onClick={reading.play}>
+              <button type="button" ref={reading.button} className={styles.textButton} onClick={readStep}>
                 {reading.active ? "Replay" : "Read aloud"}
               </button>
               {reading.active && (
@@ -303,7 +369,7 @@ export function SessionPlayer({
             <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
               Change route
             </button>
-          ) : step.kind !== "end" && (
+          ) : !sample && step.kind !== "end" && (
             <button type="button" className={styles.textButton} onClick={() => setChanging(true)}>
               Change route or restart
             </button>
@@ -317,6 +383,9 @@ export function SessionPlayer({
       <h2 id="session-step" ref={heading} tabIndex={-1} className={styles.stepTitle}>
         {step.title}
       </h2>
+      {course && <p className={styles.context}>{PRACTICE}</p>}
+      {cue && <p className={styles.text}>{cue}</p>}
+      {reminders.map((message) => <MessageCard key={message.from} message={message} />)}
 
       <StepBody
         step={step}
@@ -341,13 +410,13 @@ export function SessionPlayer({
           )}
           <div className={styles.actions}>
             <button type="button" className={styles.textButton} onClick={() => chooseRoute(route)}>
-              Play this route again
+              {sample ? "Play again" : "Play this route again"}
             </button>
             <button type="button" className={styles.textButton} onClick={() => chooseRoute(null)}>
-              Try another route
+              {sample ? "Choose a full session route" : "Try another route"}
             </button>
           </div>
-          <TrackSession sessionId={sessionId} />
+          {!sample && <TrackSession sessionId={sessionId} />}
         </>
       )}
     </section>
@@ -412,7 +481,7 @@ function StepBody({
             </button>
           ) : (
             <button type="button" className="button button-primary" onClick={onReveal}>
-              We said it. Show an example
+              Show an example
             </button>
           )}
         </div>
@@ -433,15 +502,7 @@ function StepBody({
   return (
     <>
       {step.lead && <p className={styles.text}>{step.lead}</p>}
-      {step.kind === "choice" && step.message && (
-        <figure className={styles.message}>
-          <figcaption className={styles.messageFrom}>
-            <span className={styles.srOnly}>Made up: </span>
-            {step.message.from}
-          </figcaption>
-          <blockquote className={styles.bubble}>{step.message.text}</blockquote>
-        </figure>
-      )}
+      {step.kind === "choice" && step.message && <MessageCard message={step.message} />}
       {step.kind === "choice" && step.cards && <Cards cards={step.cards} />}
 
       <div
@@ -497,6 +558,15 @@ function StepBody({
         )}
       </div>
     </>
+  );
+}
+
+function MessageCard({ message }: { message: Message }) {
+  return (
+    <figure className={styles.message}>
+      <figcaption className={styles.messageFrom}>Made up · {message.from}</figcaption>
+      <blockquote className={styles.bubble}>{message.text}</blockquote>
+    </figure>
   );
 }
 
