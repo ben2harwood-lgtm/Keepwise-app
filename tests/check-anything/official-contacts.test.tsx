@@ -31,6 +31,24 @@ describe("Draft official contacts", () => {
     });
   });
 
+  const hosts = table.senders.flatMap(({ org, domains }) => domains.map((domain) => ({ org, domain })));
+
+  it.each(hosts)("matches $org at www.$domain", ({ org, domain }) => {
+    expect(check(`${org} https://www.${domain}`).contact).toBe("match");
+  });
+
+  it.each(hosts)("rejects the unlisted subdomain login.$domain for $org", ({ org, domain }) => {
+    expect(check(`${org} https://login.${domain}`)).toMatchObject({ contact: "miss", verdict: "check-first" });
+  });
+
+  it.each([
+    "I ordered from Amazon last week",
+    "Lloyds is my bank",
+    "Evri collected the parcel",
+  ])("leaves a sender mention alone in %s", (text) => {
+    expect(check(text)).toMatchObject({ contact: null, verdict: "nothing-matched" });
+  });
+
   it("stays off by default and cannot run in published mode", () => {
     const text = "Barclays phone 0300 555 0293";
     const off = checkText(text, checkRelease, { today: options.today, mode: "preview" });

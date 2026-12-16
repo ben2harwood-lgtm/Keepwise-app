@@ -2,7 +2,7 @@
   "version": "2026-12-16-draft-1",
   "status": "draft/needs-human-recheck",
   "accessed": "2026-12-16",
-  "note": "Every value below was read from the cited page on 2026-12-16 via a page-fetch tool (some pages came from a stored copy; retrieved time given where the tool showed one). Nothing is from memory. 'exhaustive:false' means the page names these but does not claim it is the full list, so a domain NOT listed is not proof of fraud.",
+  "note": "Every value below was read from the cited page on 2026-12-16 via a page-fetch tool (some pages came from a stored copy; retrieved time given where the tool showed one). Nothing is from memory. 'exhaustive:false' means the page names these but does not claim it is the full list, so a domain NOT listed is not proof of fraud. The pack lists registrable hosts and specific subdomains. A host with one leading www. is treated as the same host. Every other subdomain must match a listed entry exactly.",
   "senders": [
     {
       "org": "HMRC",

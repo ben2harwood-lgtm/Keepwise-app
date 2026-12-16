@@ -27,8 +27,10 @@ export function compareContacts(text: string, links: LinkResult[]): ContactCompa
   const named = officialContacts.filter((row) => mentionsName(words, row.names));
   if (!named.length) return null;
 
-  // Only exact hosts from the pack count, even where the older brand heuristic accepts subdomains.
-  if (links.some(({ host }) => !named.some((row) => row.domains.includes(host)))) return "miss";
+  for (const { host } of links) {
+    const domain = host.replace(/^www\./, "");
+    if (!named.some((row) => row.domains.includes(domain))) return "miss";
+  }
   let matched = links.length > 0;
   for (const [raw] of prose.matchAll(PHONE)) {
     const number = phoneKey(raw);
