@@ -1547,7 +1547,7 @@
       "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
     },
     {
-      "id": "CLM-173",
+      "id": "CLM-182",
       "wording": "Monthly Family renews on the original billing day in UTC. If a month is shorter, we use its last day and return to the original day when possible. We show dates in UK time, so the date can shift when UK clocks change.",
       "sources": ["lib/offer.ts"],
       "surfaces": ["/terms", "/checkout/system", "/account", "Purchase confirmation"],
@@ -1559,7 +1559,7 @@
       "withdrawWhen": "The billing anchor, calendar or display timezone changes."
     },
     {
-      "id": "CLM-174",
+      "id": "CLM-183",
       "wording": "one calendar month from the start of your subscription (UTC)",
       "sources": ["lib/billing/fulfilment.ts"],
       "surfaces": ["Stripe checkout"],
@@ -1571,7 +1571,7 @@
       "withdrawWhen": "The first billing period or time basis changes."
     },
     {
-      "id": "CLM-172",
+      "id": "CLM-181",
       "wording": "Family Plus is available yearly only.",
       "sources": ["app/terms/page.tsx"],
       "surfaces": ["/terms"],
