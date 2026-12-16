@@ -39,7 +39,9 @@ describe("Guided calls and voice notes", () => {
     expect(html).toMatch(/href="\/code-word#step-rule">[^<]*callback rule/i);
     expect(html).toMatch(/href="\/code-word#step-word">[^<]*code word/i);
     expect(html).toContain("never replaces calling back");
-    expect(html).not.toMatch(/\b(safe|protected|guarantee)\b/i);
+    // The only allowed "safe": the quoted scam phrase in the bank/police line (same allowance as the programme and household tests).
+    expect(html).toContain("never ask you to move money to a &quot;safe account&quot;");
+    expect(html.replace("&quot;safe account&quot;", "")).not.toMatch(/\b(safe|protected|guarantee)\b/i);
   });
 });
 
