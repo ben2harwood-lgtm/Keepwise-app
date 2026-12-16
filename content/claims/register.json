@@ -1557,6 +1557,114 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-16",
       "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
+    },
+    {
+      "id": "CLM-810",
+      "wording": "Answer four questions without signing in to build your first-phone plan on this device.",
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
+      "kind": "access",
+      "evidence": "app/start/page.tsx and app/plan/page.tsx serve the questions and build the free plan in the browser with public facts.",
+      "scope": "Free first-phone plan.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The questions, sign-in requirement or place the plan is built changes."
+    },
+    {
+      "id": "CLM-811",
+      "wording": "See the steps in order and what each one is for.",
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
+      "kind": "access",
+      "evidence": "components/FirstPhonePlan.tsx renders the ordered steps and each step's purpose from the free plan.",
+      "scope": "Free first-phone plan.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The free plan omits the sequence or the purpose of each step."
+    },
+    {
+      "id": "CLM-812",
+      "wording": "Follow the guided 72-hour set-up and use the 3-day check-in to agree what to adjust.",
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing", "/", "/what-you-get"],
+      "kind": "access",
+      "evidence": "app/library/first-phone/page.tsx requires library access. components/FirstPhoneWalkthrough.tsx includes the three-day check-in and agreed adjustments.",
+      "scope": "First-phone membership benefits.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The first-phone walkthrough, check-in timing or member access changes."
+    },
+    {
+      "id": "CLM-813",
+      "wording": "Library access starts as soon as you pay.",
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
+      "kind": "access",
+      "evidence": "docs/launch/SUBSCRIPTIONS.md and keyInfo in lib/checkout.ts specify access starting at payment.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The start of subscription access changes."
+    },
+    {
+      "id": "CLM-814",
+      "wording": "Yearly total due today",
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
+      "kind": "access",
+      "evidence": "lib/pricing.ts supplies the first yearly payment for each offered plan. tests/membership-offer.test.tsx checks both totals.",
+      "scope": "Annual Family and Family Plus memberships.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The initial charge differs from the displayed annual price."
+    },
+    {
+      "id": "CLM-815",
+      "wording": "Monthly total due today",
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
+      "kind": "access",
+      "evidence": "lib/pricing.ts supplies the first monthly Family payment. tests/membership-offer.test.tsx checks the total and excludes a monthly Plus option.",
+      "scope": "Monthly Family membership.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Monthly terms or the first charge change."
+    },
+    {
+      "id": "CLM-816",
+      "wording": "Our refund promise is in addition to your statutory rights.",
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
+      "kind": "access",
+      "evidence": "The refund wording in lib/checkout.ts keyInfo and app/terms/page.tsx distinguishes the commercial promise from legal rights.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The refund promise, terms or applicable rights change."
+    },
+    {
+      "id": "CLM-817",
+      "wording": "The first year lasts 365 days.",
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
+      "kind": "access",
+      "evidence": "lib/billing/subscription.ts firstRenewal adds FIRST_YEAR_DAYS to the UK payment date for annual plans.",
+      "scope": "First paid year of Family and Family Plus.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The initial annual period changes."
+    },
+    {
+      "id": "CLM-818",
+      "wording": "The first month lasts one calendar month.",
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
+      "kind": "access",
+      "evidence": "lib/billing/subscription.ts firstRenewal adds a month to the UK payment date. tests/membership-offer.test.tsx checks the January month-end.",
+      "scope": "First paid month of monthly Family.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The initial monthly period changes."
     }
   ]
 }

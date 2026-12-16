@@ -23,17 +23,35 @@ export function planPrices() {
 }
 export const membershipStart = "Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month.";
 
+export function pricingComparisonEnabled() {
+  return process.env.PRICING_COMPARISON === "1";
+}
+
+export const comparison = {
+  free: "Answer four questions without signing in to build your first-phone plan on this device.",
+  steps: "See the steps in order and what each one is for.",
+  guided: "Follow the guided 72-hour set-up and use the 3-day check-in to agree what to adjust.",
+  access: "Library access starts as soon as you pay.",
+  year: "Yearly total due today",
+  month: "Monthly total due today",
+  yearLength: "The first year lasts 365 days.",
+  monthLength: "The first month lasts one calendar month.",
+  rights: "Our refund promise is in addition to your statutory rights.",
+};
+
 export const offer = {
   headline: "Giving a phone this Christmas? Know what to set, check and say before they unwrap it.",
   whatItIs:
     "One household membership. Answer a few questions and get your first-phone plan straight away: what to set up, what to check and what to agree, in order, before you hand the phone over.",
   price,
   startLine: "Your membership starts the day you pay, and your first year runs for 365 days from then.",
-  youGet: [
-    "A first-phone plan made from your answers, on screen at once.",
-    "Step-by-step set-up for iPhone and Android. Each step links to Apple's or Google's own instructions and, where one exists, a check you run yourself.",
-    "A printable pack: your dated checklist, a family agreement, conversation openers and a 30-day re-check date.",
-  ],
+  get youGet() {
+    return [
+      pricingComparisonEnabled() ? comparison.guided : "A first-phone plan made from your answers, on screen at once.",
+      "Step-by-step set-up for iPhone and Android. Each step links to Apple's or Google's own instructions and, where one exists, a check you run yourself.",
+      "A printable pack: your dated checklist, a family agreement, conversation openers and a 30-day re-check date.",
+    ] as const;
+  },
   alsoIncluded: "Updates to your plan are included while you are a member.",
   get priceLine() {
     return `${planPrices()} Your plan renews automatically at the same price unless you cancel. ${YEARLY_REMINDERS} If you pay monthly, ${MONTHLY_REMINDERS.replace("We", "we")} Cancel any time from your account.`;
