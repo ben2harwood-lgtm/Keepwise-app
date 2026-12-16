@@ -23,15 +23,23 @@ export default async function ActivityPage({ params }: { params: Promise<{ track
   return <MemberFrame title={activity.title}>
     <div className={styles.stack}>
       <p className={styles.small} style={{ margin: 0 }}><a href={`/library/academy/${track.id}`}>{track.name}</a> · {PILLARS[activity.pillar]} · about {activity.minutes} minutes</p>
+      <div className={`${styles.row} ${styles.noPrint}`}>
+        <a className={`button button-primary ${styles.button}`} href="#mission">Your mission · {activity.mission.title}</a>
+        <span className={styles.small}>
+          <a href="/library/academy">Change age track</a>. Changing tracks starts a new round.
+          Your answers clear and activities marked done stay ticked.
+        </span>
+      </div>
       <p className={styles.lede}>{activity.summary}</p>
-      <div className={styles.noPrint}>
+      <div id="practice" tabIndex={-1} className={styles.noPrint}>
         <SessionData id="activity-data" routes={[route]} />
         <SessionPlayer sessionId={`academy-${track.id}-${activity.id}`} routes={summaries([route])} paperHref="#on-paper" dataId="activity-data" />
       </div>
-      <section id="mission" className={styles.glass} aria-labelledby="mission-title">
+      <section id="mission" tabIndex={-1} className={styles.glass} aria-labelledby="mission-title">
         <h2 id="mission-title" className={styles.h2}>Mission: {activity.mission.title}</h2>
         <ol className={styles.steps}>{activity.mission.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
         {activity.mission.link && <p style={{ margin: "var(--kw-space-3) 0 0" }}><a href={activity.mission.link.href}>{activity.mission.link.label}</a></p>}
+        <p className={styles.noPrint}><a href="#practice">Try the practice round</a></p>
       </section>
       <section className={styles.glass} aria-labelledby="talk-title">
         <h2 id="talk-title" className={styles.h2}>Talk about it</h2>

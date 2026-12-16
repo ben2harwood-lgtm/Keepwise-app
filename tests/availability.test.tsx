@@ -4,6 +4,8 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import HomePage from "../app/page";
 import HowItWorksPage from "../app/how-it-works/page";
 import WhatYouGetPage from "../app/what-you-get/page";
+import TrustPage from "../app/trust/page";
+import EvidenceCardRoute from "../app/trust/evidence/[slug]/page";
 import * as release from "../lib/release";
 import * as product from "../components/marketing/product";
 import { parsePage } from "../scripts/content/free-launch-link-audit.mjs";
@@ -18,6 +20,51 @@ const pages = () => [HomePage, HowItWorksPage, WhatYouGetPage].map(page => rende
 const rows = (html: string): string[] => parsePage(html)
   .querySelectorAll(".kw-mk-list > li, .kw-mk-moments > li")
   .map((row: { outerHTML: string }) => row.outerHTML);
+
+it.each(["r0", "r1"])("ties every comparison badge to a linked feature in %s", release => {
+  vi.stubEnv("KEEPWISE_RELEASE", release);
+  const page = parsePage(renderToStaticMarkup(WhatYouGetPage()));
+  const badges = page.querySelectorAll(".kw-mk-now");
+  expect(badges.length).toBeGreaterThan(0);
+  for (const badge of badges) {
+    expect(badge.closest("li")?.querySelector("a[href]")?.getAttribute("href"), badge.parentNode.text).toBeTruthy();
+  }
+});
+
+it("never uses a member-only path to mark a linkless free feature available", () => {
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  vi.spyOn(product, "FEATURES", "get").mockReturnValue([
+    { name: "Missing free link", what: "", pillar: "spot", access: "free", status: "now", memberPath: "/library/household" },
+  ]);
+  expect(renderToStaticMarkup(WhatYouGetPage())).not.toContain("Missing free link");
+});
+
+it("keeps privacy visible and only offers pricing from Trust when served", () => {
+  const money = () => parsePage(renderToStaticMarkup(TrustPage())).querySelector('[aria-labelledby="q-money"]');
+  vi.stubEnv("KEEPWISE_RELEASE", "r0");
+  expect(money().querySelector('a[href="/privacy"]')).toBeTruthy();
+  expect(money().text).not.toContain("what membership costs");
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  expect(money().querySelector('[data-kw-buy] a[href="/pricing"]')).toBeTruthy();
+  const { servedPath } = release;
+  vi.spyOn(release, "servedPath").mockImplementation(path => path === "/pricing" ? undefined : servedPath(path));
+  expect(money().querySelector('a[href="/pricing"]')).toBeNull();
+  expect(money().querySelector('a[href="/privacy"]')).toBeTruthy();
+});
+
+it.each(["check-ai-answers-another-way", "dont-trust-how-it-looks-or-sounds"])(
+  "%s lists the course only when the study route is open", async slug => {
+    for (const [release, study, open] of [["r0", "", false], ["r0", "1", false], ["r1", "", false], ["r1", "1", true]] as const) {
+      vi.stubEnv("KEEPWISE_RELEASE", release);
+      vi.stubEnv("KEEPWISE_STUDY", study);
+      const card = await EvidenceCardRoute({ params: Promise.resolve({ slug }) });
+      const used = parsePage(renderToStaticMarkup(card)).querySelector('[aria-labelledby="used-title"]');
+      expect(used.querySelector('a[href="/guides/ai-chatbots"]')).toBeTruthy();
+      expect(used.text.includes("Family course")).toBe(open);
+      expect(Boolean(used.querySelector('a[href="/course"]'))).toBe(open);
+    }
+  },
+);
 
 it("distinguishes a member benefit from a free link on all three pages", () => {
   vi.stubEnv("KEEPWISE_RELEASE", "r1");

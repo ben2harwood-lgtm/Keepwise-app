@@ -43,14 +43,14 @@ async function adult(madeDaysAgo: number, signedInDaysAgo: number | null) {
   return { id: u.id, subject };
 }
 async function member(user: string, starts: string, ends: string) {
-  const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
-    period_start, period_end, session_id) select id, auth_subject, 'system', 'price_madeup', 7900, $2::timestamptz,
+  const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, plan, price_id, amount_pence,
+    period_start, period_end, session_id) select id, auth_subject, 'system', 'family-year', 'price_madeup', 9900, $2::timestamptz,
     $2::timestamptz + interval '1 year', $3 from users where id = $1 returning id`, [user, starts, id("cs_test")]);
   const [sub] = await rows<{ id: string }>(`insert into billing_subscriptions(user_id, intent_id, provider_subscription, plan, status,
-    access_starts, current_period_end, status_at) values ($1, $2, $3, 'founding', 'active', $4, $5, now()) returning id`,
+    access_starts, current_period_end, status_at) values ($1, $2, $3, 'family-year', 'active', $4, $5, now()) returning id`,
     [user, intent.id, id("sub"), starts, ends]);
   await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
-    values ($1, $2, $3, 7900, 'GBP', false, $4::timestamptz - interval '1 day', $5)`, [id("in"), sub.id, id("pi"), starts, ends]);
+    values ($1, $2, $3, 9900, 'GBP', false, $4::timestamptz - interval '1 day', $5)`, [id("in"), sub.id, id("pi"), starts, ends]);
   return sub.id;
 }
 async function household(...users: string[]) {
@@ -106,7 +106,7 @@ describe("household cover is remembered when it ends", () => {
   it("a legacy one-off payer's household covers the joiner too, while open and for 24 months after leaving", async () => {
     const payer = await adult(900, 1); const joiner = await adult(900, 800);
     await rows(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id, paid_at, payment_id)
-      select id, auth_subject, 'system', 'price_madeup', 7900, now() - interval '100 days', now() - interval '100 days' + interval '1 year', $2,
+      select id, auth_subject, 'system', 'price_madeup', 9900, now() - interval '100 days', now() - interval '100 days' + interval '1 year', $2,
         now() - interval '100 days', $3 from users where id = $1`, [payer.id, id("cs_test"), id("pi")]);
     await household(payer.id, joiner.id);
     expect(await dueOf(joiner.id)).toBeNull();
@@ -317,7 +317,7 @@ describe("the final erase check waits for events that would stop it", () => {
     const cutoff = new Date(Date.now() - 120e3).toISOString();
     expect((await rows<{ user_id: string }>("select * from kws_lapsed_members($1::timestamptz, 500)", [cutoff])).map(r => r.user_id)).toContain(joiner.id);
     await rows(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id, paid_at, payment_id)
-      select id, auth_subject, 'system', 'price_madeup', 7900, now() - interval '30 seconds', now() - interval '30 seconds' + interval '1 year', $2,
+      select id, auth_subject, 'system', 'price_madeup', 9900, now() - interval '30 seconds', now() - interval '30 seconds' + interval '1 year', $2,
         now() - interval '30 seconds', $3 from users where id = $1`, [payer.id, id("cs_test"), id("pi")]);
     await expect(stack.sql("select kws_erase_lapsed($1::uuid, $2, $3::timestamptz, '[]'::jsonb)", [joiner.subject, digest(), cutoff]))
       .rejects.toThrow(/not_lapsed/);
@@ -339,7 +339,7 @@ describe("the final erase check waits for events that would stop it", () => {
       // Read the clock once after erasure starts so the period spans exactly one year.
       await paying.query(`with payment as (select clock_timestamp() as paid_at)
         insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence, period_start, period_end, session_id, paid_at, payment_id)
-        select id, auth_subject, 'system', 'price_madeup', 7900, payment.paid_at, payment.paid_at + interval '1 year', $2,
+        select id, auth_subject, 'system', 'price_madeup', 9900, payment.paid_at, payment.paid_at + interval '1 year', $2,
           payment.paid_at, $3 from users cross join payment where id = $1`, [payer.id, id("cs_test"), id("pi")]);
       await paying.query("commit");
       expect(await attempt).toMatch(/not_lapsed/);
@@ -375,8 +375,8 @@ describe("the final erase check waits for events that would stop it", () => {
   it("a co-member's first subscription checkout binding while the erasure waits: users before the checkout, no deadlock", async () => {
     const payer = await adult(1500, 1); const joiner = await adult(1500, 800);
     await household(payer.id, joiner.id);
-    const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, price_id, amount_pence,
-      period_start, period_end, session_id) select id, auth_subject, 'system', 'price_madeup', 7900, now(), now() + interval '1 year', $2
+    const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, plan, price_id, amount_pence,
+      period_start, period_end, session_id) select id, auth_subject, 'system', 'family-year', 'price_madeup', 9900, now(), now() + interval '1 year', $2
       from users where id = $1 returning id`, [payer.id, id("cs_test")]);
     const holding = await connect(); const binding = await connect();
     try {
@@ -385,7 +385,7 @@ describe("the final erase check waits for events that would stop it", () => {
       const erasure = erase(joiner.subject).then(() => "erased", (e: Error) => e.message);
       await settle(); // the erasure took the subscriptions and waits for the payer's users row
       await binding.query("begin");
-      const bound = binding.query("select kws_bind_subscription($1::uuid, $2, 'founding', now(), now() + interval '1 year', now())",
+      const bound = binding.query("select kws_bind_subscription($1::uuid, $2, 'family-year', now(), now() + interval '1 year', now())",
         [intent.id, id("sub")]).then(() => binding.query("commit")).then(() => "bound", (e: Error) => e.message);
       await settle();
       // Before the fix the binder held the checkout and waited for the payer's row, which the erasure got next while

@@ -1,6 +1,6 @@
-import { YEARLY_REMINDER_TIMING } from "./notices/schedule";
-import { pricing, gbp, gbpPence, offer } from "./pricing";
-import { DMCC_SUBSCRIPTIONS_START, foundingFirstRenewal, startOfUkDay, ukDate } from "./billing/subscription";
+import { MONTHLY_REMINDERS, YEARLY_REMINDER_TIMING } from "./notices/schedule";
+import { gbpPence, isPlan, offer, plans, type Plan } from "./pricing";
+import { DMCC_SUBSCRIPTIONS_START, firstRenewal, startOfUkDay, ukDate } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ownEndsAt, type AccessUser } from "./access";
 import { membershipAccessDays, renewalOpen } from "./membership";
@@ -10,35 +10,40 @@ export type CheckoutTier = (typeof CHECKOUT_TIERS)[number];
 export function isCheckoutTier(value: string): value is CheckoutTier {
   return CHECKOUT_TIERS.includes(value as CheckoutTier);
 }
+export function checkoutPath(tier: CheckoutTier, plan: Plan = "family-year") {
+  return `/checkout/${tier}${plan === "family-year" ? "" : `?plan=${plan}`}`;
+}
 // A gift uses the same intent and verified payment path, but never the ordinary checkout page or POST.
 export type BillingTier = CheckoutTier | "gift";
 export function isBillingTier(value: string): value is BillingTier {
   return value === "gift" || isCheckoutTier(value);
 }
-export function checkoutConfig(tier: BillingTier) {
+export function checkoutConfig(tier: BillingTier, plan: Plan = "family-year") {
   if (tier === "gift") return {
     tier, label: "Gift membership", price: gbpPence(offer.giftPence), amountPence: offer.giftPence,
     note: "One payment for 365 days from redemption. No automatic renewal.", available: false,
   };
+  const { name, pence, interval } = plans[plan];
+  const price = gbpPence(pence);
+  const reminders = interval === "month" ? MONTHLY_REMINDERS : `We email you ${YEARLY_REMINDER_TIMING} each renewal.`;
   return {
-    tier, label: tier === "system" ? "Household membership" : "Membership renewal",
-    price: tier === "system" ? `${gbp(pricing.system)} for a year` : `${gbp(pricing.stayCurrentYear)}, one payment`,
+    tier, label: tier === "system" ? name : "Membership renewal",
+    price: tier === "system" ? `${price} for a ${interval}` : `${price}, one payment`,
     note: tier === "system"
-      ? `Founding membership for the whole household. It starts the day you pay, and your first year runs for 365 days from then. It then renews automatically at ${gbp(pricing.foundingRenewal)} a year unless you cancel. We email you ${YEARLY_REMINDER_TIMING} each renewal. You can cancel any time from your account in one step.`
+      ? `One membership for the whole household. It starts the day you pay and renews automatically at ${price} a ${interval} unless you cancel. ${reminders} You can cancel any time from your account in one step.`
       : "One more year of the same household membership.",
-    amountPence: tier === "system" ? offer.systemPence : offer.renewalPence,
-    // Legacy STRIPE_PAYMENT_LINK_SYSTEM / STRIPE_PAYMENT_LINK_STAY_CURRENT
-    // cannot authenticate a buyer and must never enable checkout.
+    amountPence: pence,
+    // Legacy STRIPE_PAYMENT_LINK_SYSTEM / STRIPE_PAYMENT_LINK_STAY_CURRENT cannot authenticate an adult.
     available: false,
   };
 }
 export interface CheckoutIntent {
-  id: string; tier: BillingTier; amountPence: number; currency: "GBP";
+  id: string; tier: BillingTier; plan?: Plan | null; amountPence: number; currency: "GBP";
   priceId: string; sessionId: string | null; createdAt: string; providerContext?: string | null;
 }
 export interface CheckoutIo {
   adult(): Promise<AccessUser | null>;
-  createIntent(userId: string, tier: BillingTier): Promise<CheckoutIntent>;
+  createIntent(userId: string, tier: BillingTier, plan?: Plan): Promise<CheckoutIntent>;
   /** Trusted server adapter: idempotency key = intent.id; never accept browser metadata. */
   createSession(intent: CheckoutIntent): Promise<{ id: string; url: string; intentId: string; tier: BillingTier; amountPence: number; currency: "GBP" }>;
   bindSession(intentId: string, sessionId: string): Promise<void>;
@@ -46,18 +51,18 @@ export interface CheckoutIo {
   noteStartNow(intentId: string, wording: string): Promise<void>;
 }
 /** Redirect only after durable session binding. The native adapter verifies provider mode and terms. */
-export async function prepareCheckout(tier: BillingTier, io: CheckoutIo, startWording = startNowWording().version, now = new Date()): Promise<string> {
+export async function prepareCheckout(tier: BillingTier, io: CheckoutIo, startWording = startNowWording().version, now = new Date(), plan: Plan = "family-year"): Promise<string> {
   if (tier === "gift" && !SUBSCRIPTION_BILLING_READY) throw new Error("checkout_denied");
   // The tick must be in the wording in force now (startNowWording), and the checkout must close before the contract
   // rules change at the next boundary (checkoutOpenNow), so a buyer always pays under the words they were shown.
   if (startWording !== startNowWording(now).version || !checkoutOpenNow(now)) throw new Error("checkout_wording");
   const adult = await io.adult();
-  if (!adult || (tier === "stay-current" && !adult.hasPaidPurchase) ||
+  if (!adult || (tier === "stay-current" && (plan !== "family-year" || !adult.hasPaidPurchase)) ||
       (tier === "system" && adult.hasPaidPurchase)) throw new Error("checkout_denied");
   // KW-A8D: with MEMBERSHIP_ACCESS_DAYS set, renewal opens only once access has ended or is within the window.
   if (tier === "stay-current" && membershipAccessDays() !== null && !renewalOpen(ownEndsAt(adult))) throw new Error("checkout_denied");
-  const intent = await io.createIntent(adult.id, tier);
-  if (intent.tier !== tier || intent.amountPence !== checkoutConfig(tier).amountPence || intent.currency !== "GBP") {
+  const intent = await io.createIntent(adult.id, tier, plan);
+  if (intent.tier !== tier || (tier === "system" && intent.plan !== plan) || intent.amountPence !== checkoutConfig(tier, plan).amountPence || intent.currency !== "GBP") {
     throw new Error("checkout_binding");
   }
   // Recorded before Stripe is reached, so every payment has the request on file.
@@ -74,17 +79,20 @@ export async function prepareCheckout(tier: BillingTier, io: CheckoutIo, startWo
 
 /** Only pass an adult returned by verified server auth. No browser user id enters here. */
 export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
-  createSession: CheckoutIo["createSession"], priceId: string, terminalUnpaid?: (intent: CheckoutIntent) => Promise<string>, providerContext?: string): CheckoutIo {
+  createSession: CheckoutIo["createSession"], priceId: string, terminalUnpaid?: (intent: CheckoutIntent, replacement?: Plan) => Promise<string>, providerContext?: string): CheckoutIo {
   return {
     adult: async () => adult, createSession,
-    async createIntent(userId, tier) {
+    async createIntent(userId, tier, plan: Plan = "family-year") {
       if (userId !== adult.id) throw new Error("checkout_denied");
       const identity = await db.from("users").select("auth_subject").eq("id", adult.id).single();
       if (identity.error || !identity.data?.auth_subject) throw new Error("checkout_denied");
       // Return an existing opportunity unchanged; retire only after provider proof.
       for (let attempt = 0; attempt < 2; attempt++) {
         // KW-A8D: with an access period set, a renewal can be bought before the end (kwa8d_create_renewal).
-        const result = tier === "stay-current" && membershipAccessDays() !== null
+        const result = tier === "system"
+          ? await db.rpc("kws_create_intent", { context_digest: providerContext ?? null, subject: identity.data.auth_subject,
+            selected_plan: plan, provider_price: priceId, amount: plans[plan].pence })
+          : tier === "stay-current" && membershipAccessDays() !== null
           ? await db.rpc("kwa8d_create_renewal", { context_digest: providerContext ?? null, subject: identity.data.auth_subject,
             provider_price: priceId, amount: checkoutConfig(tier).amountPence })
           : await db.rpc(providerContext ? "kwa8b_create_intent" : "kw005_create_intent", { ...(providerContext ? { context_digest: providerContext } : {}), subject: identity.data.auth_subject, package: tier,
@@ -93,20 +101,22 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
         if (result.error || !row) throw new Error("checkout_unavailable");
         if (row.user_id !== adult.id || row.auth_subject !== identity.data.auth_subject || row.refunded ||
             row.tier !== tier || row.currency !== "GBP") throw new Error("checkout_binding");
-        const intent: CheckoutIntent = { id: row.id, tier: row.tier, amountPence: row.amount_pence, currency: row.currency,
+        const intent: CheckoutIntent = { id: row.id, tier: row.tier, plan: row.plan, amountPence: row.amount_pence, currency: row.currency,
           priceId: row.price_id, sessionId: row.session_id, createdAt: row.created_at, providerContext: row.provider_context };
-        const current = row.price_id === priceId && row.amount_pence === checkoutConfig(tier).amountPence;
+        const current = (tier !== "system" || row.plan === plan) && row.price_id === priceId && row.amount_pence === checkoutConfig(tier, plan).amountPence;
         // KW-A8C/KW-A8D: an abandoned renewal is retired the same way as an abandoned first purchase.
         const retirable = !attempt && !!terminalUnpaid && !!intent.sessionId;
         if (current && !retirable) return intent;
         if (!retirable) throw new Error("intent_recovery_required");
         let provider_session: string;
-        try { provider_session = await terminalUnpaid(intent); } catch (error) {
+        const changingPlan = tier === "system" && isPlan(intent.plan) && intent.plan !== plan;
+        if (changingPlan && (row.paid_at || row.payment_id)) throw new Error("intent_recovery_required");
+        try { provider_session = await terminalUnpaid(intent, changingPlan ? plan : undefined); } catch (error) {
           // Today's price, session not proven expired+unpaid (open or paid): reuse it unchanged.
           if (current && error instanceof Error && error.message === "intent_recovery_required") return intent;
           throw error;
         }
-        // Terminal verification is read-only and must confirm the existing exact binding.
+        // Only retire the exact binding verified by Stripe.
         if (provider_session !== intent.sessionId) throw new Error("intent_recovery_required");
         const retired = await db.rpc("kwa8b_retire_intent", { intent: intent.id, provider_session });
         if (retired.error) throw new Error("intent_recovery_required");
@@ -124,12 +134,7 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
   };
 }
 
-/**
- * Live payments stay closed until subscription billing (docs/launch/SUBSCRIPTIONS.md steps 2-5) lands:
- * the offer now promises automatic renewal, reminders and one-step cancel, which the one-off
- * payment flow cannot keep. Test mode takes no money, so it stays open for building. Flipping this
- * is part of the step that ships renewal, reminders and cancel; it is never an environment setting.
- */
+/** Live sales stay closed pending the 8 January readiness review. */
 export const SUBSCRIPTION_BILLING_READY = false;
 export function liveCheckoutAllowed(mode: "test" | "live" | undefined): boolean {
   return mode !== "live" || SUBSCRIPTION_BILLING_READY;
@@ -138,27 +143,30 @@ export function liveCheckoutAllowed(mode: "test" | "live" | undefined): boolean 
 export const RENEWAL_REMINDER_LINE = `Reminder: we email you ${YEARLY_REMINDER_TIMING} each yearly renewal, with the date, the price and how to cancel.`;
 
 /** The UK date for checkout and the examples in section 5 of the terms. */
-export function firstRenewalDate(paidAt: Date): string {
-  return foundingFirstRenewal(paidAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
+export function firstRenewalDate(paidAt: Date, interval: "year" | "month" = "year"): string {
+  return firstRenewal(paidAt, interval).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 }
 
 /**
  * The key information shown together before payment, separate from the full terms
  * (DMCC Act 2024 s256, Schedule 23). Monthly equivalents are rounded to the penny.
  */
-export function foundingKeyInfo(now = new Date()): string[] {
-  const monthly = (pence: number) => gbpPence(Math.round(pence / 12));
-  const renews = firstRenewalDate(now);
+export function keyInfo(now = new Date(), plan: Plan = "family-year"): string[] {
+  const { interval, pence } = plans[plan];
+  const yearly = interval === "year";
+  const equivalent = yearly ? ` (about ${gbpPence(Math.round(pence / 12))} a month)` : "";
+  const renews = firstRenewalDate(now, interval);
+  const timing = yearly ? ", and a day later if you pay after it: always 365 days after the day you pay" : ", one calendar month after payment";
   return [
-    `Today: you pay ${gbp(pricing.system)} for your first year (about ${monthly(offer.systemPence)} a month).`,
-    "Starts: today. Your membership opens as soon as the payment goes through, and your first year runs for 365 days from then.",
-    `First renewal: ${renews} if you pay before midnight tonight (UK time), and a day later if you pay after it: always 365 days after the day you pay, at ${gbp(pricing.foundingRenewal)} (about ${monthly(offer.foundingRenewalPence)} a month). It then renews automatically every year unless you cancel. If we ever change the renewal price, we tell you before your next renewal, in time to cancel before you are charged.`,
-    RENEWAL_REMINDER_LINE,
-    "Cancel: any time, in one step, from your account page. Your membership then runs to the end of the year you have paid for and is not renewed.",
-    "Refunds: you can cancel within 14 days of paying, by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back, whether or not you have used it. We promise the same after every yearly renewal. This is on top of your rights under UK consumer law.",
+    `Today: you pay ${gbpPence(pence)} for your first ${interval}${equivalent}.`,
+    `Starts: today. Your membership opens as soon as the payment goes through, and your first ${interval} runs for ${yearly ? "365 days" : "one calendar month"} from then.`,
+    `First renewal: ${renews} if you pay before midnight tonight (UK time)${timing}, at ${gbpPence(pence)}${equivalent}. It then renews automatically every ${interval} unless you cancel. If we ever change the renewal price, we tell you before your next renewal, in time to cancel before you are charged.`,
+    yearly ? RENEWAL_REMINDER_LINE : MONTHLY_REMINDERS,
+    `Cancel: any time, in one step, from your account page. Your membership then runs to the end of the ${interval} you have paid for and is not renewed.`,
+    `Refunds: you can cancel within 14 days of paying, by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back, whether or not you have used it. We promise the same after every ${interval}ly renewal. This is on top of your rights under UK consumer law.`,
     // Contracts made from 1 January 2027 have the statutory renewal cooling-off period (DMCC Act 2024 s265; the
     // 2026 Regulations): stated for them (Schedule 23), and never claimed for a December contract.
-    ...(ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? [RENEWAL_COOLING_OFF_LINE] : []),
+    ...(yearly && ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? [RENEWAL_COOLING_OFF_LINE] : []),
     "Household: one membership covers your household. Each adult keeps their own sign-in private, and children use the material with an adult.",
   ];
 }

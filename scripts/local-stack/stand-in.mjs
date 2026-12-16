@@ -19,7 +19,7 @@ import path from "node:path";
 const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs"];
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
 const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "kwn_payment_dates", "notice_choices"];
-const FUNCTIONS = ["kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kws_set_access_days", "kws_lapsed_signins", "kws_erase_signin", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households",
+const FUNCTIONS = ["kws_create_intent", "kws_bind_subscription", "kws_apply_event", "kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kws_set_access_days", "kws_lapsed_signins", "kws_erase_signin", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households",
   "kws_gifts_for", "kws_issue_gift", "kws_redeem_gift", "kws_refund_gift",
   // Team 12 notices (supabase/migrations/kwn_notices.sql).
   "kwn_record_ack", "kwn_due_acks",
@@ -278,7 +278,8 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       const scalar = await asRole(role, `select (${call})::text as body`, values);
       return { status: 200, body: JSON.parse(scalar.rows[0].body) };
     }
-    // A single-column RETURNS TABLE (e.g. kwn_record_ack) needs a row alias, or PostgreSQL gives row_to_json a scalar.
+    // A single OUT column (kwn_record_ack returns TABLE(key text)) makes a bare
+    // function alias a scalar. Project the row first so row_to_json keeps its column name.
     const result = await asRole(role, `select row_to_json(r)::text as body from (select * from ${call}) r`, values);
     // Like PostgREST: a set-returning function answers with an array (possibly empty).
     if (fn.many) return { status: 200, body: result.rows.map((row) => JSON.parse(row.body)) };
