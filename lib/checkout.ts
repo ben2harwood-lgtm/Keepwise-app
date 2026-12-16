@@ -213,6 +213,11 @@ const ticks = {
 export const START_NOW_DECEMBER = ticks["family-year"].december;
 export const START_NOW_JANUARY = ticks["family-year"].january;
 
+/** An upgrade changes the existing subscription. Its express request keeps the original wording. */
+export function upgradeStartWording(now: Date) {
+  return ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? originalJanuary : originalDecember;
+}
+
 /** The tick in force for this plan at a moment (UK calendar). */
 export function startNowWording(now = new Date(), plan: Plan = "family-year") {
   return ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? ticks[plan].january : ticks[plan].december;

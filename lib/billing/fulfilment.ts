@@ -151,7 +151,7 @@ export function list(value: unknown): Record<string, unknown>[] {
   if (result.object !== "list" || result.has_more !== false || !Array.isArray(result.data)) throw new Error("stripe_list");
   return result.data.map(object);
 }
-function validatePrice(value: unknown, intent: CheckoutIntent, config: StripeConfig, recurring: boolean, requireActive = false): void {
+export function validatePrice(value: unknown, intent: Pick<CheckoutIntent, "plan" | "priceId" | "amountPence">, config: StripeConfig, recurring: boolean, requireActive = false): void {
   const price = modeObject(value, "price", config);
   const termsMatch = recurring
     ? isPlan(intent.plan) && price.type === "recurring" && object(price.recurring).interval === plans[intent.plan].interval && object(price.recurring).interval_count === 1 &&
@@ -418,7 +418,7 @@ export async function receiveStripeEvent(request: Request, config: StripeConfig,
       if (projection?.kind === "invoice_paid") await settleRenewalAfterRefund(projection, config, fetcher);
       return new Response(null, { status: 204, headers });
     }
-    const subscriptionRefund = await subscriptionRefundProjection(event, config, fetcher);
+    const subscriptionRefund = await subscriptionRefundProjection(event, config, db, fetcher);
     if (subscriptionRefund) {
       await persistSubscriptionEvent(db, subscriptionRefund, subscriptionEventDigest(event));
       // Recorded first, then the subscription ends: a failure here answers 503, Stripe retries, and the record is
