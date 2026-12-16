@@ -1545,6 +1545,20 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-16",
       "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
+    },
+    {
+      "id": "CLM-181",
+      "wording": "These checks show you the settings on screen. They cannot confirm what the app has kept or deleted.",
+      "sources": [
+        "docs/content/ai-app-setup-guides.md"
+      ],
+      "surfaces": [],
+      "kind": "boundary",
+      "evidence": "The four drafts ask families to inspect their own settings. There is no connection to an app or check of its records.",
+      "scope": "Closed AI app set-up drafts for educator review only. Applies to the manual checks in all four guides.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The checks change scope or the guides gain access to account data."
     }
   ]
 }
