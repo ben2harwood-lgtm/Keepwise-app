@@ -1357,10 +1357,267 @@
       "withdrawWhen": "The activity changes or timing checks do not support the estimate."
     },
     {
+      "id": "CLM-186",
+      "wording": "Try five mixed cases",
+      "sources": ["components/course/mixed-review.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
+      "kind": "access",
+      "evidence": "tests/course/mixed-review.test.tsx checks the five fictional decisions in each round, paper choices and spoken feedback against the course practice data.",
+      "scope": "Optional practice after sessions 3, 6 and 9 only. All case wording, choices and feedback in components/course/mixed-review.ts await guides review and Ben’s sign-off. Off by default.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The number of cases, session availability or supported formats change."
+    },
+    {
+      "id": "CLM-171",
+      "wording": "Fictional practice. No call or message is sent.",
+      "sources": ["components/course/sample.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
+      "kind": "boundary",
+      "evidence": "SessionPlayer uses button selections and in-memory feedback. PaperSession prints fictional choices. Tests in tests/course/front-door.test.tsx and tests/course/practice.test.ts.",
+      "scope": "Practice choices in the family course, excluding separate help links and actions outside the exercise.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "Any practice choice can contact someone or hand off to a calling or messaging app."
+    },
+    {
+      "id": "CLM-076",
+      "wording": "Your new year starts today. We deduct the unused days on your Family payment.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "access",
+      "evidence": "Team 2 E4. See docs/launch/SUBSCRIPTIONS.md, tests/membership-actions.test.ts and tests-db/subscriptions.test.ts.",
+      "scope": "Family to Family Plus upgrades in test mode only. Live checkout remains closed.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The upgrade credit, term or reinstatement rule changes."
+    },
+    {
+      "id": "CLM-077",
+      "wording": "A full refund ends Plus. Family returns only if its own refund window is still open, and only until the original paid period ends. It will not renew.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "access",
+      "evidence": "Team 2 E4. See docs/launch/SUBSCRIPTIONS.md, tests/membership-actions.test.ts and tests-db/subscriptions.test.ts.",
+      "scope": "Family to Family Plus upgrades in test mode only. Live checkout remains closed.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The upgrade credit, term or reinstatement rule changes."
+    },
+    {
+      "id": "CLM-078",
+      "wording": "Your KeepWise Family access continues until",
+      "sources": ["lib/notices/templates.ts"],
+      "surfaces": ["Family Plus purchase confirmation email"],
+      "kind": "access",
+      "evidence": "kwn_due_confirmations in supabase/migrations/kws_plus_upgrade.sql reports the restored Family end date. See tests-db/plus-upgrade.sql and tests/notices/notices.test.ts.",
+      "scope": "Refunded Family Plus upgrades with remaining Family access only. The original Family period ends without renewal.",
+      "owner": "Team 2",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
+      "withdrawWhen": "Family restoration, the access end date or the renewal rule changes."
+    },
+    {
+      "id": "CLM-079",
+      "wording": "A full refund ends Family Plus straight away. If your Family payment is still eligible for a refund when we refund Plus and your original Family period is still running, your Family access continues until",
+      "sources": ["lib/notices/templates.ts"],
+      "surfaces": ["Family Plus purchase confirmation email"],
+      "kind": "access",
+      "evidence": "lib/billing/subscription-events.ts checks Family eligibility at refund. The confirmation uses the credited invoice end date in supabase/migrations/kws_plus_upgrade.sql. See tests-db/plus-upgrade.sql and tests/notices/notices.test.ts.",
+      "scope": "Before a full upgrade refund, the confirmation describes both outcomes. Eligible Family access ends on its original date without renewal. Otherwise membership ends immediately.",
+      "owner": "Team 2",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
+      "withdrawWhen": "The refund eligibility, access or renewal rules change."
+    },
+    {
+      "id": "CLM-180",
+      "wording": "Signing out leaves saved plans and progress in this browser. Anyone using the same browser profile may see them. Remove downloaded copies separately.",
+      "sources": [
+        "app/account/page.tsx"
+      ],
+      "surfaces": [
+        "/account"
+      ],
+      "kind": "privacy",
+      "evidence": "app/auth/sign-out/route.ts clears session cookies. lib/member/browser.ts reads saved work from browser storage. tests/account-view.test.ts checks the warning.",
+      "scope": "Saved work in the same browser profile and copies downloaded by the adult. Shared-browser isolation still needs a two-adult walk.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
+      "withdrawWhen": "Sign-out clears saved work or the browser stores it separately for each adult."
+    },
+    {
+      "id": "CLM-161",
+      "wording": "Minimum commitment is the first paid period, subject to your cancellation and refund rights.",
+      "sources": [
+        "lib/checkout.ts"
+      ],
+      "surfaces": [
+        "/checkout/system",
+        "/terms",
+        "Purchase confirmation"
+      ],
+      "kind": "access",
+      "evidence": "The plan interval and firstRenewal in lib/billing/subscription.ts determine the first period. The account can stop renewal during it.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
+      "withdrawWhen": "The minimum term or refund policy changes."
+    },
+    {
+      "id": "CLM-162",
+      "wording": "No minimum notice is needed. Cancel before the renewal date to avoid the next payment.",
+      "sources": [
+        "lib/checkout.ts"
+      ],
+      "surfaces": [
+        "/checkout/system",
+        "/terms",
+        "Purchase confirmation"
+      ],
+      "kind": "access",
+      "evidence": "The account offers one-step cancellation at period end. See tests/membership-actions.test.ts and the renewal reminder in lib/notices/templates.ts.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
+      "withdrawWhen": "The cancellation deadline or effect of cancelling changes."
+    },
+    {
+      "id": "CLM-163",
+      "wording": "Price changes apply only at renewal. We email you the new price in time to cancel.",
+      "sources": [
+        "lib/checkout.ts"
+      ],
+      "surfaces": [
+        "/checkout/system",
+        "/terms",
+        "Purchase confirmation"
+      ],
+      "kind": "access",
+      "evidence": "Terms sections 4 and 7 cover advance notice and account emails. Ben must confirm the process before any price change, including months without a routine reminder.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
+      "withdrawWhen": "The notice method, timing or renewal price policy changes."
+    },
+    {
+      "id": "CLM-164",
+      "wording": "We accept card payments only, in pounds sterling.",
+      "sources": [
+        "lib/legal.ts"
+      ],
+      "surfaces": [
+        "/checkout/system",
+        "/terms",
+        "Purchase confirmation"
+      ],
+      "kind": "access",
+      "evidence": "lib/billing/fulfilment.ts requests only card payments and verifies GBP prices.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
+      "withdrawWhen": "The payment methods or currency change."
+    },
+    {
+      "id": "CLM-165",
+      "wording": "Online only, for one household. The buyer must be a parent or carer aged 18 or over.",
+      "sources": [
+        "lib/legal.ts"
+      ],
+      "surfaces": [
+        "/checkout/system",
+        "/terms",
+        "Purchase confirmation"
+      ],
+      "kind": "access",
+      "evidence": "Membership terms sections 2, 3 and 7 and the adult checkout session requirement.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
+      "withdrawWhen": "Eligibility, delivery or household access changes."
+    },
+    {
+      "id": "CLM-166",
+      "wording": "You need an up-to-date web browser and an internet connection to use the library. You need access to your email for sign-in codes.",
+      "sources": [
+        "lib/legal.ts"
+      ],
+      "surfaces": [
+        "/checkout/system",
+        "/terms",
+        "Purchase confirmation"
+      ],
+      "kind": "access",
+      "evidence": "The online library uses a browser and the sign-in flow uses an emailed code. See terms sections 7 and 8.",
+      "scope": "Family and Family Plus subscriptions.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-16",
+      "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
+    },
+    {
+      "id": "CLM-172",
+      "wording": "The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "app/api/account/export/route.ts and lib/billing/account.ts scope the download to the adult. See tests/account-export.test.ts.",
+      "scope": "Signed-in account download, excluding local First Phone answers and progress.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The account export fields, ownership rules or amount units change."
+    },
+    {
+      "id": "CLM-173",
+      "wording": "After account deletion we keep payment records, including amounts, dates and provider references.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "supabase/migrations/kws_erasure.sql removes the account link from financial records. Database and provider verification remain outstanding.",
+      "scope": "Application payment records only. No retention period, legal basis or provider deletion promise.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Erasure changes the financial records retained or the provider references they contain."
+    },
+    {
+      "id": "CLM-174",
+      "wording": "Clearing removes the First Phone answers and completion ticks for all First Phone plans in this browser.",
+      "sources": ["app/account/BrowserPrivacy.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "lib/first-phone/browser.ts clears temporary and stored answers. BrowserPrivacy removes the shared progress record and reads back both keys. See tests/ult/fin-ult-m4/privacy.test.tsx.",
+      "scope": "Successful local clear on this browser profile only. Excludes downloaded copies, other devices and other open tabs' memory.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "First Phone answers or progress move to different storage or the clear action changes."
+    },
+    {
       "id": "CLM-181",
       "wording": "What happens next in this story?",
-      "sources": ["components/course/types.ts"],
-      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
+      "sources": [
+        "components/course/types.ts"
+      ],
+      "surfaces": [
+        "/course/the-voice-and-the-ask",
+        "/course/the-voice-and-the-ask/paper",
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
       "kind": "boundary",
       "evidence": "Fictional practice only. See docs/content/course/decision-table.md and tests/course/consequences.test.tsx for the wording check against the player and adult key.",
       "scope": "Sessions 1–9, each in Together, Alongside and Hard cases order. Each entry below covers one choice or contact, in play order. No learning result is claimed.",
@@ -1879,208 +2136,6 @@
         "The same offer comes back without a booking record. Try the centre independently.",
         "The centre checks the booking. You can weigh up the new time against your shift."
       ]
-    },
-    {
-      "id": "CLM-171",
-      "wording": "Fictional practice. No call or message is sent.",
-      "sources": ["components/course/sample.ts"],
-      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
-      "kind": "boundary",
-      "evidence": "SessionPlayer uses button selections and in-memory feedback. PaperSession prints fictional choices. Tests in tests/course/front-door.test.tsx and tests/course/practice.test.ts.",
-      "scope": "Practice choices in the family course, excluding separate help links and actions outside the exercise.",
-      "owner": "Team 8 Content",
-      "status": "pending-ben",
-      "withdrawWhen": "Any practice choice can contact someone or hand off to a calling or messaging app."
-    },
-    {
-      "id": "CLM-076",
-      "wording": "Your new year starts today. We deduct the unused days on your Family payment.",
-      "sources": ["app/account/page.tsx"],
-      "surfaces": ["/account"],
-      "kind": "access",
-      "evidence": "Team 2 E4. See docs/launch/SUBSCRIPTIONS.md, tests/membership-actions.test.ts and tests-db/subscriptions.test.ts.",
-      "scope": "Family to Family Plus upgrades in test mode only. Live checkout remains closed.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "The upgrade credit, term or reinstatement rule changes."
-    },
-    {
-      "id": "CLM-077",
-      "wording": "A full refund ends Plus. Family returns only if its own refund window is still open, and only until the original paid period ends. It will not renew.",
-      "sources": ["app/account/page.tsx"],
-      "surfaces": ["/account"],
-      "kind": "access",
-      "evidence": "Team 2 E4. See docs/launch/SUBSCRIPTIONS.md, tests/membership-actions.test.ts and tests-db/subscriptions.test.ts.",
-      "scope": "Family to Family Plus upgrades in test mode only. Live checkout remains closed.",
-      "owner": "Team 2",
-      "status": "pending-ben",
-      "withdrawWhen": "The upgrade credit, term or reinstatement rule changes."
-    },
-    {
-      "id": "CLM-078",
-      "wording": "Your KeepWise Family access continues until",
-      "sources": ["lib/notices/templates.ts"],
-      "surfaces": ["Family Plus purchase confirmation email"],
-      "kind": "access",
-      "evidence": "kwn_due_confirmations in supabase/migrations/kws_plus_upgrade.sql reports the restored Family end date. See tests-db/plus-upgrade.sql and tests/notices/notices.test.ts.",
-      "scope": "Refunded Family Plus upgrades with remaining Family access only. The original Family period ends without renewal.",
-      "owner": "Team 2",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-16",
-      "withdrawWhen": "Family restoration, the access end date or the renewal rule changes."
-    },
-    {
-      "id": "CLM-079",
-      "wording": "A full refund ends Family Plus straight away. If your Family payment is still eligible for a refund when we refund Plus and your original Family period is still running, your Family access continues until",
-      "sources": ["lib/notices/templates.ts"],
-      "surfaces": ["Family Plus purchase confirmation email"],
-      "kind": "access",
-      "evidence": "lib/billing/subscription-events.ts checks Family eligibility at refund. The confirmation uses the credited invoice end date in supabase/migrations/kws_plus_upgrade.sql. See tests-db/plus-upgrade.sql and tests/notices/notices.test.ts.",
-      "scope": "Before a full upgrade refund, the confirmation describes both outcomes. Eligible Family access ends on its original date without renewal. Otherwise membership ends immediately.",
-      "owner": "Team 2",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-16",
-      "withdrawWhen": "The refund eligibility, access or renewal rules change."
-    },
-    {
-      "id": "CLM-180",
-      "wording": "Signing out leaves saved plans and progress in this browser. Anyone using the same browser profile may see them. Remove downloaded copies separately.",
-      "sources": [
-        "app/account/page.tsx"
-      ],
-      "surfaces": [
-        "/account"
-      ],
-      "kind": "privacy",
-      "evidence": "app/auth/sign-out/route.ts clears session cookies. lib/member/browser.ts reads saved work from browser storage. tests/account-view.test.ts checks the warning.",
-      "scope": "Saved work in the same browser profile and copies downloaded by the adult. Shared-browser isolation still needs a two-adult walk.",
-      "owner": "Team 2 Money, account and legal",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-16",
-      "withdrawWhen": "Sign-out clears saved work or the browser stores it separately for each adult."
-    },
-    {
-      "id": "CLM-161",
-      "wording": "Minimum commitment is the first paid period, subject to your cancellation and refund rights.",
-      "sources": [
-        "lib/checkout.ts"
-      ],
-      "surfaces": [
-        "/checkout/system",
-        "/terms",
-        "Purchase confirmation"
-      ],
-      "kind": "access",
-      "evidence": "The plan interval and firstRenewal in lib/billing/subscription.ts determine the first period. The account can stop renewal during it.",
-      "scope": "Family and Family Plus subscriptions.",
-      "owner": "Team 2 Money, account and legal",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-16",
-      "withdrawWhen": "The minimum term or refund policy changes."
-    },
-    {
-      "id": "CLM-162",
-      "wording": "No minimum notice is needed. Cancel before the renewal date to avoid the next payment.",
-      "sources": [
-        "lib/checkout.ts"
-      ],
-      "surfaces": [
-        "/checkout/system",
-        "/terms",
-        "Purchase confirmation"
-      ],
-      "kind": "access",
-      "evidence": "The account offers one-step cancellation at period end. See tests/membership-actions.test.ts and the renewal reminder in lib/notices/templates.ts.",
-      "scope": "Family and Family Plus subscriptions.",
-      "owner": "Team 2 Money, account and legal",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-16",
-      "withdrawWhen": "The cancellation deadline or effect of cancelling changes."
-    },
-    {
-      "id": "CLM-163",
-      "wording": "Price changes apply only at renewal. We email you the new price in time to cancel.",
-      "sources": [
-        "lib/checkout.ts"
-      ],
-      "surfaces": [
-        "/checkout/system",
-        "/terms",
-        "Purchase confirmation"
-      ],
-      "kind": "access",
-      "evidence": "Terms sections 4 and 7 cover advance notice and account emails. Ben must confirm the process before any price change, including months without a routine reminder.",
-      "scope": "Family and Family Plus subscriptions.",
-      "owner": "Team 2 Money, account and legal",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-16",
-      "withdrawWhen": "The notice method, timing or renewal price policy changes."
-    },
-    {
-      "id": "CLM-164",
-      "wording": "We accept card payments only, in pounds sterling.",
-      "sources": [
-        "lib/legal.ts"
-      ],
-      "surfaces": [
-        "/checkout/system",
-        "/terms",
-        "Purchase confirmation"
-      ],
-      "kind": "access",
-      "evidence": "lib/billing/fulfilment.ts requests only card payments and verifies GBP prices.",
-      "scope": "Family and Family Plus subscriptions.",
-      "owner": "Team 2 Money, account and legal",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-16",
-      "withdrawWhen": "The payment methods or currency change."
-    },
-    {
-      "id": "CLM-165",
-      "wording": "Online only, for one household. The buyer must be a parent or carer aged 18 or over.",
-      "sources": [
-        "lib/legal.ts"
-      ],
-      "surfaces": [
-        "/checkout/system",
-        "/terms",
-        "Purchase confirmation"
-      ],
-      "kind": "access",
-      "evidence": "Membership terms sections 2, 3 and 7 and the adult checkout session requirement.",
-      "scope": "Family and Family Plus subscriptions.",
-      "owner": "Team 2 Money, account and legal",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-16",
-      "withdrawWhen": "Eligibility, delivery or household access changes."
-    },
-    {
-      "id": "CLM-166",
-      "wording": "You need an up-to-date web browser and an internet connection to use the library. You need access to your email for sign-in codes.",
-      "sources": [
-        "lib/legal.ts"
-      ],
-      "surfaces": [
-        "/checkout/system",
-        "/terms",
-        "Purchase confirmation"
-      ],
-      "kind": "access",
-      "evidence": "The online library uses a browser and the sign-in flow uses an emailed code. See terms sections 7 and 8.",
-      "scope": "Family and Family Plus subscriptions.",
-      "owner": "Team 2 Money, account and legal",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-16",
-      "withdrawWhen": "Library compatibility, connectivity or sign-in requirements change."
     }
   ]
 }
