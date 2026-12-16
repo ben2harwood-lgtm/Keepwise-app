@@ -10,11 +10,11 @@ Send each answer to the Keepwise coordinator chat. Words in quotes are ready to 
 
 1. ~~Trade mark search~~ done 16 Nov by the coordinator through TMview (UK data included): no UK mark for Keepwise in any class; one EU mark for baby monitors and similar devices (class 9, 2021) that has no UK effect. Note: `full-steam/coordinator/keepwise-trademark-search-2026-11-16.md`. Optional: file your own UK application (IPO fee). Then buy the web addresses (classes 9, 41, 42) and buy keepwise.uk and getkeepwise.co.uk. Then send: "Domain bought".
 2. Check that you can receive and reply at `hello@keepwise.uk`. Give the ICO number for the selling company or register at ico.org.uk.
-3. ~~Commercial terms~~ Access for a year, renew by buying again: decided 15 Nov and built. Price £79 confirmed 15 Nov.
+3. ~~Commercial terms~~ Prices approved 13 December. See [SUBSCRIPTIONS.md](SUBSCRIPTIONS.md). Live checkout stays closed pending the 8 January review.
 4. Terms, privacy and refund pages. Send: "D2 terms approved", or say what to change.
 5. July rule. Send: "July rule lifted for the skeleton", or name who reads.
-6. Create Stripe test mode and put the three test values into the hosting settings (step 5 below). Then send: "Test keys are in".
-7. After the hosted test rehearsal passes, send: "Go live".
+6. Create Stripe test mode and put the test settings into the hosting settings (step 5 below). Then send: "Test keys are in".
+7. Keep checkout closed pending the 8 January readiness review.
 
 ## Before anything goes live
 
@@ -36,17 +36,16 @@ Send each answer to the Keepwise coordinator chat. Words in quotes are ready to 
 3. **Approve the words.** Read and approve, or change:
    - ~~the facts sheet~~ approved 15 Nov (`Next Gen Learning Platform/drafts/keepwise-facts-sheet-for-approval-2026-11-13.md`);
    - the terms, privacy and refund pages (`KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md`).
-   **Commercial terms.** Decided 15 Nov: access lasts a year; renewal is one more one-off payment, open from 30 days
-   before the end, running on from the end date (built: KW-A8D, setting `MEMBERSHIP_ACCESS_DAYS=365`). Price: £79,
-   confirmed by Ben 15 Nov.
+   **Commercial terms.** KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year.
+   Plans renew automatically unless cancelled.
 4. **The July rule.** July's plan said no sale before a safeguarding read and a privacy read. You have not lifted it in
    words. Either say "lifted for the skeleton" or name who reads.
 
 ## Switch-on (these start paid services)
 
-5. **Payment account (Stripe), test mode first.** Create the test-mode GBP price using the agreed terms from step 3
-   and the webhook endpoint `<site address>/api/billing/webhook`, then give the lane the three test values
-   (secret key, webhook secret, price id)
+5. **Payment account (Stripe), test mode first.** Create the three recurring test-mode GBP prices using the agreed terms from step 3
+   and the webhook endpoint `<site address>/api/billing/webhook`, then give the lane the test settings
+   (test secret key, webhook secret and three price IDs)
    through the hosting settings, never in chat. Then the lane runs the same rehearsal against the Stripe sandbox; only
    fakes have been tested so far. Card payments only.
    In Stripe settings, turn on its own emails for successful payments and refunds: those are the purchase and refund
@@ -59,8 +58,7 @@ Send each answer to the Keepwise coordinator chat. Words in quotes are ready to 
    `LIBRARY_PREVIEW` unset, `MEMBERSHIP_ACCESS_DAYS=365`, and `BILLING_MODE=test` until step 9.
    Host: Cloudflare Workers Free, see CLOUDFLARE_HOSTING.md.
 9. **Go live.** Complete the decisions and approvals above and pass a hosted test-mode rehearsal with the actual
-   providers. After Ben explicitly authorizes live sales, swap the three Stripe values for live ones, set
-   `BILLING_MODE=live`, and buy one membership yourself with a real card, then refund it.
+   providers. Live settings and sales remain off until the 8 January review and separate approval from Ben.
 
 ## Known gaps to review before launch (all on the stage-end list)
 

@@ -55,15 +55,24 @@ export function AcademyStatus({ baseSchema }: { baseSchema: MemberSchema }) {
   </div>;
 }
 
-/** Track page: which activities are done. */
+/** One mission for the chosen track. Replaying never clears a completion mark. */
 export function TrackStatus({ baseSchema, track }: { baseSchema: MemberSchema; track: string }) {
   const { ready, progress } = useAcademy(baseSchema);
   const t = TRACKS.find((x) => x.id === track);
-  if (!ready || !t) return null;
-  const n = doneIn(progress, track);
-  return <p className={styles.small} aria-live="polite" style={{ margin: 0 }}>
-    {n === 0 ? "Nothing marked done yet in this track." : n === t.activities.length ? "Every activity in this track is done." : `${n} of ${t.activities.length} done: ${t.activities.filter((a) => progress.done[`${track}/${a.id}`]).map((a) => a.title).join(", ")}.`}
-  </p>;
+  if (!t) return null;
+  const completed = t.activities.filter((a) => progress.done[`${track}/${a.id}`]);
+  const next = t.activities.find((a) => !progress.done[`${track}/${a.id}`]);
+  const suggested = next ?? t.activities[0];
+  return <section className={styles.glass} aria-labelledby="suggested-mission" aria-live="polite">
+    <h2 id="suggested-mission" className={styles.h2}>Your mission</h2>
+    <a className={`button button-primary ${styles.button}`} href={`/library/academy/${track}/${suggested.id}#mission`}>
+      {next ? "Start" : "Try again"} · {suggested.mission.title}
+    </a>
+    {ready && <p className={styles.small} style={{ marginBottom: 0 }}>
+      {!next ? "Every activity in this track is done." : completed.length === 0 ? "Nothing marked done yet in this track."
+        : `${completed.length} of ${t.activities.length} done: ${completed.map((a) => a.title).join(", ")}.`}
+    </p>}
+  </section>;
 }
 
 /** Activity page: the one button that writes anything. */

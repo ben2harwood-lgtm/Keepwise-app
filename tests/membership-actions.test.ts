@@ -1,4 +1,5 @@
 /** KW-S2 step 4: one-step cancel, undo and refund-and-end through the real route (mocked Stripe, session and database). */
+import * as legalChecks from "../lib/legal";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -17,7 +18,8 @@ import { getDb } from "../lib/db";
 import { POST } from "../app/api/account/membership/route";
 import { POST as runJob } from "../app/api/ops/notices/route";
 import AccountPage from "../app/account/page";
-import { paymentRefund } from "../lib/billing/membership-account";
+import { upgradeQuote } from "../lib/billing/upgrade";
+import { paymentRefund, type MemberSubscription } from "../lib/billing/membership-account";
 
 const now = Date.parse("2027-02-01T12:00:00.000Z");
 const APP = "https://keepwise.test";
@@ -25,9 +27,9 @@ const APP = "https://keepwise.test";
 type RenewalCapture = { at: number | null; refunded?: number; outstanding?: boolean };
 function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolean; refundFailsOnce?: boolean; capture?: RenewalCapture } = {}) {
   const subRow = { id: "row1", user_id: opts.otherAdult ? "someone-else" : "adult", intent_id: "intent", provider_subscription: "sub_mine",
-    plan: "founding", status: "active", cancel_at_period_end: false, access_starts: "2027-01-18T00:00:00Z",
+    plan: "family-year", status: "active", cancel_at_period_end: false, access_starts: "2027-01-18T00:00:00Z",
     current_period_end: "2028-01-18T00:00:00Z", ended_at: null as string | null, created_at: "2026-12-20T10:00:00Z" };
-  const payRow = { subscription_id: "row1", invoice_id: "in_first", payment_id: "pi_first", amount_pence: opts.renewal ? 9900 : 7900,
+  const payRow = { subscription_id: "row1", invoice_id: "in_first", payment_id: "pi_first", amount_pence: 9900,
     renewal: opts.renewal ?? false, paid_at: opts.paidAt ?? "2027-01-25T12:00:00Z", period_end: "2028-01-18T00:00:00Z", refunded: false, cancel_info_at: opts.paidAt ?? "2027-01-25T12:00:00Z" };
   const provider = { object: "subscription", id: "sub_mine", livemode: false, status: "active", ended_at: null as number | null,
     cancel_at_period_end: false, cancel_at: null as number | null, canceled_at: null as number | null,
@@ -107,6 +109,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
     ({ error: null, data: table === "billing_subscriptions" ? [subRow] : [payRow] })) })) }));
   let original: string | undefined;
   const rpc = vi.fn().mockImplementation(async (name, args) => {
+    if (name === "kws_prepare_upgrade") return { data: { attempt: "42", retry: false } };
     if (name === "kwn_request_cancellation") {
       if (!original && !args.allow_new) return { data: [] };
       original ??= args.sent_at;
@@ -133,7 +136,7 @@ async function follow(response: Response) {
 }
 
 async function renewalInstructions(paidAt: Date | null) {
-  const notice = coolingOffNotice({ origin: APP, plan: "founding", contractMade: new Date("2026-02-01T12:00:00Z"),
+  const notice = coolingOffNotice({ origin: APP, plan: "family-year", contractMade: new Date("2026-02-01T12:00:00Z"),
     renewedAt: new Date(now), deliveredAt: new Date(now), periodEnd: new Date("2028-02-01T12:00:00Z"), paidAt, pence: 9900 });
   const html = renderToStaticMarkup(await AccountPage({}));
   const forms = html.split('action="/api/account/membership"').slice(1).map((part) => part.split("</form>")[0]);
@@ -311,7 +314,7 @@ describe("KW-S2 account membership actions", () => {
     const order = f.calls.filter((c) => c.method !== "GET").map((c) => `${c.method} ${c.path}`);
     expect(order).toEqual(["DELETE /v1/subscriptions/sub_mine", "POST /v1/refunds"]);
     const refund = f.calls.find((c) => c.path === "/v1/refunds")!;
-    expect(Object.fromEntries(refund.body)).toEqual({ payment_intent: "pi_first", amount: "7900", reason: "requested_by_customer" });
+    expect(Object.fromEntries(refund.body)).toEqual({ payment_intent: "pi_first", amount: "9900", reason: "requested_by_customer" });
     expect(refund.key).toBe("kws-refund-pi_first");
     // A retry does not end anything twice and reuses the same refund key.
     await post("action=refund&invoice=in_first");
@@ -763,4 +766,183 @@ describe("scheduled cancellation recovery", () => {
     expect((await scheduled()).status).toBe(503);
     expect(f.rpc).toHaveBeenCalledWith("kwn_complete_cancellation", expect.objectContaining({ request_key: "case1" }));
   });
+});
+
+describe("Family to Family Plus", () => {
+  const form = "action=upgrade&quote=in_first.2027-02-15.19350&start_now=2027-01-01.1";
+  function monthly() {
+    const f = fixture({ paidAt: "2027-02-01T12:00:00Z" });
+    // 14 of 28 days remain on this paid period.
+    Object.assign(f.payRow, { amount_pence: 1100, period_end: "2027-03-01T12:00:00Z", renewal: true });
+    Object.assign(f.subRow, { plan: "family-month", current_period_end: f.payRow.period_end });
+    return upgradeFixture(f, "price_month");
+  }
+
+  function upgradeFixture(f: ReturnType<typeof fixture>, familyPrice: string) {
+    const item = { id: "si_family", price: { id: familyPrice }, quantity: 1, current_period_end: Date.parse(f.payRow.period_end) / 1000 };
+    Object.assign(f.provider, { latest_invoice: "in_first", collection_method: "charge_automatically", currency: "gbp",
+      items: { object: "list", has_more: false, data: [item] } });
+    const updated = { ...f.provider, latest_invoice: "in_upgrade", items: { object: "list", has_more: false,
+      data: [{ ...item, price: { id: "price_plus" } }] } };
+    const price = { id: "price_plus", object: "price", livemode: false, currency: "gbp", unit_amount: 19900, active: true,
+      type: "recurring", recurring: { interval: "year", interval_count: 1, usage_type: "licensed" },
+      billing_scheme: "per_unit", transform_quantity: null, product: "prod_plus" };
+    const charge = { object: "charge", livemode: false, payment_intent: "pi_first", amount_captured: f.payRow.amount_pence, amount_refunded: 0, disputed: false };
+    const write = vi.fn(async (_init: RequestInit) => Response.json(updated));
+    vi.stubGlobal("fetch", async (input: string, init: RequestInit) => {
+      if (init.method !== "GET") {
+        expect(new URL(input).pathname).toBe("/v1/subscriptions/sub_mine");
+        return write(init);
+      }
+      if (input.includes("/prices/price_plus")) return Response.json(price);
+      if (input.includes("/payment_intents/pi_first")) return Response.json({ id: "pi_first", object: "payment_intent",
+        status: "succeeded", amount_received: f.payRow.amount_pence, currency: "gbp", livemode: false, latest_charge: charge });
+      return f.fetcher(input, init);
+    });
+    return { ...f, charge, price, write, updated };
+  }
+
+  beforeEach(() => {
+    vi.setSystemTime(new Date("2027-02-15T12:00:00Z"));
+    vi.spyOn(legalChecks, "canSell").mockReturnValue(true);
+    vi.stubEnv("STRIPE_PRICE_MONTH", "price_month"); vi.stubEnv("STRIPE_PRICE_PLUS_YEAR", "price_plus");
+    vi.stubEnv("PLUS_ON_SALE", "1");
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  it("quotes the net amount and replaces the existing item in one idempotent write without automatic proration", async () => {
+    const f = monthly();
+    const html = renderToStaticMarkup(await AccountPage({}));
+    expect(html).toContain("in_first.2027-02-15.19350");
+    expect(html).toContain("£199 less £5.50 credit. Pay £193.50 today");
+    expect(html).toContain("It renews automatically on 15 February 2028 at £199 a year");
+    expect((await post(form)).headers.get("location")).toBe("/account?result=upgrading");
+    expect(f.rpc).toHaveBeenCalledWith("kws_prepare_upgrade", { sub: "row1", family: "in_first", quoted_day: "2027-02-15",
+      due: 19350, plus_price: "price_plus", wording: "2027-01-01.1" });
+    expect(f.write).toHaveBeenCalledTimes(1);
+    const [init] = f.write.mock.calls[0];
+    expect(init.method).toBe("POST");
+    expect(new Headers(init.headers).get("Idempotency-Key")).toBe("kws-upgrade-in_first");
+    expect(Object.fromEntries(new URLSearchParams(String(init.body)))).toMatchObject({
+      "items[0][id]": "si_family", "items[0][price]": "price_plus", "billing_cycle_anchor[type]": "now",
+      proration_behavior: "none", payment_behavior: "error_if_incomplete", "add_invoice_items[0][price_data][unit_amount]": "-550",
+      "metadata[kws_upgrade]": "in_first.2027-02-15.19350",
+      "metadata[kws_upgrade_attempt]": "42",
+    });
+    // While waiting for the webhook, a retry uses the same key. Once Stripe shows Plus there is no write at all.
+    vi.advanceTimersByTime(2000);
+    await post(form);
+    expect(f.write.mock.calls[1][0]).toEqual(expect.objectContaining({ body: init.body, headers: init.headers }));
+    Object.assign(f.provider, f.updated);
+    await post(form);
+    expect(f.write).toHaveBeenCalledTimes(2);
+  });
+
+  it("uses a fresh idempotency key for a replacement attempt after expiry", async () => {
+    const f = monthly();
+    f.rpc.mockResolvedValue({ data: { attempt: "43", retry: true } });
+    await post(form);
+    await post(form);
+    expect(f.write).toHaveBeenCalledTimes(2);
+    const [init] = f.write.mock.calls[0];
+    expect(new Headers(init.headers).get("Idempotency-Key")).toBe("kws-upgrade-in_first-43");
+    expect(new URLSearchParams(String(init.body)).get("metadata[kws_upgrade_attempt]")).toBe("43");
+    expect(f.write.mock.calls[1][0]).toMatchObject({ body: init.body, headers: init.headers });
+  });
+
+  it("never sends an update without a fixed attempt", async () => {
+    const f = monthly();
+    for (const data of [true, { attempt: "", retry: false }, { attempt: "42" }]) {
+      f.rpc.mockResolvedValueOnce({ data });
+      expect((await post(form)).headers.get("location")).toBe("/account?result=held");
+    }
+    expect(f.write).not.toHaveBeenCalled();
+  });
+
+  it("quotes a paid annual alignment trial and ends it in the same write that collects Plus", async () => {
+    vi.setSystemTime(new Date("2027-03-15T12:00:00Z"));
+    const annual = fixture({ paidAt: "2027-03-01T12:00:00Z" });
+    annual.subRow.access_starts = annual.payRow.paid_at;
+    annual.subRow.current_period_end = annual.payRow.period_end = "2028-02-29T12:00:00Z";
+    const f = upgradeFixture(annual, "price_year");
+    f.subRow.status = f.provider.status = "trialing";
+    Object.assign(f.provider, { trial_end: Date.parse(f.payRow.period_end) / 1000 });
+    const quote = "in_first.2027-03-15.10380";
+    expect(renderToStaticMarkup(await AccountPage({}))).toContain(quote);
+    const request = `action=upgrade&quote=${quote}&start_now=2027-01-01.1`;
+    expect((await post(request)).headers.get("location")).toBe("/account?result=upgrading");
+    expect(f.rpc).toHaveBeenCalledWith("kws_prepare_upgrade", expect.objectContaining({ family: "in_first", due: 10380 }));
+    expect(f.write).toHaveBeenCalledTimes(1);
+    expect(Object.fromEntries(new URLSearchParams(String(f.write.mock.calls[0][0].body)))).toMatchObject({
+      trial_end: "now", "items[0][price]": "price_plus", "add_invoice_items[0][price_data][unit_amount]": "-9520",
+      proration_behavior: "none", payment_behavior: "error_if_incomplete",
+    });
+    f.updated.status = "trialing";
+    expect((await post(request)).headers.get("location")).toBe("/account?result=held");
+  });
+
+  it("never charges on a stale or altered quote, a missing tick, past_due, an unrecorded request or an unverified price", async () => {
+    const f = monthly();
+    expect((await post(form.split("&start_now")[0])).status).toBe(400);
+    for (const bad of [form.replace("19350", "100"), form.replace("02-15", "02-14"), form + "&quote=x"]) await post(bad);
+    f.subRow.status = "past_due";
+    expect(renderToStaticMarkup(await AccountPage({}))).not.toContain("and upgrade");
+    await post(form);
+    expect(f.calls).toHaveLength(0);
+    f.subRow.status = "active"; f.provider.status = "past_due"; await post(form);
+    f.provider.status = "active"; f.price.unit_amount++; await post(form);
+    f.price.unit_amount--; f.charge.amount_refunded = 1; await post(form);
+    expect(f.rpc).not.toHaveBeenCalled();
+    f.charge.amount_refunded = 0; f.rpc.mockResolvedValue({ data: false }); await post(form);
+    expect(f.rpc).toHaveBeenCalledTimes(1);
+    expect(f.write).not.toHaveBeenCalled();
+  });
+
+  it("leaves Family unchanged if Stripe declines the payment", async () => {
+    const f = monthly();
+    f.write.mockResolvedValueOnce(new Response(null, { status: 402 }));
+    expect((await post(form)).headers.get("location")).toBe("/account?result=held");
+    expect(f.write).toHaveBeenCalledTimes(1);
+    expect(f.rpc.mock.calls.map(([name]) => name)).toEqual(["kws_prepare_upgrade"]);
+    expect(renderToStaticMarkup(await AccountPage({}))).toContain("It renews on 1 March 2027 at £11 a month");
+  });
+
+  it("keeps upgrades closed by default and in live mode", async () => {
+    const f = monthly();
+    vi.stubEnv("PLUS_ON_SALE", "");
+    expect(renderToStaticMarkup(await AccountPage({}))).not.toContain("and upgrade");
+    await post(form);
+    vi.stubEnv("PLUS_ON_SALE", "1"); vi.stubEnv("BILLING_MODE", "live"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_fixture");
+    await post(form);
+    expect(f.calls).toHaveLength(0);
+    expect(f.write).not.toHaveBeenCalled();
+  });
+
+  it("refunds only the net Plus payment and shows reinstated Family without a renewal control", async () => {
+    const f = monthly();
+    vi.stubGlobal("fetch", f.fetcher);
+    Object.assign(f.subRow, { plan: "plus-year", checkout_plan: "family-month", upgrade_invoice: "in_upgrade" });
+    Object.assign(f.payRow, { invoice_id: "in_upgrade", payment_id: "pi_upgrade", amount_pence: 19350 });
+    expect((await post("action=refund&invoice=in_upgrade")).headers.get("location")).toBe("/account?result=plus-refund");
+    expect(f.calls.find(c => c.method === "POST")?.body.get("amount")).toBe("19350");
+    Object.assign(f.subRow, { status: "canceled", plan: "family-month", ended_at: f.payRow.period_end, cancel_at_period_end: true });
+    f.payRow.refunded = true;
+    const html = renderToStaticMarkup(await AccountPage({}));
+    expect(html).toContain("Your Family membership runs until 1 March 2027. It will not renew.");
+    expect(html).not.toContain("Keep my membership");
+  });
+});
+
+it("uses the amount actually paid, caps the same-day credit and counts UK days across the spring clock change", () => {
+  const payment = { invoice: "in_family", paymentId: "pi_family", amountPence: 9900, paidAt: "2026-01-01T10:00:00Z",
+    periodEnd: "2027-01-01T10:00:00Z", renewal: false, refunded: false, cancelInfoAt: null };
+  const sub: MemberSubscription = { id: "row", intentId: "intent", providerSubscription: "sub_mine", status: "active",
+    plan: "family-year", endedAt: null, accessStarts: payment.paidAt, currentPeriodEnd: payment.periodEnd,
+    cancelAtPeriodEnd: false, payments: [payment] };
+  expect(upgradeQuote(sub, new Date(payment.paidAt))).toMatchObject({ credit: 9900, due: 10000 });
+  expect(upgradeQuote(sub, new Date("2026-07-01T10:00:00Z"))?.credit).toBe(Math.round(9900 * 184 / 365));
+  expect(upgradeQuote(sub, new Date(payment.periodEnd))).toBeNull();
+  sub.plan = "family-month";
+  Object.assign(payment, { amountPence: 1100, paidAt: "2026-03-01T12:00:00Z", periodEnd: "2026-04-01T11:00:00Z" });
+  expect(upgradeQuote(sub, new Date("2026-03-29T23:30:00Z"))?.credit).toBe(Math.round(1100 * 2 / 31));
 });

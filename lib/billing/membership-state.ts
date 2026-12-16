@@ -1,11 +1,10 @@
 /** Display only. Library access still requires the verified window in lib/access.ts. */
 import { ownEndsAt, type AccessUser } from "../access";
 import { accessOpen, endDateWords, renewalOpen } from "../membership";
-import { gbpPence } from "../pricing";
+import { gbpPence, plans } from "../pricing";
 import type { AccountPurchase } from "./account";
 import { paymentPeriod, ukDay, type MemberPayment, type MemberSubscription } from "./membership-account";
 import { cancelEnds, commercialRefundEnds } from "./subscription";
-import { expectedPence } from "./subscription-events";
 
 const cancel = { value: "cancel", label: "Cancel renewal" } as const;
 const resume = { value: "resume", label: "Keep my membership" } as const;
@@ -86,8 +85,14 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
     return { kind: open ? "active" : "expired", source: "manual", control: null, message, canRenew: renewalOpen(end, now) };
   }
 
-  // A refund of any invoice ends the subscription, even before the cancellation webhook arrives.
   const intent = purchase?.id === sub.intentId ? purchase : null;
+  // The Plus refund can leave a paid Family period with no further Stripe renewals.
+  if (!intent?.refunded && !facts.endedNow && sub.upgradeInvoice && sub.status === "canceled" &&
+      sub.plan !== "plus-year" && sub.endedAt && accessOpen(sub.endedAt, now)) {
+    return { kind: "active", source: "manual", control: null, canRenew: false,
+      message: `Your Family membership runs until ${ukDay(sub.endedAt)}. It will not renew.` };
+  }
+  // Other refunds end the subscription, even before the cancellation webhook arrives.
   if (intent?.refunded || sub.payments.some(p => p.refunded)) return {
     kind: "refunded", source: "automatic", control: null, message: ended };
   if (facts.endedNow || sub.endedAt || !["active", "trialing", "past_due", "incomplete"].includes(sub.status)) return {
@@ -124,8 +129,8 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   const date = ukDay(periodEnd);
   if (sub.cancelAtPeriodEnd) return { kind: "cancelling", source: "automatic", control: resume,
     message: `Your membership will not renew. It ends on ${date}.` };
-  const interval = sub.plan === "standard-month" ? "month" : "year";
-  const amount = gbpPence(expectedPence(sub.plan, true));
+  const { interval, pence } = plans[sub.plan];
+  const amount = gbpPence(pence);
   return { kind: "active", source: "automatic", control: cancel, amount, date: periodEnd,
     message: `It renews on ${date} at ${amount} a ${interval} unless you cancel.` };
 }
@@ -150,6 +155,8 @@ export function receiptMembership(adult: AccessUser, purchase: AccountPurchase, 
     Date.parse(first.periodEnd) === Date.parse(state.date);
   return {
     state,
+    plan: mine?.checkoutPlan ?? mine?.plan,
+    amountPence: first?.amountPence ?? purchase.amount_pence,
     paidAt: first?.paidAt ?? purchase.paid_at!,
     paidThrough: first?.periodEnd ?? (mine || sub === undefined ? null : purchase.period_end),
     refunded: purchase.refunded || first?.refunded === true,

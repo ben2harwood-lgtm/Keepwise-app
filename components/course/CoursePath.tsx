@@ -71,6 +71,11 @@ export function CoursePath() {
   return (
     <>
       <section className={`kw-glass no-print ${styles.panel}`} aria-labelledby="start-title">
+        <nav className={styles.invitations} aria-label="Ways to start">
+          <a href="#suggestion">Play a round together</a>
+          <a href="#prediction">Parents, make a prediction</a>
+          <a href="#rehearsal">Rehearse a reply</a>
+        </nav>
         <h2 id="start-title" className={styles.title}>
           <label htmlFor="situation">What happened?</label>
         </h2>
@@ -98,13 +103,27 @@ export function CoursePath() {
           )}
           {suggested?.href && (
             <>
-              <h3 className={styles.label}>Suggested practice round{route && ` · ${route.name}`}</h3>
-              <a className="button button-primary" href={suggested.href + fragment}>
+              <h3 id="suggestion" tabIndex={-1} className={styles.label}>Suggested practice round{route && ` · ${route.name}`}</h3>
+              <a className={`button button-primary ${styles.suggestion}`} href={suggested.href + fragment}>
                 {progress?.done[suggested.id] ? "Play again" : "Play"} · {suggested.title}
               </a>
             </>
           )}
         </div>
+      </section>
+      <section className={`kw-glass no-print ${styles.panel}`} aria-labelledby="parent-title">
+        <h2 id="parent-title" className={styles.title}>For parents and carers</h2>
+        <h3 id="prediction" tabIndex={-1} className={styles.label}>Before the first choice</h3>
+        <p className={styles.summary}>
+          What do you think your child will choose in this round? Keep your guess to yourself.
+          Let them decide first, then ask what made them choose.
+        </p>
+        <h3 id="rehearsal" tabIndex={-1} className={styles.label}>Swap roles after the round</h3>
+        <p className={styles.summary}>
+          Ask your child to read you one of the made-up messages. Say what you would do out loud.
+          Let them ask you why, then try it the other way round.
+        </p>
+        <a href="#suggestion">Back to your suggested round</a>
       </section>
       <section className={`kw-glass no-print ${styles.panel}`} aria-labelledby="path-title">
         <h2 id="path-title" className={styles.title}>
@@ -129,7 +148,7 @@ export function CoursePath() {
                     {session.title}
                   </span>
                   <span className={styles.status}>
-                    {done ? `Finished ${dayLabel(done)}` : session.number === 1 ? "Free sample" : session.href ? "Ready to play" : "Planned for February"}
+                    {done ? `Finished ${dayLabel(done)}` : session.href ? "Not marked finished" : "Unavailable"}
                   </span>
                 </span>
                 {session.href && (
