@@ -15,11 +15,15 @@ const headline = "Built by an educator and a neuroscientist, for parents.";
 const storyTitle = "Why we started";
 export const lede = "The people responsible for KeepWise, and the AI tools that do much of the work.";
 
+// Portraits are two fixed local files, so no data-driven image address is ever built.
 function Portrait({ person }: { person: Person }) {
   const { photo, alt, photoConsent } = person;
-  if (photoConsent !== true || !alt.trim() || !/^\/people\/[\w-]+\.(jpg|jpeg|png|webp)$/i.test(photo) ||
+  const known = photo === "/people/ben.jpg" ? "ben" : photo === "/people/lisa.jpg" ? "lisa" : "";
+  if (photoConsent !== true || !alt.trim() || !known ||
       !fs.existsSync(path.join(process.cwd(), "public", photo))) return null;
-  return <Image src={photo} alt={alt} width={128} height={128} unoptimized />;
+  return known === "ben"
+    ? <Image src="/people/ben.jpg" alt={alt} width={128} height={128} unoptimized />
+    : <Image src="/people/lisa.jpg" alt={alt} width={128} height={128} unoptimized />;
 }
 
 export function People({ people, showHeadline = true }: { people: Person[]; showHeadline?: boolean }) {
