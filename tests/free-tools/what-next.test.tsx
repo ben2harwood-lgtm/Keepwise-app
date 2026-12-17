@@ -36,7 +36,7 @@ describe("What next", () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r1");
     for (const [path, element] of pages) {
       const html = renderToStaticMarkup(element);
-      expect(html, path).not.toContain("Send this to someone");
+      expect(html, path).not.toContain("Share this page link");
       if (path === "/checklist" || path === "/sample") expect(html).toContain("See the household membership");
       if (path.startsWith("/guides/")) expect(html).toContain("Remind me to recheck");
     }
@@ -53,7 +53,7 @@ describe("What next", () => {
       expect(endings, path).toHaveLength(1);
       const ending = endings[0];
       expect(ending.querySelector("h2").text).toBe("What next?");
-      expect(ending.querySelector("button").text).toBe("Send this to someone");
+      expect(ending.querySelector("button").text).toBe("Share this page link");
       expect(ending.text).not.toContain("Remind me");
       expect(isFreeSitePath(target)).toBe(true);
       expect(servedPath(target)).toBe(target);

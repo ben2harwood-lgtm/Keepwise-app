@@ -140,7 +140,7 @@ describe("gift page and server actions", () => {
     expect(response.headers.get("content-disposition")).toContain("attachment");
     expect(response.headers.get("cache-control")).toContain("no-store");
     const copy = await response.text();
-    for (const phrase of ["Fixture Seller Ltd", intent, "£99", "365 days", "never renews automatically",
+    for (const phrase of ["Fixture Seller Ltd", intent, "£99", "365 days", "The gift doesn’t renew. Any existing subscription continues separately.",
       "6 February 2027", "8 February 2027", "9 February 2027", "Refund this unused gift", "I hereby give notice"]) {
       expect(copy).toContain(phrase);
     }

@@ -23,7 +23,7 @@ export function ShareToFamily() {
       await navigator.share({ text });
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") return;
-      setStatus("Sharing is unavailable. Try a link or copy the message.");
+      setStatus("That share didn’t work. Try WhatsApp or SMS, or copy the message.");
     }
   }
 

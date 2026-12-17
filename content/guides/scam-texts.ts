@@ -19,48 +19,18 @@ const reporting = {
 const drafts = [
   {
     slug: "royal-mail-parcel-fee",
-    title: "Royal Mail text asking for a parcel fee",
+    title: "A text claiming to be from Royal Mail asks for a parcel fee",
     sourceLinks: [
       { title: "Royal Mail scam advice", url: "https://www.royalmail.com/help/scam-protection" },
       { title: "NCSC guidance on missed parcel texts", url: "https://www.ncsc.gov.uk/guidance/scam-missed-parcel-sms-messages" },
     ],
-    copy: `Leave the payment link alone. Check the parcel using the tracking number from the shop where you placed the order.
-
-If you entered card details or paid a fee, call your bank now using the number on your card. Tell them which card you used and whether you approved a payment.
-
-It’s easy to picture the parcel when you’re expecting a delivery. Start with the order you remember placing. Open the shop’s app or find the original receipt and see which company is delivering it. If it’s Royal Mail, type its web address yourself and enter the tracking number there.
-
-Still unsure about a charge? Ask the shop about that particular order. Don’t install an app from the text, even if it says you need one to choose another delivery time.
-
-## Fictional example
-
-“Royal Mail delivery on hold. Pay the outstanding postage here to book another delivery.”
-
-## What to do now
-
-1. Close the message without following the link or downloading anything.
-2. Find the tracking number in your original order and check it on the courier’s own site.
-3. If the details disagree, contact the shop through your order history.`,
+    copy: `Leave the payment link alone. Check the parcel using the tracking number from the shop where you placed the order.<br><br>If you entered card details or paid a fee, call your bank now using the number on your card. Tell them which card you used and whether you approved a payment.<br><br>It’s easy to picture the parcel when you’re expecting a delivery. Start with the order you remember placing. Open the shop’s app or find the original receipt and see which company is delivering it. If it’s Royal Mail, type its web address yourself and enter the tracking number there.<br><br>Still unsure about a charge? Ask the shop about that particular order. Don’t install an app from the text, even if it says you need one to choose another delivery time.<br><br>**Fictional example**<br><br>“Your delivery is on hold. Pay the outstanding postage here to book another delivery.”<br><br>**What to do now**<br><br>1. Close the message without following the link or downloading anything.<br>2. Find the tracking number in your original order and check it on the courier’s own site.<br>3. If the details disagree, contact the shop through your order history.`,
   },
   {
     slug: "hmrc-refund",
     title: "A text offering an HMRC tax refund",
     sourceLinks: [phishing, impersonation],
-    copy: `Don’t use the refund link or reply with bank details. Type GOV.UK into your browser and look up how to contact HMRC yourself.
-
-If you shared your card details or approved a payment, call the bank now on the number on your card. If you typed a password into the linked page, change it through the account’s own website. Change it anywhere else you used it too.
-
-A refund can sound quite plausible after a change of job or a tax return. You can check the tax question separately. Put the message aside and start with your own records. When you contact HMRC, ask whether there’s a repayment due and what you need to do next. Leave the sender’s phone number and any reference in the text out of that first check.
-
-## Fictional example
-
-“HMRC repayment available. Confirm the card you would like us to credit using this link.”
-
-## What to do now
-
-1. Leave the link unopened and keep your login details private.
-2. Go to GOV.UK yourself and search for HMRC contact details.
-3. Ask HMRC about your tax position through the contact route you found independently.`,
+    copy: `Don’t use the refund link or reply with bank details. Type GOV.UK into your browser and look up how to contact HMRC yourself.<br><br>If you shared your card details or approved a payment, call the bank now on the number on your card. If you typed a password into the linked page, change it through the account’s own website. Change it anywhere else you used it too.<br><br>A refund can sound quite plausible after a change of job or a tax return. You can check the tax question separately. Put the message aside and start with your own records. When you contact HMRC, ask whether there’s a repayment due and what you need to do next. Leave the sender’s phone number and any reference in the text out of that first check.<br><br>**Fictional example**<br><br>“Your tax refund is ready. Use this link to confirm which card we should credit.”<br><br>**What to do now**<br><br>1. Leave the link unopened and keep your login details private.<br>2. Go to GOV.UK yourself and search for HMRC contact details.<br>3. Use those details to ask HMRC about your tax position and how to report the text.`,
   },
   {
     slug: "hi-mum-new-number",
@@ -89,25 +59,9 @@ Avoid offering clues in the new chat. Even asking “Is that you, Sam?” gives 
   },
   {
     slug: "dvla-vehicle-tax",
-    title: "DVLA text about unpaid vehicle tax",
+    title: "A text claiming to be from DVLA about unpaid vehicle tax",
     sourceLinks: [impersonation, phishing],
-    copy: `Leave the link in the text alone. Go to GOV.UK yourself and search for the vehicle tax check to find out where you stand.
-
-If you entered card details, contact your bank now on the number on your card. Tell them what you typed in, even if the page showed an error and you didn’t see a payment go through.
-
-A warning about a missed payment can make you want to settle it straight away. Start with the vehicle you own. Use your own registration details to check its tax status. If someone else in the household usually handles the tax, speak to them before paying anything.
-
-If the result surprises you, find DVLA contact details on GOV.UK. Ask about the vehicle directly, leaving the number in the message unused.
-
-## Fictional example
-
-“DVLA vehicle tax payment failed. Update your card at this link to avoid a penalty.”
-
-## What to do now
-
-1. Close the request for payment without entering any details.
-2. Search GOV.UK for the vehicle tax check and use your own registration.
-3. If there’s a problem, contact DVLA using details you found on GOV.UK.`,
+    copy: `Leave the link in the text alone. Go to GOV.UK yourself and look for information about checking vehicle tax.<br><br>If you entered card details, contact your bank now on the number on your card. Tell the bank which kinds of details you entered, even if the page showed an error. Keep your PIN, passwords and one-time codes private.<br><br>A warning about a missed payment can make you want to settle it straight away. Start with the vehicle you own. Use your own vehicle records when checking its tax status. If someone else in the household usually handles the tax, speak to them before paying anything.<br><br>If you’re unsure what you owe, find DVLA contact details on GOV.UK. Ask about the vehicle directly, leaving the number in the message unused.<br><br>**Fictional example**<br><br>“Your vehicle tax payment failed. Update your card at this link to avoid a penalty.”<br><br>**What to do now**<br><br>1. Close the request for payment without entering any details.<br>2. Search GOV.UK for guidance on a vehicle tax check. Have your own registration to hand.<br>3. If there’s a problem, contact DVLA using details you found on GOV.UK.`,
   },
   {
     slug: "bank-fraud-team-call",
@@ -116,49 +70,17 @@ If the result surprises you, find DVLA contact details on GOV.UK. Ask about the 
       { title: "Stop Scams UK on calling your bank", url: "https://stopscamsuk.org.uk/our-programmes/159-phone-number/" },
       impersonation,
     ],
-    copy: `Hang up. Don’t move money, approve a payment or read out a code. Call your bank yourself using the number on your card.
-
-If you took the call on a landline, use a different phone to call back. If you’ve already moved money or given the caller access to your account, tell the bank straight away and ask them to try to stop the transfer.
-
-The caller might know your name and talk you through a payment you don’t recognise. You can take that concern seriously without following their instructions. Let the bank you reach independently check the transaction.
-
-Explain exactly what the caller asked you to do, including any new payee they asked you to add. Mention any prompts you accepted in your banking app.
-
-## Fictional example
-
-“This is the fraud team. We’ve spotted a transfer. Move your balance to the account I’m about to give you.”
-
-## What to do now
-
-1. End the call and decline any unexpected approval request.
-2. Dial the number printed on your bank card, using another phone after a landline call.
-3. Ask your bank to check recent payments and any new payees with you.`,
+    copy: `Hang up. Don’t move money, approve a payment or read out a code. If you took the call on a landline, use another phone for the next call. Dial the number on your bank card yourself.<br><br>Tell your bank straight away if you’ve moved money or given the caller access to your account. Ask them to secure the account and try to stop any transfer.<br><br>The caller might know your name and talk you through a payment you don’t recognise. You can take that concern seriously without following their instructions. Let the bank you reach independently check the transaction.<br><br>Explain exactly what the caller asked you to do, including any new payee they asked you to add. Mention any prompts you accepted in your banking app.<br><br>**Fictional example**<br><br>“This is the fraud team. We’ve spotted a transfer. Move your balance to the account I’m about to give you.”<br><br>**What to do now**<br><br>1. End the call and decline any unexpected approval request.<br>2. After a landline call, switch to another phone first. Dial the number printed on your bank card.<br>3. Ask your bank to check recent payments and any new payees with you.`,
   },
   {
     slug: "whatsapp-code-request",
-    title: "A WhatsApp contact wants the code on your phone",
+    title: "A WhatsApp message asks for a code sent to your phone",
     sourceLinks: [
       { title: "NCSC guidance on recovering a hacked account", url: "https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account" },
       { title: "Stop Think Fraud on sharing personal information", url: "https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/" },
       impersonation,
     ],
-    copy: `Keep the code to yourself, even if the request comes from a friend’s usual chat. Don’t read it out or send a picture of it.
-
-If you’ve already shared a code, go straight to WhatsApp’s own help for account recovery. If you also approved a bank payment or shared banking details, call your bank now using the number on your card.
-
-A friend might appear to be asking for a small favour. Read the message that came with the code privately. If it mentions registering your phone number, think about whether you started that process yourself. You can leave an unexpected code unused.
-
-Call your friend using their saved phone number outside WhatsApp. Ask whether they sent the request and let them know what happened without repeating the code.
-
-## Fictional example
-
-“Sorry, I put your number in by mistake. Could you send me the code that just came through?”
-
-## What to do now
-
-1. Leave the code private and stop replying in that chat.
-2. Phone your friend outside the app using a number you already know.
-3. If you shared the code, follow [the account recovery guide](/guides/hacked-account-or-lost-phone) and warn contacts another way.`,
+    copy: `Keep the code to yourself, even if the request comes from a friend’s usual chat. Don’t read it out or send a picture of it.<br><br>If you shared a banking code or banking details, or approved a payment, call your bank now using the number on your card.<br><br>If you shared another code, check which service sent it. Open that service’s app or website yourself and follow its account recovery instructions. For a WhatsApp code, use WhatsApp’s own help.<br><br>A friend might appear to be asking for a small favour. You can leave an unexpected code unused.<br><br>Call your friend using their saved phone number outside WhatsApp. Ask whether they sent the request and let them know what happened without repeating the code.<br><br>**Fictional example**<br><br>“Sorry, I put your number in by mistake. Could you send me the code that just came through?”<br><br>**What to do now**<br><br>1. Leave the code private and stop replying in that chat.<br>2. If you shared a banking code, call your bank now. For other codes, use [the account recovery guide](/guides/hacked-account-or-lost-phone) for the affected account.<br>3. Phone your friend outside the app using a number you already know. Warn other contacts separately if needed.`,
   },
   {
     slug: "deepfake-voice-call",
@@ -167,45 +89,13 @@ Call your friend using their saved phone number outside WhatsApp. Ask whether th
       { title: "Police Scotland on voice cloning scams", url: "https://www.scotland.police.uk/advice/scams-and-frauds/voice-cloning-scams/" },
       { title: "Stop Think Fraud on phone fraud", url: "https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/how-to-spot-phone-fraud/" },
     ],
-    copy: `If someone is in immediate danger or a crime is happening now, call 999. Otherwise, hang up and ring your relative on the number you already know.
-
-If you’ve sent money, contact your bank now using the number on your card. Ask whether they can stop or recall the payment.
-
-Hearing a familiar voice in distress can make it very hard to pause. A voice can be copied. You don’t have to work out whether the caller used AI before deciding what to do. Focus on what they want you to do, especially if they ask for money or secrecy.
-
-If your relative doesn’t answer, try someone who can check on them in person. Keep the payment on hold while you make those calls.
-
-## Fictional example
-
-A voice like your brother’s says, “I’ve had an accident. Please pay the garage for me. Don’t tell anyone yet.”
-
-## What to do now
-
-1. For immediate danger or a crime in progress, call 999.
-2. Hang up and call your relative using an existing contact.
-3. If they don’t answer, contact someone who can check on them independently.`,
+    copy: `If someone is in immediate danger or a crime is happening now, call 999. Follow the emergency operator’s instructions. If there’s no emergency, end the suspicious call. If the call came through on a landline, use a different phone for your next call.<br><br>If you’ve sent money, contact your bank now using the number on your card. Ask whether they can stop or recall the payment.<br><br>Check on your relative using a number you already know.<br><br>Hearing a familiar voice in distress can make it very hard to pause. A voice can be copied. You don’t have to work out whether the caller used AI before deciding what to do. Focus on what they want you to do, especially if they ask for money or secrecy.<br><br>If your relative doesn’t answer, try someone you trust who may already be with them. Don’t send money while you make those calls.<br><br>**Fictional example**<br><br>A voice like your brother’s says, “I’ve had an accident. Please pay the garage for me. Don’t tell anyone yet.”<br><br>**What to do now**<br><br>1. For immediate danger or a crime in progress, call 999 and follow the operator’s instructions.<br>2. If there’s no emergency, end the suspicious call. Switch phones if you were on a landline, then call your relative using an existing contact.<br>3. If they don’t answer, try someone you trust who may be with them.`,
   },
   {
     slug: "delivery-app-refund",
     title: "A delivery app refund offered by text",
     sourceLinks: [phishing, { title: "Stop Think Fraud on fake websites", url: "https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/how-to-spot-a-fake-website/" }],
-    copy: `Open the delivery app yourself and find the order. Leave the refund link in the message alone, even if there really was a problem with the delivery.
-
-If you entered card details or approved a payment, call your bank now on the number on your card. Tell them you were expecting money back and describe any payment request you accepted.
-
-Perhaps a bag was missing or the food arrived cold. Start with that problem. Check which account placed the order and ask the person who placed it to open the receipt. Use the help option for that order to ask about a refund.
-
-If someone calls while you’re doing this, end the call. Keep any conversation about the missing items inside the app you opened yourself.
-
-## Fictional example
-
-“Sorry your order arrived late. Follow this link and confirm your bank card to collect your delivery refund.”
-
-## What to do now
-
-1. Close the text without entering a card number or code.
-2. Open your usual delivery app and find the original order.
-3. Ask about the missing item or refund through the app’s own help section.`,
+    copy: `Open the delivery app yourself and find the order. Leave the refund link in the message alone, even if there really was a problem with the delivery.<br><br>If you entered card details or approved a payment, call your bank now on the number on your card. Tell them you were expecting money back and describe any payment request you accepted.<br><br>Perhaps a bag was missing or the food arrived cold. Start with that problem. Check which account placed the order and ask the person who placed it to open the receipt. If the order has a help option, use it to ask about a refund. Otherwise, find contact details on the company’s own website.<br><br>If an unexpected caller asks for card details or a code to process the refund, hang up. Contact the company yourself.<br><br>**Fictional example**<br><br>“Sorry your order arrived late. Follow this link and confirm your bank card to collect your delivery refund.”<br><br>**What to do now**<br><br>1. Close the text without entering a card number or code.<br>2. Open your usual delivery app and find the original order.<br>3. Ask about the missing item or refund through the app’s help section or the company’s own website.`,
   },
 ];
 
@@ -232,7 +122,11 @@ Updated <time dateTime="2026-12-16">16 December 2026</time>`;
 const CHECKER_OPEN = false;
 
 export const scamTextGuides: Guide[] = drafts.map(({ slug, title, copy, sourceLinks }, index) => {
-  const [summary, ...paragraphs] = copy.split("\n\n");
+  // Preserve the register's table formatting for the approval check. Render it as guide MDX.
+  const [summary, ...paragraphs] = copy.replace(/<br>/g, "\n")
+    .replace("**Fictional example**", "## Fictional example")
+    .replace("**What to do now**", "## What to do now")
+    .split("\n\n");
   const links = [...sourceLinks, reporting];
   return {
     slug, title, summary, type: "guide", kind: "Scam guide", areaSlug: "scams-and-money",

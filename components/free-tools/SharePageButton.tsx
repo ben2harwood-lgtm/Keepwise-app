@@ -27,7 +27,7 @@ export function SharePageButton({ path }: { path: SharePath }) {
   return (
     <>
       <button type="button" className="button button-secondary" onClick={share}>
-        Send this to someone
+        Share this page link
       </button>
       <div role="status">
         {link && (

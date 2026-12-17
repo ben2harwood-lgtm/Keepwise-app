@@ -84,7 +84,12 @@ it.each(slugs)("renders a short answer and practical next steps for %s", async s
   const registered = claims.filter(c => c.surfaces.includes(`/guides/${slug}`));
   expect(registered.length).toBeGreaterThan(0);
   expect(registered.every(c => c.status === "pending-ben")).toBe(true);
-  for (const copy of [guide.title, guide.summary, ...guide.body.split("\n\n")]) {
-    expect(registered.some(c => c.wording.includes(copy)), copy).toBe(true);
-  }
+  // Require an exact match for the whole guide, including the table-formatted draft.
+  const footer = registered.find(c => c.id === "CLM-233")!.wording;
+  const wording = registered.map(c => c.wording);
+  expect(wording).toContain(guide.title);
+  expect(guide.body.endsWith("\n\n" + footer)).toBe(true);
+  const copy = guide.summary + "\n\n" + guide.body.slice(0, -footer.length - 2);
+  expect(wording).toContain(slug === "hi-mum-new-number" ? copy : copy
+    .replace(/^## (.+)$/gm, "**$1**").replace(/\n/g, "<br>"));
 });

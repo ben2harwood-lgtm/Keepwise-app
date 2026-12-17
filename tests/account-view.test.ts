@@ -727,7 +727,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     const html = await account();
     expect(html).toContain("Legal cancellation deadline");
     expect(html).toContain("the end of 3 June 2027 (UK time)");
-    expect(html).toContain("Our refund promise");
+    expect(html).toContain("You can cancel and get this payment back in full until");
     expect(html).toContain("the end of 8 June 2027 (UK time)");
   });
   it("never promises the two yearly emails to a monthly member", async () => {
@@ -744,7 +744,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).toContain(">Cancel renewal</button>");
     expect(html).not.toContain('value="end-now"');
     expect(html).not.toContain("Purchase reference: intent");
-    expect(html).toContain("until the end of 8 June 2027 (UK time), the end of your 14 days to cancel");
+    expect(html).toContain("You can cancel and get this payment back in full until the end of 8 June 2027 (UK time).");
     expect(html).toContain(">Refund this payment</button>");
   });
   it.each([false, true])("offers End now after a failed renewal, including when cancellation is scheduled (%s)", async (cancelAtPeriodEnd) => {
@@ -789,7 +789,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       renewal: true, paidAt: "2027-05-30T22:30:00Z", periodEnd: "2028-05-30T00:00:00Z", refunded: false, cancelInfoAt: "2027-05-30T22:31:00Z" }] }));
     const html = await account();
     // The 14th day, 13 June 2027, is a Sunday: it runs to the end of Monday 14 June.
-    expect(html).toContain("until the end of 14 June 2027 (UK time), the end of your 14 days to cancel");
+    expect(html).toContain("You can cancel and get this payment back in full until the end of 14 June 2027 (UK time).");
   });
   it("links the first receipt, and offers to finish a refund whose ending happened in time", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ status: "canceled", endedAt: "2027-05-07T10:00:00Z",

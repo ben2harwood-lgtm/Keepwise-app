@@ -30,8 +30,8 @@ it("keeps the test out of other guides even when enabled", () => {
 });
 
 it.each([
-  ["first-iphone", /Require Purchase Approval.*free app.*Messages/, ["108380", "105055", "dq4vly6fq1je"]],
-  ["first-android", /Purchases &amp; download approvals.*All content.*free app.*message.*Notifications/, ["7039872", "7103028"]],
+  ["first-iphone", /Require Purchase Approval.*free App Store app.*Messages/, ["108380", "105055", "dq4vly6fq1je"]],
+  ["first-android", /Purchases &amp; download approvals.*All content.*free Google Play app.*message.*Notifications/, ["7039872", "7103028"]],
 ] as const)("shows the sourced, printable approval check for %s only", (slug, actions, sources) => {
   vi.stubEnv("KEEPWISE_TWO_PHONE_TEST", "1");
   const section = render(slug).match(/<section id="two-phone-test"[^>]*>(.*?)<\/section>/s)?.[1]!;
@@ -42,8 +42,8 @@ it.each([
   expect(section).toContain('dateTime="2026-11-11"');
   for (const source of sources) expect(section).toContain(source);
   if (slug === "first-iphone") {
-    expect(section).toMatch(/iOS 27.*Being rechecked/);
-    const older = section.match(/<p[^>]*>([^<]*Being rechecked.*?)<\/p>/s)?.[1];
+    expect(section).toMatch(/iOS 27.*We haven’t confirmed the menu path on older versions/);
+    const older = section.match(/<p[^>]*>([^<]*We haven’t confirmed the menu path on older versions.*?)<\/p>/s)?.[1];
     expect(older).toBeDefined();
     expect(older).not.toMatch(/checked on|<time|2026/);
     expect(section).not.toContain("Family Link");

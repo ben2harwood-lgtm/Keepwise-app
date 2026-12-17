@@ -6,8 +6,8 @@ import styles from "./GuidePage.module.css";
 // Keep these citations and their date tied to this wording, even if the member walkthrough changes.
 const iphone = {
   steps: [
-    "On your iPhone, open Settings → Family and choose your child’s name. Go to Apps & Websites → Restrictions → Ask to Buy. If Ask to Buy appears under your child’s name, open it there. Turn on Require Purchase Approval for downloads and purchases.",
-    "On your child’s iPhone, ask them to request a free app from the App Store that they’ve never downloaded before.",
+    "On your iPhone, open Settings → Family and choose your child’s name. Look for Ask to Buy there or under Apps & Websites → Restrictions. Turn on Require Purchase Approval. Updates and apps your child downloads again from their own purchases may skip approval.",
+    "Together, choose a free App Store app you’re happy for your child to use and they’ve never downloaded before. On their iPhone, ask them to request it.",
     "Which adult got the request? Look in Messages. You can decline the request to finish the test.",
   ],
   help: "If nothing arrives, check that you’re in your child’s contacts and can receive iMessages.",
@@ -21,7 +21,7 @@ const iphone = {
 const android = {
   steps: [
     "On your phone, open Family Link and select your child. Go to Controls → Google Play → Purchases & download approvals → Require approval for. Choose All content to include free downloads. Purchase approvals cover only Google Play billing.",
-    "On your child’s Android phone, ask them to choose a free app on Google Play that they’ve never installed or had approved. Ask them to send the request by message.",
+    "On your child’s Android phone, choose a free Google Play app together that you’re happy for them to use. Pick one outside Family Library that they’ve never installed or had approved. If prompted, ask them to choose the option to send you a request by message.",
     "Which adult got the request? Check the notification on your phone or open Family Link → Notifications. You can choose Deny to finish the test.",
   ],
   help: "If nothing arrives, check that notifications are on for Family Link and the Play Store.",
@@ -50,7 +50,7 @@ export function TwoPhoneTest({ slug }: { slug: string }) {
         ))}
       </ul>
       {test === iphone && (
-        <p className={styles.note}>Before iOS 27 · Being rechecked. We haven’t confirmed the menu path on older versions. Follow Apple’s Ask to Buy instructions if your screen differs.</p>
+        <p className={styles.note}>Before iOS 27 · We haven’t confirmed the menu path on older versions. If your screen differs, follow Apple’s Ask to Buy instructions.</p>
       )}
       <div><PrintTwoPhoneTest /></div>
     </section>

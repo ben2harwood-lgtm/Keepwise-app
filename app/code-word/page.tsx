@@ -35,7 +35,7 @@ export default function CodeWordPage() {
               AI can copy a voice from a short clip. If someone who sounds like your child, parent or partner calls in a panic asking for money, you need a plan you made before that moment. Here&apos;s one you can make together now.
             </p>
             <ul className={styles.meta} aria-label="About this tool">
-              <li>{CODE_WORD_SHARE ? "Card details stay on this page" : "Nothing saved or sent"}</li>
+              <li>{CODE_WORD_SHARE ? "KeepWise uses what you type only to make your printable callback cards." : "Nothing saved or sent"}</li>
               <li>Your word stays off the card</li>
               <li>Prints on one page</li>
             </ul>
