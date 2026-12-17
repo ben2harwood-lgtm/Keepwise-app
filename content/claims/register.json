@@ -7110,7 +7110,8 @@
         "footer",
         "/about",
         "/checkout/[tier]",
-        "/terms"
+        "/terms",
+        "/trust"
       ],
       "kind": "boundary",
       "evidence": "Company details supplied in the 17 December brief. Ben to confirm before publication.",
