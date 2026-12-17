@@ -5209,7 +5209,7 @@
       "withdrawWhen": "The initial monthly period changes."
     },
     {
-      "id": "CLM-850",
+      "id": "CLM-868",
       "wording": "FRM SYSTEMS LTD is registered in England and Wales.",
       "sources": [
         "components/TrustNotes.tsx"
@@ -5225,7 +5225,7 @@
       "withdrawWhen": "The certificate does not match or the company changes."
     },
     {
-      "id": "CLM-851",
+      "id": "CLM-869",
       "wording": "Registered with the ICO, reference",
       "sources": [
         "components/TrustNotes.tsx"
@@ -5241,7 +5241,7 @@
       "withdrawWhen": "The entry lapses, changes or no longer matches the seller."
     },
     {
-      "id": "CLM-852",
+      "id": "CLM-870",
       "wording": "Payments are handled by Stripe. We never see or store your card number.",
       "sources": [
         "lib/offer.ts"
@@ -5263,7 +5263,7 @@
       "withdrawWhen": "Provider, card handling, logging or storage changes."
     },
     {
-      "id": "CLM-853",
+      "id": "CLM-871",
       "wording": "Your plan renews automatically unless you cancel in your account.",
       "sources": [
         "lib/offer.ts"
@@ -5284,7 +5284,7 @@
       "withdrawWhen": "Renewal or account cancellation changes."
     },
     {
-      "id": "CLM-854",
+      "id": "CLM-872",
       "wording": "You can ask for a full refund within 14 days of each payment.",
       "sources": [
         "lib/offer.ts"
@@ -5305,7 +5305,7 @@
       "withdrawWhen": "The refund window or amount changes."
     },
     {
-      "id": "CLM-855",
+      "id": "CLM-873",
       "wording": "We use your internet address, the page you visit and the time to run the site.",
       "sources": [
         "components/TrustNotes.tsx"
@@ -5321,7 +5321,7 @@
       "withdrawWhen": "Hosting or request processing changes."
     },
     {
-      "id": "CLM-856",
+      "id": "CLM-874",
       "wording": "If you have an account, we keep your email address and sign-in details.",
       "sources": [
         "components/TrustNotes.tsx"
@@ -5337,7 +5337,7 @@
       "withdrawWhen": "Account records or sign-in change."
     },
     {
-      "id": "CLM-857",
+      "id": "CLM-875",
       "wording": "If you pay for membership, we keep a record of your payments.",
       "sources": [
         "components/TrustNotes.tsx"
@@ -5353,7 +5353,7 @@
       "withdrawWhen": "Payment record handling changes."
     },
     {
-      "id": "CLM-858",
+      "id": "CLM-876",
       "wording": "Your first-phone answers and plan stay on your device.",
       "sources": [
         "components/TrustNotes.tsx"
@@ -5369,7 +5369,7 @@
       "withdrawWhen": "CLM-001 is withdrawn or first-phone data leaves the browser."
     },
     {
-      "id": "CLM-859",
+      "id": "CLM-877",
       "wording": "The first-phone questions never ask for child names or screenshots.",
       "sources": [
         "components/TrustNotes.tsx"
@@ -5385,7 +5385,7 @@
       "withdrawWhen": "CLM-002 is withdrawn or the questions accept names or uploads."
     },
     {
-      "id": "CLM-860",
+      "id": "CLM-878",
       "wording": "We do not show ads.",
       "sources": [
         "components/TrustNotes.tsx"
@@ -5401,7 +5401,7 @@
       "withdrawWhen": "Advertising is introduced."
     },
     {
-      "id": "CLM-861",
+      "id": "CLM-879",
       "wording": "We do not sell your data.",
       "sources": [
         "components/TrustNotes.tsx"
@@ -5417,16 +5417,16 @@
       "withdrawWhen": "Data-sharing arrangements change."
     },
     {
-      "id": "CLM-862",
+      "id": "CLM-880",
       "wording": "We never save either in your first-phone plan.",
       "sources": ["components/TrustNotes.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
       "evidence": "lib/first-phone/choices.ts accepts only age band, phone choices and app IDs. parseChoices rejects extra fields, names and uploads. See tests/first-phone-plan.test.tsx.",
-      "scope": "Only after CLM-859, referring to child names and screenshots in the first-phone plan. Requires CLM-002.",
+      "scope": "Only after CLM-877, referring to child names and screenshots in the first-phone plan. Requires CLM-002.",
       "owner": "KW-TRUST-B",
       "status": "pending-ben",
-      "withdrawWhen": "CLM-002 or CLM-859 is withdrawn or the first-phone plan can store names or screenshots."
+      "withdrawWhen": "CLM-002 or CLM-877 is withdrawn or the first-phone plan can store names or screenshots."
     },
     {
       "id": "CLM-732",
