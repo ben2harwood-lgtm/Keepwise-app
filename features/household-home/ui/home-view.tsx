@@ -7,6 +7,7 @@ import { memberButton, memberInput } from "../../../lib/member/ui";
 import { ACTIONS, EVENTS, FOCUSES, type ActionId, type Focus, type LifeEvent } from "../journeys";
 import type { buildProgramme } from "../programme";
 import { CONFIRMED_BY, OWNERS, type ConfirmedBy, type HouseholdHomeState, type Owner } from "../state";
+import styles from "./home.module.css";
 
 type PlanEdits = {
   onSkip?: (id: ActionId) => void;
@@ -30,8 +31,8 @@ export function HouseholdHomeView({
   onToggle: (id: ActionId) => void;
 } & PlanEdits) {
   const local = programme.actions.flatMap((item) => item.localId ? [item.localId] : []);
-  return <>
-    <fieldset disabled={!ready} style={{ minWidth: 0 }}>
+  return <div className={styles.home}>
+    <fieldset disabled={!ready} className={`kw-glass ${styles.planner}`} style={{ minWidth: 0 }}>
       <legend>Plan your next step</legend>
       <p><label htmlFor="family-event">What is changing?</label><br />
         <select id="family-event" value={home.event ?? ""} style={memberInput}
@@ -50,17 +51,17 @@ export function HouseholdHomeView({
     </fieldset>
     <p role="status">{message}</p>
 
-    {home.event && <section aria-labelledby="family-actions">
+    {home.event && <section className={styles.plan} aria-labelledby="family-actions">
       <h2 id="family-actions">Next action</h2>
       {programme.next
-        ? <p><Link prefetch={false} href={programme.next.href}>{programme.next.title}</Link> {programme.next.why}</p>
+        ? <p className={styles.next}><Link prefetch={false} href={programme.next.href}>{programme.next.title}</Link> {programme.next.why}</p>
         : <p>You have marked all the actions in this plan.</p>}
       {programme.gap && <p>{programme.gap}</p>}
       <h3>Your plan</h3>
       <ol>
-        {programme.actions.map((item) => <li key={item.task.id}>
+        {programme.actions.map((item) => <li className="card" key={item.task.id}>
           <p><Link prefetch={false} href={item.href}>{item.title}</Link><br />{item.why}</p>
-          {item.task.state === "needs-recheck" && <p>Recheck this action{item.task.reviewDate ? <>: its review date was <time dateTime={item.task.reviewDate}>{formatDay(item.task.reviewDate)}</time></> : " using the current revision"}.</p>}
+          {item.task.state === "needs-recheck" && <p className={styles.recheck}>Recheck this action{item.task.reviewDate ? <>: its review date was <time dateTime={item.task.reviewDate}>{formatDay(item.task.reviewDate)}</time></> : " using the current revision"}.</p>}
           {item.localId && <button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
             onClick={() => { if (item.localId) onToggle(item.localId); }}>
             {item.task.state === "marked-complete" ? "Undo completion" : "Mark complete"}<span className="sr-only"> · {item.title}</span>
@@ -73,7 +74,7 @@ export function HouseholdHomeView({
       {programme.setAside.length > 0 && <>
         <h3>Set aside for now</h3>
         <ul>
-          {programme.setAside.map((item) => <li key={item.task.id}>
+          {programme.setAside.map((item) => <li className="card" key={item.task.id}>
             {item.title}{" "}
             {onSkip && item.localId && <button type="button" className="button button-secondary" style={memberButton} disabled={!ready}
               onClick={() => { if (item.localId) onSkip(item.localId); }}>
@@ -91,7 +92,7 @@ export function HouseholdHomeView({
       {programme.practiceHref && <p><a href={programme.practiceHref}>Try a fictional practice conversation</a></p>}
     </section>}
 
-    <section aria-labelledby="family-action-record">
+    <section className={`card ${styles.record}`} aria-labelledby="family-action-record">
       <h2 id="family-action-record">Action record</h2>
       {programme.records.length === 0 ? <p>Actions you mark complete will appear here.</p> : <ul>
         {programme.records.map((record) => <li key={record.id}>
@@ -118,7 +119,7 @@ export function HouseholdHomeView({
     <nav aria-label="Open a household tool">
       <Link prefetch={false} href="/library/tools">Open tools</Link> · <Link prefetch={false} href="/library/courses">Learn and practise</Link>
     </nav>
-  </>;
+  </div>;
 }
 
 function ActionEdits({ id, title, owner, review, position, count, ready, edits }: {
