@@ -68,13 +68,14 @@ jobs:
       - run: npx cap sync ios
       - name: Xcode version (the App Store needs Xcode 26 or later)
         run: xcodebuild -version
-      - name: Build for the iPhone simulator, unsigned (app and share extension)
+      - name: Build for the iPhone simulator, unsigned (app; the share extension is absent while the checker is OFF)
         working-directory: mobile/ios/App
         run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 60
-          test -d build/Build/Products/Debug-iphonesimulator/App.app/PlugIns/CheckThis.appex
+          # The checker is OFF by default, so the share extension must not ship in this build.
+          test ! -e build/Build/Products/Debug-iphonesimulator/App.app/PlugIns/CheckThis.appex
       - name: Native unit tests (AppTests on an iPhone simulator, unsigned)
         working-directory: mobile/ios/App
         run: |
