@@ -1572,39 +1572,99 @@
     },
     {
       "id": "CLM-181",
-      "wording": "What next?",
-      "sources": ["components/free-tools/WhatNext.tsx"],
-      "surfaces": ["/code-word", "/first-hour", "/checklist", "/sample", "/guides/[slug]", "/emergency"],
-      "kind": "access",
-      "evidence": "lib/free-tools/next.ts and tests/free-tools/what-next.test.tsx check the next free destination for each page.",
-      "scope": "F2 heading for the optional next step after the page content.",
-      "owner": "Team 6 Free tools",
+      "wording": "A first phone on 25 December: the 20-minute set-up",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "F3 brief and lib/first-phone/facts.ts. Approvals, checking apps together and contacts have rough estimates of 5, 5 and 10 minutes for each platform.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
       "status": "pending-ben",
-      "withdrawWhen": "The ending or the availability of its free destinations changes."
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
     },
     {
       "id": "CLM-182",
-      "wording": "Send this to someone",
-      "sources": ["components/free-tools/SharePageButton.tsx"],
-      "surfaces": ["/code-word", "/first-hour", "/checklist", "/sample", "/guides/[slug]", "/emergency"],
-      "kind": "privacy",
-      "evidence": "tests/free-tools/what-next.test.tsx checks the URL passed to the share sheet and cancellation.",
-      "scope": "F2 share button for the public page link only.",
-      "owner": "Team 6 Free tools",
+      "wording": "Once the child’s account and family controls are set up, allow about 20 minutes for these checks together. Take longer if you need to.",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "The estimate covers the three selected steps only. Tests in tests/guides/christmas-phone.test.tsx check both sums. Account and family controls are separate steps.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
       "status": "pending-ben",
-      "withdrawWhen": "Sharing includes additional content or no longer requires a button press."
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
     },
     {
       "id": "CLM-183",
-      "wording": "Copy this page link",
-      "sources": ["components/free-tools/SharePageButton.tsx"],
-      "surfaces": ["/code-word", "/first-hour", "/checklist", "/sample", "/guides/[slug]", "/emergency"],
-      "kind": "privacy",
-      "evidence": "SharePageButton displays a read-only URL when native sharing is unavailable. tests/free-tools/what-next.test.tsx checks the fallback URL.",
-      "scope": "F2 manual copy option for the public page link.",
-      "owner": "Team 6 Free tools",
+      "wording": "Still setting up the account?",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "access",
+      "evidence": "Links to the existing first-iphone and first-android guides, both of which start with account set-up.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
       "status": "pending-ben",
-      "withdrawWhen": "The copy option or its URL changes.",
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
+    },
+    {
+      "id": "CLM-184",
+      "wording": "Send this plan to your partner",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "access",
+      "evidence": "The SharePlan button offers the browser share sheet or a message to copy. The parent chooses the recipient.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
+    },
+    {
+      "id": "CLM-185",
+      "wording": "The message contains only the title and a link to this checklist. It leaves out your answers.",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "privacy",
+      "evidence": "app/guides/SharePlan.tsx constructs plain text from the fixed title, origin and guide path. The sharing test checks the entire payload including when the current URL contains answers.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
+    },
+    {
+      "id": "CLM-186",
+      "wording": "Copy this message into your usual messaging app.",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "access",
+      "evidence": "app/guides/SharePlan.tsx displays selectable text when native sharing is absent or fails.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change.",
       "id": "CLM-172",
       "id": "CLM-195",
       "wording": "The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence.",
@@ -1640,6 +1700,64 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "First Phone answers or progress move to different storage or the clear action changes."
+    },
+    {
+      "id": "CLM-231",
+      "wording": "Copy this message into your usual messaging app.",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "access",
+      "evidence": "app/guides/SharePlan.tsx displays selectable text when native sharing is absent or fails.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
+    },
+    {
+      "id": "CLM-233",
+      "wording": "What next?",
+      "sources": [
+        "components/free-tools/WhatNext.tsx"
+      ],
+      "surfaces": [
+        "/code-word",
+        "/first-hour",
+        "/checklist",
+        "/sample",
+        "/guides/[slug]",
+        "/emergency"
+      ],
+      "kind": "access",
+      "evidence": "lib/free-tools/next.ts and tests/free-tools/what-next.test.tsx check the next free destination for each page.",
+      "scope": "F2 heading for the optional next step after the page content.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The ending or the availability of its free destinations changes."
+    },
+    {
+      "id": "CLM-234",
+      "wording": "Send this to someone",
+      "sources": [
+        "components/free-tools/SharePageButton.tsx"
+      ],
+      "surfaces": [
+        "/code-word",
+        "/first-hour",
+        "/checklist",
+        "/sample",
+        "/guides/[slug]",
+        "/emergency"
+      ],
+      "kind": "privacy",
+      "evidence": "tests/free-tools/what-next.test.tsx checks the URL passed to the share sheet and cancellation.",
+      "scope": "F2 share button for the public page link only.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Sharing includes additional content or no longer requires a button press."
     },
     {
       "id": "CLM-232",
