@@ -1,9 +1,11 @@
 import React from "react";
+import { courseRoutes } from "../../../../components/course/worked-examples";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "../../../../components/SiteHeader";
 import { SiteFooter } from "../../../../components/SiteFooter";
 import { PaperSession } from "../../../../components/course/PaperSession";
+import { returnCardsFor } from "../../../../components/course/return-cards";
 import { mixedReview } from "../../../../components/course/mixed-review";
 import { SESSION_ROUTES } from "../../../../components/course/sessions";
 import { COURSE_SESSIONS } from "../../../../lib/course/sessions";
@@ -27,11 +29,36 @@ export default async function CourseSessionPaperPage({ params }: { params: Promi
   const meta = COURSE_SESSIONS.find((s) => s.id === id);
   const content = SESSION_ROUTES[id];
   if (!meta || !content) notFound();
+  const routes = courseRoutes(meta.number, content.routes);
+  const cards = returnCardsFor(id);
   return (
     <>
       <SiteHeader />
       <main className={`${styles.page} kw-backdrop`}>
-        <PaperSession number={meta.number} title={meta.title} routes={content.routes} review={mixedReview(meta.number)} />
+        <PaperSession number={meta.number} title={meta.title} routes={routes} review={mixedReview(meta.number)}>
+          {cards && (
+            <details id="return-cards" className={styles.block}>
+              <summary className={styles.summary}><h2 className={styles.h2}>Try another message</h2></summary>
+              <p>Cut out the cards. Keep the adult answers separate. Next time, pick a different card and read it aloud or silently. Let the youngest player point or say what they would do first.</p>
+              {cards.map(({ message, options }, i) => (
+                <section key={message.from} className={styles.card}>
+                  <h3 className={styles.h3}>Session {meta.number} · Card {i + 1} · {message.from} (made up)</h3>
+                  <p>{message.text}</p>
+                  <p>What would you do?</p>
+                  <ul className={styles.boxes}>{options.map(o => <li key={o.label}>{o.label}</li>)}</ul>
+                </section>
+              ))}
+              <details className={styles.answers}><summary className={styles.summary}>Answers for the adult · Another message</summary>
+                {cards.map(({ message, options }, i) => (
+                  <section key={message.from} className={styles.step}>
+                    <h3 className={styles.h3}>Card {i + 1} · {message.from}</h3>
+                    {options.map(o => <p key={o.label}><strong>{o.label}</strong> · {o.feedback}</p>)}
+                  </section>
+                ))}
+              </details>
+            </details>
+          )}
+        </PaperSession>
       </main>
       <SiteFooter />
     </>
