@@ -7,10 +7,11 @@ const www = path.join(__dirname, "..", "www");
 const out = path.join(__dirname, "screenshots");
 fs.mkdirSync(out, { recursive: true });
 
+// Version 1 has the scam checker off (RELEASE.md), so no screenshot shows or mentions it.
 const SHOTS = [
-  { page: "index.html", caption: "Not sure about a message?", sub: "Share it to KeepWise from any app and check it before you reply.", scroll: 0 },
   { page: "emergency.html", caption: "Who to call, even offline", sub: "Scams, blackmail, images, distress: the right UK service, one tap away.", scroll: 0 },
-  { page: "index.html", caption: "A family check-in, on a quiet reminder", sub: "Ten minutes, once a month or every three: what's new on phones, apps and messages.", scroll: 9999 },
+  { page: "index.html", caption: "A family check-in, on a quiet reminder", sub: "Ten minutes, once a month or every three: what's new on phones, apps and messages.", scroll: 9999, reminder: true },
+  { page: "emergency.html", caption: "Numbers that work without a signal", sub: "Saved in the app, so they open when you need them.", scroll: 700 },
 ];
 const SIZES = [
   { name: "iphone-6.9", w: 1320, h: 2868, scale: 3 },
@@ -28,12 +29,12 @@ const SIZES = [
       const ctx = await browser.newContext({ viewport: { width: phoneW, height: phoneH }, deviceScaleFactor: size.scale, colorScheme: "light" });
       const page = await ctx.newPage();
       await page.goto("file://" + path.join(www, shot.page));
-      if (shot.scroll) await page.evaluate(() => {
+      if (shot.reminder) await page.evaluate(() => {
         // Show the reminder switched on, as it looks in the app once notifications are allowed.
         document.querySelector('input[value="monthly"]').checked = true;
         document.getElementById("remind-status").textContent = "On: 6pm on the 1st of each month.";
-        window.scrollTo(0, document.body.scrollHeight);
       });
+      if (shot.scroll) await page.evaluate((y) => window.scrollTo(0, y === 9999 ? document.body.scrollHeight : y), shot.scroll);
       const screen = (await page.screenshot()).toString("base64");
       await ctx.close();
       // 2. Framed with a caption.
@@ -57,7 +58,7 @@ const SIZES = [
   await gp.setContent(`<html><body style="margin:0;width:1024px;height:500px;background:#0f3b2e;color:#f4f1ea;font-family:-apple-system,system-ui,sans-serif;display:flex;align-items:center;gap:48px;padding:0 72px;box-sizing:border-box">
     <svg width="180" height="180" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#f4f1ea"/><path d="M21 16h7v13.5L39.5 16H48L35.6 30.2 49 48h-8.6l-9.6-13.2-2.8 3.1V48h-7z" fill="#0f3b2e"/></svg>
     <div><div style="font-size:64px;font-weight:800;letter-spacing:-0.02em">KeepWise</div>
-    <div style="font-size:34px;margin-top:8px;color:#bfd9c9">Family safety for the AI age</div></div></body></html>`);
+    <div style="font-size:34px;margin-top:8px;color:#bfd9c9">Family check-in reminders</div></div></body></html>`);
   await gp.screenshot({ path: path.join(out, "play-feature-graphic.png") });
   await g.close();
   await browser.close();
