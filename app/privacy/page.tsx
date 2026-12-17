@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
@@ -5,7 +6,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { PRIVACY_VERIFICATION } from "../../lib/privacy-verification";
 import { legal, legalReady, noticeDetails, privacyChecked, privacyNoticeReady, retentionRunning, sharingOn, syncLive } from "../../lib/legal";
 
-export const metadata: Metadata = { title: "Privacy notice, in plain English" };
+export const metadata: Metadata = { ...searchMetadata("/privacy"), title: "Privacy notice, in plain English" };
 // Built on each request, to match the release, contact settings and household sharing.
 export const dynamic = "force-dynamic";
 

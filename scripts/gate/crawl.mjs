@@ -7,6 +7,7 @@
 
 /** True when a robots.txt body disallows the whole site for every crawler. */
 export function disallowsEverything(robotsTxt) {
+  let blocked = false;
   let agents = [];
   let sawRule = false;
   for (const raw of String(robotsTxt ?? "").split(/\r?\n/)) {
@@ -17,9 +18,11 @@ export function disallowsEverything(robotsTxt) {
     const value = m[2].trim();
     if (key === "user-agent") { if (sawRule) { agents = []; sawRule = false; } agents.push(value); continue; }
     sawRule = true;
-    if (key === "disallow" && value === "/" && agents.includes("*")) return true;
+    if (!agents.includes("*")) continue;
+    if (key === "allow" && value) return false;
+    if (key === "disallow" && value === "/") blocked = true;
   }
-  return false;
+  return blocked;
 }
 
 /** Audits to leave out of a Lighthouse run. Only is-crawlable, and only when not being crawled is intended. */
