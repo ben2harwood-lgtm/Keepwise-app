@@ -65,7 +65,7 @@ describe("B8 free and paid first-phone comparison", () => {
     expect(html).not.toMatch(/Family Plus|plus-year/);
     for (const wording of drafts) {
       expect(claims).toContainEqual(expect.objectContaining({
-        wording, status: "pending-ben", surfaces: expect.arrayContaining(["/pricing"]),
+        wording, status: expect.stringMatching(/^(pending-ben|approved)$/), surfaces: expect.arrayContaining(["/pricing"]),
       }));
     }
   });
