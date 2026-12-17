@@ -37,13 +37,27 @@ defaults:
 
 jobs:
   guard:
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     steps:
-      - name: Only from ultimate
+      - name: Only from ultimate with a numeric marketing version
+        env:
+          KW_VERSION_NAME: ${{ inputs.version }}
         working-directory: .
         run: |
           [ "${GITHUB_REF}" = "refs/heads/ultimate" ] || { echo "Signed builds only run from the ultimate branch."; exit 1; }
+          [[ "$KW_VERSION_NAME" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "Use a version like 1.0 or 1.0.1."; exit 1; }
       - uses: actions/checkout@v4
+      - name: Require successful native CI on this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/check-native-ci.sh
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - name: Test the bundle signer check without release secrets
+        run: bash tests/verify-bundle.sh
       - uses: actions/setup-node@v4
         with: { node-version: "24" }
       - run: npm ci --no-audit --no-fund
@@ -84,11 +98,13 @@ jobs:
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           export KW_KEYSTORE_PATH="$RUNNER_TEMP/upload.jks"
           cd android && ./gradlew --no-daemon bundleRelease
-      - name: Check it is signed with the upload key
-        run: |
-          aab=android/app/build/outputs/bundle/release/app-release.aab
-          jarsigner -verify "$aab" | grep -q "jar verified"
-          rm -f "$RUNNER_TEMP/upload.jks"
+      - name: Remove the keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
+      - name: Verify the bundle against the approved upload certificate
+        env:
+          ANDROID_UPLOAD_CERT_SHA256: ${{ vars.ANDROID_UPLOAD_CERT_SHA256 }}
+        run: java scripts/VerifyBundle.java android/app/build/outputs/bundle/release/app-release.aab
       - uses: actions/upload-artifact@v4
         with:
           name: keepwise-android-release-aab
@@ -102,7 +118,7 @@ jobs:
           PLAY_STATUS: draft
         run: |
           [ -n "$PLAY_SERVICE_ACCOUNT_JSON" ] || { echo "PLAY_SERVICE_ACCOUNT_JSON isn't set: run mobile/scripts/setup-store-release.sh play"; exit 1; }
-          node scripts/play-upload.mjs android/app/build/outputs/bundle/release/app-release.aab "KeepWise ${{ inputs.version }} (${{ github.run_number }})"
+          node scripts/play-upload.mjs android/app/build/outputs/bundle/release/app-release.aab "KeepWise $KW_VERSION_NAME ($KW_VERSION_CODE)"
 
   ios:
     if: inputs.platform == 'both' || inputs.platform == 'ios'
