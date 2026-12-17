@@ -98,7 +98,8 @@ export default async function PricingPage() {
               <p>{plusCopy.price}</p>
               <p>{plusCopy.introduction}</p>
               <ul>
-                {[plusCopy.circle, plusCopy.cards, plusCopy.ask, plusCopy.courses].map(line => <li key={line}>{line}</li>)}
+                <li>{plusCopy.circle}</li>
+                <li>{plusCopy.cards}</li>
               </ul>
               <PlusInterest copy={interestReady() ? plusCopy : undefined} withdrawal={plusCopy} />
             </div>

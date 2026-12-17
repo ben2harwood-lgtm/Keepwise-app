@@ -11,7 +11,7 @@ the checker is live on keepwise.uk and the app is built with `--checker-live` (R
 use the emergency, check-in and code word lines only.
 
 **Submission held.** The deletion wording in Data safety below is unverified draft copy. The bundled app
-shows an unavailable notice only. No deletion URL or support process has been verified for submission.
+links to the R1 deletion page. No deletion URL or support process has been verified for submission.
 Follow the [real-device handoff](RELEASE.md#real-device-handoff-pending) and verify support and privacy
 on the release site before submission.
 

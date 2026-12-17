@@ -65,8 +65,8 @@ Confirm the current console prompts, fees, eligibility and agreements yourself b
     - Walk signed out and signed in, including expired access. Check the header, recommendations, library and
       account after navigation and reload. Expect no sales prices, purchase, upgrade or gift controls. Verify
       pricing, checkout, gift and billing destinations are refused. Keep existing renewal terms and cancellation visible.
-    - Follow [the deletion handoff](RELEASE.md#real-device-handoff-pending). The offline and online notice sends
-      nothing. This proves the hold only. Require a reviewed working route and repeat on both platforms before submission.
+    - Follow [the deletion handoff](RELEASE.md#real-device-handoff-pending) on both platforms. Verify the
+      offline notice, reconnect, same-session R1 confirmation page and website submission with a test account.
 
 ## 5. Review listing drafts — pending-ben
 
