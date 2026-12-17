@@ -399,7 +399,7 @@ enum StoreRules {
 final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     let identifier = "StoreRulesPlugin"
     let jsName = "StoreRules"
-    let pluginMethods = [CAPPluginMethod(name: "openCheckIn", returnType: CAPPluginReturnPromise)]
+    let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "openCheckIn", returnType: CAPPluginReturnPromise)]
 
     @objc func openCheckIn(_ call: CAPPluginCall) {
         DispatchQueue.main.async { [weak self] in
