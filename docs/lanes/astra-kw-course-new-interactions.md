@@ -1,0 +1,1 @@
+| `astra/kw-course-new-interactions` | Team 8 Content | Codex | 2 | Phrase, order and sort practice in sessions 3, 6 and 8, including paper and read aloud. Off by default pending independent review, guides review and Ben’s wording approval. |

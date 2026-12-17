@@ -1,4 +1,5 @@
 import { showFreshnessMarks } from "../../../components/guides/FreshnessMark";
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const guide = getGuide(slug);
   if (!guide) return { robots: { index: false, follow: false } };
-  return { title: guide.title, description: guide.summary };
+  return { ...searchMetadata(`/guides/${guide.slug}`), title: guide.title, description: guide.summary };
 }
 
 export default async function GuideRoute({ params }: Props) {
