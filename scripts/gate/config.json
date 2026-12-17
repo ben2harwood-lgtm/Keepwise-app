@@ -42,6 +42,7 @@
     "$comment": "A key ending in / skips only the pages below it.",
     "/admin": "Internal admin screen, not public.",
     "/skins": "Design prototypes, not public.",
+    "/first-phone": "Home first-phone entry page: built closed behind the home-entries flag (it returns 404 until Ben releases it), so there is nothing to check yet.",
     "/for-schools/kit": "Bulletin kit for editors: built dark (not on the launch list, so it returns 404) until Ben releases it, so there is nothing to check yet."
   },
   "gateSelfCheck": {

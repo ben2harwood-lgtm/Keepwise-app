@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { countShareTap } from "../../lib/funnel-client";
 import { CODE_WORD_JOIN } from "../../lib/launch";
 import styles from "./FreeTools.module.css";
 
@@ -16,6 +17,7 @@ export function ShareToFamily() {
   const encoded = encodeURIComponent(text);
 
   async function share() {
+    countShareTap();
     setStatus("");
     try {
       await navigator.share({ text });
@@ -26,6 +28,7 @@ export function ShareToFamily() {
   }
 
   async function copy() {
+    countShareTap();
     try {
       await navigator.clipboard.writeText(text);
       setStatus("Message copied.");
@@ -46,8 +49,8 @@ export function ShareToFamily() {
               {typeof navigator.share === "function" && (
                 <button className="button button-primary" type="button" onClick={share}>Share message</button>
               )}
-              <a className="button button-secondary" href={`https://wa.me/?text=${encoded}`} rel="noreferrer" target="_blank">WhatsApp</a>
-              <a className="button button-secondary" href={`sms:?body=${encoded}`}>SMS</a>
+              <a className="button button-secondary" href={`https://wa.me/?text=${encoded}`} onClick={() => countShareTap()} rel="noreferrer" target="_blank">WhatsApp</a>
+              <a className="button button-secondary" href={`sms:?body=${encoded}`} onClick={() => countShareTap()}>SMS</a>
               <button className="button button-secondary" type="button" onClick={copy}>Copy text</button>
             </div>
             <p role="status">{status}</p>

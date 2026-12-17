@@ -11,7 +11,7 @@ import java.util.Locale;
  * Plain Java so it runs in unit tests (src/test/.../StoreRulesTest.java).
  */
 final class StoreRules {
-    static final String[] BLOCKED_PATHS = { "/checkout", "/pricing", "/api/billing", "/account/delete", "/auth/delete-account" };
+    static final String[] BLOCKED_PATHS = { "/checkout", "/pricing", "/gift", "/api/billing", "/account/delete", "/auth/delete-account" };
     static final String[] KEEPWISE_HOSTS = { "keepwise.uk", "www.keepwise.uk", "keepwise-preview.ben2harwood.workers.dev" };
 
     private StoreRules() {}
