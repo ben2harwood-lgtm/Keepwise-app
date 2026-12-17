@@ -185,6 +185,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
         </section>
       </main>
       <SiteFooter
+        companySurface="/checkout/[tier]"
         note={ready ? `${brand.name} household membership.` : `${brand.name} live checkout is unavailable. Test-mode payments do not establish live fulfilment.`}
       />
     </>
