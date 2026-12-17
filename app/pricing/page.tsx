@@ -1,4 +1,5 @@
 import React from "react";
+import { PurchaseNotes } from "../../components/TrustNotes";
 import styles from "../member.module.css";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -52,6 +53,7 @@ function Membership({ plus = false, development = false, now, canBuy }: {
       {compare && !plus && <p><strong className="block">{comparison.month} {monthPrice}</strong> {comparison.monthLength}</p>}
       {!plus && <p>If you pay monthly today (UK time), your plan renews automatically on {firstRenewalDate(now, "month")} at {monthPrice} a month unless you cancel. {MONTHLY_REMINDERS}</p>}
       <p>{paymentTerms}{compare && ` ${comparison.rights}`}</p>
+      <PurchaseNotes surface="/pricing" />
       {canBuy && <BuyBox withFree={false} choices={choices} />}
     </article>
   );
@@ -98,7 +100,8 @@ export default async function PricingPage() {
               <p>{plusCopy.price}</p>
               <p>{plusCopy.introduction}</p>
               <ul>
-                {[plusCopy.circle, plusCopy.cards, plusCopy.ask, plusCopy.courses].map(line => <li key={line}>{line}</li>)}
+                <li>{plusCopy.circle}</li>
+                <li>{plusCopy.cards}</li>
               </ul>
               <PlusInterest copy={interestReady() ? plusCopy : undefined} withdrawal={plusCopy} />
             </div>

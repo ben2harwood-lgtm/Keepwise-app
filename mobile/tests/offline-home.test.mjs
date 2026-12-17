@@ -20,14 +20,51 @@ test("home and help work from the bundle before any script runs", () => {
   assert.doesNotMatch(read("app.css"), /@import|url\(/i);
 });
 
-test("account deletion opens local information only, with no form or external destination", () => {
-  assert.match(home, /<a href="account-deletion.html">Account deletion<\/a>/);
+test("Delete my account continues in the sign-in view and recovers offline without a local form", () => {
+  assert.match(home, /<a href="account-deletion\.html">Delete my account<\/a>/);
   const info = read("account-deletion.html");
-  assert.match(info, /No deletion request has been sent/);
-  assert.match(info, /connect-src 'none'/);
-  assert.match(info, /form-action 'none'/);
-  assert.doesNotMatch(info, /<script|<form|<input|<iframe|http-equiv="refresh"|src=|data-site/i);
+  assert.match(info, /http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"/);
+  assert.doesNotMatch(info, /<form|<input|<iframe|http-equiv="refresh"|target=|data-kw-buy|checkout|£/i);
   assert.deepEqual([...info.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["app.css", "index.html"]);
+  assert.match(info, /payment records for six years/);
+  assert.match(info, /cancel your renewal.*refund/i);
+  assert.match(info, /id="offline-note" role="status">[^<]*connect/i);
+  assert.match(info, /<a [^>]*data-site="\/account\/delete">Continue to delete my account<\/a>/);
+  const paths = [...info.matchAll(/data-site="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(paths, ["/account/delete"]);
+  const listeners = {}, note = {};
+  const link = {
+    getAttribute: () => paths[0], addEventListener(name, fn) { this[name] = fn; },
+    setAttribute(k, v) { this[k] = v; }, removeAttribute(k) { delete this[k]; },
+  };
+  const context = vm.createContext({
+    navigator: { onLine: false }, scrollTo() {},
+    addEventListener(name, fn) { listeners[name] = fn; },
+    document: {
+      getElementById: id => id === "offline-note" ? note : null,
+      querySelectorAll: selector => selector === "[data-site]" ? [link] : [],
+    },
+  });
+  context.window = context;
+  const scripts = [...info.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
+  assert.deepEqual(scripts, ["site.js", "logic.js", "app.js"]);
+  for (const file of scripts) vm.runInContext(read(file), context);
+  assert.equal(note.hidden, false);
+  assert.equal(link.href, undefined);
+  for (const event of ["online", "pageshow"]) {
+    context.navigator.onLine = true;
+    listeners[event]();
+    assert.equal(note.hidden, true);
+    assert.equal(link.href, "https://keepwise.uk/account/delete");
+    link.click({ preventDefault: () => assert.fail("online link was intercepted") });
+    context.navigator.onLine = false;
+    let prevented = false;
+    link.click({ preventDefault() { prevented = true; } });
+    assert.equal(prevented, true);
+    listeners.offline();
+    assert.equal(note.hidden, false);
+    assert.equal(link.href, undefined);
+  }
 });
 
 test("web links disappear offline or when connectivity is unknown and recover on reconnect", () => {
