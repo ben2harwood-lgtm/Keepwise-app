@@ -9,7 +9,7 @@ import { startNowWording } from "../lib/checkout";
 import { checkRenderedClaims } from "../scripts/gate/rendered-claims.mjs";
 import { PlusForm } from "../app/pricing/PlusInterest";
 import { registerInterest, withdrawInterest } from "../app/pricing/plus-actions";
-import { plusCopy, sendAvailability } from "../lib/plus-interest";
+import { plusCopy, sendAvailability, withdrawalCopy } from "../lib/plus-interest";
 import { getDb } from "../lib/db";
 
 vi.mock("../lib/access", () => ({ getCurrentUser: async () => null }));
@@ -46,24 +46,22 @@ it("requires the runtime flag, two-tier pricing and approval of every line", asy
   }
 });
 
-it("separates the four plans for development from the fixed Family list and both checkout links", async () => {
+it("separates the two proposed features from the fixed Family list and both checkout links", async () => {
   simulateApproval();
   const html = await page();
   expect(html).toContain("Family Plus: in development");
   const [cards, panel] = html.split('<section aria-labelledby="plus-heading"');
   for (const line of offer.youGet) expect(cards.replace(/&#x27;/g, "'")).toContain(line);
-  expect(cards).toContain("Family does not include the planned Family Plus features.");
+  expect(cards).toContain("Buying Family does not give you a Family Plus membership.");
   expect(cards.match(/href="\/checkout\//g)).toHaveLength(2);
   expect(panel).toContain('<h2 id="plus-heading">Family Plus: in development</h2>');
   expect(panel).toContain("We are building this. It is not available yet, may change and may not be released.");
   expect(panel).toContain("Planned price £199 a year, annual only. This may change before launch.");
   const body = panel.split("</section>")[0];
-  expect(body).toContain("We plan to include:");
+  expect(body).toContain("We’re considering these features for Family Plus.");
   expect(body.match(/<li>.*?<\/li>/g)).toEqual([
-    "<li>A family Circle across up to 4 households with a shared plan.</li>",
-    "<li>App and AI-companion cards with last-checked dates.</li>",
-    "<li>Ask KeepWise, answers from our sourced library.</li>",
-    "<li>Advanced courses.</li>",
+    "<li>A family Circle where adults in different households can agree to share selected tasks.</li>",
+    "<li>App cards showing sources and when the information was last checked.</li>",
   ]);
   expect(body).not.toMatch(/\b(soon|guaranteed?|always|protects|worth|save|founding|safe|protected)\b|checkout|plus-year|<input|<form/i);
   expect(body).toContain("I am 18 or over");
@@ -100,7 +98,9 @@ it("labels both required fields and starts without consent or a prefilled addres
   expect(html).toMatch(/<input[^>]*id="plus-email"[^>]*type="email"[^>]*required=""/);
   expect(html).toContain('for="plus-consent"');
   expect(html).toMatch(/<input[^>]*id="plus-consent"[^>]*type="checkbox"[^>]*required=""/);
-  expect(html).toContain("Email me once, when Family Plus is available. Nothing else.");
+  const consent = "If Family Plus launches, I’d like KeepWise to email me once about it. This does not sign me up for other emails.";
+  expect(html).toContain(`value="${consent}"`);
+  expect(html).toContain(`/> ${consent}</label>`);
   expect(html).not.toMatch(/ checked=|@|checkout|\b(soon|guaranteed?|always|protects|worth|save|founding)\b/i);
 });
 
@@ -150,28 +150,29 @@ it("stores the approved words and sender, then honours one-click withdrawal even
   expect(rpc).toHaveBeenCalledTimes(2);
 });
 
-it("never sends during development and sends only a claimed availability notice once in a simulated release", async () => {
+it("never claims or sends during development or a simulated release without approved email copy", async () => {
   simulateApproval();
   const send = vi.fn().mockResolvedValue({ id: "fixture" });
   const sender = { name: "outbox" as const, send };
-  await sendAvailability(getDb()!, sender);
+  await expect(sendAvailability(getDb()!, sender)).rejects.toThrow("plus_availability_disabled");
   expect(rpc).not.toHaveBeenCalled();
+  expect(send).not.toHaveBeenCalled();
   vi.stubEnv("PLUS_IN_DEVELOPMENT", undefined);
   vi.stubEnv("PLUS_ON_SALE", "1");
-  rpc.mockResolvedValueOnce({ data: [{ id: "notice", email: "parent@example.test" }] })
-    .mockResolvedValue({ data: [] });
-  await sendAvailability(getDb()!, sender);
-  await sendAvailability(getDb()!, sender);
-  expect(send).toHaveBeenCalledTimes(1);
-  expect(send).toHaveBeenCalledWith({
-    to: "parent@example.test", subject: "Family Plus is available.", text: "Family Plus is available.",
-    html: "<p>Family Plus is available.</p>", idempotencyKey: "plus-notice",
-  });
+  rpc.mockResolvedValue({ data: [{ id: "notice", email: "parent@example.test" }] });
+  await expect(sendAvailability(getDb()!, sender)).rejects.toThrow("plus_availability_disabled");
+  expect(rpc).not.toHaveBeenCalled();
+  expect(send).not.toHaveBeenCalled();
 });
 
-it("keeps the consent sentence hidden if its embedded availability wording is still held", async () => {
+it("keeps the panel and withdrawal copy hidden while the revised error is pending", async () => {
+  expect(plusCopy.receipt).toBe("Interest registered. Bookmark this link and keep it private. Anyone with it can withdraw the request until we start preparing the email.");
+  expect(plusCopy.error).toBe("We couldn’t confirm whether your Family Plus email request was saved or withdrawn.");
+  expect(claims.filter(c => ["CLM-794", "CLM-795", "CLM-806"].includes(c.id))).toEqual([]);
   simulateApproval();
-  claims.find(c => c.id === "CLM-806")!.status = "pending-ben";
+  expect(withdrawalCopy()?.error).toBe(plusCopy.error);
+  claims.find(c => c.id === "CLM-805")!.status = "pending-ben";
+  expect(withdrawalCopy()).toBeNull();
   expect(await page()).not.toContain("Family Plus");
 });
 
@@ -191,7 +192,7 @@ it("cannot send a live notification under the current billing hold", async () =>
   vi.stubEnv("RESEND_API_KEY", "re_fixture_only");
   vi.stubEnv("RESEND_WEBHOOK_SECRET", "whsec_" + "a".repeat(32));
   const send = vi.fn();
-  await sendAvailability(getDb()!, { name: "resend", send });
+  await expect(sendAvailability(getDb()!, { name: "resend", send })).rejects.toThrow("plus_availability_disabled");
   expect(rpc).not.toHaveBeenCalled();
   expect(send).not.toHaveBeenCalled();
 });
