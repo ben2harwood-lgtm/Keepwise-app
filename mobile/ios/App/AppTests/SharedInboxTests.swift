@@ -28,6 +28,15 @@ final class SharedInboxTests: XCTestCase {
                                               ofItemAtPath: dir.appendingPathComponent(name).path)
     }
 
+    func testOnlyExactWakeURL() throws {
+        XCTAssertTrue(SharedInbox.isWakeURL(try XCTUnwrap(URL(string: "keepwise://check"))))
+        for value in ["keepwise://check/", "keepwise://check/path", "keepwise://check?text=x",
+                      "keepwise://check#x", "keepwise://check:123", "keepwise://user@check",
+                      "keepwise://other", "https://check", "keepwise://check?", "keepwise://check#"] {
+            XCTAssertFalse(SharedInbox.isWakeURL(try XCTUnwrap(URL(string: value))), value)
+        }
+    }
+
     func testRequests() {
         XCTAssertNil(ShareRequest.current())
         let first = ShareRequest.begin()

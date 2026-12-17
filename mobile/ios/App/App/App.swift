@@ -11,9 +11,11 @@ struct CapacitorApp: App {
             CapacitorView()
                 .ignoresSafeArea()
                 .onOpenURL { url in
-                    // keepwise://check is sent by the share extension; the text itself waits in the app group.
-                    if url.scheme == "keepwise" && url.host == "check" {
-                        KeepWiseBridgeViewController.current?.openPendingShare()
+                    // Never forward malformed wake-ups or their payloads to the web view.
+                    if url.scheme?.lowercased() == "keepwise" {
+                        if SharedInbox.isWakeURL(url), let bridge = KeepWiseBridgeViewController.current, bridge.checkerLive {
+                            bridge.openPendingShare()
+                        }
                         return
                     }
                     SceneDelegateProxy.shared.handle(openURL: url)
