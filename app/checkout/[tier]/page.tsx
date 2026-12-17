@@ -1,4 +1,5 @@
 import React from "react";
+import { PurchaseNotes } from "../../../components/TrustNotes";
 import styles from "../../member.module.css";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -170,6 +171,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 <p className="start-now">
                   <label><input type="checkbox" name={START_NOW_FIELD} value={startNow.version} required data-start-now />{" "}{startNow.label}</label>
                 </p>
+                {!local && params.tier === "system" && <PurchaseNotes surface="/checkout/system" />}
                 <button className="button button-primary" type="submit">{(local || billing?.mode === "test") ? "Continue to test checkout" : "Continue to checkout"}</button>
               </form>}
               <p className={styles.actions}>

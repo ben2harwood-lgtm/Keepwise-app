@@ -5209,6 +5209,226 @@
       "withdrawWhen": "The initial monthly period changes."
     },
     {
+      "id": "CLM-868",
+      "wording": "FRM SYSTEMS LTD is registered in England and Wales.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben must check the incorporation certificate against lib/company.ts before publication. No Companies House check made.",
+      "scope": "Draft for the companion About page only. Not displayed here.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "The certificate does not match or the company changes."
+    },
+    {
+      "id": "CLM-869",
+      "wording": "Registered with the ICO, reference",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Await the public ICO entry for FRM SYSTEMS LTD. Ben must verify the exact reference and entry link before setting company.icoRef.",
+      "scope": "Privacy notice only. Append only the confirmed reference from lib/company.ts.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "The entry lapses, changes or no longer matches the seller."
+    },
+    {
+      "id": "CLM-870",
+      "wording": "Payments are handled by Stripe. We never see or store your card number.",
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/",
+        "/what-you-get",
+        "/how-it-works",
+        "/pricing",
+        "/plan",
+        "/library",
+        "/checkout/system"
+      ],
+      "kind": "privacy",
+      "evidence": "Hosted checkout in lib/billing/fulfilment.ts and app/api/billing/checkout. Ben to confirm card handling across the payment flow.",
+      "scope": "Stripe membership payments only. Excludes local billing and preview.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Provider, card handling, logging or storage changes."
+    },
+    {
+      "id": "CLM-871",
+      "wording": "Your plan renews automatically unless you cancel in your account.",
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/",
+        "/what-you-get",
+        "/how-it-works",
+        "/pricing",
+        "/plan",
+        "/library"
+      ],
+      "kind": "access",
+      "evidence": "lib/offer.ts paymentTerms and priceLine, app/terms/page.tsx sections 5 and 6. Pricing already shows the dated renewal and paymentTerms.",
+      "scope": "Auto-renewing household plans only. Excludes gifts.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Renewal or account cancellation changes."
+    },
+    {
+      "id": "CLM-872",
+      "wording": "You can ask for a full refund within 14 days of each payment.",
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/",
+        "/what-you-get",
+        "/how-it-works",
+        "/pricing",
+        "/plan",
+        "/library"
+      ],
+      "kind": "access",
+      "evidence": "lib/offer.ts paymentTerms and priceLine, app/terms/page.tsx sections 5 and 6. Pricing already shows the dated renewal and paymentTerms.",
+      "scope": "Membership payments including renewals. Full terms cover extensions and statutory rights.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "The refund window or amount changes."
+    },
+    {
+      "id": "CLM-873",
+      "wording": "We use your internet address, the page you visit and the time to run the site.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/privacy/page.tsx FreePrivacy and AccountPrivacy describe request details. Ben to verify against hosting arrangements.",
+      "scope": "Page requests on the free and account sites.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Hosting or request processing changes."
+    },
+    {
+      "id": "CLM-874",
+      "wording": "If you have an account, we keep your email address and sign-in details.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/privacy/page.tsx AccountPrivacy describes the email address, account creation and last sign-in time.",
+      "scope": "Adult accounts when sign-in is available.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Account records or sign-in change."
+    },
+    {
+      "id": "CLM-875",
+      "wording": "If you pay for membership, we keep a record of your payments.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/privacy/page.tsx AccountPrivacy lists payment amounts, dates, refunds and provider references.",
+      "scope": "When the notice covers memberships or past purchases.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Payment record handling changes."
+    },
+    {
+      "id": "CLM-876",
+      "wording": "Your first-phone answers and plan stay on your device.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "CLM-001, lib/first-phone/browser.ts and tests/first-phone-consent.test.tsx. Saving is optional.",
+      "scope": "Free first-phone questions and plan only. No claim about contact messages, downloads or member records.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "CLM-001 is withdrawn or first-phone data leaves the browser."
+    },
+    {
+      "id": "CLM-877",
+      "wording": "The first-phone questions never ask for child names or screenshots.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "CLM-002 and tests/questionnaire-pii.test.ts cover the first-phone inputs.",
+      "scope": "Free first-phone questions and plan only. No claim about contact messages, downloads or member records.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "CLM-002 is withdrawn or the questions accept names or uploads."
+    },
+    {
+      "id": "CLM-878",
+      "wording": "We do not show ads.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Ben to confirm across the site. CLM-021 covers advertising and tracking cookies only.",
+      "scope": "KeepWise site.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Advertising is introduced."
+    },
+    {
+      "id": "CLM-879",
+      "wording": "We do not sell your data.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Ben to confirm all data-sharing arrangements. The existing privacy notice alone does not establish this promise.",
+      "scope": "KeepWise site and account data.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Data-sharing arrangements change."
+    },
+    {
+      "id": "CLM-880",
+      "wording": "We never save either in your first-phone plan.",
+      "sources": ["components/TrustNotes.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "lib/first-phone/choices.ts accepts only age band, phone choices and app IDs. parseChoices rejects extra fields, names and uploads. See tests/first-phone-plan.test.tsx.",
+      "scope": "Only after CLM-877, referring to child names and screenshots in the first-phone plan. Requires CLM-002.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "CLM-002 or CLM-877 is withdrawn or the first-phone plan can store names or screenshots."
+    },
+    {
       "id": "CLM-732",
       "wording": "A made-up shop with a stripy roof",
       "sources": [
