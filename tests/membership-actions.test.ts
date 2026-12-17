@@ -426,6 +426,16 @@ describe("KW-S2 account membership actions", () => {
     expect((await post("action=end-now")).headers.get("location")).toBe("/account?result=held");
     expect(f.calls.map((c) => c.method)).toEqual(["GET"]);
   });
+  it.each(["unpaid", "paused", "incomplete"])("ends %s with the same cutoff and invoice reconciliation", async status => {
+    const f = fixture();
+    f.provider.status = f.subRow.status = status;
+    const result = await post("action=end-now");
+    expect(result.headers.get("location")).toBe("/account?result=ended");
+    expect(f.provider.cancellation_details.comment).toBe("kws-end-now:" + now / 1000);
+    expect(f.invoices.map(i => i.status)).toEqual(["void", "void"]);
+    expect(f.calls.some(c => c.path === "/v1/refunds")).toBe(false);
+    expect(f.subRow.ended_at).toBeNull();
+  });
   it("ends immediately even with cancellation scheduled, voids every open invoice and leaves local changes to webhooks", async () => {
     const f = pastDue();
     f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = true;

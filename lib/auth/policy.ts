@@ -76,14 +76,17 @@ export function validEmail(value: unknown): value is string {
   return typeof value === "string" && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-/** Read only expiry to reject stale tokens early. Identity always needs getUser. */
+/** Only use issuance time after getUser has verified this exact token. */
 export function tokenExpiry(token: string): number | null {
+  return tokenTime(token, "exp");
+}
+export function tokenTime(token: string, field: "iat" | "exp"): number | null {
   if (token.length > 8192) return null;
   const parts = token.split(".");
   if (parts.length !== 3 || !parts.every(Boolean)) return null;
   try {
-    const { exp } = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
-    return typeof exp === "number" && Number.isSafeInteger(exp) && exp > 0 ? exp : null;
+    const value = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"))[field];
+    return typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : null;
   } catch { return null; }
 }
 

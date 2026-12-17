@@ -248,6 +248,7 @@ describe("KW-A1 membership offer", () => {
 
 describe("KW-A1 launch list", () => {
   it("serves listed paths and what sits under prefixes", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
     for (const p of ["/", "/pricing", "/start", "/checkout/system", "/sign-in", "/auth/callback",
       "/api/billing/checkout", "/emergency", "/terms", "/privacy", "/library", "/library/first-phone",
       "/library/first-phone/pack", "/checklist", "/sample", "/account", "/account/receipt", "/api/account/refund",

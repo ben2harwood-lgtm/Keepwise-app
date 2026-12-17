@@ -411,3 +411,21 @@ it("keeps build notes off the public pages and lists the launch conditions the w
   expect(draft).toContain("MEMBERSHIP_ACCESS_DAYS=365");
   expect(draft).toContain("(`/account/delete`) is not on the launch list");
 });
+
+it("holds the two deletion disclosures pending approval and renders the registered wording on approval", async ({ onTestFinished }) => {
+  fixture();
+  vi.stubEnv("KEEPWISE_RELEASE", "r2");
+  const { claims } = await import("../content/claims/register.json");
+  const ids = ["CLM-1000", "CLM-1001"];
+  const copy = claims.filter(c => ids.includes(c.id));
+  expect(copy).toHaveLength(2);
+  const current = text((await notices()).privacy);
+  for (const c of copy) expect(current.includes(c.wording)).toBe(c.status === "approved");
+  vi.resetModules();
+  vi.doMock("../content/claims/register.json", () => ({
+    claims: claims.map(c => ids.includes(c.id) ? { ...c, status: "approved" } : c),
+  }));
+  onTestFinished(() => vi.doUnmock("../content/claims/register.json"));
+  const approved = text((await notices()).privacy);
+  for (const c of copy) expect(approved).toContain(c.wording);
+});

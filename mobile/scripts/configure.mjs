@@ -5,6 +5,7 @@
 // Store builds always use https://keepwise.uk. Test builds may use the preview site.
 // --checker-live: shared messages and screenshots open the scam checker (/library/check). Only pass it once that page
 // is live on the site the build points at; without it, a share shows "checking opens soon" on the home screen.
+import { accountPathAllowed } from "../../lib/account-release.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -14,11 +15,12 @@ const PRODUCTION = "https://keepwise.uk";
 const ALLOWED = new Set([PRODUCTION, "https://keepwise-preview.ben2harwood.workers.dev"]);
 
 export function configure(site = PRODUCTION, { checkerLive = false } = {}) {
+  const accounts = accountPathAllowed("/sign-in", undefined);
   const url = new URL(site);
   const origin = url.origin;
   if (!ALLOWED.has(origin)) throw new Error(`Unknown KeepWise site: ${origin}. Allowed: ${[...ALLOWED].join(", ")}`);
   const hosts = origin === PRODUCTION ? ["keepwise.uk", "www.keepwise.uk"] : [url.host];
-  writeFileSync(join(root, "www/site.js"), `// Written by scripts/configure.mjs. Do not edit by hand.\nwindow.KW_SITE = ${JSON.stringify(origin)};\nwindow.KW_CHECKER_LIVE = ${checkerLive};\n`);
+  writeFileSync(join(root, "www/site.js"), `// Written by scripts/configure.mjs. Do not edit by hand.\nwindow.KW_SITE = ${JSON.stringify(origin)};\nwindow.KW_CHECKER_LIVE = ${checkerLive};\nwindow.KW_ACCOUNTS = ${accounts};\n`);
   const configPath = join(root, "capacitor.config.json");
   const config = JSON.parse(readFileSync(configPath, "utf8"));
   config.server.allowNavigation = hosts;

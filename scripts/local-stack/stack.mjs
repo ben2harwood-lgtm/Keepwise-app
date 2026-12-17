@@ -127,6 +127,7 @@ export async function startStack({ dir, pgPort, apiPort, appUrl, reset = false, 
       env: { LOCAL_BILLING: "1", BILLING_MODE: "off", NEXT_PUBLIC_LEGAL_NAME: "Fictional Local Seller Ltd",
         NEXT_PUBLIC_COMPANY_NUMBER: "TEST0001", NEXT_PUBLIC_REGISTERED_OFFICE: "2 Fictional Street, Test Town",
         NEXT_PUBLIC_LEGAL_ADDRESS: "1 Fictional Street, Test Town", NEXT_PUBLIC_SUPPORT_EMAIL: "help@example.test",
+        ERASURE_RECEIPT_SECRET: "local-stack-fictional-erasure-secret",
         SUPABASE_URL: apiUrl, SUPABASE_ANON_KEY: KEYS.anon, SUPABASE_SERVICE_ROLE_KEY: KEYS.service, APP_URL: appUrl },
     };
   } catch (error) { await stop().catch(() => {}); throw error; }

@@ -35,7 +35,7 @@
     </section>
 
     <nav class="tiles" aria-label="KeepWise">
-      <a class="tile" data-site="/library/household">
+      <a class="tile" data-account hidden data-site="/library/household">
         <strong>Your household plan</strong><span>This week's actions and check-ins</span>
       </a>
       <a class="tile" data-site="/code-word">
@@ -49,7 +49,7 @@
       </a>
     </nav>
 
-    <section class="card" aria-labelledby="remind-title">
+    <section class="card" data-account hidden aria-labelledby="remind-title">
       <h2 id="remind-title">Family check-in reminder</h2>
       <p>A quiet reminder on this phone to sit down for ten minutes and run your household check-in.</p>
       <fieldset class="choices">
@@ -63,9 +63,9 @@
   </main>
 
   <footer class="foot">
-    <a data-site="/sign-in">Sign in</a>
+    <a data-account hidden data-site="/sign-in">Sign in</a>
     <a data-site="/privacy">Privacy</a>
-    <a href="account-deletion.html">Delete my account</a>
+    <span data-account hidden><a href="account-deletion.html">Delete my account</a></span>
   </footer>
 
   <script src="site.js"></script>

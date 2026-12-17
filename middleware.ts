@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { circleEnabled } from "./lib/circle/entitlement";
 import { isStudyBuild, shouldServe } from "./lib/launch";
 import { membershipAccessDays } from "./lib/membership";
-import { isFreeSiteOnly, isFreeSitePath } from "./lib/release";
+import { accountPathAllowed, deletionRollback, isFreeSiteOnly, isFreeSitePath } from "./lib/release";
 import { PREVIEW_ROBOTS_HEADER, PREVIEW_ROBOTS_TXT, isPreviewSite } from "./lib/preview";
 import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 import { syncPaused } from "./lib/sync/switch";
@@ -29,7 +29,10 @@ export function middleware(request: NextRequest) {
     return response;
   }
   // R0 (lib/release.ts): only the free pages, whatever else is set.
-  if (isFreeSiteOnly() && !isFreeSitePath(request.nextUrl.pathname)) return notFound();
+  const path = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
+  if (!accountPathAllowed(path, process.env.LAUNCH_ALL)) return notFound();
+  if (isFreeSiteOnly() && !isFreeSitePath(path) &&
+      !(path === "/account/delete" && deletionRollback() && ["GET", "HEAD"].includes(request.method))) return notFound();
   const study = isStudyBuild();
   if (shouldServe(request.nextUrl.pathname, process.env.LAUNCH_ALL, membershipAccessDays() !== null, study)) {
     const response = NextResponse.next();

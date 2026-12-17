@@ -1,4 +1,5 @@
 /**
+ * Process explicit period-end requests (kwe_deletion_queue.sql) alongside inactive accounts.
  * KW-S2 retention: erase accounts 24 months after an auto-renewing membership ended, as the privacy notice says,
  * and accounts with no membership of their own 24 months after they were last used (kws_inactive_retention.sql).
  * The rule and its re-check live in SQL (kws_retention.sql). Payment records are kept, as for self-service
@@ -83,7 +84,7 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
         const key = receipt(row.auth_subject);
         const terminal_proofs = await proofs(db, row.user_id);
         const erased = await db.rpc("kws_erase_lapsed", { subject: row.auth_subject, receipt_hash: receiptHash(key), at, terminal_proofs });
-        if (erased.error) throw new Error(/not_lapsed|payment_in_progress|subscription_live|cutoff_not_allowed/.exec(erased.error.message)?.[0] ?? "erasure_unavailable");
+        if (erased.error) throw new Error(/not_lapsed|cancellation_pending|payment_in_progress|subscription_live|cutoff_not_allowed/.exec(erased.error.message)?.[0] ?? "erasure_unavailable");
         await finish(db, key);
         result.erased += 1;
       } catch (error) {

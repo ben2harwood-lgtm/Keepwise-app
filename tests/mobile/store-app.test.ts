@@ -68,3 +68,30 @@ describe("store apps never reach the buying routes", () => {
     expect(guide.status).not.toBe(404);
   });
 });
+
+it.each([undefined, "", "r0", "r1", "r2", " R3 "])("keeps account creation and deletion together for %s", release => {
+  vi.stubEnv("KEEPWISE_RELEASE", release);
+  vi.stubEnv("LAUNCH_ALL", undefined);
+  try {
+    for (const ua of [APP_UA, SAFARI_UA]) {
+      const status = (path: string) => middleware(new NextRequest("https://keepwise.uk" + path, {
+        headers: { "user-agent": ua },
+      })).status;
+      const signIn = status("/sign-in");
+      expect(signIn).toBe(release && release !== "r0" ? 200 : 404);
+      for (const path of ["/auth/request", "/library/household", "/account/delete", "/auth/delete-account"]) {
+        expect(status(path), path).toBe(signIn);
+      }
+    }
+  } finally { vi.unstubAllEnvs(); }
+});
+
+it("keeps just the public deletion request page during an R0 rollback", () => {
+  vi.stubEnv("KEEPWISE_RELEASE", "r0");
+  vi.stubEnv("KEEPWISE_DELETION_ROLLBACK", "1");
+  try {
+    const status = (path: string) => middleware(new NextRequest("https://keepwise.uk" + path)).status;
+    expect(status("/account/delete")).toBe(200);
+    for (const path of ["/auth/request", "/sign-in", "/auth/delete-account", "/account/delete/other"]) expect(status(path)).toBe(404);
+  } finally { vi.unstubAllEnvs(); }
+});
