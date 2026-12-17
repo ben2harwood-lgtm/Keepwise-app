@@ -1635,7 +1635,7 @@
       "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
     },
     {
-      "id": "CLM-247",
+      "id": "CLM-259",
       "wording": "Giving your child their first phone?",
       "sources": ["lib/home-entries.ts"],
       "surfaces": ["/", "/first-phone"],
@@ -1647,7 +1647,7 @@
       "withdrawWhen": "Either device guide or its first-phone link is unavailable."
     },
     {
-      "id": "CLM-248",
+      "id": "CLM-260",
       "wording": "Worried about a call or text?",
       "sources": ["app/page.tsx"],
       "surfaces": ["/"],
@@ -1659,7 +1659,7 @@
       "withdrawWhen": "The first-hour guidance moves or no longer covers suspected scams."
     },
     {
-      "id": "CLM-249",
+      "id": "CLM-261",
       "wording": "Get free help",
       "sources": ["app/page.tsx"],
       "surfaces": ["/"],
@@ -1866,7 +1866,7 @@
       "withdrawWhen": "The round count, content or format changes."
     },
     {
-      "id": "CLM-247",
+      "id": "CLM-262",
       "wording": "founder: { \"@type\": \"Person\", name: \"Ben\" }",
       "sources": ["components/SearchArticle.tsx"],
       "surfaces": ["/guides", "/guides/[slug]", "/topics", "/topics/*", "/apps/[slug]"],
@@ -2697,7 +2697,7 @@
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
-      "id": "CLM-247",
+      "id": "CLM-263",
       "wording": "Test it with both phones",
       "sources": ["components/guides/TwoPhoneTest.tsx"],
       "surfaces": ["/guides/first-iphone", "/guides/first-android"],
@@ -2709,7 +2709,7 @@
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
-      "id": "CLM-248",
+      "id": "CLM-264",
       "wording": "Approval sources checked on 11 November 2026",
       "sources": ["components/guides/TwoPhoneTest.tsx"],
       "surfaces": ["/guides/first-iphone", "/guides/first-android"],
@@ -2721,7 +2721,7 @@
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
-      "id": "CLM-249",
+      "id": "CLM-265",
       "wording": "Print this test on one page",
       "sources": ["components/guides/PrintTwoPhoneTest.tsx"],
       "surfaces": ["/guides/first-iphone", "/guides/first-android"],
@@ -2733,7 +2733,7 @@
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
-      "id": "CLM-250",
+      "id": "CLM-266",
       "wording": "On your iPhone, open Settings → Family and choose your child’s name. Go to Apps & Websites → Restrictions → Ask to Buy. If Ask to Buy appears under your child’s name, open it there. Turn on Require Purchase Approval for downloads and purchases.",
       "sources": ["components/guides/TwoPhoneTest.tsx"],
       "surfaces": ["/guides/first-iphone"],
@@ -2745,7 +2745,7 @@
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
-      "id": "CLM-251",
+      "id": "CLM-267",
       "wording": "On your child’s iPhone, ask them to request a free app from the App Store that they’ve never downloaded before.",
       "sources": ["components/guides/TwoPhoneTest.tsx"],
       "surfaces": ["/guides/first-iphone"],
@@ -2757,7 +2757,7 @@
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
-      "id": "CLM-252",
+      "id": "CLM-268",
       "wording": "Which adult got the request? Look in Messages. You can decline the request to finish the test.",
       "sources": ["components/guides/TwoPhoneTest.tsx"],
       "surfaces": ["/guides/first-iphone"],
@@ -2769,7 +2769,7 @@
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
-      "id": "CLM-253",
+      "id": "CLM-269",
       "wording": "If nothing arrives, check that you’re in your child’s contacts and can receive iMessages.",
       "sources": ["components/guides/TwoPhoneTest.tsx"],
       "surfaces": ["/guides/first-iphone"],
@@ -2781,7 +2781,7 @@
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
-      "id": "CLM-254",
+      "id": "CLM-270",
       "wording": "Apple’s Family Sharing guide",
       "sources": ["components/guides/TwoPhoneTest.tsx"],
       "surfaces": ["/guides/first-iphone"],
@@ -2865,7 +2865,7 @@
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
-      "id": "CLM-255",
+      "id": "CLM-271",
       "wording": "Google Play purchase approvals",
       "sources": ["components/guides/TwoPhoneTest.tsx"],
       "surfaces": ["/guides/first-android"],
