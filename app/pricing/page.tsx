@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "../member.module.css";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { interestReady, plusCopy, showPlusPanel, withdrawalCopy } from "../../lib/plus-interest";
@@ -32,7 +33,7 @@ function Membership({ plus = false, development = false, now, canBuy }: {
     label: `Choose ${plus ? "Family Plus" : "Family"} at ${gbpPence(plans[plan].pence)} a ${plans[plan].interval}`,
   }));
   return (
-    <article className="price-card !min-h-0 !px-5 [overflow-wrap:anywhere] [&_.button]:whitespace-normal [&_.button]:text-center [&_.button]:py-3" data-offer data-kw-buy>
+    <article className={plus ? "price-card" : "price-card featured"} data-offer data-kw-buy>
       <h2>{name}</h2>
       <p className="page-lede"><strong>{plus ? `${gbpPence(pence)} a year` : annualComparison}</strong></p>
       {!plus && <p>Or <strong>{monthPrice} a month</strong>. {annualSaving}</p>}
@@ -57,20 +58,20 @@ export default async function PricingPage() {
   return (
     <>
       <SiteHeader descriptor="Pricing" />
-      <main>
-        <section className="page-hero">
-          <div className="container narrow">
+      <main className={`kw-backdrop ${styles.screen}`}>
+        <section className="container narrow">
+          <div className="kw-glass">
             <p className="eyebrow">Pricing</p>
             <h1 className="page-title">Choose a plan for your household</h1>
             <p className="page-lede">See your first-phone plan for free. Membership starts on the day you pay.</p>
           </div>
         </section>
-        <section className="section" style={{ paddingTop: 0 }}>
+        <section>
           <div className={`container items-start ${plus ? "card-grid" : "two-card-grid"}`}>
-            <article className="price-card !min-h-0 !px-5 [overflow-wrap:anywhere]">
+            <article className="price-card">
               <h2>Free</h2>
               <p>Answer four questions about age, phones and apps to see your first-phone plan. Your answers stay on your device.</p>
-              <p><Link className="button button-secondary whitespace-normal text-center py-3" href={offer.freeHref}>{offer.freeButton}</Link></p>
+              <p><Link className="button button-secondary" href={offer.freeHref}>{offer.freeButton}</Link></p>
             </article>
             <Membership development={development} now={now} canBuy={canBuy} />
             {plus && <Membership plus now={now} canBuy={canBuy} />}
