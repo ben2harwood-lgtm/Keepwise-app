@@ -8,7 +8,7 @@
  *     or a Supabase client (bound to its destination and to browser or server) or Stripe client;
  *   - keeps something in the browser or on the person: localStorage, sessionStorage (also through an alias typed
  *     Storage), cookies, IndexedDB, Cache Storage;
- *   - sends an analytics event: track({ type }).
+ *   - sends an analytics event: track({ type }) or trackTool(type).
  * and fails when any of them isn't on the approved list, scripts/gate/privacy-allow.json.
  * Not covered yet (follow-up): innerHTML/outerHTML/srcdoc and dangerouslySetInnerHTML, CSS url() and FontFace,
  * workers and service workers, dynamic import(), and JSX <video>/<audio>/<source>/<embed>/<object>/srcSet.
@@ -299,6 +299,7 @@ export function inventory(root = ROOT) {
           add("cookie", node, nameProp ? nameProp.initializer : a, `cookies.${name}`);
         } else if (name === "open" && /indexedDB$/.test(target)) add("indexedDB", node, node.arguments[0], "indexedDB.open");
         else if (name === "open" && /caches$/.test(target)) add("cacheStorage", node, node.arguments[0], "caches.open");
+        else if (name === "trackTool" && ts.isIdentifier(callee)) add("analytics", node, node.arguments[0], name);
         else if (name === "track" && ts.isIdentifier(callee)) {
           const a = node.arguments[0];
           const typeProp = a && ts.isObjectLiteralExpression(a) ? a.properties.find((p) => ts.isPropertyAssignment(p) && p.name.getText(sf) === "type") : null;
