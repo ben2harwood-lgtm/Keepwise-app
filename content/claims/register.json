@@ -1007,17 +1007,8 @@
     {
       "id": "CLM-057",
       "wording": "KeepWise Family",
-      "sources": [
-        "lib/pricing.ts"
-      ],
-      "surfaces": [
-        "/",
-        "/what-you-get",
-        "/pricing",
-        "/checkout/system",
-        "/terms",
-        "/quiz"
-      ],
+      "sources": ["lib/pricing.ts"],
+      "surfaces": ["/", "/what-you-get", "/pricing", "/checkout/system", "/terms", "/quiz"],
       "kind": "access",
       "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
       "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
@@ -1030,17 +1021,8 @@
     {
       "id": "CLM-058",
       "wording": "KeepWise Family Plus",
-      "sources": [
-        "lib/pricing.ts"
-      ],
-      "surfaces": [
-        "/",
-        "/what-you-get",
-        "/pricing",
-        "/checkout/system",
-        "/terms",
-        "/quiz"
-      ],
+      "sources": ["lib/pricing.ts"],
+      "surfaces": ["/", "/what-you-get", "/pricing", "/checkout/system", "/terms", "/quiz"],
       "kind": "access",
       "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
       "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
@@ -1053,14 +1035,8 @@
     {
       "id": "CLM-059",
       "wording": "Your plan renews automatically at the same price unless you cancel.",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/",
-        "/what-you-get",
-        "/pricing"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/", "/what-you-get", "/pricing"],
       "kind": "access",
       "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
       "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
@@ -1073,12 +1049,8 @@
     {
       "id": "CLM-060",
       "wording": "Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month.",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/terms"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/terms"],
       "kind": "access",
       "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
       "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
@@ -1091,15 +1063,8 @@
     {
       "id": "CLM-061",
       "wording": "Updates to your plan are included while you are a member.",
-      "sources": [
-        "lib/offer.ts",
-        "app/terms/page.tsx"
-      ],
-      "surfaces": [
-        "/",
-        "/what-you-get",
-        "/terms"
-      ],
+      "sources": ["lib/offer.ts", "app/terms/page.tsx"],
+      "surfaces": ["/", "/what-you-get", "/terms"],
       "kind": "access",
       "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
       "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
@@ -1112,16 +1077,8 @@
     {
       "id": "CLM-062",
       "wording": "KeepWise Family costs £99 a year or £11 a month. KeepWise Family Plus costs £199 a year.",
-      "sources": [
-        "docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"
-      ],
-      "surfaces": [
-        "/",
-        "/what-you-get",
-        "/pricing",
-        "/terms",
-        "/quiz"
-      ],
+      "sources": ["docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"],
+      "surfaces": ["/", "/what-you-get", "/pricing", "/terms", "/quiz"],
       "kind": "access",
       "evidence": "Team 2 E1, 13 December 2026. See lib/pricing.ts, docs/launch/SUBSCRIPTIONS.md and tests/membership-offer.test.tsx.",
       "scope": "KeepWise Family at £99 yearly or £11 monthly and KeepWise Family Plus at £199 yearly only. Checkout remains closed.",
@@ -1182,15 +1139,8 @@
     {
       "id": "CLM-063",
       "wording": "KeepWise Family costs £99 a year or £11 a month.",
-      "sources": [
-        "docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"
-      ],
-      "surfaces": [
-        "/",
-        "/what-you-get",
-        "/terms",
-        "/quiz"
-      ],
+      "sources": ["docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"],
+      "surfaces": ["/", "/what-you-get", "/terms", "/quiz"],
       "kind": "access",
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Family prices when Plus is hidden.",
@@ -1203,12 +1153,8 @@
     {
       "id": "CLM-064",
       "wording": "£99 a year, equivalent to £8.25 a month",
-      "sources": [
-        "docs/launch/SUBSCRIPTIONS.md"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["docs/launch/SUBSCRIPTIONS.md"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Annual Family payment divided by twelve. The annual payment is shown in full.",
@@ -1221,12 +1167,8 @@
     {
       "id": "CLM-065",
       "wording": "Save £33 a year when you pay annually, equivalent to three months free.",
-      "sources": [
-        "docs/launch/SUBSCRIPTIONS.md"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["docs/launch/SUBSCRIPTIONS.md"],
+      "surfaces": ["/pricing"],
       "kind": "comparison",
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Twelve monthly Family payments less one annual payment. No trial or deferred payment.",
@@ -1239,13 +1181,8 @@
     {
       "id": "CLM-066",
       "wording": "Cancel any time in one step from your account. Get a full refund within 14 days of every payment, including renewals.",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/pricing",
-        "/checkout/system"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing", "/checkout/system"],
       "kind": "access",
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "All three membership plans. See the full deadlines in the terms.",
@@ -1258,12 +1195,8 @@
     {
       "id": "CLM-067",
       "wording": "A prepaid year for another household. It unlocks after your 14-day refund window and does not renew automatically.",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Plus only. Requires the prepaid year and refund lock checks before enabling Plus.",
@@ -1276,12 +1209,8 @@
     {
       "id": "CLM-068",
       "wording": "Printable instructions for carers and family members, with an AI agreement for each child.",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Plus only. Requires the family handover generator to pass review.",
@@ -1294,12 +1223,8 @@
     {
       "id": "CLM-069",
       "wording": "An Ask your school kit.",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Plus only. Requires the school kit to pass review.",
@@ -1312,12 +1237,8 @@
     {
       "id": "CLM-070",
       "wording": "I choose KeepWise Family for a year.",
-      "sources": [
-        "lib/checkout.ts"
-      ],
-      "surfaces": [
-        "/checkout/system"
-      ],
+      "sources": ["lib/checkout.ts"],
+      "surfaces": ["/checkout/system"],
       "kind": "access",
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Annual Family start request, before both versions of the cancellation wording.",
@@ -1330,15 +1251,8 @@
     {
       "id": "CLM-400",
       "wording": "What could someone do with the code?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for code decisions.",
@@ -1349,15 +1263,8 @@
     {
       "id": "CLM-401",
       "wording": "The code could let someone into the account.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for code decisions.",
@@ -1368,15 +1275,8 @@
     {
       "id": "CLM-402",
       "wording": "Which contact was there before the message arrived?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for contact decisions.",
@@ -1387,15 +1287,8 @@
     {
       "id": "CLM-403",
       "wording": "A saved contact lets you check outside the new message.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for contact decisions.",
@@ -1406,15 +1299,8 @@
     {
       "id": "CLM-404",
       "wording": "Where could you find a number away from the call or message?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for bank decisions.",
@@ -1425,15 +1311,8 @@
     {
       "id": "CLM-405",
       "wording": "The number on your card comes from the bank.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for bank decisions.",
@@ -1444,13 +1323,8 @@
     {
       "id": "CLM-406",
       "wording": "What could someone do with the picture?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for voucher decisions.",
@@ -1461,13 +1335,8 @@
     {
       "id": "CLM-407",
       "wording": "Someone who sees the code could spend the money on the card.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for voucher decisions.",
@@ -1478,15 +1347,8 @@
     {
       "id": "CLM-408",
       "wording": "Who would get the money?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for payment decisions.",
@@ -1497,15 +1359,8 @@
     {
       "id": "CLM-409",
       "wording": "You can find out who asked before any money changes hands.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for payment decisions.",
@@ -1516,15 +1371,8 @@
     {
       "id": "CLM-410",
       "wording": "What are you being asked to give away?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for ordinary decisions.",
@@ -1535,15 +1383,8 @@
     {
       "id": "CLM-411",
       "wording": "This time nobody is asking for money or private details.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for ordinary decisions.",
@@ -1554,15 +1395,8 @@
     {
       "id": "CLM-412",
       "wording": "Who could help you check this another way?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for check decisions.",
@@ -1573,15 +1407,8 @@
     {
       "id": "CLM-413",
       "wording": "The person who made the request could also answer a reply.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for check decisions.",
@@ -1592,15 +1419,8 @@
     {
       "id": "CLM-414",
       "wording": "Who else could get into the account?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for login decisions.",
@@ -1611,15 +1431,8 @@
     {
       "id": "CLM-415",
       "wording": "Sharing a login gives someone else access.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for login decisions.",
@@ -1630,13 +1443,8 @@
     {
       "id": "CLM-416",
       "wording": "Where could you look up the original?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for source decisions.",
@@ -1647,13 +1455,8 @@
     {
       "id": "CLM-417",
       "wording": "Checking the original can show whether the details match.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for source decisions.",
@@ -1664,13 +1467,8 @@
     {
       "id": "CLM-418",
       "wording": "Which words back up that part of the story?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for evidence decisions.",
@@ -1681,13 +1479,8 @@
     {
       "id": "CLM-419",
       "wording": "A source can agree with part of a story and say nothing about the rest.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for evidence decisions.",
@@ -1698,13 +1491,8 @@
     {
       "id": "CLM-420",
       "wording": "What does the task really need?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for details decisions.",
@@ -1715,13 +1503,8 @@
     {
       "id": "CLM-421",
       "wording": "You can get help with the task without giving away private details.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for details decisions.",
@@ -1732,13 +1515,8 @@
     {
       "id": "CLM-422",
       "wording": "What kind of help did the teacher allow?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for rules decisions.",
@@ -1749,13 +1527,8 @@
     {
       "id": "CLM-423",
       "wording": "The rules can change from task to task.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for rules decisions.",
@@ -1766,13 +1539,8 @@
     {
       "id": "CLM-424",
       "wording": "Who could show you the original?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for record decisions.",
@@ -1783,13 +1551,8 @@
     {
       "id": "CLM-425",
       "wording": "They can check the details in the original for you.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for record decisions.",
@@ -1800,13 +1563,8 @@
     {
       "id": "CLM-426",
       "wording": "Who already knows the plan?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for organiser decisions.",
@@ -1817,13 +1575,8 @@
     {
       "id": "CLM-427",
       "wording": "Someone involved can help without seeing the private details.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for organiser decisions.",
@@ -1834,13 +1587,8 @@
     {
       "id": "CLM-428",
       "wording": "Who set this piece of work?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for teacher decisions.",
@@ -1851,13 +1599,8 @@
     {
       "id": "CLM-429",
       "wording": "The person who set the task can explain the rules for it.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for teacher decisions.",
@@ -1868,15 +1611,8 @@
     {
       "id": "CLM-430",
       "wording": "Whose work would be on the page?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for own decisions.",
@@ -1887,15 +1623,8 @@
     {
       "id": "CLM-431",
       "wording": "Doing the thinking yourself lets you show what you have learnt.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for own decisions.",
@@ -1906,13 +1635,8 @@
     {
       "id": "CLM-432",
       "wording": "Which part will you still do yourself?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for practice decisions.",
@@ -1923,13 +1647,8 @@
     {
       "id": "CLM-433",
       "wording": "You can practise a skill while getting help with a small part of it.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for practice decisions.",
@@ -1940,13 +1659,8 @@
     {
       "id": "CLM-434",
       "wording": "Whose words would change?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for group decisions.",
@@ -1957,13 +1671,8 @@
     {
       "id": "CLM-435",
       "wording": "Everyone in the group has a say in how their work is used.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for group decisions.",
@@ -1974,13 +1683,8 @@
     {
       "id": "CLM-436",
       "wording": "Who could tell you how this was made?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for image decisions.",
@@ -1991,13 +1695,8 @@
     {
       "id": "CLM-437",
       "wording": "A picture alone may leave out what happened behind the camera.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for image decisions.",
@@ -2008,13 +1707,8 @@
     {
       "id": "CLM-438",
       "wording": "Where and when did this first appear?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for trace decisions.",
@@ -2025,13 +1719,8 @@
     {
       "id": "CLM-439",
       "wording": "An old post can look new when someone shares it again.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for trace decisions.",
@@ -2042,13 +1731,8 @@
     {
       "id": "CLM-440",
       "wording": "Who saw the earlier version?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for correction decisions.",
@@ -2059,13 +1743,8 @@
     {
       "id": "CLM-441",
       "wording": "A correction can reach people who saw the first post.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for correction decisions.",
@@ -2076,13 +1755,8 @@
     {
       "id": "CLM-442",
       "wording": "Where would you normally check this?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for app decisions.",
@@ -2093,13 +1767,8 @@
     {
       "id": "CLM-443",
       "wording": "You can check for yourself without following the instructions in the message.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for app decisions.",
@@ -2110,13 +1779,8 @@
     {
       "id": "CLM-444",
       "wording": "Whose account would the money pass through?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for account decisions.",
@@ -2127,13 +1791,8 @@
     {
       "id": "CLM-445",
       "wording": "Someone else would be using your account to move money.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for account decisions.",
@@ -2144,15 +1803,8 @@
     {
       "id": "CLM-446",
       "wording": "Who could help you decide?",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Clue for adult decisions.",
@@ -2163,15 +1815,8 @@
     {
       "id": "CLM-447",
       "wording": "You can get help before you act, even when you are unsure.",
-      "sources": [
-        "components/course/hints.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/hints.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Explanation for adult decisions.",
@@ -2182,13 +1827,8 @@
     {
       "id": "CLM-448",
       "wording": "A clue to try.",
-      "sources": [
-        "components/course/SessionPlayer.tsx"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/[session]"
-      ],
+      "sources": ["components/course/SessionPlayer.tsx"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/[session]"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Spoken and visible clue label.",
@@ -2199,13 +1839,8 @@
     {
       "id": "CLM-449",
       "wording": "One way to do it.",
-      "sources": [
-        "components/course/SessionPlayer.tsx"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/[session]"
-      ],
+      "sources": ["components/course/SessionPlayer.tsx"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/[session]"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Spoken and visible answer label.",
@@ -2216,13 +1851,8 @@
     {
       "id": "CLM-450",
       "wording": "After two tries without a match, read just the clue. If they need another try after that, read the answer and explain why. Let them point to it.",
-      "sources": [
-        "components/course/PaperSession.tsx"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/PaperSession.tsx"],
+      "surfaces": ["/course/the-voice-and-the-ask/paper", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Adult paper key.",
@@ -2233,13 +1863,8 @@
     {
       "id": "CLM-451",
       "wording": "Who in your contacts would you call to check?",
-      "sources": [
-        "components/course/session-01.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper"
-      ],
+      "sources": ["components/course/session-01.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Alongside contact choice.",
@@ -2250,13 +1875,8 @@
     {
       "id": "CLM-452",
       "wording": "One case from each session so far. Decide each one first. Some are genuine, and letting those through counts as much as stopping the others.",
-      "sources": [
-        "components/course/sessions/session-10.ts"
-      ],
-      "surfaces": [
-        "/course/our-family-plan",
-        "/course/our-family-plan/paper"
-      ],
+      "sources": ["components/course/sessions/session-10.ts"],
+      "surfaces": ["/course/our-family-plan", "/course/our-family-plan/paper"],
       "kind": "boundary",
       "evidence": "Course decision table in docs/content/course/decision-table.md and tests/course/hints.test.tsx.",
       "scope": "Family course practice only. Mixed practice introduction.",
@@ -2267,12 +1887,8 @@
     {
       "id": "CLM-071",
       "wording": "I choose KeepWise Family for a month.",
-      "sources": [
-        "lib/checkout.ts"
-      ],
-      "surfaces": [
-        "/checkout/system"
-      ],
+      "sources": ["lib/checkout.ts"],
+      "surfaces": ["/checkout/system"],
       "kind": "access",
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Monthly Family start request, before both versions of the cancellation wording.",
@@ -2285,12 +1901,8 @@
     {
       "id": "CLM-072",
       "wording": "I choose KeepWise Family Plus for a year.",
-      "sources": [
-        "lib/checkout.ts"
-      ],
-      "surfaces": [
-        "/checkout/system"
-      ],
+      "sources": ["lib/checkout.ts"],
+      "surfaces": ["/checkout/system"],
       "kind": "access",
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Annual Family Plus start request, before both versions of the cancellation wording.",
@@ -2303,12 +1915,8 @@
     {
       "id": "CLM-073",
       "wording": "Answer four questions about age, phones and apps to see your first-phone plan. Your answers stay on your device.",
-      "sources": [
-        "app/pricing/page.tsx"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["app/pricing/page.tsx"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "The free first-phone questions and plan at /start and /plan.",
@@ -2321,12 +1929,8 @@
     {
       "id": "CLM-074",
       "wording": "See your first-phone plan for free. Membership starts on the day you pay.",
-      "sources": [
-        "app/pricing/page.tsx"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["app/pricing/page.tsx"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "Team 2 batch E, 13 December 2026. See docs/launch/SUBSCRIPTIONS.md, tests/family-pricing.test.ts and tests/membership-offer.test.tsx.",
       "scope": "Free first-phone plan and paid membership start date.",
@@ -2339,15 +1943,8 @@
     {
       "id": "CLM-087",
       "wording": "After payment, save your confirmation on the gift page. A late save can delay release. You can’t download or use the code until the 14-day refund window and any longer cancellation period have ended. While it’s locked, you can cancel on the gift page for a full refund. The 365 days start when the recipient redeems the code, even if they already have access. The gift doesn’t renew. Any existing subscription continues separately.",
-      "sources": [
-        "lib/billing/gift.ts"
-      ],
-      "surfaces": [
-        "/gift",
-        "/terms",
-        "Stripe Checkout",
-        "Gift confirmation"
-      ],
+      "sources": ["lib/billing/gift.ts"],
+      "surfaces": ["/gift", "/terms", "Stripe Checkout", "Gift confirmation"],
       "kind": "access",
       "evidence": "G8. kws_gift.sql and kws_gift_confirmation.sql share the lock on issue, replacement and use. See tests/gift.test.tsx, tests/checkout.test.ts and tests-db/local-stack.test.ts. PostgreSQL and hosted checks required.",
       "scope": "Standalone £99 prepaid gift. The later cancellation or refund deadline controls release after the first saved confirmation.",
@@ -2360,14 +1957,8 @@
     {
       "id": "CLM-088",
       "wording": "While your account stays open, an unused gift stays locked and refundable until you save the confirmation and both deadlines pass. You have at least until the end of the 14th day after payment, UK time, extended to the next working day if that falls on a weekend or UK bank holiday. Your confirmation shows both deadlines and the release date. If you delete your account, you lose access to the download and refund buttons for this gift. Cancellation or a refund voids an unused code. A later refund leaves an already redeemed gift running. Your legal rights are unaffected.",
-      "sources": [
-        "lib/billing/gift.ts"
-      ],
-      "surfaces": [
-        "/gift",
-        "/terms",
-        "Gift confirmation"
-      ],
+      "sources": ["lib/billing/gift.ts"],
+      "surfaces": ["/gift", "/terms", "Gift confirmation"],
       "kind": "access",
       "evidence": "G8. lib/billing/subscription.ts calculates both UK deadlines. See tests/gift.test.tsx and tests-db/local-stack.test.ts for late confirmation and refunds.",
       "scope": "Standalone gifts only. A refund voids an unused code. The PR 87 regression test preserves already-redeemed access.",
@@ -2380,12 +1971,8 @@
     {
       "id": "CLM-172",
       "wording": "Neither of you is charged again for this gift.",
-      "sources": [
-        "lib/billing/gift.ts"
-      ],
-      "surfaces": [
-        "Gift confirmation"
-      ],
+      "sources": ["lib/billing/gift.ts"],
+      "surfaces": ["Gift confirmation"],
       "kind": "access",
       "evidence": "One-off Stripe mode in tests/checkout.test.ts. Expiry and subscription isolation in tests-db/local-stack.test.ts await database verification.",
       "scope": "Standalone gift only. Separate subscriptions continue independently.",
@@ -2430,13 +2017,8 @@
     {
       "id": "CLM-170",
       "wording": "Three-minute sample",
-      "sources": [
-        "components/course/sample.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper"
-      ],
+      "sources": ["components/course/sample.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper"],
       "kind": "access",
       "evidence": "Learning Review register item 26. The sample has two short messages, one contact choice and a private discussion prompt. Three minutes is a design target awaiting a timed walk.",
       "scope": "Optional Session 1 sample on screen and paper. No time limit or claim about completion.",
@@ -2447,13 +2029,8 @@
     {
       "id": "CLM-186",
       "wording": "Try five mixed cases",
-      "sources": [
-        "components/course/mixed-review.ts"
-      ],
-      "surfaces": [
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/mixed-review.ts"],
+      "surfaces": ["/course/[session]", "/course/[session]/paper"],
       "kind": "access",
       "evidence": "tests/course/mixed-review.test.tsx checks the five fictional decisions in each round, paper choices and spoken feedback against the course practice data.",
       "scope": "Optional practice after sessions 3, 6 and 9 only. All case wording, choices and feedback in components/course/mixed-review.ts await guides review and Ben’s sign-off. Off by default.",
@@ -2464,15 +2041,8 @@
     {
       "id": "CLM-171",
       "wording": "Fictional practice. No call or message is sent.",
-      "sources": [
-        "components/course/sample.ts"
-      ],
-      "surfaces": [
-        "/course/the-voice-and-the-ask",
-        "/course/the-voice-and-the-ask/paper",
-        "/course/[session]",
-        "/course/[session]/paper"
-      ],
+      "sources": ["components/course/sample.ts"],
+      "surfaces": ["/course/the-voice-and-the-ask", "/course/the-voice-and-the-ask/paper", "/course/[session]", "/course/[session]/paper"],
       "kind": "boundary",
       "evidence": "SessionPlayer uses button selections and in-memory feedback. PaperSession prints fictional choices. Tests in tests/course/front-door.test.tsx and tests/course/practice.test.ts.",
       "scope": "Practice choices in the family course, excluding separate help links and actions outside the exercise.",
@@ -2483,12 +2053,8 @@
     {
       "id": "CLM-076",
       "wording": "Your Plus year starts on the date shown on your paid upgrade invoice. We deduct the value of the unused days on your current Family payment, counting from the day of this quote.",
-      "sources": [
-        "app/account/page.tsx"
-      ],
-      "surfaces": [
-        "/account"
-      ],
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
       "kind": "access",
       "evidence": "Team 2 E4. See docs/launch/SUBSCRIPTIONS.md, tests/membership-actions.test.ts and tests-db/subscriptions.test.ts.",
       "scope": "Family to Family Plus upgrades in test mode only. Live checkout remains closed.",
@@ -2501,12 +2067,8 @@
     {
       "id": "CLM-077",
       "wording": "A full refund of what you paid to upgrade ends Plus. Family returns only if, when the refund goes through, your original Family payment is still within its refund window, hasn’t been refunded and still covers you. Family then runs to its original end date without renewing. Otherwise your membership ends.",
-      "sources": [
-        "app/account/page.tsx"
-      ],
-      "surfaces": [
-        "/account"
-      ],
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
       "kind": "access",
       "evidence": "Team 2 E4. See docs/launch/SUBSCRIPTIONS.md, tests/membership-actions.test.ts and tests-db/subscriptions.test.ts.",
       "scope": "Family to Family Plus upgrades in test mode only. Live checkout remains closed.",
@@ -2519,12 +2081,8 @@
     {
       "id": "CLM-078",
       "wording": "Your KeepWise Family access continues until",
-      "sources": [
-        "lib/notices/templates.ts"
-      ],
-      "surfaces": [
-        "Family Plus purchase confirmation email"
-      ],
+      "sources": ["lib/notices/templates.ts"],
+      "surfaces": ["Family Plus purchase confirmation email"],
       "kind": "access",
       "evidence": "kwn_due_confirmations in supabase/migrations/kws_plus_upgrade.sql reports the restored Family end date. See tests-db/plus-upgrade.sql and tests/notices/notices.test.ts.",
       "scope": "Refunded Family Plus upgrades with remaining Family access only. The original Family period ends without renewal.",
@@ -2537,12 +2095,8 @@
     {
       "id": "CLM-079",
       "wording": "A full refund ends Family Plus straight away. If your Family payment is still eligible for a refund when we refund Plus and your original Family period is still running, your Family access continues until",
-      "sources": [
-        "lib/notices/templates.ts"
-      ],
-      "surfaces": [
-        "Family Plus purchase confirmation email"
-      ],
+      "sources": ["lib/notices/templates.ts"],
+      "surfaces": ["Family Plus purchase confirmation email"],
       "kind": "access",
       "evidence": "lib/billing/subscription-events.ts checks Family eligibility at refund. The confirmation uses the credited invoice end date in supabase/migrations/kws_plus_upgrade.sql. See tests-db/plus-upgrade.sql and tests/notices/notices.test.ts.",
       "scope": "Before a full upgrade refund, the confirmation describes both outcomes. Eligible Family access ends on its original date without renewal. Otherwise membership ends immediately.",
@@ -2711,13 +2265,8 @@
     {
       "id": "CLM-259",
       "wording": "Giving your child their first phone?",
-      "sources": [
-        "lib/home-entries.ts"
-      ],
-      "surfaces": [
-        "/",
-        "/first-phone"
-      ],
+      "sources": ["lib/home-entries.ts"],
+      "surfaces": ["/", "/first-phone"],
       "kind": "access",
       "evidence": "app/page.tsx links iPhone and Android to the matching guide cards in app/first-phone/page.tsx. See tests/home-entries.test.tsx.",
       "scope": "First-phone navigation only. The existing guides supply the device advice.",
@@ -2728,12 +2277,8 @@
     {
       "id": "CLM-260",
       "wording": "Worried about a call or text?",
-      "sources": [
-        "app/page.tsx"
-      ],
-      "surfaces": [
-        "/"
-      ],
+      "sources": ["app/page.tsx"],
+      "surfaces": ["/"],
       "kind": "access",
       "evidence": "The link goes to the existing first-hour scam guidance in app/first-hour/page.tsx.",
       "scope": "Home page signpost to guidance for a suspected scam.",
@@ -2744,12 +2289,8 @@
     {
       "id": "CLM-261",
       "wording": "Get free help",
-      "sources": [
-        "app/page.tsx"
-      ],
-      "surfaces": [
-        "/"
-      ],
+      "sources": ["app/page.tsx"],
+      "surfaces": ["/"],
       "kind": "access",
       "evidence": "lib/release.ts includes /first-hour in FREE_SITE_PATHS. app/first-hour/page.tsx has no payment or account requirement.",
       "scope": "Access to the first-hour guidance only.",
@@ -2824,14 +2365,25 @@
       "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
     },
     {
-      "id": "CLM-195",
-      "wording": "The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence.",
+      "id": "CLM-186",
+      "wording": "Copy this message into your usual messaging app.",
       "sources": [
-        "app/account/page.tsx"
+        "app/guides/christmasCopy.ts"
       ],
       "surfaces": [
-        "/account"
+        "/guides/christmas-phone"
       ],
+      "kind": "access",
+      "evidence": "app/guides/SharePlan.tsx displays selectable text when native sharing is absent or fails.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change.",
+      "id": "CLM-195",
+      "id": "CLM-195",
+      "wording": "The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
       "kind": "privacy",
       "evidence": "app/api/account/export/route.ts and lib/billing/account.ts scope the download to the adult. See tests/account-export.test.ts.",
       "scope": "Signed-in account download, excluding local First Phone answers and progress.",
@@ -2842,12 +2394,8 @@
     {
       "id": "CLM-173",
       "wording": "After account deletion we keep payment records, including amounts, dates and provider references.",
-      "sources": [
-        "app/account/page.tsx"
-      ],
-      "surfaces": [
-        "/account"
-      ],
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
       "kind": "privacy",
       "evidence": "supabase/migrations/kws_erasure.sql removes the account link from financial records. Database and provider verification remain outstanding.",
       "scope": "Application payment records only. No retention period, legal basis or provider deletion promise.",
@@ -2858,12 +2406,8 @@
     {
       "id": "CLM-174",
       "wording": "This clears saved First Phone answers and completion ticks for every plan in this browser profile, plus temporary answers in this tab. Close other open KeepWise tabs too, as they may still show answers. Downloads and copies on other devices stay where they are.",
-      "sources": [
-        "app/account/BrowserPrivacy.tsx"
-      ],
-      "surfaces": [
-        "/account"
-      ],
+      "sources": ["app/account/BrowserPrivacy.tsx"],
+      "surfaces": ["/account"],
       "kind": "privacy",
       "evidence": "lib/first-phone/browser.ts clears temporary and stored answers. BrowserPrivacy removes the shared progress record and reads back both keys. See tests/ult/fin-ult-m4/privacy.test.tsx.",
       "scope": "Successful local clear on this browser profile only. Excludes downloaded copies, other devices and other open tabs' memory.",
@@ -2956,16 +2500,8 @@
     {
       "id": "CLM-262",
       "wording": "founder: { \"@type\": \"Person\", name: \"Ben\" }",
-      "sources": [
-        "components/SearchArticle.tsx"
-      ],
-      "surfaces": [
-        "/guides",
-        "/guides/[slug]",
-        "/topics",
-        "/topics/*",
-        "/apps/[slug]"
-      ],
+      "sources": ["components/SearchArticle.tsx"],
+      "surfaces": ["/guides", "/guides/[slug]", "/topics", "/topics/*", "/apps/[slug]"],
       "kind": "sources",
       "evidence": "app/trust/people/page.tsx identifies Ben as founder and describes the drafting process. The article author is the named organisation from lib/brand.ts.",
       "scope": "Search JSON-LD only. Ben is named as founder, with no claim that he wrote or checked each page personally.",
@@ -3008,19 +2544,8 @@
     {
       "id": "CLM-272",
       "wording": "Bulletin kit for editors",
-      "sources": [
-        "app/for-schools/kit/kit.tsx",
-        "app/for-schools/kit/layout.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit",
-        "/for-schools/kit/upper-primary",
-        "/for-schools/kit/secondary-transition",
-        "/for-schools/kit/local-parents",
-        "/for-schools/kit/january",
-        "/for-schools/kit/two-phones",
-        "/for-schools/kit/first-phone"
-      ],
+      "sources": ["app/for-schools/kit/kit.tsx", "app/for-schools/kit/layout.tsx"],
+      "surfaces": ["/for-schools/kit", "/for-schools/kit/upper-primary", "/for-schools/kit/secondary-transition", "/for-schools/kit/local-parents", "/for-schools/kit/january", "/for-schools/kit/two-phones", "/for-schools/kit/first-phone"],
       "kind": "access",
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3031,18 +2556,8 @@
     {
       "id": "CLM-273",
       "wording": "tell us to stop and we will",
-      "sources": [
-        "app/for-schools/kit/kit.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit",
-        "/for-schools/kit/upper-primary",
-        "/for-schools/kit/secondary-transition",
-        "/for-schools/kit/local-parents",
-        "/for-schools/kit/january",
-        "/for-schools/kit/two-phones",
-        "/for-schools/kit/first-phone"
-      ],
+      "sources": ["app/for-schools/kit/kit.tsx"],
+      "surfaces": ["/for-schools/kit", "/for-schools/kit/upper-primary", "/for-schools/kit/secondary-transition", "/for-schools/kit/local-parents", "/for-schools/kit/january", "/for-schools/kit/two-phones", "/for-schools/kit/first-phone"],
       "kind": "boundary",
       "evidence": "B4 requested footer. Confirm the reply channel and handling before any distribution.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3053,15 +2568,8 @@
     {
       "id": "CLM-274",
       "wording": "Select all the text in the box and copy it into your bulletin.",
-      "sources": [
-        "app/for-schools/kit/kit.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/upper-primary",
-        "/for-schools/kit/secondary-transition",
-        "/for-schools/kit/local-parents",
-        "/for-schools/kit/january"
-      ],
+      "sources": ["app/for-schools/kit/kit.tsx"],
+      "surfaces": ["/for-schools/kit/upper-primary", "/for-schools/kit/secondary-transition", "/for-schools/kit/local-parents", "/for-schools/kit/january"],
       "kind": "access",
       "evidence": "The read-only box contains the plain bulletin text.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3072,12 +2580,8 @@
     {
       "id": "CLM-275",
       "wording": "Choose a short item to copy, a demonstration to show or a sheet to print.",
-      "sources": [
-        "app/for-schools/kit/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit"
-      ],
+      "sources": ["app/for-schools/kit/page.tsx"],
+      "surfaces": ["/for-schools/kit"],
       "kind": "access",
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3088,13 +2592,8 @@
     {
       "id": "CLM-276",
       "wording": "Upper primary · Where will the phones sleep?",
-      "sources": [
-        "app/for-schools/kit/kit.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit",
-        "/for-schools/kit/upper-primary"
-      ],
+      "sources": ["app/for-schools/kit/kit.tsx"],
+      "surfaces": ["/for-schools/kit", "/for-schools/kit/upper-primary"],
       "kind": "access",
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3105,12 +2604,8 @@
     {
       "id": "CLM-277",
       "wording": "Where will the phones sleep tonight? Ask your child to find a spot outside the bedrooms where everyone can charge their devices. Try it for a few school nights, with the adults leaving their phones there too. If someone uses a phone as an alarm, talk through another way to wake up. At the weekend, ask what worked and what you would change together.",
-      "sources": [
-        "app/for-schools/kit/upper-primary/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/upper-primary"
-      ],
+      "sources": ["app/for-schools/kit/upper-primary/page.tsx"],
+      "surfaces": ["/for-schools/kit/upper-primary"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/screen-time-agreement.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3121,13 +2616,8 @@
     {
       "id": "CLM-278",
       "wording": "Starting secondary school · Bringing a school device home",
-      "sources": [
-        "app/for-schools/kit/kit.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit",
-        "/for-schools/kit/secondary-transition"
-      ],
+      "sources": ["app/for-schools/kit/kit.tsx"],
+      "surfaces": ["/for-schools/kit", "/for-schools/kit/secondary-transition"],
       "kind": "access",
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3138,12 +2628,8 @@
     {
       "id": "CLM-279",
       "wording": "Will your child bring a school laptop or tablet home when they start secondary school? Before the first homework session, ask the school which filters work at home, what the device records and who to contact if something goes wrong after school. Sit down together and agree to keep personal email, shopping and social accounts off the school device. Put the school contact details somewhere you can both find them.",
-      "sources": [
-        "app/for-schools/kit/secondary-transition/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/secondary-transition"
-      ],
+      "sources": ["app/for-schools/kit/secondary-transition/page.tsx"],
+      "surfaces": ["/for-schools/kit/secondary-transition"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/school-devices.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3154,13 +2640,8 @@
     {
       "id": "CLM-280",
       "wording": "Local parent bulletin · A text from a new number",
-      "sources": [
-        "app/for-schools/kit/kit.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit",
-        "/for-schools/kit/local-parents"
-      ],
+      "sources": ["app/for-schools/kit/kit.tsx"],
+      "surfaces": ["/for-schools/kit", "/for-schools/kit/local-parents"],
       "kind": "access",
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3171,12 +2652,8 @@
     {
       "id": "CLM-281",
       "wording": "Try this question over tea. A text from a new number says someone you know has broken their phone and needs help paying a bill. Which number would you ring? Leave the message unanswered and send no money or codes. Open your contacts and call the number you already had saved for that person. If they do not pick up, try someone else who might know where they are.",
-      "sources": [
-        "app/for-schools/kit/local-parents/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/local-parents"
-      ],
+      "sources": ["app/for-schools/kit/local-parents/page.tsx"],
+      "surfaces": ["/for-schools/kit/local-parents"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/hi-mum-texts.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3187,13 +2664,8 @@
     {
       "id": "CLM-282",
       "wording": "January · Back to school nights",
-      "sources": [
-        "app/for-schools/kit/kit.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit",
-        "/for-schools/kit/january"
-      ],
+      "sources": ["app/for-schools/kit/kit.tsx"],
+      "surfaces": ["/for-schools/kit", "/for-schools/kit/january"],
       "kind": "access",
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3204,12 +2676,8 @@
     {
       "id": "CLM-283",
       "wording": "As school starts again in January, choose one evening routine to try together. Ask everyone, adults included, when they would like to put screens away before bed. Agree a time for school nights and decide what to do if homework runs late. Leave phones charging outside bedrooms. At the end of the first week, compare notes over breakfast. Which part was easy to keep and which part needs a rethink?",
-      "sources": [
-        "app/for-schools/kit/january/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/january"
-      ],
+      "sources": ["app/for-schools/kit/january/page.tsx"],
+      "surfaces": ["/for-schools/kit/january"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/screen-time-agreement.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3220,13 +2688,8 @@
     {
       "id": "CLM-284",
       "wording": "Two phones, one request for money",
-      "sources": [
-        "app/for-schools/kit/kit.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit",
-        "/for-schools/kit/two-phones"
-      ],
+      "sources": ["app/for-schools/kit/kit.tsx"],
+      "surfaces": ["/for-schools/kit", "/for-schools/kit/two-phones"],
       "kind": "access",
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3237,12 +2700,8 @@
     {
       "id": "CLM-285",
       "wording": "Fictional reconstruction. Read the two screens aloud. Which number would you use to check?",
-      "sources": [
-        "app/for-schools/kit/two-phones/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/two-phones"
-      ],
+      "sources": ["app/for-schools/kit/two-phones/page.tsx"],
+      "surfaces": ["/for-schools/kit/two-phones"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/hi-mum-texts.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3253,12 +2712,8 @@
     {
       "id": "CLM-286",
       "wording": "New number · “My phone broke. Can you pay a bill for me? I can’t talk.”",
-      "sources": [
-        "app/for-schools/kit/two-phones/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/two-phones"
-      ],
+      "sources": ["app/for-schools/kit/two-phones/page.tsx"],
+      "surfaces": ["/for-schools/kit/two-phones"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/hi-mum-texts.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3269,12 +2724,8 @@
     {
       "id": "CLM-287",
       "wording": "Phone one receives the text. Leave it unanswered. Send no money, codes or card details.",
-      "sources": [
-        "app/for-schools/kit/two-phones/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/two-phones"
-      ],
+      "sources": ["app/for-schools/kit/two-phones/page.tsx"],
+      "surfaces": ["/for-schools/kit/two-phones"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/hi-mum-texts.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3285,12 +2736,8 @@
     {
       "id": "CLM-288",
       "wording": "Call answered · “No, I didn’t ask for money. I still have my phone.”",
-      "sources": [
-        "app/for-schools/kit/two-phones/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/two-phones"
-      ],
+      "sources": ["app/for-schools/kit/two-phones/page.tsx"],
+      "surfaces": ["/for-schools/kit/two-phones"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/hi-mum-texts.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3301,12 +2748,8 @@
     {
       "id": "CLM-289",
       "wording": "Open your contacts on phone one and call the saved number. The person you know answers on phone two.",
-      "sources": [
-        "app/for-schools/kit/two-phones/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/two-phones"
-      ],
+      "sources": ["app/for-schools/kit/two-phones/page.tsx"],
+      "surfaces": ["/for-schools/kit/two-phones"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/hi-mum-texts.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3317,12 +2760,8 @@
     {
       "id": "CLM-290",
       "wording": "If nobody answers, try someone else who might know where they are.",
-      "sources": [
-        "app/for-schools/kit/two-phones/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/two-phones"
-      ],
+      "sources": ["app/for-schools/kit/two-phones/page.tsx"],
+      "surfaces": ["/for-schools/kit/two-phones"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/hi-mum-texts.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3333,13 +2772,8 @@
     {
       "id": "CLM-291",
       "wording": "A first phone · One page to print",
-      "sources": [
-        "app/for-schools/kit/kit.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit",
-        "/for-schools/kit/first-phone"
-      ],
+      "sources": ["app/for-schools/kit/kit.tsx"],
+      "surfaces": ["/for-schools/kit", "/for-schools/kit/first-phone"],
       "kind": "access",
       "evidence": "B4 brief and tests/bulletin-kit.test.tsx cover the static editor pages.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3350,12 +2784,8 @@
     {
       "id": "CLM-292",
       "wording": "Put both phones on the table. Ask your child which app they want to try first. Use the section for their phone.",
-      "sources": [
-        "app/for-schools/kit/first-phone/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/first-phone"
-      ],
+      "sources": ["app/for-schools/kit/first-phone/page.tsx"],
+      "surfaces": ["/for-schools/kit/first-phone"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/first-iphone.mdx and content/guides/first-android.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3366,12 +2796,8 @@
     {
       "id": "CLM-293",
       "wording": "iPhone · Choose the overnight apps",
-      "sources": [
-        "app/for-schools/kit/first-phone/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/first-phone"
-      ],
+      "sources": ["app/for-schools/kit/first-phone/page.tsx"],
+      "surfaces": ["/for-schools/kit/first-phone"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/first-iphone.mdx and content/guides/first-android.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3382,12 +2808,8 @@
     {
       "id": "CLM-294",
       "wording": "On your device, open your child’s Screen Time settings. Choose a passcode that differs from the phone unlock code and keep it private. Decide together which apps can be used overnight.",
-      "sources": [
-        "app/for-schools/kit/first-phone/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/first-phone"
-      ],
+      "sources": ["app/for-schools/kit/first-phone/page.tsx"],
+      "surfaces": ["/for-schools/kit/first-phone"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/first-iphone.mdx and content/guides/first-android.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3398,12 +2820,8 @@
     {
       "id": "CLM-295",
       "wording": "Android · Agree a bedtime",
-      "sources": [
-        "app/for-schools/kit/first-phone/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/first-phone"
-      ],
+      "sources": ["app/for-schools/kit/first-phone/page.tsx"],
+      "surfaces": ["/for-schools/kit/first-phone"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/first-iphone.mdx and content/guides/first-android.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3414,12 +2832,8 @@
     {
       "id": "CLM-296",
       "wording": "Set up supervision for your child’s Google Account. Keep both phones together until you see that supervision is on. Check which apps need your approval and agree a daily limit and bedtime together.",
-      "sources": [
-        "app/for-schools/kit/first-phone/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/first-phone"
-      ],
+      "sources": ["app/for-schools/kit/first-phone/page.tsx"],
+      "surfaces": ["/for-schools/kit/first-phone"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/first-iphone.mdx and content/guides/first-android.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3430,12 +2844,8 @@
     {
       "id": "CLM-297",
       "wording": "Before you put the phones away",
-      "sources": [
-        "app/for-schools/kit/first-phone/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/first-phone"
-      ],
+      "sources": ["app/for-schools/kit/first-phone/page.tsx"],
+      "surfaces": ["/for-schools/kit/first-phone"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/first-iphone.mdx and content/guides/first-android.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3446,12 +2856,8 @@
     {
       "id": "CLM-298",
       "wording": "Talk through what you would both do if someone called asking for money or a password. Practise ending the call and ringing back on the number already in your contacts.",
-      "sources": [
-        "app/for-schools/kit/first-phone/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/first-phone"
-      ],
+      "sources": ["app/for-schools/kit/first-phone/page.tsx"],
+      "surfaces": ["/for-schools/kit/first-phone"],
       "kind": "sources",
       "evidence": "Adapted from content/guides/first-iphone.mdx and content/guides/first-android.mdx.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -3462,12 +2868,8 @@
     {
       "id": "CLM-299",
       "wording": "Print the first-phone sheet",
-      "sources": [
-        "app/for-schools/kit/first-phone/page.tsx"
-      ],
-      "surfaces": [
-        "/for-schools/kit/first-phone"
-      ],
+      "sources": ["app/for-schools/kit/first-phone/page.tsx"],
+      "surfaces": ["/for-schools/kit/first-phone"],
       "kind": "access",
       "evidence": "Existing components/free-tools/PrintButton.tsx and kit print styles.",
       "scope": "B4 editor kit only. Held from both releases.",
@@ -4275,13 +3677,8 @@
     {
       "id": "CLM-263",
       "wording": "Test it with both phones",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-iphone",
-        "/guides/first-android"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-iphone", "/guides/first-android"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in both guides. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4292,13 +3689,8 @@
     {
       "id": "CLM-264",
       "wording": "Approval sources checked on 11 November 2026",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-iphone",
-        "/guides/first-android"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-iphone", "/guides/first-android"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in both guides. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4309,13 +3701,8 @@
     {
       "id": "CLM-265",
       "wording": "Print this test",
-      "sources": [
-        "components/guides/PrintTwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-iphone",
-        "/guides/first-android"
-      ],
+      "sources": ["components/guides/PrintTwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-iphone", "/guides/first-android"],
       "kind": "sources",
       "evidence": "PrintTwoPhoneTest triggers the print stylesheet in GuidePage.module.css. A4 pagination still needs a browser check.",
       "scope": "Optional two-phone test in both guides. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4328,12 +3715,8 @@
     {
       "id": "CLM-266",
       "wording": "On your iPhone, open Settings → Family and choose your child’s name. Look for Ask to Buy there or under Apps & Websites → Restrictions. Turn on Require Purchase Approval. Updates and apps your child downloads again from their own purchases may skip approval.",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-iphone"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-iphone"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4346,12 +3729,8 @@
     {
       "id": "CLM-267",
       "wording": "Together, choose a free App Store app you’re happy for your child to use and they’ve never downloaded before. On their iPhone, ask them to request it.",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-iphone"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-iphone"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4364,12 +3743,8 @@
     {
       "id": "CLM-268",
       "wording": "Which adult got the request? Look in Messages. You can decline the request to finish the test.",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-iphone"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-iphone"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4380,12 +3755,8 @@
     {
       "id": "CLM-269",
       "wording": "If nothing arrives, check that you’re in your child’s contacts and can receive iMessages.",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-iphone"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-iphone"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4396,12 +3767,8 @@
     {
       "id": "CLM-270",
       "wording": "Apple’s Family Sharing guide",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-iphone"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-iphone"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4412,12 +3779,8 @@
     {
       "id": "CLM-189",
       "wording": "Apple’s Ask to Buy instructions",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-iphone"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-iphone"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4428,12 +3791,8 @@
     {
       "id": "CLM-190",
       "wording": "Apple’s shorter Ask to Buy path",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-iphone"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-iphone"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4444,12 +3803,8 @@
     {
       "id": "CLM-191",
       "wording": "On your phone, open Family Link and select your child. Go to Controls → Google Play → Purchases & download approvals → Require approval for. Choose All content to include free downloads. Purchase approvals cover only Google Play billing.",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-android"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-android"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the Android guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4460,12 +3815,8 @@
     {
       "id": "CLM-192",
       "wording": "On your child’s Android phone, choose a free Google Play app together that you’re happy for them to use. Pick one outside Family Library that they’ve never installed or had approved. If prompted, ask them to choose the option to send you a request by message.",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-android"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-android"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the Android guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4478,12 +3829,8 @@
     {
       "id": "CLM-193",
       "wording": "Which adult got the request? Check the notification on your phone or open Family Link → Notifications. You can choose Deny to finish the test.",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-android"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-android"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the Android guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4494,12 +3841,8 @@
     {
       "id": "CLM-194",
       "wording": "If nothing arrives, check that notifications are on for Family Link and the Play Store.",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-android"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-android"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the Android guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4510,12 +3853,8 @@
     {
       "id": "CLM-271",
       "wording": "Google Play purchase approvals",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-android"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-android"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the Android guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4526,12 +3865,8 @@
     {
       "id": "CLM-196",
       "wording": "Google’s Family Link app controls",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-android"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-android"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the Android guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -4542,12 +3877,8 @@
     {
       "id": "CLM-197",
       "wording": "Before iOS 27 · We haven’t confirmed the menu path on older versions. If your screen differs, follow Apple’s Ask to Buy instructions.",
-      "sources": [
-        "components/guides/TwoPhoneTest.tsx"
-      ],
-      "surfaces": [
-        "/guides/first-iphone"
-      ],
+      "sources": ["components/guides/TwoPhoneTest.tsx"],
+      "surfaces": ["/guides/first-iphone"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
@@ -5754,12 +5085,8 @@
     {
       "id": "CLM-810",
       "wording": "Answer four questions without signing in to build your first-phone plan on this device.",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "app/start/page.tsx and app/plan/page.tsx serve the questions and build the free plan in the browser with public facts.",
       "scope": "Free first-phone plan.",
@@ -5772,12 +5099,8 @@
     {
       "id": "CLM-811",
       "wording": "See the steps in order and what each one is for.",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "components/FirstPhonePlan.tsx renders the ordered steps and each step's purpose from the free plan.",
       "scope": "Free first-phone plan.",
@@ -5790,14 +5113,8 @@
     {
       "id": "CLM-812",
       "wording": "Follow the guided 72-hour set-up and use the 3-day check-in to agree what to adjust.",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/pricing",
-        "/",
-        "/what-you-get"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing", "/", "/what-you-get"],
       "kind": "access",
       "evidence": "app/library/first-phone/page.tsx requires library access. components/FirstPhoneWalkthrough.tsx includes the three-day check-in and agreed adjustments.",
       "scope": "First-phone membership benefits.",
@@ -5810,12 +5127,8 @@
     {
       "id": "CLM-813",
       "wording": "Library access starts as soon as you pay.",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "docs/launch/SUBSCRIPTIONS.md and keyInfo in lib/checkout.ts specify access starting at payment.",
       "scope": "Family and Family Plus subscriptions.",
@@ -5828,12 +5141,8 @@
     {
       "id": "CLM-814",
       "wording": "Yearly total due today",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "lib/pricing.ts supplies the first yearly payment for each offered plan. tests/membership-offer.test.tsx checks both totals.",
       "scope": "Annual Family and Family Plus memberships.",
@@ -5846,12 +5155,8 @@
     {
       "id": "CLM-815",
       "wording": "Monthly total due today",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "lib/pricing.ts supplies the first monthly Family payment. tests/membership-offer.test.tsx checks the total and excludes a monthly Plus option.",
       "scope": "Monthly Family membership.",
@@ -5864,12 +5169,8 @@
     {
       "id": "CLM-816",
       "wording": "Our refund promise is in addition to your statutory rights.",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "The refund wording in lib/checkout.ts keyInfo and app/terms/page.tsx distinguishes the commercial promise from legal rights.",
       "scope": "Family and Family Plus subscriptions.",
@@ -5882,12 +5183,8 @@
     {
       "id": "CLM-817",
       "wording": "The first year lasts 365 days.",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "lib/billing/subscription.ts firstRenewal adds FIRST_YEAR_DAYS to the UK payment date for annual plans.",
       "scope": "First paid year of Family and Family Plus.",
@@ -5900,12 +5197,8 @@
     {
       "id": "CLM-818",
       "wording": "The first month lasts one calendar month.",
-      "sources": [
-        "lib/offer.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/offer.ts"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "lib/billing/subscription.ts firstRenewal adds a month to the UK payment date. tests/membership-offer.test.tsx checks the January month-end.",
       "scope": "First paid month of monthly Family.",
@@ -6071,12 +5364,8 @@
     {
       "id": "CLM-787",
       "wording": "Neither of you is charged again for this gift.",
-      "sources": [
-        "lib/billing/gift.ts"
-      ],
-      "surfaces": [
-        "Gift confirmation"
-      ],
+      "sources": ["lib/billing/gift.ts"],
+      "surfaces": ["Gift confirmation"],
       "kind": "access",
       "evidence": "One-off Stripe mode in tests/checkout.test.ts. Expiry and subscription isolation in tests-db/local-stack.test.ts await database verification.",
       "scope": "Standalone gift only. Separate subscriptions continue independently.",
@@ -6087,12 +5376,8 @@
     {
       "id": "CLM-788",
       "wording": "Family Plus: in development",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "boundary",
       "evidence": "KW-PLUS-C1, 16 December 2026. Pricing brief and tests/plus-coming.test.tsx. Planned features only.",
       "scope": "Development panel on two-tier pricing only. No sale or reservation.",
@@ -6105,12 +5390,8 @@
     {
       "id": "CLM-789",
       "wording": "We are building this. It is not available yet, may change and may not be released.",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "boundary",
       "evidence": "KW-PLUS-C1, 16 December 2026. Pricing brief and tests/plus-coming.test.tsx. Planned features only.",
       "scope": "Development panel on two-tier pricing only. No sale or reservation.",
@@ -6123,12 +5404,8 @@
     {
       "id": "CLM-790",
       "wording": "Planned price £199 a year, annual only. This may change before launch.",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "boundary",
       "evidence": "KW-PLUS-C1, 16 December 2026. Pricing brief and tests/plus-coming.test.tsx. Planned features only.",
       "scope": "Development panel on two-tier pricing only. No sale or reservation.",
@@ -6141,12 +5418,8 @@
     {
       "id": "CLM-791",
       "wording": "We’re considering these features for Family Plus.",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "KW-PLUS-C1, 16 December 2026. Pricing brief and tests/plus-coming.test.tsx. Planned features only.",
       "scope": "Development panel on two-tier pricing only. No sale or reservation.",
@@ -6157,12 +5430,8 @@
     {
       "id": "CLM-792",
       "wording": "A family Circle where adults in different households can agree to share selected tasks.",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "KW-PLUS-C1, 16 December 2026. Pricing brief and tests/plus-coming.test.tsx. Planned features only.",
       "scope": "Development panel on two-tier pricing only. No sale or reservation.",
@@ -6173,12 +5442,8 @@
     {
       "id": "CLM-793",
       "wording": "App cards showing sources and when the information was last checked.",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "access",
       "evidence": "KW-PLUS-C1, 16 December 2026. Pricing brief and tests/plus-coming.test.tsx. Planned features only.",
       "scope": "Development panel on two-tier pricing only. No sale or reservation.",
@@ -6189,12 +5454,8 @@
     {
       "id": "CLM-796",
       "wording": "Buying Family does not give you a Family Plus membership.",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "boundary",
       "evidence": "KW-PLUS-C1, 16 December 2026. Pricing brief and tests/plus-coming.test.tsx. Planned features only.",
       "scope": "Development panel on two-tier pricing only. No sale or reservation.",
@@ -6205,12 +5466,8 @@
     {
       "id": "CLM-797",
       "wording": "I am 18 or over. Show the email option.",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "privacy",
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
@@ -6223,12 +5480,8 @@
     {
       "id": "CLM-798",
       "wording": "Your email address for the Family Plus notification",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "privacy",
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
@@ -6241,12 +5494,8 @@
     {
       "id": "CLM-799",
       "wording": "If Family Plus launches, I’d like KeepWise to email me once about it. This does not sign me up for other emails.",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "privacy",
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
@@ -6257,12 +5506,8 @@
     {
       "id": "CLM-800",
       "wording": "Registering interest gives you no entitlement or discount.",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "privacy",
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
@@ -6275,12 +5520,8 @@
     {
       "id": "CLM-801",
       "wording": "Register interest in Family Plus",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "privacy",
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
@@ -6293,12 +5534,8 @@
     {
       "id": "CLM-802",
       "wording": "Interest registered. Bookmark this link and keep it private. Anyone with it can withdraw the request until we start preparing the email.",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "privacy",
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
@@ -6309,12 +5546,8 @@
     {
       "id": "CLM-803",
       "wording": "Withdraw my Family Plus email request",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "privacy",
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
@@ -6327,12 +5560,8 @@
     {
       "id": "CLM-804",
       "wording": "Your Family Plus email request has been withdrawn.",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "privacy",
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
@@ -6345,12 +5574,8 @@
     {
       "id": "CLM-805",
       "wording": "We couldn’t confirm whether your Family Plus email request was saved or withdrawn.",
-      "sources": [
-        "lib/plus-interest.ts"
-      ],
-      "surfaces": [
-        "/pricing"
-      ],
+      "sources": ["lib/plus-interest.ts"],
+      "surfaces": ["/pricing"],
       "kind": "privacy",
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
