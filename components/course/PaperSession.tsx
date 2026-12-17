@@ -3,7 +3,8 @@ import { PrintSession } from "./PrintSession";
 import { TELLS } from "./session-01";
 import { PRACTICE, SAMPLE } from "./sample";
 import type { MixedReview } from "./mixed-review";
-import type { Option, Route, Step } from "./types";
+import { CONSEQUENCE_HEADING, type Option, type Route, type Step } from "./types";
+import { consequencesEnabled } from "./SessionData";
 import styles from "./PaperSession.module.css";
 
 /** Paper version of a course session (Team 8): the same step data as the player, rendered on the server. */
@@ -41,10 +42,19 @@ function stepHtml(step: Step): string {
   return `${out}</li>`;
 }
 
-function answerHtml(step: Step): string {
+function answerHtml(step: Step, showScenes: boolean): string {
   if (step.kind === "choice" || step.kind === "contacts") {
+    const options = choices(step);
     const after = step.kind === "contacts" ? (step.after ?? []).map(p).join("") : "";
-    return `<li><strong>${esc(step.title)}:</strong> ${esc(answer(choices(step)))}${after}</li>`;
+    if (showScenes && options.some(o => o.consequence)) {
+      const entries = options.map(option => {
+        const scene = option.consequence ? p(CONSEQUENCE_HEADING) + option.consequence.map(p).join("") : "";
+        const next = option.outcome === "next" ? after + p("Continue") : p("Rewind and try again");
+        return `<li class="${styles.scene}"><strong>${esc(option.label)}</strong>${scene}${p(option.feedback)}${next}</li>`;
+      });
+      return `<li><strong>${esc(step.title)}</strong><ul>${entries.join("")}</ul></li>`;
+    }
+    return `<li><strong>${esc(step.title)}:</strong> ${esc(answer(options))}${after}</li>`;
   }
   if (step.kind === "say") return `<li><strong>${esc(step.title)}</strong>${step.example.map(p).join("")}</li>`;
   return "";
@@ -81,12 +91,17 @@ function PaperSample() {
 }
 
 function routeHtml(route: Route): string {
+  const showScenes = consequencesEnabled() && route.steps.some(step => choices(step).some(o => o.consequence));
+  const title = esc(`Answers for the adult: ${route.name}`);
+  const answers = `<ol>${route.steps.map(step => answerHtml(step, showScenes)).join("")}</ol>
+${p("\u201cRewind\u201d is never a telling-off: say \u201cThat's what the message wanted. Let's rewind and try the check.\u201d")}`;
+  const key = showScenes
+    ? `<details class="${styles.answers}"><summary class="${styles.summary}">${title}</summary>${answers}</details>`
+    : `<div class="${styles.answers}"><h3 class="${styles.h3}">${title}</h3>${answers}</div>`;
   return `<details class="${styles.block}" id="route-${route.id}"><summary class="${styles.summary}"><h2 class="${styles.h2}">${esc(`${route.name}: ${route.ages.toLowerCase()}`)}</h2></summary>
 <p class="${styles.how}">${esc(route.how)}</p>
 <ol class="${styles.steps}">${route.steps.map(stepHtml).join("")}</ol>
-<div class="${styles.answers}"><h3 class="${styles.h3}">${esc(`Answers for the adult: ${route.name}`)}</h3>
-<ol>${route.steps.map(answerHtml).join("")}</ol>
-${p("\u201cRewind\u201d is never a telling-off: say \u201cThat's what the message wanted. Let's rewind and try the check.\u201d")}</div>
+${key}
 </details>`;
 }
 
