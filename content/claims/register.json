@@ -5340,7 +5340,9 @@
       "evidence": "KW-PLUS-C1, 16 December 2026. Pricing brief and tests/plus-coming.test.tsx. Planned features only.",
       "scope": "Development panel on two-tier pricing only. No sale or reservation.",
       "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The planned offer changes or Plus becomes available."
     },
     {
@@ -5352,7 +5354,9 @@
       "evidence": "KW-PLUS-C1, 16 December 2026. Pricing brief and tests/plus-coming.test.tsx. Planned features only.",
       "scope": "Development panel on two-tier pricing only. No sale or reservation.",
       "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The planned offer changes or Plus becomes available."
     },
     {
@@ -5364,7 +5368,9 @@
       "evidence": "KW-PLUS-C1, 16 December 2026. Pricing brief and tests/plus-coming.test.tsx. Planned features only.",
       "scope": "Development panel on two-tier pricing only. No sale or reservation.",
       "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The planned offer changes or Plus becomes available."
     },
     {
@@ -5448,7 +5454,9 @@
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
       "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The consent, sender, withdrawal process or notification purpose changes."
     },
     {
@@ -5460,7 +5468,9 @@
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
       "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The consent, sender, withdrawal process or notification purpose changes."
     },
     {
@@ -5484,7 +5494,9 @@
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
       "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The consent, sender, withdrawal process or notification purpose changes."
     },
     {
@@ -5496,7 +5508,9 @@
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
       "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The consent, sender, withdrawal process or notification purpose changes."
     },
     {
@@ -5520,7 +5534,9 @@
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
       "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The consent, sender, withdrawal process or notification purpose changes."
     },
     {
@@ -5532,7 +5548,9 @@
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
       "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The consent, sender, withdrawal process or notification purpose changes."
     },
     {
