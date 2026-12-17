@@ -51,5 +51,7 @@ export const RENEWAL_PATH = "/checkout/stay-current";
 export function shouldServe(pathname: string, launchAll: string | undefined, renewals = false, study = false): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   const studyPath = study && /^\/[a-z0-9/-]*$/.test(path) && (path === STUDY_PATH || path.startsWith(`${STUDY_PATH}/`));
-  return launchAll === "1" || isLaunchPath(pathname) || (renewals && path === RENEWAL_PATH) || studyPath;
+  // Account deletion is an explicit R1 page. Its POST already falls under /auth.
+  const deletion = path === "/account/delete" && process.env.KEEPWISE_RELEASE?.trim().toLowerCase() === "r1";
+  return launchAll === "1" || isLaunchPath(pathname) || (renewals && path === RENEWAL_PATH) || studyPath || deletion;
 }
