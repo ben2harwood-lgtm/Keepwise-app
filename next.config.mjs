@@ -11,10 +11,11 @@ const preview = process.env.KEEPWISE_PREVIEW ?? "";
 const baseConfig = {
   reactStrictMode: true,
   async headers() {
-    // Keep purchase IDs and signed unsubscribe links out of the Referer header.
+    // Keep purchase IDs and signed unsubscribe links out of cross-origin referrers
+    // while preserving the Origin header on same-origin form POSTs.
     return ["/account/:path*", "/emails/unsubscribe", "/library/emails"].map((source) => ({
       source,
-      headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
+      headers: [{ key: "Referrer-Policy", value: "same-origin" }],
     }));
   },
   env: {
