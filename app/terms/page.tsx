@@ -47,7 +47,7 @@ export default async function TermsPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter companySurface="/terms" />
     </>
   );
 }

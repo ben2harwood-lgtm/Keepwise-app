@@ -4,6 +4,7 @@ import { companyDisclosure, stubCompany } from "./helpers/company";
 import { hasLibraryAccess, type AccessUser } from "../lib/access";
 import type { AccountPurchase } from "../lib/billing/account";
 
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn() }));
 vi.mock("../lib/db", () => ({ getDb: () => ({}) }));
 vi.mock("../lib/billing/account", async (original) => ({

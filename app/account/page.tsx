@@ -1,6 +1,7 @@
 import React from "react";
 import styles from "../member.module.css";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
@@ -11,6 +12,7 @@ import { accountPurchases, refundEligible, type AccountPurchase } from "../../li
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { legal } from "../../lib/legal";
 import { servedPath } from "../../lib/release";
+import { isStoreApp } from "../../lib/store-app";
 import { membershipState, refundDeadline, refundMessage, renewalMarker, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { gbp, gbpPence, plans } from "../../lib/pricing";
@@ -43,7 +45,9 @@ function Upgrade({ sub, now }: { sub: MemberSubscription; now: Date }) {
   </form>;
 }
 
-function Membership({ sub, state, progress, canUpgrade }: { sub: MemberSubscription; state: MembershipState; progress: EndProgress; canUpgrade: boolean }) {
+function Membership({ sub, state, progress, canUpgrade, storeApp }: {
+  sub: MemberSubscription; state: MembershipState; progress: EndProgress; canUpgrade: boolean; storeApp: boolean;
+}) {
   const renews = state.kind === "active" && state.source === "automatic";
   const now = new Date();
   return <article className="kw-glass" data-membership={renewalMarker(state)} data-membership-state={state.kind}>
@@ -57,8 +61,8 @@ function Membership({ sub, state, progress, canUpgrade }: { sub: MemberSubscript
       <p>{state.control.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>
     </>}
     {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
-    {renews && canUpgrade && <Upgrade sub={sub} now={now} />}
-    {state.control && <form action="/api/account/membership" method="post">
+    {renews && canUpgrade && !storeApp && <Upgrade sub={sub} now={now} />}
+    {state.control && (!storeApp || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={state.control.value} />
       <button className="button button-secondary" type="submit">{state.control.label}</button>
     </form>}
@@ -117,6 +121,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const local = Boolean(localBillingUrl());
   const purchase = purchases.find(p => membership ? p.id === membership.intentId : p.tier === "system");
   const state = membershipState(session.user, membership, { purchase, endedNow: !!progress });
+  const storeApp = membership !== null && isStoreApp((await headers()).get("user-agent"));
   // A covered adult can still manage their own previous subscription. Never borrow the payer's controls.
   const own = membership && state.source === "covered"
     ? membershipState(session.user, membership, { purchase, own: true, endedNow: !!progress }) : state;
@@ -130,7 +135,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     (result === "refunded" && own.source === "automatic" && own.kind === "refunded")
   );
   const messages: Record<string, string> = {
-    cancelled: own.kind === "cancelling"
+    cancelled: own.kind === "cancelling" && !storeApp
       ? "Done. Your membership will not renew. It stays open until the end of the period you have paid for, and you can undo this until then."
       : "Done. Your automatic renewal is off.",
     resumed: own.kind === "active" ? "Done. Your membership will renew as before." : "Done. Your automatic renewal is on.",
@@ -158,7 +163,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       {SUBSCRIPTION_BILLING_READY && <p data-kw-buy><Link href="/gift">Give a membership or use a gift code</Link></p>}
       <p><Link href="/library/emails">Choose your emails</Link></p>
     </div>
-    {membership && <Membership sub={membership} state={own} progress={progress}
+    {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp}
       canUpgrade={!unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
     {session.user.viaGift && session.user.accessEndsAt &&
       <p>Your gift covers library access until {ukDay(session.user.accessEndsAt)}. It does not renew.</p>}
