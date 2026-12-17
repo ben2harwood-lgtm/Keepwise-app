@@ -34,7 +34,7 @@ The listing text, privacy answers and reviewer notes for version 1 are in `SUBMI
 
 - Bundle id / application id: `uk.keepwise.app`; share extension `uk.keepwise.app.CheckThis`
 - App group: `group.uk.keepwise.app` (register in the Apple developer portal for both ids)
-- URL scheme: `keepwise://` (only `keepwise://check`, used by the share extension)
+- iOS sharing stays off. In a future enabled build, open KeepWise manually after sharing. Check pickup on cold launch and return from the background.
 
 ## Store listing facts (drafts; copy goes through the claims and content rules)
 

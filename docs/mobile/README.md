@@ -13,7 +13,7 @@ What the apps do that the website can't (App Store rule 4.2, "minimum functional
 
 | Feature | iPhone | Android | Where |
 | --- | --- | --- | --- |
-| "Check with KeepWise" in the share sheet: share a text or link from Messages, WhatsApp, Mail, Safari and it opens in the scam checker | Share extension `CheckThis` | `SEND text/plain` alias | `ios/App/CheckThis/`, `MainActivity.java` |
+| "Check with KeepWise" in the share sheet: share a text or link from Messages, WhatsApp, Mail, Safari when enabled | `CheckThis` saves to the app group, then the user opens KeepWise | `SEND text/plain` alias | `ios/App/CheckThis/`, `MainActivity.java` |
 | Family check-in reminder (off, monthly, every 3 months) as a local notification, no server | yes | yes | `www/app.js`, `www/logic.js` |
 | Emergency contacts that work with no connection, with tap-to-call | yes | yes | `www/emergency.html` |
 | Home screen that opens instantly and offline | yes | yes | `www/index.html` |
