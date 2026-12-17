@@ -1830,6 +1830,18 @@
       "withdrawWhen": "The round count, content or format changes."
     },
     {
+      "id": "CLM-247",
+      "wording": "founder: { \"@type\": \"Person\", name: \"Ben\" }",
+      "sources": ["components/SearchArticle.tsx"],
+      "surfaces": ["/guides", "/guides/[slug]", "/topics", "/topics/*", "/apps/[slug]"],
+      "kind": "sources",
+      "evidence": "app/trust/people/page.tsx identifies Ben as founder and describes the drafting process. The article author is the named organisation from lib/brand.ts.",
+      "scope": "Search JSON-LD only. Ben is named as founder, with no claim that he wrote or checked each page personally.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The founder attribution, publication name or editorial responsibility changes."
+    },
+    {
       "id": "CLM-240",
       "wording": "Open the game yourself and leave the link alone.",
       "sources": [

@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -12,7 +13,7 @@ import { membershipStart, planPrices } from "../../lib/offer";
 
 // Built on each request, to match the release, contact settings and household sharing.
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Terms, in plain English" };
+export const metadata: Metadata = { ...searchMetadata("/terms"), title: "Terms, in plain English" };
 
 export default async function TermsPage() {
   const { accounts, membershipProposed, membership, identity, seller, email } = await noticeDetails();

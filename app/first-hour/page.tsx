@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -7,6 +8,7 @@ import { WhatNext } from "../../components/free-tools/WhatNext";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/first-hour"),
   title: "The first hour after a scam",
   description:
     "Been scammed, or think you might have been? How to call your bank or 159, secure your accounts, write down what happened and report it. Free, no account.",

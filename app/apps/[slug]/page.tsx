@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PlatformEntryPage } from "../../../components/topics/PlatformEntryPage";
@@ -15,7 +16,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const entry = getPlatformEntry((await params).slug);
   if (!entry) return {};
-  return { title: `${entry.name} settings for parents`, description: entry.summary };
+  return { ...searchMetadata(`/apps/${entry.slug}`), title: `${entry.name} settings for parents`, description: entry.summary };
 }
 
 export default async function AppEntryPage({ params }: Props) {
