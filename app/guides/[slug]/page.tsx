@@ -1,26 +1,46 @@
 import { showFreshnessMarks } from "../../../components/guides/FreshnessMark";
+import React from "react";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { GuidePage } from "../../../components/guides/GuidePage";
 import { getGuide, getGuides } from "../../../lib/guides";
+import { ChristmasPhone, christmasPhoneOpen } from "../ChristmasPhone";
+import { christmasCopy, christmasSlug } from "../christmasCopy";
 
 /** /guides/[slug]: a free public guide (Team 8). Content in content/guides/. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getGuides().map(({ slug }) => ({ slug }));
+  const params = getGuides().map(({ slug }) => ({ slug }));
+  if (christmasPhoneOpen()) params.push({ slug: christmasSlug });
+  return params;
 }
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const guide = getGuide((await params).slug);
+  const { slug } = await params;
+  if (slug === christmasSlug) {
+    await connection();
+    return {
+      robots: { index: false, follow: false },
+      ...(christmasPhoneOpen() && { title: christmasCopy.title, description: christmasCopy.intro }),
+    };
+  }
+  const guide = getGuide(slug);
   if (!guide) return {};
   return { title: guide.title, description: guide.summary };
 }
 
 export default async function GuideRoute({ params }: Props) {
-  const guide = getGuide((await params).slug);
+  const { slug } = await params;
+  if (slug === christmasSlug) {
+    await connection();
+    if (!christmasPhoneOpen()) notFound();
+    return <ChristmasPhone />;
+  }
+  const guide = getGuide(slug);
   if (!guide) notFound();
   return <GuidePage guide={guide} showFreshness={await showFreshnessMarks()} />;
 }

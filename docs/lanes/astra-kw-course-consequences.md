@@ -1,0 +1,1 @@
+| `astra/kw-course-consequences` | Team 8 Content | Codex | 2 | Sessions 1–9, all age routes. Fictional scenes after choices and contacts, read aloud and in the paper adult key. Off pending independent review, guides review and Ben’s wording approval. |
