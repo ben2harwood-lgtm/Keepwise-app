@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -28,6 +29,7 @@ function approved(id: string, wording: string) {
 }
 
 export const metadata: Metadata = {
+  ...searchMetadata("/trust"),
   title: "How KeepWise checks its advice",
   description: LEDE,
 };
