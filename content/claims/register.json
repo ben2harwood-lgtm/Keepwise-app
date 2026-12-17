@@ -3378,6 +3378,88 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The exercise, its wording or the intended action changes."
+    },
+    {
+      "id": "CLM-175",
+      "wording": "Try another message",
+      "sources": [
+        "components/course/SessionPlayer.tsx",
+        "app/course/[session]/paper/page.tsx"
+      ],
+      "surfaces": [
+        "/course/[session]",
+        "/course/[session]/paper"
+      ],
+      "kind": "access",
+      "evidence": "Three fictional choices per habit in components/course/return-cards.ts, checked in tests/course/return-cards.test.tsx.",
+      "scope": "Optional family course practice for sessions 2–9, held pending KW152 and wording review.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "Return practice, storage or consent behaviour changes."
+    },
+    {
+      "id": "CLM-176",
+      "wording": "If you marked this session finished, choosing another message saves its case number in this browser. We don’t save your answers.",
+      "sources": [
+        "components/course/SessionPlayer.tsx"
+      ],
+      "surfaces": [
+        "/course/[session]"
+      ],
+      "kind": "privacy",
+      "evidence": "The player records a card number on request for a saved completion. See lib/course/progress.ts and tests/course/front-door.test.tsx.",
+      "scope": "Optional family course practice for sessions 2–9, held pending KW152 and wording review.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "Return practice, storage or consent behaviour changes."
+    },
+    {
+      "id": "CLM-177",
+      "wording": "This browser keeps the sessions you finished, the day and the last practice case number for each session you tried again.",
+      "sources": [
+        "components/course/CoursePath.tsx"
+      ],
+      "surfaces": [
+        "/course"
+      ],
+      "kind": "privacy",
+      "evidence": "Version 2 of the course record retains the first completion day and a single case number per practised session. See tests/course/progress.test.ts.",
+      "scope": "Optional family course practice for sessions 2–9, held pending KW152 and wording review.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "Return practice, storage or consent behaviour changes."
+    },
+    {
+      "id": "CLM-178",
+      "wording": "You can try a different message next time.",
+      "sources": [
+        "components/course/SessionPlayer.tsx"
+      ],
+      "surfaces": [
+        "/course/[session]"
+      ],
+      "kind": "access",
+      "evidence": "The return practice button cycles through three messages for a saved session. Paper cards also work without storage.",
+      "scope": "Optional family course practice for sessions 2–9, held pending KW152 and wording review.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "Return practice, storage or consent behaviour changes."
+    },
+    {
+      "id": "CLM-179",
+      "wording": "This browser couldn’t save the case number. You can still play.",
+      "sources": [
+        "components/course/SessionPlayer.tsx"
+      ],
+      "surfaces": [
+        "/course/[session]"
+      ],
+      "kind": "privacy",
+      "evidence": "A failed write leaves the message playable in memory. See lib/course/progress.ts and components/course/SessionPlayer.tsx.",
+      "scope": "Optional family course practice for sessions 2–9, held pending KW152 and wording review.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "Return practice, storage or consent behaviour changes."
     }
   ]
 }
