@@ -18,3 +18,12 @@ test("release guard checks the android string and both iOS plists", () => {
   assert.match(script, /keepwise_checker_live/);
   assert.match(script, /ios\/App\/CheckThis\/Info\.plist/);
 });
+
+test("no workflow input is pasted into a shell script (it must go through env)", () => {
+  const pasted = wf.split("\n").filter((l) => /\$\{\{\s*(inputs|github\.event)/.test(l) && !/^\s*(if:|[A-Za-z_-]+:\s)/.test(l));
+  assert.deepEqual(pasted, []);
+});
+
+test("the version input is checked as plain digits in each build job", () => {
+  assert.equal((wf.match(/\^\[0-9\]\+\(\\\.\[0-9\]\+\)\{0,2\}\$/g) || []).length, 2);
+});
