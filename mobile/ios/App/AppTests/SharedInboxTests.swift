@@ -157,3 +157,21 @@ extension SharedInboxTests {
         XCTAssertEqual(files(), [])
     }
 }
+
+/// Both executables compile SharedInbox. Check the built bundles for ITMS-91053.
+final class PrivacyManifestTests: XCTestCase {
+    func testBothBundlesShipPrivacyManifests() throws {
+        let app = Bundle.main
+        let plugins = try XCTUnwrap(app.builtInPlugInsURL)
+        let checkThis = try XCTUnwrap(Bundle(url: plugins.appendingPathComponent("CheckThis.appex")))
+        for bundle in [app, checkThis] {
+            let url = try XCTUnwrap(bundle.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"))
+            let data = try Data(contentsOf: url)
+            let plist = try PropertyListSerialization.propertyList(from: data, format: nil)
+            let manifest = try XCTUnwrap(plist as? [String: Any])
+            XCTAssertEqual(manifest["NSPrivacyTracking"] as? Bool, false)
+            let apis = try XCTUnwrap(manifest["NSPrivacyAccessedAPITypes"] as? [[String: Any]])
+            XCTAssertTrue(apis.contains { $0["NSPrivacyAccessedAPIType"] as? String == "NSPrivacyAccessedAPICategoryFileTimestamp" })
+        }
+    }
+}

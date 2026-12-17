@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { measurementEnabled, track } from "../lib/events";
 import { funnelEnabled } from "../lib/funnel";
 import { watchTool } from "../lib/funnel-client";
+import { isStoreApp } from "../lib/store-app";
 
 function ToolCounts() {
   const pathname = usePathname();
@@ -16,9 +17,10 @@ function ToolCounts() {
 /** Analytics stays inert while the event route is outside the launch list. */
 export function Analytics() {
   const domain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+  const storeApp = typeof window !== "undefined" && isStoreApp(window.navigator.userAgent);
 
   useEffect(() => {
-    if (!measurementEnabled() || funnelEnabled()) return;
+    if (storeApp || !measurementEnabled() || funnelEnabled()) return;
     let sessionId: string | undefined;
     try {
       sessionId = sessionStorage.getItem("bsid") ?? undefined;
@@ -34,11 +36,12 @@ export function Analytics() {
     } catch {
       // sessionStorage unavailable (private mode etc.) — skip silently.
     }
-  }, []);
+  }, [storeApp]);
 
-  if (!measurementEnabled()) return null;
+  if (storeApp || !measurementEnabled()) return null;
   if (funnelEnabled()) return <ToolCounts />;
-  if (!domain) return null;
+  // Next can preload afterInteractive scripts during SSR, before we know the app user agent.
+  if (!domain || typeof window === "undefined") return null;
 
   return (
     <Script
