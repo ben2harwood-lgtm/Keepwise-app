@@ -73,6 +73,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `astra/kw-store-t2a` | Team 2 Money, account and legal | Codex | 2 | PR 305 keeps scheduled erasure independent of the member receipt signing key |
 | `astra/kw-ui-member-polish` | Team 2 / Style | Codex | 1 | Liquid Glass layout for account, plan, pricing, checkout and gift. Visuals only |
 | `astra/kw-kw168-crosswalk-test` | Team 8 Content / Team 11 Programmes and academy | Codex | 1 | KW168 curriculum crosswalk coverage, guidance dates and endorsement checks |
 | `astra/kw-offline-first-hour` | Team 6 Free tools / Team 13 Store apps / Team 8 Content | Codex | 1 | PR 227 checks emergency wording across formats and records [existing differences](launch/EMERGENCY-WORDING-MISMATCHES.md) for Ben. No public copy changes |
