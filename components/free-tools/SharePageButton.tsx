@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import type { SharePath } from "../../lib/free-tools/next";
+import { countShareTap } from "../../lib/funnel-client";
 import styles from "./FreeTools.module.css";
 
 // Use the public route supplied by the page, never the current query, fragment or form values.
@@ -18,9 +19,14 @@ export async function sharePage(path: SharePath): Promise<string | undefined> {
 
 export function SharePageButton({ path }: { path: SharePath }) {
   const [link, setLink] = useState<string>();
+  async function share() {
+    countShareTap();
+    setLink(await sharePage(path));
+  }
+
   return (
     <>
-      <button type="button" className="button button-secondary" onClick={async () => setLink(await sharePage(path))}>
+      <button type="button" className="button button-secondary" onClick={share}>
         Send this to someone
       </button>
       <div role="status">
