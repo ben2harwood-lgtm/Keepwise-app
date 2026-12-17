@@ -34,6 +34,17 @@ afterEach(() => {
 });
 
 it("keeps the draft out of the build and search, even if someone sets the flag before sign-off", async () => {
+  expect(seasonal.map(c => c.wording)).toEqual(expect.arrayContaining([title, "Share or copy the checklist link"]));
+  expect(Object.fromEntries(seasonal.map(c => [c.id, c.status]))).toEqual({
+    "CLM-181": "approved",
+    "CLM-182": "approved",
+    "CLM-183": "approved",
+    "CLM-184": "approved",
+    "CLM-185": "approved",
+    "CLM-231": "approved",
+  });
+
+  vi.spyOn(seasonal.find(c => c.id === "CLM-182")!, "status", "get").mockReturnValue("pending-ben");
   expect(generateStaticParams()).not.toContainEqual({ slug });
   await expect(GuideRoute(props)).rejects.toThrow(/404/);
   vi.stubEnv("KEEPWISE_CHRISTMAS_PHONE", "1");
@@ -41,23 +52,9 @@ it("keeps the draft out of the build and search, even if someone sets the flag b
   await expect(GuideRoute(props)).rejects.toThrow(/404/);
   expect(sitemapPaths()).not.toContain(path);
   expect(robots().rules).toEqual({ userAgent: "*", disallow: "/" });
-  expect(seasonal.map(c => c.wording)).toEqual(expect.arrayContaining([title, "Share or copy the checklist link"]));
-  expect(Object.fromEntries(seasonal.map(c => [c.id, c.status]))).toEqual({
-    "CLM-181": "approved",
-    "CLM-182": "pending-ben",
-    "CLM-183": "pending-ben",
-    "CLM-184": "approved",
-    "CLM-185": "pending-ben",
-    "CLM-231": "pending-ben",
-  });
 });
 
-function simulateSignOff() {
-  for (const claim of seasonal) vi.spyOn(claim, "status", "get").mockReturnValue("approved");
-}
-
 it("requires the switch and closes at midnight UK time after 15 January without rebuilding", async () => {
-  simulateSignOff();
   await expect(GuideRoute(props)).rejects.toThrow(/404/);
   vi.stubEnv("KEEPWISE_CHRISTMAS_PHONE", "1");
   vi.setSystemTime(new Date("2027-01-15T23:59:59Z"));
@@ -73,7 +70,6 @@ it("requires the switch and closes at midnight UK time after 15 January without 
 });
 
 it("prints the same generic checklist for both phones with a dated maker link per step", async () => {
-  simulateSignOff();
   vi.stubEnv("KEEPWISE_CHRISTMAS_PHONE", "1");
   const page = parsePage(renderToStaticMarkup(await GuideRoute(props)));
   const main = page.querySelector("main");

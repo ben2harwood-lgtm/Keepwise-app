@@ -1,5 +1,6 @@
 import { searchMetadata } from "@/lib/search";
 import React from "react";
+import { PurchaseNotes } from "../components/TrustNotes";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "../components/SiteHeader";
@@ -86,6 +87,7 @@ function FakeTextExample() {
 
 export default function HomePage() {
   const sales = salesShown();
+  const about = servedPath("/about");
   return (
     <>
       <SiteHeader descriptor="For families" />
@@ -155,7 +157,7 @@ export default function HomePage() {
                   <Link href="/everything-we-cover" prefetch={false}>Everything we cover, A to Z <span aria-hidden="true">→</span></Link>
                 </p>
               )}
-              <BuyBox sales={sales} />
+              <BuyBox sales={sales}><PurchaseNotes surface="/" /></BuyBox>
             </div>
             <FakeTextExample />
           </div>
@@ -237,6 +239,7 @@ export default function HomePage() {
               <div><h3>Sourced and dated</h3><p>Every step links to its source and shows when it was last checked. When something changes, we correct it and say so.</p></div>
               <div><h3>What it isn&apos;t</h3><p>{offer.isnt}</p></div>
             </div>
+            {about && <p className="kw-home-fine"><Link href={about}>Who is behind KeepWise</Link></p>}
           </div>
         </section>
 
@@ -248,7 +251,7 @@ export default function HomePage() {
                 <h2 id="kw-price-title" className="kw-home-h2">The price</h2>
                 <p className="kw-home-price__line">{offer.priceLine}</p>
                 <p className="kw-home-fine">{offer.refund}</p>
-                <BuyBox sales={sales} />
+                <BuyBox sales={sales}><PurchaseNotes surface="/" /></BuyBox>
               </div>
             </div>
           </section>

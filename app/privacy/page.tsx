@@ -1,6 +1,7 @@
 import { searchMetadata } from "@/lib/search";
 import React from "react";
 import type { Metadata } from "next";
+import { icoRegistration, PrivacySummary } from "../../components/TrustNotes";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { PRIVACY_VERIFICATION, VERIFIED_HOST } from "../../lib/privacy-verification";
@@ -14,6 +15,7 @@ export const dynamic = "force-dynamic";
 export default async function PrivacyPage() {
   const { accounts, membership, course, email, identity, seller } = await noticeDetails();
   const checked = privacyChecked();
+  const registration = icoRegistration(legal.icoNumber);
   return (
     <>
       <SiteHeader descriptor="Privacy" />
@@ -26,12 +28,13 @@ export default async function PrivacyPage() {
               {!checked && " Retention periods and international transfer safeguards are provisional until we have checked them with each provider."}
             </p>}
             <h1 className="page-title">Privacy notice, in plain English</h1>
-            {(identity || email || legal.icoNumber !== "to be confirmed") && <section>
+            <PrivacySummary accounts={accounts} membership={membership} />
+            {(identity || email || registration || legal.icoNumber !== "to be confirmed") && <section>
               <h2>Who is responsible.</h2>
               {seller
                 ? <p>The data controller is {seller}</p>
-                : <p>{identity && `${identity}.`}{email && ` For anything about your information, email ${email}.`}</p>}
-              {legal.icoNumber !== "to be confirmed" && <p>ICO registration in the company&apos;s name: {legal.icoNumber}.</p>}
+                : (identity || email) && <p>{identity && `${identity}.`}{email && ` For anything about your information, email ${email}.`}</p>}
+              {registration ?? (legal.icoNumber !== "to be confirmed" && <p>ICO registration in the company&apos;s name: {legal.icoNumber}.</p>)}
             </section>}
             {accounts
               ? <AccountPrivacy checked={checked} membership={membership} course={course} email={email} />

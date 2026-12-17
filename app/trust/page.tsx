@@ -2,9 +2,9 @@ import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Research } from "../../components/trust/Research";
 import { TrustShell } from "../../components/trust/TrustShell";
-import { claims } from "../../content/claims/register.json";
-import { validDay } from "../../contracts/primitives";
+import { trustPageClaim } from "../../lib/trust/claims";
 import { FRESHNESS_DAYS } from "../../lib/trust/freshness";
 import { salesShown, servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
@@ -13,20 +13,6 @@ import styles from "../../components/trust/Trust.module.css";
 const LEDE = "Seven straight answers about where KeepWise's advice comes from, how it is checked, and what happens when we get something wrong.";
 const INDEPENDENCE = "No app, phone or games company pays us to appear or to be recommended, and our guides carry no affiliate links.";
 const REVIEW = "No outside specialist has reviewed our advice yet.";
-
-// A register edit alone must never substitute new copy into this server page.
-function approved(id: string, wording: string) {
-  const matches = claims.filter(c => c.id === id);
-  if (matches.length !== 1) return false;
-  const claim = matches[0];
-  const today = new Date().toISOString().slice(0, 10);
-  return claim.status === "approved" && claim.approvedBy === "Ben" &&
-    validDay(claim.approvedOn) && claim.approvedOn <= today &&
-    (!("endsOn" in claim) || (validDay(claim.endsOn) && claim.endsOn >= today)) &&
-    [claim.evidence, claim.scope, claim.owner, claim.withdrawWhen].every(s => s?.trim().length >= 3) &&
-    claim.sources?.includes("app/trust/page.tsx") && claim.surfaces?.includes("/trust") &&
-    claim.wording === wording;
-}
 
 export const metadata: Metadata = {
   ...searchMetadata("/trust"),
@@ -51,7 +37,7 @@ export default function TrustPage() {
                 KeepWise is run by its founder, Ben. Much of the drafting, coding and checking is done by AI models
                 working to written rules. Ben approves every claim we make about KeepWise and decides what is published.
               </p>
-              {approved("CLM-011", REVIEW) && <p>
+              {trustPageClaim("CLM-011", REVIEW) && <p>
                 {REVIEW} When one does, we will name them on{" "}
                 <Link href="/trust/people">who is behind KeepWise</Link>, with their permission, and say exactly what
                 they looked at.
@@ -149,7 +135,7 @@ export default function TrustPage() {
             <div className={styles.prose}>
               <p>
                 Families who choose a membership. The guides are free.
-                {approved("CLM-009", INDEPENDENCE) && ` ${INDEPENDENCE}`}
+                {trustPageClaim("CLM-009", INDEPENDENCE) && ` ${INDEPENDENCE}`}
               </p>
               <p>
                 See {salesShown() && servedPath("/pricing") && (
@@ -160,6 +146,7 @@ export default function TrustPage() {
           </section>
         </li>
       </ol>
+      <Research surface="/trust" />
       <p className={styles.note}>
         This page describes how KeepWise works today, not plans. Edition 7 December 2026.
       </p>
