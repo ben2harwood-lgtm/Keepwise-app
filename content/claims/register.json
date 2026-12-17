@@ -5149,18 +5149,6 @@
       "withdrawWhen": "The initial monthly period changes."
     },
     {
-      "id": "CLM-787",
-      "wording": "The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence.",
-      "sources": ["app/account/page.tsx"],
-      "surfaces": ["/account"],
-      "kind": "privacy",
-      "evidence": "app/api/account/export/route.ts and lib/billing/account.ts scope the download to the adult. See tests/account-export.test.ts.",
-      "scope": "Signed-in account download, excluding local First Phone answers and progress.",
-      "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "The account export fields, ownership rules or amount units change."
-    },
-    {
       "id": "CLM-732",
       "wording": "A made-up shop with a stripy roof",
       "sources": [
