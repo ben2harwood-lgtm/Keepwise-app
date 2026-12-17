@@ -1718,6 +1718,150 @@
       "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
     },
     {
+      "id": "CLM-236",
+      "wording": "Free practice · No account needed",
+      "sources": [
+        "app/practice/SpotIt.tsx"
+      ],
+      "surfaces": [
+        "/practice"
+      ],
+      "kind": "access",
+      "evidence": "The route renders the player without membership, sign-in or payment checks.",
+      "scope": "Spot it. Play on paper. Back to play. Next message. Finish together. Play again.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Access to either version changes."
+    },
+    {
+      "id": "CLM-237",
+      "wording": "We don’t save or send your choices.",
+      "sources": [
+        "app/practice/SpotIt.tsx"
+      ],
+      "surfaces": [
+        "/practice"
+      ],
+      "kind": "privacy",
+      "evidence": "The player holds only the current turn in React state. The paper sheet uses fixed messages and no selected answers. See tests/free-tools/spot-it.test.tsx.",
+      "scope": "Phrase and action choices in Spot it, including “You marked” and “You chose” in the reveal.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "A choice is logged, saved, sent or added to a URL."
+    },
+    {
+      "id": "CLM-238",
+      "wording": "Read five made-up messages together. Teen, choose first. Adult, listen and then share what you noticed.",
+      "sources": [
+        "app/practice/SpotIt.tsx"
+      ],
+      "surfaces": [
+        "/practice"
+      ],
+      "kind": "boundary",
+      "evidence": "app/practice/rounds.ts defines five fictional rounds. The player and paper sheet use the same cases and finish with a discussion prompt.",
+      "scope": "Spot it on paper. Print this page or copy the messages. Teen, underline the words that make you feel rushed and circle an action. Adult, keep the reveals separate until you’ve both had a turn. Reveals for the adult. What next? Take turns finishing this sentence out loud. “If a message makes me feel rushed, I can…”",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The audience, number of rounds or practice format changes."
+    },
+    {
+      "id": "CLM-239",
+      "wording": "Practise spotting pressure in five made-up messages together.",
+      "sources": [
+        "app/practice/page.tsx"
+      ],
+      "surfaces": [
+        "/practice"
+      ],
+      "kind": "boundary",
+      "evidence": "The five cases in app/practice/rounds.ts each pair a phrase with an action and a reveal.",
+      "scope": "Spot it. Which words made you feel rushed? Tap a phrase or use Tab and Enter to choose one. What would you do? What put the pressure on?",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The round count, content or format changes."
+    },
+    {
+      "id": "CLM-240",
+      "wording": "Open the game yourself and leave the link alone.",
+      "sources": [
+        "app/practice/rounds.ts"
+      ],
+      "surfaces": [
+        "/practice"
+      ],
+      "kind": "boundary",
+      "evidence": "Fictional discussion prompt shared by the player and paper reveal. Guides review and Ben’s wording decision pending.",
+      "scope": "In a game. “You won a new outfit! Grab it before the match starts. Sign in through this link.” The start of the match puts a time limit on the prize. Choices “Use the link to see the outfit.” and “Look in the game’s own rewards menu.” Other feedback “The link takes you where the sender wants you to go.”",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The scenario, choices or advice change."
+    },
+    {
+      "id": "CLM-230",
+      "wording": "Use the number you already had for Dad to check who needs help.",
+      "sources": [
+        "app/practice/rounds.ts"
+      ],
+      "surfaces": [
+        "/practice"
+      ],
+      "kind": "boundary",
+      "evidence": "Fictional discussion prompt shared by the player and paper reveal. Guides review and Ben’s wording decision pending.",
+      "scope": "A text from a new number. “Hi, it’s Dad. Can you send money for a ticket? My train is about to leave!” Thinking about a missed train can make it hard to pause. Choices “Call Dad on his saved number.” and “Ask the new number how much to send.” Other feedback “That leaves the same person in charge of the answers.”",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The scenario, choices or advice change."
+    },
+    {
+      "id": "CLM-187",
+      "wording": "Give Sam a chance to choose whether to be in it.",
+      "sources": [
+        "app/practice/rounds.ts"
+      ],
+      "surfaces": [
+        "/practice"
+      ],
+      "kind": "boundary",
+      "evidence": "Fictional discussion prompt shared by the player and paper reveal. Guides review and Ben’s wording decision pending.",
+      "scope": "In a group chat. “Everyone’s waiting for you! We’re making a team poster. Send a photo of Sam.” It sounds as if you are holding up the whole group. Choices “Send a photo from the team chat.” and “Wait and ask Sam about the poster.” Other feedback “Being in a photo is different from agreeing to share it on a poster.”",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The scenario, choices or advice change."
+    },
+    {
+      "id": "CLM-188",
+      "wording": "Find the order together in the shop’s app without using the message.",
+      "sources": [
+        "app/practice/rounds.ts"
+      ],
+      "surfaces": [
+        "/practice"
+      ],
+      "kind": "boundary",
+      "evidence": "Fictional discussion prompt shared by the player and paper reveal. Guides review and Ben’s wording decision pending.",
+      "scope": "A message about a parcel. “We have your parcel. Fill in your address here. The van is leaving any moment.” The van makes it sound as though there is no time to check. Choices “Fill in the form in the message.” and “Check the order with the adult who placed it.” Other feedback “The form would give your address to whoever set it up.”",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The scenario, choices or advice change."
+    },
+    {
+      "id": "CLM-235",
+      "wording": "Leave the chat and use a saved number to check in with your friend.",
+      "sources": [
+        "app/practice/rounds.ts"
+      ],
+      "surfaces": [
+        "/practice"
+      ],
+      "kind": "boundary",
+      "evidence": "Fictional discussion prompt shared by the player and paper reveal. Guides review and Ben’s wording decision pending.",
+      "scope": "A chat with a friend. “I’m locked out. Quick, before the code runs out! Send me the code on your phone.” The expiring code gives you a reason to rush. Choices “Keep the code private and call your friend.” and “Read the code out in a voice note.” Other feedback “A voice note gives away the code just as a text would.”",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The scenario, choices or advice change."
+    },
+    {
       "id": "CLM-232",
       "wording": "What happens next in this story?",
       "sources": [
