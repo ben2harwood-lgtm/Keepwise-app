@@ -6,22 +6,32 @@ import { isStoreApp, isStoreAppBlockedPath } from "../../lib/store-app";
 const APP_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 KeepWiseApp/1 (ios)";
 const SAFARI_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 Version/26.1 Mobile/15E148 Safari/604.1";
 
-it.each([undefined, "1"])("holds both deletion routes for store apps with LAUNCH_ALL=%s", (launchAll) => {
+it.each([undefined, "1"])("serves deletion in R1 and refuses it in R0 with LAUNCH_ALL=%s", (launchAll) => {
   vi.stubEnv("LAUNCH_ALL", launchAll);
-  vi.stubEnv("KEEPWISE_RELEASE", "r1");
   try {
-    for (const [method, path] of [["GET", "/account/delete"], ["POST", "/auth/delete-account"], ["POST", "/auth/%64elete-account/"]]) {
-      for (const ua of [APP_UA, "KeepWiseApp/1 (android)"]) {
-        const request = new NextRequest(`https://keepwise.uk${path}`, { method, headers: { "user-agent": ua } });
-        expect(middleware(request).status, path).toBe(404);
+    for (const ua of [APP_UA, "KeepWiseApp/1 (android)", SAFARI_UA]) {
+      const status = (method: string, path: string) => middleware(new NextRequest("https://keepwise.uk" + path, {
+        method, headers: { "user-agent": ua },
+      })).status;
+      for (const [method, path] of [["GET", "/account/delete"], ["POST", "/auth/delete-account"]]) {
+        vi.stubEnv("KEEPWISE_RELEASE", "r1");
+        expect(status(method, path), path).toBe(200);
+        expect(isStoreAppBlockedPath(path), path).toBe(false);
+        vi.stubEnv("KEEPWISE_RELEASE", "r0");
+        expect(status(method, path), path).toBe(404);
       }
-      expect(isStoreAppBlockedPath(path), path).toBe(true);
+      vi.stubEnv("KEEPWISE_RELEASE", undefined);
+      if (!launchAll) expect(status("GET", "/account/delete")).toBe(404);
+      if (ua !== SAFARI_UA) {
+        vi.stubEnv("KEEPWISE_RELEASE", "r1");
+        expect(status("GET", "/account/delete/extra")).toBe(404);
+        expect(status("POST", "/auth/delete-account/extra")).toBe(404);
+        expect(status("POST", "/auth/%64elete-account/")).toBe(launchAll ? 200 : 404);
+      }
     }
     for (const path of ["/account", "/auth/sign-out", "/emergency"]) {
       expect(isStoreAppBlockedPath(path), path).toBe(false);
     }
-    const browser = new NextRequest("https://keepwise.uk/auth/delete-account", { method: "POST", headers: { "user-agent": SAFARI_UA } });
-    expect(middleware(browser).status).toBe(200);
   } finally {
     vi.unstubAllEnvs();
   }

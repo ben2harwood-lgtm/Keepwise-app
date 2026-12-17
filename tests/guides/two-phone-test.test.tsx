@@ -59,16 +59,16 @@ it.each([
   const registered = claims.filter(c => c.surfaces.includes("/guides/" + slug)
     && c.sources.some(path => path.endsWith("TwoPhoneTest.tsx")));
   expect(registered.length).toBeGreaterThan(0);
-  const shared = { "CLM-263": "pending-ben", "CLM-264": "pending-ben", "CLM-265": "approved" };
+  const shared = { "CLM-263": "approved", "CLM-264": "approved", "CLM-265": "approved" };
   expect(Object.fromEntries(registered.map(c => [c.id, c.status]))).toEqual(slug === "first-iphone" ? {
     ...shared,
-    "CLM-189": "pending-ben", "CLM-190": "pending-ben", "CLM-197": "approved",
-    "CLM-266": "approved", "CLM-267": "approved", "CLM-268": "pending-ben",
-    "CLM-269": "pending-ben", "CLM-270": "pending-ben",
+    "CLM-189": "approved", "CLM-190": "approved", "CLM-197": "approved",
+    "CLM-266": "approved", "CLM-267": "approved", "CLM-268": "approved",
+    "CLM-269": "approved", "CLM-270": "approved",
   } : {
     ...shared,
-    "CLM-191": "pending-ben", "CLM-192": "approved", "CLM-193": "pending-ben",
-    "CLM-194": "pending-ben", "CLM-196": "pending-ben", "CLM-271": "pending-ben",
+    "CLM-191": "approved", "CLM-192": "approved", "CLM-193": "approved",
+    "CLM-194": "approved", "CLM-196": "approved", "CLM-271": "approved",
   });
   const copy = section.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
   for (const claim of registered) expect(copy).toContain(claim.wording);

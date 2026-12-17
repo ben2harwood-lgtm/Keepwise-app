@@ -1,4 +1,5 @@
 import React from "react";
+import { PurchaseNotes } from "../../components/TrustNotes";
 import styles from "../member.module.css";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
@@ -45,7 +46,9 @@ export default async function PlanPage() {
         <section className="container narrow">
           <div className="kw-glass">
             {isMember && await renewalNotice(user)}
-            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={!freeOnly} />
+            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={!freeOnly}>
+              {!freeOnly && !isMember && !notice && <PurchaseNotes surface="/plan" />}
+            </FirstPhonePlan>
           </div>
         </section>
       </main>
