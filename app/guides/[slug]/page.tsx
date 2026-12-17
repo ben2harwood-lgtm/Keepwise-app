@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
   const guide = getGuide(slug);
-  if (!guide) return {};
+  if (!guide) return { robots: { index: false, follow: false } };
   return { title: guide.title, description: guide.summary };
 }
 
