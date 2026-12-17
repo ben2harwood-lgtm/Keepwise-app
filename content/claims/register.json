@@ -2393,6 +2393,198 @@
       ]
     },
     {
+      "id": "CLM-210",
+      "wording": "Card details stay on this page",
+      "sources": [
+        "app/code-word/page.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "privacy",
+      "evidence": "The builder holds card fields in component state and passes none to ShareToFamily. See tests/free-tools/code-word-share.test.tsx.",
+      "scope": "Card fields before printing. The invitation is separate.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Card fields are saved or shared."
+    },
+    {
+      "id": "CLM-211",
+      "wording": "Can we agree a family code word face to face? Keep the word out of messages. Here’s our callback rule and a card to print:",
+      "sources": [
+        "components/free-tools/ShareToFamily.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "boundary",
+      "evidence": "The fixed invitation adds only the site origin and /code-word/join. See tests/free-tools/code-word-share.test.tsx.",
+      "scope": "Send to your family. Share message, WhatsApp, SMS and Copy text all use this invitation.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The message, destination or included data changes."
+    },
+    {
+      "id": "CLM-212",
+      "wording": "The message leaves out your word and everything you typed on the card.",
+      "sources": [
+        "components/free-tools/ShareToFamily.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "privacy",
+      "evidence": "The component takes no props. tests/free-tools/code-word-share.test.tsx checks the four payloads with every card field filled.",
+      "scope": "The prepared message before a person edits it in another app.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Sharing reads a suggestion, card field, query or fragment."
+    },
+    {
+      "id": "CLM-213",
+      "wording": "Tick who still needs a card. We don’t save these ticks.",
+      "sources": [
+        "components/free-tools/ShareToFamily.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "privacy",
+      "evidence": "Native checkboxes with autocomplete off, outside a form, with no storage or submission.",
+      "scope": "Who still needs one? Parent, Grandparent, Partner, Older child.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Checklist choices are persisted or shared."
+    },
+    {
+      "id": "CLM-214",
+      "wording": "Sharing is unavailable. Try a link or copy the message.",
+      "sources": [
+        "components/free-tools/ShareToFamily.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "access",
+      "evidence": "The fixed text remains visible with the WhatsApp and SMS links after a share error.",
+      "scope": "Web Share failure other than cancellation.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Fallbacks or error handling change."
+    },
+    {
+      "id": "CLM-215",
+      "wording": "Message copied.",
+      "sources": [
+        "components/free-tools/ShareToFamily.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "access",
+      "evidence": "Shown after the clipboard write resolves.",
+      "scope": "Copy text action only.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Copy success is no longer confirmed."
+    },
+    {
+      "id": "CLM-216",
+      "wording": "Select the message above and copy it manually.",
+      "sources": [
+        "components/free-tools/ShareToFamily.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "access",
+      "evidence": "The message is shown as selectable text before the actions.",
+      "scope": "Clipboard unavailable or write refused.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The message can no longer be selected."
+    },
+    {
+      "id": "CLM-217",
+      "wording": "2-minute version · No account needed",
+      "sources": [
+        "app/code-word/join/page.tsx"
+      ],
+      "surfaces": [
+        "/code-word/join"
+      ],
+      "kind": "access",
+      "evidence": "F1 design target awaiting a timed walk. tests/free-tools/code-word-share.test.tsx checks the signed-out route and server-rendered steps.",
+      "scope": "Your family callback card. Reading the short version excludes printing and the family conversation.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The steps or access rules change or timing checks do not support the estimate."
+    },
+    {
+      "id": "CLM-218",
+      "wording": "A familiar voice can be copied and a code word can be overheard. Agree how you’ll check before anyone asks for money.",
+      "sources": [
+        "app/code-word/join/page.tsx"
+      ],
+      "surfaces": [
+        "/code-word/join"
+      ],
+      "kind": "boundary",
+      "evidence": "content/evidence/code-word-never-replaces-the-callback.json and the existing /code-word guidance.",
+      "scope": "Reason for agreeing the callback rule in advance.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The underlying guidance changes."
+    },
+    {
+      "id": "CLM-219",
+      "wording": "Use a saved number, never one the caller gives you.",
+      "sources": [
+        "app/code-word/join/page.tsx"
+      ],
+      "surfaces": [
+        "/code-word/join"
+      ],
+      "kind": "boundary",
+      "evidence": "content/evidence/code-word-never-replaces-the-callback.json and the existing /code-word guidance.",
+      "scope": "Our callback rule. Printed alongside the existing rule from components/free-tools/CallbackCard.tsx.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The callback guidance changes."
+    },
+    {
+      "id": "CLM-220",
+      "wording": "Choose Print in your browser, then write in names and numbers from your contacts. Leave the word off the card.",
+      "sources": [
+        "app/code-word/join/page.tsx"
+      ],
+      "surfaces": [
+        "/code-word/join"
+      ],
+      "kind": "privacy",
+      "evidence": "The join page contains a blank card with no data inputs and uses the existing free tool print styles.",
+      "scope": "Print the card. Make your own wallet and fridge cards links to /code-word.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Printed fields or the print flow change."
+    },
+    {
+      "id": "CLM-234",
+      "wording": "Pick two unrelated words together, face to face. Keep them out of messages. If a call worries you, ask for the word without saying it yourself.",
+      "sources": [
+        "app/code-word/join/page.tsx"
+      ],
+      "surfaces": [
+        "/code-word/join"
+      ],
+      "kind": "boundary",
+      "evidence": "content/evidence/code-word-never-replaces-the-callback.json and the existing /code-word guidance.",
+      "scope": "Make your own word with your family. The callback still applies when the caller knows the word.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The spoken word or callback guidance changes."
+    },
+    {
       "id": "CLM-200",
       "wording": "Royal Mail text asking for a parcel fee",
       "sources": [
@@ -2553,7 +2745,7 @@
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
-      "id": "CLM-210",
+      "id": "CLM-241",
       "wording": "A WhatsApp contact wants the code on your phone",
       "sources": [
         "content/guides/scam-texts.ts"
@@ -2569,7 +2761,7 @@
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
-      "id": "CLM-211",
+      "id": "CLM-242",
       "wording": "Keep the code to yourself, even if the request comes from a friend’s usual chat. Don’t read it out or send a picture of it.\n\nIf you’ve already shared a code, go straight to WhatsApp’s own help for account recovery. If you also approved a bank payment or shared banking details, call your bank now using the number on your card.\n\nA friend might appear to be asking for a small favour. Read the message that came with the code privately. If it mentions registering your phone number, think about whether you started that process yourself. You can leave an unexpected code unused.\n\nCall your friend using their saved phone number outside WhatsApp. Ask whether they sent the request and let them know what happened without repeating the code.\n\n## Fictional example\n\n“Sorry, I put your number in by mistake. Could you send me the code that just came through?”\n\n## What to do now\n\n1. Leave the code private and stop replying in that chat.\n2. Phone your friend outside the app using a number you already know.\n3. If you shared the code, follow [the account recovery guide](/guides/hacked-account-or-lost-phone) and warn contacts another way.",
       "sources": [
         "content/guides/scam-texts.ts"
@@ -2585,7 +2777,7 @@
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
-      "id": "CLM-212",
+      "id": "CLM-243",
       "wording": "Could a familiar voice on a call be a deepfake?",
       "sources": [
         "content/guides/scam-texts.ts"
@@ -2601,7 +2793,7 @@
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
-      "id": "CLM-213",
+      "id": "CLM-244",
       "wording": "If someone is in immediate danger or a crime is happening now, call 999. Otherwise, hang up and ring your relative on the number you already know.\n\nIf you’ve sent money, contact your bank now using the number on your card. Ask whether they can stop or recall the payment.\n\nHearing a familiar voice in distress can make it very hard to pause. A voice can be copied. You don’t have to work out whether the caller used AI before deciding what to do. Focus on what they want you to do, especially if they ask for money or secrecy.\n\nIf your relative doesn’t answer, try someone who can check on them in person. Keep the payment on hold while you make those calls.\n\n## Fictional example\n\nA voice like your brother’s says, “I’ve had an accident. Please pay the garage for me. Don’t tell anyone yet.”\n\n## What to do now\n\n1. For immediate danger or a crime in progress, call 999.\n2. Hang up and call your relative using an existing contact.\n3. If they don’t answer, contact someone who can check on them independently.",
       "sources": [
         "content/guides/scam-texts.ts"
@@ -2617,7 +2809,7 @@
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
-      "id": "CLM-214",
+      "id": "CLM-245",
       "wording": "A delivery app refund offered by text",
       "sources": [
         "content/guides/scam-texts.ts"
@@ -2633,7 +2825,7 @@
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
-      "id": "CLM-215",
+      "id": "CLM-246",
       "wording": "Open the delivery app yourself and find the order. Leave the refund link in the message alone, even if there really was a problem with the delivery.\n\nIf you entered card details or approved a payment, call your bank now on the number on your card. Tell them you were expecting money back and describe any payment request you accepted.\n\nPerhaps a bag was missing or the food arrived cold. Start with that problem. Check which account placed the order and ask the person who placed it to open the receipt. Use the help option for that order to ask about a refund.\n\nIf someone calls while you’re doing this, end the call. Keep any conversation about the missing items inside the app you opened yourself.\n\n## Fictional example\n\n“Sorry your order arrived late. Follow this link and confirm your bank card to collect your delivery refund.”\n\n## What to do now\n\n1. Close the text without entering a card number or code.\n2. Open your usual delivery app and find the original order.\n3. Ask about the missing item or refund through the app’s own help section.",
       "sources": [
         "content/guides/scam-texts.ts"

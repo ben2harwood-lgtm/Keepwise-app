@@ -2,6 +2,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { AUTH_HEADERS, appOrigin } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
+import { funnelEnabled } from "../../../../lib/funnel";
 import { recoverCancellations } from "../../../../lib/notices/cancellation-recovery";
 import { runNotices } from "../../../../lib/notices/job";
 import { senderFromEnv } from "../../../../lib/notices/provider";
@@ -30,6 +31,13 @@ export async function POST(request: Request) {
   if (only !== undefined && only !== "confirmations" && only !== "cancellations") return Response.json({ error: "only" }, { status: 400, headers: AUTH_HEADERS });
   const db = getDb(); const origin = appOrigin();
   if (!db || !origin) return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
+  // Expire even on days without visits. Maintenance must never prevent a notice.
+  if (mode === "send" && !only && funnelEnabled()) {
+    try {
+      const { error } = await db.rpc("kw_funnel_prune");
+      if (error) console.error("funnel_prune_failed");
+    } catch { console.error("funnel_prune_failed"); }
+  }
   const sender = senderFromEnv();
   if (mode === "send" && !sender && only !== "cancellations") return Response.json({ error: "sender_off" }, { status: 503, headers: AUTH_HEADERS });
   try {

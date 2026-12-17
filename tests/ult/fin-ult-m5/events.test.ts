@@ -2,6 +2,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { POST } from "../../../app/api/events/route";
 import { getDb } from "../../../lib/db";
 import { countableEvent, EVENT_TYPES, track } from "../../../lib/events";
+import { FUNNEL_EVENTS } from "../../../lib/funnel";
 import * as launch from "../../../lib/launch";
 import { analytics } from "../../../scripts/gate/privacy-allow.json";
 
@@ -13,8 +14,9 @@ function post(body: unknown) {
   return POST(new Request("https://example.test/api/events", { method: "POST", body: JSON.stringify(body) }));
 }
 
-it("limits the legacy event vocabulary to the privacy inventory", () => {
-  expect(EVENT_TYPES.filter(countableEvent).sort()).toEqual(Object.keys(analytics).sort());
+it("matches every countable legacy and funnel event to the privacy inventory", () => {
+  const countable = [...EVENT_TYPES, ...FUNNEL_EVENTS].filter(countableEvent);
+  expect(countable.sort()).toEqual(Object.keys(analytics).sort());
 });
 
 it("keeps direct calls inert while the event route is off the launch list", async () => {
@@ -49,10 +51,19 @@ it("rejects extra fields and unreviewed names before storage without echoing pri
   expect(getDb).not.toHaveBeenCalled();
 });
 
+it("keeps all funnel counts out of legacy storage when the funnel flag is off", async () => {
+  vi.spyOn(launch, "isLaunchPath").mockReturnValue(true);
+  vi.stubEnv("NEXT_PUBLIC_FUNNEL_COUNTS", undefined);
+  for (const type of FUNNEL_EVENTS) {
+    expect((await post({ type })).status).toBe(404);
+  }
+  expect(getDb).not.toHaveBeenCalled();
+});
+
 it("stores only a reviewed name per count and never returns a database error detail", async () => {
   vi.spyOn(launch, "isLaunchPath").mockReturnValue(true);
   insert.mockResolvedValue({ error: null });
-  for (const type of Object.keys(analytics)) {
+  for (const type of EVENT_TYPES.filter(countableEvent)) {
     expect((await post({ type })).status).toBe(202);
     expect(insert).toHaveBeenLastCalledWith({ type });
   }
