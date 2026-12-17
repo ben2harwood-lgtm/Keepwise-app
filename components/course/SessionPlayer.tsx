@@ -49,6 +49,7 @@ function roles(route: Route | typeof SAMPLE, step: Step) {
   if (!("id" in route)) return step.kind === "end" ? "" : SAMPLE.how;
   if (step.kind === "read" || step.kind === "end") return "Read together or silently.";
   if (step.kind === "say") return "Young player, try your line aloud or in your head. Adult, give them time.";
+  if (route.decisionCue) return route.decisionCue;
   if (route.id === "together") return "Adult, read without hints. Child, choose first.";
   if (route.id === "alongside") return "Young player, choose first. Adult, listen before you share your idea.";
   return "Teen, lead this round. Adult, wait for their choice before asking why.";
@@ -433,6 +434,7 @@ export function SessionPlayer({
       stepSpeech(step, revealed, feedback, consequenceOrDraft),
       endReview?.title,
       step.kind === "contacts" && picked?.option.outcome === "next" && step.after?.join(" "),
+      (step.kind === "choice" || step.kind === "contacts") && picked?.option.outcome === "next" && step.followUp,
     ].filter(Boolean).join(" "));
   };
 
@@ -701,6 +703,7 @@ function StepBody({
                 ))}
               </ul>
             )}
+            {resolved && "followUp" in step && step.followUp && <p>{step.followUp}</p>}
           </div>
         )}
       </div>

@@ -61,8 +61,16 @@ function answerHtml(step: Step, showScenes: boolean): string {
     return `<li><strong>${esc(step.title)}</strong>${step.messages.map((m, i) => p(`${i + 1}. ${m.action}. ${m.why}`)).join("")}</li>`;
   }
   if (step.kind === "choice" || step.kind === "contacts" || step.kind === "phrase") {
+    if (step.kind === "choice" && step.printRepairs) {
+      const repairs = step.options.map(option => {
+        const action = option.outcome === "next" ? "Continue" : "Rewind and try again";
+        return p(`“${option.label}” ${action}. ${option.feedback}`);
+      });
+      return `<li><strong>${esc(step.title)}</strong>${repairs.join("")}</li>`;
+    }
     const options = choices(step);
     const after = step.kind === "contacts" ? (step.after ?? []).map(p).join("") : "";
+    const followUp = "followUp" in step && step.followUp ? p(step.followUp) : "";
     const clue = "hints" in step && step.hints?.[0] ? p(step.hints[0]) : "";
     const reason = "answerReason" in step && step.answerReason ? p(step.answerReason) : "";
     if (showScenes && options.some(o => o.consequence)) {
@@ -71,9 +79,9 @@ function answerHtml(step: Step, showScenes: boolean): string {
         const next = option.outcome === "next" ? reason + after + p("Continue") : p("Rewind and try again");
         return `<li class="${styles.scene}"><strong>${esc(option.label)}</strong>${scene}${p(option.feedback)}${next}</li>`;
       });
-      return `<li><strong>${esc(step.title)}</strong>${clue}<ul>${entries.join("")}</ul></li>`;
+      return `<li><strong>${esc(step.title)}</strong>${clue}<ul>${entries.join("")}</ul>${followUp}</li>`;
     }
-    return `<li><strong>${esc(step.title)}:</strong> ${clue}${esc(answer(options))}${reason}${after}</li>`;
+    return `<li><strong>${esc(step.title)}:</strong> ${clue}${esc(answer(options))}${reason}${after}${followUp}</li>`;
   }
   if (step.kind === "say") return `<li><strong>${esc(step.title)}</strong>${step.example.map(p).join("")}</li>`;
   return "";
@@ -115,7 +123,7 @@ function PaperSample() {
 
 function routeHtml(route: Route): string {
   const showScenes = consequencesEnabled() && route.steps.some(step => choices(step).some(o => o.consequence));
-  const foldKey = showScenes || route.steps.some(step => step.kind === "phrase" || step.kind === "order" || step.kind === "sort");
+  const foldKey = showScenes || route.separateKey || route.steps.some(step => step.kind === "phrase" || step.kind === "order" || step.kind === "sort");
   const title = esc(`Answers for the adult: ${route.name}`);
   const answers = `${courseHints ? p(hintInstructions) : ""}<ol>${route.steps.map(step => answerHtml(step, showScenes)).join("")}</ol>
 ${p("\u201cRewind\u201d is never a telling-off: say \u201cThat's what the message wanted. Let's rewind and try the check.\u201d")}`;
@@ -144,16 +152,21 @@ export function PaperSession({
   tells?: boolean;
   children?: React.ReactNode;
 }) {
+  const separateKeys = routes.some(route => route.separateKey);
   return (
         <div className="narrow">
           <header className={styles.head}>
             <p className={styles.kicker}>Session {number} of 10 · paper version</p>
             <h1 className={styles.title}>{title}, on paper</h1>
             <p className={styles.lede}>
-              Every case from all three routes. Open your route, cover the next step and let the youngest player decide first. Then check the answers at the end of the route. Printing includes all three routes{children ? " and the extras at the end" : ""}.
+              Every case from all three routes. Open your route, cover the next step and let the youngest player decide first.{" "}
+              {separateKeys
+                ? "Adult, keep the key separate. After each choice, read just that answer. Ask the question when you reach it."
+                : "Then check the answers at the end of the route."}{" "}
+              Printing includes all three routes{children ? " and the extras at the end" : ""}.
             </p>
             <div className={styles.noPrint}>
-              <PrintSession />
+              <PrintSession separateKeys={separateKeys} />
             </div>
           </header>
 

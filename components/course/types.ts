@@ -30,8 +30,8 @@ export type Step =
   | { kind: "order"; title: string; lead: string; items: string[]; answer: string[]; hint: string; feedback: string }
   | { kind: "sort"; title: string; lead: string; messages: SortMessage[] }
   | { kind: "read"; title: string; body: string[]; tells?: boolean; cards?: Message[] }
-  | (StepHelp & { kind: "choice"; title: string; lead?: string; message?: Message; cards?: Message[]; options: Option[] })
-  | (StepHelp & { kind: "contacts"; title: string; lead: string; contacts: Option[]; after?: string[]; standalone?: boolean })
+  | (StepHelp & { kind: "choice"; printRepairs?: boolean; followUp?: string; title: string; lead?: string; message?: Message; cards?: Message[]; options: Option[] })
+  | (StepHelp & { kind: "contacts"; followUp?: string; title: string; lead: string; contacts: Option[]; after?: string[]; standalone?: boolean })
   /** Say it out loud first, then reveal an example: the reveal never does the check for them. */
   | { kind: "say"; title: string; prompt: string; example: string[] }
   | { kind: "end"; title: string; body: string[]; links?: { label: string; href: string }[] };
@@ -41,6 +41,8 @@ export interface Route {
   name: string;
   ages: string;
   how: string;
+  decisionCue?: string;
+  separateKey?: boolean;
   steps: Step[];
 }
 
