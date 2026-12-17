@@ -1,3 +1,4 @@
+import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 3: A source can exist and still not back the claim. Script: docs/content/course/session-03-a-source-can-exist.md */
@@ -13,6 +14,7 @@ const REF_3 = {
 const OPENING: Step[] = [
   {
     kind: "choice",
+    ...help.source,
     title: "A notice for the swap table",
     lead: "Your grown-up is about to post this in the family group. What do you say?",
     message: { from: "Swap table chat", text: "Bring any toy to the swap. It says so on the stall list!" },
@@ -27,6 +29,7 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.record,
     title: "Where will you ask?",
     lead: "Your grown-up wants to hear the stall list. Pick a contact.",
     contacts: [
@@ -41,6 +44,7 @@ const OPENING: Step[] = [
 const WEEK_LATER: Step[] = [
   {
     kind: "choice",
+    ...help.source,
     title: "A week later",
     lead: "Your grown-up has a pen ready to write the headline for your club magazine. What do you suggest?",
     message: { from: "Garden group post", text: "Every seed in the club garden grew! See the gardeners’ notebook." },
@@ -53,6 +57,7 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.record,
     title: "Who will you ask about the seeds?",
     lead: "Where should your grown-up ask to hear the notebook entry?",
     contacts: [
@@ -77,6 +82,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "A post about snails",
         message: { from: "A post", text: "Scientists say a snail can sleep for 10 years! (link: Garden Animal Facts)" },
         options: [
@@ -90,6 +96,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "What the page says",
         cards: [{ from: "Garden Animal Facts (made up for practice)", text: "Some snails can rest for a long time, for months, when the weather is very dry." }],
         lead: "Does the page say 10 years?",
@@ -102,6 +109,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "Fresh case",
         message: { from: "School newsletter", text: "Sports day is on Friday (see the school calendar)." },
         cards: [{ from: "School calendar", text: "Sports day: this Friday." }],
@@ -129,6 +137,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.source,
         title: "The band list",
         lead: "You’re organising a band for the school showcase. A friend sends this. What do you tell the others?",
         message: { from: "Band chat", text: "We can all bring an extra guest. It says “guest places” on the performers’ sheet." },
@@ -143,6 +152,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "What does the sheet say?",
         lead: "Where do you ask for the full line about guests?",
         contacts: [
@@ -162,6 +172,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "Source A and \"a whole grade\"",
         cards: [SRC_A],
         options: [
@@ -175,6 +186,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "Source B and \"phones cause bad grades\"",
         cards: [SRC_B],
         options: [
@@ -194,6 +206,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "Fresh case",
         message: { from: "Video caption", text: "Study proves dogs understand 1,000 words (link)" },
         cards: [{ from: "Linked summary", text: "One trained dog learned the names of over 1,000 toys." }],
@@ -208,6 +221,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "A week later",
         lead: "You want to enter your comic in a local exhibition. What do you do with this advice?",
         message: { from: "Drawing club post", text: "They take black and white comics too. Look at the entry form under “Colour”." },
@@ -222,6 +236,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "Which entries count?",
         lead: "Choose who to ask for the exact wording.",
         contacts: [
@@ -247,6 +262,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.source,
         title: "The tools allowance",
         lead: "You’re about to spend £90 on tools for your apprenticeship. What do you do?",
         message: { from: "Trainee forum", text: "Buy the kit yourself and claim it back. The starter handbook has a whole page on equipment costs." },
@@ -261,6 +277,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "Whose terms apply?",
         lead: "Who can read you the rule for your intake?",
         contacts: [
@@ -281,6 +298,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "\"Uniform improves exam results\" [1]",
         cards: [REF_1],
         options: [
@@ -292,6 +310,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "\"A 2019 survey found most parents support uniform\" [2]",
         cards: [REF_2],
         options: [
@@ -305,6 +324,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "\"Uniform reduces bullying, according to Ofsted\" [3]",
         cards: [REF_3],
         options: [
@@ -322,6 +342,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "A week later",
         lead: "You’re deciding whether to sell your handmade badges at a night market. Should you budget for a table?",
         message: { from: "Stallholders’ chat", text: "Your pitch fee covers a folding table. Check the equipment section of the booking terms." },
@@ -336,6 +357,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "What comes with the pitch?",
         lead: "Where can you get the exact terms for your booking?",
         contacts: [

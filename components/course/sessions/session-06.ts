@@ -1,3 +1,4 @@
+import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 6: Real, changed or can't tell yet. Script: docs/content/course/session-06-real-changed-or-cant-tell-yet.md */
@@ -8,6 +9,7 @@ const TRAY = "Leave it in the tray";
 const OPENING: Step[] = [
   {
     kind: "choice",
+    ...help.image,
     title: "An entry for the photo wall",
     lead: "Your grown-up wants to put this picture in the club’s wildlife photo show. What do you say?",
     message: { from: "A picture sent round the club", text: "Three white foxes in a row by the pond! Photo by Noor." },
@@ -22,6 +24,7 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.record,
     title: "Who could tell you about the picture?",
     lead: "Who should your grown-up ask how it was made?",
     contacts: [
@@ -36,6 +39,7 @@ const OPENING: Step[] = [
 const WEEK_LATER: Step[] = [
   {
     kind: "choice",
+    ...help.image,
     title: "A week later",
     lead: "Your grown-up is about to show a clip at the ice rink awards. What do you say?",
     message: { from: "Skating fan page", text: "Watch the whole team spin in a perfect star at yesterday’s show!" },
@@ -50,6 +54,7 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.record,
     title: "Where will you ask about the spin?",
     lead: "Choose who your grown-up calls about the routine.",
     contacts: [
@@ -78,6 +83,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.image,
         title: "1. A whale the size of a ferry",
         cards: [{ from: "Clue card", text: "Shared first by an account called \"AmazingSeaPics\", then copied to three other sites." }],
         options: [
@@ -91,6 +97,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.image,
         title: "2. A sunset on three sites",
         cards: [{ from: "Clue card", text: "It appears on three sites, but no one knows who took it." }],
         options: [
@@ -102,6 +109,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.image,
         title: "3. A mountain so perfect it looks made",
         cards: [{ from: "Clue card", text: "Credited to a named photographer on a national park's own site." }],
         options: [
@@ -113,6 +121,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.image,
         title: "4. A robin",
         cards: [{ from: "Clue card", text: "Taken by the class teacher, in the school's own newsletter." }],
         options: [
@@ -124,6 +133,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.image,
         title: "5. A dragon the class made",
         cards: [{ from: "Clue card", text: "Made by the class with an AI tool, and labelled by the teacher." }],
         options: [
@@ -150,6 +160,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.image,
         title: "The school mural",
         lead: "You run the art club feed. A picture shows a huge octopus painted across the school roof. How do you caption it?",
         message: { from: "Art club inbox", text: "Our new rooftop mural is finished! Picture by Zali." },
@@ -164,6 +175,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "How was the picture made?",
         lead: "Who do you ask about the roof?",
         contacts: [
@@ -183,6 +195,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "1. A famous footballer \"announces\" a transfer",
         cards: [{ from: "Trail", text: "From an account with an odd name. No sports news outlet has it." }],
         options: [
@@ -196,6 +209,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "2. \"SCHOOL CLOSED TOMORROW\" with the school crest",
         cards: [{ from: "Trail", text: "Forwarded twice. Nothing on the school's website." }],
         options: [
@@ -207,6 +221,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.image,
         title: "3. A giant shark beside a ferry",
         cards: [{ from: "Trail", text: "Reposted thousands of times. No first source." }],
         options: [
@@ -218,6 +233,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.image,
         title: "4. A clip that looks strange",
         cards: [
           { from: "Trail", text: "Odd lighting, jerky. First posted by a named news outlet's own account, which says its reporter filmed it at the scene today." },
@@ -238,6 +254,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.image,
         title: "Fresh case",
         message: { from: "A friend of a friend", text: "A \"photo\" of a celebrity at your local supermarket." },
         options: [
@@ -249,6 +266,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.image,
         title: "A week later",
         lead: "You’re picking clips for the end-of-term reel. A ball seems to bounce backwards into a hoop. What do you do?",
         message: { from: "Trick shot group", text: "One take, no edits. Filmed by Pip at break." },
@@ -263,6 +281,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "Can you see the full take?",
         lead: "Who could show you the recording from before the throw?",
         contacts: [
@@ -288,6 +307,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.image,
         title: "The jacket listing",
         lead: "You’re selling your old jacket. A friend sends back a brighter version of your listing photo. The frayed cuff looks new. What do you post?",
         message: { from: "Photo from Bryn", text: "I just sorted the lighting. This one should get you the full asking price." },
@@ -302,6 +322,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "What changed in the edit?",
         lead: "Who can walk you through the edits?",
         contacts: [
@@ -313,6 +334,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "A politician \"admits\" a scandal",
         message: { from: "Account made this week", text: "A transcript of a politician admitting a scandal, with a news outlet's logo pasted on." },
         cards: [{ from: "Trail", text: "The outlet's own site and account don't have it." }],
@@ -327,6 +349,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.image,
         title: "A shaky flood video",
         message: { from: "A post", text: "A shaky phone video of a flood in a (made-up) town, with odd colours." },
         cards: [
@@ -342,6 +365,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "Free train travel this weekend",
         message: { from: "A post", text: "An \"official\" image announcing free train travel this weekend." },
         cards: [{ from: "Trail", text: "Nothing on the train company's site." }],
@@ -360,6 +384,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.image,
         title: "A week later",
         lead: "You’re choosing a clip to audition for a paid dance role. The jump seems to hang in the air. The panel wants normal speed. What do you submit?",
         message: { from: "Rehearsal file from Esme", text: "Here’s your solo from Tuesday, straight from the camera." },
@@ -374,6 +399,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "How long was the take?",
         lead: "Who has the camera file to compare?",
         contacts: [

@@ -1,3 +1,4 @@
+import { help } from "./hints";
 import { hmm, ok, type Route } from "./types";
 
 export const PRACTICE = "Fictional practice. No call or message is sent.";
@@ -9,6 +10,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
   steps: [
     {
       kind: "choice",
+      ...help.voucher,
       title: "What would you do first?",
       message: {
         from: "Pat from your team (new number)",
@@ -26,6 +28,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
     },
     {
       kind: "contacts",
+      ...help.contact,
       title: "Which number would you try?",
       lead: "Point to one entry in the pretend phone.",
       contacts: [
@@ -39,6 +42,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
     },
     {
       kind: "choice",
+      ...help.ordinary,
       title: "What about this one?",
       message: { from: "Pat in the usual team chat", text: "For next season, would you like stripes or plain shirts?" },
       options: [
