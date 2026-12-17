@@ -2,15 +2,14 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
-import { isLaunchPath } from "../lib/launch";
-import { track } from "../lib/events";
+import { measurementEnabled, track } from "../lib/events";
 
 /** Analytics stays inert while the event route is outside the launch list. */
 export function Analytics() {
   const domain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
   useEffect(() => {
-    if (!isLaunchPath("/api/events")) return;
+    if (!measurementEnabled()) return;
     let sessionId: string | undefined;
     try {
       sessionId = sessionStorage.getItem("bsid") ?? undefined;
@@ -28,7 +27,7 @@ export function Analytics() {
     }
   }, []);
 
-  if (!isLaunchPath("/api/events") || !domain) return null;
+  if (!measurementEnabled() || !domain) return null;
 
   return (
     <Script
