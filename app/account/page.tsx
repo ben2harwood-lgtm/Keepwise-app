@@ -23,7 +23,7 @@ import { householdBrowsers } from "../../lib/sync/leave";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
 
-const PLUS_REFUND = "A full refund ends Plus. Family returns only if its own refund window is still open, and only until the original paid period ends. It will not renew.";
+const PLUS_REFUND = "A full refund of what you paid to upgrade ends Plus. Family returns only if, when the refund goes through, your original Family payment is still within its refund window, hasn’t been refunded and still covers you. Family then runs to its original end date without renewing. Otherwise your membership ends.";
 type EndProgress = Awaited<ReturnType<typeof endNowProgress>>;
 function Upgrade({ sub, now }: { sub: MemberSubscription; now: Date }) {
   const quote = upgradeQuote(sub, now);
@@ -32,7 +32,7 @@ function Upgrade({ sub, now }: { sub: MemberSubscription; now: Date }) {
   const price = gbpPence(plans["plus-year"].pence);
   return <form data-kw-buy action="/api/account/membership" method="post">
     <h3>Upgrade to KeepWise Family Plus</h3>
-    <p>Your new year starts today. We deduct the unused days on your Family payment.</p>
+    <p>Your Plus year starts on the date shown on your paid upgrade invoice. We deduct the value of the unused days on your current Family payment, counting from the day of this quote.</p>
     <p>{price} less {gbpPence(quote.credit)} credit. Pay {gbpPence(quote.due)} today. It renews automatically on {ukDay(followingRenewal(now, false))} at {price} a year unless you cancel from your account. {YEARLY_REMINDERS}</p>
     <p>{PLUS_REFUND}</p>
     <input type="hidden" name="action" value="upgrade" />
@@ -83,7 +83,7 @@ function Membership({ sub, state, progress, canUpgrade }: { sub: MemberSubscript
         {!payment.refunded && (!refund.right || !payment.cancelInfoAt) && <p>{refundMessage(payment)}</p>}
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
-          <p>{payment.cancelInfoAt && <>Our refund promise lets you cancel and have this payment back in full until {refundDeadline(refund.until)}, the end of your 14 days to cancel. </>}{payment.invoice === sub.upgradeInvoice ? PLUS_REFUND : "A refund ends your membership straight away."}</p>
+          <p>{payment.cancelInfoAt && <>You can cancel and get this payment back in full until {refundDeadline(refund.until)}. </>}{payment.invoice === sub.upgradeInvoice ? PLUS_REFUND : "A refund ends your membership straight away."}</p>
           <button className="button button-secondary" type="submit">Refund this payment</button>
         </form>}
         {unfinished && <form action="/api/account/membership" method="post">

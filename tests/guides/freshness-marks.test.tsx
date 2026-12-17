@@ -25,9 +25,9 @@ const guideHtml = (changes: Partial<Guide> = {}) =>
 const appHtml = () => renderToStaticMarkup(<PlatformEntryPage entry={entry} showFreshness />);
 
 function rechecking(html: string) {
-  expect(html).toContain("Being rechecked");
+  expect(html).toContain("No current source check shown ·");
   expect(html).toContain('href="/trust#q-wrong"');
-  expect(html).not.toMatch(/Checked against|Source consulted|<time/);
+  expect(html).not.toMatch(/We consulted|Source consulted|<time/);
 }
 
 describe("public source checks", () => {
@@ -50,7 +50,7 @@ describe("public source checks", () => {
     const app = await AppRoute({ params: Promise.resolve({ slug: entry.slug }) });
     for (const html of [renderToStaticMarkup(page), renderToStaticMarkup(app)]) {
       expect(html).toContain("Source consulted");
-      expect(html).not.toContain("Suggest a correction");
+      expect(html).not.toContain("How we handle corrections");
     }
   });
 
@@ -67,10 +67,10 @@ describe("public source checks", () => {
 
   it("names and links the consulted source on both pages, never the edit or fetch date", () => {
     for (const html of [guideHtml(), appHtml()]) {
-      expect(html).toContain(`Checked against <a href="${source.url}" rel="noopener noreferrer">${source.title}</a> on <time dateTime="2026-12-12">12 December 2026</time>`);
-      expect(html).toContain('href="/trust#q-wrong">Suggest a correction</a>');
+      expect(html).toContain(`We consulted <a href="${source.url}" rel="noopener noreferrer">${source.title}</a> on <time dateTime="2026-12-12">12 December 2026</time>`);
+      expect(html).toContain('href="/trust#q-wrong">How we handle corrections</a>');
       expect(html.match(/<time/g)).toHaveLength(1);
-      expect(html).not.toMatch(/Source consulted|Being rechecked/);
+      expect(html).not.toMatch(/Source consulted|No current source check shown ·/);
     }
   });
 

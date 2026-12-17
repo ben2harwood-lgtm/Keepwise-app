@@ -9,9 +9,9 @@ import { getLastWatchRun, getRechecks } from "../../lib/trust/rechecks";
 import { checkedLabel } from "./GuideLabels";
 
 const wording = {
-  "CLM-181": "Checked against [source] on [date]",
-  "CLM-182": "Being rechecked ·",
-  "CLM-183": "Suggest a correction",
+  "CLM-300": "We consulted [source] on [date]",
+  "CLM-301": "No current source check shown ·",
+  "CLM-302": "How we handle corrections",
 };
 
 export async function showFreshnessMarks() {
@@ -74,11 +74,11 @@ export function FreshnessMark({ guide, page }: { guide?: Guide; page: string }) 
   return (
     <>
       {guide && source?.consultedOn && checksCurrent(guide, page, dated) ? (
-        <>Checked against {link} on <time dateTime={source.consultedOn}>{checkedLabel(source.consultedOn)}</time> · </>
+        <>We consulted {link} on <time dateTime={source.consultedOn}>{checkedLabel(source.consultedOn)}</time> · </>
       ) : (
-        <>{wording["CLM-182"]} {link && <>{link} · </>}</>
+        <>{wording["CLM-301"]} {link && <>{link} · </>}</>
       )}
-      <a href="/trust#q-wrong">{wording["CLM-183"]}</a>
+      <a href="/trust#q-wrong">{wording["CLM-302"]}</a>
     </>
   );
 }

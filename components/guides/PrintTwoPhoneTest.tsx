@@ -10,7 +10,7 @@ export function PrintTwoPhoneTest() {
       window.addEventListener("afterprint", () => delete currentTarget.dataset.printTest, { once: true });
       window.print();
     }}>
-      Print this test on one page
+      Print this test
     </button>
   );
 }

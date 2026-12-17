@@ -293,10 +293,6 @@ it.each(["r0", "r1"])("%s proves the December claims on signed-out pages", async
   const routes = publicRoutes(Object.fromEntries(generated)).filter(path => release === "r1" || isFreeSitePath(path));
   expect(routes).toEqual(expect.arrayContaining([...sitemapPaths(), "/plan", ...(release === "r1" ? ["/gift", "/checkout/system"] : [])]));
 
-  // CLM-037 contains JSX expressions. Its unchanged lead-in is present even after
-  // rendering substitutes the retention period and provider details.
-  const scan = claims.map(c => c.id === "CLM-037" && c.status !== "approved"
-    ? { ...c, wording: c.wording.split("{")[0] } : c);
   const copy = new Map<string, string>();
   await vi.mocked(getAdultSession).withImplementation(async () => ({ status: "absent", user: null }), async () => {
     for (const route of routes) {
@@ -313,7 +309,7 @@ it.each(["r0", "r1"])("%s proves the December claims on signed-out pages", async
         const target = new URL(el.getAttribute("href") ?? el.getAttribute("action"), origin + route);
         if (target.origin === origin) expect(target.pathname, route).not.toMatch(schoolRoute);
       }
-      expect(checkRenderedClaims(route, text, scan), route).toEqual([]);
+      expect(checkRenderedClaims(route, text, claims), route).toEqual([]);
       copy.set(route, page.structuredText.replace(/\s+/g, " ").trim());
       // CLM-009: check the actual outgoing links, including links from MDX.
       if (route.startsWith("/guides/")) {

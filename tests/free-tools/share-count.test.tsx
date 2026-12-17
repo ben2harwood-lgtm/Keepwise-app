@@ -30,8 +30,8 @@ it.each([
   ["Copy text", "/code-word", "share_code_word", "copy"],
   ["WhatsApp", "/code-word", "share_code_word", "link"],
   ["SMS", "/code-word", "share_code_word", "link"],
-  ["Send this to someone", "/sample", "share_sample", "share"],
-  ["Send this to someone", "/sample", "share_sample", "fallback"],
+  ["Share this page link", "/sample", "share_sample", "share"],
+  ["Share this page link", "/sample", "share_sample", "fallback"],
 ] as const)("counts one tap on %s at %s as %s (%s)", async (label, path, type, mode) => {
   const listed = launch.isLaunchPath;
   vi.spyOn(launch, "isLaunchPath").mockImplementation(p => p === "/api/events" || listed(p));

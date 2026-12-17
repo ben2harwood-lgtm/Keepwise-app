@@ -22,7 +22,7 @@ export default function CodeWordJoinPage() {
       <main className={`${styles.page} kw-backdrop`}>
         <div className={`narrow ${styles.stack}`}>
           <div className={`${styles.hero} ${styles.screenOnly}`}>
-            <p className={styles.kicker}>2-minute version · No account needed</p>
+            <p className={styles.kicker}>Short version · No account needed</p>
             <h1 className={styles.title}>Your family callback card</h1>
             <p className={styles.lede}>A familiar voice can be copied and a code word can be overheard. Agree how you’ll check before anyone asks for money.</p>
           </div>
@@ -41,7 +41,7 @@ export default function CodeWordJoinPage() {
           <section className={styles.screenOnly}>
             <h2 className={styles.panelTitle}>Make your own word with your family</h2>
             <div className={styles.panelBody}>
-              <p>Pick two unrelated words together, face to face. Keep them out of messages. If a call worries you, ask for the word without saying it yourself.</p>
+              <p>Pick two unrelated words together, face to face. Keep them out of messages. Don’t tell a caller the words. If a call worries you, hang up and call back on a number you already trust, even if they know the words.</p>
               <a href="/code-word">Make your own wallet and fridge cards</a>
             </div>
           </section>

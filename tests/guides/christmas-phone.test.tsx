@@ -17,7 +17,7 @@ vi.mock("next/server", async original => ({
 const slug = "christmas-phone";
 const path = "/guides/" + slug;
 const props = { params: Promise.resolve({ slug }) };
-const title = "A first phone on 25 December: the 20-minute set-up";
+const title = "A first phone on 25 December? Three checks to do together after set-up";
 const seasonal = claims.filter(c => c.surfaces.includes(path));
 
 beforeEach(() => {
@@ -41,7 +41,7 @@ it("keeps the draft out of the build and search, even if someone sets the flag b
   await expect(GuideRoute(props)).rejects.toThrow(/404/);
   expect(sitemapPaths()).not.toContain(path);
   expect(robots().rules).toEqual({ userAgent: "*", disallow: "/" });
-  expect(seasonal.map(c => c.wording)).toEqual(expect.arrayContaining([title, "Send this plan to your partner"]));
+  expect(seasonal.map(c => c.wording)).toEqual(expect.arrayContaining([title, "Share or copy the checklist link"]));
   for (const claim of seasonal) expect(claim.status).toBe("pending-ben");
 });
 
@@ -91,7 +91,7 @@ it("prints the same generic checklist for both phones with a dated maker link pe
     }
     expect(minutes).toBe(20);
   }
-  expect(main.querySelector(".no-print").text).toContain("Send this plan to your partner");
+  expect(main.querySelector(".no-print").text).toContain("Share or copy the checklist link");
   expect(main.querySelector(".no-print").text).toContain("Print this page");
 });
 

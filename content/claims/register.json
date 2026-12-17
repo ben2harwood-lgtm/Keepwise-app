@@ -383,7 +383,7 @@
     },
     {
       "id": "CLM-022",
-      "wording": "We use your email address and message to answer your question. Our legal basis is our legitimate interest in helping people who contact us. The people answering your question and our email provider handle the correspondence. We keep it until your question and any follow-up or complaint are resolved, then delete it. Please leave out children’s personal details.",
+      "wording": "We use your email address and message to answer your question and deal with any follow-up or complaint. Please leave out children’s personal details.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -417,7 +417,7 @@
     },
     {
       "id": "CLM-024",
-      "wording": "We email sign-in codes, membership confirmations, renewal reminders and important changes to your account, our terms or this notice.",
+      "wording": "We use your email address for sign-in codes, subscription confirmations, renewal reminders and notices about your cancellation rights.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -430,22 +430,6 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "Email purposes, scheduling or availability change."
-    },
-    {
-      "id": "CLM-025",
-      "wording": "Request logs and log exports are off.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "lib/privacy-verification.ts requires live dashboard evidence and retention terms. tests/launch-legal.test.tsx checks suppression while incomplete.",
-      "scope": "Cloudflare hosting only after provider checks are complete.",
-      "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Logging or export settings change, or the recorded evidence no longer applies."
     },
     {
       "id": "CLM-026",
@@ -485,7 +469,7 @@
     },
     {
       "id": "CLM-028",
-      "wording": "Only the paying adult gets library access through this membership. Other adults need their own access to use the library separately.",
+      "wording": "While household sharing is off or paused, only the adult who holds the membership can use it to sign in to the library. For a gift, that’s the adult who redeems the code. Other adults need their own access.",
       "sources": [
         "app/terms/page.tsx"
       ],
@@ -640,24 +624,8 @@
       "approvedOn": "2026-12-13"
     },
     {
-      "id": "CLM-037",
-      "wording": "The provider keeps request details for up to {days} {days === 1 ? \"day\" : \"days\"}. Processing outside the UK and safeguards: {PRIVACY_VERIFICATION.transfers.cloudflare}.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "lib/privacy-verification.ts requires the maximum period and public transfer disclosure. Ben must record the actual terms before publication.",
-      "scope": "Verified Cloudflare hosting only.",
-      "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Hosting, transfers or retention change."
-    },
-    {
       "id": "CLM-038",
-      "wording": "We record whether and when you opt in to check-in reminders or the weekly scam radar. We rely on your consent for these optional emails. You can withdraw it in email settings or unsubscribe at any time.",
+      "wording": "We record your current choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. Weekly scam radar sign-up is closed. To stop either email, use its unsubscribe link or your email settings.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -673,7 +641,7 @@
     },
     {
       "id": "CLM-039",
-      "wording": "Our email provider tells us the message reference and when an email was sent, delivered or bounced. We use these records to retry failed notices and work out your legal cancellation deadline and the last day of our refund promise. We keep your email choices and delivery records until your account is deleted.",
+      "wording": "For membership notices, we record the message reference and any reports of sending, delivery or failure. We use these to retry failed notices and calculate cancellation and refund deadlines. Deleting your account removes your email choices and linked delivery history. The date we gave you cancellation information can stay on the payment record.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -725,7 +693,7 @@
     },
     {
       "id": "CLM-042",
-      "wording": "We provide your membership under our contract and keep payment and delivery records to meet our tax and consumer law obligations.",
+      "wording": "We use your account details to provide your membership under our contract with you. We keep payment records to track charges and refunds. We use email records to check reported delivery and work out cancellation deadlines.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -1962,7 +1930,7 @@
     },
     {
       "id": "CLM-087",
-      "wording": "You cannot download or use the gift code until your 14-day refund window closes and any longer cancellation period ends. Save your confirmation on the gift page after payment. A late confirmation can delay release. You can cancel for a full refund on the gift page while the gift is locked. The recipient gets 365 days from first use. The gift never renews automatically.",
+      "wording": "After payment, save your confirmation on the gift page. A late save can delay release. You can’t download or use the code until the 14-day refund window and any longer cancellation period have ended. While it’s locked, you can cancel on the gift page for a full refund. The 365 days start when the recipient redeems the code, even if they already have access. The gift doesn’t renew. Any existing subscription continues separately.",
       "sources": ["lib/billing/gift.ts"],
       "surfaces": ["/gift", "/terms", "Stripe Checkout", "Gift confirmation"],
       "kind": "access",
@@ -1974,12 +1942,12 @@
     },
     {
       "id": "CLM-088",
-      "wording": "The gift stays locked and refundable until you save your confirmation. Our refund window lasts at least until the end of the 14th day after payment, UK time, extended to the next working day for weekends and UK bank holidays. Your confirmation gives both deadlines and the release date. Cancellation or a refund invalidates the code. A later refund does not end a gift membership that has already started. Your legal rights are unaffected.",
+      "wording": "While your account stays open, an unused gift stays locked and refundable until you save the confirmation and both deadlines pass. You have at least until the end of the 14th day after payment, UK time, extended to the next working day if that falls on a weekend or UK bank holiday. Your confirmation shows both deadlines and the release date. If you delete your account, you lose access to the download and refund buttons for this gift. Cancellation or a refund voids an unused code. A later refund leaves an already redeemed gift running. Your legal rights are unaffected.",
       "sources": ["lib/billing/gift.ts"],
       "surfaces": ["/gift", "/terms", "Gift confirmation"],
       "kind": "access",
       "evidence": "G8. lib/billing/subscription.ts calculates both UK deadlines. See tests/gift.test.tsx and tests-db/local-stack.test.ts for late confirmation and refunds.",
-      "scope": "Standalone gifts only. A refund voids the code. The PR 87 regression test preserves already-redeemed access.",
+      "scope": "Standalone gifts only. A refund voids an unused code. The PR 87 regression test preserves already-redeemed access.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The UK cancellation deadline or the effect of a refund on redeemed gifts changes."
@@ -1998,7 +1966,7 @@
     },
     {
       "id": "CLM-130",
-      "wording": "Our refund promise lets you cancel and have this payment back in full until",
+      "wording": "You can cancel and get this payment back in full until {refundDeadline(refund.until)}.",
       "sources": [
         "app/account/page.tsx"
       ],
@@ -2066,7 +2034,7 @@
     },
     {
       "id": "CLM-076",
-      "wording": "Your new year starts today. We deduct the unused days on your Family payment.",
+      "wording": "Your Plus year starts on the date shown on your paid upgrade invoice. We deduct the value of the unused days on your current Family payment, counting from the day of this quote.",
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
       "kind": "access",
@@ -2078,7 +2046,7 @@
     },
     {
       "id": "CLM-077",
-      "wording": "A full refund ends Plus. Family returns only if its own refund window is still open, and only until the original paid period ends. It will not renew.",
+      "wording": "A full refund of what you paid to upgrade ends Plus. Family returns only if, when the refund goes through, your original Family payment is still within its refund window, hasn’t been refunded and still covers you. Family then runs to its original end date without renewing. Otherwise your membership ends.",
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
       "kind": "access",
@@ -2256,7 +2224,7 @@
     },
     {
       "id": "CLM-181",
-      "wording": "A first phone on 25 December: the 20-minute set-up",
+      "wording": "A first phone on 25 December? Three checks to do together after set-up",
       "sources": [
         "app/guides/christmasCopy.ts"
       ],
@@ -2340,7 +2308,7 @@
     },
     {
       "id": "CLM-184",
-      "wording": "Send this plan to your partner",
+      "wording": "Share or copy the checklist link",
       "sources": [
         "app/guides/christmasCopy.ts"
       ],
@@ -2411,7 +2379,7 @@
     },
     {
       "id": "CLM-174",
-      "wording": "Clearing removes the First Phone answers and completion ticks for all First Phone plans in this browser.",
+      "wording": "This clears saved First Phone answers and completion ticks for every plan in this browser profile, plus temporary answers in this tab. Close other open KeepWise tabs too, as they may still show answers. Downloads and copies on other devices stay where they are.",
       "sources": ["app/account/BrowserPrivacy.tsx"],
       "surfaces": ["/account"],
       "kind": "privacy",
@@ -3462,7 +3430,7 @@
     },
     {
       "id": "CLM-210",
-      "wording": "Card details stay on this page",
+      "wording": "KeepWise uses what you type only to make your printable callback cards.",
       "sources": [
         "app/code-word/page.tsx"
       ],
@@ -3471,7 +3439,7 @@
       ],
       "kind": "privacy",
       "evidence": "The builder holds card fields in component state and passes none to ShareToFamily. See tests/free-tools/code-word-share.test.tsx.",
-      "scope": "Card fields before printing. The invitation is separate.",
+      "scope": "Card fields used to make printable cards. The invitation is separate.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
       "withdrawWhen": "Card fields are saved or shared."
@@ -3526,7 +3494,7 @@
     },
     {
       "id": "CLM-214",
-      "wording": "Sharing is unavailable. Try a link or copy the message.",
+      "wording": "That share didn’t work. Try WhatsApp or SMS, or copy the message.",
       "sources": [
         "components/free-tools/ShareToFamily.tsx"
       ],
@@ -3574,7 +3542,7 @@
     },
     {
       "id": "CLM-217",
-      "wording": "2-minute version · No account needed",
+      "wording": "Short version · No account needed",
       "sources": [
         "app/code-word/join/page.tsx"
       ],
@@ -3582,11 +3550,11 @@
         "/code-word/join"
       ],
       "kind": "access",
-      "evidence": "F1 design target awaiting a timed walk. tests/free-tools/code-word-share.test.tsx checks the signed-out route and server-rendered steps.",
+      "evidence": "tests/free-tools/code-word-share.test.tsx checks the signed-out route and server-rendered steps.",
       "scope": "Your family callback card. Reading the short version excludes printing and the family conversation.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
-      "withdrawWhen": "The steps or access rules change or timing checks do not support the estimate."
+      "withdrawWhen": "The steps or access rules change."
     },
     {
       "id": "CLM-218",
@@ -3638,7 +3606,7 @@
     },
     {
       "id": "CLM-234",
-      "wording": "Pick two unrelated words together, face to face. Keep them out of messages. If a call worries you, ask for the word without saying it yourself.",
+      "wording": "Pick two unrelated words together, face to face. Keep them out of messages. Don’t tell a caller the words. If a call worries you, hang up and call back on a number you already trust, even if they know the words.",
       "sources": [
         "app/code-word/join/page.tsx"
       ],
@@ -3654,7 +3622,7 @@
     },
     {
       "id": "CLM-200",
-      "wording": "Royal Mail text asking for a parcel fee",
+      "wording": "A text claiming to be from Royal Mail asks for a parcel fee",
       "sources": [
         "content/guides/scam-texts.ts"
       ],
@@ -3694,7 +3662,7 @@
     },
     {
       "id": "CLM-265",
-      "wording": "Print this test on one page",
+      "wording": "Print this test",
       "sources": ["components/guides/PrintTwoPhoneTest.tsx"],
       "surfaces": ["/guides/first-iphone", "/guides/first-android"],
       "kind": "sources",
@@ -3706,7 +3674,7 @@
     },
     {
       "id": "CLM-266",
-      "wording": "On your iPhone, open Settings → Family and choose your child’s name. Go to Apps & Websites → Restrictions → Ask to Buy. If Ask to Buy appears under your child’s name, open it there. Turn on Require Purchase Approval for downloads and purchases.",
+      "wording": "On your iPhone, open Settings → Family and choose your child’s name. Look for Ask to Buy there or under Apps & Websites → Restrictions. Turn on Require Purchase Approval. Updates and apps your child downloads again from their own purchases may skip approval.",
       "sources": ["components/guides/TwoPhoneTest.tsx"],
       "surfaces": ["/guides/first-iphone"],
       "kind": "sources",
@@ -3718,7 +3686,7 @@
     },
     {
       "id": "CLM-267",
-      "wording": "On your child’s iPhone, ask them to request a free app from the App Store that they’ve never downloaded before.",
+      "wording": "Together, choose a free App Store app you’re happy for your child to use and they’ve never downloaded before. On their iPhone, ask them to request it.",
       "sources": ["components/guides/TwoPhoneTest.tsx"],
       "surfaces": ["/guides/first-iphone"],
       "kind": "sources",
@@ -3802,7 +3770,7 @@
     },
     {
       "id": "CLM-192",
-      "wording": "On your child’s Android phone, ask them to choose a free app on Google Play that they’ve never installed or had approved. Ask them to send the request by message.",
+      "wording": "On your child’s Android phone, choose a free Google Play app together that you’re happy for them to use. Pick one outside Family Library that they’ve never installed or had approved. If prompted, ask them to choose the option to send you a request by message.",
       "sources": ["components/guides/TwoPhoneTest.tsx"],
       "surfaces": ["/guides/first-android"],
       "kind": "sources",
@@ -3862,7 +3830,7 @@
     },
     {
       "id": "CLM-197",
-      "wording": "Before iOS 27 · Being rechecked. We haven’t confirmed the menu path on older versions. Follow Apple’s Ask to Buy instructions if your screen differs.",
+      "wording": "Before iOS 27 · We haven’t confirmed the menu path on older versions. If your screen differs, follow Apple’s Ask to Buy instructions.",
       "sources": ["components/guides/TwoPhoneTest.tsx"],
       "surfaces": ["/guides/first-iphone"],
       "kind": "sources",
@@ -3874,7 +3842,7 @@
     },
     {
       "id": "CLM-201",
-      "wording": "Leave the payment link alone. Check the parcel using the tracking number from the shop where you placed the order.\n\nIf you entered card details or paid a fee, call your bank now using the number on your card. Tell them which card you used and whether you approved a payment.\n\nIt’s easy to picture the parcel when you’re expecting a delivery. Start with the order you remember placing. Open the shop’s app or find the original receipt and see which company is delivering it. If it’s Royal Mail, type its web address yourself and enter the tracking number there.\n\nStill unsure about a charge? Ask the shop about that particular order. Don’t install an app from the text, even if it says you need one to choose another delivery time.\n\n## Fictional example\n\n“Royal Mail delivery on hold. Pay the outstanding postage here to book another delivery.”\n\n## What to do now\n\n1. Close the message without following the link or downloading anything.\n2. Find the tracking number in your original order and check it on the courier’s own site.\n3. If the details disagree, contact the shop through your order history.",
+      "wording": "Leave the payment link alone. Check the parcel using the tracking number from the shop where you placed the order.<br><br>If you entered card details or paid a fee, call your bank now using the number on your card. Tell them which card you used and whether you approved a payment.<br><br>It’s easy to picture the parcel when you’re expecting a delivery. Start with the order you remember placing. Open the shop’s app or find the original receipt and see which company is delivering it. If it’s Royal Mail, type its web address yourself and enter the tracking number there.<br><br>Still unsure about a charge? Ask the shop about that particular order. Don’t install an app from the text, even if it says you need one to choose another delivery time.<br><br>**Fictional example**<br><br>“Your delivery is on hold. Pay the outstanding postage here to book another delivery.”<br><br>**What to do now**<br><br>1. Close the message without following the link or downloading anything.<br>2. Find the tracking number in your original order and check it on the courier’s own site.<br>3. If the details disagree, contact the shop through your order history.",
       "sources": [
         "content/guides/scam-texts.ts"
       ],
@@ -3890,7 +3858,7 @@
     },
     {
       "id": "CLM-300",
-      "wording": "Checked against [source] on [date]",
+      "wording": "We consulted [source] on [date]",
       "sources": [
         "components/guides/FreshnessMark.tsx"
       ],
@@ -3907,7 +3875,7 @@
     },
     {
       "id": "CLM-301",
-      "wording": "Being rechecked ·",
+      "wording": "No current source check shown ·",
       "sources": [
         "components/guides/FreshnessMark.tsx"
       ],
@@ -3924,7 +3892,7 @@
     },
     {
       "id": "CLM-302",
-      "wording": "Suggest a correction",
+      "wording": "How we handle corrections",
       "sources": [
         "components/guides/FreshnessMark.tsx"
       ],
@@ -3957,7 +3925,7 @@
     },
     {
       "id": "CLM-203",
-      "wording": "Don’t use the refund link or reply with bank details. Type GOV.UK into your browser and look up how to contact HMRC yourself.\n\nIf you shared your card details or approved a payment, call the bank now on the number on your card. If you typed a password into the linked page, change it through the account’s own website. Change it anywhere else you used it too.\n\nA refund can sound quite plausible after a change of job or a tax return. You can check the tax question separately. Put the message aside and start with your own records. When you contact HMRC, ask whether there’s a repayment due and what you need to do next. Leave the sender’s phone number and any reference in the text out of that first check.\n\n## Fictional example\n\n“HMRC repayment available. Confirm the card you would like us to credit using this link.”\n\n## What to do now\n\n1. Leave the link unopened and keep your login details private.\n2. Go to GOV.UK yourself and search for HMRC contact details.\n3. Ask HMRC about your tax position through the contact route you found independently.",
+      "wording": "Don’t use the refund link or reply with bank details. Type GOV.UK into your browser and look up how to contact HMRC yourself.<br><br>If you shared your card details or approved a payment, call the bank now on the number on your card. If you typed a password into the linked page, change it through the account’s own website. Change it anywhere else you used it too.<br><br>A refund can sound quite plausible after a change of job or a tax return. You can check the tax question separately. Put the message aside and start with your own records. When you contact HMRC, ask whether there’s a repayment due and what you need to do next. Leave the sender’s phone number and any reference in the text out of that first check.<br><br>**Fictional example**<br><br>“Your tax refund is ready. Use this link to confirm which card we should credit.”<br><br>**What to do now**<br><br>1. Leave the link unopened and keep your login details private.<br>2. Go to GOV.UK yourself and search for HMRC contact details.<br>3. Use those details to ask HMRC about your tax position and how to report the text.",
       "sources": [
         "content/guides/scam-texts.ts"
       ],
@@ -4005,7 +3973,7 @@
     },
     {
       "id": "CLM-206",
-      "wording": "DVLA text about unpaid vehicle tax",
+      "wording": "A text claiming to be from DVLA about unpaid vehicle tax",
       "sources": [
         "content/guides/scam-texts.ts"
       ],
@@ -4021,7 +3989,7 @@
     },
     {
       "id": "CLM-207",
-      "wording": "Leave the link in the text alone. Go to GOV.UK yourself and search for the vehicle tax check to find out where you stand.\n\nIf you entered card details, contact your bank now on the number on your card. Tell them what you typed in, even if the page showed an error and you didn’t see a payment go through.\n\nA warning about a missed payment can make you want to settle it straight away. Start with the vehicle you own. Use your own registration details to check its tax status. If someone else in the household usually handles the tax, speak to them before paying anything.\n\nIf the result surprises you, find DVLA contact details on GOV.UK. Ask about the vehicle directly, leaving the number in the message unused.\n\n## Fictional example\n\n“DVLA vehicle tax payment failed. Update your card at this link to avoid a penalty.”\n\n## What to do now\n\n1. Close the request for payment without entering any details.\n2. Search GOV.UK for the vehicle tax check and use your own registration.\n3. If there’s a problem, contact DVLA using details you found on GOV.UK.",
+      "wording": "Leave the link in the text alone. Go to GOV.UK yourself and look for information about checking vehicle tax.<br><br>If you entered card details, contact your bank now on the number on your card. Tell the bank which kinds of details you entered, even if the page showed an error. Keep your PIN, passwords and one-time codes private.<br><br>A warning about a missed payment can make you want to settle it straight away. Start with the vehicle you own. Use your own vehicle records when checking its tax status. If someone else in the household usually handles the tax, speak to them before paying anything.<br><br>If you’re unsure what you owe, find DVLA contact details on GOV.UK. Ask about the vehicle directly, leaving the number in the message unused.<br><br>**Fictional example**<br><br>“Your vehicle tax payment failed. Update your card at this link to avoid a penalty.”<br><br>**What to do now**<br><br>1. Close the request for payment without entering any details.<br>2. Search GOV.UK for guidance on a vehicle tax check. Have your own registration to hand.<br>3. If there’s a problem, contact DVLA using details you found on GOV.UK.",
       "sources": [
         "content/guides/scam-texts.ts"
       ],
@@ -4053,7 +4021,7 @@
     },
     {
       "id": "CLM-209",
-      "wording": "Hang up. Don’t move money, approve a payment or read out a code. Call your bank yourself using the number on your card.\n\nIf you took the call on a landline, use a different phone to call back. If you’ve already moved money or given the caller access to your account, tell the bank straight away and ask them to try to stop the transfer.\n\nThe caller might know your name and talk you through a payment you don’t recognise. You can take that concern seriously without following their instructions. Let the bank you reach independently check the transaction.\n\nExplain exactly what the caller asked you to do, including any new payee they asked you to add. Mention any prompts you accepted in your banking app.\n\n## Fictional example\n\n“This is the fraud team. We’ve spotted a transfer. Move your balance to the account I’m about to give you.”\n\n## What to do now\n\n1. End the call and decline any unexpected approval request.\n2. Dial the number printed on your bank card, using another phone after a landline call.\n3. Ask your bank to check recent payments and any new payees with you.",
+      "wording": "Hang up. Don’t move money, approve a payment or read out a code. If you took the call on a landline, use another phone for the next call. Dial the number on your bank card yourself.<br><br>Tell your bank straight away if you’ve moved money or given the caller access to your account. Ask them to secure the account and try to stop any transfer.<br><br>The caller might know your name and talk you through a payment you don’t recognise. You can take that concern seriously without following their instructions. Let the bank you reach independently check the transaction.<br><br>Explain exactly what the caller asked you to do, including any new payee they asked you to add. Mention any prompts you accepted in your banking app.<br><br>**Fictional example**<br><br>“This is the fraud team. We’ve spotted a transfer. Move your balance to the account I’m about to give you.”<br><br>**What to do now**<br><br>1. End the call and decline any unexpected approval request.<br>2. After a landline call, switch to another phone first. Dial the number printed on your bank card.<br>3. Ask your bank to check recent payments and any new payees with you.",
       "sources": [
         "content/guides/scam-texts.ts"
       ],
@@ -4069,7 +4037,7 @@
     },
     {
       "id": "CLM-241",
-      "wording": "A WhatsApp contact wants the code on your phone",
+      "wording": "A WhatsApp message asks for a code sent to your phone",
       "sources": [
         "content/guides/scam-texts.ts"
       ],
@@ -4085,7 +4053,7 @@
     },
     {
       "id": "CLM-242",
-      "wording": "Keep the code to yourself, even if the request comes from a friend’s usual chat. Don’t read it out or send a picture of it.\n\nIf you’ve already shared a code, go straight to WhatsApp’s own help for account recovery. If you also approved a bank payment or shared banking details, call your bank now using the number on your card.\n\nA friend might appear to be asking for a small favour. Read the message that came with the code privately. If it mentions registering your phone number, think about whether you started that process yourself. You can leave an unexpected code unused.\n\nCall your friend using their saved phone number outside WhatsApp. Ask whether they sent the request and let them know what happened without repeating the code.\n\n## Fictional example\n\n“Sorry, I put your number in by mistake. Could you send me the code that just came through?”\n\n## What to do now\n\n1. Leave the code private and stop replying in that chat.\n2. Phone your friend outside the app using a number you already know.\n3. If you shared the code, follow [the account recovery guide](/guides/hacked-account-or-lost-phone) and warn contacts another way.",
+      "wording": "Keep the code to yourself, even if the request comes from a friend’s usual chat. Don’t read it out or send a picture of it.<br><br>If you shared a banking code or banking details, or approved a payment, call your bank now using the number on your card.<br><br>If you shared another code, check which service sent it. Open that service’s app or website yourself and follow its account recovery instructions. For a WhatsApp code, use WhatsApp’s own help.<br><br>A friend might appear to be asking for a small favour. You can leave an unexpected code unused.<br><br>Call your friend using their saved phone number outside WhatsApp. Ask whether they sent the request and let them know what happened without repeating the code.<br><br>**Fictional example**<br><br>“Sorry, I put your number in by mistake. Could you send me the code that just came through?”<br><br>**What to do now**<br><br>1. Leave the code private and stop replying in that chat.<br>2. If you shared a banking code, call your bank now. For other codes, use [the account recovery guide](/guides/hacked-account-or-lost-phone) for the affected account.<br>3. Phone your friend outside the app using a number you already know. Warn other contacts separately if needed.",
       "sources": [
         "content/guides/scam-texts.ts"
       ],
@@ -4117,7 +4085,7 @@
     },
     {
       "id": "CLM-244",
-      "wording": "If someone is in immediate danger or a crime is happening now, call 999. Otherwise, hang up and ring your relative on the number you already know.\n\nIf you’ve sent money, contact your bank now using the number on your card. Ask whether they can stop or recall the payment.\n\nHearing a familiar voice in distress can make it very hard to pause. A voice can be copied. You don’t have to work out whether the caller used AI before deciding what to do. Focus on what they want you to do, especially if they ask for money or secrecy.\n\nIf your relative doesn’t answer, try someone who can check on them in person. Keep the payment on hold while you make those calls.\n\n## Fictional example\n\nA voice like your brother’s says, “I’ve had an accident. Please pay the garage for me. Don’t tell anyone yet.”\n\n## What to do now\n\n1. For immediate danger or a crime in progress, call 999.\n2. Hang up and call your relative using an existing contact.\n3. If they don’t answer, contact someone who can check on them independently.",
+      "wording": "If someone is in immediate danger or a crime is happening now, call 999. Follow the emergency operator’s instructions. If there’s no emergency, end the suspicious call. If the call came through on a landline, use a different phone for your next call.<br><br>If you’ve sent money, contact your bank now using the number on your card. Ask whether they can stop or recall the payment.<br><br>Check on your relative using a number you already know.<br><br>Hearing a familiar voice in distress can make it very hard to pause. A voice can be copied. You don’t have to work out whether the caller used AI before deciding what to do. Focus on what they want you to do, especially if they ask for money or secrecy.<br><br>If your relative doesn’t answer, try someone you trust who may already be with them. Don’t send money while you make those calls.<br><br>**Fictional example**<br><br>A voice like your brother’s says, “I’ve had an accident. Please pay the garage for me. Don’t tell anyone yet.”<br><br>**What to do now**<br><br>1. For immediate danger or a crime in progress, call 999 and follow the operator’s instructions.<br>2. If there’s no emergency, end the suspicious call. Switch phones if you were on a landline, then call your relative using an existing contact.<br>3. If they don’t answer, try someone you trust who may be with them.",
       "sources": [
         "content/guides/scam-texts.ts"
       ],
@@ -4149,7 +4117,7 @@
     },
     {
       "id": "CLM-246",
-      "wording": "Open the delivery app yourself and find the order. Leave the refund link in the message alone, even if there really was a problem with the delivery.\n\nIf you entered card details or approved a payment, call your bank now on the number on your card. Tell them you were expecting money back and describe any payment request you accepted.\n\nPerhaps a bag was missing or the food arrived cold. Start with that problem. Check which account placed the order and ask the person who placed it to open the receipt. Use the help option for that order to ask about a refund.\n\nIf someone calls while you’re doing this, end the call. Keep any conversation about the missing items inside the app you opened yourself.\n\n## Fictional example\n\n“Sorry your order arrived late. Follow this link and confirm your bank card to collect your delivery refund.”\n\n## What to do now\n\n1. Close the text without entering a card number or code.\n2. Open your usual delivery app and find the original order.\n3. Ask about the missing item or refund through the app’s own help section.",
+      "wording": "Open the delivery app yourself and find the order. Leave the refund link in the message alone, even if there really was a problem with the delivery.<br><br>If you entered card details or approved a payment, call your bank now on the number on your card. Tell them you were expecting money back and describe any payment request you accepted.<br><br>Perhaps a bag was missing or the food arrived cold. Start with that problem. Check which account placed the order and ask the person who placed it to open the receipt. If the order has a help option, use it to ask about a refund. Otherwise, find contact details on the company’s own website.<br><br>If an unexpected caller asks for card details or a code to process the refund, hang up. Contact the company yourself.<br><br>**Fictional example**<br><br>“Sorry your order arrived late. Follow this link and confirm your bank card to collect your delivery refund.”<br><br>**What to do now**<br><br>1. Close the text without entering a card number or code.<br>2. Open your usual delivery app and find the original order.<br>3. Ask about the missing item or refund through the app’s help section or the company’s own website.",
       "sources": [
         "content/guides/scam-texts.ts"
       ],
@@ -4209,7 +4177,7 @@
     },
     {
       "id": "CLM-248",
-      "wording": "Send this to someone",
+      "wording": "Share this page link",
       "sources": [
         "components/free-tools/SharePageButton.tsx"
       ],
