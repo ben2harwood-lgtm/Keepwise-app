@@ -19,7 +19,7 @@ function simulateApproval() {
   claims.forEach((claim, i) => {
     if (claim.owner === "KW-PLUS-C1") claims[i] = {
       ...claim, status: "approved", approvedBy: "Ben", approvedOn: new Date().toISOString().slice(0, 10),
-    };
+    } as typeof claim;
   });
 }
 beforeEach(() => {
@@ -126,7 +126,7 @@ it("enforces the panel gate, origin, adult declaration, exact opt-in and a singl
   vi.stubEnv("PLUS_IN_DEVELOPMENT", undefined);
   expect(await registerInterest(form)).toBeNull();
   vi.stubEnv("PLUS_IN_DEVELOPMENT", "1");
-  claims.find(c => c.id === "CLM-200")!.status = "pending-ben";
+  claims.find(c => c.id === "CLM-788")!.status = "pending-ben";
   expect(await registerInterest(form)).toBeNull();
   expect(rpc).not.toHaveBeenCalled();
 });
@@ -171,7 +171,7 @@ it("never sends during development and sends only a claimed availability notice 
 
 it("keeps the consent sentence hidden if its embedded availability wording is still held", async () => {
   simulateApproval();
-  claims.find(c => c.id === "CLM-218")!.status = "pending-ben";
+  claims.find(c => c.id === "CLM-806")!.status = "pending-ben";
   expect(await page()).not.toContain("Family Plus");
 });
 
