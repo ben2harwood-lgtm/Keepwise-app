@@ -1572,6 +1572,153 @@
     },
     {
       "id": "CLM-181",
+      "wording": "A first phone on 25 December: the 20-minute set-up",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "F3 brief and lib/first-phone/facts.ts. Approvals, checking apps together and contacts have rough estimates of 5, 5 and 10 minutes for each platform.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
+    },
+    {
+      "id": "CLM-182",
+      "wording": "Once the child’s account and family controls are set up, allow about 20 minutes for these checks together. Take longer if you need to.",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "The estimate covers the three selected steps only. Tests in tests/guides/christmas-phone.test.tsx check both sums. Account and family controls are separate steps.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
+    },
+    {
+      "id": "CLM-183",
+      "wording": "Still setting up the account?",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "access",
+      "evidence": "Links to the existing first-iphone and first-android guides, both of which start with account set-up.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
+    },
+    {
+      "id": "CLM-184",
+      "wording": "Send this plan to your partner",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "access",
+      "evidence": "The SharePlan button offers the browser share sheet or a message to copy. The parent chooses the recipient.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
+    },
+    {
+      "id": "CLM-185",
+      "wording": "The message contains only the title and a link to this checklist. It leaves out your answers.",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "privacy",
+      "evidence": "app/guides/SharePlan.tsx constructs plain text from the fixed title, origin and guide path. The sharing test checks the entire payload including when the current URL contains answers.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
+    },
+    {
+      "id": "CLM-186",
+      "wording": "Copy this message into your usual messaging app.",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "access",
+      "evidence": "app/guides/SharePlan.tsx displays selectable text when native sharing is absent or fails.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change.",
+      "id": "CLM-172",
+      "id": "CLM-195",
+      "wording": "The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "app/api/account/export/route.ts and lib/billing/account.ts scope the download to the adult. See tests/account-export.test.ts.",
+      "scope": "Signed-in account download, excluding local First Phone answers and progress.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The account export fields, ownership rules or amount units change."
+    },
+    {
+      "id": "CLM-173",
+      "wording": "After account deletion we keep payment records, including amounts, dates and provider references.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "supabase/migrations/kws_erasure.sql removes the account link from financial records. Database and provider verification remain outstanding.",
+      "scope": "Application payment records only. No retention period, legal basis or provider deletion promise.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Erasure changes the financial records retained or the provider references they contain."
+    },
+    {
+      "id": "CLM-174",
+      "wording": "Clearing removes the First Phone answers and completion ticks for all First Phone plans in this browser.",
+      "sources": ["app/account/BrowserPrivacy.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "lib/first-phone/browser.ts clears temporary and stored answers. BrowserPrivacy removes the shared progress record and reads back both keys. See tests/ult/fin-ult-m4/privacy.test.tsx.",
+      "scope": "Successful local clear on this browser profile only. Excludes downloaded copies, other devices and other open tabs' memory.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "First Phone answers or progress move to different storage or the clear action changes."
+    },
+    {
+      "id": "CLM-231",
+      "wording": "Copy this message into your usual messaging app.",
+      "sources": [
+        "app/guides/christmasCopy.ts"
+      ],
+      "surfaces": [
+        "/guides/christmas-phone"
+      ],
+      "kind": "access",
+      "evidence": "app/guides/SharePlan.tsx displays selectable text when native sharing is absent or fails.",
+      "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
+    },
+    {
+      "id": "CLM-236",
       "wording": "Free practice · No account needed",
       "sources": [
         "app/practice/SpotIt.tsx"
@@ -1587,7 +1734,7 @@
       "withdrawWhen": "Access to either version changes."
     },
     {
-      "id": "CLM-182",
+      "id": "CLM-237",
       "wording": "We don’t save or send your choices.",
       "sources": [
         "app/practice/SpotIt.tsx"
@@ -1603,7 +1750,7 @@
       "withdrawWhen": "A choice is logged, saved, sent or added to a URL."
     },
     {
-      "id": "CLM-183",
+      "id": "CLM-238",
       "wording": "Read five made-up messages together. Teen, choose first. Adult, listen and then share what you noticed.",
       "sources": [
         "app/practice/SpotIt.tsx"
@@ -1619,7 +1766,7 @@
       "withdrawWhen": "The audience, number of rounds or practice format changes."
     },
     {
-      "id": "CLM-184",
+      "id": "CLM-239",
       "wording": "Practise spotting pressure in five made-up messages together.",
       "sources": [
         "app/practice/page.tsx"
@@ -1635,7 +1782,7 @@
       "withdrawWhen": "The round count, content or format changes."
     },
     {
-      "id": "CLM-185",
+      "id": "CLM-240",
       "wording": "Open the game yourself and leave the link alone.",
       "sources": [
         "app/practice/rounds.ts"
@@ -1697,57 +1844,6 @@
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
       "withdrawWhen": "The scenario, choices or advice change."
-    },
-    {
-      "id": "CLM-189",
-      "wording": "Leave the chat and use a saved number to check in with your friend.",
-      "sources": [
-        "app/practice/rounds.ts"
-      ],
-      "surfaces": [
-        "/practice"
-      ],
-      "kind": "boundary",
-      "evidence": "Fictional discussion prompt shared by the player and paper reveal. Guides review and Ben’s wording decision pending.",
-      "scope": "A chat with a friend. “I’m locked out. Quick, before the code runs out! Send me the code on your phone.” The expiring code gives you a reason to rush. Choices “Keep the code private and call your friend.” and “Read the code out in a voice note.” Other feedback “A voice note gives away the code just as a text would.”",
-      "owner": "Team 6 Free tools",
-      "status": "pending-ben",
-      "withdrawWhen": "The scenario, choices or advice change.",
-      "id": "CLM-172",
-      "id": "CLM-195",
-      "wording": "The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence.",
-      "sources": ["app/account/page.tsx"],
-      "surfaces": ["/account"],
-      "kind": "privacy",
-      "evidence": "app/api/account/export/route.ts and lib/billing/account.ts scope the download to the adult. See tests/account-export.test.ts.",
-      "scope": "Signed-in account download, excluding local First Phone answers and progress.",
-      "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "The account export fields, ownership rules or amount units change."
-    },
-    {
-      "id": "CLM-173",
-      "wording": "After account deletion we keep payment records, including amounts, dates and provider references.",
-      "sources": ["app/account/page.tsx"],
-      "surfaces": ["/account"],
-      "kind": "privacy",
-      "evidence": "supabase/migrations/kws_erasure.sql removes the account link from financial records. Database and provider verification remain outstanding.",
-      "scope": "Application payment records only. No retention period, legal basis or provider deletion promise.",
-      "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "Erasure changes the financial records retained or the provider references they contain."
-    },
-    {
-      "id": "CLM-174",
-      "wording": "Clearing removes the First Phone answers and completion ticks for all First Phone plans in this browser.",
-      "sources": ["app/account/BrowserPrivacy.tsx"],
-      "surfaces": ["/account"],
-      "kind": "privacy",
-      "evidence": "lib/first-phone/browser.ts clears temporary and stored answers. BrowserPrivacy removes the shared progress record and reads back both keys. See tests/ult/fin-ult-m4/privacy.test.tsx.",
-      "scope": "Successful local clear on this browser profile only. Excludes downloaded copies, other devices and other open tabs' memory.",
-      "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
-      "withdrawWhen": "First Phone answers or progress move to different storage or the clear action changes."
     },
     {
       "id": "CLM-235",
