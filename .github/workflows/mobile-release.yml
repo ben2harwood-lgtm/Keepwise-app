@@ -54,7 +54,10 @@ jobs:
           node scripts/configure.mjs
           grep -q 'window.KW_SITE = "https://keepwise.uk";' www/site.js
           grep -q 'window.KW_CHECKER_LIVE = false;' www/site.js
-          grep -q '<string name="keepwise_checker_live">false</string>' android/app/src/main/res/values/strings.xml
+          grep -Eq '<string name="keepwise_checker_live"[^>]*>false</string>' android/app/src/main/res/values/strings.xml
+          for plist in ios/App/App/Info.plist ios/App/CheckThis/Info.plist; do
+            tr -d '[:space:]' < "$plist" | grep -q '<key>KWCheckerLive</key><false/>' || { echo "$plist: checker switch is not false"; exit 1; }
+          done
           git diff --exit-code -- www android ios || { echo "configure.mjs changed committed files: commit the release settings first."; exit 1; }
 
   android:
