@@ -2,6 +2,7 @@ import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { CODE_WORD_SHARE } from "../../lib/launch";
 import { servedPath } from "../../lib/release";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
@@ -33,7 +34,7 @@ export default function CodeWordPage() {
               AI can copy a voice from a short clip. If someone who sounds like your child, parent or partner calls in a panic asking for money, you need a plan you made before that moment. Here&apos;s one you can make together now.
             </p>
             <ul className={styles.meta} aria-label="About this tool">
-              <li>Nothing saved or sent</li>
+              <li>{CODE_WORD_SHARE ? "Card details stay on this page" : "Nothing saved or sent"}</li>
               <li>Your word stays off the card</li>
               <li>Prints on one page</li>
             </ul>

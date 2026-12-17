@@ -1,4 +1,4 @@
-import { isStudyBuild, shouldServe } from "./launch";
+import { CODE_WORD_JOIN, CODE_WORD_SHARE, isStudyBuild, shouldServe } from "./launch";
 import { isPreviewSite } from "./preview";
 
 /**
@@ -12,6 +12,7 @@ import { isPreviewSite } from "./preview";
  * can't disagree. Activating R0, or rolling it back, is a rebuild and redeploy with the new value.
  */
 export const FREE_SITE_PATHS = [
+  ...(CODE_WORD_SHARE ? [CODE_WORD_JOIN] as const : []),
   "/", "/start", "/plan", "/checklist", "/sample", "/emergency", "/terms", "/privacy",
   "/code-word", "/first-hour", "/topics", "/everything-we-cover", "/guides", "/trust", "/what-you-get", "/how-it-works",
 ] as const;
