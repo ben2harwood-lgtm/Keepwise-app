@@ -2917,7 +2917,7 @@
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
-      "id": "CLM-272",
+      "id": "CLM-300",
       "wording": "Checked against [source] on [date]",
       "sources": [
         "components/guides/FreshnessMark.tsx"
@@ -2934,7 +2934,7 @@
       "withdrawWhen": "The source, check window, watcher coverage or attribution changes."
     },
     {
-      "id": "CLM-273",
+      "id": "CLM-301",
       "wording": "Being rechecked ·",
       "sources": [
         "components/guides/FreshnessMark.tsx"
@@ -2951,7 +2951,7 @@
       "withdrawWhen": "The editorial queue or process no longer covers these checks."
     },
     {
-      "id": "CLM-274",
+      "id": "CLM-302",
       "wording": "Suggest a correction",
       "sources": [
         "components/guides/FreshnessMark.tsx"
