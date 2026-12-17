@@ -4,17 +4,18 @@ import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { salesShown } from "../../lib/release";
+import { prompts } from "./prompts";
 import { PrintButton } from "./PrintButton";
 export const metadata = { ...searchMetadata("/checklist"), title: "Free First Phone checklist" };
 const sections = [
   { title: "Before the phone arrives", items: [
     "Write down the job the phone needs to do in its first week. Start with the people your child needs to reach.",
     "Find out which phone the child will use and which phone the adult will manage it from. Use the maker’s instructions for that pairing.",
-    "Decide who handles the account, app requests and purchases. Choose how a request will be discussed before anyone pays.",
+    prompts.requests,
   ] },
   { title: "Before handing it over", items: [
     "Set up the account and the first apps together. Agree who can contact it and what gets shared.",
-    "Practise one ordinary trip or contact. Ask what the child will do if plans change or they need help.",
+    prompts.contact,
     "Agree where the phone charges and how to stop at bedtime. Make the agreement something adults can follow too.",
   ] },
   { title: "After a few days", items: [
