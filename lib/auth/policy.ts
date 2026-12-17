@@ -32,7 +32,7 @@ export function safeReturnPath(value: unknown): string {
   try {
     const url = new URL(value, "https://keepwise.invalid");
     const path = url.pathname;
-    if (value === "/checkout/system?plan=family-month" || value === "/checkout/system?plan=plus-year") return value;
+    if (value === "/account/delete" || value === "/checkout/system?plan=family-month" || value === "/checkout/system?plan=plus-year") return value;
     if (url.origin !== "https://keepwise.invalid" || !/^\/[a-zA-Z0-9/_-]*$/.test(path)) return "/library";
     return path === "/library" || path.startsWith("/library/") || path === "/start" ||
       path === "/plan" || path === "/gift" || path === "/checkout/system" ? path : "/library";

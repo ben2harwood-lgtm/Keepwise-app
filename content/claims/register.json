@@ -6364,6 +6364,194 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The paper key or teaching sequence changes."
+    },
+    {
+      "id": "CLM-819",
+      "wording": "Delete my account",
+      "sources": [
+        "mobile/www/index.html",
+        "mobile/www/account-deletion.html",
+        "app/account/page.tsx",
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "index.html",
+        "account-deletion.html",
+        "/account",
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "mobile/tests/offline-home.test.mjs and tests/mobile/account-deletion.test.tsx check the bundled link and R1 account controls.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
+    },
+    {
+      "id": "CLM-820",
+      "wording": "Deletion permanently removes your sign-in account, email address and any households, questionnaires and plans we hold for you alone.",
+      "sources": [
+        "mobile/www/account-deletion.html",
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "account-deletion.html",
+        "/account/delete"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/account-erasure.ts, supabase/migrations/kws_erasure.sql and the existing website confirmation describe the scope of erasure.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The erasure scope or shared household rules change."
+    },
+    {
+      "id": "CLM-821",
+      "wording": "We keep minimal payment records for six years. Copies saved on your devices stay there.",
+      "sources": [
+        "mobile/www/account-deletion.html",
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "account-deletion.html",
+        "/account/delete"
+      ],
+      "kind": "privacy",
+      "evidence": "The existing erasure confirmation in app/account/delete/page.tsx describes the retained payment fields, time period and device copies.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Retention periods, retained fields or handling of local copies change."
+    },
+    {
+      "id": "CLM-822",
+      "wording": "Any running membership must end first. In Account, cancel your renewal or ask for a refund if eligible.",
+      "sources": [
+        "mobile/www/account-deletion.html",
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "account-deletion.html",
+        "/account/delete"
+      ],
+      "kind": "boundary",
+      "evidence": "supabase/migrations/kws_erasure.sql refuses running subscriptions. app/account/page.tsx offers cancellation and eligible refunds.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The membership block or Account controls change."
+    },
+    {
+      "id": "CLM-823",
+      "wording": "You’ll need to sign in and confirm deletion.",
+      "sources": [
+        "mobile/www/account-deletion.html"
+      ],
+      "surfaces": [
+        "account-deletion.html"
+      ],
+      "kind": "access",
+      "evidence": "app/account/delete/page.tsx and app/auth/delete-account/route.ts require sign-in and confirmation to start erasure.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
+    },
+    {
+      "id": "CLM-824",
+      "wording": "Connect to the internet to continue.",
+      "sources": [
+        "mobile/www/account-deletion.html"
+      ],
+      "surfaces": [
+        "account-deletion.html"
+      ],
+      "kind": "access",
+      "evidence": "mobile/www/app.js removes website links offline. mobile/tests/offline-home.test.mjs checks recovery.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
+    },
+    {
+      "id": "CLM-825",
+      "wording": "Continue to delete my account",
+      "sources": [
+        "mobile/www/account-deletion.html"
+      ],
+      "surfaces": [
+        "account-deletion.html"
+      ],
+      "kind": "access",
+      "evidence": "mobile/tests/offline-home.test.mjs and tests/mobile/account-deletion.test.tsx check the bundled link and R1 account controls.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
+    },
+    {
+      "id": "CLM-826",
+      "wording": "Enter the code from your email on the sign-in page, then review what will be removed and confirm deletion.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/sign-in/page.tsx accepts the email code. lib/auth/policy.ts allows return to the deletion confirmation.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
+    },
+    {
+      "id": "CLM-827",
+      "wording": "If you cannot sign in, email us to request account deletion.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "privacy",
+      "evidence": "The Account privacy controls offer deletion requests by email. docs/launch/HOSTED_SETUP_NOTES.md records the build-time inbox.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The support inbox or deletion request process changes."
+    },
+    {
+      "id": "CLM-828",
+      "wording": "Once your membership has ended, return here to delete your account.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "supabase/migrations/kws_erasure.sql checks for running subscriptions on each attempt.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The membership condition or confirmation route changes."
+    },
+    {
+      "id": "CLM-829",
+      "wording": "Go to Account",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "tests/mobile/account-deletion.test.tsx checks the membership link to /account.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
     }
   ]
 }

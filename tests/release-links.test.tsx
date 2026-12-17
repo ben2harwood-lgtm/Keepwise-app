@@ -29,6 +29,8 @@ vi.mock("next/navigation", async original => ({
   ...await original<typeof import("next/navigation")>(),
   useRouter: () => ({ push: () => { throw new Error("Unexpected navigation while rendering"); } }),
 }));
+// Static R1 rendering includes the deletion page. This adult has no erasure receipt.
+vi.mock("next/headers", () => ({ cookies: async () => new Map() }));
 vi.mock("../lib/auth/session", () => ({
   authConfigured: () => false,
   getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult", email: "adult@example.invalid", hasPaidPurchase: true } })),
@@ -261,6 +263,7 @@ it.each(["r0", "r1"])("%s renders no internal anchor to a closed or held page", 
     for (const id of ids) if (status(base + "/" + id) === 200) paths.add(base + "/" + id);
   }
   expect(paths.has("/checkout/system")).toBe(release === "r1");
+  expect(paths.has("/account/delete")).toBe(release === "r1");
   expect(paths.has("/library/platforms/tiktok")).toBe(release === "r1");
   expect(paths.has("/guides/first-iphone")).toBe(true);
   if (release === "r0") {
