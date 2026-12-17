@@ -5,6 +5,7 @@ import { SiteHeader } from "../../../../components/SiteHeader";
 import { SiteFooter } from "../../../../components/SiteFooter";
 import { PaperSession } from "../../../../components/course/PaperSession";
 import { returnCardsFor } from "../../../../components/course/return-cards";
+import { mixedReview } from "../../../../components/course/mixed-review";
 import { SESSION_ROUTES } from "../../../../components/course/sessions";
 import { COURSE_SESSIONS } from "../../../../lib/course/sessions";
 import styles from "../../../../components/course/PaperSession.module.css";
@@ -32,7 +33,7 @@ export default async function CourseSessionPaperPage({ params }: { params: Promi
     <>
       <SiteHeader />
       <main className={`${styles.page} kw-backdrop`}>
-        <PaperSession number={meta.number} title={meta.title} routes={content.routes}>
+        <PaperSession number={meta.number} title={meta.title} routes={content.routes} review={mixedReview(meta.number)}>
           {cards && (
             <details id="return-cards" className={styles.block}>
               <summary className={styles.summary}><h2 className={styles.h2}>Try another message</h2></summary>
