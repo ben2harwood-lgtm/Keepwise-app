@@ -1,6 +1,6 @@
 # Releasing the apps
 
-**Held after sale.** Ben's store sign-ups, real-device checks and an approved account deletion route are outstanding.
+**Status (17 Dec 2026):** Apple Developer enrolled (organisation). Google Play sign-up in progress. Signed builds: see below. Still outstanding: Ben's real-device checks and an approved account deletion route are outstanding.
 Do not submit the drafts or use the reviewer notes below while these holds remain.
 
 ## What Ben does (spends money or signs agreements)
@@ -12,17 +12,23 @@ Do not submit the drafts or use the reviewer notes below while these holds remai
 3. Create the App Store Connect API key and the Play service account, and add them as GitHub repository secrets
    (names below). Claude can't hold these.
 
-## Repository secrets for signed builds (added later, by Ben)
+## Signed builds (`mobile-release.yml`)
 
-| Secret | What |
+Manual run only, `contents: read`, ultimate branch only, and every run waits for Ben's approval in the GitHub
+environment `store-release`. It runs the tests, rebuilds the native config with the checker OFF and fails if anything
+differs. Android builds a signed `.aab` (upload to the Play INTERNAL track only, as a draft). iOS archives with
+Apple cloud-managed signing and uploads to TestFlight. Version code / build number = the run number.
+
+Ben runs `mobile/scripts/setup-store-release.sh` on his Mac (GitHub CLI signed in). Secrets never go in chat.
+
+| Command | Sets |
 | --- | --- |
-| `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` | App Store Connect API key (App Manager role): lets CI sign with cloud-managed certificates and upload to TestFlight |
-| `APPLE_TEAM_ID` | 10-character team id |
-| `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` | Upload key for Play App Signing (generated once; keep a copy offline) |
-| `PLAY_SERVICE_ACCOUNT_JSON` | Play Console service account with release rights to upload to the internal / closed track |
+| `android` | `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` (key made in `~/KeepWise-keys`; back it up offline) |
+| `apple --key-file --key-id --issuer-id --team-id` | `ASC_KEY_P8`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `APPLE_TEAM_ID`. Create the App Store Connect key with the **Admin** role: cloud-managed distribution signing may refuse App Manager |
+| `play --json-file` | `PLAY_SERVICE_ACCOUNT_JSON` (service account granted release rights in Play Console) |
 
-The release workflow that uses them (`mobile-release.yml`, manual run only, `contents: read`) is added in a
-follow-up PR once the accounts exist, and needs Ben's OK because it holds signing secrets.
+The first bundle of a brand-new Play app may have to be uploaded by hand in the Console before the API accepts it.
+The listing text, privacy answers and reviewer notes for version 1 are in `SUBMISSION.md`.
 
 ## Identifiers
 
@@ -59,9 +65,8 @@ Keep the checker off. Use no real account data, calls or messages.
 
 ## Notes for Apple's reviewer (paste in App Review Information)
 
-> KeepWise helps UK families handle scams and online risks. In the app: share any text or link from another app with
-> "Check with KeepWise" to open it in our scam checker; set a family check-in reminder (local notification); and the
-> emergency contacts page works offline with tap-to-call. Memberships are bought on our website; the app has no
+> KeepWise helps UK families handle scams and online risks. In the app: set a family check-in reminder (local
+> notification), and the Who to contact page works offline with tap-to-call. The scam checker is off in version 1. Memberships are bought on our website; the app has no
 > purchases and shows no prices. Demo member sign-in: [created before submission].
 
 ## Checks before each submission
