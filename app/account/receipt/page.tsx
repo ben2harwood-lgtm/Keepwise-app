@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "../../member.module.css";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SiteHeader } from "../../../components/SiteHeader";
@@ -23,7 +24,8 @@ export default async function ReceiptPage(props: { searchParams: Promise<{ purch
   // If the subscription cannot be read, keep the receipt but never guess its period or renewal.
   const sub = await memberSubscription(db, session.user).catch(() => undefined);
   const receipt = receiptMembership(session.user, purchase, sub);
-  return <><SiteHeader /><main data-membership-state={receipt.state?.kind}><section className="section"><div className="container narrow" style={{ overflowWrap: "anywhere" }}>
+  return <><SiteHeader /><main className={`kw-backdrop ${styles.screen}`} data-membership-state={receipt.state?.kind}>
+  <div className="container narrow"><div className="kw-glass">
     <h1 className="page-title">Purchase receipt</h1><p>Seller: {sellerDisclosure}</p>
     <p>Account: {session.user.email}</p><p>Reference: {purchase.id}</p>
     <p>{purchase.tier === "gift" ? "Gift membership" : receipt.plan ? plans[receipt.plan].name : purchase.tier === "system" ? "Household membership" : "Membership renewal"} · {gbpPence(receipt.amountPence)} {purchase.currency}</p>
@@ -33,5 +35,5 @@ export default async function ReceiptPage(props: { searchParams: Promise<{ purch
     <p>Status: {receipt.refunded ? "Refund confirmed" : "Paid"}</p>
     {purchase.session_id?.startsWith("cs_test_local_") && <p>Fictional local payment. This is a rehearsal receipt.</p>}
     <p><PrintButton /></p><Link href="/account">Back to your account</Link>
-  </div></section></main><SiteFooter /></>;
+  </div></div></main><SiteFooter /></>;
 }
