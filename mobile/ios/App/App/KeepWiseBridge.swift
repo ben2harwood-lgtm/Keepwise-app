@@ -369,7 +369,7 @@ enum ShareLink {
 /// Fails closed: Stripe anywhere, and the buying paths on KeepWise however they're written.
 /// Mirrors StoreRules.java (unit-tested there) and tests/store-rules.test.mjs.
 enum StoreRules {
-    static let blockedPaths = ["/checkout", "/pricing", "/gift", "/api/billing", "/account/delete", "/auth/delete-account"]
+    static let blockedPaths = ["/checkout", "/pricing", "/gift", "/api/billing"]
     static let keepwiseHosts: Set<String> = ["keepwise.uk", "www.keepwise.uk", "keepwise-preview.ben2harwood.workers.dev"]
 
     static func isBlocked(_ url: URL?) -> Bool {
@@ -391,6 +391,7 @@ enum StoreRules {
             segments.append(String(segment))
         }
         let path = "/" + segments.joined(separator: "/")
+        if path.hasPrefix("/account/delete/") || path.hasPrefix("/auth/delete-account/") { return true }
         return blockedPaths.contains { path == $0 || path.hasPrefix($0 + "/") }
     }
 }

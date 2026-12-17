@@ -1,0 +1,82 @@
+import React from "react";
+import Link from "next/link";
+import { claims } from "../content/claims/register.json";
+import { validDay } from "../contracts/primitives";
+import { stripeConfig } from "../lib/billing/fulfilment";
+import { liveCheckoutAllowed } from "../lib/checkout";
+import { company } from "../lib/company";
+import { purchaseCopy } from "../lib/offer";
+import { isPreviewSite } from "../lib/preview";
+import { salesShown, servedPath } from "../lib/release";
+
+// Keep the register and provider checks on the server, including for the first-phone plan.
+function confirmed(claim: typeof claims[number]) {
+  const today = new Date().toISOString().slice(0, 10);
+  return claim.status === "approved" && claim.approvedBy === "Ben" &&
+    validDay(claim.approvedOn) && claim.approvedOn <= today &&
+    (!("endsOn" in claim) || (validDay(claim.endsOn) && claim.endsOn >= today));
+}
+
+function approved(wording: string, surface = "/privacy") {
+  const source = surface === "/privacy" ? "components/TrustNotes.tsx" : "lib/offer.ts";
+  const matches = claims.filter(c => c.owner === "KW-TRUST-B" && c.wording === wording);
+  return matches.length === 1 && confirmed(matches[0]) &&
+    matches[0].sources.includes(source) && matches[0].surfaces.includes(surface);
+}
+
+type BuySurface = "/" | "/pricing" | "/plan" | "/library" | "/what-you-get" | "/how-it-works" | "/checkout/system";
+
+export function PurchaseNotes({ surface }: { surface: BuySurface }) {
+  if (!salesShown() || isPreviewSite() || !servedPath(surface)) return null;
+  const { stripe, renewal, refund } = purchaseCopy;
+  const billing = approved(stripe, surface) && stripeConfig();
+  // Checkout already gives the full key information and terms. Pricing has the dated renewal and paymentTerms.
+  const terms = surface !== "/checkout/system" && approved(renewal, surface) && approved(refund, surface);
+  return <>
+    {terms && <p className="fine" data-kw-buy>
+      {surface !== "/pricing" && `${renewal} ${refund} `}
+      <Link href="/terms#cancelling">Cancellation and refund terms</Link>
+    </p>}
+    {billing && liveCheckoutAllowed(billing.mode) && <p className="fine" data-kw-buy>{stripe}</p>}
+  </>;
+}
+
+// Register-only draft for the companion About page, pending Ben's certificate check.
+// FRM SYSTEMS LTD is registered in England and Wales.
+const ico = "Registered with the ICO, reference";
+export function icoRegistration(existing: string) {
+  const ref = company.icoRef?.trim();
+  if (!ref || !/^Z[A-Z]?\d{6,7}$/.test(ref) || !approved(ico) ||
+      (existing !== "to be confirmed" && existing !== ref)) return null;
+  return <p><a href={`https://ico.org.uk/ESDWebPages/Entry/${ref}`} rel="noopener noreferrer">{ico} {ref}</a></p>;
+}
+
+const visits = "We use your internet address, the page you visit and the time to run the site.";
+const account = "If you have an account, we keep your email address and sign-in details.";
+const payments = "If you pay for membership, we keep a record of your payments.";
+const device = "Your first-phone answers and plan stay on your device.";
+const phone = "The first-phone questions never ask for child names or screenshots.";
+const storage = "We never save either in your first-phone plan.";
+const ads = "We do not show ads.";
+const sale = "We do not sell your data.";
+
+export function PrivacySummary({ accounts, membership }: { accounts: boolean; membership: boolean }) {
+  const lines = [
+    visits,
+    accounts && account,
+    membership && payments,
+    claims.some(c => c.id === "CLM-001" && confirmed(c)) && device,
+    claims.some(c => c.id === "CLM-002" && confirmed(c)) && phone,
+    ads,
+    sale,
+  ].filter((line): line is string => !!line && approved(line));
+  if (!lines.length) return null;
+  return <section className="card">
+    <h2>Privacy at a glance</h2>
+    <ul>
+      {lines.map(line => <li key={line}>
+        {line}{line === phone && approved(storage) && ` ${storage}`}
+      </li>)}
+    </ul>
+  </section>;
+}

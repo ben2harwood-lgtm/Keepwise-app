@@ -18,7 +18,7 @@ import { lintText } from "../lib/content-lint.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const SCAN_DIRS = ["app", "components", "features", "content"];
-const SCAN_FILES = ["lib/quiz-data.ts"];
+const SCAN_FILES = ["lib/quiz-data.ts", "lib/offer.ts"];
 const EXTS = new Set([".ts", ".tsx", ".md", ".mdx", ".json"]);
 // brand.css is copied verbatim from the canonical design and is not prose copy.
 const SKIP = new Set(["brand.css"]);
