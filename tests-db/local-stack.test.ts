@@ -13,7 +13,7 @@ import { promisify } from "node:util";
 import { NextRequest } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-// The only stand-ins on the app side: Next's per-request cookie store and cache switch.
+// Stand in for Next's per-request cookie store and cache switch. F8 also simulates a listed event route.
 const browser = vi.hoisted(() => ({ session: undefined as string | undefined }));
 vi.mock("next/headers", () => ({
   cookies: () => ({ get: (name: string) => (name === "kw_adult_session" && browser.session ? { name, value: browser.session } : undefined) }),
@@ -46,6 +46,9 @@ import { POST as requestLink } from "../app/auth/request/route";
 import { GET as openCallback } from "../app/auth/callback/route";
 import { POST as checkoutPost } from "../app/api/billing/checkout/route";
 import { POST as webhookPost } from "../app/api/billing/webhook/route";
+import * as launch from "../lib/launch";
+import { POST as postEvent } from "../app/api/events/route";
+import { countConfirmedOptIn } from "../lib/funnel-server";
 import { POST as signOut } from "../app/auth/sign-out/route";
 
 const APP = "http://localhost:3999"; // the app's address in links; nothing needs to listen there
@@ -1484,5 +1487,63 @@ describe("prepaid gift memberships", () => {
       from kws_gifts g join billing_intents i on i.id=g.intent_id where i.id=$1`, [details.intent])).rows)
       .toEqual([{ user_id: null, auth_subject: null, recipient_id: null, code_hash: null, redeemed_at: expect.anything() }]);
     expect((await redeem((await adultFor(await signIn(newEmail())))!.id)).error).toBeTruthy();
+  });
+});
+
+describe("F8 daily funnel counts", () => {
+  afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
+
+  it("persists just the UK day, fixed metric and count and restricts functions to service calls", async () => {
+    const columns = await stack.sql(`select column_name, data_type from information_schema.columns
+      where table_schema = 'public' and table_name = 'kw_funnel_daily' order by ordinal_position`);
+    expect(columns.rows.map(row => row.column_name)).toEqual(["day", "metric", "total"]);
+    expect(columns.rows.map(row => row.data_type)).toEqual(["date", "text", "bigint"]);
+    for (const fn of ["kw_funnel_increment(text)", "kw_funnel_counts()", "kw_funnel_prune()"]) {
+      const permissions = await stack.sql(`select has_function_privilege('anon',$1,'execute') as anon,
+        has_function_privilege('authenticated',$1,'execute') as member,
+        has_function_privilege('service_role',$1,'execute') as service`, [fn]);
+      expect(permissions.rows).toEqual([{ anon: false, member: false, service: true }]);
+    }
+    const privateTable = await stack.sql(`select relrowsecurity,
+      has_table_privilege('anon',oid,'select,insert,update,delete') as anon,
+      has_table_privilege('authenticated',oid,'select,insert,update,delete') as member
+      from pg_class where oid = 'public.kw_funnel_daily'::regclass`);
+    expect(privateTable.rows).toEqual([{ relrowsecurity: true, anon: false, member: false }]);
+    expect((await db.rpc("kw_funnel_increment", { metric: "adult@example.test" })).error).toBeTruthy();
+    expect((await db.rpc("kw_funnel_increment", { metric: "visit" })).error).toBeTruthy();
+    const post = (body: unknown) => postEvent(new Request(APP + "/api/events", {
+      method: "POST", headers: { origin: APP, "content-type": "application/json", "x-forwarded-for": "192.0.2.1" },
+      body: JSON.stringify(body),
+    }));
+    vi.stubEnv("NEXT_PUBLIC_FUNNEL_COUNTS", "1");
+    expect((await post({ type: "card_printed" })).status).toBe(404);
+    const listed = launch.isLaunchPath;
+    vi.spyOn(launch, "isLaunchPath").mockImplementation(path => path === "/api/events" || listed(path));
+    for (const body of [{ type: "view_code_word", props: {} }, { type: "share_account" },
+      { type: "view_family_pact" }, { type: "opt_in_confirmed" }]) {
+      expect((await post(body)).status).toBe(400);
+    }
+    for (const type of ["card_printed", "card_printed", "view_code_word", "share_plan"]) {
+      expect((await post({ type })).status).toBe(202);
+    }
+    await countConfirmedOptIn();
+    expect((await stack.sql("select type from events")).rows).toEqual([]);
+    const day = (await stack.sql("select (now() at time zone 'Europe/London')::date::text as today")).rows[0].today;
+    expect((await db.rpc("kw_funnel_counts")).data).toEqual([
+      { day, metric: "card_printed", total: 2 }, { day, metric: "opt_in_confirmed", total: 1 },
+      { day, metric: "share_plan", total: 1 }, { day, metric: "view_code_word", total: 1 },
+    ]);
+  });
+
+  it("hides expired days before maintenance and deletes them even without another increment", async () => {
+    await stack.sql(`insert into kw_funnel_daily (day, metric, total)
+      select (now() at time zone 'Europe/London')::date - age_days, 'view_start', age_days
+      from (values (89), (90), (91)) as dates(age_days)`);
+    const { data } = await db.rpc("kw_funnel_counts");
+    expect(data.filter((row: { metric: string }) => row.metric === "view_start"))
+      .toEqual([{ day: expect.any(String), metric: "view_start", total: 89 }]);
+    expect((await db.rpc("kw_funnel_prune")).error).toBeNull();
+    expect((await stack.sql("select total::int from kw_funnel_daily where metric='view_start'")).rows)
+      .toEqual([{ total: 89 }]);
   });
 });
