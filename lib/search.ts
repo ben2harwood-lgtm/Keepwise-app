@@ -29,6 +29,7 @@ const searchPages = new Set<string>([
   "/guides/steam-families", "/guides/tablets", "/guides/tiktok-family-pairing", "/guides/twitch-settings",
   "/guides/what-a-photo-gives-away", "/guides/whatsapp-settings", "/guides/windows-pc",
   "/guides/youtube-settings",
+  "/guides/royal-mail-parcel-fee", "/guides/hmrc-refund", "/guides/hi-mum-new-number", "/guides/dvla-vehicle-tax", "/guides/bank-fraud-team-call", "/guides/whatsapp-code-request", "/guides/deepfake-voice-call", "/guides/delivery-app-refund",
   "/apps/ai-chatbots", "/apps/apple-screen-time", "/apps/broadband-router", "/apps/discord",
   "/apps/fortnite", "/apps/game-consoles", "/apps/google-family-link", "/apps/instagram", "/apps/minecraft",
   "/apps/pinterest-bereal", "/apps/reddit", "/apps/roblox", "/apps/school-devices", "/apps/snapchat",
