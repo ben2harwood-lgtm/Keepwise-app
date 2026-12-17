@@ -23,7 +23,7 @@ test("version is validated before signing and passed only as data", () => {
   for (const line of workflow.split("\n").filter(line => line.includes("inputs.version"))) {
     assert.match(line, /^\s+(KW_VERSION_NAME|VERSION): \$\{\{ inputs.version \}\}$/);
   }
-  assert.match(workflow, /play-upload\.mjs .* "KeepWise \$KW_VERSION_NAME \(\$KW_VERSION_CODE\)"/);
+  assert.match(workflow, /play-upload\.mjs .* "KeepWise \$KW_VERSION_NAME \(\$RELEASE_NUMBER\)"/);
 });
 
 test("both signing jobs depend on native evidence, with read-only access in the guard", () => {
