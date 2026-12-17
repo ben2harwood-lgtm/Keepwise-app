@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "../member.module.css";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
@@ -34,15 +35,15 @@ export default async function PlanPage() {
   return (
     <>
       <SiteHeader descriptor="First-phone plan" />
-      <main>
-        <section className="page-hero fp-hero">
-          <div className="container narrow">
+      <main className={`kw-backdrop ${styles.screen}`}>
+        <section className="container narrow">
+          <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
             <p className="eyebrow">Your first-phone plan</p>
             <h1 className="fp-title">{PLAN_TITLE}</h1>
           </div>
         </section>
-        <section className="section fp-section">
-          <div className="container narrow">
+        <section className="container narrow">
+          <div className="kw-glass">
             {isMember && await renewalNotice(user)}
             <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={!freeOnly} />
           </div>
