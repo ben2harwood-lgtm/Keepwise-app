@@ -20,26 +20,25 @@ language sql stable set search_path = public, pg_temp as $$
   );
 $$;
 
--- Record the request and (only if still renewing) the durable cancellation together.
+-- Always record the stop with the deletion: cancel_at_period_end can lag a resume.
 -- The account handler attempts billing immediately. The notices job can finish after a crash.
 create function kwe_queue_deletion(adult uuid, sub uuid, period_end timestamptz, sent_at timestamptz)
 returns boolean language plpgsql security definer set search_path = public, pg_temp as $$
 declare s billing_subscriptions;
 begin
-  select * into s from billing_subscriptions b where b.id = sub and b.user_id = adult for update;
+  select * into s from billing_subscriptions b where b.id = sub and b.user_id = adult
+    and (b.renewal_claim is null or b.renewal_claimed_at < clock_timestamp() - interval '5 minutes') for update;
   if not found or s.ended_at is not null or s.status not in ('active','trialing')
-    or s.current_period_end is distinct from period_end or s.renewal_claim is not null then
+    or s.current_period_end is distinct from period_end then
     raise exception 'membership_changed';
   end if;
-  if not s.cancel_at_period_end then
-    perform 1 from kwn_request_cancellation(adult, sub, 'cancel', 'account', sent_at, null, null, true);
-    if not found then raise exception 'cancellation_unavailable'; end if;
-  end if;
+  perform 1 from kwn_request_cancellation(adult, sub, 'cancel', 'account', sent_at, null, null, true);
+  if not found then raise exception 'cancellation_unavailable'; end if;
   insert into kwe_deletion_queue(user_id, subscription_id, due) values(adult, sub, period_end)
     on conflict (user_id) do nothing;
   if not exists(select from kwe_deletion_queue q where q.user_id = adult and q.subscription_id = sub and q.due = period_end)
     then raise exception 'membership_changed'; end if;
-  return not s.cancel_at_period_end;
+  return true;
 end $$;
 
 create function kwe_cancel_deletion(adult uuid) returns boolean

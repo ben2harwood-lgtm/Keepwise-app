@@ -537,11 +537,11 @@ describe("requested erasure (migration 32)", () => {
 
   it.each([true, false])("queues once, waits for terminal webhook and runs in retention (already cancelled %s)", async stopped => {
     const m = await member("active", stopped);
-    expect(await m.queue()).toEqual([{ cancel: !stopped }]);
-    await m.queue();
+    expect(await m.queue()).toEqual([{ cancel: true }]);
+    expect(await m.queue()).toEqual([{ cancel: true }]);
     expect(await rows("select 1 from kwe_deletion_queue where user_id=$1", [m.user])).toHaveLength(1);
     expect(await rows("select kwn_resume($1,$2,gen_random_uuid()) as resumed", [m.user, m.sub])).toEqual([{ resumed: false }]);
-    expect(await m.finish()).toEqual(stopped ? [] : [{ done: true }]);
+    expect(await m.finish()).toEqual([{ done: true }]);
     await expect(m.consume()).rejects.toThrow(/not_lapsed/);
     await m.ended();
     expect(await rows("select 1 from kws_lapsed_members(now(),500) where user_id=$1", [m.user])).toHaveLength(1);
@@ -550,9 +550,46 @@ describe("requested erasure (migration 32)", () => {
     expect(await rows("select 1 from kwe_erasure_jobs where subject=$1", [m.subject])).toHaveLength(1);
   });
 
+  async function completedStopBeforeRelease() {
+    const m = await member("active", true);
+    const [{ key }] = await rows("select key from kwn_request_cancellation($1,$2,'cancel','account',now(),null,null,true)", [m.user, m.sub]);
+    const claim = randomUUID();
+    expect(await rows("select kwn_claim_renewal($1,$2,$3) as claimed", [m.sub, claim, key])).toEqual([{ claimed: true }]);
+    expect(await m.finish()).toEqual([{ done: true }]);
+    return { ...m, claim, key };
+  }
+
+  it("records a new provider stop when deletion follows resume before its webhook", async () => {
+    const m = await completedStopBeforeRelease();
+    const release = (claim: string) => rows("select kwn_release_renewal($1,$2) as released", [m.sub, claim]);
+    expect(await release(m.claim)).toEqual([{ released: true }]);
+    const resume = randomUUID();
+    expect(await rows("select kwn_resume($1,$2,$3) as resumed", [m.user, m.sub, resume])).toEqual([{ resumed: true }]);
+    // The provider accepted renewal. Release the claim without projecting its webhook.
+    expect(await release(resume)).toEqual([{ released: true }]);
+    expect(await rows("select cancel_at_period_end from billing_subscriptions where id=$1", [m.sub]))
+      .toEqual([{ cancel_at_period_end: true }]);
+
+    expect(await m.queue()).toEqual([{ cancel: true }]);
+    expect(await rows(`select action, key <> $2 as new_request from kwn_cancellation_work(now())
+      where subscription_id=$1 and billing_pending`, [m.sub, m.key])).toEqual([{ action: "cancel", new_request: true }]);
+  });
+
+  it("blocks deletion on a fresh renewal claim but allows it after the five-minute lease expires", async () => {
+    const m = await completedStopBeforeRelease();
+    // Simulate a worker crash after completion, before kwn_release_renewal.
+    await expect(m.queue()).rejects.toThrow(/membership_changed/);
+    expect(await rows("select 1 from kwe_deletion_queue where user_id=$1", [m.user])).toHaveLength(0);
+    await rows("update billing_subscriptions set renewal_claimed_at=clock_timestamp()-interval '5 minutes 1 second' where id=$1", [m.sub]);
+    expect(await m.queue()).toEqual([{ cancel: true }]);
+    expect(await rows("select subscription_id from kwe_deletion_queue where user_id=$1", [m.user]))
+      .toEqual([{ subscription_id: m.sub }]);
+  });
+
   it("withdrawal between listing and consumption prevents erasure", async () => {
     const m = await member("active", true);
     await m.queue();
+    expect(await m.finish()).toEqual([{ done: true }]);
     await m.ended();
     expect(await rows("select kwe_cancel_deletion($1) as removed", [m.user])).toEqual([{ removed: true }]);
     await expect(m.consume()).rejects.toThrow(/not_lapsed/);
@@ -573,6 +610,7 @@ describe("requested erasure (migration 32)", () => {
   it("holds a queued erasure through a pending refund and removes only matching contact data", async () => {
     const m = await member("active", true);
     await m.queue();
+    expect(await m.finish()).toEqual([{ done: true }]);
     expect(await rows(`select a.key from billing_payments p cross join lateral
       kwn_request_cancellation($1,$2,'refund','account',now(),p.invoice_id,null,true) a where p.subscription_id=$2`,
       [m.user, m.sub])).toHaveLength(1);
