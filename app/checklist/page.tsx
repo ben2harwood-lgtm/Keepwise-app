@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
+import { WhatNext } from "../../components/free-tools/WhatNext";
 import { salesShown } from "../../lib/release";
 import { prompts } from "./prompts";
 import { PrintButton } from "./PrintButton";
@@ -27,7 +28,10 @@ export default function ChecklistPage() {
     <p className="eyebrow">Free to use · no sign-in</p><h1 className="page-title">First Phone checklist</h1>
     <p>If the phone arrives next week, pick one thing you can do now.</p>
     {sections.map(section => <section key={section.title}><h2>{section.title}</h2><ol>{section.items.map(item => <li key={item}>{item}</li>)}</ol></section>)}
-    <p><PrintButton /></p><p><Link href="/sample">Try a fictional sample plan</Link> or <Link href="/start">make your own plan</Link>.</p>
-    {salesShown() && <p data-kw-buy=""><Link href="/pricing">See the household membership</Link></p>}
+    <p><PrintButton /></p>
+    <WhatNext page="/checklist">
+      <p><Link href="/sample">Try a fictional sample plan</Link> or <Link href="/start">make your own plan</Link>.</p>
+      {salesShown() && <p data-kw-buy=""><Link href="/pricing">See the household membership</Link></p>}
+    </WhatNext>
   </div></section></main><SiteFooter /></>;
 }

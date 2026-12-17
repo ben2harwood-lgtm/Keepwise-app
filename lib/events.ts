@@ -1,4 +1,5 @@
 import { oneOf } from "../contracts/primitives";
+import { FUNNEL_EVENTS, funnelEnabled, isFunnelEvent, matchesTool, type FunnelEvent } from "./funnel";
 import { isLaunchPath, isStudyBuild } from "./launch";
 import { isPreviewSite } from "./preview";
 import { isFreeSiteOnly } from "./release";
@@ -40,14 +41,15 @@ export const EVENT_TYPES = [
   "referral",
 ] as const;
 
-export type EventType = (typeof EVENT_TYPES)[number];
+export type EventType = (typeof EVENT_TYPES)[number] | FunnelEvent;
 
-/** Only the names in the privacy gate's analytics inventory. No event properties or identifiers. */
+/** Legacy analytics inventory plus fixed daily counters. No event properties or identifiers. */
 export const countableEvent = oneOf([
   "visit", "start_safety_check_click", "intake_start", "intake_step_complete",
   "intake_data_boundary_view", "plan_recommendation_view", "plan_select_household",
   "concierge_enquiry_start", "concierge_enquiry_submit", "school_enquiry_start",
   "school_enquiry_submit", "emergency_signpost_click", "what_we_ask_view",
+  ...FUNNEL_EVENTS,
 ] as const satisfies readonly EventType[]);
 
 export function measurementEnabled() {
@@ -66,15 +68,31 @@ export interface EventInput {
  * Fire-and-forget client helper: POST a funnel event to /api/events.
  * Never throws into the UI — analytics must not break the page.
  */
-export async function track(input: EventInput): Promise<void> {
+export function track(input: EventInput): Promise<void> {
+  return sendCount(input);
+}
+
+/** F8 callers have only a fixed name, no legacy session or properties argument. */
+export function trackTool(type: FunnelEvent): Promise<void> {
+  return sendCount({ type });
+}
+
+async function sendCount(input: EventInput): Promise<void> {
   try {
     if (!measurementEnabled()) return;
     const { type } = input;
     if (!countableEvent(type)) return;
+    const daily = isFunnelEvent(type);
+    if (daily) {
+      if (!funnelEnabled() || typeof window === "undefined") return;
+      const path = window.location.pathname;
+      if (!path || !matchesTool(type, path)) return;
+    } else if (funnelEnabled()) return;
     await fetch("/api/events", {
       method: "POST",
       credentials: "omit",
       referrerPolicy: "no-referrer",
+      ...(daily && { redirect: "error", mode: "same-origin" }),
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ type }),
       keepalive: true,
