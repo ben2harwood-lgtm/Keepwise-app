@@ -62,9 +62,9 @@ The listing text, privacy answers and reviewer notes for version 1 are in `SUBMI
 - Privacy labels (iOS) and Data safety (Play): the website collects an email address and purchase history for
   members (Team 2 to confirm). The app itself collects nothing, no tracking, no third-party SDKs.
 - Support URL `https://keepwise.uk/trust` or a contact page; privacy policy `https://keepwise.uk/privacy`.
-- Account deletion is held. The bundled `account-deletion.html` explains the hold and sends nothing.
-  The native guards and store-app middleware block `/account/delete` and `/auth/delete-account`.
-  The website's `/account` mentions support. That does not establish a working deletion channel.
+- Account deletion is built and awaiting device checks and Ben’s Apple/Play answers. In R1 the bundled
+  page links to `https://keepwise.uk/account/delete` in the sign-in view. Only the website submits the form.
+  Verify that public URL and the email request route before entering the Play answers.
 
 ## Real-device handoff (pending)
 
@@ -74,11 +74,12 @@ Keep the checker off. Use no real account data, calls or messages.
 1. Cold-start in airplane mode. Confirm the offline note, no paste box and no website tiles.
    Open **Who to contact**, check the numbers are readable, then return via **KeepWise**.
    Reading the page offline does not verify calls, texts or external websites.
-2. Open **Account deletion** offline and again after reconnecting. Expect the same local notice,
-   no input or submission, and a working return link. Website links should return on reconnect.
-3. Keep submission blocked until Team 2 and Ben confirm a usable deletion path and the matching
-   listing wording. A separate reviewed change must replace the local notice, reconcile the guards
-   and prove the path on both devices with a test account before anyone claims it works.
+2. Open **Delete my account** offline. Check the connection note, no local form and a working return link.
+   Reconnect and tap **Continue to delete my account**. Check the signed-out instructions and email link.
+3. On an R1 test build, sign in with a disposable test account. Verify the same session from home and
+   Account, the running membership block, the cancellation or refund route and, after the membership ends,
+   confirmation, deletion and sign-out. Check for prices or buying links on each deletion screen.
+   Keep submission blocked until both devices pass and Team 2 and Ben verify the route and store answers.
 
 ## Notes for Apple's reviewer (paste in App Review Information)
 

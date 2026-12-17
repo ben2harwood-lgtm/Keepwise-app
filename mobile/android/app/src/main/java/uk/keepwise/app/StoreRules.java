@@ -11,7 +11,7 @@ import java.util.Locale;
  * Plain Java so it runs in unit tests (src/test/.../StoreRulesTest.java).
  */
 final class StoreRules {
-    static final String[] BLOCKED_PATHS = { "/checkout", "/pricing", "/gift", "/api/billing", "/account/delete", "/auth/delete-account" };
+    static final String[] BLOCKED_PATHS = { "/checkout", "/pricing", "/gift", "/api/billing" };
     static final String[] KEEPWISE_HOSTS = { "keepwise.uk", "www.keepwise.uk", "keepwise-preview.ben2harwood.workers.dev" };
 
     private StoreRules() {}
@@ -49,6 +49,7 @@ final class StoreRules {
             return true;
         }
         while (path.length() > 1 && path.endsWith("/")) path = path.substring(0, path.length() - 1);
+        if (path.startsWith("/account/delete/") || path.startsWith("/auth/delete-account/")) return true;
         for (String blocked : BLOCKED_PATHS) {
             if (path.equals(blocked) || path.startsWith(blocked + "/")) return true;
         }
