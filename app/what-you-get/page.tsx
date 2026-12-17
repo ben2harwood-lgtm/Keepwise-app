@@ -1,5 +1,6 @@
 import { searchMetadata } from "@/lib/search";
 import React from "react";
+import { PurchaseNotes } from "../../components/TrustNotes";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
@@ -40,7 +41,7 @@ export default function WhatYouGetPage() {
               to do when something goes wrong. {brand.name} brings it together for the whole household, sourced,
               dated and kept current.
             </p>
-            <BuyBox sales={sales} />
+            <BuyBox sales={sales}><PurchaseNotes surface="/what-you-get" /></BuyBox>
           </div>
         </section>
 
@@ -68,7 +69,7 @@ export default function WhatYouGetPage() {
                 <p className="kw-home-price__line">{offer.priceLine}</p>
                 <p className="kw-home-fine">{offer.refund}</p>
               </div>}
-              <BuyBox sales={sales} />
+              <BuyBox sales={sales}><PurchaseNotes surface="/what-you-get" /></BuyBox>
               {servedPath("/how-it-works") && (
                 <p className="kw-home-more"><Link href="/how-it-works" prefetch={false}>How it works <span aria-hidden="true">→</span></Link></p>
               )}

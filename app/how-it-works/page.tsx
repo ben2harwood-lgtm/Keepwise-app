@@ -1,5 +1,6 @@
 import { searchMetadata } from "@/lib/search";
 import React from "react";
+import { PurchaseNotes } from "../../components/TrustNotes";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
@@ -122,7 +123,7 @@ export default function HowItWorksPage() {
             {servedPath("/what-you-get") && (
               <p className="kw-home-more"><Link href="/what-you-get" prefetch={false}>See everything you get <span aria-hidden="true">→</span></Link></p>
             )}
-            <BuyBox sales={sales} />
+            <BuyBox sales={sales}><PurchaseNotes surface="/how-it-works" /></BuyBox>
           </div>
         </section>
       </main>

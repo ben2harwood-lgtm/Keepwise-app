@@ -12,6 +12,11 @@ const saving = monthly * 12 - yearly;
 export const annualComparison = `${price} a year, equivalent to ${gbpPence(Math.round(yearly / 12))} a month`;
 export const annualSaving = `Save ${gbpPence(saving)} a year when you pay annually${saving === monthly * 3 ? ", equivalent to three months free" : ""}.`;
 export const paymentTerms = "Cancel any time in one step from your account. Get a full refund within 14 days of every payment, including renewals.";
+export const purchaseCopy = {
+  stripe: "Payments are handled by Stripe. We never see or store your card number.",
+  renewal: "Your plan renews automatically unless you cancel in your account.",
+  refund: "You can ask for a full refund within 14 days of each payment.",
+};
 export const plusBenefits = [
   "A prepaid year for another household. It unlocks after your 14-day refund window and does not renew automatically.",
   "Printable instructions for carers and family members, with an AI agreement for each child.",

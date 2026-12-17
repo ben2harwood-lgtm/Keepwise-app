@@ -7,6 +7,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { after } from "next/server";
 import { senderFromEnv } from "../lib/notices/provider";
 import { coolingOffNotice } from "../lib/notices/templates";
+const requestHeaders = vi.hoisted(() => new Headers());
+vi.mock("next/headers", () => ({ headers: async () => requestHeaders }));
 vi.mock("next/server", () => ({ after: vi.fn() }));
 vi.mock("../lib/notices/provider", async (original) => ({
   ...await original<typeof import("../lib/notices/provider")>(), senderFromEnv: vi.fn(),
@@ -24,6 +26,7 @@ import { paymentRefund, type MemberSubscription } from "../lib/billing/membershi
 
 const now = Date.parse("2027-02-01T12:00:00.000Z");
 const APP = "https://keepwise.test";
+const STORE_UA = "Mozilla/5.0 (Android) KeepWiseApp/1 (android)";
 
 type RenewalCapture = { at: number | null; refunded?: number; outstanding?: boolean };
 function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolean; refundFailsOnce?: boolean; capture?: RenewalCapture } = {}) {
@@ -130,7 +133,7 @@ function pastDue(capture?: RenewalCapture) {
   return f;
 }
 const post = (body: string, origin = APP) => POST(new Request(`${APP}/api/account/membership`, { method: "POST", body,
-  headers: { origin, "content-type": "application/x-www-form-urlencoded" } }));
+  headers: { origin, "content-type": "application/x-www-form-urlencoded", "user-agent": requestHeaders.get("user-agent")! } }));
 async function follow(response: Response) {
   const result = new URL(response.headers.get("location")!, APP).searchParams.get("result")!;
   return renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
@@ -158,6 +161,7 @@ async function renewalInstructions(paidAt: Date | null) {
 }
 
 beforeEach(() => {
+  requestHeaders.set("user-agent", "Mozilla/5.0 Safari/604.1");
   vi.useFakeTimers(); vi.setSystemTime(now); vi.stubEnv("NODE_ENV", "test"); vi.stubEnv("APP_URL", APP);
   vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_year");
   vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture"); vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40));
@@ -165,6 +169,45 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
 
 describe("KW-S2 account membership actions", () => {
+  it("omits the resume form and undo prompt in the store app after cancellation", async () => {
+    const f = fixture();
+    f.subRow.cancel_at_period_end = true;
+    const render = async () => renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "cancelled" }) }));
+    expect(await render()).toContain("Keep my membership");
+    requestHeaders.set("user-agent", STORE_UA);
+    const html = await render();
+    expect(html).not.toMatch(/Keep my membership|value="resume"|you can undo this/);
+    expect(html).toContain("Your membership will not renew");
+    expect(html).toContain('value="refund"');
+  });
+
+  it("refuses a direct store app resume before any renewal claim or provider call", async () => {
+    const f = fixture();
+    f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = true;
+    requestHeaders.set("user-agent", STORE_UA);
+    const response = await post("action=resume");
+    expect(response.status).toBe(403);
+    expect(await response.text()).toContain("KeepWise website");
+    expect(f.rpc).not.toHaveBeenCalled();
+    expect(f.fetcher).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["cancel", "", "cancelled"],
+    ["end-now", "", "ended"],
+    ["refund", "&invoice=in_first", "refunded"],
+  ])("keeps %s available in the store app", async (action, fields, result) => {
+    const f = action === "end-now" ? pastDue() : fixture();
+    if (action === "end-now") f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = true;
+    requestHeaders.set("user-agent", STORE_UA);
+    const html = renderToStaticMarkup(await AccountPage({}));
+    expect(html).toContain(`name="action" value="${action}"`);
+    expect(html).not.toContain('value="resume"');
+    const response = await post(`action=${action}${fields}`);
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe(`/account?result=${result}`);
+  });
+
   it("does not act on ambiguous acknowledgement records", async () => {
     const f = fixture();
     f.rpc.mockResolvedValueOnce({ data: ["first", "second"].map(key => ({ key, notified_at: new Date(now).toISOString() })) });
@@ -886,6 +929,25 @@ describe("Family to Family Plus", () => {
     vi.stubEnv("PLUS_ON_SALE", "1");
   });
   afterEach(() => vi.restoreAllMocks());
+
+  it("omits the upgrade form, quote and prices from store app HTML even when web upgrades are available", async () => {
+    monthly();
+    expect(renderToStaticMarkup(await AccountPage({}))).toContain('value="upgrade"');
+    requestHeaders.set("user-agent", STORE_UA);
+    const html = renderToStaticMarkup(await AccountPage({}));
+    expect(html).not.toMatch(/<form data-kw-buy|Upgrade to KeepWise Family Plus|value="upgrade"|name="quote"|in_first\.2027-02-15\.19350|£199|£5\.50|£193\.50/);
+    expect(html).toContain('value="cancel"');
+  });
+
+  it("refuses a valid store app upgrade before preparing or charging it", async () => {
+    const f = monthly();
+    requestHeaders.set("user-agent", STORE_UA);
+    const response = await post(form);
+    expect(response.status).toBe(403);
+    expect(await response.text()).toContain("KeepWise website");
+    expect(f.rpc).not.toHaveBeenCalled();
+    expect(f.write).not.toHaveBeenCalled();
+  });
 
   it("quotes the net amount and replaces the existing item in one idempotent write without automatic proration", async () => {
     const f = monthly();
