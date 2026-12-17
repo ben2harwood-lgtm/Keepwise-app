@@ -10,6 +10,13 @@ const preview = process.env.KEEPWISE_PREVIEW ?? "";
 /** @type {import('next').NextConfig} */
 const baseConfig = {
   reactStrictMode: true,
+  async headers() {
+    // Keep purchase IDs and signed unsubscribe links out of the Referer header.
+    return ["/account/:path*", "/emails/unsubscribe", "/library/emails"].map((source) => ({
+      source,
+      headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
+    }));
+  },
   env: {
     KEEPWISE_SEARCH_LIVE: process.env.KEEPWISE_SEARCH_LIVE ?? "",
     KEEPWISE_RELEASE: release, KEEPWISE_STUDY: study, KEEPWISE_PREVIEW: preview,
