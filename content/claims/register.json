@@ -394,7 +394,9 @@
       "evidence": "Proposed support policy in docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md. Ben to confirm recipients, basis and deletion before release.",
       "scope": "Enquiries sent to the configured support address.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Email is used for another purpose or support arrangements change."
     },
     {
@@ -428,7 +430,9 @@
       "evidence": "app/auth/request/route.ts, lib/notices/templates.ts and the subscription runbook. Ben to confirm readiness before publication.",
       "scope": "Membership release only.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Email purposes, scheduling or availability change."
     },
     {
@@ -480,7 +484,9 @@
       "evidence": "lib/auth/session.ts reads the household access window only when lib/sync/switch.ts enables sharing.",
       "scope": "Sharing off or paused.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Household entitlements change."
     },
     {
@@ -636,7 +642,9 @@
       "evidence": "lib/notices/choices.ts and supabase/migrations/kwn_notices.sql record opt-in times and allow unsubscribe.",
       "scope": "Optional member email preferences.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Optional emails or consent records change."
     },
     {
@@ -652,7 +660,9 @@
       "evidence": "supabase/migrations/kwn_cancellation_dates.sql separates signed send and delivery events for cancellation and refund dates. kwn_notices.sql links records to account deletion.",
       "scope": "Dispatch, delivery and bounce records for member notices.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The provider, delivery records, retention or cancellation rules change."
     },
     {
@@ -704,7 +714,9 @@
       "evidence": "Proposed legal basis in docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md and delivery records in kwn_confirmation.sql. Ben to confirm.",
       "scope": "Membership release only.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Payment or delivery record requirements change."
     },
     {
@@ -1937,7 +1949,9 @@
       "evidence": "G8. kws_gift.sql and kws_gift_confirmation.sql share the lock on issue, replacement and use. See tests/gift.test.tsx, tests/checkout.test.ts and tests-db/local-stack.test.ts. PostgreSQL and hosted checks required.",
       "scope": "Standalone £99 prepaid gift. The later cancellation or refund deadline controls release after the first saved confirmation.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The gift price, refund window, code availability, access period or renewal rule changes."
     },
     {
@@ -1949,7 +1963,9 @@
       "evidence": "G8. lib/billing/subscription.ts calculates both UK deadlines. See tests/gift.test.tsx and tests-db/local-stack.test.ts for late confirmation and refunds.",
       "scope": "Standalone gifts only. A refund voids an unused code. The PR 87 regression test preserves already-redeemed access.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The UK cancellation deadline or the effect of a refund on redeemed gifts changes."
     },
     {
@@ -1977,7 +1993,9 @@
       "evidence": "lib/billing/subscription.ts applies the payment promise and any longer statutory period. See tests/subscription-rules.test.ts and tests/membership-actions.test.ts.",
       "scope": "An unrefunded membership payment within the full refund period shown on the account.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The promise, deadline rules or account refund action changes."
     },
     {
@@ -2041,7 +2059,9 @@
       "evidence": "Team 2 E4. See docs/launch/SUBSCRIPTIONS.md, tests/membership-actions.test.ts and tests-db/subscriptions.test.ts.",
       "scope": "Family to Family Plus upgrades in test mode only. Live checkout remains closed.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The upgrade credit, term or reinstatement rule changes."
     },
     {
@@ -2053,7 +2073,9 @@
       "evidence": "Team 2 E4. See docs/launch/SUBSCRIPTIONS.md, tests/membership-actions.test.ts and tests-db/subscriptions.test.ts.",
       "scope": "Family to Family Plus upgrades in test mode only. Live checkout remains closed.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The upgrade credit, term or reinstatement rule changes."
     },
     {
@@ -2235,7 +2257,9 @@
       "evidence": "F3 brief and lib/first-phone/facts.ts. Approvals, checking apps together and contacts have rough estimates of 5, 5 and 10 minutes for each platform.",
       "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
     },
     {
@@ -2319,7 +2343,9 @@
       "evidence": "The SharePlan button offers the browser share sheet or a message to copy. The parent chooses the recipient.",
       "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
     },
     {
@@ -2386,7 +2412,9 @@
       "evidence": "lib/first-phone/browser.ts clears temporary and stored answers. BrowserPrivacy removes the shared progress record and reads back both keys. See tests/ult/fin-ult-m4/privacy.test.tsx.",
       "scope": "Successful local clear on this browser profile only. Excludes downloaded copies, other devices and other open tabs' memory.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "First Phone answers or progress move to different storage or the clear action changes."
     },
     {
@@ -3441,7 +3469,9 @@
       "evidence": "The builder holds card fields in component state and passes none to ShareToFamily. See tests/free-tools/code-word-share.test.tsx.",
       "scope": "Card fields used to make printable cards. The invitation is separate.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Card fields are saved or shared."
     },
     {
@@ -3505,7 +3535,9 @@
       "evidence": "The fixed text remains visible with the WhatsApp and SMS links after a share error.",
       "scope": "Web Share failure other than cancellation.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Fallbacks or error handling change."
     },
     {
@@ -3553,7 +3585,9 @@
       "evidence": "tests/free-tools/code-word-share.test.tsx checks the signed-out route and server-rendered steps.",
       "scope": "Your family callback card. Reading the short version excludes printing and the family conversation.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The steps or access rules change."
     },
     {
@@ -3617,7 +3651,9 @@
       "evidence": "content/evidence/code-word-never-replaces-the-callback.json and the existing /code-word guidance.",
       "scope": "Make your own word with your family. The callback still applies when the caller knows the word.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The spoken word or callback guidance changes."
     },
     {
@@ -3633,7 +3669,9 @@
       "evidence": "content/guides/parcel-texts.mdx and its Royal Mail and NCSC links and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -3669,7 +3707,9 @@
       "evidence": "PrintTwoPhoneTest triggers the print stylesheet in GuidePage.module.css. A4 pagination still needs a browser check.",
       "scope": "Optional two-phone test in both guides. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3681,7 +3721,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3693,7 +3735,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3777,7 +3821,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the Android guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3837,7 +3883,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3853,7 +3901,9 @@
       "evidence": "content/guides/parcel-texts.mdx and its Royal Mail and NCSC links and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -3870,7 +3920,9 @@
       "evidence": "The named official source has its own consultedOn date. The guide and consultation must be within the Team 10 window and the weekly watcher must cover that URL. See tests/guides/freshness-marks.test.tsx.",
       "scope": "The free guide shown on the page. The link uses the source title and the date is the consultation day, never a fetch, edit or device test.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The source, check window, watcher coverage or attribution changes."
     },
     {
@@ -3887,7 +3939,9 @@
       "evidence": "tests/guides/freshness-marks.test.tsx covers missing and overdue checks, open changes and failed fetches.",
       "scope": "The free guide lacks current evidence for a dated mark. This label includes checks awaiting attention.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The editorial queue or process no longer covers these checks."
     },
     {
@@ -3904,7 +3958,9 @@
       "evidence": "The q-wrong section in app/trust/page.tsx gives the existing contact instructions.",
       "scope": "Link to correction instructions for the public guide or platform page.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The trust page or its reporting instructions change."
     },
     {
@@ -3936,7 +3992,9 @@
       "evidence": "GOV.UK suspicious messages guidance and Take Five impersonation guidance and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -3984,7 +4042,9 @@
       "evidence": "GOV.UK suspicious messages guidance and Take Five impersonation guidance and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -4000,7 +4060,9 @@
       "evidence": "GOV.UK suspicious messages guidance and Take Five impersonation guidance and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -4032,7 +4094,9 @@
       "evidence": "Stop Scams UK and Take Five impersonation guidance and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -4048,7 +4112,9 @@
       "evidence": "content/guides/hacked-account-or-lost-phone.mdx and NCSC account recovery guidance and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -4064,7 +4130,9 @@
       "evidence": "content/guides/hacked-account-or-lost-phone.mdx and NCSC account recovery guidance and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -4096,7 +4164,9 @@
       "evidence": "content/sources/03/SRC-03-POLICE-SCOTLAND.json and SRC-03-THINK-FRAUD.json and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -4128,7 +4198,9 @@
       "evidence": "Stop Think Fraud fake website guidance and NCSC phishing guidance and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -4193,7 +4265,9 @@
       "evidence": "tests/free-tools/what-next.test.tsx checks the URL passed to the share sheet and cancellation.",
       "scope": "F2 share button for the public page link only.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Sharing includes additional content or no longer requires a button press."
     },
     {

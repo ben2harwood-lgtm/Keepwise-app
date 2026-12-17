@@ -11,10 +11,17 @@ import { claims } from "../../content/claims/register.json";
 import * as drafts from "../../content/guides/scam-texts";
 import { getGuide, guidesForArea } from "../../lib/guides";
 
-const slugs = [
-  "royal-mail-parcel-fee", "hmrc-refund", "hi-mum-new-number", "dvla-vehicle-tax",
-  "bank-fraud-team-call", "whatsapp-code-request", "deepfake-voice-call", "delivery-app-refund",
-];
+const claimStatuses = {
+  "royal-mail-parcel-fee": { "CLM-200": "approved", "CLM-201": "approved" },
+  "hmrc-refund": { "CLM-202": "pending-ben", "CLM-203": "approved" },
+  "hi-mum-new-number": { "CLM-204": "pending-ben", "CLM-205": "pending-ben" },
+  "dvla-vehicle-tax": { "CLM-206": "approved", "CLM-207": "approved" },
+  "bank-fraud-team-call": { "CLM-208": "pending-ben", "CLM-209": "approved" },
+  "whatsapp-code-request": { "CLM-241": "approved", "CLM-242": "approved" },
+  "deepfake-voice-call": { "CLM-243": "pending-ben", "CLM-244": "approved" },
+  "delivery-app-refund": { "CLM-245": "pending-ben", "CLM-246": "approved" },
+};
+const slugs = Object.keys(claimStatuses);
 const paths = slugs.map(slug => `/guides/${slug}`);
 
 afterEach(() => {
@@ -53,7 +60,7 @@ it("includes the guides in static paths and sitemap candidates only after releas
   expect(sitemap()).toEqual([]);
 });
 
-it.each(slugs)("renders a short answer and practical next steps for %s", async slug => {
+it.each(Object.entries(claimStatuses))("renders a short answer and practical next steps for %s", async (slug, statuses) => {
   vi.stubGlobal("React", React);
   const guide = drafts.scamTextGuides.find(g => g.slug === slug)!;
   const remote = Mdx({ source: guide.body }).props.children;
@@ -83,7 +90,10 @@ it.each(slugs)("renders a short answer and practical next steps for %s", async s
   expect(html).not.toMatch(/<form|<input|<textarea|scam-checker/i);
   const registered = claims.filter(c => c.surfaces.includes(`/guides/${slug}`));
   expect(registered.length).toBeGreaterThan(0);
-  expect(registered.every(c => c.status === "pending-ben")).toBe(true);
+  expect(Object.fromEntries(registered.map(c => [c.id, c.status]))).toEqual({
+    ...statuses,
+    "CLM-233": "pending-ben",
+  });
   // Require an exact match for the whole guide, including the table-formatted draft.
   const footer = registered.find(c => c.id === "CLM-233")!.wording;
   const wording = registered.map(c => c.wording);

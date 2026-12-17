@@ -42,7 +42,14 @@ it("keeps the draft out of the build and search, even if someone sets the flag b
   expect(sitemapPaths()).not.toContain(path);
   expect(robots().rules).toEqual({ userAgent: "*", disallow: "/" });
   expect(seasonal.map(c => c.wording)).toEqual(expect.arrayContaining([title, "Share or copy the checklist link"]));
-  for (const claim of seasonal) expect(claim.status).toBe("pending-ben");
+  expect(Object.fromEntries(seasonal.map(c => [c.id, c.status]))).toEqual({
+    "CLM-181": "approved",
+    "CLM-182": "pending-ben",
+    "CLM-183": "pending-ben",
+    "CLM-184": "approved",
+    "CLM-185": "pending-ben",
+    "CLM-231": "pending-ben",
+  });
 });
 
 function simulateSignOff() {
