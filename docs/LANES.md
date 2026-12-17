@@ -81,6 +81,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `astra/kw-lr-stop` | Team 8 Content | Codex | 1 | [Learning Review pilot stopping rules](content/course/assessment.md#learning-review-pilot), offline check and independent assessment limits |
 | `astra/kw-avail-state` | Team 1 Gate and release | Astra | 1 | Resolve marketing links and labels from the release lists and build flags. Keep independent route checks. |
 | `astra/kw-capacity` | Team 12 Notices and email | Codex | 2 | Rehearse 300 simultaneous renewals, deadline alerts and recovery offline |
+| `astra/kw-ui-coverage-audit` | Team 7 Style | Codex | 1 | [Liquid Glass source coverage](design/UI-COVERAGE.md) and raw colour regression tests for reviewed pages |
 | `astra/kw-lr-register` | Team 8 Content | Codex | 1 | Complete the [Learning Review register](content/course/learning-review-register.md) with reasons, deferred session adaptations and a genuine-case balance review |
 | `astra/kw-emergency-rule` | Coordination | Astra bridge (Codex) | 1 | Require editorial sign-off for emergency wording in the review rules and PR template |
 | `astra/kw-lr-table` | Team 8 Content | Astra | 1 | [Session 1 decision table and day-seven paper practice](content/course/decision-table.md#session-1--the-voice-and-the-ask). Independent callback review pending. No player changes. |
