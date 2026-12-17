@@ -2,6 +2,7 @@ import React from "react";
 import { PrintSession } from "./PrintSession";
 import { TELLS } from "./session-01";
 import { PRACTICE, SAMPLE } from "./sample";
+import { courseHints } from "./hints";
 import type { MixedReview } from "./mixed-review";
 import { CONSEQUENCE_HEADING, SORT_ACTIONS, type Option, type Route, type Step } from "./types";
 import { consequencesEnabled } from "./SessionData";
@@ -25,6 +26,7 @@ function answer(options: Option[]): string {
 const esc = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const p = (text: string) => `<p>${esc(text)}</p>`;
+const hintInstructions = "After two tries without a match, read just the clue. If they need another try after that, read the answer and explain why. Let them point to it.";
 
 function stepHtml(step: Step): string {
   let out = `<li class="${styles.step}"><h3 class="${styles.h3}">${esc(step.title)}</h3>`;
@@ -61,15 +63,17 @@ function answerHtml(step: Step, showScenes: boolean): string {
   if (step.kind === "choice" || step.kind === "contacts" || step.kind === "phrase") {
     const options = choices(step);
     const after = step.kind === "contacts" ? (step.after ?? []).map(p).join("") : "";
+    const clue = "hints" in step && step.hints?.[0] ? p(step.hints[0]) : "";
+    const reason = "answerReason" in step && step.answerReason ? p(step.answerReason) : "";
     if (showScenes && options.some(o => o.consequence)) {
       const entries = options.map(option => {
         const scene = option.consequence ? p(CONSEQUENCE_HEADING) + option.consequence.map(p).join("") : "";
-        const next = option.outcome === "next" ? after + p("Continue") : p("Rewind and try again");
+        const next = option.outcome === "next" ? reason + after + p("Continue") : p("Rewind and try again");
         return `<li class="${styles.scene}"><strong>${esc(option.label)}</strong>${scene}${p(option.feedback)}${next}</li>`;
       });
-      return `<li><strong>${esc(step.title)}</strong><ul>${entries.join("")}</ul></li>`;
+      return `<li><strong>${esc(step.title)}</strong>${clue}<ul>${entries.join("")}</ul></li>`;
     }
-    return `<li><strong>${esc(step.title)}:</strong> ${esc(answer(options))}${after}</li>`;
+    return `<li><strong>${esc(step.title)}:</strong> ${clue}${esc(answer(options))}${reason}${after}</li>`;
   }
   if (step.kind === "say") return `<li><strong>${esc(step.title)}</strong>${step.example.map(p).join("")}</li>`;
   return "";
@@ -82,11 +86,15 @@ function PaperChoices({ title, steps }: { title: string; steps: Step[] }) {
       <ol className={styles.steps} dangerouslySetInnerHTML={{ __html: steps.map(stepHtml).join("") }} />
       <details className={styles.answers}>
         <summary className={styles.summary}>Answers for the adult · {title}</summary>
+        {steps.some(step => "hints" in step && step.hints?.length) && <p>{hintInstructions}</p>}
         {steps.map((step) => choices(step).length > 0 && (
           <section key={step.title}>
             <h3 className={styles.h3}>{step.title}</h3>
+            {"hints" in step && step.hints?.[0] && <p>{step.hints[0]}</p>}
             {choices(step).map((option) => (
-              <p key={option.label}><strong>{option.label}</strong> · {option.feedback}</p>
+              <p key={option.label}><strong>{option.label}</strong> · {option.feedback}
+                {option.outcome === "next" && "answerReason" in step && step.answerReason && <> {step.answerReason}</>}
+              </p>
             ))}
           </section>
         ))}
@@ -109,7 +117,7 @@ function routeHtml(route: Route): string {
   const showScenes = consequencesEnabled() && route.steps.some(step => choices(step).some(o => o.consequence));
   const foldKey = showScenes || route.steps.some(step => step.kind === "phrase" || step.kind === "order" || step.kind === "sort");
   const title = esc(`Answers for the adult: ${route.name}`);
-  const answers = `<ol>${route.steps.map(step => answerHtml(step, showScenes)).join("")}</ol>
+  const answers = `${courseHints ? p(hintInstructions) : ""}<ol>${route.steps.map(step => answerHtml(step, showScenes)).join("")}</ol>
 ${p("\u201cRewind\u201d is never a telling-off: say \u201cThat's what the message wanted. Let's rewind and try the check.\u201d")}`;
   const key = foldKey
     ? `<details class="${styles.answers}"><summary class="${styles.summary}">${title}</summary>${answers}</details>`

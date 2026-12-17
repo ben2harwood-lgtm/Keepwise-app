@@ -22,6 +22,20 @@ type Picked = { label: string; option: Option } | null;
 
 const playerLabel = (option: Option) => option.playerLabel ?? option.label;
 
+function stepFeedback(step: Step, picked: Picked, misses: number) {
+  const feedback = picked?.option.feedback;
+  if (step.kind !== "choice" && step.kind !== "contacts") return feedback;
+  const hint = step.hints?.[0];
+  if (!hint || misses < 2 || picked?.option.outcome === "next") return feedback;
+  if (misses === 2) return `A clue to try. ${hint}`;
+  const options = step.kind === "choice" ? step.options : step.contacts;
+  const answer = options.find(option => option.outcome === "next");
+  if (!answer) return feedback;
+  const label = playerLabel(answer);
+  const action = label.startsWith("“") ? label : `“${label}”`;
+  return `One way to do it. ${action} ${step.answerReason ?? answer.feedback}`;
+}
+
 function localVoice(synth: SpeechSynthesis) {
   try {
     const local = synth.getVoices().filter((voice) => voice.localService === true);
@@ -208,6 +222,7 @@ export function SessionPlayer({
   const round = reviewing ? review : undefined;
   const steps = round?.cases ?? route?.steps;
   const [picked, setPicked] = useState<Picked>(null);
+  const [misses, setMisses] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [draft, setDraft] = useState<string[]>([]);
   const step = changing ? undefined : steps?.[index];
@@ -246,6 +261,7 @@ export function SessionPlayer({
     setRoute(next);
     setReviewing(false);
     setIndex(0);
+    setMisses(0);
     setPicked(null);
     setRevealed(false);
     setDraft([]);
@@ -259,6 +275,7 @@ export function SessionPlayer({
       if (returnCards && steps?.[index + 1]?.kind === "end") setFinished(true);
       setIndex((value) => value + 1);
     }
+    setMisses(0);
     setPicked(null);
     setRevealed(false);
     setDraft([]);
@@ -391,6 +408,7 @@ export function SessionPlayer({
     );
   }
 
+  const feedback = stepFeedback(step, picked, misses);
   const total = steps.length;
   const sample = route === SAMPLE;
   const practice = "practice" in route && route.practice;
@@ -412,7 +430,7 @@ export function SessionPlayer({
     reading.play([
       course && PRACTICE, cue,
       ...reminders.map((message) => `${message.from}: ${message.text}`),
-      stepSpeech(step, revealed, picked?.option.feedback, consequenceOrDraft),
+      stepSpeech(step, revealed, feedback, consequenceOrDraft),
       endReview?.title,
       step.kind === "contacts" && picked?.option.outcome === "next" && step.after?.join(" "),
     ].filter(Boolean).join(" "));
@@ -476,10 +494,17 @@ export function SessionPlayer({
         step={step}
         phone={inPhone ? { reminder: reminders[0], onStop: () => chooseRoute(null) } : undefined}
         picked={picked}
+        feedback={feedback}
         revealed={revealed}
         draft={draft}
         onDraft={setDraft}
-        onPick={setPicked}
+        onPick={(value) => {
+          setPicked(value);
+          if (value && value.option.outcome !== "next" && "hints" in step && step.hints?.length) {
+            setMisses(count => Math.min(count + 1, 3));
+          }
+        }}
+        showRewind={misses < 3}
         onReveal={() => setRevealed(true)}
         onNext={advance}
       />
@@ -526,6 +551,8 @@ function StepBody({
   step,
   phone,
   picked,
+  feedback,
+  showRewind = true,
   revealed,
   draft,
   onDraft,
@@ -536,6 +563,8 @@ function StepBody({
   step: Step;
   phone?: { reminder?: Message; onStop: () => void };
   picked: Picked;
+  feedback?: string;
+  showRewind?: boolean;
   revealed: boolean;
   draft: string[];
   onDraft: (draft: string[]) => void;
@@ -656,15 +685,15 @@ function StepBody({
       )}
 
       <div aria-live="polite" aria-atomic="true">
-        {picked && (
-          <div className={`${styles.feedback} ${styles[picked.option.outcome]}`}>
-            {picked.option.consequence && (
+        {feedback !== undefined && (
+          <div className={`${styles.feedback} ${styles[picked?.option.outcome ?? "stay"]}`}>
+            {picked?.option.consequence && (
               <>
                 <strong>{CONSEQUENCE_HEADING}</strong>
                 {picked.option.consequence.map((line) => <p key={line}>{line}</p>)}
               </>
             )}
-            <p>{picked.option.feedback}</p>
+            <p>{feedback}</p>
             {resolved && after.length > 0 && (
               <ul className={styles.after}>
                 {after.map((line) => (
@@ -677,7 +706,7 @@ function StepBody({
       </div>
 
       <div className={styles.actions}>
-        {picked?.option.outcome === "retry" && (
+        {showRewind && picked?.option.outcome === "retry" && (
           <button type="button" className="button button-secondary" onClick={retry}>
             Rewind and try again
           </button>

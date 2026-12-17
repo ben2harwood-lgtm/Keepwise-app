@@ -1,3 +1,4 @@
+import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 2: AI writes, it doesn't know. Script of record: docs/content/course/session-02-ai-writes-it-doesnt-know.md */
@@ -7,6 +8,7 @@ const HEALTH = { from: "Health page (practice)", text: "Teenagers need plenty of
 const OPENING: Step[] = [
   {
     kind: "choice",
+    ...help.source,
     title: "The quiz sheet",
     lead: "Your grown-up is about to print the answer sheet for the town quiz. What do you say?",
     message: { from: "Quiz chatbot", text: "The first boat built at Reed Yard was called Blue Plum. See Reed Yard Logbook, page 8." },
@@ -21,6 +23,7 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.record,
     title: "Who has the logbook?",
     lead: "Your grown-up wants to hear what page 8 says. Who should they ring?",
     contacts: [
@@ -35,6 +38,7 @@ const OPENING: Step[] = [
 const WEEK_LATER: Step[] = [
   {
     kind: "choice",
+    ...help.source,
     title: "A week later",
     lead: "You’re helping make a radio show. Your grown-up is about to read this out. What do you say?",
     message: { from: "AI script writer", text: "The bell at Moss Hall was made from old teaspoons, according to the hall’s guide." },
@@ -49,6 +53,7 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.record,
     title: "Who can read you the guide?",
     lead: "Choose a call for your grown-up to make.",
     contacts: [
@@ -76,6 +81,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "A fact for the class fact wall",
         message: { from: "Chatbot", text: "An octopus has three hearts. Source: Sea Secrets Annual, volume 12, page 88." },
         cards: [
@@ -94,6 +100,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "Which card says it?",
         lead: "Tap the card that really says an octopus has three hearts.",
         options: [
@@ -114,6 +121,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "Fresh case",
         message: { from: "Chatbot", text: "Bananas grow on trees. Source: The Big Book of Fruit, page 12." },
         cards: [{ from: "Garden centre card", text: "Bananas grow on very large plants that look like trees, but they are not trees." }],
@@ -141,6 +149,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.source,
         title: "The stadium caption",
         lead: "You’re writing a caption for the school sports page. What goes under your photo?",
         message: { from: "AI caption tool", text: "The first match under the lights at Brindle Ground ended in a draw, according to the opening night programme." },
@@ -155,6 +164,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "Where’s the match record?",
         lead: "Who can read you the result from the night?",
         contacts: [
@@ -166,6 +176,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "A history briefing",
         lead: "An AI wrote this for your homework. Decide first: what do you do with it?",
         message: {
@@ -187,6 +198,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "Sentence 1: Apollo 11 launched on July 20, 1969",
         cards: [{ from: "NASA", text: "Apollo 11 launched on July 16, 1969 and splashed down on July 24, 1969." }],
         options: [
@@ -200,6 +212,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "A pushback",
         lead: "Someone says: \"Apollo 11 is famous for July 20, so the launch date might be July 20.\"",
         options: [
@@ -211,6 +224,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "Sentence 2: the Eiffel Tower, March 31, 1889",
         cards: [{ from: "Encyclopedia", text: "The Eiffel Tower was completed on March 31, 1889 for the 1889 World Fair." }],
         options: [
@@ -224,6 +238,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "Sentence 3: the engineer's diary",
         options: [
           hmm("Keep it, it sounds right", "Nothing in front of you mentions a diary.",
@@ -236,6 +251,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "Fresh case",
         message: {
           from: "AI summary",
@@ -254,6 +270,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "A week later",
         lead: "You’ve got one free afternoon to spend with your cousin. What do you put in the family chat?",
         message: { from: "AI day planner", text: "The glass workshop at Ripple Mill runs drop-in sessions every Wednesday. It’s in the mill’s summer leaflet." },
@@ -268,6 +285,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "Who has the leaflet?",
         lead: "Which contact do you choose for the summer timetable?",
         contacts: [
@@ -293,6 +311,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.source,
         title: "Costing a print run",
         lead: "You’ve taken your first paid order for gig posters. You need to quote a price tonight. What do you do?",
         message: { from: "AI quote assistant", text: "At Ink Orchard, the student rate includes folding at no extra cost. See section four of the trade price list." },
@@ -307,6 +326,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "What’s included?",
         lead: "Who can give you the wording of the current price list?",
         contacts: [
@@ -327,6 +347,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "\"Sleep two hours less (Smith and Patel 2021)\"",
         cards: [CATALOGUE],
         options: [
@@ -338,6 +359,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "\"The NHS recommends 8 to 10 hours\"",
         cards: [HEALTH],
         options: [
@@ -349,6 +371,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "\"Blue light is the main cause\"",
         cards: [HEALTH],
         options: [
@@ -360,6 +383,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "The sentence you'd actually write",
         cards: [HEALTH],
         options: [
@@ -371,6 +395,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "A week later",
         lead: "You’ve been offered a weekend shift across town. This answer would make the journey affordable. What’s your move?",
         message: { from: "Travel chatbot", text: "Your Copper Loop apprentice pass covers the Sunday night shuttle. See the autumn fares guide." },
@@ -385,6 +410,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "Which fare applies?",
         lead: "Who can check your pass against the current guide?",
         contacts: [

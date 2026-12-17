@@ -630,6 +630,87 @@ it("offers the same case to read together, listen to or take on paper before pla
   expect(intro).not.toContain("Read aloud</button>");
 });
 
+describe("course hints on repeated choices", () => {
+  const clue = "What could someone do with the code?";
+  const reason = "The code could let someone into the account.";
+  const contact = "Which contact was there before the message arrived?";
+
+  async function enabled() {
+    vi.stubEnv("NEXT_PUBLIC_COURSE_HINTS", "1");
+    vi.resetModules();
+    const { ROUTES: routes } = await import("../../components/course/session-01");
+    const voice = withSpeech();
+    vi.stubGlobal("document", { getElementById: () => ({ textContent: JSON.stringify(routes) }) });
+    vi.stubGlobal("requestAnimationFrame", (run: FrameRequestCallback) => run(0));
+    voice.page.click("Together");
+    return voice;
+  }
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("keeps the existing loop by default, without embedding proposed hints", () => {
+    expect(JSON.stringify(ROUTES)).not.toContain(clue);
+    const page = mount(player);
+    page.click("Together");
+    for (let i = 0; i < 3; i++) page.click("Read Grandma the code");
+    expect(page.html()).toContain("Rewind and try again");
+    expect(page.html()).not.toContain(reason);
+  });
+
+  it("gives one clue after rewind and another pick, then models the repair without marking it done", async () => {
+    const { page, speech } = await enabled();
+    const read = () => {
+      page.click("Read aloud");
+      return speech.speak.mock.calls.at(-1)![0].text;
+    };
+    expect(page.html()).not.toContain(clue);
+    expect(read()).not.toContain(reason);
+    page.click("Read Grandma the code");
+    expect(page.html()).toContain("like a key");
+    expect(read()).not.toContain(clue);
+    page.click("Rewind and try again");
+    page.click("Not sure");
+    expect(page.html().split(clue)).toHaveLength(2);
+    expect(read()).toContain(clue);
+    expect(page.html()).not.toContain(reason);
+    page.click("Read Grandma the code");
+    expect(page.html()).toMatch(/aria-live="polite" aria-atomic="true".*Wait, leave the code alone.*The code could let someone/);
+    expect(page.html()).not.toMatch(/Continue|Rewind and try again|attempt|score/i);
+    expect(read()).toContain(reason);
+    expect(speech.speak.mock.calls.at(-1)![0].text).not.toContain(clue);
+    page.click("Wait, leave the code alone");
+    expect(page.html()).toContain("The code stays private");
+    page.click("Continue");
+    expect(page.html()).not.toContain(reason);
+    page.click("Granddad");
+    expect(page.html()).not.toContain(contact);
+    page.click("Pizza place");
+    expect(page.html()).toContain(contact);
+    page.click("Reply to the new number");
+    expect(read()).toContain("Call Grandma (saved before today)");
+    expect(page.html()).toContain("A saved contact lets you check outside the new message.");
+    expect(page.html()).not.toContain("Grandma answers");
+    page.click("Call Grandma");
+    expect(page.html()).toContain("Grandma answers");
+    expect(page.storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it("keeps the clue on rewind but clears it on restart and skip", async () => {
+    const { page } = await enabled();
+    page.click("Read Grandma the code");
+    page.click("Read Grandma the code");
+    page.click("Rewind and try again");
+    expect(page.html()).toContain(clue);
+    page.click("Change route or restart");
+    page.click("Restart on Together");
+    page.click("Not sure");
+    expect(page.html()).not.toContain(clue);
+    page.click("Skip this step");
+    page.click("Granddad");
+    expect(page.html()).not.toContain(contact);
+  });
+});
+
 it("lets a player try a phrase again, reads only chosen feedback and clears it on Continue", () => {
   const routes = withInteractions(3, sessionThree, true);
   const { page, speech } = withSpeech();

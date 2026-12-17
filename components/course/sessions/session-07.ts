@@ -1,3 +1,4 @@
+import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 7: Who posted it first. Script: docs/content/course/session-07-who-posted-it-first.md */
@@ -5,6 +6,7 @@ import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } f
 const OPENING: Step[] = [
   {
     kind: "choice",
+    ...help.trace,
     title: "The missing banner",
     lead: "Your grown-up is about to pass this on to the street group. What do you say?",
     message: { from: "A forwarded appeal", text: "Help find our missing rainbow banner before tonight’s fair! Picture from the hall committee." },
@@ -17,6 +19,7 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.record,
     title: "Where did the appeal start?",
     lead: "Who should your grown-up ask for the first notice?",
     contacts: [
@@ -31,6 +34,7 @@ const OPENING: Step[] = [
 const WEEK_LATER: Step[] = [
   {
     kind: "choice",
+    ...help.trace,
     title: "A week later",
     lead: "Your grown-up wants to put this clip on the village page. What do you say?",
     message: { from: "A video in a walking group", text: "Look at the new rope bridge over our stream! Film by Pine Path Walks." },
@@ -45,6 +49,7 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.record,
     title: "Who knows where it was filmed?",
     lead: "Where should your grown-up ask for the first post?",
     contacts: [
@@ -72,6 +77,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.trace,
         title: "The park",
         message: { from: "A post", text: "Look! Our town park is flooded TODAY! (with a photo)" },
         options: [
@@ -85,6 +91,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.trace,
         title: "The clue",
         cards: [{ from: "Clue card", text: "The same photo in a local newspaper from three years ago." }],
         options: [
@@ -96,6 +103,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.trace,
         title: "Fresh case",
         message: { from: "The school's own page", text: "Snow day! School closed today. (with a photo of the playground)" },
         options: [
@@ -122,6 +130,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.trace,
         title: "The rehearsal room",
         lead: "You’re about to tell the cast where to meet. A screenshot lands in the group. What do you send?",
         message: { from: "Drama chat screenshot", text: "Rehearsal has moved to the gym today. From the Lantern Players noticeboard." },
@@ -136,6 +145,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "When did it first go up?",
         lead: "Who can find the original notice?",
         contacts: [
@@ -147,6 +157,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.trace,
         title: "A queue at the station",
         message: { from: "Group chat", text: "Huge queue at Hexley station RIGHT NOW. (with a video)" },
         lead: "Decide first. Then follow the trail.",
@@ -161,6 +172,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.trace,
         title: "The trail",
         cards: [
           { from: "First upload", text: "Four years ago." },
@@ -175,6 +187,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "Fresh case",
         message: { from: "A post", text: "Government confirms schools shut all week. (over a real storm photo)" },
         options: [
@@ -186,6 +199,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "Calibration case",
         message: { from: "A local news outlet's own account", text: "Live: fire engine on the high street now. (also reported on its website)" },
         options: [
@@ -203,6 +217,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.trace,
         title: "A week later",
         lead: "A clip shows boxes of graphic novels being unpacked. Your friends want to head over after school. What do you do?",
         message: { from: "Readers’ group repost", text: "Free comic swap at Pebble Branch this afternoon! Bring a book." },
@@ -217,6 +232,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "Where did the clip start?",
         lead: "Who can show you the first upload?",
         contacts: [
@@ -242,6 +258,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.trace,
         title: "The job advert",
         lead: "You’d have to give up a regular shift to attend an open interview. A cropped advert is circulating. What do you do?",
         message: { from: "Local vacancies feed", text: "Walk-in interviews this Saturday for paid floor staff at Mallow Stage. Original advert by the theatre." },
@@ -256,6 +273,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "Which Saturday?",
         lead: "Who can find the first advert with its full date?",
         contacts: [
@@ -276,6 +294,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.evidence,
         title: "What do you do?",
         cards: [
           { from: "Search panel", text: "First appearance: the school's own channel, two days earlier." },
@@ -292,6 +311,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.correction,
         title: "Then the harder part",
         lead: "You realise you shared a different wrong post last week.",
         options: [
@@ -303,6 +323,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.trace,
         title: "A week later",
         lead: "You’ve paid for a pitch at a record fair. You’re about to book a van when a cropped map appears. What’s your move?",
         message: { from: "Vinyl sellers’ thread", text: "All traders now unload at West Quay instead of the main gate. Map from the fair organisers." },
@@ -317,6 +338,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.record,
         title: "What did the organisers post?",
         lead: "Which contact can trace the map to its first publication?",
         contacts: [

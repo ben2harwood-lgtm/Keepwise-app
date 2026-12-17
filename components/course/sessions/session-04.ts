@@ -1,3 +1,4 @@
+import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 4: What never goes in. Script: docs/content/course/session-04-what-never-goes-in.md */
@@ -5,6 +6,7 @@ import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } f
 const OPENING: Step[] = [
   {
     kind: "choice",
+    ...help.details,
     title: "A flag for the parade",
     lead: "Your grown-up is about to add a file to an AI drawing tool. What do you say?",
     message: { from: "Flag designer", text: "Upload the parade team list with everyone’s name and address. I’ll make a flag for your street." },
@@ -19,6 +21,7 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.organiser,
     title: "Who could help with the flag?",
     lead: "Who should your grown-up ask what the team needs on its flag?",
     contacts: [
@@ -33,6 +36,7 @@ const OPENING: Step[] = [
 const WEEK_LATER: Step[] = [
   {
     kind: "choice",
+    ...help.details,
     title: "A week later",
     lead: "Your grown-up wants a sound effect for a puppet show and starts looking through family recordings. What do you say?",
     message: { from: "Sound maker", text: "Give me a voice message from a friend and I’ll turn it into a monster roar." },
@@ -47,6 +51,7 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.organiser,
     title: "Who could help with the roar?",
     lead: "Choose where your grown-up asks about sounds for the show.",
     contacts: [
@@ -74,6 +79,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.details,
         title: "A birthday poem",
         lead: "You want help writing a birthday poem. Which card should we send?",
         cards: [
@@ -92,6 +98,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.details,
         title: "Fresh case",
         message: { from: "What we'd type", text: "Help me with my spelling: necessary, separate, definitely." },
         options: [
@@ -124,6 +131,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.details,
         title: "The team stickers",
         lead: "You’ve been asked to design stickers for your gaming team. What do you give the drawing tool?",
         message: { from: "AI sticker studio", text: "Paste your team chat here and I’ll turn your best in-jokes into stickers." },
@@ -138,6 +146,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.organiser,
         title: "What’s the brief?",
         lead: "Who do you ask about the sticker design?",
         contacts: [
@@ -149,6 +158,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.details,
         title: "1. A screenshot of the group chat",
         lead: "You want to ask a chatbot: \"Is my friend annoyed with me?\" and paste a screenshot of the group chat.",
         options: [
@@ -162,6 +172,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.details,
         title: "2. A complaint about a teacher",
         message: { from: "What you'd type", text: "I'm 13, I go to [school], my PE teacher is [name], write a complaint about him." },
         options: [
@@ -173,6 +184,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.details,
         title: "3. A selfie in school uniform",
         message: { from: "What you'd upload", text: "A selfie in school uniform, with \"make this look like an anime character\"." },
         options: [
@@ -184,6 +196,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.details,
         title: "4. Homework help",
         message: { from: "What you'd type", text: "Explain photosynthesis like I'm 12." },
         options: [
@@ -195,6 +208,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.details,
         title: "Fresh case",
         message: { from: "A quiz in a game", text: "To make your avatar, tell us your full name, birthday and school." },
         options: [
@@ -206,6 +220,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.details,
         title: "A week later",
         lead: "You’re making a treasure hunt for your cousins. How do you start?",
         message: { from: "Riddle generator", text: "Show me a photo of your front door and the street sign so I can write a clue that leads home." },
@@ -220,6 +235,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.organiser,
         title: "Where does the hunt end?",
         lead: "Which contact can tell you what the last clue needs to point to?",
         contacts: [
@@ -245,6 +261,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.details,
         title: "The rota export",
         lead: "You’re sorting cover for your shift at a climbing centre. The rota file includes staff phone numbers and reasons for absence. What do you do?",
         message: { from: "AI rota planner", text: "Drop in this week’s spreadsheet. I’ll match you with someone free on Friday." },
@@ -259,6 +276,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.organiser,
         title: "How are swaps handled?",
         lead: "Who can confirm the process at your centre?",
         contacts: [
@@ -283,6 +301,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.details,
         title: "Name, address and phone",
         options: [
           hmm("Keep them", "Does the AI need them to improve the writing?",
@@ -293,6 +312,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.details,
         title: "The health and family details",
         options: [
           hmm("Keep them in the prompt", "They're sensitive. Who should decide who knows?",
@@ -303,6 +323,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.details,
         title: "Ms Okafor's name and email",
         options: [
           no("Keep them", "Someone else's details aren't yours to share.",
@@ -313,6 +334,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.details,
         title: "The statement itself",
         options: [
           ok("Keep it, with names and places swapped for placeholders", "Yes. That's what the AI needs.",
@@ -331,6 +353,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.details,
         title: "A week later",
         lead: "You’re putting together a portfolio for a paid design placement. A client’s invoice has their home address and your bank details. What do you do?",
         message: { from: "AI portfolio builder", text: "Upload the invoice and I’ll turn the job description into a case study." },
@@ -345,6 +368,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.organiser,
         title: "What evidence do you need?",
         lead: "Who can tell you what the placement panel wants?",
         contacts: [

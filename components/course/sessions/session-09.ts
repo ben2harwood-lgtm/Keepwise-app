@@ -1,3 +1,4 @@
+import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 9: When you can't tell. Script: docs/content/course/session-09-when-you-cant-tell.md */
@@ -7,6 +8,7 @@ const HELP =
 const OPENING: Step[] = [
   {
     kind: "choice",
+    ...help.adult,
     title: "The badge order",
     lead: "Your grown-up is about to reply. Neither of you knows who runs this chat. What do you say?",
     message: { from: "New badge group", text: "We missed you off the order. Send a picture of your club card and we’ll add you." },
@@ -21,6 +23,7 @@ const OPENING: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.contact,
     title: "Who could help with the order?",
     lead: "Pick someone your grown-up could call.",
     contacts: [
@@ -35,6 +38,7 @@ const OPENING: Step[] = [
 const WEEK_LATER: Step[] = [
   {
     kind: "choice",
+    ...help.adult,
     title: "A week later",
     lead: "You and your grown-up have been looking for help with a broken bike. Your grown-up starts typing. What do you say?",
     message: { from: "A new name on the repair board", text: "I can collect the bike. Tell me when everyone will be out." },
@@ -49,6 +53,7 @@ const WEEK_LATER: Step[] = [
   },
   {
     kind: "contacts",
+    ...help.contact,
     title: "Who can help you decide?",
     lead: "Choose where your grown-up asks about the offer.",
     contacts: [
@@ -76,6 +81,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.adult,
         title: "1. In a game",
         message: { from: "A name you don't know", text: "Want to be friends? I can give you free coins." },
         options: [
@@ -89,6 +95,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.adult,
         title: "2. A pop-up",
         message: { from: "Pop-up", text: "You won a tablet! Tap to claim." },
         options: [
@@ -100,6 +107,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.adult,
         title: "3. Grandma's usual number",
         message: { from: "Grandma (saved)", text: "I'm outside, my doorbell's broken!" },
         options: [
@@ -129,6 +137,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.adult,
         title: "The last bus",
         lead: "Your team is travelling home after a tournament. Two different pick-up times are going round. What do you do?",
         message: { from: "New travel chat", text: "The bus is leaving early. Come round to the side gate on your own and we’ll tick you off." },
@@ -143,6 +152,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.contact,
         title: "Who knows the plan?",
         lead: "Which contact can help you settle this while you stay with the group?",
         contacts: [
@@ -154,6 +164,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.ordinary,
         title: "1. A parent's saved number",
         message: { from: "Parent (saved)", text: "Running late, back by 6. Pasta's in the fridge." },
         options: [
@@ -165,6 +176,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.adult,
         title: "2. An unknown number",
         message: { from: "Unknown", text: "Is this Sam? I found your phone case at the park, what's your address so I can drop it round?" },
         options: [
@@ -176,6 +188,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.ordinary,
         title: "3. A classmate's account",
         message: { from: "Classmate", text: "Vote for me in the school council, link here (the link goes to the school's real site)." },
         options: [
@@ -187,6 +200,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.login,
         title: "4. A friend's account, odd wording",
         message: { from: "Friend's account", text: "can u lend me ur login for the game, just for today" },
         options: [
@@ -198,6 +212,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.app,
         title: "5. A deadline",
         message: { from: "Unknown", text: "Your Wi-Fi will stop at midnight. Reply YES to keep it." },
         options: [
@@ -223,6 +238,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.check,
         title: "A week later",
         lead: "You sent a short story to the school magazine. An account you don’t recognise knows the title. What do you do?",
         message: { from: "Page proofs account", text: "We’ve put your story on page six. Can you confirm the pen name you want under it?" },
@@ -237,6 +253,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.contact,
         title: "Who’s editing page six?",
         lead: "Where do you ask about the proof?",
         contacts: [
@@ -259,6 +276,7 @@ export const ROUTES: readonly Route[] = [
     steps: [
       {
         kind: "choice",
+        ...help.check,
         title: "The spare key",
         lead: "You’re finishing a paid pet-sitting job. The owner is away and you’ve had two different instructions for returning the key. What do you do?",
         message: { from: "Message signed “the neighbour”", text: "I’ve come to collect the flat key. The owner said to leave it under the planter if I miss you." },
@@ -273,6 +291,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.contact,
         title: "Who can authorise a handover?",
         lead: "Which number do you choose?",
         contacts: [
@@ -284,6 +303,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.login,
         title: "A younger sibling asks you",
         message: { from: "Younger sibling", text: "Someone in my game says they're from the game and need my password to give me a prize." },
         options: [
@@ -297,6 +317,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.app,
         title: "A grandparent asks you",
         message: { from: "Grandparent", text: "My bank texted, I need to confirm my details with this link." },
         options: [
@@ -308,6 +329,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.ordinary,
         title: "The adult asks you",
         message: { from: "Adult", text: "This one's from my work email, it's just the usual payslip notice." },
         options: [
@@ -328,6 +350,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "choice",
+        ...help.source,
         title: "A week later",
         lead: "You’ve paid a deposit for a daytime course. You’d prefer evenings, but your new shift clashes with the first evening class. What do you decide?",
         message: { from: "Workshop waiting list", text: "A place has opened up on the evening course. We can move your deposit if you let us know today." },
@@ -342,6 +365,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "contacts",
+        ...help.contact,
         title: "Can the deposit move?",
         lead: "Who can check your booking and the waiting list?",
         contacts: [
