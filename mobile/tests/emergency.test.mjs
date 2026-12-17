@@ -47,6 +47,9 @@ test("on a school concern, the police come before the school", () => {
 });
 
 test("the blackmail card's 999 threshold covers anyone, not only children", () => {
-  const card = offline.slice(offline.indexOf("Sextortion or blackmail in progress"));
+  const raw = offline.slice(offline.indexOf("Sextortion or blackmail in progress"));
+  assert.ok(raw.slice(0, 600).includes('If anyone is in immediate danger, call <a href="tel:999" aria-label="999 emergency services">999</a> now'));
+  // Check the original instruction independently of the newly required accessible name.
+  const card = raw.replace(' aria-label="999 emergency services"', "");
   assert.match(card.slice(0, 600), /If anyone is in immediate danger, call <a href="tel:999">999<\/a> now/);
 });

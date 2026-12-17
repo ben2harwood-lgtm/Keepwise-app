@@ -6400,6 +6400,198 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The paper key or teaching sequence changes."
+    },
+    {
+      "id": "CLM-960",
+      "wording": "12 monthly reminders scheduled. Timing can vary.",
+      "sources": [
+        "mobile/www/app.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "mobile/www/logic.js generates one-off dates. mobile/www/app.js compares pending IDs before reporting success. See mobile/tests/reminders.test.mjs.",
+      "scope": "Store apps only. Real-device checks outstanding.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-961",
+      "wording": "8 quarterly reminders scheduled. Timing can vary.",
+      "sources": [
+        "mobile/www/app.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "mobile/www/logic.js generates one-off dates. mobile/www/app.js compares pending IDs before reporting success. See mobile/tests/reminders.test.mjs.",
+      "scope": "Store apps only. Real-device checks outstanding.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-962",
+      "wording": "Could not update reminders. Please try again.",
+      "sources": [
+        "mobile/www/app.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Reminder queue and failure handling in mobile/www/app.js, exercised in mobile/tests/reminders.test.mjs.",
+      "scope": "Store apps only. Real-device checks outstanding.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-963",
+      "wording": "Could not confirm reminders. They may still arrive. Please try again.",
+      "sources": [
+        "mobile/www/app.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Reminder queue and failure handling in mobile/www/app.js, exercised in mobile/tests/reminders.test.mjs.",
+      "scope": "Store apps only. Real-device checks outstanding.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-964",
+      "wording": "Updating reminders…",
+      "sources": [
+        "mobile/www/app.js"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Reminder queue and failure handling in mobile/www/app.js, exercised in mobile/tests/reminders.test.mjs.",
+      "scope": "Store apps only. Real-device checks outstanding.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-965",
+      "wording": "Take ten minutes together and ask each other these questions.",
+      "sources": [
+        "mobile/www/check-in.html"
+      ],
+      "surfaces": [
+        "mobile/www/check-in.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
+      "scope": "Family conversation in the bundled check-in. No answers collected.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-966",
+      "wording": "What have you enjoyed online lately?",
+      "sources": [
+        "mobile/www/check-in.html"
+      ],
+      "surfaces": [
+        "mobile/www/check-in.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
+      "scope": "Family conversation in the bundled check-in. No answers collected.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-967",
+      "wording": "Has anything on a phone, in a game or in a message worried you?",
+      "sources": [
+        "mobile/www/check-in.html"
+      ],
+      "surfaces": [
+        "mobile/www/check-in.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
+      "scope": "Family conversation in the bundled check-in. No answers collected.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-968",
+      "wording": "What’s one thing we could do together this week to help?",
+      "sources": [
+        "mobile/www/check-in.html"
+      ],
+      "surfaces": [
+        "mobile/www/check-in.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
+      "scope": "Family conversation in the bundled check-in. No answers collected.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-969",
+      "wording": "Members · Open your household plan",
+      "sources": [
+        "mobile/www/check-in.html"
+      ],
+      "surfaces": [
+        "mobile/www/check-in.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Bundled discussion prompts with an optional online link to /library/household. See mobile/tests/reminders.test.mjs.",
+      "scope": "Family conversation in the bundled check-in. No answers collected.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-970",
+      "wording": "Start a family check-in",
+      "sources": [
+        "mobile/www/index.html"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "The link opens mobile/www/check-in.html from the app bundle.",
+      "scope": "Store apps only. Real-device checks outstanding.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-971",
+      "wording": "If a child is in immediate danger, call 999 now. Emergency services",
+      "sources": [
+        "mobile/www/emergency.html"
+      ],
+      "surfaces": [
+        "mobile/www/emergency.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Existing banner instruction in app/emergency/page.tsx with the service named for screen readers. See mobile/tests/accessibility.test.mjs.",
+      "scope": "Accessible name on the bundled emergency banner. Independent human emergency sign-off required.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
     }
   ]
 }

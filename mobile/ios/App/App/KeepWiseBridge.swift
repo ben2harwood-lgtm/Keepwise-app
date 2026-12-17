@@ -43,6 +43,12 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             let script = WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true)
             webView?.configuration.userContentController.addUserScript(script)
         }
+        // Register for taps on subsequent pages too, including offline help and member pages.
+        if let tapURL = Bundle.main.url(forResource: "reminder-tap", withExtension: "js", subdirectory: "public"),
+           let source = try? String(contentsOf: tapURL, encoding: .utf8) {
+            let tap = WKUserScript(source: source, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
+            webView?.configuration.userContentController.addUserScript(tap)
+        }
         // Hand a shared screenshot over once the checker page has loaded. Whatever finished loading, the waiting
         // picture is used once or dropped: only the checker on our own site, opened with #share-image, gets it.
         loadingObserver = webView?.observe(\.isLoading, options: [.new]) { [weak self] webView, _ in
@@ -393,7 +399,19 @@ enum StoreRules {
 final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     let identifier = "StoreRulesPlugin"
     let jsName = "StoreRules"
-    let pluginMethods: [CAPPluginMethod] = []
+    let pluginMethods = [CAPPluginMethod(name: "openCheckIn", returnType: CAPPluginReturnPromise)]
+
+    @objc func openCheckIn(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { [weak self] in
+            guard let bridge = self?.bridge, let webView = bridge.webView else {
+                call.reject("Web view unavailable")
+                return
+            }
+            let target = bridge.config.appStartServerURL.appendingPathComponent("check-in.html")
+            call.resolve()
+            webView.load(URLRequest(url: target))
+        }
+    }
 
     override func shouldOverrideLoad(_ navigationAction: WKNavigationAction) -> NSNumber? {
         StoreRules.isBlocked(navigationAction.request.url) ? true : nil

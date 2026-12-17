@@ -6,6 +6,7 @@ import ImageIO
 /// for the app, and opens the app on the scam checker. Nothing is sent anywhere from here.
 final class ShareViewController: UIViewController {
     private let label = UILabel()
+    private let done = UIButton(type: .system)
     private var started = false
 
     override func viewDidLoad() {
@@ -16,13 +17,44 @@ final class ShareViewController: UIViewController {
         label.adjustsFontForContentSizeCategory = true
         label.textAlignment = .center
         label.numberOfLines = 0
-        label.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(label)
+        done.setTitle("Done", for: .normal)
+        done.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+        done.titleLabel?.adjustsFontForContentSizeCategory = true
+        done.addTarget(self, action: #selector(dismissResult), for: .touchUpInside)
+        done.isHidden = true
+
+        let scroll = UIScrollView()
+        let stack = UIStackView(arrangedSubviews: [label, done])
+        stack.axis = .vertical
+        stack.spacing = 16
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(scroll)
+        scroll.addSubview(stack)
+        let margins = view.layoutMarginsGuide
+        let content = scroll.contentLayoutGuide
         NSLayoutConstraint.activate([
-            label.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            label.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-            label.leadingAnchor.constraint(greaterThanOrEqualTo: view.layoutMarginsGuide.leadingAnchor),
+            scroll.leadingAnchor.constraint(equalTo: margins.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: margins.trailingAnchor),
+            scroll.topAnchor.constraint(equalTo: margins.topAnchor),
+            scroll.bottomAnchor.constraint(equalTo: margins.bottomAnchor),
+            stack.leadingAnchor.constraint(equalTo: content.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: content.trailingAnchor),
+            stack.topAnchor.constraint(equalTo: content.topAnchor),
+            stack.bottomAnchor.constraint(equalTo: content.bottomAnchor),
+            stack.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor),
         ])
+    }
+
+    private func showResult(_ message: String) {
+        label.text = message
+        done.isHidden = false
+        done.heightAnchor.constraint(greaterThanOrEqualToConstant: 48).isActive = true
+        UIAccessibility.post(notification: .layoutChanged, argument: label)
+    }
+
+    @objc private func dismissResult() {
+        extensionContext?.completeRequest(returningItems: nil)
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -41,43 +73,36 @@ final class ShareViewController: UIViewController {
         let request = ShareRequest.begin()
         // Until the checker is live, nothing is read or saved: say so straight away.
         guard (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) == true else {
-            label.text = "Checking shared messages and screenshots in KeepWise opens soon. Nothing you shared was saved."
-            try? await Task.sleep(nanoseconds: 2_400_000_000)
-            extensionContext?.completeRequest(returningItems: nil)
+            showResult("Checking shared messages and screenshots in KeepWise opens soon. Nothing you shared was saved.")
             return
         }
         let offeredImage = hasImage()
         if offeredImage, let jpeg = await sharedImage() {
             // A newer share started while this one was reading: it wins, and this result is dropped.
             guard ShareRequest.isCurrent(request) else { extensionContext?.completeRequest(returningItems: nil); return }
-            await finish(saved: SharedImageInbox.put(jpeg, request: request))
+            finish(saved: SharedImageInbox.put(jpeg, request: request))
             return
         }
         // No picture, or one we couldn't read: fall back to any text or link that came with it.
         let text = await sharedText()
         if let text, !text.isEmpty {
             guard ShareRequest.isCurrent(request) else { extensionContext?.completeRequest(returningItems: nil); return }
-            await finish(saved: SharedInbox.put(text, request: request))
+            finish(saved: SharedInbox.put(text, request: request))
             return
         }
-        label.text = offeredImage
+        showResult(offeredImage
             ? "KeepWise couldn't read that picture, and it wasn't kept. Try sharing a screenshot instead."
-            : "KeepWise can check text, links and screenshots."
-        try? await Task.sleep(nanoseconds: 2_400_000_000)
-        extensionContext?.completeRequest(returningItems: nil)
+            : "KeepWise can check text, links and screenshots.")
     }
 
     @MainActor
-    private func finish(saved: Bool) async {
+    private func finish(saved: Bool) {
         if saved {
             if let url = URL(string: "keepwise://check") { openApp(url) }
-            label.text = "Open KeepWise to see the check."
-            try? await Task.sleep(nanoseconds: 600_000_000)
+            showResult("Open KeepWise to see the check.")
         } else {
-            label.text = "KeepWise couldn't save that for checking. Please try again."
-            try? await Task.sleep(nanoseconds: 2_400_000_000)
+            showResult("KeepWise couldn't save that for checking. Please try again.")
         }
-        extensionContext?.completeRequest(returningItems: nil)
     }
 
     private func hasImage() -> Bool {
