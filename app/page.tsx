@@ -7,6 +7,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { BuyBox } from "../components/BuyBox";
 import { brand } from "../lib/brand";
 import { offer } from "../lib/offer";
+import { firstPhoneQuestion, showHomeEntries } from "../lib/home-entries";
 import { salesShown } from "../lib/release";
 import { servedPath, showMembershipToday } from "../components/marketing/served";
 import { FullOffer, WhyNow } from "../components/marketing/Sections";
@@ -133,6 +134,22 @@ export default function HomePage() {
                 Would everyone in your family know what to check, and who to call back? {brand.name} gives your
                 household one plan, from a child&apos;s first phone to a grandparent&apos;s landline.
               </p>
+              {showHomeEntries() && (
+                <div className="mt-5 grid gap-4 rounded-kw-lg border border-solid border-kw-border-strong bg-kw-surface p-4">
+                  <div role="group" aria-labelledby="first-phone-question">
+                    <h3 id="first-phone-question" className="m-0 text-base text-kw-strong">{firstPhoneQuestion}</h3>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <Link className="button button-secondary" href="/first-phone#iphone" prefetch={false}>iPhone</Link>
+                      <Link className="button button-secondary" href="/first-phone#android" prefetch={false}>Android</Link>
+                    </div>
+                  </div>
+                  <Link className="flex min-h-12 flex-wrap items-center justify-between gap-2 text-kw-strong no-underline hover:underline"
+                    href="/first-hour" prefetch={false}>
+                    <strong>Worried about a call or text?</strong>
+                    <span className="kw-home-door__cta">Get free help <span aria-hidden="true">→</span></span>
+                  </Link>
+                </div>
+              )}
               {servedPath("/everything-we-cover") && (
                 <p className="kw-home-more">
                   <Link href="/everything-we-cover" prefetch={false}>Everything we cover, A to Z <span aria-hidden="true">→</span></Link>
