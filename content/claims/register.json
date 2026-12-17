@@ -5343,7 +5343,7 @@
     },
     {
       "id": "CLM-791",
-      "wording": "We plan to include:",
+      "wording": "We’re considering these features for Family Plus.",
       "sources": ["lib/plus-interest.ts"],
       "surfaces": ["/pricing"],
       "kind": "access",
@@ -5355,7 +5355,7 @@
     },
     {
       "id": "CLM-792",
-      "wording": "A family Circle across up to 4 households with a shared plan.",
+      "wording": "A family Circle where adults in different households can agree to share selected tasks.",
       "sources": ["lib/plus-interest.ts"],
       "surfaces": ["/pricing"],
       "kind": "access",
@@ -5367,31 +5367,7 @@
     },
     {
       "id": "CLM-793",
-      "wording": "App and AI-companion cards with last-checked dates.",
-      "sources": ["lib/plus-interest.ts"],
-      "surfaces": ["/pricing"],
-      "kind": "access",
-      "evidence": "KW-PLUS-C1, 16 December 2026. Pricing brief and tests/plus-coming.test.tsx. Planned features only.",
-      "scope": "Development panel on two-tier pricing only. No sale or reservation.",
-      "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
-      "withdrawWhen": "The planned offer changes or Plus becomes available."
-    },
-    {
-      "id": "CLM-794",
-      "wording": "Ask KeepWise, answers from our sourced library.",
-      "sources": ["lib/plus-interest.ts"],
-      "surfaces": ["/pricing"],
-      "kind": "access",
-      "evidence": "KW-PLUS-C1, 16 December 2026. Pricing brief and tests/plus-coming.test.tsx. Planned features only.",
-      "scope": "Development panel on two-tier pricing only. No sale or reservation.",
-      "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
-      "withdrawWhen": "The planned offer changes or Plus becomes available."
-    },
-    {
-      "id": "CLM-795",
-      "wording": "Advanced courses.",
+      "wording": "App cards showing sources and when the information was last checked.",
       "sources": ["lib/plus-interest.ts"],
       "surfaces": ["/pricing"],
       "kind": "access",
@@ -5403,7 +5379,7 @@
     },
     {
       "id": "CLM-796",
-      "wording": "Family does not include the planned Family Plus features.",
+      "wording": "Buying Family does not give you a Family Plus membership.",
       "sources": ["lib/plus-interest.ts"],
       "surfaces": ["/pricing"],
       "kind": "boundary",
@@ -5443,7 +5419,7 @@
     },
     {
       "id": "CLM-799",
-      "wording": "Email me once, when Family Plus is available. Nothing else.",
+      "wording": "If Family Plus launches, I’d like KeepWise to email me once about it. This does not sign me up for other emails.",
       "sources": ["lib/plus-interest.ts"],
       "surfaces": ["/pricing"],
       "kind": "privacy",
@@ -5483,7 +5459,7 @@
     },
     {
       "id": "CLM-802",
-      "wording": "Interest registered. Bookmark this private page to withdraw later.",
+      "wording": "Interest registered. Bookmark this link and keep it private. Anyone with it can withdraw the request until we start preparing the email.",
       "sources": ["lib/plus-interest.ts"],
       "surfaces": ["/pricing"],
       "kind": "privacy",
@@ -5523,24 +5499,12 @@
     },
     {
       "id": "CLM-805",
-      "wording": "We could not confirm your Family Plus email request. Please try again.",
+      "wording": "We couldn’t confirm whether your Family Plus email request was saved or withdrawn.",
       "sources": ["lib/plus-interest.ts"],
       "surfaces": ["/pricing"],
       "kind": "privacy",
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
-      "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
-      "withdrawWhen": "The consent, sender, withdrawal process or notification purpose changes."
-    },
-    {
-      "id": "CLM-806",
-      "wording": "Family Plus is available.",
-      "sources": ["lib/plus-interest.ts"],
-      "surfaces": ["email"],
-      "kind": "privacy",
-      "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
-      "scope": "One requested availability email only after a separate release decision.",
       "owner": "KW-PLUS-C1",
       "status": "pending-ben",
       "withdrawWhen": "The consent, sender, withdrawal process or notification purpose changes."
