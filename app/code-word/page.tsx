@@ -7,6 +7,7 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { CodeWordBuilder } from "../../components/free-tools/CodeWordBuilder";
 import { TryIt } from "../../components/free-tools/TryIt";
+import { WhatNext } from "../../components/free-tools/WhatNext";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * /code-word — signature moment 1 (free, no account, no sales prompt).
+ * /code-word — signature moment 1 (free, no account).
  * The word never replaces the callback. Nothing typed here is stored or sent (see CodeWordBuilder).
  */
 export default function CodeWordPage() {
@@ -89,6 +90,7 @@ export default function CodeWordPage() {
               Phone numbers checked 6 December 2026 against Stop Scams UK (159), Report Fraud and Police Scotland. This is general guidance, not legal or financial advice.
             </p>
           </section>
+          <WhatNext page="/code-word" />
         </div>
       </main>
       <SiteFooter />

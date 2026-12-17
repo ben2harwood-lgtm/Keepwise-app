@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
 import { PrintButton } from "../../components/free-tools/PrintButton";
+import { WhatNext } from "../../components/free-tools/WhatNext";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
@@ -221,6 +222,7 @@ export default function FirstHourPage() {
               Last checked 6 December 2026 against: Stop Scams UK (159); Report Fraud and Police Scotland (reporting routes); the Payment Systems Regulator (reimbursement rules and protections for vulnerable customers); UK Finance Annual Fraud Report 2026 (authorised push payment fraud losses for 2025); the Financial Ombudsman Service; the National Cyber Security Centre; Samaritans. This is general guidance, not legal or financial advice. {brand.name} is not an emergency service and can&apos;t act for you with your bank or the police.
             </p>
           </section>
+          <WhatNext page="/first-hour" />
         </div>
       </main>
 
