@@ -71,6 +71,7 @@ jobs:
       RELEASE_NUMBER: ${{ github.run_number }}
     steps:
       - name: Version must be plain digits (it reaches Gradle and shell commands)
+        working-directory: .
         run: |
           [[ "$KW_VERSION_NAME" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || { echo "version must look like 1.0 or 1.2.3"; exit 1; }
       - uses: actions/checkout@v4
@@ -126,6 +127,7 @@ jobs:
       ISSUER: ${{ secrets.ASC_ISSUER_ID }}
     steps:
       - name: Version must be plain digits (it reaches xcodebuild)
+        working-directory: .
         run: |
           [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || { echo "version must look like 1.0 or 1.2.3"; exit 1; }
       - uses: actions/checkout@v4
