@@ -9,6 +9,8 @@ import { PhoneSurface } from "../../components/course/PhoneSurface";
 import { SessionPlayer, stepSpeech } from "../../components/course/SessionPlayer";
 import { summaries } from "../../components/course/SessionData";
 import { ROUTES } from "../../components/course/session-01";
+import { withInteractions } from "../../components/course/sessions/interactions";
+import { ROUTES as sessionThree } from "../../components/course/sessions/session-03";
 import { ROUTES as sessionEight } from "../../components/course/sessions/session-08";
 import { PRACTICE } from "../../components/course/sample";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
@@ -626,6 +628,33 @@ it("offers the same case to read together, listen to or take on paper before pla
   expect(intro).toContain("ask someone to read");
   expect(intro).toContain('href="/paper"');
   expect(intro).not.toContain("Read aloud</button>");
+});
+
+it("lets a player try a phrase again, reads only chosen feedback and clears it on Continue", () => {
+  const routes = withInteractions(3, sessionThree, true);
+  const { page, speech } = withSpeech();
+  vi.stubGlobal("document", { getElementById: () => ({ textContent: JSON.stringify(routes) }) });
+  page.click("Ages 8 to 11");
+  const index = routes[0].steps.findIndex(step => step.kind === "phrase");
+  for (let i = 0; i < index; i++) page.click("Skip this step");
+  const phrase = routes[0].steps[index];
+  if (phrase.kind !== "phrase") throw Error("Missing phrase");
+  const right = phrase.options.find(o => o.outcome === "next")!;
+  const other = phrase.options.find(o => o.outcome === "stay")!;
+  expect(page.html()).toContain(`role="group" aria-label="${phrase.lead}"`);
+  expect(page.html()).not.toContain(right.feedback);
+  page.click("Read aloud");
+  expect(speech.speak.mock.calls[0][0].text).not.toContain(right.feedback);
+  page.click(other.label);
+  expect(page.html()).toContain(other.feedback);
+  expect(page.html()).not.toContain("Continue");
+  page.click(right.label);
+  page.click("Read aloud");
+  expect(speech.speak.mock.calls.at(-1)![0].text).toContain(right.feedback);
+  page.click("Continue");
+  expect(page.html()).not.toContain(right.feedback);
+  expect(page.html()).toContain("Check my order");
+  expect(page.storage.setItem).not.toHaveBeenCalled();
 });
 
 it("shows and reads only the selected scene before feedback, clearing it on rewind and advance", () => {

@@ -17,7 +17,13 @@ export interface Message {
   text: string;
 }
 
+export const SORT_ACTIONS = ["Reply", "Check first", "Leave alone"] as const;
+export type SortMessage = { text: string; action: typeof SORT_ACTIONS[number]; why: string };
+
 export type Step =
+  | { kind: "phrase"; title: string; lead: string; options: Option[] }
+  | { kind: "order"; title: string; lead: string; items: string[]; answer: string[]; hint: string; feedback: string }
+  | { kind: "sort"; title: string; lead: string; messages: SortMessage[] }
   | { kind: "read"; title: string; body: string[]; tells?: boolean; cards?: Message[] }
   | { kind: "choice"; title: string; lead?: string; message?: Message; cards?: Message[]; options: Option[] }
   | { kind: "contacts"; title: string; lead: string; contacts: Option[]; after?: string[]; standalone?: boolean }

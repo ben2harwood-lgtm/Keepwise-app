@@ -3,13 +3,13 @@ import { PrintSession } from "./PrintSession";
 import { TELLS } from "./session-01";
 import { PRACTICE, SAMPLE } from "./sample";
 import type { MixedReview } from "./mixed-review";
-import { CONSEQUENCE_HEADING, type Option, type Route, type Step } from "./types";
+import { CONSEQUENCE_HEADING, SORT_ACTIONS, type Option, type Route, type Step } from "./types";
 import { consequencesEnabled } from "./SessionData";
 import styles from "./PaperSession.module.css";
 
 /** Paper version of a course session (Team 8): the same step data as the player, rendered on the server. */
 function choices(step: Step): Option[] {
-  if (step.kind === "choice") return step.options;
+  if (step.kind === "choice" || step.kind === "phrase") return step.options;
   if (step.kind === "contacts") return step.contacts;
   return [];
 }
@@ -30,7 +30,16 @@ function stepHtml(step: Step): string {
   let out = `<li class="${styles.step}"><h3 class="${styles.h3}">${esc(step.title)}</h3>`;
   if (step.kind === "read" || step.kind === "end") out += step.body.map(p).join("");
   if (step.kind === "say") out += p(`${step.prompt} Then read the example in the answers.`);
-  if ((step.kind === "choice" || step.kind === "contacts") && step.lead) out += p(step.lead);
+  if ("lead" in step && step.lead) out += p(step.lead);
+  if (step.kind === "phrase") out += p("Point to the words or circle them.");
+  if (step.kind === "order") {
+    out += p("Point to the steps in order or number the boxes.");
+    out += `<ul class="${styles.boxes}">${step.items.map(item => `<li>${esc(item)}</li>`).join("")}</ul>`;
+  }
+  if (step.kind === "sort") {
+    out += p("Point to or circle one action for each message.");
+    out += step.messages.map((m, i) => p(`${i + 1}. ${m.text}`) + p(SORT_ACTIONS.join(" / "))).join("");
+  }
   if (step.kind === "choice" && step.message) {
     out += `<blockquote class="${styles.message}"><span class="${styles.from}">${esc(step.message.from)} (made up)</span>${esc(step.message.text)}</blockquote>`;
   }
@@ -43,7 +52,13 @@ function stepHtml(step: Step): string {
 }
 
 function answerHtml(step: Step, showScenes: boolean): string {
-  if (step.kind === "choice" || step.kind === "contacts") {
+  if (step.kind === "order") {
+    return `<li><strong>${esc(step.title)}</strong><ol>${step.answer.map(item => `<li>${esc(item)}</li>`).join("")}</ol>${p(step.feedback)}</li>`;
+  }
+  if (step.kind === "sort") {
+    return `<li><strong>${esc(step.title)}</strong>${step.messages.map((m, i) => p(`${i + 1}. ${m.action}. ${m.why}`)).join("")}</li>`;
+  }
+  if (step.kind === "choice" || step.kind === "contacts" || step.kind === "phrase") {
     const options = choices(step);
     const after = step.kind === "contacts" ? (step.after ?? []).map(p).join("") : "";
     if (showScenes && options.some(o => o.consequence)) {
@@ -92,10 +107,11 @@ function PaperSample() {
 
 function routeHtml(route: Route): string {
   const showScenes = consequencesEnabled() && route.steps.some(step => choices(step).some(o => o.consequence));
+  const foldKey = showScenes || route.steps.some(step => step.kind === "phrase" || step.kind === "order" || step.kind === "sort");
   const title = esc(`Answers for the adult: ${route.name}`);
   const answers = `<ol>${route.steps.map(step => answerHtml(step, showScenes)).join("")}</ol>
 ${p("\u201cRewind\u201d is never a telling-off: say \u201cThat's what the message wanted. Let's rewind and try the check.\u201d")}`;
-  const key = showScenes
+  const key = foldKey
     ? `<details class="${styles.answers}"><summary class="${styles.summary}">${title}</summary>${answers}</details>`
     : `<div class="${styles.answers}"><h3 class="${styles.h3}">${title}</h3>${answers}</div>`;
   return `<details class="${styles.block}" id="route-${route.id}"><summary class="${styles.summary}"><h2 class="${styles.h2}">${esc(`${route.name}: ${route.ages.toLowerCase()}`)}</h2></summary>
