@@ -7,6 +7,7 @@ import { SiteHeader } from "../../../components/SiteHeader";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { SessionPlayer } from "../../../components/course/SessionPlayer";
 import player from "../../../components/course/SessionPlayer.module.css";
+import { mixedReview } from "../../../components/course/mixed-review";
 import { SESSION_ROUTES } from "../../../components/course/sessions";
 import { SessionData, summaries } from "../../../components/course/SessionData";
 import { COURSE_SESSIONS, COURSE_TITLE } from "../../../lib/course/sessions";
@@ -58,7 +59,7 @@ export default async function CourseSessionPage({ params }: { params: Promise<{ 
         </section>
         <div className={`narrow ${styles.stack}`}>
           <SessionData id="session-data" routes={routes} />
-          <SessionPlayer sessionId={meta.id} routes={summaries(routes)} paperHref={`/course/${meta.id}/paper`} dataId="session-data" />
+          <SessionPlayer sessionId={meta.id} routes={summaries(routes)} paperHref={`/course/${meta.id}/paper`} dataId="session-data" review={mixedReview(meta.number)} />
           <section className={player.panel} aria-labelledby="for-adults">
             <h2 id="for-adults" className={styles.panelTitle}>For the adult running it</h2>
             <div className={styles.panelBody}>

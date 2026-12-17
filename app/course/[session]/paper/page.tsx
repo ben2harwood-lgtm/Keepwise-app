@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "../../../../components/SiteHeader";
 import { SiteFooter } from "../../../../components/SiteFooter";
 import { PaperSession } from "../../../../components/course/PaperSession";
+import { mixedReview } from "../../../../components/course/mixed-review";
 import { SESSION_ROUTES } from "../../../../components/course/sessions";
 import { COURSE_SESSIONS } from "../../../../lib/course/sessions";
 import styles from "../../../../components/course/PaperSession.module.css";
@@ -32,7 +33,7 @@ export default async function CourseSessionPaperPage({ params }: { params: Promi
     <>
       <SiteHeader />
       <main className={`${styles.page} kw-backdrop`}>
-        <PaperSession number={meta.number} title={meta.title} routes={routes} />
+        <PaperSession number={meta.number} title={meta.title} routes={routes} review={mixedReview(meta.number)} />
       </main>
       <SiteFooter />
     </>
