@@ -55,7 +55,7 @@ function Membership({ sub, state, progress, canUpgrade }: { sub: MemberSubscript
         <button className="button button-primary" type="submit">End now</button></form>
       <p>{state.control.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>
     </>}
-    {renews && <p>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
+    {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
     {renews && canUpgrade && <Upgrade sub={sub} now={now} />}
     {state.control && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={state.control.value} />
@@ -164,11 +164,11 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {!unavailable && state.kind === "unpaid" && !membership && !purchases.some(p => p.tier === "gift" && p.paid_at) && <p>{unpaidMessage()}
       {purchases.length === 0 && <span data-kw-buy> <Link href="/checkout/system">See the membership</Link>.</span>}</p>}
     {await Promise.all(purchases.map(async purchase => {
-      if (purchase.tier === "gift") return <article className="card" key={purchase.id} data-kw-buy>
+      if (purchase.tier === "gift") return <article className="card" key={purchase.id} data-kw-buy={purchase.paid_at ? undefined : true}>
         <h2>Gift membership</h2>
         <p>{gbp(purchase.amount_pence / 100)} · {purchase.refunded ? "Refunded" : purchase.paid_at ? "Paid" : "Payment not confirmed"}</p>
         {purchase.paid_at && <p><Link href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p>}
-        {SUBSCRIPTION_BILLING_READY && !purchase.refunded && <Link href="/gift">Manage your gifts</Link>}
+        {SUBSCRIPTION_BILLING_READY && !purchase.refunded && <Link data-kw-buy href="/gift">Manage your gifts</Link>}
       </article>;
       let status = purchase.refunded ? "confirmed" : "none";
       let refundUnavailable = false;
@@ -178,7 +178,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       }
       return <article className="card" key={purchase.id}>
         <h2>{purchase.tier === "system" ? "Household membership" : "Renewal"}</h2>
-        <p>{gbp(purchase.amount_pence / 100)} {purchase.currency}</p>
+        <p data-kw-buy={purchase.paid_at ? undefined : true}>{gbp(purchase.amount_pence / 100)} {purchase.currency}</p>
         <p>Purchase reference: {purchase.id}</p>
         {purchase.paid_at ? <><p><Link href={`/account/receipt?purchase=${purchase.id}`}>View and print receipt</Link></p><p>Paid: {ukDay(purchase.paid_at)}. Stored paid-through date: {ukDay(purchase.period_end)}.</p>
           {!purchase.refunded && !membership && <p>{refundMessage(purchase.paid_at)}</p>}

@@ -1092,10 +1092,13 @@
       "id": "CLM-167",
       "wording": "Family check-in reminders",
       "sources": [
-        "docs/mobile/STORE-HANDOFF.md"
+        "docs/mobile/STORE-HANDOFF.md",
+        "mobile/store/shots.cjs",
+        "docs/mobile/RELEASE.md"
       ],
       "surfaces": [
-        "Apple subtitle"
+        "Apple subtitle",
+        "Store reminder screenshot, Play feature graphic and Apple reviewer note"
       ],
       "kind": "access",
       "evidence": "mobile/www/index.html offers monthly and quarterly reminders scheduled in mobile/www/app.js. mobile/www/emergency.html bundles UK contact numbers. Real-device checks outstanding.",
@@ -1106,7 +1109,7 @@
     },
     {
       "id": "CLM-168",
-      "wording": "Set a family reminder and read UK contact details offline.",
+      "wording": "Read UK contact numbers offline. Calls, texts and websites need service.",
       "sources": [
         "docs/mobile/STORE-HANDOFF.md"
       ],
@@ -1122,7 +1125,7 @@
     },
     {
       "id": "CLM-169",
-      "wording": "Choose a reminder for a family check-in every month or every three months. Open Who to contact to read UK service numbers even when your phone is offline.",
+      "wording": "Choose a reminder for a family check-in every month or every three months. Read UK contact numbers offline. Calls, texts and websites need service.",
       "sources": [
         "docs/mobile/STORE-HANDOFF.md"
       ],
@@ -1135,6 +1138,74 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-980",
+      "wording": "Read UK contact numbers offline",
+      "sources": [
+        "mobile/store/shots.cjs",
+        "docs/mobile/RELEASE.md"
+      ],
+      "surfaces": [
+        "App Store and Google Play screenshots",
+        "Apple reviewer note"
+      ],
+      "kind": "access",
+      "evidence": "mobile/www/index.html offers monthly and quarterly reminders scheduled in mobile/www/app.js. mobile/www/emergency.html bundles UK contact numbers. Real-device checks outstanding.",
+      "scope": "Draft only for the iOS and Android store listings with the checker off.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-981",
+      "wording": "Calls, texts and websites need service.",
+      "sources": [
+        "mobile/store/shots.cjs",
+        "docs/mobile/RELEASE.md"
+      ],
+      "surfaces": [
+        "App Store and Google Play screenshots",
+        "Apple reviewer note"
+      ],
+      "kind": "boundary",
+      "evidence": "mobile/www/emergency.html bundles the numbers. The tel, sms and web links rely on external services.",
+      "scope": "Draft only for the iOS and Android store listings with the checker off.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-982",
+      "wording": "Choose a reminder for a family check-in every month or every three months.",
+      "sources": [
+        "mobile/store/shots.cjs"
+      ],
+      "surfaces": [
+        "App Store and Google Play screenshots"
+      ],
+      "kind": "access",
+      "evidence": "mobile/www/index.html offers monthly and quarterly reminders scheduled in mobile/www/app.js. mobile/www/emergency.html bundles UK contact numbers. Real-device checks outstanding.",
+      "scope": "Draft only for the iOS and Android store listings with the checker off.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The reminder options or availability of the bundled contacts change, or device testing contradicts the wording."
+    },
+    {
+      "id": "CLM-983",
+      "wording": "The app has no sales offers or purchase links. Signed-in members can see their existing renewal terms and paid receipts.",
+      "sources": [
+        "docs/mobile/RELEASE.md"
+      ],
+      "surfaces": [
+        "Apple reviewer note"
+      ],
+      "kind": "boundary",
+      "evidence": "Store buy markers, mobile/www/store-guard.js and middleware.ts hide offers and block buying routes. Account and receipt rendering retain existing commitments. Signed-device walks outstanding.",
+      "scope": "Draft reviewer instructions for the store builds only.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Purchase controls, renewal terms or receipt visibility change, or a device walk contradicts the note."
     },
     {
       "id": "CLM-063",

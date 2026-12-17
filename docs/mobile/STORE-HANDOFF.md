@@ -63,8 +63,11 @@ Confirm the current console prompts, fees, eligibility and agreements yourself b
     - Cold-start offline, open Who to contact, return home and reconnect. Check notification denial, scheduling,
       delivery, opening the reminder and switching it off. The checker input must stay hidden.
     - Walk signed out and signed in, including expired access. Check the header, recommendations, library and
-      account after navigation and reload. Expect no sales prices, purchase, upgrade or gift controls. Verify
-      pricing, checkout, gift and billing destinations are refused. Keep existing renewal terms and cancellation visible.
+      account on first paint and reload, including an Android WebView with late injection. Go from Account to
+      Terms and back, then start on Terms and navigate to Account. Check Back and Forward both ways.
+      Expect no sales prices, purchase, upgrade or gift controls. Verify pricing, checkout, gift and billing
+      destinations are refused. Check the renewal amount, date, cancellation, paid gift receipt and the
+      notice of future price changes stay visible where applicable.
     - Follow [the deletion handoff](RELEASE.md#real-device-handoff-pending). The offline and online notice sends
       nothing. This proves the hold only. Require a reviewed working route and repeat on both platforms before submission.
 
@@ -78,8 +81,8 @@ and privacy pages at `https://keepwise.uk/trust` and `https://keepwise.uk/privac
 | Field | Draft text | Claim |
 | --- | --- | --- |
 | Apple subtitle | Family check-in reminders | CLM-167 |
-| Google Play short description | Set a family reminder and read UK contact details offline. | CLM-168 |
-| Apple description and Google Play full description | Choose a reminder for a family check-in every month or every three months. Open Who to contact to read UK service numbers even when your phone is offline. | CLM-169 |
+| Google Play short description | Read UK contact numbers offline. Calls, texts and websites need service. | CLM-168 |
+| Apple description and Google Play full description | Choose a reminder for a family check-in every month or every three months. Read UK contact numbers offline. Calls, texts and websites need service. | CLM-169 |
 
 ## 6. Complete App Privacy and Data safety — provisional, pending-ben
 
