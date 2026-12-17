@@ -46,12 +46,13 @@ test("iOS and Android build the same checker link as the home screen", () => {
   }
 });
 
-test("both native navigation guards hold the deletion page and submission", () => {
+test("native guards allow the two deletion endpoints and still block buying", () => {
   const swift = read("ios/App/App/KeepWiseBridge.swift");
   const java = read("android/app/src/main/java/uk/keepwise/app/StoreRules.java");
-  for (const path of ["/account/delete", "/auth/delete-account"]) {
-    assert.ok(swift.includes(`"${path}"`), `iOS misses ${path}`);
-    assert.ok(java.includes(`"${path}"`), `Android misses ${path}`);
+  for (const native of [swift, java]) {
+    const blocked = native.match(/(?:blockedPaths|BLOCKED_PATHS) = (.+)/)[1];
+    assert.deepEqual(blocked.match(/"[^"]+"/g), ['"/checkout"', '"/pricing"', '"/gift"', '"/api/billing"']);
+    for (const path of ["/account/delete/", "/auth/delete-account/"]) assert.ok(native.includes('"' + path + '"'));
   }
 });
 

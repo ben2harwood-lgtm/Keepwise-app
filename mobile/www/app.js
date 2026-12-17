@@ -1,4 +1,4 @@
-// KeepWise app home screen. Runs from the app bundle, so it works offline.
+// Bundled screens share the same site links and offline handling.
 (function () {
   "use strict";
   var site = window.KW_SITE || "https://keepwise.uk";
@@ -31,6 +31,12 @@
     });
   });
 
+  window.addEventListener("online", updateConnection);
+  window.addEventListener("offline", updateConnection);
+  window.addEventListener("pageshow", updateConnection);
+  updateConnection();
+  if (!document.getElementById("check-form")) return; // Everything below is home-only.
+
   // Until the checker is live on the site this build points at, the check box isn't offered at all, so nobody pastes
   // a private message into a box that can't check it.
   var checkerLive = window.KW_CHECKER_LIVE === true;
@@ -53,10 +59,6 @@
     go(logic.checkUrl(site, document.getElementById("check-text").value));
   });
 
-  window.addEventListener("online", updateConnection);
-  window.addEventListener("offline", updateConnection);
-  window.addEventListener("pageshow", updateConnection);
-  updateConnection();
   // The app lands here with #offline-share when something was shared while offline.
   // ...with #share-failed when a shared picture couldn't be read, and #checker-soon before the checker is live.
   // The app can land here again while this page is open (only the #fragment changes), so listen for that too.

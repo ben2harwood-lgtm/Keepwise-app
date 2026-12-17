@@ -10,9 +10,13 @@ import org.junit.Test;
 public class StoreRulesTest {
 
     @Test
-    public void deletionStaysLocal() {
-        assertTrue(StoreRules.isBlocked("https://keepwise.uk/account/delete"));
-        assertTrue(StoreRules.isBlocked("https://keepwise.uk/auth/%64elete-account/"));
+    public void deletionInApp() {
+        assertFalse(StoreRules.isBlocked("https://keepwise.uk/account/delete"));
+        assertFalse(StoreRules.isBlocked("https://keepwise.uk/auth/delete-account"));
+        assertFalse(StoreRules.isBlocked("https://keepwise.uk/auth/%64elete-account/"));
+        assertTrue(StoreRules.isBlocked("https://keepwise.uk/account/delete/extra"));
+        assertTrue(StoreRules.isBlocked("https://keepwise.uk/auth/delete-account/extra"));
+        assertTrue(StoreRules.isBlocked("https://keepwise.uk/gift"));
         assertFalse(StoreRules.isBlocked("https://keepwise.uk/account"));
         assertFalse(StoreRules.isBlocked("https://localhost/account-deletion.html"));
     }

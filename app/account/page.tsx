@@ -10,6 +10,7 @@ import { START_NOW_FIELD, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { legal } from "../../lib/legal";
+import { servedPath } from "../../lib/release";
 import { membershipState, refundDeadline, refundMessage, renewalMarker, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
 import { gbp, gbpPence, plans } from "../../lib/pricing";
@@ -216,6 +217,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <p>Your household answers and plan stay in your browser. <Link href="/plan">Open your plan</Link> to download or clear your answers. Keep a copy before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>
       <BrowserPrivacy />
       <h3>Account correction or deletion</h3>
+      {servedPath("/account/delete") && <p><Link href="/account/delete">Delete my account</Link></p>}
       <p>{legal.supportEmail === "to be confirmed"
         ? "The support address for account requests is still to be confirmed."
         : <>Contact <a href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a> to correct or delete your account.</>} No deletion request has been submitted by viewing this page.</p>

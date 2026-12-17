@@ -270,7 +270,9 @@
       "evidence": "Adult declaration in app/sign-in/page.tsx and app/auth/request/route.ts. See the membership draft sections 3 and 7.",
       "scope": "Membership release.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The account holder or child access rules change."
     },
     {
@@ -502,7 +504,9 @@
       "evidence": "lib/auth/session.ts reads the household access window only when lib/sync/switch.ts enables sharing.",
       "scope": "Live household sharing only.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Household entitlements change."
     },
     {
@@ -572,7 +576,9 @@
       "evidence": "lib/notices/ics.ts includes the guide title and URL.",
       "scope": "Guide calendar downloads.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Calendar file content changes."
     },
     {
@@ -2342,7 +2348,9 @@
       "evidence": "app/page.tsx links iPhone and Android to the matching guide cards in app/first-phone/page.tsx. See tests/home-entries.test.tsx.",
       "scope": "First-phone navigation only. The existing guides supply the device advice.",
       "owner": "Team 7 Style",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Either device guide or its first-phone link is unavailable."
     },
     {
@@ -2354,7 +2362,9 @@
       "evidence": "The link goes to the existing first-hour scam guidance in app/first-hour/page.tsx.",
       "scope": "Home page signpost to guidance for a suspected scam.",
       "owner": "Team 7 Style",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The first-hour guidance moves or no longer covers suspected scams."
     },
     {
@@ -2366,7 +2376,9 @@
       "evidence": "lib/release.ts includes /first-hour in FREE_SITE_PATHS. app/first-hour/page.tsx has no payment or account requirement.",
       "scope": "Access to the first-hour guidance only.",
       "owner": "Team 7 Style",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The first-hour page is no longer freely available."
     },
     {
@@ -2382,7 +2394,9 @@
       "evidence": "The estimate covers the three selected steps only. Tests in tests/guides/christmas-phone.test.tsx check both sums. Account and family controls are separate steps.",
       "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
     },
     {
@@ -2398,7 +2412,9 @@
       "evidence": "Links to the existing first-iphone and first-android guides, both of which start with account set-up.",
       "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
     },
     {
@@ -2432,7 +2448,9 @@
       "evidence": "app/guides/SharePlan.tsx constructs plain text from the fixed title, origin and guide path. The sharing test checks the entire payload including when the current URL contains answers.",
       "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
     },
     {
@@ -2459,7 +2477,9 @@
       "evidence": "app/api/account/export/route.ts and lib/billing/account.ts scope the download to the adult. See tests/account-export.test.ts.",
       "scope": "Signed-in account download, excluding local First Phone answers and progress.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The account export fields, ownership rules or amount units change."
     },
     {
@@ -2471,7 +2491,9 @@
       "evidence": "supabase/migrations/kws_erasure.sql removes the account link from financial records. Database and provider verification remain outstanding.",
       "scope": "Application payment records only. No retention period, legal basis or provider deletion promise.",
       "owner": "Team 2 Money, account and legal",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Erasure changes the financial records retained or the provider references they contain."
     },
     {
@@ -2501,7 +2523,9 @@
       "evidence": "app/guides/SharePlan.tsx displays selectable text when native sharing is absent or fails.",
       "scope": "Christmas 2026 first-phone guide only, through 15 January 2027.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The seasonal guide expires or its steps, timing or sharing behaviour change."
     },
     {
@@ -2577,7 +2601,9 @@
       "evidence": "app/trust/people/page.tsx identifies Ben as founder and describes the drafting process. The article author is the named organisation from lib/brand.ts.",
       "scope": "Search JSON-LD only. Ben is named as founder, with no claim that he wrote or checked each page personally.",
       "owner": "Team 10 Trust and sources",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The founder attribution, publication name or editorial responsibility changes."
     },
     {
@@ -3558,7 +3584,9 @@
       "evidence": "The fixed invitation adds only the site origin and /code-word/join. See tests/free-tools/code-word-share.test.tsx.",
       "scope": "Send to your family. Share message, WhatsApp, SMS and Copy text all use this invitation.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The message, destination or included data changes."
     },
     {
@@ -3574,7 +3602,9 @@
       "evidence": "The component takes no props. tests/free-tools/code-word-share.test.tsx checks the four payloads with every card field filled.",
       "scope": "The prepared message before a person edits it in another app.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Sharing reads a suggestion, card field, query or fragment."
     },
     {
@@ -3590,7 +3620,9 @@
       "evidence": "Native checkboxes with autocomplete off, outside a form, with no storage or submission.",
       "scope": "Who still needs one? Parent, Grandparent, Partner, Older child.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Checklist choices are persisted or shared."
     },
     {
@@ -3624,7 +3656,9 @@
       "evidence": "Shown after the clipboard write resolves.",
       "scope": "Copy text action only.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Copy success is no longer confirmed."
     },
     {
@@ -3640,7 +3674,9 @@
       "evidence": "The message is shown as selectable text before the actions.",
       "scope": "Clipboard unavailable or write refused.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The message can no longer be selected."
     },
     {
@@ -3674,7 +3710,9 @@
       "evidence": "content/evidence/code-word-never-replaces-the-callback.json and the existing /code-word guidance.",
       "scope": "Reason for agreeing the callback rule in advance.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The underlying guidance changes."
     },
     {
@@ -3690,7 +3728,9 @@
       "evidence": "content/evidence/code-word-never-replaces-the-callback.json and the existing /code-word guidance.",
       "scope": "Our callback rule. Printed alongside the existing rule from components/free-tools/CallbackCard.tsx.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The callback guidance changes."
     },
     {
@@ -3706,7 +3746,9 @@
       "evidence": "The join page contains a blank card with no data inputs and uses the existing free tool print styles.",
       "scope": "Print the card. Make your own wallet and fridge cards links to /code-word.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Printed fields or the print flow change."
     },
     {
@@ -3754,7 +3796,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in both guides. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3766,7 +3810,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in both guides. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3820,7 +3866,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3832,7 +3880,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3844,7 +3894,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3856,7 +3908,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3868,7 +3922,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the iPhone guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3880,7 +3936,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the Android guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3906,7 +3964,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the Android guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3918,7 +3978,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the Android guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3930,7 +3992,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the Android guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -3942,7 +4006,9 @@
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, B1 and B3. Historical source check only. Current menus and request delivery await a person’s check.",
       "scope": "Optional two-phone test in the Android guide, on screen and in print. KEEPWISE_TWO_PHONE_TEST defaults off.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The menu, request flow, source record or print layout changes."
     },
     {
@@ -4047,7 +4113,9 @@
       "evidence": "GOV.UK suspicious messages guidance and Take Five impersonation guidance and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -4081,7 +4149,9 @@
       "evidence": "content/guides/hi-mum-texts.mdx and its PSNI link and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -4097,7 +4167,9 @@
       "evidence": "content/guides/hi-mum-texts.mdx and its PSNI link and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -4149,7 +4221,9 @@
       "evidence": "Stop Scams UK and Take Five impersonation guidance and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -4219,7 +4293,9 @@
       "evidence": "content/sources/03/SRC-03-POLICE-SCOTLAND.json and SRC-03-THINK-FRAUD.json and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -4253,7 +4329,9 @@
       "evidence": "Stop Think Fraud fake website guidance and NCSC phishing guidance and app/first-hour/page.tsx. See sourceLinks for the review links.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -4294,7 +4372,9 @@
       "evidence": "app/first-hour/page.tsx for emergency, bank and UK reporting routes. content/sources/situation-help/govuk-suspicious-messages.json and app/code-word/page.tsx. The email link contains only the fixed request.",
       "scope": "Draft UK scam guide. Fictional examples only. Emergency wording and source checks outstanding.",
       "owner": "Team 8 Content",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
@@ -4315,7 +4395,9 @@
       "evidence": "lib/free-tools/next.ts and tests/free-tools/what-next.test.tsx check the next free destination for each page.",
       "scope": "F2 heading for the optional next step after the page content.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The ending or the availability of its free destinations changes."
     },
     {
@@ -4359,7 +4441,9 @@
       "evidence": "SharePageButton displays a read-only URL when native sharing is unavailable. tests/free-tools/what-next.test.tsx checks the fallback URL.",
       "scope": "F2 manual copy option for the public page link.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-17",
       "withdrawWhen": "The copy option or its URL changes."
     },
     {
@@ -5280,6 +5364,226 @@
       "withdrawWhen": "The initial monthly period changes."
     },
     {
+      "id": "CLM-868",
+      "wording": "FRM SYSTEMS LTD is registered in England and Wales.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben must check the incorporation certificate against lib/company.ts before publication. No Companies House check made.",
+      "scope": "Draft for the companion About page only. Not displayed here.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "The certificate does not match or the company changes."
+    },
+    {
+      "id": "CLM-869",
+      "wording": "Registered with the ICO, reference",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Await the public ICO entry for FRM SYSTEMS LTD. Ben must verify the exact reference and entry link before setting company.icoRef.",
+      "scope": "Privacy notice only. Append only the confirmed reference from lib/company.ts.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "The entry lapses, changes or no longer matches the seller."
+    },
+    {
+      "id": "CLM-870",
+      "wording": "Payments are handled by Stripe. We never see or store your card number.",
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/",
+        "/what-you-get",
+        "/how-it-works",
+        "/pricing",
+        "/plan",
+        "/library",
+        "/checkout/system"
+      ],
+      "kind": "privacy",
+      "evidence": "Hosted checkout in lib/billing/fulfilment.ts and app/api/billing/checkout. Ben to confirm card handling across the payment flow.",
+      "scope": "Stripe membership payments only. Excludes local billing and preview.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Provider, card handling, logging or storage changes."
+    },
+    {
+      "id": "CLM-871",
+      "wording": "Your plan renews automatically unless you cancel in your account.",
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/",
+        "/what-you-get",
+        "/how-it-works",
+        "/pricing",
+        "/plan",
+        "/library"
+      ],
+      "kind": "access",
+      "evidence": "lib/offer.ts paymentTerms and priceLine, app/terms/page.tsx sections 5 and 6. Pricing already shows the dated renewal and paymentTerms.",
+      "scope": "Auto-renewing household plans only. Excludes gifts.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Renewal or account cancellation changes."
+    },
+    {
+      "id": "CLM-872",
+      "wording": "You can ask for a full refund within 14 days of each payment.",
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/",
+        "/what-you-get",
+        "/how-it-works",
+        "/pricing",
+        "/plan",
+        "/library"
+      ],
+      "kind": "access",
+      "evidence": "lib/offer.ts paymentTerms and priceLine, app/terms/page.tsx sections 5 and 6. Pricing already shows the dated renewal and paymentTerms.",
+      "scope": "Membership payments including renewals. Full terms cover extensions and statutory rights.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "The refund window or amount changes."
+    },
+    {
+      "id": "CLM-873",
+      "wording": "We use your internet address, the page you visit and the time to run the site.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/privacy/page.tsx FreePrivacy and AccountPrivacy describe request details. Ben to verify against hosting arrangements.",
+      "scope": "Page requests on the free and account sites.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Hosting or request processing changes."
+    },
+    {
+      "id": "CLM-874",
+      "wording": "If you have an account, we keep your email address and sign-in details.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/privacy/page.tsx AccountPrivacy describes the email address, account creation and last sign-in time.",
+      "scope": "Adult accounts when sign-in is available.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Account records or sign-in change."
+    },
+    {
+      "id": "CLM-875",
+      "wording": "If you pay for membership, we keep a record of your payments.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "app/privacy/page.tsx AccountPrivacy lists payment amounts, dates, refunds and provider references.",
+      "scope": "When the notice covers memberships or past purchases.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Payment record handling changes."
+    },
+    {
+      "id": "CLM-876",
+      "wording": "Your first-phone answers and plan stay on your device.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "CLM-001, lib/first-phone/browser.ts and tests/first-phone-consent.test.tsx. Saving is optional.",
+      "scope": "Free first-phone questions and plan only. No claim about contact messages, downloads or member records.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "CLM-001 is withdrawn or first-phone data leaves the browser."
+    },
+    {
+      "id": "CLM-877",
+      "wording": "The first-phone questions never ask for child names or screenshots.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "CLM-002 and tests/questionnaire-pii.test.ts cover the first-phone inputs.",
+      "scope": "Free first-phone questions and plan only. No claim about contact messages, downloads or member records.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "CLM-002 is withdrawn or the questions accept names or uploads."
+    },
+    {
+      "id": "CLM-878",
+      "wording": "We do not show ads.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Ben to confirm across the site. CLM-021 covers advertising and tracking cookies only.",
+      "scope": "KeepWise site.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Advertising is introduced."
+    },
+    {
+      "id": "CLM-879",
+      "wording": "We do not sell your data.",
+      "sources": [
+        "components/TrustNotes.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Ben to confirm all data-sharing arrangements. The existing privacy notice alone does not establish this promise.",
+      "scope": "KeepWise site and account data.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "Data-sharing arrangements change."
+    },
+    {
+      "id": "CLM-880",
+      "wording": "We never save either in your first-phone plan.",
+      "sources": ["components/TrustNotes.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "lib/first-phone/choices.ts accepts only age band, phone choices and app IDs. parseChoices rejects extra fields, names and uploads. See tests/first-phone-plan.test.tsx.",
+      "scope": "Only after CLM-877, referring to child names and screenshots in the first-phone plan. Requires CLM-002.",
+      "owner": "KW-TRUST-B",
+      "status": "pending-ben",
+      "withdrawWhen": "CLM-002 or CLM-877 is withdrawn or the first-phone plan can store names or screenshots."
+    },
+    {
       "id": "CLM-732",
       "wording": "A made-up shop with a stripy roof",
       "sources": [
@@ -5488,7 +5792,7 @@
     },
     {
       "id": "CLM-791",
-      "wording": "We plan to include:",
+      "wording": "We’re considering these features for Family Plus.",
       "sources": ["lib/plus-interest.ts"],
       "surfaces": ["/pricing"],
       "kind": "access",
@@ -5500,7 +5804,7 @@
     },
     {
       "id": "CLM-792",
-      "wording": "A family Circle across up to 4 households with a shared plan.",
+      "wording": "A family Circle where adults in different households can agree to share selected tasks.",
       "sources": ["lib/plus-interest.ts"],
       "surfaces": ["/pricing"],
       "kind": "access",
@@ -5512,31 +5816,7 @@
     },
     {
       "id": "CLM-793",
-      "wording": "App and AI-companion cards with last-checked dates.",
-      "sources": ["lib/plus-interest.ts"],
-      "surfaces": ["/pricing"],
-      "kind": "access",
-      "evidence": "KW-PLUS-C1, 16 December 2026. Pricing brief and tests/plus-coming.test.tsx. Planned features only.",
-      "scope": "Development panel on two-tier pricing only. No sale or reservation.",
-      "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
-      "withdrawWhen": "The planned offer changes or Plus becomes available."
-    },
-    {
-      "id": "CLM-794",
-      "wording": "Ask KeepWise, answers from our sourced library.",
-      "sources": ["lib/plus-interest.ts"],
-      "surfaces": ["/pricing"],
-      "kind": "access",
-      "evidence": "KW-PLUS-C1, 16 December 2026. Pricing brief and tests/plus-coming.test.tsx. Planned features only.",
-      "scope": "Development panel on two-tier pricing only. No sale or reservation.",
-      "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
-      "withdrawWhen": "The planned offer changes or Plus becomes available."
-    },
-    {
-      "id": "CLM-795",
-      "wording": "Advanced courses.",
+      "wording": "App cards showing sources and when the information was last checked.",
       "sources": ["lib/plus-interest.ts"],
       "surfaces": ["/pricing"],
       "kind": "access",
@@ -5548,7 +5828,7 @@
     },
     {
       "id": "CLM-796",
-      "wording": "Family does not include the planned Family Plus features.",
+      "wording": "Buying Family does not give you a Family Plus membership.",
       "sources": ["lib/plus-interest.ts"],
       "surfaces": ["/pricing"],
       "kind": "boundary",
@@ -5588,7 +5868,7 @@
     },
     {
       "id": "CLM-799",
-      "wording": "Email me once, when Family Plus is available. Nothing else.",
+      "wording": "If Family Plus launches, I’d like KeepWise to email me once about it. This does not sign me up for other emails.",
       "sources": ["lib/plus-interest.ts"],
       "surfaces": ["/pricing"],
       "kind": "privacy",
@@ -5628,7 +5908,7 @@
     },
     {
       "id": "CLM-802",
-      "wording": "Interest registered. Bookmark this private page to withdraw later.",
+      "wording": "Interest registered. Bookmark this link and keep it private. Anyone with it can withdraw the request until we start preparing the email.",
       "sources": ["lib/plus-interest.ts"],
       "surfaces": ["/pricing"],
       "kind": "privacy",
@@ -5668,24 +5948,12 @@
     },
     {
       "id": "CLM-805",
-      "wording": "We could not confirm your Family Plus email request. Please try again.",
+      "wording": "We couldn’t confirm whether your Family Plus email request was saved or withdrawn.",
       "sources": ["lib/plus-interest.ts"],
       "surfaces": ["/pricing"],
       "kind": "privacy",
       "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
       "scope": "Adult notification request only, separate from membership.",
-      "owner": "KW-PLUS-C1",
-      "status": "pending-ben",
-      "withdrawWhen": "The consent, sender, withdrawal process or notification purpose changes."
-    },
-    {
-      "id": "CLM-806",
-      "wording": "Family Plus is available.",
-      "sources": ["lib/plus-interest.ts"],
-      "surfaces": ["email"],
-      "kind": "privacy",
-      "evidence": "KW-PLUS-C1, 16 December 2026. app/pricing/plus-actions.ts and tests/plus-coming.test.tsx. Database and delivery verification outstanding.",
-      "scope": "One requested availability email only after a separate release decision.",
       "owner": "KW-PLUS-C1",
       "status": "pending-ben",
       "withdrawWhen": "The consent, sender, withdrawal process or notification purpose changes."
@@ -6471,6 +6739,194 @@
       "owner": "Team 8 Content",
       "status": "pending-ben",
       "withdrawWhen": "The paper key or teaching sequence changes."
+    },
+    {
+      "id": "CLM-819",
+      "wording": "Delete my account",
+      "sources": [
+        "mobile/www/index.html",
+        "mobile/www/account-deletion.html",
+        "app/account/page.tsx",
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "index.html",
+        "account-deletion.html",
+        "/account",
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "mobile/tests/offline-home.test.mjs and tests/mobile/account-deletion.test.tsx check the bundled link and R1 account controls.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
+    },
+    {
+      "id": "CLM-820",
+      "wording": "Deletion permanently removes your sign-in account, email address and any households, questionnaires and plans we hold for you alone.",
+      "sources": [
+        "mobile/www/account-deletion.html",
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "account-deletion.html",
+        "/account/delete"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/account-erasure.ts, supabase/migrations/kws_erasure.sql and the existing website confirmation describe the scope of erasure.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The erasure scope or shared household rules change."
+    },
+    {
+      "id": "CLM-821",
+      "wording": "We keep minimal payment records for six years. Copies saved on your devices stay there.",
+      "sources": [
+        "mobile/www/account-deletion.html",
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "account-deletion.html",
+        "/account/delete"
+      ],
+      "kind": "privacy",
+      "evidence": "The existing erasure confirmation in app/account/delete/page.tsx describes the retained payment fields, time period and device copies.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Retention periods, retained fields or handling of local copies change."
+    },
+    {
+      "id": "CLM-822",
+      "wording": "Any running membership must end first. In Account, cancel your renewal or ask for a refund if eligible.",
+      "sources": [
+        "mobile/www/account-deletion.html",
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "account-deletion.html",
+        "/account/delete"
+      ],
+      "kind": "boundary",
+      "evidence": "supabase/migrations/kws_erasure.sql refuses running subscriptions. app/account/page.tsx offers cancellation and eligible refunds.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The membership block or Account controls change."
+    },
+    {
+      "id": "CLM-823",
+      "wording": "You’ll need to sign in and confirm deletion.",
+      "sources": [
+        "mobile/www/account-deletion.html"
+      ],
+      "surfaces": [
+        "account-deletion.html"
+      ],
+      "kind": "access",
+      "evidence": "app/account/delete/page.tsx and app/auth/delete-account/route.ts require sign-in and confirmation to start erasure.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
+    },
+    {
+      "id": "CLM-824",
+      "wording": "Connect to the internet to continue.",
+      "sources": [
+        "mobile/www/account-deletion.html"
+      ],
+      "surfaces": [
+        "account-deletion.html"
+      ],
+      "kind": "access",
+      "evidence": "mobile/www/app.js removes website links offline. mobile/tests/offline-home.test.mjs checks recovery.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
+    },
+    {
+      "id": "CLM-825",
+      "wording": "Continue to delete my account",
+      "sources": [
+        "mobile/www/account-deletion.html"
+      ],
+      "surfaces": [
+        "account-deletion.html"
+      ],
+      "kind": "access",
+      "evidence": "mobile/tests/offline-home.test.mjs and tests/mobile/account-deletion.test.tsx check the bundled link and R1 account controls.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
+    },
+    {
+      "id": "CLM-826",
+      "wording": "Enter the code from your email on the sign-in page, then review what will be removed and confirm deletion.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "app/sign-in/page.tsx accepts the email code. lib/auth/policy.ts allows return to the deletion confirmation.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
+    },
+    {
+      "id": "CLM-827",
+      "wording": "If you cannot sign in, email us to request account deletion.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "privacy",
+      "evidence": "The Account privacy controls offer deletion requests by email. docs/launch/HOSTED_SETUP_NOTES.md records the build-time inbox.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The support inbox or deletion request process changes."
+    },
+    {
+      "id": "CLM-828",
+      "wording": "Once your membership has ended, return here to delete your account.",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "supabase/migrations/kws_erasure.sql checks for running subscriptions on each attempt.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The membership condition or confirmation route changes."
+    },
+    {
+      "id": "CLM-829",
+      "wording": "Go to Account",
+      "sources": [
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete"
+      ],
+      "kind": "access",
+      "evidence": "tests/mobile/account-deletion.test.tsx checks the membership link to /account.",
+      "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
     }
   ]
 }

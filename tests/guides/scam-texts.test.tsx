@@ -13,26 +13,31 @@ import { getGuide, guidesForArea } from "../../lib/guides";
 
 const claimStatuses = {
   "royal-mail-parcel-fee": { "CLM-200": "approved", "CLM-201": "approved" },
-  "hmrc-refund": { "CLM-202": "pending-ben", "CLM-203": "approved" },
-  "hi-mum-new-number": { "CLM-204": "pending-ben", "CLM-205": "pending-ben" },
+  "hmrc-refund": { "CLM-202": "approved", "CLM-203": "approved" },
+  "hi-mum-new-number": { "CLM-204": "approved", "CLM-205": "approved" },
   "dvla-vehicle-tax": { "CLM-206": "approved", "CLM-207": "approved" },
-  "bank-fraud-team-call": { "CLM-208": "pending-ben", "CLM-209": "approved" },
+  "bank-fraud-team-call": { "CLM-208": "approved", "CLM-209": "approved" },
   "whatsapp-code-request": { "CLM-241": "approved", "CLM-242": "approved" },
-  "deepfake-voice-call": { "CLM-243": "pending-ben", "CLM-244": "approved" },
-  "delivery-app-refund": { "CLM-245": "pending-ben", "CLM-246": "approved" },
+  "deepfake-voice-call": { "CLM-243": "approved", "CLM-244": "approved" },
+  "delivery-app-refund": { "CLM-245": "approved", "CLM-246": "approved" },
 };
 const slugs = Object.keys(claimStatuses);
 const paths = slugs.map(slug => `/guides/${slug}`);
+const afterApproval = Date.parse("2026-12-17T22:00:00Z");
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
 });
 
 it("keeps pending drafts out of the guide route, catalogues and search, even with the page flag set", async () => {
+  vi.useFakeTimers({ now: afterApproval, toFake: ["Date"] });
   vi.stubGlobal("React", React);
   expect(drafts.scamTextGuides.map(g => g.slug)).toEqual(slugs);
+  // One pending reporting footer must withhold all eight guides.
+  vi.spyOn(claims.find(c => c.id === "CLM-233")!, "status", "get").mockReturnValue("pending-ben");
   for (const flag of [undefined, "1"]) {
     vi.stubEnv("KEEPWISE_SCAM_TEXT_PAGES", flag);
     const html = renderToStaticMarkup(<GuidesIndex />);
@@ -54,7 +59,10 @@ it("keeps pending drafts out of the guide route, catalogues and search, even wit
 });
 
 it("includes the guides in static paths and sitemap candidates only after release", () => {
-  vi.spyOn(drafts, "publishedScamTexts").mockReturnValue(drafts.scamTextGuides);
+  vi.useFakeTimers({ now: afterApproval, toFake: ["Date"] });
+  vi.stubEnv("KEEPWISE_SCAM_TEXT_PAGES", undefined);
+  expect(drafts.publishedScamTexts()).toEqual([]);
+  vi.stubEnv("KEEPWISE_SCAM_TEXT_PAGES", "1");
   expect(generateStaticParams()).toEqual(expect.arrayContaining(slugs.map(slug => ({ slug }))));
   expect(sitemapPaths()).toEqual(expect.arrayContaining(paths));
   expect(sitemap()).toEqual([]);
@@ -92,7 +100,7 @@ it.each(Object.entries(claimStatuses))("renders a short answer and practical nex
   expect(registered.length).toBeGreaterThan(0);
   expect(Object.fromEntries(registered.map(c => [c.id, c.status]))).toEqual({
     ...statuses,
-    "CLM-233": "pending-ben",
+    "CLM-233": "approved",
   });
   // Require an exact match for the whole guide, including the table-formatted draft.
   const footer = registered.find(c => c.id === "CLM-233")!.wording;
