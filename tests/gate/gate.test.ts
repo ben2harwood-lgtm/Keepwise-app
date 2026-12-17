@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { lintCopy } from "../../scripts/gate/claims-lint.mjs";
 import { check, inventory } from "../../scripts/gate/privacy-guard.mjs";
+import { analytics } from "../../scripts/gate/privacy-allow.json";
 import { affectedRoutes, globToRe, routeFromPageFile } from "../../scripts/gate/routes.mjs";
 import { copyBlocks } from "../../scripts/gate/copy-text.mjs";
 
@@ -59,7 +60,24 @@ describe("gate: privacy guard", () => {
     expect(has("network", "https://api.stripe.com${…}")).toBe(true);
     expect(has("network", "https://plausible.io")).toBe(true);
     expect(has("analytics", "visit")).toBe(true);
+    expect(has("analytics", "view_code_word")).toBe(true);
+    expect(has("analytics", "share_checklist")).toBe(true);
     expect(has("analytics-field", "sessionId")).toBe(true);
+  });
+
+  it("rejects an unlisted trackTool name and accepts a listed one", () => {
+    const root = mkdtempSync(join(tmpdir(), "gate-privacy-tool-"));
+    try {
+      writeFileSync(join(root, "tsconfig.json"), "{}");
+      mkdirSync(join(root, "lib"));
+      writeFileSync(join(root, "lib", "probe.ts"), 'trackTool("not-listed"); trackTool("card_printed");');
+      const { unapproved } = check(inventory(root), { analytics });
+      expect(unapproved).toEqual([
+        expect.objectContaining({ kind: "analytics", value: "not-listed", what: "trackTool" }),
+      ]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("catches the paths Codex found: aliases, dynamic src, form posts, Supabase destination and context", () => {
