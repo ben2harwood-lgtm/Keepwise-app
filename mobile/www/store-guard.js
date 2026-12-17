@@ -14,7 +14,8 @@
 
   // Membership prices ("£79 a year", "£9.99/mo", "£99 per year"), not money in general:
   // guides talk about amounts lost to scams, and those must stay visible.
-  var PRICE = /£\s?\d[\d,]*(\.\d{2})?\s*(\/|a|per|each)\s*(year|yr|month|mo)\b/i;
+  var PRICE = /£\s*\d[\d,]*(?:\.\d{2})?\s*(?:(?:\/|a|per|each|for\s+a)\s*(?:year|yr|month|mo)|yearly|monthly|(?:,\s*)?one\s+payment)\b/i;
+  var INLINE = /^(A|B|EM|I|MARK|SMALL|SPAN|STRONG|SUB|SUP|U)$/;
 
   // Tests read the rules without a browser.
   if (typeof module === "object" && module.exports) { module.exports = { CSS: CSS, PRICE: PRICE }; return; }
@@ -33,23 +34,42 @@
     if (!root.classList.contains("kw-store-app")) root.classList.add("kw-store-app");
   }
 
-  // A reused paragraph can change from an offer to a commitment or ordinary guide text.
+  // Join fragments such as <strong>£99</strong> a year. A complete quote inside a
+  // child is handled there, so it cannot hide the surrounding terms or guidance.
+  function hasPrice(element) {
+    var line = "";
+    for (var i = 0; i < element.childNodes.length; i++) {
+      var child = element.childNodes[i];
+      if (child.nodeType === 3) {
+        if (PRICE.test(child.nodeValue)) return true;
+        line += child.nodeValue;
+      } else if (child.nodeType === 1) {
+        var fragment = INLINE.test(child.tagName) ? child.textContent : null;
+        line += fragment !== null && !PRICE.test(fragment) ? fragment : "|";
+      }
+    }
+    return PRICE.test(line);
+  }
+
   // Remove only our own marker, never a site's buy marker or inline styles.
   function checkPrice(element) {
     if (!element || element.nodeType !== 1) return;
     var commitment = /^\/account(?:\/receipt)?\/?$/.test(location.pathname) &&
       element.hasAttribute("data-kw-commitment");
-    var price = Array.prototype.some.call(element.childNodes, function (child) {
-      return child.nodeType === 3 && PRICE.test(child.nodeValue || "");
-    });
-    element.toggleAttribute("data-kw-store-price", price && !commitment);
+    // The same plan box can instead hold a member link or payment status.
+    var upsell = element.hasAttribute("data-member-box") && /^\/plan\/?$/.test(location.pathname) &&
+      Array.prototype.some.call(element.childNodes, function (child) {
+        return child.nodeType === 1 && child.hasAttribute("data-kw-buy");
+      });
+    element.toggleAttribute("data-kw-store-price", upsell || (!commitment && hasPrice(element)));
   }
 
   function scan(node) {
     if (!node || node.nodeType !== 1) return;
-    var walker = document.createTreeWalker(node, 4 /* NodeFilter.SHOW_TEXT */);
-    var text;
-    while ((text = walker.nextNode())) checkPrice(text.parentElement);
+    checkPrice(node);
+    var walker = document.createTreeWalker(node, 1 /* NodeFilter.SHOW_ELEMENT */);
+    var element;
+    while ((element = walker.nextNode())) checkPrice(element);
   }
 
   function refresh() {
@@ -74,9 +94,15 @@
     ensureStyle();
     for (var i = 0; i < mutations.length; i++) {
       var m = mutations[i];
-      checkPrice(m.type === "characterData" ? m.target.parentElement : m.target);
+      var element = m.type === "characterData" || m.attributeName === "data-kw-buy" ? m.target.parentElement : m.target;
+      checkPrice(element);
+      while (element && INLINE.test(element.tagName)) {
+        element = element.parentElement;
+        checkPrice(element);
+      }
       for (var j = 0; j < m.addedNodes.length; j++) scan(m.addedNodes[j]);
     }
-  }).observe(document, { childList: true, subtree: true, characterData: true, attributeFilter: ["data-kw-commitment"] });
+  }).observe(document, { childList: true, subtree: true, characterData: true,
+    attributeFilter: ["data-kw-commitment", "data-kw-buy", "data-member-box"] });
   refresh();
 })();
