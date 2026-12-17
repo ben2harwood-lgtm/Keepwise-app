@@ -12,7 +12,10 @@ for the emergency page, which names services for sexual abuse and blackmail.
 
 ## Blockers before anyone presses Submit
 
-1. Support, privacy and deletion contacts work: set the support email to hello@keepwise.uk (decided; support@ is an alias) at build.
+1. The privacy notice must be out of draft (record complete, ICO number, support address) before submit.
+   Check the [evidence checklist](STORE-HANDOFF.md#privacy-evidence-checklist) and seller details.
+   Set `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk` at build. Verify that support, privacy and deletion
+   requests reach that inbox. Check the deployed privacy notice and terms for draft banners.
 2. In-app account deletion: the bundled page is a local notice that submits nothing. Apple 5.1.1(v) needs a real,
    reviewed route (Team 2).
 3. Web `/emergency` matches the offline copy (PR 71).

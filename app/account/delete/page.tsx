@@ -7,6 +7,7 @@ import { getAdultSession } from "../../../lib/auth/session";
 import { getDb } from "../../../lib/db";
 import { ERASURE_COOKIE, receiptHash } from "../../../lib/account-erasure";
 import { brand } from "../../../lib/brand";
+import { PAYMENT_RETENTION } from "../../../lib/payment-retention";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Delete my account" };
@@ -29,12 +30,12 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
         <p>Enter the code from your email on the sign-in page, then review what will be removed and confirm deletion.</p>
         <p>If you cannot sign in, email us to request account deletion. <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a></p>
         <p>Deletion permanently removes your sign-in account, email address and any households, questionnaires and plans we hold for you alone.</p>
-        <p>We keep minimal payment records for six years. Copies saved on your devices stay there.</p>
+        <p>{PAYMENT_RETENTION} Copies saved on your devices stay there.</p>
         <p>{membershipNote}</p>
       </> : <>
         <p>This deletes your email address, sign-in account, and the households, questionnaires and plans held by us for you alone. Access ends straight away. This cannot be undone.</p>
         {syncLive() && <p>If you share a household plan, your browsers are taken off our list, but the shared plan stays for any other approved adults. Deleting your account does not wipe your devices: the plan and keys stay on each browser until you stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site's data there.</p>}
-        <p>We keep minimal payment records for six years, as tax rules require: amounts, currency, dates, status, payment provider references and billing events.</p>
+        <p>{PAYMENT_RETENTION}</p>
         <p>Deleting your account does not give you a refund. Request any refund first, using the existing link in your member area.</p>
         {localCopies}
         {state === "payment" && <p role="status">We cannot yet confirm that an unfinished checkout has ended without payment. Nothing has changed. If a payment is in progress, wait for its result, then try again. If you left checkout or it failed, retry here so we can check its status again. If this continues, <a href={`mailto:${brand.supportEmail}`}>contact support</a> for help resolving the checkout before deleting your account.</p>}
@@ -44,6 +45,7 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
           <p><label><input type="checkbox" name="confirm" value="delete" required /> I understand and want to permanently delete my account.</label></p>
           <button className="button button-primary" type="submit">Permanently delete my account</button>
         </form>
+        <p>Need help? Email <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>.</p>
         <p><Link href="/library">Return to member area</Link></p>
       </>}
   </div></div></main>;

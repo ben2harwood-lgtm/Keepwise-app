@@ -7,7 +7,7 @@ import { claims } from "../../content/claims/register.json";
 import { validDay } from "../../contracts/primitives";
 import { FRESHNESS_DAYS } from "../../lib/trust/freshness";
 import { salesShown, servedPath } from "../../lib/release";
-import { legal } from "../../lib/legal";
+import { brand } from "../../lib/brand";
 import styles from "../../components/trust/Trust.module.css";
 
 const LEDE = "Seven straight answers about where KeepWise's advice comes from, how it is checked, and what happens when we get something wrong.";
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
  * workflow only. Keep the registered statements in sync with content/claims/register.json.
  */
 export default function TrustPage() {
-  const email = legal.supportEmail !== "to be confirmed" ? legal.supportEmail : null;
+  const email = brand.supportEmail;
   return (
     <TrustShell current="/trust" title="How KeepWise checks its advice" lede={LEDE}>
       <ol className={styles.questions}>
@@ -137,11 +137,8 @@ export default function TrustPage() {
                 what changed, why and when.
               </p>
               <p>
-                {email ? (
-                  <>Spotted something wrong? Email <a href={`mailto:${email}`}>{email}</a> with the page and what you saw.</>
-                ) : (
-                  <>Spotted something wrong? Tell us through the contact details on our <Link href="/privacy">privacy page</Link>, with the page and what you saw.</>
-                )}
+                For support, account deletion or corrections, email <a href={`mailto:${email}`}>{email}</a>.
+                Spotted something wrong? Include the page and what you saw.
               </p>
             </div>
           </section>

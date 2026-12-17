@@ -107,6 +107,30 @@ Include the embedded website. Match the sign-in, membership and sharing switches
   and any account-specific testing gates. Keep the separate B3, S1 and S5 holds in [RELEASE.md](RELEASE.md) open.
   Public release needs a separate decision.
 
+### Privacy evidence checklist
+
+Keep the evidence private. Record the date, reviewer and release for each check. Leave the ten text fields
+and the retention number blank until Ben can supply the complete record for one reviewed PR.
+
+- [ ] **Request logging and export**. Check the live Cloudflare settings for this site. Save evidence that
+  Workers Logs, Logpush and all other request log exports are off.
+- [ ] **Retention periods**. Check the applicable terms for the maximum days Cloudflare keeps request data.
+  Compare each provider’s periods with the notice. Check the 24-month account rule, including last sign-in
+  and household cover, and document how retained payment records will be removed after six years.
+- [ ] **Hosting (Cloudflare)**. Confirm its role, processing locations, subprocessors and safeguards for transfers
+  of request data outside the UK.
+- [ ] **Database and sign-in**. Confirm the provider, role, regions, subprocessors and transfer safeguards
+  for accounts and sign-in data.
+- [ ] **Email sender**. Confirm the sender, role, processing locations, subprocessors and transfer safeguards
+  for addresses, messages and delivery records.
+- [ ] **Payments (Stripe)**. Check its role, processing locations, subprocessors and transfer safeguards for
+  payment references and billing events. Use UK-only wording only where supported by evidence.
+- [ ] **Retention job**. Verify the monthly schedule for `POST /api/ops/retention` in erase mode, the presence
+  of its job secret and `RETENTION_ERASE=1`. Keep secrets out of the evidence.
+- [ ] **Completed erasure**. Check dated run history and redacted results for a synthetic account. Confirm
+  removal of account and sign-in records, resolution of pending provider work and retention of the expected
+  financial records. A dry run or a configuration flag alone cannot show that deletion finished.
+
 ## Purchase audit exceptions
 
 - A marker on a containing element hides its descendants. BuyBox marks the paid link so free help stays visible.

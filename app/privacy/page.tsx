@@ -3,7 +3,8 @@ import React from "react";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
-import { PRIVACY_VERIFICATION } from "../../lib/privacy-verification";
+import { PRIVACY_VERIFICATION, VERIFIED_HOST } from "../../lib/privacy-verification";
+import { PAYMENT_RETENTION } from "../../lib/payment-retention";
 import { legal, legalReady, noticeDetails, privacyChecked, privacyNoticeReady, retentionRunning, sharingOn, syncLive } from "../../lib/legal";
 
 export const metadata: Metadata = { ...searchMetadata("/privacy"), title: "Privacy notice, in plain English" };
@@ -171,7 +172,12 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
       </section>
       <section>
         <h2>How long we keep it.</h2>
-        <p>{!checked && "Provisional until checked: "}Your account: until you ask us to delete it, which you can do at any time. We plan to also delete accounts automatically, but never while a membership, your own or your household&apos;s, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. If a household membership covered you and that cover ends (for example you leave, are removed, or it is refunded or ends), we keep the date it ended and wait at least 24 months from then too. {retentionRunning() ? "This runs automatically once a month." : "That is not running yet, and we will update this notice when it is."}{syncLive() && " What we keep when you share your household plan, and when it is deleted, is set out above."}{membership && (checked ? " Payment records: our policy is to keep them for six years, as tax rules require, even if you delete your account." : " We are checking how long payment records are kept.")}</p>
+        <p>{!checked && "Provisional until checked: "}Your account: until you ask us to delete it, which you can do at any time. We plan to also delete accounts automatically, but never while a membership, your own or your household&apos;s, covers you: 24 months after your membership ends or after your last sign-in, whichever is later, or, for an account with no membership of its own, 24 months after it was made or last signed in to, whichever is later. If a household membership covered you and that cover ends (for example you leave, are removed, or it is refunded or ends), we keep the date it ended and wait at least 24 months from then too. {retentionRunning() ? "This runs automatically once a month." : "That is not running yet, and we will update this notice when it is."}{syncLive() && " What we keep when you share your household plan, and when it is deleted, is set out above."}
+          {/* The policy covers our Cloudflare deployment. A change of host needs a fresh review. */}
+          {membership && (legal.hostingProvider === VERIFIED_HOST
+            ? <> <strong>Payment records:</strong> {PAYMENT_RETENTION}</>
+            : " We are checking how long payment records are kept.")}
+        </p>
       </section>
     </>
   );

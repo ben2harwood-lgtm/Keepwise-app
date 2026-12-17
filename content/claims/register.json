@@ -6420,7 +6420,7 @@
       "evidence": "The existing erasure confirmation in app/account/delete/page.tsx describes the retained payment fields, time period and device copies.",
       "scope": "Account deletion in the store apps and on the R1 website. Real-device checks pending.",
       "owner": "Team 2",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "Retention periods, retained fields or handling of local copies change."
     },
     {
@@ -6552,6 +6552,60 @@
       "owner": "Team 2",
       "status": "pending-ben",
       "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
+    },
+    {
+      "id": "CLM-1040",
+      "wording": "Our policy is to keep payment records for six years to meet tax requirements, even if you delete your account. These records include amounts, currency, dates, status, payment provider references and billing events.",
+      "sources": [
+        "lib/payment-retention.ts",
+        "mobile/www/account-deletion.html",
+        "docs/launch/KW-D2_TERMS_PRIVACY_REFUND_DRAFT.md"
+      ],
+      "surfaces": [
+        "/privacy",
+        "/account/delete",
+        "account-deletion.html"
+      ],
+      "kind": "privacy",
+      "evidence": "supabase/migrations/kws_erasure.sql retains financial rows. docs/launch/PROVIDER_RECORD.md requires evidence of removal after six years.",
+      "scope": "KeepWise tax retention policy after account deletion. No claim that an automatic payment purge is running.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The retained fields, period or tax purpose change."
+    },
+    {
+      "id": "CLM-1041",
+      "wording": "Copies saved on your devices stay there.",
+      "sources": [
+        "mobile/www/account-deletion.html",
+        "app/account/delete/page.tsx"
+      ],
+      "surfaces": [
+        "/account/delete",
+        "account-deletion.html"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/account-erasure.ts removes server records. The offline page does not clear device storage.",
+      "scope": "Local copies on the user’s own devices after account deletion.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "Account deletion starts removing local copies."
+    },
+    {
+      "id": "CLM-1042",
+      "wording": "For support or help deleting your account, email hello@keepwise.uk.",
+      "sources": [
+        "mobile/www/account-deletion.html"
+      ],
+      "surfaces": [
+        "account-deletion.html"
+      ],
+      "kind": "access",
+      "evidence": "lib/brand.ts defaults to the chosen public address. tests/mobile/account-deletion.test.tsx compares Trust, Account, Delete and the bundled page.",
+      "scope": "Support and account deletion requests. Inbox delivery and device checks are pending.",
+      "owner": "Team 2",
+      "status": "pending-ben",
+      "withdrawWhen": "The contact address or deletion process changes."
     }
   ]
 }

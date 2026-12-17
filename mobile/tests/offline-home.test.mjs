@@ -98,3 +98,15 @@ test("web links disappear offline or when connectivity is unknown and recover on
   listeners.pageshow();
   for (const link of links) assert.equal(link.href, "https://keepwise.uk" + link.path);
 });
+
+test("the offline deletion page uses the website payment retention policy", async () => {
+  const { PAYMENT_RETENTION } = await import("../../lib/payment-retention.ts");
+  assert.ok(read("account-deletion.html").includes(PAYMENT_RETENTION));
+});
+
+test("submission blocker 1 requires the privacy notice to be out of draft", () => {
+  const checklist = readFileSync(new URL("../../docs/mobile/SUBMISSION.md", import.meta.url), "utf8");
+  const first = checklist.split("## Blockers before anyone presses Submit")[1].split("\n2.")[0];
+  assert.match(first, /^1\. The privacy notice must be out of draft \(record complete, ICO number, support address\) before submit\./m);
+  assert.match(first, /hello@keepwise\.uk/);
+});
