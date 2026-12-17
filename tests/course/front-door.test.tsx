@@ -1,10 +1,15 @@
 import React, { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import CourseSessionPage from "../../app/course/[session]/page";
+import { mixedReview } from "../../components/course/mixed-review";
+import { SESSION_ROUTES } from "../../components/course/sessions";
 import { CoursePath } from "../../components/course/CoursePath";
+import { PhoneSurface } from "../../components/course/PhoneSurface";
 import { SessionPlayer, stepSpeech } from "../../components/course/SessionPlayer";
 import { summaries } from "../../components/course/SessionData";
 import { ROUTES } from "../../components/course/session-01";
+import { ROUTES as sessionEight } from "../../components/course/sessions/session-08";
 import { PRACTICE } from "../../components/course/sample";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { getGuide } from "../../lib/guides";
@@ -77,6 +82,8 @@ function mount(component: () => ReactElement, hash = "", done = {}, browser = {}
         const StepBody = body.type as React.FunctionComponent;
         controls.push(...elements(StepBody(body.props)));
       }
+      const phone = controls.find(el => el.type === PhoneSurface);
+      if (phone) controls.push(...elements(PhoneSurface(phone.props)));
       const button = controls.find((el) => el.type === "button" && renderToStaticMarkup(el).includes(label));
       if (!button) throw new Error(`Missing button: ${label}`);
       button.props.onClick();
@@ -89,7 +96,7 @@ const player = (routes = ROUTES) => SessionPlayer({
   sessionId: "the-voice-and-the-ask", routes: summaries(routes), paperHref: "/paper", dataId: "session-data",
 });
 
-function withSpeech() {
+function withSpeech(component = player) {
   const local = { localService: true, lang: "en-GB" };
   const remote = { localService: false, lang: "en-GB" };
   const speech = {
@@ -99,8 +106,75 @@ function withSpeech() {
     addEventListener: vi.fn(), removeEventListener: vi.fn(),
   };
   vi.stubGlobal("SpeechSynthesisUtterance", vi.fn((text: string) => ({ text })));
-  return { page: mount(player, "", {}, { speechSynthesis: speech }), speech, local, remote };
+  return { page: mount(component, "", {}, { speechSynthesis: speech }), speech, local, remote };
 }
+
+describe("optional course phone", () => {
+  const phone = () => SessionPlayer({
+    sessionId: "the-voice-and-the-ask", routes: summaries(ROUTES), paperHref: "/paper",
+    dataId: "session-data", phoneSurface: true,
+  });
+
+  it("leaves existing course and Academy callers on the plain player", () => {
+    for (const component of [player, () => player(ROUTES.slice(0, 1))]) {
+      const page = mount(component);
+      page.click("Together");
+      expect(page.html()).not.toContain("phone-practice");
+      expect(page.html()).toContain("Grandma (new phone)");
+    }
+    expect(isLaunchPath("/course/the-voice-and-the-ask")).toBe(false);
+  });
+
+  it("keeps the same made-up message beside the contacts, without revealing a destination", () => {
+    const { page, speech } = withSpeech(phone);
+    page.click("Together");
+    const frame = () => page.html().split('aria-labelledby="phone-practice"')[1]?.split("</section>")[0] ?? "";
+    expect(frame()).toContain("Grandma (new phone)");
+    expect(frame()).toContain('aria-label="What do you do?"');
+    expect(frame()).toContain(">Stop</button>");
+    expect(page.html()).not.toMatch(/saved before today|code stays private/);
+    page.click("Wait, leave the code alone");
+    page.click("Continue");
+    expect(page.html().match(/Grandma \(new phone\)/g)).toHaveLength(1);
+    expect(page.html().match(/>Stop<\/button>/g)).toHaveLength(1);
+    expect(page.html()).toContain('href="/paper"');
+    expect(frame()).toContain("sign-in code");
+    expect(frame()).toMatch(/<blockquote[^>]*tabindex="0"[^>]*aria-labelledby="phone-sender"/i);
+    expect(checkRenderedClaims("/course/the-voice-and-the-ask", frame().replace(/<[^>]+>/g, " "), claims)).toEqual([]);
+    expect(frame()).toContain('aria-label="Contacts"');
+    expect(frame()).toContain("Call Grandma (saved before today)");
+    expect(frame()).toContain("Reply to the new number");
+    expect(frame()).not.toMatch(/<a\b|<input|<form|disabled|aria-pressed="true"/);
+    expect(page.html()).not.toMatch(/Grandma answers|Your reply goes/);
+    page.click("Read aloud");
+    const spoken = speech.speak.mock.calls[0][0].text;
+    expect(spoken).toMatch(/Grandma \(new phone\).*sign-in code.*Call Grandma.*Reply to the new number/);
+    expect(spoken).not.toMatch(/Grandma answers|Your reply goes/);
+    page.click("Reply to the new number");
+    expect(page.html()).toContain("Your reply goes");
+    expect(page.html()).not.toContain("Grandma answers");
+    page.click("Stop");
+    expect(page.html()).toContain("Before you start");
+    expect(page.html()).not.toMatch(/Grandma|Your reply goes/);
+    expect(page.storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it("keeps the standalone bank check separate from the previous genuine payment (8C.7)", () => {
+    const { page, speech } = withSpeech(phone);
+    vi.stubGlobal("document", { getElementById: () => ({ textContent: JSON.stringify(sessionEight) }) });
+    page.click("Hard cases");
+    const steps = sessionEight.find(route => route.id === "hard-cases")!.steps;
+    for (const step of steps) {
+      if (step.title === "If money has already moved") break;
+      page.click("Skip this step");
+    }
+    expect(page.html()).toContain("If money has already moved");
+    expect(page.html()).toContain('aria-labelledby="phone-practice"');
+    expect(page.html()).not.toContain("card payment you did make");
+    page.click("Read aloud");
+    expect(speech.speak.mock.calls[0][0].text).not.toContain("card payment you did make");
+  });
+});
 
 describe("Together role swap", () => {
   function startRoleSwap() {
@@ -552,4 +626,76 @@ it("offers the same case to read together, listen to or take on paper before pla
   expect(intro).toContain("ask someone to read");
   expect(intro).toContain('href="/paper"');
   expect(intro).not.toContain("Read aloud</button>");
+});
+
+it("shows and reads only the selected scene before feedback, clearing it on rewind and advance", () => {
+  vi.stubGlobal("requestAnimationFrame", vi.fn());
+  const { page, speech } = withSpeech();
+  page.click("Together");
+  const heading = "What happens next in this story?";
+  expect(page.html()).not.toContain(heading);
+  page.click("Read aloud");
+  expect(speech.speak.mock.calls[0][0].text).not.toContain(heading);
+  page.click("Read Grandma the code");
+  expect(page.html()).toMatch(/aria-live="polite" aria-atomic="true".*What happens next in this story.*The sender could get into Mum’s account.*sign-in code is like a key/);
+  page.click("Read aloud");
+  expect(speech.speak.mock.calls[1][0].text).toMatch(/What happens next in this story.*The sender could get into Mum’s account.*sign-in code is like a key/);
+  page.click("Rewind and try again");
+  expect(page.html()).not.toContain(heading);
+  page.click("Wait, leave the code alone");
+  expect(page.html()).toContain(heading);
+  expect(page.html()).not.toContain("The sender could get into Mum’s account");
+  page.click("Continue");
+  expect(page.html()).not.toContain(heading);
+  page.click("Call Grandma");
+  expect(page.html()).toContain(heading);
+  expect(page.storage.setItem).not.toHaveBeenCalled();
+});
+
+describe("optional mixed review in the course player", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it.each([3, 6, 9])("plays five cases after session %i on every route, with no writes", async (number) => {
+    vi.stubEnv("COURSE_MIXED_REVIEW", "1");
+    const session = COURSE_SESSIONS[number - 1].id;
+    const tree = await CourseSessionPage({ params: Promise.resolve({ session }) });
+    const props = elements(tree).find((el) => el.type === SessionPlayer)!.props;
+    const { routes } = SESSION_ROUTES[session];
+    const review = mixedReview(number)!;
+    for (const route of routes) {
+      const page = mount(() => SessionPlayer(props));
+      vi.stubGlobal("document", { getElementById: () => ({ textContent: JSON.stringify(routes) }) });
+      page.click(route.name);
+      for (let i = 1; i < route.steps.length; i++) {
+        expect(page.html()).not.toContain(review.title);
+        page.click("Skip this step");
+      }
+      expect(page.html()).toContain(`Mark session ${number} finished`);
+      page.click(review.title);
+      for (const step of review.cases) {
+        const before = page.html();
+        expect(before).toContain(step.title);
+        expect(before).toContain('aria-label="What do you do?"');
+        expect(before).toContain("/paper#mixed-review");
+        expect(before).not.toMatch(/<input|<form|aria-pressed="true"|>Continue<|Mark session/);
+        expect(before).not.toContain("%");
+        const retry = step.options.filter((option) => option.outcome !== "next");
+        const correct = step.options.find((option) => option.outcome === "next")!;
+        for (const option of [...retry, correct]) {
+          expect(before).not.toContain(option.feedback);
+          page.click(option.label);
+          expect(page.html()).toContain(option.feedback);
+          if (option !== correct) expect(page.html()).not.toContain(">Continue<");
+        }
+        page.click("Continue");
+      }
+      expect(page.html()).toContain(`Mark session ${number} finished`);
+      page.click(review.title);
+      page.click("Skip this step");
+      page.click("Stop");
+      expect(page.html()).toContain("Before you start");
+      expect(page.storage.setItem).not.toHaveBeenCalled();
+      expect(page.storage.removeItem).not.toHaveBeenCalled();
+    }
+  });
 });
