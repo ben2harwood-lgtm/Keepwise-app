@@ -56,12 +56,23 @@ it.each([
   for (const [, url] of section.matchAll(/href="([^"]+)"/g)) {
     expect(facts).toContain(url.replace(/&amp;/g, "&"));
   }
-  const pending = claims.filter(c => c.status === "pending-ben" && c.surfaces.includes("/guides/" + slug)
+  const registered = claims.filter(c => c.surfaces.includes("/guides/" + slug)
     && c.sources.some(path => path.endsWith("TwoPhoneTest.tsx")));
-  expect(pending.length).toBeGreaterThan(0);
+  expect(registered.length).toBeGreaterThan(0);
+  const shared = { "CLM-263": "pending-ben", "CLM-264": "pending-ben", "CLM-265": "approved" };
+  expect(Object.fromEntries(registered.map(c => [c.id, c.status]))).toEqual(slug === "first-iphone" ? {
+    ...shared,
+    "CLM-189": "pending-ben", "CLM-190": "pending-ben", "CLM-197": "approved",
+    "CLM-266": "approved", "CLM-267": "approved", "CLM-268": "pending-ben",
+    "CLM-269": "pending-ben", "CLM-270": "pending-ben",
+  } : {
+    ...shared,
+    "CLM-191": "pending-ben", "CLM-192": "approved", "CLM-193": "pending-ben",
+    "CLM-194": "pending-ben", "CLM-196": "pending-ben", "CLM-271": "pending-ben",
+  });
   const copy = section.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
-  for (const claim of pending) expect(copy).toContain(claim.wording);
-  const remaining = pending.reduce((text, claim) => text.replace(claim.wording, ""), copy);
+  for (const claim of registered) expect(copy).toContain(claim.wording);
+  const remaining = registered.reduce((text, claim) => text.replace(claim.wording, ""), copy);
   expect(remaining.trim()).toBe("");
 });
 
