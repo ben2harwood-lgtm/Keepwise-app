@@ -87,6 +87,7 @@ function FakeTextExample() {
 
 export default function HomePage() {
   const sales = salesShown();
+  const about = servedPath("/about");
   return (
     <>
       <SiteHeader descriptor="For families" />
@@ -238,6 +239,7 @@ export default function HomePage() {
               <div><h3>Sourced and dated</h3><p>Every step links to its source and shows when it was last checked. When something changes, we correct it and say so.</p></div>
               <div><h3>What it isn&apos;t</h3><p>{offer.isnt}</p></div>
             </div>
+            {about && <p className="kw-home-fine"><Link href={about}>Who is behind KeepWise</Link></p>}
           </div>
         </section>
 

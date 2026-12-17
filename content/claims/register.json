@@ -6856,6 +6856,316 @@
       "owner": "Team 2",
       "status": "pending-ben",
       "withdrawWhen": "The release gate, in-app navigation or confirmation flow changes."
+    },
+    {
+      "id": "CLM-850",
+      "wording": "Built by an educator and a neuroscientist, for parents.",
+      "sources": [
+        "components/trust/People.tsx"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "17 December brief. Ben and Lisa to confirm their own details and permission before publication.",
+      "scope": "Confirmed profiles only. Ben supplies his own story separately.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-851",
+      "wording": "Why we started",
+      "sources": [
+        "components/trust/People.tsx"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "17 December brief. Ben and Lisa to confirm their own details and permission before publication.",
+      "scope": "Confirmed profiles only. Ben supplies his own story separately.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-852",
+      "wording": "Ben, founder",
+      "sources": [
+        "components/trust/People.tsx"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "17 December brief. Ben and Lisa to confirm their own details and permission before publication.",
+      "scope": "Confirmed profiles only. Ben supplies his own story separately.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-853",
+      "wording": "Published author",
+      "sources": [
+        "content/trust/people.json"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben to confirm the description and supply the exact credential. Draft from the 17 December brief.",
+      "scope": "Ben only. No adviser or institutional endorsement.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-854",
+      "wording": "Master’s degree",
+      "sources": [
+        "content/trust/people.json"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben to confirm the description and supply the exact credential. Draft from the 17 December brief.",
+      "scope": "Ben only. No adviser or institutional endorsement.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-855",
+      "wording": "Named educator and safeguarding lead for the course",
+      "sources": [
+        "content/trust/people.json"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben to confirm the description and supply the exact credential. Draft from the 17 December brief.",
+      "scope": "Ben only. No adviser or institutional endorsement.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-856",
+      "wording": "Master’s degree in neuroscience",
+      "sources": [
+        "content/trust/people.json"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust/people"
+      ],
+      "kind": "boundary",
+      "evidence": "Lisa to confirm the description and supply the exact credential. Draft from the 17 December brief.",
+      "scope": "Lisa only. No adviser or institutional endorsement.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-857",
+      "wording": "KeepWise is a trading name of FRM SYSTEMS LTD, registered in England, no. 17364736",
+      "sources": [
+        "components/trust/TrustFooter.tsx"
+      ],
+      "surfaces": [
+        "footer",
+        "/about",
+        "/checkout/[tier]",
+        "/terms"
+      ],
+      "kind": "boundary",
+      "evidence": "Unverified. Ben must check the certificate and Companies House before choosing the jurisdiction wording.",
+      "scope": "Trading identity only. Do not publish both versions.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-858",
+      "wording": "KeepWise is a trading name of FRM SYSTEMS LTD, registered in England and Wales, no. 17364736",
+      "sources": [
+        "components/trust/TrustFooter.tsx"
+      ],
+      "surfaces": [
+        "footer",
+        "/about",
+        "/checkout/[tier]",
+        "/terms"
+      ],
+      "kind": "boundary",
+      "evidence": "Unverified. Ben must check the certificate and Companies House before choosing the jurisdiction wording.",
+      "scope": "Trading identity only. Do not publish both versions.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-859",
+      "wording": "27 Ambleside Gardens, Wembley HA9 8TL",
+      "sources": [
+        "lib/company.ts"
+      ],
+      "surfaces": [
+        "/about",
+        "/checkout/[tier]",
+        "/terms"
+      ],
+      "kind": "boundary",
+      "evidence": "Company details supplied in the 17 December brief. Ben to confirm before publication.",
+      "scope": "Registered office or contact for the company block.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-860",
+      "wording": "hello@keepwise.uk",
+      "sources": [
+        "lib/company.ts"
+      ],
+      "surfaces": [
+        "footer",
+        "/about",
+        "/checkout/[tier]",
+        "/terms"
+      ],
+      "kind": "boundary",
+      "evidence": "Company details supplied in the 17 December brief. Ben to confirm before publication.",
+      "scope": "Registered office or contact for the company block.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-861",
+      "wording": "Research we draw on",
+      "sources": [
+        "components/trust/Research.tsx"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust",
+        "/guides/[slug]"
+      ],
+      "kind": "sources",
+      "evidence": "NCSC and JAMA Pediatrics evidence cards, Ofcom and UK government digests in content/research. Ben to confirm independence.",
+      "scope": "Internal links to cited sources only.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-862",
+      "wording": "We cite these sources. None of them endorse KeepWise.",
+      "sources": [
+        "components/trust/Research.tsx"
+      ],
+      "surfaces": [
+        "/about",
+        "/trust",
+        "/guides/[slug]"
+      ],
+      "kind": "sources",
+      "evidence": "NCSC and JAMA Pediatrics evidence cards, Ofcom and UK government digests in content/research. Ben to confirm independence.",
+      "scope": "Internal links to cited sources only.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-863",
+      "wording": "What families say",
+      "sources": [
+        "components/trust/Testimonials.tsx"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "No quotes supplied. Requires a dated permission record and a separate claim for each quotation.",
+      "scope": "Unpaid KeepWise users with any personal relationship disclosed.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-864",
+      "wording": "shared with permission",
+      "sources": [
+        "components/trust/Testimonials.tsx"
+      ],
+      "surfaces": [
+        "/about"
+      ],
+      "kind": "boundary",
+      "evidence": "No quotes supplied. Requires a dated permission record and a separate claim for each quotation.",
+      "scope": "Unpaid KeepWise users with any personal relationship disclosed.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-865",
+      "wording": "Report a mistake / see corrections",
+      "sources": [
+        "components/trust/TrustFooter.tsx"
+      ],
+      "surfaces": [
+        "footer"
+      ],
+      "kind": "sources",
+      "evidence": "Existing /trust/corrections log and /trust/freshness guide records.",
+      "scope": "Footer links. Date is the latest recorded guide check, never the build date.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-866",
+      "wording": "Sources checked [date]",
+      "sources": [
+        "components/trust/TrustFooter.tsx"
+      ],
+      "surfaces": [
+        "footer"
+      ],
+      "kind": "sources",
+      "evidence": "Existing /trust/corrections log and /trust/freshness guide records.",
+      "scope": "Footer links. Date is the latest recorded guide check, never the build date.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
+    },
+    {
+      "id": "CLM-867",
+      "wording": "Last checked [date]",
+      "sources": [
+        "components/guides/GuidePage.tsx"
+      ],
+      "surfaces": [
+        "/guides/[slug]"
+      ],
+      "kind": "sources",
+      "evidence": "Guide updatedAt as used by lib/trust/freshness.ts.",
+      "scope": "Historical check of this guide only.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     }
   ]
 }
