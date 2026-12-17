@@ -77,7 +77,9 @@ export async function startStack({ dir, pgPort, apiPort, appUrl, reset = false, 
     client = pg.getPgClient(DATABASE);
     await client.connect();
     await client.query(HOSTED_BASELINE);
-    for (const file of SQL_FILES) {
+    // Internal Circle rehearsals only. Never part of the hosted install list.
+    const files = process.env.CIRCLE_TEST_ADULTS?.trim() ? [...SQL_FILES, "supabase/migrations/kw_circle.sql"] : SQL_FILES;
+    for (const file of files) {
       const text = await readFile(path.join(ROOT, file), "utf8");
       const sha256 = createHash("sha256").update(text).digest("hex");
       const applied = await client.query("select sha256 from local_stack.applied where file = $1", [file]);
