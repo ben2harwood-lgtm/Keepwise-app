@@ -530,3 +530,87 @@
   font-size: var(--kw-text-small);
   font-weight: 700;
 }
+
+/* Optional practice phone. Leave the sticky space below the site header for the message. */
+.panel:has(.phone) .controls {
+  position: static;
+}
+
+.phone {
+  max-width: 26rem;
+  margin: var(--kw-space-4) auto;
+  padding: var(--kw-space-3);
+  border: 5px solid var(--kw-color-text-strong);
+  border-radius: var(--kw-radius-xl);
+  background: var(--kw-color-surface);
+  box-shadow: var(--kw-shadow-2);
+}
+
+.phoneTop {
+  position: sticky;
+  top: 80px;
+  padding-bottom: var(--kw-space-2);
+  background: var(--kw-color-surface);
+}
+
+.phoneBar {
+  display: flex;
+  align-items: center;
+  gap: var(--kw-space-2);
+  padding-bottom: var(--kw-space-2);
+  color: var(--kw-color-highlight);
+  font-size: var(--kw-text-small);
+}
+
+.phoneBar .stop {
+  margin-left: auto;
+}
+
+.phone .bubble {
+  max-height: 34svh;
+  overflow-y: auto;
+  padding: var(--kw-space-3);
+}
+
+.phone :is(.options, .contacts) {
+  margin-top: var(--kw-space-2);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.phone :is(.option, .contact) {
+  padding: var(--kw-space-2);
+  gap: var(--kw-space-2);
+  scroll-margin-top: calc(34svh + 6rem);
+}
+
+/* At high zoom or in landscape, pin just the scrollable text so a choice can still fit. */
+@media (max-width: 320px), (max-height: 520px) {
+  .phone {
+    padding: var(--kw-space-2);
+    border-width: 3px;
+    border-radius: var(--kw-radius-md);
+  }
+
+  .phoneTop {
+    display: contents;
+  }
+
+  .phoneBar {
+    flex-wrap: wrap;
+  }
+
+  .phone .bubble {
+    position: sticky;
+    top: 80px;
+    max-height: 25svh;
+    padding: var(--kw-space-2);
+  }
+
+  .phone .avatar {
+    display: none;
+  }
+
+  .phone :is(.option, .contact) {
+    scroll-margin-top: calc(25svh + var(--kw-space-2));
+  }
+}

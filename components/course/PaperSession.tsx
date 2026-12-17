@@ -3,7 +3,9 @@ import { PrintSession } from "./PrintSession";
 import { TELLS } from "./session-01";
 import { PRACTICE, SAMPLE } from "./sample";
 import { courseHints } from "./hints";
-import type { Option, Route, Step } from "./types";
+import type { MixedReview } from "./mixed-review";
+import { CONSEQUENCE_HEADING, type Option, type Route, type Step } from "./types";
+import { consequencesEnabled } from "./SessionData";
 import styles from "./PaperSession.module.css";
 
 /** Paper version of a course session (Team 8): the same step data as the player, rendered on the server. */
@@ -42,28 +44,35 @@ function stepHtml(step: Step): string {
   return `${out}</li>`;
 }
 
-function answerHtml(step: Step): string {
+function answerHtml(step: Step, showScenes: boolean): string {
   if (step.kind === "choice" || step.kind === "contacts") {
+    const options = choices(step);
     const after = step.kind === "contacts" ? (step.after ?? []).map(p).join("") : "";
     const clue = step.hints?.[0] ? p(step.hints[0]) : "";
     const reason = step.answerReason ? p(step.answerReason) : "";
-    return `<li><strong>${esc(step.title)}:</strong> ${clue}${esc(answer(choices(step)))}${reason}${after}</li>`;
+    if (showScenes && options.some(o => o.consequence)) {
+      const entries = options.map(option => {
+        const scene = option.consequence ? p(CONSEQUENCE_HEADING) + option.consequence.map(p).join("") : "";
+        const next = option.outcome === "next" ? reason + after + p("Continue") : p("Rewind and try again");
+        return `<li class="${styles.scene}"><strong>${esc(option.label)}</strong>${scene}${p(option.feedback)}${next}</li>`;
+      });
+      return `<li><strong>${esc(step.title)}</strong>${clue}<ul>${entries.join("")}</ul></li>`;
+    }
+    return `<li><strong>${esc(step.title)}:</strong> ${clue}${esc(answer(options))}${reason}${after}</li>`;
   }
   if (step.kind === "say") return `<li><strong>${esc(step.title)}</strong>${step.example.map(p).join("")}</li>`;
   return "";
 }
 
-function PaperSample() {
+function PaperChoices({ title, steps }: { title: string; steps: Step[] }) {
   return (
-    <details id="sample" className={styles.block}>
-      <summary className={styles.summary}><h2 className={styles.h2}>{SAMPLE.name}</h2></summary>
-      <p>{PRACTICE} {SAMPLE.how}</p>
+    <>
       <p>Cover the next step until you’ve both chosen. Keep the adult key separate.</p>
-      <ol className={styles.steps} dangerouslySetInnerHTML={{ __html: SAMPLE.steps.map(stepHtml).join("") }} />
+      <ol className={styles.steps} dangerouslySetInnerHTML={{ __html: steps.map(stepHtml).join("") }} />
       <details className={styles.answers}>
-        <summary className={styles.summary}>Answers for the adult · {SAMPLE.name}</summary>
-        {courseHints && <p>{hintInstructions}</p>}
-        {SAMPLE.steps.map((step) => choices(step).length > 0 && (
+        <summary className={styles.summary}>Answers for the adult · {title}</summary>
+        {steps.some(step => "hints" in step && step.hints?.length) && <p>{hintInstructions}</p>}
+        {steps.map((step) => choices(step).length > 0 && (
           <section key={step.title}>
             <h3 className={styles.h3}>{step.title}</h3>
             {"hints" in step && step.hints?.[0] && <p>{step.hints[0]}</p>}
@@ -75,18 +84,32 @@ function PaperSample() {
           </section>
         ))}
       </details>
+    </>
+  );
+}
+
+function PaperSample() {
+  return (
+    <details id="sample" className={styles.block}>
+      <summary className={styles.summary}><h2 className={styles.h2}>{SAMPLE.name}</h2></summary>
+      <p>{PRACTICE} {SAMPLE.how}</p>
+      <PaperChoices title={SAMPLE.name} steps={SAMPLE.steps} />
     </details>
   );
 }
 
 function routeHtml(route: Route): string {
+  const showScenes = consequencesEnabled() && route.steps.some(step => choices(step).some(o => o.consequence));
+  const title = esc(`Answers for the adult: ${route.name}`);
+  const answers = `${courseHints ? p(hintInstructions) : ""}<ol>${route.steps.map(step => answerHtml(step, showScenes)).join("")}</ol>
+${p("\u201cRewind\u201d is never a telling-off: say \u201cThat's what the message wanted. Let's rewind and try the check.\u201d")}`;
+  const key = showScenes
+    ? `<details class="${styles.answers}"><summary class="${styles.summary}">${title}</summary>${answers}</details>`
+    : `<div class="${styles.answers}"><h3 class="${styles.h3}">${title}</h3>${answers}</div>`;
   return `<details class="${styles.block}" id="route-${route.id}"><summary class="${styles.summary}"><h2 class="${styles.h2}">${esc(`${route.name}: ${route.ages.toLowerCase()}`)}</h2></summary>
 <p class="${styles.how}">${esc(route.how)}</p>
 <ol class="${styles.steps}">${route.steps.map(stepHtml).join("")}</ol>
-<div class="${styles.answers}"><h3 class="${styles.h3}">${esc(`Answers for the adult: ${route.name}`)}</h3>
-${courseHints ? p(hintInstructions) : ""}
-<ol>${route.steps.map(answerHtml).join("")}</ol>
-${p("\u201cRewind\u201d is never a telling-off: say \u201cThat's what the message wanted. Let's rewind and try the check.\u201d")}</div>
+${key}
 </details>`;
 }
 
@@ -94,12 +117,14 @@ export function PaperSession({
   number,
   title,
   routes,
+  review,
   tells = false,
   children,
 }: {
   number: number;
   title: string;
   routes: readonly Route[];
+  review?: MixedReview;
   tells?: boolean;
   children?: React.ReactNode;
 }) {
@@ -133,6 +158,13 @@ export function PaperSession({
             PrintSession opens them all before printing.
           */}
           <div dangerouslySetInnerHTML={{ __html: routes.map(routeHtml).join("") }} />
+
+          {review && (
+            <details id="mixed-review" className={styles.block}>
+              <summary className={styles.summary}><h2 className={styles.h2}>{review.title}</h2></summary>
+              <PaperChoices title={review.title} steps={review.cases} />
+            </details>
+          )}
 
           {tells ? (
             <details className={styles.block}>
