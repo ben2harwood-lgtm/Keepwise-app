@@ -85,7 +85,7 @@
 
   function show(value, message) {
     radios.forEach(r => { r.checked = r.value === value; });
-    status.textContent = message;
+    if (status) status.textContent = message; // pages without the reminder card (deletion, help) have no status line
   }
 
   if (!notes) {
@@ -169,7 +169,7 @@
   function enqueue(request, resume = false) {
     const turn = ++latest;
     busy = true;
-    status.textContent = "Updating reminders…";
+    if (status) status.textContent = "Updating reminders…";
     queue = queue.then(async () => {
       if (turn !== latest) return;
       const result = await update(request, resume).catch(() => [null, unknown]);
