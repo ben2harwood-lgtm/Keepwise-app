@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -12,6 +13,7 @@ import { offer } from "../../lib/offer";
 import { salesShown } from "../../lib/release";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/how-it-works"),
   title: "How it works",
   description:
     "Start free tonight with the family code word and a first-phone plan, make it your household plan, keep it current, and know the first hour if something goes wrong.",

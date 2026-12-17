@@ -1,6 +1,13 @@
 import type { MetadataRoute } from "next";
+import { liveSearchOrigin } from "../lib/search";
+import { sitemapPaths } from "./sitemap";
 
-/** Search is held across releases. Do not advertise a host or sitemap. */
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", disallow: "/" } };
+  const origin = liveSearchOrigin();
+  if (!origin) return { rules: { userAgent: "*", disallow: "/" } };
+  // Without the end anchor, allowing the homepage also allows every child.
+  return {
+    rules: { userAgent: "*", disallow: "/", allow: sitemapPaths().map(path => path + "$") },
+    sitemap: origin + "/sitemap.xml",
+  };
 }

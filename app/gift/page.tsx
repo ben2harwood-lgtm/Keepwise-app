@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "../member.module.css";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { SiteFooter } from "../../components/SiteFooter";
@@ -26,20 +27,20 @@ function BoughtGift({ gift }: { gift: Gift }) {
   return <article className="card">
     <h3>{gbpPence(gift.amount_pence)} paid on {new Date(gift.paid_at).toLocaleString("en-GB", { timeZone: "Europe/London" })}</h3>
     <p>Reference <wbr />{gift.intent}</p>
-    <form method="post" action={endpoint}>
+    <form method="post" action={endpoint} data-kw-buy>
       <input type="hidden" name="intent" value={gift.intent} />
       <button className="button button-secondary" name="action" value="confirm">
         {gift.pending || gift.refunded ? "Save cancellation record" : "Save gift confirmation"}
       </button>
     </form>
-    {gift.refunded ? <p>Refunded</p> : gift.redeemed ? <p>Code used</p> : <form method="post" action={endpoint}>
+    {gift.refunded ? <p>Refunded</p> : gift.redeemed ? <p>Code used</p> : <form method="post" action={endpoint} data-kw-buy>
       <input type="hidden" name="intent" value={gift.intent} />
       {gift.pending ? <p>Refund awaiting confirmation. Your gift is closed. You can retry this same request.</p> :
         !gift.refund_until ? <p>Gift locked. Save your confirmation for the release date, then refresh this page.</p> : gift.refundable ?
         <p>Gift locked. You can download and use the code from {new Date(gift.refund_until).toLocaleString("en-GB", { timeZone: "Europe/London" })} UK time.</p> : <>
         <p>Download the code and send the file privately to the recipient. We cannot show it again.
           Refresh this page after downloading if you need a replacement. Replacing a code cancels the old one.</p>
-        <button className="button button-primary" name="action" value={gift.issued ? "replace" : "issue"}>
+        <button className="button button-secondary" name="action" value={gift.issued ? "replace" : "issue"}>
           {gift.issued ? "Replace and download a new code" : "Download gift code"}
         </button>
       </>}
@@ -53,10 +54,12 @@ function BoughtGift({ gift }: { gift: Gift }) {
 export default async function GiftPage({ searchParams }: { searchParams: Promise<{ result?: string }> }) {
   if (!SUBSCRIPTION_BILLING_READY) return <>
     <SiteHeader descriptor="Gift membership" />
-    <main className="section">
+    <main className={`kw-backdrop ${styles.screen}`}>
       <div className="container narrow">
-        <h1 className="page-title">Gift membership</h1>
-        <p className="page-lede">Gift memberships are currently unavailable. Please check back later.</p>
+        <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
+          <h1 className="page-title">Gift membership</h1>
+          <p className="page-lede">Gift memberships are currently unavailable. Please check back later.</p>
+        </div>
       </div>
     </main>
     <SiteFooter />
@@ -73,10 +76,12 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
   const message = messages.get((await searchParams).result ?? "");
   return <>
     <SiteHeader descriptor="Gift membership" />
-    <main className="section">
+    <main className={`kw-backdrop ${styles.screen}`}>
       <div className="container narrow">
-        <h1 className="page-title">A year of KeepWise</h1>
-        <p className="page-lede">One household, 365 days from the moment the recipient uses the code. No automatic renewal or further charges.</p>
+        <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
+          <h1 className="page-title">A year of KeepWise</h1>
+          <p className="page-lede">One household, 365 days from the moment the recipient uses the code. No automatic renewal or further charges.</p>
+        </div>
         {config?.mode === "test" && <p>Test mode. No real money is taken.</p>}
         {message && <p role="status">{message}</p>}
         {!gifts ? <p role="status">Gifts are unavailable just now. Please try again later or email {legal.supportEmail}.</p> : <>
@@ -85,20 +90,20 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
           </section>}
           <p>Read the <Link href="/terms">terms</Link> and <Link href="/privacy">privacy notice</Link> before continuing.</p>
           {!checkoutOpenNow(now) ? <p>Gift checkout and redemption pause while the terms change. Please come back after midnight UK time.</p> : <>
-            <form className="card" method="post" action={endpoint}>
+            <form className="kw-glass" method="post" action={endpoint} data-kw-buy>
               <h2>Use a gift code</h2>
               <p>No card needed. Your year starts today, even if you already have access. Any existing subscription will continue separately.</p>
-              <label>Gift code <input name="code" maxLength={48} autoComplete="off" spellCheck={false} required /></label>
+              <label>Gift code <input className={styles.code} name="code" maxLength={48} autoComplete="off" spellCheck={false} required /></label>
               <p className="start-now"><label><input type="checkbox" required name={START_NOW_FIELD} value={version} /> {giftWording("redeem", acknowledgeContent)}</label></p>
               <button className="button button-primary" name="action" value="redeem">Start my gift membership</button>
             </form>
-            {canSell() && stripePriceId("gift") && <form className="card" method="post" action={endpoint} data-kw-buy>
+            {canSell() && stripePriceId("gift") && <form className="kw-glass" method="post" action={endpoint} data-kw-buy>
               <h2>Give a year for {offer.price}</h2>
               <p><strong>{GIFT_TERMS}</strong></p>
               <p>{GIFT_REFUNDS}</p>
               <p>Once the gift unlocks, download the code here and send it privately to an adult parent or carer.</p>
               <p className="start-now"><label><input type="checkbox" required name={START_NOW_FIELD} value={version} /> {giftWording("buy", acknowledgeContent)}</label></p>
-              <button className="button button-primary" name="action" value="buy">Continue to checkout for {offer.price}</button>
+              <button className="button button-secondary" name="action" value="buy">Continue to checkout for {offer.price}</button>
             </form>}
           </>}
         </>}

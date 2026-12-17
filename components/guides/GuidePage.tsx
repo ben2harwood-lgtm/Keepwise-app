@@ -1,12 +1,15 @@
+import { SearchArticle } from "@/components/SearchArticle";
 import React from "react";
 import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { Mdx } from "../Mdx";
+import { WhatNext } from "../free-tools/WhatNext";
 import { GuideDetails, checkedLabel, recordedDay } from "./GuideLabels";
 import { RecheckReminder } from "../notices/RecheckReminder";
 import { guideArea, type Guide } from "../../lib/guides";
 import { WhyWeAdvise } from "../trust/WhyWeAdvise";
+import { TwoPhoneTest } from "./TwoPhoneTest";
 import styles from "./GuidePage.module.css";
 
 function SourceList({ heading, links }: { heading: string; links: Guide["sourceLinks"] }) {
@@ -27,13 +30,15 @@ function SourceList({ heading, links }: { heading: string; links: Guide["sourceL
 }
 
 /**
- * A public guide, /guides/[slug] (Team 8). Server component, no client JavaScript. Calm product copy: the guide body,
+ * A public guide, /guides/[slug] (Team 8). Server component. Calm product copy: the guide body,
  * source and device records, and links to the pages consulted.
  */
 export function GuidePage({ guide }: { guide: Guide }) {
   const area = guideArea(guide);
   return (
     <>
+      <SearchArticle path={`/guides/${guide.slug}`} headline={guide.title} dateModified={guide.updatedAt}
+        parent={{ path: "/guides", name: "Free guides" }} />
       <SiteHeader descriptor={guide.kind === "Family guide" ? "Free family guide" : guide.kind} />
       <main className={styles.page}>
         <section className={`kw-backdrop ${styles.hero}`}>
@@ -57,6 +62,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
           <article className={styles.article}>
             <Mdx source={guide.body} />
           </article>
+
+          <TwoPhoneTest slug={guide.slug} />
 
           {guide.sourceLinks.length > 0 && (
             <section id="sources-title" className={`kw-glass ${styles.sources}`} aria-label="Guide sources">
@@ -82,6 +89,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
           <p className={styles.back}>
             <Link href="/guides">All free guides</Link>
           </p>
+          <WhatNext page="guide" guide={guide} />
         </div>
       </main>
       <SiteFooter />

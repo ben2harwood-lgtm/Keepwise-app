@@ -1,3 +1,4 @@
+import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -12,6 +13,7 @@ import { offer } from "../../lib/offer";
 import { salesShown } from "../../lib/release";
 
 export const metadata: Metadata = {
+  ...searchMetadata("/what-you-get"),
   title: "Everything you get",
   description:
     salesShown()

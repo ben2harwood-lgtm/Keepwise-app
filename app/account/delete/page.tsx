@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "../../member.module.css";
 import { syncLive } from "../../../lib/legal";
 import Link from "next/link";
 import { cookies } from "next/headers";
@@ -18,8 +19,9 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
   const validReceipt = !!job?.data && !job.error;
   const done = validReceipt && job?.data?.subject === null && session.status === "absent";
   const localCopies = <p>Choices, plans and downloaded files saved on your own devices remain there. You can remove those separately. No email is sent.</p>;
-  return <main className="section"><div className="container narrow" style={{ overflowWrap: "anywhere" }}>
-    <h1>{done ? "Your account has been deleted" : "Delete my account"}</h1>
+  return <main className={`kw-backdrop ${styles.screen}`}>
+  <div className="container narrow"><div className="kw-glass">
+    <h1 className="page-title">{done ? "Your account has been deleted" : "Delete my account"}</h1>
     {done ? <><p>You are signed out. Your access has ended.</p>{localCopies}<Link href="/">Return home</Link></> :
       session.status !== "authenticated" && !validReceipt ? <p><Link href="/sign-in">Sign in</Link> to delete your own account.</p> : <>
         <p>This deletes your email address, sign-in account, and the households, questionnaires and plans held by us for you alone. Access ends straight away. This cannot be undone.</p>
@@ -36,5 +38,5 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
         </form>
         <p><Link href="/library">Return to member area</Link></p>
       </>}
-  </div></main>;
+  </div></div></main>;
 }
