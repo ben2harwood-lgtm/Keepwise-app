@@ -3889,6 +3889,57 @@
       "withdrawWhen": "Advice, contact routes or supporting guidance changes."
     },
     {
+      "id": "CLM-300",
+      "wording": "Checked against [source] on [date]",
+      "sources": [
+        "components/guides/FreshnessMark.tsx"
+      ],
+      "surfaces": [
+        "/guides/[slug]",
+        "/apps/[slug]"
+      ],
+      "kind": "sources",
+      "evidence": "The named official source has its own consultedOn date. The guide and consultation must be within the Team 10 window and the weekly watcher must cover that URL. See tests/guides/freshness-marks.test.tsx.",
+      "scope": "The free guide shown on the page. The link uses the source title and the date is the consultation day, never a fetch, edit or device test.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, check window, watcher coverage or attribution changes."
+    },
+    {
+      "id": "CLM-301",
+      "wording": "Being rechecked ·",
+      "sources": [
+        "components/guides/FreshnessMark.tsx"
+      ],
+      "surfaces": [
+        "/guides/[slug]",
+        "/apps/[slug]"
+      ],
+      "kind": "sources",
+      "evidence": "tests/guides/freshness-marks.test.tsx covers missing and overdue checks, open changes and failed fetches.",
+      "scope": "The free guide lacks current evidence for a dated mark. This label includes checks awaiting attention.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The editorial queue or process no longer covers these checks."
+    },
+    {
+      "id": "CLM-302",
+      "wording": "Suggest a correction",
+      "sources": [
+        "components/guides/FreshnessMark.tsx"
+      ],
+      "surfaces": [
+        "/guides/[slug]",
+        "/apps/[slug]"
+      ],
+      "kind": "sources",
+      "evidence": "The q-wrong section in app/trust/page.tsx gives the existing contact instructions.",
+      "scope": "Link to correction instructions for the public guide or platform page.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "The trust page or its reporting instructions change."
+    },
+    {
       "id": "CLM-202",
       "wording": "A text offering an HMRC tax refund",
       "sources": [

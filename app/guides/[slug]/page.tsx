@@ -1,3 +1,4 @@
+import { showFreshnessMarks } from "../../../components/guides/FreshnessMark";
 import { searchMetadata } from "@/lib/search";
 import React from "react";
 import { connection } from "next/server";
@@ -42,5 +43,5 @@ export default async function GuideRoute({ params }: Props) {
   }
   const guide = getGuide(slug);
   if (!guide) notFound();
-  return <GuidePage guide={guide} />;
+  return <GuidePage guide={guide} showFreshness={await showFreshnessMarks()} />;
 }
