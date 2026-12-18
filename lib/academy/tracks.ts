@@ -437,7 +437,7 @@ const AGES_15_16: Activity[] = [{
       "The rule: a real job pays you. It doesn’t ask you to pay first, for a kit, training or a sign-up fee.",
     ] },
     { kind: "choice", title: "Money arrives first", lead: "A different job, a different trick. After a short chat, £250 lands in your bank account. Then the “manager” messages you.", message: { from: "“Manager” (made up)", text: "That’s your first week paid early! Our supplier needs £200 of it today, please send it on. Keep the £50." }, options: [
-      miss1516("Send the £200 on to the supplier and keep the £50 for yourself", "Not quite. The £250 may be someone else’s money, and your bank can take it back from you. Look at who has really lost out here."),
+      miss1516("Send the £200 on to the supplier and keep the £50 for yourself", "Not quite. The £250 may be someone else’s money, and your bank may take it back from you. Look at who has really lost out here."),
       ok("Send nothing. Tell your bank who asked and why", "Yes. Being paid first, then asked to pass money on, is a known pattern."),
       miss1516("Wait until it shows as cleared in your account, then send it", "Not quite. A payment can show as cleared and be taken back days later. Look at your bank’s own help page on payments you didn’t expect."),
       hmm("Block the “manager” and leave the money where it is", "Good start. Add one step: tell your bank about the payment so they can sort it out."),
@@ -446,7 +446,7 @@ const AGES_15_16: Activity[] = [{
       hmm("Ask your friend who the money belongs to, and what the account is for, before you decide", "A fair question to ask. Add one step: if they can’t say, don’t share your details."),
       miss1516("Share only your sort code and account number, and keep your card to yourself", "Not quite. Those two numbers are what lets money be paid in. Look at what the account will be used for."),
       miss1516("Try it once with a small amount", "Not quite. One payment is enough for your account to be used. Look for the question that matters: whose money is it?"),
-      ok("Say no, and tell your friend why. Offer to look at the job together", "Yes. Letting money pass through your account for someone else can get it closed, and can be a crime."),
+      ok("Say no, and tell your friend why. Offer to look at the job together", "Yes. Letting money pass through your account for someone else can get it closed, and may be against the law."),
     ] },
     { kind: "say", title: "Say it as an if-then", prompt: "First, recall: in the job post, what did they want you to do? Then finish this in your own words, and say it out loud to the adult: “If a job wants me to pay first, or to pass money on, then I ...”", example: ["Example: “If a job wants me to pay first, or to pass money on, then I stop, don’t send anything, and tell my bank and a grown-up.”"] },
     end("check your bank app’s settings together.", ["Adult alongside: if they pick a wrong option, ask “what would you look at next?” and let them try again. Keep it light. Stop when the 12 minutes are up and carry on another day."]),
@@ -512,8 +512,8 @@ const AGES_15_16: Activity[] = [{
     ] },
     { kind: "choice", title: "Choosing a password", lead: "You’re making a new account. What do you pick?", options: [
       miss1516("Your name and birth year", "Not quite. People can guess it from your profile. Look at what a stranger could find out about you."),
-      ok("A passkey, or a long password from a password manager", "Yes. The NCSC says passkeys first, and a password manager makes long passwords easy."),
       hmm("Three random words you remember, the same on all your accounts", "Long and random is good. Using it everywhere is the problem, so use a different one each time."),
+      ok("A passkey, or a long password from a password manager", "Yes. The NCSC says passkeys first, and a password manager makes long passwords easy."),
     ] },
     { kind: "choice", title: "A friend asks for a code", lead: "Passwords aren’t the only thing people ask for. A text arrives with a sign-in code you didn’t ask for. Seconds later, your friend messages you.", message: { from: "Your friend (made up)", text: "omg sorry, I typed your number by mistake. Can you send me the code that just came? I’m locked out" }, options: [
       miss1516("Send it, it’s your friend", "Not quite. A code opens an account, and it may not be your friend sending this. Look at who the code is really for."),
@@ -540,7 +540,7 @@ const AGES_15_16: Activity[] = [{
       miss1516("Agree, because it’s extra money", "Not quite. Moving off the app takes away its buyer and seller help. Look at what changes if the deal leaves the app."),
       ok("Say: “I only sell through the app, sorry”", "Yes. A short answer is enough."),
       miss1516("Keep the payment in the app, but give them your WhatsApp number to chat", "Not quite. Your number goes to someone you don’t know. Look for a way to chat inside the app."),
-      hmm("Ask them why they can’t just pay in the app like everyone else", "You can ask. You’ll likely get a story, so add the answer: “I only sell through the app.”"),
+      hmm("Stop replying and let the message sit", "That’s a fair choice. Add one step: report the message in the app so others are warned."),
     ] },
     { kind: "read", title: "What you just did", body: [
       "Selling old clothes or buying a second-hand console is normal. Many problems start when someone moves the deal off the app.",
